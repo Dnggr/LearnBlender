@@ -28,6 +28,8 @@ def mesh_rule_results():
         "no_crossed_faces": rules.no_crossed_faces(bpy.context, NAME),
         "face_count": rules.face_count(bpy.context, NAME, count=6),
         "top_slope": rules.top_slope(bpy.context, NAME, drop=0.8, low=0.2),
+        "no_intersecting_faces": rules.no_intersecting_faces(bpy.context, NAME),
+        "no_sharp_edges": rules.no_sharp_edges(bpy.context, NAME),
     }
 
 
@@ -77,6 +79,8 @@ class RuleTests(unittest.TestCase):
                 "no_crossed_faces": rules.no_crossed_faces,
                 "face_count": rules.face_count,
                 "top_slope": rules.top_slope,
+                "no_intersecting_faces": rules.no_intersecting_faces,
+                "no_sharp_edges": rules.no_sharp_edges,
             },
         )
 
@@ -1122,3 +1126,284 @@ class RampTests(unittest.TestCase):
         self.assertEqual(self.faces(), (True, ""))
         self.assertEqual(([tuple(vert.co) for vert in bm.verts], len(bm.faces)), before)
         self.assertEqual(block.mode, "EDIT")
+
+
+BLOCK = "Block"
+SHARP = "Some edges are still sharp"
+CANT_JUDGE = "Some faces pass through each other, so the edges can't be judged"
+NARROW = (
+    "Some edges still look sharp, because the bevel is too narrow to see "
+    "or leaves only a thin strip of a side"
+)
+MODIFIER = "Some edges are still sharp in the mesh itself. A modifier that is not applied only changes what you see"
+# Tilted as well as turned, so no face stays square to an axis.
+TILTS = ((0, 0, 0), (0, 0, 0.6), (0.4, 0.9, 1.5), (2.0, -0.7, 2.2))
+
+
+class BevelTests(unittest.TestCase):
+    """no_sharp_edges and no_intersecting_faces, on stone blocks with bevelled edges."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def sharp(self, min_width=0.03, **arguments):
+        return rules.no_sharp_edges(bpy.context, BLOCK, min_width=min_width, **arguments)
+
+    def intersecting(self):
+        return rules.no_intersecting_faces(bpy.context, BLOCK)
+
+    def edit(self, obj, change):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        change(bm)
+        bm.to_mesh(obj.data)
+        bm.free()
+
+    def test_every_edge_bevelled_ok_however_it_stands(self):
+        for segments in (1, 2, 3):
+            for rotation in TILTS:
+                with self.subTest(segments=segments, rotation=rotation):
+                    scenes.reset()
+                    scenes.make_block(segments=segments, location=(3, -2, 1), rotation=rotation)
+                    self.assertEqual(self.sharp(), (True, ""))
+                    self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_plain_box(self):
+        for rotation in TILTS:
+            with self.subTest(rotation=rotation):
+                scenes.reset()
+                scenes.make_block("none", rotation=rotation)
+                self.assertEqual(self.sharp(), (False, SHARP))
+                self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_some_edges_bevelled(self):
+        for edges in ("top", "front top", "upright"):
+            for segments in (1, 2, 3, 6):
+                for rotation in TILTS:
+                    with self.subTest(edges=edges, segments=segments, rotation=rotation):
+                        scenes.reset()
+                        scenes.make_block(edges, segments=segments, rotation=rotation)
+                        self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_one_edge_left(self):
+        def bevel_all_but_one(bm):
+            scenes.bevel(bm, bm.edges[1:], 0.1)
+
+        self.edit(scenes.make_block("none"), bevel_all_but_one)
+        self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_bevelled_vertices_leave_every_edge_sharp(self):
+        scenes.make_block(affect="VERTICES")
+        self.assertEqual(self.sharp(), (False, SHARP))
+        self.assertEqual(rules.no_ngons(bpy.context, BLOCK), (False, "6 faces have more than 4 sides"))
+
+    def test_an_edge_cut_in_pieces_is_still_sharp(self):
+        def cut(bm):
+            for x in (-0.2, 0.3):
+                geometry = [*bm.verts, *bm.edges, *bm.faces]
+                bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(x, 0, 0), plane_no=(1, 0, 0))
+
+        self.edit(scenes.make_block("none", rotation=TILTS[2]), cut)
+        self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_bevel_too_narrow_to_see(self):
+        for width in (0.001, 0.01, 0.02):
+            for segments in (1, 3, 6):
+                for rotation in TILTS:
+                    with self.subTest(width=width, segments=segments, rotation=rotation):
+                        scenes.reset()
+                        scenes.make_block(width=width, segments=segments, rotation=rotation)
+                        self.assertEqual(self.sharp(), (False, NARROW))
+                        self.assertEqual(self.sharp(min_width=0), (True, ""))
+
+    def test_bevel_just_wide_enough(self):
+        # A flat bevel of 0.025 m makes a face 0.035 m wide.
+        for width, segments in ((0.025, 1), (0.03, 1), (0.03, 3), (0.05, 1)):
+            for rotation in TILTS:
+                with self.subTest(width=width, segments=segments, rotation=rotation):
+                    scenes.reset()
+                    scenes.make_block(width=width, segments=segments, rotation=rotation)
+                    self.assertEqual(self.sharp(), (True, ""))
+
+    def test_narrow_segments_of_a_wide_bevel_are_fine(self):
+        # Each face of the round part is narrower than min_width, but the bevel is not.
+        for width, segments in ((0.05, 3), (0.05, 6), (0.1, 6), (0.1, 12), (0.15, 4)):
+            for rotation in TILTS:
+                with self.subTest(width=width, segments=segments, rotation=rotation):
+                    scenes.reset()
+                    scenes.make_block(width=width, segments=segments, rotation=rotation)
+                    self.assertEqual(self.sharp(), (True, ""))
+                    self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_fine_mesh(self):
+        # Every face is smaller than min_width, so only the turns of the surface count.
+        def cut_up(bm):
+            bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=4, use_grid_fill=True)
+
+        for width, segments, expected in (
+            (0.1, 1, (True, "")),
+            (0.1, 3, (True, "")),
+            (0.03, 1, (True, "")),
+            (0.02, 1, (False, NARROW)),
+            (0.01, 3, (False, NARROW)),
+        ):
+            for rotation in TILTS[::3]:
+                with self.subTest(width=width, segments=segments, rotation=rotation):
+                    scenes.reset()
+                    self.edit(scenes.make_block(width=width, segments=segments, rotation=rotation), cut_up)
+                    self.assertEqual(self.sharp(), expected)
+        scenes.reset()
+        self.edit(scenes.make_block("none"), cut_up)
+        self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_bevel_so_wide_that_a_sliver_is_left(self):
+        scenes.make_block(width=0.19)
+        self.assertEqual(self.sharp(), (False, NARROW))
+        self.assertEqual(self.sharp(min_width=0), (True, ""))
+        self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_bevels_that_meet_leave_a_sharp_edge(self):
+        scenes.make_block(width=0.2)  # half the height, so nothing is left of the sides
+        self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_bevel_too_wide(self):
+        for width in (0.25, 0.3, 0.5, 1.0):
+            for rotation in TILTS[:2]:
+                with self.subTest(width=width, rotation=rotation):
+                    scenes.reset()
+                    scenes.make_block(width=width, rotation=rotation)
+                    self.assertEqual(self.intersecting(), (False, "Some faces pass through each other"))
+                    self.assertEqual(self.sharp(), (False, CANT_JUDGE))
+
+    def test_bevelled_twice(self):
+        def again(width):
+            return lambda bm: scenes.bevel(bm, bm.edges[:], width)
+
+        self.edit(scenes.make_block(), again(0.03))
+        self.assertEqual(self.intersecting(), (True, ""))
+        self.assertEqual(self.sharp(), (True, ""))
+        scenes.reset()
+        self.edit(scenes.make_block(), again(0.1))
+        self.assertEqual(self.intersecting(), (False, "Some faces pass through each other"))
+        self.assertEqual(self.sharp(), (False, CANT_JUDGE))
+
+    def test_max_angle(self):
+        scenes.make_block()
+        self.assertEqual(self.sharp(max_angle=65), (True, ""))  # the corner faces turn 60 degrees
+        self.assertFalse(self.sharp(max_angle=40)[0])  # a bevel turns 45 degrees
+        scenes.reset()
+        scenes.make_block("none")
+        self.assertEqual(self.sharp(max_angle=95), (True, ""))
+        self.assertEqual(self.sharp(max_angle=85), (False, SHARP))
+
+    def test_bevels_that_meet_at_a_corner_are_not_sharp(self):
+        # The four flat strips round the top meet at 60 degrees. The rest of the stone is cut off.
+        def keep_the_top(bm):
+            low = [vert for vert in bm.verts if vert.co.z < 0.25]
+            bmesh.ops.delete(bm, geom=low, context="VERTS")
+
+        self.edit(scenes.make_block("top", rotation=TILTS[3]), keep_the_top)
+        self.assertEqual(self.sharp(max_angle=65), (True, ""))
+        self.assertEqual(self.sharp(max_angle=55), (False, SHARP))
+
+    def test_unapplied_modifier_that_changes_the_shape_does_not_count(self):
+        # A new Displace or Remesh modifier isn't shown in Edit Mode, so there the block looks as sharp as it is.
+        for kind, modes in (
+            ("BEVEL", ("OBJECT", "EDIT")),
+            ("SUBSURF", ("OBJECT", "EDIT")),
+            ("REMESH", ("OBJECT",)),
+            ("DISPLACE", ("OBJECT",)),
+        ):
+            for mode in modes:
+                with self.subTest(kind=kind, mode=mode):
+                    scenes.reset()
+                    obj = scenes.make_block("none")
+                    modifier = obj.modifiers.new("Modifier", kind)
+                    self.assertEqual(modifier.show_in_editmode, "EDIT" in modes)
+                    if mode == "EDIT":
+                        enter_edit_mode(obj)
+                    self.assertEqual(self.sharp(), (False, MODIFIER))
+                    self.assertEqual(obj.mode, mode)
+        scenes.reset()
+        scenes.make_block().modifiers.new("Bevel", "BEVEL")
+        self.assertEqual(self.sharp(), (True, ""))
+
+    def test_modifier_that_changes_nothing_you_see_is_not_blamed(self):
+        for kind in ("WEIGHTED_NORMAL", "TRIANGULATE", "SUBSURF"):
+            with self.subTest(kind=kind):
+                scenes.reset()
+                modifier = scenes.make_block("none").modifiers.new("Modifier", kind)
+                if kind == "SUBSURF":
+                    modifier.show_viewport = False
+                self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_resized_mirrored_and_inside_out(self):
+        scenes.make_block(scale=(-1, 1, 1), rotation=TILTS[2])
+        self.assertEqual(self.sharp(), (True, ""))
+        self.assertEqual(self.intersecting(), (True, ""))
+        scenes.reset()
+        # Measured in the world: stretched, a bevel turns 63 degrees on one side.
+        scenes.make_block(scale=(2, 1, 1), rotation=TILTS[1])
+        self.assertEqual(self.sharp(), (True, ""))
+        self.assertFalse(self.sharp(max_angle=60)[0])
+        scenes.reset()
+        self.edit(scenes.make_block(), lambda bm: bmesh.ops.reverse_faces(bm, faces=bm.faces[:]))
+        self.assertEqual(self.sharp(), (True, ""))
+        scenes.reset()
+        self.edit(scenes.make_block(), lambda bm: bmesh.ops.reverse_faces(bm, faces=bm.faces[:3]))
+        self.assertEqual(self.sharp(), (True, ""))
+        scenes.reset()
+        self.edit(scenes.make_block("none"), lambda bm: bmesh.ops.reverse_faces(bm, faces=bm.faces[:3]))
+        self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_edges_that_point_inwards_count(self):
+        scenes.make_bench(name=BLOCK)
+        self.assertFalse(self.sharp()[0])
+        self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_loose_vertex_and_other_objects_are_ignored(self):
+        obj = scenes.make_block()
+        obj.data.vertices.add(1)
+        obj.data.vertices[-1].co = (0, 0, 5)
+        scenes.make_block("none", name="Other")
+        self.assertEqual(self.sharp(), (True, ""))
+        self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_cancelled_extrude_changes_nothing(self):
+        def extrude_nowhere(bm):
+            top = [face for face in bm.faces if face.normal.z > 0.99]
+            bmesh.ops.extrude_face_region(bm, geom=[*top, *top[0].edges])
+
+        for edges, expected in (("all", (True, "")), ("none", (False, SHARP))):
+            with self.subTest(edges=edges):
+                scenes.reset()
+                self.edit(scenes.make_block(edges), extrude_nowhere)
+                self.assertEqual(self.sharp(), expected)
+                self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_parts_that_pass_through_each_other(self):
+        def add_box(offset):
+            def add(bm):
+                box = bmesh.ops.create_cube(bm, size=0.3)["verts"]
+                bmesh.ops.translate(bm, verts=box, vec=offset)
+
+            return add
+
+        self.edit(scenes.make_block(), add_box((0.6, 0, 0.2)))
+        self.assertEqual(self.intersecting(), (False, "Some faces pass through each other"))
+        scenes.reset()
+        self.edit(scenes.make_block(), add_box((2, 0, 0.2)))  # beside it, not touching
+        self.assertEqual(self.intersecting(), (True, ""))
+
+    def test_edit_mode_reads_live_mesh_and_changes_nothing(self):
+        obj = scenes.make_block("none")
+        enter_edit_mode(obj)
+        self.assertEqual(self.sharp(), (False, SHARP))
+        bm = bmesh.from_edit_mesh(obj.data)
+        scenes.bevel(bm, bm.edges[:], 0.1)
+        before = [tuple(vert.co) for vert in bm.verts], len(bm.faces), len(bpy.data.meshes)
+        self.assertEqual(self.sharp(), (True, ""))
+        self.assertEqual(self.intersecting(), (True, ""))
+        bm = bmesh.from_edit_mesh(obj.data)
+        self.assertEqual(([tuple(vert.co) for vert in bm.verts], len(bm.faces), len(bpy.data.meshes)), before)
+        self.assertEqual(obj.mode, "EDIT")
