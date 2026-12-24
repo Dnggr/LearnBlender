@@ -30,6 +30,10 @@ def mesh_rule_results():
         "top_slope": rules.top_slope(bpy.context, NAME, drop=0.8, low=0.2),
         "no_intersecting_faces": rules.no_intersecting_faces(bpy.context, NAME),
         "no_sharp_edges": rules.no_sharp_edges(bpy.context, NAME),
+        "round_shape": rules.round_shape(bpy.context, NAME, sides=12, radius=0.4, depth=1),
+        "box_shape": rules.box_shape(bpy.context, NAME, size=[1, 1, 1]),
+        "alike_objects": rules.alike_objects(bpy.context, NAME, count=2),
+        "stands_free": rules.stands_free(bpy.context, NAME),
     }
 
 
@@ -81,6 +85,11 @@ class RuleTests(unittest.TestCase):
                 "top_slope": rules.top_slope,
                 "no_intersecting_faces": rules.no_intersecting_faces,
                 "no_sharp_edges": rules.no_sharp_edges,
+                "round_shape": rules.round_shape,
+                "box_shape": rules.box_shape,
+                "alike_objects": rules.alike_objects,
+                "stands_free": rules.stands_free,
+                "no_box": rules.no_box,
             },
         )
 
@@ -1406,4 +1415,196 @@ class BevelTests(unittest.TestCase):
         self.assertEqual(self.intersecting(), (True, ""))
         bm = bmesh.from_edit_mesh(obj.data)
         self.assertEqual(([tuple(vert.co) for vert in bm.verts], len(bm.faces), len(bpy.data.meshes)), before)
+        self.assertEqual(obj.mode, "EDIT")
+
+
+CYLINDER = '"Thing" is not an even cylinder with two flat ends'
+NOT_A_BOX = '"Thing" is not a plain box'
+
+
+class SimpleShapeTests(unittest.TestCase):
+    """round_shape, box_shape, alike_objects, stands_free and no_box."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def round(self, sides=12, radius=0.4, depth=1.0):
+        return rules.round_shape(bpy.context, "Thing", sides=sides, radius=radius, depth=depth)
+
+    def box(self, size=(1, 1, 1)):
+        return rules.box_shape(bpy.context, "Thing", size=list(size))
+
+    def alike(self, count=2):
+        return rules.alike_objects(bpy.context, "Thing", count=count)
+
+    def free(self, name="Thing"):
+        return rules.stands_free(bpy.context, name)
+
+    def no_box(self, ignore=""):
+        return rules.no_box(bpy.context, size=[2, 2, 2], ignore=ignore)
+
+    def test_cylinder(self):
+        scenes.make_cylinder()
+        self.assertEqual(self.round(), (True, ""))
+        self.assertEqual(self.round(sides=8), (False, '"Thing" has 12 sides round it, needs 8'))
+        self.assertEqual(self.round(radius=0.5), (False, '"Thing" has a radius of 0.40 m, needs 0.50 m'))
+        self.assertEqual(self.round(depth=2), (False, '"Thing" has a depth of 1.00 m, needs 2.00 m'))
+        self.assertEqual(self.box(), (False, NOT_A_BOX))
+
+    def test_cylinder_with_other_numbers_of_sides(self):
+        for sides in (3, 5, 8, 32, 200):
+            with self.subTest(sides=sides):
+                scenes.reset()
+                obj = scenes.make_cylinder(sides=sides)
+                self.assertEqual(self.round(sides=sides), (True, ""))
+                scenes.bake(obj, Matrix.Rotation(1.1, 4, (3, 1, 2)))
+                self.assertEqual(self.round(sides=sides), (True, ""))
+
+    def test_thin_cylinder_far_away(self):
+        away = Matrix.Translation((60, -80, 30)) @ Matrix.Rotation(2, 4, (1, 0.3, 0.8))
+        # In the second one the ends are nearly as large as the sides.
+        for size in ({"sides": 54, "radius": 0.25, "depth": 4.8}, {"sides": 6, "radius": 1, "depth": 2.7}):
+            with self.subTest(size=size):
+                scenes.reset()
+                scenes.bake(scenes.make_cylinder(**size), away)
+                self.assertEqual(self.round(**size), (True, ""))
+
+    def test_turned_moved_mirrored_and_scaled(self):
+        turn = Matrix.Translation((50, -3, 8)) @ Matrix.Rotation(0.9, 4, (1, 2, 3))
+        for shape, passes in ((scenes.make_cylinder, self.round), (scenes.make_box, self.box)):
+            for change in (turn, turn @ Matrix.Scale(-1, 4), turn @ Matrix.Scale(-1, 4, (1, 0, 0))):
+                with self.subTest(shape=shape.__name__, change=change):
+                    scenes.reset()
+                    scenes.bake(shape(), change)
+                    self.assertEqual(passes(), (True, ""))
+                    scenes.reset()
+                    shape().matrix_world = change
+                    bpy.context.view_layer.update()
+                    self.assertEqual(passes(), (True, ""))
+
+    def test_scale_that_is_not_applied_counts(self):
+        scenes.make_box(size=(2, 2, 2)).scale = (0.5, 0.5, 0.5)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.box(), (True, ""))
+        self.assertEqual(self.no_box(), (True, ""))
+
+    def test_cuts_change_nothing(self):
+        for shape, passes in ((scenes.make_cylinder, self.round), (scenes.make_box, self.box)):
+            with self.subTest(shape=shape.__name__):
+                scenes.reset()
+                scenes.cut(shape(), (0, 0, 0.1), (0, 0, 1))
+                self.assertEqual(passes(), (True, ""))
+
+    def test_shapes_that_are_no_cylinder(self):
+        def sink(obj):
+            next(vert for vert in obj.data.vertices if vert.co.z > 0).co.z -= 0.2
+
+        for what, change in {
+            "one corner lower": sink,
+            "open": lambda obj: scenes.delete_faces(obj, lambda face: abs(face.normal.z) > 0.9),
+            "one end open": lambda obj: scenes.delete_faces(obj, lambda face: face.normal.z > 0.9),
+            "squashed": lambda obj: scenes.bake(obj, Matrix.Scale(0.5, 4, (1, 0, 0))),
+        }.items():
+            with self.subTest(what=what):
+                scenes.reset()
+                change(scenes.make_cylinder())
+                self.assertEqual(self.round(), (False, CYLINDER))
+        scenes.reset()
+        scenes.make_cylinder(top=0.2)
+        self.assertEqual(self.round(), (False, CYLINDER))
+
+    def test_box(self):
+        scenes.make_box(size=(1, 2, 3))
+        self.assertEqual(self.box((3, 1, 2)), (True, ""))
+        self.assertEqual(self.box(), (False, '"Thing" measures 1.00 by 2.00 by 3.00 m, needs 1.00 by 1.00 by 1.00 m'))
+
+    def test_shapes_that_are_no_box(self):
+        scenes.delete_faces(scenes.make_box(), lambda face: face.normal.z > 0.9)
+        self.assertEqual(self.box(), (False, NOT_A_BOX))
+        scenes.reset()
+        scenes.make_box().data.vertices[0].co.x -= 0.2
+        self.assertEqual(self.box(), (False, NOT_A_BOX))
+        scenes.reset()
+        scenes.make_ramp(name="Thing")
+        self.assertEqual(self.box(), (False, NOT_A_BOX))
+        scenes.reset()
+        scenes.make_table(name="Thing")
+        self.assertEqual(self.box(), (False, NOT_A_BOX))
+
+    def test_alike(self):
+        scenes.make_box()
+        self.assertEqual(self.alike(), (False, '1 object has the shape and size of "Thing", needs 2'))
+        other = scenes.make_box(name="Other", location=(3, 0, 0))
+        other.rotation_euler = (1, 2, 3)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.alike(), (True, ""))
+        self.assertEqual(self.alike(3), (False, '2 objects have the shape and size of "Thing", needs 3'))
+        other.scale = (1, 1, 1.5)
+        bpy.context.view_layer.update()
+        self.assertFalse(self.alike()[0])
+        other.scale = (1, 1, 1)
+        other.hide_set(True)
+        self.assertFalse(self.alike()[0])
+
+    def test_stands_free(self):
+        scenes.make_box()
+        self.assertEqual(self.free(), (True, ""))
+        other = scenes.make_box(name="Other", size=(1, 1, 1))
+        wrong = (False, '"Thing" and "Other" are in the same place or overlap')
+        for size in ((1, 1, 1), (2, 2, 2), (0.3, 0.3, 0.3), (0.2, 0.2, 5)):
+            for location, expected in (
+                ((0, 0, 0), wrong),
+                ((0.4, 0, 0), wrong),
+                ((0.5 + size[0] / 2, 0, 0), (True, "")),
+                ((4, 0, 0), (True, "")),
+            ):
+                with self.subTest(size=size, location=location):
+                    other.scale = size
+                    other.location = location
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.free(), expected)
+
+    def test_turned_objects_whose_boxes_overlap_can_be_apart(self):
+        scenes.make_cylinder()
+        other = scenes.make_box(name="Other", location=(0.78, 0.78, 0))
+        other.rotation_euler.z = 0.7854
+        bpy.context.view_layer.update()
+        self.assertEqual(self.free(), (True, ""))
+
+    def test_a_copy_may_not_stand_in_something_either(self):
+        scenes.make_box()
+        scenes.make_box(name="Copy", location=(5, 0, 0))
+        scenes.make_cylinder(name="Barrel", location=(5, 0, 0))
+        self.assertEqual(self.free(), (False, '"Copy" and "Barrel" are in the same place or overlap'))
+
+    def test_flat_and_hidden_objects_are_not_in_the_way(self):
+        scenes.make_box()
+        scenes.make_box(name="Ground", size=(20, 20, 0))
+        self.assertEqual(self.free(), (True, ""))
+        scenes.make_box(name="Hidden").hide_set(True)
+        self.assertEqual(self.free(), (True, ""))
+
+    def test_no_box(self):
+        self.assertEqual(self.no_box(), (True, ""))
+        scenes.make_cylinder(name="Barrel", sides=12, radius=1, depth=2)
+        self.assertEqual(self.no_box(), (True, ""))
+        scenes.make_box(size=(2, 2, 2))
+        self.assertEqual(self.no_box(), (False, '"Thing" is a box of 2.00 by 2.00 by 2.00 m that does not belong here'))
+        scenes.make_box(name="Copy", size=(2, 2, 2), location=(5, 0, 0))
+        self.assertEqual(self.no_box(ignore="Thing"), (True, ""))
+
+    def test_edit_mode_reads_live_mesh_and_changes_nothing(self):
+        obj = scenes.make_box()
+        enter_edit_mode(obj)
+        bm = bmesh.from_edit_mesh(obj.data)
+        self.assertEqual(self.box(), (True, ""))
+        for vert in bm.verts:
+            vert.co *= 2
+        before = [tuple(vert.co) for vert in bm.verts], len(bpy.data.meshes)
+        self.assertEqual(self.box((2, 2, 2)), (True, ""))
+        self.assertFalse(self.no_box()[0])
+        self.assertFalse(self.alike()[0])
+        self.assertEqual(self.free(), (True, ""))
+        bm = bmesh.from_edit_mesh(obj.data)
+        self.assertEqual(([tuple(vert.co) for vert in bm.verts], len(bpy.data.meshes)), before)
         self.assertEqual(obj.mode, "EDIT")

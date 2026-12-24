@@ -355,6 +355,107 @@ def no_sharp_edges(
         return OK
 
 
+def round_shape(
+    context, name: str, sides: int, radius: float, depth: float, tolerance: float = 0.02
+) -> Result:
+    """The object must be a cylinder with `sides` flat sides, of this radius and depth in metres.
+
+    Measured from the mesh in the world, so it does not matter how it was made, how
+    it is turned or whether its scale is applied. `radius` is the distance from the
+    middle to a corner and `depth` the length, as in the Add Cylinder panel. Lines
+    cut into the sides or the ends change nothing.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        found = _cylinder_of(obj, *_welded(obj, bm))
+        if found is None:
+            return False, f'"{name}" is not an even cylinder with two flat ends'
+        found_sides, found_radius, found_depth = found
+        if found_sides != sides:
+            return False, f'"{name}" has {found_sides} sides round it, needs {sides}'
+        for what, measured, wanted in (("radius", found_radius, radius), ("depth", found_depth, depth)):
+            # The small extra keeps a rounding error from failing a size exactly at the limit.
+            if abs(measured - wanted) > tolerance + 1e-5:
+                return False, f'"{name}" has a {what} of {measured:.2f} m, needs {wanted:.2f} m'
+        return OK
+
+
+def box_shape(context, name: str, size: list[float], tolerance: float = 0.02) -> Result:
+    """The object must be a plain box with these three lengths in metres, in any order.
+
+    Measured from the mesh in the world, like round_shape.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        found = _box_of(*_welded(obj, bm))
+        if found is None:
+            return False, f'"{name}" is not a plain box'
+        if _same_lengths(found, size, tolerance):
+            return OK
+        return False, f'"{name}" measures {_by(sorted(found))}, needs {_by(size)}'
+
+
+def alike_objects(context, name: str, count: int, tolerance: float = 0.02) -> Result:
+    """At least `count` visible objects must have the shape and size of this one, itself included.
+
+    A copy counts, and so does the same shape added again, whatever its name is.
+    """
+    with _open_mesh(context, name) as (_obj, _bm, failure):
+        if failure:
+            return failure
+    found = len(_alike(context, name, tolerance))
+    if found >= count:
+        return OK
+    objects = "1 object has" if found == 1 else f"{found} objects have"
+    return False, f'{objects} the shape and size of "{name}", needs {count}'
+
+
+def stands_free(context, name: str) -> Result:
+    """This object, and those that are alike, may not overlap another visible mesh object.
+
+    Objects that only touch are fine. Flat objects such as a ground plane are ignored.
+    """
+    with _open_mesh(context, name) as (_obj, _bm, failure):
+        if failure:
+            return failure
+    own = _alike(context, name)
+    others = [
+        obj
+        for obj in _visible_meshes(context)
+        if obj not in own and any(_boxes_meet(one, obj) for one in own)
+    ]
+    # One of the two is drawn in further, or the sides of two crates in a row would lie in one
+    # plane, where faces that cross can't be found.
+    smaller = {obj: _solid_of(context, obj, 0.01) for obj in own}
+    solids = {obj: _solid_of(context, obj, 0.005) for obj in [*own, *others]}
+    pairs = [*itertools.combinations(own, 2), *itertools.product(own, others)]
+    for one, other in pairs:
+        if smaller[one] and solids[other] and _overlap(smaller[one], solids[other]):
+            return False, f'"{one.name}" and "{other.name}" are in the same place or overlap'
+    return OK
+
+
+def no_box(context, size: list[float], ignore: str = "", tolerance: float = 0.02) -> Result:
+    """No visible object may be a plain box of this size, such as the cube of a new file.
+
+    `ignore` names an object that may be one, with those that are alike.
+    """
+    kept = _alike(context, ignore) if ignore and not not_a_mesh(context, ignore) else []
+    for obj in _visible_meshes(context):
+        if obj in kept:
+            continue
+        with _open_mesh(context, obj.name) as (_obj, bm, failure):
+            # Lines cut into a box make faces, but a box that nobody changed has few.
+            if failure or len(bm.faces) > 100:
+                continue
+            found = _box_of(*_welded(obj, bm))
+        if found and _same_lengths(found, size, tolerance):
+            return False, f'"{obj.name}" is a box of {_by(size)} that does not belong here'
+    return OK
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
@@ -370,6 +471,11 @@ RULES: dict[str, Callable[..., Result]] = {
     "top_slope": top_slope,
     "no_intersecting_faces": no_intersecting_faces,
     "no_sharp_edges": no_sharp_edges,
+    "round_shape": round_shape,
+    "box_shape": box_shape,
+    "alike_objects": alike_objects,
+    "stands_free": stands_free,
+    "no_box": no_box,
 }
 
 
@@ -922,3 +1028,267 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
         )
     finally:
         shown.to_mesh_clear()
+
+
+def _by(lengths) -> str:
+    return " by ".join(f"{length:.2f}" for length in lengths) + " m"
+
+
+def _same_lengths(found, wanted, tolerance: float) -> bool:
+    return all(abs(a - b) <= tolerance + 1e-5 for a, b in zip(sorted(found), sorted(wanted), strict=True))
+
+
+def _visible_meshes(context) -> list:
+    return [
+        obj
+        for obj in context.scene.objects
+        if obj.type == "MESH" and obj.visible_get(view_layer=context.view_layer)
+    ]
+
+
+def _directions(points: list[Vector], faces: dict) -> dict:
+    """The area that faces each way, as {direction: [normal, area]}. Opposite ways are two."""
+    found = {}
+    for ring in faces.values():
+        normal = _area_normal([points[number] for number in ring])
+        area = normal.length
+        normal.normalize()
+        entry = found.setdefault(tuple(round(value, 3) + 0.0 for value in normal), [normal, 0.0])
+        entry[1] += area
+    return found
+
+
+def _cylinder_of(obj, points: list[Vector], faces: dict) -> tuple[int, float, float] | None:
+    """The number of sides, the radius and the depth of an even cylinder, or None for another shape."""
+    if not faces:
+        return None
+    used = [points[number] for number in {number for ring in faces.values() for number in ring}]
+    turned = obj.matrix_world.to_3x3()
+    axes = [turned.col[number].normalized() for number in (2, 0, 1)]
+    # With its rotation applied, the object's own axes say nothing. Then an end shows the
+    # way. On a thin cylinder every side is larger, and the axis is square to two of those.
+    ways = sorted(_directions(points, faces).values(), key=lambda entry: -entry[1])
+    largest = [normal for normal, _area in ways[:5]]
+    axes += largest
+    # An opposite side says nothing and an end gives a wrong axis, so several are tried.
+    crossed = [largest[0].cross(normal) for normal in largest[1:]]
+    crossed = [axis for axis in crossed if axis.length > 0.05]
+    axes += [axis.normalized() for axis in crossed[:3]]
+    for axis in axes:
+        found = _cylinder_along(axis, used, points, faces)
+        if found:
+            return found
+    return None
+
+
+def _cylinder_along(axis: Vector, used: list, points: list, faces: dict):
+    """What `_cylinder_of` returns, for a cylinder that lies along `axis`."""
+    along = [point.dot(axis) for point in used]
+    low, high = min(along), max(along)
+    depth = high - low
+    if depth < 1e-4:
+        return None
+    side = axis.orthogonal().normalized()
+    across = axis.cross(side)
+    center = sum(used, Vector()) / len(used)
+    flat = [((point - center).dot(side), (point - center).dot(across)) for point in used]
+    slack = 1e-3 * max(math.hypot(*at) for at in flat) or 1e-6
+
+    hull = _outline(flat, slack)
+    corners = [
+        Vector(at)
+        for before, at, after in zip(hull[-1:] + hull[:-1], hull, hull[1:] + hull[:1])
+        # A point on a straight side is no corner. A turn of 0.01 is one of 600 sides.
+        if (Vector(at) - Vector(before)).normalized().cross((Vector(after) - Vector(at)).normalized()) > 0.01
+    ]
+    if len(corners) < 3:
+        return None
+    middle = sum(corners, Vector((0.0, 0.0))) / len(corners)
+    radii = [(corner - middle).length for corner in corners]
+    edges = [(b - a).length for a, b in zip(corners, corners[1:] + corners[:1])]
+    radius = sum(radii) / len(radii)
+    if max(radii) - min(radii) > 0.02 * radius or max(edges) - min(edges) > 0.02 * radius:
+        return None
+
+    # The sides are straight when no face stands on a slant, and closed when both ends are full.
+    outline = sum(a.cross(b) for a, b in zip(corners, corners[1:] + corners[:1])) / 2
+    ends = [0.0, 0.0]
+    for ring in faces.values():
+        normal = _area_normal([points[number] for number in ring])
+        facing = abs(normal.normalized().dot(axis))
+        if facing > 0.999:
+            height = points[ring[0]].dot(axis)
+            if min(height - low, high - height) > 1e-3 * depth:
+                return None
+            ends[height - low > high - height] += normal.length
+        elif facing > 0.02:
+            return None
+    if any(abs(end - abs(outline)) > 0.02 * abs(outline) for end in ends):
+        return None
+    return len(corners), radius, depth
+
+
+def _outline(points: list[tuple], slack: float) -> list[tuple]:
+    """The points on the outside of a flat cloud, going round. Points closer than `slack` are one.
+
+    mathutils has convex_hull_2d, but that leaves out corners where the outline turns little.
+    """
+    # The two ends of an upright edge are one point here, give or take a rounding error.
+    apart = {(round(x / slack), round(y / slack)): (x, y) for x, y in points}
+    ordered = sorted(apart.values())
+
+    def half(way):
+        found = []
+        for x, y in way:
+            while len(found) > 1:
+                (ax, ay), (bx, by) = found[-2:]
+                if (bx - ax) * (y - ay) - (by - ay) * (x - ax) > 0:
+                    break
+                found.pop()
+            found.append((x, y))
+        return found[:-1]
+
+    hull = half(ordered) + half(reversed(ordered))
+    return [at for at, before in zip(hull, hull[-1:] + hull[:-1]) if math.dist(at, before) > slack]
+
+
+def _box_of(points: list[Vector], faces: dict) -> list[float] | None:
+    """The three lengths of a plain box, or None for another shape. Lines cut into it change nothing."""
+    ways = sorted(_directions(points, faces).values(), key=lambda entry: -entry[1])
+    axes = []
+    for normal, _area in ways:
+        if all(abs(normal.dot(axis)) < 0.001 for axis in axes):
+            axes.append(normal)
+    if len(axes) != 3:
+        return None
+    used = {number for ring in faces.values() for number in ring}
+    reach = [[points[number].dot(axis) for number in used] for axis in axes]
+    lows, highs = [min(along) for along in reach], [max(along) for along in reach]
+    lengths = [high - low for low, high in zip(lows, highs)]
+    if min(lengths) < 1e-4:
+        return None
+    covered = {}
+    for ring in faces.values():
+        corners = [points[number] for number in ring]
+        for number, axis in enumerate(axes):
+            heights = [corner.dot(axis) for corner in corners]
+            for end, level in enumerate((lows[number], highs[number])):
+                if all(abs(height - level) < 1e-3 * lengths[number] for height in heights):
+                    area = _area_normal(corners).length
+                    covered[number, end] = covered.get((number, end), 0.0) + area
+                    break
+            else:
+                continue
+            break
+        else:
+            return None  # a face that is not on the outside of the box
+    for number, length in enumerate(lengths):
+        whole = math.prod(lengths) / length
+        if any(abs(covered.get((number, end), 0.0) - whole) > 0.01 * whole for end in (0, 1)):
+            return None
+    return lengths
+
+
+def _alike(context, name: str, tolerance: float = 0.02) -> list:
+    """The visible mesh objects with the shape and size of this one. The first is the object itself."""
+    obj = context.scene.objects[name]
+    wanted = _distances(context, obj)
+    if not wanted:
+        return [obj]
+    # Reading a fine mesh takes long, and one with many times the faces is not alike.
+    most = 10 * max(len(obj.data.polygons), 10)
+    return [obj] + [
+        other
+        for other in _visible_meshes(context)
+        if other != obj
+        and len(other.data.polygons) <= most
+        and _alike_distances(wanted, _distances(context, other), tolerance)
+    ]
+
+
+def _alike_distances(one: list[float], other: list[float], tolerance: float) -> bool:
+    return len(one) == len(other) and all(abs(a - b) <= tolerance for a, b in zip(one, other))
+
+
+def _distances(context, obj) -> list[float]:
+    """How far each point of the mesh is from the middle of all, sorted: the same however it is turned."""
+    with _open_mesh(context, obj.name) as (_obj, bm, failure):
+        if failure:
+            return []
+        points, faces = _welded(obj, bm)
+    used = [points[number] for number in {number for ring in faces.values() for number in ring}]
+    if not used:
+        return []
+    middle = sum(used, Vector()) / len(used)
+    return sorted((point - middle).length for point in used)
+
+
+def _solid_of(context, obj, margin: float) -> tuple[list[Vector], BVHTree] | None:
+    """The points of an object in the world and its faces, or None when it is flat or has no faces.
+
+    Drawn in by `margin` metres towards its middle, or less when it is small, so that objects
+    that only touch do not overlap.
+    """
+    with _open_mesh(context, obj.name) as (_obj, bm, failure):
+        if failure:
+            return None
+        points, faces = _welded(obj, bm)
+    if not faces:
+        return None
+    # Only the points that faces use, numbered from 0.
+    number_of = {number: i for i, number in enumerate({n for ring in faces.values() for n in ring})}
+    used = [points[number] for number in number_of]
+    low = Vector([min(axis) for axis in zip(*used)])
+    high = Vector([max(axis) for axis in zip(*used)])
+    smallest = min(high - low)
+    if smallest < 0.001:
+        return None
+    middle = (low + high) / 2
+    keep = 1 - 2 * min(margin, 0.05 * smallest) / smallest
+    origin = obj.matrix_world.translation
+    world = [origin + middle + (point - middle) * keep for point in used]
+    rings = [[number_of[number] for number in ring] for ring in faces.values()]
+    return [*world, origin + middle], BVHTree.FromPolygons(world, rings)
+
+
+def _boxes_meet(one, other) -> bool:
+    """Whether the boxes round two objects touch, so that a closer look is worth the time."""
+    if one.data.is_editmode or other.data.is_editmode:
+        return True  # the box may be from before the last change
+    a, b = ([obj.matrix_world @ Vector(corner) for corner in obj.bound_box] for obj in (one, other))
+    return all(
+        max(p[axis] for p in a) >= min(p[axis] for p in b)
+        and max(p[axis] for p in b) >= min(p[axis] for p in a)
+        for axis in range(3)
+    )
+
+
+def _overlap(one: tuple, other: tuple) -> bool:
+    """Whether two solids of `_solid_of` share some space."""
+    for axis in range(3):
+        a, b = ([point[axis] for point in solid[0]] for solid in (one, other))
+        if max(a) <= min(b) or max(b) <= min(a):
+            return False
+    if one[1].overlap(other[1]):
+        return True
+    # Without faces that cross, one lies wholly inside the other or they are apart. The
+    # last point is the middle, which settles it for two that are in the same place.
+    return any(
+        _is_inside(point, solid[1])
+        for points, solid in ((one[0], other), (other[0], one))
+        for point in (points[0], points[-1])
+    )
+
+
+def _is_inside(point: Vector, tree: BVHTree) -> bool:
+    """Whether a line from the point leaves through the surface: it crosses it an odd number of times."""
+    # A direction that no edge or corner of a plain model lies in.
+    direction = Vector((0.5377, 0.3189, 0.7805)).normalized()
+    crossed = 0
+    while crossed < 1000:
+        hit, _normal, _index, _distance = tree.ray_cast(point, direction)
+        if hit is None:
+            break
+        crossed += 1
+        point = hit + direction * 1e-4
+    return crossed % 2 == 1
