@@ -63,6 +63,55 @@ def save_starter(path: Path, objects: list):
     bpy.data.libraries.write(str(path), set(objects), compress=True)
 
 
+def keep_if_same(path: Path, old: bytes | None) -> bool:
+    """Put the old starter file back when the new one holds the same objects.
+
+    Blender writes different bytes on every run, which would make the extension
+    zip look out of date after a run that changed nothing.
+    """
+    if old is None:
+        return False
+    new = path.read_bytes()
+    described = _describe_starter(path)
+    path.write_bytes(old)
+    if _describe_starter(path) == described:
+        return True
+    path.write_bytes(new)
+    return False
+
+
+def _describe_starter(path: Path) -> list:
+    """Everything a learner gets from a starter file, in a form that can be compared."""
+    with bpy.data.libraries.load(str(path), link=False) as (source, target):
+        target.objects = source.objects
+        names = list(source.objects)
+
+    def rounded(values):
+        return tuple(round(value, 5) for value in values)
+
+    described = []
+    for name, obj in zip(names, target.objects, strict=True):
+        mesh = obj.data
+        shaders = [slot.node_tree.nodes["Principled BSDF"] for slot in mesh.materials]
+        described.append(
+            (
+                name,
+                [rounded(row) for row in obj.matrix_basis],
+                [rounded(vert.co) for vert in mesh.vertices],
+                [(*face.vertices, face.material_index) for face in mesh.polygons],
+                [rounded(slot.diffuse_color) for slot in mesh.materials],
+                [rounded(shader.inputs["Base Color"].default_value) for shader in shaders],
+                [round(shader.inputs["Roughness"].default_value, 5) for shader in shaders],
+            )
+        )
+    return described
+
+
+def lesson_models(lesson: dict) -> set[str]:
+    """Every model file the lesson shows."""
+    return {lesson["goal"]["model"], *(step["model"] for step in lesson["steps"])}
+
+
 def assert_checks(lesson: dict, expect_failed: list[str]) -> list[dict]:
     """Run the lesson's checks. Exactly the rules in `expect_failed` must fail."""
     results = run_checks(bpy.context, lesson)
@@ -77,13 +126,19 @@ def assert_checks(lesson: dict, expect_failed: list[str]) -> list[dict]:
     return results
 
 
-def assert_hotspots_on_surface(lesson: dict, obj, max_distance: float = 0.05):
-    """Every hotspot and its extra pick points must sit on `obj`, or markers float and clicks miss."""
+def assert_hotspots_on_surface(lesson: dict, model: str, obj, max_distance: float = 0.05) -> int:
+    """Check the hotspots that claim `model`, the file that shows `obj`. Returns how many.
+
+    Each one and its extra pick points must sit on `obj`, or markers float and clicks miss.
+    """
+    # A hotspot that names no models belongs to the finished one.
+    default = [lesson["goal"]["model"]]
+    hotspots = [h for h in lesson["hotspots"] if model in h.get("models", default)]
     to_world = obj.matrix_world
     to_local = to_world.inverted()
     evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
     problems = []
-    for hotspot in lesson["hotspots"]:
+    for hotspot in hotspots:
         for at in [hotspot["at"], *hotspot.get("also", [])]:
             point = Vector(at)
             found, nearest, _normal, _index = evaluated.closest_point_on_mesh(to_local @ point)
@@ -91,4 +146,5 @@ def assert_hotspots_on_surface(lesson: dict, obj, max_distance: float = 0.05):
             if distance > max_distance:
                 problems.append(f"  {hotspot['id']} at {at} is {distance:.3f} m away")
     if problems:
-        fail(f"hotspots further than {max_distance} m from {obj.name}:\n" + "\n".join(problems))
+        fail(f"hotspots further than {max_distance} m from the surface of {model}:\n" + "\n".join(problems))
+    return len(hotspots)

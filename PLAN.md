@@ -79,7 +79,7 @@ Each lesson is one JSON file. The site shows the text, and the extension reads t
     { "rule": "scale_applied", "name": "Table" },
     { "rule": "no_ngons", "name": "Table" },
     { "rule": "ground_contacts", "name": "Table", "count": 4,
-      "hint": "The table should touch the floor in 4 separate places. Did you extrude every leg?" }
+      "hint": "Is a leg missing, or is one longer or shorter than the others?" }
   ],
   "cards": [ { "q": "Extrude hotkey", "a": "E" } ]
 }
@@ -120,8 +120,8 @@ Lesson 2-03  Extrude: build a table      3 / 4
 [ok]   Object named "Table" found
 [ok]   Scale is applied
 [ok]   No ngons
-[fix]  Touches the floor in 3 places, needs 4
-       Did you extrude every leg?
+[fix]  Rests on 3 places, needs 4
+       Is a leg missing, or is one longer or shorter than the others?
        [ Show me ]   (selects the problem area)
 
 [ Load starter file ]  [ Check my work ]  [ Send to site ]

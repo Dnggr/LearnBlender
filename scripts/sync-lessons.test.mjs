@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { DOWNLOADS, hashExtension, ZIP_FILES_LIST } from "./extension-zip.mjs";
 import { syncLessons, validateLesson } from "./sync-lessons.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,6 +80,23 @@ test("validateLesson reports extra pick points that are not lists of 3 numbers",
   }
 });
 
+test("validateLesson accepts the models a hotspot is valid on, or none", () => {
+  const lesson = realLesson();
+  lesson.hotspots[1].models = ["slab.glb", "goal.glb"];
+  delete lesson.hotspots[0].models;
+  assert.deepEqual(validateLesson(lesson), []);
+});
+
+test("validateLesson reports hotspot models that the lesson does not show", () => {
+  for (const models of ["goal.glb", null, [], ["other.glb"], ["goal.glb", 3]]) {
+    const lesson = realLesson();
+    lesson.hotspots[1].models = models;
+    const problems = validateLesson(lesson);
+    assert.equal(problems.length, 1, JSON.stringify(models));
+    assert.match(problems[0], /hotspots\[1\]\.models/);
+  }
+});
+
 test("validateLesson reports an unknown view", () => {
   for (const view of ["above", "", null, 1]) {
     const lesson = realLesson();
@@ -135,6 +153,15 @@ test("syncLessons writes extension config.json with siteUrl", (t) => {
   });
 });
 
+test("syncLessons rejects a siteUrl that a browser can't open", (t) => {
+  const root = tempRoot(t);
+  writeLesson(root);
+  for (const siteUrl of ["blearn.example", "", "ftp://blearn.example", "https://", 5]) {
+    write(root, "blearn.config.json", JSON.stringify({ siteUrl }));
+    assert.throws(() => syncLessons({ root }), /siteUrl must be an address/, String(siteUrl));
+  }
+});
+
 test("syncLessons works when a lesson has no assets folder yet", (t) => {
   const root = tempRoot(t);
   writeLesson(root);
@@ -181,13 +208,15 @@ test("syncLessons removes a copied lesson whose source was deleted", (t) => {
   assert.deepEqual(readJson(path.join(root, SITE_JSON)).map((lesson) => lesson.id), ["keep"]);
 });
 
-test("CLI: --check exits 1 and lists stale paths, then 0 after a sync", (t) => {
+test("CLI: --check exits 1 for stale copies, then for a stale zip, then 0", (t) => {
   const root = tempRoot(t);
   writeLesson(root);
   write(root, "package.json", '{ "type": "module" }');
   const script = path.join(root, "scripts/sync-lessons.mjs");
   fs.mkdirSync(path.dirname(script));
-  fs.copyFileSync(path.join(repoRoot, "scripts/sync-lessons.mjs"), script);
+  for (const name of ["sync-lessons.mjs", "extension-zip.mjs"]) {
+    fs.copyFileSync(path.join(repoRoot, "scripts", name), path.join(root, "scripts", name));
+  }
   const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
 
   const stale = run("--check");
@@ -195,7 +224,15 @@ test("CLI: --check exits 1 and lists stale paths, then 0 after a sync", (t) => {
   assert.ok(stale.stderr.includes(SITE_JSON), stale.stderr);
   assert.ok(!fs.existsSync(path.join(root, "web")));
   assert.equal(run().status, 0);
+
+  write(root, `${DOWNLOADS}/blearn.zip`, "zip");
+  write(root, ZIP_FILES_LIST, JSON.stringify({ zip: "blearn.zip", files: hashExtension(root) }));
   assert.equal(run("--check").status, 0);
+
+  write(root, "extension/blearn/ui.py", "added after the build");
+  const oldZip = run("--check");
+  assert.equal(oldZip.status, 1);
+  assert.match(oldZip.stderr, /npm run build:extension[^]*extension\/blearn\/ui\.py/);
 });
 
 test("result-link vector: fragment decodes to payload", () => {

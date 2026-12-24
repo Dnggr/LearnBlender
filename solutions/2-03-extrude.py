@@ -31,7 +31,7 @@ CUTS = (
 WOOD = (0.60, 0.38, 0.19, 1.0)
 ORANGE = (1.0, 0.16, 0.0, 1.0)
 
-THREE_LEGS_DETAIL = "Touches the floor in 3 places, needs 4"
+THREE_LEGS_DETAIL = "Rests on 3 places, needs 4"
 
 
 def add_material(name, color):
@@ -120,8 +120,7 @@ def check_three_legs(lesson):
 
 def check_files_exist(lesson):
     """Every file the lesson names must exist. Returns those names."""
-    models = [lesson["goal"]["model"], *(step["model"] for step in lesson["steps"])]
-    names = sorted({*models, lesson["starter"]})
+    names = sorted({*common.lesson_models(lesson), lesson["starter"]})
     missing = [name for name in names if not (ASSETS / name).is_file()]
     if missing:
         common.fail(f"missing from {ASSETS}: {', '.join(missing)}")
@@ -142,21 +141,43 @@ def check_goal_import():
     return size
 
 
+# What each exported model shows. Hotspots are checked against these.
+MODELS = {
+    "slab.glb": build_slab,
+    "select.glb": build_selected_slab,
+    "goal.glb": lambda: build_table(legs=4),
+}
+
+
+def check_hotspots(lesson):
+    """Returns how many hotspots each model has."""
+    unknown = common.lesson_models(lesson) - MODELS.keys()
+    if unknown:
+        common.fail(f"no geometry to check hotspots on for: {', '.join(sorted(unknown))}")
+    return {
+        model: common.assert_hotspots_on_surface(lesson, model, build())
+        for model, build in MODELS.items()
+    }
+
+
 def main():
     lesson = common.load_lesson(LESSON_ID)
+    starter = ASSETS / "starter.blend"
+    old_starter = starter.read_bytes() if starter.exists() else None
     # Old exports would hide a file this script no longer writes.
     for old in ASSETS.glob("*"):
         old.unlink()
 
     slab = build_slab()
-    common.save_starter(ASSETS / "starter.blend", [slab])
     common.export_glb(ASSETS / "slab.glb", [slab])
+    common.save_starter(starter, [slab])
+    kept_starter = common.keep_if_same(starter, old_starter)
     common.export_glb(ASSETS / "select.glb", [build_selected_slab()])
 
     common.export_glb(ASSETS / "goal.glb", [build_table(legs=4)])
     passed, total = common.summarize(common.assert_checks(lesson, expect_failed=[]))
     three_passed, _ = common.summarize(check_three_legs(lesson))
-    common.assert_hotspots_on_surface(lesson, build_table(legs=4))
+    on_surface = check_hotspots(lesson)
 
     names = check_files_exist(lesson)
     width, depth, height = check_goal_import()
@@ -168,10 +189,12 @@ def main():
     print(f"\nLesson {LESSON_ID}")
     print(f"  finished table: {passed}/{total} checks pass")
     print(f"  three-legged table: {three_passed}/{total} checks pass ({THREE_LEGS_DETAIL})")
-    print(f"  hotspots on the surface: {len(lesson['hotspots'])}")
+    for model, count in on_surface.items():
+        print(f"  hotspots on the surface of {model}: {count}")
     print(f"  goal.glb imports as one mesh: {width:.3f} x {depth:.3f} x {height:.3f} m")
     for name, size in sizes.items():
-        print(f"  wrote {name}: {size} bytes")
+        action = "kept" if name == starter.name and kept_starter else "wrote"
+        print(f"  {action} {name}: {size} bytes")
 
 
 main()

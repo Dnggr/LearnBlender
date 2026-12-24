@@ -1,9 +1,10 @@
 // Copies lessons/ (the only source) into web/ and extension/.
 //   node scripts/sync-lessons.mjs          write the copies
-//   node scripts/sync-lessons.mjs --check  write nothing, exit 1 if a copy is stale
+//   node scripts/sync-lessons.mjs --check  write nothing, exit 1 if a copy or the extension zip is stale
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { staleZipFiles } from "./extension-zip.mjs";
 
 const SITE_LESSONS = "web/src/generated/lessons.json";
 const SITE_ASSETS = "web/public/lessons";
@@ -78,6 +79,7 @@ export function validateLesson(lesson) {
   });
   requireUniqueIds("steps", steps);
 
+  const usedModels = [lesson.goal, ...steps].map((shown) => shown?.model).filter(isText);
   const hotspots = requireList("hotspots");
   hotspots.forEach((hotspot, index) => {
     const where = `hotspots[${index}].`;
@@ -86,6 +88,15 @@ export function validateLesson(lesson) {
     if (!isPoint(hotspot?.at)) problems.push(`${where}at must be 3 numbers`);
     if (hotspot?.also !== undefined && !(Array.isArray(hotspot.also) && hotspot.also.every(isPoint))) {
       problems.push(`${where}also must be a list of points with 3 numbers each`);
+    }
+    if (hotspot?.models !== undefined) {
+      if (!Array.isArray(hotspot.models) || hotspot.models.length === 0) {
+        problems.push(`${where}models must be a non-empty list of model files`);
+      } else {
+        for (const model of hotspot.models.filter((name) => !usedModels.includes(name))) {
+          problems.push(`${where}models names ${JSON.stringify(model)}, which no step or goal of this lesson shows`);
+        }
+      }
     }
     if (hotspot?.step !== undefined && !steps.some((step) => step?.id === hotspot.step)) {
       problems.push(`hotspot "${hotspot.id}" points at step "${hotspot.step}", which does not exist`);
@@ -146,9 +157,11 @@ function readLessons(root) {
     a.lesson.level - b.lesson.level || a.lesson.order - b.lesson.order);
 }
 
-function readSiteUrl(root) {
+export function readSiteUrl(root) {
   const { siteUrl } = JSON.parse(fs.readFileSync(path.join(root, "blearn.config.json"), "utf8"));
-  if (!isText(siteUrl)) throw new Error("blearn.config.json: siteUrl must be non-empty text");
+  if (!isText(siteUrl) || !/^https?:\/\//.test(siteUrl) || !URL.canParse(siteUrl)) {
+    throw new Error("blearn.config.json: siteUrl must be an address that starts with https:// or http://");
+  }
   return siteUrl;
 }
 
@@ -216,14 +229,22 @@ function main() {
   const check = process.argv.includes("--check");
   try {
     const { changed } = syncLessons({ root, check });
-    const list = changed.map((relative) => `  ${relative}`).join("\n");
+    const list = (paths) => paths.map((relative) => `  ${relative}`).join("\n");
     if (changed.length === 0) {
       console.log("Lesson copies are up to date.");
     } else if (check) {
-      console.error(`Stale copies (run "npm run sync"):\n${list}`);
+      console.error(`Stale copies (run "npm run sync"):\n${list(changed)}`);
       process.exitCode = 1;
     } else {
-      console.log(`Updated:\n${list}`);
+      console.log(`Updated:\n${list(changed)}`);
+    }
+    if (!check) return;
+    const stale = staleZipFiles(root);
+    if (stale.length === 0) {
+      console.log("The extension zip is up to date.");
+    } else {
+      console.error(`The extension zip is out of date (run "npm run build:extension"):\n${list(stale)}`);
+      process.exitCode = 1;
     }
   } catch (error) {
     console.error(error.message);

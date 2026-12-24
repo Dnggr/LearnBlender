@@ -4,8 +4,8 @@
     "level": 2,
     "order": 3,
     "title": "Extrude: build a table",
-    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/extrude.html",
-    "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, most low-poly props start this way, including the tables and crates that fill a tavern or an arena.",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/extrude_faces.html",
+    "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many low-poly props start this way, including the tables and crates that fill a tavern or an arena.",
     "goal": {
       "model": "goal.glb",
       "caption": "A four-legged table made from one slab, with every leg pulled out of the slab itself."
@@ -13,7 +13,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab appears, already selected and floating 0.7 m above the grid.",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the slab. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab appears, already selected and floating 0.7 m above the grid.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "slab.glb"
@@ -32,7 +32,7 @@
       },
       {
         "id": "s4",
-        "text": "Look at the slab from below. No numpad? Drag the round axis gizmo in the top right corner of the viewport until you can see the underside.",
+        "text": "Press Ctrl + Numpad 7 to look at the slab from below. No numpad? Drag the round axis gizmo in the top right corner of the viewport until you can see the underside.",
         "key": "Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "view": "below",
@@ -47,7 +47,7 @@
       },
       {
         "id": "s6",
-        "text": "Press E, type 0.7, then press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. Orbit the view by dragging with the middle mouse button to see all four legs.",
+        "text": "Press E, type 0.7, then press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. From straight below you won't see much change, so orbit the view by dragging with the middle mouse button to see all four legs.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "goal.glb"
@@ -125,9 +125,74 @@
             0.85,
             0.6,
             0.8
+          ],
+          [
+            -0.925,
+            -0.525,
+            0.8
+          ],
+          [
+            -0.925,
+            0.525,
+            0.8
+          ],
+          [
+            0.925,
+            -0.525,
+            0.8
+          ],
+          [
+            0.925,
+            0.525,
+            0.8
+          ],
+          [
+            -1,
+            -0.6,
+            0.8
+          ],
+          [
+            -1,
+            0.6,
+            0.8
+          ],
+          [
+            1,
+            -0.6,
+            0.8
+          ],
+          [
+            1,
+            0.6,
+            0.8
+          ],
+          [
+            -1,
+            -0.45,
+            0.8
+          ],
+          [
+            -1,
+            0.45,
+            0.8
+          ],
+          [
+            1,
+            -0.45,
+            0.8
+          ],
+          [
+            1,
+            0.45,
+            0.8
           ]
         ],
-        "how": "This is the starter slab, a box 2 m long, 1.2 m wide and 0.1 m thick. You never edit it directly. Extruding only moves the faces you selected, so the top stays flat. The lines across it mark out the small corner squares that become the legs.",
+        "models": [
+          "slab.glb",
+          "select.glb",
+          "goal.glb"
+        ],
+        "how": "This is the starter slab, a box 2 m long, 1.2 m wide and 0.1 m thick. You never edit it directly. Extruding only moves the faces you selected, so the top stays flat. The lines run all the way round the slab. The legs grow from the four small corner squares on its underside, not from the ones on top.",
         "step": "s1"
       },
       {
@@ -177,6 +242,46 @@
           [
             0.925,
             0.6,
+            0.5
+          ],
+          [
+            -1,
+            -0.5,
+            0.2
+          ],
+          [
+            -1,
+            -0.5,
+            0.5
+          ],
+          [
+            -1,
+            0.5,
+            0.2
+          ],
+          [
+            -1,
+            0.5,
+            0.5
+          ],
+          [
+            1,
+            -0.5,
+            0.2
+          ],
+          [
+            1,
+            -0.5,
+            0.5
+          ],
+          [
+            1,
+            0.5,
+            0.2
+          ],
+          [
+            1,
+            0.5,
             0.5
           ]
         ],
@@ -238,9 +343,142 @@
             0.85,
             0.6,
             0.7
+          ],
+          [
+            -1,
+            -0.6,
+            0.7
+          ],
+          [
+            -1,
+            0.6,
+            0.7
+          ],
+          [
+            1,
+            -0.6,
+            0.7
+          ],
+          [
+            1,
+            0.6,
+            0.7
+          ],
+          [
+            -1,
+            -0.45,
+            0.7
+          ],
+          [
+            -1,
+            0.45,
+            0.7
+          ],
+          [
+            1,
+            -0.45,
+            0.7
+          ],
+          [
+            1,
+            0.45,
+            0.7
           ]
         ],
         "how": "The leg is not a separate box pushed against the table top. It shares these corner points with the slab, so there is no gap and no hidden face inside. That is why you pick the exact corner square before you extrude: its outline becomes the outline of the leg.",
+        "key": "Shift + Left Click",
+        "step": "s5"
+      },
+      {
+        "id": "square",
+        "label": "Corner square",
+        "at": [
+          0.925,
+          -0.525,
+          0.7
+        ],
+        "also": [
+          [
+            -0.925,
+            -0.525,
+            0.7
+          ],
+          [
+            -0.925,
+            0.525,
+            0.7
+          ],
+          [
+            0.925,
+            0.525,
+            0.7
+          ],
+          [
+            -0.85,
+            -0.6,
+            0.7
+          ],
+          [
+            -0.85,
+            0.6,
+            0.7
+          ],
+          [
+            0.85,
+            -0.6,
+            0.7
+          ],
+          [
+            0.85,
+            0.6,
+            0.7
+          ],
+          [
+            -1,
+            -0.6,
+            0.7
+          ],
+          [
+            -1,
+            0.6,
+            0.7
+          ],
+          [
+            1,
+            -0.6,
+            0.7
+          ],
+          [
+            1,
+            0.6,
+            0.7
+          ],
+          [
+            -1,
+            -0.45,
+            0.7
+          ],
+          [
+            -1,
+            0.45,
+            0.7
+          ],
+          [
+            1,
+            -0.45,
+            0.7
+          ],
+          [
+            1,
+            0.45,
+            0.7
+          ]
+        ],
+        "models": [
+          "slab.glb",
+          "select.glb"
+        ],
+        "how": "This is one of the four small squares on the underside of the slab. Each one grows into a leg when you extrude it. In Edit Mode with face select on, click one square, then hold Shift and click the other three, so that all four are highlighted before you press E.",
         "key": "Shift + Left Click",
         "step": "s5"
       }
@@ -259,34 +497,45 @@
         "fix": "In Edit Mode, select the corner square you missed under the slab and extrude it 0.7 m as well. Next time, count four highlighted squares before you press E."
       },
       {
+        "problem": "You extruded the legs one at a time and they are not all the same length, so the legs check fails.",
+        "fix": "Press Ctrl + Z until the legs are gone. Then select all four corner squares under the slab and extrude them in one go, typing 0.7."
+      },
+      {
         "problem": "You clicked a long strip or the large middle face along with the corners, so a wall or a solid block came down with the legs.",
         "fix": "Undo with Ctrl + Z, then hold Shift and click the extra face to deselect it. Extrude again when only the four small squares are highlighted."
+      },
+      {
+        "problem": "You kept your practice table, so Blender named the new one Table.001 and the checker still looked at the old one.",
+        "fix": "In Object Mode, click the old table and press Delete. Then click the new one, press F2 and name it Table."
       }
     ],
-    "exercise": "Build the table again without looking at the steps. Delete your practice table, load a fresh starter slab, give it four legs that reach the floor, and name the object Table. Then press Check my work.",
+    "exercise": "Build the table again without looking at the steps. Delete your practice table. If you start a new file, delete the grey cube first. Load a fresh starter slab, extrude four legs 0.7 m long, and name the object Table. Then press Check my work, and press Send to site when every check passes.",
     "starter": "starter.blend",
     "checks": [
       {
         "rule": "object_exists",
         "label": "An object named Table exists",
-        "name": "Table"
+        "name": "Table",
+        "hint": "In Object Mode, click your table, press F2, type Table with a capital T and press Enter."
       },
       {
         "rule": "scale_applied",
         "label": "Scale is applied",
-        "name": "Table"
+        "name": "Table",
+        "hint": "In Object Mode, click the table and choose Object > Apply > Scale (Ctrl + A, then Scale). The table keeps its size."
       },
       {
         "rule": "no_ngons",
         "label": "No faces with more than 4 sides",
-        "name": "Table"
+        "name": "Table",
+        "hint": "Press Ctrl + Z until the face with extra sides is gone, or delete the table and load a fresh starter slab. Extruding only the four corner squares never makes such a face."
       },
       {
         "rule": "ground_contacts",
-        "label": "Touches the floor in 4 places",
+        "label": "Rests on 4 feet of equal length",
         "name": "Table",
         "count": 4,
-        "hint": "The table should touch the floor in 4 separate places. Did you extrude every leg?"
+        "hint": "Is a leg missing, or is one longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go."
       }
     ],
     "hints": [
@@ -321,7 +570,7 @@
       },
       {
         "q": "You cancel an extrude with right-click. What is left behind?",
-        "a": "The new faces, sitting on top of the old ones. Undo with Ctrl + Z."
+        "a": "The new side faces, squashed flat along the old edges. Undo with Ctrl + Z."
       }
     ]
   }

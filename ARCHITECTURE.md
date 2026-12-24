@@ -32,6 +32,8 @@ Because the text and the checks come from the same file, they can't drift apart.
 
 `web/public/lessons/` and `extension/blearn/lessons/` belong to the sync script. It deletes any file there that has no source, so keep hand-written files out of them.
 
+`npm run build:extension` writes two more generated files to `web/public/downloads/`: the zip, and `blearn-files.json` with the SHA-256 of every file in it. `npm run sync:check` compares those hashes with `extension/blearn/`, so it also fails when the zip is older than the extension.
+
 The script validates every lesson before it writes anything. Copies are compared byte for byte, so `.gitattributes` fixes line endings to LF.
 
 ## Lesson JSON
@@ -49,13 +51,13 @@ The script validates every lesson before it writes anything. Copies are compared
     { "id": "s1", "text": "…", "key": "Tab", "menu": "…", "model": "slab.glb", "view": "below" }
   ],
   "hotspots": [
-    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "also": [[0.925, 0.6, 0.35]], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
+    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "also": [[0.925, 0.6, 0.35]], "models": ["goal.glb"], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
   ],
   "mistakes": [ { "problem": "…", "fix": "…" } ],
   "exercise": "…",
   "starter": "starter.blend",
   "checks": [
-    { "rule": "ground_contacts", "label": "Touches the floor in 4 places", "name": "Table", "count": 4, "hint": "…" }
+    { "rule": "ground_contacts", "label": "Rests on 4 feet of equal length", "name": "Table", "count": 4, "hint": "…" }
   ],
   "hints": ["…", "…", "…"],
   "cards": [ { "q": "Extrude hotkey", "a": "E" } ]
@@ -64,10 +66,13 @@ The script validates every lesson before it writes anything. Copies are compared
 
 - `key` and `menu` are optional on steps and hotspots.
 - `hotspots[].step` is optional. When present, it must equal a `steps[].id`.
-- `hotspots[].at` is a point on the goal model in Blender world coordinates (Z up, metres).
+- `hotspots[].models` is an optional list of the model files the hotspot is true for. Each one must be the goal model or a step's model. Without it, the hotspot belongs to the goal model only.
+- A step shows every hotspot that is true for its model. The ones whose `step` is that step stand out. Give every step's model at least one hotspot.
+- `hotspots[].at` is a point in Blender world coordinates (Z up, metres). It must lie on every model in `models`. The solution script checks this.
 - `hotspots[].also` is an optional list of extra pick points in the same coordinates. They get no dot. A click on the model selects the hotspot whose `at` or `also` point is nearest, up to 0.5 m away, so spread enough points that every part of the model answers a click.
 - `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above.
-- In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional.
+- In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
+- The hint of a failed check is left out when its object is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
 - `hints` has exactly 3 entries.
 - `model` values are file names inside `lessons/assets/<id>/`.
 
@@ -88,6 +93,12 @@ Files in `lessons/assets/2-03-extrude/`:
 | `select.glb` | The slab with the four bottom corner faces in a bright accent material |
 | `goal.glb` | The finished table |
 | `starter.blend` | Only the `Slab` object |
+
+## Rules worth knowing
+
+- `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that.
+- It ignores vertices that belong to no face.
+- Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## Result link
 
