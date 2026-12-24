@@ -9,7 +9,7 @@ from collections.abc import Callable
 from contextlib import contextmanager
 
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.geometry import intersect_line_line, intersect_ray_tri
 from mathutils.kdtree import KDTree
 
@@ -244,12 +244,13 @@ def narrow_rings(
     A post with a waist has 1. A bottle has none, because nothing above its neck is
     wider. A ring is two or more levels next to each other that each reach at most
     `at_most` times as far from their middle as the widest level below them and the
-    widest level above them. See _profiles for what a level is and how wide it is.
+    widest level above them. See _profiles for what a level is. Above and below are
+    along the object's own Z axis, so the object may lean or lie on its side.
     Each separate part of the mesh is measured on its own, so a lid does not turn
     the neck under it into a ring.
 
-    A single narrow level is a line and not a ring, and a ring without any width
-    left is no ring either.
+    A single narrow level is a line and not a ring, and a ring that is squeezed to
+    almost nothing is no ring either.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -258,42 +259,39 @@ def narrow_rings(
         if profiles is None:
             return False, (
                 "Some points are not level with the points next to them, so the rings can't "
-                "be measured. Press Ctrl + Z until the side is even again"
+                "be measured. Press Ctrl + Z until the lines round the model are level again"
             )
-        found = 0
-        shut = line = wider = hardly = False
-        for widths in profiles:
+        found = lines = 0
+        shut = False
+        for levels in profiles:
+            widths = _widths(levels)
             for ring in _narrow_runs(widths, at_most):
-                if min(ring) <= tolerance:
+                if min(widths[number] for number in ring) <= SHUT_WIDTH * max(widths):
                     shut = True
                 elif len(ring) == 1:
-                    line = True
+                    lines += 1
                 else:
                     found += 1
-            wider = wider or bool(_narrow_runs([-width for width in widths], 1 / at_most))
-            hardly = hardly or any(len(ring) > 1 for ring in _narrow_runs(widths, 0.99))
         if found == count:
             return OK
         if found:
             rings = "1 narrow ring" if found == 1 else f"{found} narrow rings"
             return False, f"Has {rings}, needs {count}"
         if shut:
-            return False, "A ring is squeezed shut, so nothing is left of its width"
-        if line:
             return False, (
-                "The narrow part has no height. It is a single line round the model, "
-                "not a ring of faces"
+                "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
             )
-        if wider:
+        if lines > 1:
             return False, (
-                "A ring is wider than the parts above and below it, but it should be narrower"
+                "Some narrow lines have a wider line between them, so they don't make one ring. "
+                "Press Ctrl + Z, then scale one whole ring of faces"
             )
-        if hardly:
+        if lines:
             return False, (
-                "A ring is only a little narrower than the parts above and below it. "
-                "Scale it in further"
+                "Only one line round the model is narrower than the parts above and below it. "
+                "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
             )
-        return False, "No ring is narrower than the parts above and below it"
+        return False, _why_no_ring(profiles)
 
 
 RULES: dict[str, Callable[..., Result]] = {
@@ -628,15 +626,24 @@ def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
     return False
 
 
-def _profiles(obj, bm, tolerance: float) -> list[list[float]] | None:
-    """The width of each separate part of the mesh at every level, from the floor up.
+# A level with at most this share of the widest one's width counts as squeezed shut.
+SHUT_WIDTH = 0.05
+# A level with more than this share of another one's width looks as wide as that one.
+SAME_WIDTH = 0.99
 
-    A level is the vertices of a part that are at one height in the world, within
-    `tolerance`. Its width is how far the part reaches there from the middle of
-    those vertices: to the furthest of them, or to an edge that passes that height
-    on its way between two other levels. So a level that is only squeezed from two
-    sides is as wide as before, and a panel in a board is as wide as the board.
-    Vertices without a face are ignored.
+
+def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]] | None:
+    """The levels of each separate part of the mesh, from the lowest up.
+
+    A level is the vertices of a part that are at one height along the object's own
+    Z axis, within `tolerance`, or within 1% of the part's size when the part is so
+    small that this is less. It is given as points seen along that axis, with the
+    object's scale but without its rotation. First come the vertices, and the number
+    says how many there are. After them come the places where an edge passes that
+    height on its way between two other levels. So a level that is only squeezed from
+    two sides is as wide as before, and a panel in a board is as wide as the board.
+    Vertices without a face are ignored, and so is a part that lies exactly on
+    another one, as a cancelled extrude leaves behind.
 
     A flat step is two levels at one height: first the line where the part below
     ends, then the line where the part above starts. So a spool has a narrow ring
@@ -648,14 +655,21 @@ def _profiles(obj, bm, tolerance: float) -> list[list[float]] | None:
     such as the tip of a roof, is a level of its own. This is made for shapes that
     are stacked from lines round them, such as a post, a vase or a tower.
     """
-    matrix = obj.matrix_world
+    matrix = _without_rotation(obj)
     at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
+    seen = set()
     profiles = []
     for part in _groups(set(at)):
+        places = frozenset(tuple(at[vert]) for vert in part)
+        if places in seen:
+            continue
+        seen.add(places)
+        size = max(max(axis) - min(axis) for axis in zip(*places))
+        level_height = min(tolerance, 0.01 * size)
         part.sort(key=lambda vert: at[vert].z)
         levels = []
         for vert in part:
-            if levels and at[vert].z - at[levels[-1][0]].z <= tolerance:
+            if levels and at[vert].z - at[levels[-1][0]].z <= level_height:
                 levels[-1].append(vert)
             else:
                 levels.append([vert])
@@ -699,16 +713,80 @@ def _profiles(obj, bm, tolerance: float) -> list[list[float]] | None:
                     for passed in range(number + 1, level_of[other]):
                         height = reach[passed][0].z
                         reach[passed].append(low.lerp(high, (height - low.z) / (high.z - low.z)))
-        widths = []
-        for level, points in zip(levels, reach):
-            middle = sum(points[: len(level)], Vector((0.0, 0.0, 0.0))) / len(level)
-            widths.append(max((point - middle).to_2d().length for point in points))
-        profiles.append(widths)
+        profiles.append(
+            [([p.to_2d() for p in points], len(level)) for level, points in zip(levels, reach)]
+        )
     return profiles
 
 
-def _narrow_runs(widths: list[float], at_most: float) -> list[list[float]]:
-    """The runs of levels next to each other that are narrow, each as its widths.
+def _without_rotation(obj) -> Matrix:
+    """Turns a place in the object into one with the object's scale, but standing upright.
+
+    Up is square to the object's own X and Y axes. So what is level in the object is
+    level here, also when a stretched parent has slanted the object.
+    """
+    matrix = obj.matrix_world.to_3x3()
+    across = matrix.col[0].normalized()
+    up = matrix.col[0].cross(matrix.col[1]).normalized()
+    return Matrix((across, up.cross(across), up)) @ matrix
+
+
+def _widths(levels: list[tuple[list[Vector], int]]) -> list[float]:
+    """How far each level reaches from the middle of its own vertices."""
+    widths = []
+    for points, own in levels:
+        middle = sum(points[:own], Vector((0.0, 0.0))) / own
+        widths.append(max((point - middle).length for point in points))
+    return widths
+
+
+def _why_no_ring(profiles: list[list[tuple[list[Vector], int]]]) -> str:
+    """What a model without a narrow ring has instead, in one sentence for the user."""
+    wider = hardly = lopsided = at_an_end = False
+    for levels in profiles:
+        widths = _widths(levels)
+        wider = wider or bool(_narrow_runs([-width for width in widths], 1 / SAME_WIDTH))
+        at_an_end = at_an_end or min(widths[0], widths[-1]) < SAME_WIDTH * max(widths)
+        # Look from the middle of the widest level to 24 sides. How far does each level reach
+        # there, compared with what is above and below it? A level is only listed for the
+        # sides where it is part of a narrow ring.
+        points, own = levels[widths.index(max(widths))]
+        middle = sum(points[:own], Vector((0.0, 0.0))) / own
+        shares: dict[int, list[float]] = {}
+        for turn in range(24):
+            side = Vector((math.cos(math.pi * turn / 12), math.sin(math.pi * turn / 12)))
+            reach = [max((point - middle).dot(side) for point in points) for points, _own in levels]
+            for run in _narrow_runs(reach, SAME_WIDTH):
+                for number in run if len(run) > 1 else ():
+                    limit = min(max(reach[:number]), max(reach[number + 1 :]))
+                    shares.setdefault(number, []).append(reach[number] / limit if limit > 0 else 1.0)
+        for found in shares.values():
+            if len(found) == 24 and max(found) - min(found) <= 0.1:
+                hardly = True
+            else:
+                lopsided = True
+    if wider:
+        return "A ring is wider than the parts above and below it, but it should be narrower"
+    if lopsided:
+        return (
+            "A ring goes in further on some sides than on others. "
+            "It must be narrower all the way round"
+        )
+    if hardly:
+        return (
+            "A ring is only a little narrower than the parts above and below it. "
+            "Select all of it and scale it in further"
+        )
+    if at_an_end:
+        return (
+            "The narrow part reaches the very top or the very bottom. It needs a wider part above "
+            "it and below it, in one piece with it"
+        )
+    return "No whole ring of faces is narrower than the parts above and below it"
+
+
+def _narrow_runs(widths: list[float], at_most: float) -> list[list[int]]:
+    """The runs of levels next to each other that are narrow, each as its numbers.
 
     A level is narrow when its width is at most `at_most` times the largest width
     below it and the largest width above it. The first and the last level never
@@ -726,7 +804,7 @@ def _narrow_runs(widths: list[float], at_most: float) -> list[list[float]]:
     for number in range(1, len(widths) - 1):
         limit = at_most * min(below[number], above[number])
         if widths[number] <= limit + 1e-5 * abs(limit):
-            run.append(widths[number])
+            run.append(number)
         elif run:
             runs.append(run)
             run = []

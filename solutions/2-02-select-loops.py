@@ -45,18 +45,29 @@ WAIST = 0.5
 # Linear RGBA.
 STONE = (0.56, 0.50, 0.42, 1.0)
 
-NO_RING = "No ring is narrower than the parts above and below it"
+NO_RING = "No whole ring of faces is narrower than the parts above and below it"
 WIDER_RING = "A ring is wider than the parts above and below it, but it should be narrower"
 HARDLY_NARROWER = (
-    "A ring is only a little narrower than the parts above and below it. Scale it in further"
+    "A ring is only a little narrower than the parts above and below it. "
+    "Select all of it and scale it in further"
 )
-NO_HEIGHT = (
-    "The narrow part has no height. It is a single line round the model, not a ring of faces"
+LOPSIDED = "A ring goes in further on some sides than on others. It must be narrower all the way round"
+AT_AN_END = (
+    "The narrow part reaches the very top or the very bottom. It needs a wider part above it and "
+    "below it, in one piece with it"
 )
-SHUT = "A ring is squeezed shut, so nothing is left of its width"
+ONE_LINE = (
+    "Only one line round the model is narrower than the parts above and below it. "
+    "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+)
+LINES_APART = (
+    "Some narrow lines have a wider line between them, so they don't make one ring. "
+    "Press Ctrl + Z, then scale one whole ring of faces"
+)
+SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
     "Some points are not level with the points next to them, so the rings can't be measured. "
-    "Press Ctrl + Z until the side is even again"
+    "Press Ctrl + Z until the lines round the model are level again"
 )
 
 
@@ -143,8 +154,10 @@ def leave(obj, name=None):
     with in_viewport():
         if obj.data.is_editmode:
             bpy.ops.object.mode_set(mode="OBJECT")
+        remember("Tab")
     if name:
         obj.name = obj.data.name = name
+        remember("Rename")
     bpy.context.view_layer.update()
     return obj
 
@@ -227,8 +240,20 @@ def press_alt_a():
         bpy.ops.mesh.select_all(action="DESELECT")
 
 
-def scale(times, lock=None):
-    """S, the number and Enter. `lock` is the key pressed after S: "Shift + Z" or "Z".
+def remember(what):
+    """A step for Ctrl + Z to go back to. With a window, Blender keeps one after each key itself."""
+    bpy.ops.ed.undo_push(message=what)
+
+
+def ctrl_z():
+    """Ctrl + Z, once. Returns the object, because undo makes a new one in its place."""
+    if bpy.ops.ed.undo() != {"FINISHED"}:
+        common.fail("there is nothing left to undo")
+    return bpy.context.view_layer.objects.active
+
+
+def scale(times, lock=None, **options):
+    """S, the number and Enter. `lock` is the key pressed after S: "Shift + Z", "X" or "Z".
 
     Shift + Z leaves the height alone, and Z changes nothing but the height. Blender
     keeps the result of the keys as one number for each direction, which is what
@@ -237,10 +262,14 @@ def scale(times, lock=None):
     value, axes = {
         None: ((times, times, times), (False, False, False)),
         "Shift + Z": ((times, times, 1.0), (True, True, False)),
+        "X": ((times, 1.0, 1.0), (True, False, False)),
         "Z": ((1.0, 1.0, times), (False, False, True)),
     }[lock]
+    remember("Select")
     with in_viewport():
-        return bpy.ops.transform.resize(value=value, constraint_axis=axes)
+        result = bpy.ops.transform.resize(value=value, constraint_axis=axes, **options)
+    remember("Scale")
+    return result
 
 
 def selected(obj):
@@ -593,6 +622,15 @@ def prove_keys():
         ),
         ("Enter confirms a scale", modal, "CONFIRM", "RET", "PRESS", (), ()),
         ("a left click confirms a scale", modal, "CONFIRM", "LEFTMOUSE", "PRESS", (), ()),
+        (
+            "O switches Proportional Editing",
+            mesh,
+            "wm.context_toggle",
+            "O",
+            "PRESS",
+            (("data_path", "tool_settings.use_proportional_edit"),),
+            (),
+        ),
         ("Esc cancels a scale", modal, "CANCEL", "ESC", "PRESS", (), ()),
         ("a right click cancels a scale", modal, "CANCEL", "RIGHTMOUSE", "PRESS", (), ()),
         (
@@ -854,25 +892,22 @@ def passes(lesson, what):
     return f"{what}: {passed}/{total} checks pass"
 
 
-def undo_all(obj):
-    """Ctrl + Z until the post is straight again.
+def undo_all():
+    """Ctrl + Z until the post is straight again. Returns the post and how many times that was."""
+    straight = [(height, RADIUS) for height in LOOPS]
+    caps = [CAP_RADIUS] * SIDES * len(CAP_LOOPS)
 
-    Blender's undo can't run without a window, so this puts every point back where the
-    starter has it and selects nothing, which is the state those key presses end in.
-    """
-    edit(obj)
-    bm = edit_mesh(obj)
-    for vert in bm.verts:
-        loop, side = divmod(vert.index, SIDES)
-        radius, height = (
-            (RADIUS, LOOPS[loop])
-            if loop < len(LOOPS)
-            else (CAP_RADIUS, CAP_LOOPS[loop - len(LOOPS)])
+    def is_straight(obj):
+        lines = rings_of(obj)
+        cap = [vert.co.to_2d().length for vert in obj.data.vertices[cap_vert(0, 0) :]]
+        return lines == [([height], [radius]) for height, radius in straight] and all(
+            abs(found - wanted) < 1e-4 for found, wanted in zip(cap, caps, strict=True)
         )
-        turn = 2 * math.pi * side / SIDES
-        vert.co = (radius * math.cos(turn), radius * math.sin(turn), height)
-    bmesh.update_edit_mesh(obj.data)
-    press_alt_a()
+
+    obj, times = bpy.context.view_layer.objects.active, 0
+    while not is_straight(obj):
+        obj, times = ctrl_z(), times + 1
+    return obj, times
 
 
 # Wrong models a beginner makes with these keys. Each starts from a fresh post in
@@ -884,6 +919,29 @@ def wrong_one_line(obj, mode):
     edit(obj, mode)
     alt_click(flat_edge(obj, LOW_LOOP))
     scale(WAIST)
+
+
+def wrong_lines_apart(obj):
+    """Two lines that are not next to each other, in edge select."""
+    edit(obj, "EDGE")
+    alt_click(flat_edge(obj, LOW_LOOP))
+    alt_click(flat_edge(obj, 4), add=True)
+    scale(WAIST, "Shift + Z")
+
+
+def wrong_top_line(obj):
+    """The line under the cap. It has nothing above it that is joined to it."""
+    edit(obj, "EDGE")
+    alt_click(edge_between(obj, post_vert(5, FRONT), post_vert(5, FRONT + 1)))
+    scale(WAIST)
+
+
+def wrong_through_the_line(obj):
+    """S with the 3D cursor on the floor as pivot, and a number so small that the ring sinks into the foot."""
+    settings = bpy.context.scene.tool_settings
+    settings.transform_pivot_point = "CURSOR"
+    make_waist(obj, 0.4, lock=None)
+    settings.transform_pivot_point = "MEDIAN_POINT"
 
 
 def wrong_strip(obj):
@@ -938,22 +996,29 @@ def waist(times=WAIST, lock="Shift + Z", ring=MIDDLE_RING):
 WRONG = {
     # what the learner did: (how, what narrow_rings says)
     "nothing but the name": (lambda obj: edit(obj), NO_RING),
-    "one line scaled in edge select": (lambda obj: wrong_one_line(obj, "EDGE"), NO_HEIGHT),
-    "one line scaled in vertex select": (lambda obj: wrong_one_line(obj, "VERT"), NO_HEIGHT),
+    "one line scaled in edge select": (lambda obj: wrong_one_line(obj, "EDGE"), ONE_LINE),
+    "one line scaled in vertex select": (lambda obj: wrong_one_line(obj, "VERT"), ONE_LINE),
+    "two lines with one between them scaled": (wrong_lines_apart, LINES_APART),
+    "the line under the cap scaled": (wrong_top_line, AT_AN_END),
+    "ring sunk into the foot, pivot on the 3D cursor": (wrong_through_the_line, ONE_LINE),
     "a strip from top to bottom scaled": (wrong_strip, UNEVEN),
     "only the front of the ring scaled": (wrong_front_only, UNEVEN),
     "only the front of the ring scaled, with Shift + Z": (
         lambda obj: wrong_front_only(obj, "Shift + Z"),
-        NO_RING,
+        LOPSIDED,
     ),
     "ring scaled with 1.5": (waist(1.5), WIDER_RING),
     "ring scaled with 5 instead of 0.5": (waist(5), WIDER_RING),
+    "ring scaled with 1.05": (waist(1.05), WIDER_RING),
     "ring scaled with 0.95": (waist(0.95), HARDLY_NARROWER),
+    "ring scaled with 0.8": (waist(0.8), HARDLY_NARROWER),
+    "ring scaled with 0.04": (waist(0.04), SHUT),
     "ring scaled with 0": (waist(0, None), SHUT),
     "ring scaled with 0 and Shift + Z": (waist(0), SHUT),
     "ring scaled with Z instead of Shift + Z": (waist(WAIST, "Z"), NO_RING),
-    "top ring scaled": (waist(ring=TOP_RING), NO_RING),
-    "lowest ring scaled": (waist(ring=0), NO_RING),
+    "ring scaled with X instead of Shift + Z": (waist(WAIST, "X"), LOPSIDED),
+    "top ring scaled": (waist(ring=TOP_RING), AT_AN_END),
+    "lowest ring scaled": (waist(ring=0), AT_AN_END),
     "everything scaled after A": (wrong_everything, NO_RING),
     "the whole post scaled after L": (wrong_linked, NO_RING),
     "the cap scaled": (wrong_cap, NO_RING),
@@ -983,12 +1048,38 @@ def prove_checks(lesson):
     leave(post, "Pillar")
     proofs.append(passes(lesson, "pillar made in edge select from the two lines of the ring"))
 
+    build_pillar(times=0.75)
+    proofs.append(passes(lesson, "ring scaled with 0.75, the least that passes"))
+
+    for ring in (1, 3):
+        build_pillar(ring=ring)
+        proofs.append(passes(lesson, f"ring {ring + 1} of 5 scaled instead of the middle one"))
+
+    for degrees in (1, 3, 10, 45, 90, 180):
+        for axis in (0, 1):
+            pillar = build_pillar()
+            pillar.rotation_euler[axis] = math.radians(degrees)
+            bpy.context.view_layer.update()
+            common.assert_checks(lesson, expect_failed=[])
+    proofs.append("pillar leaning by 1, 3, 10, 45, 90 and 180 degrees about X and Y: all checks pass")
+
+    pillar = build_pillar()
+    pillar.scale = (0.02, 0.02, 0.02)
+    with in_viewport():
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    proofs.append(passes(lesson, "pillar 4 cm high, with its scale applied"))
+
     # The first sentence of the hint: a ring that is hardly narrower is selected and scaled again.
     post = build_post()
     make_waist(post, 0.95)
     make_waist(post)
     leave(post, "Pillar")
     proofs.append(passes(lesson, "ring scaled with 0.95, then selected again and scaled with 0.5"))
+    post = build_post()
+    wrong_front_only(post, "Shift + Z")
+    make_waist(post)
+    leave(post, "Pillar")
+    proofs.append(passes(lesson, "front of the ring scaled, then all of it selected and scaled"))
 
     post = build_post()
     edit(post, "FACE")
@@ -1023,11 +1114,14 @@ def prove_checks(lesson):
         leave(post, "Pillar")
         proofs.append(only_failures(lesson, what, {"narrow_rings": detail}))
         # The hint of the check must mend every one of them: Ctrl + Z, then the ring again.
-        undo_all(post)
+        # That takes back the name too, when anything had to be undone.
+        post, times = undo_all()
+        if times and (post.name, post.mode) != ("Post", "EDIT"):
+            common.fail(f"{what}: Ctrl + Z ends with {post.name} in {post.mode}")
         make_waist(post)
-        leave(post)
+        leave(post, "Pillar")
         common.assert_checks(lesson, expect_failed=[])
-    proofs.append(f"the hint of narrow_rings mends all {len(WRONG)} of them")
+    proofs.append(f"the hint of narrow_rings, with real undo, mends all {len(WRONG)} of them")
     if "Ctrl + Z" not in hints["narrow_rings"] or "Alt" not in hints["narrow_rings"]:
         common.fail("the hint of narrow_rings no longer says what the proof above does")
 
@@ -1148,7 +1242,7 @@ def prove_fixes(lesson):
     leave(post, "Pillar")
     # The ring stands on a flat step now. It is still a ring that is narrower than the rest.
     proofs.append(passes(lesson, "pivot on the 3D cursor, S and 0.5, so the ring sank to a step"))
-    undo_all(post)
+    post, _times = undo_all()
     bpy.context.scene.tool_settings.transform_pivot_point = "MEDIAN_POINT"
     make_waist(post, lock=None)
     expect(
@@ -1163,13 +1257,64 @@ def prove_fixes(lesson):
     scale(BELLY)
     if all(len(radii) == 1 for _heights, radii in rings_of(post)):
         common.fail("with the active element as pivot the loops should slide to one side")
-    undo_all(post)
+    post = ctrl_z()
+    expect("the two loops after one Ctrl + Z", selected(post), (24, 24, 0))
     bpy.context.scene.tool_settings.transform_pivot_point = "MEDIAN_POINT"
-    make_belly(post)
+    scale(BELLY)
     expect("belly after Median Point", profile(post), profile(build_belly()))
     proofs.append(
-        "fix: with the active element as pivot the loops slide to one side, and Median Point mends it"
+        "fix: with the active element as pivot the loops slide to one side, and one Ctrl + Z, "
+        "Median Point and S mend it"
     )
+
+    # A wrong number, or Z without Shift: one Ctrl + Z, the ring is still selected, S again.
+    for times, lock in ((5, "Shift + Z"), (5, None), (WAIST, "Z")):
+        post = build_post()
+        make_waist(post, times, lock)
+        post = ctrl_z()
+        expect("the ring after one Ctrl + Z", selected(post), (24, 36, 12))
+        scale(WAIST, "Shift + Z")
+        leave(post, "Pillar")
+        common.assert_checks(lesson, expect_failed=[])
+    proofs.append("fix: after 5 for 0.5, or Z for Shift + Z, one Ctrl + Z and S again pass 3/3")
+
+    # The faces clicked one by one: Ctrl + Z, then Alt + Click.
+    post = build_post()
+    wrong_front_only(post)
+    post, _times = undo_all()
+    make_waist(post)
+    leave(post, "Pillar")
+    proofs.append(passes(lesson, "fix: Ctrl + Z after scaling only the front, then Alt + Click"))
+
+    # Proportional Editing drags the other rings along.
+    post = build_post()
+    edit(post, "FACE")
+    alt_click(upright_edge(post, MIDDLE_RING))
+    scale(
+        WAIST,
+        use_proportional_edit=True,
+        proportional_size=1.0,
+        proportional_edit_falloff="SMOOTH",
+    )
+    foot, first = profile(post)[:2]
+    if not (foot[1] < RADIUS and first[1] < RADIUS):
+        common.fail(f"Proportional Editing should make the rings below narrower: {foot}, {first}")
+    post = ctrl_z()
+    expect("the ring after Ctrl + Z", selected(post), (24, 36, 12))
+    scale(WAIST)
+    expect("the ring without Proportional Editing", profile(post), profile(build_pillar(lock=None)))
+    proofs.append("fix: Proportional Editing narrows the foot too, and Ctrl + Z and S again mend it")
+
+    # S in Object Mode on the whole post: Ctrl + Z, Tab, the ring.
+    post = build_post()
+    remember("Load")
+    with in_viewport():
+        bpy.ops.transform.resize(value=(WAIST, WAIST, WAIST))
+    remember("Scale")
+    post = ctrl_z()
+    make_waist(post)
+    leave(post, "Pillar")
+    proofs.append(passes(lesson, "fix: Ctrl + Z after S in Object Mode, then the ring in Edit Mode"))
     return proofs
 
 
