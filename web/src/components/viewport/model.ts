@@ -1,8 +1,8 @@
 import * as THREE from "three";
-import { changedAreas, faceNormal, mixPositions, movedEdges, partPoint, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type Surface } from "@/lib/build";
+import { changedAreas, faceNormal, mixPositions, movedEdges, partPoint, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type Surface } from "../../lib/build";
 import type { Mode, SelectMode } from "@/lib/frames";
 import type { Vec3 } from "@/lib/hotspots";
-import { jointsOf, selectedParts, type Joints } from "@/lib/selection";
+import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
   COLOR,
   EDGE_WIDTH,

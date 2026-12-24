@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import type { Build } from "./build";
+import { canShow, type Asked } from "./canShow";
+import type { Frame } from "./frames";
+import { getLesson, type Hotspot } from "./lessons";
+import { buildTimeline } from "./timeline";
+
+const build: Build = {
+  v: 1,
+  faces: [[0, 1, 2, 3]],
+  groups: { feet: [0] },
+  edgeGroups: { rim: [[0, 1]] },
+  vertexGroups: { tip: [0] },
+  shapes: { slab: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0], table: [0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1] },
+};
+const frame: Frame = { model: "slab", mode: "object", select: [], view: "above" };
+const asks = (more: Partial<Asked>): boolean => canShow(build, { frame, ghost: null, ...more });
+
+/** The animation of a part of 2-03, whose steps start from the shape `slab`. */
+const lesson = getLesson("2-03-extrude")!;
+const made = (...make: NonNullable<Hotspot["make"]>) => buildTimeline(lesson, { ...lesson.hotspots[0], make });
+const [tab, extrude] = [
+  { text: "Tab", mode: "edit" as const },
+  { text: "E", model: "table", main: true as const },
+];
+
+describe("canShow", () => {
+  it("is true when the build has all of it", () => {
+    expect(asks({})).toBe(true);
+    const select = { text: "Click", select: ["feet"] };
+    expect(asks({ ghost: "table", before: { ...frame, select: ["feet"] }, highlight: ["feet"], partFaces: ["feet"], timeline: made(tab, select, extrude) })).toBe(true);
+    const loop = { text: "Alt + Click", selectMode: "edge" as const, select: ["rim"] };
+    expect(asks({ timeline: made(tab, loop, extrude) })).toBe(true);
+  });
+
+  it("is false for a frame, a ghost, a highlight or a step before that the build can't draw", () => {
+    expect(asks({ frame: { ...frame, model: "bench" } })).toBe(false);
+    expect(asks({ frame: { ...frame, select: ["wheels"] } })).toBe(false);
+    expect(asks({ ghost: "bench" })).toBe(false);
+    expect(asks({ highlight: ["rim"] })).toBe(false);
+    expect(asks({ before: { ...frame, model: "bench" } })).toBe(false);
+    expect(asks({ before: { ...frame, select: ["rim"] } })).toBe(false);
+  });
+
+  it("is false for an action with a shape or a group the build does not have", () => {
+    expect(asks({ timeline: made(tab, { ...extrude, model: "bench" }) })).toBe(false);
+    expect(asks({ timeline: made(tab, { text: "Click", select: ["wheels"] }, extrude) })).toBe(false);
+    expect(asks({ timeline: made(tab, { text: "Click", selectMode: "edge", select: ["wheels"] }, extrude) })).toBe(false);
+  });
+
+  it("is false for the shape an animation starts from, which no action names", () => {
+    expect(canShow({ ...build, shapes: { table: build.shapes.table } }, { frame: { ...frame, model: "table" }, ghost: null, timeline: made(tab, extrude) })).toBe(false);
+  });
+
+  it("is false for an action that selects an edge group without a select mode", () => {
+    expect(asks({ timeline: made(tab, { text: "Click", select: ["rim"] }, extrude) })).toBe(false);
+  });
+
+  it("is false for an open part whose faces are a group of edges or of vertices, or missing", () => {
+    for (const name of ["rim", "tip", "wheels", "constructor"]) expect(asks({ partFaces: [name] }), name).toBe(false);
+  });
+});
