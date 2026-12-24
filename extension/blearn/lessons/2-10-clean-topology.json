@@ -1,0 +1,488 @@
+{
+  "id": "2-10-clean-topology",
+  "level": 2,
+  "order": 10,
+  "title": "Clean topology: mend a brazier",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/merge.html",
+  "why": "A model can look right and still be broken: parts that only touch, faces that look the wrong way, faces with too many corners. In a game engine such a model shows gaps and see-through holes, and Blender's own tools stop halfway across it.",
+  "goal": {
+    "model": "stand",
+    "caption": "The stone stand of a brazier, joined into one piece, with every face looking outwards and four corners on each."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the models. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two things appear: a stone stand and, beside it on the right, an iron bowl. Together they are a brazier, the fire bowl that lights an arena. Both look fine, and both are broken.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "broken",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Both models are selected now, and you want to work on one at a time. Click the stand, the taller one on the left. Only the stand has an orange outline now. The bowl is for later.",
+      "key": "Left Click",
+      "model": "broken",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Keep the mouse over the stand and press the full stop key on the numpad to fill the view with it. No numpad? Choose View > Frame Selected at the top of the viewport. Don't turn the view yet, so that you see what the next steps describe.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "broken",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Press Tab to enter Edit Mode. The stand gets a dot on every corner. The bowl gets none, because you did not select it.",
+      "key": "Tab",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": []
+    },
+    {
+      "id": "s5",
+      "text": "Press 3 on the number row for face select.",
+      "key": "3",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": []
+    },
+    {
+      "id": "s6",
+      "text": "Click the flat top of the stand. The whole top is highlighted, because it is one face.",
+      "key": "Left Click",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s7",
+      "text": "Press G, then Z, type 0.2 and press Enter. The top comes off like a lid. That is the first fault. On a sound model the sides would grow along with the top, because they share its corners. Here the top has six points of its own, and they only lie on top of the six points of the rim. Such points are called doubles.",
+      "key": "G",
+      "menu": "Mesh > Transform > Move",
+      "model": "lid",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s8",
+      "text": "Press Ctrl + Z once to put the top back. The stand looks whole again, but the points are still double.",
+      "key": "Ctrl + Z",
+      "menu": "Edit > Undo",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s9",
+      "text": "Press A to select everything. The next tool only looks at what is selected.",
+      "key": "A",
+      "menu": "Select > All",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top", "inside_out", "sides", "under"]
+    },
+    {
+      "id": "s10",
+      "text": "Press M and choose By Distance in the menu that opens. Blender turns points that lie in the same place into one. Nothing seems to happen, but a message at the bottom of the Blender window says Removed 6 vertices. Those were the doubles. The top and the rim share their points now, so the stand is one piece.",
+      "key": "M",
+      "menu": "Mesh > Merge > By Distance",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top", "inside_out", "sides", "under"]
+    },
+    {
+      "id": "s11",
+      "text": "Press Alt + A to select nothing. The orange goes away, so you can see the colours of the next step better.",
+      "key": "Alt + A",
+      "menu": "Select > None",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": []
+    },
+    {
+      "id": "s12",
+      "text": "Every face has a front and a back, and the front should look outwards. At the top right of the viewport, find the button with two overlapping circles and click the small arrow beside it. A panel called Viewport Overlays opens. Tick Face Orientation in it. Two faces turn red: you see the back of them. That is the second fault. A third red face is on the far side of the stand. The picture here can't show the red. Older videos also show the good faces in blue, but Blender 5.2 leaves them as they are.",
+      "menu": "Viewport Overlays > Face Orientation",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": []
+    },
+    {
+      "id": "s13",
+      "text": "Move the mouse back over the stand, so that the panel closes, and press A to select everything again.",
+      "key": "A",
+      "menu": "Select > All",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top", "inside_out", "sides", "under"]
+    },
+    {
+      "id": "s14",
+      "text": "Press Shift + N. Blender works out which side is the outside and turns every selected face that looks inwards. No face is red any more, on the far side too.",
+      "key": "Shift + N",
+      "menu": "Mesh > Normals > Recalculate Outside",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top", "inside_out", "sides", "under"]
+    },
+    {
+      "id": "s15",
+      "text": "Open the same panel with the small arrow at the top right of the viewport and click Face Orientation again to switch it off. Then move the mouse back over the stand.",
+      "menu": "Viewport Overlays > Face Orientation",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top", "inside_out", "sides", "under"]
+    },
+    {
+      "id": "s16",
+      "text": "Press Alt + A to select nothing. The next tool adds to what is selected, so start from nothing.",
+      "key": "Alt + A",
+      "menu": "Select > None",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": []
+    },
+    {
+      "id": "s17",
+      "text": "Now look for faces with too many corners. At the top of the viewport, open the Select menu, go to Select All by Trait and choose Faces by Sides. Blender selects every face with exactly four corners. Those are the good ones: all of the stand except its top.",
+      "menu": "Select > Select All by Trait > Faces by Sides",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["inside_out", "sides", "under"]
+    },
+    {
+      "id": "s18",
+      "text": "Look at the bottom left of the viewport for a small panel called Select Faces by Sides. If you only see its name, click the arrow beside it to open it. Change Type from Equal To to Greater Than. Now only the top is selected, because it has six corners. That is the third fault. A face with more than four corners is called an n-gon, and tools such as the loop cut stop at it. Move the mouse back over the stand.",
+      "key": "F9",
+      "menu": "Edit > Adjust Last Operation",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s19",
+      "text": "You will cut the top into two faces with four corners each. For that you need points, so press 1 on the number row for vertex select. The six corners of the top are still selected.",
+      "key": "1",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["top"]
+    },
+    {
+      "id": "s20",
+      "text": "Click the corner of the top that is furthest to the left. It turns white, and the other corners are no longer selected.",
+      "key": "Left Click",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["left_corner"]
+    },
+    {
+      "id": "s21",
+      "text": "Hold Shift and click the corner of the top that is furthest to the right. These two corners lie opposite each other, with two corners between them on either side. The picture here looks at the stand from a slightly different side than Blender does.",
+      "key": "Shift + Left Click",
+      "model": "broken",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["left_corner", "right_corner"]
+    },
+    {
+      "id": "s22",
+      "text": "Press J to join the two corners. A new edge runs straight across the top and cuts it into two faces. Each has four corners, so the last fault is gone.",
+      "key": "J",
+      "menu": "Vertex > Connect Vertex Path",
+      "model": "stand",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["left_corner", "right_corner"]
+    },
+    {
+      "id": "s23",
+      "text": "Press Tab to go back to Object Mode. The stand looks just as it did when you loaded it. The difference is that you can now build on it, and it will not show gaps or holes in a game.",
+      "key": "Tab",
+      "model": "stand",
+      "mode": "object"
+    },
+    {
+      "id": "s24",
+      "text": "With the mouse over the viewport, press F2, type Stand and press Enter. The stand is mended. Now go to Your turn on this page and mend the bowl on your own.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "stand",
+      "mode": "object"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "rim",
+      "label": "Double points",
+      "at": [0.375, -0.217, 0.75],
+      "also": [
+        [0, -0.433, 0.75], [0.375, 0.217, 0.75], [0, 0.433, 0.75], [-0.375, 0.217, 0.75], [-0.375, -0.217, 0.75]
+      ],
+      "models": ["broken"],
+      "make": [
+        { "text": "Click the stand, put the mouse over it and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press A to select everything.", "keys": ["A"], "select": ["top", "inside_out", "sides", "under"], "together": true },
+        { "text": "Press M and choose By Distance. The message at the bottom says how many points went away.", "keys": ["M", "By Distance"], "main": true }
+      ],
+      "how": "Along this edge the top only lies on the rim. Each corner has two points in one place, one for the top and one for the sides, and you can't see that by looking. By Distance makes one point out of points that lie closer together than its Merge Distance, which starts at a tenth of a millimetre.",
+      "key": "M",
+      "menu": "Mesh > Merge > By Distance",
+      "step": "s10"
+    },
+    {
+      "id": "red",
+      "label": "Face that looks inwards",
+      "at": [0.24, -0.139, 0.325],
+      "also": [
+        [0, -0.355, 0.075], [-0.307, 0.178, 0.56]
+      ],
+      "models": ["broken"],
+      "faces": ["inside_out"],
+      "make": [
+        { "text": "Click the stand, put the mouse over it and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press A to select everything.", "keys": ["A"], "select": ["top", "inside_out", "sides", "under"], "together": true },
+        { "text": "Press Shift + N to turn the fronts of all faces outwards.", "keys": ["Shift + N"], "main": true }
+      ],
+      "how": "Three faces of the broken stand show you their back. A game engine usually draws only the front of a face, so there you would look straight through these. Face Orientation colours them red until you turn them.",
+      "key": "Shift + N",
+      "menu": "Mesh > Normals > Recalculate Outside",
+      "step": "s14"
+    },
+    {
+      "id": "six",
+      "label": "Face with six corners",
+      "at": [0, 0, 0.75],
+      "also": [
+        [0.2, 0.1, 0.75], [-0.2, 0.1, 0.75], [0.2, -0.1, 0.75], [-0.2, -0.1, 0.75]
+      ],
+      "models": ["broken"],
+      "faces": ["top"],
+      "make": [
+        { "text": "Click the stand, put the mouse over it and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
+        { "text": "Choose Select > Select All by Trait > Faces by Sides.", "keys": ["Faces by Sides"], "select": ["inside_out", "sides", "under"], "together": true },
+        { "text": "In the panel at the bottom left of the viewport, change Type to Greater Than.", "keys": ["Greater Than"], "select": ["top"], "main": true }
+      ],
+      "how": "Four corners is the shape Blender's tools are made for. A face with more is called an n-gon. This tool finds n-gons anywhere on a model, also on the underside, where you would not look.",
+      "menu": "Select > Select All by Trait > Faces by Sides",
+      "step": "s18"
+    },
+    {
+      "id": "lid",
+      "label": "Loose top",
+      "at": [0, 0, 0.95],
+      "also": [
+        [0.25, 0, 0.95], [-0.25, 0, 0.95], [0, 0.25, 0.95], [0, -0.25, 0.95]
+      ],
+      "models": ["lid"],
+      "faces": ["top"],
+      "make": [
+        { "text": "Click the stand, put the mouse over it and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
+        { "text": "Click the top.", "keys": ["Click"], "select": ["top"] },
+        { "text": "Press G, then Z, type 0.2 and press Enter.", "keys": ["G", "Z", "0.2", "Enter"], "model": "lid", "main": true }
+      ],
+      "how": "Lifting a face is a quick test. If the sides grow with it, the face is joined to them. If it comes off, it has points of its own. Take the test back with Ctrl + Z, or the top stays up in the air.",
+      "key": "G",
+      "menu": "Mesh > Transform > Move",
+      "step": "s7"
+    },
+    {
+      "id": "open",
+      "label": "Open rim",
+      "at": [0.375, -0.217, 0.75],
+      "also": [
+        [0, -0.433, 0.75], [0.375, 0.217, 0.75], [-0.375, -0.217, 0.75],
+        [0.375, -0.217, 0.68], [0, -0.433, 0.68]
+      ],
+      "models": ["lid"],
+      "how": "The sides stayed where they were, so they never shared a point with the top. In a game a seam like this can open when the model bends, or show as a thin dark line.",
+      "step": "s7"
+    },
+    {
+      "id": "cut",
+      "label": "Cut across the top",
+      "at": [0, 0, 0.75],
+      "also": [
+        [0.125, 0.217, 0.75], [-0.125, -0.217, 0.75], [0.2, -0.15, 0.75], [-0.2, 0.15, 0.75]
+      ],
+      "models": ["stand"],
+      "faces": ["top"],
+      "make": [
+        { "text": "Click the stand, put the mouse over it and press Tab to enter Edit Mode. You need vertex select, so press 1 on the number row if you see no dots.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Click one corner of the top.", "keys": ["Click"], "select": ["left_corner"] },
+        { "text": "Shift-click the corner opposite.", "keys": ["Shift + Click"], "select": ["left_corner", "right_corner"] },
+        { "text": "Press J.", "keys": ["J"], "model": "stand", "main": true }
+      ],
+      "how": "J joins two points with an edge and cuts the face between them. From six corners to two faces with four takes one cut between opposite corners. A face with more corners needs more cuts.",
+      "key": "J",
+      "menu": "Vertex > Connect Vertex Path",
+      "step": "s22"
+    },
+    {
+      "id": "skin",
+      "label": "Closed surface",
+      "at": [0.24, -0.139, 0.325],
+      "also": [
+        [0, -0.355, 0.075], [-0.307, 0.178, 0.56], [0, -0.277, 0.325], [0, 0.277, 0.325],
+        [-0.24, 0.139, 0.325], [-0.24, -0.139, 0.325], [0.24, 0.139, 0.325],
+        [0.375, -0.217, 0.68], [0, -0.433, 0.68], [0.307, -0.178, 0.075]
+      ],
+      "models": ["stand"],
+      "faces": ["inside_out", "sides"],
+      "how": "Every face now shares its corners with its neighbours and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, folds or hidden extras.",
+      "step": "s23"
+    },
+    {
+      "id": "under",
+      "label": "Underside",
+      "at": [0, 0, 0],
+      "also": [
+        [0.2, 0.1, 0], [-0.2, 0.1, 0], [0.2, -0.1, 0], [-0.2, -0.1, 0]
+      ],
+      "models": ["stand"],
+      "faces": ["under"],
+      "how": "The underside has six corners round it as well, but someone already cut it into two faces with four corners. That is why Faces by Sides did not find it.",
+      "step": "s18"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "By Distance says Removed 0 vertices.",
+      "fix": "Either the points were merged before, or nothing was selected. Put the mouse over the model, press A to select everything, then press M and choose By Distance again. If it still says 0, there are no doubles left and you can go on."
+    },
+    {
+      "problem": "You pressed M and a menu about collections opened.",
+      "fix": "You are in Object Mode, where M moves whole objects between collections. Press Esc to close the menu. Press Tab to enter Edit Mode, press A to select everything and then press M again."
+    },
+    {
+      "problem": "After M, the whole model shrank to a single point.",
+      "fix": "You chose At Center or another choice from the upper part of the menu. Those pull all selected points into one place. Press Ctrl + Z once, then press M and choose By Distance."
+    },
+    {
+      "problem": "By Distance took corners away that should have stayed, and the model looks crumpled.",
+      "fix": "Merge Distance is too large, so points that belong apart were merged. Press Ctrl + Z once. Press M, choose By Distance and look at the panel called Merge by Distance at the bottom left of the viewport. Set Merge Distance to 0.0001 there and press Enter."
+    },
+    {
+      "problem": "You pressed Shift + N, and some faces are still red.",
+      "fix": "Shift + N only turns faces that are selected. Move the mouse over the model, press A and then Shift + N again. If a face stays red, press M and choose By Distance to join the parts, then press Shift + N once more."
+    },
+    {
+      "problem": "The whole model is red with Face Orientation on.",
+      "fix": "All faces look inwards. That is what Shift + Ctrl + N does. Press A, then Shift + N without Ctrl."
+    },
+    {
+      "problem": "You deleted the red faces, and now there are holes.",
+      "fix": "A red face is not a bad face, it only looks the wrong way. Press Ctrl + Z until the faces are back. Then press A and Shift + N."
+    },
+    {
+      "problem": "You pressed J, and the face still has too many corners.",
+      "fix": "Two corners next to each other already have an edge between them, so J cuts nothing. Two corners with only one corner between them cut off a triangle and leave a face with five. If that happened, press Ctrl + Z once. Click a corner, Shift-click one with two corners between them, and press J."
+    },
+    {
+      "problem": "You pressed F, and a line runs across the face, but the face is still one.",
+      "fix": "F makes an edge that only lies on the face and does not cut it. Press Ctrl + Z once, with the two corners still selected, and press J."
+    },
+    {
+      "problem": "Dots appeared on both the stand and the bowl.",
+      "fix": "Both were selected when you pressed Tab, so you are editing both at once. Press Tab to go back to Object Mode, click the one you want and press Tab again."
+    },
+    {
+      "problem": "A point or a line hangs in the air and belongs to nothing.",
+      "fix": "That is a loose part, often left behind by a tool or a delete. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
+    }
+  ],
+  "exercise": "Now mend the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. Mend all three without deleting any part of it. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
+  "exerciseModel": "bowl",
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Bowl exists",
+      "name": "Bowl",
+      "hint": "In Object Mode, click the bowl, press F2, type Bowl with a capital B and press Enter."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "Scale is applied",
+      "name": "Bowl",
+      "hint": "In Object Mode, click the bowl and choose Object > Apply > Scale (Ctrl + A, then Scale). The bowl keeps its size."
+    },
+    {
+      "rule": "corners_kept",
+      "label": "The bowl still has all its corners",
+      "name": "Bowl",
+      "at_least": 40,
+      "hint": "Mend this one first. Points were merged that belong apart, a part was deleted, or this is not the bowl. The safe way is to start again: make a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. When you choose By Distance, check in the panel at the bottom left that Merge Distance is 0.0001. Name it Bowl when you are done."
+    },
+    {
+      "rule": "no_doubled_vertices",
+      "label": "No double points",
+      "name": "Bowl",
+      "distance": 0.0001,
+      "hint": "Click the bowl and press Tab for Edit Mode. Press A to select everything, press M and choose By Distance. Then press A and Shift + N, because the merge can join faces that disagree about the outside. A modifier does not count, so merge the mesh itself."
+    },
+    {
+      "rule": "faces_outward",
+      "label": "Every face looks outwards",
+      "name": "Bowl",
+      "hint": "If there are double points too, merge them first. Then click the bowl, press Tab for Edit Mode, press A to select everything and press Shift + N. To see which faces are wrong, tick Face Orientation in the Viewport Overlays panel: they are red."
+    },
+    {
+      "rule": "no_ngons",
+      "label": "No faces with more than 4 sides",
+      "name": "Bowl",
+      "hint": "To find the face, press Tab for Edit Mode, then 3 and Alt + A, and choose Select > Select All by Trait > Faces by Sides. Set Type to Greater Than in the panel at the bottom left. Then press 1, click a corner of that face, Shift-click a corner with two corners between them and press J. Repeat until no face has more than four corners."
+    },
+    {
+      "rule": "no_holes",
+      "label": "The surface is closed, without holes or hidden faces",
+      "name": "Bowl",
+      "hint": "If there are double points too, merge them first and check again. If this still fails, a face is missing or there is one too many. If you just deleted, moved or added something, press Ctrl + Z until it is as before. If you are not sure, start again: make a new Blender file, click the grey cube and press Delete, load the starter file and click the bowl. Turn red faces with Shift + N and don't delete them."
+    },
+    {
+      "rule": "no_loose_parts",
+      "label": "No loose points or edges",
+      "name": "Bowl",
+      "hint": "A point or an edge is left that no face uses. It can lie flat on a face, where you don't notice it, as when you press F to cut a face. Click the bowl, press Tab for Edit Mode, press A to select everything and choose Mesh > Clean Up > Delete Loose. To cut a face, press J."
+    }
+  ],
+  "hints": [
+    "The three repairs are the same as on the stand, and the first two work on the whole bowl at once. You don't have to find the double points or the red faces yourself. Only the face with too many corners needs you to pick something.",
+    "Join first, then turn, then cut. By Distance and Shift + N both need everything selected. For the last fault, let Faces by Sides show you the face. It is the floor inside the bowl, and it has eight corners, so one cut is not enough. A cut must always leave two corners between the ones you join.",
+    "Click the bowl, press the full stop key on the numpad (View > Frame Selected) and press Tab. Press A, press M and choose By Distance, then press Shift + N. To see the floor of the bowl, press 7 on the numpad (View > Viewpoint > Top). Press 1 on the number row. Click a corner of the floor, Shift-click the third corner after it and press J. The other part of the floor still has six corners. Cut it like the top of the stand: click one of its corners, Shift-click the one opposite and press J. Press Tab, then press F2 and name it Bowl."
+  ],
+  "cards": [
+    { "q": "What are doubles?", "a": "Two points in the same place. They look like one, but the parts are not joined." },
+    { "q": "How do you merge double points?", "a": "In Edit Mode press A, then M, and choose By Distance" },
+    { "q": "How can you test whether a face is joined to its neighbours?", "a": "Move it. If it comes off, it has points of its own. Then press Ctrl + Z." },
+    { "q": "Where do you see which faces look the wrong way?", "a": "Viewport Overlays > Face Orientation. The back of a face is red." },
+    { "q": "Turn all faces outwards", "a": "Select everything with A, then press Shift + N" },
+    { "q": "Why does a face that looks inwards matter in a game?", "a": "Most game engines draw only the front of a face, so you look straight through it" },
+    { "q": "What is an n-gon?", "a": "A face with more than four corners. Tools such as the loop cut stop at it." },
+    { "q": "How do you find every face with more than four corners?", "a": "Select > Select All by Trait > Faces by Sides, then set Type to Greater Than" },
+    { "q": "Cut a face between two of its corners", "a": "Select the two corners and press J" },
+    { "q": "What is the difference between F and J on two corners of a face?", "a": "J cuts the face. F only lays an edge on it, which stays loose." },
+    { "q": "How do you remove loose points and edges?", "a": "Select everything, then Mesh > Clean Up > Delete Loose" }
+  ]
+}
