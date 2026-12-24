@@ -1,3 +1,4 @@
+import math
 import unittest
 
 import bmesh
@@ -30,6 +31,7 @@ def mesh_rule_results():
         "top_slope": rules.top_slope(bpy.context, NAME, drop=0.8, low=0.2),
         "no_intersecting_faces": rules.no_intersecting_faces(bpy.context, NAME),
         "no_sharp_edges": rules.no_sharp_edges(bpy.context, NAME),
+        "narrow_rings": rules.narrow_rings(bpy.context, NAME, count=1),
     }
 
 
@@ -81,6 +83,7 @@ class RuleTests(unittest.TestCase):
                 "top_slope": rules.top_slope,
                 "no_intersecting_faces": rules.no_intersecting_faces,
                 "no_sharp_edges": rules.no_sharp_edges,
+                "narrow_rings": rules.narrow_rings,
             },
         )
 
@@ -1407,3 +1410,395 @@ class BevelTests(unittest.TestCase):
         bm = bmesh.from_edit_mesh(obj.data)
         self.assertEqual(([tuple(vert.co) for vert in bm.verts], len(bm.faces), len(bpy.data.meshes)), before)
         self.assertEqual(obj.mode, "EDIT")
+
+
+NO_RING = "No whole ring of faces is narrower than the parts above and below it"
+WIDER_RING = "A ring is wider than the parts above and below it, but it should be narrower"
+HARDLY_NARROWER = (
+    "A ring is only a little narrower than the parts above and below it. "
+    "Select all of it and scale it in further"
+)
+LOPSIDED = "A ring goes in further on some sides than on others. It must be narrower all the way round"
+AT_AN_END = (
+    "The narrow part reaches the very top or the very bottom. It needs a wider part above it and "
+    "below it, in one piece with it"
+)
+ONE_LINE = (
+    "Only one line round the model is narrower than the parts above and below it. "
+    "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+)
+LINES_APART = (
+    "Some narrow lines have a wider line between them, so they don't make one ring. "
+    "Press Ctrl + Z, then scale one whole ring of faces"
+)
+SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
+UNEVEN = (
+    "Some points are not level with the points next to them, so the rings can't be measured. "
+    "Press Ctrl + Z until the lines round the model are level again"
+)
+WAIST = {2: 0.5, 3: 0.5}
+
+
+def middle_of(verts):
+    """The median point of some vertices, which S scales them around."""
+    total = verts[0].co.copy()
+    for vert in verts[1:]:
+        total += vert.co
+    return total / len(verts)
+
+
+class NarrowRingTests(unittest.TestCase):
+    """narrow_rings, on round posts with a loose cap on top."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def rings(self, count=1, **options):
+        return rules.narrow_rings(bpy.context, "Post", count, **options)
+
+    def edit(self, obj, change):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        change(bm)
+        bm.to_mesh(obj.data)
+        bm.free()
+
+    def test_one_narrow_ring_ok(self):
+        scenes.make_post(WAIST)
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_ring_that_also_got_lower_ok(self):
+        # S without Shift + Z: the two lines of the ring also move towards each other.
+        scenes.make_post({2: (0.5, 0.45), 3: (0.5, 0.55)})
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_square_post_and_post_without_a_cap_ok(self):
+        for sides, cap in ((4, 1.0), (12, None), (32, None)):
+            with self.subTest(sides=sides, cap=cap):
+                scenes.reset()
+                scenes.make_post(WAIST, cap=cap, sides=sides)
+                self.assertEqual(self.rings(), (True, ""))
+
+    def test_plain_post_has_none(self):
+        scenes.make_post()
+        self.assertEqual(self.rings(), (False, NO_RING))
+
+    def test_moved_turned_resized_and_mirrored(self):
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                scenes.make_post(WAIST, location=(4, -3, 2), rotation_z=turn, scale=(-2, 1.5, 1.2))
+                self.assertEqual(self.rings(), (True, ""))
+                scenes.reset()
+                scenes.make_post(location=(4, -3, 2), rotation_z=turn, scale=(-2, 1.5, 1.2))
+                self.assertEqual(self.rings(), (False, NO_RING))
+
+    def test_width_is_in_world_space(self):
+        # Wider at the foot and the top only through the object's own scale: still one shape.
+        post = scenes.make_post({2: 0.95, 3: 0.95}, scale=(3, 3, 1))
+        self.assertEqual(self.rings(), (False, HARDLY_NARROWER))
+        post.scale = (1, 1, 40)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.rings(), (False, HARDLY_NARROWER))
+
+    def test_wider_ring(self):
+        scenes.make_post({2: 1.5, 3: 1.5})
+        self.assertEqual(self.rings(), (False, WIDER_RING))
+
+    def test_hardly_narrower_ring(self):
+        scenes.make_post({2: 0.95, 3: 0.95})
+        self.assertEqual(self.rings(), (False, HARDLY_NARROWER))
+        self.assertEqual(self.rings(at_most=0.96), (True, ""))
+
+    def test_uses_the_limit(self):
+        scenes.make_post({2: 0.7, 3: 0.7})
+        self.assertEqual(self.rings(), (True, ""))
+        self.assertEqual(self.rings(at_most=0.6), (False, HARDLY_NARROWER))
+
+    def test_exactly_at_the_limit_passes_at_every_rotation(self):
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                scenes.make_post({2: 0.9, 3: 0.9}, rotation_z=turn)
+                self.assertEqual(self.rings(), (True, ""))
+
+    def test_one_narrow_line_is_not_a_ring(self):
+        scenes.make_post({2: 0.5})
+        self.assertEqual(self.rings(), (False, ONE_LINE))
+
+    def test_narrow_end_is_not_a_ring(self):
+        for what, loops in (("top", {4: 0.5, 5: 0.5}), ("foot", {0: 0.5, 1: 0.5})):
+            with self.subTest(what):
+                scenes.reset()
+                scenes.make_post(loops)
+                self.assertEqual(self.rings(), (False, AT_AN_END))
+
+    def test_whole_post_made_smaller_has_none(self):
+        scenes.make_post({number: 0.5 for number in range(6)})
+        self.assertEqual(self.rings(), (False, NO_RING))
+
+    def test_parts_are_measured_apart(self):
+        # An urn: a belly, a neck at the top and a lid. The lid is wider than the neck,
+        # but it is another part, so the neck has nothing wider above it.
+        urn = {2: (1.3, 0.37), 3: (1.3, 0.63), 4: 0.5, 5: 0.5}
+        scenes.make_post(urn, cap=0.6)
+        self.assertEqual(self.rings(), (False, WIDER_RING))
+        scenes.reset()
+        scenes.make_post({4: 0.5, 5: 0.5}, cap=1.0)
+        self.assertEqual(self.rings(), (False, AT_AN_END))
+
+    def test_counts_the_rings(self):
+        scenes.make_post({1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5})
+        self.assertEqual(self.rings(), (True, ""), "rings next to each other are one")
+        scenes.reset()
+        scenes.make_post(WAIST)
+        self.assertEqual(self.rings(count=2), (False, "Has 1 narrow ring, needs 2"))
+        scenes.reset()
+        wide, narrow = 0.25, 0.125
+        widths = (wide, wide, narrow, narrow, wide, narrow, narrow, wide, wide)
+        bm = bmesh.new()
+        scenes.add_tube(bm, wide, [(number * 0.1, width) for number, width in enumerate(widths)])
+        mesh = bpy.data.meshes.new("Post")
+        bm.to_mesh(mesh)
+        bm.free()
+        scenes.add_object("Post", mesh)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.rings(), (False, "Has 2 narrow rings, needs 1"))
+        self.assertEqual(self.rings(count=2), (True, ""))
+
+    def test_ring_with_a_slope_on_both_sides_ok(self):
+        scenes.make_post({1: 0.8, 2: 0.5, 3: 0.5, 4: 0.8})
+        self.assertEqual(self.rings(), (True, ""))
+
+    def make_tube(self, levels):
+        """A tube named Post with a line round it at each height and radius."""
+        bm = bmesh.new()
+        scenes.add_tube(bm, 0.25, levels)
+        mesh = bpy.data.meshes.new("Post")
+        bm.to_mesh(mesh)
+        bm.free()
+        scenes.add_object("Post", mesh)
+        bpy.context.view_layer.update()
+
+    def test_ring_between_flat_steps_ok(self):
+        # A spool. At each step two lines are at one height, a wide one and a narrow one.
+        self.make_tube([(0, 0.5), (0.2, 0.5), (0.2, 0.25), (0.8, 0.25), (0.8, 0.5), (1, 0.5)])
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_ring_that_stands_on_a_flat_step_ok(self):
+        # What S does to a ring when the pivot is the 3D cursor on the floor: narrower and lower.
+        self.make_tube([(0, 0.5), (0.4, 0.5), (0.4, 0.25), (0.6, 0.25), (1.6, 0.5), (2, 0.5)])
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_a_step_is_not_a_ring(self):
+        for what, levels in (
+            ("a mushroom", [(0, 0.2), (1, 0.2), (1, 0.5), (1.2, 0.5)]),
+            ("a plinth", [(0, 0.5), (0.2, 0.5), (0.2, 0.2), (1, 0.2)]),
+            ("one narrow line on a step", [(0, 0.5), (0.4, 0.5), (0.4, 0.25), (1, 0.5), (1.4, 0.5)]),
+        ):
+            with self.subTest(what):
+                scenes.reset()
+                self.make_tube(levels)
+                wanted = ONE_LINE if "line" in what else AT_AN_END
+                self.assertEqual(self.rings(), (False, wanted))
+
+    def test_squeezed_shut(self):
+        for what, loops in (
+            ("to a line", {2: 0.0, 3: 0.0}),
+            ("to a point", {2: (0.0, 0.5), 3: (0.0, 0.5)}),
+            ("nearly", {2: 0.04, 3: 0.04}),
+        ):
+            with self.subTest(what):
+                scenes.reset()
+                scenes.make_post(loops)
+                self.assertEqual(self.rings(), (False, SHUT))
+
+    def test_one_side_scaled_is_uneven(self):
+        def squeeze_a_strip(bm):
+            # What S does to the strip of faces from top to bottom that Alt + Click gives
+            # in face select when the mouse is nearest a line that lies flat.
+            strip = [v for v in bm.verts if v.co.x > 0.2 and v.co.y > -0.01 and v.co.z < 0.99]
+            middle = middle_of(strip)
+            for vert in strip:
+                vert.co = middle + (vert.co - middle) * 0.5
+
+        post = scenes.make_post()
+        self.edit(post, squeeze_a_strip)
+        self.assertEqual(self.rings(), (False, UNEVEN))
+
+    def test_half_a_ring_scaled_is_uneven_or_lopsided(self):
+        def squeeze_the_front(keep_height):
+            def squeeze(bm):
+                front = [v for v in bm.verts if v.co.y < 0.01 and 0.3 < v.co.z < 0.7]
+                middle = middle_of(front)
+                for vert in front:
+                    moved = middle + (vert.co - middle) * 0.5
+                    vert.co = (moved.x, moved.y, vert.co.z if keep_height else moved.z)
+
+            return squeeze
+
+        self.edit(scenes.make_post(), squeeze_the_front(keep_height=False))
+        self.assertEqual(self.rings(), (False, UNEVEN))
+        scenes.reset()
+        self.edit(scenes.make_post(), squeeze_the_front(keep_height=True))
+        self.assertEqual(self.rings(), (False, LOPSIDED))
+
+    def test_one_point_moved_is_uneven(self):
+        def lift_a_point(bm):
+            next(v for v in bm.verts if abs(v.co.z - 0.4) < 1e-4).co.z += 0.05
+
+        self.edit(scenes.make_post(WAIST), lift_a_point)
+        self.assertEqual(self.rings(), (False, UNEVEN))
+
+    def test_points_within_tolerance_are_level(self):
+        def lift_a_point(bm):
+            next(v for v in bm.verts if abs(v.co.z - 0.4) < 1e-4).co.z += 0.005
+
+        self.edit(scenes.make_post(WAIST), lift_a_point)
+        self.assertEqual(self.rings(), (True, ""))
+        self.assertEqual(self.rings(tolerance=0.001), (False, UNEVEN))
+
+    def test_a_pointed_top_is_level(self):
+        def add_a_point(bm):
+            top = max((f for f in bm.faces if len(f.verts) > 4), key=lambda f: f.calc_center_median().z)
+            bmesh.ops.poke(bm, faces=[top], offset=0.3)
+
+        self.edit(scenes.make_post(WAIST, cap=None), add_a_point)
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_ignores_loose_vertices(self):
+        post = scenes.make_post(WAIST)
+        self.edit(post, lambda bm: bm.verts.new((3, 3, 0.5)))
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_a_table_and_a_board_have_none(self):
+        scenes.make_table(name="Post")
+        self.assertEqual(self.rings(), (False, NO_RING))
+        scenes.reset()
+        # The panels are narrow, but the board goes on beside them at every height.
+        scenes.make_board(name="Post")
+        self.assertEqual(self.rings(), (False, NO_RING))
+
+    def test_ignores_edges_without_a_face(self):
+        def add_a_wire(bm):
+            start = next(v for v in bm.verts if abs(v.co.z - 0.4) < 1e-4)
+            bm.edges.new((start, bm.verts.new((3, 3, 0.9))))
+
+        self.edit(scenes.make_post(WAIST), add_a_wire)
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_edit_mode_reads_live_mesh_and_changes_nothing(self):
+        post = scenes.make_post()
+        enter_edit_mode(post)
+        self.assertEqual(self.rings(), (False, NO_RING))
+        bm = bmesh.from_edit_mesh(post.data)
+        for vert in bm.verts:
+            if 0.3 < vert.co.z < 0.7:
+                vert.co.x *= 0.5
+                vert.co.y *= 0.5
+        before = [tuple(vert.co) for vert in bm.verts], [vert.select for vert in bm.verts]
+        self.assertEqual(self.rings(), (True, ""))
+        self.assertEqual(post.mode, "EDIT")
+        after = bmesh.from_edit_mesh(post.data)
+        self.assertEqual(([tuple(v.co) for v in after.verts], [v.select for v in after.verts]), before)
+
+    def test_leaning_and_lying_down_ok(self):
+        for degrees in (1, 3, 10, 45, 90, 180):
+            for axis in (0, 1):
+                with self.subTest(degrees=degrees, axis=axis):
+                    scenes.reset()
+                    post = scenes.make_post(WAIST, location=(4, -3, 2), scale=(-2, 1.5, 1.2))
+                    post.rotation_euler[axis] = math.radians(degrees)
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.rings(), (True, ""))
+
+    def test_leaning_is_measured_the_same(self):
+        for loops, wanted in (
+            ({}, NO_RING),
+            ({4: 0.5, 5: 0.5}, AT_AN_END),
+            ({2: 0.95, 3: 0.95}, HARDLY_NARROWER),
+        ):
+            with self.subTest(wanted):
+                scenes.reset()
+                scenes.make_post(loops).rotation_euler.x = math.radians(30)
+                bpy.context.view_layer.update()
+                self.assertEqual(self.rings(), (False, wanted))
+
+    def test_leaning_under_a_stretched_parent_ok(self):
+        # The parent's scale shears the post. Its lines are still level with each other.
+        parent = scenes.add_object("Parent", bpy.data.meshes.new("Parent"))
+        parent.scale = (1, 1, 2)
+        post = scenes.make_post(WAIST)
+        post.parent = parent
+        post.rotation_euler.x = math.radians(30)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_a_tiny_post_is_measured_like_a_big_one(self):
+        for size in (0.001, 0.02, 100):
+            for loops, wanted in ((WAIST, (True, "")), ({}, (False, NO_RING))):
+                with self.subTest(size=size, wanted=wanted):
+                    scenes.reset()
+                    scenes.make_post(loops, scale=(size, size, size))
+                    self.assertEqual(self.rings(), wanted)
+
+    def test_ring_scaled_along_one_axis(self):
+        def flatten(bm):
+            for vert in bm.verts:
+                if 0.3 < vert.co.z < 0.7:
+                    vert.co.x *= 0.5
+
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                self.edit(scenes.make_post(rotation_z=turn), flatten)
+                self.assertEqual(self.rings(), (False, LOPSIDED))
+
+    def test_part_of_a_ring_scaled(self):
+        # Whatever the number is, the ring is not "only a little narrower" when one side stays out.
+        for corners in (2, 3, 6, 8, 11):
+            for times in (0.3, 0.5, 0.7):
+                with self.subTest(corners=corners, times=times):
+
+                    def squeeze(bm):
+                        ring = [v for v in bm.verts if 0.3 < v.co.z < 0.7]
+                        ring.sort(key=lambda v: round(math.atan2(v.co.y, v.co.x), 3))
+                        chosen = ring[: 2 * corners]
+                        middle = middle_of(chosen)
+                        for vert in chosen:
+                            vert.co.xy = middle.xy + (vert.co.xy - middle.xy) * times
+
+                    scenes.reset()
+                    self.edit(scenes.make_post(), squeeze)
+                    self.assertEqual(self.rings(at_most=0.75), (False, LOPSIDED))
+
+    def test_ring_hardly_wider(self):
+        scenes.make_post({2: 1.05, 3: 1.05})
+        self.assertEqual(self.rings(), (False, WIDER_RING))
+        self.assertEqual(self.rings(at_most=0.75), (False, WIDER_RING))
+
+    def test_only_the_top_line_narrower(self):
+        scenes.make_post({5: 0.5})
+        self.assertEqual(self.rings(), (False, AT_AN_END))
+
+    def test_narrow_lines_with_a_wider_one_between(self):
+        scenes.make_post({2: 0.5, 4: 0.5})
+        self.assertEqual(self.rings(), (False, LINES_APART))
+
+    def test_ring_pushed_through_the_line_under_it(self):
+        # S with 0.4 round the 3D cursor on the floor. The ring's lower line is inside the foot.
+        scenes.make_post({2: (0.4, 0.16), 3: (0.4, 0.24)})
+        self.assertEqual(self.rings(), (False, ONE_LINE))
+
+    def test_a_ring_hidden_inside_the_foot(self):
+        # The same with 0.3: the ring is inside the foot, whose wall is as wide as before.
+        scenes.make_post({2: (0.3, 0.12), 3: (0.3, 0.18)})
+        self.assertEqual(self.rings(), (False, NO_RING))
+
+    def test_faces_left_behind_in_the_same_place_count_once(self):
+        # E on everything and then Esc leaves a second copy exactly on the first.
+        self.edit(
+            scenes.make_post(WAIST),
+            lambda bm: bmesh.ops.duplicate(bm, geom=[*bm.verts, *bm.edges, *bm.faces]),
+        )
+        self.assertEqual(self.rings(), (True, ""))
