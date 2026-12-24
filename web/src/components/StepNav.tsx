@@ -1,18 +1,18 @@
 import { Icon } from "./ui";
 
 interface StepNavProps {
-  /** 0-based; -1 when the viewer does not show a step */
+  /** the step the learner is on, 0-based; -1 for none */
   index: number;
   count: number;
-  /** what the viewer shows when it is not a step */
-  otherwise: string;
+  /** what the viewer shows, when that is not the learner's step */
+  status?: string;
   onMove(index: number): void;
   /** brings the text of the current step into view */
   onRead(): void;
 }
 
-/** Back and Next, with the current step between them. Tapping the step brings its text into view. */
-export default function StepNav({ index, count, otherwise, onMove, onRead }: StepNavProps) {
+/** Back and Next, and between them what the viewer shows. Tapping the current step there brings its text into view. */
+export default function StepNav({ index, count, status, onMove, onRead }: StepNavProps) {
   return (
     <nav aria-label="Steps" className="flex h-14 items-center justify-between gap-2 border-t border-line px-3">
       <button type="button" disabled={index <= 0} onClick={() => onMove(index - 1)} className="btn btn-ghost min-h-11 w-24 shrink-0 gap-1 pr-2 text-sm">
@@ -20,8 +20,11 @@ export default function StepNav({ index, count, otherwise, onMove, onRead }: Ste
         Back
       </button>
       <div aria-live="polite" className="min-w-0 text-center text-sm font-semibold">
-        {index < 0 ? (
-          otherwise
+        {status ? (
+          <>
+            {status}
+            {index >= 0 && <span className="block text-xs font-normal text-muted">Your place: step {index + 1}</span>}
+          </>
         ) : (
           <button type="button" onClick={onRead} className="inline-flex min-h-11 items-center gap-1 rounded-xl px-2 hover:text-accent">
             Step {index + 1} of {count}

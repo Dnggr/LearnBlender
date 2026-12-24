@@ -115,7 +115,7 @@ Everything is in `localStorage`. Missing, corrupt or blocked storage reads as em
 | --- | --- |
 | `blearn:progress:v1` | Passed lessons, by lesson id |
 | `blearn:srs:v1` | The review deck, by card |
-| `blearn:step:v1` | The step each lesson was left on, by lesson id. The finished model and the exercise view remove the entry. A step id the lesson no longer has is ignored |
+| `blearn:step:v1` | The step each lesson was left on, by lesson id. Opening the finished model or the exercise view with its button removes the entry. Looking at a part on another model does not. A step id the lesson no longer has is ignored |
 
 ## Result link
 

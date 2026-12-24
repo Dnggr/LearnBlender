@@ -10,10 +10,12 @@ import { Hints, ReviewCards, Section, Shortcut, YourTurn } from "./LessonParts";
 import ModelView from "./ModelView";
 import PartCard from "./PartCard";
 import StepNav from "./StepNav";
+import { Icon } from "./ui";
 
 const NO_SPOTS: Hotspot[] = [];
 
 const stepButtonId = (stepId: string) => `show-${stepId}`;
+const NEEDS_ID = "before-step-1";
 const partButtonId = (hotspotId: string) => `part-${hotspotId}`;
 
 /**
@@ -29,23 +31,30 @@ function bringIntoView(el: HTMLElement, block: ScrollLogicalPosition, jump = fal
 }
 
 export default function LessonView({ lesson }: { lesson: Lesson }) {
-  /** the step shown in the viewer; null is the finished model */
+  /** the step the learner is on, which is remembered; null before the first one */
   const [stepId, setStepId] = useState<string | null>(null);
   /** whether the viewer shows what to build in Your turn, instead of a step or the finished model */
   const [showExercise, setShowExercise] = useState(false);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  /**
+   * The part whose card is open, and the step whose model it is shown on (null is the finished model).
+   * That can be another model than the learner's step has. It is only a look: closing the card ends it.
+   */
+  const [open, setOpen] = useState<{ id: string; on: string | null } | null>(null);
   /** the viewer with Back and Next; on a phone it stays at the top of the screen */
   const viewerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   /** where the learner was reading, if opening the card took them away from it */
   const readingAt = useRef<number | null>(null);
 
-  const exerciseModel = showExercise ? lesson.exerciseModel : undefined;
-  const model = exerciseModel ?? modelForStep(lesson, stepId);
+  const selectedId = open?.id ?? null;
+  const exerciseModel = showExercise && !open ? lesson.exerciseModel : undefined;
+  const shownId = open ? open.on : stepId;
+  const model = exerciseModel ?? modelForStep(lesson, shownId);
   const spots = useMemo(() => (exerciseModel ? NO_SPOTS : hotspotsForModel(lesson, model)), [lesson, model, exerciseModel]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const stepIndex = lesson.steps.findIndex((s) => s.id === stepId);
-  const step = lesson.steps[stepIndex];
+  const shownIndex = lesson.steps.findIndex((s) => s.id === shownId);
+  const shown = lesson.steps[shownIndex];
   const selected = lesson.hotspots.find((h) => h.id === selectedId);
 
   // Come back to the step from last time, without moving the page.
@@ -55,7 +64,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     if (saved) setStepId(saved);
   }, [lesson]);
 
-  /** Sets what the viewer shows. Null is the finished model. */
+  /** Moves the learner to a step. Null leaves the steps for the finished model. */
   const setStep = (id: string | null) => {
     setStepId(id);
     setShowExercise(false);
@@ -73,7 +82,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     const hidden = Math.min(height, viewerRef.current!.getBoundingClientRect().bottom - top);
     flushSync(() => {
       change?.();
-      setSelectedId(null);
+      setOpen(null);
     });
     if (hidden > 0) window.scrollBy(0, -hidden);
   };
@@ -87,32 +96,33 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     readingAt.current = null;
   };
 
-  /** Opens a part's card and brings it into view. On a phone it can be far above the step being read. */
-  const openCard = (id: string, change?: () => void) => {
+  /**
+   * Opens a part's card and brings it into view. On a phone it can be far above the step being read.
+   * A part that is not on the model on screen is shown on one that has it.
+   */
+  const openCard = (h: Hotspot) => {
     const card = cardRef.current!;
     const { top, bottom, height } = card.getBoundingClientRect();
     const viewerBottom = viewerRef.current!.getBoundingClientRect().bottom;
     // Reading below the card, or below where it will be. The place is stored as it is without a card.
     if (top < viewerBottom - 1 && bottom <= viewerBottom) readingAt.current = window.scrollY - height;
-    flushSync(() => {
-      change?.();
-      setSelectedId(id);
-    });
+    flushSync(() => setOpen({ id: h.id, on: stepShowing(lesson, h, stepId, shownId) }));
     bringIntoView(card, "nearest", readingAt.current !== null);
   };
 
-  const select = (id: string | null) => (id ? openCard(id) : closeCardAndReturn());
+  const select = (id: string | null) => {
+    const part = spots.find((h) => h.id === id);
+    if (part) openCard(part);
+    else closeCardAndReturn();
+  };
 
   const showFinished = () => closeCardAndReturn(() => setStep(null));
 
   const toggleExerciseModel = () =>
     closeCardAndReturn(() => {
       setStep(null);
-      setShowExercise(!showExercise);
+      setShowExercise(!exerciseModel);
     });
-
-  /** From the list: a part that is not on the current model is shown on one that has it. */
-  const choosePart = (h: Hotspot) => openCard(h.id, () => setStep(stepShowing(lesson, h, stepId)));
 
   /** For X and Esc: the button that had the focus may be gone, so the focus goes to the part in the list. */
   const dismissCard = () => {
@@ -135,7 +145,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     readingAt.current = null;
     const button = document.getElementById(stepButtonId(id))!;
     if (focus) button.focus({ preventScroll: true });
-    bringIntoView(button.closest("li")!, block);
+    // What step 1 needs on the PC is said right above it. Coming from elsewhere, that is where it starts.
+    const start = block === "start" && id === lesson.steps[0].id ? document.getElementById(NEEDS_ID) : button.closest("li");
+    bringIntoView(start!, block);
   };
 
   /** Back and Next keep the focus, so they can be pressed again. At either end the one that was pressed is disabled and can't keep it. */
@@ -161,23 +173,28 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                   url={modelUrl(lesson, model)}
                   hotspots={spots}
                   selectedId={selectedId}
-                  stepId={step?.id}
+                  stepId={shown?.id}
                   onSelect={select}
                   numbers={numbers}
-                  view={step?.view}
+                  view={shown?.view}
                   label={
                     exerciseModel
                       ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
-                      : step
-                        ? `3D model at step ${stepIndex + 1}`
+                      : shown
+                        ? `3D model at step ${shownIndex + 1}`
                         : `3D model: ${lesson.goal.caption}`
                   }
                   className="h-[calc(44svh-3.5rem)] data-failed:h-28 md:h-[min(44svh-3.5rem,30rem)]"
                 />
                 {/* 44 px to tap, but drawn lower than that, so it stays clear of the model on a small phone */}
-                {(step || exerciseModel) && (
-                  <button type="button" onClick={showFinished} className="absolute top-0 left-0 h-9 rounded-br-2xl border-r border-b border-line bg-white/5 px-4 text-sm font-semibold after:absolute after:inset-x-0 after:top-0 after:h-11 hover:bg-white/10 focus-visible:-outline-offset-2!">
-                    {exerciseModel ? "Model from the steps" : "Finished model"}
+                {(shown || exerciseModel) && (
+                  <button
+                    type="button"
+                    onClick={showFinished}
+                    className="absolute top-1.5 left-1.5 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/25 bg-[#2a3142] px-3 text-sm font-semibold after:absolute after:-inset-y-1.5 after:inset-x-0 hover:bg-[#38415a]"
+                  >
+                    {exerciseModel ? <Icon.Back width={16} height={16} aria-hidden /> : <Icon.Eye width={16} height={16} aria-hidden />}
+                    {exerciseModel ? "Back to the steps' model" : "See finished model"}
                   </button>
                 )}
                 {spots.length === 0 && !exerciseModel && (
@@ -192,9 +209,17 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
               <StepNav
                 index={stepIndex}
                 count={lesson.steps.length}
-                otherwise={exerciseModel ? `Build this ${exerciseName(lesson)}` : "Finished model"}
+                status={
+                  exerciseModel
+                    ? `Build this ${exerciseName(lesson)}`
+                    : !shown
+                      ? "Finished model"
+                      : shownId !== stepId
+                        ? `Model of step ${shownIndex + 1}`
+                        : undefined
+                }
                 onMove={moveToStep}
-                onRead={() => step && goToStep(step.id)}
+                onRead={() => stepId && goToStep(stepId)}
               />
             </div>
           </div>
@@ -225,7 +250,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                     id={partButtonId(h.id)}
                     type="button"
                     aria-pressed={h.id === selectedId}
-                    onClick={() => choosePart(h)}
+                    onClick={() => openCard(h)}
                     className={`flex min-h-11 w-full items-center gap-3 rounded-xl py-1.5 text-left ${h.id === selectedId ? "font-semibold text-accent" : "hover:text-accent"}`}
                   >
                     <span
@@ -252,14 +277,14 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           </Section>
 
           <Section title="Follow along">
-            <p className="mt-3 leading-relaxed">
+            <p className="mt-3 text-muted leading-relaxed">Press Next under the model, or tap a step, to see it in 3D.</p>
+            <p id={NEEDS_ID} className="mt-4 scroll-mt-[calc(44svh+0.75rem)] scroll-mb-20 text-sm leading-relaxed md:scroll-my-4">
               Before step 1, you need Blender 5.2 or newer on your PC, with the Blearn extension installed.{" "}
-              <Link href="/extension" className="py-3 text-accent underline underline-offset-4">
+              <Link href="/extension" className="relative z-10 py-3.5 text-accent underline underline-offset-4">
                 Install the extension
               </Link>
             </p>
-            <p className="mt-1 text-muted leading-relaxed">Press Next under the model, or tap a step, to see it in 3D.</p>
-            <ol className="mt-4 grid gap-3">
+            <ol className="mt-3 grid gap-3">
               {lesson.steps.map((s, i) => {
                 const active = s.id === stepId;
                 return (
@@ -284,11 +309,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                         <button
                           id={stepButtonId(s.id)}
                           type="button"
-                          aria-pressed={active}
+                          aria-pressed={active && shownId === stepId}
                           onClick={() => goToStep(s.id, { block: "nearest" })}
                           className="mt-3 text-sm font-semibold text-accent after:absolute after:inset-0 after:rounded-2xl"
                         >
-                          {active ? `Showing step ${i + 1}` : `Show step ${i + 1} in 3D`}
+                          {active && shownId === stepId ? `Showing step ${i + 1}` : `Show step ${i + 1} in 3D`}
                         </button>
                       </div>
                     </div>

@@ -168,9 +168,11 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - X-1: on a phone, every way of reaching a step leaves its top visible under the viewer.
 - X-2: every way of closing a part card goes back to where the learner was reading. The page no longer relies on the browser to hold its place, because Safari may not.
 - On a wide screen the part card now opens right under the model, above the list of parts, so the model stays in view at 1280 x 800.
+- After review: opening a part from the list that is on another model is only a look. The step is kept, and closing the card goes back to it. The button in the viewer now says "See finished model", or "Back to the steps' model" from the bench.
+- After review: Next from the opening view also shows the line about what is needed on the PC. The leg corner card points at the extrude step.
 
 **Tested**
 
-- 29 root tests, 73 extension tests and 83 web tests pass. Lint and the production build are clean.
+- 29 root tests, 73 extension tests and 85 web tests pass. Lint and the production build are clean.
 - The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: every step by Next, Back and tapping, Go to step from every part, five ways of closing a card, reloading on step 5, bad saved steps, the view buttons by keyboard, and the bench view.
 - Not tested: a real phone, Safari and Firefox.

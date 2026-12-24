@@ -61,6 +61,13 @@ describe("lessons", () => {
     for (const word of ["Edit Mode", "face select", "extrude"]) expect(text).toContain(word);
   });
 
+  it("a part whose do list ends with the extrude points at the extrude step and its key", () => {
+    const lesson = getLesson("2-03-extrude")!;
+    const extruded = lesson.hotspots.filter((h) => h.do?.at(-1)?.startsWith("Press E"));
+    expect(extruded.map((h) => h.id)).toEqual(["leg", "foot", "corner"]);
+    for (const h of extruded) expect([h.key, h.step], h.id).toEqual(["E", "s6"]);
+  });
+
   // Only web/ is guaranteed to be there when the site is deployed.
   it.skipIf(!existsSync(sourceDir))("generated lessons.json matches ../lessons source files", () => {
     const sources = readdirSync(sourceDir)

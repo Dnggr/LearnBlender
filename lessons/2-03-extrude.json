@@ -102,7 +102,7 @@
         [1, 0.5, 0.2], [1, 0.5, 0.5]
       ],
       "do": [
-        "In Object Mode, press Tab to enter Edit Mode.",
+        "If you are in Object Mode, press Tab to enter Edit Mode.",
         "Press 3 on the number row for face select.",
         "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
         "Click one small corner square under the slab, then Shift-click the other three.",
@@ -122,7 +122,7 @@
         [0.925, 0.6, 0]
       ],
       "do": [
-        "In Object Mode, press Tab to enter Edit Mode.",
+        "If you are in Object Mode, press Tab to enter Edit Mode.",
         "Press 3 on the number row for face select.",
         "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
         "Click one small corner square under the slab, then Shift-click the other three.",
@@ -146,15 +146,16 @@
         [1, -0.45, 0.7], [1, 0.45, 0.7]
       ],
       "do": [
-        "In Object Mode, press Tab to enter Edit Mode.",
+        "If you are in Object Mode, press Tab to enter Edit Mode.",
         "Press 3 on the number row for face select.",
         "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
         "Click one small corner square, then Shift-click the other three. Select nothing else.",
         "Press E to extrude, type 0.7 and press Enter."
       ],
       "how": "The outline of each square you pick becomes the outline of a leg. The leg shares these corner points with the slab, so there is no gap and no hidden face inside.",
-      "key": "Shift + Left Click",
-      "step": "s5"
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "step": "s6"
     },
     {
       "id": "square",
@@ -172,7 +173,7 @@
       ],
       "models": ["slab.glb", "select.glb"],
       "do": [
-        "In Object Mode, press Tab to enter Edit Mode.",
+        "If you are in Object Mode, press Tab to enter Edit Mode.",
         "Press 3 on the number row for face select.",
         "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
         "Click one small corner square, then Shift-click the other three.",

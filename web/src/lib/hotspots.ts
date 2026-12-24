@@ -30,8 +30,11 @@ export const modelForStep = (lesson: Lesson, stepId: string | null): string =>
 export const hotspotsForModel = (lesson: Lesson, model: string): Hotspot[] =>
   lesson.hotspots.filter((h) => (h.models ?? [lesson.goal.model]).includes(model));
 
-/** Where to show a part: the current step if it is there, else the finished model, else the part's own step. */
-export function stepShowing(lesson: Lesson, hotspot: Hotspot, stepId: string | null): string | null {
+/**
+ * Where to show a part: on the model on screen if it is there, else on the learner's own step, the finished
+ * model or the part's step. `shown` is what is on screen when that is not the learner's step. Null is the finished model.
+ */
+export function stepShowing(lesson: Lesson, hotspot: Hotspot, stepId: string | null, shown = stepId): string | null {
   const shows = (id: string | null) => hotspotsForModel(lesson, modelForStep(lesson, id)).includes(hotspot);
-  return [stepId, null, hotspot.step ?? null, ...lesson.steps.map((s) => s.id)].find(shows) ?? null;
+  return [shown, stepId, null, hotspot.step ?? null, ...lesson.steps.map((s) => s.id)].find(shows) ?? null;
 }

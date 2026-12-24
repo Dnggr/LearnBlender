@@ -64,6 +64,13 @@ describe("hotspots", () => {
       expect(stepShowing(lesson, ownStep, null)).toBe("s2");
       expect(stepShowing(lesson, slabOnly, null)).toBe("s1");
     });
+
+    it("stepShowing keeps the model on screen during a look at another one, then tries the learner's own step", () => {
+      // on step 1, with the finished model on screen because of an open card
+      expect(stepShowing(lesson, both, "s1", null)).toBeNull();
+      expect(stepShowing(lesson, goalOnly, "s1", null)).toBeNull();
+      expect(stepShowing(lesson, slabOnly, "s1", null)).toBe("s1");
+    });
   });
 
   it("every step of every lesson has at least one part to tap", () => {
