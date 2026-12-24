@@ -203,6 +203,15 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `usePassed.ts` reads the passed lessons in the browser. Until then no row says whether it is passed.
 - The page gets `LESSON_ROWS` from `lessons.ts`, only what a row shows, so the full lessons are not sent for it.
 
+## The free resources page
+
+`/resources` lists free things on other sites. It is static: the entries are in `web/src/lib/resources.ts`, in the groups of `RESOURCE_GROUPS`, and the page only draws them.
+
+- Add an entry only after reading, on its own site, the words that make it free. `terms` says what "free" means there and no more than was read. Leave out free trials, and sites where a beginner can't tell the free part from the paid part.
+- Link to the official page, without tracking codes. A test fails on a link that is listed twice, is not https or has a query, on an empty text and on an empty group.
+- Prefer the 5.2 address of a manual page. Default keys and Glossary go to the newest manual, because their 5.2 addresses could not be checked.
+- Nothing checks that the links still work. Open them now and then.
+
 ## The lesson page
 
 The page is as tall as the window and does not scroll. `LessonView.tsx` holds the state (step, open part, exercise view, tab, sheet height, player) and hands it to the pieces in `web/src/components/lesson/`.
