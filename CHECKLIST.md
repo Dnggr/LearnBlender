@@ -35,7 +35,7 @@ Until this is done, Send to site only works on the build PC.
 
 Not proven yet:
 
-- The extension tests and the solution script pass in Blender 5.2.6 in background mode, and it opens the starter file saved by 5.3.1. The zip was built with 5.3.1 only, and has not been installed in 5.2 (R-10).
+- R-10, background mode only: on 2026-12-24, at commit d2453a9, Blender 5.2.6 LTS validated the zip and installed it into a throwaway profile. The three operators ran there: Load starter file warned about the default cube, and Check reported 0 of 5 on the untouched slab. The extension tests (73) and the solution script also pass on 5.2.6. The zip is still built with 5.3.1.
 - No person has looked at the panel in a real Blender window.
 - The site has not been tried on a real phone, or in Safari or Firefox.
 
@@ -49,6 +49,8 @@ In a real Blender 5.2 window:
 - [ ] E, 0.7, Enter: legs go down to the grid
 - [ ] E then right-click, then Ctrl + Z once: the Statistics overlay goes back to 30 faces, squares still selected
 - [ ] F2: typing replaces the old name, Enter closes the box
+- [ ] The table from the steps, renamed Bench: Check fails only the backrest check
+- [ ] The exercise: select the three top faces along one long edge, E, 0.6, Enter: the backrest goes up. Rename to Bench: Check shows all five checks passing
 - [ ] Preferences > Get Extensions: the down arrow at the top right contains "Install from Disk..."; after installing, the Blearn tab appears
 - [ ] The lesson's Blender Manual link opens in a browser
 
@@ -82,11 +84,12 @@ Small gaps left from the task reviews:
 
 ## Suggestions
 
-From `docs/reports/2026-12-24/suggestions-report.md`. Effort: S is under an hour, M is half a day, L is days. S-3 was done another way: each hotspot now lists the models it is true for.
+From `docs/reports/2026-12-24/suggestions-report.md`. Effort: S is under an hour, M is half a day, L is days.
 
 Done:
 
 - S-1: "Your turn" is a bench, and the table from the steps fails its checks
+- S-3, done another way: each hotspot lists the models it is true for, and a web test asserts that every step has a part to tap
 - S-4, in part: Back and Next buttons, and the lesson remembers the step
 - S-7: part cards start with numbered actions, then the reason
 - S-8: the lesson says above step 1 what is needed on the PC, and the extension page says to open it there
@@ -96,7 +99,6 @@ Done:
 Do these first:
 
 - S-2 (S): let a pass on the PC be ticked off on the phone
-- S-3 (S): keep parts clickable at every step
 - S-4 (S): the rest of hands-busy mode, a phone screen that stays on during a step
 - S-5 (S): make "I learned it" a gate, so the next lesson can't start before the owner has passed this one
 

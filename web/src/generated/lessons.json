@@ -565,7 +565,7 @@
         "label": "Rests on 4 feet of equal length",
         "name": "Bench",
         "count": 4,
-        "hint": "Is a leg missing, or is one longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go."
+        "hint": "Is a leg missing, or is one longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go. If that also undid your backrest, make it again afterwards."
       },
       {
         "rule": "top_coverage",

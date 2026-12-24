@@ -168,7 +168,7 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - X-1: on a phone, every way of reaching a step leaves its top visible under the viewer.
 - X-2: every way of closing a part card goes back to where the learner was reading. The page no longer relies on the browser to hold its place, because Safari may not.
 - On a wide screen the part card now opens right under the model, above the list of parts, so the model stays in view at 1280 x 800.
-- After review: opening a part from the list that is on another model is only a look. The step is kept, and closing the card goes back to it. The button in the viewer now says "See finished model", or "Back to the steps' model" from the bench.
+- After review: opening a part from the list that is on another model is only a look. The step is kept, and closing the card goes back to it. The button in the viewer now says "See finished model", or "See the steps' finished model" on the bench.
 - After review: Next from the opening view also shows the line about what is needed on the PC. The leg corner card points at the extrude step.
 
 **Tested**
@@ -176,3 +176,18 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - 29 root tests, 73 extension tests and 85 web tests pass. Lint and the production build are clean.
 - The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: every step by Next, Back and tapping, Go to step from every part, five ways of closing a card, reloading on step 5, bad saved steps, the view buttons by keyboard, and the bench view.
 - Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: Fixes from the whole-change review
+
+**Built**
+
+- The button in the viewer only appears where it changes the model: steps 1 to 5 and the bench. On steps 6 to 8 it showed the same table and lost the learner's place.
+- On the bench it says "See the steps' finished model", because that is what it opens. Its tap area is now 44 px high; it was 42.
+- The hint for uneven or missing legs says the backrest may have to be made again after undoing.
+- `CHECKLIST.md`: S-3 is under Done, the Blender 5.2 note is up to date, and the list to check by hand covers the bench.
+
+**Tested**
+
+- 29 root tests, 73 extension tests (Blender 5.3.1, background mode) and 85 web tests pass. Lint and the production build are clean. The zip was rebuilt with 5.3.1.
+- The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: where the button appears, its tap area and label, and on step 7 that Next goes to step 8 and a reload comes back to step 7.
+- Not tested: the rebuilt zip in Blender 5.2, a person using the panel in a Blender window, a real phone, Safari and Firefox.

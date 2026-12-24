@@ -187,14 +187,15 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                   className="h-[calc(44svh-3.5rem)] data-failed:h-28 md:h-[min(44svh-3.5rem,30rem)]"
                 />
                 {/* 44 px to tap, but drawn lower than that, so it stays clear of the model on a small phone */}
-                {(shown || exerciseModel) && (
+                {/* Only where it changes the model: the last steps already show the finished one */}
+                {(exerciseModel || (shown && model !== lesson.goal.model)) && (
                   <button
                     type="button"
                     onClick={showFinished}
-                    className="absolute top-1.5 left-1.5 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/25 bg-[#2a3142] px-3 text-sm font-semibold after:absolute after:-inset-y-1.5 after:inset-x-0 hover:bg-[#38415a]"
+                    className="absolute top-1.5 left-1.5 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/25 bg-[#2a3142] px-3 text-sm font-semibold after:absolute after:-inset-y-[7px] after:inset-x-0 hover:bg-[#38415a]"
                   >
-                    {exerciseModel ? <Icon.Back width={16} height={16} aria-hidden /> : <Icon.Eye width={16} height={16} aria-hidden />}
-                    {exerciseModel ? "Back to the steps' model" : "See finished model"}
+                    <Icon.Eye width={16} height={16} aria-hidden />
+                    {exerciseModel ? "See the steps' finished model" : "See finished model"}
                   </button>
                 )}
                 {spots.length === 0 && !exerciseModel && (
