@@ -6,6 +6,7 @@
     "sync": "node scripts/sync-lessons.mjs",
     "sync:check": "node scripts/sync-lessons.mjs --check",
     "test": "node --test \"scripts/**/*.test.mjs\"",
-    "test:blender": "node scripts/run-blender.mjs extension/tests/run_tests.py"
+    "test:blender": "node scripts/run-blender.mjs extension/tests/run_tests.py",
+    "solutions": "node scripts/run-blender.mjs solutions/2-03-extrude.py && node scripts/sync-lessons.mjs"
   }
 }

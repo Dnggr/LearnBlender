@@ -12,6 +12,7 @@
 
 - [x] Lesson `2-03-extrude` source file
 - [x] Sync script that copies lessons into the site and the extension
+- [x] Solution script, model stages and starter file for `2-03-extrude`
 - [ ] Lesson page
 - [ ] 3D viewer
 - [ ] Extension panel

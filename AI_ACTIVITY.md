@@ -28,3 +28,19 @@
 - 24 tests pass in Blender 5.3.1 in background mode, in Object Mode and Edit Mode. They include the real `2-03-extrude` lesson with a correct table and a three-legged one.
 - The runner exits 1 when a script raises or Blender can't start.
 - Blender 5.2 was not tested because it is not installed. The rules have not been tried from a Blender window yet, since there is no panel.
+
+## 2026-12-24: Task 3, solution script and model stages for 2-03
+
+**Built**
+
+- `solutions/common.py` with the shared scene, export and assert helpers.
+- `solutions/2-03-extrude.py`, which builds the slab and table and stops at the first problem it finds.
+- `slab.glb`, `select.glb`, `goal.glb` and `starter.blend` in `lessons/assets/2-03-extrude/`, plus their synced copies.
+- `npm run solutions`, which runs the script and then the sync.
+
+**Tested**
+
+- In Blender 5.3.1 in background mode, the finished table passes 4/4 checks. A three-legged one passes 3/4 and says "Touches the floor in 3 places, needs 4".
+- All 4 hotspots lie on the table's surface.
+- `goal.glb` imports again as one mesh of 2.0 x 1.2 x 0.8 m. Each `.glb` is under 5 KB and keeps every corner point of the 3x3 grid.
+- `starter.blend` holds only the `Slab` object, its mesh and its material. It was saved by 5.3.1 and has not been opened in Blender 5.2.

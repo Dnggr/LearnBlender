@@ -1,0 +1,93 @@
+"""Shared by the solution scripts: scene setup, exports, and proof that a lesson works.
+
+Every assert_* function ends the run with exit code 1 and a readable report.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+EXTENSION = Path(__file__).resolve().parent.parent / "extension"
+if str(EXTENSION) not in sys.path:
+    sys.path.insert(0, str(EXTENSION))
+
+from blearn.checker import run_checks, summarize  # noqa: E402
+
+
+def repo_root() -> Path:
+    return Path(__file__).resolve().parent.parent
+
+
+def load_lesson(lesson_id: str) -> dict:
+    path = repo_root() / "lessons" / f"{lesson_id}.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fail(message: str):
+    print(f"FAILED: {message}", file=sys.stderr, flush=True)
+    raise SystemExit(1)
+
+
+def reset_scene():
+    """Start from an empty scene, in Object Mode."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def export_glb(path: Path, objects: list):
+    """Write only the given objects to a binary glTF file, Y up."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for obj in bpy.context.view_layer.objects:
+        obj.select_set(obj in objects)
+    bpy.ops.export_scene.gltf(
+        filepath=str(path),
+        export_format="GLB",
+        use_selection=True,
+        export_yup=True,
+        export_apply=True,
+        export_cameras=False,
+        export_lights=False,
+        export_animations=False,
+    )
+
+
+def save_starter(path: Path, objects: list):
+    """Write a .blend holding only the given objects and the data they use.
+
+    It has no scene, so the extension appends the objects from it. Writing it as
+    a library also leaves no .blend1 backup behind.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.data.libraries.write(str(path), set(objects), compress=True)
+
+
+def assert_checks(lesson: dict, expect_failed: list[str]) -> list[dict]:
+    """Run the lesson's checks. Exactly the rules in `expect_failed` must fail."""
+    results = run_checks(bpy.context, lesson)
+    failed = [result["rule"] for result in results if not result["ok"]]
+    if sorted(failed) != sorted(expect_failed):
+        passed, total = summarize(results)
+        lines = [f"{passed}/{total} checks passed, expected to fail: {expect_failed or 'none'}"]
+        for result in results:
+            mark = "ok  " if result["ok"] else "FAIL"
+            lines.append(f"  {mark} {result['rule']}: {result['detail'] or result['label']}")
+        fail("\n".join(lines))
+    return results
+
+
+def assert_hotspots_on_surface(lesson: dict, obj, max_distance: float = 0.05):
+    """Every hotspot must sit on `obj`, or its marker floats in the 3D viewer."""
+    to_world = obj.matrix_world
+    to_local = to_world.inverted()
+    evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    problems = []
+    for hotspot in lesson["hotspots"]:
+        point = to_local @ Vector(hotspot["at"])
+        found, nearest, _normal, _index = evaluated.closest_point_on_mesh(point)
+        distance = (to_world @ nearest - Vector(hotspot["at"])).length if found else float("inf")
+        if distance > max_distance:
+            problems.append(f"  {hotspot['id']} at {hotspot['at']} is {distance:.3f} m away")
+    if problems:
+        fail(f"hotspots further than {max_distance} m from {obj.name}:\n" + "\n".join(problems))

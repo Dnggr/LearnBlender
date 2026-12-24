@@ -15,7 +15,7 @@ The full plan is in [PLAN.md](PLAN.md). Only Phase 0 and Phase 1 are being built
 | `lessons/` | One JSON file per lesson, the only source for lesson text and checks. Models go in `lessons/assets/<id>/` |
 | `solutions/` | One Python script per lesson that builds the correct model |
 
-`web/` holds only generated lesson copies until its own task is done. `extension/` has the check rules but no panel in Blender yet. `solutions/` does not exist yet.
+`web/` holds only generated lesson copies until its own task is done. `extension/` has the check rules but no panel in Blender yet.
 
 There are also two small support folders: `scripts/` for the build scripts and `contract/` for the result-link example that both sides are tested against.
 
@@ -27,6 +27,7 @@ You need Node 22. The root scripts have no dependencies, so there is nothing to 
 | --- | --- |
 | `npm run sync` | Copies lessons and assets into `web/` and `extension/` |
 | `npm run sync:check` | Changes nothing. Exits 1 and lists the paths if any copy is out of date |
+| `npm run solutions` | Builds the 2-03 table in Blender, checks it, exports its models and starter file, then syncs. `starter.blend` changes on every run, even when the slab does not |
 | `npm test` | Runs the tests for the root scripts |
 | `npm run test:blender` | Runs the extension tests in Blender without a window. Set `BLENDER` to the path of `blender.exe` if it is not in the default folder |
 
