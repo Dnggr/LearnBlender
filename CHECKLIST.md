@@ -35,7 +35,7 @@ Until this is done, Send to site only works on the build PC.
 
 Not proven yet:
 
-- R-10, background mode only: on 2026-12-24, at commit d2453a9, Blender 5.2.6 LTS validated the zip and installed it into a throwaway profile. The three operators ran there: Load starter file warned about the default cube, and Check reported 0 of 5 on the untouched slab. The extension tests (73) and the solution script also pass on 5.2.6. The zip is still built with 5.3.1.
+- R-10, background mode only: on 2026-12-24 Blender 5.2.6 LTS validated the zip built at commit 55e7e2a and installed it into a throwaway profile. Load starter file and Check ran there: Load starter file warned about the default cube, and Check reported 0 of 5 on the untouched slab. Send to site was registered but not pressed. The extension tests (73) and the solution script also pass on 5.2.6, from the source files. The zip is still built with 5.3.1.
 - No person has looked at the panel in a real Blender window.
 - The site has not been tried on a real phone, or in Safari or Firefox.
 
