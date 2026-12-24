@@ -65,24 +65,26 @@ The place in the lesson is kept as now (the learner comes back to where they wer
 └──────────────────────────────┘
 ```
 
-- **Top:** a link back to the lessons, "Step 5 of 8", and a thin progress line over the whole flow. Pressing "Step 5 of 8" opens a plain list of every screen of the lesson to jump to; that is the only way to jump.
+- **Top:** a link back to the lessons, "Step 5 of 8", and a thin progress line over the whole flow. When the text is large for the window, the link is only its arrow, so the name of the screen can be read in full. Pressing "Step 5 of 8" opens a plain list of every screen of the lesson to jump to; that is the only way to jump.
 - **Model:** drag to turn, pinch or wheel to zoom, as now. The camera goes to the step's own view by itself. The dashed outline of what the step makes is always on. The mode ("Object Mode", "Edit Mode") is a small plain label on the picture, because the learner must match it in Blender. A reset-view button appears only after the learner has turned the model.
 - **Arriving on a step** plays the change from the step before, as now. "Watch again" under the text plays it once more. There is no other playback control for a step.
 - **Text:** the step's text and its keys or menu path, large enough to read at arm's length. One step is on screen at a time.
+- **Under the picture:** "Tap a number to see how that part is made." It is text, not a control. It goes away for good once the learner has tapped a number on this device.
 - **Bottom:** Back and Next, always in the same place, at least 44 px high. On the last screen Next is replaced by the link back to the lessons.
 - **From 1024 px wide:** the model takes the left, the text and Back and Next the right. Same parts, nothing more.
 
 ### Tapping a numbered part
 
-- The numbers on the model are the parts. Tapping one plays how it is made **at once**. With reduced motion it also starts at once, moving in steps (each action shown at rest, one after another) instead of gliding.
+- The numbers on the model are the parts. A part keeps one number through the lesson, so a step can show 1 and 5. Numbers that would overlap are moved apart, so each has its own tap area of at least 44 px.
+- Tapping one plays how it is made **at once**. With reduced motion it also starts at once, moving in steps (each action shown as it is when it is done, one after another) instead of gliding.
 - While a part is open, the text area shows the part's name and the action being shown, with its keys, in place of the step. The model is never covered.
 - Controls while a part is open, and no others: play or pause (also by tapping the picture), a thin line that shows how far the animation is and can be dragged, and Close. When it ends: "Watch again", and for a part that belongs to a later or earlier step, "Go to step N".
-- Close, Back or Next returns to the step the learner was on.
+- While a part is open, the bottom bar has one button, "Back to step N", in place of Back and Next ("Back to the lesson" on a screen that is not a step). A Next that does not go on would surprise a beginner. Close does the same.
 - A part's "Why it works" text shows under the action when the animation has ended.
 
 ### What leaves the screen
 
-Removed from the lesson screen and from the code, with their tests: the tool column (Wire, Ghost, Compare, Top, Front, Below, Reset as a column), the split Compare view and its handle, the round menu and holding a part, the step timeline with markers, the three tabs and the side panel, the outliner, the bottom sheet and its snap points, the floating pointing card and its placement, the three hints along the bottom, the key caps strip on the picture (keys are shown with the text).
+Removed from the lesson screen and from the code, with their tests: the tool column (Wire, Ghost, Compare, Top, Front, Below, Reset as a column), the split Compare view and its handle, the round menu and holding a part, the step timeline with markers, the three tabs and the side panel, the outliner, the bottom sheet and its snap points, the floating pointing card and its placement, the three hints along the bottom, the key caps strip on the picture (the keys of a step or an action are shown with its text).
 
 Ghost becomes always on. The views become automatic. Wireframe has no replacement.
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getLesson } from "../../lib/lessons";
 import { buildTimeline } from "../../lib/timeline";
-import { createPlayer } from "./usePlayer";
+import { createPlayer, startPlayer } from "./usePlayer";
 
 const lesson = getLesson("2-03-extrude")!;
 const leg = buildTimeline(lesson, lesson.hotspots.find((h) => h.id === "leg")!)!;
@@ -32,8 +32,8 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 /** A player with everything it said. */
-function watch(repeats = true) {
-  const player = createPlayer(leg, repeats);
+function watch(repeats = true, inSteps = false) {
+  const player = createPlayer(leg, { repeats, inSteps });
   const states: string[] = [];
   const seen: [number, boolean][] = [];
   player.onChange(({ status, index }) => states.push(`${status} ${index}`));
@@ -89,28 +89,6 @@ describe("createPlayer", () => {
     expect(player.state().status).toBe("repeating");
   });
 
-  it("says whether the time is between the ends, and always while it runs", () => {
-    const { player } = watch();
-    const partWay = () => player.state().partWay;
-    expect(partWay()).toBe(false);
-    player.seek(5);
-    expect(partWay()).toBe(true);
-    player.seek(leg.duration);
-    expect(partWay()).toBe(false);
-    player.seek(leg.duration - 0.1);
-    expect(partWay()).toBe(true);
-    player.seek(0);
-    expect(partWay()).toBe(false);
-    player.play();
-    expect(partWay()).toBe(true);
-    run(1);
-    player.pause();
-    expect(partWay()).toBe(true);
-    player.play();
-    run(60);
-    expect(partWay()).toBe(false);
-  });
-
   it("seek pauses, is clamped, and works from every state", () => {
     const { player, seen } = watch();
     player.play();
@@ -154,7 +132,7 @@ describe("createPlayer", () => {
   });
 
   it("stop asks for no more frames, and a listener that left hears nothing", () => {
-    const player = createPlayer(leg, true);
+    const player = createPlayer(leg, { repeats: true, inSteps: false });
     const listener = vi.fn();
     const leave = player.subscribe(listener);
     leave();
@@ -163,5 +141,84 @@ describe("createPlayer", () => {
     expect(listener).toHaveBeenCalledTimes(1);
     player.stop();
     expect(frames.size).toBe(0);
+  });
+});
+
+describe("with less motion", () => {
+  const calm = () => watch(false, true);
+  /** the times on the bar, each once */
+  const stops = (seen: [number, boolean][]) => [...new Set(seen.map(([seconds]) => Math.round(seconds * 1000) / 1000))];
+  const ends = leg.actions.map(({ end }) => Math.round(end * 1000) / 1000);
+
+  it("goes from the end of one action to the end of the next, and stops at the end", () => {
+    const { player, states, seen } = calm();
+    player.play();
+    run(60);
+    expect(stops(seen)).toEqual(ends);
+    expect(states).toEqual(["playing 0", "playing 1", "playing 2", "playing 3", "playing 4", "done 4"]);
+    expect(frames.size).toBe(0);
+  });
+
+  it("gives each action as long as it takes with motion", () => {
+    const { player } = calm();
+    player.play();
+    run(leg.actions[0].end - 0.1);
+    expect(player.state().index).toBe(0);
+    run(0.2);
+    expect(player.state().index).toBe(1);
+  });
+
+  it("shows the end of the action that the bar is dragged to", () => {
+    const { player, seen } = calm();
+    player.seek(leg.actions[2].start);
+    expect(player.state()).toMatchObject({ status: "paused", index: 2 });
+    expect(seen.at(-1)![0]).toBeCloseTo(leg.actions[2].end, 3);
+  });
+});
+
+describe("startPlayer", () => {
+  const part = (id: string) => buildTimeline(lesson, lesson.hotspots.find((h) => h.id === id)!)!;
+
+  it.each([
+    ["motion", { repeats: true, inSteps: false }],
+    ["less motion", { repeats: false, inSteps: true }],
+  ])("plays a part that was opened by itself, with %s", (_, options) => {
+    const player = createPlayer(part("leg"), options);
+    const listener = vi.fn();
+    startPlayer(player, true, listener);
+    expect(listener).toHaveBeenLastCalledWith({ status: "playing", index: 0 });
+    run(2);
+    expect(listener).toHaveBeenLastCalledWith({ status: "playing", index: 1 });
+  });
+
+  it("waits while there is no picture", () => {
+    const player = createPlayer(part("leg"), { repeats: true, inSteps: false });
+    startPlayer(player, false, vi.fn());
+    expect(player.state().status).toBe("idle");
+    expect(frames.size).toBe(0);
+  });
+
+  it("stops when the part is closed or the screen changes, and says nothing after that", () => {
+    const player = createPlayer(part("leg"), { repeats: true, inSteps: false });
+    const listener = vi.fn();
+    const leave = startPlayer(player, true, listener);
+    run(1);
+    leave();
+    const calls = listener.mock.calls.length;
+    expect(frames.size).toBe(0);
+    run(5);
+    expect(listener).toHaveBeenCalledTimes(calls);
+  });
+
+  it("only the new part plays after another number is tapped", () => {
+    const [leg, foot] = ["leg", "foot"].map((id) => createPlayer(part(id), { repeats: true, inSteps: false }));
+    const leave = startPlayer(leg, true, vi.fn());
+    run(2);
+    leave();
+    startPlayer(foot, true, vi.fn());
+    expect(frames.size).toBe(1);
+    run(2);
+    expect(foot.state()).toMatchObject({ status: "playing", index: 1 });
+    expect(frames.size).toBe(1);
   });
 });

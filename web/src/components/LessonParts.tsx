@@ -12,6 +12,20 @@ export function Section({ title, children }: { title: string; children: React.Re
   );
 }
 
+/** Keys to press one after another. */
+export function Keys({ keys }: { keys: string[] }) {
+  if (keys.length === 0) return null;
+  return (
+    <p className="mt-3 flex flex-wrap gap-1.5">
+      {keys.map((key, i) => (
+        <kbd key={i} className="key-chip">
+          {key}
+        </kbd>
+      ))}
+    </p>
+  );
+}
+
 /** The hotkey as keycaps, and the menu path that does the same thing. */
 export function Shortcut({ keys, menu }: { keys?: string; menu?: string }) {
   if (!keys && !menu) return null;

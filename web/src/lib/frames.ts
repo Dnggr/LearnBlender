@@ -41,17 +41,6 @@ const shownSelectMode = ({ selectMode, select }: Frame) => (selectMode === "edge
 export const looksSame = (a: Frame, b: Frame): boolean =>
   a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join();
 
-/**
- * The frame of the step before, to compare a step with. Null for the first step, and when both look the same.
- * The view does not count, because the two are compared from one angle.
- */
-export function frameBefore(lesson: Lesson, stepId: string): Frame | null {
-  const index = lesson.steps.findIndex((s) => s.id === stepId);
-  if (index < 1) return null;
-  const [before, now] = [index - 1, index].map((i) => frameForStep(lesson, lesson.steps[i].id));
-  return looksSame(before, now) ? null : before;
-}
-
 /** What the exercise asks for, or null when the lesson has no model of it. */
 export const exerciseFrame = (lesson: Lesson): Frame | null =>
   lesson.exerciseModel ? { model: lesson.exerciseModel, mode: "object", select: [], view: "above" } : null;

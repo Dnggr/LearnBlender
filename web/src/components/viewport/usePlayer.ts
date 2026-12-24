@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { playAt, sampleTimeline, type Timeline } from "../../lib/timeline";
 
 export type PlayerStatus = "idle" | "playing" | "paused" | "repeating" | "done";
@@ -10,8 +10,6 @@ interface PlayerState {
   status: PlayerStatus;
   /** the action being shown */
   index: number;
-  /** Whether it runs, or stands still somewhere between its start and its end. */
-  partWay: boolean;
 }
 
 export interface Player extends PlayerState {
@@ -29,10 +27,17 @@ export interface Player extends PlayerState {
 /** The longest a frame can count for, so a tab that was in the background goes on where it was. */
 const MAX_FRAME_SECONDS = 0.1;
 
-const IDLE: PlayerState = { status: "idle", index: 0, partWay: false };
+const IDLE: PlayerState = { status: "idle", index: 0 };
+
+export interface PlayerOptions {
+  /** the main action repeats at the end */
+  repeats: boolean;
+  /** for less motion: shows each action as it is when it is done, one after another, and nothing between */
+  inSteps: boolean;
+}
 
 /** Plays a timeline on requestAnimationFrame. No React in here. */
-export function createPlayer(timeline: Timeline, repeats: boolean) {
+export function createPlayer(timeline: Timeline, { repeats, inSteps }: PlayerOptions) {
   /** seconds watched, with the repeats after the end of the timeline */
   let clock = 0;
   let raf = 0;
@@ -41,7 +46,13 @@ export function createPlayer(timeline: Timeline, repeats: boolean) {
   const timeListeners = new Set<TimeListener>();
   const stateListeners = new Set<(state: PlayerState) => void>();
 
-  const now = () => playAt(timeline, clock, repeats);
+  const now = () => {
+    const at = playAt(timeline, clock, repeats);
+    if (!inSteps) return at;
+    const { index } = sampleTimeline(timeline, at.seconds);
+    // Stops short of the end, where the action after it starts.
+    return { ...at, seconds: index === timeline.actions.length - 1 ? timeline.duration : timeline.actions[index].end - 1e-6 };
+  };
   const tell = (listener: TimeListener) => {
     const { seconds, phase } = now();
     listener(seconds, phase === "repeating");
@@ -50,9 +61,8 @@ export function createPlayer(timeline: Timeline, repeats: boolean) {
     timeListeners.forEach(tell);
     const { seconds } = now();
     const { index } = sampleTimeline(timeline, seconds);
-    const partWay = status === "playing" || status === "repeating" || (status === "paused" && seconds > 0 && seconds < timeline.duration);
-    if (status === state.status && index === state.index && partWay === state.partWay) return;
-    state = { status, index, partWay };
+    if (status === state.status && index === state.index) return;
+    state = { status, index };
     stateListeners.forEach((listener) => listener(state));
   };
   const stop = () => {
@@ -109,6 +119,19 @@ export function createPlayer(timeline: Timeline, repeats: boolean) {
   };
 }
 
+/**
+ * Lets a player play, by itself when there is a picture (`ready`), and tells `onChange` about it. The returned function
+ * ends that: the player asks for no more frames, and nothing is heard of it any more.
+ */
+export function startPlayer(player: ReturnType<typeof createPlayer>, ready: boolean, onChange: (state: PlayerState) => void): () => void {
+  const leave = player.onChange(onChange);
+  if (ready) player.play();
+  return () => {
+    leave();
+    player.stop();
+  };
+}
+
 const NOTHING_TO_PLAY = {
   play() {},
   pause() {},
@@ -118,27 +141,14 @@ const NOTHING_TO_PLAY = {
 };
 
 /**
- * Plays a timeline, which must be memoised. A new one stops the one before.
- * With `autoplay` it starts by itself. Without, it waits for `play`. With `repeats` the main action repeats at the end,
- * which is not for people who asked for less motion.
+ * Plays a timeline, which must be memoised. It starts by itself as soon as there is a picture (`ready`), and a new
+ * one, or null, stops the one before.
  */
-export function usePlayer(timeline: Timeline | null, { autoplay, repeats, onDone }: { autoplay: boolean; repeats: boolean; onDone(): void }): Player {
-  const player = useMemo(() => timeline && createPlayer(timeline, repeats), [timeline, repeats]);
+export function usePlayer(timeline: Timeline | null, { ready, repeats, inSteps }: PlayerOptions & { ready: boolean }): Player {
+  const player = useMemo(() => timeline && createPlayer(timeline, { repeats, inSteps }), [timeline, repeats, inSteps]);
   const [last, setLast] = useState<{ player: typeof player; state: PlayerState }>({ player: null, state: IDLE });
-  const finished = useEffectEvent(() => onDone());
 
-  useEffect(() => {
-    if (!player) return;
-    const leave = player.onChange((state) => {
-      setLast({ player, state });
-      if (state.status === "done") finished();
-    });
-    if (autoplay) player.play();
-    return () => {
-      leave();
-      player.stop();
-    };
-  }, [player, autoplay]);
+  useEffect(() => (player ? startPlayer(player, ready, (state) => setLast({ player, state })) : undefined), [player, ready]);
 
   const state = last.player === player ? last.state : IDLE;
   return useMemo(() => {

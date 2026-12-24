@@ -6,6 +6,7 @@ import { canShow } from "@/lib/canShow";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
+import { spread } from "@/lib/spread";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
 import ModeLabel from "./ModeLabel";
@@ -34,14 +35,15 @@ interface ViewportProps {
   spin: boolean;
   /** for less motion: an animation shows how each action starts, then how it ends, and nothing between */
   calm: boolean;
-  onSelect(id: string | null): void;
+  /** a number was pressed, or the model near a part */
+  onSelect(id: string): void;
+  /** A tap on the picture, in place of `onSelect` for the model. Leave it out to let the model select. */
+  onTap?(): void;
   /**
    * The animation on screen: how the open part is made, or what the step changes. Until it is done it is shown in
    * place of `frame`, and the dots are hidden.
    */
   playback?: { timeline: Timeline; player: Player; of: "part" | "step" } | null;
-  /** the parts a tap on the model can open while an animation shows another shape than `frame` */
-  playbackHotspots?: Hotspot[];
   /** says whether there is a picture; must be constant */
   onReady?(ready: boolean): void;
   /** describes the picture for screen readers */
@@ -52,6 +54,8 @@ interface ViewportProps {
   className?: string;
 }
 
+/** How wide the round tap area of a number is, in pixels. They are moved apart until none lie over each other. */
+const DOT_SIZE = 44;
 /** How far from a pick point a click on the model still counts, in metres. */
 const PICK_DISTANCE = 0.5;
 /** How often the viewer starts again after the browser takes its WebGL context away. */
@@ -83,8 +87,8 @@ export default function Viewport({
   spin,
   calm,
   onSelect,
+  onTap,
   playback = null,
-  playbackHotspots,
   onReady,
   label,
   numbers,
@@ -93,7 +97,7 @@ export default function Viewport({
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const dots = useRef(new Map<string, HTMLButtonElement>());
-  const latest = useRef({ picks: hotspots, hotspots, onSelect, ready: false });
+  const latest = useRef({ hotspots, onSelect, onTap, ready: false });
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
   const [noWebGL, setNoWebGL] = useState(false);
@@ -124,17 +128,23 @@ export default function Viewport({
   const ghostShape = timeline && playback!.of === "part" ? (repeated?.to.model ?? null) : ghost;
 
   const placeDots = () => {
-    for (const h of latest.current.hotspots) {
-      const dot = dots.current.get(h.id);
-      if (!dot || !stage.current) continue;
-      const { x, y, hidden } = stage.current.project(h.at);
+    const now = stage.current;
+    const host = hostRef.current;
+    if (!now || !host) return;
+    const shown = latest.current.hotspots.filter(({ id }) => dots.current.has(id));
+    const places = shown.map(({ at }) => now.project(at));
+    const apart = spread(places, DOT_SIZE, { width: host.clientWidth, height: host.clientHeight });
+    for (const [i, { id }] of shown.entries()) {
+      const dot = dots.current.get(id)!;
+      const { x, y } = apart[i];
+      const { hidden } = places[i];
       dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       dot.toggleAttribute("data-behind", hidden);
     }
   };
 
   useLayoutEffect(() => {
-    latest.current = { picks: (timeline && playbackHotspots) || hotspots, hotspots, onSelect, ready: status === "ready" };
+    latest.current = { hotspots, onSelect, onTap, ready: status === "ready" };
     placeDots();
   });
 
@@ -145,8 +155,8 @@ export default function Viewport({
         onPick: (point) => {
           const now = latest.current;
           if (!now.ready) return;
-          if (!point) return now.onSelect(null);
-          const hit = nearestHotspot(point, now.picks, PICK_DISTANCE);
+          if (now.onTap) return now.onTap();
+          const hit = point && nearestHotspot(point, now.hotspots, PICK_DISTANCE);
           if (hit) now.onSelect(hit.id);
         },
         onFrame: placeDots,
@@ -258,10 +268,10 @@ export default function Viewport({
         hotspots.map((h, i) => {
           const selected = h.id === selectedId;
           const look = selected
-            ? "size-9 bg-select text-base ring-2 ring-white"
+            ? "size-[36px] bg-select text-base ring-2 ring-white"
             : h.step === place
-              ? "size-8 bg-white text-sm ring-4 ring-white/40 group-hover:size-9"
-              : "size-6 bg-fg text-xs ring-2 ring-black/50 group-hover:size-7";
+              ? "size-[32px] bg-white text-sm ring-4 ring-white/40 group-hover:size-[36px]"
+              : "size-[24px] bg-fg text-xs ring-2 ring-black/50 group-hover:size-[28px]";
           return (
             <button
               key={h.id}
@@ -273,9 +283,8 @@ export default function Viewport({
               type="button"
               aria-label={h.label}
               aria-pressed={selected}
-              // Again on the open part: that plays from the start, or closes what can't be played.
-              onClick={() => onSelect(selected && !h.make ? null : h.id)}
-              className={`group absolute top-0 left-0 grid size-11 place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "pointer-events-none opacity-0 focus-visible:opacity-100" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
+              onClick={() => onSelect(h.id)}
+              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "pointer-events-none opacity-0 focus-visible:opacity-100" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
             >
               <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
                 {numbers?.[h.id] ?? i + 1}

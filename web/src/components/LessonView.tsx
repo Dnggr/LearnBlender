@@ -7,15 +7,16 @@ import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
-import { openPart, stepChange, type OpenPart, type Timeline } from "@/lib/timeline";
+import { hasTapped, saveTapped } from "@/lib/tapped";
+import { buildTimeline, stepChange, type Timeline } from "@/lib/timeline";
 import BottomBar from "./lesson/BottomBar";
+import PartScreen from "./lesson/PartScreen";
 import ScreenList from "./lesson/ScreenList";
 import ScreenText from "./lesson/ScreenText";
 import TopLine from "./lesson/TopLine";
 import { useCalm } from "./lesson/useCalm";
 import { useMoreBelow } from "./lesson/useMoreBelow";
-import PartCard from "./PartCard";
-import ScrubBar from "./viewport/ScrubBar";
+import { isRunning } from "./viewport/ScrubBar";
 import { usePlayer } from "./viewport/usePlayer";
 import Viewport, { dotId } from "./viewport/Viewport";
 
@@ -31,8 +32,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const [at, setAt] = useState(0);
   /** what the step on show changes, from when the learner arrives or asks to see it again */
   const [change, setChange] = useState<Timeline | null>(null);
-  /** the part the learner tapped; it takes the place of the step's text until it is closed */
-  const [open, setOpen] = useState<OpenPart | null>(null);
+  /** the part the learner tapped, and its animation if it has one; it takes the place of the step's text until it is closed */
+  const [open, setOpen] = useState<{ part: Hotspot; timeline: Timeline | null } | null>(null);
+  /** whether to say that the numbers can be tapped: until one was */
+  const [cue, setCue] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const [hintsShown, setHintsShown] = useState(0);
   /** whether the viewer has a picture; an animation waits for it */
@@ -46,26 +49,24 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const label = labelOf(screen, screens);
   const place = placeOf(screen);
   const stepId = screen.kind === "step" ? screen.stepId : null;
-  /** the step whose model is on show; null is the finished model, or that of the exercise */
-  const shownId = open ? open.on : stepId;
-  const shown = lesson.steps.find((s) => s.id === shownId);
+  /** null when the picture is the finished model, or that of the exercise */
+  const step = lesson.steps.find((s) => s.id === stepId);
   const exercise = useMemo(() => (screen.kind === "exercise" ? exerciseFrame(lesson) : null), [lesson, screen]);
-  const frame = useMemo(() => exercise ?? frameForStep(lesson, shownId), [lesson, exercise, shownId]);
+  const frame = useMemo(() => exercise ?? frameForStep(lesson, stepId), [lesson, exercise, stepId]);
   // Only a step has numbers. The other screens have nothing to do on the model.
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
-  const part = lesson.hotspots.find((h) => h.id === open?.id);
+  const part = open?.part;
 
   const timeline = open ? open.timeline : change;
   const player = usePlayer(timeline, {
-    autoplay: ready,
+    ready,
     repeats: open !== null && !calm,
-    // The viewer goes back to the learner's own step.
-    onDone: () => setOpen((now) => now && { ...now, on: stepId }),
+    // A step has one action, and its picture shows that before and after.
+    inSteps: open !== null && calm,
   });
-  /** the shape an animation shows, to know which parts can be tapped */
-  const playingModel = player.status === "done" ? undefined : timeline?.actions[player.index].from.model;
-  const playingSpots = useMemo(() => (stepId && playingModel ? hotspotsForModel(lesson, playingModel) : NO_SPOTS), [lesson, stepId, playingModel]);
+  /** whether an animation of the open part is on the picture; then a tap on that plays and pauses */
+  const playing = open !== null && timeline !== null && player.status !== "done";
 
   const show = (index: number) => {
     const next = screens[index];
@@ -75,7 +76,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   };
 
   // Come back to the screen from last time.
-  const comeBack = useEffectEvent(() => show(screenAt(screens, loadStep(lesson.id, screens.map(placeOf)))));
+  const comeBack = useEffectEvent(() => {
+    setCue(!hasTapped());
+    show(screenAt(screens, loadStep(lesson.id, screens.map(placeOf))));
+  });
   // eslint-disable-next-line react-hooks/set-state-in-effect -- the server can't know what this browser saved
   useEffect(() => comeBack(), [lesson]);
 
@@ -91,16 +95,20 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     if (hadFocus && document.activeElement === document.body) (fromBar ? bar.current!.querySelector<HTMLElement>("[data-forward]") : text.current)!.focus();
   };
 
-  const openCard = (hotspot: Hotspot) => {
+  /** Opens a part, which plays at once. The part that is open starts again. */
+  const openPart = (id: string) => {
+    const hotspot = lesson.hotspots.find((h) => h.id === id)!;
     flushSync(() => {
-      setOpen(openPart(lesson, hotspot, stepId, open));
+      setOpen({ part: hotspot, timeline: buildTimeline(lesson, hotspot) });
       setChange(null);
+      setCue(false);
     });
+    saveTapped();
     text.current!.scrollTop = 0;
   };
 
-  /** Goes back to the step. The button that had the focus may go with the card, and then the part's number gets it. */
-  const closeCard = () => {
+  /** Goes back to the step. The button that had the focus goes, and then the part's number gets it. */
+  const closePart = () => {
     const hadFocus = document.activeElement !== document.body;
     flushSync(() => setOpen(null));
     text.current!.scrollTop = 0;
@@ -108,10 +116,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     ((part && document.getElementById(dotId(part.id))) ?? text.current!).focus({ preventScroll: true });
   };
 
-  const select = (id: string | null) => {
-    const hotspot = lesson.hotspots.find((h) => h.id === id);
-    if (hotspot) openCard(hotspot);
-    else if (open) closeCard();
+  /** The button goes with the last hint, and then the text gets the focus. */
+  const showHint = () => {
+    const hadFocus = document.activeElement !== document.body;
+    flushSync(() => setHintsShown(hintsShown + 1));
+    if (hadFocus && document.activeElement === document.body) text.current!.focus({ preventScroll: true });
   };
 
   /** The list covers the model, so nothing plays behind it. */
@@ -122,7 +131,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   };
 
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
-    if (e.key === "Escape" && open) closeCard();
+    // With the list open, Esc is for that.
+    if (e.key === "Escape" && open && !listOpen) closePart();
   });
   useEffect(() => {
     const listener = (e: KeyboardEvent) => onKeyDown(e);
@@ -136,59 +146,64 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     <main className="flex min-h-0 flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
       <TopLine label={label} progress={at / (screens.length - 1)} onOpenList={openList} />
       <div className="flex min-h-0 flex-1 flex-col beside:flex-row lg:flex-row">
-        <Viewport
-          buildUrl={buildUrl(lesson)}
-          frame={frame}
-          outline={shown?.mode === "object"}
-          ghost={shown ? lesson.goal.model : null}
-          highlight={timeline ? undefined : part?.faces}
-          hotspots={spots}
-          selectedId={open?.id ?? null}
-          place={place}
-          showMode={stepId !== null}
-          spin={screen.kind === "start" && !calm}
-          calm={calm}
-          onSelect={select}
-          playback={timeline && { timeline, player, of: open ? "part" : "step" }}
-          playbackHotspots={playingSpots}
-          onReady={setReady}
-          numbers={numbers}
-          label={
-            part
-              ? `3D model: how to make this part, ${part.label}`
-              : exercise
-                ? `3D model of the ${exerciseName(lesson)} to build`
-                : stepId
-                  ? `3D model at step ${stepNumber(stepId)}`
-                  : `3D model: ${lesson.goal.caption}`
-          }
-          // The same share on every screen, so the model keeps its size and place.
-          className="min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-[1_1_0px] lg:flex-[1_1_0px]"
-        />
+        {/* On a phone this box is not there, so the picture stays as high when the line under it goes. */}
+        <div className="contents beside:flex beside:min-w-0 beside:flex-1 beside:flex-col lg:flex lg:min-w-0 lg:flex-1 lg:flex-col">
+          <Viewport
+            buildUrl={buildUrl(lesson)}
+            frame={frame}
+            outline={step?.mode === "object"}
+            ghost={step ? lesson.goal.model : null}
+            highlight={timeline ? undefined : part?.faces}
+            hotspots={spots}
+            selectedId={part?.id ?? null}
+            place={place}
+            showMode={stepId !== null}
+            spin={screen.kind === "start" && !calm}
+            calm={calm}
+            onSelect={openPart}
+            onTap={playing ? (isRunning(player) ? player.pause : player.play) : undefined}
+            playback={timeline && { timeline, player, of: open ? "part" : "step" }}
+            onReady={setReady}
+            numbers={numbers}
+            label={
+              part
+                ? `3D model: how to make this part, ${part.label}`
+                : exercise
+                  ? `3D model of the ${exerciseName(lesson)} to build`
+                  : stepId
+                    ? `3D model at step ${stepNumber(stepId)}`
+                    : `3D model: ${lesson.goal.caption}`
+            }
+            // The same share on every screen, so the model keeps its size and place.
+            className="min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-1 lg:flex-1"
+          />
+          {cue && ready && spots.length > 0 && <p className="shrink-0 bg-head px-4 py-2 text-sm">Tap a number to see how that part is made.</p>}
+        </div>
         <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-panel beside:flex-[0_0_50%] lg:flex-[0_0_26rem]">
+          {/* Said once for each screen and each action. */}
           <p role="status" className="sr-only">
-            {label}
+            {!part ? label : playing ? `${part.label}, ${player.index + 1} of ${timeline.actions.length}: ${timeline.actions[player.index].text}` : `${part.label}. ${part.how}`}
           </p>
-          {part && timeline && <ScrubBar timeline={timeline} player={player} />}
           <div ref={text} role="region" aria-label={part ? "How to make this part" : label} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:-outline-offset-2">
             <div className="mx-auto w-full max-w-2xl px-4 pt-3 lg:px-6 lg:pt-6">
               {part ? (
-                <PartCard
+                <PartScreen
                   key={part.id}
                   hotspot={part}
                   number={numbers[part.id]}
+                  timeline={timeline}
                   player={player}
+                  calm={calm}
                   stepNumber={part.step === stepId ? 0 : stepNumber(part.step)}
-                  size="panel"
                   onGoToStep={(id) => goTo(screenAt(screens, id))}
-                  onClose={closeCard}
+                  onClose={closePart}
                 />
               ) : (
                 <ScreenText
                   lesson={lesson}
                   screen={screen}
                   hintsShown={hintsShown}
-                  onShowHint={() => setHintsShown(hintsShown + 1)}
+                  onShowHint={showHint}
                   onWatchAgain={ready && stepId && stepChange(lesson, stepId) ? () => setChange(stepChange(lesson, stepId)) : undefined}
                 />
               )}
@@ -196,14 +211,15 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
               <div className="h-4" />
             </div>
           </div>
-          {/* While a part is open, both go back to the step the learner was on. */}
           <BottomBar
             ref={bar}
             more={more}
             first={at === 0}
             last={at === screens.length - 1}
-            onBack={() => (open ? closeCard() : goTo(at - 1))}
-            onNext={() => (open ? closeCard() : goTo(at + 1))}
+            closesTo={part && (screen.kind === "step" ? `step ${screen.number}` : "the lesson")}
+            onClose={closePart}
+            onBack={() => goTo(at - 1)}
+            onNext={() => goTo(at + 1)}
           />
         </div>
       </div>

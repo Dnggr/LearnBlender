@@ -1,12 +1,10 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { movedFaces, shapePositions, type Build } from "@/lib/build";
-import type { Box } from "@/lib/cardPlace";
+import type { View } from "@/lib/frames";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
 import { arrowGroup, COLOR, floorLines } from "./drawing";
 import { createModel, type Look } from "./model";
-
-export type ViewName = "above" | "below" | "top" | "front";
 
 export interface Stage {
   setBuild(build: Build | null): void;
@@ -17,37 +15,21 @@ export interface Stage {
   show(look: Look, to?: Look, mix?: number): void;
   /** The shape drawn over the model in dashes, only where the two differ. */
   setGhost(shape: string | null): void;
-  /**
-   * With a look, the picture left of `split` (0 to 1 of its width) shows `before` and the rest what `show` was given,
-   * from the same camera. Null ends it.
-   */
-  setCompare(before: Look | null, split: number): void;
   /** Arrows from the middle of each face that moves between two looks to where it goes. Null takes them away. */
   setArrows(from: Look | null, to?: Look): void;
-  /** Sees through the faces, so every edge shows. */
-  setWire(on: boolean): void;
   /** Glides there in 0.6 s. `instant`, or reduced motion, jumps. */
-  look(view: ViewName, instant?: boolean): void;
+  look(view: View, instant?: boolean): void;
   /**
    * Puts the camera part way (`mix`) between two views, for an animation. When the learner turns the model, their
    * angle stays until the views are two different ones again. With reduced motion it jumps. Null ends the animation.
    */
-  turn(from: ViewName | null, to?: ViewName, mix?: number): void;
+  turn(from: View | null, to?: View, mix?: number): void;
   /** Turns the camera slowly round the model, until the learner turns it. */
   setSpin(on: boolean): void;
   /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
   isTurned(): boolean;
-  /** Whether the camera looks up at the model. */
-  isBelow(): boolean;
   /** Where a point is on screen, and whether the model is in front of it. */
   project(at: Vec3): { x: number; y: number; hidden: boolean };
-  /** Where a part is on the shape that shows now, for its faces and the place it has when finished. */
-  partAt(groups: string[] | undefined, at: Vec3): Vec3;
-  /**
-   * The boxes on screen round what changes in the look or the blend on show, and round each face of the model, and
-   * where `at` is. While the camera moves by itself, all of them are as they will be when it stops.
-   */
-  boxes(at: Vec3): { change: Box[]; model: Box[]; at: { x: number; y: number } };
   dispose(): void;
 }
 
@@ -75,12 +57,9 @@ interface Pose {
 
 /** In front, to the right and above, as Blender's default view is. */
 const ABOVE = new THREE.Vector3(0.5, 0.5, 1).normalize();
-/** Straight down is a hair off, because the camera needs to know which way is up. */
-const VIEW_DIRS: Record<ViewName, THREE.Vector3> = {
+const VIEW_DIRS: Record<View, THREE.Vector3> = {
   above: ABOVE,
   below: new THREE.Vector3(ABOVE.x, -ABOVE.y, ABOVE.z),
-  top: new THREE.Vector3(0, 1, 0.001).normalize(),
-  front: new THREE.Vector3(0, 0, 1),
 };
 
 /** The three.js side of the viewer. The padding of `host` is room the model stays out of. Throws if WebGL is unavailable. */
@@ -101,11 +80,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const floor = new THREE.Group();
   floor.add(...floorLines());
   const model = createModel(renderer.getPixelRatio());
-  /** what the picture is compared with */
-  const other = createModel(renderer.getPixelRatio());
-  const models = [model, other];
   const arrows = arrowGroup();
-  world.add(floor, ...models.map(({ group }) => group), arrows.group);
+  world.add(floor, model.group, arrows.group);
   world.updateMatrixWorld(true);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
@@ -116,25 +92,21 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   controls.autoRotateSpeed = SPIN_SPEED;
 
   let build: Build | null = null;
-  let wire = false;
-  let compare: { before: Look; split: number } | null = null;
 
   /* the camera ----------------------------------------------------------- */
-  let view: ViewName = "above";
+  let view: View = "above";
   /** around every shape of the lesson, so the picture does not jump between steps */
   const bounds = new THREE.Box3();
   let fit = 1;
   /** the part of the host that is not padding, in pixels */
   let free = { width: 1, height: 1 };
-  /** all of the host */
-  let size = { width: 1, height: 1 };
   /** a camera movement in progress */
   let glide: { start: number; from: Pose; to: Pose } | null = null;
   /**
    * The two views an animation is between. `taken` is whether the learner has turned the model since:
    * then the camera is theirs.
    */
-  let ride: { views: [ViewName, ViewName]; from: Pose; to: Pose; taken: boolean } | null = null;
+  let ride: { views: [View, View]; from: Pose; to: Pose; taken: boolean } | null = null;
 
   let spin = false;
   /** whether the angle is the learner's own */
@@ -146,7 +118,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   };
 
   /** The distance at which the whole lesson fits when seen from a view. */
-  const fitDistance = (from: ViewName = view): number => {
+  const fitDistance = (from: View = view): number => {
     const dir = VIEW_DIRS[from];
     const center = bounds.getCenter(new THREE.Vector3());
     const right = new THREE.Vector3().crossVectors(camera.up, dir).normalize();
@@ -164,7 +136,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   const home = () => bounds.getCenter(new THREE.Vector3());
 
-  const homePose = (from: ViewName): Pose => {
+  const homePose = (from: View): Pose => {
     const at = new THREE.Spherical().setFromVector3(VIEW_DIRS[from]);
     at.radius = fitDistance(from);
     return { at, target: home() };
@@ -190,7 +162,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   };
 
   /** Makes a view the current one, without moving the camera there. */
-  const setView = (next: ViewName) => {
+  const setView = (next: View) => {
     view = next;
     fit = fitDistance();
     setLimits();
@@ -230,7 +202,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     else requestDraw();
   };
 
-  const turn = (from: ViewName, to: ViewName, mix: number) => {
+  const turn = (from: View, to: View, mix: number) => {
     if (bounds.isEmpty()) return;
     const [before, calm] = [ride, reducedMotion()];
     if (calm) mix = mix > 0 ? 1 : 0;
@@ -266,23 +238,6 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   /* drawing: only when something changed --------------------------------- */
   let raf = 0;
   let drawnAt = 0;
-  /** The same picture twice, each time only one side of the line, with another model in it. */
-  const drawHalves = (split: number) => {
-    const [width, height] = [host.clientWidth, host.clientHeight];
-    const line = Math.round(width * split);
-    renderer.setScissorTest(true);
-    const drawHalf = (half: typeof model, left: number, right: number) => {
-      if (right <= left) return;
-      for (const each of models) each.group.visible = each === half;
-      renderer.setScissor(left, 0, right - left, height);
-      renderer.render(scene, camera);
-    };
-    drawHalf(other, 0, line);
-    drawHalf(model, line, width);
-    renderer.setScissorTest(false);
-    model.group.visible = true;
-    other.group.visible = false;
-  };
   const draw = () => {
     raf = 0;
     moveGlide();
@@ -293,9 +248,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     drawnAt = now;
     if (controls.autoRotate) requestDraw(); // a press holds the spin without a "change"
     floor.visible = camera.position.y > 0; // from below, the floor would lie over the model
-    for (const each of compare ? models : [model]) each.updateOutline(camera);
-    if (compare) drawHalves(compare.split);
-    else renderer.render(scene, camera);
+    model.updateOutline(camera);
+    renderer.render(scene, camera);
     events.onFrame();
   };
   function requestDraw() {
@@ -309,7 +263,6 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     const { paddingLeft, paddingRight, paddingTop, paddingBottom } = getComputedStyle(host);
     const [left, right, top, bottom] = [paddingLeft, paddingRight, paddingTop, paddingBottom].map(parseFloat);
     free = { width: Math.max(1, width - left - right), height: Math.max(1, height - top - bottom) };
-    size = { width, height };
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // Moves the middle of the picture to the middle of the free part.
@@ -332,7 +285,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   /* clicking the model ---------------------------------------------------- */
   const raycaster = new THREE.Raycaster();
-  const firstHit = (of = model) => (of === other || of.group.visible ? raycaster.intersectObject(of.faces, false)[0] : undefined);
+  const firstHit = () => (model.group.visible ? raycaster.intersectObject(model.faces, false)[0] : undefined);
   /** `tap` turns false when it can't be a tap any more, `moved` true when it turns or moves the model */
   let press: { id: number; x: number; y: number; tap: boolean; moved: boolean } | null = null;
   const onDown = (e: PointerEvent) => {
@@ -361,7 +314,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     const box = canvas.getBoundingClientRect();
     const at = new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2);
     raycaster.setFromCamera(at, camera);
-    const hit = firstHit(compare && e.clientX - box.left < box.width * compare.split ? other : model);
+    const hit = firstHit();
     events.onPick(hit ? hit.point.toArray() : null);
   };
   const onCancel = () => {
@@ -374,29 +327,10 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   canvas.addEventListener("wheel", takeOver, { passive: true });
   canvas.addEventListener("webglcontextlost", events.onContextLost);
 
-  /** the camera as it will be after a movement in progress */
-  const ahead = camera.clone();
-  const cameraAtRest = () => {
-    const turning = ride && !ride.taken && ride.views[0] !== ride.views[1];
-    const goal = glide?.to ?? (turning ? ride!.to : null);
-    if (!goal) return camera;
-    ahead.copy(camera);
-    ahead.position.setFromSpherical(goal.at).add(goal.target);
-    ahead.lookAt(goal.target);
-    ahead.updateMatrixWorld();
-    return ahead;
-  };
-
-  const toScreen = (at: Vec3, from = camera) => {
-    const { x, y } = new THREE.Vector3(...blenderToThree(at)).project(from);
-    return { x: ((x + 1) / 2) * size.width, y: ((1 - y) / 2) * size.height };
-  };
-
   return {
     setBuild(next) {
       build = next;
-      compare = null;
-      models.forEach((each) => each.setBuild(next));
+      model.setBuild(next);
       ride = null;
       arrows.set([]);
       bounds.makeEmpty();
@@ -412,23 +346,12 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       requestDraw();
     },
     setGhost(shape) {
-      models.forEach((each) => each.setGhost(shape));
-      requestDraw();
-    },
-    setCompare(before, split) {
-      if (before && before !== compare?.before) other.show(before);
-      compare = before && { before, split };
-      other.group.visible = false; // only `drawHalves` shows it
+      model.setGhost(shape);
       requestDraw();
     },
     setArrows(from, to) {
       if (!build) return;
       arrows.set(from && to ? movedFaces(build, shapePositions(build, from.model), shapePositions(build, to.model)) : []);
-      requestDraw();
-    },
-    setWire(on) {
-      wire = on;
-      models.forEach((each) => each.setWire(on));
       requestDraw();
     },
     look(next, instant = false) {
@@ -445,31 +368,16 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       requestDraw();
     },
     isTurned: () => turned,
-    partAt: model.partAt,
-    boxes(at) {
-      const from = cameraAtRest();
-      const around = (points: number[]): Box => {
-        const box = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
-        for (let i = 0; i < points.length; i += 3) {
-          const { x, y } = toScreen([points[i], points[i + 1], points[i + 2]], from);
-          box.left = Math.min(box.left, x);
-          box.right = Math.max(box.right, x);
-          box.top = Math.min(box.top, y);
-          box.bottom = Math.max(box.bottom, y);
-        }
-        return box;
-      };
-      return { change: model.changes().map(around), model: model.outlines().map(around), at: toScreen(at, from) };
-    },
-    isBelow: () => camera.position.y < controls.target.y,
     project(at) {
       const point = new THREE.Vector3(...blenderToThree(at));
+      const onScreen = point.clone().project(camera);
       const toPoint = point.clone().sub(camera.position);
       const distance = toPoint.length();
       raycaster.set(camera.position, toPoint.normalize());
-      const hit = wire ? undefined : firstHit();
+      const hit = firstHit();
       return {
-        ...toScreen(at),
+        x: ((onScreen.x + 1) / 2) * host.clientWidth,
+        y: ((1 - onScreen.y) / 2) * host.clientHeight,
         hidden: hit !== undefined && hit.distance < distance - 0.02,
       };
     },

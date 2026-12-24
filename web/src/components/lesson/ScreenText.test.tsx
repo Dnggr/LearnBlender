@@ -3,11 +3,10 @@ import { describe, expect, it } from "vitest";
 import { screensOf, type Screen } from "@/lib/flow";
 import { hotspotsForModel } from "@/lib/hotspots";
 import { LESSONS, type Hotspot, type Lesson } from "@/lib/lessons";
-import PartCard from "../PartCard";
-import type { Player } from "../viewport/usePlayer";
+import { buildTimeline } from "@/lib/timeline";
+import type { Player, PlayerStatus } from "../viewport/usePlayer";
+import PartScreen from "./PartScreen";
 import ScreenText from "./ScreenText";
-
-const idle: Player = { status: "idle", index: 0, partWay: false, play() {}, pause() {}, seek() {}, replay() {}, subscribe: () => () => {} };
 
 /** The words on a page, without the tags. */
 const words = (html: string) =>
@@ -23,8 +22,13 @@ const squash = (text: string) => text.replace(/\s+/g, " ");
 
 const htmlOf = (lesson: Lesson, screen: Screen, hintsShown = lesson.hints.length) =>
   renderToStaticMarkup(<ScreenText lesson={lesson} screen={screen} hintsShown={hintsShown} onShowHint={() => {}} />);
-const partHtml = (hotspot: Hotspot) =>
-  renderToStaticMarkup(<PartCard hotspot={hotspot} number={1} stepNumber={1} player={idle} size="panel" onGoToStep={() => {}} onClose={() => {}} />);
+/** The text area of an open part while one of its actions shows, or after it was watched. */
+const partHtml = (lesson: Lesson, hotspot: Hotspot, status: PlayerStatus = "playing", index = 0, stepNumber = 0) => {
+  const player: Player = { status, index, play() {}, pause() {}, seek() {}, replay() {}, subscribe: () => () => {} };
+  return renderToStaticMarkup(
+    <PartScreen hotspot={hotspot} number={1} timeline={buildTimeline(lesson, hotspot)} player={player} calm={false} stepNumber={stepNumber} onGoToStep={() => {}} onClose={() => {}} />,
+  );
+};
 
 /** What this test looks for on a screen, and what is not text for the learner on this site. A new key must join one of them. */
 const SHOWN = {
@@ -32,7 +36,7 @@ const SHOWN = {
   goal: ["caption"],
   step: ["text", "key", "menu"],
   hotspot: ["label", "how", "key", "menu", "make"],
-  action: ["text"],
+  action: ["text", "keys"],
   mistake: ["problem", "fix"],
   check: ["label"],
   card: ["q", "a"],
@@ -42,8 +46,7 @@ const NOT_TEXT = {
   goal: ["model"],
   step: ["id", "model", "mode", "selectMode", "select", "view"],
   hotspot: ["id", "at", "also", "models", "faces", "step"],
-  // the text of an action names its keys too; Task 2 shows them as key caps
-  action: ["keys", "model", "mode", "selectMode", "select", "together", "view", "seconds", "main"],
+  action: ["model", "mode", "selectMode", "select", "together", "view", "seconds", "main"],
   mistake: [],
   // `rule` and the rest are for the extension, which also shows the hint
   check: null,
@@ -57,6 +60,9 @@ const expectKnown = (kind: keyof typeof SHOWN, value: object) => {
 describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screens of %s", (_, lesson) => {
   const screens = screensOf(lesson);
   const find = (kind: Screen["kind"]) => screens.find((screen) => screen.kind === kind)!;
+  const showsKeys = (html: string, keys: string[] = []) => {
+    for (const key of keys) expect(html).toContain(`>${key}</kbd>`);
+  };
   const shows = (html: string, texts: (string | undefined)[]) => {
     const page = words(html);
     for (const text of texts) if (text) expect(page).toContain(squash(text));
@@ -82,7 +88,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     for (const [i, step] of lesson.steps.entries()) {
       const html = htmlOf(lesson, screens[i + 1]);
       shows(html, [step.text, step.menu]);
-      for (const key of step.key?.split(" + ") ?? []) expect(html).toContain(`>${key}</kbd>`);
+      showsKeys(html, step.key?.split(" + "));
     }
   });
 
@@ -92,7 +98,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
 
   it("shows the exercise with the way to its starter, the manual, the checks and the hints", () => {
     const html = htmlOf(lesson, find("exercise"));
-    shows(html, [lesson.exercise, ...lesson.checks.map(({ label }) => label), ...lesson.hints, "Load starter file"]);
+    shows(html, [lesson.exercise, ...lesson.checks.map(({ label }) => label), ...lesson.hints, "Load starter file", "Check my work", "Send to site"]);
     expect(html).toContain('href="/extension"');
     expect(html).toContain(`href="${lesson.manual}"`);
   });
@@ -109,11 +115,44 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     expect(html.match(/ hidden=""/g)).toHaveLength(lesson.cards.length);
   });
 
-  it("has a number on some step for each part, and tells how each is made", () => {
+  it("has a number on some step for each part", () => {
     for (const hotspot of lesson.hotspots) {
       expect(lesson.steps.some(({ model }) => hotspotsForModel(lesson, model).includes(hotspot)), hotspot.id).toBe(true);
-      shows(partHtml(hotspot), [hotspot.label, hotspot.how, hotspot.menu, ...(hotspot.make ?? []).map(({ text }) => text)]);
     }
+  });
+
+  it("shows each action of a part alone with its keys, and why it works at the end", () => {
+    for (const hotspot of lesson.hotspots) {
+      hotspot.make?.forEach((action, i) => {
+        const html = partHtml(lesson, hotspot, "playing", i);
+        shows(html, [hotspot.label, action.text]);
+        showsKeys(html, action.keys);
+        expect(html.match(/<kbd/g) ?? []).toHaveLength(action.keys?.length ?? 0);
+        expect(words(html)).not.toContain(squash(hotspot.how));
+      });
+      const end = partHtml(lesson, hotspot, hotspot.make ? "done" : "idle", (hotspot.make?.length ?? 1) - 1);
+      shows(end, [hotspot.label, hotspot.how, hotspot.menu]);
+      showsKeys(end, hotspot.key?.split(" + "));
+    }
+  });
+});
+
+describe("an open part", () => {
+  const lesson = LESSONS.find(({ id }) => id === "2-03-extrude")!;
+  const leg = lesson.hotspots.find(({ id }) => id === "leg")!;
+
+  it("offers Watch again and its step only at the end", () => {
+    const [during, after] = [partHtml(lesson, leg, "playing", 1, 6), partHtml(lesson, leg, "done", 4, 6)];
+    for (const button of ["Watch again", "Go to step 6"]) {
+      expect(during).not.toContain(button);
+      expect(after).toContain(button);
+    }
+    expect(during).toContain('aria-label="Pause"');
+    expect(partHtml(lesson, leg, "paused", 1)).toContain('aria-label="Play"');
+  });
+
+  it("does not offer the step the learner is on", () => {
+    expect(partHtml(lesson, leg, "done", 4, 0)).not.toContain("Go to step");
   });
 });
 
