@@ -6,10 +6,10 @@
     "checker.py": "fc0e694555a018e1e15f98636be9c92732fd3d37ed5172943138590eea3b4349",
     "config.json": "e8ce4a3d375dfd8544887422b0299ae8a63af64ee6d45f913e2a08699e71fb84",
     "lessons.py": "d29a90f70303b6b8ab2f10874372e49b5fe3868ea6ad93ea8c97f70fd9dcae0f",
-    "lessons/2-03-extrude.json": "f4eed34962519898ccc2cc0174415b7af3b7e5dde139cfc98459bd3e52eeeadd",
+    "lessons/2-03-extrude.json": "1f7767f9d1cbcdad9bedbcc155a9d3ca925b95a23444d5978ea24e47f07596ad",
     "lessons/assets/2-03-extrude/starter.blend": "1474b503defea8ebc2cb668bf0d343e6ab239d90289139d8f7fdcbd3745df345",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rules.py": "f1fc643ae9a77047aacbf4b848a49ced47f59032351655dcae26a3c24db772ff",
+    "rules.py": "cc76b1278f2d62559f07d5e30d11230c47ebca9051c1651d54f1d5f15e402772",
     "ui.py": "5d4734d185b5ddd03f199b950c1c4d5b1f3e57b3bcf0f0c9611311af4029c838"
   }
 }

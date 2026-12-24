@@ -40,10 +40,11 @@ interface YourTurnProps {
   lesson: Lesson;
   /** whether the viewer shows the exercise's model now */
   showing: boolean;
-  onShowModel(): void;
+  /** shows that model, or goes back to the finished one */
+  onToggleModel(): void;
 }
 
-export function YourTurn({ lesson, showing, onShowModel }: YourTurnProps) {
+export function YourTurn({ lesson, showing, onToggleModel }: YourTurnProps) {
   const [passed, setPassed] = useState(false);
   useEffect(() => {
     const read = () => setPassed(lesson.id in loadProgress());
@@ -63,8 +64,8 @@ export function YourTurn({ lesson, showing, onShowModel }: YourTurnProps) {
       )}
       <p className="mt-3 leading-relaxed">{lesson.exercise}</p>
       {lesson.exerciseModel && (
-        <button type="button" aria-pressed={showing} onClick={onShowModel} className="btn btn-ghost mt-4 min-h-11 px-5">
-          {showing ? `Showing the ${exerciseName(lesson)}` : `See the ${exerciseName(lesson)} in 3D`}
+        <button type="button" aria-pressed={showing} onClick={onToggleModel} className={`btn btn-ghost mt-4 min-h-11 px-5 ${showing ? "ring-2 ring-accent" : ""}`}>
+          See the {exerciseName(lesson)} in 3D
         </button>
       )}
       <h3 className="mt-6 font-semibold">What the extension will check</h3>

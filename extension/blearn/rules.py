@@ -71,8 +71,11 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
     """Limit how much of the object, seen from above, is at its highest level.
 
     A flat table top is all at one height, so it covers 100%. With a backrest,
-    only the backrest's upper side is at the highest level. Like the other
-    rules, this one ignores vertices without a face.
+    only the backrest's upper side is at the highest level. Like
+    ground_contacts, this ignores vertices without a face.
+
+    The limit has a slack of 0.1%, so rounding errors, which change when the
+    object is rotated, can't decide a shape that is exactly at the limit.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -93,13 +96,15 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
                 top += area
         if total == 0:
             return False, f'"{name}" has no faces that point up'
-        if top / total <= at_most:
+        if top / total <= at_most + 0.001:
             return OK
-        # Round up, so the message never says "covers 25%, needs 25% or less".
+        # Rounded up and down, so the first number is always the larger one. The
+        # 0.01 keeps a rounding error from turning 25% into 26%, or 29% into 28%.
         covered = math.ceil(100 * top / total - 0.01)
+        limit = math.floor(100 * at_most + 0.01)
         return False, (
             f"The highest part covers {covered}% of the object seen from above, "
-            f"needs {round(100 * at_most)}% or less"
+            f"needs {limit}% or less"
         )
 
 

@@ -48,6 +48,7 @@ class CheckerTests(unittest.TestCase):
     def test_real_lesson_other_benches_pass(self):
         for options in (
             {"backrest": "middle"},
+            {"backrest": "edge and side"},
             {"location": (3, -2, 1.5), "rotation_z": 0.6},
         ):
             with self.subTest(options):
@@ -63,8 +64,18 @@ class CheckerTests(unittest.TestCase):
         scenes.make_table(name="Bench")
         self.assert_only_failure(
             "top_coverage",
-            "The highest part covers 100% of the object seen from above, needs 25% or less",
+            "The highest part covers 100% of the object seen from above, needs 20% or less",
         )
+
+    def test_real_lesson_both_edges_raised(self):
+        for turn in (0, 0.6, 1.5, 2.2):
+            with self.subTest(turn):
+                scenes.reset()
+                scenes.make_bench(backrest="both edges", rotation_z=turn)
+                self.assert_only_failure(
+                    "top_coverage",
+                    "The highest part covers 25% of the object seen from above, needs 20% or less",
+                )
 
     def test_correct_bench_with_the_wrong_name_gets_only_the_rename_hint(self):
         scenes.make_bench(name="Slab")

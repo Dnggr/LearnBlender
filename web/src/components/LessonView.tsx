@@ -61,9 +61,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     select(null);
   };
 
-  const showExerciseModel = () => {
+  const toggleExerciseModel = () => {
     showStep(null);
-    setShowExercise(true);
+    setShowExercise(!showExercise);
   };
 
   /** From the list: a part that is not on the current model is shown on one that has it. */
@@ -133,7 +133,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
               </p>
               {(step || exerciseModel) && (
                 <button type="button" onClick={() => showStep(null)} className="btn btn-ghost absolute top-1.5 right-3 min-h-11 px-4 text-sm">
-                  Finished model
+                  {exerciseModel ? "Model from the steps" : "Finished model"}
                 </button>
               )}
               {spots.length === 0 && !exerciseModel && (
@@ -161,7 +161,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           </div>
 
           <div className="mt-4 md:order-2">
-            <p className="text-sm text-muted">Tap a part to see how to make it. Drag the model to turn it.</p>
+            <p className="text-sm text-muted">
+              {exerciseModel
+                ? "Drag the model to turn it. The parts below are on the model from the steps."
+                : "Tap a part to see how to make it. Drag the model to turn it."}
+            </p>
             <ul className="mt-1.5 grid sm:grid-cols-2 sm:gap-x-4">
               {lesson.hotspots.map((h) => (
                 <li key={h.id}>
@@ -255,7 +259,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             </ul>
           </Section>
 
-          <YourTurn lesson={lesson} showing={exerciseModel !== undefined} onShowModel={showExerciseModel} />
+          <YourTurn lesson={lesson} showing={exerciseModel !== undefined} onToggleModel={toggleExerciseModel} />
           <Hints hints={lesson.hints} />
           <ReviewCards cards={lesson.cards} />
         </div>

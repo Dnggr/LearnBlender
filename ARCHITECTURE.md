@@ -102,7 +102,7 @@ Files in `lessons/assets/2-03-extrude/`:
 ## Rules worth knowing
 
 - `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that.
-- `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less. A flat table is 100%, the bench 12.5%.
+- `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less, with a slack of 0.1%. A flat table is 100%, the bench 12.5%. In 2-03 the limit is 0.2, because pulling up both long edges gives exactly 25%. Don't set a limit that a likely mistake lands on.
 - Both ignore vertices that belong to no face.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 

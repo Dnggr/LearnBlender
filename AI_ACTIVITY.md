@@ -146,11 +146,12 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - A fifth rule, `top_coverage`, which a flat table fails. The table from the steps, renamed Bench, passes the other four checks and fails this one.
 - `bench.glb` and a "See the bench in 3D" button in Your turn, which uses the viewer already on the page.
 - The solution script proves that the bench passes, a three-legged bench fails only the legs check, and the renamed table fails only the backrest check.
+- After review: the backrest limit is 20% with a small slack. Pulling up both long edges covers exactly 25%, and at a 25% limit it passed or failed depending on the rotation.
 - The solution script replaces an old `starter.blend` that the running Blender can't read (X-4). It compares names, shapes and materials, not the order Blender stores them in.
 
 **Tested**
 
-- 68 extension tests pass in Blender 5.3.1 and in 5.2.6 LTS, both in background mode. 27 root tests and 75 web tests pass. Lint and the production build are clean.
+- 73 extension tests pass in Blender 5.3.1 and in 5.2.6 LTS, both in background mode. 27 root tests and 75 web tests pass. Lint and the production build are clean.
 - X-4: in a scratch copy, 5.2.6 and 5.3.1 each kept a starter file saved by the other. Both replaced an unreadable one. A moved point, another roughness and another material or object name each caused a rebuild.
-- The production build was driven in Chrome at 1280 x 800 and 360 x 740: showing the bench, leaving it by a step, a part and "Finished model", and `/r` with a failing and a passing link.
+- The production build was driven in Chrome at 1280 x 800 and 360 x 740: showing the bench, leaving it by its own button, a step, a part and "Model from the steps", and `/r` with a failing and a passing link.
 - Not tested: a person building the bench in a Blender window, a real phone, Safari and Firefox.

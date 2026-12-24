@@ -8,7 +8,8 @@ from blearn import rules
 
 NAME = "Table"
 MISSING = 'No object named "Table" in this scene'
-FLAT_TOP = "The highest part covers 100% of the object seen from above, needs 25% or less"
+FLAT_TOP = "The highest part covers 100% of the object seen from above, needs 20% or less"
+TURNS = (0, 0.6, 1.5, 2.2)  # float noise differs with the rotation
 
 
 def mesh_rule_results():
@@ -17,7 +18,7 @@ def mesh_rule_results():
         "scale_applied": rules.scale_applied(bpy.context, NAME),
         "no_ngons": rules.no_ngons(bpy.context, NAME),
         "ground_contacts": rules.ground_contacts(bpy.context, NAME, count=4),
-        "top_coverage": rules.top_coverage(bpy.context, NAME, at_most=0.25),
+        "top_coverage": rules.top_coverage(bpy.context, NAME, at_most=0.2),
     }
 
 
@@ -195,6 +196,41 @@ class RuleTests(unittest.TestCase):
         scenes.make_bench(location=(3, -2, 1.5), rotation_z=0.6)
         self.assertEqual(self.top_coverage(), (True, ""))
 
+    def test_top_coverage_edge_and_one_short_side_ok(self):
+        # 0.4575 of 2.4 square metres, about 19%.
+        scenes.make_bench(backrest="edge and side")
+        self.assertEqual(self.top_coverage(), (True, ""))
+
+    def test_top_coverage_both_edges_fail_at_every_rotation(self):
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                scenes.make_bench(backrest="both edges", rotation_z=turn)
+                self.assertEqual(
+                    self.top_coverage(), (False, FLAT_TOP.replace("100%", "25%"))
+                )
+
+    def test_top_coverage_exactly_at_the_limit_passes_at_every_rotation(self):
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                scenes.make_bench(backrest="both edges", rotation_z=turn)
+                self.assertEqual(self.top_coverage(at_most=0.25), (True, ""))
+
+    def test_top_coverage_message_never_contradicts_itself(self):
+        # This backrest covers 10.625%.
+        scenes.make_bench(backrest="middle")
+        for at_most, needs in ((0.1051, 10), (0.1, 10), (0.05, 5)):
+            with self.subTest(at_most):
+                self.assertEqual(
+                    self.top_coverage(at_most),
+                    (
+                        False,
+                        "The highest part covers 11% of the object seen from above, "
+                        f"needs {needs}% or less",
+                    ),
+                )
+
     def test_top_coverage_uses_the_limit(self):
         # The backrest covers 0.3 of 2.4 square metres, which is 12.5%.
         scenes.make_bench()
@@ -265,7 +301,7 @@ class RuleTests(unittest.TestCase):
                 self.assertEqual(self.top_coverage(), (True, ""))
                 self.assertEqual(self.snapshot(obj), before)
 
-    def top_coverage(self, at_most=0.25):
+    def top_coverage(self, at_most=0.2):
         return rules.top_coverage(bpy.context, "Bench", at_most)
 
     def test_rules_on_non_mesh(self):

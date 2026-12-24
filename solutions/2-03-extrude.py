@@ -10,6 +10,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -37,7 +38,7 @@ ORANGE = (1.0, 0.16, 0.0, 1.0)
 
 THREE_LEGS_DETAIL = "Rests on 3 places, needs 4"
 FLAT_TOP_DETAIL = (
-    "The highest part covers 100% of the object seen from above, needs 25% or less"
+    "The highest part covers 100% of the object seen from above, needs 20% or less"
 )
 
 
@@ -131,6 +132,11 @@ def build_bench(legs):
             item.co.z += BACKREST_HEIGHT
     if not all(edge.is_manifold for edge in bm.edges):
         common.fail("the bench is not a closed mesh")
+    # The extrude adds its parts in a varying order. Sorted by x, then y, then z, every
+    # run exports the same file. Blender wants one number to sort by.
+    weights = Vector((1000, 30, 1))
+    bm.verts.sort(key=lambda vert: vert.co.dot(weights))
+    bm.faces.sort(key=lambda face: face.calc_center_median().dot(weights))
     bm.normal_update()
     bm.to_mesh(bench.data)
     bm.free()

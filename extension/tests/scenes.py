@@ -33,20 +33,23 @@ def add_leg(bm, corner):
         vert.co.z = 0.0
 
 
-def add_backrest(bm, faces="edge", height=0.6):
-    """Extrude top faces along the back edge straight up.
+# Which top faces to pull up, by the x and y of their centre.
+BACKRESTS = {
+    "edge": lambda x, y: y > 0.45,
+    "middle": lambda x, y: y > 0.45 and abs(x) < 0.85,
+    "edge and side": lambda x, y: y > 0.45 or x > 0.85,
+    "both edges": lambda x, y: abs(y) > 0.45,
+}
 
-    `faces` is "edge" for all three of them or "middle" for only the long one.
-    """
-    reach = {"edge": 1.0, "middle": 0.85}[faces] + 1e-4
-    strip = [
-        f
+
+def add_backrest(bm, faces="edge", height=0.6):
+    """Extrude some top faces straight up. `faces` is a key of BACKRESTS."""
+    centers = {
+        f: f.calc_center_median()
         for f in bm.faces
-        if all(
-            abs(v.co.z - SLAB_TOP) < 1e-4 and v.co.y > 0.4 and abs(v.co.x) < reach
-            for v in f.verts
-        )
-    ]
+        if all(abs(v.co.z - SLAB_TOP) < 1e-4 for v in f.verts)
+    }
+    strip = [f for f, at in centers.items() if BACKRESTS[faces](at.x, at.y)]
     # Without the edges, the old faces would stay behind inside the bench.
     edges = {edge for face in strip for edge in face.edges}
     raised = bmesh.ops.extrude_face_region(bm, geom=[*strip, *edges])["geom"]
@@ -91,7 +94,7 @@ def make_table(
 def make_bench(
     legs=4, backrest="edge", name="Bench", location=(0, 0, 0), rotation_z=0.0
 ):
-    """A table with a backrest: "edge" (three faces), "middle" (one face) or "none"."""
+    """A table with a backrest: a key of BACKRESTS, or "none"."""
     obj = make_table(legs, name, location, rotation_z)
     if backrest != "none":
         bm = bmesh.new()

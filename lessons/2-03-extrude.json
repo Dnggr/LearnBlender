@@ -201,7 +201,7 @@
       "rule": "no_ngons",
       "label": "No faces with more than 4 sides",
       "name": "Bench",
-      "hint": "Press Ctrl + Z until the face with extra sides is gone, or delete the bench and load a fresh starter slab. Extruding the slab's own faces never makes such a face."
+      "hint": "Press Ctrl + Z until the face with extra sides is gone, or delete the bench and load a fresh starter slab."
     },
     {
       "rule": "ground_contacts",
@@ -214,8 +214,8 @@
       "rule": "top_coverage",
       "label": "A backrest rises above the seat",
       "name": "Bench",
-      "at_most": 0.25,
-      "hint": "A bench needs a backrest that is higher than the seat. In Edit Mode, with face select on, pull up only the three faces along one long edge of the top: select them, press E, type 0.6 and press Enter. If the whole top went up, press Ctrl + Z first."
+      "at_most": 0.2,
+      "hint": "A bench needs a backrest along one long edge only. If you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
     }
   ],
   "hints": [
