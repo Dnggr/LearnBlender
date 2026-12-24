@@ -272,6 +272,10 @@ def top_slope(
     inside out is read the other way round: then its bottom is what points up.
     A top that was pushed down through the bottom also holds less than no
     space, so the first reading stands when it found a slope to talk about.
+
+    Two faces with the same corners are what a cancelled extrude leaves. Nobody
+    sees them, and one can point down where the other points up, so the top is
+    then not called bent.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -286,10 +290,15 @@ def top_slope(
                 corners.append(points)
                 normals.append(normal)
         result = _slope_of(corners, normals, drop, low, tolerance)
-        if result[0] or _volume(corners, normals) >= 0:
-            return result
-        other = _slope_of(corners, [-normal for normal in normals], drop, low, tolerance)
-        return other if other[0] or result[1] in (_NO_TOP, _LEVEL_TOP) else result
+        if not result[0] and _volume(corners, normals) < 0:
+            other = _slope_of(corners, [-normal for normal in normals], drop, low, tolerance)
+            if other[0] or result[1] in (_NO_TOP, _LEVEL_TOP):
+                result = other
+        if result[1] == _BENT_TOP:
+            places = {frozenset(tuple(point) for point in points) for points in corners}
+            if len(places) < len(corners):
+                return False, "Some faces lie on top of each other, so the top can't be measured"
+        return result
 
 
 RULES: dict[str, Callable[..., Result]] = {
@@ -627,20 +636,21 @@ def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
 
 _NO_TOP = "No face points up, so there is no top to measure"
 _LEVEL_TOP = "The top is level, so it does not slope yet"
+_BENT_TOP = "The top is bent, so its corners do not lie on one flat slope"
 
 
 def _slope_of(
     corners: list, normals: list, drop: float, low: float | None, tolerance: float
 ) -> Result:
     """Judge the top for top_slope. `normals` point out of each face and are as long as its area."""
-    top = _top_faces(normals)
+    top = _top_faces(corners, normals, tolerance)
     if not top:
         return False, _NO_TOP
     across = sum((normals[face] for face in top), Vector((0.0, 0.0, 0.0))).normalized()
     points = [point for face in top for point in corners[face]]
     levels = [point.dot(across) for point in points]
     if max(levels) - min(levels) > tolerance:
-        return False, "The top is bent, so its corners do not lie on one flat slope"
+        return False, _BENT_TOP
 
     digits = 2 if tolerance >= 0.01 else 3
     heights = [point.z for point in points]
@@ -658,21 +668,26 @@ def _slope_of(
         above = min(heights) - floor
         if abs(above - low) > tolerance + 1e-5:
             return False, (
-                f"The low side of the top is {above:.{digits}f} m above the bottom of the object, "
+                f"The low side of the top is {above:.{digits}f} m above the lowest point of the object, "
                 f"needs {low:.{digits}f} m"
             )
     return OK
 
 
-def _top_faces(normals: list) -> list[int]:
+def _top_faces(corners: list, normals: list, tolerance: float) -> list[int]:
     """The numbers of the faces that point up, given the direction out of each face.
 
-    A face counts when it points up more than sideways. A slope steeper than
-    that still is the top when nothing else points up, so it counts when it
-    points up at all. Walls that stand upright never count.
+    A face counts when it points up more than sideways, so a side that leans
+    back is not part of the top. When those faces don't reach the highest point,
+    the top itself is steeper than that. Then every face that points up at all
+    counts. Walls that stand upright never do.
     """
-    top = [face for face, normal in enumerate(normals) if normal.z > 0.5 * normal.length]
-    return top or [face for face, normal in enumerate(normals) if normal.z > 0.05 * normal.length]
+    top = [face for face, normal in enumerate(normals) if normal.z > 0.7 * normal.length]
+    if top:
+        highest = max(point.z for points in corners for point in points)
+        if max(point.z for face in top for point in corners[face]) >= highest - tolerance:
+            return top
+    return [face for face, normal in enumerate(normals) if normal.z > 0.05 * normal.length]
 
 
 def _volume(corners: list, normals: list) -> float:

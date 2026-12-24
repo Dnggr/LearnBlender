@@ -33,16 +33,17 @@ X, Y, Z = 0, 1, 2
 
 # Where the parts of the starter block are that the lesson clicks, as their middles.
 TIP = (0.5, 0.5, 1.0)  # the top corner at the far right in Blender's first view
-BACK_LEFT = (-0.5, 0.5, 1.0)  # the top corner furthest from the viewer
 FRONT_LEFT = (-0.5, -0.5, 1.0)
-FRONT_RIGHT = (0.5, -0.5, 1.0)
+NEAR = (0.5, -0.5, 1.0)  # the top corner nearest to the viewer, front right
 FRONT_EDGE = (0.0, -0.5, 1.0)  # the top edge of the side on the left
 BACK_EDGE = (0.0, 0.5, 1.0)
-RIGHT_EDGE = (0.5, 0.0, 1.0)
+RIGHT_EDGE = (0.5, 0.0, 1.0)  # the top edge of the side on the right
 LEFT_EDGE = (-0.5, 0.0, 1.0)
 LOW_FRONT_EDGE = (0.0, -0.5, 0.0)
+LOW_BACK_EDGE = (0.0, 0.5, 0.0)
 UPRIGHT_EDGE = (0.5, -0.5, 0.5)
 TOP = (0.0, 0.0, 1.0)
+FRONT = (0.0, -0.5, 0.5)
 
 MODES = {"VERT": (True, False, False), "EDGE": (False, True, False), "FACE": (False, False, True)}
 
@@ -60,7 +61,7 @@ def goes_down(found):
 
 
 def low_side(found):
-    return f"The low side of the top is {found:.2f} m above the bottom of the object, needs 0.20 m"
+    return f"The low side of the top is {found:.2f} m above the lowest point of the object, needs 0.20 m"
 
 
 def expect(what, found, wanted):
@@ -156,6 +157,32 @@ def move(amount, axis=Z):
     return result
 
 
+def take_back(slip):
+    """Do `slip`, then Ctrl + Z once. Returns the object, because undo makes a new one.
+
+    Blender keeps no history by itself without a window, so the moments before and after
+    the slip are stored here, as a window would. The undo must bring back the mesh, the
+    place, the mode and the selection.
+    """
+
+    def state():
+        obj = bpy.context.object
+        mesh = bmesh.from_edit_mesh(obj.data).verts if obj.mode == "EDIT" else obj.data.vertices
+        corners = [tuple(round(value, 5) for value in vert.co) for vert in mesh]
+        picked = selected(obj) if obj.mode == "EDIT" else None
+        return obj.mode, tuple(obj.location), corners, picked, select_mode()
+
+    bpy.ops.ed.undo_push(message="Before")
+    before = state()
+    slip()
+    bpy.ops.ed.undo_push(message="Slip")
+    if state() == before:
+        common.fail("the slip changed nothing, so there is nothing to take back")
+    expect("Ctrl + Z ends", bpy.ops.ed.undo(), {"FINISHED"})
+    expect("the model after Ctrl + Z", state(), before)
+    return bpy.context.object
+
+
 def rename(obj, name):
     """F2, the name and Enter."""
     obj.name = obj.data.name = name
@@ -180,7 +207,7 @@ def follow(last):
     if last >= 4:
         move(TIP_UP)
     if last >= 5:
-        click(block, "VERT", BACK_LEFT, shift=True)
+        click(block, "VERT", NEAR, shift=True)
         check(5, "VERT", (2, 1, 0))
     if last >= 6:
         press("EDGE")
@@ -251,8 +278,8 @@ GROUPS = {
     "left": (-1, 0, 0),
     "right": (1, 0, 0),
 }
-EDGE_GROUPS = {"front_edge": FRONT_EDGE, "back_edge": BACK_EDGE}
-VERTEX_GROUPS = {"tip": TIP, "back_left": BACK_LEFT}
+EDGE_GROUPS = {"front_edge": FRONT_EDGE, "right_edge": RIGHT_EDGE}
+VERTEX_GROUPS = {"tip": TIP, "near": NEAR}
 
 # Bottom first, then from left to right. Blender wants one number to sort by. The site
 # splits a face into triangles from its lowest vertex, and for the top that has to be
@@ -421,28 +448,28 @@ def prove_groups(build):
         """The corner that is Shift-clicked in step 5, clicked on its own."""
         block = build_block()
         tab(block)
-        click(block, "VERT", BACK_LEFT)
+        click(block, "VERT", NEAR)
         return block
 
     def both_corners():
         flat = build["shapes"]["pointed"]
         wanted = sorted(
             tuple(flat[vertex * 3 : vertex * 3 + 3])
-            for name in ("tip", "back_left")
+            for name in ("tip", "near")
             for vertex in build["vertexGroups"][name]
         )
         mesh = leave(follow(5)).data
         found = sorted(tuple(round(value, 4) + 0.0 for value in vert.co) for vert in mesh.vertices if vert.select)
         if wanted != found:
-            common.fail(f"tip and back_left are {wanted}, but step 5 selects {found}")
-        return "groups tip and back_left together are what is selected after step 5"
+            common.fail(f"tip and near are {wanted}, but step 5 selects {found}")
+        return "groups tip and near together are what is selected after step 5"
 
     return [
         proof("tip", "block", follow(3)),
         proof("tip", "pointed", follow(4)),
-        proof("back_left", "block", clicked_alone()),
+        proof("near", "block", clicked_alone()),
         both_corners(),
-        proof("back_edge", "pointed", follow(6)),
+        proof("right_edge", "pointed", follow(6)),
         proof("front_edge", "pointed", follow(7)),
         proof("front_edge", "slanted", follow(8)),
         proof("top", "slanted", follow(10)),
@@ -481,7 +508,7 @@ def prove_facts():
         expect("one vertex, then 2", switched("VERT", [TIP], "EDGE"), [(1, 0, 0), (0, 0, 0)]),
         expect(
             "both ends of an edge, then 2, then 3",
-            switched("VERT", [TIP, BACK_LEFT], "EDGE", "FACE"),
+            switched("VERT", [TIP, NEAR], "EDGE", "FACE"),
             [(2, 1, 0), (2, 1, 0), (0, 0, 0)],
         ),
         expect("one edge, then 3", switched("EDGE", [FRONT_EDGE], "FACE"), [(2, 1, 0), (0, 0, 0)]),
@@ -660,10 +687,24 @@ def prove_checks(lesson, starter):
         )
     )
 
+    # A on the finished ramp, then E and Esc: every face is there twice, one of them turned round.
+    ramp = build_ramp()
+    tab(ramp)
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": (0, 0, 0)})
+    tab(ramp)
+    proofs.append(
+        only_failures(
+            lesson,
+            "ramp with everything extruded and cancelled",
+            {"face_count": MORE_FACES, "top_slope": "Some faces lie on top of each other, so the top can't be measured"},
+        )
+    )
+
     # The wrong models a beginner makes with G. Each fails only the slope.
     wrong = [
         ("block that was only renamed", [], LEVEL),
-        ("one corner moved in vertex select", [("VERT", [FRONT_RIGHT], RAMP_DOWN)], BENT),
+        ("one corner moved in vertex select", [("VERT", [NEAR], RAMP_DOWN)], BENT),
         ("top face moved in face select", [("FACE", [TOP], RAMP_DOWN)], LEVEL),
         ("edge moved without the minus sign", [(*edge, -RAMP_DOWN)], low_side(1.0)),
         ("edge moved twice", [(*edge, RAMP_DOWN), (*edge, RAMP_DOWN)], goes_down(1.6)),
@@ -672,7 +713,11 @@ def prove_checks(lesson, starter):
         ("8 typed instead of 0.8", [(*edge, -8.0)], goes_down(8.0)),
         ("edge moved without an axis key", [(*edge, RAMP_DOWN, None)], LEVEL),
         ("edge moved along Y", [(*edge, RAMP_DOWN, Y)], LEVEL),
-        ("edge moved along Y, into the block", [(*edge, -RAMP_DOWN, Y)], BENT),
+        ("edge moved along Y, into the block", [(*edge, -RAMP_DOWN, Y)], LEVEL),
+        ("right edge moved without an axis key", [("EDGE", [RIGHT_EDGE], RAMP_DOWN, None)], LEVEL),
+        ("edge moved down, and into the block", [(*edge, RAMP_DOWN), (*edge, 0.9, Y)], BENT),
+        ("whole side moved in face select", [("FACE", [FRONT], RAMP_DOWN)], low_side(1.0)),
+        ("whole side moved up", [("FACE", [FRONT], -RAMP_DOWN)], low_side(1.0)),
         ("an edge of the bottom moved", [("EDGE", [LOW_FRONT_EDGE], RAMP_DOWN)], LEVEL),
         ("an upright edge moved", [("EDGE", [UPRIGHT_EDGE], RAMP_DOWN)], BENT),
         ("two opposite top edges moved", [("EDGE", [FRONT_EDGE, BACK_EDGE], RAMP_DOWN)], LEVEL),
@@ -707,33 +752,80 @@ def prove_checks(lesson, starter):
     proofs.append(only_failures(lesson, "whole block moved in Object Mode", {"top_slope": LEVEL}))
 
     # What the hints and the fixes say to do next must end in a ramp that passes.
-    build_ramp(("VERT", [FRONT_RIGHT], RAMP_DOWN), ("VERT", [FRONT_LEFT], RAMP_DOWN))
+    build_ramp(("VERT", [NEAR], RAMP_DOWN), ("VERT", [FRONT_LEFT], RAMP_DOWN))
     proofs.append(passes(lesson, "one corner moved, then the other end of the same edge"))
-    build_ramp(("VERT", [FRONT_LEFT, FRONT_RIGHT], RAMP_DOWN))
+    build_ramp(("VERT", [FRONT_LEFT, NEAR], RAMP_DOWN))
     proofs.append(passes(lesson, "both ends of an edge Shift-clicked in vertex select and moved"))
-    # Ctrl + Z has no history without a window. The opposite move stands in for it.
-    build_ramp((*edge, -RAMP_DOWN), (*edge, RAMP_DOWN), (*edge, RAMP_DOWN))
-    proofs.append(passes(lesson, "edge moved without the minus sign, taken back, moved with it"))
-    build_ramp((*edge, RAMP_DOWN, None), (*edge, -RAMP_DOWN, None), (*edge, RAMP_DOWN))
-    proofs.append(passes(lesson, "edge moved without an axis key, taken back, moved along Z"))
+
+    # The same slips, put right with Ctrl + Z.
+    down = ("EDGE", [FRONT_EDGE], RAMP_DOWN)
+
+    def edge_clicked(where=FRONT_EDGE):
+        block = build_block()
+        tab(block)
+        press("EDGE")
+        click(block, "EDGE", where)
+        return block
+
+    def finish(block, what):
+        """Tab and the name. The ramp must pass."""
+        rename(leave(block), "Ramp")
+        proofs.append(passes(lesson, what))
+
+    for what, where, amount, axis in (
+        ("without the minus sign", FRONT_EDGE, -RAMP_DOWN, Z),
+        ("without an axis key", RIGHT_EDGE, RAMP_DOWN, None),
+    ):
+        edge_clicked(where)
+        block = take_back(lambda amount=amount, axis=axis: move(amount, axis))
+        move(RAMP_DOWN)  # the edge is still selected
+        finish(block, f"edge moved {what}, Ctrl + Z, moved right")
+
+    edge_clicked()
+    block = take_back(lambda: bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": (0, 0, 0)}))
+    move(RAMP_DOWN)
+    finish(block, "extrude cancelled, Ctrl + Z, then the edge moved")
+
+    block = build_block()
+    tab(block)
+    press("FACE")
+    click(block, "FACE", FRONT)
+    block = take_back(lambda: move(RAMP_DOWN))
+    tab(block)
+    build_ramp(down, block=block)
+    proofs.append(passes(lesson, "whole side moved, Ctrl + Z, then the edge alone"))
+
+    block = build_block()
+    tab(block)
+    bpy.ops.mesh.select_all(action="SELECT")
+    block = take_back(lambda: move(RAMP_DOWN))
+    bpy.ops.mesh.select_all(action="DESELECT")
+    expect("selected after Alt + A", selected(block), (0, 0, 0))
+    tab(block)
+    build_ramp(down, block=block)
+    proofs.append(passes(lesson, "everything moved, Ctrl + Z, Alt + A, then the edge alone"))
+
+    build_block()
+    block = take_back(lambda: move(RAMP_DOWN))
+    build_ramp(down, block=block)
+    proofs.append(passes(lesson, "whole block moved in Object Mode, Ctrl + Z, then its edge in Edit Mode"))
+
+    for what, clicked in (("all of it", None), ("one edge", LOW_BACK_EDGE)):
+        ramp = build_ramp()
+        tab(ramp)
+        press("EDGE")
+        if clicked:
+            click(ramp, "EDGE", clicked)
+        else:
+            bpy.ops.mesh.select_all(action="SELECT")
+        ramp = take_back(lambda: bpy.ops.mesh.subdivide())
+        finish(ramp, f"ramp with {what} subdivided, Ctrl + Z")
 
     # A block that was moved in Object Mode by mistake is still a ramp once its edge goes down.
     block = build_block()
     move(RAMP_DOWN)
     build_ramp(block=block)
     proofs.append(passes(lesson, "whole block moved in Object Mode, then its edge in Edit Mode"))
-
-    # Everything selected and moved, taken back, then Alt + A, a click on the edge and the move.
-    block = build_block()
-    tab(block)
-    bpy.ops.mesh.select_all(action="SELECT")
-    move(RAMP_DOWN)
-    move(-RAMP_DOWN)
-    bpy.ops.mesh.select_all(action="DESELECT")
-    expect("selected after Alt + A", selected(block), (0, 0, 0))
-    tab(block)
-    build_ramp(block=block)
-    proofs.append(passes(lesson, "everything moved, taken back, Alt + A, then the edge alone"))
 
     # Object > Apply > Scale, as the hint of the scale check says.
     ramp = build_ramp()

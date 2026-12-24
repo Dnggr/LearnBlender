@@ -867,7 +867,7 @@ def goes_down(found, wanted="0.80"):
 
 
 def low_side(found, wanted="0.20"):
-    return f"The low side of the top is {found} m above the bottom of the object, needs {wanted} m"
+    return f"The low side of the top is {found} m above the lowest point of the object, needs {wanted} m"
 
 
 class RampTests(unittest.TestCase):
@@ -939,6 +939,50 @@ class RampTests(unittest.TestCase):
         self.assertEqual(self.slope(), (False, low_side("1.00")))
         self.assertEqual(self.slope(low=None), (True, ""))
         self.assertEqual(self.slope(low=1.0), (True, ""))
+
+    def test_edge_moved_sideways_is_level(self):
+        """Without Z the edge slides along the top's own height, and the side below it leans."""
+        for axis in ("x", "y"):
+            for sign in (-1, 1):
+                for corners in ((0, 1), (1, 2), (2, 3), (3, 0)):
+                    with self.subTest(axis=axis, sign=sign, corners=corners):
+                        scenes.reset()
+                        block = scenes.make_ramp((0, 0, 0, 0))
+                        for corner in corners:
+                            setattr(
+                                block.data.vertices[4 + corner].co,
+                                axis,
+                                getattr(block.data.vertices[4 + corner].co, axis) + 0.8 * sign,
+                            )
+                        self.assertEqual(self.slope(), (False, LEVEL_TOP))
+
+    def test_edge_moved_down_and_into_the_block_is_bent(self):
+        """The leaning side points up more than the slope, but it is not the whole top."""
+        for inwards in (0.3, 0.9):
+            with self.subTest(inwards):
+                scenes.reset()
+                block = scenes.make_ramp()
+                for vert in block.data.vertices:
+                    if abs(vert.co.z - 0.2) < 1e-5:
+                        vert.co.y += inwards
+                self.assertEqual(self.slope(), (False, BENT_TOP))
+
+    def test_a_side_moved_with_its_bottom_edge(self):
+        block = scenes.make_ramp()
+        for vert in block.data.vertices:
+            if vert.co.y < 0 and vert.co.z < 0.1:
+                vert.co.z -= 0.8
+        self.assertEqual(self.slope(), (False, low_side("1.00")))
+
+    def test_resized_ramps_ok(self):
+        for scale in ((3, 2, 1), (1, 0.5, 1), (-1, 0.5, 1), (0.5, 4, 1)):
+            for turn in (0, 2.1):
+                with self.subTest(scale=scale, turn=turn):
+                    scenes.reset()
+                    ramp = scenes.make_ramp(location=(3, -2, 1.5), rotation_z=turn)
+                    ramp.scale = scale
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.slope(), (True, ""))
 
     def test_tolerance(self):
         for down, ok in ((0.78, True), (0.82, True), (0.775, False), (0.825, False)):
@@ -1031,6 +1075,20 @@ class RampTests(unittest.TestCase):
         self.assertEqual(len(ramp.data.polygons), 11)
         self.assertEqual(self.faces(), (False, MORE_FACES))
         self.assertEqual(self.slope(), (True, ""))
+
+    def test_a_cancelled_extrude_of_everything_is_not_called_bent(self):
+        def double(bm):
+            for face in [face.copy() for face in list(bm.faces)]:
+                face.normal_flip()
+
+        for moved in ((-0.8, -0.8, 0, 0), (0, 0, 0, 0)):
+            with self.subTest(moved):
+                scenes.reset()
+                self.edit(scenes.make_ramp(moved), double)
+                self.assertEqual(
+                    self.slope(),
+                    (False, "Some faces lie on top of each other, so the top can't be measured"),
+                )
 
     def test_fewer_faces(self):
         def delete_under(bm):

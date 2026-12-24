@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because the block would be hidden inside it. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A smaller, light blue cube called Block appears, already selected and standing on the grid.",
+      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because the block would be hidden inside it. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A smaller, blue cube called Block appears, already selected and standing on the grid.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "block",
@@ -38,7 +38,7 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the viewport. Press G to move the vertex, then Z so that it can only go straight up or down. Type 0.5 and press Enter. The corner is now 0.5 m higher and is the tip of the crystal. The three faces that touch it stretched along with it. The top is no longer flat: it folds along a line from the tip to the opposite corner.",
+      "text": "Keep the mouse over the viewport. Press G to move the vertex, then Z so that it can only go straight up or down. Type 0.5 and press Enter. The corner is now 0.5 m higher and is the tip of the crystal. The three faces that touch it stretched along with it. The top is no longer flat: it folds along a line from the tip to the opposite corner. In Blender you see only the front half of it now, because the other half lies behind the fold.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
       "model": "pointed",
@@ -48,25 +48,25 @@
     },
     {
       "id": "s5",
-      "text": "Hold Shift and click the top corner at the back, the one furthest from you. Shift adds to the selection, so both corners are selected now. The edge between them lights up too, because an edge counts as selected when both of its ends are. Without Shift, a click selects only what you click and drops the rest.",
+      "text": "Hold Shift and click the top corner nearest to you, where the two sides you see meet. Shift adds to the selection, so both corners are selected now. The edge between them lights up from end to end, because an edge counts as selected when both of its ends are. Without Shift, a click selects only what you click and drops the rest.",
       "key": "Shift + Left Click",
       "model": "pointed",
       "mode": "edit",
       "selectMode": "vertex",
-      "select": ["tip", "back_left"]
+      "select": ["tip", "near"]
     },
     {
       "id": "s6",
-      "text": "Press 2 on the number row, not the numpad, to switch to edge select. The dots disappear, because a click now picks a whole edge. The edge at the back is still highlighted: Blender keeps every part that is complete in the new mode. A single corner would not have stayed selected.",
+      "text": "Press 2 on the number row, not the numpad, to switch to edge select. The dots disappear, because a click now picks a whole edge. The edge between your two corners is still highlighted: Blender keeps every part that is complete in the new mode. A single corner would not have stayed selected.",
       "key": "2",
       "model": "pointed",
       "mode": "edit",
       "selectMode": "edge",
-      "select": ["back_edge"]
+      "select": ["right_edge"]
     },
     {
       "id": "s7",
-      "text": "The block shows you two of its sides, one on the left and one on the right. Click the top edge of the side on the left. This click has no Shift, so the edge at the back is no longer selected.",
+      "text": "The block shows you two of its sides, one on the left and one on the right. Click the top edge of the side on the left. This click has no Shift, so the edge you had before is no longer selected.",
       "key": "Left Click",
       "model": "pointed",
       "mode": "edit",
@@ -378,7 +378,7 @@
       "label": "Still has the 6 faces of the block",
       "name": "Ramp",
       "count": 6,
-      "hint": "A ramp is the block with one edge moved, so it has the same six faces. Something was added, cut or deleted here, and you may not be able to see what. In Object Mode, click this ramp and press Delete. Load a fresh starter block from the Blearn tab and make the ramp again, moving one edge and nothing else."
+      "hint": "A ramp is the block with one edge moved, so it has the same six faces. Something was added or deleted here, and you may not be able to see what. Cutting, subdividing or extruding the block adds faces, even when you cancel the extrude. If you just did that, press Ctrl + Z until it is undone. If you are not sure, start again. In Object Mode, click this ramp and press Delete. Load a fresh starter block from the Blearn tab and make the ramp again, moving one edge and nothing else."
     },
     {
       "rule": "no_ngons",
@@ -392,13 +392,13 @@
       "name": "Ramp",
       "drop": 0.8,
       "low": 0.2,
-      "hint": "A level top means no edge of the top went down: the whole block or the whole top moved, the edge went sideways because Z was not pressed, or nothing was selected. A bent top means that what moved was not one whole edge of the top, for example a single corner. A low side that is too high means the edge went up, because the minus sign was missing. The safe way is to start again: in Object Mode, click this ramp and press Delete, then load a fresh starter block. With the mouse over the block, press Tab, then 2 on the number row. Click one edge of the top, press G, then Z, type -0.8 and press Enter. Press Tab and name the object Ramp."
+      "hint": "A level top means no edge of the top went down: the whole block or the whole top moved, the edge went sideways because Z was not pressed, an edge of the bottom moved instead, or nothing was selected. A bent top usually means that a single corner or an upright edge moved instead of one edge of the top. A low side that is too high above the lowest point means that the edge went up, because the minus sign was missing, or that a whole side moved and took the bottom with it. The safe way is to start again: in Object Mode, click this ramp and press Delete, then load a fresh starter block. With the mouse over the block, press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left, press G, then Z, type -0.8 and press Enter. Press Tab and name the object Ramp."
     }
   ],
   "hints": [
     "A ramp is a block whose top slopes. You don't need any new faces for that. One edge of the top has to end up lower than the edge across from it.",
-    "Work in Edit Mode with edge select on. Select one edge of the top and move it straight down along Z. The top is 1 m high now and its low side must end at 0.2 m, so work out how far the edge has to travel. Going down takes a minus sign.",
-    "Move the mouse over the block and press Tab, then 2 on the number row. Click one edge of the top. Press G, then Z, type -0.8 and press Enter. Press Tab, then press F2 and name it Ramp."
+    "Work in Edit Mode with edge select on. Select one edge of the top and move it straight down along Z. The top is 1 m high now and its low side must end at 0.2 m, so work out how far the edge has to travel. Going down takes a minus sign. The slope is easiest to see when you lower an edge on the near side of the block.",
+    "Move the mouse over the block and press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left. Press G, then Z, type -0.8 and press Enter. Press Tab, then press F2 and name it Ramp."
   ],
   "cards": [
     { "q": "What is a vertex?", "a": "A single point of a mesh. Every corner of a cube is one." },
