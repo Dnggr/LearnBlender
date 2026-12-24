@@ -81,6 +81,14 @@ Small gaps left from the task reviews:
 - The viewer can leak if it fails halfway through starting, and does not free textures. Needed once models have textures.
 - A drag that starts on a dot does not turn the model.
 - The Lesson link in the navigation is fixed to 2-03. Fix it with the second lesson.
+- A flat table whose faces point the wrong way passes the backrest check. It belongs in a separate rule for flipped faces.
+- The "See the bench in 3D" wording is built from the exercise object's name in lower case. It reads well for Bench. Check it with each new lesson.
+- On steps 6 to 8, opening "Corner square" from the parts list shows step 5's model with the "See finished model" button. Pressing it forgets the saved step. Closing the card keeps it.
+- On a phone, closing a card that was opened from the parts list returns to the list, not to the step text.
+- No automated test covers the bench view and the step walkthrough together. The browser scripts used for those checks are not in the repo.
+- `Icon.Back` in `web/src/components/ui.tsx` is no longer used.
+- The extension is still version 0.1.0 although its checks changed from four to five. Raise the version before the first public release.
+- `PLAN.md` still describes the exercise as a table with four rules, and the improvements plan in `docs/superpowers/plans/` still gives the backrest limit as 25%. The lesson uses a bench, five rules and a 20% limit.
 
 ## Suggestions
 
