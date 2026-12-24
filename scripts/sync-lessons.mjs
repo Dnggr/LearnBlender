@@ -126,6 +126,69 @@ export function validateLesson(lesson) {
   return problems;
 }
 
+/**
+ * Returns every problem found in a lesson's build.json. An empty array means it is valid.
+ * `parseBuild` in web/src/lib/build.ts checks the same rules in the browser.
+ */
+export function validateBuild(build) {
+  const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  if (!isObject(build)) return ["build must be a JSON object"];
+  const problems = [];
+  if (build.v !== 1) problems.push("v must be 1");
+
+  const shapes = Object.entries(isObject(build.shapes) ? build.shapes : {});
+  if (shapes.length === 0) problems.push("shapes must name at least one shape");
+  const problemsBeforeShapes = problems.length;
+  for (const [name, positions] of shapes) {
+    const where = `shapes.${name}`;
+    if (!Array.isArray(positions) || positions.length === 0) {
+      problems.push(`${where} must be a non-empty list of numbers`);
+    } else if (positions.length % 3 !== 0) {
+      problems.push(`${where} has ${positions.length} numbers, which is not a multiple of 3`);
+    } else if (!positions.every(Number.isFinite)) {
+      problems.push(`${where} must hold only finite numbers`);
+    }
+  }
+  // Without one length that every shape shares, there is no vertex count to check faces against.
+  let vertexCount = null;
+  if (shapes.length > 0 && problems.length === problemsBeforeShapes) {
+    const [[firstName, first]] = shapes;
+    const different = shapes.filter(([, positions]) => positions.length !== first.length);
+    for (const [name, positions] of different) {
+      problems.push(`shapes.${name} has ${positions.length} numbers, but shapes.${firstName} has ${first.length}`);
+    }
+    if (different.length === 0) vertexCount = first.length / 3;
+  }
+
+  const isIndex = (value, count) => Number.isInteger(value) && value >= 0 && value < count;
+  const faces = Array.isArray(build.faces) ? build.faces : [];
+  if (faces.length === 0) problems.push("faces must be a non-empty list");
+  faces.forEach((face, index) => {
+    if (!Array.isArray(face) || face.length < 3) {
+      problems.push(`faces[${index}] must be a list of 3 or more vertex numbers`);
+      return;
+    }
+    const wrong = face.filter((vertex) => !isIndex(vertex, vertexCount ?? Infinity));
+    if (wrong.length > 0) {
+      const among = vertexCount === null ? "" : ` among ${vertexCount} vertices`;
+      problems.push(`faces[${index}] uses vertex ${wrong.join(", ")}, which does not exist${among}`);
+    }
+  });
+
+  if (!isObject(build.groups)) problems.push("groups must be an object of face lists");
+  for (const [name, group] of Object.entries(isObject(build.groups) ? build.groups : {})) {
+    if (!Array.isArray(group)) {
+      problems.push(`groups.${name} must be a list of face numbers`);
+      continue;
+    }
+    const wrong = group.filter((face) => !isIndex(face, faces.length));
+    if (wrong.length > 0) {
+      problems.push(`groups.${name} uses face ${wrong.join(", ")}, which does not exist among ${faces.length} faces`);
+    }
+  }
+  return problems;
+}
+
 const toJson = (value) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
 
 /** Every file below root/dir, as forward-slash paths relative to root. */
@@ -138,7 +201,21 @@ function listFiles(root, dir) {
   });
 }
 
-/** Reads and validates every lesson, throwing one error that lists all problems. */
+/** The problems in a lesson's build.json, each with the file's path. A lesson may have no such file. */
+function buildProblems(root, lessonId) {
+  const relative = `lessons/assets/${lessonId}/build.json`;
+  const file = path.join(root, relative);
+  if (!fs.existsSync(file)) return [];
+  let found;
+  try {
+    found = validateBuild(JSON.parse(fs.readFileSync(file, "utf8")));
+  } catch (error) {
+    found = [error.message];
+  }
+  return found.map((problem) => `${relative}: ${problem}`);
+}
+
+/** Reads and validates every lesson and its build.json, throwing one error that lists all problems. */
 function readLessons(root) {
   const problems = [];
   const lessons = [];
@@ -157,6 +234,7 @@ function readLessons(root) {
       found.push(`id "${lesson.id}" does not match the file name`);
     }
     problems.push(...found.map((problem) => `lessons/${name}: ${problem}`));
+    if (found.length === 0) problems.push(...buildProblems(root, lesson.id));
     lessons.push({ lesson, source });
   }
   if (problems.length > 0) throw new Error(`Invalid lessons:\n${problems.join("\n")}`);
@@ -185,7 +263,9 @@ function expectedOutputs(root) {
     if (!fs.existsSync(assets)) continue;
     for (const name of fs.readdirSync(assets)) {
       const read = () => fs.readFileSync(path.join(assets, name));
-      if (name.endsWith(".glb")) outputs.set(`${SITE_ASSETS}/${lesson.id}/${name}`, read());
+      if (name.endsWith(".glb") || name === "build.json") {
+        outputs.set(`${SITE_ASSETS}/${lesson.id}/${name}`, read());
+      }
       if (name.endsWith(".blend")) {
         outputs.set(`${EXTENSION_LESSONS}/assets/${lesson.id}/${name}`, read());
       }

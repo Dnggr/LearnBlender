@@ -1,0 +1,160 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  type Build,
+  drawnEdges,
+  drawnFaces,
+  groupFaces,
+  mixPositions,
+  movedEdges,
+  parseBuild,
+  shapePositions,
+  triangles,
+} from "./build";
+
+const file = new URL("../../public/lessons/2-03-extrude/build.json", import.meta.url);
+const realJson = () => JSON.parse(readFileSync(file, "utf8"));
+const real = parseBuild(realJson());
+const slab = shapePositions(real, "slab");
+const table = shapePositions(real, "table");
+const bench = shapePositions(real, "bench");
+
+/** A square and a second one that grows out of its right side. Folded, it lies on that side. */
+const small = (): Build => ({
+  v: 1,
+  faces: [[0, 1, 2, 3], [1, 4, 5, 2]],
+  groups: { left: [0], right: [1] },
+  shapes: {
+    folded: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0],
+    open: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0],
+  },
+});
+
+const place = (positions: ArrayLike<number>, vertex: number) =>
+  [0, 1, 2].map((axis) => positions[vertex * 3 + axis].toFixed(4)).join();
+
+describe("parseBuild", () => {
+  it("returns the build for the real file and for a small one", () => {
+    expect(real).toEqual(realJson());
+    expect(Object.keys(real.shapes).sort()).toEqual(["bench", "slab", "table"]);
+    expect(parseBuild(small())).toEqual(small());
+  });
+
+  it.each<[string, unknown, RegExp]>([
+    ["null", null, /not an object/],
+    ["a list", [], /not an object/],
+    ["another version", { ...small(), v: 2 }, /version/],
+    ["no shapes", { ...small(), shapes: undefined }, /shapes/],
+    ["empty shapes", { ...small(), shapes: {} }, /shapes/],
+    ["shapes of different lengths", { ...small(), shapes: { a: Array(18).fill(0), b: Array(21).fill(0) } }, /"b".*21.*18/],
+    ["a shape cut short", { ...small(), shapes: { a: Array(17).fill(0) } }, /"a"/],
+    ["a shape with a missing number", { ...small(), shapes: { a: Array(18).fill(null) } }, /"a"/],
+    ["no faces", { ...small(), faces: [] }, /faces/],
+    ["a face with 2 vertices", { ...small(), faces: [[0, 1]] }, /face 0/],
+    ["a face past the last vertex", { ...small(), faces: [[0, 1, 2], [0, 1, 6]] }, /face 1/],
+    ["no groups", { ...small(), groups: undefined }, /groups/],
+    ["a group past the last face", { ...small(), groups: { left: [2] } }, /"left"/],
+  ])("throws a readable error for %s", (_name, value, message) => {
+    expect(() => parseBuild(value)).toThrow(message);
+  });
+});
+
+describe("shapePositions", () => {
+  it("returns x, y, z for every vertex, and throws for an unknown shape", () => {
+    expect([...shapePositions(small(), "open")]).toEqual(small().shapes.open);
+    expect(() => shapePositions(real, "chair")).toThrow(/"chair"/);
+    expect(() => shapePositions(real, "constructor")).toThrow(/"constructor"/);
+  });
+});
+
+describe("mixPositions", () => {
+  it("gives one shape at 0, the other at 1 and half way at 0.5", () => {
+    const out = new Float32Array(slab.length);
+    expect(mixPositions(slab, bench, 0, out)).toBe(out);
+    expect(out).toEqual(slab);
+    expect(mixPositions(slab, bench, 1, out)).toEqual(bench);
+    mixPositions(slab, bench, 0.5, out);
+    out.forEach((value, i) => expect(value).toBeCloseTo((slab[i] + bench[i]) / 2, 6));
+  });
+});
+
+describe("drawnFaces", () => {
+  it("leaves out folded faces", () => {
+    const build = small();
+    expect(drawnFaces(build, build.shapes.folded)).toEqual([0]);
+    expect(drawnFaces(build, build.shapes.open)).toEqual([0, 1]);
+  });
+
+  // The solution script prints the same counts for the meshes Blender builds.
+  it("finds as many faces as Blender builds", () => {
+    expect(drawnFaces(real, slab)).toHaveLength(30);
+    expect(drawnFaces(real, table)).toHaveLength(46);
+    expect(drawnFaces(real, bench)).toHaveLength(54);
+  });
+});
+
+describe("drawnEdges", () => {
+  it("draws the side two faces share once", () => {
+    const build = small();
+    expect(drawnEdges(build, build.shapes.folded)).toHaveLength(4);
+    expect(drawnEdges(build, build.shapes.open)).toHaveLength(7);
+  });
+
+  // A closed mesh made only of quads has exactly twice as many edges as faces.
+  it.each([
+    ["slab", slab, 60],
+    ["table", table, 92],
+    ["bench", bench, 108],
+  ])("%s: draws every edge once and none without length", (_name, positions, count) => {
+    const edges = drawnEdges(real, positions);
+    expect(edges).toHaveLength(count);
+    for (const [a, b] of edges) expect(place(positions, a)).not.toBe(place(positions, b));
+    const places = edges.map(([a, b]) => [place(positions, a), place(positions, b)].sort().join("|"));
+    expect(new Set(places).size).toBe(count);
+  });
+});
+
+describe("triangles", () => {
+  it("splits a face into a fan and remembers which face it was", () => {
+    expect(triangles(small(), [1])).toEqual({ index: [1, 4, 5, 1, 5, 2], face: [1, 1] });
+  });
+
+  it("covers the bench with real vertices", () => {
+    const { index, face } = triangles(real, drawnFaces(real, bench));
+    expect(index).toHaveLength(54 * 2 * 3);
+    expect(face).toHaveLength(index.length / 3);
+    expect(Math.min(...index)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...index)).toBeLessThan(bench.length / 3);
+  });
+});
+
+describe("groupFaces", () => {
+  it("joins the faces of the groups it is given", () => {
+    expect(groupFaces(real, ["feet"]).size).toBe(4);
+    expect(groupFaces(real, ["feet", "leg_sides", "feet"]).size).toBe(20);
+    expect(groupFaces(real, []).size).toBe(0);
+  });
+
+  it("throws for an unknown group", () => {
+    expect(() => groupFaces(real, ["feet", "wheels"])).toThrow(/"wheels"/);
+    expect(() => groupFaces(real, ["toString"])).toThrow(/"toString"/);
+  });
+
+  it("the real groups hold every face exactly once", () => {
+    const sizes = Object.fromEntries(Object.entries(real.groups).map(([name, faces]) => [name, faces.length]));
+    expect(sizes).toEqual({ top: 6, back_top: 3, under: 5, feet: 4, leg_sides: 16, slab_sides: 12, backrest_sides: 8 });
+    expect(groupFaces(real, Object.keys(real.groups)).size).toBe(real.faces.length);
+  });
+});
+
+describe("movedEdges", () => {
+  it("finds the leg edges between the slab and the table", () => {
+    const edges = movedEdges(real, slab, table);
+    expect(edges).toHaveLength(4 * 8); // each leg: 4 upright edges and 4 around the foot
+    for (const [a, b] of edges) expect(Math.min(table[a * 3 + 2], table[b * 3 + 2])).toBeLessThan(0.69);
+  });
+
+  it("finds nothing when the shapes are the same", () => {
+    expect(movedEdges(real, table, table)).toEqual([]);
+  });
+});

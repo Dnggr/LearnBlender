@@ -53,12 +53,85 @@ def export_glb(path: Path, objects: list):
     )
 
 
+def export_build(path: Path, mesh, shapes: dict, groups: dict):
+    """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
+
+    `shapes` maps a name to one position for each vertex of `mesh`. `groups` maps a
+    name to face numbers. Every face must be in exactly one group.
+    """
+    for face in mesh.polygons:
+        inside = [name for name, faces in groups.items() if face.index in faces]
+        if len(inside) != 1:
+            fail(f"face {face.index} at {tuple(face.center)} is in groups {inside}, expected one")
+
+    def from_lowest(corners):
+        # Blender may start a face at any corner. The order around the face stays.
+        start = corners.index(min(corners))
+        return corners[start:] + corners[:start]
+
+    build = {
+        "v": 1,
+        "faces": [from_lowest(list(face.vertices)) for face in mesh.polygons],
+        "groups": {name: sorted(faces) for name, faces in groups.items()},
+        # Adding 0.0 turns -0.0 into 0.0.
+        "shapes": {
+            name: [round(value, 4) + 0.0 for position in positions for value in position]
+            for name, positions in shapes.items()
+        },
+    }
+    text = json.dumps(build, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    path.write_bytes(f"{text}\n".encode())
+
+
+def _face_corners(positions) -> tuple:
+    """The corners of a face in a form that doesn't depend on where the face starts."""
+    return tuple(sorted(tuple(round(value, 4) + 0.0 for value in at) for at in positions))
+
+
+def assert_shape_matches(build: dict, shape: str, mesh) -> int:
+    """The faces of a shape that have an area must be exactly the faces of `mesh`. Returns how many."""
+    flat = build["shapes"][shape]
+    points = [Vector(flat[start : start + 3]) for start in range(0, len(flat), 3)]
+    drawn = []
+    for face in build["faces"]:
+        first, *rest = (points[index] for index in face)
+        area = sum(
+            ((a - first).cross(b - first) for a, b in zip(rest, rest[1:])), Vector((0, 0, 0))
+        ).length / 2
+        if area > 1e-8:
+            drawn.append(_face_corners(points[index] for index in face))
+    expected = [
+        _face_corners(mesh.vertices[index].co for index in face.vertices)
+        for face in mesh.polygons
+    ]
+    if sorted(drawn) != sorted(expected):
+        extra, missing = set(drawn) - set(expected), set(expected) - set(drawn)
+        fail(
+            f"shape {shape} draws {len(drawn)} faces and Blender builds {len(expected)}\n"
+            f"  only in the shape: {sorted(extra)}\n  only in Blender: {sorted(missing)}"
+        )
+    return len(drawn)
+
+
+def _selected(mesh) -> list[int]:
+    """How many vertices, edges and faces are selected."""
+    return [
+        sum(item.select for item in items) for items in (mesh.vertices, mesh.edges, mesh.polygons)
+    ]
+
+
 def save_starter(path: Path, objects: list):
     """Write a .blend holding only the given objects and the data they use.
 
-    It has no scene, so the extension appends the objects from it. Writing it as
-    a library also leaves no .blend1 backup behind.
+    Nothing is selected in their meshes, as the first Edit Mode step shows. The file has
+    no scene, so the extension appends the objects from it. Writing it as a library
+    also leaves no .blend1 backup behind.
     """
+    for obj in objects:
+        for items in (obj.data.vertices, obj.data.edges, obj.data.polygons):
+            items.foreach_set("select", [False] * len(items))
+        if any(_selected(obj.data)):
+            fail(f"{obj.name} has selected vertices, edges or faces: {_selected(obj.data)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.data.libraries.write(str(path), set(objects), compress=True)
 
@@ -86,7 +159,7 @@ def keep_if_same(path: Path, old: bytes | None) -> bool:
 
 
 def _describe_starter(path: Path) -> list:
-    """The names, shapes and materials in a starter file, in a form that can be compared.
+    """The names, shapes, selection and materials in a starter file, in a form that can be compared.
 
     Leaves out everything that depends on the Blender version, such as the order
     in which it stores the points and faces.
@@ -118,6 +191,7 @@ def _describe_starter(path: Path) -> list:
             [rounded(row) for row in obj.matrix_basis],
             sorted(rounded(vert.co) for vert in obj.data.vertices),
             sorted(described_face(obj.data, face) for face in obj.data.polygons),
+            _selected(obj.data),
             [described_material(material) for material in obj.data.materials],
         )
         for name, obj in zip(names, target.objects, strict=True)

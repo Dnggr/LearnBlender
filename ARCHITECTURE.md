@@ -26,6 +26,7 @@ Because the text and the checks come from the same file, they can't drift apart.
 | --- | --- |
 | all of `lessons/*.json`, sorted by `level` then `order` | `web/src/generated/lessons.json` |
 | `lessons/assets/<id>/*.glb` | `web/public/lessons/<id>/` |
+| `lessons/assets/<id>/build.json` | `web/public/lessons/<id>/build.json` |
 | `lessons/<id>.json` | `extension/blearn/lessons/<id>.json` |
 | `lessons/assets/<id>/*.blend` | `extension/blearn/lessons/assets/<id>/` |
 | `siteUrl` in `blearn.config.json` | `extension/blearn/config.json` |
@@ -34,7 +35,7 @@ Because the text and the checks come from the same file, they can't drift apart.
 
 `npm run build:extension` writes two more generated files to `web/public/downloads/`: the zip, and `blearn-files.json` with the SHA-256 of every file in it. `npm run sync:check` compares those hashes with `extension/blearn/`, so it also fails when the zip is older than the extension.
 
-The script validates every lesson before it writes anything. Copies are compared byte for byte, so `.gitattributes` fixes line endings to LF.
+The script validates every lesson and its `build.json` before it writes anything. Copies are compared byte for byte, so `.gitattributes` fixes line endings to LF.
 
 ## Lesson JSON
 
@@ -98,7 +99,40 @@ Files in `lessons/assets/2-03-extrude/`:
 | `select.glb` | The slab with the four bottom corner faces in a bright accent material |
 | `goal.glb` | The finished table |
 | `bench.glb` | The finished bench, for the exercise |
-| `starter.blend` | Only the `Slab` object |
+| `starter.blend` | Only the `Slab` object, with nothing selected in its mesh |
+| `build.json` | The bench's faces, with the shapes `slab`, `table` and `bench` |
+
+## Build data
+
+`build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. The viewer does not read it yet: it still loads the `.glb` files. A lesson without a `build.json` is still valid.
+
+```json
+{
+  "v": 1,
+  "faces": [[0, 1, 4, 3]],
+  "groups": { "feet": [8, 15, 36, 43] },
+  "shapes": { "slab": [-1.0, -0.6, 0.7], "table": [], "bench": [] }
+}
+```
+
+- `faces` is one list for the whole lesson: the faces of the shape with the most parts. Each face is 3 or more vertex numbers.
+- `shapes` maps a name to the position of every vertex, as one flat list of x, y, z in Blender coordinates with 4 decimals. All shapes have the same length.
+- A shape that does not have a part yet has that part folded flat onto the faces it grows from, as an extrude of length 0 would leave it. Faces without area and edges without length must not be drawn.
+- `groups` maps a name to face numbers. Every face is in exactly one group.
+
+The groups of 2-03, all named from the finished bench:
+
+| Group | Faces |
+| --- | --- |
+| `top` | 6: the top faces that are not along the back edge |
+| `back_top` | 3: the top faces along the back edge, which the backrest lifts |
+| `under` | 5: the bottom faces that are not corners |
+| `feet` | 4: the corner faces, which the legs push down |
+| `leg_sides` | 16 |
+| `slab_sides` | 12 |
+| `backrest_sides` | 8 |
+
+The solution script proves that each shape draws exactly the faces Blender builds for it (30, 46 and 54), that every face is in one group, and that two exports give the same bytes. `npm run sync` runs `validateBuild` on the file, and the site reads it with `web/src/lib/build.ts`, whose `parseBuild` checks the same rules in the browser. Change both together.
 
 ## Rules worth knowing
 

@@ -191,3 +191,20 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - 29 root tests, 73 extension tests (Blender 5.3.1, background mode) and 85 web tests pass. Lint and the production build are clean. The zip was rebuilt with 5.3.1.
 - The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: where the button appears, its tap area and label, and on step 7 that Next goes to step 8 and a reload comes back to step 7.
 - Not tested: the rebuilt zip in Blender 5.2, a person using the panel in a Blender window, a real phone, Safari and Firefox.
+
+## 2026-12-24: Blender look, task 1, the build data
+
+**Built**
+
+- The solution script writes `build.json` next to the `.glb` files: the bench's quad faces, seven named groups of faces, and the shapes `slab`, `table` and `bench` on the same vertices. A part a shape does not have yet is folded onto the faces it grows from.
+- The script fails when a shape does not draw exactly the faces Blender builds, when a face is not in exactly one group, when two exports differ, or when the file is over 60,000 bytes.
+- `npm run sync` checks `build.json` with the new `validateBuild` and copies it to the site.
+- `web/src/lib/build.ts` reads and blends the shapes. No page uses it yet, so nothing on the site has changed.
+- The starter is saved with nothing selected, and the script checks this. It was already so, and `starter.blend` did not change.
+
+**Tested**
+
+- 34 root tests, 73 extension tests (Blender 5.3.1 and 5.2.6 LTS, background mode) and 114 web tests pass. Lint and the production build are clean.
+- `npm run solutions` passes on both Blender versions and writes the same `build.json` bytes on each. The `.glb` files saved by 5.3.1 are the same as before.
+- The lesson page was opened in Chrome at 1280 x 800 and 360 x 740: it loads as before with no console errors.
+- Not tested: a real phone, Safari and Firefox.

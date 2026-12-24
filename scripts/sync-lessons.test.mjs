@@ -6,7 +6,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { DOWNLOADS, hashExtension, ZIP_FILES_LIST } from "./extension-zip.mjs";
-import { syncLessons, validateLesson } from "./sync-lessons.mjs";
+import { syncLessons, validateBuild, validateLesson } from "./sync-lessons.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LESSON_ID = "2-03-extrude";
@@ -140,6 +140,54 @@ test("validateLesson reports an exerciseModel that is not a .glb file name", () 
   }
 });
 
+/** Two squares that share an edge, in a flat shape and a folded one. */
+const smallBuild = () => ({
+  v: 1,
+  faces: [[0, 1, 2, 3], [1, 4, 5, 2]],
+  groups: { left: [0], right: [1] },
+  shapes: {
+    folded: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0],
+    open: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0],
+  },
+});
+
+test("validateBuild accepts a small build", () => {
+  assert.deepEqual(validateBuild(smallBuild()), []);
+});
+
+test("validateBuild reports one problem that names the cause", () => {
+  const cases = [
+    ["v is not 1", (build) => { build.v = 2; }, /^v must be 1/],
+    ["no faces", (build) => { build.faces = []; build.groups = {}; }, /^faces must be a non-empty list/],
+    ["a face with 2 vertices", (build) => { build.faces[1] = [1, 4]; }, /^faces\[1\].*3 or more/],
+    ["a vertex past the last one", (build) => { build.faces[1][2] = 6; }, /^faces\[1\].*vertex 6,.*6 vertices/],
+    ["a negative vertex", (build) => { build.faces[1][2] = -1; }, /^faces\[1\].*vertex -1/],
+    ["a shape cut short", (build) => { build.shapes.open.pop(); }, /^shapes\.open.*multiple of 3/],
+    ["shapes of different lengths", (build) => { build.shapes.open.push(0, 0, 0); }, /^shapes\.open has 21 numbers.*shapes\.folded has 18/],
+    ["a number that is not finite", (build) => { build.shapes.open[4] = NaN; }, /^shapes\.open.*finite/],
+    ["a missing number", (build) => { build.shapes.open[4] = null; }, /^shapes\.open.*finite/],
+    ["an empty shape", (build) => { build.shapes = { open: [] }; }, /^shapes\.open must be a non-empty list/],
+    ["a face past the last one", (build) => { build.groups.right = [2]; }, /^groups\.right.*face 2.*2 faces/],
+    ["a group that is not a list", (build) => { build.groups.right = 1; }, /^groups\.right must be a list/],
+    ["no groups", (build) => { delete build.groups; }, /^groups must be an object/],
+    ["empty shapes", (build) => { build.shapes = {}; }, /^shapes must name at least one shape/],
+    ["no shapes", (build) => { delete build.shapes; }, /^shapes must name at least one shape/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = smallBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
+test("validateBuild reports a value that is not an object", () => {
+  for (const value of [null, [], "build", 1]) {
+    assert.deepEqual(validateBuild(value), ["build must be a JSON object"]);
+  }
+});
+
 test("syncLessons throws one error listing every problem and writes nothing", (t) => {
   const root = tempRoot(t);
   writeLesson(root, { id: "1-01-a", hints: [] });
@@ -175,6 +223,30 @@ test("syncLessons copies .glb to web/public and .blend to the extension, not the
   assert.deepEqual(fs.readdirSync(extension), ["starter.blend"]);
   assert.deepEqual(fs.readFileSync(path.join(web, "goal.glb")), glb);
   assert.deepEqual(fs.readFileSync(path.join(extension, "starter.blend")), blend);
+});
+
+test("syncLessons copies build.json to web/public byte for byte, and not to the extension", (t) => {
+  const root = tempRoot(t);
+  writeLesson(root);
+  const source = `${JSON.stringify(smallBuild())}\n`;
+  write(root, `lessons/assets/${LESSON_ID}/build.json`, source);
+  const copy = `web/public/lessons/${LESSON_ID}/build.json`;
+  const { changed } = syncLessons({ root });
+  assert.deepEqual(changed.filter((file) => file.endsWith("build.json")), [copy]);
+  assert.equal(fs.readFileSync(path.join(root, copy), "utf8"), source);
+});
+
+test("syncLessons names the lesson whose build.json is invalid and writes nothing", (t) => {
+  const root = tempRoot(t);
+  writeLesson(root);
+  for (const [content, expected] of [
+    [JSON.stringify({ ...smallBuild(), v: 2 }), /assets\/2-03-extrude\/build\.json: v must be 1/],
+    ["{", /assets\/2-03-extrude\/build\.json: .*JSON/],
+  ]) {
+    write(root, `lessons/assets/${LESSON_ID}/build.json`, content);
+    assert.throws(() => syncLessons({ root }), expected);
+    assert.ok(!fs.existsSync(path.join(root, "web")));
+  }
 });
 
 test("syncLessons writes extension config.json with siteUrl", (t) => {

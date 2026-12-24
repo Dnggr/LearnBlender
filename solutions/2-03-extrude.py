@@ -5,7 +5,9 @@ The steps build the table. The exercise asks for the bench, so the table must fa
 Run it with `npm run solutions`.
 """
 
+import json
 import sys
+import tempfile
 from pathlib import Path
 
 import bmesh
@@ -19,6 +21,7 @@ import common  # noqa: E402
 LESSON_ID = "2-03-extrude"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
 MAX_GLB_BYTES = 200_000
+MAX_BUILD_BYTES = 60_000
 
 LEG_LENGTH = 0.7
 BACKREST_HEIGHT = 0.6
@@ -98,18 +101,57 @@ def build_selected_slab():
     return slab
 
 
+def extrude_legs(bm, legs):
+    """Extrude the corner faces along their normals. Returns each new vertex and how far it moved."""
+    moved = []
+    corners = corner_faces(bm.faces)[:legs]
+    for foot in bmesh.ops.extrude_discrete_faces(bm, faces=corners)["faces"]:
+        offset = foot.normal * LEG_LENGTH
+        for vert in foot.verts:
+            vert.co += offset
+            moved.append((vert, offset))
+    bm.normal_update()
+    return moved
+
+
+def extrude_backrest(bm):
+    """Extrude the top faces along the back edge up together. Returns the same as extrude_legs."""
+    strip = [f for f in bm.faces if f.normal.z > 0.99 and f.calc_center_median().y > 0.45]
+    if len(strip) != 3:
+        common.fail(f"found {len(strip)} faces along the back edge, expected 3")
+    # Without the edges, the old faces would stay behind inside the bench. E removes them.
+    edges = {edge for face in strip for edge in face.edges}
+    offset = Vector((0, 0, BACKREST_HEIGHT))
+    moved = []
+    for item in bmesh.ops.extrude_face_region(bm, geom=[*strip, *edges])["geom"]:
+        if isinstance(item, bmesh.types.BMVert):
+            item.co.z += BACKREST_HEIGHT
+            moved.append((item, offset))
+    if not all(edge.is_manifold for edge in bm.edges):
+        common.fail("the bench is not a closed mesh")
+    bm.normal_update()
+    return moved
+
+
+def sort_parts(bm):
+    """Sort the vertices and faces by x, then y, then z, so every run exports the same file.
+
+    The extrude adds its parts in a varying order. References to vertices and faces
+    from before the sort can't be used after it.
+    """
+    # Blender wants one number to sort by.
+    weights = Vector((1000, 30, 1))
+    bm.verts.sort(key=lambda vert: vert.co.dot(weights))
+    bm.faces.sort(key=lambda face: face.calc_center_median().dot(weights))
+
+
 def build_table(legs):
     """Extrude the corner faces along their normals, as E then 0.7 does in the lesson."""
     table = build_slab()
     table.name = table.data.name = "Table"
     bm = bmesh.new()
     bm.from_mesh(table.data)
-    corners = corner_faces(bm.faces)[:legs]
-    for foot in bmesh.ops.extrude_discrete_faces(bm, faces=corners)["faces"]:
-        offset = foot.normal * LEG_LENGTH
-        for vert in foot.verts:
-            vert.co += offset
-    bm.normal_update()
+    extrude_legs(bm, legs)
     bm.to_mesh(table.data)
     bm.free()
     bpy.context.view_layer.update()
@@ -122,26 +164,90 @@ def build_bench(legs):
     bench.name = bench.data.name = "Bench"
     bm = bmesh.new()
     bm.from_mesh(bench.data)
-    strip = [f for f in bm.faces if f.normal.z > 0.99 and f.calc_center_median().y > 0.45]
-    if len(strip) != 3:
-        common.fail(f"found {len(strip)} faces along the back edge, expected 3")
-    # Without the edges, the old faces would stay behind inside the bench. E removes them.
-    edges = {edge for face in strip for edge in face.edges}
-    for item in bmesh.ops.extrude_face_region(bm, geom=[*strip, *edges])["geom"]:
-        if isinstance(item, bmesh.types.BMVert):
-            item.co.z += BACKREST_HEIGHT
-    if not all(edge.is_manifold for edge in bm.edges):
-        common.fail("the bench is not a closed mesh")
-    # The extrude adds its parts in a varying order. Sorted by x, then y, then z, every
-    # run exports the same file. Blender wants one number to sort by.
-    weights = Vector((1000, 30, 1))
-    bm.verts.sort(key=lambda vert: vert.co.dot(weights))
-    bm.faces.sort(key=lambda face: face.calc_center_median().dot(weights))
-    bm.normal_update()
+    extrude_backrest(bm)
+    sort_parts(bm)
     bm.to_mesh(bench.data)
     bm.free()
     bpy.context.view_layer.update()
     return bench
+
+
+# The parts of the finished bench, by the normal and the centre of a face.
+GROUPS = {
+    "top": lambda normal, center: normal.z > 0.99 and center.y < 0.45,
+    "back_top": lambda normal, center: normal.z > 0.99 and center.y > 0.45,
+    "under": lambda normal, center: normal.z < -0.99 and center.z > 0.35,
+    "feet": lambda normal, center: normal.z < -0.99 and center.z < 0.35,
+    "leg_sides": lambda normal, center: abs(normal.z) < 0.01 and center.z < 0.7,
+    "slab_sides": lambda normal, center: abs(normal.z) < 0.01 and 0.7 < center.z < 0.8,
+    "backrest_sides": lambda normal, center: abs(normal.z) < 0.01 and center.z > 0.8,
+}
+
+
+def build_shapes():
+    """The bench's mesh, the lesson's three shapes on its vertices, and its groups of faces.
+
+    Each vertex remembers how far each extrude moved it, so undoing an extrude folds
+    the part back onto the faces it grew from.
+    """
+    mesh = build_slab().data
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    # Adding a layer makes earlier references to vertices invalid, so add both first.
+    leg_layer = bm.verts.layers.float_vector.new("leg_offset")
+    backrest_layer = bm.verts.layers.float_vector.new("backrest_offset")
+    for vert, offset in extrude_legs(bm, legs=4):
+        vert[leg_layer] = offset
+    for vert, offset in extrude_backrest(bm):
+        vert[backrest_layer] = offset
+    sort_parts(bm)
+
+    shapes = {"slab": [], "table": [], "bench": []}
+    for vert in bm.verts:
+        table = vert.co - vert[backrest_layer]
+        shapes["bench"].append(tuple(vert.co))
+        shapes["table"].append(tuple(table))
+        shapes["slab"].append(tuple(table - vert[leg_layer]))
+    bm.to_mesh(mesh)
+    bm.free()
+    groups = {
+        name: [face.index for face in mesh.polygons if belongs(face.normal, face.center)]
+        for name, belongs in GROUPS.items()
+    }
+    return mesh, shapes, groups
+
+
+def export_shapes(path):
+    """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
+    common.export_build(path, *build_shapes())
+    written = path.read_bytes()
+    with tempfile.TemporaryDirectory() as folder:
+        again = Path(folder) / path.name
+        common.export_build(again, *build_shapes())
+        if again.read_bytes() != written:
+            common.fail(f"{path.name} differs between two exports of the same model")
+    if len(written) > MAX_BUILD_BYTES:
+        common.fail(f"{path.name} is {len(written)} bytes, the limit is {MAX_BUILD_BYTES}")
+
+    build = json.loads(written)
+    expected = {
+        "slab": build_slab,
+        "table": lambda: build_table(legs=4),
+        "bench": lambda: build_bench(legs=4),
+    }
+    if build["shapes"].keys() != expected.keys():
+        common.fail(f"no proof for the shapes {sorted(build['shapes'].keys() ^ expected.keys())}")
+    proofs = [
+        f"shape {name} equals Blender's: "
+        f"{common.assert_shape_matches(build, name, build_model().data)} faces"
+        for name, build_model in expected.items()
+    ]
+    sizes = ", ".join(f"{name} {len(faces)}" for name, faces in build["groups"].items())
+    return [
+        *proofs,
+        f"faces in each group: {sizes}",
+        f"two exports of {path.name} are the same {len(written)} bytes",
+    ]
 
 
 def prove_checks(lesson):
@@ -228,7 +334,7 @@ def main():
 
     common.export_glb(ASSETS / "goal.glb", [build_table(legs=4)])
     common.export_glb(ASSETS / lesson["exerciseModel"], [build_bench(legs=4)])
-    proofs = prove_checks(lesson)
+    proofs = [*export_shapes(ASSETS / "build.json"), *prove_checks(lesson)]
     on_surface = check_hotspots(lesson)
 
     names = check_files_exist(lesson)
@@ -242,6 +348,7 @@ def main():
             common.fail(f"{name} is {size} bytes, the limit is {MAX_GLB_BYTES}")
 
     print(f"\nLesson {LESSON_ID}")
+    print("  the starter is saved with nothing selected")
     for proof in proofs:
         print(f"  {proof}")
     for model, count in on_surface.items():
