@@ -84,6 +84,9 @@ class RuleTests(unittest.TestCase):
                 "no_intersecting_faces": rules.no_intersecting_faces,
                 "no_sharp_edges": rules.no_sharp_edges,
                 "narrow_rings": rules.narrow_rings,
+                "copy_count": rules.copy_count,
+                "copies_level": rules.copies_level,
+                "copies_apart": rules.copies_apart,
             },
         )
 
@@ -1817,3 +1820,103 @@ class NarrowRingTests(unittest.TestCase):
             lambda bm: bmesh.ops.duplicate(bm, geom=[*bm.verts, *bm.edges, *bm.faces]),
         )
         self.assertEqual(self.rings(), (True, ""))
+
+
+class ArrayTests(unittest.TestCase):
+    """copy_count, copies_level and copies_apart, on a path of blocks."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def judge(self, count=5, min_gap=0.05):
+        return (
+            rules.copy_count(bpy.context, "Path", count),
+            rules.copies_level(bpy.context, "Path"),
+            rules.copies_apart(bpy.context, "Path", min_gap),
+        )
+
+    def path(self, count=5, offset=(1.5, 0, 0), realize=True, legacy=False, **place):
+        path = scenes.make_step(**place)
+        scenes.add_array(path, count, offset, realize, legacy)
+        return path
+
+    GOOD = ((True, ""),) * 3
+
+    def test_path_ok_with_every_kind_of_array(self):
+        for options in ({}, {"realize": False}, {"legacy": True}):
+            for turn in (*TURNS, math.pi / 4):
+                with self.subTest(turn=turn, **options):
+                    scenes.reset()
+                    self.path(rotation_z=turn, location=(3, -2, 1), **options)
+                    self.assertEqual(self.judge(), self.GOOD)
+
+    def test_along_the_other_side_backwards_and_resized_ok(self):
+        for offset in ((0, 1.2, 0), (0, -1.2, 0), (-2, 0, 0)):
+            with self.subTest(offset):
+                scenes.reset()
+                self.path(offset=offset, scale=(2, 1, 1))
+                self.assertEqual(self.judge(), self.GOOD)
+
+    def test_applied_and_in_edit_mode_ok(self):
+        path = self.path()
+        enter_edit_mode(path)
+        self.assertEqual(self.judge(), self.GOOD)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        bpy.ops.object.modifier_apply(modifier="Array")
+        self.assertEqual(len(path.data.polygons), 30)
+        self.assertEqual(self.judge(), self.GOOD)
+        enter_edit_mode(path)
+        self.assertEqual(self.judge(), self.GOOD)
+
+    def test_no_array_and_one_that_is_off(self):
+        alone = (
+            (False, "Shows only 1 block, needs 5. The object needs an Array modifier that is switched on"),
+            (False, "Shows only 1 block, so there is no row yet"),
+            (False, "Shows only 1 block, so there is no row yet"),
+        )
+        path = scenes.make_step()
+        self.assertEqual(self.judge(), alone)
+        scenes.add_array(path, 5, (1.5, 0, 0)).show_viewport = False
+        bpy.context.view_layer.update()
+        self.assertEqual(self.judge(), alone)
+
+    def test_wrong_count(self):
+        self.path(count=4)
+        self.assertEqual(self.judge(), ((False, "Shows 4 blocks, needs 5"), OK, OK))
+
+    def test_stairs_are_not_level(self):
+        self.path(offset=(1.5, 0, 1))
+        detail = "The blocks are not level: the highest one is 0.80 m above the lowest"
+        self.assertEqual(self.judge(), (OK, (False, detail), OK))
+
+    def test_gaps(self):
+        for offset, detail in (
+            (1.0, "The blocks touch, so there is no gap between them"),
+            (0.5, "The blocks overlap, so there is no gap between them"),
+            (0.0, "The blocks lie in the same place, so you see only one"),
+            (1.1, "The gaps are 0.03 m wide, needs 0.05 m or more"),
+        ):
+            with self.subTest(offset):
+                scenes.reset()
+                self.path(offset=(offset, 0, 0))
+                self.assertEqual(self.judge(), (OK, OK, (False, detail)))
+
+    def test_uneven_gaps(self):
+        path = self.path()
+        bpy.context.view_layer.objects.active = path
+        bpy.ops.object.modifier_apply(modifier="Array")
+        for vert in path.data.vertices:
+            if vert.co.x > 1.5:
+                vert.co.x += 0.1
+        path.data.update()
+        self.assertEqual(self.judge()[2], (False, "The gaps between the blocks are not all the same"))
+
+    def test_missing_and_not_a_mesh(self):
+        self.assertFalse(self.judge()[0][0])
+        scenes.add_object("Path")
+        for ok, detail in self.judge():
+            self.assertFalse(ok)
+            self.assertIn("is not a mesh", detail)
+
+
+OK = (True, "")

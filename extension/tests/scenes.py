@@ -1,5 +1,7 @@
 """Small scenes for the tests, built without operators where possible."""
 
+from pathlib import Path
+
 import bmesh
 import bpy
 
@@ -102,6 +104,52 @@ def make_bench(
         add_backrest(bm, backrest)
         bm.to_mesh(obj.data)
         bm.free()
+    return obj
+
+
+def add_array(obj, count, offset=(1, 0, 0), realize=True, legacy=False):
+    """The Array modifier of the Add Modifier menu, which is a node group, or Array (Legacy)."""
+    if legacy:
+        array = obj.modifiers.new("Array", "ARRAY")
+        array.count = count
+        array.relative_offset_displace = offset
+    else:
+        # Blender only finds folders this way, not files.
+        folder = bpy.utils.system_resource("DATAFILES", path="assets/nodes")
+        library = str(Path(folder) / "geometry_nodes_essentials.blend")
+        with bpy.data.libraries.load(library, link=False) as (_source, target):
+            target.node_groups = ["Array"]
+        array = obj.modifiers.new("Array", "NODES")
+        array.node_group = target.node_groups[0]
+        inputs = {
+            item.name: getattr(array.properties.inputs, item.identifier)
+            for item in array.node_group.interface.items_tree
+            if item.item_type == "SOCKET" and item.in_out == "INPUT" and item.name in ARRAY_INPUTS
+        }
+        inputs["Count"].value = count
+        inputs["Offset"].value = offset
+        inputs["Realize Instances"].value = realize
+    obj.update_tag()
+    bpy.context.view_layer.update()
+    return array
+
+
+ARRAY_INPUTS = {"Count", "Offset", "Realize Instances"}
+
+
+def make_step(name="Path", location=(0, 0, 0), rotation_z=0.0, scale=(1, 1, 1)):
+    """The starter block of 2-08: 0.3 m by 1.2 m by 0.2 m, standing on the ground."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for vert in bm.verts:
+        x, y, z = vert.co
+        vert.co = (x * 0.3, y * 1.2, (z + 0.5) * 0.2)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location, obj.rotation_euler, obj.scale = location, (0, 0, rotation_z), scale
+    bpy.context.view_layer.update()
     return obj
 
 

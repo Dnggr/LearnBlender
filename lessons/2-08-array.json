@@ -1,0 +1,588 @@
+{
+  "id": "2-08-array",
+  "level": 2,
+  "order": 8,
+  "title": "Array: stone stairs",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/array.html",
+  "why": "An Array modifier repeats one object in a row. You model one step, one fence post or one floor tile, and Blender makes the rest. The copies stay linked to the one you made, so you can still change how many there are, how far apart they stand and what each one looks like.",
+  "goal": {
+    "model": "flight",
+    "caption": "Stone stairs with eight steps, made out of one block and one Array modifier."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the block. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A stone called Block appears, already selected and standing on the grid. It is 0.3 m wide, 1.2 m long and 0.3 m high: one step of the stairs.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "block",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Look at the right side of the Blender window. The large panel at the bottom there is the Properties editor, with a column of small icons along its left edge. Click the blue wrench. This is the Modifiers tab. A modifier changes how an object looks and leaves the object itself as it was.",
+      "key": "Left Click",
+      "model": "block",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Click Add Modifier, then choose Generate > Array. Just below it in the list is Array (Legacy), the one from older versions of Blender. Leave that one alone, because its fields are different. Your block is now three blocks in a row, side by side, and a panel called Array appears in the Modifiers tab.",
+      "menu": "Add Modifier > Generate > Array",
+      "model": "three",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Find Count in the Array panel. It says 3, and the block you started with is one of the three. Double-click the number, type 6 and press Enter. The row grows to six blocks.",
+      "key": "Double Click",
+      "model": "six",
+      "mode": "object"
+    },
+    {
+      "id": "s5",
+      "text": "Now look at Offset, a little lower. It has three fields, X, Y and Z, and they say 1, 0 and 0. This is how far each copy moves from the one before it, counted in blocks and not in metres. The 1 for X means one whole block width, and that is why the blocks touch. Double-click the Z field, type 0.5 and press Enter. Each copy now also goes up by half the height of a block, and the row turns into stairs.",
+      "key": "Double Click",
+      "model": "stairs",
+      "mode": "object"
+    },
+    {
+      "id": "s6",
+      "text": "The stairs are too low for the wall they lead to. Double-click Count again, type 8 and press Enter. Two more steps appear at the top, in the right place. With copies you made by hand, you would have to place each of them yourself.",
+      "key": "Double Click",
+      "model": "flight",
+      "mode": "object"
+    },
+    {
+      "id": "s7",
+      "text": "Move the mouse back over the viewport, press F2, type Stairs and press Enter. All eight steps got the name at once, because they are still one object. Now go to Your turn on this page and lay a path with the same modifier.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "flight",
+      "mode": "object"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "block",
+      "label": "Block",
+      "at": [
+        0,
+        0,
+        0.3
+      ],
+      "also": [
+        [
+          0,
+          -0.4,
+          0.3
+        ],
+        [
+          0,
+          0.4,
+          0.3
+        ],
+        [
+          0,
+          -0.6,
+          0.15
+        ],
+        [
+          0.15,
+          -0.3,
+          0.15
+        ],
+        [
+          0.15,
+          0.3,
+          0.15
+        ]
+      ],
+      "models": [
+        "block"
+      ],
+      "faces": [
+        "block_1"
+      ],
+      "how": "This is the starter block, 0.3 m wide, 1.2 m long and 0.3 m high. It is the only step you need to have. If you want nicer stairs, give this one block a bevel or a rough surface, and every step gets the same.",
+      "step": "s1"
+    },
+    {
+      "id": "copies",
+      "label": "Copies",
+      "at": [
+        0.6,
+        0,
+        0.3
+      ],
+      "also": [
+        [
+          0.3,
+          0,
+          0.3
+        ],
+        [
+          0.3,
+          -0.4,
+          0.3
+        ],
+        [
+          0.6,
+          -0.4,
+          0.3
+        ],
+        [
+          0.6,
+          0.4,
+          0.3
+        ],
+        [
+          0.3,
+          -0.6,
+          0.15
+        ],
+        [
+          0.6,
+          -0.6,
+          0.15
+        ],
+        [
+          0.75,
+          0,
+          0.15
+        ]
+      ],
+      "models": [
+        "three"
+      ],
+      "faces": [
+        "block_2",
+        "block_3"
+      ],
+      "make": [
+        {
+          "text": "Click the block to select it, then open the Modifiers tab, the one with the blue wrench.",
+          "keys": [
+            "Click"
+          ]
+        },
+        {
+          "text": "Choose Add Modifier > Generate > Array. Two copies appear beside the block.",
+          "keys": [
+            "Click"
+          ],
+          "model": "three",
+          "main": true
+        }
+      ],
+      "how": "These two blocks are copies that the Array modifier shows. They are not separate objects, so a click on one of them selects the whole row. A new Array modifier always starts with a Count of 3, and each copy lies right next to the one before it.",
+      "menu": "Add Modifier > Generate > Array",
+      "step": "s3"
+    },
+    {
+      "id": "count",
+      "label": "Six blocks",
+      "at": [
+        1.5,
+        0,
+        0.3
+      ],
+      "also": [
+        [
+          1.2,
+          0,
+          0.3
+        ],
+        [
+          0.9,
+          0,
+          0.3
+        ],
+        [
+          1.5,
+          -0.4,
+          0.3
+        ],
+        [
+          1.2,
+          -0.6,
+          0.15
+        ],
+        [
+          1.5,
+          -0.6,
+          0.15
+        ],
+        [
+          0.9,
+          -0.6,
+          0.15
+        ],
+        [
+          1.65,
+          0,
+          0.15
+        ]
+      ],
+      "models": [
+        "six"
+      ],
+      "faces": [
+        "block_4",
+        "block_5",
+        "block_6"
+      ],
+      "make": [
+        {
+          "text": "Click the block to select it, then open the Modifiers tab, the one with the blue wrench.",
+          "keys": [
+            "Click"
+          ]
+        },
+        {
+          "text": "Choose Add Modifier > Generate > Array. Two copies appear beside the block.",
+          "keys": [
+            "Click"
+          ],
+          "model": "three"
+        },
+        {
+          "text": "In the Array panel, double-click Count, type 6 and press Enter.",
+          "keys": [
+            "Double Click",
+            "6",
+            "Enter"
+          ],
+          "model": "six",
+          "main": true
+        }
+      ],
+      "how": "Count is the number of blocks in the whole row, with the first one included. So a Count of 6 gives you the block you made and five copies.",
+      "key": "Double Click",
+      "step": "s4"
+    },
+    {
+      "id": "rise",
+      "label": "Step up",
+      "at": [
+        0.9,
+        0,
+        0.75
+      ],
+      "also": [
+        [
+          0.3,
+          0,
+          0.45
+        ],
+        [
+          0.6,
+          0,
+          0.6
+        ],
+        [
+          1.2,
+          0,
+          0.9
+        ],
+        [
+          0.3,
+          -0.6,
+          0.3
+        ],
+        [
+          0.6,
+          -0.6,
+          0.45
+        ],
+        [
+          0.9,
+          -0.6,
+          0.6
+        ],
+        [
+          1.2,
+          -0.6,
+          0.75
+        ]
+      ],
+      "models": [
+        "stairs"
+      ],
+      "faces": [
+        "block_2",
+        "block_3",
+        "block_4",
+        "block_5",
+        "block_6"
+      ],
+      "make": [
+        {
+          "text": "Click the block to select it, then open the Modifiers tab, the one with the blue wrench.",
+          "keys": [
+            "Click"
+          ]
+        },
+        {
+          "text": "Choose Add Modifier > Generate > Array. Two copies appear beside the block.",
+          "keys": [
+            "Click"
+          ],
+          "model": "three"
+        },
+        {
+          "text": "In the Array panel, double-click Count, type 6 and press Enter.",
+          "keys": [
+            "Double Click",
+            "6",
+            "Enter"
+          ],
+          "model": "six"
+        },
+        {
+          "text": "Double-click the Z field of Offset, type 0.5 and press Enter.",
+          "keys": [
+            "Double Click",
+            "0.5",
+            "Enter"
+          ],
+          "model": "stairs",
+          "main": true
+        }
+      ],
+      "how": "With Offset Method on Relative, an Offset of 1 is the size of the block itself. This block is 0.3 m high, so 0.5 for Z lifts each copy 0.15 m, about the height of a real step. Each copy counts from the one before it and not from the first, and that is why they climb.",
+      "key": "Double Click",
+      "step": "s5"
+    },
+    {
+      "id": "last",
+      "label": "New steps",
+      "at": [
+        2.1,
+        0,
+        1.35
+      ],
+      "also": [
+        [
+          1.8,
+          0,
+          1.2
+        ],
+        [
+          1.8,
+          -0.6,
+          1.05
+        ],
+        [
+          2.1,
+          -0.6,
+          1.2
+        ],
+        [
+          2.25,
+          0,
+          1.2
+        ],
+        [
+          2.25,
+          -0.3,
+          1.2
+        ]
+      ],
+      "models": [
+        "flight"
+      ],
+      "faces": [
+        "block_7",
+        "block_8"
+      ],
+      "make": [
+        {
+          "text": "Click the block to select it, then open the Modifiers tab, the one with the blue wrench.",
+          "keys": [
+            "Click"
+          ]
+        },
+        {
+          "text": "Choose Add Modifier > Generate > Array. Two copies appear beside the block.",
+          "keys": [
+            "Click"
+          ],
+          "model": "three"
+        },
+        {
+          "text": "In the Array panel, double-click Count, type 6 and press Enter.",
+          "keys": [
+            "Double Click",
+            "6",
+            "Enter"
+          ],
+          "model": "six"
+        },
+        {
+          "text": "Double-click the Z field of Offset, type 0.5 and press Enter.",
+          "keys": [
+            "Double Click",
+            "0.5",
+            "Enter"
+          ],
+          "model": "stairs"
+        },
+        {
+          "text": "Double-click Count again, type 8 and press Enter.",
+          "keys": [
+            "Double Click",
+            "8",
+            "Enter"
+          ],
+          "model": "flight",
+          "main": true
+        }
+      ],
+      "how": "The modifier works out the whole row again each time you change a number in it. You can come back to this file next week, type another Count and get longer or shorter stairs.",
+      "key": "Double Click",
+      "step": "s6"
+    },
+    {
+      "id": "original",
+      "label": "The real block",
+      "at": [
+        0,
+        -0.2,
+        0.3
+      ],
+      "also": [
+        [
+          0,
+          0.3,
+          0.3
+        ],
+        [
+          0,
+          -0.6,
+          0.15
+        ],
+        [
+          0,
+          -0.45,
+          0.3
+        ]
+      ],
+      "models": [
+        "flight"
+      ],
+      "faces": [
+        "block_1"
+      ],
+      "how": "This is the only block that really exists, with six faces of its own. The other seven are only shown by the modifier. If you press Tab for Edit Mode, only this block has points that you can select. Whatever you change on it changes on every step.",
+      "step": "s7"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The panel you got has fields called Fit Type, Relative Offset and Factor X.",
+      "fix": "That is Array (Legacy), the modifier from older versions of Blender. It makes the same row, but the names in this lesson don't fit it. Click the X at the top right of its panel to remove it. Then choose Add Modifier > Generate > Array."
+    },
+    {
+      "problem": "There is no blue wrench in the Properties editor.",
+      "fix": "No block is active, or something that can't have modifiers is, such as the camera or the light. Click the block in the viewport. The wrench appears again. If the column of icons is cut off, move the mouse over it and turn the mouse wheel."
+    },
+    {
+      "problem": "The copies went sideways or down instead of up.",
+      "fix": "The number went into the wrong field, or it has a minus in front of it. The three fields of Offset are X, Y and Z from top to bottom, and up is Z. For the stairs they are 1, 0 and 0.5."
+    },
+    {
+      "problem": "You typed a new Offset, and now you see only one block.",
+      "fix": "All three fields of Offset are 0, so every copy lies in the same place as the first block. Type 1 in the X field again."
+    },
+    {
+      "problem": "You typed 05 or 5 instead of 0.5, and the steps are far above each other.",
+      "fix": "Offset counts in blocks, so 5 for Z lifts each copy by five times its own height. Double-click the field again and type 0.5, with the full stop in it."
+    },
+    {
+      "problem": "Blender froze after you typed a Count.",
+      "fix": "A very large Count, such as 60000, makes Blender build that many blocks. Wait until it reacts again, then type a smaller number or press Ctrl + Z with the mouse over the viewport."
+    },
+    {
+      "problem": "The copies are gone, but the Array panel is still there.",
+      "fix": "The modifier is switched off in the viewport. At the top of its panel is a row of small icons. Click the one that looks like a screen to switch it on again."
+    },
+    {
+      "problem": "You want to move one of the steps, and the whole stairs move along.",
+      "fix": "The copies are not objects of their own, so you can't move just one. Most of the time that is what you want. If you really need it, click the small arrow at the top of the Array panel and choose Apply. The copies then become part of the mesh and you can move them in Edit Mode, but you can't change the Count any more."
+    }
+  ],
+  "exercise": "Now lay a garden path, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the block. Load a fresh starter block from the Blearn tab. Turn it into a path of exactly five blocks in one straight row. All of them lie level on the ground, and between each block and the next is a gap of at least 0.05 m, where grass could grow. Use one Array modifier. Name the object Path. Then press Check my work, and press Send to site when every check passes.",
+  "exerciseModel": "path",
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Path exists",
+      "name": "Path",
+      "hint": "In Object Mode, click your path, press F2, type Path with a capital P and press Enter."
+    },
+    {
+      "rule": "copy_count",
+      "label": "The path has 5 blocks",
+      "name": "Path",
+      "count": 5,
+      "hint": "Select the path and open the Modifiers tab, the one with the blue wrench. If there is no Array panel, choose Add Modifier > Generate > Array. Then set Count to 5. The first block counts too."
+    },
+    {
+      "rule": "copies_level",
+      "label": "All the blocks are level",
+      "name": "Path",
+      "hint": "In the Array panel, the Z field of Offset moves each copy up or down. Set it to 0. If the blocks still climb, the object itself is tilted: in Object Mode, press Alt + R to clear its rotation."
+    },
+    {
+      "rule": "copies_apart",
+      "label": "There is an equal gap between all the blocks",
+      "name": "Path",
+      "min_gap": 0.05,
+      "hint": "In the Array panel, an Offset of 1 for X puts the blocks right next to each other. A larger number, such as 1.5, leaves a gap. Leave Y and Z at 0."
+    }
+  ],
+  "hints": [
+    "You need the same modifier as for the stairs, and only two of its numbers change. One says how many blocks there are, and the other how far each block is from the one before it.",
+    "An Offset of 1 for X is exactly one block width, so the blocks touch. With 1.5, each copy moves one and a half block widths, and the half that is left over is the gap. The block is 0.3 m wide, so that gap is 0.15 m.",
+    "Select the block and open the Modifiers tab, the one with the blue wrench. Choose Add Modifier > Generate > Array. Set Count to 5 and the X field of Offset to 1.5. Leave Y and Z at 0. Move the mouse over the viewport, press F2 and name it Path."
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "q": "Where do you add an Array modifier?",
+      "a": "In the Properties editor, on the Modifiers tab with the blue wrench: Add Modifier > Generate > Array"
+    },
+    {
+      "id": "c2",
+      "q": "What does Count mean in an Array modifier?",
+      "a": "The number of blocks in the whole row, with the first one included"
+    },
+    {
+      "id": "c3",
+      "q": "Offset Method is Relative. What does an Offset of 1 mean?",
+      "a": "One whole size of the object, so the copies touch"
+    },
+    {
+      "id": "c4",
+      "q": "How do you leave a gap between the copies of an array?",
+      "a": "Make the Offset larger than 1, such as 1.5"
+    },
+    {
+      "id": "c5",
+      "q": "How do you turn a row of blocks into stairs?",
+      "a": "Give Offset a Z as well, such as 0.5. Each copy goes up from the one before it."
+    },
+    {
+      "id": "c6",
+      "q": "An array shows eight steps. How many can you edit in Edit Mode?",
+      "a": "One, the first. What you change on it changes on every copy."
+    },
+    {
+      "id": "c7",
+      "q": "What happens when you apply an Array modifier?",
+      "a": "The copies become part of the mesh. You can edit each one, but you can't change the Count any more."
+    }
+  ]
+}

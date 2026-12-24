@@ -418,6 +418,69 @@ def narrow_rings(
         return False, _why_no_ring(profiles)
 
 
+def copy_count(context, name: str, count: int) -> Result:
+    """The object must show exactly `count` separate parts, as an Array modifier makes.
+
+    This looks at what is on screen, so it doesn't matter whether the modifier is applied,
+    is the new or the legacy one, or keeps its copies as instances.
+    """
+    parts, failure = _shown_parts(context, name)
+    if failure:
+        return failure
+    if len(parts) == count:
+        return OK
+    if len(parts) == 1:
+        return False, (
+            f"Shows only 1 block, needs {count}. The object needs an Array modifier that is "
+            "switched on"
+        )
+    return False, f"Shows {len(parts)} blocks, needs {count}"
+
+
+def copies_level(context, name: str, tolerance: float = 0.01) -> Result:
+    """Every part of the object must stand at the same height."""
+    parts, failure = _shown_parts(context, name, at_least=2)
+    if failure:
+        return failure
+    lowest = [min(corner.z for corner, _local in part) for part in parts]
+    rise = max(lowest) - min(lowest)
+    if rise <= tolerance:
+        return OK
+    return False, f"The blocks are not level: the highest one is {rise:.2f} m above the lowest"
+
+
+def copies_apart(context, name: str, min_gap: float, tolerance: float = 0.01) -> Result:
+    """The parts must stand in one row, with equal gaps of at least `min_gap` metres.
+
+    A gap is measured along the object's own axes, so the row may be turned.
+    """
+    parts, failure = _shown_parts(context, name, at_least=2)
+    if failure:
+        return failure
+    boxes = []
+    for part in parts:
+        axes = list(zip(*(local for _corner, local in part)))
+        boxes.append((Vector(map(min, axes)), Vector(map(max, axes))))
+    # Along the axis on which the row is longest.
+    centers = [(low + high) / 2 for low, high in boxes]
+    lengths = [max(c[axis] for c in centers) - min(c[axis] for c in centers) for axis in range(3)]
+    if max(lengths) <= tolerance:
+        return False, "The blocks lie in the same place, so you see only one"
+    along = lengths.index(max(lengths))
+    boxes.sort(key=lambda box: box[0][along])
+    steps = [b[0] - a[0] for a, b in itertools.pairwise(boxes)]
+    if any((step - steps[0]).length > tolerance for step in steps):
+        return False, "The gaps between the blocks are not all the same"
+    gap = max(boxes[1][0][axis] - boxes[0][1][axis] for axis in range(3))
+    if gap < -tolerance:
+        return False, "The blocks overlap, so there is no gap between them"
+    if gap <= tolerance:
+        return False, "The blocks touch, so there is no gap between them"
+    if gap < min_gap - 1e-4:
+        return False, f"The gaps are {gap:.2f} m wide, needs {min_gap:g} m or more"
+    return OK
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
@@ -434,6 +497,9 @@ RULES: dict[str, Callable[..., Result]] = {
     "no_intersecting_faces": no_intersecting_faces,
     "no_sharp_edges": no_sharp_edges,
     "narrow_rings": narrow_rings,
+    "copy_count": copy_count,
+    "copies_level": copies_level,
+    "copies_apart": copies_apart,
 }
 
 
@@ -471,6 +537,48 @@ def _open_mesh(context, name: str):
     finally:
         if not editing:
             bm.free()
+
+
+def _shown_parts(
+    context, name: str, at_least: int = 1
+) -> tuple[list[list[tuple[Vector, Vector]]], Result | None]:
+    """The separate parts of an object as it is shown, with its modifiers. Or why there are none.
+
+    Each part is a list of corners, each in the world and along the object's own axes
+    in metres. Vertices without a face are ignored.
+    """
+    problem = not_a_mesh(context, name)
+    if problem:
+        return [], (False, problem)
+    obj = context.scene.objects[name]
+    depsgraph = context.evaluated_depsgraph_get()
+    shown = obj.evaluated_get(depsgraph)
+    upright = _without_rotation(obj) @ obj.matrix_world.to_3x3().inverted_safe()
+
+    def parts_of(mesh, matrix):
+        bm = bmesh.new()
+        try:
+            bm.from_mesh(mesh)
+            for group in _groups({vert for vert in bm.verts if vert.link_faces}):
+                corners = [matrix @ vert.co for vert in group]
+                yield [(corner, upright @ corner) for corner in corners]
+        finally:
+            bm.free()
+
+    try:
+        parts = list(parts_of(shown.to_mesh(), obj.matrix_world))
+    finally:
+        shown.to_mesh_clear()
+    # An array that does not realize its instances has its copies here instead.
+    for item in depsgraph.object_instances:
+        if item.is_instance and item.parent and item.parent.original == obj:
+            if item.object.type == "MESH":
+                parts += parts_of(item.object.data, item.matrix_world.copy())
+    if not parts:
+        return [], (False, f'"{name}" has no faces')
+    if len(parts) < at_least:
+        return [], (False, "Shows only 1 block, so there is no row yet")
+    return parts, None
 
 
 def _area_normal(corners: list[Vector]) -> Vector:

@@ -1,6 +1,6 @@
 {
   "zip": "blearn-0.1.0.zip",
-  "sha256": "8671d646307c0f8c9741d41e8efd79a36b5d427664d2e0840844cb89eb537d4a",
+  "sha256": "3bb2e0b2ba1102e3999cea07774e8c8f1d71dced9d44913753691628c539194d",
   "files": {
     "__init__.py": "e261701b38240f153404402cd87557ea86d91592b45dce03703b45eee8655c70",
     "blender_manifest.toml": "41fa4ee8c7b9489f8df7a908de10f372090b256a83cdfe5cce426b4501cb0a0c",
@@ -13,14 +13,16 @@
     "lessons/2-04-inset.json": "9435fda293615e9408125dce508f0e01b3708c3a39e5fcf4eea21da17796e50e",
     "lessons/2-05-loop-cut.json": "c4735394e46b9a9a8e51fd3c652e53e013fa8bd66c8c04611c92d45ff075a97c",
     "lessons/2-06-bevel.json": "e56674425e59c5e1158f6e1c88d0d2d3d24be453ef6c1946e1fb18ca891eef81",
+    "lessons/2-08-array.json": "46206a30bb58d32b4d6341db69650374fd2a701188aa0d6c27d3293e28c28812",
     "lessons/assets/2-01-edit-mode/starter.blend": "ea3e133f2c8ca283836476540a32ff8e7b96db86871c1126ec20c38807ba52b8",
     "lessons/assets/2-02-select-loops/starter.blend": "0208cbed5ed478d9913f3403ff77261766204d04005827603a0b2113caab27a6",
     "lessons/assets/2-03-extrude/starter.blend": "1474b503defea8ebc2cb668bf0d343e6ab239d90289139d8f7fdcbd3745df345",
     "lessons/assets/2-04-inset/starter.blend": "50337d840d4dc7a05638541b9305bd49735f5d2a3163db985bca3605fc21c5e3",
     "lessons/assets/2-05-loop-cut/starter.blend": "43f5f2b0cd607b2047438e223b9421a8572164e182d8e6c9d2cd37f26771cb50",
     "lessons/assets/2-06-bevel/starter.blend": "26a8dcbd3bbe0c89b1a958d5440fc2c8ad23791d0c66ab1c032ca116a5d5e1b4",
+    "lessons/assets/2-08-array/starter.blend": "5c480d23f4112310a617c1c2353554aa15aef82c95260031978b78ddcde3740f",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rules.py": "8352ff41b934934f6dd7204ce36be0b53fdd848f0a1eb4de290965e5ad32f50a",
+    "rules.py": "abdec26036df851f734e504c37ac6954608c75598764f782c70295934803d15e",
     "ui.py": "5aaffa628b71c0ef9954b91f03088d25da90737f51da5f0c7710942686486808"
   }
 }
