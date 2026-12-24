@@ -1,0 +1,148 @@
+"""Tests for the export and the proofs in solutions/common.py, with groups of all three kinds."""
+
+import contextlib
+import io
+import json
+import random
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "solutions"))
+
+import common  # noqa: E402
+
+
+def near(a, b):
+    return abs(a - b) < 1e-4
+
+
+def make_box(shuffle=None):
+    """A box of 2 by 2 by 2 m, cut in half across x, as the active object."""
+    common.reset_scene()
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    parts = [*bm.verts, *bm.edges, *bm.faces]
+    bmesh.ops.bisect_plane(bm, geom=parts, plane_co=(0, 0, 0), plane_no=(1, 0, 0))
+    if shuffle is not None:
+        order = random.Random(shuffle)
+        for items in (bm.verts, bm.edges, bm.faces):
+            items.sort(key=lambda _: order.random())
+    weights = Vector((1000, 30, 1))
+    bm.verts.sort(key=lambda vert: vert.co.dot(weights))
+    bm.faces.sort(key=lambda face: face.calc_center_median().dot(weights))
+    bm.normal_update()
+    for items in (bm.verts, bm.edges, bm.faces):
+        for item in items:
+            item.select = False
+    mesh = bpy.data.meshes.new("Box")
+    bm.to_mesh(mesh)
+    bm.free()
+    box = bpy.data.objects.new("Box", mesh)
+    bpy.context.scene.collection.objects.link(box)
+    bpy.context.view_layer.objects.active = box
+    return mesh
+
+
+def is_cut(mesh, edge):
+    return all(near(mesh.vertices[vertex].co.x, 0) for vertex in edge.vertices)
+
+
+def is_tip(vert):
+    return near(vert.co.x, 1) and near(vert.co.y, 1) and near(vert.co.z, 1)
+
+
+class ExportBuildTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "build.json"
+
+    def export(self, shuffle=None, edges=None, verts=None):
+        """The bytes of a build with the groups `end`, `rest`, `cut` and `tip`."""
+        mesh = make_box(shuffle)
+        end = [face.index for face in mesh.polygons if near(face.center.x, 1)]
+        groups = {"end": end, "rest": [f.index for f in mesh.polygons if f.index not in end]}
+        if edges is None:
+            edges = {"cut": [edge.index for edge in mesh.edges if is_cut(mesh, edge)]}
+        if verts is None:
+            verts = {"tip": [vert.index for vert in mesh.vertices if is_tip(vert)]}
+        shapes = {"box": [tuple(vert.co) for vert in mesh.vertices]}
+        common.export_build(self.path, mesh, shapes, groups, edges, verts)
+        return self.path.read_bytes()
+
+    def refuses(self, message, action, *args, **kwargs):
+        report = io.StringIO()
+        with contextlib.redirect_stderr(report), self.assertRaises(SystemExit):
+            action(*args, **kwargs)
+        self.assertRegex(report.getvalue(), message)
+
+    def test_writes_each_kind_of_group(self):
+        build = json.loads(self.export())
+        self.assertEqual([len(build["edgeGroups"]["cut"]), len(build["vertexGroups"]["tip"])], [4, 1])
+        for a, b in build["edgeGroups"]["cut"]:
+            self.assertLess(a, b)
+
+    def test_the_order_blender_keeps_the_parts_in_does_not_matter(self):
+        first = self.export()
+        for seed in range(5):
+            self.assertEqual(self.export(shuffle=seed), first)
+
+    def test_no_new_keys_without_edge_and_vertex_groups(self):
+        build = json.loads(self.export(edges={}, verts={}))
+        self.assertEqual(sorted(build), ["faces", "groups", "shapes", "v"])
+
+    def test_refuses_wrong_groups(self):
+        self.refuses("edge group none is", self.export, edges={"none": []})
+        self.refuses("edge group high is", self.export, edges={"high": [999]})
+        self.refuses("vertex group twice is", self.export, verts={"twice": [1, 1]})
+        self.refuses("more than one group", self.export, verts={"cut": [0]})
+
+    def test_refuses_an_edge_without_a_face(self):
+        mesh = make_box()
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bm.edges.new([bm.verts.new((3, 0, 0)), bm.verts.new((4, 0, 0))])
+        bm.to_mesh(mesh)
+        bm.free()
+        shapes = {"box": [tuple(vert.co) for vert in mesh.vertices]}
+        groups = {"all": [face.index for face in mesh.polygons]}
+        loose = {"loose": [len(mesh.edges) - 1]}
+        self.refuses("no face has", common.export_build, self.path, mesh, shapes, groups, loose)
+
+    def test_proves_a_loop_against_blenders_own_loop_select(self):
+        build = json.loads(self.export())
+        mesh = make_box()
+        bpy.context.scene.tool_settings.mesh_select_mode = (False, True, False)
+        next(edge for edge in mesh.edges if is_cut(mesh, edge)).select = True
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_edge_loop_multi()
+        # The mesh itself does not know the selection until Edit Mode ends.
+        self.refuses("Edit Mode", common.assert_group_selected, build, "cut", "box", mesh)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        self.assertEqual(common.assert_group_selected(build, "cut", "box", mesh), 4)
+
+    def test_proves_faces_and_vertices(self):
+        build = json.loads(self.export())
+        mesh = make_box()
+        for face in mesh.polygons:
+            face.select = near(face.center.x, 1)
+        for vert in mesh.vertices:
+            vert.select = is_tip(vert)
+        self.assertEqual(common.assert_group_selected(build, "end", "box", mesh), 1)
+        self.assertEqual(common.assert_group_selected(build, "tip", "box", mesh), 1)
+
+    def test_refuses_a_group_that_is_not_the_selection(self):
+        build = json.loads(self.export())
+        mesh = make_box()
+        self.refuses("group cut is not what", common.assert_group_selected, build, "cut", "box", mesh)
+        self.refuses("no group nope", common.assert_group_selected, build, "nope", "box", mesh)
+
+
+if __name__ == "__main__":
+    unittest.main()

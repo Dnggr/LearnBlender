@@ -12,7 +12,7 @@ export interface Step {
   mode: Mode;
   /** what a click selects, only in Edit Mode; needed to select groups of edges or vertices */
   selectMode?: SelectMode;
-  /** groups that are selected, only in Edit Mode */
+  /** groups that are selected, only in Edit Mode; an empty list is the same as none */
   select?: string[];
   /** where the camera starts; left out means from above */
   view?: "below";
@@ -27,8 +27,10 @@ export interface MakeAction {
   model?: string;
   mode?: Mode;
   selectMode?: SelectMode;
-  /** the groups that are selected at the end of the action */
+  /** the groups that are selected at the end of the action; an empty list clears the selection */
   select?: string[];
+  /** what `select` adds is selected all at once, as Alt + Click does with a loop, not one after another */
+  together?: true;
   view?: View;
   /** how long the action plays */
   seconds?: number;

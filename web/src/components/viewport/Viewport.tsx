@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { hasGroup, parseBuild, type Build } from "@/lib/build";
+import { parseBuild, type Build } from "@/lib/build";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
+import { canSelect } from "@/lib/selection";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import HintLine from "./HintLine";
 import KeyCaps from "./KeyCaps";
@@ -72,7 +73,7 @@ const lookOf = (frame: Frame): Look => ({ ...frame, outline: frame.mode === "obj
 
 /** Whether the build has everything the picture names. */
 const hasAll = (build: Build, shapes: string[], groups: string[]) =>
-  shapes.every((name) => Object.hasOwn(build.shapes, name)) && groups.every((name) => hasGroup(build, name));
+  shapes.every((name) => Object.hasOwn(build.shapes, name)) && groups.every((name) => Object.hasOwn(build.groups, name));
 
 /** A lesson's model drawn the way Blender does, to orbit and click, with a numbered button on each hotspot. */
 export default function Viewport({
@@ -111,7 +112,7 @@ export default function Viewport({
   const [ghostOn, setGhostOn] = useState(true);
 
   const current = loaded?.url === buildUrl ? loaded : null;
-  const usable = current?.build && hasAll(current.build, [frame.model, ghost ?? frame.model], [...frame.select, ...(highlight ?? [])]);
+  const usable = current?.build && hasAll(current.build, [frame.model, ghost ?? frame.model], highlight ?? []) && canSelect(current.build, frame);
   const build = usable ? current.build! : null;
   const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";

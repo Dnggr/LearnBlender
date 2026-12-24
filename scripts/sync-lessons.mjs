@@ -51,6 +51,7 @@ function makeProblems(make) {
         problems.push(`${where}${key} must be one of: ${allowed.join(", ")}`);
       }
     }
+    if (action?.together !== undefined && action.together !== true) problems.push(`${where}together must be true or left out`);
     if (action?.seconds !== undefined && !(Number.isFinite(action.seconds) && action.seconds > 0)) {
       problems.push(`${where}seconds must be a number above 0`);
     }
@@ -238,11 +239,14 @@ export function validateBuild(build) {
   const edgeKey = ([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
   const edges = new Set(faces.filter(Array.isArray).flatMap((face) => face.map((vertex, i) => edgeKey([vertex, face[(i + 1) % face.length]]))));
   for (const [name, group] of namedGroups("edgeGroups")) {
-    if (!Array.isArray(group) || !group.every((edge) => Array.isArray(edge) && edge.length === 2)) {
+    if (!Array.isArray(group) || !group.every((edge) => Array.isArray(edge) && edge.length === 2 && edge.every((end) => isIndex(end, Infinity)))) {
       problems.push(`edgeGroups.${name} must be a list of edges, each 2 vertex numbers`);
       continue;
     }
-    const wrong = group.map(edgeKey).filter((edge) => !edges.has(edge));
+    const keys = group.map(edgeKey);
+    const twice = keys.filter((edge, index) => keys.indexOf(edge) !== index);
+    if (twice.length > 0) problems.push(`edgeGroups.${name} has edge ${twice.join(", ")} more than once`);
+    const wrong = keys.filter((edge) => !edges.has(edge));
     if (wrong.length > 0) problems.push(`edgeGroups.${name} uses edge ${wrong.join(", ")}, which no face has`);
   }
   for (const [name, group] of namedGroups("vertexGroups")) {
@@ -289,9 +293,15 @@ export function validateLessonBuild(lesson, build) {
     }
   };
   /** A lesson that gives no select mode can only select faces. */
-  const requireSelection = (names, where, selectMode) =>
+  const requireSelection = (names, where, selectMode) => {
+    if (Array.isArray(names) && names.length === 0) return; // nothing is selected
     requireGroups(names, where, (kind) =>
       kind !== "groups" && !GROUP_MODES[kind].includes(selectMode) && `needs selectMode ${GROUP_MODES[kind].join(" or ")}`);
+  };
+  // Without one a step looks like vertex mode, so a lesson that uses select modes gives one everywhere.
+  const actions = lesson.hotspots.flatMap((hotspot) => hotspot.make ?? []);
+  const usesSelectModes = [...lesson.steps, ...actions].some((shown) => shown.selectMode !== undefined);
+  const missing = "selectMode is missing, and this lesson uses select modes";
 
   requireShape(lesson.goal.model, "goal.model");
   if (lesson.exerciseModel !== undefined) requireShape(lesson.exerciseModel, "exerciseModel");
@@ -300,6 +310,7 @@ export function validateLessonBuild(lesson, build) {
     requireShape(step.model, `${where}model`);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     if (step.selectMode !== undefined && step.mode === "object") problems.push(`${where}selectMode has no meaning in Object Mode`);
+    if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
     if (step.select === undefined) continue;
     if (step.mode === "object") problems.push(`${where}select has no meaning in Object Mode`);
     else requireSelection(step.select, `${where}select`, step.selectMode);
@@ -311,10 +322,19 @@ export function validateLessonBuild(lesson, build) {
     // As in `buildTimeline`: what an action leaves out carries over.
     let mode = "object";
     let selectMode;
+    let toldMissing = false;
     (hotspot.make ?? []).forEach((action, index) => {
       mode = action.mode ?? mode;
       selectMode = action.selectMode ?? selectMode;
       if (action.selectMode !== undefined && mode === "object") problems.push(`${where}make[${index}].selectMode has no meaning in Object Mode`);
+      if (usesSelectModes && selectMode === undefined && mode === "edit" && !toldMissing) {
+        problems.push(`${where}make[${index}].${missing}`);
+        toldMissing = true;
+      }
+      if (action.together) {
+        const lacks = !action.select?.length ? "a select that names what it selects" : selectMode === undefined && "a selectMode";
+        if (lacks) problems.push(`${where}make[${index}].together needs ${lacks}`);
+      }
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
       if (action.select !== undefined) requireSelection(action.select, `${where}make[${index}].select`, selectMode);
     });

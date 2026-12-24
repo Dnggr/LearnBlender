@@ -85,7 +85,8 @@ export function parseBuild(value: unknown): Build {
   // Two vertices have an edge when they are next to each other round a face.
   const edgeKey = ([a, b]: number[]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
   const known = new Set((faces as number[][]).flatMap((face) => face.map((vertex, i) => edgeKey([vertex, face[(i + 1) % face.length]]))));
-  const isEdge = (edge: unknown) => Array.isArray(edge) && edge.length === 2 && known.has(edgeKey(edge));
+  const isEdge = (edge: unknown) =>
+    Array.isArray(edge) && edge.length === 2 && edge.every((end) => isIndex(end, vertexCount)) && known.has(edgeKey(edge));
   const names = new Set(Object.keys(groups));
   for (const [key, isPart, parts] of [
     ["edgeGroups", isEdge, "edges of its faces"],
@@ -96,6 +97,7 @@ export function parseBuild(value: unknown): Build {
     if (!isObject(named)) return fail(`its ${key} are not an object`);
     for (const [name, group] of Object.entries(named)) {
       if (!Array.isArray(group) || !group.every(isPart)) return fail(`group "${name}" is not a list of ${parts}`);
+      if (key === "edgeGroups" && new Set(group.map(edgeKey)).size !== group.length) return fail(`group "${name}" has an edge more than once`);
       if (names.has(name)) return fail(`group "${name}" names more than one kind of part`);
       names.add(name);
     }
@@ -241,13 +243,13 @@ export function movedFaces(build: Build, from: Positions, to: Positions): { from
 }
 
 /**
- * How much each item is selected, 0 to 1, part way from `before` to `after`. New ones join one after another.
- * The ones that leave fade together.
+ * How much each item is selected, 0 to 1, part way from `before` to `after`. New ones join one after another,
+ * or all at once with `together`. The ones that leave fade together.
  */
-export function amountsAt<T>(before: Set<T>, after: Set<T>, mix: number): Map<T, number> {
+export function amountsAt<T>(before: Set<T>, after: Set<T>, mix: number, together = false): Map<T, number> {
   const amounts = new Map([...before].map((item) => [item, after.has(item) ? 1 : 1 - mix]));
   const added = [...after].filter((item) => !before.has(item));
-  added.forEach((item, i) => amounts.set(item, Math.min(1, Math.max(0, mix * added.length - i))));
+  added.forEach((item, i) => amounts.set(item, together ? mix : Math.min(1, Math.max(0, mix * added.length - i))));
   return amounts;
 }
 

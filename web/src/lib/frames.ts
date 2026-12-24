@@ -15,6 +15,10 @@ export interface Frame {
   selectMode?: SelectMode;
   /** groups that are selected: of faces, or of anything `selectMode` can hold */
   select: string[];
+  /** the select modes the selection has been through since it was clicked: each one dropped what it can't hold */
+  passed?: SelectMode[];
+  /** in an animation: the parts that are new here are selected all at once, not one after another */
+  together?: true;
   view: View;
 }
 

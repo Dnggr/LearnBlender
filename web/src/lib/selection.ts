@@ -1,4 +1,4 @@
-import { amountsAt, placeOf, type Build, type Positions, type Surface } from "./build";
+import { amountsAt, hasGroup, placeOf, type Build, type Positions, type Surface } from "./build";
 import type { Mode, SelectMode } from "./frames";
 
 /** The part of a frame that says what is selected. */
@@ -8,7 +8,14 @@ export interface Selecting {
   selectMode?: SelectMode;
   /** names of groups of faces, edges or vertices */
   select: string[];
+  /** see `Frame` */
+  passed?: SelectMode[];
+  together?: true;
 }
+
+/** Whether the build has the groups, and the look can draw them: without a select mode it knows faces only. */
+export const canSelect = (build: Build, { selectMode, select }: Pick<Selecting, "selectMode" | "select">): boolean =>
+  select.every((name) => (selectMode ? hasGroup(build, name) : Object.hasOwn(build.groups, name)));
 
 /** How the drawn parts of a shape hang together. Corners and sides are numbered as in its `Surface`. */
 export interface Joints {
@@ -48,8 +55,8 @@ interface Picks {
   corners: Map<number, number>;
 }
 
-/** What the groups name, part way from one selection to another. New parts join one after another, as in `selectionAt`. */
-function picksAt(build: Build, joints: Joints, from: string[], to: string[], mix: number): Picks {
+/** The drawn parts that the groups name, each as its kind and number. */
+function partsNamed(build: Build, joints: Joints, names: string[]): Set<string> {
   const { cornerOf, ends, around } = joints;
   const sideAt = new Map(ends.flatMap(([a, b], side) => [[`${a} ${b}`, side], [`${b} ${a}`, side]]));
   // A folded part may lie where nothing is drawn, or have no size: then there is nothing to select.
@@ -62,8 +69,13 @@ function picksAt(build: Build, joints: Joints, from: string[], to: string[], mix
     if (build.vertexGroups && Object.hasOwn(build.vertexGroups, name)) return known("corners", build.vertexGroups[name].map((vertex) => cornerOf[vertex]));
     throw new Error(`The model has no group named "${name}"`);
   };
+  return new Set(names.flatMap(partsOf));
+}
+
+/** Sorts parts by kind. */
+function picksOf(amounts: Map<string, number>): Picks {
   const picks: Picks = { faces: new Map(), sides: new Map(), corners: new Map() };
-  for (const [part, amount] of amountsAt(new Set(from.flatMap(partsOf)), new Set(to.flatMap(partsOf)), mix)) {
+  for (const [part, amount] of amounts) {
     const [kind, number] = part.split(" ");
     picks[kind as keyof Picks].set(Number(number), amount);
   }
@@ -103,12 +115,30 @@ function selectedIn(selectMode: SelectMode, skin: Surface, joints: Joints, picks
   return { faces: faceAmounts, ends: kept.map((amount) => [amount, amount]), corners };
 }
 
+/** The parts that are still clicked after the select modes the selection has been through, as Blender keeps them. */
+function partsKept(build: Build, skin: Surface, joints: Joints, { select, passed = [] }: Selecting): Set<string> {
+  let parts = partsNamed(build, joints, select);
+  for (const mode of passed) {
+    const { faces, ends, corners } = selectedIn(mode, skin, joints, picksOf(new Map([...parts].map((part) => [part, 1]))));
+    const kept = {
+      vertex: () => corners.flatMap((amount, i) => (amount === 1 ? [`corners ${i}`] : [])),
+      edge: () => ends.flatMap(([amount], i) => (amount === 1 ? [`sides ${i}`] : [])),
+      face: () => skin.faces.flatMap((face, i) => (faces[i] === 1 ? [`faces ${face}`] : [])),
+    };
+    parts = new Set(kept[mode]());
+  }
+  return parts;
+}
+
 /**
  * What is selected part way (`mix`) between two looks that have a select mode, the way Blender shows it: dots only in
  * vertex mode, and there an edge fades from a selected end to one that is not.
  */
 export function selectedParts(build: Build, skin: Surface, joints: Joints, from: Selecting, to: Selecting, mix: number): SelectedParts {
-  const picks = picksAt(build, joints, from.select, to.select, mix);
+  const after = partsKept(build, skin, joints, to);
+  // The same list means that nothing was clicked in between, so nothing is new and at most the mode is another one.
+  const before = from.select === to.select ? after : partsKept(build, skin, joints, from);
+  const picks = picksOf(amountsAt(before, after, mix, to.together));
   const shares = ([[from, 1 - mix], [to, mix]] as const).map(([{ mode, selectMode }, share]) => ({ selectMode, share: mode === "edit" ? share : 0 }));
   const seen = shares.map(({ selectMode, share }) => ({ share, parts: selectedIn(selectMode ?? "face", skin, joints, picks) }));
   const blend = (amount: (parts: Omit<SelectedParts, "dots">) => number) => seen.reduce((sum, { share, parts }) => sum + share * amount(parts), 0);

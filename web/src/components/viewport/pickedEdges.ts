@@ -11,6 +11,9 @@ import { COLOR, lineSegments, ORDER, pointAt, SELECTED_EDGE_WIDTH } from "./draw
 const WIDTH: Record<SelectMode, number> = { vertex: 1.8, edge: 3, face: SELECTED_EDGE_WIDTH };
 export const pickedWidth = (selectMode: SelectMode | undefined) => WIDTH[selectMode ?? "face"];
 
+/** How much an edge is selected before it is drawn, as for the edges of a look without a select mode. Below it the line would be dark. */
+const MIN_AMOUNT = 0.5;
+
 const WIRE = new THREE.Color(COLOR.edge);
 const SELECTED = new THREE.Color(COLOR.select);
 
@@ -28,7 +31,7 @@ export function pickedEdgeLines(): LineSegments2 {
 
 /** Draws the sides that are selected at one end or both. The buffers have room for every side, and are changed in place. */
 export function setPickedEdges(lines: LineSegments2, sides: EdgeSides[], ends: [number, number][], positions: Positions, width: number) {
-  const picked = sides.flatMap(({ edge }, i) => (Math.max(...ends[i]) > 0 ? [{ edge, amounts: ends[i] }] : []));
+  const picked = sides.flatMap(({ edge }, i) => (Math.max(...ends[i]) >= MIN_AMOUNT ? [{ edge, amounts: ends[i] }] : []));
   lines.visible = picked.length > 0;
   if (!lines.visible) return;
   lines.material.linewidth = width;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { surface, type Build } from "./build";
 import type { SelectMode } from "./frames";
-import { jointsOf, selectedParts, type Selecting } from "./selection";
+import { canSelect, jointsOf, selectedParts, type Selecting } from "./selection";
 
 /**
  * Two squares side by side, and a third that grows out of the right side. Folded, it lies on that side.
@@ -14,7 +14,7 @@ const build: Build = {
   v: 1,
   faces: [[0, 1, 2, 3], [1, 4, 5, 2], [4, 6, 7, 5]],
   groups: { left: [0], right: [1], grown: [2] },
-  edgeGroups: { seam: [[2, 1]], ends: [[0, 3], [4, 5]], left_rim: [[0, 1], [1, 2], [2, 3], [3, 0]], grown_end: [[6, 7]] },
+  edgeGroups: { seam: [[2, 1]], ends: [[0, 3], [4, 5]], left_end: [[0, 3]], left_rim: [[0, 1], [1, 2], [2, 3], [3, 0]], grown_end: [[6, 7]] },
   vertexGroups: { corner: [0], seam_ends: [1, 2], left_corners: [0, 1, 2, 3], grown_tip: [6] },
   shapes: {
     folded: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0, 2, 0, 0, 2, 1, 0],
@@ -88,6 +88,33 @@ describe("selectedParts", () => {
     expect(selected(edit("edge", "seam_ends"))).toEqual(selected(edit("edge", "seam")));
   });
 
+  // Each line is what Blender 5.2 and 5.3 keep, in the same order of modes.
+  it("what a mode switch drops does not come back", () => {
+    const after = (select: string, ...modes: SelectMode[]) => selected({ ...edit(modes.at(-1), select), passed: modes.slice(0, -1) });
+    expect(after("seam", "edge", "face", "edge")).toEqual({ dots: 0 });
+    expect(after("seam", "edge", "vertex", "face", "vertex")).toEqual({ dots: 1 });
+    expect(after("corner", "vertex", "edge", "vertex")).toEqual({ dots: 1 });
+    expect(after("seam", "edge", "vertex", "edge")).toEqual(selected(edit("edge", "seam")));
+    expect(after("left", "face", "vertex", "edge", "face")).toEqual(selected(edit("face", "left")));
+    // Two opposite edges have all four corners, so vertex mode turns them into the face.
+    expect(selected({ ...edit("edge", "seam", "left_end"), passed: ["edge", "vertex"] })).toEqual(selected(edit("edge", "left_rim")));
+  });
+
+  it("fades only what a mode switch drops, and keeps the rest still", () => {
+    const [left, seam] = [["left"], ["seam"]];
+    const change = (select: string[], from: SelectMode, to: SelectMode, passed: SelectMode[] = []) =>
+      selected({ mode: "edit", selectMode: from, select, passed }, { mode: "edit", selectMode: to, select, passed: [...passed, from] }, 0.25);
+    expect(change(left, "edge", "vertex")).toMatchObject({ "face 0": 1, "edge 00-10": 1, dots: 0.25 });
+    expect(change(seam, "edge", "face")).toMatchObject({ "edge 10-11": 0.75 });
+    expect(change(seam, "face", "edge", ["edge"])).toEqual({ dots: 0 });
+  });
+
+  it("selects new parts all at once when the action says so", () => {
+    const at = (mix: number) => selected(edit("edge"), { ...edit("edge", "left_rim"), together: true }, mix);
+    expect(at(0.25)).toMatchObject({ "edge 00-10": 0.25, "edge 10-11": 0.25, "edge 01-11": 0.25, "edge 00-01": 0.25 });
+    expect(at(1)).toEqual(selected(edit("edge", "left_rim")));
+  });
+
   it("without a select mode a step has the dots of Edit Mode and selected faces, as before", () => {
     expect(selected(edit(undefined, "left"))).toEqual({ ...selected(edit("face", "left")), dots: 1 });
   });
@@ -119,6 +146,14 @@ describe("selectedParts", () => {
     const object: Selecting = { mode: "object", select: [] };
     expect(selected(object, edit("vertex", "corner"), 0.25)).toMatchObject({ "corner 00": 0.0625, dots: 0.25 });
     expect(selected(edit("face", "left"), { mode: "object", selectMode: "face", select: ["left"] }, 1)).toEqual({ dots: 0 });
+  });
+
+  it("canSelect is as strict as the drawing", () => {
+    expect(canSelect(build, edit("edge", "seam", "left"))).toBe(true);
+    expect(canSelect(build, edit("vertex", "corner"))).toBe(true);
+    expect(canSelect(build, edit(undefined, "left"))).toBe(true);
+    expect(canSelect(build, edit(undefined, "seam"))).toBe(false);
+    expect(canSelect(build, edit("edge", "wheels"))).toBe(false);
   });
 
   it("throws for an unknown group", () => {

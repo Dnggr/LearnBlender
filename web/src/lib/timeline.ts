@@ -36,8 +36,11 @@ export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null
   if (!hotspot.make) return null;
   let from: Frame = { ...frameForStep(lesson, lesson.steps[0].id), mode: "object", selectMode: undefined, select: [], view: "above" };
   let start = 0;
-  const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, view, seconds, main = false }): Action => {
-    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, view: view ?? from.view };
+  const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, together, view, seconds, main = false }): Action => {
+    // In a new mode the selection keeps only what that mode can hold, and does not get the rest back later.
+    const isSwitch = from.selectMode !== undefined && selectMode !== undefined && selectMode !== from.selectMode;
+    const passed = select ? undefined : isSwitch ? [...(from.passed ?? []), from.selectMode!] : from.passed;
+    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, passed, together, view: view ?? from.view };
     const end = start + (seconds ?? (main ? MAIN_SECONDS : ACTION_SECONDS));
     const action = { text, keys, from, to, start, end, main };
     from = to;

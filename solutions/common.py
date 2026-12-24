@@ -138,7 +138,12 @@ def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
 
     Select in `mesh` the way the lesson says, with Blender's own operators, and leave Edit
     Mode before this. Parts are compared by position, so the meshes may order them differently.
+
+    Prove each group on a shape where its parts are unfolded. Where a part is folded, two
+    edges can lie in one place, and there the wrong one of the two would pass.
     """
+    if mesh.is_editmode:
+        fail(f"{mesh.name} is in Edit Mode, so what is selected in it is not up to date")
     flat = build["shapes"][shape]
     points = [flat[start : start + 3] for start in range(0, len(flat), 3)]
     if name in build["groups"]:
