@@ -136,10 +136,10 @@ def build_bookshelf():
     return shelf
 
 
-def build_wall(raised=WALL_STRIPS, slide=0.0):
+def build_wall(raised=WALL_STRIPS, slide=0.0, cuts=WALL_CUTS, up=UP):
     wall = build_board()
-    loop_cut(wall, X, WALL_CUTS, slide)
-    extrude_strips(wall, Vector((0, 0, 1)), X, raised, UP)
+    loop_cut(wall, X, cuts, slide)
+    extrude_strips(wall, Vector((0, 0, 1)), X, raised, up)
     wall.name = "Wall"
     return wall
 
@@ -303,8 +303,21 @@ def prove_checks(lesson):
     passed, total = common.summarize(common.assert_checks(lesson, expect_failed=[]))
     proofs = [f"wall: {passed}/{total} checks pass"]
 
+    build_wall(raised=(0, 3, 6))
+    proofs.append(only_failures(lesson, "wall with 3 even battlements", {"top_parts": THREE_DETAIL}))
+
+    flat_at = (
+        "The top is flat at {}, but should start and end with a raised part. "
+        "You need one cut fewer than strips, so count the strips"
+    ).format
     build_wall(raised=WALL_STRIPS[:3])
-    proofs.append(only_failures(lesson, "wall with 3 battlements", {"top_parts": THREE_DETAIL}))
+    proofs.append(
+        only_failures(
+            lesson,
+            "wall without its last battlement",
+            {"top_parts": THREE_DETAIL, "top_parts_even": flat_at("one end")},
+        )
+    )
 
     build_wall(raised=(0, 1, 2, 4, 6))
     proofs.append(
@@ -327,6 +340,35 @@ def prove_checks(lesson):
             {"top_parts": THREE_DETAIL, "top_parts_even": GAPS_DETAIL},
         )
     )
+
+    for cuts, raised, where in ((7, WALL_STRIPS, "one end"), (8, (1, 3, 5, 7), "both ends")):
+        build_wall(raised, cuts=cuts)
+        proofs.append(
+            only_failures(
+                lesson,
+                f"wall with {cuts} cuts, flat at {where}",
+                {"top_parts_even": flat_at(where)},
+            )
+        )
+
+    build_wall(up=Vector((0, 0, 0.02)))
+    proofs.append(
+        only_failures(
+            lesson,
+            "wall with battlements of 0.02 m",
+            {"top_parts": "The parts at the top rise only 0.02 m, needs at least 0.1 m"},
+        )
+    )
+
+    wall = build_wall()
+    wall.scale = (2, 1.5, 1.2)
+    wall.rotation_euler.z = 0.7
+    wall.location = (3, -2, 1)
+    with in_viewport():
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.context.view_layer.update()
+    passed, total = common.summarize(common.assert_checks(lesson, expect_failed=[]))
+    proofs.append(f"wall resized with its scale applied, turned and moved: {passed}/{total} checks pass")
 
     build_wall(slide=0.4)
     proofs.append(only_failures(lesson, "wall with slid cuts", {"top_parts_even": SLID_DETAIL}))
@@ -381,6 +423,38 @@ def expect(what, found, wanted):
     return f"{what}: {found}"
 
 
+def prove_select_mode(start, after_cut, after_3):
+    """Cut the board from a select mode. Checks how many edges and faces are selected afterwards.
+
+    When the slide ends in a window, Blender goes back to vertex select if the cut
+    started there, but not to face select (transformops_loopsel_hack in its source).
+    Background mode leaves that out, so it is done here.
+    """
+    board = build_board()
+    edge = edge_along(board.data, Z)
+
+    def selected():
+        bm = bmesh.from_edit_mesh(board.data)
+        return sum(item.select for item in bm.edges), sum(item.select for item in bm.faces)
+
+    with in_viewport():
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_mode(type=start)
+        bpy.ops.mesh.loopcut_slide(
+            MESH_OT_loopcut={"number_cuts": SHELF_CUTS, "object_index": 0, "edge_index": edge},
+            TRANSFORM_OT_edge_slide={"value": 0.0},
+        )
+        expect("select mode after the cut", list(bpy.context.tool_settings.mesh_select_mode), [False, True, False])
+        if start != "FACE":
+            bpy.context.tool_settings.mesh_select_mode = (start == "VERT", start == "EDGE", False)
+        what = f"started in {start}: edges and faces selected after the cut"
+        first = expect(what, selected(), after_cut)
+        bpy.ops.mesh.select_mode(type="FACE")
+        then = expect("faces after pressing 3", selected()[1], after_3)
+        bpy.ops.object.mode_set(mode="OBJECT")
+    return f"{first}, {then}"
+
+
 def prove_facts():
     """What the lesson says about loop cut, tried in this Blender. Returns summary lines."""
     board = build_board()
@@ -398,16 +472,8 @@ def prove_facts():
     facts.append(expect("1 cut slid by 8 ends on the edge of the board, at the heights", heights, [0, 0.9]))
     facts.append(expect("  and its vertices stay", len(board.data.vertices), 12))
 
-    # Face select is on, and a loop cut leaves edge select on.
-    board = build_board()
-    edge = edge_along(board.data, Z)
-    with in_viewport():
-        bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.select_mode(type="FACE")
-        bpy.ops.mesh.loopcut(number_cuts=8, object_index=0, edge_index=edge)
-        mode = list(bpy.context.tool_settings.mesh_select_mode)
-        bpy.ops.object.mode_set(mode="OBJECT")
-    facts.append(expect("vertex, edge, face select after a cut in face select", mode, [False, True, False]))
+    # What is highlighted after the slide, and after pressing 3.
+    facts += [prove_select_mode("FACE", (32, 0), 0), prove_select_mode("VERT", (60, 28), 28)]
 
     # The round ends of a cylinder are single faces with 32 sides.
     common.reset_scene()
