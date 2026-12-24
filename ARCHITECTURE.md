@@ -209,7 +209,7 @@ The solution script proves that each shape draws exactly the faces Blender build
 
 - Add an entry only after reading, on its own site, the words that make it free. `terms` says what "free" means there and no more than was read. Leave out free trials, and sites where a beginner can't tell the free part from the paid part.
 - Link to the official page, without tracking codes. A test fails on a link that is listed twice, is not https or has a query, on an empty text and on an empty group.
-- Prefer the 5.2 address of a manual page. Default keys and Glossary go to the newest manual, because their 5.2 addresses could not be checked.
+- Prefer the 5.2 address of a manual page.
 - Nothing checks that the links still work. Open them now and then.
 
 ## The lesson page
