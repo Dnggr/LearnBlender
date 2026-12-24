@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blearn contents: every level and lesson</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --gap: #151515; --head: #232323; --area: #303030; --card: #262626; --field: #545454; --vp: #3d3d3d; --text: #e6e6e6; --dim: #a9a9a9; --faint: #7d7d7d; --blue: #4772b3; --orange: #ff9a2e; --ok: #8cc152; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--gap); }
+body { font-family: "Segoe UI", sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 1280px; height: 720px; padding: 2px; display: grid; grid-template-rows: 38px 1fr 24px; gap: 2px; background: var(--gap); break-after: page; overflow: hidden; }
+.top, .foot { background: var(--head); display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: var(--dim); }
+.top .name { font-family: Bahnschrift, sans-serif; font-weight: 600; color: var(--text); font-size: 15px; margin-right: 22px; }
+.tabs { display: flex; gap: 2px; height: 100%; align-items: flex-end; }
+.tabs span { padding: 7px 11px 8px; border-radius: 5px 5px 0 0; font-variant-numeric: tabular-nums; }
+.tabs span.on { background: var(--area); color: var(--text); }
+.top .count { margin-left: auto; }
+.foot { font-size: 11.5px; justify-content: space-between; }
+.main { background: var(--area); padding: 18px 24px 14px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+h1 { font-family: Bahnschrift, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; margin: 0; letter-spacing: -.2px; }
+.lvl { display: flex; align-items: baseline; gap: 14px; }
+.lvl .n { font-family: Bahnschrift, sans-serif; font-weight: 300; font-stretch: 75%; font-size: 58px; line-height: .8; color: #6b6b6b; }
+.sub { font-size: 14px; color: #d0d0d0; margin: 8px 0 12px; line-height: 1.4; max-width: 1150px; }
+.sub b { color: #fff; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; flex: 1; min-height: 0; grid-auto-rows: 1fr; }
+.card { background: var(--card); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; position: relative; }
+.thumb { background: var(--vp); height: 104px; flex: none; position: relative; overflow: hidden; }
+.thumb svg { display: block; }
+.cb { padding: 7px 9px 8px; font-size: 11.3px; line-height: 1.32; color: #cfcfcf; display: flex; flex-direction: column; gap: 4px; }
+.cb .t { font-size: 13.2px; font-weight: 600; color: #fff; line-height: 1.2; }
+.cb .t i { font-style: normal; color: var(--faint); font-family: Bahnschrift, sans-serif; margin-right: 5px; }
+.cb b { color: #f0f0f0; font-weight: 600; }
+.keys { display: flex; flex-wrap: wrap; gap: 3px; min-height: 19px; align-items: center; }
+.kbd { display: inline-block; background: #1c1c1c; border: 1px solid #5c5c5c; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-size: 10.8px; font-weight: 600; color: #ddd; white-space: nowrap; }
+.menu { font-size: 10.8px; color: #d8d8d8; background: #3a3a3a; border-radius: 4px; padding: 1px 6px; }
+.badge { position: absolute; right: 6px; top: 6px; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: rgba(35,35,35,.92); color: #ddd; }
+.badge.built { background: var(--ok); color: #14210a; } .badge.new { background: var(--blue); color: #fff; }
+.card.project { grid-column: span 2; flex-direction: row; } .card.project .thumb { width: 250px; height: auto; }
+.card.project .cb { font-size: 12.5px; justify-content: center; } .card.project .t { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--dim); font-weight: 600; padding: 4px 12px 4px 0; border-bottom: 1px solid #505050; font-size: 12px; }
+td { padding: 5px 12px 5px 0; border-bottom: 1px solid #414141; vertical-align: top; line-height: 1.33; }
+td.id { font-family: Bahnschrift, sans-serif; color: var(--faint); white-space: nowrap; width: 46px; font-size: 14px; }
+td.ti { color: #fff; font-weight: 600; width: 250px; } td.num { font-family: Bahnschrift, sans-serif; font-size: 16px; color: var(--orange); width: 40px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; flex: 1; min-height: 0; }
+.two h2, .three h2 { font-family: Bahnschrift, sans-serif; font-weight: 600; font-size: 19px; margin: 0 0 2px; }
+.two .sub { margin: 4px 0 8px; font-size: 12.8px; }
+.three { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 0 28px; flex: 1; min-height: 0; font-size: 11.9px; line-height: 1.4; color: #d6d6d6; }
+.three h2 { margin: 0 0 6px; } .three h2:not(:first-child) { margin-top: 10px; }
+.steps { columns: 2; column-gap: 30px; font-size: 12.6px; line-height: 1.42; color: #d9d9d9; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; break-inside: avoid; margin: 0 0 11px; padding-left: 30px; position: relative; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; background: #4a4a4a; color: #fff; font-weight: 600; font-size: 11.5px; display: grid; place-items: center; }
+.steps .k { margin-top: 4px; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.item { margin: 0 0 9px; } .item b { color: #fff; font-weight: 600; }
+.checks { margin: 6px 0 0; padding: 0; list-style: none; } .checks li { padding: 3px 0 3px 18px; position: relative; } .checks li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.qa { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 4px 0; border-bottom: 1px solid #414141; } .qa span:last-child { color: #fff; font-weight: 600; text-align: right; }
+.cover { grid-template-rows: 1fr; } .cover .in { background: var(--vp); position: relative; overflow: hidden; }
+.cover h1 { position: absolute; left: 56px; top: 54px; font-size: 68px; line-height: .98; width: 560px; letter-spacing: -1px; }
+.cover p { position: absolute; left: 58px; top: 216px; width: 440px; font-size: 18px; line-height: 1.45; color: #dedede; margin: 0; }
+.facts { position: absolute; left: 58px; bottom: 48px; display: grid; grid-template-columns: repeat(4, auto); gap: 0 34px; }
+.facts div { font-size: 13px; color: #d0d0d0; } .facts b { display: block; font-family: Bahnschrift, sans-serif; font-weight: 300; font-size: 46px; color: #fff; line-height: 1; }
+.seven { display: grid; grid-template-columns: 30px 1fr; gap: 14px 10px; font-size: 15px; line-height: 1.42; color: #d6d6d6; align-content: start; }
+.seven i { font-style: normal; font-family: Bahnschrift, sans-serif; font-size: 22px; color: var(--faint); line-height: 1; } .seven b { color: #fff; font-weight: 600; }
+.node { fill: #2d2d2d; stroke: #111; } .nt { font: 600 8.5px "Segoe UI"; fill: #fff; } .ns { font: 8px "Segoe UI"; fill: #cfcfcf; }
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script>
+/* ---------- a small painter's-algorithm renderer, in Blender metres (Z up) ---------- */
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function cam(o) {
+  const az = (o.az ?? -58) * Math.PI / 180, el = (o.el ?? 24) * Math.PI / 180;
+  const d = [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)], r = [-Math.sin(az), Math.cos(az), 0];
+  const u = [-Math.sin(el) * Math.cos(az), -Math.sin(el) * Math.sin(az), Math.cos(el)];
+  const s = (o.w / 3.3) * (o.zoom ?? 1), c = o.c ?? [0, 0, .5];
+  const P = p => { const v = [p[0] - c[0], p[1] - c[1], p[2] - c[2]], depth = dot3(v, d), k = 1 / (1 - depth * .07); return [o.w / 2 + dot3(v, r) * s * k + (o.dx ?? 0), o.h / 2 - dot3(v, u) * s * k + (o.dy ?? 0), depth]; };
+  let l = [0, 1, 2].map(i => d[i] * .5 + u[i] * .75 - r[i] * .45); const m = Math.hypot(...l);
+  return { d, P, l: l.map(x => x / m) };
+}
+const GREY = [158, 160, 172], WOOD = [171, 126, 82], DARKWOOD = [128, 92, 60], METAL = [134, 142, 156], IRON = [86, 90, 100], RED = [186, 74, 62], STONE = [150, 148, 140];
+function draw(o) {
+  if (o.fit != null || o.box) { const C0 = cam({ ...o, zoom: 1, dx: 0, dy: 0 }), pts = o.faces.flatMap(f => f.p.map(C0.P)), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), b = o.box || [o.fit, o.fit, o.w - 2 * o.fit, o.h - 2 * o.fit], z = Math.min(b[2] / (x1 - x0), b[3] / (y1 - y0), o.maxZoom ?? .8);
+    o = { ...o, zoom: z, dx: b[0] + b[2] / 2 - o.w / 2 - z * ((x0 + x1) / 2 - o.w / 2) + (o.dx ?? 0), dy: b[1] + b[3] / 2 - o.h / 2 - z * ((y0 + y1) / 2 - o.h / 2) + (o.dy ?? 0) }; }
+  const C = cam(o); let s = `<svg viewBox="0 0 ${o.w} ${o.h}" width="${o.w}" height="${o.h}">`;
+  if (o.grid !== false) for (let g = -5; g <= 5.01; g += .5) {
+    const a = C.P([g, -5, 0]), b = C.P([g, 5, 0]), c = C.P([-5, g, 0]), e = C.P([5, g, 0]), z = Math.abs(g) < .01;
+    s += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${z ? '#5f8232' : '#494949'}" stroke-width="${z ? 1.1 : .7}"/><line x1="${c[0].toFixed(1)}" y1="${c[1].toFixed(1)}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="${z ? '#8f3e47' : '#494949'}" stroke-width="${z ? 1.1 : .7}"/>`;
+  }
+  const F = o.faces.filter(f => dot3(f.n, C.d) > .02).map(f => { const pp = f.p.map(C.P); return { ...f, pp, z: pp.reduce((t, p) => t + p[2], 0) / pp.length + (f.bias || 0) }; }).sort((a, b) => a.z - b.z);
+  for (const f of F) {
+    const b = .62 + .43 * Math.max(0, dot3(f.n, C.l)); let c = (f.col || GREY).map(v => v * b);
+    if (f.hi) c = c.map((v, i) => v * .4 + [255, 150, 40][i] * .6);
+    s += `<polygon points="${f.pp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="rgb(${c.map(Math.round)})" stroke="${f.hi ? '#ffb459' : '#17181c'}" stroke-width="${o.lw ?? .7}" stroke-linejoin="round"/>`;
+  }
+  return s + '</svg>';
+}
+/* ---------- shapes ---------- */
+const box = (x0, x1, y0, y1, z0, z1, o = {}) => [
+  { p: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], n: [0, 0, 1] }, { p: [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], n: [0, 0, -1] },
+  { p: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], n: [0, -1, 0] }, { p: [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], n: [0, 1, 0] },
+  { p: [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], n: [-1, 0, 0] }, { p: [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], n: [1, 0, 0] }].map(f => ({ ...f, ...o }));
+/* a box whose faces each carry a smaller panel, for crates and doors */
+const panelBox = (x0, x1, y0, y1, z0, z1, t, outer = {}, inner = {}) => {
+  const f = box(x0, x1, y0, y1, z0, z1, outer), c = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+  return f.concat(f.map(q => ({ ...q, ...inner, bias: .02, p: q.p.map(p => p.map((v, i) => q.n[i] ? v : v + Math.sign(c[i] - v) * t)) })));
+};
+const prism = (poly, y0, y1, o = {}) => { // poly: [x,z] points, counter-clockwise seen from the front
+  const f = [{ p: poly.map(([x, z]) => [x, y0, z]), n: [0, -1, 0] }, { p: poly.map(([x, z]) => [x, y1, z]), n: [0, 1, 0] }];
+  poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length], dx = b[0] - a[0], dz = b[1] - a[1], m = Math.hypot(dx, dz); f.push({ p: [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]], n: [dz / m, 0, -dx / m] }); });
+  return f.map(q => ({ ...q, ...o }));
+};
+const lathe = (prof, segs, o = {}, cx = 0, cy = 0) => { // prof: [radius, z] from the bottom centre round to the top
+  const f = [];
+  for (let i = 0; i < prof.length - 1; i++) {
+    const [r0, z0] = prof[i], [r1, z1] = prof[i + 1], dr = r1 - r0, dz = z1 - z0, m = Math.hypot(dr, dz) || 1;
+    for (let s = 0; s < segs; s++) {
+      const a0 = s / segs * 2 * Math.PI, a1 = (s + 1) / segs * 2 * Math.PI, am = (a0 + a1) / 2, P = (r, a, z) => [cx + r * Math.cos(a), cy + r * Math.sin(a), z];
+      const p = [P(r0, a0, z0), P(r0, a1, z0), P(r1, a1, z1), P(r1, a0, z1)].filter((q, k, arr) => !(k && Math.hypot(q[0] - arr[k - 1][0], q[1] - arr[k - 1][1], q[2] - arr[k - 1][2]) < 1e-6));
+      if (p.length > 2) f.push({ p, n: [dz / m * Math.cos(am), dz / m * Math.sin(am), -dr / m], ...o, ...(o.rows && o.rows[i] ? o.rows[i] : {}) });
+    }
+  }
+  return f;
+};
+const bevelBox = (h, w, cz, o = {}, edge = {}) => { // h: half sizes, w: bevel width
+  const f = [], e = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], S = [-1, 1], at = v => [v[0], v[1], v[2] + cz];
+  for (let k = 0; k < 3; k++) for (const s of S) { const [i, j] = [0, 1, 2].filter(x => x !== k), q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const v = [0, 0, 0]; v[k] = s * h[k]; v[i] = a * (h[i] - w); v[j] = b * (h[j] - w); return at(v); }); f.push({ p: q, n: e[k].map(x => x * s), ...o }); }
+  for (let k = 0; k < 3; k++) { const [i, j] = [0, 1, 2].filter(x => x !== k); for (const si of S) for (const sj of S) { const mk = (full, t) => { const v = [0, 0, 0]; v[k] = t * (h[k] - w); v[i] = si * (full === i ? h[i] : h[i] - w); v[j] = sj * (full === j ? h[j] : h[j] - w); return at(v); }, n = [0, 0, 0]; n[i] = si * .7071; n[j] = sj * .7071; f.push({ p: [mk(i, -1), mk(i, 1), mk(j, 1), mk(j, -1)], n, ...o, ...edge }); } }
+  for (const sx of S) for (const sy of S) for (const sz of S) { const s = [sx, sy, sz], q = [0, 1, 2].map(k => at(s.map((v, i) => v * (i === k ? h[i] : h[i] - w)))); f.push({ p: q, n: s.map(v => v * .5774), ...o, ...edge }); }
+  return f;
+};
+const hill = () => { const f = [], nx = 12, ny = 9, X = i => -1.3 + i * 2.6 / nx, Y = j => -.95 + j * 1.9 / ny, Z = (x, y) => .75 * Math.exp(-((x - .1) ** 2 + y * y) / .28);
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const p = [[X(i), Y(j)], [X(i + 1), Y(j)], [X(i + 1), Y(j + 1)], [X(i), Y(j + 1)]].map(([x, y]) => [x, y, Z(x, y)]), a = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]], b = [p[3][0] - p[1][0], p[3][1] - p[1][1], p[3][2] - p[1][2]]; let n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; const m = Math.hypot(...n); n = n.map(v => v / m); f.push({ p, n, hi: Z((X(i) + X(i + 1)) / 2, (Y(j) + Y(j + 1)) / 2) > .28 }); }
+  return f; };
+const arc = (cx, cz, r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + r * Math.cos(a), cz + r * Math.sin(a)]; });
+/* ---------- the models the lessons build ---------- */
+const crate = (x, y, z, s, outer = {}, inner = {}) => panelBox(x - s / 2, x + s / 2, y - s / 2, y + s / 2, z, z + s, s * .13, outer, inner);
+const BARREL = [[0, 0], [.34, 0], [.44, .3], [.44, .62], [.34, .92], [0, .92]];
+const legs = (L, o = {}) => [[-1, -.85], [.85, 1]].flatMap(([x0, x1]) => [[-.6, -.45], [.45, .6]].flatMap(([y0, y1]) => box(x0, x1, y0, y1, .7 - L, .7, o).filter(f => f.n[2] <= 0)));
+const BOWL = [[0, .78], [.24, .76], [.5, .92], [.64, 1.18], [.56, 1.18], [.44, .98], [.2, .88], [0, .88]];
+const tripod = o => [0, 1, 2].flatMap(i => { const a = i * 2.094 + .5, x = .36 * Math.cos(a), y = .36 * Math.sin(a); return box(x - .045, x + .045, y - .045, y + .045, 0, .84, o); });
+const M = {
+  crate: () => crate(0, 0, 0, 1),
+  crates3: () => [-1.15, 0, 1.15].flatMap(x => crate(x, 0, 0, .72)),
+  barrelCrate: () => crate(-.6, 0, 0, .9).concat(lathe(BARREL, 12, {}, .62, 0)),
+  outliner: () => crate(-.75, .1, 0, .8).concat(crate(.2, .25, 0, .8), lathe(BARREL, 12, {}, 1.05, -.2)),
+  bigCrate: () => crate(0, 0, 0, 1.3, {}, { hi: true }),
+  stack: c => crate(-.55, 0, 0, .9, c && { col: DARKWOOD }, c && { col: WOOD }).concat(crate(.4, .05, 0, .9, c && { col: DARKWOOD }, c && { col: WOOD }), crate(-.1, 0, .9, .8, c && { col: DARKWOOD }, c && { col: WOOD }), lathe(BARREL, 12, c ? { col: WOOD, rows: { 1: { col: IRON }, 3: { col: IRON } } } : {}, 1.3, -.25)),
+  ramp: () => prism([[-1, 0], [1, 0], [-1, .8]], -.5, .5),
+  pillar: () => lathe([[0, 0], [.42, 0], [.42, .5], [.28, .68], [.28, 1.0], [.42, 1.18], [.42, 1.7], [0, 1.7]], 8, { rows: { 3: { hi: true } } }),
+  table: () => box(-1, 1, -.6, .6, .7, .8).concat(legs(.7)),
+  door: () => box(-.5, .5, -.06, .06, 0, 1.9).concat([[1.05, 1.72], [.18, .9]].map(([a, b]) => ({ p: [[-.36, -.061, a], [.36, -.061, a], [.36, -.061, b], [-.36, -.061, b]], n: [0, -1, 0], hi: true, bias: .05 }))),
+  shelf: () => box(-.8, -.72, -.22, .22, 0, 1.6).concat(box(.72, .8, -.22, .22, 0, 1.6), box(-.72, .72, .19, .22, 0, 1.6), [0, .4, .8, 1.2, 1.52].flatMap((z, i) => box(-.72, .72, -.22, .19, z, z + .08, i > 0 && i < 4 ? { hi: true } : {}))),
+  bevel: () => bevelBox([.62, .62, .45], .15, .45, {}, { hi: true }),
+  sword: c => box(-.09, .09, -.025, .025, .5, 1.72, c && { col: METAL }).concat(prism([[-.09, 1.72], [.09, 1.72], [0, 1.98]], -.025, .025, c && { col: METAL }), box(-.3, .3, -.05, .05, .42, .5, c && { col: IRON }), box(-.05, .05, -.04, .04, .1, .42, c && { col: DARKWOOD }), box(-.09, .09, -.06, .06, 0, .1, c && { col: IRON })),
+  stairs: () => [0, 1, 2, 3, 4, 5].flatMap(i => box(-1 + i * .34, -1 + (i + 1) * .34, -.45, .45, 0, (i + 1) * .17, i ? { hi: true } : {})),
+  vase: () => lathe([[0, 0], [.28, 0], [.42, .25], [.46, .5], [.36, .8], [.2, 1.0], [.2, 1.15], [.28, 1.25], [0, 1.25]], 18),
+  brazier: c => tripod(c && { col: IRON }).concat(lathe(BOWL, 14, c ? { col: IRON } : {}), c ? lathe([[0, .9], [.3, .98], [.14, 1.3], [0, 1.6]], 7, { hi: true }) : []),
+  gem: () => lathe([[0, .1], [.5, .62], [.36, .88], [0, .88]], 6, { rows: { 0: { hi: true } } }),
+  house: () => box(-.7, .7, -.5, .5, 0, .8).concat(prism([[-.8, .8], [.8, .8], [0, 1.4]], -.56, .56, { hi: true })),
+  arch: () => box(-.9, -.6, -.2, .2, 0, 1.1).concat(box(.6, .9, -.2, .2, 0, 1.1), prism(arc(0, 1.1, .9, 0, Math.PI, 8).concat(arc(0, 1.1, .6, Math.PI, 0, 8)), -.2, .2, { hi: true })),
+  goblet: () => lathe([[0, 0], [.3, 0], [.3, .05], [.06, .12], [.06, .6], [.3, .8], [.36, 1.15], [.31, 1.15], [.26, .85], [0, .72]], 16),
+  hill: () => hill(),
+  bowl: () => lathe([[0, 0], [.4, 0], [.78, .45], [.86, .65], [.78, .65], [.68, .47], [.34, .09], [0, .09]], 16, { rows: { 4: { hi: true }, 5: { hi: true }, 6: { hi: true } } }),
+  wall: () => box(-1.1, -.35, -.1, .1, 0, 1.3).concat(box(.35, 1.1, -.1, .1, 0, 1.3), box(-.35, .35, -.1, .1, 0, .45, { hi: true }), box(-.35, .35, -.1, .1, .95, 1.3, { hi: true })),
+  ring: () => lathe(arc(.6, .3, .13, -Math.PI / 2, Math.PI * 1.5, 8), 20),
+  chest: () => box(-.42, .42, -.7, .7, 0, .55).concat(prism(arc(0, .55, .42, 0, Math.PI, 6), -.7, .7, { hi: true })),
+  bottle: () => lathe([[0, 0], [.3, 0], [.34, .1], [.34, .6], [.14, .85], [.12, 1.2], [.16, 1.24], [0, 1.24]], 12, { rows: { 4: { hi: true } } }),
+  redCrate: () => crate(0, 0, 0, 1, { col: RED }, { col: RED.map(v => v * 1.12) }),
+  barrelBands: () => lathe(BARREL, 14, { col: WOOD, rows: { 1: { col: IRON }, 3: { col: IRON } } }),
+  woodCrate: () => crate(0, 0, 0, 1, { col: DARKWOOD }, { col: WOOD }),
+  paintCrate: () => crate(0, 0, 0, 1, { col: DARKWOOD }, { col: WOOD }).concat([{ p: [[-.2, -.502, .3], [.2, -.502, .3], [.2, -.502, .7], [-.2, -.502, .7]], n: [0, -1, 0], col: RED, bias: .06 }]),
+  stone: () => bevelBox([.62, .62, .45], .12, .45, { col: STONE }),
+};
+const T = (name, o = {}) => draw({ w: o.w ?? 239, h: o.h ?? 104, faces: M[name](o.arg), fit: o.fit ?? 9, maxZoom: o.maxZoom ?? .72, box: o.box, c: [0, 0, .45], az: o.az, el: o.el, dy: o.dy, dx: o.dx, lw: .6 });
+/* node pictures for the shader lessons */
+const NODE = { tex: '#79461d', conv: '#246283', shader: '#2b652b', out: '#6b2d3a', input: '#83314a', vec: '#3c3c83' };
+const nodes = list => { let x = 0; const pos = list.map(([t, c]) => { const w = Math.max(50, t.length * 5.1 + 12), p = { x, w, t, c }; x += w + 18; return p; }), total = x - 18, k = Math.min(1, 219 / total);
+  let s = `<svg viewBox="0 0 239 104" width="239" height="104"><g transform="translate(${((239 - total * k) / 2).toFixed(1)} ${(52 * (1 - k)).toFixed(1)}) scale(${k.toFixed(3)})">`;
+  pos.forEach((p, i) => { if (i) { const a = pos[i - 1]; s += `<path d="M${a.x + a.w} 50 C${a.x + a.w + 9} 50 ${p.x - 9} 58 ${p.x} 58" fill="none" stroke="#c7c729" stroke-width="1.6"/>`; } });
+  pos.forEach((p, i) => { s += `<rect class="node" x="${p.x}" y="26" width="${p.w}" height="52" rx="4"/><path d="M${p.x} 39 v-9 a4 4 0 0 1 4 -4 h${p.w - 8} a4 4 0 0 1 4 4 v9 z" fill="${p.c}"/><text class="nt" x="${p.x + 6}" y="36">${p.t}</text>`;
+    if (i < pos.length - 1) s += `<circle cx="${p.x + p.w}" cy="50" r="3" fill="#c7c729" stroke="#111"/><text class="ns" x="${p.x + p.w - 6}" y="52.5" text-anchor="end">${p.t === 'Principled BSDF' ? 'BSDF' : 'Color'}</text>`;
+    if (i) s += `<circle cx="${p.x}" cy="58" r="3" fill="#c7c729" stroke="#111"/><text class="ns" x="${p.x + 6}" y="60.5">${p.t === 'Principled BSDF' ? 'Base Color' : p.t === 'Output' ? 'Surface' : p.t === 'Mix' ? 'A' : 'Fac'}</text>`; });
+  return s + '</g></svg>'; };
+const uv = () => { let s = '<svg viewBox="0 0 239 104" width="239" height="104"><rect x="128" y="8" width="96" height="88" fill="#2d2d2d" stroke="#111"/>'; [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [1, 3]].forEach(([x, y], i) => { s += `<rect x="${143 + x * 21}" y="${11 + y * 21}" width="21" height="21" fill="${i === 2 ? 'rgba(255,154,46,.55)' : '#8c8e99'}" stroke="#17181c" stroke-width=".8"/>`; }); return s + '</svg>'; };
+
+/* ---------- the curriculum ---------- */
+const K = t => `<span class="kbd">${t}</span>`, MN = t => `<span class="menu">${t}</span>`;
+const LEVELS = [
+ { n: 1, name: 'First steps', learn: 'Finding your way around the viewport, moving things, adding objects, keeping a scene tidy and saving it.', project: ['Crate and barrel stack', 'stack', 'Three crates and a barrel, named, stacked and saved.', 'Object count, names, positions, applied scale'], lessons: [
+  ['1-01', 'Look around the scene', 'crate', [K('Middle mouse'), K('Numpad 1 3 7')], 'Orbit, pan and zoom until you find the mark under a crate', 'A three-question quiz. Nothing in the scene to check'],
+  ['1-02', 'Move, rotate, scale', 'crates3', [K('G'), K('R'), K('S'), K('X Y Z')], 'Line three crates up on their marks', 'Each crate’s position and rotation'],
+  ['1-03', 'Add and delete objects', 'barrelCrate', [K('Shift + A'), K('X')], 'Add a barrel beside the crate, delete the spare cube', 'Object count and object types'],
+  ['1-04', 'Names and collections', 'outliner', [K('F2'), K('M')], 'Name every object and sort them into two collections', 'Names, and the collection each object is in'],
+  ['1-05', 'Apply scale and save', 'bigCrate', [K('Ctrl + A'), K('Ctrl + S')], 'Resize a crate to 1.5 m, then apply its scale', 'Scale is applied, size is 1.5 m'] ] },
+ { n: 2, part: 'A', name: 'Modeling: the core tools', learn: 'Edit Mode and the tools that make most props. Every lesson builds one model with one new tool.', project: ['Fire brazier for the arena', 'brazier', 'A bowl on three legs, built with the tools from this level.', 'Face count, no ngons, no doubled points, normals, modifiers'], lessons: [
+  ['2-01', 'Edit Mode: points, edges, faces', 'ramp', [K('Tab'), K('1 2 3'), K('G')], 'Turn a cube into a ramp by moving one edge', 'Face count, slope of the top, no ngons'],
+  ['2-02', 'Select loops and linked parts', 'pillar', [K('Alt + Click'), K('L')], 'Select the ring of faces round a pillar and scale it in', 'The ring is narrower than the rest'],
+  ['2-03', 'Extrude: build a table', 'table', [K('E')], 'A bench with four legs and a backrest', 'Name, scale, no ngons, four equal feet, a backrest', 'built'],
+  ['2-04', 'Inset: a panelled door', 'door', [K('I'), K('E')], 'A door with two sunken panels', 'Panel count and depth, no ngons'],
+  ['2-05', 'Loop cut: a bookshelf', 'shelf', [K('Ctrl + R')], 'A bookshelf with three evenly spaced shelves', 'Number of shelves, even spacing'],
+  ['2-06', 'Bevel: a stone block', 'bevel', [K('Ctrl + B')], 'A block with every edge bevelled', 'Bevel faces exist, no sharp square edges left'],
+  ['2-07', 'Mirror modifier: a sword', 'sword', [MN('Add Modifier > Mirror')], 'A sword modelled on one side only', 'Mirror modifier present, both halves match'],
+  ['2-08', 'Array modifier: stairs', 'stairs', [MN('Add Modifier > Array')], 'A staircase of six steps made from one step', 'Array modifier and its count'],
+  ['2-09', 'Subdivision surface: a vase', 'vase', [K('Ctrl + 2')], 'A smooth vase from a rough one', 'Subdivision level, smooth shading'],
+  ['2-10', 'Clean topology: repair a crate', 'crate', [K('M'), K('Shift + N')], 'Fix a crate with doubled points and flipped faces', 'No doubled points, no ngons, faces point outwards'] ] },
+ { n: 2, part: 'B', name: 'Modeling: more tools', fresh: true, learn: 'Ten more tools, added for your request. Blender has more modeling tools and modifiers than a course can teach one by one. These twenty lessons cover what props need, and the rest would go on a short reference page.', project: ['Arena gate', 'arch', 'An arched gate with a chest beside it, using at least four tools from this level.', 'One clean mesh per object, modifiers applied, no ngons'], lessons: [
+  ['2-11', 'Knife: cut a gem', 'gem', [K('K')], 'Cut facets into a block', 'More edges than before, no ngons', 'new'],
+  ['2-12', 'Merge and dissolve: a roof', 'house', [K('M'), K('X')], 'Merge the top of a box into a roof ridge', 'Point count, height of the ridge', 'new'],
+  ['2-13', 'Fill and bridge: an archway', 'arch', [K('F'), MN('Edge > Bridge Edge Loops')], 'Join two pillars with an arch', 'One connected mesh, no holes', 'new'],
+  ['2-14', 'Spin: a goblet', 'goblet', [MN('Spin tool')], 'Turn a side outline into a goblet', 'Round shape, 16 or more segments, no doubled points', 'new'],
+  ['2-15', 'Proportional editing: a hill', 'hill', [K('O'), K('G')], 'Raise a smooth hill in a flat field', 'Height of the peak, smooth slope', 'new'],
+  ['2-16', 'Solidify modifier: a bowl', 'bowl', [MN('Add Modifier > Solidify')], 'Give a thin bowl a real wall', 'Solidify modifier, wall thickness', 'new'],
+  ['2-17', 'Boolean modifier: a window', 'wall', [MN('Add Modifier > Boolean')], 'Cut a window through a wall', 'Boolean modifier, the hole goes right through', 'new'],
+  ['2-18', 'Curves: a metal ring', 'ring', [K('Shift + A'), MN('Curve > Circle')], 'A ring made from a curve, then turned into a mesh', 'It is a mesh, tube thickness', 'new'],
+  ['2-19', 'Join, separate, origins: a chest', 'chest', [K('Ctrl + J'), K('P')], 'A chest whose lid turns on its hinge', 'Two objects, the lid’s origin is on the hinge', 'new'],
+  ['2-20', 'Slide and shrink: a bottle', 'bottle', [K('G G'), K('Alt + S')], 'Narrow a cylinder into a bottle neck', 'Neck narrower than the body, no doubled points', 'new'] ] },
+ { n: 3, name: 'Colour, materials and nodes', learn: 'Giving a model colour, then building materials from nodes, then real textures. Your plan had eight lessons here. This list has ten, and three of them are the new node lessons.', project: ['Textured brazier and crate', ['brazier', { arg: 1 }], 'Both props with materials, unwrapped and textured.', 'Material slots, UV map, no UV overlap, image linked to Base Color'], lessons: [
+  ['3-01', 'First colour', 'redCrate', [MN('Material > New'), MN('Base Color')], 'Paint a crate one colour', 'One material, Base Color changed'],
+  ['3-02', 'Several colours on one mesh', 'barrelBands', [MN('Assign')], 'A wooden barrel with iron bands', 'Two material slots, both used by faces'],
+  ['3-03', 'Metal and roughness', ['sword', { arg: 1 }], [MN('Metallic'), MN('Roughness')], 'A shiny blade and a dull grip', 'Blade is metal, grip is not'],
+  ['3-04', 'Meet the nodes', () => nodes([['RGB', NODE.input], ['Mix', NODE.conv], ['Principled BSDF', NODE.shader]]), [K('Shift + A'), MN('Shader Editor')], 'Mix two colours with a Mix node', 'A Mix node feeds Base Color', 'new'],
+  ['3-05', 'Stone from noise', () => nodes([['Noise Texture', NODE.tex], ['Color Ramp', NODE.conv], ['Principled BSDF', NODE.shader]]), [MN('Noise Texture'), MN('Color Ramp')], 'A stone material with no image at all', 'Noise reaches Base Color through a Color Ramp', 'new'],
+  ['3-06', 'Bump: rough without more faces', 'stone', [MN('Bump')], 'Make flat stone look pitted', 'A Bump node feeds Normal', 'new'],
+  ['3-07', 'Seams and UV unwrap', () => T('crate', { box: [10, 12, 100, 80] }) + '<div style="position:absolute;inset:0">' + uv() + '</div>', [MN('Mark Seam'), K('U')], 'Unfold a crate flat', 'A UV map exists, its parts don’t overlap'],
+  ['3-08', 'Image textures', 'woodCrate', [MN('Image Texture')], 'Put a wood picture on the crate', 'An image is linked to Base Color'],
+  ['3-09', 'Texture painting', 'paintCrate', [MN('Texture Paint')], 'Paint a mark on the crate by hand', 'The image has paint on it and is saved'],
+  ['3-10', 'Baking', () => nodes([['Image Texture', NODE.tex], ['Principled BSDF', NODE.shader], ['Output', NODE.out]]), [MN('Bake panel'), MN('Cycles')], 'Bake the stone material into one image for Unity', 'A baked image exists and feeds Base Color'] ] },
+];
+const TABLES = [
+ { n: 4, name: 'Light and render', project: 'Portfolio render of the brazier', rows: [
+  ['4-01', 'Three-point lighting', 'Key, fill and rim lights', 'Light count and light types'], ['4-02', 'Camera: frame the shot', 'Placing and aiming the camera', 'An active camera, the model in frame'],
+  ['4-03', 'EEVEE and Cycles', 'What each render engine is for', 'Render engine'], ['4-04', 'Render and save', 'Resolution, samples and saving the picture', 'Resolution and output settings'] ] },
+ { n: 5, name: 'Sculpt and character', project: 'Low-poly fire fighter', rows: [
+  ['5-01', 'Sculpt brushes', 'Draw, Grab and Smooth', 'Self-check: your sculpt beside the reference'], ['5-02', 'Symmetry and blockout', 'A head from a sphere', 'Symmetry'], ['5-03', 'Remesh', 'Even faces to sculpt on', 'One clean mesh'],
+  ['5-04', 'Body blockout', 'A whole figure from simple shapes', 'Height near 1.8 m'], ['5-05', 'Retopology', 'A low-poly skin over the sculpt', 'Triangle budget, no ngons'], ['5-06', 'Hands', 'A simple hand that can bend', 'Triangle budget'], ['5-07', 'Face basics', 'Eyes, nose and mouth loops', 'Self-check, symmetry'] ] },
+ { n: 6, name: 'Rigging', project: 'Rigged fire fighter', rows: [
+  ['6-01', 'Armatures and bones', 'A spine and an arm', 'Bone count and hierarchy'], ['6-02', 'Bone names, left and right', 'Naming so mirroring works', 'Bone names'], ['6-03', 'Parent with automatic weights', 'Skin follows bones', 'Every point has a weight'],
+  ['6-04', 'Weight painting', 'Fixing elbows and knees', 'No unweighted points'], ['6-05', 'Constraints', 'Bones that follow other things', 'Constraint present and targeted'], ['6-06', 'IK', 'Feet that stay on the ground', 'IK target set'], ['6-07', 'Rigify', 'A full rig from a template', 'Rig generated, names intact'] ] },
+ { n: 7, name: 'Animation', project: 'Idle, walk and attack clips', rows: [
+  ['7-01', 'Keyframes', 'Recording a pose in time', 'Keyframe range'], ['7-02', 'Timeline and Dope Sheet', 'Moving and copying keys', 'Keys on the right frames'], ['7-03', 'Graph Editor', 'Easing in and out', 'Curve handles changed'], ['7-04', 'Timing: a bouncing ball', 'Weight through spacing', 'Self-check, key count'],
+  ['7-05', 'Idle', 'A loop that breathes', 'First and last pose match'], ['7-06', 'Walk', 'A walk cycle', 'First and last pose match, length'], ['7-07', 'Attack', 'Anticipation and follow-through', 'Keyframe range'], ['7-08', 'Clips', 'Naming actions for export', 'Clip names'] ] },
+ { n: 8, name: 'Into Unity', project: 'Fighter moving in Elemental Bound', rows: [
+  ['8-01', 'FBX export', 'Export settings that Unity reads', 'Export settings'], ['8-02', 'Scale and axes', 'Why the model arrives the right size and way up', 'Applied transforms'], ['8-03', 'Clips', 'Splitting animations for Unity', 'Clip list'], ['8-04', 'Animator setup', 'Wiring clips in Unity', 'You tick a short checklist in Unity'] ] },
+ { n: 9, name: 'Geometry nodes', optional: true, project: 'Props scattered round the arena', rows: [
+  ['9-01', 'A first node tree', 'Moving and scaling a mesh with nodes', 'A Geometry Nodes modifier with a node tree'], ['9-02', 'Scatter rocks', 'Points on a surface, an object on each point', 'Distribute Points and Instance on Points are linked'], ['9-03', 'Random size and turn', 'Making copies look different', 'A Random Value node drives scale or rotation'],
+  ['9-04', 'A fence along a curve', 'Posts that follow a line you draw', 'Posts follow the curve'], ['9-05', 'Sliders of your own', 'Exposing inputs on the modifier', 'The modifier has at least one input'] ] },
+];
+const L = window.LESSON;
+const thumb = t => typeof t === 'function' ? t() : Array.isArray(t) ? T(t[0], t[1]) : T(t);
+const allTabs = ['1', '2A', '2B', '3', '4', '5', '6', '7', '8', '9'];
+const topBar = (on, right) => `<div class="top"><span class="name">Blearn contents</span><div class="tabs">${allTabs.map(t => `<span class="${on.includes(t) ? 'on' : ''}">Level ${t}</span>`).join('')}</div><span class="count">${right}</span></div>`;
+const foot = '<div class="foot"><span>Orange marks what the lesson’s tool makes. Keys and menus are checked in Blender 5.2 when each lesson is written.</span><span>1 lesson built, the rest planned</span></div>';
+let h = '';
+const planned = LEVELS.reduce((s, l) => s + l.lessons.length, 0) + TABLES.filter(t => !t.optional).reduce((s, t) => s + t.rows.length, 0);
+h += `<section class="page cover"><div class="in">${draw({ w: 1276, h: 716, faces: M.brazier(1).map(f => ({ ...f, p: f.p.map(p => [p[0] + .2, p[1] - .2, p[2]]) })).concat(crate(-1.5, .9, 0, .9, { col: DARKWOOD }, { col: WOOD }), crate(-1.35, .85, .9, .75, { col: DARKWOOD }, { col: WOOD }), lathe(BARREL, 14, { col: WOOD, rows: { 1: { col: IRON }, 3: { col: IRON } } }, 1.7, .9), box(-1, 1, -.6, .6, .7, .8).concat(legs(.7)).map(f => ({ ...f, p: f.p.map(p => [p[0] * .8 + 1.6, p[1] * .8 - 1.6, p[2] * .8]) }))), box: [590, 50, 650, 610], maxZoom: 1.4, c: [0, 0, .5], lw: .8 })}
+  <h1>What Blearn teaches</h1><p>Every level and lesson: the model you build, the tool it teaches, what you make on your own, and what the extension checks. The one lesson that is written is printed in full.</p>
+  <div class="facts"><div><b>8</b>levels, plus 1 optional</div><div><b>${planned}</b>lessons planned</div><div><b>1</b>lesson built</div><div><b>+${planned - 53}</b>lessons added to your plan</div></div></div></section>`;
+/* overview */
+const ov = [['1', 'First steps', 5, 'Viewport, move, rotate, scale, adding objects, collections, saving', 'Crate and barrel stack', ''],
+ ['2A', 'Modeling: the core tools', 10, 'Edit Mode, extrude, inset, loop cut, bevel, mirror, array, subdivision, clean topology', 'Fire brazier', '1 built'],
+ ['2B', 'Modeling: more tools', 10, 'Knife, merge, fill and bridge, spin, proportional editing, solidify, boolean, curves, join and separate, slide', 'Arena gate', 'New level'],
+ ['3', 'Colour, materials and nodes', 10, 'Colour, several materials, metal, shader nodes, noise and bump, UV unwrap, image textures, painting, baking', 'Textured brazier and crate', '+2 lessons, nodes added'],
+ ['4', 'Light and render', 4, 'Three-point lighting, camera, EEVEE and Cycles', 'Portfolio render', ''], ['5', 'Sculpt and character', 7, 'Sculpt brushes, remesh, blockout, retopology, hands and face', 'Low-poly fire fighter', ''],
+ ['6', 'Rigging', 7, 'Armatures, parenting, weight painting, constraints, IK, Rigify', 'Rigged fire fighter', ''], ['7', 'Animation', 8, 'Keyframes, Graph Editor, timing, idle, walk, attack', 'Idle, walk and attack clips', ''],
+ ['8', 'Into Unity', 4, 'FBX export, scale and axes, clips, Animator setup', 'Fighter moving in Elemental Bound', ''], ['9', 'Geometry nodes', 5, 'Node trees, scattering, random values, curves, your own sliders', 'Props scattered round the arena', 'Optional, not in your plan']];
+h += `<section class="page">${topBar([], 'All levels')}<div class="main"><h1>The levels</h1><p class="sub">Your plan has 8 levels and 53 lessons. You asked for more models, bevels and the other tools, colouring and nodes. This list adds <b>Level 2B</b> (ten more modeling tools), <b>shader nodes</b> inside Level 3, and an optional <b>Level 9</b> for geometry nodes, which your plan left out of version 1. Each level still ends in a project that unlocks the next.</p>
+  <table><tr><th>Level</th><th></th><th>Lessons</th><th>You learn</th><th>Project</th><th>Against your plan</th></tr>${ov.map(r => `<tr><td class="num">${r[0]}</td><td class="ti" style="width:210px">${r[1]}</td><td style="width:60px">${r[2]}</td><td>${r[3]}</td><td style="width:200px">${r[4]}</td><td style="width:170px;color:${r[5] ? '#ffb459' : '#7d7d7d'}">${r[5] || 'As planned'}</td></tr>`).join('')}</table></div>${foot}</section>`;
+/* how a lesson works */
+h += `<section class="page">${topBar(['2A'], 'How a lesson works')}<div class="main"><h1>Every lesson has the same seven parts</h1><p class="sub">Shown with the lesson that exists, <b>${L.id.slice(0, 4)}, ${L.title}</b>. The next two pages print its text in full.</p>
+  <div class="two"><div class="seven">
+   <i>1</i><div><b>Goal.</b> The finished model in a viewer you can turn. ${L.goal.caption}</div>
+   <i>2</i><div><b>Why it matters.</b> ${L.why}</div>
+   <i>3</i><div><b>Follow along.</b> ${L.steps.length} numbered steps, each with its key, its menu path and the model at that stage. Tap a part of the model to see how that part is made.</div>
+   <i>4</i><div><b>Common mistakes.</b> ${L.mistakes.length} things that go wrong, each with its fix.</div>
+   <i>5</i><div><b>Your turn.</b> A similar model with no steps. This is what the extension checks: ${L.checks.length} checks here.</div>
+   <i>6</i><div><b>Hints.</b> Three, shown one at a time. The last is nearly the answer.</div>
+   <i>7</i><div><b>Review cards.</b> ${L.cards.length} keys and terms that come back for practice on later days.</div></div>
+  <div><div class="card" style="height:300px">${draw({ w: 596, h: 300, faces: M.table(), fit: 30, maxZoom: 1.6, c: [0, 0, .4] })}<span class="badge">Follow along: the table</span></div>
+   <div class="card" style="height:150px;margin-top:9px">${draw({ w: 596, h: 150, faces: M.table().concat(box(-1, 1, .45, .6, .8, 1.4, { hi: true })), fit: 14, maxZoom: 1.2, c: [0, 0, .7] })}<span class="badge">Your turn: a bench. The orange backrest is the part with no steps</span></div></div></div></div>${foot}</section>`;
+const keyOf = s => (s.key ? K(s.key) : '') + (s.menu ? MN(s.menu) : '');
+h += `<section class="page">${topBar(['2A'], `Lesson ${L.id.slice(0, 4)}, page 1 of 2`)}<div class="main"><h1>Follow along: the ${L.steps.length} steps</h1><p class="sub">Lesson ${L.id.slice(0, 4)}, <b>${L.title}</b>. The steps as the site shows them, each with its key and menu path.</p><ol class="steps">${L.steps.map(s => `<li>${s.text}<div class="k">${keyOf(s)}</div></li>`).join('')}</ol></div>${foot}</section>`;
+h += `<section class="page">${topBar(['2A'], `Lesson ${L.id.slice(0, 4)}, page 2 of 2`)}<div class="main"><h1>Mistakes, your turn, hints and review cards</h1><p class="sub">Lesson ${L.id.slice(0, 4)}, <b>${L.title}</b>. The rest of its text.</p><div class="three">
+  <div><h2>Common mistakes</h2>${L.mistakes.map(m => `<div class="item"><b>${m.problem}</b><br>${m.fix}</div>`).join('')}</div>
+  <div><h2>Your turn</h2><div class="item">${L.exercise}</div><h2>What the extension checks</h2><ul class="checks">${L.checks.map(c => `<li>${c.label}</li>`).join('')}</ul><h2>Review cards</h2>${L.cards.map(c => `<div class="qa"><span>${c.q}</span><span>${c.a.length > 34 ? '' : c.a}</span>${c.a.length > 34 ? `<span style="grid-column:1/3;text-align:left;font-weight:400;color:#cfcfcf">${c.a}</span>` : ''}</div>`).join('')}</div>
+  <div><h2>Hints</h2>${L.hints.map((t, i) => `<div class="item"><b>Hint ${i + 1}.</b> ${t}</div>`).join('')}</div></div></div>${foot}</section>`;
+/* picture levels */
+for (const lv of LEVELS) {
+  const tab = lv.n + (lv.part || '');
+  h += `<section class="page">${topBar([tab], `${lv.lessons.length} lessons and a project`)}<div class="main"><div class="lvl"><span class="n">${tab}</span><h1>${lv.name}</h1></div><p class="sub">${lv.learn} <b>Project:</b> ${lv.project[0]}. ${lv.project[2]} <b>Checked:</b> ${lv.project[3]}.</p>
+   <div class="grid">${lv.lessons.map(l => `<div class="card"><div class="thumb">${thumb(l[2])}</div>${l[6] ? `<span class="badge ${l[6]}">${l[6] === 'built' ? 'Built' : 'New'}</span>` : ''}<div class="cb"><div class="t"><i>${l[0]}</i>${l[1].replace(/^[^:]+: /, m => m)}</div><div class="keys">${l[3].join('')}</div><div><b>You build:</b> ${l[4]}</div><div><b>Checked:</b> ${l[5]}</div></div></div>`).join('')}
+   ${lv.lessons.length === 5 ? `<div class="card project"><div class="thumb">${T(lv.project[1], { w: 250, h: 270, fit: 16, maxZoom: 1.3 })}</div><div class="cb"><div class="t">Project: ${lv.project[0]}</div><div>${lv.project[2]}</div><div><b>Checked:</b> ${lv.project[3]}</div><div style="color:#a9a9a9">Passing the project unlocks Level 2.</div></div></div>` : ''}</div></div>${foot}</section>`;
+}
+/* table levels, two per page */
+const tbl = t => `<div><div class="lvl"><span class="n" style="font-size:40px">${t.n}</span><h2>${t.name}${t.optional ? ' <span style="color:#ffb459;font-size:13px;font-family:Segoe UI">optional, your call</span>' : ''}</h2></div><p class="sub"><b>Project:</b> ${t.project}</p><table><tr><th></th><th>Lesson</th><th>You learn</th><th>Checked</th></tr>${t.rows.map(r => `<tr><td class="id">${r[0]}</td><td class="ti" style="width:150px">${r[1]}</td><td>${r[2]}</td><td style="color:#cfcfcf">${r[3]}</td></tr>`).join('')}</table></div>`;
+for (const pair of [[0, 1], [2, 3], [4, 5]]) h += `<section class="page">${topBar(pair.map(i => String(TABLES[i].n)), 'Later levels')}<div class="main"><div class="two">${pair.map(i => tbl(TABLES[i])).join('')}</div>${pair[0] === 0 ? '<p class="sub" style="margin:0">Looks can’t be measured. Sculpt and animation lessons add a self-check: your work beside the reference, with four or five yes or no questions.</p>' : ''}</div>${foot}</section>`;
+/* closing */
+h += `<section class="page">${topBar([], 'Your decisions')}<div class="main"><h1>Four things to tell me</h1><p class="sub">This list is a proposal. The lessons after 2-03 are titles and plans, not written lessons yet.</p>
+  <table><tr><th></th><th>Decision</th><th>What I suggest</th></tr>
+  <tr><td class="num">1</td><td class="ti">Is this the right list?</td><td>Add, drop or rename any lesson or model. Level 2B is my answer to “bevels and other tools (all of the tools)”: say if a tool you want is missing.</td></tr>
+  <tr><td class="num">2</td><td class="ti">Which nodes?</td><td>Shader nodes, for colour and materials, are in Level 3. Geometry nodes are Level 9 and optional, because your plan left them out of version 1. Say yes or no to Level 9.</td></tr>
+  <tr><td class="num">3</td><td class="ti">What to build first?</td><td>Your plan says: build one level, learn it, then build the next. I suggest finishing Level 2A next (nine lessons), then 2B, then 3. Level 1 is in your plan’s Phase 2 with the level map and review page.</td></tr>
+  <tr><td class="num">4</td><td class="ti">How each lesson is made</td><td>The same way as the table: a script builds the model in real Blender 5.2 and proves the checks can pass, every key and menu is checked against Blender, and each part of the model gets its “how it is made” animation.</td></tr></table>
+  <p class="sub" style="margin-top:16px"><b>Lesson counts:</b> your plan 53. This list ${planned}, or ${planned + 5} with Level 9. The extension needs new rules for the new lessons: about 25 were planned for 8 levels, and this list needs roughly 35.</p></div>${foot}</section>`;
+document.getElementById('doc').innerHTML = h;
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blearn design options: the Blender viewport look</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root {
+  --gap: #151515; --head: #232323; --area: #303030; --field: #545454; --well: #1d1d1d;
+  --stage: #282828; --vp: #3d3d3d; --text: #e6e6e6; --dim: #a9a9a9; --faint: #7d7d7d;
+  --blue: #4772b3; --orange: #ff9a2e; --ok: #8cc152;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--gap); }
+body { font-family: "Segoe UI", sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 1280px; height: 720px; padding: 2px; display: grid; grid-template-rows: 38px 1fr 24px; gap: 2px; background: var(--gap); page-break-after: always; break-after: page; overflow: hidden; }
+.top, .foot { background: var(--head); display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: var(--dim); }
+.top .name { font-family: Bahnschrift, "Segoe UI", sans-serif; font-weight: 600; color: var(--text); font-size: 15px; margin-right: 22px; }
+.tabs { display: flex; gap: 2px; height: 100%; align-items: flex-end; }
+.tabs span { padding: 7px 14px 8px; border-radius: 5px 5px 0 0; }
+.tabs span.on { background: var(--area); color: var(--text); }
+.top .count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.foot { font-size: 11.5px; justify-content: space-between; }
+.mid { display: grid; grid-template-columns: 392px 1fr; gap: 2px; min-height: 0; }
+.notes { background: var(--area); padding: 26px 30px 22px; display: flex; flex-direction: column; }
+.num { font-family: Bahnschrift, sans-serif; font-weight: 300; font-stretch: 75%; font-size: 92px; line-height: .8; color: #6b6b6b; letter-spacing: -2px; }
+h1 { font-family: Bahnschrift, sans-serif; font-weight: 600; font-size: 31px; line-height: 1.08; margin: 16px 0 16px; letter-spacing: -.2px; }
+.notes p { font-size: 15.5px; line-height: 1.45; margin: 0 0 12px; color: #d6d6d6; }
+.notes p b { color: #fff; font-weight: 600; }
+.props { margin-top: auto; display: grid; grid-template-columns: 88px 1fr; row-gap: 3px; column-gap: 8px; font-size: 13px; align-items: center; }
+.props dt { color: var(--dim); text-align: right; }
+.props dd { margin: 0; background: var(--field); border-radius: 4px; padding: 4px 9px; color: #f2f2f2; }
+.stage { background: var(--stage); position: relative; display: flex; align-items: center; justify-content: center; gap: 22px; min-height: 0; }
+.stage .cap { position: absolute; left: 16px; bottom: 10px; font-size: 12px; color: var(--faint); }
+
+/* ---- mock app pieces ---- */
+.vp { position: relative; background: var(--vp); overflow: hidden; flex: none; }
+.vp svg { display: block; }
+.hdr { position: absolute; left: 8px; top: 8px; display: flex; gap: 6px; align-items: center; }
+.chip { background: rgba(35,35,35,.92); border-radius: 4px; padding: 4px 9px; font-size: 11.5px; color: #eee; white-space: nowrap; }
+.chip.blue { background: var(--blue); } .chip.or { background: var(--orange); color: #1b1203; font-weight: 600; }
+.seg { display: inline-flex; border-radius: 4px; overflow: hidden; }
+.seg i { font-style: normal; width: 22px; height: 23px; background: rgba(35,35,35,.92); display: grid; place-items: center; font-size: 10px; margin-left: 1px; color: #ccc; }
+.seg i.on { background: var(--blue); color: #fff; }
+.views { position: absolute; right: 0; top: 0; bottom: 0; width: 46px; display: grid; background: rgba(35,35,35,.92); }
+.views b { font-weight: 600; font-size: 10.5px; display: grid; place-items: center; border-bottom: 1px solid #3d3d3d; color: #ddd; }
+.tools { position: absolute; left: 6px; top: 40px; display: grid; gap: 3px; }
+.tools b { width: 34px; height: 34px; border-radius: 5px; background: rgba(35,35,35,.92); display: grid; place-items: center; font-size: 9.5px; font-weight: 600; color: #ddd; line-height: 1.05; text-align: center; }
+.tools b.on { background: var(--blue); color: #fff; } .tools b.sp { margin-top: 7px; }
+.status { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(29,29,29,.94); font-size: 11px; color: #cfcfcf; padding: 5px 10px; display: flex; gap: 16px; white-space: nowrap; }
+.status b { color: #fff; font-weight: 600; }
+.keys { position: absolute; left: 10px; bottom: 12px; display: grid; gap: 4px; justify-items: start; }
+.kbd { display: inline-block; background: #1c1c1c; border: 1px solid #5c5c5c; border-bottom-width: 2px; border-radius: 4px; padding: 1px 7px; font-size: 11.5px; font-weight: 600; color: #ddd; white-space: nowrap; }
+.kbd.big { font-size: 15px; padding: 3px 10px; } .kbd.on { background: var(--orange); border-color: #ffbf7a; color: #1b1203; } .kbd.old { opacity: .45; }
+.btn { display: inline-block; background: var(--field); border-radius: 5px; padding: 6px 12px; font-size: 12px; color: #f0f0f0; white-space: nowrap; }
+.btn.on { background: var(--blue); color: #fff; font-weight: 600; } .btn.off { opacity: .4; }
+.sbar { height: 46px; background: #2a2a2a; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; font-size: 12.5px; font-weight: 600; border-top: 1px solid #1a1a1a; flex: none; }
+.phone { width: 276px; height: 560px; border: 7px solid #0b0b0b; border-radius: 30px; background: var(--area); overflow: hidden; display: flex; flex-direction: column; position: relative; flex: none; }
+.win { border: 1px solid #0b0b0b; border-radius: 8px; background: var(--area); overflow: hidden; display: flex; flex-direction: column; flex: none; }
+.wbar { height: 30px; background: var(--head); display: flex; align-items: center; gap: 3px; padding: 0 10px; font-size: 11.5px; color: var(--dim); flex: none; }
+.wbar b { color: var(--text); margin-right: 14px; font-family: Bahnschrift, sans-serif; font-size: 13px; }
+.wbar span { padding: 5px 10px; border-radius: 4px; } .wbar span.on { background: var(--area); color: #fff; }
+.body { padding: 12px 13px; font-size: 12.5px; line-height: 1.45; color: #dcdcdc; flex: 1; min-height: 0; overflow: hidden; }
+.body h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; color: #fff; }
+.card { background: #262626; border-radius: 7px; padding: 10px 11px; font-size: 12px; }
+.card .ct { font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: #fff; }
+.dotn { width: 19px; height: 19px; border-radius: 50%; background: var(--orange); color: #1b1203; font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; font-style: normal; flex: none; }
+.card ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 3px; }
+.card li { counter-increment: n; display: grid; grid-template-columns: 18px 1fr; padding: 4px 6px; border-radius: 4px; line-height: 1.3; color: #cfcfcf; }
+.card li::before { content: counter(n); color: var(--faint); font-weight: 600; }
+.card li.done { color: #8d8d8d; } .card li.done::before { content: "✓"; color: var(--ok); }
+.card li.act { background: var(--blue); color: #fff; } .card li.act::before { color: #fff; }
+.play { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11.5px; color: var(--dim); }
+.track { flex: 1; height: 4px; border-radius: 2px; background: #555; position: relative; }
+.track i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--orange); border-radius: 2px; }
+.frame { display: grid; gap: 5px; font-size: 11.5px; color: #cfcfcf; } .frame b { color: #fff; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 12px; }
+.col { display: grid; gap: 10px; justify-items: center; }
+.tl { background: #2a2a2a; border-top: 1px solid #1a1a1a; padding: 9px 12px 10px; display: grid; gap: 7px; flex: none; }
+.tl .row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--dim); }
+.lane { position: relative; height: 26px; background: var(--well); border-radius: 4px; }
+.lane .fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,154,46,.2); border-radius: 4px 0 0 4px; }
+.lane .head { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--blue); }
+.lane .head::before { content: ""; position: absolute; left: -5px; top: -3px; width: 12px; height: 8px; background: var(--blue); border-radius: 2px; }
+.lane .tick { position: absolute; top: 5px; font-size: 10.5px; color: #cfcfcf; transform: translateX(-50%); white-space: nowrap; }
+.lane .key { position: absolute; top: 8px; width: 10px; height: 10px; background: #d8d8d8; transform: translateX(-50%) rotate(45deg); }
+.lane .key.on { background: var(--orange); }
+.tree { font-size: 12px; display: grid; gap: 1px; }
+.tree div { padding: 5px 8px; border-radius: 4px; display: flex; gap: 7px; align-items: center; color: #d8d8d8; }
+.tree div.on { background: var(--blue); color: #fff; } .tree div.in { padding-left: 24px; } .tree div.in2 { padding-left: 40px; }
+.tree em { margin-left: auto; font-style: normal; font-size: 10px; color: #c8c8c8; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--area); border-radius: 14px 14px 0 0; border-top: 1px solid #1a1a1a; }
+.sheet .grab { width: 38px; height: 4px; border-radius: 2px; background: #6a6a6a; margin: 7px auto 2px; }
+.float { position: absolute; background: rgba(38,38,38,.96); border: 1px solid #111; border-radius: 7px; padding: 9px 10px; font-size: 11.5px; width: 208px; }
+.pie { position: absolute; transform: translate(-50%,-50%); }
+.pie span { position: absolute; transform: translate(-50%,-50%); background: rgba(35,35,35,.96); border: 1px solid #111; border-radius: 5px; padding: 5px 10px; font-size: 11.5px; white-space: nowrap; color: #eee; }
+.pie span.on { background: var(--blue); color: #fff; font-weight: 600; }
+.tile { background: #262626; border-radius: 7px; overflow: hidden; font-size: 12px; } .tile div.t { padding: 8px 10px 10px; } .tile b { display: block; color: #fff; font-weight: 600; font-size: 12.5px; }
+.tile.lock { opacity: .55; }
+.split { position: relative; flex: none; } .split .l { position: absolute; left: 0; top: 0; overflow: hidden; }
+.split .bar { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; } .split .knob { position: absolute; top: 50%; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #222; display: grid; place-items: center; font-size: 13px; font-weight: 700; transform: translate(-50%,-50%); }
+.tag { position: absolute; top: 10px; font-size: 11.5px; background: rgba(35,35,35,.92); padding: 3px 8px; border-radius: 4px; }
+
+/* cover and closing pages */
+.cover { grid-template-rows: 1fr; } .cover .in { background: var(--vp); position: relative; overflow: hidden; }
+.cover h1 { position: absolute; left: 56px; top: 54px; font-size: 68px; line-height: .98; font-weight: 600; margin: 0; width: 620px; letter-spacing: -1px; }
+.cover p { position: absolute; left: 58px; top: 290px; width: 430px; font-size: 18.5px; line-height: 1.45; color: #dedede; margin: 0; }
+.sw { position: absolute; left: 58px; bottom: 50px; display: grid; grid-template-columns: repeat(5, 86px); gap: 6px; font-size: 11.5px; color: #dcdcdc; }
+.sw i { display: block; height: 40px; border-radius: 4px; margin-bottom: 5px; border: 1px solid rgba(0,0,0,.35); }
+.wide { background: var(--area); padding: 30px 44px; overflow: hidden; }
+.wide h1 { margin: 0 0 6px; font-size: 36px; } .wide .lead { font-size: 16px; color: #d6d6d6; margin: 0 0 18px; max-width: 900px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; } th { text-align: left; color: var(--dim); font-weight: 600; padding: 5px 12px 5px 0; border-bottom: 1px solid #505050; }
+td { padding: 6px 12px 6px 0; border-bottom: 1px solid #414141; vertical-align: top; line-height: 1.35; } td.n { font-family: Bahnschrift, sans-serif; font-size: 17px; color: var(--orange); white-space: nowrap; width: 96px; }
+td.w { white-space: nowrap; color: #cfcfcf; width: 110px; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.idx { display: grid; grid-template-columns: 34px 1fr 70px; gap: 0 8px; font-size: 14px; padding: 5px 0; border-bottom: 1px solid #414141; align-items: baseline; }
+.idx i { font-style: normal; font-family: Bahnschrift, sans-serif; color: var(--faint); font-size: 16px; } .idx span { color: var(--dim); font-size: 12.5px; text-align: right; }
+.grp { font-family: Bahnschrift, sans-serif; font-weight: 600; font-size: 17px; margin: 14px 0 3px; color: #fff; }
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script>
+/* ---------- mesh: the lesson's slab, table and bench, in Blender metres (Z up) ---------- */
+const XS = [-1, -.85, .85, 1], YS = [-.6, -.45, .45, .6], Z0 = .7, Z1 = .8;
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function mesh({ legs = 0, back = 0, legOn = [1, 1, 1, 1] } = {}) {
+  const q = [], add = (pts, n, tag) => q.push({ pts, n, tag });
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    const x0 = XS[i], x1 = XS[i + 1], y0 = YS[j], y1 = YS[j + 1];
+    const corner = i !== 1 && j !== 1, ci = (i ? 1 : 0) + (j ? 2 : 0);
+    if (back > 0 && j === 2) {
+      const zt = Z1 + back;
+      add([[x0, y0, zt], [x1, y0, zt], [x1, y1, zt], [x0, y1, zt]], [0, 0, 1], 'back');
+      add([[x0, y0, Z1], [x1, y0, Z1], [x1, y0, zt], [x0, y0, zt]], [0, -1, 0], 'back');
+      add([[x0, y1, Z1], [x1, y1, Z1], [x1, y1, zt], [x0, y1, zt]], [0, 1, 0], 'back');
+      if (i === 0) add([[x0, y0, Z1], [x0, y1, Z1], [x0, y1, zt], [x0, y0, zt]], [-1, 0, 0], 'back');
+      if (i === 2) add([[x1, y0, Z1], [x1, y1, Z1], [x1, y1, zt], [x1, y0, zt]], [1, 0, 0], 'back');
+    } else add([[x0, y0, Z1], [x1, y0, Z1], [x1, y1, Z1], [x0, y1, Z1]], [0, 0, 1], j === 2 ? 'backrow' : 'top');
+    const L = corner && legOn[ci] ? legs : 0;
+    if (L > 0) {
+      const zb = Z0 - L;
+      add([[x0, y0, zb], [x1, y0, zb], [x1, y1, zb], [x0, y1, zb]], [0, 0, -1], 'foot');
+      add([[x0, y0, zb], [x1, y0, zb], [x1, y0, Z0], [x0, y0, Z0]], [0, -1, 0], 'leg');
+      add([[x0, y1, zb], [x1, y1, zb], [x1, y1, Z0], [x0, y1, Z0]], [0, 1, 0], 'leg');
+      add([[x0, y0, zb], [x0, y1, zb], [x0, y1, Z0], [x0, y0, Z0]], [-1, 0, 0], 'leg');
+      add([[x1, y0, zb], [x1, y1, zb], [x1, y1, Z0], [x1, y0, Z0]], [1, 0, 0], 'leg');
+    } else add([[x0, y0, Z0], [x1, y0, Z0], [x1, y1, Z0], [x0, y1, Z0]], [0, 0, -1], corner ? 'sq' : 'under');
+  }
+  for (let i = 0; i < 3; i++) {
+    add([[XS[i], -.6, Z0], [XS[i + 1], -.6, Z0], [XS[i + 1], -.6, Z1], [XS[i], -.6, Z1]], [0, -1, 0], 'side');
+    add([[XS[i], .6, Z0], [XS[i + 1], .6, Z0], [XS[i + 1], .6, Z1], [XS[i], .6, Z1]], [0, 1, 0], 'side');
+  }
+  for (let j = 0; j < 3; j++) {
+    add([[-1, YS[j], Z0], [-1, YS[j + 1], Z0], [-1, YS[j + 1], Z1], [-1, YS[j], Z1]], [-1, 0, 0], 'side');
+    add([[1, YS[j], Z0], [1, YS[j + 1], Z0], [1, YS[j + 1], Z1], [1, YS[j], Z1]], [1, 0, 0], 'side');
+  }
+  return q;
+}
+function cam(o) {
+  const az = (o.az ?? -58) * Math.PI / 180, el = (o.el ?? 24) * Math.PI / 180;
+  const d = [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)];
+  const r = [-Math.sin(az), Math.cos(az), 0];
+  const u = [-Math.sin(el) * Math.cos(az), -Math.sin(el) * Math.sin(az), Math.cos(el)];
+  const s = (o.w / 3.3) * (o.zoom ?? 1), c = o.c ?? [0, 0, .42];
+  const P = p => {
+    const v = [p[0] - c[0], p[1] - c[1], p[2] - c[2]], depth = dot3(v, d), k = 1 / (1 - depth * .07);
+    return [o.w / 2 + dot3(v, r) * s * k + (o.dx ?? 0), o.h / 2 - dot3(v, u) * s * k + (o.dy ?? 0), depth];
+  };
+  let l = [d[0] * .5 + u[0] * .75 - r[0] * .45, d[1] * .5 + u[1] * .75 - r[1] * .45, d[2] * .5 + u[2] * .75 - r[2] * .45];
+  const m = Math.hypot(...l); l = l.map(x => x / m);
+  return { d, P, l };
+}
+const pts = pp => pp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+function inside(pt, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j];
+    if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+  }
+  return c;
+}
+function front(o, C, shape) {
+  const F = mesh(shape).map(q => ({ ...q, pp: q.pts.map(C.P) })).filter(q => dot3(q.n, C.d) > .02);
+  F.forEach(q => q.z = q.pp.reduce((s, p) => s + p[2], 0) / 4);
+  return F.sort((a, b) => a.z - b.z);
+}
+function hidden(p, F, own) {
+  return F.some(q => !own(q) && q.z > p[2] + .03 && inside(p, q.pp));
+}
+function scene(o) {
+  const { w, h } = o, C = cam(o), sel = new Set(o.sel || []), style = o.style || 'edit';
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+  if (o.grid !== false && (o.el ?? 24) > 0) {
+    for (let g = -4; g <= 4.01; g += .5) {
+      const a = C.P([g, -4, 0]), b = C.P([g, 4, 0]), c = C.P([-4, g, 0]), e = C.P([4, g, 0]);
+      s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${Math.abs(g) < .01 ? '#5f8232' : '#494949'}" stroke-width="${Math.abs(g) < .01 ? 1.2 : .8}"/>`;
+      s += `<line x1="${c[0]}" y1="${c[1]}" x2="${e[0]}" y2="${e[1]}" stroke="${Math.abs(g) < .01 ? '#8f3e47' : '#494949'}" stroke-width="${Math.abs(g) < .01 ? 1.2 : .8}"/>`;
+    }
+  }
+  const F = front(o, C, o.shape || {});
+  if (o.outline) s += F.map(q => `<polygon points="${pts(q.pp)}" fill="#ff9a2e" stroke="#ff9a2e" stroke-width="5" stroke-linejoin="round"/>`).join('');
+  for (const q of F) {
+    const b = .62 + .43 * Math.max(0, dot3(q.n, C.l)), on = sel.has(q.tag);
+    let c = [158 * b, 160 * b, 172 * b];
+    if (on) c = c.map((v, i) => v * .42 + [255, 150, 40][i] * .58);
+    s += `<polygon points="${pts(q.pp)}" fill="rgb(${c.map(Math.round)})" stroke="${style === 'plain' ? 'none' : '#17181c'}" stroke-width=".9" stroke-linejoin="round"/>`;
+  }
+  if (o.ghost) {
+    const G = front(o, C, o.ghost).filter(q => ['leg', 'foot', 'back'].includes(q.tag));
+    s += G.map(q => `<polygon points="${pts(q.pp)}" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.62)" stroke-width="1" stroke-dasharray="4 3"/>`).join('');
+  }
+  if (style === 'edit') {
+    const key = p => Math.round(p[0] * 2) + '_' + Math.round(p[1] * 2), seenE = new Set(), V = new Map();
+    for (const q of F) {
+      const on = sel.has(q.tag);
+      q.pp.forEach((p, i) => {
+        const n = q.pp[(i + 1) % 4], k = key(p);
+        if (!V.has(k) || on) V.set(k, { p, on: on || (V.get(k) || {}).on });
+        if (!on) return;
+        const ek = [k, key(n)].sort().join('|'); if (seenE.has(ek)) return; seenE.add(ek);
+        const own = g => g.pp.some(x => key(x) === k) && g.pp.some(x => key(x) === key(n));
+        for (let t = 0; t < 12; t++) {
+          const at = u => [p[0] + (n[0] - p[0]) * u, p[1] + (n[1] - p[1]) * u, p[2] + (n[2] - p[2]) * u];
+          const m = at((t + .5) / 12), a = at(t / 12), z = at((t + 1) / 12);
+          if (!hidden(m, F, own)) s += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${z[0].toFixed(1)}" y2="${z[1].toFixed(1)}" stroke="#ffa63d" stroke-width="1.5" stroke-linecap="round"/>`;
+        }
+      });
+    }
+    for (const [k, v] of V) if (!hidden(v.p, F, g => g.pp.some(x => key(x) === k)))
+      s += `<circle cx="${v.p[0].toFixed(1)}" cy="${v.p[1].toFixed(1)}" r="${v.on ? 2.1 : 1.7}" fill="${v.on ? '#ffb459' : '#0c0c0c'}"/>`;
+  }
+  for (const d of o.dots || []) {
+    const p = C.P(d.at);
+    s += `<circle cx="${p[0]}" cy="${p[1]}" r="${d.on ? 12 : 10}" fill="${d.on ? '#ff9a2e' : '#ececec'}" stroke="#111" stroke-width="1.6"/><text x="${p[0]}" y="${p[1] + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111" font-family="Segoe UI">${d.n}</text>`;
+  }
+  return s + (o.extra ? o.extra(C) : '') + '</svg>';
+}
+/* ---------- small pieces of the mock lesson page ---------- */
+const V = o => `<div class="vp" style="width:${o.w}px;height:${o.h}px">${scene(o)}${o.over || ''}</div>`;
+const K = (t, c = '') => `<span class="kbd ${c}">${t}</span>`;
+const B = (t, c = '') => `<span class="btn ${c}">${t}</span>`;
+const mode = m => `<div class="hdr"><span class="chip">${m} ▾</span>${m === 'Edit Mode' ? '<span class="seg"><i>•</i><i>╱</i><i class="on">■</i></span>' : ''}</div>`;
+const views = '<div class="views"><b>Top</b><b>Front</b><b>Below</b><b>Reset</b></div>';
+const sbar = (mid, back = '') => `<div class="sbar">${B('‹ Back', back)}<span>${mid}</span>${B('Next ›', 'on')}</div>`;
+const LEG = ['If you are in Object Mode, press Tab', 'Press 3 for face select', 'Look from below', 'Click one corner square, Shift-click the other three', 'Press E, type 0.7, press Enter'];
+const card = (title, n, lines, act, foot = '') => `<div class="card"><div class="ct"><i class="dotn">${n}</i>${title}</div><ol>${lines.map((l, i) => `<li class="${i < act ? 'done' : i === act ? 'act' : ''}">${l}</li>`).join('')}</ol>${foot}</div>`;
+const playbar = (pct, label) => `<div class="play"><span>${label}</span><div class="track"><i style="width:${pct}%"></i></div></div>`;
+const DOTS = (on = 0) => [{ at: [0, 0, .8], n: 1 }, { at: [-.925, -.525, .35], n: 2 }, { at: [.925, -.525, 0], n: 3 }, { at: [.925, -.525, .7], n: 4 }].map(d => ({ ...d, on: d.n === on }));
+const ISO = { az: -58, el: 24 }, LOW = { az: -58, el: -27, c: [0, 0, .4] }, LOW2 = { az: -58, el: -27, c: [0, 0, .25] };
+const TABLE = { legs: .7 }, SLAB = {}, MID = { legs: .36 }, BENCH = { legs: .7, back: .6 };
+const frame = (o, n, text) => `<div class="frame">${V(o)}<div><b>${n}</b> ${text}</div></div>`;
+
+const GROUPS = ['The look', 'Tap a part, watch it made', 'Page layout', 'Cards and controls'];
+const D = [
+/* ---------------- A. the look ---------------- */
+{ g: 0, name: 'Solid view', work: 'Small', needs: 'Nothing', pairs: '3, 16',
+  see: 'The model in Blender’s default grey with three shades of light, dark edge lines, and the grey grid floor with its red and green axis lines.',
+  why: 'What is on the site looks like what is on the PC. A beginner stops translating between a tan toy table and the grey mesh in front of them.',
+  mock: () => V({ w: 800, h: 520, ...ISO, shape: TABLE, style: 'solid', dots: DOTS(), zoom: 1.02, over: mode('Object Mode') + views }) },
+{ g: 0, name: 'Edit Mode view', work: 'Small', needs: 'Nothing', pairs: '3, 5',
+  see: 'Black dots on every corner and lines on every edge, as in your second picture. Whatever the step tells you to select is shown in Blender’s selection orange.',
+  why: 'Step 5 says “all four small squares should be highlighted”. Here the learner sees exactly that highlight before looking for it in Blender.',
+  mock: () => V({ w: 800, h: 520, ...LOW, shape: SLAB, sel: ['sq'], zoom: 1.12, dy: 50, over: mode('Edit Mode') + views }) },
+{ g: 0, name: 'The mode follows the step', work: 'Medium', needs: '1 and 2', pairs: '5, 20',
+  see: 'On Object Mode steps the model has the orange outline of a selected object. On Edit Mode steps it switches to dots, lines and orange faces. The corner label names the mode, like Blender’s own.',
+  why: 'Being in the wrong mode is the most common way a beginner gets lost. The viewer always shows which mode they should be in.',
+  mock: () => `<div class="col">${V({ w: 400, h: 300, ...ISO, shape: SLAB, style: 'solid', outline: true, zoom: 1.0, over: mode('Object Mode') })}<div class="chip">Step 1: the slab is selected</div></div>
+    <div class="col">${V({ w: 400, h: 300, ...LOW, shape: SLAB, sel: ['sq'], zoom: 1.05, over: mode('Edit Mode') })}<div class="chip">Step 5: four squares are selected</div></div>` },
+{ g: 0, name: 'Ghost of the finished shape', work: 'Small', needs: '1', pairs: '11, 13',
+  see: 'The step’s model is solid. What it will become is drawn over it as a faint dashed outline.',
+  why: 'The learner sees where the step is heading without leaving it. It replaces the trip to “See finished model” and back.',
+  mock: () => V({ w: 800, h: 520, ...ISO, shape: SLAB, ghost: TABLE, style: 'solid', zoom: 1.02, over: mode('Object Mode') + views + '<div class="status"><span><b>Dashed:</b> the finished table</span></div>' }) },
+/* ---------------- B. animation ---------------- */
+{ g: 1, name: 'Tap a part, it builds itself', work: 'Large', needs: '2', pairs: '7, 8, 11',
+  see: 'Tap the leg. The model goes back to the slab, the view swings underneath, the four squares turn orange, and the legs grow down 0.7 m. About eight seconds.',
+  why: 'This is your request. Reading “press E, type 0.7” tells you what to press. Watching the legs grow shows what pressing it does.',
+  mock: () => `<div class="phone">${V({ w: 262, h: 236, ...LOW2, shape: MID, sel: ['leg', 'foot'], zoom: 1.15, over: mode('Edit Mode') })}
+      <div class="body">${card('Leg', 2, LEG, 4, playbar(78, '❚❚ Playing'))}</div>${sbar('Step 6 of 8')}</div>
+    <div class="grid2">${frame({ w: 210, h: 132, ...ISO, shape: TABLE, style: 'solid', dots: DOTS(2), zoom: 1 }, '1', 'You tap the leg')}
+      ${frame({ w: 210, h: 132, ...LOW, shape: SLAB, zoom: 1.05 }, '2', 'The view goes underneath')}
+      ${frame({ w: 210, h: 132, ...LOW, shape: SLAB, sel: ['sq'], zoom: 1.05 }, '3', 'The four squares light up')}
+      ${frame({ w: 210, h: 132, ...LOW2, shape: TABLE, sel: ['leg', 'foot'], zoom: 1.05 }, '4', 'The legs grow down 0.7 m')}</div>` },
+{ g: 1, name: 'A bar you can drag', work: 'Medium', needs: '5', pairs: '7, 15',
+  see: 'Under the model, a bar with a mark for each action. Play runs it. Dragging moves forwards and backwards through the build at your own speed.',
+  why: 'One viewing is rarely enough. Dragging back two seconds is easier than watching the whole thing again.',
+  mock: () => `<div class="win" style="width:800px">${V({ w: 798, h: 400, ...LOW2, shape: MID, sel: ['leg', 'foot'], zoom: .95, dy: 55, over: mode('Edit Mode') + views })}
+      <div class="tl"><div class="row">${B('❚❚', 'on')}${B('0.5×')}<span>Leg: how it is made</span><span style="margin-left:auto">5.6 s of 8 s</span></div>
+      <div class="lane"><div class="fill" style="width:70%"></div><span class="tick" style="left:8%">Tab</span><span class="tick" style="left:22%">3</span><span class="tick" style="left:38%">Look below</span><span class="tick" style="left:56%">Select 4</span><span class="tick" style="left:82%">E, 0.7, Enter</span><div class="head" style="left:70%"></div></div></div></div>` },
+{ g: 1, name: 'The actions light up in time', work: 'Small', needs: '5', pairs: '5, 8',
+  see: 'While the model plays, the matching line in the part’s numbered list turns blue. Finished lines get a tick.',
+  why: 'It ties each thing that moves to the words for it. The learner can read the line and watch it happen in the same second.',
+  mock: () => `<div class="col"><div class="phone">${V({ w: 262, h: 220, ...ISO, shape: SLAB, zoom: 1.12, over: mode('Edit Mode') })}<div class="body">${card('Leg', 2, LEG, 1, playbar(24, '❚❚ Playing'))}</div>${sbar('Step 6 of 8')}</div><div class="chip">2 seconds in</div></div>
+    <div class="col"><div class="phone">${V({ w: 262, h: 220, ...LOW2, shape: MID, sel: ['leg', 'foot'], zoom: 1.15, over: mode('Edit Mode') })}<div class="body">${card('Leg', 2, LEG, 4, playbar(80, '❚❚ Playing'))}</div>${sbar('Step 6 of 8')}</div><div class="chip">6 seconds in</div></div>` },
+{ g: 1, name: 'Keys shown as they are pressed', work: 'Small', needs: '5', pairs: '5, 7',
+  see: 'Each key appears in the corner of the viewer at the moment it is “pressed”, the way Blender video tutorials show them. Older keys fade.',
+  why: 'On a phone propped beside the keyboard, one big key is easier to catch than a sentence. It also teaches the order.',
+  mock: () => V({ w: 800, h: 520, ...LOW2, shape: MID, sel: ['leg', 'foot'], zoom: 1.0, over: mode('Edit Mode') + views + `<div class="keys">${K('Tab', 'big old')}${K('3', 'big old')}${K('Shift + Click ×3', 'big old')}${K('E', 'big')}${K('0.7', 'big on')}</div>` }) },
+{ g: 1, name: 'Before and after slider', work: 'Medium', needs: '1', pairs: '4',
+  see: 'One handle across the viewer. Left of it is the slab before the step, right of it the table after. Drag to compare.',
+  why: 'Very clear about what changed. It does not show how, so it supports the animation and cannot replace it.',
+  mock: () => { const o = { w: 800, h: 520, ...ISO, style: 'solid', zoom: 1.02 };
+    return `<div class="split" style="width:800px;height:520px">${V({ ...o, shape: TABLE })}<div class="l" style="width:400px;height:520px">${V({ ...o, shape: SLAB })}</div><div class="bar" style="left:399px"></div><div class="knob" style="left:400px">‹›</div><div class="tag" style="left:12px">Before step 6</div><div class="tag" style="right:12px">After step 6</div></div>`; } },
+{ g: 1, name: 'The key move on repeat', work: 'Small', needs: '5', pairs: '5',
+  see: 'After the full play-through, only the move that matters (here the extrude) repeats slowly, with arrows showing the direction, until you close it.',
+  why: 'The setup keys are the same in every lesson. The new idea is one move, and repeating only that keeps attention on it.',
+  mock: () => V({ w: 800, h: 520, ...LOW2, shape: MID, ghost: TABLE, sel: ['leg', 'foot'], zoom: 1.0,
+    extra: C => [[-.925, -.525], [.925, -.525], [-.925, .525], [.925, .525]].map(([x, y]) => { const a = C.P([x, y, .3]), b = C.P([x, y, .06]); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#fff" stroke-width="2.2"/><circle cx="${b[0]}" cy="${b[1]}" r="4" fill="#fff"/>`; }).join(''),
+    over: mode('Edit Mode') + `<div class="status"><span><b>Repeating:</b> E, then 0.7</span><span style="margin-left:auto;display:flex;gap:6px">${B('Slower')}${B('From the start')}${B('Done', 'on')}</span></div>` }) },
+{ g: 1, name: 'Then it is your turn', work: 'Small', needs: '4 and 5', pairs: '5, 13',
+  see: 'When the animation ends the model returns to how the learner’s own mesh looks now, with the goal as a dashed ghost and one line: do it in Blender.',
+  why: 'Watching feels like learning but is not. Ending on a clear hand-over sends the learner back to their own keyboard.',
+  mock: () => `<div class="phone">${V({ w: 262, h: 236, ...LOW2, shape: SLAB, ghost: TABLE, sel: ['sq'], zoom: 1.15, over: mode('Edit Mode') })}
+      <div class="body"><h3>Now do it in Blender</h3>Your four squares are selected. Make the legs:<div style="margin:9px 0 12px;display:flex;gap:5px;align-items:center">${K('E', 'big')} then ${K('0.7', 'big')} then ${K('Enter', 'big')}</div><div style="display:flex;gap:6px">${B('Show me again')}${B('I did it', 'on')}</div></div>${sbar('Step 6 of 8')}</div>` },
+/* ---------------- C. layout ---------------- */
+{ g: 2, name: 'Laid out like Blender', work: 'Large', needs: '1', pairs: '14, 19, 20',
+  see: 'On a PC the page is arranged like Blender itself: a big viewport, a side panel with Steps, Parts and Check tabs where Blender keeps its own sidebar, and a hint line along the bottom.',
+  why: 'The learner practises reading Blender’s screen before opening it. The Blearn tab in real Blender is found in the same place as here.',
+  mock: () => `<div class="win" style="width:820px;height:530px"><div class="wbar"><b>Blearn</b><span class="on">Lesson</span><span>Review</span><span>Extension</span><span style="margin-left:auto">2-03 Extrude: build a table</span></div>
+      <div style="display:flex;flex:1;min-height:0">${V({ w: 548, h: 474, ...LOW, shape: SLAB, sel: ['sq'], zoom: 1.1, dx: 24, dy: 40, over: mode('Edit Mode') + '<div class="tools"><b class="on">Play</b><b>Wire</b><b class="sp">Top</b><b>Front</b><b>Below</b></div>' })}
+      <div style="flex:1;display:flex;flex-direction:column;border-left:2px solid #151515"><div class="wbar" style="background:#2a2a2a"><span class="on">Steps</span><span>Parts</span><span>Check</span></div>
+      <div class="body"><h3>Step 5 of 8</h3>Click one of the small square faces in a corner, then hold Shift and click the other three corners. All four small squares should be highlighted, and nothing else.<div style="margin:10px 0">${K('Shift')} + ${K('Left Click')}</div><div style="display:flex;gap:6px">${B('‹ Back')}${B('Next ›', 'on')}</div>
+      <h3 style="margin-top:18px;color:#a9a9a9">Step 6</h3><span style="color:#8d8d8d">Press E to extrude, type 0.7 and press Enter.</span></div></div></div>
+      <div class="wbar" style="font-size:11px"><span><b style="font-family:inherit;font-size:11px;margin:0">Tap a part</b> to play how it is made</span><span><b style="font-family:inherit;font-size:11px;margin:0">Drag</b> to turn</span></div></div>` },
+{ g: 2, name: 'Phone: model on top, step in a sheet', work: 'Medium', needs: '1', pairs: '4, 11',
+  see: 'The model fills the top of the phone. The current step sits in a sheet at the bottom. Pull the sheet up for the part’s card, push it down to see more model.',
+  why: 'The model, the step and Next all stay on one screen. Nothing needs scrolling while both hands are on the keyboard.',
+  mock: () => `<div class="col"><div class="phone">${V({ w: 262, h: 546, ...LOW, shape: SLAB, sel: ['sq'], zoom: 1.2, dy: -110, over: mode('Edit Mode') })}
+        <div class="sheet"><div class="grab"></div><div class="body" style="padding-top:4px"><h3>Step 5 of 8</h3>Click one small square in a corner, then hold Shift and click the other three.<div style="margin:8px 0 2px">${K('Shift')} + ${K('Left Click')}</div></div>${sbar('Step 5 of 8')}</div></div><div class="chip">Sheet down</div></div>
+    <div class="col"><div class="phone">${V({ w: 262, h: 546, ...LOW2, shape: TABLE, sel: ['leg', 'foot'], zoom: 1.1, dy: -128, over: mode('Edit Mode') })}
+        <div class="sheet"><div class="grab"></div><div class="body" style="padding-top:4px">${card('Leg', 2, LEG, 5, `<div style="margin-top:9px;display:flex;gap:6px">${B('▶ Play again')}${B('Go to step 6', 'on')}</div>`)}</div>${sbar('Step 6 of 8')}</div></div><div class="chip">Sheet up, a part open</div></div>` },
+{ g: 2, name: 'Parts as a Blender list', work: 'Medium', needs: '1', pairs: '12',
+  see: 'The parts are listed as a tree, in the style of Blender’s Outliner. Choosing a row turns that part orange on the model, and its play button runs the animation.',
+  why: 'It scales. A table has four parts, a later model may have fifteen, and dots on the model stop working at that number.',
+  mock: () => `<div class="win" style="width:820px;height:500px"><div style="display:flex;flex:1;min-height:0">${V({ w: 560, h: 498, ...ISO, shape: TABLE, sel: ['leg', 'foot'], zoom: .98, over: mode('Edit Mode') })}
+      <div style="flex:1;border-left:2px solid #151515;display:flex;flex-direction:column"><div class="wbar" style="background:#2a2a2a"><span class="on">Parts</span></div><div class="body"><div class="tree">
+      <div>▾ Table</div><div class="in">Table top <em>▶</em></div><div class="in">▾ Legs</div><div class="in2">Corner square <em>▶</em></div><div class="in2 on">Leg <em>❚❚ playing</em></div><div class="in2">Foot <em>▶</em></div><div class="in2">Where the leg leaves the slab <em>▶</em></div></div>
+      <div style="margin-top:14px">${card('Leg', 2, LEG.slice(3), 1)}</div></div></div></div></div>` },
+{ g: 2, name: 'Steps on a timeline', work: 'Medium', needs: '1', pairs: '6',
+  see: 'The eight steps sit along the bottom as diamonds, like keyframes on Blender’s timeline. Tap one to go there. The blue line shows where you are.',
+  why: 'The whole lesson is visible at once, and its length is known from the start. It takes the place of the “Step 5 of 8” menu.',
+  mock: () => `<div class="win" style="width:800px">${V({ w: 798, h: 400, ...LOW, shape: SLAB, sel: ['sq'], zoom: 1.0, dy: 50, over: mode('Edit Mode') + views })}
+      <div class="tl"><div class="row">${B('‹ Back')}${B('Next ›', 'on')}<span style="color:#e6e6e6">Step 5: select the four corner squares</span><span style="margin-left:auto">5 of 8</span></div>
+      <div class="lane" style="height:30px"><div class="fill" style="width:56%"></div>${[6, 18.5, 31, 43.5, 56, 68.5, 81, 93.5].map((x, i) => `<i class="key ${i < 5 ? 'on' : ''}" style="left:${x}%"></i>`).join('')}<div class="head" style="left:56%"></div></div></div></div>` },
+{ g: 2, name: 'The whole site in Blender greys', work: 'Medium', needs: '1', pairs: '12, 13',
+  see: 'Home, lesson, result and extension pages all move from navy to Blender’s greys. Blue marks the button you are on. Orange is kept for one meaning: selected.',
+  why: 'Blender uses those two colours the same way. The site teaches what orange means before the learner meets it in Blender.',
+  mock: () => `<div class="win" style="width:820px;height:500px"><div class="wbar"><b>Blearn</b><span class="on">Home</span><span>Lesson</span><span>Extension</span></div>
+      <div class="body" style="padding:18px 20px"><h3 style="font-size:19px;font-family:Bahnschrift">Level 2: shaping a mesh</h3><div style="color:#a9a9a9;margin-bottom:14px">1 of 1 lessons passed</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div class="tile">${V({ w: 250, h: 170, ...ISO, shape: TABLE, style: 'solid', zoom: 1.0 })}<div class="t"><b>Extrude: build a table</b><span style="color:#8cc152">✓ Passed</span> <span style="color:#a9a9a9">8 steps</span></div></div>
+      <div class="tile">${V({ w: 250, h: 170, ...ISO, shape: BENCH, sel: ['back'], zoom: .9, dy: 14 })}<div class="t"><b>Your turn: a bench</b><span style="color:#a9a9a9">Practice, 5 checks</span></div></div>
+      <div class="tile lock">${V({ w: 250, h: 170, ...ISO, shape: SLAB, style: 'solid', grid: true, zoom: 1.0 })}<div class="t"><b>Next lesson</b><span style="color:#a9a9a9">Not written yet</span></div></div></div>
+      <div style="margin-top:16px;display:flex;gap:8px">${B('Continue the lesson', 'on')}${B('Install the extension')}</div></div></div>` },
+/* ---------------- D. cards and controls ---------------- */
+{ g: 3, name: 'A card that points at the part', work: 'Medium', needs: '2', pairs: '12',
+  see: 'The “How to make this” card floats inside the viewer with a line to the part it describes, in place of a card under the model.',
+  why: 'No doubt about which part the words are for. On a phone it covers part of the model, so it suits PC screens better.',
+  mock: () => V({ w: 800, h: 520, ...ISO, shape: TABLE, sel: ['leg', 'foot'], zoom: 1.0,
+    extra: C => { const p = C.P([-.925, -.6, .35]); return `<line x1="${p[0]}" y1="${p[1]}" x2="206" y2="346" stroke="#fff" stroke-width="1.4"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff"/>`; },
+    over: mode('Edit Mode') + views + `<div class="float" style="left:204px;top:330px">${card('Leg', 2, LEG.slice(2), 2, `<div style="margin-top:8px;display:flex;gap:6px">${B('▶ Play')}${B('Go to step 6', 'on')}</div>`).replace('class="card"', 'class="card" style="background:none;padding:0"')}</div>` }) },
+{ g: 3, name: 'A round menu on the part', work: 'Medium', needs: '5', pairs: '12',
+  see: 'Tapping a part opens four choices around the finger, modelled on Blender’s pie menus: play how it is made, go to its step, look from below, close.',
+  why: 'Quick once known, and it prepares the learner for Blender’s own pie menus. A first-time visitor has to discover it, which is the risk.',
+  mock: () => V({ w: 800, h: 520, ...ISO, shape: TABLE, sel: ['leg', 'foot'], zoom: 1.02,
+    over: mode('Edit Mode') + views + `<div class="pie" style="left:140px;top:285px"><span class="on" style="left:0;top:-58px">▶ Play how it is made</span><span style="left:118px;top:0">Go to step 6</span><span style="left:0;top:58px">Look from below</span><span style="left:-88px;top:0">Close</span></div>`,
+    extra: () => '<circle cx="140" cy="285" r="15" fill="none" stroke="#fff" stroke-width="2"/>' }) },
+{ g: 3, name: 'Tool buttons down the left edge', work: 'Small', needs: '1', pairs: '12, 20',
+  see: 'One column of square buttons on the viewer’s left edge, where Blender keeps its toolbar: Play, Wire on or off, Ghost on or off, then Top, Front, Below and Reset.',
+  why: 'Today’s four view buttons take a whole side of the viewer. This holds seven controls in less width and sits where Blender users look for tools.',
+  mock: () => `<div class="phone">${V({ w: 262, h: 300, ...ISO, shape: TABLE, sel: ['leg', 'foot'], zoom: 1.02, dx: 28, dy: 8, over: mode('Edit Mode') + '<div class="tools"><b class="on">▶</b><b class="on">Wire</b><b>Ghost</b><b class="sp">Top</b><b>Front</b><b>Below</b><b>Reset</b></div>' })}
+      ${sbar('Step 6 of 8')}<div class="body"><h3>Step 6</h3>Press E to extrude, type 0.7 and press Enter. Four legs grow down from the squares.<div style="margin-top:8px">${K('E')}</div></div></div>
+    <div class="col" style="justify-items:start;font-size:12.5px;color:#cfcfcf;max-width:230px"><div><b style="color:#fff">▶</b> plays the open part</div><div><b style="color:#fff">Wire</b> shows or hides dots and lines</div><div><b style="color:#fff">Ghost</b> shows the finished shape</div><div><b style="color:#fff">Top, Front, Below, Reset</b> are today’s view buttons, moved</div></div>` },
+{ g: 3, name: 'A hint line under the model', work: 'Small', needs: 'Nothing', pairs: '5, 8, 12',
+  see: 'One line along the bottom of the viewer, where Blender has its status bar. At rest it says what a tap and a drag do. During an animation it names the action being shown.',
+  why: 'Blender’s own status bar is the most useful thing beginners never read. Meeting it here builds the habit of looking there.',
+  mock: () => `<div class="col">${V({ w: 620, h: 250, ...ISO, shape: TABLE, style: 'solid', dots: DOTS(), zoom: .7, dy: -24, over: mode('Object Mode') + '<div class="status"><span><b>Tap a part</b> play how it is made</span><span><b>Drag</b> turn the model</span><span><b>Pinch</b> zoom</span></div>' })}<div class="chip">At rest</div>
+      ${V({ w: 620, h: 250, ...LOW2, shape: MID, sel: ['leg', 'foot'], zoom: .72, dy: 24, over: mode('Edit Mode') + '<div class="status"><span><b>Showing:</b> press E, then type 0.7</span><span style="margin-left:auto"><b>Tap</b> pause</span></div>' })}<div class="chip">While a part plays</div></div>` },
+];
+
+/* ---------- pages ---------- */
+const topBar = (g, n) => `<div class="top"><span class="name">Blearn design options</span><div class="tabs">${GROUPS.map((t, i) => `<span class="${i === g ? 'on' : ''}">${t}</span>`).join('')}</div><span class="count">${n}</span></div>`;
+const foot = '<div class="foot"><span>Drawn from the lesson’s real table: slab 2 × 1.2 m, legs 0.7 m</span><span>Pick by number</span></div>';
+let html = '';
+html += `<section class="page cover"><div class="in">${scene({ w: 1276, h: 716, az: -58, el: 22, shape: TABLE, sel: ['leg', 'foot'], zoom: .62, dx: 300, dy: 40, c: [0, 0, .3] })}
+  <h1>Blearn, drawn like Blender</h1>
+  <p>Twenty numbered design options for the lesson page. They take the look of your two reference pictures: the grey solid view, and Edit Mode with its dots, lines and orange selection. Seven of them show how a tapped part can play the way it is made.</p>
+  <div class="sw"><div><i style="background:#3d3d3d"></i>Viewport grey</div><div><i style="background:#9ea0ac"></i>Lit face</div><div><i style="background:#62636b"></i>Shaded face</div><div><i style="background:#ff9a2e"></i>Selected</div><div><i style="background:#4772b3"></i>Active button</div></div></div></section>`;
+const WORK = { Small: 'Small', Medium: 'Medium', Large: 'Large' };
+html += `<section class="page">${topBar(-1, 'Contents')}<div class="wide"><h1>The twenty options</h1><p class="lead">Each page has one design, a picture of it, why it would help a beginner, and how much work it is. Small is about an hour of building, Medium about half a day, Large more than a day. Options in the same group can be combined; my own pick is on the last page.</p>
+  <div class="cols2">${[0, 1].map(c => `<div>${GROUPS.map((g, gi) => (c === 0 ? gi < 2 : gi >= 2) ? `<div class="grp">${g}</div>` + D.map((d, i) => d.g === gi ? `<div class="idx"><i>${i + 1}</i><div>${d.name}</div><span>${d.work}</span></div>` : '').join('') : '').join('')}</div>`).join('')}</div></div>${foot}</section>`;
+D.forEach((d, i) => {
+  html += `<section class="page">${topBar(d.g, `${i + 1} of 20`)}<div class="mid"><div class="notes"><div class="num">${String(i + 1).padStart(2, '0')}</div><h1>${d.name}</h1>
+    <p><b>You see:</b> ${d.see}</p><p><b>It helps because:</b> ${d.why}</p>
+    <dl class="props"><dt>Work</dt><dd>${d.work}</dd><dt>Needs first</dt><dd>${d.needs}</dd><dt>Goes with</dt><dd>${d.pairs}</dd></dl></div>
+    <div class="stage">${d.mock()}</div></div>${foot}</section>`;
+});
+html += `<section class="page">${topBar(-1, 'My pick')}<div class="wide"><h1>If it were my call</h1><p class="lead">Your goal is a step-by-step tutorial that teaches. These are the options that do the most for that, in the order I would build them. Everything else stays available: tell me the numbers you want, or say “your pick”.</p>
+  <table><tr><th>Build</th><th>What the learner gets</th><th>Work</th></tr>
+  <tr><td class="n">1 + 2 + 3</td><td>The model looks like Blender, and shows the right mode for every step: grey and outlined in Object Mode, dots, lines and orange in Edit Mode.</td><td class="w">Medium</td></tr>
+  <tr><td class="n">5 + 7 + 8</td><td>Tap a part and watch it being made, with the matching action line lit and each key shown as it is pressed. This is the feature you asked for.</td><td class="w">Large</td></tr>
+  <tr><td class="n">11 + 4</td><td>The animation ends by handing over: the goal as a ghost, and “now do it in Blender”.</td><td class="w">Small</td></tr>
+  <tr><td class="n">16</td><td>The rest of the site moves to the same greys, with orange kept for “selected”.</td><td class="w">Medium</td></tr>
+  <tr><td class="n">13</td><td>On a phone the model, the step and Next share one screen.</td><td class="w">Medium</td></tr>
+  <tr><td class="n">19 + 20</td><td>Tool buttons on the left edge and a hint line at the bottom, both where Blender has them.</td><td class="w">Small</td></tr></table>
+  <p class="lead" style="margin-top:16px"><b style="color:#fff">I would leave out for now:</b> 9 (shows the result, not the how), 18 (has to be discovered), 15 (repeats Back and Next), 17 (covers the model on a phone), and 6, 10, 12, 14 until there is a second lesson to judge them with.</p>
+  <p class="lead"><b style="color:#fff">One thing to know about the animation:</b> it would be built from the lesson’s own numbers (which faces, which direction, how far), so each new lesson gets its animations without anyone animating by hand. It shows the shape changing. It does not show Blender’s menus or mouse.</p></div>${foot}</section>`;
+document.getElementById('doc').innerHTML = html;
+</script>
+</body>
+</html>
