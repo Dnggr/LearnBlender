@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { parseBuild, type Build } from "@/lib/build";
+import { hasGroup, parseBuild, type Build } from "@/lib/build";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
@@ -72,7 +72,7 @@ const lookOf = (frame: Frame): Look => ({ ...frame, outline: frame.mode === "obj
 
 /** Whether the build has everything the picture names. */
 const hasAll = (build: Build, shapes: string[], groups: string[]) =>
-  shapes.every((name) => Object.hasOwn(build.shapes, name)) && groups.every((name) => Object.hasOwn(build.groups, name));
+  shapes.every((name) => Object.hasOwn(build.shapes, name)) && groups.every((name) => hasGroup(build, name));
 
 /** A lesson's model drawn the way Blender does, to orbit and click, with a numbered button on each hotspot. */
 export default function Viewport({

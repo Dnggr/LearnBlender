@@ -177,6 +177,91 @@ test("validateBuild accepts a small build", () => {
   assert.deepEqual(validateBuild(smallBuild()), []);
 });
 
+/** `smallBuild` with a group of each kind. */
+const groupedBuild = () => ({
+  ...smallBuild(),
+  edgeGroups: { seam: [[1, 2]], rim: [[0, 1], [4, 1]] },
+  vertexGroups: { tips: [4, 5] },
+});
+
+test("validateBuild accepts groups of edges and of vertices", () => {
+  assert.deepEqual(validateBuild(groupedBuild()), []);
+});
+
+test("validateBuild reports one problem in a group of edges or vertices", () => {
+  const cases = [
+    ["edge groups that are a list", (build) => { build.edgeGroups = []; }, /^edgeGroups must be an object/],
+    ["vertex groups that are null", (build) => { build.vertexGroups = null; }, /^vertexGroups must be an object/],
+    ["an edge group that is not a list", (build) => { build.edgeGroups.seam = 1; }, /^edgeGroups\.seam must be a list of edges/],
+    ["an edge that is a number", (build) => { build.edgeGroups.seam = [1, 2]; }, /^edgeGroups\.seam must be a list of edges/],
+    ["an edge with 3 ends", (build) => { build.edgeGroups.seam = [[0, 1, 2]]; }, /^edgeGroups\.seam must be a list of edges/],
+    ["an edge past the last vertex", (build) => { build.edgeGroups.seam = [[1, 6]]; }, /^edgeGroups\.seam.*1-6.*no face has/],
+    ["an edge across a face", (build) => { build.edgeGroups.rim.push([0, 2]); }, /^edgeGroups\.rim.*0-2.*no face has/],
+    ["a vertex group that is not a list", (build) => { build.vertexGroups.tips = 4; }, /^vertexGroups\.tips must be a list/],
+    ["a vertex past the last one", (build) => { build.vertexGroups.tips = [6]; }, /^vertexGroups\.tips.*vertex 6.*6 vertices/],
+    ["a name for faces and edges", (build) => { build.edgeGroups.left = [[1, 2]]; }, /"left".*groups and edgeGroups/],
+    ["a name for edges and vertices", (build) => { build.vertexGroups.seam = [1]; }, /"seam".*edgeGroups and vertexGroups/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = groupedBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
+test("validateLesson reports an unknown select mode", () => {
+  for (const selectMode of ["faces", "", null, 3]) {
+    const lesson = realLesson();
+    lesson.steps[2].selectMode = selectMode;
+    lesson.hotspots[1].make[1].selectMode = selectMode;
+    const problems = validateLesson(lesson);
+    assert.equal(problems.length, 2, JSON.stringify(selectMode));
+    assert.match(problems[0], /steps\[2\]\.selectMode must be one of: vertex, edge, face/);
+    assert.match(problems[1], /^hotspot "leg": make\[1\]\.selectMode must be one of: vertex, edge, face/);
+  }
+});
+
+/** The real build with one edge and one corner of a foot as groups. */
+const editBuild = () => ({ ...realBuild(), edgeGroups: { foot_edge: [[0, 3]] }, vertexGroups: { foot_corner: [0] } });
+
+test("validateLessonBuild accepts groups that the select mode can hold", () => {
+  for (const [selectMode, select] of [
+    ["face", ["feet"]],
+    ["edge", ["feet", "foot_edge"]],
+    ["vertex", ["feet", "foot_edge", "foot_corner"]],
+  ]) {
+    const lesson = realLesson();
+    Object.assign(lesson.steps[4], { selectMode, select });
+    // Said once, it holds for the actions after it.
+    lesson.hotspots[1].make[1].selectMode = selectMode;
+    lesson.hotspots[1].make[3].select = select;
+    assert.deepEqual(validateLesson(lesson), []);
+    assert.deepEqual(validateLessonBuild(lesson, editBuild()), [], selectMode);
+  }
+});
+
+test("validateLessonBuild reports a selection that the select mode can't hold", () => {
+  const cases = [
+    ["edges in face mode", (lesson) => { Object.assign(lesson.steps[4], { selectMode: "face", select: ["foot_edge"] }); }, /step "s5": select.*"foot_edge".*selectMode edge or vertex/],
+    ["a vertex in edge mode", (lesson) => { Object.assign(lesson.steps[4], { selectMode: "edge", select: ["foot_corner"] }); }, /step "s5": select.*"foot_corner".*selectMode vertex/],
+    ["edges without a select mode", (lesson) => { lesson.steps[4].select = ["foot_edge"]; }, /step "s5": select.*"foot_edge".*selectMode edge or vertex/],
+    ["an action after face mode", (lesson) => { lesson.hotspots[1].make[1].selectMode = "face"; lesson.hotspots[1].make[3].select = ["foot_edge"]; }, /hotspot "leg": make\[3\]\.select.*"foot_edge"/],
+    ["a select mode in Object Mode", (lesson) => { lesson.steps[0].selectMode = "face"; }, /step "s1": selectMode has no meaning in Object Mode/],
+    ["an action's select mode before Edit Mode", (lesson) => { delete lesson.hotspots[1].make[0].mode; lesson.hotspots[1].make[0].selectMode = "face"; }, /hotspot "leg": make\[0\]\.selectMode has no meaning in Object Mode/],
+    ["edges as the faces of a part", (lesson) => { lesson.hotspots[1].faces = ["foot_edge"]; }, /hotspot "leg": faces.*"foot_edge".*not a group of faces/],
+    ["a name in none of the three", (lesson) => { Object.assign(lesson.steps[4], { selectMode: "vertex", select: ["hands"] }); }, /step "s5".*"hands", which build\.json does not have/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const lesson = realLesson();
+    spoil(lesson);
+    const problems = validateLessonBuild(lesson, editBuild());
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
 test("validateBuild reports one problem that names the cause", () => {
   const cases = [
     ["v is not 1", (build) => { build.v = 2; }, /^v must be 1/],

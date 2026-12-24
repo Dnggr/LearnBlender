@@ -13,8 +13,9 @@ import {
   type Build,
   type Surface,
 } from "@/lib/build";
-import type { Mode } from "@/lib/frames";
+import type { Mode, SelectMode } from "@/lib/frames";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
+import { jointsOf, selectedParts, type Joints } from "@/lib/selection";
 import {
   arrowGroup,
   COLOR,
@@ -29,10 +30,12 @@ import {
   pointAt,
   pointMaterial,
   SELECTED_EDGE_WIDTH,
+  SELECTED_POINT_GROWTH,
   setAttributes,
   setLines,
   WIRE_OPACITY,
 } from "./drawing";
+import { pickedEdgeLines, pickedWidth, setPickedEdges } from "./pickedEdges";
 
 export type ViewName = "above" | "below" | "top" | "front";
 
@@ -40,7 +43,9 @@ export interface Look {
   /** a shape of the build */
   model: string;
   mode: Mode;
-  /** groups of faces that are selected */
+  /** what a click selects in Edit Mode; without one there are dots and selected faces */
+  selectMode?: SelectMode;
+  /** groups that are selected */
   select: string[];
   /** the orange line round a selected object */
   outline: boolean;
@@ -52,7 +57,7 @@ export interface Stage {
   setBuild(build: Build | null): void;
   /**
    * Draws `look`. With `to` and `mix` (0 to 1) it draws the blend: the positions move, points and the outline
-   * fade, and newly selected faces turn orange one after another.
+   * fade, and newly selected parts turn orange one after another.
    */
   show(look: Look, to?: Look, mix?: number): void;
   /** The shape drawn over the model in dashes, only where the two differ. */
@@ -130,6 +135,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -2,
   });
+  const pickedEdges = pickedEdgeLines();
   const outline = lineSegments(COLOR.select, OUTLINE_WIDTH * 2, ORDER.outline, { depthTest: false, depthWrite: false });
   const ghost = lineSegments(COLOR.ghost, 1, ORDER.ghost, {
     transparent: true,
@@ -142,7 +148,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const model = new THREE.Group();
   model.visible = false;
   const arrows = arrowGroup();
-  model.add(faces, points, edges, selectedEdges, outline, ghost, arrows.group);
+  model.add(faces, points, edges, selectedEdges, pickedEdges, outline, ghost, arrows.group);
   world.add(floor, model);
   world.updateMatrixWorld(true);
 
@@ -160,6 +166,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   /** the shown positions, and what is drawn of them */
   let positions: Float32Array = new Float32Array();
   let skin: Surface = { faces: [], sides: [], corners: [] };
+  let joints: Joints = { cornerOf: [], ends: [], around: new Map() };
   /** the shape or the blend that `skin` belongs to: a blend draws the same faces and edges all the way */
   let skinKey = "";
   /** the shape and the ghost that the dashes belong to */
@@ -198,12 +205,18 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     const key = blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model;
     if (key !== skinKey) {
       skinKey = key;
-      skin = surface(build, blending ? mixPositions(start, end, 0.5, start.slice()) : positions);
+      const at = blending ? mixPositions(start, end, 0.5, start.slice()) : positions;
+      skin = surface(build, at);
+      joints = jointsOf(build, at, skin);
     }
 
     const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
     const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
-    const selection = selectionAt(build, look.highlight ?? look.select, to.highlight ?? to.select, mix);
+    const hasSelectMode = !look.highlight && !to.highlight && (look.selectMode ?? to.selectMode) !== undefined;
+    const parts = hasSelectMode ? selectedParts(build, skin, joints, look, to, mix) : null;
+    const selection = parts
+      ? new Map(skin.faces.map((face, i) => [face, parts.faces[i]]))
+      : selectionAt(build, look.highlight ?? look.select, to.highlight ?? to.select, mix);
     const amountOf = (face: number) => selection.get(face) ?? 0;
     const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
 
@@ -217,14 +230,18 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     });
 
     setLines(edges, endPoints(skin.sides.map(({ edge }) => edge), positions));
-    const selectedSides = skin.sides.filter((side) => editing > 0 && mostOf(side.faces) >= 0.5);
+    const selectedSides = skin.sides.filter((side) => !parts && editing > 0 && mostOf(side.faces) >= 0.5);
     setLines(selectedEdges, endPoints(selectedSides.map(({ edge }) => edge), positions));
+    const pickedAt = THREE.MathUtils.lerp(pickedWidth(look.selectMode), pickedWidth(to.selectMode), mix);
+    setPickedEdges(pickedEdges, skin.sides, parts?.ends ?? skin.sides.map(() => [0, 0]), positions, pickedAt);
 
-    points.visible = editing > 0;
-    points.material.uniforms.opacity.value = editing;
+    const dots = parts ? parts.dots : editing;
+    points.visible = dots > 0;
+    points.material.uniforms.opacity.value = dots;
+    points.material.uniforms.growth.value = parts ? SELECTED_POINT_GROWTH : 0;
     setAttributes(points, {
       position: { values: skin.corners.flatMap(({ vertex }) => pointAt(positions, vertex)), size: 3 },
-      selected: { values: skin.corners.map((corner) => mostOf(corner.faces)), size: 1 },
+      selected: { values: parts ? parts.corners : skin.corners.map((corner) => mostOf(corner.faces)), size: 1 },
     });
 
     outlined = THREE.MathUtils.lerp(look.outline ? 1 : 0, to.outline ? 1 : 0, mix);

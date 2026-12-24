@@ -2,6 +2,8 @@ import { modelForStep } from "./hotspots";
 import type { Lesson } from "./lessons";
 
 export type Mode = "object" | "edit";
+/** What a click selects in Edit Mode: the 1, 2 and 3 keys. */
+export type SelectMode = "vertex" | "edge" | "face";
 export type View = "above" | "below";
 
 /** What the viewer shows at rest. */
@@ -9,7 +11,9 @@ export interface Frame {
   /** a shape in the lesson's build.json */
   model: string;
   mode: Mode;
-  /** groups of faces that are selected */
+  /** without one, Edit Mode shows its dots with selected faces */
+  selectMode?: SelectMode;
+  /** groups that are selected: of faces, or of anything `selectMode` can hold */
   select: string[];
   view: View;
 }
@@ -20,6 +24,7 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
   return {
     model: modelForStep(lesson, stepId),
     mode: step?.mode ?? "object",
+    ...(step?.selectMode && { selectMode: step.selectMode }),
     select: step?.select ?? [],
     view: step?.view ?? "above",
   };
