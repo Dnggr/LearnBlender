@@ -109,3 +109,31 @@
 - 54 web tests and 16 root tests pass. New ones sample points over the whole table and the four squares of step 5.
 - Checked in Chrome at 1280 x 800 and 360 x 740 by clicking the back legs, both ends of the top and all four squares.
 - Not run: `solutions/common.py` now checks the extra pick points too, but Blender was not started. The extension zip was not rebuilt, so the lesson copy inside it does not have the new fields. The extension does not use them.
+
+## 2026-12-24: Four reports on Phase 1
+
+Four independent agents checked commit `fe3f15a`. Their reports are in `docs/reports/2026-12-24/`:
+
+- `final-review.md`: code review, 1 critical and 4 important issues.
+- `qa-report.md`: end-to-end testing from a fresh clone, 6 important and 13 minor bugs.
+- `factcheck-report.md`: 71 Blender claims, of which 1 was wrong and 2 were misleading.
+- `suggestions-report.md`: 18 suggestions and 5 bugs.
+
+## 2026-12-24: Fix wave after the reports
+
+**Built**
+
+- The lesson says to delete the default cube first, and Load starter file warns when another mesh may hide the new object.
+- The floor check now says what it measures: "Rests on 3 places, needs 4". It ignores loose vertices, every check has a hint, and a table with the wrong name gets only the rename hint.
+- Results in the panel belong to one lesson and one file. Opening a file clears them.
+- Hotspots list the models they are true for, so all 8 steps have parts to tap. The solution script checks them on every model.
+- On a phone only the viewer stays pinned, and the part card scrolls with the page. The hidden background animation is gone.
+- `npm run sync:check` notices an old extension zip, and the build warns while the site address is localhost.
+- Smaller fixes: a "Page not found" page, a "Try again" button when a model fails to download, Esc closes the part card, and a pass is saved even when its review cards can't be.
+- What was not fixed is listed in `CHECKLIST.md`, along with all the suggestions.
+
+**Tested**
+
+- 25 root tests, 54 extension tests and 71 web tests pass. Lint, the production build and the solution script are clean.
+- The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: every dot in every step, both back legs, scrolling with a card open, `/r` with failing and passing links, a slow and a failed model download, and repeated loss of the WebGL context. An idle page drew 0 frames in 5 seconds.
+- Not tested: Blender 5.2, a person using the panel in a Blender window, a real phone, Safari and Firefox. Nothing is deployed.

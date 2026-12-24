@@ -22,10 +22,88 @@
 - [x] Done when: a correct table passes
 - [ ] Done when: the live site ticks the lesson off
 
+### Deploying
+
+Until this is done, Send to site only works on the build PC.
+
+- [ ] Create the Vercel project with root directory `web/` and deploy it
+- [ ] Put the deployed address in `blearn.config.json`
+- [ ] Run `npm run build:extension` and see no warning about localhost
+- [ ] Commit the new zip and its file list, then deploy again
+
+## Check by hand in Blender 5.2
+
+Not proven yet:
+
+- Nothing has been run in Blender 5.2, only in 5.3.1. Once 5.2 is installed, run `npm run solutions`, `npm run test:blender` and `npm run build:extension` with it (R-10).
+- No person has looked at the panel in a real Blender window.
+- The site has not been tried on a real phone, or in Safari or Firefox.
+
+In a real Blender 5.2 window:
+
+- [ ] New file, press Load starter file: a warning names the cube. Is the slab hidden by the cube? Click where it should be: is Cube selected?
+- [ ] Delete the cube: the slab is visible and floats above the grid
+- [ ] Vertex, edge and face buttons sit beside the mode selector
+- [ ] Dragging the axis gizmo at the top right shows the underside, with the sidebar open
+- [ ] Shift + click highlights the four corner squares
+- [ ] E, 0.7, Enter: legs go down to the grid
+- [ ] E then right-click, then Ctrl + Z once: the Statistics overlay goes back to 30 faces, squares still selected
+- [ ] F2: typing replaces the old name, Enter closes the box
+- [ ] Preferences > Get Extensions: the down arrow at the top right contains "Install from Disk..."; after installing, the Blearn tab appears
+- [ ] The lesson's Blender Manual link opens in a browser
+
 ## Bugs
 
-None known.
+Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
+
+- Q-6, R-2: the zip still opens `http://localhost:3000`. There is no deployed address yet; see Deploying. The build now warns.
+- Q-9: on short, wide windows, opening a part card scrolls the model partly out of view. Needs a layout for that shape.
+- Q-10: Send to site sends the last Check, even if the scene changed since. By plan.
+- Q-11, R-9: a leftover table named Table passes for a new one. The lesson now warns about it, but the checker can't tell them apart.
+- Q-13: the first request for an unknown lesson returns HTTP 200 instead of 404. Next.js behaviour. The page itself is fixed.
+- Q-14: without JavaScript the lesson page stays on "Loading the lesson…". Needs a change to how the page is rendered.
+- Q-15: the model can't be turned from the keyboard, focus is lost after hint 3 and after "Finished model", and the bottom nav can cover a focused control. Esc is fixed. Good early Phase 2 work.
+- Q-16: the mouse wheel over the viewer zooms instead of scrolling the page. Normal for a 3D viewer.
+- Q-18: at 200% zoom little text is visible beside the pinned viewer. Needs the same layout work as Q-9.
+- R-13: scale inherited from a scaled parent passes. Harmless here; decide before the export lessons.
+- R-17: the add-on declares GPL-3.0-or-later, but the repo and the zip hold no licence text. The owner should choose the licence for the whole repo before sharing it.
+
+Small gaps left from the task reviews:
+
+- The result-link vector test in Node does not re-encode the payload. The Python test does.
+- The sync does not fail when a lesson names a missing `.glb` or `.blend`. A web test and the solution script do. Add it before Phase 2.
+- The test that checks leave the scene alone does not compare edges or edge and face selection, and there is no test with a Curve.
+- The solution script does not open `slab.glb` and `select.glb` again, checks the size but not the position of `goal.glb`, and deletes the old files before it builds.
+- The panel has no message for an empty lesson list, and a damaged `starter.blend` gives a raw error.
+- The verdict on `/r` is not announced to screen readers.
+- The viewer can leak if it fails halfway through starting, and does not free textures. Needed once models have textures.
+- A drag that starts on a dot does not turn the model.
+- The Lesson link in the navigation is fixed to 2-03. Fix it with the second lesson.
 
 ## Suggestions
 
-None yet.
+From `docs/reports/2026-12-24/suggestions-report.md`. Effort: S is under an hour, M is half a day, L is days. None are started, except that S-3 was done another way: each hotspot now lists the models it is true for.
+
+Do these first:
+
+- S-1 (M): make "Your turn" a different model from the steps, so a pass proves the skill and not copying
+- S-2 (S): let a pass on the PC be ticked off on the phone
+- S-3 (S): keep parts clickable at every step
+- S-4 (M): hands-busy mode for the phone, with Back and Next buttons, a saved step and a screen that stays on
+- S-5 (S): make "I learned it" a gate, so the next lesson can't start before the owner has passed this one
+
+The rest, ranked:
+
+- S-6 (M): light up the whole part that was clicked, not only its dot
+- S-7 (S): start each part card with the actions, then the reason
+- S-8 (S): say above step 1 what is needed on the PC, and that the extension page should be opened there
+- S-9 (M): add a rule for doubled vertices
+- S-10 (L): animate the extrude between steps 5 and 6
+- S-11 (M): allow a cropped Blender screenshot on a step
+- S-12 (M): let the extension read lessons from a folder, with a Reload button
+- S-13 (M): make `npm run solutions` run every script, or one by id
+- S-14 (S): give each review card an id instead of using its position
+- S-15 (S): change the order of Phase 2: review page, backup, Level 1 lessons, then the map
+- S-16 (S): replace two review cards and limit a lesson to 5
+- S-17 (S): say on the Table top card where the slab's cuts came from
+- S-18 (S): add Top, Front and Below buttons to the viewer

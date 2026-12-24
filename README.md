@@ -26,11 +26,11 @@ You need Node 22. The root scripts have no dependencies, so there is nothing to 
 | Command | What it does |
 | --- | --- |
 | `npm run sync` | Copies lessons and assets into `web/` and `extension/` |
-| `npm run sync:check` | Changes nothing. Exits 1 and lists the paths if any copy is out of date |
-| `npm run solutions` | Builds the 2-03 table in Blender, checks it, exports its models and starter file, then syncs. `starter.blend` changes on every run, even when the slab does not |
+| `npm run sync:check` | Changes nothing. Exits 1 and lists the paths if a copy or the extension zip is out of date. It does not need Blender |
+| `npm run solutions` | Builds the 2-03 table in Blender, checks it, exports its models and starter file, then syncs. It keeps the old `starter.blend` when the slab has not changed |
 | `npm test` | Runs the tests for the root scripts |
 | `npm run test:blender` | Runs the extension tests in Blender without a window. Set `BLENDER` to the path of `blender.exe` if it is not in the default folder |
-| `npm run build:extension` | Syncs, then builds `dist/blearn-<version>.zip` and copies it to `web/public/downloads/`. Commit that copy |
+| `npm run build:extension` | Syncs, then builds `dist/blearn-<version>.zip` and copies it to `web/public/downloads/` with `blearn-files.json`, a list of what is in it. Commit both. Warns when the site address only works on this PC |
 
 The site has its own dependencies. Run `npm install` in `web/` once, then run these from `web/`:
 
@@ -50,6 +50,13 @@ In Blender, open Edit > Preferences > Get Extensions, choose Install from Disk i
 1. Edit the file in `lessons/`, never a copy.
 2. Run `npm run sync`.
 3. Run `npm run build:extension`, because the zip contains the lesson too.
-4. Commit the source, the copies and the zip together.
+4. Commit the source, the copies, the zip and `blearn-files.json` together.
 
-The site address the extension opens is `siteUrl` in `blearn.config.json`. Run `npm run build:extension` after changing it.
+## Deploying
+
+Nothing is deployed yet, so `siteUrl` in `blearn.config.json` is `http://localhost:3000`. That address is built into the extension zip, so **Send to site only works on this PC** until you do this:
+
+1. Create the Vercel project and set its root directory to `web/`. Deploy it.
+2. Put the deployed address in `blearn.config.json`, starting with `https://`.
+3. Run `npm run build:extension`. The warning about localhost should be gone.
+4. Commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`, then deploy again.
