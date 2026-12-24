@@ -23,6 +23,10 @@ const MAX_ACTIONS = 5;
 const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
 /** The modes a step or an action can be in. */
 const MODES = ["object", "edit"];
+/** What a click can select in Edit Mode. */
+const SELECT_MODES = ["vertex", "edge", "face"];
+/** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
+const GROUP_MODES = { groups: SELECT_MODES, edgeGroups: ["edge", "vertex"], vertexGroups: ["vertex"] };
 /** Camera positions a step can ask for. Leaving `view` out means the default one. */
 const STEP_VIEWS = ["below"];
 /** Camera positions an action can ask for. It names both, because what it leaves out carries over. */
@@ -42,11 +46,12 @@ function makeProblems(make) {
     if (action?.keys !== undefined && !(Array.isArray(action.keys) && action.keys.every(isText))) {
       problems.push(`${where}keys must be a list of non-empty text`);
     }
-    for (const [key, allowed] of [["mode", MODES], ["view", ACTION_VIEWS]]) {
+    for (const [key, allowed] of [["mode", MODES], ["selectMode", SELECT_MODES], ["view", ACTION_VIEWS]]) {
       if (action?.[key] !== undefined && !allowed.includes(action[key])) {
         problems.push(`${where}${key} must be one of: ${allowed.join(", ")}`);
       }
     }
+    if (action?.together !== undefined && action.together !== true) problems.push(`${where}together must be true or left out`);
     if (action?.seconds !== undefined && !(Number.isFinite(action.seconds) && action.seconds > 0)) {
       problems.push(`${where}seconds must be a number above 0`);
     }
@@ -114,6 +119,9 @@ export function validateLesson(lesson) {
     requireModel(step?.model, `${where}model`);
     if (step?.view !== undefined && !STEP_VIEWS.includes(step.view)) {
       problems.push(`${where}view must be one of: ${STEP_VIEWS.join(", ")}`);
+    }
+    if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
+      problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
     }
   });
   requireUniqueIds("steps", steps);
@@ -222,27 +230,78 @@ export function validateBuild(build) {
       problems.push(`groups.${name} uses face ${wrong.join(", ")}, which does not exist among ${faces.length} faces`);
     }
   }
+
+  const namedGroups = (key) => Object.entries(isObject(build[key]) ? build[key] : {});
+  for (const key of ["edgeGroups", "vertexGroups"]) {
+    if (build[key] !== undefined && !isObject(build[key])) problems.push(`${key} must be an object of lists`);
+  }
+  // Two vertices have an edge when they are next to each other round a face.
+  const edgeKey = ([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const edges = new Set(faces.filter(Array.isArray).flatMap((face) => face.map((vertex, i) => edgeKey([vertex, face[(i + 1) % face.length]]))));
+  for (const [name, group] of namedGroups("edgeGroups")) {
+    if (!Array.isArray(group) || !group.every((edge) => Array.isArray(edge) && edge.length === 2 && edge.every((end) => isIndex(end, Infinity)))) {
+      problems.push(`edgeGroups.${name} must be a list of edges, each 2 vertex numbers`);
+      continue;
+    }
+    const keys = group.map(edgeKey);
+    const twice = keys.filter((edge, index) => keys.indexOf(edge) !== index);
+    if (twice.length > 0) problems.push(`edgeGroups.${name} has edge ${twice.join(", ")} more than once`);
+    const wrong = keys.filter((edge) => !edges.has(edge));
+    if (wrong.length > 0) problems.push(`edgeGroups.${name} uses edge ${wrong.join(", ")}, which no face has`);
+  }
+  for (const [name, group] of namedGroups("vertexGroups")) {
+    if (!Array.isArray(group)) {
+      problems.push(`vertexGroups.${name} must be a list of vertex numbers`);
+      continue;
+    }
+    const wrong = group.filter((vertex) => !isIndex(vertex, vertexCount ?? Infinity));
+    if (wrong.length > 0) {
+      const among = vertexCount === null ? "" : ` among ${vertexCount} vertices`;
+      problems.push(`vertexGroups.${name} uses vertex ${wrong.join(", ")}, which does not exist${among}`);
+    }
+  }
+  // A lesson names a group without saying its kind.
+  const kinds = new Map();
+  for (const key of Object.keys(GROUP_MODES)) {
+    for (const [name] of namedGroups(key)) kinds.set(name, [...(kinds.get(name) ?? []), key]);
+  }
+  for (const [name, keys] of kinds) {
+    if (keys.length > 1) problems.push(`the name "${name}" is in ${keys.join(" and ")}, but a name can be used only once`);
+  }
   return problems;
 }
 
 /**
- * Returns every problem in how a valid lesson uses its valid build.json: the shapes and groups of faces
- * it names, and the mode of each step, which decides whether faces can be selected.
+ * Returns every problem in how a valid lesson uses its valid build.json: the shapes and groups
+ * it names, and the modes of each step and action, which decide what can be selected.
  */
 export function validateLessonBuild(lesson, build) {
   const problems = [];
   const requireShape = (name, where) => {
     if (!Object.hasOwn(build.shapes, name)) problems.push(`${where} names the shape ${JSON.stringify(name)}, which build.json does not have`);
   };
-  const requireGroups = (names, where) => {
+  const kindOf = (name) => Object.keys(GROUP_MODES).find((kind) => Object.hasOwn(build[kind] ?? {}, name));
+  /** `refuse` gives the reason why a kind of group can't be used here, if there is one. */
+  const requireGroups = (names, where, refuse = (kind) => kind !== "groups" && "is not a group of faces") => {
     if (!Array.isArray(names) || names.length === 0) {
-      problems.push(`${where} must be a non-empty list of face groups`);
+      problems.push(`${where} must be a non-empty list of groups`);
       return;
     }
-    for (const name of names.filter((group) => !Object.hasOwn(build.groups, group))) {
-      problems.push(`${where} names the group ${JSON.stringify(name)}, which build.json does not have`);
+    for (const name of names) {
+      const reason = kindOf(name) ? refuse(kindOf(name)) : "build.json does not have";
+      if (reason) problems.push(`${where} names the group ${JSON.stringify(name)}, which ${reason}`);
     }
   };
+  /** A lesson that gives no select mode can only select faces. */
+  const requireSelection = (names, where, selectMode) => {
+    if (Array.isArray(names) && names.length === 0) return; // nothing is selected
+    requireGroups(names, where, (kind) =>
+      kind !== "groups" && !GROUP_MODES[kind].includes(selectMode) && `needs selectMode ${GROUP_MODES[kind].join(" or ")}`);
+  };
+  // Without one a step looks like vertex mode, so a lesson that uses select modes gives one everywhere.
+  const actions = lesson.hotspots.flatMap((hotspot) => hotspot.make ?? []);
+  const usesSelectModes = [...lesson.steps, ...actions].some((shown) => shown.selectMode !== undefined);
+  const missing = "selectMode is missing, and this lesson uses select modes";
 
   requireShape(lesson.goal.model, "goal.model");
   if (lesson.exerciseModel !== undefined) requireShape(lesson.exerciseModel, "exerciseModel");
@@ -250,17 +309,34 @@ export function validateLessonBuild(lesson, build) {
     const where = `step "${step.id}": `;
     requireShape(step.model, `${where}model`);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
+    if (step.selectMode !== undefined && step.mode === "object") problems.push(`${where}selectMode has no meaning in Object Mode`);
+    if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
     if (step.select === undefined) continue;
     if (step.mode === "object") problems.push(`${where}select has no meaning in Object Mode`);
-    else requireGroups(step.select, `${where}select`);
+    else requireSelection(step.select, `${where}select`, step.selectMode);
   }
   for (const hotspot of lesson.hotspots) {
     const where = `hotspot "${hotspot.id}": `;
     for (const model of hotspot.models ?? []) requireShape(model, `${where}models`);
     if (hotspot.faces !== undefined) requireGroups(hotspot.faces, `${where}faces`);
+    // As in `buildTimeline`: what an action leaves out carries over.
+    let mode = "object";
+    let selectMode;
+    let toldMissing = false;
     (hotspot.make ?? []).forEach((action, index) => {
+      mode = action.mode ?? mode;
+      selectMode = action.selectMode ?? selectMode;
+      if (action.selectMode !== undefined && mode === "object") problems.push(`${where}make[${index}].selectMode has no meaning in Object Mode`);
+      if (usesSelectModes && selectMode === undefined && mode === "edit" && !toldMissing) {
+        problems.push(`${where}make[${index}].${missing}`);
+        toldMissing = true;
+      }
+      if (action.together) {
+        const lacks = !action.select?.length ? "a select that names what it selects" : selectMode === undefined && "a selectMode";
+        if (lacks) problems.push(`${where}make[${index}].together needs ${lacks}`);
+      }
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
-      if (action.select !== undefined) requireGroups(action.select, `${where}make[${index}].select`);
+      if (action.select !== undefined) requireSelection(action.select, `${where}make[${index}].select`, selectMode);
     });
   }
   return problems;

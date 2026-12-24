@@ -5,6 +5,7 @@ import { parseBuild, type Build } from "@/lib/build";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
+import { canSelect } from "@/lib/selection";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import HintLine from "./HintLine";
 import KeyCaps from "./KeyCaps";
@@ -111,7 +112,7 @@ export default function Viewport({
   const [ghostOn, setGhostOn] = useState(true);
 
   const current = loaded?.url === buildUrl ? loaded : null;
-  const usable = current?.build && hasAll(current.build, [frame.model, ghost ?? frame.model], [...frame.select, ...(highlight ?? [])]);
+  const usable = current?.build && hasAll(current.build, [frame.model, ghost ?? frame.model], highlight ?? []) && canSelect(current.build, frame);
   const build = usable ? current.build! : null;
   const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { parseBuild } from "./build";
+import { hasGroup, parseBuild } from "./build";
 import { buildUrl } from "./frames";
 import { exerciseName, firstWords, getLesson, LESSONS, lessonNumber } from "./lessons";
 
@@ -31,7 +31,7 @@ describe("lessons", () => {
     }
   });
 
-  it("every shape and group of faces named by a lesson is in its build.json", () => {
+  it("every shape and group named by a lesson is in its build.json", () => {
     for (const lesson of LESSONS) {
       const build = parseBuild(JSON.parse(readFileSync(publicDir + buildUrl(lesson), "utf8")));
       const exercise = lesson.exerciseModel ? [lesson.exerciseModel] : [];
@@ -45,7 +45,7 @@ describe("lessons", () => {
       ];
       for (const model of models) expect(Object.keys(build.shapes), lesson.id).toContain(model);
       const groups = [...[...lesson.steps, ...actions].flatMap((s) => s.select ?? []), ...lesson.hotspots.flatMap((h) => h.faces ?? [])];
-      for (const group of groups) expect(Object.keys(build.groups), lesson.id).toContain(group);
+      for (const group of groups) expect(hasGroup(build, group), `${lesson.id} ${group}`).toBe(true);
     }
   });
 

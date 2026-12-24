@@ -1,5 +1,5 @@
 import generated from "../generated/lessons.json";
-import type { Mode, View } from "./frames";
+import type { Mode, SelectMode, View } from "./frames";
 
 export interface Step {
   id: string;
@@ -10,7 +10,9 @@ export interface Step {
   model: string;
   /** the mode Blender is in at the end of the step */
   mode: Mode;
-  /** groups of faces that are selected, only in Edit Mode */
+  /** what a click selects, only in Edit Mode; needed to select groups of edges or vertices */
+  selectMode?: SelectMode;
+  /** groups that are selected, only in Edit Mode; an empty list is the same as none */
   select?: string[];
   /** where the camera starts; left out means from above */
   view?: "below";
@@ -24,8 +26,11 @@ export interface MakeAction {
   /** the shape at the end of the action */
   model?: string;
   mode?: Mode;
-  /** the groups of faces that are selected at the end of the action */
+  selectMode?: SelectMode;
+  /** the groups that are selected at the end of the action; an empty list clears the selection */
   select?: string[];
+  /** what `select` adds is selected all at once, as Alt + Click does with a loop, not one after another */
+  together?: true;
   view?: View;
   /** how long the action plays */
   seconds?: number;
