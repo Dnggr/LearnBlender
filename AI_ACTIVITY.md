@@ -77,3 +77,20 @@
 - The pages fit a 360 px wide screen without sideways scrolling.
 - The Preferences menu names on `/extension` were checked against the files of Blender 5.3.1, not 5.2.
 - Not done yet: `/learn/2-03-extrude` returns 404 until the lesson page is built. Nothing is deployed. The link was not sent from Blender itself.
+
+## 2026-12-24: Task 6, lesson page with the clickable 3D model
+
+**Built**
+
+- `/learn/<lesson>`, with the seven lesson parts, a sticky 3D viewer and a "How to make this" card for each marked part.
+- `ModelView.tsx`, which loads a `.glb`, draws its quad edges and floor grid, and turns clicks on the model into the nearest marked part. It only draws when something changes.
+- `hotspots.ts` and `quadEdges.ts` in `web/src/lib/`. The second one leaves out the diagonal of each quad, so the model shows the same lines as Blender.
+- A model with a material named `Selected` on its underside is shown from below, so step 5 shows the four orange corners.
+
+**Tested**
+
+- 47 tests pass. They count the edges in the real `slab.glb` and `goal.glb`. Lint and the production build are clean.
+- The page was driven in Chrome at 1280 x 800 and 360 x 740 from the dev server: dots, clicks on the model, dragging, wheel and pinch zoom, steps, hints, cards, keyboard use and the passed badge. Nothing scrolls sideways at 360 px.
+- With WebGL blocked or a model file missing, the page shows a message and the text, part list and steps still work.
+- One WebGL context stays open while switching steps, and it is released when leaving the page.
+- Not tested: a real phone, Safari or Firefox, and speed on a weak graphics card.

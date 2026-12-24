@@ -13,8 +13,8 @@
 - [x] Lesson `2-03-extrude` source file
 - [x] Sync script that copies lessons into the site and the extension
 - [x] Solution script, model stages and starter file for `2-03-extrude`
-- [ ] Lesson page
-- [ ] 3D viewer
+- [x] Lesson page
+- [x] 3D viewer
 - [x] Extension panel
 - [x] 4 rules: `object_exists`, `scale_applied`, `no_ngons`, `ground_contacts`
 - [x] Result link
