@@ -147,3 +147,51 @@ def make_battlements(edges, raised, name="Wall", rotation_z=0.0, heights=None):
     obj.rotation_euler.z = rotation_z
     bpy.context.view_layer.update()  # refreshes matrix_world
     return obj
+
+
+# The three faces on the front of the 2-04 starter file, as bottom and top z.
+BOARD_CELLS = ((0.0, 0.5), (0.5, 1.2), (1.2, 2.0))
+
+
+def make_board(
+    panels=3, depth=0.06, thickness=0.1, name="Board", location=(0, 0, 0), rotation_z=0.0
+):
+    """A tall board, 0.9 by 0.1 by 2, with the front faces inset and pushed in, from the top down.
+
+    `thickness` is the width of the border round each panel. `depth` is one
+    number, or one for each panel. A negative one makes a panel stick out.
+    """
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for vert in bm.verts:
+        x, y, z = vert.co
+        vert.co = (x * 0.9, y * 0.1, z * 2 + 1)
+    for _bottom, height in BOARD_CELLS[:-1]:
+        geometry = [*bm.verts, *bm.edges, *bm.faces]
+        bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(0, 0, height), plane_no=(0, 0, 1))
+    front = [face for face in bm.faces if face.normal.y < -0.99]
+    front.sort(key=lambda face: -face.calc_center_median().z)
+    front = front[:panels]
+    if front:
+        bmesh.ops.inset_individual(bm, faces=front, thickness=thickness, use_even_offset=True)
+    depths = depth if isinstance(depth, tuple) else (depth,) * panels
+    for face, pushed in zip(front, depths, strict=True):
+        push_in(bm, [face], pushed)
+
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler.z = rotation_z
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+def push_in(bm, faces, depth):
+    """Extrude faces on the front of a board together, into the board."""
+    edges = {edge for face in faces for edge in face.edges}
+    pushed = bmesh.ops.extrude_face_region(bm, geom=[*faces, *edges])["geom"]
+    for vert in (item for item in pushed if isinstance(item, bmesh.types.BMVert)):
+        vert.co.y += depth
+    bm.normal_update()

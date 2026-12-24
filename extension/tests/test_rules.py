@@ -2,6 +2,7 @@ import unittest
 
 import bmesh
 import bpy
+from mathutils import Matrix
 
 import scenes
 from blearn import rules
@@ -22,6 +23,9 @@ def mesh_rule_results():
         "top_coverage": rules.top_coverage(bpy.context, NAME, at_most=0.2),
         "top_parts": rules.top_parts(bpy.context, NAME, count=4),
         "top_parts_even": rules.top_parts_even(bpy.context, NAME),
+        "sunken_panels": rules.sunken_panels(bpy.context, NAME, count=3),
+        "panel_depth": rules.panel_depth(bpy.context, NAME, depth=0.06),
+        "no_crossed_faces": rules.no_crossed_faces(bpy.context, NAME),
     }
 
 
@@ -66,6 +70,9 @@ class RuleTests(unittest.TestCase):
                 "top_coverage": rules.top_coverage,
                 "top_parts": rules.top_parts,
                 "top_parts_even": rules.top_parts_even,
+                "sunken_panels": rules.sunken_panels,
+                "panel_depth": rules.panel_depth,
+                "no_crossed_faces": rules.no_crossed_faces,
             },
         )
 
@@ -522,3 +529,325 @@ class RuleTests(unittest.TestCase):
             "matrix": [tuple(row) for row in obj.matrix_world],
             "meshes": len(bpy.data.meshes),
         }
+
+
+DOUBLED_WALLS = (
+    "Some walls lie on top of each other. Press Ctrl + Z until the front is flat, "
+    "inset the faces, then push them in once"
+)
+THROUGH_THE_BACK = (
+    "A panel reaches the back or goes through it. Press Ctrl + Z until it is flat again, "
+    "then press E and type a smaller number with a minus sign"
+)
+
+
+class SunkenPanelTests(unittest.TestCase):
+    """sunken_panels and panel_depth, on boards with panels in their front."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def count(self, count=3):
+        return rules.sunken_panels(bpy.context, "Board", count)
+
+    def depth(self, depth=0.06, **options):
+        return rules.panel_depth(bpy.context, "Board", depth, **options)
+
+    def edit(self, obj, change):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        change(bm)
+        bm.to_mesh(obj.data)
+        bm.free()
+
+    def test_three_panels_ok(self):
+        scenes.make_board()
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_two_panels(self):
+        scenes.make_board(panels=2)
+        self.assertEqual(self.count(), (False, "Has 2 sunken panels, needs 3"))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_flat_board_has_none(self):
+        scenes.make_board(panels=0)
+        self.assertEqual(self.count(), (False, "Has 0 sunken panels, needs 3"))
+        self.assertEqual(self.depth(), (False, "There is no sunken panel to measure"))
+
+    def test_inset_that_is_not_pushed_in_does_not_count(self):
+        scenes.make_board(depth=0)  # also what a cancelled extrude leaves behind
+        self.assertEqual(self.count(), (False, "Has 0 sunken panels, needs 3"))
+
+    def test_raised_panels_do_not_count(self):
+        scenes.make_board(depth=-0.06)
+        self.assertEqual(self.count(), (False, "Has 0 sunken panels, needs 3"))
+
+    def test_faces_inset_as_one_region_are_one_panel(self):
+        def region(bm):
+            front = [face for face in bm.faces if face.normal.y < -0.99]
+            bmesh.ops.inset_region(bm, faces=front, thickness=0.1, use_even_offset=True)
+            scenes.push_in(bm, front, 0.06)
+
+        self.edit(scenes.make_board(panels=0), region)
+        self.assertEqual(self.count(), (False, "Has 1 sunken panel, needs 3"))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_wrong_depth(self):
+        scenes.make_board(depth=0.02)
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(
+            self.depth(), (False, "At least one panel is 0.020 m deep, needs 0.060 m")
+        )
+
+    def test_one_panel_with_the_wrong_depth(self):
+        scenes.make_board(depth=(0.06, 0.09, 0.06))
+        self.assertEqual(
+            self.depth(), (False, "At least one panel is 0.090 m deep, needs 0.060 m")
+        )
+        scenes.reset()
+        scenes.make_board(panels=1, depth=0.02)
+        self.assertEqual(self.depth(), (False, "The panel is 0.020 m deep, needs 0.060 m"))
+
+    def test_depth_tolerance(self):
+        for deep, ok in ((0.05, True), (0.07, True), (0.045, False), (0.075, False)):
+            with self.subTest(deep):
+                scenes.reset()
+                scenes.make_board(depth=deep, location=(3, -2, 1.5), rotation_z=0.6)
+                self.assertEqual(self.depth()[0], ok)
+                self.assertTrue(self.depth(tolerance=0.02)[0])
+
+    def test_moved_turned_and_mirrored(self):
+        for turn in TURNS:
+            for mirror in (1, -1):
+                with self.subTest(turn=turn, mirror=mirror):
+                    scenes.reset()
+                    board = scenes.make_board(location=(3, -2, 1.5), rotation_z=turn)
+                    board.scale.x = mirror
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.count(), (True, ""))
+                    self.assertEqual(self.depth(), (True, ""))
+
+    def test_depth_is_in_world_space(self):
+        board = scenes.make_board(depth=0.03)
+        board.scale.y = 2
+        bpy.context.view_layer.update()
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_inside_out_mesh(self):
+        board = scenes.make_board()
+        self.edit(board, lambda bm: bmesh.ops.reverse_faces(bm, faces=bm.faces))
+        self.assertEqual(self.count(), (True, ""))
+
+    def test_extra_ring_and_cut_faces_still_count(self):
+        def cut(bm):
+            geometry = [*bm.verts, *bm.edges, *bm.faces]
+            bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(0.1, 0, 0), plane_no=(1, 0, 0))
+            geometry = [*bm.verts, *bm.edges, *bm.faces]
+            bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(0, -0.02, 0), plane_no=(0, 1, 0))
+
+        self.edit(scenes.make_board(), cut)
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_slanted_walls_count(self):
+        def slant(bm):
+            for vert in bm.verts:
+                if abs(vert.co.y - 0.01) < 1e-4:
+                    vert.co.x *= 0.7
+
+        self.edit(scenes.make_board(), slant)
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_edit_mode_reads_live_mesh_and_changes_nothing(self):
+        board = scenes.make_board(panels=2)
+        enter_edit_mode(board)
+        bm = bmesh.from_edit_mesh(board.data)
+        self.assertFalse(self.count()[0])
+        low = next(f for f in bm.faces if f.normal.y < -0.99 and f.calc_center_median().z < 0.5)
+        bmesh.ops.inset_individual(bm, faces=[low], thickness=0.1, use_even_offset=True)
+        scenes.push_in(bm, [low], 0.06)
+        before = [tuple(vert.co) for vert in bm.verts], len(bm.faces)
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+        self.assertEqual(([tuple(vert.co) for vert in bm.verts], len(bm.faces)), before)
+        self.assertEqual(board.mode, "EDIT")
+
+    def test_a_table_has_no_panels(self):
+        scenes.make_table(name="Board")
+        self.assertEqual(self.count(0), (True, ""))
+
+    def test_no_crossed_faces(self):
+        # The lowest face is 0.5 high, so its border fits below 0.25 and only touches there.
+        for thickness, crossed in ((0.1, 0), (0.24, 0), (0.25, 0), (0.3, 2), (1, 12)):
+            for turn in TURNS:
+                with self.subTest(thickness=thickness, turn=turn):
+                    scenes.reset()
+                    scenes.make_board(thickness=thickness, location=(3, -2, 1), rotation_z=turn)
+                    found = rules.no_crossed_faces(bpy.context, "Board")
+                    wanted = f"{crossed} faces are folded over, with edges that cross"
+                    self.assertEqual(found, (False, wanted) if crossed else (True, ""))
+
+    def test_panels_with_crossed_faces_are_not_counted(self):
+        # The direction and depth of such panels mean nothing.
+        for thickness in (0.3, 0.5, 1):
+            with self.subTest(thickness):
+                scenes.reset()
+                scenes.make_board(thickness=thickness)
+                folded = "Some faces are folded over, so the panels can't be judged"
+                self.assertEqual(self.count(), (False, folded))
+                self.assertEqual(self.depth(), (False, folded))
+
+    def push_again(self, bm, depth):
+        """Extrude the floor of each panel once more."""
+        # The panels made with depth 0 lie inside their border, which is 0.1 wide.
+        for face in self.floors(bm):
+            scenes.push_in(bm, [face], depth)
+
+    def floors(self, bm):
+        return [
+            face
+            for face in bm.faces
+            if face.normal.y < -0.99 and all(abs(vert.co.x) < 0.36 for vert in face.verts)
+        ]
+
+    def test_cancelled_extrude_changes_nothing(self):
+        for depth in (0.06, 0.02):
+            for turn in TURNS:
+                with self.subTest(depth=depth, turn=turn):
+                    scenes.reset()
+                    board = scenes.make_board(depth=0, location=(3, -2, 1.5), rotation_z=turn)
+                    self.edit(board, lambda bm: self.push_again(bm, 0))
+                    self.assertEqual(self.count(0), (True, ""))
+                    self.edit(board, lambda bm: self.push_again(bm, depth))
+                    self.edit(board, lambda bm: self.push_again(bm, 0))
+                    self.assertEqual(self.count(), (True, ""))
+                    self.assertEqual(self.depth(depth), (True, ""))
+                    self.assertEqual(self.depth(depth + 0.02)[0], False)
+
+    def test_sunken_without_a_border(self):
+        def front(bm):
+            return [face for face in bm.faces if face.normal.y < -0.99]
+
+        def together(bm):
+            scenes.push_in(bm, front(bm), 0.06)
+
+        def one_at_a_time(bm):
+            for face in front(bm):
+                scenes.push_in(bm, [face], 0.06)
+
+        def only_the_lowest(bm):
+            low = min(front(bm), key=lambda face: face.calc_center_median().z)
+            scenes.push_in(bm, [low], 0.06)
+
+        for push, panels in ((together, 0), (one_at_a_time, 0), (only_the_lowest, 2)):
+            for turn in TURNS:
+                with self.subTest(push.__name__, turn=turn):
+                    scenes.reset()
+                    board = scenes.make_board(panels=panels, location=(3, -2, 1.5), rotation_z=turn)
+                    self.edit(board, push)
+                    self.assert_both_say(DOUBLED_WALLS)
+
+    def assert_both_say(self, detail):
+        self.assertEqual(self.count(), (False, detail))
+        self.assertEqual(self.depth(), (False, detail))
+
+    def test_pushed_more_than_once(self):
+        for what, depths in (
+            ("out, then in", (-0.06, 0.12)),
+            ("out, flush, then in", (-0.06, 0.06, 0.06)),
+            ("out, then flush", (-0.06, 0.06)),
+            ("too far, then back", (0.12, -0.06)),
+            ("to the back, then back", (0.1, -0.04)),
+        ):
+            for turn in TURNS:
+                with self.subTest(what, turn=turn):
+                    scenes.reset()
+                    board = scenes.make_board(depth=0, location=(3, -2, 1.5), rotation_z=turn)
+                    for depth in depths:
+                        self.edit(board, lambda bm: self.push_again(bm, depth))
+                    self.assert_both_say(DOUBLED_WALLS)
+
+    def test_pushed_in_two_steps_in_the_same_direction_ok(self):
+        board = scenes.make_board(depth=0.03)
+        self.edit(board, lambda bm: self.push_again(bm, 0.03))
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_pushed_through_the_back(self):
+        for panels in (1, 2, 3):
+            for depth in (0.1, 0.12, 0.2, 0.3, 0.6, 5):
+                for turn in TURNS:
+                    for mirror in (1, -1):
+                        with self.subTest(panels=panels, depth=depth, turn=turn, mirror=mirror):
+                            scenes.reset()
+                            board = scenes.make_board(
+                                panels, depth, location=(3, -2, 1.5), rotation_z=turn
+                            )
+                            board.rotation_euler.x = turn / 2
+                            board.scale.x = mirror
+                            bpy.context.view_layer.update()
+                            self.assert_both_say(THROUGH_THE_BACK)
+
+    def test_knob_on_a_panel_is_not_the_back(self):
+        def knob(bm):
+            # Its underside lies on the middle panel, which is at y = 0.01.
+            at = Matrix.Translation((0, -0.015, 0.85))
+            bmesh.ops.create_cube(bm, size=0.05, matrix=at)
+
+        self.edit(scenes.make_board(), knob)
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_narrow_border_and_small_board(self):
+        scenes.make_board(thickness=0.0005)
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+        scenes.reset()
+        board = scenes.make_board(location=(300, 300, 0), rotation_z=0.6)
+        board.scale = (0.01, 0.01, 0.01)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(0.0006, tolerance=0.0001), (True, ""))
+
+    def test_inset_with_a_depth_ok(self):
+        # Holding Ctrl during an inset sets a depth. The borders themselves slant, right from the edge.
+        def slanted_borders(bm):
+            front = [face for face in bm.faces if face.normal.y < -0.99]
+            bmesh.ops.inset_individual(
+                bm, faces=front, thickness=0.1, depth=-0.06, use_even_offset=True
+            )
+
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                board = scenes.make_board(panels=0, location=(3, -2, 1.5), rotation_z=turn)
+                self.edit(board, slanted_borders)
+                self.assertEqual(self.count(), (True, ""))
+                self.assertEqual(self.depth(), (True, ""))
+
+    def test_bevelled_edges_are_not_panels(self):
+        def bevel(bm):
+            bmesh.ops.bevel(
+                bm, geom=bm.edges[:], offset=0.005, segments=2, profile=0.5, affect="EDGES"
+            )
+
+        self.edit(scenes.make_board(), bevel)
+        self.assertEqual(self.count(), (True, ""))
+        self.assertEqual(self.depth(), (True, ""))
+
+    def test_one_reversed_face_is_not_a_doubled_wall(self):
+        def reverse_one(bm):
+            back = [face for face in bm.faces if face.normal.y > 0.99]
+            bmesh.ops.reverse_faces(bm, faces=back[:1])
+
+        self.edit(scenes.make_board(), reverse_one)
+        self.assertEqual(self.count(), (True, ""))
+
+    def test_no_crossed_faces_allows_a_table_and_a_folded_face(self):
+        scenes.make_table(name="Board")
+        self.assertEqual(rules.no_crossed_faces(bpy.context, "Board"), (True, ""))
+        scenes.reset()
+        scenes.make_board(depth=0)  # its walls have no area
+        self.assertEqual(rules.no_crossed_faces(bpy.context, "Board"), (True, ""))
