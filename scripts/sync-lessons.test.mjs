@@ -97,6 +97,24 @@ test("validateLesson reports hotspot models that the lesson does not show", () =
   }
 });
 
+test("validateLesson accepts a hotspot with a do list", () => {
+  const lesson = realLesson();
+  for (const lines of [["Press Tab."], ["1", "2", "3", "4", "5"], undefined]) {
+    lesson.hotspots[1].do = lines;
+    assert.deepEqual(validateLesson(lesson), []);
+  }
+});
+
+test("validateLesson reports a do that is empty, too long, not an array, or holds a non-string, naming the hotspot", () => {
+  for (const lines of [[], ["1", "2", "3", "4", "5", "6"], "Press E", null, {}, ["Press Tab.", 3], ["Press Tab.", " "]]) {
+    const lesson = realLesson();
+    lesson.hotspots[1].do = lines;
+    const problems = validateLesson(lesson);
+    assert.equal(problems.length, 1, JSON.stringify(lines));
+    assert.match(problems[0], /hotspot "leg".*\bdo\b.*1 to 5/);
+  }
+});
+
 test("validateLesson reports an unknown view", () => {
   for (const view of ["above", "", null, 1]) {
     const lesson = realLesson();

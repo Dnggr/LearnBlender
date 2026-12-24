@@ -21,7 +21,7 @@ interface ModelViewProps {
   label: string;
   /** the number on each dot, by hotspot id; without it dots count from 1 */
   numbers?: Record<string, number>;
-  /** sets the height; style `data-failed:` for when there is no picture to show */
+  /** sets the height, of which the four view buttons need 11rem; style `data-failed:` for when there is no picture to show */
   className?: string;
   /** where the camera starts */
   view?: Step["view"];
@@ -35,15 +35,26 @@ const MAX_RESTARTS = 3;
 const DRAG_SLOP = 6;
 /** In front, to the right and above, as Blender's default view is. */
 const DEFAULT_DIR = new THREE.Vector3(0.5, 0.5, 1).normalize();
-const BELOW_DIR = new THREE.Vector3(DEFAULT_DIR.x, -DEFAULT_DIR.y, DEFAULT_DIR.z);
+/** The views the buttons offer. Straight down is a hair off, because the camera needs to know which way is up. */
+type View = "top" | "front" | "below";
+const VIEW_DIRS: Record<View, THREE.Vector3> = {
+  top: new THREE.Vector3(0, 1, 0.001).normalize(),
+  front: new THREE.Vector3(0, 0, 1),
+  below: new THREE.Vector3(DEFAULT_DIR.x, -DEFAULT_DIR.y, DEFAULT_DIR.z),
+};
+const VIEW_BUTTONS: { label: string; view: View }[] = [
+  { label: "Top", view: "top" },
+  { label: "Front", view: "front" },
+  { label: "Below", view: "below" },
+];
 /** The solution scripts give this material to faces the learner should select. They glow. */
 const SELECTED_MATERIAL = "Selected";
 
 interface Stage {
   /** Replaces the model and frames it from its starting view. Null leaves the stage empty. */
-  show(model: THREE.Object3D | null, view?: Step["view"]): void;
-  /** Goes to another starting view of the same model. */
-  look(view: Step["view"]): void;
+  show(model: THREE.Object3D | null, view?: View): void;
+  /** Goes to another view of the same model; undefined is the default one. */
+  look(view?: View): void;
   /** Where a point is on screen, and whether the model is in front of it. */
   project(at: Vec3): { x: number; y: number; hidden: boolean };
   dispose(): void;
@@ -230,8 +241,8 @@ function createStage(host: HTMLElement, events: StageEvents): Stage {
     model = null;
   };
 
-  const setHome = (view: Step["view"]) => {
-    homeDir = view === "below" ? BELOW_DIR : DEFAULT_DIR;
+  const setHome = (view?: View) => {
+    homeDir = view ? VIEW_DIRS[view] : DEFAULT_DIR;
   };
 
   return {
@@ -338,10 +349,11 @@ export default function ModelView({ url, hotspots, selectedId, stepId, onSelect,
     };
   }, [attempt]);
 
+  // Every step starts from its own view, also when it shows the same model as the one before.
   // While another model loads, the old one stays as it is. The new one is shown from its own view.
   useEffect(() => {
     if (latest.current.ready) stage.current?.look(view);
-  }, [view]);
+  }, [view, stepId]);
 
   useEffect(() => {
     const target = stage.current;
@@ -366,55 +378,77 @@ export default function ModelView({ url, hotspots, selectedId, stepId, onSelect,
   }, [url, attempt, retry]);
 
   return (
-    <div className={`relative overflow-clip ${className}`} data-failed={status === "failed" || undefined}>
-      <div ref={hostRef} role="img" aria-label={label} hidden={status === "failed"} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
-      {status === "ready" &&
-        hotspots.map((h, i) => {
-          const selected = h.id === selectedId;
-          const look = selected
-            ? "size-9 bg-accent text-base text-black ring-2 ring-white"
-            : stepId !== undefined && h.step === stepId
-              ? "size-8 bg-fg text-sm text-bg ring-4 ring-accent group-hover:size-9"
-              : "size-6 bg-fg text-xs text-bg ring-2 ring-black/50 group-hover:size-7";
-          return (
-            <button
-              key={h.id}
-              ref={(el) => {
-                if (el) dots.current.set(h.id, el);
-                else dots.current.delete(h.id);
-              }}
-              type="button"
-              aria-label={h.label}
-              aria-pressed={selected}
-              onClick={() => onSelect(selected ? null : h.id)}
-              className={`group absolute left-0 top-0 grid size-11 place-items-center rounded-full data-behind:opacity-35 ${selected ? "z-10" : ""}`}
-            >
-              <span
-                className={`grid place-items-center rounded-full font-bold tabular-nums shadow-[0_1px_6px_rgba(0,0,0,0.6)] transition-[width,height,background-color] duration-200 ${look}`}
+    <div className={`flex ${className}`} data-failed={status === "failed" || undefined}>
+      <div className="relative min-w-0 flex-1 overflow-clip">
+        <div ref={hostRef} role="img" aria-label={label} hidden={status === "failed"} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
+        {status === "ready" &&
+          hotspots.map((h, i) => {
+            const selected = h.id === selectedId;
+            const look = selected
+              ? "size-9 bg-accent text-base text-black ring-2 ring-white"
+              : stepId !== undefined && h.step === stepId
+                ? "size-8 bg-fg text-sm text-bg ring-4 ring-accent group-hover:size-9"
+                : "size-6 bg-fg text-xs text-bg ring-2 ring-black/50 group-hover:size-7";
+            return (
+              <button
+                key={h.id}
+                ref={(el) => {
+                  if (el) dots.current.set(h.id, el);
+                  else dots.current.delete(h.id);
+                }}
+                type="button"
+                aria-label={h.label}
+                aria-pressed={selected}
+                onClick={() => onSelect(selected ? null : h.id)}
+                className={`group absolute left-0 top-0 grid size-11 place-items-center rounded-full data-behind:opacity-35 ${selected ? "z-10" : ""}`}
               >
-                {numbers?.[h.id] ?? i + 1}
-              </span>
-            </button>
-          );
-        })}
-      {status === "loading" && <p className="absolute inset-0 grid place-items-center text-sm text-muted">Loading the 3D model…</p>}
-      {status === "failed" && (
-        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm text-muted">
-          <p>{unsupported ? "This device can't show the 3D model." : "The 3D model could not be downloaded."}</p>
-          {!unsupported && (
-            <button
-              type="button"
-              onClick={() => {
-                setLoaded(null);
-                setRetry(retry + 1);
-              }}
-              className="min-h-11 text-fg underline underline-offset-4"
-            >
-              Try again
-            </button>
-          )}
+                <span
+                  className={`grid place-items-center rounded-full font-bold tabular-nums shadow-[0_1px_6px_rgba(0,0,0,0.6)] transition-[width,height,background-color] duration-200 ${look}`}
+                >
+                  {numbers?.[h.id] ?? i + 1}
+                </span>
+              </button>
+            );
+          })}
+        {status === "loading" && <p className="absolute inset-0 grid place-items-center text-sm text-muted">Loading the 3D model…</p>}
+        {status === "failed" && (
+          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-10 text-center text-sm text-muted">
+            <p>{unsupported ? "This device can't show the 3D model." : "The 3D model could not be downloaded."}</p>
+            {!unsupported && (
+              <button
+                type="button"
+                onClick={() => {
+                  setLoaded(null);
+                  setRetry(retry + 1);
+                }}
+                className="min-h-11 text-fg underline underline-offset-4"
+              >
+                Try again
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+      {/* beside the picture, so they never cover the model or its dots */}
+      {status !== "failed" && (
+        <div role="group" aria-label="Turn the model" className="grid shrink-0 divide-y divide-line border-l border-line bg-white/5 [@media(max-height:33rem)]:grid-cols-2">
+          {VIEW_BUTTONS.map((b) => (
+            <ViewButton key={b.view} label={b.label} onClick={() => stage.current?.look(b.view)} />
+          ))}
+          <ViewButton label="Reset" onClick={() => stage.current?.look(view)} />
         </div>
       )}
     </div>
+  );
+}
+
+function ViewButton({ label, onClick }: { label: string; onClick(): void }) {
+  return (
+    <button type="button" onClick={onClick} className="grid min-h-11 w-13 place-items-center text-xs font-semibold hover:bg-white/10 focus-visible:-outline-offset-2!">
+      <span>
+        {label}
+        <span className="sr-only"> view</span>
+      </span>
+    </button>
   );
 }

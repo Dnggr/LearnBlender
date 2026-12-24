@@ -45,6 +45,22 @@ describe("lessons", () => {
     expect(exerciseName({ ...lesson, checks: [] })).toBe("model");
   });
 
+  it("every hotspot with a do list has 1 to 5 non-empty lines", () => {
+    const lists = LESSONS.flatMap((l) => l.hotspots).flatMap((h) => (h.do ? [h.do] : []));
+    expect(lists.length).toBeGreaterThan(0);
+    for (const lines of lists) {
+      expect(lines.length).toBeGreaterThanOrEqual(1);
+      expect(lines.length).toBeLessThanOrEqual(5);
+      for (const line of lines) expect(line.trim()).not.toBe("");
+    }
+  });
+
+  it("the leg hotspot's do list mentions Edit Mode, face select and extrude", () => {
+    const leg = getLesson("2-03-extrude")!.hotspots.find((h) => h.id === "leg");
+    const text = leg?.do?.join(" ");
+    for (const word of ["Edit Mode", "face select", "extrude"]) expect(text).toContain(word);
+  });
+
   // Only web/ is guaranteed to be there when the site is deployed.
   it.skipIf(!existsSync(sourceDir))("generated lessons.json matches ../lessons source files", () => {
     const sources = readdirSync(sourceDir)

@@ -155,3 +155,22 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - X-4: in a scratch copy, 5.2.6 and 5.3.1 each kept a starter file saved by the other. Both replaced an unreadable one. A moved point, another roughness and another material or object name each caused a rebuild.
 - The production build was driven in Chrome at 1280 x 800 and 360 x 740: showing the bench, leaving it by its own button, a step, a part and "Model from the steps", and `/r` with a failing and a passing link.
 - Not tested: a person building the bench in a Blender window, a real phone, Safari and Firefox.
+
+## 2026-12-24: Step walkthrough and action-first part cards
+
+**Built**
+
+- Back and Next under the model, with "Step 5 of 8" between them. Tapping that text scrolls to the step.
+- The lesson remembers the step in this browser. Coming back shows it in the viewer without scrolling the page.
+- Part cards start with numbered actions (`do` in the lesson file), then the reason. The sync script checks the list.
+- Top, Front, Below and Reset buttons beside the model. Choosing another step goes back to that step's own view.
+- A line above step 1 says what is needed on the PC, and the extension page says to open it there.
+- X-1: on a phone, every way of reaching a step leaves its top visible under the viewer.
+- X-2: every way of closing a part card goes back to where the learner was reading. The page no longer relies on the browser to hold its place, because Safari may not.
+- On a wide screen the part card now opens right under the model, above the list of parts, so the model stays in view at 1280 x 800.
+
+**Tested**
+
+- 29 root tests, 73 extension tests and 83 web tests pass. Lint and the production build are clean.
+- The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: every step by Next, Back and tapping, Go to step from every part, five ways of closing a card, reloading on step 5, bad saved steps, the view buttons by keyboard, and the bench view.
+- Not tested: a real phone, Safari and Firefox.

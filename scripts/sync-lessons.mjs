@@ -17,6 +17,8 @@ const GENERATED_DIRS = [SITE_ASSETS, EXTENSION_LESSONS];
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isFileName = (value, extension) =>
   isText(value) && /^[\w.-]+$/.test(value) && value.endsWith(extension);
+/** The most lines a hotspot's `do` can have. */
+const MAX_ACTIONS = 5;
 /** Camera positions a step can ask for. Leaving `view` out means the default one. */
 const STEP_VIEWS = ["below"];
 const isPoint = (value) =>
@@ -98,6 +100,10 @@ export function validateLesson(lesson) {
           problems.push(`${where}models names ${JSON.stringify(model)}, which no step or goal of this lesson shows`);
         }
       }
+    }
+    if (hotspot?.do !== undefined && !(Array.isArray(hotspot.do) && hotspot.do.length >= 1 &&
+        hotspot.do.length <= MAX_ACTIONS && hotspot.do.every(isText))) {
+      problems.push(`hotspot "${hotspot.id}": do must be a list of 1 to ${MAX_ACTIONS} lines of non-empty text`);
     }
     if (hotspot?.step !== undefined && !steps.some((step) => step?.id === hotspot.step)) {
       problems.push(`hotspot "${hotspot.id}" points at step "${hotspot.step}", which does not exist`);

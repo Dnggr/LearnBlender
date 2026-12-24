@@ -47,6 +47,9 @@ export default function ExtensionPage() {
         <p className="mt-4 text-muted leading-relaxed">
           The extension adds a Blearn tab to Blender. It loads the starter file for a lesson, checks your work without the internet and tells you what to fix.
         </p>
+        <p className="mt-6 rounded-2xl border border-accent/50 bg-accent/10 p-4 leading-relaxed">
+          <strong className="font-semibold">Open this page on the PC where you use Blender.</strong> The download has to land on that PC, not on your phone.
+        </p>
         <a href={`/downloads/blearn-${VERSION}.zip`} download className="btn btn-primary mt-8 px-6 py-3.5 text-base">
           Download for Blender
         </a>

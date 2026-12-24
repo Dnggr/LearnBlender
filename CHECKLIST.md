@@ -87,19 +87,22 @@ From `docs/reports/2026-12-24/suggestions-report.md`. Effort: S is under an hour
 Done:
 
 - S-1: "Your turn" is a bench, and the table from the steps fails its checks
+- S-4, in part: Back and Next buttons, and the lesson remembers the step
+- S-7: part cards start with numbered actions, then the reason
+- S-8: the lesson says above step 1 what is needed on the PC, and the extension page says to open it there
+- S-17: the Table top card says the slab's cuts were made for the learner
+- S-18: Top, Front, Below and Reset buttons beside the model
 
 Do these first:
 
 - S-2 (S): let a pass on the PC be ticked off on the phone
 - S-3 (S): keep parts clickable at every step
-- S-4 (M): hands-busy mode for the phone, with Back and Next buttons, a saved step and a screen that stays on
+- S-4 (S): the rest of hands-busy mode, a phone screen that stays on during a step
 - S-5 (S): make "I learned it" a gate, so the next lesson can't start before the owner has passed this one
 
 The rest, ranked:
 
 - S-6 (M): light up the whole part that was clicked, not only its dot
-- S-7 (S): start each part card with the actions, then the reason
-- S-8 (S): say above step 1 what is needed on the PC, and that the extension page should be opened there
 - S-9 (M): add a rule for doubled vertices
 - S-10 (L): animate the extrude between steps 5 and 6
 - S-11 (M): allow a cropped Blender screenshot on a step
@@ -108,5 +111,3 @@ The rest, ranked:
 - S-14 (S): give each review card an id instead of using its position
 - S-15 (S): change the order of Phase 2: review page, backup, Level 1 lessons, then the map
 - S-16 (S): replace two review cards and limit a lesson to 5
-- S-17 (S): say on the Table top card where the slab's cuts came from
-- S-18 (S): add Top, Front and Below buttons to the viewer

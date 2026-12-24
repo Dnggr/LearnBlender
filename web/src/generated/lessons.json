@@ -192,7 +192,7 @@
           "select.glb",
           "goal.glb"
         ],
-        "how": "This is the starter slab, a box 2 m long, 1.2 m wide and 0.1 m thick. You never edit it directly. Extruding only moves the faces you selected, so the top stays flat. The lines run all the way round the slab. The legs grow from the four small corner squares on its underside, not from the ones on top.",
+        "how": "This is the starter slab, 2 m long, 1.2 m wide and 0.1 m thick. Its cut lines were made for you, and you will cut your own in the loop cut lesson. Extruding only moves the faces you select, so the top stays flat while the legs grow from the four small corner squares underneath.",
         "step": "s1"
       },
       {
@@ -285,7 +285,14 @@
             0.5
           ]
         ],
-        "how": "Select the small square under this corner and extrude it down 0.7 m. Blender moves the square and builds four side faces to connect it to the slab. Select all four corners first and one extrude makes every leg the same length.",
+        "do": [
+          "In Object Mode, press Tab to enter Edit Mode.",
+          "Press 3 on the number row for face select.",
+          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+          "Click one small corner square under the slab, then Shift-click the other three.",
+          "Press E to extrude, type 0.7 and press Enter."
+        ],
+        "how": "Blender moves the squares down and builds the sides of each leg behind them. One extrude on all four squares makes every leg the same length.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "step": "s6"
@@ -315,7 +322,14 @@
             0
           ]
         ],
-        "how": "The foot is the same corner square you selected under the slab, now 0.7 m lower. The slab's underside is 0.7 m above the grid, so typing 0.7 puts the foot exactly on the floor. Typing the number is more accurate than judging it with the mouse.",
+        "do": [
+          "In Object Mode, press Tab to enter Edit Mode.",
+          "Press 3 on the number row for face select.",
+          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+          "Click one small corner square under the slab, then Shift-click the other three.",
+          "Press E to extrude, type exactly 0.7 and press Enter."
+        ],
+        "how": "The slab's underside is 0.7 m above the grid, so typing 0.7 puts each foot exactly on the floor. Typing the number is more accurate than judging it with the mouse.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "step": "s6"
@@ -385,7 +399,14 @@
             0.7
           ]
         ],
-        "how": "The leg is not a separate box pushed against the table top. It shares these corner points with the slab, so there is no gap and no hidden face inside. That is why you pick the exact corner square before you extrude: its outline becomes the outline of the leg.",
+        "do": [
+          "In Object Mode, press Tab to enter Edit Mode.",
+          "Press 3 on the number row for face select.",
+          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+          "Click one small corner square, then Shift-click the other three. Select nothing else.",
+          "Press E to extrude, type 0.7 and press Enter."
+        ],
+        "how": "The outline of each square you pick becomes the outline of a leg. The leg shares these corner points with the slab, so there is no gap and no hidden face inside.",
         "key": "Shift + Left Click",
         "step": "s5"
       },
@@ -478,7 +499,14 @@
           "slab.glb",
           "select.glb"
         ],
-        "how": "This is one of the four small squares on the underside of the slab. Each one grows into a leg when you extrude it. In Edit Mode with face select on, click one square, then hold Shift and click the other three, so that all four are highlighted before you press E.",
+        "do": [
+          "In Object Mode, press Tab to enter Edit Mode.",
+          "Press 3 on the number row for face select.",
+          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+          "Click one small corner square, then Shift-click the other three.",
+          "Check that all four are highlighted, and nothing else."
+        ],
+        "how": "Each of these squares grows into a leg when you extrude it. Select all four first, so one extrude makes four equal legs.",
         "key": "Shift + Left Click",
         "step": "s5"
       }

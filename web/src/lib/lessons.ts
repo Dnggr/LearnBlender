@@ -19,6 +19,9 @@ export interface Hotspot {
   also?: [number, number, number][];
   /** the model files this hotspot is true for; left out means only the goal model */
   models?: string[];
+  /** 1 to 5 short actions that make this part, shown before `how` */
+  do?: string[];
+  /** with `do`, the reason behind it; without, the whole explanation */
   how: string;
   key?: string;
   menu?: string;

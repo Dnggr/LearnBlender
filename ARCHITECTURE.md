@@ -51,7 +51,7 @@ The script validates every lesson before it writes anything. Copies are compared
     { "id": "s1", "text": "…", "key": "Tab", "menu": "…", "model": "slab.glb", "view": "below" }
   ],
   "hotspots": [
-    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "also": [[0.925, 0.6, 0.35]], "models": ["goal.glb"], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
+    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "also": [[0.925, 0.6, 0.35]], "models": ["goal.glb"], "do": ["…", "…"], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
   ],
   "mistakes": [ { "problem": "…", "fix": "…" } ],
   "exercise": "…",
@@ -71,7 +71,8 @@ The script validates every lesson before it writes anything. Copies are compared
 - A step shows every hotspot that is true for its model. The ones whose `step` is that step stand out. Give every step's model at least one hotspot.
 - `hotspots[].at` is a point in Blender world coordinates (Z up, metres). It must lie on every model in `models`. The solution script checks this.
 - `hotspots[].also` is an optional list of extra pick points in the same coordinates. They get no dot. A click on the model selects the hotspot whose `at` or `also` point is nearest, up to 0.5 m away, so spread enough points that every part of the model answers a click.
-- `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above.
+- `hotspots[].do` is an optional list of 1 to 5 short actions that make the part, complete on their own and true on every model in `models`. The part card shows them as a numbered list first, then `how`, which should then only give the reason in a sentence or two. Leave it out for a part the learner does not make, such as the starter slab.
+- `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above. Choosing another step always goes back to that step's view, and so does the viewer's Reset button.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
 - The hint of a failed check is left out when its object is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
 - The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson.
@@ -105,6 +106,16 @@ Files in `lessons/assets/2-03-extrude/`:
 - `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less, with a slack of 0.1%. A flat table is 100%, the bench 12.5%. In 2-03 the limit is 0.2, because pulling up both long edges gives exactly 25%. Don't set a limit that a likely mistake lands on.
 - Both ignore vertices that belong to no face.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
+
+## What the browser remembers
+
+Everything is in `localStorage`. Missing, corrupt or blocked storage reads as empty.
+
+| Key | Value |
+| --- | --- |
+| `blearn:progress:v1` | Passed lessons, by lesson id |
+| `blearn:srs:v1` | The review deck, by card |
+| `blearn:step:v1` | The step each lesson was left on, by lesson id. The finished model and the exercise view remove the entry. A step id the lesson no longer has is ignored |
 
 ## Result link
 

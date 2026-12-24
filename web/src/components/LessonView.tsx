@@ -1,22 +1,31 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { hotspotsForModel, modelForStep, stepShowing } from "@/lib/hotspots";
 import { exerciseName, lessonNumber, modelUrl, type Hotspot, type Lesson } from "@/lib/lessons";
+import { loadStep, saveStep } from "@/lib/lessonStep";
 import { Hints, ReviewCards, Section, Shortcut, YourTurn } from "./LessonParts";
 import ModelView from "./ModelView";
-import { Icon } from "./ui";
+import PartCard from "./PartCard";
+import StepNav from "./StepNav";
 
 const NO_SPOTS: Hotspot[] = [];
 
 const stepButtonId = (stepId: string) => `show-${stepId}`;
 const partButtonId = (hotspotId: string) => `part-${hotspotId}`;
 
-/** Scrolls smoothly unless the person asked for less motion, or it is a long way. */
-function scrollTo(el: HTMLElement | null, block: ScrollLogicalPosition, jump = false) {
+/**
+ * Scrolls smoothly unless the person asked for less motion, or it is a long way (`jump`).
+ * An element that does not fit starts at its top, whatever `block` says.
+ */
+function bringIntoView(el: HTMLElement, block: ScrollLogicalPosition, jump = false) {
   const calm = jump || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block });
+  // the scroll margins are the room taken by the viewer above and the navigation below
+  const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(el);
+  const room = window.innerHeight - parseFloat(scrollMarginTop) - parseFloat(scrollMarginBottom);
+  el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: el.offsetHeight > room ? "start" : block });
 }
 
 export default function LessonView({ lesson }: { lesson: Lesson }) {
@@ -25,6 +34,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   /** whether the viewer shows what to build in Your turn, instead of a step or the finished model */
   const [showExercise, setShowExercise] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  /** the viewer with Back and Next; on a phone it stays at the top of the screen */
+  const viewerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   /** where the learner was reading, if opening the card took them away from it */
   const readingAt = useRef<number | null>(null);
@@ -37,53 +48,80 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const step = lesson.steps[stepIndex];
   const selected = lesson.hotspots.find((h) => h.id === selectedId);
 
-  // On a phone the card is part of the page, under the place where the viewer starts. That can be
-  // below the fold, or far above the step the learner is reading.
+  // Come back to the step from last time, without moving the page.
   useEffect(() => {
-    if (!selectedId) return;
-    const card = cardRef.current!;
-    // the scroll margins are the room taken by the viewer above and the navigation below
-    const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(card);
-    const room = window.innerHeight - parseFloat(scrollMarginTop) - parseFloat(scrollMarginBottom);
-    // A card that does not fit starts at its heading, not at its last line.
-    scrollTo(card, card.offsetHeight > room ? "start" : "nearest", readingAt.current !== null);
-  }, [selectedId]);
+    const saved = loadStep(lesson.id, lesson.steps.map((s) => s.id));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the server can't know what this browser saved
+    if (saved) setStepId(saved);
+  }, [lesson]);
 
-  const select = (id: string | null) => {
-    if (!id) readingAt.current = null;
-    else if (!selectedId && cardRef.current!.getBoundingClientRect().top < 0) readingAt.current = window.scrollY;
-    setSelectedId(id);
-  };
-
-  const showStep = (id: string | null) => {
+  /** Sets what the viewer shows. Null is the finished model. */
+  const setStep = (id: string | null) => {
     setStepId(id);
     setShowExercise(false);
-    select(null);
+    saveStep(lesson.id, id);
   };
 
-  const toggleExerciseModel = () => {
-    showStep(null);
-    setShowExercise(!showExercise);
+  /**
+   * Applies a change and closes the card. The page is up to date afterwards, so places in it can be measured.
+   * On a phone the card is in the page above the steps. The part of it that was already behind the viewer is
+   * taken off the scroll position, so the text being read stays where it is. (The browser would not do this in
+   * Safari, and `overflow-anchor` stops the others from doing it as well.)
+   */
+  const closeCard = (change?: () => void) => {
+    const { top, height } = cardRef.current!.getBoundingClientRect();
+    const hidden = Math.min(height, viewerRef.current!.getBoundingClientRect().bottom - top);
+    flushSync(() => {
+      change?.();
+      setSelectedId(null);
+    });
+    if (hidden > 0) window.scrollBy(0, -hidden);
   };
+
+  /** The same, and if the card had taken the learner away from their place, goes back there. */
+  const closeCardAndReturn = (change?: () => void) => {
+    const cardInView = cardRef.current!.getBoundingClientRect().bottom > viewerRef.current!.getBoundingClientRect().bottom;
+    const back = cardInView ? readingAt.current : null;
+    closeCard(change);
+    if (back !== null) window.scrollTo(0, back);
+    readingAt.current = null;
+  };
+
+  /** Opens a part's card and brings it into view. On a phone it can be far above the step being read. */
+  const openCard = (id: string, change?: () => void) => {
+    const card = cardRef.current!;
+    const { top, bottom, height } = card.getBoundingClientRect();
+    const viewerBottom = viewerRef.current!.getBoundingClientRect().bottom;
+    // Reading below the card, or below where it will be. The place is stored as it is without a card.
+    if (top < viewerBottom - 1 && bottom <= viewerBottom) readingAt.current = window.scrollY - height;
+    flushSync(() => {
+      change?.();
+      setSelectedId(id);
+    });
+    bringIntoView(card, "nearest", readingAt.current !== null);
+  };
+
+  const select = (id: string | null) => (id ? openCard(id) : closeCardAndReturn());
+
+  const showFinished = () => closeCardAndReturn(() => setStep(null));
+
+  const toggleExerciseModel = () =>
+    closeCardAndReturn(() => {
+      setStep(null);
+      setShowExercise(!showExercise);
+    });
 
   /** From the list: a part that is not on the current model is shown on one that has it. */
-  const choosePart = (h: Hotspot) => {
-    setStepId(stepShowing(lesson, h, stepId));
-    setShowExercise(false);
-    select(h.id);
-  };
+  const choosePart = (h: Hotspot) => openCard(h.id, () => setStep(stepShowing(lesson, h, stepId)));
 
-  /** Closes the card and goes back to where the learner was reading. */
-  const closeCard = () => {
+  /** For X and Esc: the button that had the focus may be gone, so the focus goes to the part in the list. */
+  const dismissCard = () => {
     if (selectedId) document.getElementById(partButtonId(selectedId))?.focus({ preventScroll: true });
-    const back = readingAt.current;
-    const cardInView = cardRef.current!.getBoundingClientRect().bottom > 0;
-    flushSync(() => select(null));
-    if (back !== null && cardInView) window.scrollTo({ top: back });
+    closeCardAndReturn();
   };
 
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
-    if (e.key === "Escape" && selectedId) closeCard();
+    if (e.key === "Escape" && selectedId) dismissCard();
   });
   useEffect(() => {
     const listener = (e: KeyboardEvent) => onKeyDown(e);
@@ -92,15 +130,22 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   }, []);
 
   /** Shows a step and brings its text into view, clear of the viewer on a phone. */
-  const goToStep = (id: string, block: ScrollLogicalPosition = "start") => {
-    showStep(id);
-    const button = document.getElementById(stepButtonId(id));
-    button?.focus({ preventScroll: true });
-    scrollTo(button?.closest("li") ?? null, block);
+  const goToStep = (id: string, { block = "start", focus = true }: { block?: ScrollLogicalPosition; focus?: boolean } = {}) => {
+    closeCard(() => setStep(id));
+    readingAt.current = null;
+    const button = document.getElementById(stepButtonId(id))!;
+    if (focus) button.focus({ preventScroll: true });
+    bringIntoView(button.closest("li")!, block);
+  };
+
+  /** Back and Next keep the focus, so they can be pressed again. At either end the one that was pressed is disabled and can't keep it. */
+  const moveToStep = (index: number) => {
+    const end = index > stepIndex ? lesson.steps.length - 1 : 0;
+    goToStep(lesson.steps[index].id, { focus: index === end });
   };
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-5 pt-3 pb-28 md:pt-5 md:pb-16">
+    <main className="mx-auto [overflow-anchor:none] w-full max-w-6xl flex-1 px-5 pt-3 pb-28 md:pt-5 md:pb-16">
       <header>
         <p className="text-sm text-muted">Lesson {lessonNumber(lesson)}</p>
         <h1 className="font-[family-name:var(--font-display)] text-[1.7rem] leading-tight font-bold tracking-tight md:text-4xl">{lesson.title}</h1>
@@ -110,44 +155,51 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         {/* On a phone only the viewer sticks, and the card scrolls away with the page. On wide screens the whole column sticks. */}
         <div className="contents md:sticky md:top-4 md:-mx-2 md:flex md:max-h-[calc(100svh-2rem)] md:flex-col md:overflow-y-auto md:px-2 md:pb-2">
           <div className="sticky top-0 z-20 -mx-5 md:contents">
-            <div className="relative shrink-0 border-y border-line bg-[#12161f] md:order-1 md:overflow-hidden md:rounded-3xl md:border">
-              <ModelView
-                url={modelUrl(lesson, model)}
-                hotspots={spots}
-                selectedId={selectedId}
-                stepId={step?.id}
-                onSelect={select}
-                numbers={numbers}
-                view={step?.view}
-                label={
-                  exerciseModel
-                    ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
-                    : step
-                      ? `3D model at step ${stepIndex + 1}`
-                      : `3D model: ${lesson.goal.caption}`
-                }
-                className="h-[44svh] data-failed:h-28 md:h-[min(42svh,30rem)]"
-              />
-              <p className="pointer-events-none absolute top-3 left-4 rounded-full bg-black/50 px-3 py-1 text-sm font-semibold">
-                {exerciseModel ? `Build this ${exerciseName(lesson)}` : step ? `Step ${stepIndex + 1} of ${lesson.steps.length}` : "Finished model"}
-              </p>
-              {(step || exerciseModel) && (
-                <button type="button" onClick={() => showStep(null)} className="btn btn-ghost absolute top-1.5 right-3 min-h-11 px-4 text-sm">
-                  {exerciseModel ? "Model from the steps" : "Finished model"}
-                </button>
-              )}
-              {spots.length === 0 && !exerciseModel && (
-                <p className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-1.5 px-4 text-sm text-muted">
-                  No parts to tap in this step.
-                  <button type="button" onClick={() => showStep(null)} className="pointer-events-auto min-h-11 text-fg underline underline-offset-4">
-                    See the finished model
+            <div ref={viewerRef} className="shrink-0 border-y border-line bg-[#12161f] md:order-1 md:overflow-hidden md:rounded-3xl md:border">
+              <div className="relative">
+                <ModelView
+                  url={modelUrl(lesson, model)}
+                  hotspots={spots}
+                  selectedId={selectedId}
+                  stepId={step?.id}
+                  onSelect={select}
+                  numbers={numbers}
+                  view={step?.view}
+                  label={
+                    exerciseModel
+                      ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
+                      : step
+                        ? `3D model at step ${stepIndex + 1}`
+                        : `3D model: ${lesson.goal.caption}`
+                  }
+                  className="h-[calc(44svh-3.5rem)] data-failed:h-28 md:h-[min(44svh-3.5rem,30rem)]"
+                />
+                {/* 44 px to tap, but drawn lower than that, so it stays clear of the model on a small phone */}
+                {(step || exerciseModel) && (
+                  <button type="button" onClick={showFinished} className="absolute top-0 left-0 h-9 rounded-br-2xl border-r border-b border-line bg-white/5 px-4 text-sm font-semibold after:absolute after:inset-x-0 after:top-0 after:h-11 hover:bg-white/10 focus-visible:-outline-offset-2!">
+                    {exerciseModel ? "Model from the steps" : "Finished model"}
                   </button>
-                </p>
-              )}
+                )}
+                {spots.length === 0 && !exerciseModel && (
+                  <p className="pointer-events-none absolute right-13 bottom-0 left-0 flex flex-wrap items-center justify-center gap-x-1.5 px-4 text-sm text-muted">
+                    No parts to tap in this step.
+                    <button type="button" onClick={showFinished} className="pointer-events-auto min-h-11 text-fg underline underline-offset-4">
+                      See the finished model
+                    </button>
+                  </p>
+                )}
+              </div>
+              <StepNav
+                index={stepIndex}
+                count={lesson.steps.length}
+                otherwise={exerciseModel ? `Build this ${exerciseName(lesson)}` : "Finished model"}
+                onMove={moveToStep}
+                onRead={() => step && goToStep(step.id)}
+              />
             </div>
           </div>
 
-          <div ref={cardRef} aria-live="polite" className="-mx-5 scroll-mt-[calc(44svh+2px)] scroll-mb-16 md:order-3 md:mx-0 md:scroll-m-0">
+          <div ref={cardRef} aria-live="polite" className="-mx-5 scroll-mt-[calc(44svh+2px)] scroll-mb-16 md:order-2 md:mx-0 md:scroll-m-0">
             {selected && (
               <PartCard
                 key={selected.id}
@@ -155,12 +207,12 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 number={numbers[selected.id]}
                 stepNumber={lesson.steps.findIndex((s) => s.id === selected.step) + 1}
                 onGoToStep={goToStep}
-                onClose={closeCard}
+                onClose={dismissCard}
               />
             )}
           </div>
 
-          <div className="mt-4 md:order-2">
+          <div className="mt-4 md:order-3">
             <p className="text-sm text-muted">
               {exerciseModel
                 ? "Drag the model to turn it. The parts below are on the model from the steps."
@@ -200,7 +252,13 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           </Section>
 
           <Section title="Follow along">
-            <p className="mt-3 text-muted leading-relaxed">Tap a step to see it on the model.</p>
+            <p className="mt-3 leading-relaxed">
+              Before step 1, you need Blender 5.2 or newer on your PC, with the Blearn extension installed.{" "}
+              <Link href="/extension" className="py-3 text-accent underline underline-offset-4">
+                Install the extension
+              </Link>
+            </p>
+            <p className="mt-1 text-muted leading-relaxed">Press Next under the model, or tap a step, to see it in 3D.</p>
             <ol className="mt-4 grid gap-3">
               {lesson.steps.map((s, i) => {
                 const active = s.id === stepId;
@@ -227,7 +285,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                           id={stepButtonId(s.id)}
                           type="button"
                           aria-pressed={active}
-                          onClick={() => goToStep(s.id, "nearest")}
+                          onClick={() => goToStep(s.id, { block: "nearest" })}
                           className="mt-3 text-sm font-semibold text-accent after:absolute after:inset-0 after:rounded-2xl"
                         >
                           {active ? `Showing step ${i + 1}` : `Show step ${i + 1} in 3D`}
@@ -265,46 +323,5 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
       </div>
     </main>
-  );
-}
-
-interface PartCardProps {
-  hotspot: Hotspot;
-  number: number;
-  /** 1-based; 0 when the part has no step */
-  stepNumber: number;
-  onGoToStep(stepId: string): void;
-  onClose(): void;
-}
-
-/** How to make the selected part. */
-function PartCard({ hotspot, number, stepNumber, onGoToStep, onClose }: PartCardProps) {
-  return (
-    <section
-      aria-label="How to make this"
-      className="fade-up rounded-b-3xl border-b border-accent/50 bg-[#1a202d] px-5 pt-3 pb-5 md:mt-3 md:rounded-3xl md:border"
-    >
-      <div className="flex items-start gap-3">
-        <span aria-hidden className="mt-1.5 grid size-8 shrink-0 place-items-center rounded-full bg-accent font-bold text-black">
-          {number}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm text-muted">How to make this</p>
-          <h2 className="text-lg leading-snug font-bold">{hotspot.label}</h2>
-        </div>
-        <button type="button" onClick={onClose} aria-label="Close" className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:text-fg">
-          <Icon.Close aria-hidden />
-        </button>
-      </div>
-      <p className="mt-3 text-[0.95rem] leading-relaxed">{hotspot.how}</p>
-      <div className="flex flex-wrap items-center justify-between gap-x-4">
-        <Shortcut keys={hotspot.key} menu={hotspot.menu} />
-        {hotspot.step && (
-          <button type="button" onClick={() => onGoToStep(hotspot.step!)} className="btn btn-primary mt-3 min-h-11 px-5 text-sm">
-            Go to step {stepNumber}
-          </button>
-        )}
-      </div>
-    </section>
   );
 }
