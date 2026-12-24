@@ -26,6 +26,8 @@ def mesh_rule_results():
         "sunken_panels": rules.sunken_panels(bpy.context, NAME, count=3),
         "panel_depth": rules.panel_depth(bpy.context, NAME, depth=0.06),
         "no_crossed_faces": rules.no_crossed_faces(bpy.context, NAME),
+        "face_count": rules.face_count(bpy.context, NAME, count=6),
+        "top_slope": rules.top_slope(bpy.context, NAME, drop=0.8, low=0.2),
     }
 
 
@@ -73,6 +75,8 @@ class RuleTests(unittest.TestCase):
                 "sunken_panels": rules.sunken_panels,
                 "panel_depth": rules.panel_depth,
                 "no_crossed_faces": rules.no_crossed_faces,
+                "face_count": rules.face_count,
+                "top_slope": rules.top_slope,
             },
         )
 
@@ -851,3 +855,212 @@ class SunkenPanelTests(unittest.TestCase):
         scenes.reset()
         scenes.make_board(depth=0)  # its walls have no area
         self.assertEqual(rules.no_crossed_faces(bpy.context, "Board"), (True, ""))
+
+
+LEVEL_TOP = "The top is level, so it does not slope yet"
+BENT_TOP = "The top is bent, so its corners do not lie on one flat slope"
+MORE_FACES = "Has more than 6 faces, and some of them may lie hidden on top of others"
+
+
+def goes_down(found, wanted="0.80"):
+    return f"The top goes down {found} m from its high side to its low side, needs {wanted} m"
+
+
+def low_side(found, wanted="0.20"):
+    return f"The low side of the top is {found} m above the bottom of the object, needs {wanted} m"
+
+
+class RampTests(unittest.TestCase):
+    """face_count and top_slope, on blocks of 1 m whose top corners were moved."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def faces(self, count=6):
+        return rules.face_count(bpy.context, "Ramp", count)
+
+    def slope(self, drop=0.8, low=0.2, **options):
+        return rules.top_slope(bpy.context, "Ramp", drop, low, **options)
+
+    def edit(self, obj, change):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        change(bm)
+        bm.to_mesh(obj.data)
+        bm.free()
+
+    def test_ramp_ok(self):
+        scenes.make_ramp()
+        self.assertEqual(self.faces(), (True, ""))
+        self.assertEqual(self.slope(), (True, ""))
+
+    def test_slope_to_any_side_ok(self):
+        for moved in ((0, -0.8, -0.8, 0), (0, 0, -0.8, -0.8), (-0.8, 0, 0, -0.8)):
+            with self.subTest(moved):
+                scenes.reset()
+                scenes.make_ramp(moved)
+                self.assertEqual(self.slope(), (True, ""))
+
+    def test_block_and_moved_top_are_level(self):
+        for moved in ((0, 0, 0, 0), (-0.8, -0.8, -0.8, -0.8), (1.5, 1.5, 1.5, 1.5)):
+            with self.subTest(moved):
+                scenes.reset()
+                scenes.make_ramp(moved)
+                self.assertEqual(self.faces(), (True, ""))
+                self.assertEqual(self.slope(), (False, LEVEL_TOP))
+
+    def test_one_or_three_corners_moved_is_bent(self):
+        moves = ((-0.8, 0, 0, 0), (-0.8, -0.8, -0.8, 0), (-0.8, 0, -0.8, 0), (0, 0, 0.5, 0))
+        for moved in moves:
+            with self.subTest(moved):
+                scenes.reset()
+                scenes.make_ramp(moved)
+                self.assertEqual(self.slope(), (False, BENT_TOP))
+
+    def test_the_lesson_crystal_is_bent(self):
+        scenes.make_ramp((1.0, 1.0, 2.0, 1.5))
+        self.assertEqual(self.slope(), (False, BENT_TOP))
+
+    def test_wrong_drop(self):
+        for down, found in ((-0.5, "0.50"), (-1.6, "1.60"), (-8.0, "8.00")):
+            with self.subTest(down):
+                scenes.reset()
+                scenes.make_ramp((down, down, 0, 0))
+                self.assertEqual(self.slope(), (False, goes_down(found)))
+
+    def test_edge_that_reaches_the_ground(self):
+        # The front has no area then, and the top ends on the bottom's edge.
+        scenes.make_ramp((-1, -1, 0, 0))
+        self.assertEqual(self.slope(), (False, goes_down("1.00")))
+        self.assertEqual(self.slope(drop=1.0, low=0.0), (True, ""))
+
+    def test_edge_that_went_up(self):
+        scenes.make_ramp((0.8, 0.8, 0, 0))
+        self.assertEqual(self.slope(), (False, low_side("1.00")))
+        self.assertEqual(self.slope(low=None), (True, ""))
+        self.assertEqual(self.slope(low=1.0), (True, ""))
+
+    def test_tolerance(self):
+        for down, ok in ((0.78, True), (0.82, True), (0.775, False), (0.825, False)):
+            with self.subTest(down):
+                scenes.reset()
+                scenes.make_ramp((-down, -down, 0, 0), location=(3, -2, 1.5), rotation_z=0.6)
+                self.assertEqual(self.slope(low=None)[0], ok)
+                self.assertTrue(self.slope(low=None, tolerance=0.05)[0])
+        for low, ok in ((0.18, True), (0.22, True), (0.175, False), (0.225, False)):
+            with self.subTest(low=low):
+                scenes.reset()
+                scenes.make_ramp((low - 1, low - 1, low - 0.2, low - 0.2), rotation_z=2.2)
+                self.assertEqual(self.slope()[0], ok)
+
+    def test_a_small_tolerance_shows_millimetres(self):
+        scenes.make_ramp((-0.805, -0.805, 0, 0))
+        self.assertEqual(self.slope(), (True, ""))
+        self.assertEqual(
+            self.slope(tolerance=0.001), (False, goes_down("0.805", wanted="0.800"))
+        )
+        self.assertEqual(
+            self.slope(drop=0.805, tolerance=0.001),
+            (False, low_side("0.195", wanted="0.200")),
+        )
+
+    def test_moved_turned_and_mirrored(self):
+        for turn in TURNS:
+            for mirror in (1, -1):
+                with self.subTest(turn=turn, mirror=mirror):
+                    scenes.reset()
+                    ramp = scenes.make_ramp(location=(3, -2, 1.5), rotation_z=turn)
+                    ramp.scale.x = mirror
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.faces(), (True, ""))
+                    self.assertEqual(self.slope(), (True, ""))
+                    scenes.reset()
+                    block = scenes.make_ramp((0, 0, 0, 0), location=(3, -2, 1.5), rotation_z=turn)
+                    block.scale.x = mirror
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.slope(), (False, LEVEL_TOP))
+
+    def test_heights_are_in_world_space(self):
+        ramp = scenes.make_ramp((-0.4, -0.4, 0, 0))
+        self.assertEqual(self.slope(), (False, goes_down("0.40")))
+        ramp.scale.z = 2
+        bpy.context.view_layer.update()
+        self.assertEqual(self.slope(low=1.2), (True, ""))
+
+    def test_a_block_that_is_only_tilted_is_not_a_ramp(self):
+        for angle in (0.3, 0.9273, 1.2):  # at 0.9273 the top goes down 0.8 m
+            with self.subTest(angle):
+                scenes.reset()
+                block = scenes.make_ramp((0, 0, 0, 0))
+                block.rotation_euler.x = angle
+                bpy.context.view_layer.update()
+                self.assertFalse(self.slope()[0])
+
+    def test_inside_out_mesh(self):
+        reverse = lambda bm: bmesh.ops.reverse_faces(bm, faces=bm.faces)  # noqa: E731
+        self.edit(scenes.make_ramp(), reverse)
+        self.assertEqual(self.slope(), (True, ""))
+        scenes.reset()
+        self.edit(scenes.make_ramp((0, 0, 0, 0)), reverse)
+        self.assertEqual(self.slope(), (False, LEVEL_TOP))
+        scenes.reset()
+        self.edit(scenes.make_ramp((-0.8, 0, 0, 0)), reverse)
+        self.assertEqual(self.slope(), (False, BENT_TOP))
+
+    def test_a_steep_slope_is_still_the_top(self):
+        scenes.make_ramp((-3, -3, 0, 0), location=(0, 0, 3))
+        self.assertEqual(self.slope(drop=3.0, low=None), (True, ""))
+
+    def test_a_top_cut_into_more_faces_is_one_slope(self):
+        def cut(bm):
+            geometry = [*bm.verts, *bm.edges, *bm.faces]
+            bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(0.1, 0, 0), plane_no=(1, 0, 0))
+
+        self.edit(scenes.make_ramp(), cut)
+        self.assertEqual(self.slope(), (True, ""))
+        self.assertEqual(self.faces(), (False, MORE_FACES))
+        self.assertEqual(self.faces(10), (True, ""))
+
+    def test_a_cancelled_extrude_adds_faces_nobody_sees(self):
+        def extrude_in_place(bm):
+            top = [face for face in bm.faces if face.normal.z > 0.5]
+            bmesh.ops.extrude_face_region(bm, geom=top)
+
+        ramp = scenes.make_ramp()
+        self.edit(ramp, extrude_in_place)
+        self.assertEqual(len(ramp.data.polygons), 11)
+        self.assertEqual(self.faces(), (False, MORE_FACES))
+        self.assertEqual(self.slope(), (True, ""))
+
+    def test_fewer_faces(self):
+        def delete_under(bm):
+            under = [face for face in bm.faces if face.normal.z < -0.99]
+            bmesh.ops.delete(bm, geom=under, context="FACES_ONLY")
+
+        self.edit(scenes.make_ramp(), delete_under)
+        self.assertEqual(self.faces(), (False, "Has fewer than 6 faces"))
+        self.assertEqual(self.slope(), (True, ""))
+
+    def test_nothing_points_up(self):
+        def keep_the_bottom(bm):
+            rest = [face for face in bm.faces if face.normal.z > -0.99]
+            bmesh.ops.delete(bm, geom=rest, context="FACES")
+
+        self.edit(scenes.make_ramp(), keep_the_bottom)
+        self.assertEqual(
+            self.slope(), (False, "No face points up, so there is no top to measure")
+        )
+
+    def test_edit_mode_reads_live_mesh_and_changes_nothing(self):
+        block = scenes.make_ramp((0, 0, 0, 0))
+        enter_edit_mode(block)
+        bm = bmesh.from_edit_mesh(block.data)
+        self.assertEqual(self.slope(), (False, LEVEL_TOP))
+        for vert in bm.verts:
+            if vert.co.z > 0.5 and vert.co.y < 0:
+                vert.co.z -= 0.8
+        before = [tuple(vert.co) for vert in bm.verts], len(bm.faces)
+        self.assertEqual(self.slope(), (True, ""))
+        self.assertEqual(self.faces(), (True, ""))
+        self.assertEqual(([tuple(vert.co) for vert in bm.verts], len(bm.faces)), before)
+        self.assertEqual(block.mode, "EDIT")
