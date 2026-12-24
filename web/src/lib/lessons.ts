@@ -95,6 +95,17 @@ export const exerciseName = (lesson: Lesson): string => {
 /** "2-03" */
 export const lessonNumber = (lesson: Lesson): string => `${lesson.level}-${String(lesson.order).padStart(2, "0")}`;
 
+/** What a list of lessons shows, so the browser does not get the whole lessons for it. */
+export interface LessonRow {
+  id: string;
+  level: number;
+  order: number;
+  number: string;
+  title: string;
+}
+
+export const LESSON_ROWS: LessonRow[] = LESSONS.map((l) => ({ id: l.id, level: l.level, order: l.order, number: lessonNumber(l), title: l.title }));
+
 /** The start of a text, to recognise it by. */
 export function firstWords(text: string, count = 7): string {
   const words = text.split(" ");

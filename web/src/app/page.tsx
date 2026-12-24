@@ -1,7 +1,7 @@
 import Link from "next/link";
 import HomeProgress from "@/components/HomeProgress";
 import SiteNav from "@/components/SiteNav";
-import { LESSONS, lessonNumber } from "@/lib/lessons";
+import { LESSON_ROWS } from "@/lib/lessons";
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
         <p className="mt-6 text-base sm:text-lg text-muted max-w-[34rem] leading-relaxed">
           Click any part of a 3D model to see how it was made, then build it yourself. The Blearn extension checks your work inside Blender and tells you what to fix.
         </p>
-        <HomeProgress lessons={LESSONS.map((l) => ({ id: l.id, name: `${lessonNumber(l)} ${l.title}` }))} />
+        <HomeProgress lessons={LESSON_ROWS} />
         <p className="mt-10 text-sm text-muted max-w-[34rem] leading-relaxed">
           First time here?{" "}
           <Link href="/extension" className="text-accent-text underline underline-offset-4">

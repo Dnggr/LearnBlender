@@ -15,8 +15,8 @@ const LINKS: { href: string; label: string; icon: (p: IconProps) => React.ReactN
     ),
   },
   {
-    href: "/learn/2-03-extrude",
-    label: "Lesson",
+    href: "/learn",
+    label: "Lessons",
     icon: (p) => (
       <svg viewBox="0 0 24 24" {...stroke} {...p}>
         <path d="M12 2.8 20.2 7v10L12 21.2 3.8 17V7L12 2.8Z" />
