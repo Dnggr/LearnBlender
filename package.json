@@ -1,0 +1,10 @@
+{
+  "name": "blearn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-lessons.mjs",
+    "sync:check": "node scripts/sync-lessons.mjs --check",
+    "test": "node --test \"scripts/**/*.test.mjs\""
+  }
+}

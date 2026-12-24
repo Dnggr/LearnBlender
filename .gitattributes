@@ -1,0 +1,5 @@
+# Copies are compared byte for byte, so line endings must not change on checkout.
+* text=auto eol=lf
+*.glb binary
+*.blend binary
+*.zip binary

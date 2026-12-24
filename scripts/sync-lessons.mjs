@@ -1,0 +1,228 @@
+// Copies lessons/ (the only source) into web/ and extension/.
+//   node scripts/sync-lessons.mjs          write the copies
+//   node scripts/sync-lessons.mjs --check  write nothing, exit 1 if a copy is stale
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SITE_LESSONS = "web/src/generated/lessons.json";
+const SITE_ASSETS = "web/public/lessons";
+const EXTENSION_LESSONS = "extension/blearn/lessons";
+const EXTENSION_CONFIG = "extension/blearn/config.json";
+
+// Everything inside these folders is generated, so files without a source are deleted.
+const GENERATED_DIRS = [SITE_ASSETS, EXTENSION_LESSONS];
+
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+const isFileName = (value, extension) =>
+  isText(value) && /^[\w.-]+$/.test(value) && value.endsWith(extension);
+const isPoint = (value) =>
+  Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+
+/** Returns every problem found in a lesson. An empty array means it is valid. */
+export function validateLesson(lesson) {
+  if (lesson === null || typeof lesson !== "object" || Array.isArray(lesson)) {
+    return ["lesson must be a JSON object"];
+  }
+  const problems = [];
+
+  const requireText = (object, where, keys) => {
+    for (const key of keys) {
+      if (!isText(object?.[key])) problems.push(`${where}${key} must be non-empty text`);
+    }
+  };
+  const optionalText = (object, where, keys) =>
+    requireText(object, where, keys.filter((key) => object?.[key] !== undefined));
+  const requireModel = (value, where) => {
+    if (!isFileName(value, ".glb")) problems.push(`${where} must be a .glb file name`);
+  };
+  const requireList = (key) => {
+    if (Array.isArray(lesson[key]) && lesson[key].length > 0) return lesson[key];
+    problems.push(`${key} must be a non-empty list`);
+    return [];
+  };
+  const requireUniqueIds = (key, list) => {
+    const ids = list.map((item) => item?.id).filter(isText);
+    for (const id of new Set(ids.filter((id, index) => ids.indexOf(id) !== index))) {
+      problems.push(`${key} id "${id}" is used more than once`);
+    }
+  };
+
+  requireText(lesson, "", ["title", "why", "exercise"]);
+  if (!isText(lesson.id) || !/^[a-z0-9-]+$/.test(lesson.id)) {
+    problems.push("id must use only a-z, 0-9 and -");
+  }
+  for (const key of ["level", "order"]) {
+    if (!Number.isInteger(lesson[key])) problems.push(`${key} must be a whole number`);
+  }
+  if (!isText(lesson.manual) || !lesson.manual.startsWith("https://docs.blender.org/manual/")) {
+    problems.push("manual must link to a Blender Manual page");
+  }
+  requireModel(lesson.goal?.model, "goal.model");
+  requireText(lesson.goal, "goal.", ["caption"]);
+  if (lesson.starter !== undefined && !isFileName(lesson.starter, ".blend")) {
+    problems.push("starter must be a .blend file name");
+  }
+
+  const steps = requireList("steps");
+  steps.forEach((step, index) => {
+    const where = `steps[${index}].`;
+    requireText(step, where, ["id", "text"]);
+    optionalText(step, where, ["key", "menu"]);
+    requireModel(step?.model, `${where}model`);
+  });
+  requireUniqueIds("steps", steps);
+
+  const hotspots = requireList("hotspots");
+  hotspots.forEach((hotspot, index) => {
+    const where = `hotspots[${index}].`;
+    requireText(hotspot, where, ["id", "label", "how"]);
+    optionalText(hotspot, where, ["key", "menu"]);
+    if (!isPoint(hotspot?.at)) problems.push(`${where}at must be 3 numbers`);
+    if (hotspot?.step !== undefined && !steps.some((step) => step?.id === hotspot.step)) {
+      problems.push(`hotspot "${hotspot.id}" points at step "${hotspot.step}", which does not exist`);
+    }
+  });
+  requireUniqueIds("hotspots", hotspots);
+
+  requireList("mistakes").forEach((mistake, index) =>
+    requireText(mistake, `mistakes[${index}].`, ["problem", "fix"]));
+  requireList("checks").forEach((check, index) => {
+    requireText(check, `checks[${index}].`, ["rule", "label"]);
+    optionalText(check, `checks[${index}].`, ["hint"]);
+  });
+  if (!Array.isArray(lesson.hints) || lesson.hints.length !== 3 || !lesson.hints.every(isText)) {
+    problems.push("hints must have exactly 3 entries of non-empty text");
+  }
+  requireList("cards").forEach((card, index) =>
+    requireText(card, `cards[${index}].`, ["q", "a"]));
+
+  return problems;
+}
+
+const toJson = (value) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
+
+/** Every file below root/dir, as forward-slash paths relative to root. */
+function listFiles(root, dir) {
+  const absolute = path.join(root, dir);
+  if (!fs.existsSync(absolute)) return [];
+  return fs.readdirSync(absolute, { withFileTypes: true }).flatMap((entry) => {
+    const relative = `${dir}/${entry.name}`;
+    return entry.isDirectory() ? listFiles(root, relative) : [relative];
+  });
+}
+
+/** Reads and validates every lesson, throwing one error that lists all problems. */
+function readLessons(root) {
+  const problems = [];
+  const lessons = [];
+  const names = fs.readdirSync(path.join(root, "lessons")).filter((name) => name.endsWith(".json"));
+  for (const name of names) {
+    const source = fs.readFileSync(path.join(root, "lessons", name));
+    let lesson;
+    try {
+      lesson = JSON.parse(source.toString("utf8"));
+    } catch (error) {
+      problems.push(`lessons/${name}: ${error.message}`);
+      continue;
+    }
+    const found = validateLesson(lesson);
+    if (found.length === 0 && `${lesson.id}.json` !== name) {
+      found.push(`id "${lesson.id}" does not match the file name`);
+    }
+    problems.push(...found.map((problem) => `lessons/${name}: ${problem}`));
+    lessons.push({ lesson, source });
+  }
+  if (problems.length > 0) throw new Error(`Invalid lessons:\n${problems.join("\n")}`);
+  return lessons.sort((a, b) =>
+    a.lesson.level - b.lesson.level || a.lesson.order - b.lesson.order);
+}
+
+function readSiteUrl(root) {
+  const { siteUrl } = JSON.parse(fs.readFileSync(path.join(root, "blearn.config.json"), "utf8"));
+  if (!isText(siteUrl)) throw new Error("blearn.config.json: siteUrl must be non-empty text");
+  return siteUrl;
+}
+
+/** Maps each output path to the exact bytes it should hold. */
+function expectedOutputs(root) {
+  const lessons = readLessons(root);
+  const outputs = new Map([
+    [SITE_LESSONS, toJson(lessons.map(({ lesson }) => lesson))],
+    [EXTENSION_CONFIG, toJson({ siteUrl: readSiteUrl(root) })],
+  ]);
+  for (const { lesson, source } of lessons) {
+    outputs.set(`${EXTENSION_LESSONS}/${lesson.id}.json`, source);
+    const assets = path.join(root, "lessons/assets", lesson.id);
+    if (!fs.existsSync(assets)) continue;
+    for (const name of fs.readdirSync(assets)) {
+      const read = () => fs.readFileSync(path.join(assets, name));
+      if (name.endsWith(".glb")) outputs.set(`${SITE_ASSETS}/${lesson.id}/${name}`, read());
+      if (name.endsWith(".blend")) {
+        outputs.set(`${EXTENSION_LESSONS}/assets/${lesson.id}/${name}`, read());
+      }
+    }
+  }
+  return outputs;
+}
+
+/** Deletes a generated file and any folders that leaves empty, up to root/top. */
+function removeGenerated(root, relative, top) {
+  fs.rmSync(path.join(root, relative));
+  let dir = path.posix.dirname(relative);
+  while (dir !== top && fs.readdirSync(path.join(root, dir)).length === 0) {
+    fs.rmdirSync(path.join(root, dir));
+    dir = path.posix.dirname(dir);
+  }
+}
+
+/**
+ * Brings the copies in line with their sources. `changed` lists the output paths
+ * that differed. With `check` nothing is written.
+ */
+export function syncLessons({ root, check = false }) {
+  const outputs = expectedOutputs(root);
+  const changed = [];
+
+  for (const [relative, content] of outputs) {
+    const file = path.join(root, relative);
+    if (fs.existsSync(file) && fs.readFileSync(file).equals(content)) continue;
+    changed.push(relative);
+    if (check) continue;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+  }
+
+  for (const dir of GENERATED_DIRS) {
+    for (const relative of listFiles(root, dir)) {
+      if (outputs.has(relative)) continue;
+      changed.push(relative);
+      if (!check) removeGenerated(root, relative, dir);
+    }
+  }
+  return { changed };
+}
+
+function main() {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const check = process.argv.includes("--check");
+  try {
+    const { changed } = syncLessons({ root, check });
+    const list = changed.map((relative) => `  ${relative}`).join("\n");
+    if (changed.length === 0) {
+      console.log("Lesson copies are up to date.");
+    } else if (check) {
+      console.error(`Stale copies (run "npm run sync"):\n${list}`);
+      process.exitCode = 1;
+    } else {
+      console.log(`Updated:\n${list}`);
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
+  main();
+}

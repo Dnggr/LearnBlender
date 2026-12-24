@@ -1,0 +1,198 @@
+[
+  {
+    "id": "2-03-extrude",
+    "level": 2,
+    "order": 3,
+    "title": "Extrude: build a table",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/extrude.html",
+    "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, most low-poly props start this way, including the tables and crates that fill a tavern or an arena.",
+    "goal": {
+      "model": "goal.glb",
+      "caption": "A four-legged table made from one slab, with every leg pulled out of the slab itself."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab appears, already selected and floating 0.7 m above the grid.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "slab.glb"
+      },
+      {
+        "id": "s2",
+        "text": "Click the slab to make sure it is the active object, then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector at the left of the viewport header.",
+        "key": "Tab",
+        "model": "slab.glb"
+      },
+      {
+        "id": "s3",
+        "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces. The three small buttons beside the mode selector do the same job: vertex, edge, face.",
+        "key": "3",
+        "model": "slab.glb"
+      },
+      {
+        "id": "s4",
+        "text": "Look at the slab from below. No numpad? Drag the round axis gizmo in the top right corner of the viewport until you can see the underside.",
+        "key": "Ctrl + Numpad 7",
+        "menu": "View > Viewpoint > Bottom",
+        "model": "slab.glb"
+      },
+      {
+        "id": "s5",
+        "text": "Click one of the small square faces in a corner, then hold Shift and click the other three corners. All four small squares should be highlighted, and nothing else.",
+        "key": "Shift + Left Click",
+        "model": "select.glb"
+      },
+      {
+        "id": "s6",
+        "text": "Press E, type 0.7, then press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. Orbit the view by dragging with the middle mouse button to see all four legs.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "model": "goal.glb"
+      },
+      {
+        "id": "s7",
+        "text": "Press Tab again to go back to Object Mode. The table is one object, and its feet rest on the grid.",
+        "key": "Tab",
+        "model": "goal.glb"
+      },
+      {
+        "id": "s8",
+        "text": "With the mouse over the viewport, press F2, type Table and press Enter. The checker looks for that exact name, with a capital T. Then press Check my work in the Blearn tab.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "goal.glb"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "top",
+        "label": "Table top",
+        "at": [
+          0,
+          0,
+          0.8
+        ],
+        "how": "This is the starter slab, a box 2 m long, 1.2 m wide and 0.1 m thick. You never edit it directly. Extruding only moves the faces you selected, so the top stays flat. The lines across it mark out the small corner squares that become the legs.",
+        "step": "s1"
+      },
+      {
+        "id": "leg",
+        "label": "Leg",
+        "at": [
+          -0.925,
+          -0.6,
+          0.35
+        ],
+        "how": "Select the small square under this corner and extrude it down 0.7 m. Blender moves the square and builds four side faces to connect it to the slab. Select all four corners first and one extrude makes every leg the same length.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "step": "s6"
+      },
+      {
+        "id": "foot",
+        "label": "Foot",
+        "at": [
+          0.925,
+          -0.6,
+          0
+        ],
+        "how": "The foot is the same corner square you selected under the slab, now 0.7 m lower. The slab's underside is 0.7 m above the grid, so typing 0.7 puts the foot exactly on the floor. Typing the number is more accurate than judging it with the mouse.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "step": "s6"
+      },
+      {
+        "id": "corner",
+        "label": "Where the leg leaves the slab",
+        "at": [
+          0.85,
+          -0.6,
+          0.7
+        ],
+        "how": "The leg is not a separate box pushed against the table top. It shares these corner points with the slab, so there is no gap and no hidden face inside. That is why you pick the exact corner square before you extrude: its outline becomes the outline of the leg.",
+        "key": "Shift + Left Click",
+        "step": "s5"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You pressed E, then cancelled with right-click or Esc. The legs look gone, but the new faces are still there, lying exactly on top of the old edges.",
+        "fix": "Press Ctrl + Z until the extra faces are undone. If you noticed too late, press A in Edit Mode to select everything, then M and choose By Distance to merge the doubled points."
+      },
+      {
+        "problem": "You resized the table in Object Mode, so its scale is no longer 1 and the scale check fails.",
+        "fix": "In Object Mode, press Ctrl + A and choose Scale (Object > Apply > Scale). The table keeps its size and its scale goes back to 1."
+      },
+      {
+        "problem": "Only three corners were selected, so the table has three legs.",
+        "fix": "In Edit Mode, select the corner square you missed under the slab and extrude it 0.7 m as well. Next time, count four highlighted squares before you press E."
+      },
+      {
+        "problem": "You clicked a long strip or the large middle face along with the corners, so a wall or a solid block came down with the legs.",
+        "fix": "Undo with Ctrl + Z, then hold Shift and click the extra face to deselect it. Extrude again when only the four small squares are highlighted."
+      }
+    ],
+    "exercise": "Build the table again without looking at the steps. Delete your practice table, load a fresh starter slab, give it four legs that reach the floor, and name the object Table. Then press Check my work.",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Table exists",
+        "name": "Table"
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Scale is applied",
+        "name": "Table"
+      },
+      {
+        "rule": "no_ngons",
+        "label": "No faces with more than 4 sides",
+        "name": "Table"
+      },
+      {
+        "rule": "ground_contacts",
+        "label": "Touches the floor in 4 places",
+        "name": "Table",
+        "count": 4,
+        "hint": "The table should touch the floor in 4 separate places. Did you extrude every leg?"
+      }
+    ],
+    "hints": [
+      "The legs are not new objects. They grow out of faces that are already on the underside of the slab.",
+      "Work in Edit Mode with face select on. You need the four small corner squares under the slab, all selected at the same time.",
+      "Press Tab, then 3. From below, Shift-click the four corner squares. Press E, type 0.7, press Enter, press Tab, then press F2 and name it Table."
+    ],
+    "cards": [
+      {
+        "q": "Extrude hotkey",
+        "a": "E"
+      },
+      {
+        "q": "Switch between Object Mode and Edit Mode",
+        "a": "Tab"
+      },
+      {
+        "q": "Face select in Edit Mode",
+        "a": "3 on the number row"
+      },
+      {
+        "q": "Add another face to the selection",
+        "a": "Shift + Left Click"
+      },
+      {
+        "q": "Rename the active object",
+        "a": "F2"
+      },
+      {
+        "q": "Apply an object's scale",
+        "a": "Ctrl + A, then Scale"
+      },
+      {
+        "q": "You cancel an extrude with right-click. What is left behind?",
+        "a": "The new faces, sitting on top of the old ones. Undo with Ctrl + Z."
+      }
+    ]
+  }
+]

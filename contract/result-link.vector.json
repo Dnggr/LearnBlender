@@ -1,0 +1,18 @@
+{
+  "payload": {
+    "v": 1,
+    "lesson": "2-03-extrude",
+    "passed": 3,
+    "total": 4,
+    "checks": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "ext": "0.1.0",
+    "blender": "5.3.1",
+    "at": 1766563200
+  },
+  "fragment": "v1.eyJ2IjoxLCJsZXNzb24iOiIyLTAzLWV4dHJ1ZGUiLCJwYXNzZWQiOjMsInRvdGFsIjo0LCJjaGVja3MiOlsxLDEsMSwwXSwiZXh0IjoiMC4xLjAiLCJibGVuZGVyIjoiNS4zLjEiLCJhdCI6MTc2NjU2MzIwMH0"
+}
