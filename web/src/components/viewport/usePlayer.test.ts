@@ -110,6 +110,21 @@ describe("createPlayer", () => {
     expect(player.state()).toMatchObject({ status: "paused", index: 1 });
   });
 
+  it("finish goes to the end and leaves the repeats out", () => {
+    const { player, seen } = watch();
+    player.play();
+    run(1);
+    player.seek(99);
+    player.finish();
+    expect(player.state()).toMatchObject({ status: "done", index: 4 });
+    expect(seen.at(-1)).toEqual([leg.duration, false]);
+    expect(frames.size).toBe(0);
+    // the next time it repeats again
+    player.play();
+    run(leg.duration + 0.5);
+    expect(player.state().status).toBe("repeating");
+  });
+
   it("replay starts again from any state", () => {
     const { player } = watch();
     player.play();

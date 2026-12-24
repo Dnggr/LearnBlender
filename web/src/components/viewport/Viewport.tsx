@@ -254,7 +254,7 @@ export default function Viewport({
   };
 
   return (
-    <div className={`relative overflow-clip bg-viewport ${className}`}>
+    <div className={`@container-size relative overflow-clip bg-viewport ${className}`}>
       {/* The padding is room for the mode and the reset button, which the model stays out of. */}
       <div
         ref={hostRef}
@@ -268,10 +268,10 @@ export default function Viewport({
         hotspots.map((h, i) => {
           const selected = h.id === selectedId;
           const look = selected
-            ? "size-[36px] bg-select text-base ring-2 ring-white"
+            ? "size-[36px] bg-select text-base ring-2 ring-white low:size-[28px] low:text-sm"
             : h.step === place
-              ? "size-[32px] bg-white text-sm ring-4 ring-white/40 group-hover:size-[36px]"
-              : "size-[24px] bg-fg text-xs ring-2 ring-black/50 group-hover:size-[28px]";
+              ? "size-[32px] bg-white text-sm ring-4 ring-white/40 group-hover:size-[36px] low:size-[22px] low:text-xs low:ring-2 low:group-hover:size-[26px]"
+              : "size-[24px] bg-fg text-xs ring-2 ring-black/50 group-hover:size-[28px] low:size-[18px] low:text-[11px] low:ring-1 low:group-hover:size-[22px]";
           return (
             <button
               key={h.id}
@@ -284,7 +284,7 @@ export default function Viewport({
               aria-label={h.label}
               aria-pressed={selected}
               onClick={() => onSelect(h.id)}
-              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "pointer-events-none opacity-0 focus-visible:opacity-100" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
+              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
             >
               <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
                 {numbers?.[h.id] ?? i + 1}

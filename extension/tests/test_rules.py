@@ -1425,16 +1425,22 @@ AT_AN_END = (
 )
 ONE_LINE = (
     "Only one line round the model is narrower than the parts above and below it. "
-    "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+    "A ring of faces has two. Press Ctrl + Z until the line is as wide as before, then scale "
+    "one whole ring of faces"
 )
 LINES_APART = (
     "Some narrow lines have a wider line between them, so they don't make one ring. "
-    "Press Ctrl + Z, then scale one whole ring of faces"
+    "Press Ctrl + Z until they are as wide as before, then scale one whole ring of faces"
 )
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
     "Some points are not level with the points next to them, so the rings can't be measured. "
     "Press Ctrl + Z until the lines round the model are level again"
+)
+FLIPPED = (
+    "A ring was scaled by a number below zero, so it is turned round and the rings next to it are "
+    "pinched to a point. Press Ctrl + Z until the lines round the model are as they were, then "
+    "scale by a number between 0 and 1"
 )
 WAIST = {2: 0.5, 3: 0.5}
 
@@ -1500,6 +1506,15 @@ class NarrowRingTests(unittest.TestCase):
         post.scale = (1, 1, 40)
         bpy.context.view_layer.update()
         self.assertEqual(self.rings(), (False, HARDLY_NARROWER))
+
+    def test_ring_scaled_by_a_negative_number(self):
+        # As wide as a good ring, but the rings next to it are pinched to a point.
+        for loops in ({2: -0.5, 3: -0.5}, {2: (-0.5, 0.6), 3: (-0.5, 0.4)}, {2: -0.5}):
+            for sides in (4, 12):
+                with self.subTest(loops=loops, sides=sides):
+                    scenes.reset()
+                    scenes.make_post(loops, sides=sides)
+                    self.assertEqual(self.rings(), (False, FLIPPED))
 
     def test_wider_ring(self):
         scenes.make_post({2: 1.5, 3: 1.5})

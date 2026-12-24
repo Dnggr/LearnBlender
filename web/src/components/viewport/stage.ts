@@ -216,8 +216,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
           goHome(calm);
         }
       } else {
-        // Go on from the learner's angle instead of jumping.
-        if (!calm && before?.taken) ride[mix < 0.5 ? "from" : "to"] = currentPose();
+        // Go on from the learner's angle, or from a movement in progress, instead of jumping.
+        if (!calm && (before?.taken || turned || glide)) ride[mix < 0.5 ? "from" : "to"] = currentPose();
         glide = null;
         setTurned(false);
         setView(to);

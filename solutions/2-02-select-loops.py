@@ -58,11 +58,12 @@ AT_AN_END = (
 )
 ONE_LINE = (
     "Only one line round the model is narrower than the parts above and below it. "
-    "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+    "A ring of faces has two. Press Ctrl + Z until the line is as wide as before, then scale "
+    "one whole ring of faces"
 )
 LINES_APART = (
     "Some narrow lines have a wider line between them, so they don't make one ring. "
-    "Press Ctrl + Z, then scale one whole ring of faces"
+    "Press Ctrl + Z until they are as wide as before, then scale one whole ring of faces"
 )
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (

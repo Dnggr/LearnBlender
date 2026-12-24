@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { Hotspot } from "@/lib/lessons";
 import type { Timeline } from "@/lib/timeline";
 import { Keys, Shortcut } from "../LessonParts";
@@ -24,6 +24,11 @@ interface PartScreenProps {
 export default function PartScreen({ hotspot, number, timeline, player, calm, stepNumber, onGoToStep, onClose }: PartScreenProps) {
   const ended = timeline === null || player.status === "done";
   const action = timeline?.actions[player.index];
+  const actionText = useRef<HTMLDivElement>(null);
+  // With large text on a small phone it would start under the edge.
+  useEffect(() => {
+    actionText.current?.scrollIntoView({ block: "nearest" });
+  }, [player.index]);
   const controls = useRef<HTMLDivElement>(null);
   /** the control in the part's text that has the focus */
   const focused = useRef<HTMLElement | null>(null);
@@ -67,7 +72,7 @@ export default function PartScreen({ hotspot, number, timeline, player, calm, st
         )}
       </div>
       {action && (
-        <div className="mt-2">
+        <div ref={actionText} className="mt-2">
           <p className="text-sm text-muted tabular-nums">
             {player.index + 1} of {timeline.actions.length}
           </p>

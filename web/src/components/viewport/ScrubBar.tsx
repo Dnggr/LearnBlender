@@ -16,6 +16,8 @@ export const isRunning = ({ status }: Player) => status === "playing" || status 
 
 /** Half the width of a browser's own slider thumb: how far its middle stays from the ends of the slider. */
 const THUMB = "8px";
+/** Let go this close to the end, in seconds, is at the end. */
+const AT_END = 0.05;
 /** Where a part of the way (0 to 1) is on the track. */
 const along = (part: string | number) => `calc(${THUMB} + (100% - 2 * ${THUMB}) * ${part})`;
 
@@ -24,7 +26,7 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   const track = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLInputElement>(null);
   const { duration, actions } = timeline;
-  const { subscribe, seek, index } = player;
+  const { subscribe, seek, finish, index } = player;
   const running = isRunning(player);
 
   // Without React, because this happens at every frame.
@@ -36,6 +38,17 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
       }),
     [subscribe, duration],
   );
+
+  // The browser says "change" when the learner lets go. Until then they may drag back from the end. React's onChange
+  // also hears every move, so it can't tell.
+  useEffect(() => {
+    const input = slider.current!;
+    const onLetGo = () => {
+      if (Number(input.value) >= duration - AT_END) finish();
+    };
+    input.addEventListener("change", onLetGo);
+    return () => input.removeEventListener("change", onLetGo);
+  }, [finish, duration]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     // With less motion the bar stands at the end of an action, so the way to the others counts from its start.
@@ -51,7 +64,8 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
     };
     if (!Object.hasOwn(targets, e.key)) return;
     e.preventDefault();
-    seek(targets[e.key]);
+    if (targets[e.key] >= duration) finish();
+    else seek(targets[e.key]);
   };
 
   return (

@@ -24,7 +24,7 @@ const htmlOf = (lesson: Lesson, screen: Screen, hintsShown = lesson.hints.length
   renderToStaticMarkup(<ScreenText lesson={lesson} screen={screen} hintsShown={hintsShown} onShowHint={() => {}} />);
 /** The text area of an open part while one of its actions shows, or after it was watched. */
 const partHtml = (lesson: Lesson, hotspot: Hotspot, status: PlayerStatus = "playing", index = 0, stepNumber = 0) => {
-  const player: Player = { status, index, play() {}, pause() {}, seek() {}, replay() {}, subscribe: () => () => {} };
+  const player: Player = { status, index, play() {}, pause() {}, seek() {}, finish() {}, replay() {}, subscribe: () => () => {} };
   return renderToStaticMarkup(
     <PartScreen hotspot={hotspot} number={1} timeline={buildTimeline(lesson, hotspot)} player={player} calm={false} stepNumber={stepNumber} onGoToStep={() => {}} onClose={() => {}} />,
   );

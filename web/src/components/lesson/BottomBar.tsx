@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Ref } from "react";
+import type { MouseEvent, Ref } from "react";
 import { Icon } from "../ui";
 
 const FORWARD = "btn btn-primary min-h-12 flex-1";
@@ -15,10 +15,12 @@ interface BottomBarProps {
   onClose(): void;
   onBack(): void;
   onNext(): void;
+  /** the way to the lessons was pressed; `preventDefault` stays here */
+  onLeave(e: MouseEvent): void;
 }
 
 /** Back and Next, always in the same place. The first screen only has Start, and the last one leads to the lessons. */
-export default function BottomBar({ ref, more, first, last, closesTo, onClose, onBack, onNext }: BottomBarProps) {
+export default function BottomBar({ ref, more, first, last, closesTo, onClose, onBack, onNext, onLeave }: BottomBarProps) {
   return (
     <nav ref={ref} aria-label="Lesson" className="relative flex shrink-0 gap-2 border-t-2 border-gap bg-panel px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
       {more && (
@@ -38,7 +40,7 @@ export default function BottomBar({ ref, more, first, last, closesTo, onClose, o
             </button>
           )}
           {last ? (
-            <Link data-forward href="/learn" className={FORWARD}>
+            <Link data-forward href="/learn" onClick={onLeave} className={FORWARD}>
               All lessons
             </Link>
           ) : (

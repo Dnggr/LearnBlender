@@ -18,6 +18,8 @@ export interface Player extends PlayerState {
   pause(): void;
   /** Goes to a time on the timeline and stays there. */
   seek(seconds: number): void;
+  /** Goes to the end, without the repeats. */
+  finish(): void;
   /** Plays from the start. */
   replay(): void;
   /** Calls the listener now and at every change of time, until the returned function is called. */
@@ -40,6 +42,8 @@ export interface PlayerOptions {
 export function createPlayer(timeline: Timeline, { repeats, inSteps }: PlayerOptions) {
   /** seconds watched, with the repeats after the end of the timeline */
   let clock = 0;
+  /** whether the learner went to the end, which leaves the repeats out */
+  let finished = false;
   let raf = 0;
   let last = 0;
   let state = IDLE;
@@ -47,7 +51,7 @@ export function createPlayer(timeline: Timeline, { repeats, inSteps }: PlayerOpt
   const stateListeners = new Set<(state: PlayerState) => void>();
 
   const now = () => {
-    const at = playAt(timeline, clock, repeats);
+    const at = playAt(timeline, clock, repeats && !finished);
     if (!inSteps) return at;
     const { index } = sampleTimeline(timeline, at.seconds);
     // Stops short of the end, where the action after it starts.
@@ -81,6 +85,7 @@ export function createPlayer(timeline: Timeline, { repeats, inSteps }: PlayerOpt
   };
   const start = (from: number) => {
     stop();
+    finished = false;
     clock = from;
     last = performance.now();
     next();
@@ -110,8 +115,15 @@ export function createPlayer(timeline: Timeline, { repeats, inSteps }: PlayerOpt
     },
     seek(seconds: number) {
       stop();
+      finished = false;
       clock = Math.min(timeline.duration, Math.max(0, seconds));
       update("paused");
+    },
+    finish() {
+      stop();
+      finished = true;
+      clock = timeline.duration;
+      update("done");
     },
     replay: () => start(0),
     /** Asks for no more frames. */
@@ -136,6 +148,7 @@ const NOTHING_TO_PLAY = {
   play() {},
   pause() {},
   seek() {},
+  finish() {},
   replay() {},
   subscribe: () => () => {},
 };
@@ -152,7 +165,7 @@ export function usePlayer(timeline: Timeline | null, { ready, repeats, inSteps }
 
   const state = last.player === player ? last.state : IDLE;
   return useMemo(() => {
-    const { play, pause, seek, replay, subscribe } = player ?? NOTHING_TO_PLAY;
-    return { ...state, play, pause, seek, replay, subscribe };
+    const { play, pause, seek, finish, replay, subscribe } = player ?? NOTHING_TO_PLAY;
+    return { ...state, play, pause, seek, finish, replay, subscribe };
   }, [player, state]);
 }

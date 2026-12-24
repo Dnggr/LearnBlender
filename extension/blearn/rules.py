@@ -367,7 +367,7 @@ def narrow_rings(
     the neck under it into a ring.
 
     A single narrow level is a line and not a ring, and a ring that is squeezed to
-    almost nothing is no ring either.
+    almost nothing is no ring either. Nor is one that was scaled by a negative number.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -377,6 +377,12 @@ def narrow_rings(
             return False, (
                 "Some points are not level with the points next to them, so the rings can't "
                 "be measured. Press Ctrl + Z until the lines round the model are level again"
+            )
+        if _has_flipped_level(obj, bm, tolerance):
+            return False, (
+                "A ring was scaled by a number below zero, so it is turned round and the rings next "
+                "to it are pinched to a point. Press Ctrl + Z until the lines round the model are "
+                "as they were, then scale by a number between 0 and 1"
             )
         found = lines = 0
         shut = False
@@ -401,12 +407,13 @@ def narrow_rings(
         if lines > 1:
             return False, (
                 "Some narrow lines have a wider line between them, so they don't make one ring. "
-                "Press Ctrl + Z, then scale one whole ring of faces"
+                "Press Ctrl + Z until they are as wide as before, then scale one whole ring of faces"
             )
         if lines:
             return False, (
                 "Only one line round the model is narrower than the parts above and below it. "
-                "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+                "A ring of faces has two. Press Ctrl + Z until the line is as wide as before, then "
+                "scale one whole ring of faces"
             )
         return False, _why_no_ring(profiles)
 
@@ -1070,6 +1077,41 @@ def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]]
             [([p.to_2d() for p in points], len(level)) for level, points in zip(levels, reach)]
         )
     return profiles
+
+
+def _has_flipped_level(obj, bm, tolerance: float) -> bool:
+    """Whether a level was scaled by a negative number, which turns it half round its middle.
+
+    Its width is that of a good ring, but the edges to the levels next to it now cross in
+    the middle. So most edges between two levels end on the other side from where they start.
+    """
+    matrix = _without_rotation(obj)
+    at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
+    for part in _groups(set(at)):
+        size = max(max(axis) - min(axis) for axis in zip(*(at[vert] for vert in part)))
+        level_height = min(tolerance, 0.01 * size)
+        levels = []
+        for vert in sorted(part, key=lambda vert: at[vert].z):
+            if levels and at[vert].z - at[levels[-1][0]].z <= level_height:
+                levels[-1].append(vert)
+            else:
+                levels.append([vert])
+        level_of, side = {}, {}
+        for number, level in enumerate(levels):
+            middle = sum((at[vert].to_2d() for vert in level), Vector((0.0, 0.0))) / len(level)
+            for vert in level:
+                level_of[vert] = number
+                side[vert] = at[vert].to_2d() - middle
+        edges: dict[tuple[int, int], list[bool]] = {}
+        for vert in part:
+            for edge in vert.link_edges:
+                other = edge.other_vert(vert)
+                if level_of.get(other, -1) > level_of[vert]:
+                    crosses = side[vert].dot(side[other]) < 0
+                    edges.setdefault((level_of[vert], level_of[other]), []).append(crosses)
+        if any(len(found) > 2 and sum(found) > len(found) / 2 for found in edges.values()):
+            return True
+    return False
 
 
 def _without_rotation(obj) -> Matrix:
