@@ -40,15 +40,13 @@ const LINKS: { href: string; label: string; icon: (p: IconProps) => React.ReactN
  * phones (within thumb reach). Pages using it should leave room at the bottom
  * on small screens (`pb-24 md:pb-…`).
  *
- * `docked` is for a page that fills the window in a flex column and does not scroll. The tab bar is then the last
- * item of the column instead of lying over the page. On a phone on its side the top bar goes, because the tab bar has
- * the same links and the picture needs the height.
+ * A lesson does not have it: `lesson/TopLine.tsx` is the only bar at the top there.
  */
-export default function SiteNav({ active, children, tabs = true, docked = false }: { active?: string; children?: React.ReactNode; tabs?: boolean; docked?: boolean }) {
+export default function SiteNav({ active, children, tabs = true }: { active?: string; children?: React.ReactNode; tabs?: boolean }) {
   return (
     <>
-      <header className={`shrink-0 bg-head pt-[env(safe-area-inset-top)] ${docked ? "max-md:beside:hidden" : ""}`}>
-        <div className={`mx-auto flex h-12 w-full items-center ${docked ? "" : "max-w-6xl"} justify-between gap-3 px-5`}>
+      <header className="shrink-0 bg-head pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-between gap-3 px-5">
           <Logo />
           <div className="flex h-full items-center gap-5">
             <nav className="hidden h-full items-end gap-0.5 text-sm md:flex" aria-label="Main">
@@ -71,7 +69,7 @@ export default function SiteNav({ active, children, tabs = true, docked = false 
       {tabs && (
         <nav
           aria-label="Main"
-          className={`md:hidden border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] ${docked ? "order-last shrink-0" : "fixed bottom-0 inset-x-0 z-40"}`}
+          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] md:hidden"
         >
           <ul className="grid grid-cols-3">
             {LINKS.map((l) => {

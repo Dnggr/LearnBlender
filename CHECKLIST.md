@@ -22,11 +22,11 @@
 - [x] Done when: a correct bench passes, and the table from the steps does not
 - [ ] Done when: the live site ticks the lesson off
 
-### Blender look
+### Lesson screen
 
-From `docs/design/blearn-ui-designs.pdf`.
-
-- [x] Designs 1 to 20: 1 Solid view, 2 Edit Mode view, 3 the mode follows the step, 4 ghost of the finished shape, 5 tap a part and it builds itself, 6 a bar to drag, 7 actions light up, 8 keys shown, 9 before and after, 10 the main move repeats, 11 then it is your turn, 12 laid out like Blender, 13 the phone's sheet, 14 parts as a list, 15 steps on a timeline, 16 Blender's greys, 17 a card that points at the part, 18 a round menu, 19 tools on the left edge, 20 a hint line
+- [x] The model looks as it does in Blender, and tapping a part plays how it is made (from `docs/design/blearn-ui-designs.pdf`)
+- [x] One screen per step: the model, what to do now, Back and Next. It replaced the tool column, the tabs, the timeline, the sheet, the round menu and the before and after view of those designs
+- [ ] Try the minimal lesson screen on a real phone, also in Safari
 
 ### Deploying
 
@@ -66,14 +66,13 @@ In a real Blender 5.2 window:
 Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
 
 - Q-6, R-2: the zip still opens `http://localhost:3000`. There is no deployed address yet; see Deploying. The build now warns.
-- Q-9: on short, wide windows, opening a part card scrolls the model partly out of view. Needs a layout for that shape.
 - Q-10: Send to site sends the last Check, even if the scene changed since. By plan.
 - Q-11, R-9: a leftover bench named Bench passes for a new one. The lesson now warns about it, but the checker can't tell them apart.
 - Q-13: the first request for an unknown lesson returns HTTP 200 instead of 404. Next.js behaviour. The page itself is fixed.
 - Q-14: without JavaScript the lesson page stays on "Loading the lesson…". Needs a change to how the page is rendered.
-- Q-15: the model can't be turned from the keyboard, focus is lost after hint 3 and after "Finished model", and the bottom nav can cover a focused control. Esc is fixed. Good early Phase 2 work.
+- Q-15: the model can't be turned from the keyboard, and the bottom nav can cover a focused control on the pages that have it. The rest is fixed.
 - Q-16: the mouse wheel over the viewer zooms instead of scrolling the page. Normal for a 3D viewer.
-- Q-18: at 200% zoom little text is visible beside the pinned viewer. Needs the same layout work as Q-9.
+- Q-18: at 200% zoom little text is visible under the model. It scrolls, and Back and Next stay in view.
 - X-3: after four lost WebGL contexts the viewer stops until the page is reloaded, even if each recovery worked. On a graphics card shared with Blender over a long session, "This device can't show the 3D model" can be wrong. Count only losses that come close together, or offer Try again.
 - X-5: `sync:check` compares the files inside the zip with a saved list, but not the zip's own bytes. Committing the new list without the new zip passes. Store the zip's SHA-256 in the list as well.
 - R-13: scale inherited from a scaled parent passes. Harmless here; decide before the export lessons.
@@ -89,13 +88,8 @@ Small gaps left from the task reviews:
 - The verdict on `/r` is not announced to screen readers.
 - The viewer can leak if it fails halfway through starting, and does not free textures. Needed once models have textures.
 - A drag that starts on a dot does not turn the model.
-- The Lesson link in the navigation is fixed to 2-03. Fix it with the second lesson.
 - A flat table whose faces point the wrong way passes the backrest check. It belongs in a separate rule for flipped faces.
-- The "See the bench in 3D" wording is built from the exercise object's name in lower case. It reads well for Bench. Check it with each new lesson.
-- On steps 6 to 8, opening "Corner square" from the parts list shows step 5's model with the "See finished model" button. Pressing it forgets the saved step. Closing the card keeps it.
-- On a phone, closing a card that was opened from the parts list returns to the list, not to the step text.
-- No automated test covers the bench view and the step walkthrough together. The browser scripts used for those checks are not in the repo.
-- `Icon.Back` in `web/src/components/ui.tsx` is no longer used.
+- No automated test covers the lesson screen in a browser. The browser scripts used for those checks are not in the repo.
 - The extension is still version 0.1.0 although its checks changed from four to five. Raise the version before the first public release.
 - `PLAN.md` still describes the exercise as a table with four rules, and the improvements plan in `docs/superpowers/plans/` still gives the backrest limit as 25%. The lesson uses a bench, five rules and a 20% limit.
 
@@ -108,12 +102,12 @@ Done:
 - S-1: "Your turn" is a bench, and the table from the steps fails its checks
 - S-3, done another way: each hotspot lists the models it is true for, and a web test asserts that every step has a part to tap
 - S-4, in part: Back and Next buttons, and the lesson remembers the step
-- S-7: part cards start with numbered actions, then the reason
-- S-8: the lesson says above step 1 what is needed on the PC, and the extension page says to open it there
-- S-17: the Table top card says the slab's cuts were made for the learner
-- S-18: Top, Front, Below and Reset buttons beside the model
-- S-6: the whole part that is chosen turns orange
-- S-10: tapping a part plays how it is made, with the extrude between steps 5 and 6, and Compare shows a step beside the one before
+- S-7: a part shows its actions one at a time, then the reason
+- S-8: the start of a lesson says what is needed on the PC, and the extension page says to open it there
+- S-17: the Table top part says the slab's cuts were made for the learner
+- S-18: every step shows the model from its own side, and a button resets the view
+- S-6: the parts that are selected turn orange
+- S-10: tapping a part plays how it is made, and arriving on a step plays what it changes
 
 Do these first:
 

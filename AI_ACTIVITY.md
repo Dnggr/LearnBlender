@@ -381,3 +381,22 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - The browser checks of task 6 were run again and pass. A throwaway lesson with all three select modes was tried in Chrome at 1280 x 800 and 360 x 740: each step, Compare, and each part's animation. The crash was seen there on a build without the fix.
 - Lessons 2-04 and 2-05 were walked through at both sizes, with Compare and every animation, without errors.
 - Not tested: a real phone, Safari, Firefox and a screen reader.
+
+## 2026-12-25: A minimal lesson screen
+
+**Built**
+
+- A lesson is now one screen at a time: start, one per step, common mistakes, your turn and review. Each has the model, what to do now, Back and Next. A list of all screens opens from the name of the screen.
+- Arriving on a step plays what it changes. Tapping a number plays how that part is made at once. The text area then shows one action at a time with its keys, and nothing lies over the model.
+- Numbers that would overlap on a phone move apart. A line under the picture says they can be tapped, until the learner does so.
+- With reduced motion a part also starts at once, and goes from action to action in steps.
+
+**Removed**
+
+- The tool column (Wire, Ghost, Compare and the views), the round menu, the step timeline, the three tabs and the side panel, the list of parts, the phone's sheet, the card over the picture, the hint line, and the keys on the picture. The owner found the controls too complicated, so they are gone instead of moved.
+
+**Tested**
+
+- Every number of the five lessons was tapped in Chrome at five window sizes from 360x640 to 1280x800, and every screen was opened. Reduced motion was tried at 360x740 and 1280x800. The whole flow was also done with only the keyboard.
+- 33 pictures of the model in lesson 2-03, one per step and part action, are the same as before to the last byte.
+- Not tested: a real phone, Safari, Firefox and a screen reader.
