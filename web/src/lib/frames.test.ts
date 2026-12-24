@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildUrl, exerciseFrame, frameBefore, frameForStep } from "./frames";
+import { buildUrl, exerciseFrame, frameBefore, frameForStep, type SelectMode } from "./frames";
 import { getLesson } from "./lessons";
 
 const lesson = getLesson("2-03-extrude")!;
@@ -38,6 +38,19 @@ describe("frames", () => {
     expect(frameBefore(switched, "s3")).toEqual({ model: "slab", mode: "edit", selectMode: "vertex", select: [], view: "above" });
     // The same select mode twice is still the same picture.
     expect(frameBefore(switched, "s4")).toBeNull();
+  });
+
+  it("frameBefore counts edge and face mode as the same while nothing is selected", () => {
+    const compared = (before: SelectMode, now: SelectMode, select: string[] = []) => {
+      const modes: Record<string, SelectMode> = { s2: before, s3: now };
+      const steps = lesson.steps.map((step) => (modes[step.id] ? { ...step, selectMode: modes[step.id], select } : step));
+      return frameBefore({ ...lesson, steps }, "s3");
+    };
+    expect(compared("edge", "face")).toBeNull();
+    expect(compared("face", "edge")).toBeNull();
+    // Selected edges are thicker in edge mode, and vertex mode has dots.
+    expect(compared("edge", "face", ["feet"])).toMatchObject({ selectMode: "edge" });
+    expect(compared("vertex", "face")).toMatchObject({ selectMode: "vertex" });
   });
 
   it("frameForStep gives the select mode of a step that has one, and no other key for one that has not", () => {
