@@ -467,6 +467,49 @@ class RuleTests(unittest.TestCase):
                 self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.1), expected)
                 self.assertEqual(rules.top_parts(bpy.context, "Wall", 4), (True, ""))
 
+    def test_top_parts_min_height_ignores_slanted_tips(self):
+        """A tip that slopes belongs to its own part. It is not the next level down."""
+        high = (False, "The parts at the top rise only 0.20 m, needs at least 0.3 m")
+        for drop in (0.02, 0.05, 0.1, 0.19):
+            for lines in (0, 3):  # lines across a slanted top make faces that don't touch the highest edge
+                for turn in TURNS:
+                    with self.subTest((drop, lines, turn)):
+                        scenes.reset()
+                        wall = scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6), rotation_z=turn)
+                        bm = bmesh.new()
+                        bm.from_mesh(wall.data)
+                        for vert in bm.verts:
+                            if vert.co.z > 1 and any(abs(vert.co.x - x) < 1e-4 for x in WALL_CUTS[1::2]):
+                                vert.co.z -= drop
+                        across = [
+                            edge
+                            for edge in bm.edges
+                            if all(vert.co.z > 0.905 for vert in edge.verts)
+                            and abs(edge.verts[0].co.x - edge.verts[1].co.x) > 0.1
+                        ]
+                        self.assertEqual(len(across), 8)
+                        if lines:
+                            bmesh.ops.subdivide_edges(bm, edges=across, cuts=lines)
+                        bm.to_mesh(wall.data)
+                        bm.free()
+                        self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.2), (True, ""))
+                        self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.3), high)
+
+    def test_top_parts_min_height_measures_a_zigzag(self):
+        """Ridges with only slopes between them rise as far as the valleys are deep."""
+        for depth, expected in (
+            (0.05, (False, "The parts at the top rise only 0.05 m, needs at least 0.1 m")),
+            (0.2, (True, "")),
+        ):
+            with self.subTest(depth):
+                scenes.reset()
+                wall = scenes.make_battlements(WALL_CUTS, ())
+                for vert in wall.data.vertices:
+                    if vert.co.z > 0.5 and any(abs(vert.co.x - x) < 1e-4 for x in WALL_CUTS[1::2]):
+                        vert.co.z -= depth
+                wall.data.update()
+                self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.1), expected)
+
     def test_top_parts_ignore_loose_vertices(self):
         mesh = scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6)).data
         mesh.vertices.add(1)
@@ -870,8 +913,8 @@ CLOSED_IN_MIDDLE = '"Half" is closed in the middle, but a half needs its open si
 GAP = 'The open side of "Half" does not reach the middle, so there is a gap between the two halves'
 OVERLAP = 'The open side of "Half" lies past the middle, so the two halves overlap'
 PARTLY = (
-    'Some points on the open side of "Half" are not in the middle, '
-    "so the two halves don't close there"
+    'The open side of "Half" has points that are not in the middle, '
+    "or a face next to it is missing"
 )
 INNER = 'At least one face of "Half" lies flat in the middle, hidden between the two halves'
 
@@ -930,7 +973,8 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(
             self.failures(axis="X"),
             {
-                "modifier": "The Mirror modifier mirrors along Y, needs X only",
+                "modifier": "The Mirror modifier mirrors along Y, needs X only. "
+                "In its row called Axis, click the letters until only X is highlighted",
                 "one_side": BOTH_SIDES,
                 "joined": OVERLAP,
             },
@@ -940,11 +984,13 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(rules.mirror_modifier(bpy.context, HALF, axis="XY"), (True, ""))
         self.assertEqual(
             rules.mirror_modifier(bpy.context, HALF, axis="Y"),
-            (False, "The Mirror modifier mirrors along X and Y, needs Y only"),
+            (False, "The Mirror modifier mirrors along X and Y, needs Y only. "
+                "In its row called Axis, click the letters until only Y is highlighted"),
         )
         self.assertEqual(
             rules.mirror_modifier(bpy.context, HALF, axis="XZ"),
-            (False, "The Mirror modifier mirrors along X and Y, needs X and Z only"),
+            (False, "The Mirror modifier mirrors along X and Y, needs X and Z only. "
+                "In its row called Axis, click the letters until only X and Z are highlighted"),
         )
 
     def test_mirror_modifier_missing_or_doubled(self):
@@ -957,7 +1003,11 @@ class MirrorTests(unittest.TestCase):
         obj.modifiers.new("Mirror", "MIRROR")
         self.assertEqual(
             rules.mirror_modifier(bpy.context, HALF),
-            (False, '"Half" has 2 Mirror modifiers, needs 1'),
+            (
+                False,
+                '"Half" has 2 Mirror modifiers, needs 1. '
+                "Click the X in the top row of a panel you don't need",
+            ),
         )
 
     def test_mirror_modifier_axis(self):
@@ -973,14 +1023,17 @@ class MirrorTests(unittest.TestCase):
                 obj.modifiers[0].use_axis = axes
                 self.assertEqual(
                     rules.mirror_modifier(bpy.context, HALF),
-                    (False, f"The Mirror modifier mirrors along {found}, needs X only"),
+                    (False, f"The Mirror modifier mirrors along {found}, needs X only. "
+                "In its row called Axis, click the letters until only X is highlighted"),
                 )
 
     def test_mirror_modifier_settings(self):
         target = scenes.add_object("Empty")
         for setting, value, detail in (
-            ("show_viewport", False, "The Mirror modifier is switched off in the viewport"),
-            ("show_in_editmode", False, "The Mirror modifier is switched off in Edit Mode"),
+            ("show_viewport", False, "The Mirror modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel"),
+            ("show_in_editmode", False, "The Mirror modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"),
             (
                 "mirror_object",
                 target,
@@ -995,12 +1048,13 @@ class MirrorTests(unittest.TestCase):
             (
                 "use_mirror_merge",
                 False,
-                "Merge is off in the Mirror modifier, so the two halves touch but are not joined",
+                "Merge is off in the Mirror modifier, so the two halves touch but are not joined. "
+                "Tick Merge in its panel",
             ),
             (
                 "merge_threshold",
                 0.5,
-                "The Merge distance of the Mirror modifier is 0.5 m. "
+                "The number beside Merge in the Mirror panel is 0.5 m. "
                 "Set it to 0.001 m, so only the points in the middle are joined",
             ),
         ):
@@ -1029,7 +1083,7 @@ class MirrorTests(unittest.TestCase):
 
     def test_one_side_tolerance_and_loose_points(self):
         obj = scenes.make_half()
-        self.move(obj, lambda co: co.x < 0.001, -0.0009)
+        self.move(obj, lambda co: co.x < 0.001, -0.0004)
         self.assertEqual(self.failures(), {})
         self.move(obj, lambda co: co.x < 0.001, -0.0002)
         self.assertEqual(self.failures(), {"one_side": BOTH_SIDES, "joined": OVERLAP})
@@ -1060,7 +1114,7 @@ class MirrorTests(unittest.TestCase):
         for side in (1, -1):
             for start, expected in (
                 (0.03, {"joined": GAP}),
-                (0.0011, {"joined": GAP}),
+                (0.0006, {"joined": GAP}),
                 (-0.03, {"one_side": BOTH_SIDES, "joined": OVERLAP}),
             ):
                 with self.subTest(side=side, start=start):
@@ -1079,6 +1133,34 @@ class MirrorTests(unittest.TestCase):
                     obj = scenes.make_half(side=side)
                     self.move(obj, lambda co: abs(co.x) < 0.001 and co.z > 0.5, offset * side)
                     self.assertEqual(self.failures(), expected)
+
+    def test_passes_only_when_merge_joins_the_halves(self):
+        """Merge joins points up to 1 mm apart, and a point and its copy are twice as far apart as the point is out."""
+        for offset in (0.0, 0.0002, 0.0004, 0.0006, 0.0009, 0.002):
+            for side in (1, -1):
+                with self.subTest(offset=offset, side=side):
+                    scenes.reset()
+                    obj = scenes.make_half(side=side)
+                    self.move(obj, lambda co: abs(co.x) < 0.001 and co.z < 0.5, offset * side)
+                    shown = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+                    bm = bmesh.new()
+                    bm.from_mesh(shown.to_mesh())
+                    closed = all(len(edge.link_faces) == 2 for edge in bm.edges)
+                    bm.free()
+                    self.assertEqual(closed, offset < 0.0005)
+                    self.assertEqual(rules.mirror_joined(bpy.context, HALF), (True, "") if closed else (False, PARTLY))
+
+    def test_missing_face_next_to_the_open_side(self):
+        """The hole and the open side are then one loop, and the halves do meet."""
+        obj = scenes.make_half()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        under = [face for face in bm.faces if all(vert.co.z < 0.001 and vert.co.x < 0.3 for vert in face.verts)]
+        self.assertEqual(len(under), 1)
+        bmesh.ops.delete(bm, geom=under, context="FACES")
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {"joined": PARTLY})
 
     def test_other_holes_are_not_judged(self):
         obj = scenes.make_half()
@@ -1135,6 +1217,27 @@ class MirrorTests(unittest.TestCase):
                     self.assertEqual(
                         self.parts(mirrored, min_height=0.3),
                         (False, "The parts at the top rise only 0.20 m, needs at least 0.3 m"),
+                    )
+
+    def test_sharpened_prongs_keep_their_height(self):
+        """A trident with 0.5 m prongs, each sharpened by lowering its outer top edge."""
+        for width, drop in ((0.1, 0.1), (0.1, 0.15), (0.1, 0.2), (0.15, 0.2), (0.2, 0.2)):
+            for side in (1, -1):
+                with self.subTest(width=width, drop=drop, side=side):
+                    scenes.reset()
+                    obj = scenes.make_half((0, 2), side=side)
+                    for vert in obj.data.vertices:
+                        x, top = abs(vert.co.x), vert.co.z > 1
+                        if x > 0.5:
+                            vert.co.x = (0.4 + width) * side
+                        if top:
+                            vert.co.z = 1.4 - (drop if abs(x - 0.2) < 1e-4 or x > 0.5 else 0)
+                    obj.data.update()
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.parts(3, min_height=0.2), (True, ""))
+                    self.assertEqual(
+                        self.parts(3, min_height=0.6),
+                        (False, "The parts at the top rise only 0.50 m, needs at least 0.6 m"),
                     )
 
     def test_top_parts_with_modifiers_counts_what_is_shown(self):
