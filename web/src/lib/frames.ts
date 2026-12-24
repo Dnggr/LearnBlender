@@ -42,7 +42,8 @@ export function frameBefore(lesson: Lesson, stepId: string): Frame | null {
   const index = lesson.steps.findIndex((s) => s.id === stepId);
   if (index < 1) return null;
   const [before, now] = [index - 1, index].map((i) => frameForStep(lesson, lesson.steps[i].id));
-  const same = before.model === now.model && before.mode === now.mode && before.select.join() === now.select.join();
+  const same =
+    before.model === now.model && before.mode === now.mode && before.selectMode === now.selectMode && before.select.join() === now.select.join();
   return same ? null : before;
 }
 

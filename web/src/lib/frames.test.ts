@@ -31,6 +31,15 @@ describe("frames", () => {
     expect(frameBefore(lesson, "s4")).toBeNull();
   });
 
+  it("frameBefore compares two steps that differ only in select mode", () => {
+    const modes: Record<string, "vertex" | "edge"> = { s2: "vertex", s3: "edge", s4: "edge" };
+    const steps = lesson.steps.map((step) => (modes[step.id] ? { ...step, selectMode: modes[step.id] } : step));
+    const switched = { ...lesson, steps };
+    expect(frameBefore(switched, "s3")).toEqual({ model: "slab", mode: "edit", selectMode: "vertex", select: [], view: "above" });
+    // The same select mode twice is still the same picture.
+    expect(frameBefore(switched, "s4")).toBeNull();
+  });
+
   it("frameForStep gives the select mode of a step that has one, and no other key for one that has not", () => {
     const steps = lesson.steps.map((step) => (step.id === "s5" ? { ...step, selectMode: "face" as const } : step));
     expect(frameForStep({ ...lesson, steps }, "s5").selectMode).toBe("face");
