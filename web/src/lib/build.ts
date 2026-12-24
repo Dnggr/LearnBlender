@@ -242,14 +242,24 @@ export function movedFaces(build: Build, from: Positions, to: Positions): { from
     .filter((move) => Math.hypot(...move.from.map((value, axis) => move.to[axis] - value)) > MIN_MOVE);
 }
 
+/** The vertices of every part in the named groups: round each face, at the two ends of each edge, or a vertex alone. */
+function groupParts(build: Build, groups: string[]): number[][] {
+  return groups.flatMap((name): number[][] => {
+    if (Object.hasOwn(build.groups, name)) return build.groups[name].map((face) => build.faces[face]);
+    if (build.edgeGroups && Object.hasOwn(build.edgeGroups, name)) return build.edgeGroups[name];
+    if (build.vertexGroups && Object.hasOwn(build.vertexGroups, name)) return build.vertexGroups[name].map((vertex) => [vertex]);
+    throw new Error(`The model has no group named "${name}"`);
+  });
+}
+
 /**
  * The areas where something changes between two shapes, each as a flat list of points (x, y, z) round it: every
- * selected face and every edge that moves, over the whole way from its place in `from` to that in `to`.
+ * selected face, edge and vertex, and every edge that moves, over the whole way from its place in `from` to that in `to`.
  */
 export function changedAreas(build: Build, from: Positions, to: Positions, selected: string[]): number[][] {
   const way = (vertices: number[]) =>
     [from, to].flatMap((positions) => vertices.flatMap((vertex) => [0, 1, 2].map((axis) => positions[vertex * 3 + axis])));
-  return [...[...groupFaces(build, selected)].map((face) => build.faces[face]), ...movedEdges(build, from, to)].map(way);
+  return [...groupParts(build, selected), ...movedEdges(build, from, to)].map(way);
 }
 
 /** Where to point for a part: the middle of its drawn face that is nearest to `at`. Null when none of them is drawn yet. */

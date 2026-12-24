@@ -260,6 +260,29 @@ describe("changedAreas", () => {
   it("is empty when nothing is selected and nothing moves", () => {
     expect(changedAreas(real, slab, slab, [])).toEqual([]);
   });
+
+  it("is each selected edge and each selected vertex too, over its way", () => {
+    const grouped = smallGrouped();
+    const [folded, open] = [shapePositions(grouped, "folded"), shapePositions(grouped, "open")];
+    // Two edges, two vertices and a face, each at its place in the one shape and then in the other.
+    expect(changedAreas(grouped, open, open, ["rim", "tips", "left"])).toEqual([
+      [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0],
+      [2, 0, 0, 1, 0, 0, 2, 0, 0, 1, 0, 0],
+      [2, 0, 0, 2, 0, 0],
+      [2, 1, 0, 2, 1, 0],
+      [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0],
+    ]);
+    expect(changedAreas(grouped, folded, open, ["tips"]).slice(0, 2)).toEqual([
+      [1, 0, 0, 2, 0, 0],
+      [1, 1, 0, 2, 1, 0],
+    ]);
+  });
+
+  it("does not know a group that the model does not have", () => {
+    const grouped = smallGrouped();
+    const open = shapePositions(grouped, "open");
+    expect(() => changedAreas(grouped, open, open, ["rim", "wheels"])).toThrow(/"wheels"/);
+  });
 });
 
 describe("partPoint", () => {

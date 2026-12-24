@@ -191,7 +191,7 @@ export function createModel(pixelRatio: number) {
       faces.material.depthWrite = !wire;
       setOutlineWidth();
     },
-    /** Where faces are selected or move between the two looks: points round each place, over the whole way. */
+    /** Where something is selected or moves between the two looks: points round each place, over the whole way. */
     changes(): number[][] {
       if (!build || !shown) return [];
       const { look, to = look } = shown;
