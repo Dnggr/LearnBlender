@@ -9,6 +9,7 @@ from contextlib import contextmanager
 
 import bmesh
 from mathutils import Vector
+from mathutils.geometry import intersect_line_line
 
 # (ok, detail). detail is "" when ok, else one sentence for the user.
 Result = tuple[bool, str]
@@ -108,12 +109,62 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
         )
 
 
+def sunken_panels(context, name: str, count: int) -> Result:
+    """Count the flat areas that lie deeper than everything around them.
+
+    See _sunken_panels for what counts. They may be on any side of the object.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        if _count_crossed_faces(obj, bm):
+            return False, "Some faces are folded over, so the panels can't be counted"
+        found = len(_sunken_panels(obj, bm))
+        if found == count:
+            return OK
+        panels = "1 sunken panel" if found == 1 else f"{found} sunken panels"
+        return False, f"Has {panels}, needs {count}"
+
+
+def panel_depth(context, name: str, depth: float, tolerance: float = 0.01) -> Result:
+    """Every sunken panel must be `depth` metres deep. sunken_panels checks how many there are."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        if _count_crossed_faces(obj, bm):
+            return False, "Some faces are folded over, so the panels can't be measured"
+        depths = _sunken_panels(obj, bm)
+        if not depths:
+            return False, "There is no sunken panel to measure"
+        worst = max(depths, key=lambda found: abs(found - depth))
+        # The small extra keeps a rounding error from failing a panel exactly at the limit.
+        if abs(worst - depth) <= tolerance + 1e-5:
+            return OK
+        panel = "The panel is" if len(depths) == 1 else "At least one panel is"
+        return False, f"{panel} {worst:.3f} m deep, needs {depth:.3f} m"
+
+
+def no_crossed_faces(context, name: str) -> Result:
+    """No face may have edges that cross each other, as an inset that is too wide makes."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        crossed = _count_crossed_faces(obj, bm)
+        if crossed == 0:
+            return OK
+        faces = "1 face is" if crossed == 1 else f"{crossed} faces are"
+        return False, f"{faces} folded over, with edges that cross"
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
     "no_ngons": no_ngons,
     "ground_contacts": ground_contacts,
     "top_coverage": top_coverage,
+    "sunken_panels": sunken_panels,
+    "panel_depth": panel_depth,
+    "no_crossed_faces": no_crossed_faces,
 }
 
 
@@ -181,3 +232,87 @@ def _count_groups(verts: set) -> int:
                     remaining.remove(other)
                     stack.append(other)
     return groups
+
+
+def _sunken_panels(obj, bm, parallel: float = 0.999, flat: float = 0.001) -> list[float]:
+    """The depth in metres of each sunken panel.
+
+    A panel is one or more joined faces in one plane, with a wall that rises
+    from every edge around them. The depth is how high those walls climb, up to
+    the next face that is parallel to the panel. A wall may be slanted or cut
+    into several faces.
+    """
+    matrix = obj.matrix_world
+    at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
+    normals = {face: _area_normal([at[vert] for vert in face.verts]) for face in bm.faces}
+    # Which side is the outside: a mirrored or inside out mesh has its normals reversed.
+    middle = sum(at.values(), Vector((0.0, 0.0, 0.0))) / len(at)
+    volume = sum((at[face.verts[0]] - middle).dot(normal) for face, normal in normals.items())
+    outside = -1.0 if volume < 0 else 1.0
+    # Folded faces without area have no direction. They count as walls.
+    normals = {
+        face: normal.normalized() * outside if normal.length > 1e-8 else Vector((0.0, 0.0, 0.0))
+        for face, normal in normals.items()
+    }
+
+    depths = []
+    seen = set()
+    for start in bm.faces:
+        if start in seen or normals[start].length == 0:
+            continue
+        up, origin = normals[start], at[start.verts[0]]
+
+        def heights(face):
+            return [(at[vert] - origin).dot(up) for vert in face.verts]
+
+        def in_plane(face):
+            return normals[face].dot(up) > parallel and all(abs(h) <= flat for h in heights(face))
+
+        floor = _spread([start], in_plane)
+        seen |= floor
+        edges = {edge for face in floor for edge in face.edges}
+        around = {face for edge in edges for face in edge.link_faces} - floor
+        if not around or any(edge.is_boundary for edge in edges):
+            continue
+        if any(min(heights(face)) < -flat for face in around):
+            continue
+        walls = _spread(around, lambda face: abs(normals[face].dot(up)) <= parallel)
+        depth = max(max(heights(face)) for face in walls)
+        if depth > flat:  # an extrude that was cancelled leaves walls without height
+            depths.append(depth)
+    return depths
+
+
+def _spread(start, belongs: Callable) -> set:
+    """The faces in `start`, and every face joined to them by edges that `belongs`."""
+    found = set(start)
+    stack = list(found)
+    while stack:
+        for edge in stack.pop().edges:
+            for other in edge.link_faces:
+                if other not in found and belongs(other):
+                    found.add(other)
+                    stack.append(other)
+    return found
+
+
+def _count_crossed_faces(obj, bm) -> int:
+    matrix = obj.matrix_world
+    return sum(_crosses_itself([matrix @ vert.co for vert in face.verts]) for face in bm.faces)
+
+
+def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
+    """Whether two edges of a face cross. Edges that only touch at an end do not."""
+    edges = list(zip(corners, corners[1:] + corners[:1]))
+    for i, (a, b) in enumerate(edges):
+        for c, d in edges[i + 2 :]:
+            nearest = intersect_line_line(a, b, c, d)
+            if nearest is None:  # parallel, or an edge without length
+                continue
+            on_first, on_second = nearest
+            if (on_first - on_second).length <= 1e-5 and all(
+                margin < (point - start).dot(end - start) / (end - start).length_squared < 1 - margin
+                for point, start, end in ((on_first, a, b), (on_second, c, d))
+            ):
+                return True
+    return False
