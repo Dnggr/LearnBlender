@@ -67,7 +67,7 @@ Checks nobody has done:
 For the owner to decide:
 
 - [ ] A licence (GPL-3.0-or-later was recommended)
-- [ ] Deploy the site, then put its address in `blearn.config.json` and build the extension again
+- [ ] The site is deployed at https://web-kappa-ashen-47.vercel.app. Put that address in `blearn.config.json` and build the extension again
 - [ ] Should a level stay locked until the one before is passed? (all are open now)
 - [ ] Should a Diffuse BSDF pass the shader nodes exercise? (it does now)
 - [ ] Should parts be numbered from 1 on every step? (they keep one number through the lesson now)

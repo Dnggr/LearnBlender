@@ -6,7 +6,7 @@
 
 - [x] Create the repo with `.gitignore`, `README.md`, `CHECKLIST.md`, `ARCHITECTURE.md` and `AI_ACTIVITY.md`
 - [ ] Install Blender 5.2 LTS (5.3.1 is installed on the build PC)
-- [ ] Done when: an empty site is live on Vercel
+- [x] Done when: an empty site is live on Vercel
 
 ### Phase 1: One lesson, end to end
 
@@ -30,10 +30,10 @@
 
 ### Deploying
 
-Until this is done, Send to site only works on the build PC.
+The site is live at https://web-kappa-ashen-47.vercel.app. On 2026-12-24 it served the home page, the resources page and the same zip as `main`. The zip there still opens localhost, so Send to site only works on the build PC until the rest is done. It needs Blender, so do it on the build PC, in one commit.
 
-- [ ] Create the Vercel project with root directory `web/` and deploy it
-- [ ] Put the deployed address in `blearn.config.json`
+- [x] Create the Vercel project with root directory `web/` and deploy it
+- [ ] Put `https://web-kappa-ashen-47.vercel.app` in `blearn.config.json`
 - [ ] Run `npm run build:extension` and see no warning about localhost
 - [ ] Commit the new zip and its file list, then deploy again
 
@@ -65,7 +65,7 @@ In a real Blender 5.2 window:
 
 Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
 
-- Q-6, R-2: the zip still opens `http://localhost:3000`. There is no deployed address yet; see Deploying. The build now warns.
+- Q-6, R-2: the zip still opens `http://localhost:3000`. The site is deployed, but the zip has not been built with its address; see Deploying. The build now warns.
 - Q-10: Send to site sends the last Check, even if the scene changed since. By plan.
 - Q-11, R-9: a leftover bench named Bench passes for a new one. The lesson now warns about it, but the checker can't tell them apart.
 - Q-13: the first request for an unknown lesson returns HTTP 200 instead of 404. Next.js behaviour. The page itself is fixed.

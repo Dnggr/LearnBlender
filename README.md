@@ -54,9 +54,9 @@ In Blender, open Edit > Preferences > Get Extensions, choose Install from Disk i
 
 ## Deploying
 
-Nothing is deployed yet, so `siteUrl` in `blearn.config.json` is `http://localhost:3000`. That address is built into the extension zip, so **Send to site only works on this PC** until you do this:
+The site is live at https://web-kappa-ashen-47.vercel.app, from a Vercel project whose root directory is `web/`. `siteUrl` in `blearn.config.json` is still `http://localhost:3000`. That address is built into the extension zip, so **Send to site only works on this PC** until you do this:
 
-1. Create the Vercel project and set its root directory to `web/`. Deploy it.
-2. Put the deployed address in `blearn.config.json`, starting with `https://`.
+1. Done: the Vercel project exists and is deployed.
+2. Put `https://web-kappa-ashen-47.vercel.app` in `blearn.config.json`.
 3. Run `npm run build:extension`. The warning about localhost should be gone.
 4. Commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`, then deploy again.
