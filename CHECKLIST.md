@@ -59,6 +59,7 @@ In a real Blender 5.2 window:
 - [ ] The exercise: select the three top faces along one long edge, E, 0.6, Enter: the backrest goes up. Rename to Bench: Check shows all five checks passing
 - [ ] Preferences > Get Extensions: the down arrow at the top right contains "Install from Disk..."; after installing, the Blearn tab appears
 - [ ] The lesson's Blender Manual link opens in a browser
+- [ ] Lessons 2-04 (inset) and 2-05 (loop cut): follow every step with the keys and the mouse, then build the exercise: Check shows all checks passing. Nobody has tried either by hand
 
 ## Bugs
 

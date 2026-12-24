@@ -329,3 +329,55 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 
 - Tested in Blender 5.2.6 LTS and 5.3.1.
 - The keys and mouse steps were checked in Blender's keymap, source and manual, not by hand.
+
+## 2026-12-24: Selected edges and vertices, and the select mode
+
+**Built**
+
+- A step or an action can name its select mode (`selectMode`: vertex, edge or face), and `build.json` can hold groups of edges and vertices (`edgeGroups`, `vertexGroups`). Before, a lesson could only select faces.
+- The viewer draws each mode as Blender does. Vertex mode has dots, and an edge fades from its selected end. Edge mode has thick orange edges and no dots. A face turns orange when all its edges or corners are selected.
+- When only the mode changes, the selection keeps what the new mode can hold. What is dropped does not come back.
+- `together` selects new parts all at once, as Alt + Click does with an edge loop.
+- `export_build` in `solutions/common.py` writes the new groups, and `assert_group_selected` proves each one against a selection made in Blender.
+- `npm run sync` refuses a selection that its mode can't hold, and a lesson that names the mode in some Edit Mode steps but not in others.
+- Fixed after review: face mode also coloured a face that nobody clicked when all its neighbours were selected. Two of the proofs refused correct bevels.
+
+**Tested**
+
+- 44 root tests and 187 web tests pass. 83 extension tests and `npm run solutions` pass in Blender 5.3.1 and 5.2.6 LTS, both in background mode. Lint and `npm run sync:check` are clean.
+- What a mode switch keeps was read from both Blender versions. Blender's own drawing of the three modes was looked at in 5.2.6.
+- 122 pictures of lesson 2-03, from before and after, are the same in every pixel.
+- The new selections were seen in Chrome at 1280 x 800 and 360 x 740 with a throwaway lesson. No real lesson uses them yet.
+- The production build was made in a copy of the site, because `node_modules` is a link in this working copy.
+- Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: The lesson list page
+
+**Built**
+
+- `/learn` lists the eight levels of the course with their lessons. Each row says whether the lesson is passed, and the next one is blue with "Do next". Nothing is locked. Levels without lessons say so.
+- Lessons in the navigation and the shortcut of the installed app go to this page. Both went to lesson 2-03 before.
+- Continue on the home page opens the first lesson that is not passed, and the count of passed lessons links to the list.
+
+**Tested**
+
+- 36 root tests and 163 web tests pass. Lint and `npm run sync:check` are clean. The production build passes with a temporary setting that is not committed, because `node_modules` is a link in this working copy.
+- The list, the home page and the lesson were opened in Chrome at 1280 x 800 and 360 x 740, with nothing passed and with 2-03 passed. The list was also tried with thirty made-up lessons and with the keyboard.
+- Not tested: a screen reader, a real phone, Safari and Firefox. The home page was not seen with more than one lesson.
+
+## 2026-12-25: Select modes joined with the card, the round menu and compare
+
+**Built**
+
+- The drawing of selected edges and vertices moved into `model.ts`, so each half of Compare shows its own step's selection.
+- Compare also works between two steps that differ only in select mode.
+- Fixed: the lesson page crashed. When a part's action selected a group of edges or vertices while the small card was open, the whole page was replaced by "This page couldn't load". The message of commit `f65fac7` only says that the card was not placed. No published lesson has such an action. The card now also keeps off selected edges and vertices.
+- The architecture notes describe the models and rules of lessons 2-04 and 2-05.
+
+**Tested**
+
+- 44 root tests and 229 web tests pass. Lint and `npm run sync:check` are clean. The production build passes with the same temporary setting. No Python changed, so the extension tests were not run.
+- 122 pictures of lesson 2-03, from before and after, are the same in every pixel.
+- The browser checks of task 6 were run again and pass. A throwaway lesson with all three select modes was tried in Chrome at 1280 x 800 and 360 x 740: each step, Compare, and each part's animation. The crash was seen there on a build without the fix.
+- Lessons 2-04 and 2-05 were walked through at both sizes, with Compare and every animation, without errors.
+- Not tested: a real phone, Safari, Firefox and a screen reader.
