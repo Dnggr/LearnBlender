@@ -10,6 +10,7 @@ NAME = "Table"
 MISSING = 'No object named "Table" in this scene'
 FLAT_TOP = "The highest part covers 100% of the object seen from above, needs 20% or less"
 TURNS = (0, 0.6, 1.5, 2.2)  # float noise differs with the rotation
+WALL_CUTS = (-0.7, -0.5, -0.3, -0.1, 0.1, 0.3, 0.5, 0.7)
 
 
 def mesh_rule_results():
@@ -19,6 +20,8 @@ def mesh_rule_results():
         "no_ngons": rules.no_ngons(bpy.context, NAME),
         "ground_contacts": rules.ground_contacts(bpy.context, NAME, count=4),
         "top_coverage": rules.top_coverage(bpy.context, NAME, at_most=0.2),
+        "top_parts": rules.top_parts(bpy.context, NAME, count=4),
+        "top_parts_even": rules.top_parts_even(bpy.context, NAME),
     }
 
 
@@ -61,6 +64,8 @@ class RuleTests(unittest.TestCase):
                 "no_ngons": rules.no_ngons,
                 "ground_contacts": rules.ground_contacts,
                 "top_coverage": rules.top_coverage,
+                "top_parts": rules.top_parts,
+                "top_parts_even": rules.top_parts_even,
             },
         )
 
@@ -303,6 +308,91 @@ class RuleTests(unittest.TestCase):
 
     def top_coverage(self, at_most=0.2):
         return rules.top_coverage(bpy.context, "Bench", at_most)
+
+    def wall_results(self):
+        """top_parts for 4 parts, then top_parts_even."""
+        return [
+            rules.top_parts(bpy.context, "Wall", 4),
+            rules.top_parts_even(bpy.context, "Wall"),
+        ]
+
+    def test_top_parts_ok_at_every_rotation(self):
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6), rotation_z=turn)
+                self.assertEqual(self.wall_results(), [(True, ""), (True, "")])
+
+    def test_top_parts_one_missing_at_the_end(self):
+        scenes.make_battlements(WALL_CUTS, (0, 2, 4))
+        self.assertEqual(
+            self.wall_results(),
+            [(False, "3 separate parts reach the full height, needs 4"), (True, "")],
+        )
+
+    def test_top_parts_one_missing_in_the_middle(self):
+        scenes.make_battlements(WALL_CUTS, (0, 2, 6))
+        self.assertEqual(
+            self.wall_results(),
+            [
+                (False, "3 separate parts reach the full height, needs 4"),
+                (False, "The gaps at the top are 0.20 m to 0.60 m wide, but should all be equally wide"),
+            ],
+        )
+
+    def test_top_parts_flat_top(self):
+        scenes.make_battlements(WALL_CUTS, ())
+        self.assertEqual(
+            self.wall_results(),
+            [
+                (False, "1 part reaches the full height, needs 4"),
+                (False, "Only 1 part reaches the full height, so there is no spacing to measure"),
+            ],
+        )
+
+    def test_top_parts_neighbours_are_one_part(self):
+        scenes.make_battlements(WALL_CUTS, (0, 1, 3, 5))
+        self.assertEqual(
+            self.wall_results()[0],
+            (False, "3 separate parts reach the full height, needs 4"),
+        )
+
+    def test_top_parts_one_higher_or_lower(self):
+        for height, found in ((0.3, "1 part reaches"), (0.1, "3 separate parts reach")):
+            with self.subTest(height):
+                scenes.reset()
+                scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6), heights={2: height})
+                self.assertEqual(
+                    self.wall_results()[0], (False, f"{found} the full height, needs 4")
+                )
+        scenes.reset()
+        scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6), heights={2: 0.205})
+        self.assertEqual(self.wall_results(), [(True, ""), (True, "")])
+
+    def test_top_parts_even_slid_cuts(self):
+        # All cuts moved the same way, so the gaps are still equal.
+        for slide, expected in (
+            (0.08, (False, "The parts at the top are 0.12 m to 0.28 m wide, but should all be equally wide")),
+            (0.005, (True, "")),
+        ):
+            for turn in TURNS:
+                with self.subTest((slide, turn)):
+                    scenes.reset()
+                    inner = [x + slide for x in WALL_CUTS[1:-1]]
+                    scenes.make_battlements([-0.7, *inner, 0.7], (0, 2, 4, 6), rotation_z=turn)
+                    self.assertEqual(self.wall_results(), [(True, ""), expected])
+
+    def test_top_parts_even_uses_the_difference(self):
+        inner = [x + 0.08 for x in WALL_CUTS[1:-1]]
+        scenes.make_battlements([-0.7, *inner, 0.7], (0, 2, 4, 6))
+        self.assertTrue(rules.top_parts_even(bpy.context, "Wall", difference=0.6)[0])
+        self.assertFalse(rules.top_parts_even(bpy.context, "Wall", difference=0.5)[0])
+
+    def test_top_parts_ignore_loose_vertices(self):
+        mesh = scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6)).data
+        mesh.vertices.add(1)
+        mesh.vertices[-1].co = (0, 0, 5)
+        self.assertEqual(self.wall_results(), [(True, ""), (True, "")])
 
     def test_rules_on_non_mesh(self):
         scenes.add_object(NAME)

@@ -108,12 +108,66 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
         )
 
 
+def top_parts(context, name: str, count: int, tolerance: float = 0.01) -> Result:
+    """Count the separate parts that reach the object's highest level.
+
+    Four equal battlements on a wall are 4, and a flat top is 1. A part that is
+    lower than the highest one does not count. The opposite of ground_contacts.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        found = len(_top_parts(obj, bm, tolerance))
+        if found == count:
+            return OK
+        parts = "1 part reaches" if found == 1 else f"{found} separate parts reach"
+        return False, f"{parts} the full height, needs {count}"
+
+
+def top_parts_even(
+    context, name: str, difference: float = 0.1, tolerance: float = 0.01
+) -> Result:
+    """Check that the parts top_parts counts stand in an even row.
+
+    They must all be equally wide, and so must the gaps between them. The parts
+    are measured along the row, so the object can be turned. `difference` is how
+    much narrower the narrowest may be than the widest: 0.1 is 10%.
+
+    Widths matter as well as gaps. Cuts that were made together and then slid
+    keep equal gaps, and only the first and last part show that they moved.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        parts = _top_parts(obj, bm, tolerance)
+        if len(parts) < 2:
+            return False, "Only 1 part reaches the full height, so there is no spacing to measure"
+        centers = [sum(part, Vector((0.0, 0.0, 0.0))) / len(part) for part in parts]
+        first = max(centers, key=lambda center: (center - centers[0]).length)
+        last = max(centers, key=lambda center: (center - first).length)
+        row = (last - first).normalized()
+        along = [[corner.dot(row) for corner in part] for part in parts]
+        spans = sorted((min(part), max(part)) for part in along)
+        widths = [end - start for start, end in spans]
+        gaps = [after[0] - before[1] for before, after in zip(spans, spans[1:])]
+        for what, sizes in (("parts at the top", widths), ("gaps at the top", gaps)):
+            smallest, largest = min(sizes), max(sizes)
+            if smallest < largest * (1 - difference):
+                return False, (
+                    f"The {what} are {smallest:.2f} m to {largest:.2f} m wide, "
+                    "but should all be equally wide"
+                )
+        return OK
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
     "no_ngons": no_ngons,
     "ground_contacts": ground_contacts,
     "top_coverage": top_coverage,
+    "top_parts": top_parts,
+    "top_parts_even": top_parts_even,
 }
 
 
@@ -168,16 +222,33 @@ def _area_normal(corners: list[Vector]) -> Vector:
 
 def _count_groups(verts: set) -> int:
     """Count groups of vertices joined by edges, using only the vertices given."""
+    return len(_groups(verts))
+
+
+def _groups(verts: set) -> list[list]:
+    """Split vertices into groups joined by edges, using only the vertices given."""
     remaining = set(verts)
-    groups = 0
+    groups = []
     while remaining:
-        groups += 1
+        groups.append([])
         stack = [remaining.pop()]
         while stack:
             vert = stack.pop()
+            groups[-1].append(vert)
             for edge in vert.link_edges:
                 other = edge.other_vert(vert)
                 if other in remaining:
                     remaining.remove(other)
                     stack.append(other)
     return groups
+
+
+def _top_parts(obj, bm, tolerance: float) -> list[list[Vector]]:
+    """The corners, in world space, of each separate part at the object's highest level.
+
+    Vertices without a face are ignored.
+    """
+    corners = {vert: obj.matrix_world @ vert.co for vert in bm.verts if vert.link_faces}
+    highest = max(corner.z for corner in corners.values())
+    top = {vert for vert, corner in corners.items() if highest - corner.z <= tolerance}
+    return [[corners[vert] for vert in group] for group in _groups(top)]
