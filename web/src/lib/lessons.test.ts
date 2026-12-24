@@ -3,10 +3,17 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseBuild } from "./build";
 import { buildUrl } from "./frames";
-import { exerciseName, getLesson, LESSONS, lessonNumber } from "./lessons";
+import { exerciseName, firstWords, getLesson, LESSONS, lessonNumber } from "./lessons";
 
 const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
 const sourceDir = fileURLToPath(new URL("../../../lessons", import.meta.url));
+
+describe("firstWords", () => {
+  it("cuts a long text after a word, without the punctuation there", () => {
+    expect(firstWords("In a new Blender file, first click", 5)).toBe("In a new Blender file…");
+    expect(firstWords("Press Tab again.", 5)).toBe("Press Tab again.");
+  });
+});
 
 describe("lessons", () => {
   it("has lesson 2-03-extrude with 5 checks and 3 hints", () => {

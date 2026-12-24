@@ -260,6 +260,28 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 **Tested**
 
 - 36 root tests and 139 web tests pass. Lint, the production build and `npm run sync:check` are clean. No lesson or Python file changed, so the extension tests were not run.
-- Contrast was calculated from the colours in the CSS: all text is at least 4.5 to 1.
-- The production build was opened in Chrome at 1280 x 800 and 360 x 740: every page, a passed and a failed result, a part being played, and Tab through every control. The viewer's tools were also checked with a browser text size of 20 and 24 px.
+- Contrast was calculated from the colours in the CSS: text is at least 4.5 to 1, except two kinds that are faded on purpose: disabled buttons (40% opacity) and the key caps of the action before (35%).
+- The production build was opened in Chrome at 1280 x 800 and 360 x 740: every page, a passed and a failed result, a part being played, and Tab through the controls of each page with no part open. The bar under the picture and the buttons of a part's card were not tabbed to. The viewer's tools were also checked with a browser text size of 20 and 24 px.
+- Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: Blender look, task 5, the lesson laid out like Blender
+
+**Built**
+
+- From 1024 px wide the lesson fills the window: the model, a timeline of the steps and the hint line on the left, and a side panel with the tabs Steps, Parts and Check on the right. The page itself does not scroll any more.
+- The timeline has a diamond for each step, a blue line at the current one, and a flag for the finished model.
+- Under 1024 px the model is on top and the same tabs are in a sheet with three heights. It can be dragged, tapped, or moved with the arrow keys. On a phone on its side the panel is beside the model instead, because a sheet would leave no room for text.
+- The parts are a tree like Blender's Outliner. Choosing a row turns the part orange without playing. Its play button plays it.
+- The current step has a blue heading and the other steps are dimmed. When the lesson opens again it starts at that step.
+- Changing the window's size keeps the step, the open part, the tab and an animation that is playing.
+- Back and Next keep the keyboard focus at the first and last step.
+- The focus ring of the bar under the picture is blue like the others.
+- Fixed in the viewer: when the picture was low, the second column of tools stood too far to the right.
+
+**Tested**
+
+- 36 root tests and 153 web tests pass. Lint, the production build and `npm run sync:check` are clean. No lesson or Python file changed, so the extension tests were not run.
+- The production build was driven in Chrome at 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, 360 x 740, 360 x 640 and 740 x 360: each tab, each sheet height, dragging and flicking the sheet and dragging the bar with simulated touches, the timeline, Back and Next, and a resize across 1024 px while a part plays.
+- One pass on the PC layout with only the keyboard. Tab was also pressed through the whole page with a part open, before and after its animation, at 1280 x 800 and 360 x 740: every stop has a focus ring, also the bar, its play button and the card's buttons.
+- The checks of the animation from task 3 were run again on the new layout and pass.
 - Not tested: a real phone, Safari and Firefox.

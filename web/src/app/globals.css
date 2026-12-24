@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* A phone on its side: too low for a sheet, so the lesson's panel goes beside the picture. The same as in useArrangement.ts. */
+@custom-variant beside (@media (width >= 35rem) and (width < 64rem) and (height < 30rem));
+
 /*
  * Blender's greys. Orange (`select`) means selected and blue (`accent`) means the control you are on.
  * Nothing else is orange or blue. lib/ui/colors.ts repeats the few that are needed outside CSS.
@@ -72,15 +75,17 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* no 300 ms tap delay or double-tap zoom on controls */
-a,
-button,
-label,
-input,
-[role="button"],
-[role="tab"],
-[role="radio"] {
-  touch-action: manipulation;
+/* No 300 ms tap delay or double-tap zoom on controls. In a layer, so controls that are dragged can ask for something else. */
+@layer base {
+  a,
+  button,
+  label,
+  input,
+  [role="button"],
+  [role="tab"],
+  [role="radio"] {
+    touch-action: manipulation;
+  }
 }
 button,
 [role="button"] {
@@ -133,10 +138,10 @@ button,
     opacity 0.2s;
   user-select: none;
 }
-.btn:active:not(:disabled) {
+.btn:active:not(:disabled, [aria-disabled="true"]) {
   transform: scale(0.96);
 }
-.btn:disabled {
+.btn:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -145,14 +150,14 @@ button,
   color: #fff;
 }
 /* darker, because white on a lighter blue is hard to read */
-.btn-primary:hover:not(:disabled) {
+.btn-primary:hover:not(:disabled, [aria-disabled="true"]) {
   background: color-mix(in srgb, var(--accent), black 14%);
 }
 .btn-ghost {
   background: var(--field);
   color: var(--fg);
 }
-.btn-ghost:hover:not(:disabled) {
+.btn-ghost:hover:not(:disabled, [aria-disabled="true"]) {
   background: color-mix(in srgb, var(--field), white 10%);
 }
 

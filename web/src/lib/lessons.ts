@@ -94,3 +94,9 @@ export const exerciseName = (lesson: Lesson): string => {
 
 /** "2-03" */
 export const lessonNumber = (lesson: Lesson): string => `${lesson.level}-${String(lesson.order).padStart(2, "0")}`;
+
+/** The start of a text, to recognise it by. */
+export function firstWords(text: string, count = 7): string {
+  const words = text.split(" ");
+  return words.length <= count ? text : `${words.slice(0, count).join(" ").replace(/[.,:;]$/, "")}…`;
+}

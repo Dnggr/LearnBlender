@@ -8,8 +8,8 @@ import { Icon } from "./ui";
 
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-12 first:mt-8 md:first:mt-0">
-      <h2 className="font-display text-2xl font-semibold">{title}</h2>
+    <section className="mt-8 first:mt-0">
+      <h2 className="font-display text-xl font-semibold">{title}</h2>
       {children}
     </section>
   );

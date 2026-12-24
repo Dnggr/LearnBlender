@@ -15,12 +15,13 @@ export async function generateMetadata({ params }: PageProps<"/learn/[lesson]">)
 
 export default function LessonPage({ params }: PageProps<"/learn/[lesson]">) {
   return (
-    <>
-      <SiteNav active="/learn/2-03-extrude" />
+    // As tall as the window: the picture stays where it is, and the panel scrolls inside.
+    <div className="flex h-dvh flex-col overflow-clip">
+      <SiteNav active="/learn/2-03-extrude" docked />
       <Suspense fallback={<main className="area area-wide pt-8 text-muted">Loading the lesson…</main>}>
         <LessonFromParams params={params} />
       </Suspense>
-    </>
+    </div>
   );
 }
 

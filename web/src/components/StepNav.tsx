@@ -11,11 +11,14 @@ interface StepNavProps {
   onRead(): void;
 }
 
-/** Back and Next, and between them what the viewer shows. Tapping the current step there brings its text into view. */
+/**
+ * Back and Next, and between them what the viewer shows. Tapping the current step there brings its text into view.
+ * At either end the button is `aria-disabled` instead of `disabled`, so it keeps the focus that pressing it gave it.
+ */
 export default function StepNav({ index, count, status, onMove, onRead }: StepNavProps) {
   return (
-    <nav aria-label="Steps" className="flex h-14 items-center justify-between gap-2 border-t border-line px-3">
-      <button type="button" disabled={index <= 0} onClick={() => onMove(index - 1)} className="btn btn-ghost min-h-11 w-24 shrink-0 gap-1 pr-2 text-sm">
+    <nav aria-label="Steps" className="flex h-14 shrink-0 items-center justify-between gap-2 px-3">
+      <button type="button" aria-disabled={index <= 0} onClick={() => index > 0 && onMove(index - 1)} className="btn btn-ghost min-h-11 w-24 shrink-0 gap-1 pr-2 text-sm beside:w-20">
         <Icon.Prev width={18} height={18} aria-hidden />
         Back
       </button>
@@ -33,7 +36,7 @@ export default function StepNav({ index, count, status, onMove, onRead }: StepNa
           </button>
         )}
       </div>
-      <button type="button" disabled={index === count - 1} onClick={() => onMove(index + 1)} className="btn btn-primary min-h-11 w-24 shrink-0 gap-1 pl-2 text-sm">
+      <button type="button" aria-disabled={index === count - 1} onClick={() => index < count - 1 && onMove(index + 1)} className="btn btn-primary min-h-11 w-24 shrink-0 gap-1 pl-2 text-sm beside:w-20">
         Next
         <Icon.Next width={18} height={18} aria-hidden />
       </button>

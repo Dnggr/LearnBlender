@@ -148,6 +148,17 @@ The solution script proves that each shape draws exactly the faces Blender build
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps. The left padding of the scene's element (`.tools-room` in `globals.css`) is room for the tools, which the model stays out of. Change it with the number of tools.
 - Orange `#ff9a2e` means selected and blue `#4772b3` the control that is on.
 
+## The lesson page
+
+The page is as tall as the window and does not scroll. `LessonView.tsx` holds the state (step, open part, exercise view, tab, sheet height, player) and hands it to the pieces in `web/src/components/lesson/`.
+
+- `useArrangement.ts` picks one of three arrangements. `wide` (from 1024 px): the picture with the step timeline and the hint line under it, and a side panel of 400 px. `sheet`: the picture, and under it a sheet with three heights. `beside`: a phone on its side, less than 480 px high, with the panel beside the picture.
+- The sizes come from CSS (`lg:` and `beside:`), so the server's page already has the right frame. The controls that differ (`StepTimeline`, or the handle and `StepNav`) are added when the page is hydrated. Only one set is ever in the page, and the viewer is the same element in every arrangement, so a resize does not restart it.
+- `SidePanel.tsx` is the three tabs, in the side panel and in the sheet. All three stay in the page and only the chosen one shows. Each scrolls on its own.
+- `web/src/lib/sheet.ts` has the heights of the sheet and where it settles. They are measured against the space between the top bar and the tab bar. `web/src/lib/rove.ts` has the arrow keys of the tabs and the tree.
+- `Outliner.tsx` is the tree of parts. Choosing a row shows the part in orange and waits. Its play button, a dot or a tap on the model plays it.
+- The tab and the sheet's height are not remembered after the page closes.
+
 ## Rules worth knowing
 
 - `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that.

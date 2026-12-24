@@ -115,11 +115,11 @@ const NOTHING_TO_PLAY = {
 
 /**
  * Plays a timeline, which must be memoised. A new one stops the one before.
- * With `autoplay` it starts by itself and repeats the main action at the end. Without, it waits for `play` and does not
- * repeat, for people who asked for less motion.
+ * With `autoplay` it starts by itself. Without, it waits for `play`. With `repeats` the main action repeats at the end,
+ * which is not for people who asked for less motion.
  */
-export function usePlayer(timeline: Timeline | null, { autoplay, onDone }: { autoplay: boolean; onDone(): void }): Player {
-  const player = useMemo(() => timeline && createPlayer(timeline, autoplay), [timeline, autoplay]);
+export function usePlayer(timeline: Timeline | null, { autoplay, repeats, onDone }: { autoplay: boolean; repeats: boolean; onDone(): void }): Player {
+  const player = useMemo(() => timeline && createPlayer(timeline, repeats), [timeline, repeats]);
   const [last, setLast] = useState<{ player: typeof player; state: PlayerState }>({ player: null, state: IDLE });
   const finished = useEffectEvent(() => onDone());
 

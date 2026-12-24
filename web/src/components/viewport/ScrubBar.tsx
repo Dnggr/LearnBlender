@@ -60,7 +60,7 @@ export default function ScrubBar({ timeline, player }: ScrubBarProps) {
       >
         {running ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
       </button>
-      <div ref={track} className="relative h-11 min-w-0 flex-1 rounded-sm has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-white">
+      <div ref={track} className="relative h-11 min-w-0 flex-1 rounded-sm has-focus-visible:shadow-[0_0_0_2px_var(--gap)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent-text">
         <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-gap" style={{ left: THUMB, right: THUMB }} />
         <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-accent" style={{ left: THUMB, width: `calc((100% - 2 * ${THUMB}) * var(--at, 0))` }} />
         {actions.map(({ start }) => (

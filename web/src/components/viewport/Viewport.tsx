@@ -29,8 +29,11 @@ interface ViewportProps {
   /** hotspots of this step stand out */
   stepId?: string;
   onSelect(id: string | null): void;
-  /** the animation of the open part. Until it is done it is shown in place of `frame`, and the dots are hidden. */
-  playback?: { timeline: Timeline; player: Player } | null;
+  /**
+   * The animation of the open part. Until it is done it is shown in place of `frame`, and the dots are hidden.
+   * While it is `resting` the frame stays too: the part was chosen to look at, and Play or the bar starts it.
+   */
+  playback?: { timeline: Timeline; player: Player; resting: boolean } | null;
   /** the parts a tap on the model can open while an animation shows another shape than `frame` */
   playbackHotspots?: Hotspot[];
   /** opens the part the Play tool is for when none with an animation is open; leave it out when there is none */
@@ -41,7 +44,7 @@ interface ViewportProps {
   label: string;
   /** the number on each dot, by hotspot id; without it dots count from 1 */
   numbers?: Record<string, number>;
-  /** sets the height; style `data-failed:` for when there is no picture to show */
+  /** sets the size */
   className?: string;
   /** replaces the resting text of the hint line */
   hint?: string;
@@ -49,6 +52,8 @@ interface ViewportProps {
   onShowFinished?(): void;
   /** drawn over the picture */
   children?: ReactNode;
+  /** goes between the picture and the hint line */
+  below?: ReactNode;
 }
 
 /** How far from a pick point a click on the model still counts, in metres. */
@@ -90,6 +95,7 @@ export default function Viewport({
   hint,
   onShowFinished,
   children,
+  below,
 }: ViewportProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
@@ -112,7 +118,7 @@ export default function Viewport({
 
   const player = playback?.player;
   /** the animation on screen; when it is done the frame is back */
-  const timeline = playback && player!.status !== "done" ? playback.timeline : null;
+  const timeline = playback && !playback.resting && player!.status !== "done" ? playback.timeline : null;
   const subscribe = player?.subscribe;
   /** what the subscription to the animation saw last */
   const [seen, setSeen] = useState<{ mode: Mode; repeating: boolean }>({ mode: "object", repeating: false });
@@ -241,7 +247,7 @@ export default function Viewport({
   const togglePlay = player && (running ? player.pause : player.play);
 
   return (
-    <div className={`flex flex-col ${className}`} data-failed={status === "failed" || undefined}>
+    <div className={`flex flex-col ${className}`}>
       <div className="relative min-h-0 flex-1 viewport-picture overflow-clip bg-viewport">
         <div
           ref={hostRef}
@@ -314,6 +320,7 @@ export default function Viewport({
         {children}
       </div>
       {ready && playback && <ScrubBar timeline={playback.timeline} player={playback.player} />}
+      {below}
       {status !== "failed" && <HintLine hint={hint} loading={status === "loading"} hasParts={hotspots.length > 0} onShowFinished={onShowFinished} />}
     </div>
   );

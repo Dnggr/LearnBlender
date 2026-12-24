@@ -9,8 +9,9 @@ interface KeyCapsProps {
 /** The keys of the action being shown, as Blender video tutorials show them. The action before is still there, faded. */
 export default function KeyCaps({ timeline, index }: KeyCapsProps) {
   return (
-    // The hint line and the card say the same in words. One low row, so it stays clear of the model.
-    <div aria-hidden className="tools-room pointer-events-none absolute inset-x-0 bottom-1.5 flex flex-wrap gap-x-1.5 gap-y-1">
+    // The hint line and the card say the same in words. One low row, so it stays clear of the model. In a very low
+    // picture (over a full sheet) there is no room for that.
+    <div aria-hidden className="tools-room pointer-events-none absolute inset-x-0 bottom-1.5 flex flex-wrap gap-x-1.5 gap-y-1 [@container_viewport_(height<8rem)]:hidden">
       {[index - 1, index].map((at) => {
         const keys = timeline.actions[at]?.keys ?? [];
         return keys.length > 0 ? (

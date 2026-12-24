@@ -34,7 +34,8 @@ export default function ToolColumn({ playing, onPlay, wire, onWire, ghost, onGho
     <div
       role="group"
       aria-label="Tools"
-      className="absolute inset-y-1 left-1 grid grid-flow-col grid-rows-[repeat(auto-fill,2.75rem)] content-start gap-0.5"
+      // `w-0`: its own width would be that of all buttons in one row, which spreads the columns and lies over the model
+      className="absolute inset-y-1 left-1 grid w-0 auto-cols-[2.75rem] grid-flow-col grid-rows-[repeat(auto-fill,2.75rem)] content-start justify-start gap-0.5"
     >
       <Tool label={playing ? "Pause" : "Play"} disabled={!onPlay} title={onPlay ? undefined : "Nothing to play in this step"} onClick={onPlay}>
         {playing ? <Icon.Pause width={16} height={16} aria-hidden /> : <Icon.Play width={16} height={16} aria-hidden />}

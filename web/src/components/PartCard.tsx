@@ -25,10 +25,7 @@ export default function PartCard({ hotspot, number, stepNumber, player, onGoToSt
   );
 
   return (
-    <section
-      aria-label="How to make this"
-      className="rounded-b-md bg-card px-5 pt-3 pb-5 md:mt-3 md:rounded-md"
-    >
+    <section aria-label="How to make this" className="rounded-md bg-card px-4 pt-3 pb-4">
       <div className="flex items-start gap-3">
         <span aria-hidden className="mt-1.5 grid size-8 shrink-0 place-items-center rounded-full bg-select font-bold text-black">
           {number}
