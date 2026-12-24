@@ -1,0 +1,76 @@
+import { frameForStep, type Frame } from "./frames";
+import type { Hotspot, Lesson } from "./lessons";
+
+/** How long an action plays when the lesson does not say. */
+export const ACTION_SECONDS = 1.6;
+export const MAIN_SECONDS = 2.4;
+/** How often the main action repeats after the last one, and how fast. */
+export const REPEATS = 3;
+const REPEAT_SPEED = 0.5;
+/** Times closer than this are the same one: a slider rounds them a little. */
+const SAME_TIME = 1e-6;
+
+export interface Action {
+  text: string;
+  keys: string[];
+  /** what the viewer shows when the action starts and when it ends */
+  from: Frame;
+  to: Frame;
+  /** in seconds from the start of the timeline */
+  start: number;
+  end: number;
+  main: boolean;
+}
+
+/** How a part is made, as an animation. */
+export interface Timeline {
+  actions: Action[];
+  duration: number;
+  /** the index of the main action */
+  main: number;
+}
+
+/** Null for a part without `make`. */
+export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null {
+  if (!hotspot.make) return null;
+  let from: Frame = { ...frameForStep(lesson, lesson.steps[0].id), mode: "object", select: [], view: "above" };
+  let start = 0;
+  const actions = hotspot.make.map(({ text, keys = [], model, mode, select, view, seconds, main = false }): Action => {
+    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, select: select ?? from.select, view: view ?? from.view };
+    const end = start + (seconds ?? (main ? MAIN_SECONDS : ACTION_SECONDS));
+    const action = { text, keys, from, to, start, end, main };
+    from = to;
+    start = end;
+    return action;
+  });
+  return { actions, duration: start, main: actions.findIndex((action) => action.main) };
+}
+
+/** The action that plays at a time, and how far it is, from 0 to 1. It starts and ends slowly. */
+export function sampleTimeline({ actions }: Timeline, seconds: number): { index: number; progress: number } {
+  const next = actions.findIndex((action) => seconds < action.end);
+  const index = next < 0 ? actions.length - 1 : next;
+  const { start, end } = actions[index];
+  const t = Math.min(1, Math.max(0, (seconds - start) / (end - start)));
+  return { index, progress: t * t * (3 - 2 * t) };
+}
+
+/**
+ * What to show after watching for `clock` seconds: the timeline once, then its main action a few times, slowly.
+ * `seconds` is a time on the timeline.
+ */
+export function playAt(timeline: Timeline, clock: number, repeats: boolean): { phase: "playing" | "repeating" | "done"; seconds: number } {
+  const { actions, duration, main } = timeline;
+  const { start, end } = actions[main];
+  const pass = (end - start) / REPEAT_SPEED;
+  if (clock >= duration + (repeats ? REPEATS * pass : 0)) return { phase: "done", seconds: duration };
+  if (clock <= duration) return { phase: "playing", seconds: clock };
+  // Stops short of `end`, where the action after it starts.
+  return { phase: "repeating", seconds: Math.min(start + ((clock - duration) % pass) * REPEAT_SPEED, end - 1e-6) };
+}
+
+/** Where the start of the next action is (`direction` 1), or of this or the one before (-1). The end counts as one. */
+export function neighbourTime({ actions, duration }: Timeline, seconds: number, direction: 1 | -1): number {
+  const stops = [...actions.map((action) => action.start), duration];
+  return direction > 0 ? (stops.find((stop) => stop > seconds + SAME_TIME) ?? duration) : (stops.findLast((stop) => stop < seconds - SAME_TIME) ?? 0);
+}

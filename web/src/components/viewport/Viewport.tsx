@@ -2,12 +2,16 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { parseBuild, type Build } from "@/lib/build";
-import type { Frame } from "@/lib/frames";
+import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
+import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import HintLine from "./HintLine";
-import { createStage, type Stage } from "./stage";
+import KeyCaps from "./KeyCaps";
+import ScrubBar, { isRunning } from "./ScrubBar";
+import { createStage, type Look, type Stage } from "./stage";
 import ToolColumn from "./ToolColumn";
+import type { Player } from "./usePlayer";
 
 interface ViewportProps {
   buildUrl: string;
@@ -25,6 +29,14 @@ interface ViewportProps {
   /** hotspots of this step stand out */
   stepId?: string;
   onSelect(id: string | null): void;
+  /** the animation of the open part. Until it is done it is shown in place of `frame`, and the dots are hidden. */
+  playback?: { timeline: Timeline; player: Player } | null;
+  /** the parts a tap on the model can open while an animation shows another shape than `frame` */
+  playbackHotspots?: Hotspot[];
+  /** opens the part the Play tool is for when none with an animation is open; leave it out when there is none */
+  onPlay?(): void;
+  /** says whether there is a picture; must be constant */
+  onReady?(ready: boolean): void;
   /** describes the picture for screen readers */
   label: string;
   /** the number on each dot, by hotspot id; without it dots count from 1 */
@@ -51,6 +63,8 @@ const PROBLEM_TEXT: Record<Problem, string> = {
   unsupported: "This device can't show the 3D model.",
 };
 
+const lookOf = (frame: Frame): Look => ({ ...frame, outline: frame.mode === "object" });
+
 /** Whether the build has everything the picture names. */
 const hasAll = (build: Build, shapes: string[], groups: string[]) =>
   shapes.every((name) => Object.hasOwn(build.shapes, name)) && groups.every((name) => Object.hasOwn(build.groups, name));
@@ -66,6 +80,10 @@ export default function Viewport({
   selectedId,
   stepId,
   onSelect,
+  playback = null,
+  playbackHotspots,
+  onPlay,
+  onReady,
   label,
   numbers,
   className = "",
@@ -76,7 +94,7 @@ export default function Viewport({
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const dots = useRef(new Map<string, HTMLButtonElement>());
-  const latest = useRef({ hotspots, onSelect, ready: false });
+  const latest = useRef({ picks: hotspots, hotspots, onSelect, ready: false });
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
   const [noWebGL, setNoWebGL] = useState(false);
@@ -91,8 +109,27 @@ export default function Viewport({
   const build = usable ? current.build! : null;
   const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";
-  const hasGhost = ghost !== null && ghost !== frame.model;
-  const ghostShape = hasGhost && ghostOn ? ghost : null;
+
+  const player = playback?.player;
+  /** the animation on screen; when it is done the frame is back */
+  const timeline = playback && player!.status !== "done" ? playback.timeline : null;
+  const subscribe = player?.subscribe;
+  /** what the subscription to the animation saw last */
+  const [seen, setSeen] = useState<{ mode: Mode; repeating: boolean }>({ mode: "object", repeating: false });
+  const mode = timeline ? seen.mode : frame.mode;
+  /** the main action, while it repeats */
+  const repeated = timeline && seen.repeating ? timeline.actions[timeline.main] : null;
+
+  const goal = timeline ? (repeated?.to.model ?? null) : ghost;
+  const hasGhost = goal !== null && goal !== (repeated?.from.model ?? frame.model);
+  const ghostShape = hasGhost && ghostOn ? goal : null;
+  // After watching, the learner sees what is left to make, also when they had switched the ghost off.
+  const done = player?.status === "done";
+  const [wasDone, setWasDone] = useState(done);
+  if (done !== wasDone) {
+    setWasDone(done);
+    if (done) setGhostOn(true);
+  }
 
   const placeDots = () => {
     for (const h of latest.current.hotspots) {
@@ -105,7 +142,7 @@ export default function Viewport({
   };
 
   useLayoutEffect(() => {
-    latest.current = { hotspots, onSelect, ready: status === "ready" };
+    latest.current = { picks: (timeline && playbackHotspots) || hotspots, hotspots, onSelect, ready: status === "ready" };
     placeDots();
   });
 
@@ -117,7 +154,7 @@ export default function Viewport({
           const now = latest.current;
           if (!now.ready) return;
           if (!point) return now.onSelect(null);
-          const hit = nearestHotspot(point, now.hotspots, PICK_DISTANCE);
+          const hit = nearestHotspot(point, now.picks, PICK_DISTANCE);
           if (hit) now.onSelect(hit.id);
         },
         onFrame: placeDots,
@@ -162,15 +199,46 @@ export default function Viewport({
   // The effects from here on bring the stage in line with the props, also after a restart (`attempt`).
 
   // Every step starts from its own view, also when it shows the same shape as the one before.
-  useEffect(() => stage.current?.look(frame.view), [frame.view, frame.model, stepId, attempt]);
+  const animated = timeline !== null;
+  useEffect(() => {
+    if (!animated) stage.current?.look(frame.view);
+  }, [animated, frame.view, frame.model, stepId, attempt]);
   useEffect(() => stage.current?.setBuild(build), [build, attempt]);
   useEffect(() => {
-    if (build) stage.current?.show({ ...frame, outline, highlight });
-  }, [build, frame, outline, highlight, attempt]);
+    if (build && !animated) stage.current?.show({ ...frame, outline, highlight });
+  }, [build, animated, frame, outline, highlight, attempt]);
   useEffect(() => {
     if (build) stage.current?.setGhost(ghostShape);
   }, [build, ghostShape, attempt]);
+  useEffect(() => {
+    const now = stage.current;
+    if (!build || !now || !timeline || !subscribe) return;
+    const leave = subscribe((seconds, repeating) => {
+      const { index, progress } = sampleTimeline(timeline, seconds);
+      const { from, to } = timeline.actions[index];
+      now.show(lookOf(from), lookOf(to), progress);
+      now.turn(from.view, to.view, progress);
+      const shown = progress > 0 ? to.mode : from.mode;
+      setSeen((last) => (last.mode === shown && last.repeating === repeating ? last : { mode: shown, repeating }));
+    });
+    return () => {
+      leave();
+      now.turn(null);
+    };
+  }, [build, timeline, subscribe, attempt]);
+  useEffect(() => {
+    if (!build || !repeated) return;
+    const now = stage.current;
+    now?.setArrows(lookOf(repeated.from), lookOf(repeated.to));
+    return () => now?.setArrows(null);
+  }, [build, repeated, attempt]);
   useEffect(() => stage.current?.setWire(wire), [wire, attempt]);
+
+  const ready = status === "ready";
+  useEffect(() => onReady?.(ready), [onReady, ready]);
+
+  const running = player !== undefined && isRunning(player);
+  const togglePlay = player && (running ? player.pause : player.play);
 
   return (
     <div className={`flex flex-col ${className}`} data-failed={status === "failed" || undefined}>
@@ -201,7 +269,7 @@ export default function Viewport({
                 aria-label={h.label}
                 aria-pressed={selected}
                 onClick={() => onSelect(selected ? null : h.id)}
-                className={`group absolute top-0 left-0 grid size-11 place-items-center rounded-full data-behind:opacity-35 ${selected ? "z-10" : ""}`}
+                className={`group absolute top-0 left-0 grid size-11 place-items-center rounded-full ${animated ? "pointer-events-none opacity-0 focus-visible:opacity-100" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
               >
                 <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
                   {numbers?.[h.id] ?? i + 1}
@@ -212,6 +280,8 @@ export default function Viewport({
         {status !== "failed" && (
           <>
             <ToolColumn
+              playing={running}
+              onPlay={ready ? (togglePlay ?? onPlay) : undefined}
               wire={wire}
               onWire={setWire}
               ghost={ghostShape !== null}
@@ -219,8 +289,9 @@ export default function Viewport({
               onView={(view) => stage.current?.look(view === "home" ? frame.view : view)}
             />
             <div className="tools-room pointer-events-none absolute top-1 left-0">
-              <p className="flex h-8 items-center rounded-[4px] bg-[#232323] px-2.5 text-xs text-[#e6e6e6]">{frame.mode === "edit" ? "Edit Mode" : "Object Mode"}</p>
+              <p className="flex h-8 items-center rounded-[4px] bg-[#232323] px-2.5 text-xs text-[#e6e6e6]">{mode === "edit" ? "Edit Mode" : "Object Mode"}</p>
             </div>
+            {timeline && player!.status !== "idle" && <KeyCaps timeline={timeline} index={player!.index} />}
           </>
         )}
         {problem && (
@@ -242,6 +313,7 @@ export default function Viewport({
         )}
         {children}
       </div>
+      {ready && playback && <ScrubBar timeline={playback.timeline} player={playback.player} />}
       {status !== "failed" && <HintLine hint={hint} loading={status === "loading"} hasParts={hotspots.length > 0} onShowFinished={onShowFinished} />}
     </div>
   );

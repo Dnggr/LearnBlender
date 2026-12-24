@@ -8,9 +8,12 @@ import {
   groupFaces,
   mixPositions,
   movedEdges,
+  movedFaces,
   parseBuild,
+  selectionAt,
   shapePositions,
   silhouette,
+  surface,
   triangles,
 } from "./build";
 
@@ -187,5 +190,56 @@ describe("movedEdges", () => {
 
   it("finds nothing when the shapes are the same", () => {
     expect(movedEdges(real, table, table)).toEqual([]);
+  });
+});
+
+describe("movedFaces", () => {
+  it("finds the four feet between the slab and the table, and where each one goes", () => {
+    const moves = movedFaces(real, slab, table);
+    expect(moves).toHaveLength(4);
+    for (const { from, to } of moves) {
+      expect(from[2]).toBeCloseTo(0.7, 4);
+      expect(to[2]).toBeCloseTo(0, 4);
+      expect([to[0], to[1]]).toEqual([from[0], from[1]]);
+      expect(Math.abs(from[0])).toBeCloseTo(0.925, 4);
+    }
+  });
+
+  it("is empty when nothing moves", () => {
+    expect(movedFaces(real, slab, slab)).toEqual([]);
+  });
+});
+
+describe("selectionAt", () => {
+  const { feet } = real.groups;
+  const amounts = (from: string[], to: string[], mix: number) => {
+    const selection = selectionAt(real, from, to, mix);
+    return feet.map((face) => selection.get(face) ?? 0);
+  };
+
+  it("adds the faces one after another", () => {
+    expect(amounts([], ["feet"], 0)).toEqual([0, 0, 0, 0]);
+    expect(amounts([], ["feet"], 0.25)).toEqual([1, 0, 0, 0]);
+    expect(amounts([], ["feet"], 0.625)).toEqual([1, 1, 0.5, 0]);
+    expect(amounts([], ["feet"], 1)).toEqual([1, 1, 1, 1]);
+  });
+
+  it("keeps what stays selected and fades what does not", () => {
+    expect(amounts(["feet"], ["feet"], 0.5)).toEqual([1, 1, 1, 1]);
+    expect(amounts(["feet"], [], 0.25)).toEqual([0.75, 0.75, 0.75, 0.75]);
+  });
+});
+
+describe("surface", () => {
+  it("has every corner once, with the drawn faces that meet there, also beside a folded part", () => {
+    // A closed mesh made only of quads has 2 more corners than faces.
+    for (const [positions, corners] of [[slab, 32], [table, 48], [bench, 56]] as const) {
+      const { faces, corners: found, sides } = surface(real, positions);
+      expect(faces).toEqual(drawnFaces(real, positions));
+      expect(sides).toEqual(edgeSides(real, positions));
+      expect(found).toHaveLength(corners);
+      expect(new Set(found.map(({ vertex }) => place(positions, vertex))).size).toBe(corners);
+      expect(found.flatMap((corner) => corner.faces)).toHaveLength(faces.length * 4);
+    }
   });
 });

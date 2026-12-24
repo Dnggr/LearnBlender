@@ -28,9 +28,16 @@ describe("lessons", () => {
     for (const lesson of LESSONS) {
       const build = parseBuild(JSON.parse(readFileSync(publicDir + buildUrl(lesson), "utf8")));
       const exercise = lesson.exerciseModel ? [lesson.exerciseModel] : [];
-      const models = [lesson.goal.model, ...lesson.steps.map((s) => s.model), ...lesson.hotspots.flatMap((h) => h.models ?? []), ...exercise];
+      const actions = lesson.hotspots.flatMap((h) => h.make ?? []);
+      const models = [
+        lesson.goal.model,
+        ...lesson.steps.map((s) => s.model),
+        ...lesson.hotspots.flatMap((h) => h.models ?? []),
+        ...actions.flatMap((action) => action.model ?? []),
+        ...exercise,
+      ];
       for (const model of models) expect(Object.keys(build.shapes), lesson.id).toContain(model);
-      const groups = [...lesson.steps.flatMap((s) => s.select ?? []), ...lesson.hotspots.flatMap((h) => h.faces ?? [])];
+      const groups = [...[...lesson.steps, ...actions].flatMap((s) => s.select ?? []), ...lesson.hotspots.flatMap((h) => h.faces ?? [])];
       for (const group of groups) expect(Object.keys(build.groups), lesson.id).toContain(group);
     }
   });
@@ -47,25 +54,15 @@ describe("lessons", () => {
     expect(exerciseName({ ...lesson, checks: [] })).toBe("model");
   });
 
-  it("every hotspot with a do list has 1 to 5 non-empty lines", () => {
-    const lists = LESSONS.flatMap((l) => l.hotspots).flatMap((h) => (h.do ? [h.do] : []));
-    expect(lists.length).toBeGreaterThan(0);
-    for (const lines of lists) {
-      expect(lines.length).toBeGreaterThanOrEqual(1);
-      expect(lines.length).toBeLessThanOrEqual(5);
-      for (const line of lines) expect(line.trim()).not.toBe("");
-    }
-  });
-
-  it("the leg hotspot's do list mentions Edit Mode, face select and extrude", () => {
+  it("the actions of the leg mention Edit Mode, face select and extrude", () => {
     const leg = getLesson("2-03-extrude")!.hotspots.find((h) => h.id === "leg");
-    const text = leg?.do?.join(" ");
+    const text = leg?.make?.map((action) => action.text).join(" ");
     for (const word of ["Edit Mode", "face select", "extrude"]) expect(text).toContain(word);
   });
 
-  it("a part whose do list ends with the extrude points at the extrude step and its key", () => {
+  it("a part whose last action is the extrude points at the extrude step and its key", () => {
     const lesson = getLesson("2-03-extrude")!;
-    const extruded = lesson.hotspots.filter((h) => h.do?.at(-1)?.startsWith("Press E"));
+    const extruded = lesson.hotspots.filter((h) => h.make?.at(-1)?.text.startsWith("Press E"));
     expect(extruded.map((h) => h.id)).toEqual(["leg", "foot", "corner"]);
     for (const h of extruded) expect([h.key, h.step], h.id).toEqual(["E", "s6"]);
   });

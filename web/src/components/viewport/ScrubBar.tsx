@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { neighbourTime, type Timeline } from "@/lib/timeline";
+import { Icon } from "../ui";
+import type { Player } from "./usePlayer";
+
+interface ScrubBarProps {
+  timeline: Timeline;
+  player: Player;
+}
+
+export const isRunning = ({ status }: Player) => status === "playing" || status === "repeating";
+
+/** Half the width of a browser's own slider thumb: how far its middle stays from the ends of the slider. */
+const THUMB = "8px";
+/** Where a part of the way (0 to 1) is on the track. */
+const along = (part: string | number) => `calc(${THUMB} + (100% - 2 * ${THUMB}) * ${part})`;
+
+/** Play and pause, and a track to drag through the animation, with a mark where each action starts. */
+export default function ScrubBar({ timeline, player }: ScrubBarProps) {
+  const track = useRef<HTMLDivElement>(null);
+  const slider = useRef<HTMLInputElement>(null);
+  const { duration, actions } = timeline;
+  const { subscribe, seek, index } = player;
+  const running = isRunning(player);
+
+  // Without React, because this happens at every frame.
+  useEffect(
+    () =>
+      subscribe((seconds) => {
+        slider.current!.value = String(seconds);
+        track.current!.style.setProperty("--at", String(seconds / duration));
+      }),
+    [subscribe, duration],
+  );
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const seconds = Number(e.currentTarget.value);
+    const targets: Record<string, number> = {
+      ArrowLeft: neighbourTime(timeline, seconds, -1),
+      ArrowDown: neighbourTime(timeline, seconds, -1),
+      ArrowRight: neighbourTime(timeline, seconds, 1),
+      ArrowUp: neighbourTime(timeline, seconds, 1),
+      Home: 0,
+      End: duration,
+    };
+    if (!Object.hasOwn(targets, e.key)) return;
+    e.preventDefault();
+    seek(targets[e.key]);
+  };
+
+  return (
+    <div className="flex h-11 shrink-0 items-center gap-1 bg-[#303030] pr-2">
+      <button
+        type="button"
+        onClick={running ? player.pause : player.play}
+        aria-label={running ? "Pause" : "Play"}
+        className="grid size-11 shrink-0 place-items-center text-[#e6e6e6] hover:bg-[#545454] focus-visible:-outline-offset-2!"
+      >
+        {running ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
+      </button>
+      <div ref={track} className="relative h-11 min-w-0 flex-1 rounded-[4px] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-white">
+        <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-[#181818]" style={{ left: THUMB, right: THUMB }} />
+        <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-[#4772b3]" style={{ left: THUMB, width: `calc((100% - 2 * ${THUMB}) * var(--at, 0))` }} />
+        {actions.map(({ start }) => (
+          <span key={start} data-mark className="absolute inset-y-0 my-auto h-3.5 w-0.5 -translate-x-1/2 bg-[#a9a9a9]" style={{ left: along(start / duration) }} />
+        ))}
+        <span className="absolute inset-y-0 my-auto h-5 w-2.5 -translate-x-1/2 rounded-[3px] bg-[#e6e6e6] shadow-[0_0_0_2px_#303030]" style={{ left: along("var(--at, 0)") }} />
+        {/* The browser's own slider lies over the drawing and does the work. */}
+        <input
+          ref={slider}
+          type="range"
+          min={0}
+          max={duration}
+          step="any"
+          defaultValue={0}
+          aria-label="How it is made"
+          aria-valuetext={`Action ${index + 1} of ${actions.length}: ${actions[index].text}`}
+          onChange={(e) => seek(Number(e.currentTarget.value))}
+          onKeyDown={onKeyDown}
+          className="absolute inset-0 m-0 size-full cursor-ew-resize opacity-0 [touch-action:pan-y]"
+        />
+      </div>
+    </div>
+  );
+}

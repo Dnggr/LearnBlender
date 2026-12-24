@@ -1,5 +1,5 @@
 import generated from "../generated/lessons.json";
-import type { Mode } from "./frames";
+import type { Mode, View } from "./frames";
 
 export interface Step {
   id: string;
@@ -16,6 +16,23 @@ export interface Step {
   view?: "below";
 }
 
+/** One thing the learner does to make a part. What it leaves out stays as the action before left it. */
+export interface MakeAction {
+  text: string;
+  /** the labels of the keys to press, shown while the action plays */
+  keys?: string[];
+  /** the shape at the end of the action */
+  model?: string;
+  mode?: Mode;
+  /** the groups of faces that are selected at the end of the action */
+  select?: string[];
+  view?: View;
+  /** how long the action plays */
+  seconds?: number;
+  /** the one action that matters most, which repeats at the end */
+  main?: true;
+}
+
 export interface Hotspot {
   id: string;
   label: string;
@@ -27,9 +44,9 @@ export interface Hotspot {
   models?: string[];
   /** the groups of faces that are this part */
   faces?: string[];
-  /** 1 to 5 short actions that make this part, shown before `how` */
-  do?: string[];
-  /** with `do`, the reason behind it; without, the whole explanation */
+  /** 1 to 5 short actions that make this part, listed before `how` and played in the viewer */
+  make?: MakeAction[];
+  /** with `make`, the reason behind it; without, the whole explanation */
   how: string;
   key?: string;
   menu?: string;

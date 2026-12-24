@@ -17,16 +17,45 @@ const GENERATED_DIRS = [SITE_ASSETS, EXTENSION_LESSONS];
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isFileName = (value, extension) =>
   isText(value) && /^[\w.-]+$/.test(value) && value.endsWith(extension);
-/** The most lines a hotspot's `do` can have. */
+/** The most actions a hotspot's `make` can have. */
 const MAX_ACTIONS = 5;
 /** What a shape or a group of faces in a build.json can be called. */
 const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
-/** The modes a step can be in. */
-const STEP_MODES = ["object", "edit"];
+/** The modes a step or an action can be in. */
+const MODES = ["object", "edit"];
 /** Camera positions a step can ask for. Leaving `view` out means the default one. */
 const STEP_VIEWS = ["below"];
+/** Camera positions an action can ask for. It names both, because what it leaves out carries over. */
+const ACTION_VIEWS = ["above", "below"];
 const isPoint = (value) =>
   Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+
+/** The problems in the actions that make a part. `validateLessonBuild` checks the shapes and groups they name. */
+function makeProblems(make) {
+  if (!Array.isArray(make) || make.length < 1 || make.length > MAX_ACTIONS) {
+    return [`make must be a list of 1 to ${MAX_ACTIONS} actions`];
+  }
+  const problems = [];
+  make.forEach((action, index) => {
+    const where = `make[${index}].`;
+    if (!isText(action?.text)) problems.push(`${where}text must be non-empty text`);
+    if (action?.keys !== undefined && !(Array.isArray(action.keys) && action.keys.every(isText))) {
+      problems.push(`${where}keys must be a list of non-empty text`);
+    }
+    for (const [key, allowed] of [["mode", MODES], ["view", ACTION_VIEWS]]) {
+      if (action?.[key] !== undefined && !allowed.includes(action[key])) {
+        problems.push(`${where}${key} must be one of: ${allowed.join(", ")}`);
+      }
+    }
+    if (action?.seconds !== undefined && !(Number.isFinite(action.seconds) && action.seconds > 0)) {
+      problems.push(`${where}seconds must be a number above 0`);
+    }
+  });
+  if (make.filter((action) => action?.main === true).length !== 1) {
+    problems.push("make must have exactly one action with main: true");
+  }
+  return problems;
+}
 
 /**
  * Returns every problem found in a lesson on its own. An empty array means it is valid.
@@ -108,9 +137,9 @@ export function validateLesson(lesson) {
         }
       }
     }
-    if (hotspot?.do !== undefined && !(Array.isArray(hotspot.do) && hotspot.do.length >= 1 &&
-        hotspot.do.length <= MAX_ACTIONS && hotspot.do.every(isText))) {
-      problems.push(`hotspot "${hotspot.id}": do must be a list of 1 to ${MAX_ACTIONS} lines of non-empty text`);
+    if (hotspot?.do !== undefined) problems.push(`hotspot "${hotspot.id}": do is not used any more, write make instead`);
+    if (hotspot?.make !== undefined) {
+      problems.push(...makeProblems(hotspot.make).map((problem) => `hotspot "${hotspot.id}": ${problem}`));
     }
     if (hotspot?.step !== undefined && !steps.some((step) => step?.id === hotspot.step)) {
       problems.push(`hotspot "${hotspot.id}" points at step "${hotspot.step}", which does not exist`);
@@ -220,7 +249,7 @@ export function validateLessonBuild(lesson, build) {
   for (const step of lesson.steps) {
     const where = `step "${step.id}": `;
     requireShape(step.model, `${where}model`);
-    if (!STEP_MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${STEP_MODES.join(", ")}`);
+    if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     if (step.select === undefined) continue;
     if (step.mode === "object") problems.push(`${where}select has no meaning in Object Mode`);
     else requireGroups(step.select, `${where}select`);
@@ -229,6 +258,10 @@ export function validateLessonBuild(lesson, build) {
     const where = `hotspot "${hotspot.id}": `;
     for (const model of hotspot.models ?? []) requireShape(model, `${where}models`);
     if (hotspot.faces !== undefined) requireGroups(hotspot.faces, `${where}faces`);
+    (hotspot.make ?? []).forEach((action, index) => {
+      if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
+      if (action.select !== undefined) requireGroups(action.select, `${where}make[${index}].select`);
+    });
   }
   return problems;
 }

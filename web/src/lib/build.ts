@@ -22,6 +22,18 @@ export interface EdgeSides {
   faces: number[];
 }
 
+/** A place where drawn faces meet: one of the vertices that lie there, and the numbers of those faces. */
+export interface Corner {
+  vertex: number;
+  faces: number[];
+}
+/** What there is to draw of a shape. */
+export interface Surface {
+  faces: number[];
+  sides: EdgeSides[];
+  corners: Corner[];
+}
+
 const MIN_FACE_AREA = 1e-8;
 const MIN_EDGE_LENGTH = 1e-5;
 const MIN_MOVE = 1e-4;
@@ -103,24 +115,40 @@ export function drawnFaces(build: Build, positions: Positions): number[] {
   return build.faces.flatMap((face, i) => (faceArea(face, positions) > MIN_FACE_AREA ? [i] : []));
 }
 
+/** Where a vertex is, to compare. A folded part has its own vertices on top of others, so their numbers don't say. */
+const placeOf = (positions: Positions, vertex: number) =>
+  [0, 1, 2].map((axis) => Math.round(positions[vertex * 3 + axis] / MIN_EDGE_LENGTH)).join();
+
 /** The edges of the drawn faces, each once, with the faces on its sides. */
 export function edgeSides(build: Build, positions: Positions): EdgeSides[] {
-  // A folded part has its own vertices on top of others, so compare places, not vertex numbers.
-  const place = (vertex: number) =>
-    [0, 1, 2].map((axis) => Math.round(positions[vertex * 3 + axis] / MIN_EDGE_LENGTH)).join();
   const found = new Map<string, EdgeSides>();
   for (const number of drawnFaces(build, positions)) {
     const face = build.faces[number];
     face.forEach((a, i) => {
       const b = face[(i + 1) % face.length];
       if (Math.hypot(...difference(positions, a, b)) <= MIN_EDGE_LENGTH) return;
-      const key = [place(a), place(b)].sort().join("|");
+      const key = [placeOf(positions, a), placeOf(positions, b)].sort().join("|");
       const known = found.get(key);
       if (known) known.faces.push(number);
       else found.set(key, { edge: [a, b], faces: [number] });
     });
   }
   return [...found.values()];
+}
+
+/** The drawn faces with their edges and corners, each once. */
+export function surface(build: Build, positions: Positions): Surface {
+  const faces = drawnFaces(build, positions);
+  const corners = new Map<string, Corner>();
+  for (const number of faces) {
+    for (const vertex of build.faces[number]) {
+      const place = placeOf(positions, vertex);
+      const known = corners.get(place);
+      if (!known) corners.set(place, { vertex, faces: [number] });
+      else if (!known.faces.includes(number)) known.faces.push(number);
+    }
+  }
+  return { faces, sides: edgeSides(build, positions), corners: [...corners.values()] };
 }
 
 /** The edges of the drawn faces, each once, as pairs of vertex numbers. */
@@ -171,4 +199,28 @@ export function movedEdges(build: Build, from: Positions, to: Positions): Edge[]
   const moved = (vertex: number) =>
     Math.hypot(...[0, 1, 2].map((axis) => to[vertex * 3 + axis] - from[vertex * 3 + axis])) > MIN_MOVE;
   return drawnEdges(build, to).filter(([a, b]) => moved(a) || moved(b));
+}
+
+const faceCenter = (face: number[], positions: Positions): [number, number, number] => {
+  const mean = (axis: number) => face.reduce((sum, vertex) => sum + positions[vertex * 3 + axis], 0) / face.length;
+  return [mean(0), mean(1), mean(2)];
+};
+
+/** The faces drawn in `from` that are somewhere else in `to`, as the middle of each before and after. */
+export function movedFaces(build: Build, from: Positions, to: Positions): { from: [number, number, number]; to: [number, number, number] }[] {
+  return drawnFaces(build, from)
+    .map((number) => ({ from: faceCenter(build.faces[number], from), to: faceCenter(build.faces[number], to) }))
+    .filter((move) => Math.hypot(...move.from.map((value, axis) => move.to[axis] - value)) > MIN_MOVE);
+}
+
+/**
+ * How much each face is selected, 0 to 1, part way from one selection to another. New faces join one after
+ * another, as if they were clicked. The ones that leave fade together.
+ */
+export function selectionAt(build: Build, from: string[], to: string[], mix: number): Map<number, number> {
+  const [before, after] = [groupFaces(build, from), groupFaces(build, to)];
+  const amounts = new Map([...before].map((face) => [face, after.has(face) ? 1 : 1 - mix]));
+  const added = [...after].filter((face) => !before.has(face));
+  added.forEach((face, i) => amounts.set(face, Math.min(1, Math.max(0, mix * added.length - i))));
+  return amounts;
 }

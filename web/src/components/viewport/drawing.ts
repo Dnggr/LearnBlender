@@ -19,6 +19,7 @@ export const COLOR = {
 export const EDGE_WIDTH = 1.2;
 export const SELECTED_EDGE_WIDTH = 1.6;
 export const OUTLINE_WIDTH = 2.5;
+const ARROW_WIDTH = 3;
 const POINT_SIZE = 5;
 /** Half the width of the floor grid and the space between its lines, in metres. */
 const GRID_REACH = 8;
@@ -31,7 +32,7 @@ export const WIRE_OPACITY = 0.12;
  * What is drawn over what. The outline lies under the faces, which leave only the part of it outside
  * the model visible.
  */
-export const ORDER = { grid: 0, axes: 1, outline: 2, faces: 3, edges: 4, ghost: 5, selectedEdges: 6, points: 7 };
+export const ORDER = { grid: 0, axes: 1, outline: 2, faces: 3, edges: 4, ghost: 5, arrows: 5, selectedEdges: 6, points: 7 };
 
 /* The shaders write the colours of the design as they are, so there is no light or colour conversion in them. */
 const SHARED_GLSL = /* glsl */ `
@@ -71,7 +72,7 @@ export const faceMaterial = () =>
 /** Round points of one size on screen, drawn a little nearer than they are so the faces around them don't cut into them. */
 export const pointMaterial = (pixelRatio: number) =>
   new THREE.ShaderMaterial({
-    uniforms: { size: { value: POINT_SIZE * pixelRatio } },
+    uniforms: { size: { value: POINT_SIZE * pixelRatio }, opacity: { value: 1 } },
     transparent: true,
     depthWrite: false,
     vertexShader: /* glsl */ `
@@ -86,11 +87,12 @@ export const pointMaterial = (pixelRatio: number) =>
     fragmentShader: /* glsl */ `
       ${SHARED_GLSL}
       uniform float size;
+      uniform float opacity;
       varying float vSelected;
       void main() {
         float inside = (0.5 - length(gl_PointCoord - 0.5)) * size;
         if (inside <= 0.0) discard;
-        gl_FragColor = vec4(SELECT * vSelected, min(1.0, inside));
+        gl_FragColor = vec4(SELECT * vSelected, min(1.0, inside) * opacity);
       }`,
   });
 
@@ -104,13 +106,27 @@ export function lineSegments(color: string, linewidth: number, order: number, op
   return lines;
 }
 
-/** Replaces the lines. `points` holds x, y, z of both ends of each. */
+/** Three.js works these out again when it needs them. */
+const forgetBounds = (geometry: THREE.BufferGeometry) => {
+  geometry.boundingBox = null;
+  geometry.boundingSphere = null;
+};
+
+/** Replaces the lines. `points` holds x, y, z of both ends of each. The same number of lines are moved in place. */
 export function setLines(lines: LineSegments2, points: number[]) {
-  lines.geometry.dispose();
-  lines.geometry = new LineSegmentsGeometry();
   lines.visible = points.length > 0;
   if (!lines.visible) return;
-  lines.geometry.setPositions(points);
+  // Both ends of a line are in one buffer.
+  const buffer = (lines.geometry.getAttribute("instanceStart") as THREE.InterleavedBufferAttribute | undefined)?.data;
+  if (buffer?.array.length === points.length) {
+    buffer.set(points);
+    buffer.needsUpdate = true;
+    forgetBounds(lines.geometry);
+  } else {
+    lines.geometry.dispose();
+    lines.geometry = new LineSegmentsGeometry();
+    lines.geometry.setPositions(points);
+  }
   if (lines.material.dashed) lines.computeLineDistances();
 }
 
@@ -118,16 +134,56 @@ export const pointAt = (positions: Positions, vertex: number) => [0, 1, 2].map((
 /** x, y, z of both ends of every edge. */
 export const endPoints = (edges: Edge[], positions: Positions) => edges.flatMap(([a, b]) => [...pointAt(positions, a), ...pointAt(positions, b)]);
 
-/** Tells corners apart by where they are, because a folded part has its own vertices on top of others. */
-export const cornerKey = (point: number[]) => point.map((value) => value.toFixed(4)).join();
-
-/** Replaces what a mesh or a cloud of points is made of. */
+/** Replaces what a mesh or a cloud of points is made of. The same number of values are changed in place. */
 export function setAttributes(object: THREE.Mesh | THREE.Points, attributes: Record<string, { values: number[]; size: number }>) {
-  object.geometry.dispose();
-  object.geometry = new THREE.BufferGeometry();
-  for (const [name, { values, size }] of Object.entries(attributes)) {
-    object.geometry.setAttribute(name, new THREE.Float32BufferAttribute(values, size));
+  const all = Object.entries(attributes);
+  if (all.some(([name, { values }]) => object.geometry.getAttribute(name)?.array.length !== values.length)) {
+    object.geometry.dispose();
+    object.geometry = new THREE.BufferGeometry();
+    for (const [name, { values, size }] of all) object.geometry.setAttribute(name, new THREE.Float32BufferAttribute(values, size));
+    return;
   }
+  for (const [name, { values }] of all) {
+    const attribute = object.geometry.getAttribute(name) as THREE.BufferAttribute;
+    attribute.set(values);
+    attribute.needsUpdate = true;
+  }
+  forgetBounds(object.geometry);
+}
+
+const ARROW_HEAD = { radius: 0.05, length: 0.15 };
+const UP = new THREE.Vector3(0, 1, 0);
+
+/** Arrows between points. `set` replaces them all. */
+export function arrowGroup() {
+  const group = new THREE.Group();
+  const shafts = lineSegments(COLOR.select, ARROW_WIDTH, ORDER.arrows);
+  const cone = new THREE.ConeGeometry(ARROW_HEAD.radius, ARROW_HEAD.length, 16);
+  const material = new THREE.MeshBasicMaterial({ color: COLOR.select });
+  const heads = new THREE.Group();
+  group.add(shafts, heads);
+  return {
+    group,
+    set(arrows: { from: [number, number, number]; to: [number, number, number] }[]) {
+      heads.clear();
+      const ends = arrows.flatMap((arrow) => {
+        const to = new THREE.Vector3(...arrow.to);
+        const along = to.clone().sub(new THREE.Vector3(...arrow.from)).normalize();
+        const head = new THREE.Mesh(cone, material);
+        head.renderOrder = ORDER.arrows;
+        head.quaternion.setFromUnitVectors(UP, along);
+        head.position.copy(to).addScaledVector(along, -ARROW_HEAD.length / 2);
+        heads.add(head);
+        return [...arrow.from, ...head.position.toArray()];
+      });
+      setLines(shafts, ends);
+      group.updateMatrixWorld(true);
+    },
+    dispose() {
+      cone.dispose();
+      material.dispose();
+    },
+  };
 }
 
 /** The floor: a grid with the X axis in red and the Y axis in green, in Blender coordinates. */

@@ -5,6 +5,9 @@ import { Icon } from "../ui";
 import type { ViewName } from "./stage";
 
 interface ToolColumnProps {
+  playing: boolean;
+  /** plays and pauses; leave it out when there is nothing to play */
+  onPlay?(): void;
   wire: boolean;
   onWire(on: boolean): void;
   ghost: boolean;
@@ -26,15 +29,15 @@ const VIEWS: { label: string; view: ViewName | "home" }[] = [
  * in the next one. `.tools-room` in globals.css keeps the model clear of them: change it with the number of
  * buttons. From 1024 px wide the views have their own buttons. Under that, one button opens them.
  */
-export default function ToolColumn({ wire, onWire, ghost, onGhost, onView }: ToolColumnProps) {
+export default function ToolColumn({ playing, onPlay, wire, onWire, ghost, onGhost, onView }: ToolColumnProps) {
   return (
     <div
       role="group"
       aria-label="Tools"
       className="absolute inset-y-1 left-1 grid grid-flow-col grid-rows-[repeat(auto-fill,2.75rem)] content-start gap-0.5"
     >
-      <Tool label="Play" aria-disabled title="Coming next">
-        <Icon.Play width={16} height={16} aria-hidden />
+      <Tool label={playing ? "Pause" : "Play"} disabled={!onPlay} title={onPlay ? undefined : "Nothing to play in this step"} onClick={onPlay}>
+        {playing ? <Icon.Pause width={16} height={16} aria-hidden /> : <Icon.Play width={16} height={16} aria-hidden />}
       </Tool>
       <Tool label="Wire" aria-pressed={wire} onClick={() => onWire(!wire)} />
       <Tool label="Ghost" aria-pressed={ghost} disabled={!onGhost} onClick={() => onGhost?.(!ghost)} />
@@ -114,7 +117,7 @@ function Tool({ label, hint, children, className = "", ...button }: ToolProps) {
     <button
       type="button"
       {...button}
-      className={`grid size-11 place-content-center place-items-center rounded-[4px] bg-[#232323] text-[0.6875rem] leading-tight font-semibold text-[#e6e6e6] hover:bg-[#545454] focus-visible:-outline-offset-2! disabled:cursor-default disabled:bg-[#232323] disabled:text-[#8a8a8a] aria-disabled:cursor-default aria-disabled:bg-[#232323] aria-disabled:text-[#8a8a8a] aria-expanded:bg-[#4772b3] aria-pressed:bg-[#4772b3] ${className}`}
+      className={`grid size-11 place-content-center place-items-center rounded-[4px] bg-[#232323] text-[0.6875rem] leading-tight font-semibold text-[#e6e6e6] hover:bg-[#545454] focus-visible:-outline-offset-2! disabled:cursor-default disabled:bg-[#232323] disabled:text-[#8a8a8a] aria-expanded:bg-[#4772b3] aria-pressed:bg-[#4772b3] ${className}`}
     >
       {children}
       <span>

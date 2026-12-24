@@ -1,0 +1,121 @@
+import { describe, expect, it } from "vitest";
+import { getLesson, type Hotspot } from "./lessons";
+import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, playAt, REPEATS, sampleTimeline } from "./timeline";
+
+const lesson = getLesson("2-03-extrude")!;
+const part = (id: string) => lesson.hotspots.find((h) => h.id === id)!;
+const leg = buildTimeline(lesson, part("leg"))!;
+const square = buildTimeline(lesson, part("square"))!;
+
+describe("buildTimeline", () => {
+  it("lays the actions of the leg one after the other", () => {
+    expect(leg.actions).toHaveLength(5);
+    expect(leg.main).toBe(4);
+    expect(leg.actions.map((action) => action.main)).toEqual([false, false, false, false, true]);
+    expect(leg.duration).toBeCloseTo(4 * ACTION_SECONDS + MAIN_SECONDS, 9);
+    expect(leg.actions[0].start).toBe(0);
+    for (let i = 1; i < 5; i++) expect(leg.actions[i].start).toBe(leg.actions[i - 1].end);
+    expect(leg.actions[4].end).toBe(leg.duration);
+  });
+
+  it("starts from the starter shape in Object Mode, and carries over what an action leaves out", () => {
+    expect(leg.actions[0].from).toEqual({ model: "slab", mode: "object", select: [], view: "above" });
+    expect(leg.actions[0].to).toEqual({ model: "slab", mode: "edit", select: [], view: "above" });
+    expect(leg.actions[2].to.view).toBe("below");
+    expect(leg.actions[3].to.select).toEqual(["feet"]);
+    expect(leg.actions[4].from.model).toBe("slab");
+    expect(leg.actions[4].to).toEqual({ model: "table", mode: "edit", select: ["feet"], view: "below" });
+    for (let i = 1; i < 5; i++) expect(leg.actions[i].from).toEqual(leg.actions[i - 1].to);
+  });
+
+  it("gives every action its text and keys", () => {
+    expect(leg.actions.map((action) => action.text)).toEqual(part("leg").make!.map((action) => action.text));
+    expect(leg.actions[4].keys).toEqual(["E", "0.7", "Enter"]);
+    expect(square.actions[4].keys).toEqual([]);
+    expect(square.main).toBe(3);
+  });
+
+  it("is null for a part without make", () => {
+    expect(buildTimeline(lesson, part("top"))).toBeNull();
+  });
+
+  it("gives an action the seconds it asks for", () => {
+    const [first, ...rest] = part("leg").make!;
+    const slow: Hotspot = { ...part("leg"), make: [{ ...first, seconds: 3 }, ...rest] };
+    const { actions, duration } = buildTimeline(lesson, slow)!;
+    expect(actions[0].end).toBe(3);
+    expect(duration).toBeCloseTo(3 + 3 * ACTION_SECONDS + MAIN_SECONDS, 9);
+  });
+});
+
+describe("sampleTimeline", () => {
+  it("is clamped at both ends", () => {
+    expect(sampleTimeline(leg, 0)).toEqual({ index: 0, progress: 0 });
+    expect(sampleTimeline(leg, -1)).toEqual({ index: 0, progress: 0 });
+    expect(sampleTimeline(leg, leg.duration)).toEqual({ index: 4, progress: 1 });
+    expect(sampleTimeline(leg, 99)).toEqual({ index: 4, progress: 1 });
+  });
+
+  it("finds the action a time falls in", () => {
+    expect(sampleTimeline(leg, 1.59).index).toBe(0);
+    expect(sampleTimeline(leg, 1.61).index).toBe(1);
+    for (const [index, { start }] of leg.actions.entries()) expect(sampleTimeline(leg, start)).toEqual({ index, progress: 0 });
+  });
+
+  it("never goes back inside an action", () => {
+    let last = { index: 0, progress: 0 };
+    for (let seconds = 0; seconds <= leg.duration; seconds += 0.01) {
+      const now = sampleTimeline(leg, seconds);
+      if (now.index === last.index) expect(now.progress).toBeGreaterThanOrEqual(last.progress);
+      else expect(now.index).toBe(last.index + 1);
+      last = now;
+    }
+  });
+});
+
+describe("playAt", () => {
+  const { start, end } = square.actions[square.main];
+  const pass = (end - start) * 2; // at half speed
+
+  it("plays through once, then repeats the main action at half speed, then is done", () => {
+    expect(playAt(square, 1, true)).toEqual({ phase: "playing", seconds: 1 });
+    expect(playAt(square, square.duration, true)).toEqual({ phase: "playing", seconds: square.duration });
+    for (let i = 0; i < REPEATS; i++) {
+      const half = playAt(square, square.duration + (i + 0.5) * pass, true);
+      expect(half.phase).toBe("repeating");
+      expect(half.seconds).toBeCloseTo((start + end) / 2, 6);
+    }
+    expect(playAt(square, square.duration + REPEATS * pass, true)).toEqual({ phase: "done", seconds: square.duration });
+  });
+
+  it("stays inside the main action while it repeats, also when another action follows it", () => {
+    for (let clock = square.duration + 0.001; clock < square.duration + REPEATS * pass; clock += 0.05) {
+      expect(sampleTimeline(square, playAt(square, clock, true).seconds).index).toBe(square.main);
+    }
+  });
+
+  it("is done after one pass without the repeats", () => {
+    expect(playAt(leg, leg.duration - 0.1, false).phase).toBe("playing");
+    expect(playAt(leg, leg.duration, false)).toEqual({ phase: "done", seconds: leg.duration });
+  });
+});
+
+describe("neighbourTime", () => {
+  it("moves one action forwards or back, and stops at the ends", () => {
+    const starts = leg.actions.map((action) => action.start);
+    expect(neighbourTime(leg, 0, 1)).toBe(starts[1]);
+    expect(neighbourTime(leg, 2, 1)).toBe(starts[2]);
+    expect(neighbourTime(leg, 2, -1)).toBe(starts[1]);
+    expect(neighbourTime(leg, starts[1], -1)).toBe(0);
+    expect(neighbourTime(leg, 0, -1)).toBe(0);
+    expect(neighbourTime(leg, starts[4], 1)).toBe(leg.duration);
+    expect(neighbourTime(leg, leg.duration, 1)).toBe(leg.duration);
+    expect(neighbourTime(leg, leg.duration, -1)).toBe(starts[4]);
+  });
+
+  it("does not stay where it is when a slider rounds the time a little", () => {
+    const starts = leg.actions.map((action) => action.start);
+    expect(neighbourTime(leg, starts[3] - 1e-9, 1)).toBe(starts[4]);
+    expect(neighbourTime(leg, starts[3] + 1e-9, -1)).toBe(starts[2]);
+  });
+});

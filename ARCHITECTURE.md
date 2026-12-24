@@ -51,7 +51,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
     { "id": "s5", "text": "…", "key": "Tab", "menu": "…", "model": "slab", "mode": "edit", "select": ["feet"], "view": "below" }
   ],
   "hotspots": [
-    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "also": [[0.925, 0.6, 0.35]], "models": ["table"], "faces": ["leg_sides", "feet"], "do": ["…", "…"], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
+    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "also": [[0.925, 0.6, 0.35]], "models": ["table"], "faces": ["leg_sides", "feet"], "make": [{ "text": "…", "keys": ["E", "0.7", "Enter"], "model": "table", "main": true }], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
   ],
   "mistakes": [ { "problem": "…", "fix": "…" } ],
   "exercise": "…",
@@ -75,7 +75,8 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - A step shows every hotspot that is true for its model. The ones whose `step` is that step stand out. Give every step's model at least one hotspot.
 - `hotspots[].at` is a point in Blender world coordinates (Z up, metres). It must lie on every model in `models`. The solution script checks this.
 - `hotspots[].also` is an optional list of extra pick points in the same coordinates. They get no dot. A click on the model selects the hotspot whose `at` or `also` point is nearest, up to 0.5 m away, so spread enough points that every part of the model answers a click.
-- `hotspots[].do` is an optional list of 1 to 5 short actions that make the part, complete on their own and true on every model in `models`. The part card shows them as a numbered list first, then `how`, which should then only give the reason in a sentence or two. Leave it out for a part the learner does not make, such as the starter slab.
+- `hotspots[].make` is an optional list of 1 to 5 short actions that make the part, complete on their own and true on every model in `models`. The part card shows their texts as a numbered list first, then `how`, which should then only give the reason in a sentence or two. The viewer plays them. Leave it out for a part the learner does not make, such as the starter slab.
+- An action has `text`, and optionally `keys` (the labels of the key caps), `model` (a shape), `mode`, `select` (face groups), `view` (`"above"` or `"below"`), `seconds` (1.6 without it, 2.4 for the main one) and `main`. Exactly one action has `main: true`: the one that repeats at the end. `model`, `mode`, `select` and `view` say how things are when the action ends, and what is left out stays as it was. The first action starts from the first step's shape in Object Mode, seen from above, with nothing selected. Shapes may only change to one that has more parts, because the arrows and the ghost show what grows.
 - `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above. Choosing another step always goes back to that step's view, and so does the viewer's Reset tool.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
 - The hint of a failed check is left out when its object is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
@@ -140,6 +141,10 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `stage.ts` holds the three.js scene and no React, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
 - `Viewport.tsx` downloads the build, places the numbered dots and holds the Wire and Ghost switches. `ToolColumn.tsx` is the tools on the left edge and `HintLine.tsx` the line under the picture.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
+- `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
+- `usePlayer.ts` plays a timeline. `LessonView` holds the player and hands it to the viewer and the card. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`. `KeyCaps.tsx` shows the keys.
+- While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
+- With reduced motion an animation waits for Play, does not repeat, and the camera jumps.
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps. The left padding of the scene's element (`.tools-room` in `globals.css`) is room for the tools, which the model stays out of. Change it with the number of tools.
 - Orange `#ff9a2e` means selected and blue `#4772b3` the control that is on.
 

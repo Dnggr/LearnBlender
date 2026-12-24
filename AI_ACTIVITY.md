@@ -226,3 +226,21 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - 36 root tests, 111 web tests and 73 extension tests (Blender 5.3.1 and 5.2.6 LTS, background mode) pass. Lint and the production build are clean. `npm run solutions` writes the same `build.json` on both versions. The zip was rebuilt with 5.3.1.
 - The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: every step, the bench, open parts, each tool, a blocked, damaged and slow download, lost WebGL contexts, no WebGL, reduced motion, and the View button from the keyboard. The tools were also checked in seven other window sizes.
 - Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: Blender look, task 3, watch a part being made
+
+**Built**
+
+- Tapping the leg, the foot, the place where the leg leaves the slab, or the corner square plays how it is made: the slab goes to Edit Mode, the view turns under it, the four squares turn orange one after another, and the legs grow. The Play tool opens the part of the current step.
+- The keys of each action show in the picture, its line in the card is blue, and lines that were shown have a tick.
+- A bar under the picture plays, pauses and can be dragged both ways. Left and Right move one action, Home and End go to the ends.
+- At the end the main action repeats three times at half speed, with arrows and the ghost for the extrude. Then the viewer goes back to the learner's own step and the card says to do it in Blender, with Watch again.
+- With reduced motion nothing starts by itself, the camera jumps and there are no repeats.
+- In the lesson file `make` replaces `do`. The sentences are the same. The sync script checks it.
+- Fixed in the viewer: the picture no longer snaps when a view is chosen while the model still turns, and a tap no longer stops a camera movement part way. Drawing changes buffers in place while the same faces show.
+
+**Tested**
+
+- 36 root tests and 136 web tests pass. Lint and the production build are clean. The zip was rebuilt with 5.3.1. No Python changed, so the extension tests were not run again.
+- The production build was driven in Chrome at 1280 x 800, 360 x 740, 360 x 640 and 320 x 568: playing to the end, dragging, keys, another part or Next or Esc in the middle, the learner's own angle, a slow and a blocked download, a lost WebGL context, and reduced motion.
+- Not tested: a real phone, Safari and Firefox.

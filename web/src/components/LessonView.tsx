@@ -7,10 +7,12 @@ import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
 import { hotspotsForModel, stepShowing } from "@/lib/hotspots";
 import { exerciseName, lessonNumber, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
+import { buildTimeline } from "@/lib/timeline";
 import { Hints, ReviewCards, Section, Shortcut, YourTurn } from "./LessonParts";
 import PartCard from "./PartCard";
 import StepNav from "./StepNav";
 import { Icon } from "./ui";
+import { usePlayer } from "./viewport/usePlayer";
 import Viewport from "./viewport/Viewport";
 
 const NO_SPOTS: Hotspot[] = [];
@@ -39,8 +41,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   /**
    * The part whose card is open, and the step whose model it is shown on (null is the finished model).
    * That can be another model than the learner's step has. It is only a look: closing the card ends it.
+   * `autoplay` is whether its animation starts by itself.
    */
-  const [open, setOpen] = useState<{ id: string; on: string | null } | null>(null);
+  const [open, setOpen] = useState<{ id: string; on: string | null; autoplay: boolean } | null>(null);
+  /** whether the viewer has a picture; an animation waits for it */
+  const [ready, setReady] = useState(false);
   /** the viewer with Back and Next; on a phone it stays at the top of the screen */
   const viewerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -58,6 +63,28 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const shownIndex = lesson.steps.findIndex((s) => s.id === shownId);
   const shown = lesson.steps[shownIndex];
   const selected = lesson.hotspots.find((h) => h.id === selectedId);
+
+  const timeline = useMemo(() => (selected ? buildTimeline(lesson, selected) : null), [lesson, selected]);
+  const player = usePlayer(timeline, {
+    autoplay: ready && open !== null && open.autoplay,
+    // The viewer goes back to the learner's own step.
+    onDone: () => setOpen((now) => now && { ...now, on: stepId }),
+  });
+  const done = player.status === "done";
+  /** the animation on screen */
+  const playing = done ? null : timeline;
+  /** the shape it shows, to know which parts can be tapped */
+  const playingModel = playing?.actions[player.index].from.model;
+  const playingSpots = useMemo(() => (playingModel ? hotspotsForModel(lesson, playingModel) : NO_SPOTS), [lesson, playingModel]);
+  /** the part the Play tool opens */
+  const stepPart = lesson.hotspots.find((h) => h.make && h.step === stepId);
+  const hint = !timeline
+    ? undefined
+    : done
+      ? "Your turn: do it in Blender"
+      : player.status === "idle"
+        ? "Press Play to see how it is made"
+        : timeline.actions[player.index].text;
 
   // Come back to the step from last time, without moving the page.
   useEffect(() => {
@@ -108,12 +135,13 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     const viewerBottom = viewerRef.current!.getBoundingClientRect().bottom;
     // Reading below the card, or below where it will be. The place is stored as it is without a card.
     if (top < viewerBottom - 1 && bottom <= viewerBottom) readingAt.current = window.scrollY - height;
-    flushSync(() => setOpen({ id: h.id, on: stepShowing(lesson, h, stepId, shownId) }));
+    const autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    flushSync(() => setOpen({ id: h.id, on: stepShowing(lesson, h, stepId, shownId), autoplay }));
     bringIntoView(card, "nearest", readingAt.current !== null);
   };
 
   const select = (id: string | null) => {
-    const part = spots.find((h) => h.id === id);
+    const part = lesson.hotspots.find((h) => h.id === id);
     if (part) openCard(part);
     else closeCardAndReturn();
   };
@@ -175,25 +203,32 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 frame={frame}
                 outline={shown?.mode === "object"}
                 ghost={shown ? lesson.goal.model : null}
-                highlight={selected?.faces}
+                highlight={timeline ? undefined : selected?.faces}
                 hotspots={spots}
                 selectedId={selectedId}
                 stepId={shown?.id}
                 onSelect={select}
+                playback={timeline && { timeline, player }}
+                playbackHotspots={playingSpots}
+                onPlay={stepPart && (() => openCard(stepPart))}
+                onReady={setReady}
+                hint={hint}
                 numbers={numbers}
                 label={
-                  exercise
-                    ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
-                    : shown
-                      ? `3D model at step ${shownIndex + 1}`
-                      : `3D model: ${lesson.goal.caption}`
+                  playing
+                    ? `3D model: how to make this part, ${selected!.label}`
+                    : exercise
+                      ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
+                      : shown
+                        ? `3D model at step ${shownIndex + 1}`
+                        : `3D model: ${lesson.goal.caption}`
                 }
                 className="h-[calc(44svh-3.5rem)] data-failed:h-28 md:h-[min(44svh-3.5rem,30rem)]"
                 onShowFinished={shown && showFinished}
               >
                 {/* 44 px to tap, but drawn lower than that, so it stays clear of the model on a small phone */}
                 {/* Only where it changes the model: the last steps already show the finished one */}
-                {(exercise || (shown && frame.model !== lesson.goal.model)) && (
+                {!playing && (exercise || (shown && frame.model !== lesson.goal.model)) && (
                   <button
                     type="button"
                     onClick={showFinished}
@@ -208,13 +243,15 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 index={stepIndex}
                 count={lesson.steps.length}
                 status={
-                  exercise
-                    ? `Build this ${exerciseName(lesson)}`
-                    : !shown
-                      ? "Finished model"
-                      : shownId !== stepId
-                        ? `Model of step ${shownIndex + 1}`
-                        : undefined
+                  playing
+                    ? "How it is made"
+                    : exercise
+                      ? `Build this ${exerciseName(lesson)}`
+                      : !shown
+                        ? "Finished model"
+                        : shownId !== stepId
+                          ? `Model of step ${shownIndex + 1}`
+                          : undefined
                 }
                 onMove={moveToStep}
                 onRead={() => stepId && goToStep(stepId)}
@@ -228,6 +265,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 key={selected.id}
                 hotspot={selected}
                 number={numbers[selected.id]}
+                player={player}
                 stepNumber={lesson.steps.findIndex((s) => s.id === selected.step) + 1}
                 onGoToStep={goToStep}
                 onClose={dismissCard}

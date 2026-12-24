@@ -306,12 +306,48 @@
           "leg_sides",
           "feet"
         ],
-        "do": [
-          "If you are in Object Mode, press Tab to enter Edit Mode.",
-          "Press 3 on the number row for face select.",
-          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
-          "Click one small corner square under the slab, then Shift-click the other three.",
-          "Press E to extrude, type 0.7 and press Enter."
+        "make": [
+          {
+            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ]
+          },
+          {
+            "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+            "keys": [
+              "Ctrl",
+              "Numpad 7"
+            ],
+            "view": "below"
+          },
+          {
+            "text": "Click one small corner square under the slab, then Shift-click the other three.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "feet"
+            ]
+          },
+          {
+            "text": "Press E to extrude, type 0.7 and press Enter.",
+            "keys": [
+              "E",
+              "0.7",
+              "Enter"
+            ],
+            "model": "table",
+            "main": true
+          }
         ],
         "how": "Blender moves the squares down and builds the sides of each leg behind them. One extrude on all four squares makes every leg the same length.",
         "key": "E",
@@ -346,12 +382,48 @@
         "faces": [
           "feet"
         ],
-        "do": [
-          "If you are in Object Mode, press Tab to enter Edit Mode.",
-          "Press 3 on the number row for face select.",
-          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
-          "Click one small corner square under the slab, then Shift-click the other three.",
-          "Press E to extrude, type exactly 0.7 and press Enter."
+        "make": [
+          {
+            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ]
+          },
+          {
+            "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+            "keys": [
+              "Ctrl",
+              "Numpad 7"
+            ],
+            "view": "below"
+          },
+          {
+            "text": "Click one small corner square under the slab, then Shift-click the other three.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "feet"
+            ]
+          },
+          {
+            "text": "Press E to extrude, type exactly 0.7 and press Enter.",
+            "keys": [
+              "E",
+              "0.7",
+              "Enter"
+            ],
+            "model": "table",
+            "main": true
+          }
         ],
         "how": "The slab's underside is 0.7 m above the grid, so typing 0.7 puts each foot exactly on the floor. Typing the number is more accurate than judging it with the mouse.",
         "key": "E",
@@ -423,12 +495,48 @@
             0.7
           ]
         ],
-        "do": [
-          "If you are in Object Mode, press Tab to enter Edit Mode.",
-          "Press 3 on the number row for face select.",
-          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
-          "Click one small corner square, then Shift-click the other three. Select nothing else.",
-          "Press E to extrude, type 0.7 and press Enter."
+        "make": [
+          {
+            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ]
+          },
+          {
+            "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+            "keys": [
+              "Ctrl",
+              "Numpad 7"
+            ],
+            "view": "below"
+          },
+          {
+            "text": "Click one small corner square, then Shift-click the other three. Select nothing else.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "feet"
+            ]
+          },
+          {
+            "text": "Press E to extrude, type 0.7 and press Enter.",
+            "keys": [
+              "E",
+              "0.7",
+              "Enter"
+            ],
+            "model": "table",
+            "main": true
+          }
         ],
         "how": "The outline of each square you pick becomes the outline of a leg. The leg shares these corner points with the slab, so there is no gap and no hidden face inside.",
         "key": "E",
@@ -526,12 +634,42 @@
         "faces": [
           "feet"
         ],
-        "do": [
-          "If you are in Object Mode, press Tab to enter Edit Mode.",
-          "Press 3 on the number row for face select.",
-          "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
-          "Click one small corner square, then Shift-click the other three.",
-          "Check that all four are highlighted, and nothing else."
+        "make": [
+          {
+            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ]
+          },
+          {
+            "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+            "keys": [
+              "Ctrl",
+              "Numpad 7"
+            ],
+            "view": "below"
+          },
+          {
+            "text": "Click one small corner square, then Shift-click the other three.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "feet"
+            ],
+            "main": true
+          },
+          {
+            "text": "Check that all four are highlighted, and nothing else."
+          }
         ],
         "how": "Each of these squares grows into a leg when you extrude it. Select all four first, so one extrude makes four equal legs.",
         "key": "Shift + Left Click",

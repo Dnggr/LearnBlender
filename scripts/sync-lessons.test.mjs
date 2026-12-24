@@ -100,21 +100,40 @@ test("validateLesson reports hotspot models that the lesson does not show", () =
   }
 });
 
-test("validateLesson accepts a hotspot with a do list", () => {
+test("validateLesson accepts a hotspot with 1 to 5 actions, or none", () => {
   const lesson = realLesson();
-  for (const lines of [["Press Tab."], ["1", "2", "3", "4", "5"], undefined]) {
-    lesson.hotspots[1].do = lines;
+  const make = lesson.hotspots[1].make;
+  for (const actions of [[make.at(-1)], make, undefined]) {
+    lesson.hotspots[1].make = actions;
     assert.deepEqual(validateLesson(lesson), []);
   }
 });
 
-test("validateLesson reports a do that is empty, too long, not an array, or holds a non-string, naming the hotspot", () => {
-  for (const lines of [[], ["1", "2", "3", "4", "5", "6"], "Press E", null, {}, ["Press Tab.", 3], ["Press Tab.", " "]]) {
+test("validateLesson reports one problem in make, naming the hotspot", () => {
+  const cases = [
+    ["not a list", (leg) => { leg.make = "Press E"; }, /make must be a list of 1 to 5 actions/],
+    ["null", (leg) => { leg.make = null; }, /make must be a list of 1 to 5 actions/],
+    ["empty", (leg) => { leg.make = []; }, /make must be a list of 1 to 5 actions/],
+    ["6 actions", (leg) => { leg.make.unshift({ text: "Look." }); }, /make must be a list of 1 to 5 actions/],
+    ["an action that is only text", (leg) => { leg.make[0] = "Press Tab."; }, /make\[0\]/],
+    ["no text", (leg) => { delete leg.make[1].text; }, /make\[1\]\.text/],
+    ["blank text", (leg) => { leg.make[1].text = " "; }, /make\[1\]\.text/],
+    ["keys that is text", (leg) => { leg.make[0].keys = "Tab"; }, /make\[0\]\.keys/],
+    ["a key that is a number", (leg) => { leg.make[1].keys = [3]; }, /make\[1\]\.keys/],
+    ["an unknown mode", (leg) => { leg.make[0].mode = "sculpt"; }, /make\[0\]\.mode.*object, edit/],
+    ["an unknown view", (leg) => { leg.make[2].view = "side"; }, /make\[2\]\.view.*above, below/],
+    ["no time", (leg) => { leg.make[2].seconds = 0; }, /make\[2\]\.seconds/],
+    ["no main action", (leg) => { delete leg.make[4].main; }, /make.*exactly one/],
+    ["two main actions", (leg) => { leg.make[0].main = true; }, /make.*exactly one/],
+    ["do beside make", (leg) => { leg.do = ["Press Tab."]; }, /\bdo\b.*make/],
+  ];
+  for (const [name, spoil, expected] of cases) {
     const lesson = realLesson();
-    lesson.hotspots[1].do = lines;
+    spoil(lesson.hotspots[1]);
     const problems = validateLesson(lesson);
-    assert.equal(problems.length, 1, JSON.stringify(lines));
-    assert.match(problems[0], /hotspot "leg".*\bdo\b.*1 to 5/);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], /^hotspot "leg": /, name);
+    assert.match(problems[0], expected, name);
   }
 });
 
@@ -209,6 +228,9 @@ test("validateLessonBuild reports one problem that names the step, hotspot or fi
     ["an unknown group of a part", (lesson) => { lesson.hotspots[1].faces = ["hands"]; }, /hotspot "leg".*faces.*"hands"/],
     ["faces that is not a list", (lesson) => { lesson.hotspots[1].faces = "feet"; }, /hotspot "leg".*faces must be/],
     ["an unknown shape of a part", (lesson) => { lesson.hotspots[0].models = ["slab", "chair"]; }, /hotspot "top".*models.*"chair"/],
+    ["an unknown shape of an action", (lesson) => { lesson.hotspots[1].make[4].model = "chair"; }, /hotspot "leg".*make\[4\]\.model.*"chair"/],
+    ["an unknown group of an action", (lesson) => { lesson.hotspots[1].make[3].select = ["hands"]; }, /hotspot "leg".*make\[3\]\.select.*"hands"/],
+    ["an action's select that is not a list", (lesson) => { lesson.hotspots[1].make[3].select = "feet"; }, /hotspot "leg".*make\[3\]\.select must be/],
     ["the exercise's shape", (lesson) => { lesson.exerciseModel = "chair"; }, /exerciseModel.*"chair"/],
   ];
   for (const [name, spoil, expected] of cases) {
