@@ -44,3 +44,19 @@
 - All 4 hotspots lie on the table's surface.
 - `goal.glb` imports again as one mesh of 2.0 x 1.2 x 0.8 m. Each `.glb` is under 5 KB and keeps every corner point of the 3x3 grid.
 - `starter.blend` holds only the `Slab` object, its mesh and its material. It was saved by 5.3.1 and has not been opened in Blender 5.2.
+
+## 2026-12-24: Task 4, extension panel, result link and zip
+
+**Built**
+
+- `extension/blearn/ui.py`: the Blearn sidebar tab, the Load starter file, Check my work and Send to site buttons, and a site address preference.
+- `extension/blearn/lessons.py`, which reads the bundled lessons, and `result_link.py`, which makes the link the site will read.
+- `blender_manifest.toml`. It asks for no permissions, because the add-on makes no network requests itself.
+- `npm run build:extension`, which makes `blearn-0.1.0.zip` and copies it to `web/public/downloads/`.
+
+**Tested**
+
+- 43 tests pass in Blender 5.3.1 in background mode. The result link matches `contract/result-link.vector.json`.
+- Blender's own validator accepts the manifest. The zip was installed into a throwaway Blender folder, and all three buttons' operators ran from the installed copy. The browser call was replaced, so no page was opened.
+- The panel was opened once in a Blender window with a three-legged table. It showed 3 / 4 and the hint, and the text fitted the default sidebar width.
+- Not tested: Blender 5.2, which is not installed, and the site reading the link, because that page does not exist yet. The manual's extensions page blocked automated loading, so the manifest follows the validator inside Blender 5.3.1.

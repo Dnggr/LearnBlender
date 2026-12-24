@@ -1,6 +1,11 @@
+"""Blearn: checks lesson exercises and says what to fix."""
+
+from . import ui
+
+
 def register():
-    pass
+    ui.register()
 
 
 def unregister():
-    pass
+    ui.unregister()

@@ -4,11 +4,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-
-const INSTALLS = [
-  "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe",
-  "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
-];
+import { findBlender } from "./find-blender.mjs";
 
 function fail(message) {
   console.error(message);
@@ -19,9 +15,12 @@ const [script, ...args] = process.argv.slice(2);
 if (!script) fail("Usage: node scripts/run-blender.mjs <script.py> [args...]");
 if (!existsSync(script)) fail(`Script not found: ${script}`);
 
-const blender = process.env.BLENDER || INSTALLS.find((path) => existsSync(path));
-if (!blender) fail(`Blender not found. Set BLENDER to its path. Looked in:\n${INSTALLS.join("\n")}`);
-console.log(`Using Blender: ${blender}`);
+let blender;
+try {
+  blender = findBlender();
+} catch (error) {
+  fail(error.message);
+}
 
 const { status, error } = spawnSync(
   blender,
