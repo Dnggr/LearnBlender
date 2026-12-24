@@ -1,4 +1,6 @@
-"""Builds the table of lesson 2-03, proves its checks work and exports its models.
+"""Builds the table and the bench of lesson 2-03, proves its checks work and exports its models.
+
+The steps build the table. The exercise asks for the bench, so the table must fail it.
 
 Run it with `npm run solutions`.
 """
@@ -18,7 +20,9 @@ ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
 MAX_GLB_BYTES = 200_000
 
 LEG_LENGTH = 0.7
+BACKREST_HEIGHT = 0.6
 TABLE_SIZE = (2.0, 1.2, 0.8)
+BENCH_SIZE = (2.0, 1.2, 1.4)
 # Point and normal of each cut that turns the slab into a 3x3 grid.
 CUTS = (
     ((-0.85, 0, 0), (1, 0, 0)),
@@ -32,6 +36,9 @@ WOOD = (0.60, 0.38, 0.19, 1.0)
 ORANGE = (1.0, 0.16, 0.0, 1.0)
 
 THREE_LEGS_DETAIL = "Rests on 3 places, needs 4"
+FLAT_TOP_DETAIL = (
+    "The highest part covers 100% of the object seen from above, needs 25% or less"
+)
 
 
 def add_material(name, color):
@@ -108,40 +115,79 @@ def build_table(legs):
     return table
 
 
-def check_three_legs(lesson):
-    """A table with a missing leg must fail one check, with a useful message."""
-    build_table(legs=3)
-    results = common.assert_checks(lesson, expect_failed=["ground_contacts"])
-    detail = next(r["detail"] for r in results if r["rule"] == "ground_contacts")
-    if detail != THREE_LEGS_DETAIL:
-        common.fail(f'three-legged table says "{detail}", expected "{THREE_LEGS_DETAIL}"')
-    return results
+def build_bench(legs):
+    """The table, then the three top faces along the back edge extruded up together."""
+    bench = build_table(legs)
+    bench.name = bench.data.name = "Bench"
+    bm = bmesh.new()
+    bm.from_mesh(bench.data)
+    strip = [f for f in bm.faces if f.normal.z > 0.99 and f.calc_center_median().y > 0.45]
+    if len(strip) != 3:
+        common.fail(f"found {len(strip)} faces along the back edge, expected 3")
+    # Without the edges, the old faces would stay behind inside the bench. E removes them.
+    edges = {edge for face in strip for edge in face.edges}
+    for item in bmesh.ops.extrude_face_region(bm, geom=[*strip, *edges])["geom"]:
+        if isinstance(item, bmesh.types.BMVert):
+            item.co.z += BACKREST_HEIGHT
+    if not all(edge.is_manifold for edge in bm.edges):
+        common.fail("the bench is not a closed mesh")
+    bm.normal_update()
+    bm.to_mesh(bench.data)
+    bm.free()
+    bpy.context.view_layer.update()
+    return bench
+
+
+def prove_checks(lesson):
+    """The bench passes, and the wrong models fail. Returns one summary line for each proof."""
+    build_bench(legs=4)
+    passed, total = common.summarize(common.assert_checks(lesson, expect_failed=[]))
+    proofs = [f"bench: {passed}/{total} checks pass"]
+
+    build_bench(legs=3)
+    proofs.append(
+        common.assert_only_failure(
+            lesson, "three-legged bench", "ground_contacts", THREE_LEGS_DETAIL
+        )
+    )
+
+    # Copying the steps must not be enough to pass the exercise.
+    build_table(legs=4).name = "Bench"
+    proofs.append(
+        common.assert_only_failure(
+            lesson, "table renamed Bench", "top_coverage", FLAT_TOP_DETAIL
+        )
+    )
+    return proofs
 
 
 def check_files_exist(lesson):
     """Every file the lesson names must exist. Returns those names."""
-    names = sorted({*common.lesson_models(lesson), lesson["starter"]})
+    names = sorted(
+        {*common.lesson_models(lesson), lesson["exerciseModel"], lesson["starter"]}
+    )
     missing = [name for name in names if not (ASSETS / name).is_file()]
     if missing:
         common.fail(f"missing from {ASSETS}: {', '.join(missing)}")
     return names
 
 
-def check_goal_import():
-    """Import goal.glb again: one mesh, with the size of the finished table."""
+def check_import(file, expected_size):
+    """Import a model again: one mesh, with the size it should have."""
     common.reset_scene()
-    bpy.ops.import_scene.gltf(filepath=str(ASSETS / "goal.glb"))
+    bpy.ops.import_scene.gltf(filepath=str(ASSETS / file))
     bpy.context.view_layer.update()
     names = [obj.name for obj in bpy.data.objects]
     if len(names) != 1 or bpy.data.objects[0].type != "MESH":
-        common.fail(f"goal.glb should hold one mesh, found {names}")
+        common.fail(f"{file} should hold one mesh, found {names}")
     size = tuple(bpy.data.objects[0].dimensions)
-    if any(abs(got - want) > 0.001 for got, want in zip(size, TABLE_SIZE)):
-        common.fail(f"goal.glb measures {size}, expected {TABLE_SIZE}")
-    return size
+    if any(abs(got - want) > 0.001 for got, want in zip(size, expected_size)):
+        common.fail(f"{file} measures {size}, expected {expected_size}")
+    width, depth, height = size
+    return f"{file} imports as one mesh: {width:.3f} x {depth:.3f} x {height:.3f} m"
 
 
-# What each exported model shows. Hotspots are checked against these.
+# What the model of each step and the goal shows. Hotspots are checked against these.
 MODELS = {
     "slab.glb": build_slab,
     "select.glb": build_selected_slab,
@@ -175,23 +221,27 @@ def main():
     common.export_glb(ASSETS / "select.glb", [build_selected_slab()])
 
     common.export_glb(ASSETS / "goal.glb", [build_table(legs=4)])
-    passed, total = common.summarize(common.assert_checks(lesson, expect_failed=[]))
-    three_passed, _ = common.summarize(check_three_legs(lesson))
+    common.export_glb(ASSETS / lesson["exerciseModel"], [build_bench(legs=4)])
+    proofs = prove_checks(lesson)
     on_surface = check_hotspots(lesson)
 
     names = check_files_exist(lesson)
-    width, depth, height = check_goal_import()
+    imports = [
+        check_import("goal.glb", TABLE_SIZE),
+        check_import(lesson["exerciseModel"], BENCH_SIZE),
+    ]
     sizes = {name: (ASSETS / name).stat().st_size for name in names}
     for name, size in sizes.items():
         if name.endswith(".glb") and size > MAX_GLB_BYTES:
             common.fail(f"{name} is {size} bytes, the limit is {MAX_GLB_BYTES}")
 
     print(f"\nLesson {LESSON_ID}")
-    print(f"  finished table: {passed}/{total} checks pass")
-    print(f"  three-legged table: {three_passed}/{total} checks pass ({THREE_LEGS_DETAIL})")
+    for proof in proofs:
+        print(f"  {proof}")
     for model, count in on_surface.items():
         print(f"  hotspots on the surface of {model}: {count}")
-    print(f"  goal.glb imports as one mesh: {width:.3f} x {depth:.3f} x {height:.3f} m")
+    for line in imports:
+        print(f"  {line}")
     for name, size in sizes.items():
         action = "kept" if name == starter.name and kept_starter else "wrote"
         print(f"  {action} {name}: {size} bytes")

@@ -3,10 +3,12 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { hotspotsForModel, modelForStep, stepShowing } from "@/lib/hotspots";
-import { lessonNumber, modelUrl, type Hotspot, type Lesson } from "@/lib/lessons";
+import { exerciseName, lessonNumber, modelUrl, type Hotspot, type Lesson } from "@/lib/lessons";
 import { Hints, ReviewCards, Section, Shortcut, YourTurn } from "./LessonParts";
 import ModelView from "./ModelView";
 import { Icon } from "./ui";
+
+const NO_SPOTS: Hotspot[] = [];
 
 const stepButtonId = (stepId: string) => `show-${stepId}`;
 const partButtonId = (hotspotId: string) => `part-${hotspotId}`;
@@ -20,13 +22,16 @@ function scrollTo(el: HTMLElement | null, block: ScrollLogicalPosition, jump = f
 export default function LessonView({ lesson }: { lesson: Lesson }) {
   /** the step shown in the viewer; null is the finished model */
   const [stepId, setStepId] = useState<string | null>(null);
+  /** whether the viewer shows what to build in Your turn, instead of a step or the finished model */
+  const [showExercise, setShowExercise] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   /** where the learner was reading, if opening the card took them away from it */
   const readingAt = useRef<number | null>(null);
 
-  const model = modelForStep(lesson, stepId);
-  const spots = useMemo(() => hotspotsForModel(lesson, model), [lesson, model]);
+  const exerciseModel = showExercise ? lesson.exerciseModel : undefined;
+  const model = exerciseModel ?? modelForStep(lesson, stepId);
+  const spots = useMemo(() => (exerciseModel ? NO_SPOTS : hotspotsForModel(lesson, model)), [lesson, model, exerciseModel]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const stepIndex = lesson.steps.findIndex((s) => s.id === stepId);
   const step = lesson.steps[stepIndex];
@@ -52,12 +57,19 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
 
   const showStep = (id: string | null) => {
     setStepId(id);
+    setShowExercise(false);
     select(null);
+  };
+
+  const showExerciseModel = () => {
+    showStep(null);
+    setShowExercise(true);
   };
 
   /** From the list: a part that is not on the current model is shown on one that has it. */
   const choosePart = (h: Hotspot) => {
     setStepId(stepShowing(lesson, h, stepId));
+    setShowExercise(false);
     select(h.id);
   };
 
@@ -107,18 +119,24 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 onSelect={select}
                 numbers={numbers}
                 view={step?.view}
-                label={step ? `3D model at step ${stepIndex + 1}` : `3D model: ${lesson.goal.caption}`}
+                label={
+                  exerciseModel
+                    ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
+                    : step
+                      ? `3D model at step ${stepIndex + 1}`
+                      : `3D model: ${lesson.goal.caption}`
+                }
                 className="h-[44svh] data-failed:h-28 md:h-[min(42svh,30rem)]"
               />
               <p className="pointer-events-none absolute top-3 left-4 rounded-full bg-black/50 px-3 py-1 text-sm font-semibold">
-                {step ? `Step ${stepIndex + 1} of ${lesson.steps.length}` : "Finished model"}
+                {exerciseModel ? `Build this ${exerciseName(lesson)}` : step ? `Step ${stepIndex + 1} of ${lesson.steps.length}` : "Finished model"}
               </p>
-              {step && (
+              {(step || exerciseModel) && (
                 <button type="button" onClick={() => showStep(null)} className="btn btn-ghost absolute top-1.5 right-3 min-h-11 px-4 text-sm">
                   Finished model
                 </button>
               )}
-              {spots.length === 0 && (
+              {spots.length === 0 && !exerciseModel && (
                 <p className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-1.5 px-4 text-sm text-muted">
                   No parts to tap in this step.
                   <button type="button" onClick={() => showStep(null)} className="pointer-events-auto min-h-11 text-fg underline underline-offset-4">
@@ -237,7 +255,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             </ul>
           </Section>
 
-          <YourTurn lesson={lesson} />
+          <YourTurn lesson={lesson} showing={exerciseModel !== undefined} onShowModel={showExerciseModel} />
           <Hints hints={lesson.hints} />
           <ReviewCards cards={lesson.cards} />
         </div>

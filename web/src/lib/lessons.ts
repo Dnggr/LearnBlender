@@ -45,6 +45,8 @@ export interface Lesson {
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];
   exercise: string;
+  /** a model of what the exercise asks for */
+  exerciseModel?: string;
   starter?: string;
   checks: Check[];
   hints: string[];
@@ -57,6 +59,12 @@ export const LESSONS = generated as unknown as Lesson[];
 export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
 
 export const modelUrl = (lesson: Lesson, file: string): string => `/lessons/${lesson.id}/${file}`;
+
+/** The thing the exercise asks for, such as "bench": the object its checks look for, in lower case. */
+export const exerciseName = (lesson: Lesson): string => {
+  const name = lesson.checks.find((c) => c.rule === "object_exists")?.name;
+  return typeof name === "string" ? name.toLowerCase() : "model";
+};
 
 /** "2-03" */
 export const lessonNumber = (lesson: Lesson): string => `${lesson.level}-${String(lesson.order).padStart(2, "0")}`;

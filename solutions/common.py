@@ -67,48 +67,66 @@ def keep_if_same(path: Path, old: bytes | None) -> bool:
     """Put the old starter file back when the new one holds the same objects.
 
     Blender writes different bytes on every run, which would make the extension
-    zip look out of date after a run that changed nothing.
+    zip look out of date after a run that changed nothing. An old file that this
+    Blender can't read, because a newer one saved it, counts as different.
     """
     if old is None:
         return False
     new = path.read_bytes()
     described = _describe_starter(path)
     path.write_bytes(old)
-    if _describe_starter(path) == described:
-        return True
-    path.write_bytes(new)
-    return False
+    try:
+        same = _describe_starter(path) == described
+    except (OSError, AttributeError, KeyError) as error:
+        print(f"Can't read the old {path.name}, so it is replaced: {error}")
+        same = False
+    if not same:
+        path.write_bytes(new)
+    return same
 
 
 def _describe_starter(path: Path) -> list:
-    """Everything a learner gets from a starter file, in a form that can be compared."""
+    """The names, shapes and materials in a starter file, in a form that can be compared.
+
+    Leaves out everything that depends on the Blender version, such as the order
+    in which it stores the points and faces.
+    """
     with bpy.data.libraries.load(str(path), link=False) as (source, target):
         target.objects = source.objects
         names = list(source.objects)
+        material_names = list(source.materials)
 
     def rounded(values):
-        return tuple(round(value, 5) for value in values)
+        # Adding 0.0 turns -0.0 into 0.0.
+        return tuple(round(value, 5) + 0.0 for value in values)
 
-    described = []
-    for name, obj in zip(names, target.objects, strict=True):
-        mesh = obj.data
-        shaders = [slot.node_tree.nodes["Principled BSDF"] for slot in mesh.materials]
-        described.append(
-            (
-                name,
-                [rounded(row) for row in obj.matrix_basis],
-                [rounded(vert.co) for vert in mesh.vertices],
-                [(*face.vertices, face.material_index) for face in mesh.polygons],
-                [rounded(slot.diffuse_color) for slot in mesh.materials],
-                [rounded(shader.inputs["Base Color"].default_value) for shader in shaders],
-                [round(shader.inputs["Roughness"].default_value, 5) for shader in shaders],
-            )
+    def described_face(mesh, face):
+        corners = sorted(rounded(mesh.vertices[index].co) for index in face.vertices)
+        return corners, rounded(face.normal), face.material_index
+
+    def described_material(material):
+        inputs = material.node_tree.nodes["Principled BSDF"].inputs
+        return (
+            rounded(material.diffuse_color),
+            rounded(inputs["Base Color"].default_value),
+            rounded([inputs["Roughness"].default_value]),
         )
-    return described
+
+    objects = [
+        (
+            name,
+            [rounded(row) for row in obj.matrix_basis],
+            sorted(rounded(vert.co) for vert in obj.data.vertices),
+            sorted(described_face(obj.data, face) for face in obj.data.polygons),
+            [described_material(material) for material in obj.data.materials],
+        )
+        for name, obj in zip(names, target.objects, strict=True)
+    ]
+    return [material_names, objects]
 
 
 def lesson_models(lesson: dict) -> set[str]:
-    """Every model file the lesson shows."""
+    """Every model file the steps and the goal show. These are the ones with hotspots."""
     return {lesson["goal"]["model"], *(step["model"] for step in lesson["steps"])}
 
 
@@ -124,6 +142,16 @@ def assert_checks(lesson: dict, expect_failed: list[str]) -> list[dict]:
             lines.append(f"  {mark} {result['rule']}: {result['detail'] or result['label']}")
         fail("\n".join(lines))
     return results
+
+
+def assert_only_failure(lesson: dict, what: str, rule: str, detail: str) -> str:
+    """The scene must fail exactly `rule`, with exactly `detail`. Returns a summary line."""
+    results = assert_checks(lesson, expect_failed=[rule])
+    found = next(result["detail"] for result in results if result["rule"] == rule)
+    if found != detail:
+        fail(f'{what} says "{found}", expected "{detail}"')
+    passed, total = summarize(results)
+    return f"{what}: {passed}/{total} checks pass, {rule} fails ({detail})"
 
 
 def assert_hotspots_on_surface(lesson: dict, model: str, obj, max_distance: float = 0.05) -> int:

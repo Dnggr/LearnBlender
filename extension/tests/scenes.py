@@ -33,6 +33,27 @@ def add_leg(bm, corner):
         vert.co.z = 0.0
 
 
+def add_backrest(bm, faces="edge", height=0.6):
+    """Extrude top faces along the back edge straight up.
+
+    `faces` is "edge" for all three of them or "middle" for only the long one.
+    """
+    reach = {"edge": 1.0, "middle": 0.85}[faces] + 1e-4
+    strip = [
+        f
+        for f in bm.faces
+        if all(
+            abs(v.co.z - SLAB_TOP) < 1e-4 and v.co.y > 0.4 and abs(v.co.x) < reach
+            for v in f.verts
+        )
+    ]
+    # Without the edges, the old faces would stay behind inside the bench.
+    edges = {edge for face in strip for edge in face.edges}
+    raised = bmesh.ops.extrude_face_region(bm, geom=[*strip, *edges])["geom"]
+    for vert in (item for item in raised if isinstance(item, bmesh.types.BMVert)):
+        vert.co.z += height
+
+
 def make_table(
     legs=4, name="Table", location=(0, 0, 0), rotation_z=0.0, scale=(1, 1, 1)
 ):
@@ -64,6 +85,20 @@ def make_table(
     obj.rotation_euler.z = rotation_z
     obj.scale = scale
     bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+def make_bench(
+    legs=4, backrest="edge", name="Bench", location=(0, 0, 0), rotation_z=0.0
+):
+    """A table with a backrest: "edge" (three faces), "middle" (one face) or "none"."""
+    obj = make_table(legs, name, location, rotation_z)
+    if backrest != "none":
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        add_backrest(bm, backrest)
+        bm.to_mesh(obj.data)
+        bm.free()
     return obj
 
 

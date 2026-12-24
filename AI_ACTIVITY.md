@@ -137,3 +137,20 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - 25 root tests, 54 extension tests and 71 web tests pass. Lint, the production build and the solution script are clean.
 - The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: every dot in every step, both back legs, scrolling with a card open, `/r` with failing and passing links, a slow and a failed model download, and repeated loss of the WebGL context. An idle page drew 0 frames in 5 seconds.
 - Not tested: Blender 5.2, a person using the panel in a Blender window, a real phone, Safari and Firefox. Nothing is deployed.
+
+## 2026-12-24: The 2-03 exercise is now a bench
+
+**Built**
+
+- "Your turn" asks for a bench: the same starter slab, four legs, and a backrest pulled up from three top faces. The steps still build the table and end at naming it.
+- A fifth rule, `top_coverage`, which a flat table fails. The table from the steps, renamed Bench, passes the other four checks and fails this one.
+- `bench.glb` and a "See the bench in 3D" button in Your turn, which uses the viewer already on the page.
+- The solution script proves that the bench passes, a three-legged bench fails only the legs check, and the renamed table fails only the backrest check.
+- The solution script replaces an old `starter.blend` that the running Blender can't read (X-4). It compares names, shapes and materials, not the order Blender stores them in.
+
+**Tested**
+
+- 68 extension tests pass in Blender 5.3.1 and in 5.2.6 LTS, both in background mode. 27 root tests and 75 web tests pass. Lint and the production build are clean.
+- X-4: in a scratch copy, 5.2.6 and 5.3.1 each kept a starter file saved by the other. Both replaced an unreadable one. A moved point, another roughness and another material or object name each caused a rebuild.
+- The production build was driven in Chrome at 1280 x 800 and 360 x 740: showing the bench, leaving it by a step, a part and "Finished model", and `/r` with a failing and a passing link.
+- Not tested: a person building the bench in a Blender window, a real phone, Safari and Firefox.

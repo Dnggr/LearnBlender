@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Lesson } from "@/lib/lessons";
+import { exerciseName, type Lesson } from "@/lib/lessons";
 import { loadProgress } from "@/lib/progress";
 import { Icon } from "./ui";
 
@@ -36,7 +36,14 @@ export function Shortcut({ keys, menu }: { keys?: string; menu?: string }) {
   );
 }
 
-export function YourTurn({ lesson }: { lesson: Lesson }) {
+interface YourTurnProps {
+  lesson: Lesson;
+  /** whether the viewer shows the exercise's model now */
+  showing: boolean;
+  onShowModel(): void;
+}
+
+export function YourTurn({ lesson, showing, onShowModel }: YourTurnProps) {
   const [passed, setPassed] = useState(false);
   useEffect(() => {
     const read = () => setPassed(lesson.id in loadProgress());
@@ -55,6 +62,11 @@ export function YourTurn({ lesson }: { lesson: Lesson }) {
         </p>
       )}
       <p className="mt-3 leading-relaxed">{lesson.exercise}</p>
+      {lesson.exerciseModel && (
+        <button type="button" aria-pressed={showing} onClick={onShowModel} className="btn btn-ghost mt-4 min-h-11 px-5">
+          {showing ? `Showing the ${exerciseName(lesson)}` : `See the ${exerciseName(lesson)} in 3D`}
+        </button>
+      )}
       <h3 className="mt-6 font-semibold">What the extension will check</h3>
       <ul className="mt-2 grid list-disc gap-1.5 pl-5 text-muted marker:text-accent">
         {lesson.checks.map((check, i) => (

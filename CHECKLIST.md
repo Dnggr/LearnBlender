@@ -16,10 +16,10 @@
 - [x] Lesson page
 - [x] 3D viewer
 - [x] Extension panel
-- [x] 4 rules: `object_exists`, `scale_applied`, `no_ngons`, `ground_contacts`
+- [x] 5 rules: `object_exists`, `scale_applied`, `no_ngons`, `ground_contacts`, `top_coverage`
 - [x] Result link
-- [x] Done when: a three-legged table fails with a useful hint
-- [x] Done when: a correct table passes
+- [x] Done when: a three-legged bench fails with a useful hint
+- [x] Done when: a correct bench passes, and the table from the steps does not
 - [ ] Done when: the live site ticks the lesson off
 
 ### Deploying
@@ -35,7 +35,7 @@ Until this is done, Send to site only works on the build PC.
 
 Not proven yet:
 
-- Nothing has been run in Blender 5.2, only in 5.3.1. Once 5.2 is installed, run `npm run solutions`, `npm run test:blender` and `npm run build:extension` with it (R-10).
+- The extension tests and the solution script pass in Blender 5.2.6 in background mode, and it opens the starter file saved by 5.3.1. The zip was built with 5.3.1 only, and has not been installed in 5.2 (R-10).
 - No person has looked at the panel in a real Blender window.
 - The site has not been tried on a real phone, or in Safari or Firefox.
 
@@ -59,7 +59,7 @@ Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
 - Q-6, R-2: the zip still opens `http://localhost:3000`. There is no deployed address yet; see Deploying. The build now warns.
 - Q-9: on short, wide windows, opening a part card scrolls the model partly out of view. Needs a layout for that shape.
 - Q-10: Send to site sends the last Check, even if the scene changed since. By plan.
-- Q-11, R-9: a leftover table named Table passes for a new one. The lesson now warns about it, but the checker can't tell them apart.
+- Q-11, R-9: a leftover bench named Bench passes for a new one. The lesson now warns about it, but the checker can't tell them apart.
 - Q-13: the first request for an unknown lesson returns HTTP 200 instead of 404. Next.js behaviour. The page itself is fixed.
 - Q-14: without JavaScript the lesson page stays on "Loading the lesson…". Needs a change to how the page is rendered.
 - Q-15: the model can't be turned from the keyboard, focus is lost after hint 3 and after "Finished model", and the bottom nav can cover a focused control. Esc is fixed. Good early Phase 2 work.
@@ -82,11 +82,14 @@ Small gaps left from the task reviews:
 
 ## Suggestions
 
-From `docs/reports/2026-12-24/suggestions-report.md`. Effort: S is under an hour, M is half a day, L is days. None are started, except that S-3 was done another way: each hotspot now lists the models it is true for.
+From `docs/reports/2026-12-24/suggestions-report.md`. Effort: S is under an hour, M is half a day, L is days. S-3 was done another way: each hotspot now lists the models it is true for.
+
+Done:
+
+- S-1: "Your turn" is a bench, and the table from the steps fails its checks
 
 Do these first:
 
-- S-1 (M): make "Your turn" a different model from the steps, so a pass proves the skill and not copying
 - S-2 (S): let a pass on the PC be ticked off on the phone
 - S-3 (S): keep parts clickable at every step
 - S-4 (M): hands-busy mode for the phone, with Back and Next buttons, a saved step and a screen that stays on

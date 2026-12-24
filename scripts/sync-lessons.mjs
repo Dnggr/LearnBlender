@@ -66,6 +66,7 @@ export function validateLesson(lesson) {
   if (lesson.starter !== undefined && !isFileName(lesson.starter, ".blend")) {
     problems.push("starter must be a .blend file name");
   }
+  if (lesson.exerciseModel !== undefined) requireModel(lesson.exerciseModel, "exerciseModel");
 
   const steps = requireList("steps");
   steps.forEach((step, index) => {

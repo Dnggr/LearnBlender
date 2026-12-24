@@ -8,14 +8,16 @@ from blearn import rules
 
 NAME = "Table"
 MISSING = 'No object named "Table" in this scene'
+FLAT_TOP = "The highest part covers 100% of the object seen from above, needs 25% or less"
 
 
 def mesh_rule_results():
-    """The three rules that need a mesh, run on the object named Table."""
+    """The rules that need a mesh, run on the object named Table."""
     return {
         "scale_applied": rules.scale_applied(bpy.context, NAME),
         "no_ngons": rules.no_ngons(bpy.context, NAME),
         "ground_contacts": rules.ground_contacts(bpy.context, NAME, count=4),
+        "top_coverage": rules.top_coverage(bpy.context, NAME, at_most=0.25),
     }
 
 
@@ -57,6 +59,7 @@ class RuleTests(unittest.TestCase):
                 "scale_applied": rules.scale_applied,
                 "no_ngons": rules.no_ngons,
                 "ground_contacts": rules.ground_contacts,
+                "top_coverage": rules.top_coverage,
             },
         )
 
@@ -174,6 +177,96 @@ class RuleTests(unittest.TestCase):
                 self.assertEqual(
                     rules.ground_contacts(bpy.context, NAME, 4), (True, "")
                 )
+
+    def test_top_coverage_bench_ok(self):
+        bench = scenes.make_bench()
+        self.assertEqual(len(bench.data.polygons), 54)  # none left inside
+        self.assertEqual(self.top_coverage(), (True, ""))
+
+    def test_top_coverage_plain_table_fails(self):
+        scenes.make_table(name="Bench")
+        self.assertEqual(self.top_coverage(), (False, FLAT_TOP))
+
+    def test_top_coverage_middle_backrest_ok(self):
+        scenes.make_bench(backrest="middle")
+        self.assertEqual(self.top_coverage(), (True, ""))
+
+    def test_top_coverage_moved_and_rotated_ok(self):
+        scenes.make_bench(location=(3, -2, 1.5), rotation_z=0.6)
+        self.assertEqual(self.top_coverage(), (True, ""))
+
+    def test_top_coverage_uses_the_limit(self):
+        # The backrest covers 0.3 of 2.4 square metres, which is 12.5%.
+        scenes.make_bench()
+        self.assertTrue(self.top_coverage(at_most=0.13)[0])
+        self.assertFalse(self.top_coverage(at_most=0.12)[0])
+
+    def test_top_coverage_uses_world_space(self):
+        # Upside down, the four feet are the highest part.
+        table = scenes.make_table(name="Bench")
+        table.rotation_euler.x = 3.14159265
+        bpy.context.view_layer.update()
+        self.assertEqual(self.top_coverage(), (True, ""))
+
+    def test_top_coverage_mirrored_object(self):
+        # A negative scale turns the corner order round, but up is still up.
+        table = scenes.make_table(name="Bench")
+        table.scale.x = -1
+        bpy.context.view_layer.update()
+        self.assertEqual(self.top_coverage(), (False, FLAT_TOP))
+
+    def test_top_coverage_ignores_loose_vertices(self):
+        mesh = scenes.make_table(name="Bench").data
+        mesh.vertices.add(1)
+        mesh.vertices[-1].co = (0, 0, 5)
+        self.assertEqual(self.top_coverage(), (False, FLAT_TOP))
+
+    def test_top_coverage_nothing_faces_up(self):
+        mesh = bpy.data.meshes.new("Bench")
+        mesh.from_pydata([(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)], [], [(0, 1, 2, 3)])
+        scenes.add_object("Bench", mesh)
+        self.assertEqual(
+            self.top_coverage(), (False, '"Bench" has no faces that point up')
+        )
+
+    def test_top_coverage_edit_mode_reads_live_mesh(self):
+        obj = scenes.make_table(name="Bench")
+        enter_edit_mode(obj)
+        self.assertEqual(self.top_coverage(), (False, FLAT_TOP))
+        scenes.add_backrest(bmesh.from_edit_mesh(obj.data))
+        self.assertEqual(self.top_coverage(), (True, ""))
+        self.assertEqual(obj.mode, "EDIT")
+
+    def test_top_coverage_non_mesh_and_missing(self):
+        self.assertEqual(
+            self.top_coverage(), (False, 'No object named "Bench" in this scene')
+        )
+        bench = scenes.add_object("Bench")
+        self.assertEqual(
+            self.top_coverage(), (False, '"Bench" is not a mesh (type: EMPTY)')
+        )
+        bench.name = "Other"
+        scenes.add_object("Bench", bpy.data.meshes.new("Bench"))
+        self.assertEqual(self.top_coverage(), (False, '"Bench" has no faces'))
+
+    def test_top_coverage_does_not_change_scene(self):
+        for mode in ("OBJECT", "EDIT"):
+            with self.subTest(mode):
+                scenes.reset()
+                obj = scenes.make_bench()
+                for vert in obj.data.vertices:
+                    vert.select = vert.index % 3 == 0
+                obj.select_set(True)
+                bpy.context.view_layer.objects.active = obj
+                if mode == "EDIT":
+                    enter_edit_mode(obj)
+                before = self.snapshot(obj)
+                self.assertTrue(before["selected_verts"])
+                self.assertEqual(self.top_coverage(), (True, ""))
+                self.assertEqual(self.snapshot(obj), before)
+
+    def top_coverage(self, at_most=0.25):
+        return rules.top_coverage(bpy.context, "Bench", at_most)
 
     def test_rules_on_non_mesh(self):
         scenes.add_object(NAME)

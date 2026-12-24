@@ -30,7 +30,7 @@ class ResultLinkTests(unittest.TestCase):
                 self.assertRegex(fragment, re.compile(r"\Av1\.[A-Za-z0-9_-]+\Z"))
 
     def test_make_payload_counts_and_order(self):
-        results = [{"ok": ok} for ok in (True, True, True, False)]
+        results = [{"ok": ok} for ok in (True, True, True, False, True)]
         payload = result_link.make_payload(
             {"id": "2-03-extrude"}, results, "0.1.0", "5.3.1", 1766563200
         )

@@ -85,39 +85,39 @@ class AddonTests(unittest.TestCase):
         self.assertIn(LESSON_ID, ids)
         self.assertEqual(ids, [lesson["id"] for lesson in lessons.all_lessons()])
 
-    def test_check_three_legged_table(self):
-        scenes.make_table(legs=3)
+    def test_check_three_legged_bench(self):
+        scenes.make_bench(legs=3)
         self.assertEqual(bpy.ops.blearn.check(), {"FINISHED"})
         results = ui.current_results(bpy.context)
-        self.assertEqual([r["ok"] for r in results], [True, True, True, False])
-        self.assertEqual(results[-1]["detail"], "Rests on 3 places, needs 4")
-        self.assertIn("Is a leg missing", results[-1]["hint"])
+        self.assertEqual([r["ok"] for r in results], [True, True, True, False, True])
+        self.assertEqual(results[3]["detail"], "Rests on 3 places, needs 4")
+        self.assertIn("Is a leg missing", results[3]["hint"])
 
-    def test_check_correct_table(self):
-        scenes.make_table()
+    def test_check_correct_bench(self):
+        scenes.make_bench()
         bpy.ops.blearn.check()
         self.assertEqual(
-            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 4
+            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 5
         )
-        self.assertEqual(self.report_of(ui.BLEARN_OT_check), "4 / 4 checks passed")
+        self.assertEqual(self.report_of(ui.BLEARN_OT_check), "5 / 5 checks passed")
 
     def test_check_from_edit_mode_keeps_mode(self):
-        table = scenes.make_table()
+        bench = scenes.make_bench()
         other = scenes.make_table(name="Other")
-        table.select_set(True)
+        bench.select_set(True)
         other.select_set(False)
-        bpy.context.view_layer.objects.active = table
+        bpy.context.view_layer.objects.active = bench
         bpy.ops.object.mode_set(mode="EDIT")
         self.addCleanup(lambda: bpy.ops.object.mode_set(mode="OBJECT"))
 
         bpy.ops.blearn.check()
 
         self.assertEqual(
-            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 4
+            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 5
         )
         self.assertEqual(bpy.context.mode, "EDIT_MESH")
-        self.assertEqual(bpy.context.view_layer.objects.active, table)
-        self.assertEqual(bpy.context.selected_objects, [table])
+        self.assertEqual(bpy.context.view_layer.objects.active, bench)
+        self.assertEqual(bpy.context.selected_objects, [bench])
 
     def test_load_starter_adds_slab(self):
         table = scenes.make_table(location=(5, 0, 0))
@@ -178,7 +178,7 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(bpy.context.selected_objects, [bpy.data.objects["Slab"]])
 
     def test_send_url_for_last_results(self):
-        scenes.make_table(legs=3)
+        scenes.make_bench(legs=3)
         bpy.ops.blearn.check()
         # wm.url_open calls webbrowser.open, so this catches the real URL.
         with (
@@ -189,9 +189,9 @@ class AddonTests(unittest.TestCase):
         payload = {
             "v": 1,
             "lesson": LESSON_ID,
-            "passed": 3,
-            "total": 4,
-            "checks": [1, 1, 1, 0],
+            "passed": 4,
+            "total": 5,
+            "checks": [1, 1, 1, 0, 1],
             "ext": "0.1.0",
             "blender": ".".join(map(str, bpy.app.version)),
             "at": 1766563200,
@@ -285,20 +285,20 @@ class AddonTests(unittest.TestCase):
         )
 
     def test_panel_shows_detail_then_hint_under_failed_check(self):
-        scenes.make_table(legs=3)
+        scenes.make_bench(legs=3)
         bpy.ops.blearn.check()
         labels = self.draw_panel().labels
         texts = [text for text, _icon in labels]
-        self.assertIn("3 / 4", texts)
+        self.assertIn("4 / 5", texts)
         checks = lessons.get_lesson(LESSON_ID)["checks"]
         self.assertEqual(
             [icon for text, icon in labels if text in {c["label"] for c in checks}],
-            ["CHECKMARK"] * 3 + ["ERROR"],
+            ["CHECKMARK"] * 3 + ["ERROR", "CHECKMARK"],
         )
         failed = texts.index("Rests on 4 feet of equal length")
         self.assertEqual(
-            " ".join(texts[failed + 1 :]),
-            f"Rests on 3 places, needs 4 {checks[-1]['hint']}",
+            " ".join(texts[failed + 1 : texts.index(checks[4]["label"])]),
+            f"Rests on 3 places, needs 4 {checks[3]['hint']}",
         )
 
     def test_bundled_lessons_match_source(self):

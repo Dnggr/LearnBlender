@@ -3,10 +3,12 @@
 Rules only read. They never call an operator, switch mode or write to an object.
 """
 
+import math
 from collections.abc import Callable
 from contextlib import contextmanager
 
 import bmesh
+from mathutils import Vector
 
 # (ok, detail). detail is "" when ok, else one sentence for the user.
 Result = tuple[bool, str]
@@ -65,11 +67,48 @@ def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> 
         return False, f"Rests on {places}, needs {count}"
 
 
+def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) -> Result:
+    """Limit how much of the object, seen from above, is at its highest level.
+
+    A flat table top is all at one height, so it covers 100%. With a backrest,
+    only the backrest's upper side is at the highest level. Like the other
+    rules, this one ignores vertices without a face.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        matrix = obj.matrix_world
+        mirrored = matrix.determinant() < 0  # this turns the corner order round
+        faces = [[matrix @ vert.co for vert in face.verts] for face in bm.faces]
+        highest = max(corner.z for corners in faces for corner in corners)
+        total = top = 0.0
+        for corners in faces:
+            normal = _area_normal(corners)
+            area = normal.length
+            up = -normal.z if mirrored else normal.z
+            if up <= 0.5 * area:
+                continue
+            total += area
+            if all(highest - corner.z <= tolerance for corner in corners):
+                top += area
+        if total == 0:
+            return False, f'"{name}" has no faces that point up'
+        if top / total <= at_most:
+            return OK
+        # Round up, so the message never says "covers 25%, needs 25% or less".
+        covered = math.ceil(100 * top / total - 0.01)
+        return False, (
+            f"The highest part covers {covered}% of the object seen from above, "
+            f"needs {round(100 * at_most)}% or less"
+        )
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
     "no_ngons": no_ngons,
     "ground_contacts": ground_contacts,
+    "top_coverage": top_coverage,
 }
 
 
@@ -107,6 +146,19 @@ def _open_mesh(context, name: str):
     finally:
         if not editing:
             bm.free()
+
+
+def _area_normal(corners: list[Vector]) -> Vector:
+    """The normal of a face, as long as the face's area.
+
+    Worked out from the corners because a face's own normal can be out of date
+    in Edit Mode, and is not in world space.
+    """
+    first = corners[0]
+    normal = Vector((0.0, 0.0, 0.0))
+    for a, b in zip(corners[1:], corners[2:]):
+        normal += (a - first).cross(b - first)
+    return normal / 2
 
 
 def _count_groups(verts: set) -> int:

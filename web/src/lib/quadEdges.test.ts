@@ -39,6 +39,7 @@ describe("quadEdges", () => {
   it.each([
     ["slab.glb", 60],
     ["goal.glb", 92],
+    ["bench.glb", 108],
   ])("%s: draws every mesh edge once and no diagonals", async (file, count) => {
     const edges = await edgesOf(file);
     expect(edges).toHaveLength(count);
@@ -50,5 +51,10 @@ describe("quadEdges", () => {
   it("goal.glb: includes the grid lines across the flat table top", async () => {
     const onTop = (await edgesOf("goal.glb")).filter(([a, b]) => a[1] > 0.79 && b[1] > 0.79);
     expect(onTop).toHaveLength(24); // a 3 x 3 grid
+  });
+
+  it("bench.glb: has a backrest of three faces, 1.4 m high", async () => {
+    const onTop = (await edgesOf("bench.glb")).filter(([a, b]) => a[1] > 1.39 && b[1] > 1.39);
+    expect(onTop).toHaveLength(10); // a 3 x 1 strip
   });
 });

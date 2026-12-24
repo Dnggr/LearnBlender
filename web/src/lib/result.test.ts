@@ -47,9 +47,9 @@ describe.skipIf(!hasContract)("decodeResult", () => {
 
   it("rejects checks that are not all 0 or 1, and non-integer counts", () => {
     for (const change of [
-      { checks: [1, 1, 1, 2] },
-      { checks: [1, 1, 1, true] },
-      { checks: "1111" },
+      { checks: [1, 1, 1, 1, 2] },
+      { checks: [1, 1, 1, 1, true] },
+      { checks: "11111" },
       { passed: 3.5 },
       { passed: "3" },
       { passed: -1 },
@@ -73,20 +73,21 @@ describe.skipIf(!hasContract)("judgeResult", () => {
   });
 
   it("judges a wrong check count as outdated", () => {
-    for (const checks of [[], [1, 1, 1], [1, 1, 1, 1, 1]]) expect(judge({ checks })).toEqual({ kind: "outdated", lesson });
+    for (const checks of [[], [1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]) expect(judge({ checks })).toEqual({ kind: "outdated", lesson });
   });
 
-  it("judges 1,1,1,0 as failed and returns the fourth check", () => {
-    expect(judge({})).toEqual({ kind: "failed", lesson, failed: [lesson.checks[3]], passed: 3, total: 4 });
+  it("judges 1,1,1,0,1 as failed and returns the fourth check", () => {
+    expect(judge({})).toEqual({ kind: "failed", lesson, failed: [lesson.checks[3]], passed: 4, total: 5 });
+    expect(lesson.checks[3].rule).toBe("ground_contacts");
   });
 
   it("judges all ones as passed", () => {
-    expect(judge({ checks: [1, 1, 1, 1], passed: 4 })).toEqual({ kind: "passed", lesson, total: 4 });
+    expect(judge({ checks: [1, 1, 1, 1, 1], passed: 5 })).toEqual({ kind: "passed", lesson, total: 5 });
   });
 
   it("does not trust passed/total when checks disagree", () => {
-    expect(judge({ passed: 4, total: 4 })).toMatchObject({ kind: "failed", passed: 3, total: 4 });
-    expect(judge({ passed: 0, total: 9, checks: [1, 1, 1, 1] })).toMatchObject({ kind: "passed", total: 4 });
+    expect(judge({ passed: 5, total: 5 })).toMatchObject({ kind: "failed", passed: 4, total: 5 });
+    expect(judge({ passed: 0, total: 9, checks: [1, 1, 1, 1, 1] })).toMatchObject({ kind: "passed", total: 5 });
   });
 
   it("judges against the lessons it is given", () => {
@@ -95,7 +96,7 @@ describe.skipIf(!hasContract)("judgeResult", () => {
 });
 
 describe("adviceFor", () => {
-  const [exists, scale, ngons, contacts] = lesson.checks;
+  const [exists, scale, ngons, contacts, backrest] = lesson.checks;
 
   it("gives every failed check of the real lesson its own hint", () => {
     for (const check of lesson.checks) expect(adviceFor(check, [check]), check.label).toBe(check.hint);
@@ -103,9 +104,9 @@ describe("adviceFor", () => {
   });
 
   it("gives only the rename hint when the object is missing", () => {
-    const failed = [exists, scale, ngons, contacts];
+    const failed = [exists, scale, ngons, contacts, backrest];
     expect(adviceFor(exists, failed)).toContain("F2");
-    for (const check of [scale, ngons, contacts]) expect(adviceFor(check, failed)).toBe("Not checked yet, because there is no object named Table.");
+    for (const check of failed.slice(1)) expect(adviceFor(check, failed)).toBe("Not checked yet, because there is no object named Bench.");
   });
 
   it("keeps the hint of a check on another object", () => {

@@ -107,6 +107,21 @@ test("validateLesson reports an unknown view", () => {
   }
 });
 
+test("validateLesson accepts a model for the exercise, or none", () => {
+  const lesson = { ...realLesson(), exerciseModel: "bench.glb" };
+  assert.deepEqual(validateLesson(lesson), []);
+  delete lesson.exerciseModel;
+  assert.deepEqual(validateLesson(lesson), []);
+});
+
+test("validateLesson reports an exerciseModel that is not a .glb file name", () => {
+  for (const exerciseModel of [5, "", null, "bench", "bench.blend"]) {
+    const problems = validateLesson({ ...realLesson(), exerciseModel });
+    assert.equal(problems.length, 1, JSON.stringify(exerciseModel));
+    assert.match(problems[0], /^exerciseModel must be a \.glb file name/);
+  }
+});
+
 test("syncLessons throws one error listing every problem and writes nothing", (t) => {
   const root = tempRoot(t);
   writeLesson(root, { id: "1-01-a", hints: [] });

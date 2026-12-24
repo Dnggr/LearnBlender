@@ -55,9 +55,10 @@ The script validates every lesson before it writes anything. Copies are compared
   ],
   "mistakes": [ { "problem": "…", "fix": "…" } ],
   "exercise": "…",
+  "exerciseModel": "bench.glb",
   "starter": "starter.blend",
   "checks": [
-    { "rule": "ground_contacts", "label": "Rests on 4 feet of equal length", "name": "Table", "count": 4, "hint": "…" }
+    { "rule": "ground_contacts", "label": "Rests on 4 feet of equal length", "name": "Bench", "count": 4, "hint": "…" }
   ],
   "hints": ["…", "…", "…"],
   "cards": [ { "q": "Extrude hotkey", "a": "E" } ]
@@ -73,16 +74,19 @@ The script validates every lesson before it writes anything. Copies are compared
 - `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
 - The hint of a failed check is left out when its object is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
-- `hints` has exactly 3 entries.
+- The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson.
+- `exerciseModel` is an optional `.glb` of what the exercise asks for. Your turn then has a button that shows it in the viewer, without hotspots. The button takes its wording from the `name` of the `object_exists` check, so "Bench" gives "See the bench in 3D".
+- `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
 - `model` values are file names inside `lessons/assets/<id>/`.
 
-## Table geometry for 2-03
+## Table and bench geometry for 2-03
 
 Blender coordinates, in metres:
 
 - The starter is a mesh named `Slab`: a box from x -1 to 1, y -0.6 to 0.6 and z 0.7 to 0.8.
 - It is cut into a 3 by 3 grid on top and bottom. The cut lines sit at x = ±0.85 and y = ±0.45 and run all the way round, so every face is a quad.
 - The four bottom corner faces are 0.15 by 0.15. The finished table extrudes them down 0.7, so the feet sit at z = 0.
+- The bench is the finished table with a backrest: the three top faces with y between 0.45 and 0.6, extruded up 0.6 together. Its highest point is z = 1.4.
 - Scale is (1, 1, 1).
 
 Files in `lessons/assets/2-03-extrude/`:
@@ -92,12 +96,14 @@ Files in `lessons/assets/2-03-extrude/`:
 | `slab.glb` | The starter slab |
 | `select.glb` | The slab with the four bottom corner faces in a bright accent material |
 | `goal.glb` | The finished table |
+| `bench.glb` | The finished bench, for the exercise |
 | `starter.blend` | Only the `Slab` object |
 
 ## Rules worth knowing
 
 - `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that.
-- It ignores vertices that belong to no face.
+- `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less. A flat table is 100%, the bench 12.5%.
+- Both ignore vertices that belong to no face.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## Result link
@@ -105,7 +111,7 @@ Files in `lessons/assets/2-03-extrude/`:
 The extension opens `<siteUrl>/r#v1.<base64url>`. The last part is the unpadded base64url of this JSON in UTF-8:
 
 ```json
-{"v":1,"lesson":"2-03-extrude","passed":3,"total":4,"checks":[1,1,1,0],"ext":"0.1.0","blender":"5.3.1","at":1766563200}
+{"v":1,"lesson":"2-03-extrude","passed":4,"total":5,"checks":[1,1,1,0,1],"ext":"0.1.0","blender":"5.3.1","at":1766563200}
 ```
 
 - `checks` has one 0 or 1 per lesson check, in lesson order.

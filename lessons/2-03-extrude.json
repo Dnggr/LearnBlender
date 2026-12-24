@@ -59,7 +59,7 @@
     },
     {
       "id": "s8",
-      "text": "With the mouse over the viewport, press F2, type Table and press Enter. The checker looks for that exact name, with a capital T. Then press Check my work in the Blearn tab.",
+      "text": "With the mouse over the viewport, press F2, type Table and press Enter. Your practice table is finished. Now go to Your turn on this page and use the same moves to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "goal.glb"
@@ -161,15 +161,15 @@
       "fix": "Press Ctrl + Z until the extra faces are undone. If you noticed too late, press A in Edit Mode to select everything, then M and choose By Distance to merge the doubled points."
     },
     {
-      "problem": "You resized the table in Object Mode, so its scale is no longer 1 and the scale check fails.",
-      "fix": "In Object Mode, press Ctrl + A and choose Scale (Object > Apply > Scale). The table keeps its size and its scale goes back to 1."
+      "problem": "You resized your model in Object Mode, so its scale is no longer 1 and the scale check in Your turn fails.",
+      "fix": "In Object Mode, press Ctrl + A and choose Scale (Object > Apply > Scale). The model keeps its size and its scale goes back to 1."
     },
     {
-      "problem": "Only three corners were selected, so the table has three legs.",
+      "problem": "Only three corners were selected, so your model has three legs.",
       "fix": "In Edit Mode, select the corner square you missed under the slab and extrude it 0.7 m as well. Next time, count four highlighted squares before you press E."
     },
     {
-      "problem": "You extruded the legs one at a time and they are not all the same length, so the legs check fails.",
+      "problem": "You extruded the legs one at a time and they are not all the same length, so the legs check in Your turn fails.",
       "fix": "Press Ctrl + Z until the legs are gone. Then select all four corner squares under the slab and extrude them in one go, typing 0.7."
     },
     {
@@ -177,43 +177,51 @@
       "fix": "Undo with Ctrl + Z, then hold Shift and click the extra face to deselect it. Extrude again when only the four small squares are highlighted."
     },
     {
-      "problem": "You kept your practice table, so Blender named the new one Table.001 and the checker still looked at the old one.",
-      "fix": "In Object Mode, click the old table and press Delete. Then click the new one, press F2 and name it Table."
+      "problem": "You kept an earlier bench, so Blender named the new one Bench.001 and the checker still looked at the old one.",
+      "fix": "In Object Mode, click the old bench and press Delete. Then click the new one, press F2 and name it Bench."
     }
   ],
-  "exercise": "Build the table again without looking at the steps. Delete your practice table. If you start a new file, delete the grey cube first. Load a fresh starter slab, extrude four legs 0.7 m long, and name the object Table. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now build a bench, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the slab. Load a fresh starter slab from the Blearn tab. The slab is the seat. Give it four legs 0.7 m long and, along one long edge, a backrest 0.6 m tall. Name the object Bench. Then press Check my work, and press Send to site when every check passes.",
+  "exerciseModel": "bench.glb",
   "starter": "starter.blend",
   "checks": [
     {
       "rule": "object_exists",
-      "label": "An object named Table exists",
-      "name": "Table",
-      "hint": "In Object Mode, click your table, press F2, type Table with a capital T and press Enter."
+      "label": "An object named Bench exists",
+      "name": "Bench",
+      "hint": "In Object Mode, click your bench, press F2, type Bench with a capital B and press Enter."
     },
     {
       "rule": "scale_applied",
       "label": "Scale is applied",
-      "name": "Table",
-      "hint": "In Object Mode, click the table and choose Object > Apply > Scale (Ctrl + A, then Scale). The table keeps its size."
+      "name": "Bench",
+      "hint": "In Object Mode, click the bench and choose Object > Apply > Scale (Ctrl + A, then Scale). The bench keeps its size."
     },
     {
       "rule": "no_ngons",
       "label": "No faces with more than 4 sides",
-      "name": "Table",
-      "hint": "Press Ctrl + Z until the face with extra sides is gone, or delete the table and load a fresh starter slab. Extruding only the four corner squares never makes such a face."
+      "name": "Bench",
+      "hint": "Press Ctrl + Z until the face with extra sides is gone, or delete the bench and load a fresh starter slab. Extruding the slab's own faces never makes such a face."
     },
     {
       "rule": "ground_contacts",
       "label": "Rests on 4 feet of equal length",
-      "name": "Table",
+      "name": "Bench",
       "count": 4,
       "hint": "Is a leg missing, or is one longer or shorter than the others? Press Ctrl + Z until the legs are gone, select all four corner squares under the slab and extrude them in one go."
+    },
+    {
+      "rule": "top_coverage",
+      "label": "A backrest rises above the seat",
+      "name": "Bench",
+      "at_most": 0.25,
+      "hint": "A bench needs a backrest that is higher than the seat. In Edit Mode, with face select on, pull up only the three faces along one long edge of the top: select them, press E, type 0.6 and press Enter. If the whole top went up, press Ctrl + Z first."
     }
   ],
   "hints": [
-    "The legs are not new objects. They grow out of faces that are already on the underside of the slab.",
-    "Work in Edit Mode with face select on. You need the four small corner squares under the slab, all selected at the same time.",
-    "Press Tab, then 3. From below, Shift-click the four corner squares. Press E, type 0.7, press Enter, press Tab, then press F2 and name it Table."
+    "A bench is a table with a backrest. The backrest is not a new object. It grows up out of the top of the slab, the same way the legs grow down out of the underside.",
+    "Work in Edit Mode with face select on. Extrude the four small corner squares under the slab first. Then look at the top. Along each long edge there are three faces in a row: a small square, a long strip and a small square. Select all three along one edge and extrude them together.",
+    "Press Tab, then 3. From below, Shift-click the four corner squares, press E, type 0.7 and press Enter. From above, click one face along a long edge and Shift-click the other two in that row. Press E, type 0.6 and press Enter. Press Tab, then press F2 and name it Bench."
   ],
   "cards": [
     { "q": "Extrude hotkey", "a": "E" },

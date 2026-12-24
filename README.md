@@ -27,7 +27,7 @@ You need Node 22. The root scripts have no dependencies, so there is nothing to 
 | --- | --- |
 | `npm run sync` | Copies lessons and assets into `web/` and `extension/` |
 | `npm run sync:check` | Changes nothing. Exits 1 and lists the paths if a copy or the extension zip is out of date. It does not need Blender |
-| `npm run solutions` | Builds the 2-03 table in Blender, checks it, exports its models and starter file, then syncs. It keeps the old `starter.blend` when the slab has not changed |
+| `npm run solutions` | Builds the 2-03 table and bench in Blender, proves that the bench passes the checks and the table does not, exports the models and starter file, then syncs. It keeps the old `starter.blend` when the slab has not changed |
 | `npm test` | Runs the tests for the root scripts |
 | `npm run test:blender` | Runs the extension tests in Blender without a window. Set `BLENDER` to the path of `blender.exe` if it is not in the default folder |
 | `npm run build:extension` | Syncs, then builds `dist/blearn-<version>.zip` and copies it to `web/public/downloads/` with `blearn-files.json`, a list of what is in it. Commit both. Warns when the site address only works on this PC |
