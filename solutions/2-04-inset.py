@@ -379,18 +379,31 @@ def prove_checks(lesson):
     common.assert_checks(lesson, expect_failed=[])
     proofs.append(f"a cancelled extrude before the real one: {passed}/{total} checks pass")
 
-    no_border = ["sunken_panels", "panel_depth"]
+    panel_rules = ["sunken_panels", "panel_depth"]
     board = build_board()
     select_front(board, (0, 1, 2))
     push_in(CUPBOARD_DEPTH)
     finish(board, "Cupboard")
-    proofs.append(fails("pushed in together without an inset", no_border))
+    proofs.append(fails("pushed in together without an inset", panel_rules))
     board = build_board()
     for cell in (0, 1, 2):
         select_front(board, (cell,))
         push_in(CUPBOARD_DEPTH)
         finish(board, "Cupboard")
-    proofs.append(fails("pushed in one by one without an inset", no_border))
+    proofs.append(fails("pushed in one by one without an inset", panel_rules))
+
+    for what, depths in (
+        ("pulled out, then pushed in", (-CUPBOARD_DEPTH, 2 * CUPBOARD_DEPTH)),
+        ("pushed too far, then pulled back", (2 * CUPBOARD_DEPTH, -CUPBOARD_DEPTH)),
+        ("0.6 typed instead of 0.06", (0.6,)),
+    ):
+        board = build_board()
+        select_front(board, (0, 1, 2))
+        inset()
+        for depth in depths:
+            push_in(depth)
+        finish(board, "Cupboard")
+        proofs.append(fails(what, panel_rules))
 
     # Crossed faces have no clear direction, so the panels can't be judged either.
     for what, width in (("lowest border too wide", 0.3), ("1 typed instead of 0.1", 1)):

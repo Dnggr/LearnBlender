@@ -3,13 +3,14 @@
 Rules only read. They never call an operator, switch mode or write to an object.
 """
 
+import itertools
 import math
 from collections.abc import Callable
 from contextlib import contextmanager
 
 import bmesh
 from mathutils import Vector
-from mathutils.geometry import intersect_line_line
+from mathutils.geometry import intersect_line_line, intersect_ray_tri
 from mathutils.kdtree import KDTree
 
 # (ok, detail). detail is "" when ok, else one sentence for the user.
@@ -236,24 +237,29 @@ def _count_groups(verts: set) -> int:
     return groups
 
 
-def _sunken_panels(obj, bm, parallel: float = 0.999, flat: float = 0.001) -> tuple[list[float], str]:
+def _sunken_panels(obj, bm, parallel: float = 0.999) -> tuple[list[float], str]:
     """The depth in metres of each sunken panel, and why they can't be judged, or "".
 
     A panel is one or more joined faces in one plane, with a wall that rises
     from every edge around them. The depth is how high those walls climb, up to
     the next face that is parallel to the panel. A wall may be slanted or cut
     into several faces. Only what can be seen counts, see _visible_faces.
+
+    A shape that can't be measured gets advice that is right however it was made,
+    never a number that can't be seen on the model.
     """
     if _count_crossed_faces(obj, bm):
         return [], "Some faces are folded over, so the panels can't be judged"
-    corners, neighbours = _visible_faces(obj, bm)
-    normals = {face: _area_normal(points) for face, points in corners.items()}
-    # Which side is the outside: a mirrored or inside out mesh has its normals reversed.
-    points = [point for face in corners.values() for point in face]
-    middle = sum(points, Vector((0.0, 0.0, 0.0))) / max(1, len(points))
-    volume = sum((corners[face][0] - middle).dot(normal) for face, normal in normals.items())
-    outside = -1.0 if volume < 0 else 1.0
-    normals = {face: normal.normalized() * outside for face, normal in normals.items()}
+    corners, neighbours, edges_at = _visible_faces(obj, bm)
+    normals = _outward_normals(obj, corners)
+    # Heights below this count as none: 1 mm, or less on a small object.
+    sizes = [axis for points in corners.values() for point in points for axis in map(abs, point)]
+    flat = min(0.001, 1e-4 * max(sizes, default=0.0))
+    if _has_doubled_walls(corners, normals, edges_at, parallel):
+        return [], (
+            "Some walls lie on top of each other. Press Ctrl + Z until the front is flat, "
+            "inset the faces, then push them in once"
+        )
 
     depths = []
     seen = set()
@@ -276,30 +282,113 @@ def _sunken_panels(obj, bm, parallel: float = 0.999, flat: float = 0.001) -> tup
             continue
         if any(min(heights(face)) < -flat for face in around):
             continue
+        if any(normals[face].dot(up) < -parallel for face in around):
+            continue  # one of the two is reversed
         walls = _spread(around, neighbours, lambda face: abs(normals[face].dot(up)) <= parallel)
-        # A wall that folds straight back at its top has no border beside it.
-        if any(
-            normals[wall].dot(normals[other]) < -parallel
+        depth = max(max(heights(face)) for face in walls)
+        if depth <= flat:
+            continue
+        # The walls of a panel end at its rim. If they go on round to the far side of the
+        # object and get higher on the way, this is a groove, such as a bevelled corner.
+        if depth > max(max(heights(face)) for face in around) + flat and any(
+            normals[other].dot(up) < -parallel
             for wall in walls
             for others in neighbours[wall]
             for other in others
         ):
-            return [], "A sunken part has no border around it. Inset the face first, then push it in"
-        depth = max(max(heights(face)) for face in walls)
-        if depth > flat:
-            depths.append(depth)
+            continue
+        if _is_behind_the_back(corners, normals, start, flat):
+            return [], (
+                "A panel reaches the back or goes through it. Press Ctrl + Z until it is flat again, "
+                "then press E and type a smaller number with a minus sign"
+            )
+        depths.append(depth)
     return depths, ""
 
 
-def _visible_faces(obj, bm, same_place: float = 1e-5) -> tuple[dict, dict]:
-    """The corners of each face that has an area, and its neighbours at each of its edges.
+def _outward_normals(obj, corners: dict) -> dict:
+    """The direction out of the object at each face, also for a mirrored or inside out mesh.
+
+    The outermost point in a direction must be on the outside, so the face
+    there that is most square to that direction shows which way is out. Several
+    directions vote, because a panel pushed through the back is outermost there.
+    """
+    mirrored = -1.0 if obj.matrix_world.determinant() < 0 else 1.0
+    normals = {
+        face: _area_normal(points).normalized() * mirrored for face, points in corners.items()
+    }
+    votes = 0
+    for x, y, z in itertools.product((-1, 0, 1), repeat=3):
+        if (x, y, z) == (0, 0, 0):
+            continue
+        direction = Vector((x, y, z)).normalized()
+        reach = {face: max(p.dot(direction) for p in points) for face, points in corners.items()}
+        furthest = max(reach.values(), default=0.0)
+        square = [normals[face].dot(direction) for face, far in reach.items() if far > furthest - 1e-4]
+        balance = max(square, default=0.0) + min(square, default=0.0)
+        if abs(balance) > 1e-3:  # else two faces there disagree
+            votes += 1 if balance > 0 else -1
+    if votes < 0:
+        return {face: -normal for face, normal in normals.items()}
+    return normals
+
+
+def _has_doubled_walls(corners: dict, normals: dict, edges_at: dict, parallel: float) -> bool:
+    """Whether two faces that share an edge fold back on each other, so they overlap."""
+    for (a, b), faces in edges_at.items():
+        along = (b - a).normalized()
+
+        def away(face):
+            """From the edge to the middle of the face, square to the edge."""
+            middle = sum(corners[face], Vector((0.0, 0.0, 0.0))) / len(corners[face]) - a
+            return middle - along * middle.dot(along)
+
+        for one, other in itertools.combinations(faces, 2):
+            if normals[one].dot(normals[other]) < -parallel and away(one).dot(away(other)) > 0:
+                return True
+    return False
+
+
+def _is_behind_the_back(corners: dict, normals: dict, floor, flat: float) -> bool:
+    """Whether someone looking out of a panel from its floor sees the inside of the object's back.
+
+    Counts the faces in front of the floor: one that is seen from its inside
+    and has no outside after it is the back that the panel went through. A
+    loose part, such as a knob on the panel, always has both.
+    """
+    points, up = corners[floor], normals[floor]
+    # A little off the middle, so the line doesn't run exactly between two faces.
+    weights = [1 + 0.37 * number for number in range(len(points))]
+    start = sum((p * w for p, w in zip(points, weights)), Vector((0.0, 0.0, 0.0))) / sum(weights)
+    start -= up * flat
+    crossed = 0
+    for face, (first, *rest) in corners.items():
+        facing = normals[face].dot(up)
+        if face is floor or abs(facing) < 1e-6:
+            continue
+        hits = 0
+        for b, c in zip(rest, rest[1:]):
+            if intersect_ray_tri(first, b, c, up, start, True) is not None:
+                hits += 1 if (b - first).cross(c - first).dot(up) > 0 else -1
+        # The parts of a face with a hollow outline cancel out, so any hit counts once.
+        if hits:
+            crossed += 1 if facing > 0 else -1
+    return crossed < 0
+
+
+def _visible_faces(obj, bm, same_place: float = 1e-5) -> tuple[dict, dict, dict]:
+    """The corners of each face that has an area, its neighbours at each of its edges, and
+    the faces at each edge, by the edge's two ends.
 
     Points in the same place count as one, and faces without area are left out.
     So what a cancelled extrude leaves behind, which nobody can see, does not
-    come between the faces on its two sides. Everything is in world space.
+    come between the faces on its two sides. Everything has the size and direction
+    it has in the world, but is measured from the object's origin, which keeps small
+    distances exact when the object is far from the middle of the scene.
     """
     verts = [vert for vert in bm.verts if vert.link_faces]
-    at = {vert: obj.matrix_world @ vert.co for vert in verts}
+    turned = obj.matrix_world.to_3x3()
+    at = {vert: turned @ vert.co for vert in verts}
     tree = KDTree(len(verts))
     for number, vert in enumerate(verts):
         tree.insert(at[vert], number)
@@ -327,7 +416,9 @@ def _visible_faces(obj, bm, same_place: float = 1e-5) -> tuple[dict, dict]:
     for face, ends in edges.items():
         for edge in ends:
             faces_at.setdefault(edge, set()).add(face)
-    return corners, {face: [faces_at[edge] - {face} for edge in edges[face]] for face in corners}
+    neighbours = {face: [faces_at[edge] - {face} for edge in edges[face]] for face in corners}
+    ends_at = {edge: tuple(at[verts[number]].copy().freeze() for number in edge) for edge in faces_at}
+    return corners, neighbours, {ends_at[edge]: faces for edge, faces in faces_at.items()}
 
 
 def _spread(start, neighbours: dict, belongs: Callable) -> set:

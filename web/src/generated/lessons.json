@@ -1841,7 +1841,7 @@
         "label": "Has 3 separate sunken panels",
         "name": "Cupboard",
         "count": 3,
-        "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If there is no border yet, press Ctrl + Z until the front is flat and inset the faces first. If one border runs round all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, extrude again with a minus sign."
+        "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If there is no border yet, press Ctrl + Z until the front is flat and inset the faces first. If one border runs round all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, press Ctrl + Z once, then press E and type the number with a minus sign."
       },
       {
         "rule": "panel_depth",
