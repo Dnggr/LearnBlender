@@ -48,9 +48,9 @@ const NOT_TEXT = {
   hotspot: ["id", "at", "also", "models", "faces", "step"],
   action: ["model", "mode", "selectMode", "select", "together", "view", "seconds", "main"],
   mistake: [],
+  card: ["id"],
   // `rule` and the rest are for the extension, which also shows the hint
   check: null,
-  card: [],
 };
 const expectKnown = (kind: keyof typeof SHOWN, value: object) => {
   const others = NOT_TEXT[kind];

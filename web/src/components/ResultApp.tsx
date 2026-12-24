@@ -26,9 +26,25 @@ export default function ResultApp() {
     return () => window.removeEventListener("hashchange", read);
   }, []);
 
-  if (!result) return <p className="text-muted">Reading your result…</p>;
-  const { verdict, saved } = result;
+  return (
+    <>
+      {/* There from the start, because a screen reader only says what changes in a place it knows. */}
+      <p role="status" className="sr-only">
+        {result && summaryOf(result.verdict)}
+      </p>
+      {result ? <Result {...result} /> : <p className="text-muted">Reading your result…</p>}
+      <noscript>This page needs JavaScript to read the result.</noscript>
+    </>
+  );
+}
 
+function summaryOf(verdict: Verdict): string {
+  if (verdict.kind === "passed") return `Lesson passed. All ${verdict.total} checks passed.`;
+  if (verdict.kind === "failed") return `Not there yet. ${verdict.passed} of ${verdict.total} checks passed.`;
+  return "Result not saved.";
+}
+
+function Result({ verdict, saved }: { verdict: Verdict; saved: Recorded | null }) {
   switch (verdict.kind) {
     case "passed":
       return (

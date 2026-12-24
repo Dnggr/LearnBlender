@@ -498,14 +498,14 @@
     "Move the mouse over the post and press Tab, then 3. Hold Alt and click an upright line of the middle ring, about halfway up the ring. Press S, then Shift + Z, type 0.5 and press Enter. Press Tab, then press F2 and name it Pillar."
   ],
   "cards": [
-    { "q": "Select a whole edge loop, or in face select a whole ring of faces", "a": "Alt + Left Click" },
-    { "q": "Add another loop to the selection", "a": "Shift + Alt + Left Click. On a loop that is already selected, it takes the loop away." },
-    { "q": "In face select, which line do you Alt-click to get a ring round a post?", "a": "An upright one. The ring runs across the edge nearest the mouse." },
-    { "q": "Select everything that is joined to the part under the mouse", "a": "L, without clicking" },
-    { "q": "What is the difference between L and Ctrl + L?", "a": "L goes by the mouse. Ctrl + L grows what is already selected to the whole part." },
-    { "q": "Select all, and select nothing", "a": "A, and Alt + A" },
-    { "q": "Scale what is selected", "a": "S, then move the mouse or type a number, then Enter" },
-    { "q": "Make a ring narrower without making it shorter", "a": "S, then Shift + Z, then a number below 1" },
-    { "q": "Alt + Click does nothing because Emulate 3 Button Mouse is on. How do you select a loop?", "a": "Double-click the line. In face select, double-click an upright line to get the ring. Shift + double-click adds another loop." }
+    { "id": "c1", "q": "Select a whole edge loop, or in face select a whole ring of faces", "a": "Alt + Left Click" },
+    { "id": "c2", "q": "Add another loop to the selection", "a": "Shift + Alt + Left Click. On a loop that is already selected, it takes the loop away." },
+    { "id": "c3", "q": "In face select, which line do you Alt-click to get a ring round a post?", "a": "An upright one. The ring runs across the edge nearest the mouse." },
+    { "id": "c4", "q": "Select everything that is joined to the part under the mouse", "a": "L, without clicking" },
+    { "id": "c5", "q": "What is the difference between L and Ctrl + L?", "a": "L goes by the mouse. Ctrl + L grows what is already selected to the whole part." },
+    { "id": "c6", "q": "Select all, and select nothing", "a": "A, and Alt + A" },
+    { "id": "c7", "q": "Scale what is selected", "a": "S, then move the mouse or type a number, then Enter" },
+    { "id": "c8", "q": "Make a ring narrower without making it shorter", "a": "S, then Shift + Z, then a number below 1" },
+    { "id": "c9", "q": "Alt + Click does nothing because Emulate 3 Button Mouse is on. How do you select a loop?", "a": "Double-click the line. In face select, double-click an upright line to get the ring. Shift + double-click adds another loop." }
   ]
 }

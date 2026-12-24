@@ -2,12 +2,36 @@ import json
 import unittest
 from pathlib import Path
 
+import bmesh
 import bpy
 
 import scenes
-from blearn import checker
+from blearn import checker, lessons
 
 LESSON_FILE = Path(__file__).resolve().parents[2] / "lessons" / "2-03-extrude.json"
+
+
+
+def scene_state():
+    """Everything in the scene that a check could change by mistake, in a form to compare."""
+    objects = {}
+    for obj in bpy.data.objects:
+        state = [obj.type, obj.mode, obj.select_get(), [tuple(row) for row in obj.matrix_world]]
+        state.append([(mod.name, mod.type) for mod in obj.modifiers])
+        if obj.type == "MESH":
+            editing = obj.mode == "EDIT"
+            bm = bmesh.from_edit_mesh(obj.data) if editing else bmesh.new()
+            if not editing:
+                bm.from_mesh(obj.data)
+            state.append([(tuple(v.co), v.select, v.hide) for v in bm.verts])
+            state.append([(tuple(v.index for v in e.verts), e.select, e.hide) for e in bm.edges])
+            state.append([(tuple(v.index for v in f.verts), f.select, f.hide) for f in bm.faces])
+            if not editing:
+                bm.free()
+        objects[obj.name] = state
+    active = bpy.context.view_layer.objects.active
+    data = [len(kind) for kind in (bpy.data.meshes, bpy.data.curves, bpy.data.materials)]
+    return objects, active.name if active else None, data, bpy.context.mode
 
 
 class CheckerTests(unittest.TestCase):
@@ -112,6 +136,37 @@ class CheckerTests(unittest.TestCase):
         results = self.run_checks(checks)
         self.assertEqual([r["ok"] for r in results], [True, False, True, True, True])
         self.assertRegex(results[1]["detail"], r"^This check could not run: .*nonsense")
+
+    def test_no_check_changes_the_scene(self):
+        """Every rule of every lesson, in both modes, on a mesh with every kind of selection."""
+        checks = [check for lesson in lessons.all_lessons() for check in lesson["checks"]]
+        for mode in ("OBJECT", "EDIT"):
+            for select_mode in (
+                (True, False, False),
+                (False, True, False),
+                (False, False, True),
+            ):
+                with self.subTest(mode=mode, select_mode=select_mode):
+                    scenes.reset()
+                    bench = scenes.make_bench()
+                    bench.modifiers.new("Bevel", "BEVEL")
+                    line = scenes.add_object("Line", bpy.data.curves.new("Line", "CURVE"))
+                    bpy.context.view_layer.objects.active = bench
+                    bpy.context.tool_settings.mesh_select_mode = select_mode
+                    bpy.ops.object.mode_set(mode="EDIT")
+                    bm = bmesh.from_edit_mesh(bench.data)
+                    kind = (bm.verts, bm.edges, bm.faces)[select_mode.index(True)]
+                    kind.ensure_lookup_table()
+                    for part in kind:
+                        part.select_set(part.index % 3 == 0)
+                    bm.select_flush_mode()
+                    bmesh.update_edit_mesh(bench.data)
+                    bpy.ops.object.mode_set(mode=mode)
+                    before = scene_state()
+                    for name in ("Bench", "Line", "Missing"):
+                        self.run_checks([{**check, "name": name} for check in checks])
+                    self.assertEqual(scene_state(), before)
+                    self.assertEqual(line.type, "CURVE")
 
     def test_results_keep_lesson_order_and_labels(self):
         results = self.run_checks()

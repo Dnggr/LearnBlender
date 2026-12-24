@@ -401,16 +401,16 @@
     "Move the mouse over the block and press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left. Press G, then Z, type -0.8 and press Enter. Press Tab, then press F2 and name it Ramp."
   ],
   "cards": [
-    { "q": "What is a vertex?", "a": "A single point of a mesh. Every corner of a cube is one." },
-    { "q": "What is an edge?", "a": "The straight line between two vertices." },
-    { "q": "What is a face?", "a": "The surface between edges. A cube has six, each with four corners." },
-    { "q": "Vertex, edge and face select: which keys?", "a": "1, 2 and 3 on the number row, in Edit Mode" },
-    { "q": "Which select mode does a new Blender file start in?", "a": "Vertex select" },
-    { "q": "Move the selection straight up by an exact amount", "a": "G, then Z, type the number and press Enter. A minus sign means down." },
-    { "q": "You press G and type a number without an axis key. Which way does the part move?", "a": "Along X, the red line" },
-    { "q": "What is the difference between a click and a Shift-click on a part?", "a": "A click selects only that part. A Shift-click adds it to what is already selected." },
-    { "q": "One vertex is selected and you press 2. What is selected now?", "a": "Nothing. A part only stays selected when it is complete in the new mode, and an edge needs both its ends." },
-    { "q": "1, 2 and 3 do nothing. What is wrong?", "a": "You are in Object Mode, or the mouse is not over the viewport. Press Tab first." },
-    { "q": "Cancel a move that is still running", "a": "Esc or right-click. The part jumps back." }
+    { "id": "c1", "q": "What is a vertex?", "a": "A single point of a mesh. Every corner of a cube is one." },
+    { "id": "c2", "q": "What is an edge?", "a": "The straight line between two vertices." },
+    { "id": "c3", "q": "What is a face?", "a": "The surface between edges. A cube has six, each with four corners." },
+    { "id": "c4", "q": "Vertex, edge and face select: which keys?", "a": "1, 2 and 3 on the number row, in Edit Mode" },
+    { "id": "c5", "q": "Which select mode does a new Blender file start in?", "a": "Vertex select" },
+    { "id": "c6", "q": "Move the selection straight up by an exact amount", "a": "G, then Z, type the number and press Enter. A minus sign means down." },
+    { "id": "c7", "q": "You press G and type a number without an axis key. Which way does the part move?", "a": "Along X, the red line" },
+    { "id": "c8", "q": "What is the difference between a click and a Shift-click on a part?", "a": "A click selects only that part. A Shift-click adds it to what is already selected." },
+    { "id": "c9", "q": "One vertex is selected and you press 2. What is selected now?", "a": "Nothing. A part only stays selected when it is complete in the new mode, and an edge needs both its ends." },
+    { "id": "c10", "q": "1, 2 and 3 do nothing. What is wrong?", "a": "You are in Object Mode, or the mouse is not over the viewport. Press Tab first." },
+    { "id": "c11", "q": "Cancel a move that is still running", "a": "Esc or right-click. The part jumps back." }
   ]
 }

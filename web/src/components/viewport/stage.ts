@@ -26,6 +26,10 @@ export interface Stage {
   turn(from: View | null, to?: View, mix?: number): void;
   /** Turns the camera slowly round the model, until the learner turns it. */
   setSpin(on: boolean): void;
+  /** Turns or zooms by one press of a key, as the learner does with the mouse. Angles in radians, `zoom` as a factor of the distance. */
+  nudge(by: { across?: number; up?: number; zoom?: number }): void;
+  /** Starts a drag with a press that landed on something over the picture, from where that press was. */
+  startDrag(press: PointerEvent): void;
   /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
   isTurned(): boolean;
   /** Where a point is on screen, and whether the model is in front of it. */
@@ -65,6 +69,18 @@ const VIEW_DIRS: Record<View, THREE.Vector3> = {
 /** The three.js side of the viewer. The padding of `host` is room the model stays out of. Throws if WebGL is unavailable. */
 export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  try {
+    return buildStage(renderer, host, events);
+  } catch (error) {
+    // Browsers cap how many contexts can be open, so don't leave one behind.
+    renderer.dispose();
+    renderer.forceContextLoss();
+    renderer.domElement.remove();
+    throw error;
+  }
+}
+
+function buildStage(renderer: THREE.WebGLRenderer, host: HTMLElement, events: StageEvents): Stage {
   const canvas = renderer.domElement;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(COLOR.background);
@@ -366,6 +382,20 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     setSpin(on) {
       spin = on;
       requestDraw();
+    },
+    nudge({ across = 0, up = 0, zoom = 1 }) {
+      if (bounds.isEmpty()) return;
+      takeOver();
+      stopTurning();
+      const { at, target } = currentPose();
+      at.theta += across;
+      at.phi = THREE.MathUtils.clamp(at.phi - up, 0.05, Math.PI - 0.05);
+      at.radius = THREE.MathUtils.clamp(at.radius * zoom, controls.minDistance, controls.maxDistance);
+      setPose({ at, target }, { at, target }, 1);
+      requestDraw();
+    },
+    startDrag(press) {
+      canvas.dispatchEvent(new PointerEvent("pointerdown", press));
     },
     isTurned: () => turned,
     project(at) {

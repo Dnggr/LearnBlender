@@ -12,6 +12,8 @@ export const ZIP_FILES_LIST = `${DOWNLOADS}/blearn-files.json`;
 // The build compares this with the real zip, so the two can't drift apart.
 const isLeftOut = (name) => name === "__pycache__" || name.startsWith(".") || /\.blend[1-9]$/.test(name);
 
+export const hashFile = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+
 /** Maps every file that belongs in the zip to its SHA-256. Paths are relative to extension/blearn. */
 export function hashExtension(root) {
   const base = path.join(root, EXTENSION);
@@ -21,7 +23,7 @@ export function hashExtension(root) {
       if (isLeftOut(entry.name)) continue;
       const relative = path.posix.join(folder, entry.name);
       if (entry.isDirectory()) visit(relative);
-      else hashes[relative] = createHash("sha256").update(fs.readFileSync(path.join(base, relative))).digest("hex");
+      else hashes[relative] = hashFile(path.join(base, relative));
     }
   };
   visit("");
@@ -32,8 +34,10 @@ export function hashExtension(root) {
 export function staleZipFiles(root) {
   const list = path.join(root, ZIP_FILES_LIST);
   if (!fs.existsSync(list)) return [ZIP_FILES_LIST];
-  const { zip, files } = JSON.parse(fs.readFileSync(list, "utf8"));
-  const stale = fs.existsSync(path.join(root, DOWNLOADS, zip)) ? [] : [`${DOWNLOADS}/${zip}`];
+  const { zip, sha256, files } = JSON.parse(fs.readFileSync(list, "utf8"));
+  const file = path.join(root, DOWNLOADS, zip);
+  // The zip itself too: a new list that was committed without its zip must not pass.
+  const stale = fs.existsSync(file) && hashFile(file) === sha256 ? [] : [`${DOWNLOADS}/${zip}`];
   const now = hashExtension(root);
   for (const name of new Set([...Object.keys(files), ...Object.keys(now)])) {
     if (files[name] !== now[name]) stale.push(`${EXTENSION}/${name}`);

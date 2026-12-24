@@ -58,14 +58,33 @@ interface ViewportProps {
 const DOT_SIZE = 44;
 /** How far from a pick point a click on the model still counts, in metres. */
 const PICK_DISTANCE = 0.5;
-/** How often the viewer starts again after the browser takes its WebGL context away. */
+/**
+ * How often the viewer starts again after the browser takes its WebGL context away. Only losses that come close
+ * together count: a graphics card that Blender uses too may lose one now and then.
+ */
 const MAX_RESTARTS = 3;
+const CLOSE_TOGETHER_MS = 30_000;
+/** One press of an arrow key, in radians. */
+const TURN = Math.PI / 12;
+const ZOOM = 1.15;
+const NUDGES: Record<string, Parameters<Stage["nudge"]>[0]> = {
+  ArrowLeft: { across: -TURN },
+  ArrowRight: { across: TURN },
+  ArrowUp: { up: TURN },
+  ArrowDown: { up: -TURN },
+  "+": { zoom: 1 / ZOOM },
+  "=": { zoom: 1 / ZOOM },
+  "-": { zoom: ZOOM },
+};
+/** A press on a number that moves further than this turns the model, in pixels. */
+const DRAG_SLOP = 6;
 
-type Problem = "download" | "damaged" | "unsupported";
+type Problem = "download" | "damaged" | "unsupported" | "lost";
 const PROBLEM_TEXT: Record<Problem, string> = {
   download: "The 3D model could not be downloaded.",
   damaged: "The 3D model could not be shown.",
   unsupported: "This device can't show the 3D model.",
+  lost: "The 3D model stopped, because the graphics card is busy with something else.",
 };
 
 /** The button on a part. */
@@ -100,6 +119,10 @@ export default function Viewport({
   const latest = useRef({ hotspots, onSelect, onTap, ready: false });
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
+  /** when the context was lost, only the losses close together */
+  const losses = useRef<number[]>([]);
+  /** it was lost too often, until the learner asks to try again */
+  const [gaveUp, setGaveUp] = useState(false);
   const [noWebGL, setNoWebGL] = useState(false);
   /** goes up when the learner asks to load the model again */
   const [retry, setRetry] = useState(0);
@@ -111,7 +134,7 @@ export default function Viewport({
   const current = loaded?.url === buildUrl ? loaded : null;
   const asked = { frame, ghost, timeline: playback?.timeline, highlight };
   const build = current?.build && canShow(current.build, asked) ? current.build : null;
-  const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
+  const problem = noWebGL ? "unsupported" : gaveUp ? "lost" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";
 
   const player = playback?.player;
@@ -149,7 +172,7 @@ export default function Viewport({
   });
 
   useEffect(() => {
-    if (attempt > MAX_RESTARTS) return; // a device that keeps losing its context would loop for ever
+    if (gaveUp) return;
     try {
       stage.current = createStage(hostRef.current!, {
         onPick: (point) => {
@@ -162,6 +185,10 @@ export default function Viewport({
         onFrame: placeDots,
         onTurned: setTurned,
         onContextLost: () => {
+          const now = performance.now();
+          losses.current = [...losses.current.filter((at) => now - at < CLOSE_TOGETHER_MS), now];
+          // A device that keeps losing its context would loop for ever.
+          if (losses.current.length > MAX_RESTARTS) setGaveUp(true);
           setAttempt((n) => n + 1);
           setTurned(false); // the new scene starts from the view
         },
@@ -175,7 +202,7 @@ export default function Viewport({
       stage.current?.dispose();
       stage.current = null;
     };
-  }, [attempt]);
+  }, [attempt, gaveUp]);
 
   useEffect(() => {
     const request = new AbortController();
@@ -248,6 +275,21 @@ export default function Viewport({
   const ready = status === "ready";
   useEffect(() => onReady?.(ready), [onReady, ready]);
 
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !Object.hasOwn(NUDGES, e.key)) return;
+    e.preventDefault();
+    stage.current?.nudge(NUDGES[e.key]);
+  };
+
+  /** A press on a number that turns into a drag turns the model, as it does beside the number. */
+  const pressed = useRef<PointerEvent | null>(null);
+  const onDotMove = (e: React.PointerEvent) => {
+    const from = pressed.current;
+    if (!from || from.pointerId !== e.pointerId || Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) <= DRAG_SLOP) return;
+    pressed.current = null;
+    stage.current?.startDrag(from);
+  };
+
   const resetView = () => {
     stage.current?.look(frame.view);
     hostRef.current?.focus({ preventScroll: true }); // the button goes away
@@ -258,11 +300,13 @@ export default function Viewport({
       {/* The padding is room for the mode and the reset button, which the model stays out of. */}
       <div
         ref={hostRef}
-        role="img"
-        aria-label={label}
-        tabIndex={-1}
+        role="application"
+        aria-roledescription="3D model"
+        aria-label={`${label}. The arrow keys turn it, plus and minus zoom.`}
+        tabIndex={ready ? 0 : -1}
+        onKeyDown={onKeyDown}
         hidden={status === "failed"}
-        className="absolute inset-0 cursor-grab pt-2 pb-10 active:cursor-grabbing"
+        className="absolute inset-0 cursor-grab pt-2 pb-10 focus-visible:-outline-offset-2 active:cursor-grabbing"
       />
       {ready &&
         hotspots.map((h, i) => {
@@ -284,7 +328,14 @@ export default function Viewport({
               aria-label={h.label}
               aria-pressed={selected}
               onClick={() => onSelect(h.id)}
-              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
+              onPointerDown={(e) => {
+                pressed.current = e.isPrimary && e.button === 0 ? e.nativeEvent : null;
+              }}
+              onPointerMove={onDotMove}
+              onPointerUp={() => {
+                pressed.current = null;
+              }}
+              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none touch-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
             >
               <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
                 {numbers?.[h.id] ?? i + 1}
@@ -310,10 +361,12 @@ export default function Viewport({
       {problem && (
         <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm text-fg">
           <p>{PROBLEM_TEXT[problem]}</p>
-          {problem === "download" && (
+          {(problem === "download" || problem === "lost") && (
             <button
               type="button"
               onClick={() => {
+                losses.current = [];
+                setGaveUp(false);
                 setLoaded(null);
                 setRetry(retry + 1);
               }}

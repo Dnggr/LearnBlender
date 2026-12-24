@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { DOWNLOADS, hashExtension, ZIP_FILES_LIST } from "./extension-zip.mjs";
+import { DOWNLOADS, hashExtension, hashFile, ZIP_FILES_LIST } from "./extension-zip.mjs";
 import { syncLessons, validateBuild, validateLesson, validateLessonBuild } from "./sync-lessons.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -22,9 +22,9 @@ function write(root, relative, content) {
   fs.writeFileSync(file, content);
 }
 
-/** A lesson with its build.json, as every lesson must have. */
+/** A lesson with its build.json, as every lesson must have. It names no starter file unless `overrides` does. */
 function writeLesson(root, overrides = {}) {
-  const lesson = { ...realLesson(), ...overrides };
+  const lesson = { ...realLesson(), starter: undefined, ...overrides };
   write(root, `lessons/${lesson.id}.json`, JSON.stringify(lesson, null, 2));
   write(root, `lessons/assets/${lesson.id}/build.json`, `${JSON.stringify(realBuild())}\n`);
   return lesson;
@@ -453,7 +453,14 @@ test("syncLessons rejects a siteUrl that a browser can't open", (t) => {
   }
 });
 
-test("syncLessons works when a lesson has no starter file yet", (t) => {
+test("syncLessons names a starter file that does not exist and writes nothing", (t) => {
+  const root = tempRoot(t);
+  writeLesson(root, { starter: "starter.blend" });
+  assert.throws(() => syncLessons({ root }), /starter file lessons\/assets\/2-03-extrude\/starter\.blend does not exist/);
+  assert.ok(!fs.existsSync(path.join(root, "web")));
+});
+
+test("syncLessons works when a lesson has no starter", (t) => {
   const root = tempRoot(t);
   writeLesson(root);
   assert.deepEqual(syncLessons({ root }).changed.sort(), [
@@ -517,7 +524,7 @@ test("CLI: --check exits 1 for stale copies, then for a stale zip, then 0", (t) 
   assert.equal(run().status, 0);
 
   write(root, `${DOWNLOADS}/blearn.zip`, "zip");
-  write(root, ZIP_FILES_LIST, JSON.stringify({ zip: "blearn.zip", files: hashExtension(root) }));
+  write(root, ZIP_FILES_LIST, JSON.stringify({ zip: "blearn.zip", sha256: hashFile(path.join(root, DOWNLOADS, "blearn.zip")), files: hashExtension(root) }));
   assert.equal(run("--check").status, 0);
 
   write(root, "extension/blearn/ui.py", "added after the build");

@@ -23,6 +23,9 @@ export const SRS_STORE = "blearn:srs:v1";
 const DAY = 86_400_000;
 const MIN = 60_000;
 
+/** What a lesson's card is called in the deck. */
+export const cardKey = (lessonId: string, cardId: string) => `${lessonId}:${cardId}`;
+
 export const newCard = (now = Date.now()): Card => ({ due: now, interval: 0, ease: 2.5, reps: 0, lapses: 0 });
 
 export function review(card: Card | undefined, grade: Grade, now = Date.now()): Card {
@@ -51,12 +54,15 @@ export function formatGap(ms: number): string {
   return `${m} ${m === 1 ? "month" : "months"}`;
 }
 
+/** Cards were saved by their place in the lesson first: `:0` is now `:c1`. */
+const currentId = (id: string) => id.replace(/:(\d+)$/, (_, place) => `:c${Number(place) + 1}`);
+
 export function loadDeck(storage?: Storage): Deck {
   try {
     const d = JSON.parse((storage ?? localStorage).getItem(SRS_STORE) ?? "null") as Deck | null;
     if (!d || typeof d !== "object") return {};
     const out: Deck = {};
-    for (const [id, c] of Object.entries(d)) if (c && typeof c.due === "number" && typeof c.ease === "number") out[id] = c;
+    for (const [id, c] of Object.entries(d)) if (c && typeof c.due === "number" && typeof c.ease === "number") out[currentId(id)] ??= c;
     return out;
   } catch {
     return {};

@@ -1054,46 +1054,57 @@
     ],
     "cards": [
       {
+        "id": "c1",
         "q": "What is a vertex?",
         "a": "A single point of a mesh. Every corner of a cube is one."
       },
       {
+        "id": "c2",
         "q": "What is an edge?",
         "a": "The straight line between two vertices."
       },
       {
+        "id": "c3",
         "q": "What is a face?",
         "a": "The surface between edges. A cube has six, each with four corners."
       },
       {
+        "id": "c4",
         "q": "Vertex, edge and face select: which keys?",
         "a": "1, 2 and 3 on the number row, in Edit Mode"
       },
       {
+        "id": "c5",
         "q": "Which select mode does a new Blender file start in?",
         "a": "Vertex select"
       },
       {
+        "id": "c6",
         "q": "Move the selection straight up by an exact amount",
         "a": "G, then Z, type the number and press Enter. A minus sign means down."
       },
       {
+        "id": "c7",
         "q": "You press G and type a number without an axis key. Which way does the part move?",
         "a": "Along X, the red line"
       },
       {
+        "id": "c8",
         "q": "What is the difference between a click and a Shift-click on a part?",
         "a": "A click selects only that part. A Shift-click adds it to what is already selected."
       },
       {
+        "id": "c9",
         "q": "One vertex is selected and you press 2. What is selected now?",
         "a": "Nothing. A part only stays selected when it is complete in the new mode, and an edge needs both its ends."
       },
       {
+        "id": "c10",
         "q": "1, 2 and 3 do nothing. What is wrong?",
         "a": "You are in Object Mode, or the mouse is not over the viewport. Press Tab first."
       },
       {
+        "id": "c11",
         "q": "Cancel a move that is still running",
         "a": "Esc or right-click. The part jumps back."
       }
@@ -1930,38 +1941,47 @@
     ],
     "cards": [
       {
+        "id": "c1",
         "q": "Select a whole edge loop, or in face select a whole ring of faces",
         "a": "Alt + Left Click"
       },
       {
+        "id": "c2",
         "q": "Add another loop to the selection",
         "a": "Shift + Alt + Left Click. On a loop that is already selected, it takes the loop away."
       },
       {
+        "id": "c3",
         "q": "In face select, which line do you Alt-click to get a ring round a post?",
         "a": "An upright one. The ring runs across the edge nearest the mouse."
       },
       {
+        "id": "c4",
         "q": "Select everything that is joined to the part under the mouse",
         "a": "L, without clicking"
       },
       {
+        "id": "c5",
         "q": "What is the difference between L and Ctrl + L?",
         "a": "L goes by the mouse. Ctrl + L grows what is already selected to the whole part."
       },
       {
+        "id": "c6",
         "q": "Select all, and select nothing",
         "a": "A, and Alt + A"
       },
       {
+        "id": "c7",
         "q": "Scale what is selected",
         "a": "S, then move the mouse or type a number, then Enter"
       },
       {
+        "id": "c8",
         "q": "Make a ring narrower without making it shorter",
         "a": "S, then Shift + Z, then a number below 1"
       },
       {
+        "id": "c9",
         "q": "Alt + Click does nothing because Emulate 3 Button Mouse is on. How do you select a loop?",
         "a": "Double-click the line. In face select, double-click an upright line to get the ring. Shift + double-click adds another loop."
       }
@@ -2714,30 +2734,37 @@
     ],
     "cards": [
       {
+        "id": "c1",
         "q": "Extrude hotkey",
         "a": "E"
       },
       {
+        "id": "c2",
         "q": "Switch between Object Mode and Edit Mode",
         "a": "Tab"
       },
       {
+        "id": "c3",
         "q": "Face select in Edit Mode",
         "a": "3 on the number row"
       },
       {
+        "id": "c4",
         "q": "Add another face to the selection",
         "a": "Shift + Left Click"
       },
       {
+        "id": "c5",
         "q": "Rename the active object",
         "a": "F2"
       },
       {
+        "id": "c6",
         "q": "Apply an object's scale",
         "a": "Ctrl + A, then Scale"
       },
       {
+        "id": "c7",
         "q": "You cancel an extrude with right-click. What is left behind?",
         "a": "The new side faces, squashed flat along the old edges. Undo with Ctrl + Z."
       }
@@ -3827,26 +3854,32 @@
     ],
     "cards": [
       {
+        "id": "c1",
         "q": "Inset Faces hotkey in Edit Mode",
         "a": "I"
       },
       {
+        "id": "c2",
         "q": "Several touching faces share one border during an inset. How do you give each face its own?",
         "a": "Press I again before you press Enter. The setting is called Individual."
       },
       {
+        "id": "c3",
         "q": "Which key and number push a selected face 0.04 m into the model?",
         "a": "E, then -0.04. The minus sign makes it go in."
       },
       {
+        "id": "c4",
         "q": "How wide can an inset be before its edges cross?",
         "a": "Less than half of the face's shorter side."
       },
       {
+        "id": "c5",
         "q": "What does an inset add to a face?",
         "a": "A border of new faces, with a smaller face inside."
       },
       {
+        "id": "c6",
         "q": "What does I do in Object Mode?",
         "a": "It adds a keyframe for animation. Press Tab first to inset faces."
       }
@@ -4833,34 +4866,42 @@
     ],
     "cards": [
       {
+        "id": "c1",
         "q": "Loop cut hotkey",
         "a": "Ctrl + R in Edit Mode"
       },
       {
+        "id": "c2",
         "q": "How do you choose the number of loop cuts?",
         "a": "Type it, turn the mouse wheel or press Page Up and Page Down, all before the first click"
       },
       {
+        "id": "c3",
         "q": "You made a loop cut with a left click. How do you keep it in the middle?",
         "a": "Right-click, which ends the slide and keeps the cuts even"
       },
       {
+        "id": "c4",
         "q": "What decides which way a loop cut runs?",
         "a": "The edge under the mouse. The cut runs across that edge."
       },
       {
+        "id": "c5",
         "q": "You need seven equal strips. How many loop cuts is that?",
         "a": "Six, always one less than the number of strips"
       },
       {
+        "id": "c6",
         "q": "Which faces can a loop cut run through?",
         "a": "Only faces with four sides. It stops at any other face."
       },
       {
+        "id": "c7",
         "q": "Which key do you press after a loop cut to click faces?",
         "a": "3 on the number row, because the cut takes you out of face select"
       },
       {
+        "id": "c8",
         "q": "Fill the view with the selected object",
         "a": "Numpad . or View > Frame Selected"
       }
@@ -5692,42 +5733,52 @@
     ],
     "cards": [
       {
+        "id": "c1",
         "q": "Bevel hotkey",
         "a": "Ctrl + B in Edit Mode, with the edges selected"
       },
       {
+        "id": "c2",
         "q": "How do you set the width of a bevel?",
         "a": "Move the mouse away from the edge, or type a number, then press Enter"
       },
       {
+        "id": "c3",
         "q": "How do you make a running bevel rounder?",
         "a": "Turn the mouse wheel for more segments, or press S and type the number"
       },
       {
+        "id": "c4",
         "q": "You typed 0.1 for a bevel. What is 0.1 m long?",
         "a": "The distance from the old edge to each new edge"
       },
       {
+        "id": "c5",
         "q": "Where can you change a bevel just after you made it?",
         "a": "In the Bevel panel at the bottom left of the viewport, or with F9"
       },
       {
+        "id": "c6",
         "q": "Why do you bevel the edges of a model?",
         "a": "Real edges are never perfectly sharp. A bevel catches the light, and a sharp edge looks fake."
       },
       {
+        "id": "c7",
         "q": "What does a bevel leave when it stops at a corner?",
         "a": "A face with five corners. Bevel edges that go all the way round, or all edges at once."
       },
       {
+        "id": "c8",
         "q": "Which key selects everything in Edit Mode?",
         "a": "A"
       },
       {
+        "id": "c9",
         "q": "What does Ctrl + Shift + B bevel?",
         "a": "The vertices. It cuts off the corners and leaves the edges sharp."
       },
       {
+        "id": "c10",
         "q": "Which keys cancel a running bevel?",
         "a": "Esc or the right mouse button"
       }

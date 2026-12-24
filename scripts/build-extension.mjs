@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DOWNLOADS, EXTENSION, hashExtension, isLocalAddress, ZIP_FILES_LIST, zipFileNames } from "./extension-zip.mjs";
+import { DOWNLOADS, EXTENSION, hashExtension, hashFile, isLocalAddress, ZIP_FILES_LIST, zipFileNames } from "./extension-zip.mjs";
 import { findBlender } from "./find-blender.mjs";
 import { readSiteUrl } from "./sync-lessons.mjs";
 
@@ -42,7 +42,7 @@ function build() {
 
   mkdirSync(join(root, DOWNLOADS), { recursive: true });
   copyFileSync(join(root, "dist", zip), join(root, DOWNLOADS, zip));
-  writeFileSync(join(root, ZIP_FILES_LIST), `${JSON.stringify({ zip, files }, null, 2)}\n`);
+  writeFileSync(join(root, ZIP_FILES_LIST), `${JSON.stringify({ zip, sha256: hashFile(join(root, DOWNLOADS, zip)), files }, null, 2)}\n`);
   console.log(`Built dist/${zip} and copied it to ${DOWNLOADS}/${zip}`);
 
   const siteUrl = readSiteUrl(root);

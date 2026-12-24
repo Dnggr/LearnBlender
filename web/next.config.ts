@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // No Cache Components: every page is made at build time. With them, an unknown lesson answers 200, and the text of a
+  // lesson stays hidden without JavaScript.
   turbopack: {
     rules: {
       "*.css": {

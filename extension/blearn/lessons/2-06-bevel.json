@@ -362,15 +362,15 @@
     "Move the mouse over the stone and press Tab. Press A to select everything. Press Ctrl + B, type 0.1 and press Enter. Press Tab, then press F2 and name it Block."
   ],
   "cards": [
-    { "q": "Bevel hotkey", "a": "Ctrl + B in Edit Mode, with the edges selected" },
-    { "q": "How do you set the width of a bevel?", "a": "Move the mouse away from the edge, or type a number, then press Enter" },
-    { "q": "How do you make a running bevel rounder?", "a": "Turn the mouse wheel for more segments, or press S and type the number" },
-    { "q": "You typed 0.1 for a bevel. What is 0.1 m long?", "a": "The distance from the old edge to each new edge" },
-    { "q": "Where can you change a bevel just after you made it?", "a": "In the Bevel panel at the bottom left of the viewport, or with F9" },
-    { "q": "Why do you bevel the edges of a model?", "a": "Real edges are never perfectly sharp. A bevel catches the light, and a sharp edge looks fake." },
-    { "q": "What does a bevel leave when it stops at a corner?", "a": "A face with five corners. Bevel edges that go all the way round, or all edges at once." },
-    { "q": "Which key selects everything in Edit Mode?", "a": "A" },
-    { "q": "What does Ctrl + Shift + B bevel?", "a": "The vertices. It cuts off the corners and leaves the edges sharp." },
-    { "q": "Which keys cancel a running bevel?", "a": "Esc or the right mouse button" }
+    { "id": "c1", "q": "Bevel hotkey", "a": "Ctrl + B in Edit Mode, with the edges selected" },
+    { "id": "c2", "q": "How do you set the width of a bevel?", "a": "Move the mouse away from the edge, or type a number, then press Enter" },
+    { "id": "c3", "q": "How do you make a running bevel rounder?", "a": "Turn the mouse wheel for more segments, or press S and type the number" },
+    { "id": "c4", "q": "You typed 0.1 for a bevel. What is 0.1 m long?", "a": "The distance from the old edge to each new edge" },
+    { "id": "c5", "q": "Where can you change a bevel just after you made it?", "a": "In the Bevel panel at the bottom left of the viewport, or with F9" },
+    { "id": "c6", "q": "Why do you bevel the edges of a model?", "a": "Real edges are never perfectly sharp. A bevel catches the light, and a sharp edge looks fake." },
+    { "id": "c7", "q": "What does a bevel leave when it stops at a corner?", "a": "A face with five corners. Bevel edges that go all the way round, or all edges at once." },
+    { "id": "c8", "q": "Which key selects everything in Edit Mode?", "a": "A" },
+    { "id": "c9", "q": "What does Ctrl + Shift + B bevel?", "a": "The vertices. It cuts off the corners and leaves the edges sharp." },
+    { "id": "c10", "q": "Which keys cancel a running bevel?", "a": "Esc or the right mouse button" }
   ]
 }

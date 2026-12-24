@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { useState } from "react";
 import type { Lesson } from "@/lib/lessons";
+import { recordPass } from "@/lib/recordPass";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
 import { usePassed } from "../usePassed";
@@ -15,8 +17,18 @@ interface ExerciseScreenProps {
 
 /** What to build without steps, how it is checked, and help for it. */
 export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: ExerciseScreenProps) {
-  const passed = usePassed()?.has(lesson.id);
   const { exercise, starter, checks, hints, manual } = lesson;
+  /** null until this browser's progress is read */
+  const passedLessons = usePassed();
+  const passed = passedLessons?.has(lesson.id);
+  const [message, setMessage] = useState("");
+
+  /** For the phone beside the PC: Send to site only reaches the browser on the PC. */
+  const tickOff = () => {
+    const saved = recordPass(lesson, checks.length);
+    setMessage(saved.lesson ? "Ticked off. Its review cards are in your deck." : "Your browser blocked saving. Allow this site to store data, then try again.");
+    window.dispatchEvent(new Event("storage")); // `usePassed` reads again
+  };
   return (
     <>
       <ScreenTitle>Your turn</ScreenTitle>
@@ -43,6 +55,17 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
             ))}
           </ul>
           <p className="mt-3 leading-relaxed text-muted">When you are done, press Check my work in the Blearn tab. It tells you what to fix. When every check passes, press Send to site.</p>
+          {passedLessons && !passed && (
+            <>
+              <p className="mt-3 leading-relaxed text-muted">Is Blender on another device than this page? Send to site can&apos;t reach it here.</p>
+              <button type="button" onClick={tickOff} className="btn btn-ghost mt-2 min-h-11 px-5">
+                Every check passed: tick it off here
+              </button>
+            </>
+          )}
+          <p role="status" className="mt-2 font-semibold empty:hidden">
+            {message}
+          </p>
         </Section>
       )}
       {hints.length > 0 && (

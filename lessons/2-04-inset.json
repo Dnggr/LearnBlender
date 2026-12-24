@@ -283,11 +283,11 @@
     "With the mouse over the model, press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it towards the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
   ],
   "cards": [
-    { "q": "Inset Faces hotkey in Edit Mode", "a": "I" },
-    { "q": "Several touching faces share one border during an inset. How do you give each face its own?", "a": "Press I again before you press Enter. The setting is called Individual." },
-    { "q": "Which key and number push a selected face 0.04 m into the model?", "a": "E, then -0.04. The minus sign makes it go in." },
-    { "q": "How wide can an inset be before its edges cross?", "a": "Less than half of the face's shorter side." },
-    { "q": "What does an inset add to a face?", "a": "A border of new faces, with a smaller face inside." },
-    { "q": "What does I do in Object Mode?", "a": "It adds a keyframe for animation. Press Tab first to inset faces." }
+    { "id": "c1", "q": "Inset Faces hotkey in Edit Mode", "a": "I" },
+    { "id": "c2", "q": "Several touching faces share one border during an inset. How do you give each face its own?", "a": "Press I again before you press Enter. The setting is called Individual." },
+    { "id": "c3", "q": "Which key and number push a selected face 0.04 m into the model?", "a": "E, then -0.04. The minus sign makes it go in." },
+    { "id": "c4", "q": "How wide can an inset be before its edges cross?", "a": "Less than half of the face's shorter side." },
+    { "id": "c5", "q": "What does an inset add to a face?", "a": "A border of new faces, with a smaller face inside." },
+    { "id": "c6", "q": "What does I do in Object Mode?", "a": "It adds a keyframe for animation. Press Tab first to inset faces." }
   ]
 }

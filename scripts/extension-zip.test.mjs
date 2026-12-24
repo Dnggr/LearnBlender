@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { DOWNLOADS, hashExtension, isLocalAddress, staleZipFiles, ZIP_FILES_LIST, zipFileNames } from "./extension-zip.mjs";
+import { DOWNLOADS, hashExtension, hashFile, isLocalAddress, staleZipFiles, ZIP_FILES_LIST, zipFileNames } from "./extension-zip.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ZIP = "blearn-9.9.9.zip";
@@ -22,7 +22,7 @@ function builtRoot(t) {
   write(root, "extension/blearn/ui.py", "ui");
   write(root, "extension/blearn/lessons/a.json", "{}");
   write(root, `${DOWNLOADS}/${ZIP}`, "zip");
-  write(root, ZIP_FILES_LIST, JSON.stringify({ zip: ZIP, files: hashExtension(root) }));
+  write(root, ZIP_FILES_LIST, JSON.stringify({ zip: ZIP, sha256: hashFile(path.join(root, DOWNLOADS, ZIP)), files: hashExtension(root) }));
   return root;
 }
 
@@ -51,6 +51,12 @@ test("files that Blender leaves out of the zip do not count", (t) => {
   assert.deepEqual(staleZipFiles(root), []);
 });
 
+test("another zip than the one in the list is reported", (t) => {
+  const root = builtRoot(t);
+  write(root, `${DOWNLOADS}/${ZIP}`, "an older zip");
+  assert.deepEqual(staleZipFiles(root), [`${DOWNLOADS}/${ZIP}`]);
+});
+
 test("a missing zip or list is reported", (t) => {
   const root = builtRoot(t);
   fs.rmSync(path.join(root, DOWNLOADS, ZIP));
@@ -59,8 +65,9 @@ test("a missing zip or list is reported", (t) => {
   assert.deepEqual(staleZipFiles(root), [ZIP_FILES_LIST]);
 });
 
-test("the committed zip holds exactly the files in its list", () => {
-  const { zip, files } = JSON.parse(fs.readFileSync(path.join(repoRoot, ZIP_FILES_LIST), "utf8"));
+test("the committed zip is the one in its list, and holds exactly the files in its list", () => {
+  const { zip, sha256, files } = JSON.parse(fs.readFileSync(path.join(repoRoot, ZIP_FILES_LIST), "utf8"));
+  assert.equal(hashFile(path.join(repoRoot, DOWNLOADS, zip)), sha256);
   assert.deepEqual(zipFileNames(fs.readFileSync(path.join(repoRoot, DOWNLOADS, zip))), Object.keys(files).sort());
 });
 

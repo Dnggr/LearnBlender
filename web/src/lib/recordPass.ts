@@ -1,6 +1,6 @@
 import type { Lesson } from "./lessons";
 import { loadProgress, markPassed } from "./progress";
-import { loadDeck, newCard, saveDeck } from "./srs";
+import { cardKey, loadDeck, newCard, saveDeck } from "./srs";
 
 /** What this browser kept of a pass. */
 export interface Recorded {
@@ -13,7 +13,7 @@ export function recordPass(lesson: Lesson, total: number, storage?: Storage): Re
   // The tick comes first: it matters more, and must not be lost when the cards can't be saved.
   markPassed(lesson.id, total, total, new Date(), storage);
   const ticked = lesson.id in loadProgress(storage);
-  const fresh = Object.fromEntries(lesson.cards.map((_, i) => [`${lesson.id}:${i}`, newCard()]));
+  const fresh = Object.fromEntries(lesson.cards.map(({ id }) => [cardKey(lesson.id, id), newCard()]));
   try {
     saveDeck({ ...fresh, ...loadDeck(storage) }, storage);
   } catch {

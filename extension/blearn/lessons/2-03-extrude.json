@@ -267,12 +267,12 @@
     "Press Tab, then 3. From below, Shift-click the four corner squares, press E, type 0.7 and press Enter. From above, click one face along a long edge and Shift-click the other two in that row. Press E, type 0.6 and press Enter. Press Tab, then press F2 and name it Bench."
   ],
   "cards": [
-    { "q": "Extrude hotkey", "a": "E" },
-    { "q": "Switch between Object Mode and Edit Mode", "a": "Tab" },
-    { "q": "Face select in Edit Mode", "a": "3 on the number row" },
-    { "q": "Add another face to the selection", "a": "Shift + Left Click" },
-    { "q": "Rename the active object", "a": "F2" },
-    { "q": "Apply an object's scale", "a": "Ctrl + A, then Scale" },
-    { "q": "You cancel an extrude with right-click. What is left behind?", "a": "The new side faces, squashed flat along the old edges. Undo with Ctrl + Z." }
+    { "id": "c1", "q": "Extrude hotkey", "a": "E" },
+    { "id": "c2", "q": "Switch between Object Mode and Edit Mode", "a": "Tab" },
+    { "id": "c3", "q": "Face select in Edit Mode", "a": "3 on the number row" },
+    { "id": "c4", "q": "Add another face to the selection", "a": "Shift + Left Click" },
+    { "id": "c5", "q": "Rename the active object", "a": "F2" },
+    { "id": "c6", "q": "Apply an object's scale", "a": "Ctrl + A, then Scale" },
+    { "id": "c7", "q": "You cancel an extrude with right-click. What is left behind?", "a": "The new side faces, squashed flat along the old edges. Undo with Ctrl + Z." }
   ]
 }

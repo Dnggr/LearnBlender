@@ -18,6 +18,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: "Lessons", url: "/learn" },
+      { name: "Review", url: "/review" },
       { name: "Extension", url: "/extension" },
     ],
   };

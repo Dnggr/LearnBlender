@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Lesson } from "@/lib/lessons";
 import { ScreenTitle } from "../LessonParts";
@@ -8,17 +9,23 @@ export default function ReviewScreen({ cards }: Pick<Lesson, "cards">) {
   return (
     <>
       <ScreenTitle>Review</ScreenTitle>
-      <p className="mt-3 leading-relaxed text-muted">Answer in your head, then tap to check. These cards join your review deck when you pass the lesson.</p>
+      <p className="mt-3 leading-relaxed text-muted">
+        Answer in your head, then tap to check. These cards join your{" "}
+        <Link href="/review" className="text-accent-text underline underline-offset-4">
+          review deck
+        </Link>{" "}
+        when you pass the lesson.
+      </p>
       <ul className="mt-4 grid gap-2.5">
-        {cards.map((card) => (
-          <ReviewCard key={card.q} {...card} />
+        {cards.map(({ id, q, a }) => (
+          <ReviewCard key={id} q={q} a={a} />
         ))}
       </ul>
     </>
   );
 }
 
-function ReviewCard({ q, a }: Lesson["cards"][number]) {
+function ReviewCard({ q, a }: Omit<Lesson["cards"][number], "id">) {
   const [open, setOpen] = useState(false);
   return (
     <li>

@@ -335,13 +335,13 @@
     "Move the mouse over the board and press Tab. Put it over a long top edge, press Ctrl + R, type 6, click left, then click right. Press 3. On top of the wall, click the first strip, then Shift-click the third, the fifth and the seventh. Press E, type 0.2 and press Enter. Press Tab, then press F2 and name it Wall."
   ],
   "cards": [
-    { "q": "Loop cut hotkey", "a": "Ctrl + R in Edit Mode" },
-    { "q": "How do you choose the number of loop cuts?", "a": "Type it, turn the mouse wheel or press Page Up and Page Down, all before the first click" },
-    { "q": "You made a loop cut with a left click. How do you keep it in the middle?", "a": "Right-click, which ends the slide and keeps the cuts even" },
-    { "q": "What decides which way a loop cut runs?", "a": "The edge under the mouse. The cut runs across that edge." },
-    { "q": "You need seven equal strips. How many loop cuts is that?", "a": "Six, always one less than the number of strips" },
-    { "q": "Which faces can a loop cut run through?", "a": "Only faces with four sides. It stops at any other face." },
-    { "q": "Which key do you press after a loop cut to click faces?", "a": "3 on the number row, because the cut takes you out of face select" },
-    { "q": "Fill the view with the selected object", "a": "Numpad . or View > Frame Selected" }
+    { "id": "c1", "q": "Loop cut hotkey", "a": "Ctrl + R in Edit Mode" },
+    { "id": "c2", "q": "How do you choose the number of loop cuts?", "a": "Type it, turn the mouse wheel or press Page Up and Page Down, all before the first click" },
+    { "id": "c3", "q": "You made a loop cut with a left click. How do you keep it in the middle?", "a": "Right-click, which ends the slide and keeps the cuts even" },
+    { "id": "c4", "q": "What decides which way a loop cut runs?", "a": "The edge under the mouse. The cut runs across that edge." },
+    { "id": "c5", "q": "You need seven equal strips. How many loop cuts is that?", "a": "Six, always one less than the number of strips" },
+    { "id": "c6", "q": "Which faces can a loop cut run through?", "a": "Only faces with four sides. It stops at any other face." },
+    { "id": "c7", "q": "Which key do you press after a loop cut to click faces?", "a": "3 on the number row, because the cut takes you out of face select" },
+    { "id": "c8", "q": "Fill the view with the selected object", "a": "Numpad . or View > Frame Selected" }
   ]
 }

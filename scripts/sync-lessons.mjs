@@ -164,8 +164,9 @@ export function validateLesson(lesson) {
   if (!Array.isArray(lesson.hints) || lesson.hints.length !== 3 || !lesson.hints.every(isText)) {
     problems.push("hints must have exactly 3 entries of non-empty text");
   }
-  requireList("cards").forEach((card, index) =>
-    requireText(card, `cards[${index}].`, ["q", "a"]));
+  const cards = requireList("cards");
+  cards.forEach((card, index) => requireText(card, `cards[${index}].`, ["id", "q", "a"]));
+  requireUniqueIds("cards", cards);
 
   return problems;
 }
@@ -416,6 +417,9 @@ function expectedOutputs(root) {
   for (const { lesson, source } of lessons) {
     outputs.set(`${EXTENSION_LESSONS}/${lesson.id}.json`, source);
     const assets = path.join(root, "lessons/assets", lesson.id);
+    if (lesson.starter && !fs.existsSync(path.join(assets, lesson.starter))) {
+      throw new Error(`Invalid lessons:\nlessons/${lesson.id}.json: the starter file lessons/assets/${lesson.id}/${lesson.starter} does not exist`);
+    }
     if (!fs.existsSync(assets)) continue;
     for (const name of fs.readdirSync(assets)) {
       const read = () => fs.readFileSync(path.join(assets, name));

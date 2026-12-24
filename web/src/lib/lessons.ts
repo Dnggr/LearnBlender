@@ -83,7 +83,7 @@ export interface Lesson {
   starter?: string;
   checks: Check[];
   hints: string[];
-  cards: { q: string; a: string }[];
+  cards: { /** never changes, because the review deck is saved by it */ id: string; q: string; a: string }[];
 }
 
 /** All lessons in course order. The sync script validates and sorts them. */

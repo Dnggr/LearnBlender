@@ -50,8 +50,6 @@ class AddonTests(unittest.TestCase):
         scenes.reset()
         blearn.register()
         self.addCleanup(blearn.unregister)
-        # These tests use the bench lesson, which is no longer the first in the list.
-        bpy.context.window_manager.blearn_lesson = LESSON_ID
         # The panel opens on the first lesson of the list. These tests are about this one.
         bpy.context.window_manager.blearn_lesson = LESSON_ID
 
@@ -182,6 +180,26 @@ class AddonTests(unittest.TestCase):
         bpy.ops.blearn.load_starter()
         self.assertEqual(bpy.context.mode, "OBJECT")
         self.assertEqual(bpy.context.selected_objects, [bpy.data.objects["Slab"]])
+
+    def test_load_starter_that_is_damaged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for content in (b"", b"not a blend file"):
+                path = Path(folder) / "starter.blend"
+                path.write_bytes(content)
+                fake = mock.Mock()
+                with mock.patch.object(lessons, "starter_path", return_value=path):
+                    done = ui.BLEARN_OT_load_starter.execute(fake, bpy.context)
+                self.assertEqual(done, {"CANCELLED"})
+                kind, text = fake.report.call_args.args
+                self.assertEqual(kind, {"ERROR"})
+                self.assertIn("damaged", text)
+                self.assertEqual(len(bpy.data.objects), 0)
+
+    def test_panel_without_lessons(self):
+        with mock.patch.object(lessons, "all_lessons", return_value=[]):
+            layout = self.draw_panel()
+        self.assertEqual(layout.labels[0], ("No lessons found", "ERROR"))
+        self.assertEqual(layout.operators, [])
 
     def test_send_url_for_last_results(self):
         scenes.make_bench(legs=3)

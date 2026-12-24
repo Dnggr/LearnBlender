@@ -14,6 +14,7 @@ import PartScreen from "./lesson/PartScreen";
 import ScreenList from "./lesson/ScreenList";
 import ScreenText from "./lesson/ScreenText";
 import TopLine from "./lesson/TopLine";
+import { useAwake } from "./lesson/useAwake";
 import { useCalm } from "./lesson/useCalm";
 import { useMoreBelow } from "./lesson/useMoreBelow";
 import { isRunning } from "./viewport/ScrubBar";
@@ -61,6 +62,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const part = open?.part;
+  useAwake(screen.kind === "step" || screen.kind === "exercise");
 
   const timeline = open ? open.timeline : change;
   const player = usePlayer(timeline, {

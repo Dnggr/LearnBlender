@@ -86,9 +86,18 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
         path = lessons.starter_path(_selected_lesson(context))
         if context.mode != "OBJECT":
             bpy.ops.object.mode_set(mode="OBJECT")
-        with bpy.data.libraries.load(str(path), link=False) as (source, target):
-            target.objects = source.objects
-            names = list(source.objects)
+        try:
+            with bpy.data.libraries.load(str(path), link=False) as (source, target):
+                target.objects = source.objects
+                names = list(source.objects)
+        except OSError:
+            names = []
+        if not names:
+            self.report(
+                {"ERROR"},
+                "The starter file is damaged. Download the Blearn extension again and install it",
+            )
+            return {"CANCELLED"}
 
         for obj in context.selected_objects:
             obj.select_set(False)
@@ -186,6 +195,12 @@ class BLEARN_PT_lesson(bpy.types.Panel):
 
     def draw(self, context):
         layout = self.layout
+        if not lessons.all_lessons():
+            layout.label(text="No lessons found", icon="ERROR")
+            text = "Download the Blearn extension again and install it."
+            for line in textwrap.wrap(text, _line_length(context)):
+                layout.label(text=line, icon="BLANK1")
+            return
         layout.prop(context.window_manager, "blearn_lesson", text="")
         lesson = _selected_lesson(context)
         if lesson is None:
