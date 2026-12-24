@@ -45,7 +45,7 @@ BOTH_SIDES = f'Parts of "{NAME}" lie on both sides of the middle, but only one h
 CLOSED = f'"{NAME}" is closed all round, but a half needs an open side in the middle'
 GAP = f'The open side of "{NAME}" does not reach the middle, so there is a gap between the two halves'
 OVERLAP = f'The open side of "{NAME}" lies past the middle, so the two halves overlap'
-PARTLY = f"Some points on the open side of \"{NAME}\" are not in the middle, so the two halves don't close there"
+PARTLY = f'The open side of "{NAME}" has points that are not in the middle, or a face next to it is missing'
 INNER = f'At least one face of "{NAME}" lies flat in the middle, hidden between the two halves'
 
 
@@ -431,6 +431,15 @@ def prove_groups(build):
         count = common.assert_group_selected(build, group, shape, obj.data)
         proofs.append(f"group {group} is the click on {shape}: {count} face")
 
+    # 2 keeps the selected face: its four edges stay selected.
+    obj = build_blade()
+    with in_viewport():
+        select_faces(obj, top_face("grip"))
+        bpy.ops.mesh.select_mode(type="EDGE")
+        bpy.ops.object.mode_set(mode="OBJECT")
+    count = common.assert_group_selected(build, "top", "blade", obj.data)
+    proofs.append(f"group top is still selected after 2 on blade: {count} face, {sum(e.select for e in obj.data.edges)} edges")
+
     for shape, build_model in (("blade", build_blade), ("sword", build_sword)):
         obj = build_model()
         with in_viewport():
@@ -561,6 +570,14 @@ def prove_checks(lesson):
     move_points(build_trident(), lambda co: True, (0.03, 0, 0))
     proofs.append(passes(lesson, "trident with everything moved 0.03 m sideways in Edit Mode, Clipping on"))
 
+    # Prongs sharpened as in the steps, by lowering each outer top edge. They are still 0.5 m tall.
+    for width, drop in ((0.1, 0.1), (0.1, 0.15), (0.1, 0.2), (0.15, 0.2), (0.2, 0.2), (0.1, 0.35)):
+        trident = build_trident(arms=(ARM, width))
+        for outer in (HALF_WIDTH, HALF_WIDTH + ARM + width):
+            top = lambda co: abs(co.x - outer) < 1e-4 and co.z > BAND_TOP + 1e-4  # noqa: B023, E731
+            move_points(trident, top, (0, 0, -drop))
+        proofs.append(passes(lesson, f"trident with side prongs {width} m wide, sharpened by {drop} m"))
+
     # The modifier is missing, doubled or set up wrongly.
     build_trident(mirror=False)
     proofs.append(
@@ -585,13 +602,19 @@ def prove_checks(lesson):
     )
     trident = build_trident()
     add_mirror(trident)
-    two = {"mirror_modifier": f'"{NAME}" has 2 Mirror modifiers, needs 1'}
+    two = {
+        "mirror_modifier": f'"{NAME}" has 2 Mirror modifiers, needs 1. '
+        "Click the X in the top row of a panel you don't need"
+    }
     proofs.append(only_failures(lesson, "trident with two Mirror modifiers", two))
     with in_viewport():
         bpy.ops.object.modifier_remove(modifier=trident.modifiers[-1].name)
     proofs.append(passes(lesson, "  fixed by removing one of them"))
 
-    wrong_axis = "The Mirror modifier mirrors along {}, needs X only".format
+    wrong_axis = (
+        "The Mirror modifier mirrors along {}, needs X only. "
+        "In its row called Axis, click the letters until only X is highlighted"
+    ).format
     for axes, found, also in (
         ((False, True, False), "Y", {"top_parts": parts(2)}),
         ((False, False, True), "Z", {"top_parts": parts(2)}),
@@ -609,26 +632,36 @@ def prove_checks(lesson):
             "the modifier switched off in the viewport",
             {"show_viewport": False},
             {"show_viewport": True},
-            {"mirror_modifier": "The Mirror modifier is switched off in the viewport", "top_parts": parts(2)},
+            {
+                "mirror_modifier": "The Mirror modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel",
+                "top_parts": parts(2),
+            },
         ),
         (
             "the modifier switched off in Edit Mode",
             {"show_in_editmode": False},
             {"show_in_editmode": True},
-            {"mirror_modifier": "The Mirror modifier is switched off in Edit Mode"},
+            {
+                "mirror_modifier": "The Mirror modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"
+            },
         ),
         (
             "Merge off",
             {"use_mirror_merge": False},
             {"use_mirror_merge": True},
-            {"mirror_modifier": "Merge is off in the Mirror modifier, so the two halves touch but are not joined"},
+            {
+                "mirror_modifier": "Merge is off in the Mirror modifier, so the two halves touch but are not joined. "
+                "Tick Merge in its panel"
+            },
         ),
         (
-            "a Merge distance of 0.5 m",
+            "0.5 m beside Merge",
             {"merge_threshold": 0.5},
             {"merge_threshold": 0.001},
             {
-                "mirror_modifier": "The Merge distance of the Mirror modifier is 0.5 m. "
+                "mirror_modifier": "The number beside Merge in the Mirror panel is 0.5 m. "
                 "Set it to 0.001 m, so only the points in the middle are joined",
                 "top_parts": parts(1),
             },
@@ -655,52 +688,47 @@ def prove_checks(lesson):
     )
     proofs.append(only_failures(lesson, "trident with a Mirror Object", {"mirror_modifier": detail}))
 
-    # The middle: a gap, an overlap, and a wall. Each fix is the one the hints give.
-    for what, pick, offset, details, back in (
+    # The middle: a gap, an overlap, and a wall. The fixes are in prove_fixes.
+    top_middle = lambda co: in_middle(co) and co.z > BAND_TOP + EPS  # noqa: E731
+    under_middle = lambda co: in_middle(co) and co.z < EPS  # noqa: E731
+    everything = lambda co: True  # noqa: E731
+    sides = {"mirror_one_side": BOTH_SIDES}
+    for what, pick, offset, details in (
+        ("the middle moved 0.03 m to the right", in_middle, 0.03, {"mirror_joined": GAP, "top_parts": parts(4)}),
         (
-            "the middle moved 0.03 m to the right, Clipping off",
-            in_middle,
-            0.03,
-            {"mirror_joined": GAP, "top_parts": parts(4)},
-            -0.1,
-        ),
-        (
-            "the middle moved 0.03 m to the left, Clipping off",
+            "the middle moved 0.03 m to the left",
             in_middle,
             -0.03,
-            {"mirror_one_side": BOTH_SIDES, "mirror_joined": OVERLAP, "top_parts": parts(4)},
-            0.1,
+            {**sides, "mirror_joined": OVERLAP, "top_parts": parts(4)},
         ),
         (
-            "two points of the middle moved 0.02 m to the right, Clipping off",
-            lambda co: in_middle(co) and co.z > BAND_TOP + EPS,
+            "two points of the middle moved 0.02 m to the right",
+            top_middle,
             0.02,
             {"mirror_joined": PARTLY, "top_parts": parts(4)},
-            -0.1,
         ),
         (
-            "two points of the middle moved 0.02 m to the left, Clipping off",
-            lambda co: in_middle(co) and co.z > BAND_TOP + EPS,
+            "two points of the middle moved 0.02 m to the left",
+            top_middle,
             -0.02,
-            {"mirror_one_side": BOTH_SIDES, "mirror_joined": PARTLY, "top_parts": parts(4)},
-            0.1,
+            {**sides, "mirror_joined": PARTLY, "top_parts": parts(4)},
         ),
-        (
-            "everything moved 0.03 m to the right in Edit Mode, Clipping off",
-            lambda co: True,
-            0.03,
-            {"mirror_joined": GAP, "top_parts": parts(4)},
-            None,
-        ),
+        ("everything moved 0.03 m to the right", everything, 0.03, {"mirror_joined": GAP, "top_parts": parts(4)}),
+        # Merge does not join these any more, so the bottom of the handle is open.
+        ("the bottom of the middle moved 0.6 mm to the right", under_middle, 0.0006, {"mirror_joined": PARTLY}),
+        ("the bottom of the middle moved 0.9 mm to the right", under_middle, 0.0009, {"mirror_joined": PARTLY}),
+        ("the bottom of the middle moved 0.6 mm to the left", under_middle, -0.0006, {**sides, "mirror_joined": PARTLY}),
     ):
         trident = set_up(build_trident(), use_clip=False)
         move_points(trident, pick, (offset, 0, 0))
-        proofs.append(only_failures(lesson, f"trident with {what}", details))
-        if back is not None:
-            # Tick Clipping, select the points that left the middle, G, X, and across the middle.
-            set_up(trident, use_clip=True)
-            move_points(trident, lambda co: abs(co.x - offset) < 0.001, (back, 0, 0))
-            proofs.append(passes(lesson, "  fixed with Clipping on, by moving those points across the middle"))
+        found = open_edges(shown_mesh(trident))
+        if not found:
+            common.fail(f"trident with {what} is closed, so it should pass")
+        proofs.append(only_failures(lesson, f"trident with {what}, Clipping off ({found} open edges)", details))
+    trident = set_up(build_trident(), use_clip=False)
+    move_points(trident, under_middle, (0.0004, 0, 0))
+    expect("open edges after 0.4 mm", open_edges(shown_mesh(trident)), 0)
+    proofs.append(passes(lesson, "trident with the bottom of the middle moved 0.4 mm, which Merge still joins"))
 
     trident = build_trident()
     with in_viewport():
@@ -741,6 +769,7 @@ def prove_checks(lesson):
         ("a cross bar of one piece", {"arms": (2 * ARM,), "raised": ("grip", "bar")}, {"top_parts": parts(1)}),
         ("only the side prongs", {"raised": ("end",)}, {"top_parts": parts(2)}),
         ("only the middle prong", {"raised": ("grip",)}, {"top_parts": parts(1)}),
+        ("no prongs", {"raised": ("grip",), "prong": 0.0}, {"top_parts": parts(1)}),
         (
             "prongs of 0.1 m",
             {"prong": 0.1},
@@ -768,6 +797,275 @@ def prove_checks(lesson):
     build_trident().name = "Half"
     results = common.assert_checks(lesson, expect_failed=[check["rule"] for check in lesson["checks"]])
     proofs.append(f"trident still named Half: {results[0]['detail']}")
+    return proofs
+
+
+def did(message):
+    """Remember this state, as Blender does after everything the learner does."""
+    bpy.context.view_layer.update()
+    bpy.ops.ed.undo_push(message=message)
+
+
+def undo_until(what, reached, limit=30):
+    """Ctrl + Z until `reached` is true for the object. Returns the object and how many times it took.
+
+    An undo makes new objects in place of the old ones, so ask for the object again.
+    """
+    for count in range(limit):
+        obj = bpy.context.view_layer.objects.active
+        if obj is not None and reached(obj):
+            return obj, count
+        bpy.ops.ed.undo()
+        bpy.context.view_layer.update()
+    common.fail(f"{what}: {limit} times Ctrl + Z does not get there")
+
+
+def live_points(obj):
+    """The places of the object's points, also while it is in Edit Mode."""
+    if obj.mode == "EDIT":
+        return [vert.co.copy() for vert in bmesh.from_edit_mesh(obj.data).verts]
+    return [vert.co.copy() for vert in obj.data.vertices]
+
+
+def start_working(clipping=True, mirror=True):
+    """What the learner does up to the first extrude. Every action can be undone."""
+    half = build_half()
+    did("Load starter file")
+    if mirror:
+        add_mirror(half, clipping=False)
+        did("Add Modifier")
+        if clipping:
+            set_up(half, use_clip=True)
+            did("Clipping")
+    with in_viewport():
+        bpy.ops.object.mode_set(mode="EDIT")
+    did("Tab")
+    return half
+
+
+def pull(obj, pick, length):
+    """Click the faces, E, the length, Enter. Unlike `extrude` this stays in Edit Mode."""
+    with in_viewport():
+        select_faces(obj, pick)
+        did("Select")
+        bpy.ops.mesh.extrude_region_move(
+            TRANSFORM_OT_translate={
+                "value": (0, 0, length),
+                "orient_type": "NORMAL",
+                "constraint_axis": (False, False, True),
+            }
+        )
+        did("Extrude")
+
+
+def finish(obj):
+    """Tab, then F2 and the name."""
+    with in_viewport():
+        bpy.ops.object.mode_set(mode="OBJECT")
+    did("Tab")
+    obj.name = NAME
+    did("Rename")
+
+
+def pull_bar(obj):
+    pull(obj, band_end, ARM)
+    pull(obj, band_end, ARM)
+
+
+def pull_prongs(obj):
+    pull(obj, any_of(top_face("grip"), top_face("end")), PRONG)
+
+
+def flat_top(obj):
+    return max(point.z for point in live_points(obj)) < BAND_TOP + EPS
+
+
+def no_bar(obj):
+    return max(point.x for point in live_points(obj)) < HALF_WIDTH + EPS
+
+
+def halves_touch(obj):
+    """Every point is in the middle, or as far to the right as the side of the grip."""
+    return all(abs(point.x) < EPS or point.x > HALF_WIDTH - EPS for point in live_points(obj))
+
+
+def has_panel(obj):
+    return len(obj.modifiers) == 1
+
+
+def prove_fixes(lesson):
+    """Each fix that starts with Ctrl + Z, done with Blender's own undo. Returns summary lines."""
+    proofs = []
+
+    def fixed(what, count):
+        proofs.append(passes(lesson, f"{what}, fixed with {count} times Ctrl + Z and the rest of the fix"))
+
+    start = start_working()
+    pull_bar(start)
+    pull_prongs(start)
+    finish(start)
+    proofs.append(passes(lesson, "trident built in one go in Edit Mode, as the last hint says"))
+
+    # The prongs.
+    grip, between, end, bar = (top_face(where) for where in ("grip", "between", "end", "bar"))
+    for what, arms, pulls, detail in (
+        ("middle prong 0.5 m, side prongs 0.4 m", (ARM, ARM), ((grip, 0.5), (end, 0.4)), parts(1)),
+        ("middle prong 0.4 m, side prongs 0.5 m", (ARM, ARM), ((grip, 0.4), (end, 0.5)), parts(2)),
+        ("only the middle prong raised", (ARM, ARM), ((grip, 0.5),), parts(1)),
+        ("only the side prongs raised", (ARM, ARM), ((end, 0.5),), parts(2)),
+        ("no prongs", (ARM, ARM), (), parts(1)),
+        ("all three top faces raised", (ARM, ARM), ((any_of(grip, between, end), 0.5),), parts(1)),
+        ("a cross bar of one piece", (2 * ARM,), ((any_of(grip, bar), 0.5),), parts(1)),
+        (
+            "prongs of 0.1 m",
+            (ARM, ARM),
+            ((any_of(grip, end), 0.1),),
+            "The parts at the top rise only 0.10 m, needs at least 0.2 m",
+        ),
+    ):
+        obj = start_working()
+        for length in arms:
+            pull(obj, band_end, length)
+        for pick, length in pulls:
+            pull(obj, pick, length)
+        finish(obj)
+        proofs.append(only_failures(lesson, f"trident with {what}", {"top_parts": detail}))
+        obj, count = undo_until(what, flat_top)
+        if len(arms) == 1:
+            obj, more = undo_until(what, no_bar)
+            count += more
+            pull_bar(obj)
+        pull_prongs(obj)
+        finish(obj)
+        fixed(f"  {what}", count)
+
+    # A wall in the middle, because Clipping was off.
+    obj = start_working(clipping=False)
+    pull_bar(obj)
+    pull_prongs(obj)
+    finish(obj)
+    proofs.append(only_failures(lesson, "trident built with Clipping off", {"mirror_no_inner_faces": INNER}))
+    obj, count = undo_until("a wall in the middle", flat_top)
+    set_up(obj, use_clip=True)
+    did("Clipping")
+    pull_prongs(obj)
+    finish(obj)
+    fixed("  a wall in the middle", count)
+
+    # Points of the open side moved away, or a face next to it deleted.
+    def move(pick, offset):
+        def act(obj):
+            with in_viewport():
+                select_points(obj, pick)
+                did("Select")
+                bpy.ops.transform.translate(value=(offset, 0, 0))
+            did("Move")
+
+        return act
+
+    def delete_bottom(obj):
+        with in_viewport():
+            select_faces(obj, lambda face: face.normal.z < -0.99 and face.calc_center_median().z < EPS)
+            did("Select")
+            bpy.ops.mesh.delete(type="FACE")
+        did("Delete")
+
+    def has_bottom(obj):
+        faces = bmesh.from_edit_mesh(obj.data).faces if obj.mode == "EDIT" else []
+        return any(all(vert.co.z < EPS for vert in face.verts) for face in faces)
+
+    under = lambda co: in_middle(co) and co.z < EPS  # noqa: E731
+    for what, act, failing, reached in (
+        ("the middle moved to the right", move(in_middle, 0.03), {"mirror_joined": GAP, "top_parts": parts(4)}, halves_touch),
+        (
+            "the middle moved to the left",
+            move(in_middle, -0.03),
+            {"mirror_one_side": BOTH_SIDES, "mirror_joined": OVERLAP, "top_parts": parts(4)},
+            halves_touch,
+        ),
+        ("two points at the bottom moved 0.9 mm", move(under, 0.0009), {"mirror_joined": PARTLY}, halves_touch),
+        ("the bottom of the handle deleted", delete_bottom, {"mirror_joined": PARTLY}, has_bottom),
+    ):
+        obj = start_working()
+        pull_bar(obj)
+        pull_prongs(obj)
+        set_up(obj, use_clip=False)
+        did("Clipping")
+        act(obj)
+        finish(obj)
+        proofs.append(only_failures(lesson, f"trident with {what}", failing))
+        obj, count = undo_until(what, reached)
+        set_up(obj, use_clip=True)
+        did("Clipping")
+        finish(obj)
+        fixed(f"  {what}", count)
+
+    # The modifier applied, once with a new mirror on top of it.
+    for again in (False, True):
+        what = "applied, then a new mirror" if again else "applied"
+        obj = start_working()
+        pull_bar(obj)
+        pull_prongs(obj)
+        finish(obj)
+        apply_mirror(obj)
+        did("Apply")
+        failing = {"mirror_one_side": BOTH_SIDES, "mirror_joined": CLOSED}
+        if again:
+            add_mirror(obj)
+            did("Add Modifier")
+        else:
+            failing["mirror_modifier"] = NO_MIRROR
+        proofs.append(only_failures(lesson, f"trident with the modifier {what}", failing))
+        both_real = lambda obj: min(point.x for point in live_points(obj)) < -EPS  # noqa: E731
+        _obj, count = undo_until(what, lambda obj: has_panel(obj) and not both_real(obj))
+        fixed(f"  the modifier {what}", count)
+
+    # With Clipping on, a point moved onto the middle comes back only with Ctrl + Z.
+    obj = start_working()
+    pull_bar(obj)
+    pull_prongs(obj)
+    outer = lambda co: co.x > HALF_WIDTH + ARM and co.z > BAND_TOP + EPS  # noqa: E731
+    before = sorted(tuple(point) for point in live_points(obj))
+    move(outer, -0.5)(obj)
+    if sorted(tuple(point) for point in live_points(obj)) == before:
+        common.fail("the points did not move onto the middle")
+    obj, count = undo_until("points on the middle", lambda obj: sorted(tuple(p) for p in live_points(obj)) == before)
+    finish(obj)
+    fixed("  points moved all the way to the middle", count)
+
+    # Clicked left in the Clipping step of the sword: one Ctrl + Z puts the edge back.
+    sword = build_sword()
+    with in_viewport():
+        select_tip_edge(sword)
+        did("Select")
+        before = sorted(tuple(point) for point in live_points(sword))
+        bpy.ops.transform.translate(value=(-0.3, 0, 0), constraint_axis=(True, False, False))
+        did("Move")
+    stopped = sorted({round(vert.co.x, 4) for vert in bmesh.from_edit_mesh(sword.data).verts if vert.select})
+    sword, count = undo_until("the edge", lambda obj: sorted(tuple(p) for p in live_points(obj)) == before)
+    proofs.append(expect("the edge of the Clipping step stops at x", stopped, [0]))
+    proofs.append(expect("  and is back after so many times Ctrl + Z", count, 1))
+
+    # An older trident keeps the name.
+    trident = build_trident()
+    old = bpy.data.objects.new("Old", trident.data.copy())
+    bpy.context.scene.collection.objects.link(old)
+    old.modifiers.new("Mirror", "MIRROR")
+    for vert in old.data.vertices:
+        if vert.co.x < HALF_WIDTH + EPS:
+            vert.co.z = min(vert.co.z, BAND_TOP) + (PRONG if vert.co.z > BAND_TOP + EPS else 0) * 1.2
+    trident.name = "New"
+    old.name = NAME
+    trident.name = NAME
+    proofs.append(expect("a second trident is called", trident.name, f"{NAME}.001"))
+    proofs.append(only_failures(lesson, "an old, unfinished trident beside the new one", {"top_parts": parts(1)}))
+    with in_viewport():
+        bpy.ops.object.select_all(action="DESELECT")
+        bpy.data.objects[NAME].select_set(True)
+        bpy.context.view_layer.objects.active = bpy.data.objects[NAME]
+        bpy.ops.object.delete()
+    trident.name = NAME
+    proofs.append(passes(lesson, "  fixed by deleting the old one and renaming the new one"))
     return proofs
 
 
@@ -930,7 +1228,7 @@ def main():
     common.save_starter(starter, [build_half()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_facts(), time_checks(lesson)]
+    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), time_checks(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")
