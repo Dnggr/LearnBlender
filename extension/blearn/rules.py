@@ -922,3 +922,338 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
         )
     finally:
         shown.to_mesh_clear()
+
+
+# Materials. These rules read the node tree by following the wires back from the Material
+# Output, never by the names of nodes: a learner's nodes are called "Noise Texture.001".
+
+
+def material_on_faces(context, name: str) -> Result:
+    """Every face of the object must have a material: the slot that it uses is not empty."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        areas = _material_areas(obj, bm)
+        if None not in areas:
+            return OK
+        if not any(slot.material for slot in obj.material_slots):
+            return False, f'"{name}" has no material yet'
+        return False, (
+            f'{"Some of the" if len(areas) > 1 else "The"} faces of "{name}" use a material slot that is empty'
+        )
+
+
+def material_texture(context, name: str) -> Result:
+    """A texture must reach the colour of the surface, with or without other nodes on the way.
+
+    With several materials, the one on the largest part of the object is judged.
+    The colour is Base Color on a Principled BSDF and Color on a simpler shader such as
+    Diffuse BSDF, which is a sensible material too.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        tree, shaders, problem = _surface(obj, bm)
+        if problem:
+            return False, problem
+        reached = [node for shader in shaders for node in _nodes_behind(_colour_input(shader)) if _is_texture(node)]
+        problems = [_texture_problem(obj, texture) for texture in reached]
+        if "" in problems:
+            return OK
+        if problems:
+            return False, problems[0]
+        return False, _where_the_texture_goes(tree, shaders)
+
+
+def material_ramp(context, name: str, colors: int = 2) -> Result:
+    """A Color Ramp between the texture and the surface must give it `colors` different colours.
+
+    Black, white and grey don't count, because that is what a new Color Ramp has. More stops
+    than `colors` may have them, for example a black one for the gaps between planks.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        tree, shaders, problem = _surface(obj, bm)
+        if problem:
+            return False, problem
+        trails = [step for shader in shaders for step in _trail_behind(_colour_input(shader))]
+        ramps = [(node, groups) for node, groups in trails if node.bl_idname == _RAMP]
+        if not ramps:
+            place = f"between the texture and {_colour_input(shaders[0]).name}"
+            wired = [node for shader in shaders for node in _nodes_behind(_colour_input(shader), switched_off=True)]
+            if any(node.bl_idname == _RAMP for node in wired):
+                return False, f"There is a Color Ramp {place}, but it is switched off (muted) or left out by a mix node"
+            if any(node.bl_idname == _RAMP for node in tree.nodes):
+                return False, f"There is a Color Ramp in the material, but it is not {place}"
+            return False, f"There is no Color Ramp {place}"
+        problems = [_ramp_problem(ramp, groups, colors) for ramp, groups in ramps]
+        return OK if "" in problems else (False, problems[0])
+
+
+def material_setting(
+    context, name: str, setting: str, at_least: float | None = None, at_most: float | None = None
+) -> Result:
+    """A number on the surface's shader, such as Metallic or Roughness, must lie within limits.
+
+    A Diffuse BSDF is never metal and always matt, so it counts as Metallic 0 and Roughness 1.
+    A Glossy or Metallic BSDF counts as Metallic 1.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        _tree, shaders, problem = _surface(obj, bm)
+        if problem:
+            return False, problem
+        for shader in shaders:
+            fixed = _FIXED_SETTINGS.get((shader.bl_idname, setting))
+            socket = shader.inputs.get(setting)
+            if fixed is None and socket is None:
+                return False, f"The material uses {_title(shader)}, which has no {setting}. Principled BSDF has it"
+            if fixed is None and _live_links(socket):
+                return False, f"A wire is connected to {setting}, so the number you set there is not used"
+            value = socket.default_value if fixed is None else fixed
+            # The slack is what the rounding in the message hides.
+            low = at_least is not None and value < at_least - 0.0005
+            high = at_most is not None and value > at_most + 0.0005
+            if not low and not high:
+                continue
+            if fixed is not None:
+                return False, f"The material uses {_title(shader)}, which makes it a metal. Principled BSDF lets you choose"
+            limit = f"{_number(at_least)} or more" if low else f"{_number(at_most)} or less"
+            return False, f"{setting} is {_number(value)}, needs {limit}"
+        return OK
+
+
+RULES.update(
+    {
+        "material_on_faces": material_on_faces,
+        "material_texture": material_texture,
+        "material_ramp": material_ramp,
+        "material_setting": material_setting,
+    }
+)
+
+_RAMP = "ShaderNodeValToRGB"
+# Shaders of a solid surface that light falls on. One that glows or lets light through is no surface to colour.
+_SURFACE_SHADERS = {
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeBsdfAnisotropic",
+    "ShaderNodeBsdfMetallic",
+    "ShaderNodeBsdfSheen",
+    "ShaderNodeBsdfToon",
+    "ShaderNodeSubsurfaceScattering",
+}
+_FIXED_SETTINGS = {
+    ("ShaderNodeBsdfDiffuse", "Metallic"): 0.0,
+    ("ShaderNodeBsdfDiffuse", "Roughness"): 1.0,
+    ("ShaderNodeBsdfAnisotropic", "Metallic"): 1.0,
+    ("ShaderNodeBsdfMetallic", "Metallic"): 1.0,
+}
+
+
+def _material_areas(obj, bm) -> dict:
+    """The area that each material covers, in the object's own space. None stands for no material."""
+    slots = [slot.material for slot in obj.material_slots]
+    areas = {}
+    for face in bm.faces:
+        # A number past the last slot shows the last one.
+        material = slots[min(face.material_index, len(slots) - 1)] if slots else None
+        areas[material] = areas.get(material, 0.0) + face.calc_area()
+    return areas
+
+
+def _surface(obj, bm) -> tuple:
+    """The node tree of the object's main material and the shaders that reach its surface, or why there are none."""
+    areas = _material_areas(obj, bm)
+    areas.pop(None, None)
+    if not areas:
+        return None, [], f'"{obj.name}" has no material on its faces, so there is nothing to look at yet'
+    tree = max(areas, key=areas.get).node_tree
+    output = tree and _output_node(tree)
+    if not output:
+        return tree, [], "The material has no Material Output node, so nothing of it can be seen"
+    behind = list(_nodes_behind(output.inputs["Surface"], through_shaders=True))
+    if not behind:
+        return tree, [], "No wire reaches Surface on the Material Output node, so the material is not used"
+    shaders = [node for node in behind if node.bl_idname in _SURFACE_SHADERS]
+    if shaders:
+        return tree, shaders, ""
+    first = behind[0]
+    if any(socket.type == "SHADER" for socket in first.outputs):
+        others = [node for node in behind if not any(socket.type == "SHADER" for socket in node.inputs)]
+        return tree, [], f"The material uses {_title((others or behind)[0])} instead of Principled BSDF"
+    return tree, [], (
+        f"{_title(first)} is wired straight to the Material Output, so light and shadow don't work on it. "
+        "A Principled BSDF belongs between them"
+    )
+
+
+def _output_node(tree):
+    """The Material Output that is in use. A material can have one for each render engine."""
+    return tree.get_output_node("EEVEE") or tree.get_output_node("CYCLES")
+
+
+def _colour_input(shader):
+    return shader.inputs.get("Base Color") or shader.inputs["Color"]
+
+
+def _is_texture(node) -> bool:
+    return node.bl_idname.startswith("ShaderNodeTex") and node.bl_idname != "ShaderNodeTexCoord"
+
+
+def _number(value: float) -> str:
+    """A number as short as it can be: 0.8, not 0.800."""
+    return f"{round(value, 3) + 0.0:g}"
+
+
+def _title(node) -> str:
+    """What the node's title bar says."""
+    return f'"{node.label or node.bl_label}"'
+
+
+def _live_links(socket) -> list:
+    return [link for link in socket.links if link.is_valid and not link.is_muted]
+
+
+def _nodes_behind(socket, **options):
+    """Every node whose result reaches an input socket, nearest first."""
+    return (node for node, _groups in _trail_behind(socket, **options))
+
+
+def _trail_behind(socket, groups: tuple = (), through_shaders: bool = False, switched_off: bool = False):
+    """Follow the wires back from an input socket. Yields each node with the group nodes it is inside of.
+
+    Leaves out what a muted node or wire cuts off and the side of a mix node that its Factor
+    leaves out. With `switched_off` those count too. With `through_shaders` it only follows
+    shaders, so the nodes behind the colour of a shader are not part of it.
+    """
+    todo = [(socket, groups)]
+    seen = set()
+    while todo:
+        socket, groups = todo.pop(0)
+        for link in socket.links if switched_off else _live_links(socket):
+            node, output = link.from_node, link.from_socket
+            key = (node.as_pointer(), output.identifier, tuple(group.as_pointer() for group in groups))
+            if key in seen:
+                continue
+            seen.add(key)
+            if node.bl_idname == "NodeGroupInput":
+                if groups:
+                    todo += [(outer, groups[:-1]) for outer in groups[-1].inputs if outer.identifier == output.identifier]
+                continue
+            if node.mute and not switched_off:
+                todo += [(inside.from_socket, groups) for inside in node.internal_links if inside.to_socket == output]
+                continue
+            if node.bl_idname == "ShaderNodeGroup":
+                inside = node.node_tree.nodes if node.node_tree else ()
+                ends = [end for end in inside if end.bl_idname == "NodeGroupOutput" and end.is_active_output]
+                inputs = [inner for end in ends for inner in end.inputs if inner.identifier == output.identifier]
+                todo += [(inner, (*groups, node)) for inner in inputs]
+                continue
+            if node.bl_idname != "NodeReroute":
+                yield node, groups
+            inputs = [
+                inner
+                for inner in node.inputs
+                if inner.enabled and (switched_off or not _factor_leaves_out(node, inner))
+            ]
+            if through_shaders:
+                inputs = [inner for inner in inputs if inner.type == "SHADER"]
+            todo += [(inner, groups) for inner in inputs]
+
+
+def _factor_leaves_out(node, socket) -> bool:
+    """Whether a mix node with a Factor of 0 or 1 shows nothing of this input."""
+    if node.bl_idname == "ShaderNodeMix":
+        plain = node.data_type != "RGBA" or node.blend_type == "MIX"
+        is_first, is_second = socket.name == "A", socket.name == "B"
+    elif node.bl_idname == "ShaderNodeMixShader":
+        plain = True
+        is_first, is_second = socket == node.inputs[1], socket == node.inputs[2]
+    else:
+        return False
+    factor = next((inner for inner in node.inputs if inner.enabled and inner.name == "Factor"), None)
+    if factor is None or factor.type != "VALUE" or factor.is_linked:
+        return False
+    return (is_second and factor.default_value <= 0) or (is_first and plain and factor.default_value >= 1)
+
+
+def _texture_problem(obj, texture) -> str:
+    """Why a texture that reaches the colour gives only one flat colour, or ""."""
+    instead = "Use a texture that needs none, such as Noise Texture or Wave Texture"
+    if texture.bl_idname in ("ShaderNodeTexImage", "ShaderNodeTexEnvironment") and texture.image is None:
+        return f"{_title(texture)} has no image in it. {instead}"
+    if texture.bl_idname == "ShaderNodeTexImage":
+        if not texture.inputs["Vector"].is_linked and not obj.data.uv_layers:
+            return (
+                f'{_title(texture)} needs a UV map, and "{obj.name}" has none. {instead}'
+            )
+    scale = texture.inputs.get("Scale")
+    if scale is not None and not scale.is_linked and scale.default_value == 0:
+        return f"Scale on {_title(texture)} is 0, so the texture is one flat color. Set it to 5"
+    return ""
+
+
+def _where_the_texture_goes(tree, shaders: list) -> str:
+    """Say what is wrong when no texture reaches the colour of the surface."""
+    for shader in shaders:
+        colour = _colour_input(shader)
+        if any(_is_texture(node) for node in _nodes_behind(colour, switched_off=True)):
+            return (
+                f"A texture is wired to {colour.name}, but something on the way is switched off (muted), "
+                "or a mix node has a Factor that leaves the texture out"
+            )
+    ends = [(shader, socket) for shader in shaders for socket in shader.inputs]
+    output = _output_node(tree)
+    ends += [(output, socket) for socket in output.inputs if socket.name != "Surface"]
+    for node, socket in ends:
+        texture = next((found for found in _nodes_behind(socket) if _is_texture(found)), None)
+        if texture:
+            return f"{_title(texture)} is wired to {socket.name}, not to {_colour_input(shaders[0]).name}"
+    texture = next((node for node in tree.nodes if _is_texture(node)), None)
+    if texture:
+        return f"{_title(texture)} is in the material, but no wire leads from it to {_colour_input(shaders[0]).name}"
+    return "There is no texture node in the material yet"
+
+
+def _ramp_problem(ramp, groups: tuple, colors: int) -> str:
+    """Why a Color Ramp doesn't show enough colours of its own, or ""."""
+    factor = ramp.inputs[0]
+    if not any(_is_texture(node) for node in _nodes_behind(factor, groups=groups)):
+        if _live_links(factor):
+            return "No texture reaches Factor on the Color Ramp"
+        return "Nothing is wired to Factor on the Color Ramp, so it gives one flat color"
+    stops = [_seen_color(stop.color) for stop in ramp.color_ramp.elements]
+    own = [stop for stop in stops if max(stop) - min(stop) > 0.05]
+    different = []
+    for stop in own:
+        if all(_color_distance(stop, other) > 0.1 for other in different):
+            different.append(stop)
+    if not own:
+        return "The Color Ramp has only black, white or grey in it"
+    if len(different) < colors:
+        if len(own) < len(stops):
+            return "The Color Ramp needs more colors of its own: a stop is still black, white or grey"
+        return "The stops of the Color Ramp have almost the same color, so the texture hardly shows"
+    # Textures give values round the middle, and few of them reach far to the ends.
+    shown = [_seen_color(ramp.color_ramp.evaluate(0.2 + 0.03 * step)) for step in range(21)]
+    if all(_color_distance(shown[0], color) < 0.05 for color in shown):
+        return "The stops of the Color Ramp are so far to one side that only one color shows"
+    return ""
+
+
+def _seen_color(color) -> tuple:
+    """A colour as the screen shows it, from 0 to 1.
+
+    Blender keeps the amount of light instead, and there the dark colours lie close together.
+    """
+    return tuple(
+        12.92 * value if value <= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055
+        for value in (min(1.0, max(0.0, channel)) for channel in color[:3])
+    )
+
+
+def _color_distance(one: tuple, other: tuple) -> float:
+    return max(abs(a - b) for a, b in zip(one, other))

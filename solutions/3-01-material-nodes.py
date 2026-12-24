@@ -1,0 +1,999 @@
+"""Builds the brazier and the crate of lesson 3-01, gives them their materials, proves the checks and exports the shapes.
+
+The steps give the brazier rusty iron. The exercise asks for a wooden crate, so the iron must
+fail it. Every material is made the way the steps, the hints and the fixes say: one node or
+one wire at a time.
+
+Run it with `node scripts/run-blender.mjs solutions/3-01-material-nodes.py`.
+"""
+
+import json
+import math
+import re
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import common  # noqa: E402
+
+LESSON_ID = "3-01-material-nodes"
+ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
+MAX_BUILD_BYTES = 60_000
+
+# Radius and height of each ring of eight corners, from the foot up, over the rim and into the bowl.
+RINGS = (
+    (0.34, 0.0),
+    (0.34, 0.08),
+    (0.13, 0.18),
+    (0.09, 0.62),
+    (0.22, 0.70),
+    (0.46, 0.96),
+    (0.50, 1.10),
+    (0.42, 1.10),
+    (0.24, 0.84),
+)
+# The part of the brazier between a ring and the next one.
+BANDS = ("foot", "foot", "stem", "bowl", "bowl", "bowl", "rim", "inside")
+CRATE_SIZE = 0.8
+CRATE_BORDER = 0.1
+CRATE_DEPTH = 0.04
+CRATE_AT = (0.9, 0.9, 0.0)  # beside the brazier, on the right in Blender's first view
+MODELS = ("bare", "iron", "clouds", "brazier")  # one shape, at four moments of the lesson
+
+PRINCIPLED, OUTPUT = "ShaderNodeBsdfPrincipled", "ShaderNodeOutputMaterial"
+NOISE, WAVE, CHECKER = "ShaderNodeTexNoise", "ShaderNodeTexWave", "ShaderNodeTexChecker"
+RAMP = "ShaderNodeValToRGB"
+DARK, LIGHT = "#5A3417", "#A86F3C"
+
+NO_RAMP = "There is no Color Ramp between the texture and Base Color"
+
+
+# The models.
+
+
+def link(mesh, location=(0, 0, 0)):
+    obj = bpy.data.objects.new(mesh.name, mesh)
+    obj.location = location
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def add_brazier():
+    corners = [
+        (radius * math.cos(math.radians(22.5 + 45 * turn)), radius * math.sin(math.radians(22.5 + 45 * turn)), height)
+        for radius, height in RINGS
+        for turn in range(8)
+    ]
+    faces = [
+        (8 * ring + turn, 8 * ring + (turn + 1) % 8, 8 * ring + 8 + (turn + 1) % 8, 8 * ring + 8 + turn)
+        for ring in range(len(RINGS) - 1)
+        for turn in range(8)
+    ]
+    # Three faces close each end, so that every face has four corners.
+    closing = ((0, 1, 2, 3), (0, 3, 4, 7), (4, 5, 6, 7))
+    last = 8 * (len(RINGS) - 1)
+    faces += [corner[::-1] for corner in closing]
+    faces += [tuple(last + number for number in corner) for corner in closing]
+    mesh = bpy.data.meshes.new("Brazier")
+    mesh.from_pydata(corners, [], faces)
+    mesh.update()
+    return link(mesh)
+
+
+def add_crate(location=CRATE_AT):
+    """A cube with each side inset and pushed in."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=CRATE_SIZE)
+    for vert in bm.verts:
+        vert.co.z += CRATE_SIZE / 2
+    bm.normal_update()
+    sides = bm.faces[:]
+    bmesh.ops.inset_individual(bm, faces=sides, thickness=CRATE_BORDER, use_even_offset=True)
+    for face in bmesh.ops.extrude_discrete_faces(bm, faces=sides)["faces"]:
+        inward = -CRATE_DEPTH * face.normal
+        for vert in face.verts:
+            vert.co += inward
+    mesh = bpy.data.meshes.new("Crate")
+    bm.to_mesh(mesh)
+    bm.free()
+    return link(mesh, location)
+
+
+def build_starter():
+    """Start a new scene with the brazier and the crate, both without a material."""
+    common.reset_scene()
+    models = [add_brazier(), add_crate()]
+    bpy.context.view_layer.update()
+    return models
+
+
+def click(obj):
+    for other in bpy.context.scene.objects:
+        other.select_set(other is obj)
+    bpy.context.view_layer.objects.active = obj
+
+
+# What a learner does in the Material tab and the Shader Editor.
+
+
+def linear(code: str) -> tuple:
+    """The color that Blender keeps for a Hex code."""
+    channels = [int(code[start : start + 2], 16) / 255 for start in (1, 3, 5)]
+    return (*(value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels), 1.0)
+
+
+def hex_code(color) -> str:
+    channels = [12.92 * value if value <= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055 for value in color[:3]]
+    return "#" + "".join(f"{round(value * 255):02X}" for value in channels)
+
+
+def press_new(obj, name="Material.001"):
+    """The New button: a new material in the slot that is chosen, or in a new one."""
+    click(obj)
+    material = bpy.data.materials.new(name)
+    obj.active_material = material
+    return material
+
+
+def node_of(material, kind):
+    return next(node for node in material.node_tree.nodes if node.bl_idname == kind)
+
+
+def add_node(material, kind):
+    return material.node_tree.nodes.new(kind)
+
+
+def wire(material, start, output, end, socket):
+    """Drag from an output to an input. A wire that ends there already is replaced."""
+    source = next(found for found in start.outputs if found.enabled and found.name == output)
+    target = next(found for found in end.inputs if found.enabled and found.name == socket)
+    return material.node_tree.links.new(source, target)
+
+
+def pull_off(material, node, socket):
+    for found in list(node.inputs[socket].links):
+        material.node_tree.links.remove(found)
+
+
+def drop_on_wire(material, node, target, socket):
+    """Put a Color Ramp into the wire that ends at a socket."""
+    old = target.inputs[socket].links[0]
+    start, output = old.from_node, old.from_socket.name
+    wire(material, node, "Color", target, socket)
+    wire(material, start, output, node, "Factor")
+
+
+def set_stop(ramp, number, color=None, position=None):
+    stop = ramp.color_ramp.elements[number]
+    if color:
+        stop.color = linear(color)
+    if position is not None:
+        stop.position = position
+
+
+def make_wood(crate, texture=WAVE, dark=DARK, light=LIGHT):
+    """The last hint, word for word."""
+    material = press_new(crate, "Wood")
+    shader = node_of(material, PRINCIPLED)
+    shader.inputs["Roughness"].default_value = 0.8
+    pattern = add_node(material, texture)
+    if texture == WAVE:
+        pattern.bands_direction = "Z"
+        pattern.inputs["Distortion"].default_value = 5
+    wire(material, pattern, "Color", shader, "Base Color")
+    ramp = add_node(material, RAMP)
+    drop_on_wire(material, ramp, shader, "Base Color")
+    set_stop(ramp, 0, dark)
+    set_stop(ramp, 1, light)
+    return material
+
+
+def crate_scene():
+    """The starter with the finished brazier in it. Returns the crate."""
+    brazier, crate = build_starter()
+    make_iron(brazier)
+    click(crate)
+    return crate
+
+
+def wooden_crate(**settings):
+    crate = crate_scene()
+    return crate, make_wood(crate, **settings)
+
+
+def follow_steps(brazier):
+    """Do the steps that change the material. Yields the number of each one just before doing it."""
+    yield 6
+    material = press_new(brazier)
+    yield 7
+    material.name = "Old iron"
+    yield 8
+    shader = node_of(material, PRINCIPLED)
+    shader.inputs["Base Color"].default_value = linear("#7A7D82")
+    yield 9
+    shader.inputs["Metallic"].default_value = 1
+    yield 10
+    shader.inputs["Roughness"].default_value = 0.2
+    yield 15
+    noise = add_node(material, NOISE)
+    yield 16
+    wire(material, noise, "Color", shader, "Base Color")
+    yield 17
+    ramp = add_node(material, RAMP)
+    drop_on_wire(material, ramp, shader, "Base Color")
+    yield 18
+    set_stop(ramp, 0, position=0.45)
+    yield 19
+    set_stop(ramp, 1, position=0.55)
+    yield 20
+    set_stop(ramp, 1, "#B5602D")
+    yield 21
+    set_stop(ramp, 0, "#3C3F45")
+    yield 22
+    noise.inputs["Scale"].default_value = 3
+
+
+def make_iron(brazier):
+    for _step in follow_steps(brazier):
+        pass
+
+
+# The data for the picture: what the lesson says about its materials is what Blender has.
+
+
+def described(material, boxes: dict) -> dict:
+    """A material in the form the lesson uses for the picture."""
+    names = {box["type"]: name for name, box in boxes.items()}
+    nodes = {node.name: names[node.bl_idname] for node in material.node_tree.nodes}
+    values = {}
+    for node in material.node_tree.nodes:
+        name = nodes[node.name]
+        for socket in boxes[name]["inputs"]:
+            found = node.inputs[socket]
+            if found.is_linked or not hasattr(found, "default_value"):
+                continue
+            value = found.default_value
+            values[f"{name}.{socket}"] = hex_code(value) if found.type == "RGBA" else round(value, 4)
+        if node.bl_idname == RAMP:
+            values.pop(f"{name}.Factor", None)
+            values[f"{name}.stops"] = [[round(stop.position, 4), hex_code(stop.color)] for stop in node.color_ramp.elements]
+        if node.bl_idname == WAVE:
+            values[f"{name}.Bands Direction"] = node.bands_direction
+    return {
+        "name": material.name,
+        "boxes": sorted(nodes.values()),
+        "wires": sorted(
+            [f"{nodes[found.from_node.name]}.{found.from_socket.name}", f"{nodes[found.to_node.name]}.{found.to_socket.name}"]
+            for found in material.node_tree.links
+        ),
+        "values": values,
+    }
+
+
+def compare(what, said, material, boxes):
+    found = described(material, boxes)
+    said = {**said, "boxes": sorted(said["boxes"]), "wires": sorted(said["wires"])}
+    if said != found:
+        common.fail(f"{what}: the lesson says\n  {said}\nand Blender has\n  {found}")
+
+
+def prove_materials(lesson) -> list[str]:
+    """Every step's `materials` are what Blender has after that step, and the boxes are Blender's own nodes."""
+    boxes = lesson["nodeBoxes"]
+    brazier, crate = build_starter()
+    test = bpy.data.materials.new("Boxes")
+    for name, box in boxes.items():
+        node = add_node(test, box["type"])
+        for sockets, wanted in ((node.inputs, box["inputs"]), (node.outputs, box["outputs"])):
+            missing = [socket for socket in wanted if not any(found.name == socket and found.enabled for found in sockets)]
+            if missing:
+                common.fail(f"{box['title']} has no {missing}")
+        if node.bl_label != box["title"]:
+            common.fail(f"{name} is called {node.bl_label} in Blender, not {box['title']}")
+
+    steps = follow_steps(brazier)
+    upcoming, seen = next(steps), []
+    for number, step in enumerate(lesson["steps"], 1):
+        if number == upcoming:
+            upcoming = next(steps, None)
+        said = step.get("materials", [])
+        if len(said) != len(brazier.data.materials):
+            common.fail(f"step s{number} shows {len(said)} materials, Blender has {len(brazier.data.materials)}")
+        if said:
+            compare(f"step s{number}", said[0], brazier.active_material, boxes)
+            seen.append(said[0])
+    if upcoming is not None:
+        common.fail(f"the lesson has no step s{upcoming}")
+    compare("the goal", lesson["goal"]["materials"][0], brazier.active_material, boxes)
+    # A part of the animation shows a state that a step has too.
+    actions = [action for spot in lesson["hotspots"] for action in spot.get("make", []) if "materials" in action]
+    for action in actions:
+        if action["materials"][0] not in seen:
+            common.fail(f"an action shows a material that no step has: {action['text']}")
+    compare("the exercise", lesson["exerciseMaterials"][0], make_wood(crate), boxes)
+    return [
+        f"the materials of {len(seen)} steps, the goal and the exercise are what Blender has",
+        f"the materials of {len(actions)} actions are those of a step",
+    ]
+
+
+# The shapes for the picture.
+
+
+def build_shapes():
+    """One mesh that holds the brazier and the crate. Each shape folds the other one to a point."""
+    brazier, crate = build_starter()
+    offset = len(brazier.data.vertices)
+    corners = [vert.co.copy() for model in (brazier, crate) for vert in model.data.vertices]
+    faces = [list(face.vertices) for face in brazier.data.polygons]
+    groups = {}
+    for number, face in enumerate(brazier.data.polygons):
+        if number < 8 * len(BANDS):
+            name = BANDS[number // 8]
+        else:
+            name = "inside" if face.center.z > 0.5 else "under"
+        groups.setdefault(name, []).append(number)
+    for face in crate.data.polygons:
+        normal, center = face.normal, face.center - Vector((0, 0, CRATE_SIZE / 2))
+        out = max(abs(value) for value in center)
+        if abs(out - CRATE_SIZE / 2) < 1e-4:
+            name = "crate_frame"
+        elif abs(abs(center.dot(normal)) - (CRATE_SIZE / 2 - CRATE_DEPTH)) < 1e-4 and center.cross(normal).length < 1e-4:
+            name = "crate_panels"
+        else:
+            name = "crate_walls"
+        groups.setdefault(name, []).append(len(faces))
+        faces.append([offset + vertex for vertex in face.vertices])
+    mesh = bpy.data.meshes.new("Parts")
+    mesh.from_pydata([tuple(corner) for corner in corners], [], faces)
+    mesh.update()
+    folded = Vector((0, 0, 0))
+    only_brazier = [corner if number < offset else folded for number, corner in enumerate(corners)]
+    only_crate = [folded if number < offset else corner for number, corner in enumerate(corners)]
+    return mesh, {**{name: only_brazier for name in MODELS}, "crate": only_crate}, groups
+
+
+def export_shapes(path) -> list[str]:
+    common.export_build(path, *build_shapes())
+    written = path.read_bytes()
+    with tempfile.TemporaryDirectory() as folder:
+        again = Path(folder) / path.name
+        common.export_build(again, *build_shapes())
+        if again.read_bytes() != written:
+            common.fail(f"{path.name} differs between two exports of the same model")
+    if len(written) > MAX_BUILD_BYTES:
+        common.fail(f"{path.name} is {len(written)} bytes, the limit is {MAX_BUILD_BYTES}")
+    build = json.loads(written)
+    brazier, crate = build_starter()
+    if any(len(face.vertices) != 4 for model in (brazier, crate) for face in model.data.polygons):
+        common.fail("a face of the starter does not have four corners")
+    proofs = [
+        f"shape {name} equals Blender's: {common.assert_shape_matches(build, name, model.data)} faces"
+        for name, model in (*((name, brazier) for name in MODELS), ("crate", crate))
+    ]
+    sizes = ", ".join(f"{name} {len(faces)}" for name, faces in build["groups"].items())
+    return [*proofs, f"faces in each group: {sizes}", f"two exports of {path.name} are the same {len(written)} bytes"]
+
+
+# The checks.
+
+
+def label_of(lesson, rule, setting=None):
+    return next(
+        check["label"] for check in lesson["checks"] if check["rule"] == rule and check.get("setting") == setting
+    )
+
+
+def fails(lesson, what, **details) -> str:
+    """The scene must fail exactly these checks with exactly these messages. The two settings go by their own names."""
+    results = common.run_checks(bpy.context, lesson)
+    keys = {
+        label_of(lesson, "material_setting", "Metallic"): "metallic",
+        label_of(lesson, "material_setting", "Roughness"): "roughness",
+    }
+    found = {keys.get(result["label"], result["rule"]): result["detail"] for result in results if not result["ok"]}
+    if found != details:
+        common.fail(f"{what} says\n  {found}\nexpected\n  {details}")
+    if not all(result["hint"] for result in results if not result["ok"]):
+        common.fail(f"{what} fails a check without a hint")
+    told = "; ".join(f"{rule}: {detail}" for rule, detail in details.items())
+    return f"{what}: fails {told}"
+
+
+def passes(lesson, what) -> str:
+    passed, total = common.summarize(common.assert_checks(lesson, expect_failed=[]))
+    return f"{what}: {passed}/{total} checks pass"
+
+
+def all_four(message) -> dict:
+    """What every material check says when the shader itself can't be found."""
+    return dict.fromkeys(("material_texture", "material_ramp", "metallic", "roughness"), message)
+
+
+def prove_correct(lesson) -> list[str]:
+    """The wooden crate passes, however sensibly it is made."""
+    proofs = []
+
+    def good(what):
+        proofs.append(passes(lesson, what))
+
+    crate, _material = wooden_crate()
+    good("crate as in the last hint")
+    crate.location, crate.rotation_euler, crate.scale = (3, -2, 1), (0.3, 0.2, 0.7), (2, -1, 1.5)
+    bpy.context.view_layer.update()
+    good("  moved, turned, stretched and mirrored")
+    with bpy.context.temp_override(active_object=crate, object=crate):
+        bpy.ops.object.mode_set(mode="EDIT")
+    good("  in Edit Mode")
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    for texture in (NOISE, CHECKER, "ShaderNodeTexVoronoi", "ShaderNodeTexBrick", "ShaderNodeTexMagic", "ShaderNodeTexGradient"):
+        _crate, material = wooden_crate(texture=texture)
+        good(f"crate with a {node_of(material, texture).bl_label}")
+
+    _crate, material = wooden_crate()
+    wire(material, node_of(material, WAVE), "Factor", node_of(material, RAMP), "Factor")
+    good("wired from Factor on the texture")
+
+    _crate, material = wooden_crate()
+    mapping, place = add_node(material, "ShaderNodeMapping"), add_node(material, "ShaderNodeTexCoord")
+    wire(material, place, "Object", mapping, "Vector")
+    wire(material, mapping, "Vector", node_of(material, WAVE), "Vector")
+    good("with Texture Coordinate and Mapping before the texture")
+
+    _crate, material = wooden_crate()
+    node_of(material, RAMP).color_ramp.elements.new(0.5).color = (0, 0, 0, 1)
+    good("with a third, black stop")
+
+    _crate, material = wooden_crate()
+    second = add_node(material, RAMP)
+    drop_on_wire(material, second, node_of(material, PRINCIPLED), "Base Color")
+    good("with a second, untouched Color Ramp after the first")
+
+    _crate, material = wooden_crate()
+    mix, shader = add_node(material, "ShaderNodeMix"), node_of(material, PRINCIPLED)
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    wire(material, node_of(material, RAMP), "Color", mix, "A")
+    wire(material, add_node(material, NOISE), "Color", mix, "B")
+    wire(material, mix, "Result", shader, "Base Color")
+    good("with a Mix Color node after the Color Ramp")
+
+    _crate, material = wooden_crate()
+    knot = add_node(material, "NodeReroute")
+    material.node_tree.links.new(node_of(material, RAMP).outputs["Color"], knot.inputs[0])
+    material.node_tree.links.new(knot.outputs[0], node_of(material, PRINCIPLED).inputs["Base Color"])
+    good("with a reroute in the wire")
+
+    _crate, material = wooden_crate()
+    diffuse = add_node(material, "ShaderNodeBsdfDiffuse")
+    wire(material, node_of(material, RAMP), "Color", diffuse, "Color")
+    wire(material, diffuse, "BSDF", node_of(material, OUTPUT), "Surface")
+    material.node_tree.nodes.remove(node_of(material, PRINCIPLED))
+    good("with a Diffuse BSDF instead of Principled BSDF")
+
+    crate, material = wooden_crate()
+    crate.data.materials.append(None)
+    crate.data.materials.append(bpy.data.materials["Old iron"])
+    good("with two more slots that no face uses")
+    for face in crate.data.polygons[:3]:
+        face.material_index = 2
+    good("with Old iron on three small faces")
+
+    _crate, material = wooden_crate()
+    node_of(material, RAMP).label = "Browns"
+    material.name = "Old iron.001"
+    good("with a renamed node and another material name")
+    return proofs
+
+
+def prove_wrong(lesson) -> list[str]:
+    """Each wrong scene gets a true sentence, and the hint that comes with it makes it pass."""
+    proofs = []
+
+    def bad(what, **details):
+        proofs.append(fails(lesson, what, **details))
+
+    def mended(what):
+        proofs.append(passes(lesson, f"  then {what}"))
+
+    nothing = '"Crate" has no material on its faces, so there is nothing to look at yet'
+
+    crate = crate_scene()
+    bad("crate as it comes", material_on_faces='"Crate" has no material yet', **all_four(nothing))
+    make_wood(crate)
+    mended("the last hint")
+
+    brazier, crate = build_starter()
+    make_wood(brazier)
+    bad("the wood is on the brazier", material_on_faces='"Crate" has no material yet', **all_four(nothing))
+    make_wood(crate)
+    mended("the crate clicked and the last hint")
+
+    # Copying the steps must not be enough to pass the exercise.
+    brazier, crate = build_starter()
+    make_iron(brazier)
+    crate.name, brazier.name = "Box", "Crate"
+    still_grey = "The Color Ramp needs more colors of its own: a stop is still black, white or grey"
+    bad(
+        "brazier renamed Crate",
+        material_ramp=still_grey,
+        metallic="Metallic is 1, needs 0.1 or less",
+        roughness="Roughness is 0.2, needs 0.7 or more",
+    )
+
+    crate = crate_scene()
+    crate.active_material = bpy.data.materials["Old iron"]
+    bad(
+        "Old iron chosen for the crate",
+        material_ramp=still_grey,
+        metallic="Metallic is 1, needs 0.1 or less",
+        roughness="Roughness is 0.2, needs 0.7 or more",
+    )
+
+    crate = crate_scene()
+    crate.data.materials.append(None)
+    bad("one empty slot", material_on_faces='"Crate" has no material yet', **all_four(nothing))
+    make_wood(crate)
+    if len(crate.material_slots) != 1:
+        common.fail("New made a second slot beside an empty one")
+    mended("New, which fills the empty slot, and the last hint")
+
+    # The plus button twice: the material is in the second slot, and the faces use the first.
+    crate = crate_scene()
+    crate.data.materials.append(None)
+    crate.data.materials.append(None)
+    crate.active_material_index = 1
+    make_wood(crate)
+    bad(
+        "the material in a second slot, the first one empty",
+        material_on_faces='The faces of "Crate" use a material slot that is empty',
+        **all_four(nothing),
+    )
+    remove_slot(crate, 0)
+    mended("the empty row clicked and minus")
+
+    crate, material = wooden_crate()
+    crate.data.materials.append(None)
+    for face in crate.data.polygons[:9]:
+        face.material_index = 1
+    bad("some faces on an empty slot", material_on_faces='Some of the faces of "Crate" use a material slot that is empty')
+    remove_slot(crate, 1)
+    mended("the empty row clicked and minus")
+
+    # Only a color, as in the first half of the steps.
+    crate = crate_scene()
+    material = press_new(crate, "Wood")
+    shader = node_of(material, PRINCIPLED)
+    shader.inputs["Base Color"].default_value = linear(LIGHT)
+    shader.inputs["Roughness"].default_value = 0.8
+    none = "There is no texture node in the material yet"
+    bad("only a brown Base Color", material_texture=none, material_ramp=NO_RAMP)
+    follow_texture_hint(material)
+    follow_ramp_hint(material)
+    mended("the hints of the texture and the ramp")
+
+    # The texture node is there and does nothing.
+    crate = crate_scene()
+    material = press_new(crate, "Wood")
+    node_of(material, PRINCIPLED).inputs["Roughness"].default_value = 0.8
+    wave = add_node(material, WAVE)
+    loose = '"Wave Texture" is in the material, but no wire leads from it to Base Color'
+    bad("a texture without a wire", material_texture=loose, material_ramp=NO_RAMP)
+    add_node(material, RAMP)
+    beside = "There is a Color Ramp in the material, but it is not between the texture and Base Color"
+    bad("a texture and a ramp without wires", material_texture=loose, material_ramp=beside)
+
+    wire(material, wave, "Color", node_of(material, PRINCIPLED), "Base Color")
+    bad("the texture wired past the ramp", material_ramp=beside)
+    follow_ramp_hint(material)
+    mended("the hint of the ramp")
+
+    # The wire on the wrong dot.
+    for socket in ("Roughness", "Metallic", "Normal", "Alpha", "Emission Color"):
+        crate, material = wooden_crate()
+        ramp, shader = node_of(material, RAMP), node_of(material, PRINCIPLED)
+        pull_off(material, shader, "Base Color")
+        wire(material, ramp, "Color", shader, socket)
+        details = {"material_texture": f'"Wave Texture" is wired to {socket}, not to Base Color', "material_ramp": beside}
+        if socket in ("Roughness", "Metallic"):
+            details[socket.lower()] = f"A wire is connected to {socket}, so the number you set there is not used"
+        bad(f"the ramp wired to {socket}", **details)
+        pull_off(material, shader, socket)
+        follow_texture_hint(material)
+        mended(f"the wire dragged off {socket} and the hint of the texture")
+
+    crate, material = wooden_crate()
+    pull_off(material, node_of(material, PRINCIPLED), "Base Color")
+    wire(material, node_of(material, RAMP), "Color", node_of(material, OUTPUT), "Displacement")
+    bad(
+        "the ramp wired to Displacement",
+        material_texture='"Wave Texture" is wired to Displacement, not to Base Color',
+        material_ramp=beside,
+    )
+
+    # Past the shader.
+    crate, material = wooden_crate()
+    wire(material, node_of(material, RAMP), "Color", node_of(material, OUTPUT), "Surface")
+    straight = (
+        '"Color Ramp" is wired straight to the Material Output, so light and shadow don\'t work on it. '
+        "A Principled BSDF belongs between them"
+    )
+    bad("the ramp wired straight to Surface", **all_four(straight))
+    follow_texture_hint(material)
+    mended("the hint of the texture")
+
+    # The shader deleted.
+    crate, material = wooden_crate()
+    material.node_tree.nodes.remove(node_of(material, PRINCIPLED))
+    bad(
+        "Principled BSDF deleted",
+        **all_four("No wire reaches Surface on the Material Output node, so the material is not used"),
+    )
+    follow_texture_hint(material)
+    dull = "Roughness is 0.5, needs 0.7 or more"
+    bad("  then the hint of the texture", roughness=dull)
+    node_of(material, PRINCIPLED).inputs["Roughness"].default_value = 0.8
+    mended("the hint of Roughness")
+
+    crate, material = wooden_crate()
+    material.node_tree.nodes.remove(node_of(material, OUTPUT))
+    bad(
+        "Material Output deleted",
+        **all_four("The material has no Material Output node, so nothing of it can be seen"),
+    )
+    follow_texture_hint(material)
+    mended("the hint of the texture")
+
+    for kind, title in (("ShaderNodeEmission", "Emission"), ("ShaderNodeBsdfTransparent", "Transparent BSDF")):
+        crate, material = wooden_crate()
+        other = add_node(material, kind)
+        wire(material, node_of(material, RAMP), "Color", other, "Color")
+        wire(material, other, other.outputs[0].name, node_of(material, OUTPUT), "Surface")
+        bad(f"{title} on Surface", **all_four(f'The material uses "{title}" instead of Principled BSDF'))
+        follow_texture_hint(material)
+        mended("the hint of the texture")
+
+    crate, material = wooden_crate()
+    glossy = add_node(material, "ShaderNodeBsdfAnisotropic")
+    glossy.inputs["Roughness"].default_value = 0.8
+    wire(material, node_of(material, RAMP), "Color", glossy, "Color")
+    wire(material, glossy, "BSDF", node_of(material, OUTPUT), "Surface")
+    bad(
+        "a Glossy BSDF",
+        metallic='The material uses "Glossy BSDF", which makes it a metal. Principled BSDF lets you choose',
+    )
+    follow_texture_hint(material)
+    mended("Principled BSDF wired as the hint of Metallic says")
+
+    # The ramp.
+    crate = crate_scene()
+    material = press_new(crate, "Wood")
+    shader = node_of(material, PRINCIPLED)
+    shader.inputs["Roughness"].default_value = 0.8
+    wire(material, add_node(material, WAVE), "Color", shader, "Base Color")
+    bad("a texture without a ramp", material_ramp=NO_RAMP)
+    follow_ramp_hint(material)
+    mended("the hint of the ramp")
+
+    crate, material = wooden_crate(dark="#000000", light="#FFFFFF")
+    bad("an untouched ramp", material_ramp="The Color Ramp has only black, white or grey in it")
+    follow_ramp_hint(material)
+    mended("the hint of the ramp")
+
+    for dark, light in ((DARK, "#FFFFFF"), ("#000000", LIGHT)):
+        crate, material = wooden_crate(dark=dark, light=light)
+        bad(f"a ramp from {dark} to {light}", material_ramp=still_grey)
+        follow_ramp_hint(material)
+        mended("the hint of the ramp")
+    crate, material = wooden_crate(dark=DARK, light="#5F3819")
+    bad(
+        "two browns that look the same",
+        material_ramp="The stops of the Color Ramp have almost the same color, so the texture hardly shows",
+    )
+    follow_ramp_hint(material)
+    mended("the hint of the ramp")
+
+    crate, material = wooden_crate()
+    set_stop(node_of(material, RAMP), 1, position=0.05)
+    bad(
+        "both stops at the left end",
+        material_ramp="The stops of the Color Ramp are so far to one side that only one color shows",
+    )
+    follow_ramp_hint(material)
+    mended("the hint of the ramp")
+
+    crate, material = wooden_crate()
+    pull_off(material, node_of(material, RAMP), "Factor")
+    bad(
+        "nothing wired into the ramp",
+        material_texture=loose,
+        material_ramp="Nothing is wired to Factor on the Color Ramp, so it gives one flat color",
+    )
+    follow_texture_hint(material)
+    mended("the hint of the texture")
+
+    # The ramp in front of the texture.
+    crate, material = wooden_crate()
+    ramp, wave = node_of(material, RAMP), node_of(material, WAVE)
+    pull_off(material, ramp, "Factor")
+    wire(material, ramp, "Color", wave, "Scale")
+    wire(material, wave, "Color", node_of(material, PRINCIPLED), "Base Color")
+    bad("the ramp in front of the texture", material_ramp="Nothing is wired to Factor on the Color Ramp, so it gives one flat color")
+    follow_ramp_hint(material)
+    mended("the hint of the ramp")
+
+    # Switched off.
+    crate, material = wooden_crate()
+    node_of(material, RAMP).mute = True
+    bad(
+        "the ramp muted with M",
+        material_ramp="There is a Color Ramp between the texture and Base Color, but it is switched off (muted) or left out by a mix node",
+    )
+    follow_ramp_hint(material)
+    mended("the hint of the ramp")
+    off = (
+        "A texture is wired to Base Color, but something on the way is switched off (muted), "
+        "or a mix node has a Factor that leaves the texture out"
+    )
+    crate, material = wooden_crate()
+    node_of(material, WAVE).mute = True
+    bad("the texture muted with M", material_texture=off, material_ramp="No texture reaches Factor on the Color Ramp")
+    node_of(material, WAVE).mute = False
+    mended("M again")
+
+    crate, material = wooden_crate()
+    mix = add_node(material, "ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs[0].default_value = 1
+    wire(material, node_of(material, RAMP), "Color", mix, "A")
+    wire(material, mix, "Result", node_of(material, PRINCIPLED), "Base Color")
+    bad(
+        "a Mix Color node whose Factor leaves the texture out",
+        material_texture=off,
+        material_ramp="There is a Color Ramp between the texture and Base Color, but it is switched off (muted) or left out by a mix node",
+    )
+    follow_texture_hint(material)
+    mended("the hint of the texture")
+
+    # Textures that show one flat color.
+    crate, material = wooden_crate()
+    node_of(material, WAVE).inputs["Scale"].default_value = 0
+    bad("Scale 0", material_texture='Scale on "Wave Texture" is 0, so the texture is one flat color. Set it to 5')
+    node_of(material, WAVE).inputs["Scale"].default_value = 5
+    mended("5 typed there")
+
+    crate, material = wooden_crate(texture="ShaderNodeTexImage")
+    instead = "Use a texture that needs none, such as Noise Texture or Wave Texture"
+    bad("an Image Texture without an image", material_texture=f'"Image Texture" has no image in it. {instead}')
+    follow_texture_hint(material)
+    mended("the hint of the texture")
+    crate, material = wooden_crate(texture="ShaderNodeTexImage")
+    node_of(material, "ShaderNodeTexImage").image = bpy.data.images.new("Planks", 8, 8)
+    bad(
+        "an Image Texture on a crate without a UV map",
+        material_texture=f'"Image Texture" needs a UV map, and "Crate" has none. {instead}',
+    )
+    crate.data.uv_layers.new()
+    mended("a UV map added")
+
+    # The numbers.
+    crate, material = wooden_crate()
+    shader = node_of(material, PRINCIPLED)
+    shader.inputs["Roughness"].default_value = 0.5
+    bad("Roughness left alone", roughness=dull)
+    shader.inputs["Roughness"].default_value = 0.8
+    shader.inputs["Metallic"].default_value = 1
+    bad("Metallic 1", metallic="Metallic is 1, needs 0.1 or less")
+    shader.inputs["Metallic"].default_value = 0
+    mended("the hint of Metallic")
+    return proofs
+
+
+def prove_fixes(lesson) -> list[str]:
+    """The fixes in `mistakes` that change the brazier's material give back the material of the steps."""
+    boxes, goal = lesson["nodeBoxes"], lesson["goal"]["materials"][0]
+    proofs = []
+
+    brazier, _crate = build_starter()
+    make_iron(brazier)
+    material = brazier.active_material
+    material.node_tree.nodes.remove(node_of(material, PRINCIPLED))
+    shader = add_node(material, PRINCIPLED)
+    wire(material, shader, "BSDF", node_of(material, OUTPUT), "Surface")
+    wire(material, node_of(material, RAMP), "Color", shader, "Base Color")
+    shader.inputs["Metallic"].default_value, shader.inputs["Roughness"].default_value = 1, 0.2
+    compare("the fix for the deleted Principled BSDF", goal, material, boxes)
+    proofs.append("Principled BSDF deleted, then the fix: the brazier has the material of the goal")
+
+    wire(material, node_of(material, RAMP), "Color", node_of(material, OUTPUT), "Surface")
+    wire(material, shader, "BSDF", node_of(material, OUTPUT), "Surface")
+    wire(material, node_of(material, RAMP), "Color", shader, "Base Color")
+    compare("the fix for the ramp in Surface", goal, material, boxes)
+    proofs.append("the ramp wired to Surface, then the fix: the brazier has the material of the goal")
+
+    # The number 2 beside the name of a shared material.
+    brazier, crate = build_starter()
+    make_iron(brazier)
+    crate.active_material = brazier.active_material
+    expect("models that use Old iron", brazier.active_material.users, 2)
+    crate.active_material = crate.active_material.copy()
+    node_of(crate.active_material, PRINCIPLED).inputs["Metallic"].default_value = 0
+    compare("the brazier after the crate got its own copy", goal, brazier.active_material, boxes)
+    proofs.append("a shared material, then a copy for the crate: a change to the crate leaves the brazier alone")
+
+    # The starter file loaded twice.
+    old = crate_scene()
+    crate = add_crate()
+    expect("the second crate", crate.name, "Crate.001")
+    make_wood(crate)
+    proofs.append(fails(
+        lesson,
+        "the wood on Crate.001",
+        material_on_faces='"Crate" has no material yet',
+        **all_four('"Crate" has no material on its faces, so there is nothing to look at yet'),
+    ))
+    bpy.data.objects.remove(old)
+    crate.name = "Crate"
+    proofs.append(passes(lesson, "  then the old crate deleted and the new one renamed"))
+    return proofs
+
+
+def remove_slot(obj, index):
+    """Click a row of the slot list and press the minus button."""
+    click(obj)
+    obj.active_material_index = index
+    if bpy.ops.object.material_slot_remove() != {"FINISHED"}:
+        common.fail("the minus button did nothing")
+
+
+def follow_texture_hint(material):
+    """The hint of material_texture: add what is missing and draw the three wires."""
+    kinds = {node.bl_idname for node in material.node_tree.nodes}
+    texture = node_of(material, WAVE) if WAVE in kinds else add_node(material, WAVE)
+    ramp = node_of(material, RAMP) if RAMP in kinds else add_node(material, RAMP)
+    shader = node_of(material, PRINCIPLED) if PRINCIPLED in kinds else add_node(material, PRINCIPLED)
+    output = node_of(material, OUTPUT) if OUTPUT in kinds else add_node(material, OUTPUT)
+    wire(material, texture, "Color", ramp, "Factor")
+    wire(material, ramp, "Color", shader, "Base Color")
+    wire(material, shader, "BSDF", output, "Surface")
+
+
+def follow_ramp_hint(material):
+    """The hint of material_ramp: the ramp in its place, a dark and a light brown, a stop near each end."""
+    for node in material.node_tree.nodes:
+        if node.bl_idname == RAMP:
+            node.mute = False
+            for found in list(node.outputs["Color"].links):
+                material.node_tree.links.remove(found)
+    follow_texture_hint(material)
+    ramp = node_of(material, RAMP)
+    set_stop(ramp, 0, DARK, 0.0)
+    set_stop(ramp, 1, LIGHT, 1.0)
+
+
+def expect(what, found, wanted) -> str:
+    if found != wanted:
+        common.fail(f"{what}: found {found}, expected {wanted}")
+    return f"{what}: {found}"
+
+
+def prove_facts(lesson) -> list[str]:
+    """What the lesson says about Blender, asked of this Blender."""
+    facts = []
+
+    def note(what, found, wanted):
+        facts.append(expect(what, found, wanted))
+
+    bpy.ops.wm.read_factory_settings()
+    note("a new material in a new file is called", bpy.data.materials.new("Material").name, "Material.001")
+    note("the default cube is in the way of the brazier: its size", [round(v, 3) for v in bpy.data.objects["Cube"].dimensions], [2, 2, 2])
+    screen = bpy.data.workspaces["Shading"].screens[0]
+    areas = {area.type: area for area in screen.areas}
+    view = areas["VIEW_3D"]
+    note("the 3D viewport of Shading starts in", view.spaces[0].shading.type, "MATERIAL")
+    note("  and is above the Shader Editor", view.y > areas["NODE_EDITOR"].y and areas["NODE_EDITOR"].ui_type == "ShaderNodeTree", True)
+    layout = bpy.data.workspaces["Layout"].screens[0]
+    solid = next(area for area in layout.areas if area.type == "VIEW_3D").spaces[0].shading
+    note("the 3D viewport of Layout starts in, colored by", (solid.type, solid.color_type), ("SOLID", "MATERIAL"))
+    names = [item.name for item in bpy.types.View3DShading.bl_rna.properties["type"].enum_items]
+    note("the names in the round menu", names, ["Wireframe", "Solid", "Material Preview", "Rendered"])
+
+    material = bpy.data.materials.new("Facts")
+    kinds = sorted(node.bl_idname for node in material.node_tree.nodes)
+    note("a new material has the nodes", kinds, [PRINCIPLED, OUTPUT])
+    shader = node_of(material, PRINCIPLED)
+    note("  wired", shader.outputs["BSDF"].links[0].to_socket.name, "Surface")
+    note("  Base Color, Metallic, Roughness", [round(shader.inputs["Base Color"].default_value[0], 3), *(round(shader.inputs[name].default_value, 3) for name in ("Metallic", "Roughness"))], [0.8, 0, 0.5])
+    note("  Base Color as Hex", hex_code(shader.inputs["Base Color"].default_value), "#E7E7E7")
+    ramp = add_node(material, RAMP).color_ramp
+    note("a new Color Ramp goes", [(stop.position, hex_code(stop.color)) for stop in ramp.elements], [(0.0, "#000000"), (1.0, "#FFFFFF")])
+    note("  Scale of a new Noise Texture", add_node(material, NOISE).inputs["Scale"].default_value, 5)
+    wave = add_node(material, WAVE)
+    note("  a new Wave Texture draws, along", (wave.wave_type, wave.bands_direction), ("BANDS", "X"))
+    for kind, title, menu in (
+        (NOISE, "Noise Texture", "Texture"),
+        (WAVE, "Wave Texture", "Texture"),
+        (RAMP, "Color Ramp", "Color"),
+        (PRINCIPLED, "Principled BSDF", "Shader"),
+    ):
+        note(f"in the Add menu under {menu}", (title, kind in menu_nodes(menu)), (bpy.types.Node.bl_rna_get_subclass(kind).name, True))
+    return facts
+
+
+def menu_nodes(label: str) -> set[str]:
+    """The nodes that a submenu of the Shader Editor's Add menu adds, read from Blender's own menu code."""
+    from bl_ui import node_add_menu_shader
+
+    source = Path(node_add_menu_shader.__file__).read_text(encoding="utf-8")
+    part = source.split(f'    bl_label = "{label}"\n', 1)[1].split("\nclass ", 1)[0]
+    return set(re.findall(r'"(ShaderNode\w+)"', part))
+
+
+def measure_speed(lesson) -> str:
+    """How long the checks take on a crate with many faces and a material with many nodes."""
+    crate, material = wooden_crate()
+    bm = bmesh.new()
+    bm.from_mesh(crate.data)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=31, use_grid_fill=True)
+    bm.to_mesh(crate.data)
+    bm.free()
+    shader = node_of(material, PRINCIPLED)
+    for _number in range(100):
+        extra = add_node(material, "ShaderNodeHueSaturation")
+        source = shader.inputs["Base Color"].links[0].from_node
+        wire(material, source, "Color", extra, "Color")
+        wire(material, extra, "Color", shader, "Base Color")
+    start = time.perf_counter()
+    passes(lesson, "large crate")
+    seconds = time.perf_counter() - start
+    if seconds > 5:
+        common.fail(f"the checks take {seconds:.1f} s on {len(crate.data.polygons)} faces")
+    print(f"  all checks on {len(crate.data.polygons)} faces and a chain of 100 more nodes: {seconds:.2f} s")
+    return "the checks are fast enough on a large mesh with a long chain of nodes"
+
+
+def check_hotspots(lesson) -> dict:
+    brazier, _crate = build_starter()
+    return {name: common.assert_hotspots_on_surface(lesson, name, brazier, 0.01) for name in sorted(common.lesson_models(lesson))}
+
+
+def main():
+    lesson = common.load_lesson(LESSON_ID)
+    starter = ASSETS / lesson["starter"]
+    old_starter = starter.read_bytes() if starter.exists() else None
+    # Old exports would hide a file this script no longer writes.
+    for old in ASSETS.glob("*"):
+        old.unlink()
+
+    common.save_starter(starter, build_starter())
+    kept_starter = common.keep_if_same(starter, old_starter)
+    build_file = ASSETS / "build.json"
+    proofs = [
+        *export_shapes(build_file),
+        *prove_materials(lesson),
+        *prove_correct(lesson),
+        *prove_wrong(lesson),
+        *prove_fixes(lesson),
+        measure_speed(lesson),
+        *prove_facts(lesson),
+    ]
+    on_surface = check_hotspots(lesson)
+
+    print(f"\nLesson {LESSON_ID}")
+    for proof in proofs:
+        print(f"  {proof}")
+    for model, count in on_surface.items():
+        print(f"  hotspots on the surface of {model}: {count}")
+    print(f"  {'kept' if kept_starter else 'wrote'} {starter.name}: {starter.stat().st_size} bytes")
+    print(f"  wrote {build_file.name}: {build_file.stat().st_size} bytes")
+
+
+main()
