@@ -110,3 +110,40 @@ def add_object(name, data=None):
     obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
     return obj
+
+
+def make_battlements(edges, raised, name="Wall", rotation_z=0.0, heights=None):
+    """A wall cut into strips at each x in `edges`, with the strips in `raised` pulled up 0.2 m.
+
+    `heights` maps a raised strip to another height.
+    """
+    bm = bmesh.new()
+    rows = [
+        [bm.verts.new((x, y, z)) for y, z in ((-0.1, 0), (0.1, 0), (0.1, 0.9), (-0.1, 0.9))]
+        for x in edges
+    ]
+    tops = []
+    for a, b in zip(rows, rows[1:]):
+        for i in range(4):
+            j = (i + 1) % 4
+            face = bm.faces.new((a[i], b[i], b[j], a[j]))
+            if i == 2:
+                tops.append(face)
+    for end in (rows[0], rows[-1]):
+        bm.faces.new(end)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    height_at = {tops[index].calc_center_median().x: (heights or {}).get(index, 0.2) for index in raised}
+    strips = [tops[index] for index in raised]
+    # Strips next to each other rise as one part, as they do with E.
+    edges = {edge for face in strips for edge in face.edges}
+    lifted = bmesh.ops.extrude_face_region(bm, geom=[*strips, *edges])["geom"]
+    for face in (item for item in lifted if isinstance(item, bmesh.types.BMFace)):
+        for vert in face.verts:
+            vert.co.z = 0.9 + height_at[face.calc_center_median().x]
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.rotation_euler.z = rotation_z
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj

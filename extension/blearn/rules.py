@@ -108,12 +108,91 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
         )
 
 
+def top_parts(
+    context, name: str, count: int, min_height: float = 0.0, tolerance: float = 0.01
+) -> Result:
+    """Count the separate parts that reach the object's highest level.
+
+    Four equal battlements on a wall are 4, and a flat top is 1. A part that is
+    lower than the highest one does not count. The opposite of ground_contacts.
+
+    With `min_height` the parts must also rise that many metres above the next
+    level that faces up. Lines cut round a part add no such level.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        found = len(_top_parts(obj, bm, tolerance))
+        if found == count:
+            rise = _top_rise(obj, bm, tolerance)
+            if rise is None or rise >= min_height - tolerance:
+                return OK
+            return False, f"The parts at the top rise only {rise:.2f} m, needs at least {min_height:g} m"
+        parts = "1 part reaches" if found == 1 else f"{found} separate parts reach"
+        return False, f"{parts} the full height, needs {count}"
+
+
+def top_parts_even(
+    context,
+    name: str,
+    difference: float = 0.1,
+    both_ends: bool = False,
+    tolerance: float = 0.01,
+) -> Result:
+    """Check that the parts top_parts counts stand in an even row.
+
+    They must all be equally wide, and so must the gaps between them. The parts
+    are measured along the row, so the object can be turned. `difference` is how
+    much narrower the narrowest may be than the widest: 0.1 is 10%.
+
+    Widths matter as well as gaps. Cuts that were made together and then slid
+    keep equal gaps, and only the first and last part show that they moved.
+
+    With `both_ends` the row must also start and end where the object does. One
+    cut too many leaves a flat strip at the end, with equal widths and gaps.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        parts = _top_parts(obj, bm, tolerance)
+        if len(parts) < 2:
+            return False, "Only 1 part reaches the full height, so there is no spacing to measure"
+        centers = [sum(part, Vector((0.0, 0.0, 0.0))) / len(part) for part in parts]
+        first = max(centers, key=lambda center: (center - centers[0]).length)
+        last = max(centers, key=lambda center: (center - first).length)
+        row = (last - first).normalized()
+        along = [[corner.dot(row) for corner in part] for part in parts]
+        spans = sorted((min(part), max(part)) for part in along)
+        widths = [end - start for start, end in spans]
+        gaps = [after[0] - before[1] for before, after in zip(spans, spans[1:])]
+        if min(gaps) <= tolerance:
+            return False, "Some parts at the top touch each other, but there should be a gap between them"
+        for what, sizes in (("parts at the top", widths), ("gaps at the top", gaps)):
+            smallest, largest = min(sizes), max(sizes)
+            if smallest < largest * (1 - difference):
+                return False, (
+                    f"The {what} are {smallest:.2f} m to {largest:.2f} m wide, "
+                    "but should all be equally wide"
+                )
+        if both_ends:
+            ends = [(obj.matrix_world @ vert.co).dot(row) for vert in bm.verts if vert.link_faces]
+            flat = (spans[0][0] - min(ends) > tolerance) + (max(ends) - spans[-1][1] > tolerance)
+            if flat:
+                return False, (
+                    f"The top is flat at {'both ends' if flat == 2 else 'one end'}, but should start "
+                    "and end with a raised part. You need one cut fewer than strips, so count the strips"
+                )
+        return OK
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
     "no_ngons": no_ngons,
     "ground_contacts": ground_contacts,
     "top_coverage": top_coverage,
+    "top_parts": top_parts,
+    "top_parts_even": top_parts_even,
 }
 
 
@@ -168,16 +247,48 @@ def _area_normal(corners: list[Vector]) -> Vector:
 
 def _count_groups(verts: set) -> int:
     """Count groups of vertices joined by edges, using only the vertices given."""
+    return len(_groups(verts))
+
+
+def _groups(verts: set) -> list[list]:
+    """Split vertices into groups joined by edges, using only the vertices given."""
     remaining = set(verts)
-    groups = 0
+    groups = []
     while remaining:
-        groups += 1
+        groups.append([])
         stack = [remaining.pop()]
         while stack:
             vert = stack.pop()
+            groups[-1].append(vert)
             for edge in vert.link_edges:
                 other = edge.other_vert(vert)
                 if other in remaining:
                     remaining.remove(other)
                     stack.append(other)
     return groups
+
+
+def _top_parts(obj, bm, tolerance: float) -> list[list[Vector]]:
+    """The corners, in world space, of each separate part at the object's highest level.
+
+    Vertices without a face are ignored.
+    """
+    corners = {vert: obj.matrix_world @ vert.co for vert in bm.verts if vert.link_faces}
+    highest = max(corner.z for corner in corners.values())
+    top = {vert for vert, corner in corners.items() if highest - corner.z <= tolerance}
+    return [[corners[vert] for vert in group] for group in _groups(top)]
+
+
+def _top_rise(obj, bm, tolerance: float) -> float | None:
+    """How far the highest level is above the next one that faces up, or None without one."""
+    matrix = obj.matrix_world
+    mirrored = matrix.determinant() < 0  # this turns the corner order round
+    levels = []
+    for face in bm.faces:
+        corners = [matrix @ vert.co for vert in face.verts]
+        normal = _area_normal(corners)
+        if (-normal.z if mirrored else normal.z) > 0.5 * normal.length:
+            levels.append(sum(corner.z for corner in corners) / len(corners))
+    highest = max((matrix @ vert.co).z for vert in bm.verts if vert.link_faces)
+    lower = [level for level in levels if highest - level > tolerance]
+    return highest - max(lower) if lower else None
