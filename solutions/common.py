@@ -104,8 +104,11 @@ def export_build(
 
 
 def _face_corners(positions) -> tuple:
-    """The corners of a face in a form that doesn't depend on where the face starts."""
-    return tuple(sorted(tuple(round(value, 4) + 0.0 for value in at) for at in positions))
+    """The corners of a face in a form that doesn't depend on where the face starts.
+
+    Each place counts once: beside a folded part, such as a bevel, a face has several there.
+    """
+    return tuple(sorted({tuple(round(value, 4) + 0.0 for value in at) for at in positions}))
 
 
 def assert_shape_matches(build: dict, shape: str, mesh) -> int:
@@ -140,7 +143,9 @@ def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
     Mode before this. Parts are compared by position, so the meshes may order them differently.
 
     Prove each group on a shape where its parts are unfolded. Where a part is folded, two
-    edges can lie in one place, and there the wrong one of the two would pass.
+    edges can lie in one place, and there the wrong one of the two would pass. A group that
+    is selected before a bevel has to be proved on the folded shape too, because only that
+    one has the edge the learner clicks. Edges folded to a point are left out.
     """
     if mesh.is_editmode:
         fail(f"{mesh.name} is in Edit Mode, so what is selected in it is not up to date")
@@ -159,6 +164,10 @@ def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
 
     # In a shape where a part is folded, two edges or vertices may lie in one place.
     grouped = {_face_corners(points[vertex] for vertex in part) for part in parts}
+    if name in build.get("edgeGroups", {}):
+        grouped = {ends for ends in grouped if len(ends) == 2}
+    if not grouped:
+        fail(f"group {name} is folded away on {shape}, so there is nothing to select")
     selected = {
         # Edges and faces know their vertices. A vertex has only itself.
         _face_corners(

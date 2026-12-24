@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { surface, type Build } from "./build";
+import { selectionAt, surface, type Build } from "./build";
 import type { SelectMode } from "./frames";
 import { canSelect, jointsOf, selectedParts, type Selecting } from "./selection";
 
@@ -76,6 +76,26 @@ describe("selectedParts", () => {
     expect(parts).toMatchObject({ "face 0": 1, "edge 00-10": 1, "edge 10-11": 1, dots: 0 });
     expect(parts).not.toHaveProperty("face 1");
     expect(selected(edit("edge", "left"))).toEqual(parts);
+  });
+
+  it("face mode leaves out a face that only has selected neighbours", () => {
+    // z is 0 for vertices 0 to 3 and 1 for 4 to 7.
+    const cube: Build = {
+      v: 1,
+      faces: [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]],
+      groups: { caps: [0, 1], walls: [2, 3, 4, 5] },
+      shapes: { cube: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1] },
+    };
+    const skin = surface(cube, cube.shapes.cube);
+    const joints = jointsOf(cube, cube.shapes.cube, skin);
+    const facesIn = (selecting: Selecting) => selectedParts(cube, skin, joints, selecting, selecting, 1).faces;
+    expect(facesIn(edit("face", "walls"))).toEqual([0, 0, 1, 1, 1, 1]);
+    expect(facesIn({ ...edit("face", "walls"), passed: ["face"] })).toEqual([0, 0, 1, 1, 1, 1]);
+    // In the other modes the caps have all their edges and corners selected.
+    expect(facesIn(edit("edge", "walls"))).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(facesIn(edit("vertex", "walls"))).toEqual([1, 1, 1, 1, 1, 1]);
+    // A look without a select mode never had this problem.
+    expect([...selectionAt(cube, [], ["walls"], 1).keys()]).toEqual([2, 3, 4, 5]);
   });
 
   // Blender 5.2 does the same when you press 1, 2 or 3 with something selected.

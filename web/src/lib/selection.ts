@@ -97,9 +97,9 @@ function selectedIn(selectMode: SelectMode, skin: Surface, joints: Joints, picks
     for (const [face, amount] of picks.faces) for (const side of around.get(face)!) for (const corner of ends[side]) raise(corner, amount);
   }
   const mostOfFaces = (faces: number[], amounts: Map<number, number>) => Math.max(...faces.map((face) => amounts.get(face) ?? 0));
-  const sides = ends.map(([a, b], side) =>
-    Math.max(Math.min(corners[a], corners[b]), picks.sides.get(side) ?? 0, mostOfFaces(skin.sides[side].faces, picks.faces)),
-  );
+  // In face mode the edges of a selected face count for nothing: a face between selected ones is not selected.
+  const ofFaces = (side: number) => (selectMode === "face" ? 0 : mostOfFaces(skin.sides[side].faces, picks.faces));
+  const sides = ends.map(([a, b], side) => Math.max(Math.min(corners[a], corners[b]), picks.sides.get(side) ?? 0, ofFaces(side)));
   const faces = new Map(
     skin.faces.map((face) => [face, Math.max(picks.faces.get(face) ?? 0, Math.min(...around.get(face)!.map((side) => sides[side])))]),
   );

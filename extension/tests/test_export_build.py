@@ -57,6 +57,14 @@ def is_tip(vert):
     return near(vert.co.x, 1) and near(vert.co.y, 1) and near(vert.co.z, 1)
 
 
+def select_top_edge(mesh):
+    """Select the edge along x at y = 1 and z = 1, which the cut has made two edges."""
+    bpy.context.scene.tool_settings.mesh_select_mode = (False, True, False)
+    for edge in mesh.edges:
+        ends = [mesh.vertices[vertex].co for vertex in edge.vertices]
+        edge.select = all(near(end.y, 1) and near(end.z, 1) for end in ends)
+
+
 class ExportBuildTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -136,6 +144,45 @@ class ExportBuildTests(unittest.TestCase):
             vert.select = is_tip(vert)
         self.assertEqual(common.assert_group_selected(build, "end", "box", mesh), 1)
         self.assertEqual(common.assert_group_selected(build, "tip", "box", mesh), 1)
+
+    def test_proves_a_bevel_group_before_and_after(self):
+        for segments in (1, 3):
+            with self.subTest(segments=segments):
+                after = make_box()
+                select_top_edge(after)
+                bpy.ops.object.mode_set(mode="EDIT")
+                bpy.ops.mesh.bevel(offset=0.4, segments=segments)
+                bpy.ops.object.mode_set(mode="OBJECT")
+                strip = [face.index for face in after.polygons if face.select]
+                self.assertEqual(len(strip), segments * 2)  # the cut halves the edge
+                corners = {vertex for face in strip for vertex in after.polygons[face].vertices}
+                shapes = {
+                    "after": [tuple(vert.co) for vert in after.vertices],
+                    # The strip folded onto the edge it grows from.
+                    "before": [
+                        (vert.co.x, 1, 1) if vert.index in corners else tuple(vert.co)
+                        for vert in after.vertices
+                    ],
+                }
+                groups = {"strip": strip}
+                groups["rest"] = [f.index for f in after.polygons if f.index not in strip]
+                keys = {key for face in strip for key in after.polygons[face].edge_keys}
+                edges = {"edge": [e.index for e in after.edges if tuple(sorted(e.vertices)) in keys]}
+                common.export_build(self.path, after, shapes, groups, edges)
+                build = json.loads(self.path.read_text())
+                common.assert_shape_matches(build, "after", after)
+                common.assert_group_selected(build, "edge", "after", after)
+                # Making a box starts a new scene, so what follows can't use the bevelled one.
+                fresh = make_box()
+                select_top_edge(fresh)
+                common.assert_shape_matches(build, "before", fresh)
+                self.assertEqual(common.assert_group_selected(build, "edge", "before", fresh), 2)
+
+    def test_refuses_a_group_that_is_folded_away(self):
+        build = json.loads(self.export())
+        build["shapes"]["flat"] = [0.0] * len(build["shapes"]["box"])
+        mesh = make_box()
+        self.refuses("folded away", common.assert_group_selected, build, "cut", "flat", mesh)
 
     def test_refuses_a_group_that_is_not_the_selection(self):
         build = json.loads(self.export())
