@@ -78,16 +78,17 @@ def assert_checks(lesson: dict, expect_failed: list[str]) -> list[dict]:
 
 
 def assert_hotspots_on_surface(lesson: dict, obj, max_distance: float = 0.05):
-    """Every hotspot must sit on `obj`, or its marker floats in the 3D viewer."""
+    """Every hotspot and its extra pick points must sit on `obj`, or markers float and clicks miss."""
     to_world = obj.matrix_world
     to_local = to_world.inverted()
     evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
     problems = []
     for hotspot in lesson["hotspots"]:
-        point = to_local @ Vector(hotspot["at"])
-        found, nearest, _normal, _index = evaluated.closest_point_on_mesh(point)
-        distance = (to_world @ nearest - Vector(hotspot["at"])).length if found else float("inf")
-        if distance > max_distance:
-            problems.append(f"  {hotspot['id']} at {hotspot['at']} is {distance:.3f} m away")
+        for at in [hotspot["at"], *hotspot.get("also", [])]:
+            point = Vector(at)
+            found, nearest, _normal, _index = evaluated.closest_point_on_mesh(to_local @ point)
+            distance = (to_world @ nearest - point).length if found else float("inf")
+            if distance > max_distance:
+                problems.append(f"  {hotspot['id']} at {at} is {distance:.3f} m away")
     if problems:
         fail(f"hotspots further than {max_distance} m from {obj.name}:\n" + "\n".join(problems))

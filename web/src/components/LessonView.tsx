@@ -75,6 +75,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 selectedId={selectedId}
                 onSelect={setSelectedId}
                 numbers={numbers}
+                view={step?.view}
                 label={step ? `3D model at step ${stepIndex + 1}` : `3D model: ${lesson.goal.caption}`}
                 className="h-[44svh] data-failed:h-28 md:h-[min(42svh,30rem)]"
               />
@@ -85,6 +86,14 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 <button type="button" onClick={() => showStep(null)} className="btn btn-ghost absolute top-1.5 right-3 min-h-11 px-4 text-sm">
                   Finished model
                 </button>
+              )}
+              {spots.length === 0 && (
+                <p className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-1.5 px-4 text-sm text-muted">
+                  No parts to tap in this step.
+                  <button type="button" onClick={() => showStep(null)} className="min-h-11 text-fg underline underline-offset-4">
+                    See the finished model
+                  </button>
+                </p>
               )}
             </div>
 

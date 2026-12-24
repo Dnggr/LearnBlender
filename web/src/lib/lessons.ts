@@ -6,6 +6,8 @@ export interface Step {
   key?: string;
   menu?: string;
   model: string;
+  /** where the camera starts; left out means from above */
+  view?: "below";
 }
 
 export interface Hotspot {
@@ -13,6 +15,8 @@ export interface Hotspot {
   label: string;
   /** a point on the goal model, in Blender coordinates (Z up, metres) */
   at: [number, number, number];
+  /** more points that select this hotspot when clicked, without a dot of their own */
+  also?: [number, number, number][];
   how: string;
   key?: string;
   menu?: string;

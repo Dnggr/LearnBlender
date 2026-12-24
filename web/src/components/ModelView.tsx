@@ -6,7 +6,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { blenderToThree, nearestHotspot, type Vec3 } from "@/lib/hotspots";
-import type { Hotspot } from "@/lib/lessons";
+import type { Hotspot, Step } from "@/lib/lessons";
 import { quadEdges } from "@/lib/quadEdges";
 
 interface ModelViewProps {
@@ -21,20 +21,25 @@ interface ModelViewProps {
   numbers?: Record<string, number>;
   /** sets the height; style `data-failed:` for when there is no picture to show */
   className?: string;
+  /** where the camera starts */
+  view?: Step["view"];
 }
 
-/** How far from a dot a click on the model still counts, in metres. */
+/** How far from a pick point a click on the model still counts, in metres. */
 const PICK_DISTANCE = 0.5;
 /** A press that moves further than this is a drag, in pixels. */
 const DRAG_SLOP = 6;
 /** In front, to the right and above, as Blender's default view is. */
 const DEFAULT_DIR = new THREE.Vector3(0.5, 0.5, 1).normalize();
-/** The solution scripts give this material to faces the learner should select. */
+const BELOW_DIR = new THREE.Vector3(DEFAULT_DIR.x, -DEFAULT_DIR.y, DEFAULT_DIR.z);
+/** The solution scripts give this material to faces the learner should select. They glow. */
 const SELECTED_MATERIAL = "Selected";
 
 interface Stage {
   /** Replaces the model and frames it. Null leaves the stage empty. */
   show(model: THREE.Object3D | null): void;
+  /** Sets the starting view, for this model and later ones, and goes there. */
+  look(view: Step["view"]): void;
   /** Where a point is on screen, and whether the model is in front of it. */
   project(at: Vec3): { x: number; y: number; hidden: boolean };
   dispose(): void;
@@ -74,20 +79,6 @@ function dressModel(model: THREE.Object3D) {
     lines.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
     mesh.add(new THREE.LineSegments(lines, new THREE.LineBasicMaterial({ color: 0x1a0f06, transparent: true, opacity: 0.75 })));
   }
-}
-
-/** The default view, or the same view from below when the faces to select are on the underside. */
-function viewDirection(model: THREE.Object3D): THREE.Vector3 {
-  const facing = new THREE.Vector3();
-  const n = new THREE.Vector3();
-  model.traverse((o) => {
-    if (!(o instanceof THREE.Mesh) || (o.material as THREE.Material).name !== SELECTED_MATERIAL) return;
-    const normals = o.geometry.attributes.normal;
-    for (let i = 0; i < normals.count; i++) facing.add(n.fromBufferAttribute(normals, i));
-  });
-  const dir = DEFAULT_DIR.clone();
-  if (facing.y < 0 && facing.dot(dir) < 0) dir.y = -dir.y;
-  return dir;
 }
 
 /** The three.js side of the viewer. Throws if WebGL is unavailable. */
@@ -242,9 +233,13 @@ function createStage(host: HTMLElement, events: StageEvents): Stage {
         dressModel(next);
         scene.add(next);
         model = next;
-        homeDir = viewDirection(next);
         frameModel();
       }
+      requestDraw();
+    },
+    look(view) {
+      homeDir = view === "below" ? BELOW_DIR : DEFAULT_DIR;
+      frameModel();
       requestDraw();
     },
     project(at) {
@@ -278,11 +273,11 @@ function createStage(host: HTMLElement, events: StageEvents): Stage {
 }
 
 /** A lesson model to orbit and click, with a numbered button on each hotspot. */
-export default function ModelView({ url, hotspots, selectedId, onSelect, label, numbers, className = "" }: ModelViewProps) {
+export default function ModelView({ url, hotspots, selectedId, onSelect, label, numbers, className = "", view }: ModelViewProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const dots = useRef(new Map<string, HTMLButtonElement>());
-  const latest = useRef({ hotspots, onSelect });
+  const latest = useRef({ hotspots, onSelect, ready: false });
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
   const [noWebGL, setNoWebGL] = useState(false);
@@ -301,7 +296,7 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
   };
 
   useLayoutEffect(() => {
-    latest.current = { hotspots, onSelect };
+    latest.current = { hotspots, onSelect, ready: status === "ready" };
     placeDots();
   });
 
@@ -310,12 +305,17 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
       stage.current = createStage(hostRef.current!, {
         onPick: (point) => {
           const now = latest.current;
-          now.onSelect(point && (nearestHotspot(point, now.hotspots, PICK_DISTANCE)?.id ?? null));
+          // While a model loads, the old one is still on screen but the hotspots are the new one's.
+          if (!now.ready) return;
+          if (!point) return now.onSelect(null);
+          const hit = nearestHotspot(point, now.hotspots, PICK_DISTANCE);
+          if (hit) now.onSelect(hit.id);
         },
         onFrame: placeDots,
         onContextLost: () => setAttempt((n) => n + 1),
       });
-    } catch {
+    } catch (error) {
+      console.error("Could not start the 3D viewer", error);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- only the browser can say whether WebGL works
       setNoWebGL(true);
     }
@@ -324,6 +324,8 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
       stage.current = null;
     };
   }, [attempt]);
+
+  useEffect(() => stage.current?.look(view), [view, attempt]);
 
   useEffect(() => {
     const target = stage.current;
@@ -336,8 +338,9 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
         target.show(gltf.scene);
         setLoaded({ url, ok: true });
       })
-      .catch(() => {
+      .catch((error) => {
         if (stale) return;
+        console.error(`Could not show ${url}`, error);
         target.show(null);
         setLoaded({ url, ok: false });
       });
@@ -347,7 +350,7 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
   }, [url, attempt]);
 
   return (
-    <div className={`relative overflow-hidden ${className}`} data-failed={status === "failed" || undefined}>
+    <div className={`relative overflow-clip ${className}`} data-failed={status === "failed" || undefined}>
       <div ref={hostRef} role="img" aria-label={label} hidden={status === "failed"} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
       {status === "ready" &&
         hotspots.map((h, i) => {

@@ -94,3 +94,18 @@
 - With WebGL blocked or a model file missing, the page shows a message and the text, part list and steps still work.
 - One WebGL context stays open while switching steps, and it is released when leaving the page.
 - Not tested: a real phone, Safari or Firefox, and speed on a weak graphics card.
+
+## 2026-12-24: Task 6 fixes after review
+
+**Built**
+
+- Hotspots can have extra pick points without a dot (`also`). In 2-03 every part of the finished table now answers a click, including the back legs and the ends of the top.
+- Steps can start the camera under the model (`"view": "below"`). Steps 4 and 5 use it. The viewer no longer guesses this from a material name.
+- A click on the model with no part nearby keeps the open card. Steps with nothing to tap say so and link to the finished model.
+- Viewer errors are logged to the console, and clicks are ignored while a model loads.
+
+**Tested**
+
+- 54 web tests and 16 root tests pass. New ones sample points over the whole table and the four squares of step 5.
+- Checked in Chrome at 1280 x 800 and 360 x 740 by clicking the back legs, both ends of the top and all four squares.
+- Not run: `solutions/common.py` now checks the extra pick points too, but Blender was not started. The extension zip was not rebuilt, so the lesson copy inside it does not have the new fields. The extension does not use them.

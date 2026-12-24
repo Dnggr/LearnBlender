@@ -62,6 +62,33 @@ test("validateLesson reports a check without a label", () => {
   assert.match(problems[0], /checks\[2\].*label/);
 });
 
+test("validateLesson accepts extra pick points and a view from below", () => {
+  const lesson = realLesson();
+  lesson.hotspots[0].also = [[1, 0.5, 0], [-1, 0, 0.25]];
+  lesson.steps[0].view = "below";
+  assert.deepEqual(validateLesson(lesson), []);
+});
+
+test("validateLesson reports extra pick points that are not lists of 3 numbers", () => {
+  for (const also of ["no", null, {}, [1, 2, 3], [[1, 2]], [[1, 2, 3], [1, 2, "3"]]]) {
+    const lesson = realLesson();
+    lesson.hotspots[1].also = also;
+    const problems = validateLesson(lesson);
+    assert.equal(problems.length, 1, JSON.stringify(also));
+    assert.match(problems[0], /hotspots\[1\]\.also/);
+  }
+});
+
+test("validateLesson reports an unknown view", () => {
+  for (const view of ["above", "", null, 1]) {
+    const lesson = realLesson();
+    lesson.steps[2].view = view;
+    const problems = validateLesson(lesson);
+    assert.equal(problems.length, 1, JSON.stringify(view));
+    assert.match(problems[0], /steps\[2\]\.view.*below/);
+  }
+});
+
 test("syncLessons throws one error listing every problem and writes nothing", (t) => {
   const root = tempRoot(t);
   writeLesson(root, { id: "1-01-a", hints: [] });

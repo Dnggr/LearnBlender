@@ -16,6 +16,8 @@ const GENERATED_DIRS = [SITE_ASSETS, EXTENSION_LESSONS];
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isFileName = (value, extension) =>
   isText(value) && /^[\w.-]+$/.test(value) && value.endsWith(extension);
+/** Camera positions a step can ask for. Leaving `view` out means the default one. */
+const STEP_VIEWS = ["below"];
 const isPoint = (value) =>
   Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
@@ -70,6 +72,9 @@ export function validateLesson(lesson) {
     requireText(step, where, ["id", "text"]);
     optionalText(step, where, ["key", "menu"]);
     requireModel(step?.model, `${where}model`);
+    if (step?.view !== undefined && !STEP_VIEWS.includes(step.view)) {
+      problems.push(`${where}view must be one of: ${STEP_VIEWS.join(", ")}`);
+    }
   });
   requireUniqueIds("steps", steps);
 
@@ -79,6 +84,9 @@ export function validateLesson(lesson) {
     requireText(hotspot, where, ["id", "label", "how"]);
     optionalText(hotspot, where, ["key", "menu"]);
     if (!isPoint(hotspot?.at)) problems.push(`${where}at must be 3 numbers`);
+    if (hotspot?.also !== undefined && !(Array.isArray(hotspot.also) && hotspot.also.every(isPoint))) {
+      problems.push(`${where}also must be a list of points with 3 numbers each`);
+    }
     if (hotspot?.step !== undefined && !steps.some((step) => step?.id === hotspot.step)) {
       problems.push(`hotspot "${hotspot.id}" points at step "${hotspot.step}", which does not exist`);
     }

@@ -46,10 +46,10 @@ The script validates every lesson before it writes anything. Copies are compared
   "why": "Two sentences, including where it shows up in a game.",
   "goal": { "model": "goal.glb", "caption": "One sentence." },
   "steps": [
-    { "id": "s1", "text": "…", "key": "Tab", "menu": "…", "model": "slab.glb" }
+    { "id": "s1", "text": "…", "key": "Tab", "menu": "…", "model": "slab.glb", "view": "below" }
   ],
   "hotspots": [
-    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
+    { "id": "leg", "label": "Leg", "at": [-0.925, -0.6, 0.35], "also": [[0.925, 0.6, 0.35]], "how": "…", "key": "E", "menu": "Face > Extrude Faces", "step": "s4" }
   ],
   "mistakes": [ { "problem": "…", "fix": "…" } ],
   "exercise": "…",
@@ -65,6 +65,8 @@ The script validates every lesson before it writes anything. Copies are compared
 - `key` and `menu` are optional on steps and hotspots.
 - `hotspots[].step` is optional. When present, it must equal a `steps[].id`.
 - `hotspots[].at` is a point on the goal model in Blender world coordinates (Z up, metres).
+- `hotspots[].also` is an optional list of extra pick points in the same coordinates. They get no dot. A click on the model selects the hotspot whose `at` or `also` point is nearest, up to 0.5 m away, so spread enough points that every part of the model answers a click.
+- `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional.
 - `hints` has exactly 3 entries.
 - `model` values are file names inside `lessons/assets/<id>/`.
