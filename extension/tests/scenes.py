@@ -195,3 +195,30 @@ def push_in(bm, faces, depth):
     for vert in (item for item in pushed if isinstance(item, bmesh.types.BMVert)):
         vert.co.y += depth
     bm.normal_update()
+
+
+# The corners of the 2-01 starter block seen from above: front left, front right, back right, back left.
+RAMP_CORNERS = ((-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5))
+
+
+def make_ramp(moved=(-0.8, -0.8, 0.0, 0.0), name="Ramp", location=(0, 0, 0), rotation_z=0.0):
+    """A block of 1 m that stands on the ground, with its top corners moved up or down.
+
+    `moved` is how far each top corner goes, in the order of RAMP_CORNERS.
+    """
+    bm = bmesh.new()
+    bottom = [bm.verts.new((x, y, 0)) for x, y in RAMP_CORNERS]
+    top = [bm.verts.new((x, y, 1 + up)) for (x, y), up in zip(RAMP_CORNERS, moved, strict=True)]
+    bm.faces.new(bottom[::-1])
+    bm.faces.new(top)
+    for i in range(4):
+        j = (i + 1) % 4
+        bm.faces.new((bottom[i], bottom[j], top[j], top[i]))
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler.z = rotation_z
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
