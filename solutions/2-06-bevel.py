@@ -771,6 +771,21 @@ def prove_facts():
     note("  faces by number of corners", sides(one), {4: 5, 5: 2})
     note("  vertices, edges and faces selected afterwards", selected(one), [4, 4, 1])
 
+    # Ctrl + Z takes the bevel back and keeps what was clicked. Blender only remembers for
+    # Ctrl + Z what a person does, so the click and the bevel are noted here.
+    stone = build_stone()
+    select_edges(stone, front_top_edge)
+    with in_viewport():
+        bpy.ops.ed.undo_push(message="Select")
+        bpy.ops.mesh.bevel(offset=TRY_WIDTH)
+        bpy.ops.ed.undo_push(message="Bevel")
+        bpy.ops.ed.undo()
+    stone = bpy.data.objects["Stone"]
+    bm = bmesh.from_edit_mesh(stone.data)
+    found = len(bm.verts), sum(edge.select for edge in bm.edges), tuple(bpy.context.tool_settings.mesh_select_mode)
+    note("  after Ctrl + Z: vertices, selected edges and select mode", found, (8, 1, (False, True, False)))
+    leave_edit_mode()
+
     note("four top edges clicked in edge select: selected", selected(selected_stone(top_edges)), [4, 4, 1])
     note("four top edges bevelled flat: faces by number of corners", sides(build_chamfer()), {4: 10})
     rounded = build_rounded()
