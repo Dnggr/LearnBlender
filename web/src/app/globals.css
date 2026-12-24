@@ -3,7 +3,7 @@
 /* A picture too low for a card above or below the model: the small card becomes one flat row. */
 @custom-variant low (@container viewport (height < 20rem));
 
-/* A phone on its side: too low for a sheet, so the lesson's panel goes beside the picture. The same as in useArrangement.ts. */
+/* A phone on its side: too low for text under the picture, so it goes beside it. */
 @custom-variant beside (@media (width >= 35rem) and (width < 64rem) and (height < 30rem));
 
 /*
@@ -152,16 +152,19 @@ button,
   background: var(--accent);
   color: #fff;
 }
-/* darker, because white on a lighter blue is hard to read */
-.btn-primary:hover:not(:disabled, [aria-disabled="true"]) {
-  background: color-mix(in srgb, var(--accent), black 14%);
-}
 .btn-ghost {
   background: var(--field);
   color: var(--fg);
 }
-.btn-ghost:hover:not(:disabled, [aria-disabled="true"]) {
-  background: color-mix(in srgb, var(--field), white 10%);
+/* Only for a mouse: on a phone the last button that was tapped would stay in this colour, and that is mostly Next. */
+@media (hover: hover) {
+  /* darker, because white on a lighter blue is hard to read */
+  .btn-primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--accent), black 14%);
+  }
+  .btn-ghost:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--field), white 10%);
+  }
 }
 
 /* a key of the keyboard */

@@ -33,6 +33,10 @@ export interface Stage {
    * angle stays until the views are two different ones again. With reduced motion it jumps. Null ends the animation.
    */
   turn(from: ViewName | null, to?: ViewName, mix?: number): void;
+  /** Turns the camera slowly round the model, until the learner turns it. */
+  setSpin(on: boolean): void;
+  /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
+  isTurned(): boolean;
   /** Whether the camera looks up at the model. */
   isBelow(): boolean;
   /** Where a point is on screen, and whether the model is in front of it. */
@@ -51,12 +55,16 @@ export interface StageEvents {
   /** a click on the model (a point in three.js space) or on empty space (null) */
   onPick(point: Vec3 | null): void;
   onFrame(): void;
+  /** the learner turned the model (true), or the camera is back at a view (false) */
+  onTurned(turned: boolean): void;
   onContextLost(): void;
 }
 
 /** A press that moves further than this is a drag, in pixels. */
 const DRAG_SLOP = 6;
 const GLIDE_MS = 600;
+/** Of a spin, in the unit of the controls: 2 is a turn in 30 seconds. */
+const SPIN_SPEED = 1.5;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Where the camera is: an angle and a distance around the point it looks at. */
@@ -105,6 +113,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   controls.enableDamping = true;
   controls.dampingFactor = 0.1;
   controls.rotateSpeed = 0.8;
+  controls.autoRotateSpeed = SPIN_SPEED;
 
   let build: Build | null = null;
   let wire = false;
@@ -126,6 +135,15 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
    * then the camera is theirs.
    */
   let ride: { views: [ViewName, ViewName]; from: Pose; to: Pose; taken: boolean } | null = null;
+
+  let spin = false;
+  /** whether the angle is the learner's own */
+  let turned = false;
+  const setTurned = (next: boolean) => {
+    if (next === turned) return;
+    turned = next;
+    events.onTurned(turned);
+  };
 
   /** The distance at which the whole lesson fits when seen from a view. */
   const fitDistance = (from: ViewName = view): number => {
@@ -196,6 +214,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const goHome = (instant: boolean) => {
     glide = null;
     if (bounds.isEmpty()) return;
+    setTurned(false);
     setView(view);
     const [from, to] = [currentPose(), homePose(view)];
     if (instant) setPose(from, to, 1);
@@ -228,6 +247,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
         // Go on from the learner's angle instead of jumping.
         if (!calm && before?.taken) ride[mix < 0.5 ? "from" : "to"] = currentPose();
         glide = null;
+        setTurned(false);
         setView(to);
       }
     }
@@ -240,10 +260,12 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const takeOver = () => {
     glide = null;
     if (ride) ride.taken = true;
+    setTurned(true);
   };
 
   /* drawing: only when something changed --------------------------------- */
   let raf = 0;
+  let drawnAt = 0;
   /** The same picture twice, each time only one side of the line, with another model in it. */
   const drawHalves = (split: number) => {
     const [width, height] = [host.clientWidth, host.clientHeight];
@@ -264,7 +286,12 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const draw = () => {
     raf = 0;
     moveGlide();
-    controls.update(); // while the view is still turning this fires "change", which asks for the next frame
+    const now = performance.now();
+    controls.autoRotate = spin && !turned && !glide;
+    // While the view is still turning this fires "change", which asks for the next frame.
+    controls.update(Math.min(0.1, (now - drawnAt) / 1000));
+    drawnAt = now;
+    if (controls.autoRotate) requestDraw(); // a press holds the spin without a "change"
     floor.visible = camera.position.y > 0; // from below, the floor would lie over the model
     for (const each of compare ? models : [model]) each.updateOutline(camera);
     if (compare) drawHalves(compare.split);
@@ -413,6 +440,11 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       if (from === null || to === undefined) ride = null;
       else turn(from, to, mix);
     },
+    setSpin(on) {
+      spin = on;
+      requestDraw();
+    },
+    isTurned: () => turned,
     partAt: model.partAt,
     boxes(at) {
       const from = cameraAtRest();

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getLesson, type Hotspot } from "./lessons";
-import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, openPart, playAt, REPEATS, sampleTimeline } from "./timeline";
+import { frameForStep } from "./frames";
+import { getLesson, LESSONS, type Hotspot } from "./lessons";
+import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, openPart, playAt, REPEATS, sampleTimeline, stepChange } from "./timeline";
 
 const lesson = getLesson("2-03-extrude")!;
 const part = (id: string) => lesson.hotspots.find((h) => h.id === id)!;
@@ -168,5 +169,37 @@ describe("openPart", () => {
     const leg = openPart(lesson, part("leg"), "s5", null);
     expect(openPart(lesson, part("foot"), "s5", leg).on).toBeNull();
     expect(openPart(lesson, part("square"), "s5", leg).on).toBe("s5");
+  });
+});
+
+describe("stepChange", () => {
+  const change = (id: string) => stepChange(lesson, id);
+
+  it("goes in one action from the step before to this one", () => {
+    const legs = change("s6")!;
+    expect(legs.actions).toHaveLength(1);
+    expect(legs.actions[0]).toMatchObject({ start: 0, end: legs.duration, main: true });
+    expect([legs.actions[0].from, legs.actions[0].to]).toEqual([frameForStep(lesson, "s5"), frameForStep(lesson, "s6")]);
+  });
+
+  it("is there when only the mode, the selection or the view changes", () => {
+    for (const id of ["s2", "s4", "s5", "s7"]) expect(change(id), id).not.toBeNull();
+  });
+
+  it("is null for the first step, for a step that looks like the one before, and for no step", () => {
+    for (const id of ["s1", "s3", "s8", "start"]) expect(change(id), id).toBeNull();
+  });
+
+  it("is new every time, because a new timeline is what makes the player start again", () => {
+    expect(change("s6")).not.toBe(change("s6"));
+  });
+
+  it("ends on the frame of its step in every lesson", () => {
+    for (const each of LESSONS) {
+      for (const { id } of each.steps) {
+        const found = stepChange(each, id);
+        if (found) expect(found.actions[0].to).toEqual(frameForStep(each, id));
+      }
+    }
   });
 });

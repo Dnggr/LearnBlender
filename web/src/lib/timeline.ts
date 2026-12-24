@@ -1,4 +1,4 @@
-import { frameForStep, type Frame } from "./frames";
+import { frameForStep, looksSame, type Frame } from "./frames";
 import { stepShowing } from "./hotspots";
 import type { Hotspot, Lesson } from "./lessons";
 
@@ -48,6 +48,19 @@ export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null
     return action;
   });
   return { actions, duration: start, main: actions.findIndex((action) => action.main) };
+}
+
+/**
+ * What a step changes, as an animation of one action from the step before to this one. Every call gives a new timeline,
+ * so the player starts again. Null for the first step, and when the learner would see no difference.
+ */
+export function stepChange(lesson: Lesson, stepId: string): Timeline | null {
+  const index = lesson.steps.findIndex((s) => s.id === stepId);
+  if (index < 1) return null;
+  const [from, to] = [index - 1, index].map((i) => frameForStep(lesson, lesson.steps[i].id));
+  if (looksSame(from, to) && from.view === to.view) return null;
+  const action: Action = { text: lesson.steps[index].text, keys: [], from, to, start: 0, end: ACTION_SECONDS, main: true };
+  return { actions: [action], duration: ACTION_SECONDS, main: 0 };
 }
 
 /** A part whose card is open. */

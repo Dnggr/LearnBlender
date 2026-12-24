@@ -37,6 +37,10 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
 /** The select mode a frame looks like: edge and face mode only differ in what is selected. */
 const shownSelectMode = ({ selectMode, select }: Frame) => (selectMode === "edge" && select.length === 0 ? "face" : selectMode);
 
+/** Whether two frames give the same picture of the model. The view does not count: that is only the camera. */
+export const looksSame = (a: Frame, b: Frame): boolean =>
+  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join();
+
 /**
  * The frame of the step before, to compare a step with. Null for the first step, and when both look the same.
  * The view does not count, because the two are compared from one angle.
@@ -45,12 +49,7 @@ export function frameBefore(lesson: Lesson, stepId: string): Frame | null {
   const index = lesson.steps.findIndex((s) => s.id === stepId);
   if (index < 1) return null;
   const [before, now] = [index - 1, index].map((i) => frameForStep(lesson, lesson.steps[i].id));
-  const same =
-    before.model === now.model &&
-    before.mode === now.mode &&
-    shownSelectMode(before) === shownSelectMode(now) &&
-    before.select.join() === now.select.join();
-  return same ? null : before;
+  return looksSame(before, now) ? null : before;
 }
 
 /** What the exercise asks for, or null when the lesson has no model of it. */

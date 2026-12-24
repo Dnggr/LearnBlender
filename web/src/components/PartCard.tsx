@@ -7,7 +7,7 @@ import type { Player } from "./viewport/usePlayer";
 interface PartCardProps {
   hotspot: Hotspot;
   number: number;
-  /** 1-based; 0 when the part has no step */
+  /** 1-based; 0 when the part has no step, or belongs to the one the learner is on */
   stepNumber: number;
   /** plays the actions; its status decides which line is lit */
   player: Player;
@@ -36,7 +36,7 @@ export default function PartCard({ hotspot, number, stepNumber, player, size, on
     if (document.activeElement === document.body) close.current!.focus({ preventScroll: true });
   });
 
-  const goToStep = hotspot.step && (
+  const goToStep = hotspot.step && stepNumber > 0 && (
     <button type="button" onClick={() => onGoToStep(hotspot.step!)} className={`btn btn-primary mt-3 min-h-11 text-sm ${floating ? "px-3" : "px-5"}`}>
       Go to step {stepNumber}
     </button>
