@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { parseBuild, type Build } from "@/lib/build";
+import { canShow } from "@/lib/canShow";
 import type { Box } from "@/lib/cardPlace";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
-import { canSelect } from "@/lib/selection";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
 import CompareHandle from "./CompareHandle";
@@ -32,6 +32,8 @@ interface ViewportProps {
   ghost: string | null;
   /** groups of faces to show in orange, in place of the frame's selection; must be constant like `frame` */
   highlight?: string[];
+  /** the groups of faces of the open part, also while its card is elsewhere (see `pointing`) or its animation plays */
+  partFaces?: string[];
   /** must be memoised or constant: the dots are placed again when it changes */
   hotspots: Hotspot[];
   selectedId: string | null;
@@ -99,10 +101,6 @@ export const dotId = (hotspotId: string) => `dot-${hotspotId}`;
 
 const lookOf = (frame: Frame): Look => ({ ...frame, outline: frame.mode === "object" });
 
-/** Whether the build has everything the picture names. */
-const hasAll = (build: Build, shapes: string[], groups: string[]) =>
-  shapes.every((name) => Object.hasOwn(build.shapes, name)) && groups.every((name) => Object.hasOwn(build.groups, name));
-
 /** A lesson's model drawn the way Blender does, to orbit and click, with a numbered button on each hotspot. */
 export default function Viewport({
   buildUrl,
@@ -110,6 +108,7 @@ export default function Viewport({
   outline,
   ghost,
   highlight,
+  partFaces,
   hotspots,
   selectedId,
   stepId,
@@ -153,12 +152,8 @@ export default function Viewport({
   const modeRef = useRef<HTMLParagraphElement>(null);
 
   const current = loaded?.url === buildUrl ? loaded : null;
-  const usable =
-    current?.build &&
-    hasAll(current.build, [frame.model, ghost ?? frame.model, compare.before?.model ?? frame.model], highlight ?? []) &&
-    canSelect(current.build, frame) &&
-    (!compare.before || canSelect(current.build, compare.before));
-  const build = usable ? current.build! : null;
+  const asked = { frame, ghost, before: compare.before, timeline: playback?.timeline, highlight, partFaces };
+  const build = current?.build && canShow(current.build, asked) ? current.build : null;
   const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";
 
@@ -195,8 +190,9 @@ export default function Viewport({
       dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       dot.toggleAttribute("data-behind", hidden);
     }
-    const { pointing, action } = latest.current;
-    if (!pointing || !stage.current) return;
+    const { pointing, action, ready } = latest.current;
+    // When a part can't be shown, the stage still has the build here: an effect takes it away later.
+    if (!pointing || !ready || !stage.current) return;
     const { part, small } = pointing;
     // The line goes to the dot. Without one it goes to what there is of the part, because it may still have to be made.
     const point = dots.current.has(part.id) && action === null ? part.at : stage.current.partAt(part.faces, part.at);

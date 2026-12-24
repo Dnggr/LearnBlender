@@ -255,6 +255,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         outline={shown?.mode === "object"}
         ghost={shown ? lesson.goal.model : null}
         highlight={!timeline || resting ? selected?.faces : undefined}
+        partFaces={selected?.faces}
         hotspots={spots}
         selectedId={selectedId}
         stepId={shown?.id}
