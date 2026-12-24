@@ -17,7 +17,7 @@
 - [ ] 3D viewer
 - [x] Extension panel
 - [x] 4 rules: `object_exists`, `scale_applied`, `no_ngons`, `ground_contacts`
-- [ ] Result link (the extension side is done, the site side is not)
+- [x] Result link
 - [x] Done when: a three-legged table fails with a useful hint
 - [x] Done when: a correct table passes
 - [ ] Done when: the live site ticks the lesson off

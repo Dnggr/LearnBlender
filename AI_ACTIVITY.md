@@ -60,3 +60,20 @@
 - Blender's own validator accepts the manifest. The zip was installed into a throwaway Blender folder, and all three buttons' operators ran from the installed copy. The browser call was replaced, so no page was opened.
 - The panel was opened once in a Blender window with a three-legged table. It showed 3 / 4 and the hint, and the text fitted the default sidebar width.
 - Not tested: Blender 5.2, which is not installed, and the site reading the link, because that page does not exist yet. The manual's extensions page blocked automated loading, so the manifest follows the validator inside Blender 5.3.1.
+
+## 2026-12-24: Task 5, web foundation, result page and progress
+
+**Built**
+
+- The Next.js site in `web/`, using rulve's setup, styles, navigation and spaced repetition code with a new name, logo and accent colour.
+- `lessons.ts`, `progress.ts` and `result.ts` in `web/src/lib/`, which read lessons, save passes and decode result links.
+- The home page, the `/r` result page and the `/extension` install page.
+
+**Tested**
+
+- 37 tests pass, including one that decodes `contract/result-link.vector.json`. Lint and the production build are clean.
+- `/r` was opened in Chrome from the dev server. A passing link ticked the lesson and added its review cards without changing a card that was already there. Failing, damaged, unknown and outdated links saved nothing, and a failing link after a pass left the pass in place.
+- With storage blocked, `/r` says the pass was not saved and the home page still works.
+- The pages fit a 360 px wide screen without sideways scrolling.
+- The Preferences menu names on `/extension` were checked against the files of Blender 5.3.1, not 5.2.
+- Not done yet: `/learn/2-03-extrude` returns 404 until the lesson page is built. Nothing is deployed. The link was not sent from Blender itself.

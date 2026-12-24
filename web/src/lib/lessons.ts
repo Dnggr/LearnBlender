@@ -1,0 +1,56 @@
+import generated from "../generated/lessons.json";
+
+export interface Step {
+  id: string;
+  text: string;
+  key?: string;
+  menu?: string;
+  model: string;
+}
+
+export interface Hotspot {
+  id: string;
+  label: string;
+  /** a point on the goal model, in Blender coordinates (Z up, metres) */
+  at: [number, number, number];
+  how: string;
+  key?: string;
+  menu?: string;
+  step?: string;
+}
+
+/** Every key other than rule, label and hint is an argument for the rule. */
+export interface Check {
+  rule: string;
+  label: string;
+  hint?: string;
+  [param: string]: unknown;
+}
+
+export interface Lesson {
+  id: string;
+  level: number;
+  order: number;
+  title: string;
+  manual: string;
+  why: string;
+  goal: { model: string; caption: string };
+  steps: Step[];
+  hotspots: Hotspot[];
+  mistakes: { problem: string; fix: string }[];
+  exercise: string;
+  starter?: string;
+  checks: Check[];
+  hints: string[];
+  cards: { q: string; a: string }[];
+}
+
+/** All lessons in course order. The sync script validates and sorts them. */
+export const LESSONS = generated as unknown as Lesson[];
+
+export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
+
+export const modelUrl = (lesson: Lesson, file: string): string => `/lessons/${lesson.id}/${file}`;
+
+/** "2-03" */
+export const lessonNumber = (lesson: Lesson): string => `${lesson.level}-${String(lesson.order).padStart(2, "0")}`;

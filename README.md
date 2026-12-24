@@ -15,7 +15,7 @@ The full plan is in [PLAN.md](PLAN.md). Only Phase 0 and Phase 1 are being built
 | `lessons/` | One JSON file per lesson, the only source for lesson text and checks. Models go in `lessons/assets/<id>/` |
 | `solutions/` | One Python script per lesson that builds the correct model |
 
-`web/` holds only generated files until its own task is done: the lesson copies and the extension zip.
+`web/src/generated/`, `web/public/lessons/` and `web/public/downloads/` hold generated files. Don't edit them by hand.
 
 There are also two small support folders: `scripts/` for the build scripts and `contract/` for the result-link example that both sides are tested against.
 
@@ -31,6 +31,15 @@ You need Node 22. The root scripts have no dependencies, so there is nothing to 
 | `npm test` | Runs the tests for the root scripts |
 | `npm run test:blender` | Runs the extension tests in Blender without a window. Set `BLENDER` to the path of `blender.exe` if it is not in the default folder |
 | `npm run build:extension` | Syncs, then builds `dist/blearn-<version>.zip` and copies it to `web/public/downloads/`. Commit that copy |
+
+The site has its own dependencies. Run `npm install` in `web/` once, then run these from `web/`:
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site at http://localhost:3000 |
+| `npm test` | Runs the site's tests |
+| `npm run lint` | Checks the code with ESLint |
+| `npm run build` | Makes the production build |
 
 ## Installing the extension
 

@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { Logo } from "./ui";
+
+type IconProps = { className?: string };
+const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+const LINKS: { href: string; label: string; icon: (p: IconProps) => React.ReactNode }[] = [
+  {
+    href: "/",
+    label: "Home",
+    icon: (p) => (
+      <svg viewBox="0 0 24 24" {...stroke} {...p}>
+        <path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1V11Z" />
+      </svg>
+    ),
+  },
+  {
+    href: "/learn/2-03-extrude",
+    label: "Lesson",
+    icon: (p) => (
+      <svg viewBox="0 0 24 24" {...stroke} {...p}>
+        <path d="M12 2.8 20.2 7v10L12 21.2 3.8 17V7L12 2.8Z" />
+        <path d="M3.8 7 12 11.3 20.2 7M12 11.3v9.9" />
+      </svg>
+    ),
+  },
+  {
+    href: "/extension",
+    label: "Extension",
+    icon: (p) => (
+      <svg viewBox="0 0 24 24" {...stroke} {...p}>
+        <path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4 16.5v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+      </svg>
+    ),
+  },
+];
+
+/**
+ * Site navigation: a top bar with links on desktop, and a bottom tab bar on
+ * phones (within thumb reach). Pages using it should leave room at the bottom
+ * on small screens (`pb-24 md:pb-…`).
+ */
+export default function SiteNav({ active, children, tabs = true }: { active?: string; children?: React.ReactNode; tabs?: boolean }) {
+  return (
+    <>
+      <header className="w-full mx-auto max-w-6xl px-4 md:px-5 pt-[max(0.9rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-3">
+        <Logo />
+        <div className="flex items-center gap-5">
+          <nav className="hidden md:flex items-center gap-1 text-sm" aria-label="Main">
+            {LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={l.href === active ? "page" : undefined}
+                className={`rounded-lg px-3 py-1.5 transition-colors ${l.href === active ? "bg-white/10 text-fg font-semibold" : "text-muted hover:text-fg hover:bg-white/5"}`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          {children}
+        </div>
+      </header>
+
+      {tabs && (
+        <nav
+          aria-label="Main"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-bg/85 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+        >
+          <ul className="grid grid-cols-3">
+            {LINKS.map((l) => {
+              const on = l.href === active;
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    aria-current={on ? "page" : undefined}
+                    className={`flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] ${on ? "text-accent font-semibold" : "text-muted"}`}
+                  >
+                    {l.icon({ className: "w-[22px] h-[22px]" })}
+                    {l.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+    </>
+  );
+}
