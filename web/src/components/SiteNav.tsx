@@ -33,6 +33,15 @@ const LINKS: { href: string; label: string; icon: (p: IconProps) => React.ReactN
       </svg>
     ),
   },
+  {
+    href: "/resources",
+    label: "Resources",
+    icon: (p) => (
+      <svg viewBox="0 0 24 24" {...stroke} {...p}>
+        <path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5ZM12 6.5v14" />
+      </svg>
+    ),
+  },
 ];
 
 /**
@@ -71,7 +80,7 @@ export default function SiteNav({ active, children, tabs = true }: { active?: st
           aria-label="Main"
           className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] md:hidden"
         >
-          <ul className="grid grid-cols-3">
+          <ul className="grid grid-cols-4">
             {LINKS.map((l) => {
               const on = l.href === active;
               return (
