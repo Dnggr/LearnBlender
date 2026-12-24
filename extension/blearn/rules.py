@@ -1,0 +1,117 @@
+"""Check rules. Each one looks at the scene and says whether the exercise is right.
+
+Rules only read. They never call an operator, switch mode or write to an object.
+"""
+
+from collections.abc import Callable
+from contextlib import contextmanager
+
+import bmesh
+
+# (ok, detail). detail is "" when ok, else one sentence for the user.
+Result = tuple[bool, str]
+
+OK: Result = (True, "")
+
+
+def object_exists(context, name: str) -> Result:
+    if context.scene.objects.get(name) is None:
+        return False, f'No object named "{name}" in this scene'
+    return OK
+
+
+def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
+    with _open_mesh(context, name) as (obj, _bm, failure):
+        if failure:
+            return failure
+        if all(abs(axis - 1.0) <= tolerance for axis in obj.scale):
+            return OK
+        x, y, z = obj.scale
+        return False, (
+            f"Scale is ({x:.2f}, {y:.2f}, {z:.2f}). Apply it with Ctrl+A > Scale"
+        )
+
+
+def no_ngons(context, name: str) -> Result:
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        ngons = sum(len(face.verts) > 4 for face in bm.faces)
+        if ngons == 0:
+            return OK
+        faces = "1 face has" if ngons == 1 else f"{ngons} faces have"
+        return False, f"{faces} more than 4 sides"
+
+
+def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> Result:
+    """Count the separate places where the object touches the floor.
+
+    The floor is the object's own lowest point, so a table that was moved or
+    lifted off the grid still passes.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        heights = {vert: (obj.matrix_world @ vert.co).z for vert in bm.verts}
+        floor = min(heights.values())
+        touching = {vert for vert, z in heights.items() if z - floor <= tolerance}
+        found = _count_groups(touching)
+        if found == count:
+            return OK
+        places = "1 place" if found == 1 else f"{found} places"
+        return False, f"Touches the floor in {places}, needs {count}"
+
+
+RULES: dict[str, Callable[..., Result]] = {
+    "object_exists": object_exists,
+    "scale_applied": scale_applied,
+    "no_ngons": no_ngons,
+    "ground_contacts": ground_contacts,
+}
+
+
+@contextmanager
+def _open_mesh(context, name: str):
+    """Yield (obj, bm, None) for a mesh with faces, else (None, None, failure).
+
+    Treat bm as read-only: in Edit Mode it is the mesh the user is editing.
+    """
+    exists, detail = object_exists(context, name)
+    if not exists:
+        yield None, None, (False, detail)
+        return
+    obj = context.scene.objects[name]
+    if obj.type != "MESH":
+        yield None, None, (False, f'"{name}" is not a mesh (type: {obj.type})')
+        return
+
+    # Ask the mesh, not obj.mode: a linked duplicate may be the one in Edit Mode.
+    editing = obj.data.is_editmode
+    bm = bmesh.from_edit_mesh(obj.data) if editing else bmesh.new()
+    try:
+        if not editing:
+            bm.from_mesh(obj.data)
+        if len(bm.faces) == 0:
+            yield None, None, (False, f'"{name}" has no faces')
+        else:
+            yield obj, bm, None
+    finally:
+        if not editing:
+            bm.free()
+
+
+def _count_groups(verts: set) -> int:
+    """Count groups of vertices joined by edges, using only the vertices given."""
+    remaining = set(verts)
+    groups = 0
+    while remaining:
+        groups += 1
+        stack = [remaining.pop()]
+        while stack:
+            vert = stack.pop()
+            for edge in vert.link_edges:
+                other = edge.other_vert(vert)
+                if other in remaining:
+                    remaining.remove(other)
+                    stack.append(other)
+    return groups

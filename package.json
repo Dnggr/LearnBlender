@@ -5,6 +5,7 @@
   "scripts": {
     "sync": "node scripts/sync-lessons.mjs",
     "sync:check": "node scripts/sync-lessons.mjs --check",
-    "test": "node --test \"scripts/**/*.test.mjs\""
+    "test": "node --test \"scripts/**/*.test.mjs\"",
+    "test:blender": "node scripts/run-blender.mjs extension/tests/run_tests.py"
   }
 }

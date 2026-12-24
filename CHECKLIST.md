@@ -15,7 +15,7 @@
 - [ ] Lesson page
 - [ ] 3D viewer
 - [ ] Extension panel
-- [ ] 4 rules: `object_exists`, `scale_applied`, `no_ngons`, `ground_contacts`
+- [x] 4 rules: `object_exists`, `scale_applied`, `no_ngons`, `ground_contacts`
 - [ ] Result link
 - [ ] Done when: a three-legged table fails with a useful hint
 - [ ] Done when: a correct table passes
