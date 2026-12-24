@@ -305,3 +305,27 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - For the build, this working copy needed a temporary setting that is not committed, because its `node_modules` is a link.
 - The checks of tasks 3 and 5 were run again. Those about the card were changed to its new place.
 - Not tested: a real phone, Safari, Firefox and a screen reader.
+
+## 2026-12-24: Lesson 2-04, Inset: a panelled door
+
+**Built**
+
+- Lesson 2-04, Inset: a panelled door, with its solution script, starter and shapes.
+- The check rules `sunken_panels`, `panel_depth` and `no_crossed_faces`.
+
+**Tested**
+
+- Proved in Blender 5.2.6 LTS and 5.3.1.
+- Not yet tried by hand in a Blender window.
+
+## 2026-12-24: Lesson 2-05, Loop cut: a bookshelf
+
+**Built**
+
+- Lesson 2-05, Loop cut: a bookshelf, with a castle wall as the exercise, and its solution script.
+- The check rules `top_parts` and `top_parts_even`.
+
+**Tested**
+
+- Tested in Blender 5.2.6 LTS and 5.3.1.
+- The keys and mouse steps were checked in Blender's keymap, source and manual, not by hand.

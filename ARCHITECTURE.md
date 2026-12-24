@@ -104,6 +104,37 @@ Files in `lessons/assets/2-03-extrude/`:
 | `starter.blend` | Only the `Slab` object, with nothing selected in its mesh |
 | `build.json` | The bench's faces, with the shapes `slab` (the starter), `table` (the finished steps) and `bench` (the exercise) |
 
+## Door and cupboard geometry for 2-04
+
+Blender coordinates, in metres:
+
+- The starter is a mesh named `Board`: a box from x -0.45 to 0.45, y -0.05 to 0.05 and z 0 to 2, cut all the way round at z = 0.5 and z = 1.2. The front is at y = -0.05.
+- The door insets the two upper front faces by 0.1, each on its own, and pushes them in 0.04. The cupboard door of the exercise does the same with all three, 0.06 deep.
+- `build.json` holds the shapes `board`, `inset`, `door` and `cupboard`.
+- Its faces are numbered from the top down, because the viewer lights a selection in that order.
+
+| Group | Faces |
+| --- | --- |
+| `panels` | 2 |
+| `frame` | 6 |
+| `rail` | 2 |
+| `walls` | 8 |
+| `low_panel` | 1 |
+| `low_frame` | 4 |
+| `low_walls` | 4 |
+| `back` | 3 |
+| `sides` | 8 |
+
+## Board, bookshelf and wall geometry for 2-05
+
+Blender coordinates, in metres:
+
+- The starter is a mesh named `Board`: a box from x -0.7 to 0.7, y -0.1 to 0.1 and z 0 to 0.9, with six faces.
+- The bookshelf has 8 cuts, one at every 0.1 of height. Strips 1, 5 and 9 of the front are extruded 0.3 forward.
+- The wall of the exercise has 6 cuts, one at every 0.2 of width. Strips 1, 3, 5 and 7 of the top are extruded 0.2 up.
+- `build.json` holds the shapes `board`, `strips`, `bookshelf` and `wall`. Its mesh has both sets of cuts. A cut that a shape does not have is folded onto the nearest end of the board, so the strip in the middle is the whole face and does not move. Use an even number of cuts for this.
+- Loop cut runs in background mode only with a 3D viewport in the context. See `in_viewport` in the solution script.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -188,7 +219,13 @@ None of these moves the learner to another step, except Go to its step and the c
 
 - `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that.
 - `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less, with a slack of 0.1%. A flat table is 100%, the bench 12.5%. In 2-03 the limit is 0.2, because pulling up both long edges gives exactly 25%. Don't set a limit that a likely mistake lands on.
-- Both ignore vertices that belong to no face.
+- `top_parts` counts the separate parts at the object's highest level, the opposite of `ground_contacts`. With `min_height`, the parts must also rise that far above the next level that faces up.
+- `top_parts_even` checks that those parts are equally wide with equal gaps. It needs the widths too: cuts that were made together and then slid keep equal gaps, and only the first and last part show it. With `both_ends`, the row must start and end where the object does. That catches one cut too many, which leaves equal widths and gaps and a flat end.
+- All four ignore vertices that belong to no face.
+- `sunken_panels` counts flat areas with a wall rising from every edge, on any side of the object. Joined faces in one plane are one panel, so three faces inset as one region count as 1. It judges what can be seen: points in the same place count as one and faces without area are ignored, so a cancelled extrude changes nothing.
+- `panel_depth` measures how high those walls climb, in world space. In 2-04 the limit is 0.06 with a tolerance of 0.01, so the practice door's 0.04 fails.
+- `no_crossed_faces` finds faces whose edges cross, as an inset that is too wide makes.
+- When the two panel rules can't measure a shape reliably (crossed faces, walls on top of each other, a panel through the back), they say so with advice that is safe in every case. They never give a number the learner can't see on the model.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers
