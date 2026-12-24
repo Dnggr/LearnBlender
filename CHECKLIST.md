@@ -22,6 +22,12 @@
 - [x] Done when: a correct bench passes, and the table from the steps does not
 - [ ] Done when: the live site ticks the lesson off
 
+### Blender look
+
+From `docs/design/blearn-ui-designs.pdf`.
+
+- [x] Designs 1 to 20: 1 Solid view, 2 Edit Mode view, 3 the mode follows the step, 4 ghost of the finished shape, 5 tap a part and it builds itself, 6 a bar to drag, 7 actions light up, 8 keys shown, 9 before and after, 10 the main move repeats, 11 then it is your turn, 12 laid out like Blender, 13 the phone's sheet, 14 parts as a list, 15 steps on a timeline, 16 Blender's greys, 17 a card that points at the part, 18 a round menu, 19 tools on the left edge, 20 a hint line
+
 ### Deploying
 
 Until this is done, Send to site only works on the build PC.
@@ -105,6 +111,8 @@ Done:
 - S-8: the lesson says above step 1 what is needed on the PC, and the extension page says to open it there
 - S-17: the Table top card says the slab's cuts were made for the learner
 - S-18: Top, Front, Below and Reset buttons beside the model
+- S-6: the whole part that is chosen turns orange
+- S-10: tapping a part plays how it is made, with the extrude between steps 5 and 6, and Compare shows a step beside the one before
 
 Do these first:
 
@@ -114,9 +122,7 @@ Do these first:
 
 The rest, ranked:
 
-- S-6 (M): light up the whole part that was clicked, not only its dot
 - S-9 (M): add a rule for doubled vertices
-- S-10 (L): animate the extrude between steps 5 and 6
 - S-11 (M): allow a cropped Blender screenshot on a step
 - S-12 (M): let the extension read lessons from a folder, with a Reload button
 - S-13 (M): make `npm run solutions` run every script, or one by id

@@ -11,7 +11,7 @@ interface HintLineProps {
 /** One line under the picture that says what can be done with it, as Blender's status bar does. */
 export default function HintLine({ hint, loading, hasParts, onShowFinished }: HintLineProps) {
   return (
-    <div role="status" className="flex h-8 shrink-0 items-center justify-between gap-3 bg-head px-3 text-xs whitespace-nowrap text-fg">
+    <div role="status" className="@container flex h-8 shrink-0 items-center justify-between gap-3 bg-head px-3 text-xs whitespace-nowrap text-fg">
       {loading ? (
         <p>Loading the 3D model</p>
       ) : hint !== undefined ? (
@@ -26,8 +26,15 @@ export default function HintLine({ hint, loading, hasParts, onShowFinished }: Hi
         </>
       ) : (
         <>
-          {hasParts && <p>Tap a part to see how it is made</p>}
-          <p className="text-muted">Drag to turn</p>
+          {hasParts && (
+            <>
+              {/* the whole line does not fit on a phone */}
+              <p className="@max-md:hidden">Tap a part to see how it is made</p>
+              <p className="@md:hidden">Tap a part to play it</p>
+              <p className="text-muted">Hold a part for more</p>
+            </>
+          )}
+          <p className={`text-muted ${hasParts ? "@max-xs:hidden" : ""}`}>Drag to turn</p>
         </>
       )}
     </div>

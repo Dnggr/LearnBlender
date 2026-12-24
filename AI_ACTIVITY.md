@@ -285,3 +285,22 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - One pass on the PC layout with only the keyboard. Tab was also pressed through the whole page with a part open, before and after its animation, at 1280 x 800 and 360 x 740: every stop has a focus ring, also the bar, its play button and the card's buttons.
 - The checks of the animation from task 3 were run again on the new layout and pass.
 - Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: Blender look, task 6, the card at the part, the round menu and compare
+
+**Built**
+
+- From 1024 px wide, the card of the open part floats inside the picture with a line to the part. It stays on the side away from the part while the model turns, and never lies over the part's dot or the tools. The tab beside it no longer changes. On phones the card is where it was.
+- In that floating card the reason is folded under "Why it works", so the card hides less of the model.
+- Press and hold, right-click, Shift + F10 or the Menu key on a dot opens a round menu: Watch it made, Go to its step, Look from below or above, Close.
+- A Compare tool shows the step before on the left of a line and this step on the right. On a step that looks the same as the one before, pressing it says so in the hint line.
+- Tapping the dot of an open part plays it again instead of closing it. "Watch again" keeps the keyboard focus on the card.
+- The mesh drawing moved from `stage.ts` to `model.ts`, because Compare needs two of them.
+
+**Tested**
+
+- 36 root tests and 167 web tests pass. Lint and `npm run sync:check` are clean. No lesson or Python file changed, so the extension tests were not run.
+- The production build was driven in Chrome at 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, 360 x 740, 360 x 640 and 740 x 360. The card was checked while the model turned, also at 1024 x 500. The menu was opened by a held mouse, a simulated finger, right-click and keys, at dots in the middle and near the edges. The line was dragged to both ends.
+- For the build, this working copy needed a temporary setting that is not committed, because its `node_modules` is a link.
+- The checks of tasks 3 and 5 were run again. Those about the card were changed to its new place.
+- Not tested: a real phone, Safari, Firefox and a screen reader.

@@ -1,52 +1,11 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import {
-  faceNormal,
-  mixPositions,
-  movedEdges,
-  movedFaces,
-  selectionAt,
-  shapePositions,
-  silhouette,
-  surface,
-  triangles,
-  type Build,
-  type Surface,
-} from "@/lib/build";
-import type { Mode } from "@/lib/frames";
+import { movedFaces, shapePositions, type Build } from "@/lib/build";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
-import {
-  arrowGroup,
-  COLOR,
-  EDGE_WIDTH,
-  endPoints,
-  faceMaterial,
-  floorLines,
-  GHOST_DASH,
-  lineSegments,
-  ORDER,
-  OUTLINE_WIDTH,
-  pointAt,
-  pointMaterial,
-  SELECTED_EDGE_WIDTH,
-  setAttributes,
-  setLines,
-  WIRE_OPACITY,
-} from "./drawing";
+import { arrowGroup, COLOR, floorLines } from "./drawing";
+import { createModel, type Look } from "./model";
 
 export type ViewName = "above" | "below" | "top" | "front";
-
-export interface Look {
-  /** a shape of the build */
-  model: string;
-  mode: Mode;
-  /** groups of faces that are selected */
-  select: string[];
-  /** the orange line round a selected object */
-  outline: boolean;
-  /** groups of faces to show in orange on the solid look, in place of `select` */
-  highlight?: string[];
-}
 
 export interface Stage {
   setBuild(build: Build | null): void;
@@ -57,6 +16,11 @@ export interface Stage {
   show(look: Look, to?: Look, mix?: number): void;
   /** The shape drawn over the model in dashes, only where the two differ. */
   setGhost(shape: string | null): void;
+  /**
+   * With a look, the picture left of `split` (0 to 1 of its width) shows `before` and the rest what `show` was given,
+   * from the same camera. Null ends it.
+   */
+  setCompare(before: Look | null, split: number): void;
   /** Arrows from the middle of each face that moves between two looks to where it goes. Null takes them away. */
   setArrows(from: Look | null, to?: Look): void;
   /** Sees through the faces, so every edge shows. */
@@ -68,6 +32,8 @@ export interface Stage {
    * angle stays until the views are two different ones again. With reduced motion it jumps. Null ends the animation.
    */
   turn(from: ViewName | null, to?: ViewName, mix?: number): void;
+  /** Whether the camera looks up at the model. */
+  isBelow(): boolean;
   /** Where a point is on screen, and whether the model is in front of it. */
   project(at: Vec3): { x: number; y: number; hidden: boolean };
   dispose(): void;
@@ -118,32 +84,12 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   const floor = new THREE.Group();
   floor.add(...floorLines());
-  /** The parts of the model. Which of them show depends on the look. */
-  const faces = new THREE.Mesh(new THREE.BufferGeometry(), faceMaterial());
-  faces.renderOrder = ORDER.faces;
-  const points = new THREE.Points(new THREE.BufferGeometry(), pointMaterial(renderer.getPixelRatio()));
-  points.renderOrder = ORDER.points;
-  const edges = lineSegments(COLOR.edge, EDGE_WIDTH, ORDER.edges);
-  // The dark edges are in the same place, so these are moved forward a little.
-  const selectedEdges = lineSegments(COLOR.select, SELECTED_EDGE_WIDTH, ORDER.selectedEdges, {
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-    polygonOffsetUnits: -2,
-  });
-  const outline = lineSegments(COLOR.select, OUTLINE_WIDTH * 2, ORDER.outline, { depthTest: false, depthWrite: false });
-  const ghost = lineSegments(COLOR.ghost, 1, ORDER.ghost, {
-    transparent: true,
-    opacity: 0.4,
-    depthWrite: false,
-    dashed: true,
-    dashSize: GHOST_DASH[0],
-    gapSize: GHOST_DASH[1],
-  });
-  const model = new THREE.Group();
-  model.visible = false;
+  const model = createModel(renderer.getPixelRatio());
+  /** what the picture is compared with */
+  const other = createModel(renderer.getPixelRatio());
+  const models = [model, other];
   const arrows = arrowGroup();
-  model.add(faces, points, edges, selectedEdges, outline, ghost, arrows.group);
-  world.add(floor, model);
+  world.add(floor, ...models.map(({ group }) => group), arrows.group);
   world.updateMatrixWorld(true);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
@@ -152,99 +98,9 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   controls.dampingFactor = 0.1;
   controls.rotateSpeed = 0.8;
 
-  /* what is shown ------------------------------------------------------- */
   let build: Build | null = null;
-  let shown: { look: Look; to?: Look; mix: number } | null = null;
-  let ghostShape: string | null = null;
   let wire = false;
-  /** the shown positions, and what is drawn of them */
-  let positions: Float32Array = new Float32Array();
-  let skin: Surface = { faces: [], sides: [], corners: [] };
-  /** the shape or the blend that `skin` belongs to: a blend draws the same faces and edges all the way */
-  let skinKey = "";
-  /** the shape and the ghost that the dashes belong to */
-  let ghostKey = "";
-  /** how much of the outline shows, 0 to 1 */
-  let outlined = 0;
-  /** the edges in the outline now, to notice when it changes */
-  let outlineKey = "";
-
-  const setOutlineWidth = () => {
-    // Without solid faces over it, the outline shows at its whole width.
-    outline.material.linewidth = OUTLINE_WIDTH * (wire ? 1 : 2) * outlined;
-  };
-
-  /** The dashes only depend on the shape a blend starts from, so they stay the same while it plays. */
-  const updateGhost = () => {
-    if (!build || !shown) return;
-    const { look, to, mix } = shown;
-    const from = to && mix >= 1 ? to.model : look.model;
-    const key = `${from}>${ghostShape}`;
-    if (key === ghostKey) return;
-    ghostKey = key;
-    if (ghostShape === null) return setLines(ghost, []);
-    const goal = shapePositions(build, ghostShape);
-    setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal), goal));
-  };
-
-  /** Works out the picture again from the state above. */
-  const rebuild = () => {
-    model.visible = build !== null && shown !== null;
-    if (!build || !shown) return;
-    const { look, to = look, mix } = shown;
-    const [start, end] = [shapePositions(build, look.model), shapePositions(build, to.model)];
-    positions = mixPositions(start, end, mix, start.slice());
-    const blending = look.model !== to.model && mix > 0 && mix < 1;
-    const key = blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model;
-    if (key !== skinKey) {
-      skinKey = key;
-      skin = surface(build, blending ? mixPositions(start, end, 0.5, start.slice()) : positions);
-    }
-
-    const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
-    const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
-    const selection = selectionAt(build, look.highlight ?? look.select, to.highlight ?? to.select, mix);
-    const amountOf = (face: number) => selection.get(face) ?? 0;
-    const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
-
-    const split = triangles(build, skin.faces);
-    const normals = new Map(skin.faces.map((face) => [face, faceNormal(build!.faces[face], positions)]));
-    const perCorner = split.face.flatMap((face) => [face, face, face]);
-    setAttributes(faces, {
-      position: { values: split.index.flatMap((vertex) => pointAt(positions, vertex)), size: 3 },
-      normal: { values: perCorner.flatMap((face) => normals.get(face)!), size: 3 },
-      selected: { values: perCorner.map(amountOf), size: 1 },
-    });
-
-    setLines(edges, endPoints(skin.sides.map(({ edge }) => edge), positions));
-    const selectedSides = skin.sides.filter((side) => editing > 0 && mostOf(side.faces) >= 0.5);
-    setLines(selectedEdges, endPoints(selectedSides.map(({ edge }) => edge), positions));
-
-    points.visible = editing > 0;
-    points.material.uniforms.opacity.value = editing;
-    setAttributes(points, {
-      position: { values: skin.corners.flatMap(({ vertex }) => pointAt(positions, vertex)), size: 3 },
-      selected: { values: skin.corners.map((corner) => mostOf(corner.faces)), size: 1 },
-    });
-
-    outlined = THREE.MathUtils.lerp(look.outline ? 1 : 0, to.outline ? 1 : 0, mix);
-    setOutlineWidth();
-    outline.visible = false;
-    outlineKey = "";
-    updateGhost();
-    requestDraw();
-  };
-
-  /** The outline depends on where the camera is, so it is found again before each drawing. */
-  const updateOutline = () => {
-    if (!build || outlined === 0) return;
-    const eye = world.worldToLocal(camera.position.clone());
-    const found = silhouette(build, positions, skin.sides, [eye.x, eye.y, eye.z]);
-    const key = found.join("|");
-    if (key === outlineKey) return;
-    outlineKey = key;
-    setLines(outline, endPoints(found, positions));
-  };
+  let compare: { before: Look; split: number } | null = null;
 
   /* the camera ----------------------------------------------------------- */
   let view: ViewName = "above";
@@ -378,13 +234,31 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   /* drawing: only when something changed --------------------------------- */
   let raf = 0;
+  /** The same picture twice, each time only one side of the line, with another model in it. */
+  const drawHalves = (split: number) => {
+    const [width, height] = [host.clientWidth, host.clientHeight];
+    const line = Math.round(width * split);
+    renderer.setScissorTest(true);
+    const drawHalf = (half: typeof model, left: number, right: number) => {
+      if (right <= left) return;
+      for (const each of models) each.group.visible = each === half;
+      renderer.setScissor(left, 0, right - left, height);
+      renderer.render(scene, camera);
+    };
+    drawHalf(other, 0, line);
+    drawHalf(model, line, width);
+    renderer.setScissorTest(false);
+    model.group.visible = true;
+    other.group.visible = false;
+  };
   const draw = () => {
     raf = 0;
     moveGlide();
     controls.update(); // while the view is still turning this fires "change", which asks for the next frame
     floor.visible = camera.position.y > 0; // from below, the floor would lie over the model
-    updateOutline();
-    renderer.render(scene, camera);
+    for (const each of compare ? models : [model]) each.updateOutline(camera);
+    if (compare) drawHalves(compare.split);
+    else renderer.render(scene, camera);
     events.onFrame();
   };
   function requestDraw() {
@@ -420,7 +294,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   /* clicking the model ---------------------------------------------------- */
   const raycaster = new THREE.Raycaster();
-  const firstHit = () => (model.visible ? raycaster.intersectObject(faces, false)[0] : undefined);
+  const firstHit = (of = model) => (of === other || of.group.visible ? raycaster.intersectObject(of.faces, false)[0] : undefined);
   /** `tap` turns false when it can't be a tap any more, `moved` true when it turns or moves the model */
   let press: { id: number; x: number; y: number; tap: boolean; moved: boolean } | null = null;
   const onDown = (e: PointerEvent) => {
@@ -449,7 +323,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     const box = canvas.getBoundingClientRect();
     const at = new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2);
     raycaster.setFromCamera(at, camera);
-    const hit = firstHit();
+    const hit = firstHit(compare && e.clientX - box.left < box.width * compare.split ? other : model);
     events.onPick(hit ? hit.point.toArray() : null);
   };
   const onCancel = () => {
@@ -465,10 +339,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   return {
     setBuild(next) {
       build = next;
-      shown = null; // it may name shapes the new build does not have
-      ghostShape = null;
-      skinKey = "";
-      ghostKey = "";
+      compare = null;
+      models.forEach((each) => each.setBuild(next));
       ride = null;
       arrows.set([]);
       bounds.makeEmpty();
@@ -477,16 +349,20 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
         for (let i = 0; i < at.length; i += 3) bounds.expandByPoint(new THREE.Vector3(...blenderToThree([at[i], at[i + 1], at[i + 2]])));
       }
       goHome(true);
-      rebuild();
       requestDraw();
     },
     show(look, to, mix = 0) {
-      shown = { look, to, mix };
-      rebuild();
+      model.show(look, to, mix);
+      requestDraw();
     },
     setGhost(shape) {
-      ghostShape = shape;
-      updateGhost();
+      models.forEach((each) => each.setGhost(shape));
+      requestDraw();
+    },
+    setCompare(before, split) {
+      if (before && before !== compare?.before) other.show(before);
+      compare = before && { before, split };
+      other.group.visible = false; // only `drawHalves` shows it
       requestDraw();
     },
     setArrows(from, to) {
@@ -496,10 +372,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     },
     setWire(on) {
       wire = on;
-      faces.material.uniforms.opacity.value = wire ? WIRE_OPACITY : 1;
-      faces.material.transparent = wire;
-      faces.material.depthWrite = !wire;
-      setOutlineWidth();
+      models.forEach((each) => each.setWire(on));
       requestDraw();
     },
     look(next, instant = false) {
@@ -511,6 +384,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       if (from === null || to === undefined) ride = null;
       else turn(from, to, mix);
     },
+    isBelow: () => camera.position.y < controls.target.y,
     project(at) {
       const point = new THREE.Vector3(...blenderToThree(at));
       const toPoint = point.clone().sub(camera.position);

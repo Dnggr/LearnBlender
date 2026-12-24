@@ -180,7 +180,7 @@ button,
 
 /*
  * The space the 3D viewer's tools take on its left edge. A button is 2.75rem with 0.125rem between them, and
- * there is 0.25rem around them, so n rows need 2.875n + 0.375 rem. There are 4 buttons, and 7 from 64rem wide.
+ * there is 0.25rem around them, so n rows need 2.875n + 0.375 rem. There are 5 buttons, and 8 from 64rem wide.
  * All of it is in rem, as the buttons are, so it still fits when the browser's text size is changed.
  */
 .viewport-picture {
@@ -189,18 +189,23 @@ button,
 .tools-room {
   padding-left: 3.25rem;
 }
-@container viewport (height < 11.875rem) {
+@container viewport (height < 14.75rem) {
   .tools-room {
     padding-left: 6.125rem;
   }
 }
+@container viewport (height < 9rem) {
+  .tools-room {
+    padding-left: 9rem;
+  }
+}
 @container viewport (height < 6.125rem) {
   .tools-room {
-    padding-left: 11.875rem;
+    padding-left: 14.75rem;
   }
 }
 @media (width >= 64rem) {
-  @container viewport (height < 20.5rem) {
+  @container viewport (height < 23.375rem) {
     .tools-room {
       padding-left: 6.125rem;
     }
@@ -217,7 +222,7 @@ button,
   }
   @container viewport (height < 6.125rem) {
     .tools-room {
-      padding-left: 20.5rem;
+      padding-left: 23.375rem;
     }
   }
 }

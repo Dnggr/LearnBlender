@@ -13,6 +13,11 @@ interface ToolColumnProps {
   ghost: boolean;
   /** leave it out when there is no other shape to draw */
   onGhost?(on: boolean): void;
+  compare: boolean;
+  /** says why there is nothing to compare; leave it out when there is */
+  compareNote?: string;
+  /** also called when there is nothing to compare, to tell the learner why */
+  onCompare(): void;
   /** `home` is the view the picture started from */
   onView(view: ViewName | "home"): void;
 }
@@ -29,7 +34,7 @@ const VIEWS: { label: string; view: ViewName | "home" }[] = [
  * in the next one. `.tools-room` in globals.css keeps the model clear of them: change it with the number of
  * buttons. From 1024 px wide the views have their own buttons. Under that, one button opens them.
  */
-export default function ToolColumn({ playing, onPlay, wire, onWire, ghost, onGhost, onView }: ToolColumnProps) {
+export default function ToolColumn({ playing, onPlay, wire, onWire, ghost, onGhost, compare, compareNote, onCompare, onView }: ToolColumnProps) {
   return (
     <div
       role="group"
@@ -42,6 +47,8 @@ export default function ToolColumn({ playing, onPlay, wire, onWire, ghost, onGho
       </Tool>
       <Tool label="Wire" aria-pressed={wire} onClick={() => onWire(!wire)} />
       <Tool label="Ghost" aria-pressed={ghost} disabled={!onGhost} onClick={() => onGhost?.(!ghost)} />
+      {/* not `disabled`, so it can be pressed to hear the reason */}
+      <Tool label="Compare" aria-pressed={compare} aria-disabled={compareNote !== undefined} title={compareNote} className="[&>span]:text-[0.625rem] [&>span]:tracking-tight" onClick={onCompare} />
       {VIEWS.map(({ label, view }) => (
         <Tool key={view} label={label} hint=" view" className="max-lg:hidden" onClick={() => onView(view)} />
       ))}
@@ -118,7 +125,7 @@ function Tool({ label, hint, children, className = "", ...button }: ToolProps) {
     <button
       type="button"
       {...button}
-      className={`grid size-11 place-content-center place-items-center rounded-sm bg-head text-[0.6875rem] leading-tight font-semibold text-fg hover:bg-field focus-visible:-outline-offset-2 disabled:cursor-default disabled:bg-head disabled:text-[#8a8a8a] aria-expanded:bg-accent aria-expanded:outline-white aria-pressed:bg-accent aria-pressed:outline-white ${className}`}
+      className={`grid size-11 place-content-center place-items-center rounded-sm bg-head text-[0.6875rem] leading-tight font-semibold text-fg hover:bg-field focus-visible:-outline-offset-2 disabled:cursor-default disabled:bg-head disabled:text-[#8a8a8a] aria-disabled:cursor-default aria-disabled:bg-head aria-disabled:text-[#8a8a8a] aria-expanded:bg-accent aria-expanded:outline-white aria-pressed:bg-accent aria-pressed:outline-white ${className}`}
     >
       {children}
       <span>

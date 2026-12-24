@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildUrl, exerciseFrame, frameForStep } from "./frames";
+import { buildUrl, exerciseFrame, frameBefore, frameForStep } from "./frames";
 import { getLesson } from "./lessons";
 
 const lesson = getLesson("2-03-extrude")!;
@@ -15,6 +15,20 @@ describe("frames", () => {
     const finished = { model: "table", mode: "object", select: [], view: "above" };
     expect(frameForStep(lesson, null)).toEqual(finished);
     expect(frameForStep(lesson, "s99")).toEqual(finished);
+  });
+
+  it("frameBefore gives the frame of the step before", () => {
+    expect(frameBefore(lesson, "s6")).toEqual(frameForStep(lesson, "s5"));
+    expect(frameBefore(lesson, "s5")).toEqual(frameForStep(lesson, "s4"));
+    expect(frameBefore(lesson, "s2")).toEqual(frameForStep(lesson, "s1"));
+  });
+
+  it("frameBefore is null when there is nothing to compare", () => {
+    expect(frameBefore(lesson, "s1")).toBeNull();
+    expect(frameBefore(lesson, "s3")).toBeNull();
+    expect(frameBefore(lesson, "s99")).toBeNull();
+    // Step 4 only turns the view, and both halves of the picture have the same camera.
+    expect(frameBefore(lesson, "s4")).toBeNull();
   });
 
   it("exerciseFrame shows what the exercise asks for, or is null when the lesson has no model of it", () => {

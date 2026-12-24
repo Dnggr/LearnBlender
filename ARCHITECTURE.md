@@ -138,14 +138,17 @@ The solution script proves that each shape draws exactly the faces Blender build
 
 `web/src/components/viewport/` draws `build.json` the way Blender draws a mesh:
 
-- `stage.ts` holds the three.js scene and no React, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
-- `Viewport.tsx` downloads the build, places the numbered dots and holds the Wire and Ghost switches. `ToolColumn.tsx` is the tools on the left edge and `HintLine.tsx` the line under the picture.
+- `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
+- `Viewport.tsx` downloads the build, places the numbered dots and holds the Wire, Ghost and Compare switches. `ToolColumn.tsx` is the tools on the left edge and `HintLine.tsx` the line under the picture.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
 - `usePlayer.ts` plays a timeline. `LessonView` holds the player and hands it to the viewer and the card. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`. `KeyCaps.tsx` shows the keys.
 - While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
 - With reduced motion an animation waits for Play, does not repeat, and the camera jumps.
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps. The left padding of the scene's element (`.tools-room` in `globals.css`) is room for the tools, which the model stays out of. Change it with the number of tools.
+- `PointingCard.tsx` keeps the open part's card inside the picture, with a line to the part. `placeCard` in `web/src/lib/cardPlace.ts` decides where, each time the picture is drawn.
+- `PieMenu.tsx` is the round menu of a part, laid out by `web/src/lib/pie.ts`. `useHold.ts` opens it.
+- Compare draws the scene twice with one camera, each time on one side of a line: left the step before, right this step (`Stage.setCompare`). `CompareHandle.tsx` is the line. `frameBefore` says what to compare with. It is null when only the view changed, because both halves would look the same.
 - Orange `#ff9a2e` means selected and blue `#4772b3` the control that is on.
 
 ## The lesson page
@@ -156,7 +159,21 @@ The page is as tall as the window and does not scroll. `LessonView.tsx` holds th
 - The sizes come from CSS (`lg:` and `beside:`), so the server's page already has the right frame. The controls that differ (`StepTimeline`, or the handle and `StepNav`) are added when the page is hydrated. Only one set is ever in the page, and the viewer is the same element in every arrangement, so a resize does not restart it.
 - `SidePanel.tsx` is the three tabs, in the side panel and in the sheet. All three stay in the page and only the chosen one shows. Each scrolls on its own.
 - `web/src/lib/sheet.ts` has the heights of the sheet and where it settles. They are measured against the space between the top bar and the tab bar. `web/src/lib/rove.ts` has the arrow keys of the tabs and the tree.
-- `Outliner.tsx` is the tree of parts. Choosing a row shows the part in orange and waits. Its play button, a dot or a tap on the model plays it.
+- `Outliner.tsx` is the tree of parts.
+- The open part's card (`PartCard.tsx`) floats in the picture in the `wide` arrangement, and opening a part leaves the tab alone there. In the other two, and while there is no picture, it is in the Parts tab, which then opens.
+
+What each tap does:
+
+| Tap | What happens |
+| --- | --- |
+| A dot, or the model near a part | Opens the part's card and plays how it is made. Again on the open part's dot plays it from the start, or closes a part that has nothing to play |
+| A row in the Parts tab | Opens the card, shows the part in orange and waits. The row's play button plays it |
+| Press and hold, or right-click, on a dot | Opens the round menu: Watch it made, Go to its step, Look from below or above, Close. Shift + F10 and the Menu key do the same on a dot with the focus |
+| Empty space, or Esc | Closes the card. With the round menu open, Esc closes only the menu |
+| Compare | Splits the picture into before and after this step. It stays on while the steps have something to compare. Opening a part switches it off. When it can't be used, a tap says why in the hint line |
+
+None of these moves the learner to another step, except Go to its step and the card's Go to step button.
+
 - The tab and the sheet's height are not remembered after the page closes.
 
 ## Rules worth knowing

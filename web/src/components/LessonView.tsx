@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
+import { buildUrl, exerciseFrame, frameBefore, frameForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, lessonNumber, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
@@ -20,7 +20,7 @@ import PartCard from "./PartCard";
 import StepNav from "./StepNav";
 import { Icon } from "./ui";
 import { usePlayer } from "./viewport/usePlayer";
-import Viewport from "./viewport/Viewport";
+import Viewport, { dotId } from "./viewport/Viewport";
 
 const NO_SPOTS: Hotspot[] = [];
 const NEEDS_ID = "before-step-1";
@@ -50,6 +50,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const [open, setOpen] = useState<(OpenPart & { play: boolean; calm: boolean }) | null>(null);
   /** whether the viewer has a picture; an animation waits for it */
   const [ready, setReady] = useState(false);
+  /** Whether the open part's card points at the part inside the picture. Else it is in the Parts tab. */
+  const pointing = wide && ready;
   const cardRef = useRef<HTMLDivElement>(null);
 
   const selectedId = open?.id ?? null;
@@ -62,6 +64,16 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const stepIndex = lesson.steps.findIndex((s) => s.id === stepId);
   const shownIndex = lesson.steps.findIndex((s) => s.id === shownId);
   const shown = lesson.steps[shownIndex];
+  const before = useMemo(() => (open || exercise || !stepId ? null : frameBefore(lesson, stepId)), [lesson, open, exercise, stepId]);
+  const compareNote = before
+    ? undefined
+    : open
+      ? "Close the part to compare steps"
+      : exercise || !stepId
+        ? "Choose a step to compare it with the one before"
+        : stepIndex === 0
+          ? "There is no step before step 1"
+          : "This step looks the same as the one before";
   const selected = lesson.hotspots.find((h) => h.id === selectedId);
 
   const timeline = open?.timeline ?? null;
@@ -127,8 +139,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     const jump = tab !== "parts";
     flushSync(() => {
       setOpen({ ...openPart(lesson, h, stepId, open), play, calm });
-      openTab("parts");
+      if (!pointing) openTab("parts");
     });
+    if (pointing) return;
     const card = cardRef.current!;
     if (showsInPanel(card)) return;
     // The side panel has room for the row above its card. A sheet is too low for that, but the row stays if it has the focus.
@@ -136,11 +149,12 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     scrollInPanel(wide || row.matches(":focus-visible, :has(:focus-visible)") ? row : card, jump);
   };
 
-  /** Closes the card. The button that had the focus may go with it, and then the part's row gets it. */
+  /** Closes the card. The button that had the focus may go with it, and then the part's dot or row gets it. */
   const closeCard = () => {
     const hadFocus = document.activeElement !== document.body;
     flushSync(() => setOpen(null));
     const lost = () => hadFocus && document.activeElement === document.body;
+    if (lost() && selectedId && pointing) document.getElementById(dotId(selectedId))?.focus({ preventScroll: true });
     if (lost() && selectedId) document.getElementById(partRowId(selectedId))?.focus();
     // The row can't have it in another tab or on a sheet that peeks.
     if (lost()) document.getElementById(tabButtonId(tab))?.focus();
@@ -185,8 +199,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     scrollInPanel(needs ?? stepCard(id), jump);
   };
 
-  /** The card's button is gone after this, so the step gets the focus. */
-  const goToStepFromCard = (id: string) => {
+  /** The card or menu that asked for it is gone after this, so the step gets the focus. */
+  const goToStepFromPart = (id: string) => {
+    setSnap(raised);
     goToStep(id);
     document.getElementById(stepButtonId(id))!.focus({ preventScroll: true });
   };
@@ -207,7 +222,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
       number={numbers[selected.id]}
       player={player}
       stepNumber={lesson.steps.findIndex((s) => s.id === selected.step) + 1}
-      onGoToStep={goToStepFromCard}
+      floating={pointing}
+      onGoToStep={goToStepFromPart}
       onClose={closeCard}
     />
   );
@@ -226,6 +242,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         onSelect={select}
         playback={timeline && { timeline, player, resting }}
         playbackHotspots={playingSpots}
+        onGoToStep={goToStepFromPart}
+        pointing={pointing && selected ? { part: selected, card } : null}
+        compare={{ step: stepIndex + 1, before, note: compareNote }}
         onPlay={stepPart && (() => openCard(stepPart, true))}
         onReady={setReady}
         hint={hint}
@@ -329,7 +348,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                   onPlay={(h) => openCard(h, true)}
                 />
                 <div ref={cardRef} aria-live="polite" className="mt-3">
-                  {card}
+                  {!pointing && card}
                 </div>
               </>
             ),
