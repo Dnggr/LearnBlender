@@ -1,4 +1,5 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -50,7 +51,7 @@ class AddonTests(unittest.TestCase):
         blearn.register()
         self.addCleanup(blearn.unregister)
 
-    def report_of(self, operator):
+    def report_of(self, operator, expected="INFO"):
         """Run an operator's execute() directly and return its one message.
 
         Blender's own report() only prints, so a stand-in operator collects it.
@@ -59,7 +60,7 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(operator.execute(fake, bpy.context), {"FINISHED"})
         fake.report.assert_called_once()
         kind, text = fake.report.call_args.args
-        self.assertEqual(kind, {"INFO"})
+        self.assertEqual(kind, {expected})
         return text
 
     def draw_panel(self):
@@ -87,17 +88,17 @@ class AddonTests(unittest.TestCase):
     def test_check_three_legged_table(self):
         scenes.make_table(legs=3)
         self.assertEqual(bpy.ops.blearn.check(), {"FINISHED"})
-        last = ui.last_results()
-        self.assertEqual(last["lesson_id"], LESSON_ID)
-        self.assertEqual([r["ok"] for r in last["results"]], [True, True, True, False])
-        failed = last["results"][-1]
-        self.assertEqual(failed["detail"], "Touches the floor in 3 places, needs 4")
-        self.assertIn("Did you extrude every leg?", failed["hint"])
+        results = ui.current_results(bpy.context)
+        self.assertEqual([r["ok"] for r in results], [True, True, True, False])
+        self.assertEqual(results[-1]["detail"], "Rests on 3 places, needs 4")
+        self.assertIn("Is a leg missing", results[-1]["hint"])
 
     def test_check_correct_table(self):
         scenes.make_table()
         bpy.ops.blearn.check()
-        self.assertEqual([r["ok"] for r in ui.last_results()["results"]], [True] * 4)
+        self.assertEqual(
+            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 4
+        )
         self.assertEqual(self.report_of(ui.BLEARN_OT_check), "4 / 4 checks passed")
 
     def test_check_from_edit_mode_keeps_mode(self):
@@ -111,13 +112,15 @@ class AddonTests(unittest.TestCase):
 
         bpy.ops.blearn.check()
 
-        self.assertEqual([r["ok"] for r in ui.last_results()["results"]], [True] * 4)
+        self.assertEqual(
+            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 4
+        )
         self.assertEqual(bpy.context.mode, "EDIT_MESH")
         self.assertEqual(bpy.context.view_layer.objects.active, table)
         self.assertEqual(bpy.context.selected_objects, [table])
 
     def test_load_starter_adds_slab(self):
-        table = scenes.make_table()
+        table = scenes.make_table(location=(5, 0, 0))
         table.select_set(True)
         self.assertEqual(bpy.ops.blearn.load_starter(), {"FINISHED"})
         slab = bpy.data.objects["Slab"]
@@ -130,10 +133,12 @@ class AddonTests(unittest.TestCase):
     def test_load_starter_twice_reports_rename(self):
         load = ui.BLEARN_OT_load_starter
         self.assertEqual(self.report_of(load), 'Added "Slab"')
-        self.assertEqual(
-            self.report_of(load),
-            'Added "Slab.001" (the name "Slab" was already taken)',
+        text = self.report_of(load, expected="WARNING")
+        self.assertTrue(
+            text.startswith('Added "Slab.001" (the name "Slab" was already taken), but'),
+            text,
         )
+        self.assertIn('hidden inside "Slab".', text)
         self.assertEqual(
             {o.name for o in bpy.context.scene.objects}, {"Slab", "Slab.001"}
         )
@@ -141,8 +146,31 @@ class AddonTests(unittest.TestCase):
             bpy.context.selected_objects, [bpy.data.objects["Slab.001"]]
         )
 
+    def test_load_starter_warns_about_the_default_cube(self):
+        blearn.unregister()
+        bpy.ops.wm.read_factory_settings(use_empty=False)  # Blender's own new file
+        blearn.register()
+        cube = bpy.data.objects["Cube"]
+
+        text = self.report_of(ui.BLEARN_OT_load_starter, expected="WARNING")
+
+        self.assertIn('hidden inside "Cube"', text)
+        self.assertIn("press Delete", text)
+        slab = bpy.data.objects["Slab"]
+        self.assertEqual(bpy.context.selected_objects, [slab])
+        self.assertEqual(bpy.context.view_layer.objects.active, slab)
+        self.assertIn(cube, list(bpy.context.scene.objects))
+        self.assertTrue(cube.visible_get())
+
+    def test_load_starter_ignores_hidden_and_distant_meshes(self):
+        scenes.make_table(name="Hidden").hide_set(True)
+        scenes.make_table(name="Far", location=(5, 0, 0))
+        scenes.make_table(name="Below", location=(0, 0, -0.1))  # its top touches the slab
+        text = self.report_of(ui.BLEARN_OT_load_starter)
+        self.assertEqual(text, 'Added "Slab"')
+
     def test_load_starter_from_edit_mode(self):
-        table = scenes.make_table()
+        table = scenes.make_table(location=(5, 0, 0))
         bpy.context.view_layer.objects.active = table
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.blearn.load_starter()
@@ -187,20 +215,66 @@ class AddonTests(unittest.TestCase):
             wm.blearn_lesson = LESSON_ID
             bpy.ops.blearn.check()
             wm.blearn_lesson = LESSON_ID  # picking the same lesson keeps them
-            self.assertIsNotNone(ui.last_results())
+            self.assertIsNotNone(ui.current_results(bpy.context))
             wm.blearn_lesson = "2-04-other"
-            self.assertIsNone(ui.last_results())
+            self.assertIsNone(ui.current_results(bpy.context))
             self.assertFalse(bpy.ops.blearn.send_to_site.poll())
             wm.blearn_lesson = LESSON_ID
+            self.assertIsNone(ui.current_results(bpy.context))
+
+    def test_results_of_another_lesson_are_not_shown_or_sent(self):
+        # Blender can change the lesson without calling the update function.
+        results = [{"ok": True, "label": "Old check", "detail": "", "hint": ""}]
+        ui._set_last_results({"lesson_id": "2-04-other", "results": results})
+        self.assertFalse(bpy.ops.blearn.send_to_site.poll())
+        texts = [text for text, _icon in self.draw_panel().labels]
+        self.assertNotIn("Old check", texts)
+        self.assertNotIn("1 / 1", texts)
+
+    def test_opening_a_file_clears_results(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = str(Path(folder) / "other.blend")
+            bpy.ops.wm.save_as_mainfile(filepath=path, copy=True)
+            # Twice: the handler must still be there after the first load.
+            for _ in range(2):
+                scenes.make_table()
+                bpy.ops.blearn.check()
+                self.assertTrue(bpy.ops.blearn.send_to_site.poll())
+                bpy.ops.wm.open_mainfile(filepath=path)
+                self.assertIsNone(ui.current_results(bpy.context))
+                self.assertFalse(bpy.ops.blearn.send_to_site.poll())
+
+    def test_unregister_removes_the_file_load_handler(self):
+        handlers = bpy.app.handlers.load_post
+        self.assertEqual(handlers[:].count(ui._on_file_load), 1)
+        blearn.unregister()
+        self.assertNotIn(ui._on_file_load, handlers[:])
+        blearn.register()
+
+    def test_unreadable_lesson_leaves_nothing_registered(self):
+        blearn.unregister()
+        broken = mock.patch.object(lessons, "all_lessons", side_effect=ValueError)
+        with broken, self.assertRaises(ValueError):
+            blearn.register()
+        self.assertFalse(hasattr(bpy.types, "BLEARN_OT_check"))
+        blearn.register()
 
     def test_site_url_preference_wins_over_config(self):
-        self.assertEqual(lessons.site_url(), "http://localhost:3000")
+        config = ROOT / "extension" / "blearn" / "config.json"
+        built_in = json.loads(config.read_text(encoding="utf-8"))["siteUrl"].rstrip("/")
+        self.assertEqual(lessons.site_url(), built_in)
         addon = bpy.context.preferences.addons.new()
         self.addCleanup(bpy.context.preferences.addons.remove, addon)
         addon.module = "blearn"
-        self.assertEqual(lessons.site_url(), "http://localhost:3000")
-        addon.preferences.site_url = " https://example.com/ "
-        self.assertEqual(lessons.site_url(), "https://example.com")
+        self.assertEqual(lessons.site_url(), built_in)
+        for typed, used in (
+            (" https://example.com/ ", "https://example.com"),
+            ("example.com", "https://example.com"),
+            ("localhost:3100", "http://localhost:3100"),
+        ):
+            with self.subTest(typed):
+                addon.preferences.site_url = typed
+                self.assertEqual(lessons.site_url(), used)
 
     def test_panel_before_check(self):
         layout = self.draw_panel()
@@ -221,10 +295,10 @@ class AddonTests(unittest.TestCase):
             [icon for text, icon in labels if text in {c["label"] for c in checks}],
             ["CHECKMARK"] * 3 + ["ERROR"],
         )
-        failed = texts.index("Touches the floor in 4 places")
+        failed = texts.index("Rests on 4 feet of equal length")
         self.assertEqual(
             " ".join(texts[failed + 1 :]),
-            f"Touches the floor in 3 places, needs 4 {checks[-1]['hint']}",
+            f"Rests on 3 places, needs 4 {checks[-1]['hint']}",
         )
 
     def test_bundled_lessons_match_source(self):

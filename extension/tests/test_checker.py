@@ -24,6 +24,7 @@ class CheckerTests(unittest.TestCase):
         results = self.run_checks()
         self.assertEqual(checker.summarize(results), (4, 4))
         self.assertEqual([r["detail"] for r in results], [""] * 4)
+        self.assertEqual([r["hint"] for r in results], [""] * 4)
 
     def test_run_checks_three_legs(self):
         scenes.make_table(legs=3)
@@ -33,12 +34,25 @@ class CheckerTests(unittest.TestCase):
             results[-1],
             {
                 "rule": "ground_contacts",
-                "label": "Touches the floor in 4 places",
+                "label": "Rests on 4 feet of equal length",
                 "ok": False,
-                "detail": "Touches the floor in 3 places, needs 4",
+                "detail": "Rests on 3 places, needs 4",
                 "hint": self.lesson["checks"][-1]["hint"],
             },
         )
+
+    def test_correct_table_with_the_wrong_name_gets_only_the_rename_hint(self):
+        scenes.make_table(name="Slab")
+        results = self.run_checks()
+        self.assertEqual(checker.summarize(results), (0, 4))
+        self.assertIn("F2", results[0]["hint"])
+        self.assertEqual([r["hint"] for r in results[1:]], [""] * 3)
+
+    def test_non_mesh_gets_no_hints(self):
+        scenes.add_object("Table")
+        results = self.run_checks()
+        self.assertEqual([r["ok"] for r in results], [True, False, False, False])
+        self.assertEqual([r["hint"] for r in results], [""] * 4)
 
     def test_run_checks_unknown_rule(self):
         results = self.run_checks([{"rule": "x", "label": "New check"}])

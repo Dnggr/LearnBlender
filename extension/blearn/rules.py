@@ -28,7 +28,7 @@ def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
             return OK
         x, y, z = obj.scale
         return False, (
-            f"Scale is ({x:.2f}, {y:.2f}, {z:.2f}). Apply it with Ctrl+A > Scale"
+            f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl+A > Scale"
         )
 
 
@@ -44,22 +44,25 @@ def no_ngons(context, name: str) -> Result:
 
 
 def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> Result:
-    """Count the separate places where the object touches the floor.
+    """Count the separate places the object rests on.
 
     The floor is the object's own lowest point, so a table that was moved or
-    lifted off the grid still passes.
+    lifted off the grid still passes. Vertices without a face are ignored: they
+    are easy to leave behind and can't be seen on the finished model.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        heights = {vert: (obj.matrix_world @ vert.co).z for vert in bm.verts}
+        heights = {
+            vert: (obj.matrix_world @ vert.co).z for vert in bm.verts if vert.link_faces
+        }
         floor = min(heights.values())
         touching = {vert for vert, z in heights.items() if z - floor <= tolerance}
         found = _count_groups(touching)
         if found == count:
             return OK
         places = "1 place" if found == 1 else f"{found} places"
-        return False, f"Touches the floor in {places}, needs {count}"
+        return False, f"Rests on {places}, needs {count}"
 
 
 RULES: dict[str, Callable[..., Result]] = {
@@ -70,20 +73,26 @@ RULES: dict[str, Callable[..., Result]] = {
 }
 
 
+def not_a_mesh(context, name: str) -> str:
+    """Say why there is no mesh object with this name, or "" when there is one."""
+    exists, detail = object_exists(context, name)
+    if not exists:
+        return detail
+    obj = context.scene.objects[name]
+    return "" if obj.type == "MESH" else f'"{name}" is not a mesh (type: {obj.type})'
+
+
 @contextmanager
 def _open_mesh(context, name: str):
     """Yield (obj, bm, None) for a mesh with faces, else (None, None, failure).
 
     Treat bm as read-only: in Edit Mode it is the mesh the user is editing.
     """
-    exists, detail = object_exists(context, name)
-    if not exists:
-        yield None, None, (False, detail)
+    problem = not_a_mesh(context, name)
+    if problem:
+        yield None, None, (False, problem)
         return
     obj = context.scene.objects[name]
-    if obj.type != "MESH":
-        yield None, None, (False, f'"{name}" is not a mesh (type: {obj.type})')
-        return
 
     # Ask the mesh, not obj.mode: a linked duplicate may be the one in Edit Mode.
     editing = obj.data.is_editmode

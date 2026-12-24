@@ -6,6 +6,8 @@ import tomllib
 from pathlib import Path
 
 import bpy
+from bpy.app.handlers import persistent
+from mathutils import Vector
 
 from . import lessons
 from .checker import run_checks, summarize
@@ -18,9 +20,11 @@ EXT_VERSION = tomllib.loads(_MANIFEST.read_text(encoding="utf-8"))["version"]
 _last_results: dict | None = None
 
 
-def last_results() -> dict | None:
-    """Return {"lesson_id", "results"} from the last Check, or None."""
-    return _last_results
+def current_results(context) -> list[dict] | None:
+    """Return the last Check's results if they are for the selected lesson."""
+    if _last_results and _last_results["lesson_id"] == context.window_manager.blearn_lesson:
+        return _last_results["results"]
+    return None
 
 
 def _set_last_results(value: dict | None):
@@ -31,6 +35,12 @@ def _set_last_results(value: dict | None):
 def _on_lesson_change(window_manager, _context):
     if _last_results and _last_results["lesson_id"] != window_manager.blearn_lesson:
         _set_last_results(None)
+
+
+@persistent  # without this, Blender drops the handler when a file is opened
+def _on_file_load(*_args):
+    """Results describe the file they were checked in, not the one just opened."""
+    _set_last_results(None)
 
 
 def _selected_lesson(context) -> dict | None:
@@ -87,7 +97,13 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
             obj.select_set(True)
             context.view_layer.objects.active = obj
 
-        self.report({"INFO"}, _added_message(names, target.objects))
+        context.view_layer.update()  # so the new objects have their world matrix
+        added = _added_message(names, target.objects)
+        covering = _overlapping_meshes(context, target.objects)
+        if covering:
+            self.report({"WARNING"}, f"{added}, {_covered_message(covering)}")
+        else:
+            self.report({"INFO"}, added)
         return {"FINISHED"}
 
 
@@ -100,6 +116,44 @@ def _added_message(names: list[str], objects) -> str:
     return "Added " + ", ".join(parts)
 
 
+def _covered_message(covering: list[str]) -> str:
+    names = " or ".join(f'"{name}"' for name in covering)
+    return (
+        f"but it may be hidden inside {names}. To delete an object you don't need, "
+        "click it in the viewport and press Delete"
+    )
+
+
+def _overlapping_meshes(context, added) -> list[str]:
+    """Name the other visible meshes whose bounding box overlaps an added object's.
+
+    A new Blender file has a cube that hides the 2-03 slab completely.
+    """
+    boxes = [_world_box(obj) for obj in added]
+    return [
+        obj.name
+        for obj in context.view_layer.objects
+        if obj.type == "MESH"
+        and obj not in added
+        and obj.visible_get()
+        and any(_boxes_overlap(_world_box(obj), box) for box in boxes)
+    ]
+
+
+def _world_box(obj) -> tuple[Vector, Vector]:
+    corners = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+    return Vector(map(min, zip(*corners))), Vector(map(max, zip(*corners)))
+
+
+def _boxes_overlap(a, b, margin: float = 0.001) -> bool:
+    """Boxes that only touch, like a slab lying on a table, do not count."""
+    (a_min, a_max), (b_min, b_max) = a, b
+    return all(
+        a_min[axis] < b_max[axis] - margin and b_min[axis] < a_max[axis] - margin
+        for axis in range(3)
+    )
+
+
 class BLEARN_OT_send_to_site(bpy.types.Operator):
     """Open the Blearn site in your web browser with this result"""
 
@@ -108,9 +162,7 @@ class BLEARN_OT_send_to_site(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        lesson = _selected_lesson(context)
-        last = last_results()
-        if lesson and last and last["lesson_id"] == lesson["id"]:
+        if current_results(context):
             return True
         cls.poll_message_set("Press Check my work first")
         return False
@@ -118,7 +170,7 @@ class BLEARN_OT_send_to_site(bpy.types.Operator):
     def execute(self, context):
         payload = make_payload(
             _selected_lesson(context),
-            last_results()["results"],
+            current_results(context),
             EXT_VERSION,
             ".".join(map(str, bpy.app.version)),
             int(time.time()),
@@ -138,8 +190,7 @@ class BLEARN_PT_lesson(bpy.types.Panel):
         lesson = _selected_lesson(context)
         if lesson is None:
             return
-        last = last_results()
-        results = last["results"] if last else []
+        results = current_results(context)
 
         header = layout.row()
         header.label(text=f"Lesson {_heading(lesson)}")
@@ -202,17 +253,22 @@ _register_classes, _unregister_classes = bpy.utils.register_classes_factory(
 
 
 def register():
+    # Read the lessons first, so a broken one can't leave the add-on half registered.
+    items = [(item["id"], _heading(item), "") for item in lessons.all_lessons()]
     _register_classes()
     # On WindowManager, not Scene, so it is not saved into the user's file.
     bpy.types.WindowManager.blearn_lesson = bpy.props.EnumProperty(
         name="Lesson",
         description="The lesson to check",
-        items=[(item["id"], _heading(item), "") for item in lessons.all_lessons()],
+        items=items,
         update=_on_lesson_change,
     )
+    bpy.app.handlers.load_post.append(_on_file_load)
 
 
 def unregister():
+    if _on_file_load in bpy.app.handlers.load_post:
+        bpy.app.handlers.load_post.remove(_on_file_load)
     del bpy.types.WindowManager.blearn_lesson
     _unregister_classes()
     _set_last_results(None)

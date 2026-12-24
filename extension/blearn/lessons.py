@@ -34,6 +34,10 @@ def site_url() -> str:
     """Return the address from the add-on preferences, else the built-in one."""
     addon = bpy.context.preferences.addons.get(__package__)
     chosen = addon.preferences.site_url.strip() if addon else ""
+    if chosen and "://" not in chosen:
+        # A browser needs the scheme. Only a site on this PC works without https.
+        local = chosen.startswith(("localhost", "127."))
+        chosen = f"{'http' if local else 'https'}://{chosen}"
     return (chosen or _read_json(ROOT / "config.json")["siteUrl"]).rstrip("/")
 
 

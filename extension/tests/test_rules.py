@@ -85,7 +85,14 @@ class RuleTests(unittest.TestCase):
         scenes.make_table(scale=(2, 1, 1))
         self.assertEqual(
             rules.scale_applied(bpy.context, NAME),
-            (False, "Scale is (2.00, 1.00, 1.00). Apply it with Ctrl+A > Scale"),
+            (False, "Scale is (2.000, 1.000, 1.000). Apply it with Ctrl+A > Scale"),
+        )
+
+    def test_scale_message_shows_a_small_difference(self):
+        scenes.make_table(scale=(1.002, 1, 1))
+        self.assertEqual(
+            rules.scale_applied(bpy.context, NAME),
+            (False, "Scale is (1.002, 1.000, 1.000). Apply it with Ctrl+A > Scale"),
         )
 
     def test_no_ngons_ok(self):
@@ -113,14 +120,14 @@ class RuleTests(unittest.TestCase):
         scenes.make_table(legs=3)
         self.assertEqual(
             rules.ground_contacts(bpy.context, NAME, 4),
-            (False, "Touches the floor in 3 places, needs 4"),
+            (False, "Rests on 3 places, needs 4"),
         )
 
     def test_ground_contacts_slab_only(self):
         scenes.make_table(legs=0)
         self.assertEqual(
             rules.ground_contacts(bpy.context, NAME, 4),
-            (False, "Touches the floor in 1 place, needs 4"),
+            (False, "Rests on 1 place, needs 4"),
         )
 
     def test_ground_contacts_moved_and_rotated(self):
@@ -134,7 +141,7 @@ class RuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.assertEqual(
             rules.ground_contacts(bpy.context, NAME, 4),
-            (False, "Touches the floor in 1 place, needs 4"),
+            (False, "Rests on 1 place, needs 4"),
         )
 
     def test_ground_contacts_leg_within_tolerance(self):
@@ -147,8 +154,26 @@ class RuleTests(unittest.TestCase):
         raise_one_foot(obj, 0.05)
         self.assertEqual(
             rules.ground_contacts(bpy.context, NAME, 4),
-            (False, "Touches the floor in 3 places, needs 4"),
+            (False, "Rests on 3 places, needs 4"),
         )
+
+    def test_ground_contacts_one_longer_leg(self):
+        raise_one_foot(scenes.make_table(), -0.02)
+        self.assertEqual(
+            rules.ground_contacts(bpy.context, NAME, 4),
+            (False, "Rests on 1 place, needs 4"),
+        )
+
+    def test_ground_contacts_ignores_loose_vertices(self):
+        for height in (0.0, -0.5):
+            with self.subTest(height):
+                scenes.reset()
+                mesh = scenes.make_table().data
+                mesh.vertices.add(1)
+                mesh.vertices[-1].co = (0, 0, height)
+                self.assertEqual(
+                    rules.ground_contacts(bpy.context, NAME, 4), (True, "")
+                )
 
     def test_rules_on_non_mesh(self):
         scenes.add_object(NAME)

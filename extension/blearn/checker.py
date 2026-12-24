@@ -1,6 +1,6 @@
 """Runs the checks of one lesson against the current scene."""
 
-from .rules import RULES, Result
+from .rules import RULES, Result, not_a_mesh
 
 # Every other key in a check is a keyword argument for its rule.
 NOT_ARGUMENTS = {"rule", "label", "hint"}
@@ -17,7 +17,7 @@ def run_checks(context, lesson: dict) -> list[dict]:
                 "label": check["label"],
                 "ok": ok,
                 "detail": detail,
-                "hint": check.get("hint", ""),
+                "hint": "" if ok else _hint(context, check),
             }
         )
     return results
@@ -26,6 +26,18 @@ def run_checks(context, lesson: dict) -> list[dict]:
 def summarize(results: list[dict]) -> tuple[int, int]:
     """Return (passed, total)."""
     return sum(result["ok"] for result in results), len(results)
+
+
+def _hint(context, check: dict) -> str:
+    """The lesson's advice for a failed check.
+
+    A rule that never got a mesh to look at has nothing to advise on, and its
+    detail already says so. object_exists is the check that is about that.
+    """
+    if check["rule"] != "object_exists" and "name" in check:
+        if not_a_mesh(context, check["name"]):
+            return ""
+    return check.get("hint", "")
 
 
 def _run_check(context, check: dict) -> Result:
