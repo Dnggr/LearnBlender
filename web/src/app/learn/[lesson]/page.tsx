@@ -17,7 +17,7 @@ export default function LessonPage({ params }: PageProps<"/learn/[lesson]">) {
   return (
     // As tall as the window: the picture stays where it is, and the panel scrolls inside.
     <div className="flex h-dvh flex-col overflow-clip">
-      <SiteNav active="/learn/2-03-extrude" docked />
+      <SiteNav active="/learn" docked />
       <Suspense fallback={<main className="area area-wide pt-8 text-muted">Loading the lesson…</main>}>
         <LessonFromParams params={params} />
       </Suspense>
