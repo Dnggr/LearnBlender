@@ -4,11 +4,13 @@ import {
   type Build,
   drawnEdges,
   drawnFaces,
+  edgeSides,
   groupFaces,
   mixPositions,
   movedEdges,
   parseBuild,
   shapePositions,
+  silhouette,
   triangles,
 } from "./build";
 
@@ -111,6 +113,35 @@ describe("drawnEdges", () => {
     for (const [a, b] of edges) expect(place(positions, a)).not.toBe(place(positions, b));
     const places = edges.map(([a, b]) => [place(positions, a), place(positions, b)].sort().join("|"));
     expect(new Set(places).size).toBe(count);
+  });
+});
+
+describe("edgeSides", () => {
+  it("gives every edge of a closed mesh the two faces that meet there, also beside a folded part", () => {
+    for (const positions of [slab, table, bench]) {
+      for (const { edge, faces } of edgeSides(real, positions)) expect(faces, edge.join()).toHaveLength(2);
+    }
+  });
+});
+
+describe("silhouette", () => {
+  const outline = (positions: Float32Array, eye: [number, number, number]) => silhouette(real, positions, edgeSides(real, positions), eye);
+  const heights = (edges: [number, number][]) => new Set(edges.flat().map((vertex) => slab[vertex * 3 + 2].toFixed(1)));
+
+  it("is the rim of the top when seen from straight above, and of the underside from straight below", () => {
+    // 3 pieces along each of the 4 sides
+    const above = outline(slab, [0, 0, 5]);
+    expect(above).toHaveLength(12);
+    expect(heights(above)).toEqual(new Set(["0.8"]));
+    const below = outline(slab, [0, 0, -5]);
+    expect(below).toHaveLength(12);
+    expect(heights(below)).toEqual(new Set(["0.7"]));
+  });
+
+  it("runs round the far side of the top and the near side of the underside from a corner", () => {
+    const edges = outline(slab, [5, -5, 5]);
+    expect(edges).toHaveLength(14); // 6 on top, 6 underneath and the 2 corners that join them
+    expect(heights(edges)).toEqual(new Set(["0.7", "0.8"]));
   });
 });
 

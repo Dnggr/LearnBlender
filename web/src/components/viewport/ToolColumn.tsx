@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Icon } from "../ui";
+import type { ViewName } from "./stage";
+
+interface ToolColumnProps {
+  wire: boolean;
+  onWire(on: boolean): void;
+  ghost: boolean;
+  /** leave it out when there is no other shape to draw */
+  onGhost?(on: boolean): void;
+  /** `home` is the view the picture started from */
+  onView(view: ViewName | "home"): void;
+}
+
+const VIEWS: { label: string; view: ViewName | "home" }[] = [
+  { label: "Top", view: "top" },
+  { label: "Front", view: "front" },
+  { label: "Below", view: "below" },
+  { label: "Reset", view: "home" },
+];
+
+/**
+ * The tools on the left edge of the picture. When it is too low for one column of 44 px buttons they go on
+ * in the next one. `.tools-room` in globals.css keeps the model clear of them: change it with the number of
+ * buttons. From 1024 px wide the views have their own buttons. Under that, one button opens them.
+ */
+export default function ToolColumn({ wire, onWire, ghost, onGhost, onView }: ToolColumnProps) {
+  return (
+    <div
+      role="group"
+      aria-label="Tools"
+      className="absolute inset-y-1 left-1 grid grid-flow-col grid-rows-[repeat(auto-fill,2.75rem)] content-start gap-0.5"
+    >
+      <Tool label="Play" aria-disabled title="Coming next">
+        <Icon.Play width={16} height={16} aria-hidden />
+      </Tool>
+      <Tool label="Wire" aria-pressed={wire} onClick={() => onWire(!wire)} />
+      <Tool label="Ghost" aria-pressed={ghost} disabled={!onGhost} onClick={() => onGhost?.(!ghost)} />
+      {VIEWS.map(({ label, view }) => (
+        <Tool key={view} label={label} hint=" view" className="max-lg:hidden" onClick={() => onView(view)} />
+      ))}
+      <ViewMenu onView={onView} />
+    </div>
+  );
+}
+
+/** One button for the four views, which open in a row beside it. */
+function ViewMenu({ onView }: Pick<ToolColumnProps, "onView">) {
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!menu.current!.contains(e.target as Node)) setOpen(false);
+    };
+    // in the capture phase, because the 3D controls keep some presses to themselves
+    window.addEventListener("pointerdown", onDown, true);
+    return () => window.removeEventListener("pointerdown", onDown, true);
+  }, [open]);
+
+  /** The button that was pressed goes away, so the focus goes back to the one that stays. */
+  const close = () => {
+    setOpen(false);
+    button.current!.focus({ preventScroll: true });
+  };
+
+  return (
+    <div
+      ref={menu}
+      className="relative lg:hidden"
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        e.stopPropagation(); // Esc also closes the part's card
+        close();
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !menu.current!.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <Tool ref={button} label="View" aria-expanded={open} onClick={() => setOpen(!open)} />
+      {open && (
+        <div role="group" aria-label="Turn the model" className="absolute top-0 left-full z-20 ml-0.5 flex gap-0.5">
+          {VIEWS.map(({ label, view }) => (
+            <Tool
+              key={view}
+              label={label}
+              hint=" view"
+              onClick={() => {
+                onView(view);
+                close();
+              }}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface ToolProps extends React.ComponentProps<"button"> {
+  label: string;
+  /** the rest of the name, for screen readers */
+  hint?: string;
+  /** an icon above the label */
+  children?: ReactNode;
+}
+
+function Tool({ label, hint, children, className = "", ...button }: ToolProps) {
+  return (
+    <button
+      type="button"
+      {...button}
+      className={`grid size-11 place-content-center place-items-center rounded-[4px] bg-[#232323] text-[0.6875rem] leading-tight font-semibold text-[#e6e6e6] hover:bg-[#545454] focus-visible:-outline-offset-2! disabled:cursor-default disabled:bg-[#232323] disabled:text-[#8a8a8a] aria-disabled:cursor-default aria-disabled:bg-[#232323] aria-disabled:text-[#8a8a8a] aria-expanded:bg-[#4772b3] aria-pressed:bg-[#4772b3] ${className}`}
+    >
+      {children}
+      <span>
+        {label}
+        {hint && <span className="sr-only">{hint}</span>}
+      </span>
+    </button>
+  );
+}

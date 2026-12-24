@@ -139,6 +139,49 @@ button,
   transition: all 0.2s ease;
 }
 
+/*
+ * The space the 3D viewer's tools take on its left edge. A button is 44 px with 2 px between them, and there are
+ * 4 px around them, so n rows need 46n + 6 px. There are 4 buttons, and 7 from 1024 px wide.
+ */
+.viewport-picture {
+  container: viewport / size;
+}
+.tools-room {
+  padding-left: 52px;
+}
+@container viewport (height < 190px) {
+  .tools-room {
+    padding-left: 98px;
+  }
+}
+@container viewport (height < 98px) {
+  .tools-room {
+    padding-left: 190px;
+  }
+}
+@media (width >= 1024px) {
+  @container viewport (height < 328px) {
+    .tools-room {
+      padding-left: 98px;
+    }
+  }
+  @container viewport (height < 190px) {
+    .tools-room {
+      padding-left: 144px;
+    }
+  }
+  @container viewport (height < 144px) {
+    .tools-room {
+      padding-left: 190px;
+    }
+  }
+  @container viewport (height < 98px) {
+    .tools-room {
+      padding-left: 328px;
+    }
+  }
+}
+
 .fade-up {
   animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }

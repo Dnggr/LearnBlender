@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { hotspotsForModel, modelForStep, stepShowing } from "@/lib/hotspots";
-import { exerciseName, lessonNumber, modelUrl, type Hotspot, type Lesson } from "@/lib/lessons";
+import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
+import { hotspotsForModel, stepShowing } from "@/lib/hotspots";
+import { exerciseName, lessonNumber, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { Hints, ReviewCards, Section, Shortcut, YourTurn } from "./LessonParts";
-import ModelView from "./ModelView";
 import PartCard from "./PartCard";
 import StepNav from "./StepNav";
 import { Icon } from "./ui";
+import Viewport from "./viewport/Viewport";
 
 const NO_SPOTS: Hotspot[] = [];
 
@@ -47,10 +48,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const readingAt = useRef<number | null>(null);
 
   const selectedId = open?.id ?? null;
-  const exerciseModel = showExercise && !open ? lesson.exerciseModel : undefined;
   const shownId = open ? open.on : stepId;
-  const model = exerciseModel ?? modelForStep(lesson, shownId);
-  const spots = useMemo(() => (exerciseModel ? NO_SPOTS : hotspotsForModel(lesson, model)), [lesson, model, exerciseModel]);
+  /** what Your turn asks for, while the viewer shows it */
+  const exercise = useMemo(() => (showExercise && !open ? exerciseFrame(lesson) : null), [lesson, showExercise, open]);
+  const frame = useMemo(() => exercise ?? frameForStep(lesson, shownId), [lesson, exercise, shownId]);
+  const spots = useMemo(() => (exercise ? NO_SPOTS : hotspotsForModel(lesson, frame.model)), [lesson, exercise, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const stepIndex = lesson.steps.findIndex((s) => s.id === stepId);
   const shownIndex = lesson.steps.findIndex((s) => s.id === shownId);
@@ -121,7 +123,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const toggleExerciseModel = () =>
     closeCardAndReturn(() => {
       setStep(null);
-      setShowExercise(!exerciseModel);
+      setShowExercise(!exercise);
     });
 
   /** For X and Esc: the button that had the focus may be gone, so the focus goes to the part in the list. */
@@ -167,51 +169,46 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         {/* On a phone only the viewer sticks, and the card scrolls away with the page. On wide screens the whole column sticks. */}
         <div className="contents md:sticky md:top-4 md:-mx-2 md:flex md:max-h-[calc(100svh-2rem)] md:flex-col md:overflow-y-auto md:px-2 md:pb-2">
           <div className="sticky top-0 z-20 -mx-5 md:contents">
-            <div ref={viewerRef} className="shrink-0 border-y border-line bg-[#12161f] md:order-1 md:overflow-hidden md:rounded-3xl md:border">
-              <div className="relative">
-                <ModelView
-                  url={modelUrl(lesson, model)}
-                  hotspots={spots}
-                  selectedId={selectedId}
-                  stepId={shown?.id}
-                  onSelect={select}
-                  numbers={numbers}
-                  view={shown?.view}
-                  label={
-                    exerciseModel
-                      ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
-                      : shown
-                        ? `3D model at step ${shownIndex + 1}`
-                        : `3D model: ${lesson.goal.caption}`
-                  }
-                  className="h-[calc(44svh-3.5rem)] data-failed:h-28 md:h-[min(44svh-3.5rem,30rem)]"
-                />
+            <div ref={viewerRef} className="shrink-0 border-y border-line bg-[#12161f] md:order-1 md:overflow-hidden md:rounded-md md:border">
+              <Viewport
+                buildUrl={buildUrl(lesson)}
+                frame={frame}
+                outline={shown?.mode === "object"}
+                ghost={shown ? lesson.goal.model : null}
+                highlight={selected?.faces}
+                hotspots={spots}
+                selectedId={selectedId}
+                stepId={shown?.id}
+                onSelect={select}
+                numbers={numbers}
+                label={
+                  exercise
+                    ? `3D model of the ${exerciseName(lesson)} to build in Your turn`
+                    : shown
+                      ? `3D model at step ${shownIndex + 1}`
+                      : `3D model: ${lesson.goal.caption}`
+                }
+                className="h-[calc(44svh-3.5rem)] data-failed:h-28 md:h-[min(44svh-3.5rem,30rem)]"
+                onShowFinished={shown && showFinished}
+              >
                 {/* 44 px to tap, but drawn lower than that, so it stays clear of the model on a small phone */}
                 {/* Only where it changes the model: the last steps already show the finished one */}
-                {(exerciseModel || (shown && model !== lesson.goal.model)) && (
+                {(exercise || (shown && frame.model !== lesson.goal.model)) && (
                   <button
                     type="button"
                     onClick={showFinished}
-                    className="absolute top-1.5 left-1.5 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/25 bg-[#2a3142] px-3 text-sm font-semibold after:absolute after:-inset-y-[7px] after:inset-x-0 hover:bg-[#38415a]"
+                    className="absolute top-1 right-1 inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-[#232323] px-2.5 text-xs text-[#e6e6e6] after:absolute after:inset-x-0 after:-top-1 after:-bottom-2 hover:bg-[#545454]"
                   >
                     <Icon.Eye width={16} height={16} aria-hidden />
-                    {exerciseModel ? "See the steps' finished model" : "See finished model"}
+                    {exercise ? "See the steps' finished model" : "See finished model"}
                   </button>
                 )}
-                {spots.length === 0 && !exerciseModel && (
-                  <p className="pointer-events-none absolute right-13 bottom-0 left-0 flex flex-wrap items-center justify-center gap-x-1.5 px-4 text-sm text-muted">
-                    No parts to tap in this step.
-                    <button type="button" onClick={showFinished} className="pointer-events-auto min-h-11 text-fg underline underline-offset-4">
-                      See the finished model
-                    </button>
-                  </p>
-                )}
-              </div>
+              </Viewport>
               <StepNav
                 index={stepIndex}
                 count={lesson.steps.length}
                 status={
-                  exerciseModel
+                  exercise
                     ? `Build this ${exerciseName(lesson)}`
                     : !shown
                       ? "Finished model"
@@ -239,12 +236,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           </div>
 
           <div className="mt-4 md:order-3">
-            <p className="text-sm text-muted">
-              {exerciseModel
-                ? "Drag the model to turn it. The parts below are on the model from the steps."
-                : "Tap a part to see how to make it. Drag the model to turn it."}
-            </p>
-            <ul className="mt-1.5 grid sm:grid-cols-2 sm:gap-x-4">
+            <ul aria-label="Parts of the model" className="grid sm:grid-cols-2 sm:gap-x-4">
               {lesson.hotspots.map((h) => (
                 <li key={h.id}>
                   <button
@@ -343,7 +335,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             </ul>
           </Section>
 
-          <YourTurn lesson={lesson} showing={exerciseModel !== undefined} onToggleModel={toggleExerciseModel} />
+          <YourTurn lesson={lesson} showing={exercise !== null} onToggleModel={toggleExerciseModel} />
           <Hints hints={lesson.hints} />
           <ReviewCards cards={lesson.cards} />
         </div>

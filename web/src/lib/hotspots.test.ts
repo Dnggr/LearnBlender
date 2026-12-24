@@ -34,28 +34,28 @@ describe("hotspots", () => {
 
   describe("which parts a step shows", () => {
     const [slabOnly, both, goalOnly, ownStep] = [
-      { ...spot("slabOnly", [0, 0, 0]), models: ["slab.glb"] },
-      { ...spot("both", [0, 0, 0]), models: ["slab.glb", "goal.glb"] },
+      { ...spot("slabOnly", [0, 0, 0]), models: ["slab"] },
+      { ...spot("both", [0, 0, 0]), models: ["slab", "table"] },
       spot("goalOnly", [0, 0, 0]),
-      { ...spot("ownStep", [0, 0, 0]), models: ["slab.glb", "select.glb"], step: "s2" },
+      { ...spot("ownStep", [0, 0, 0]), models: ["slab", "cut"], step: "s2" },
     ];
     const lesson = {
-      goal: { model: "goal.glb", caption: "" },
+      goal: { model: "table", caption: "" },
       steps: [
-        { id: "s1", text: "", model: "slab.glb" },
-        { id: "s2", text: "", model: "select.glb" },
-        { id: "s3", text: "", model: "goal.glb" },
+        { id: "s1", text: "", model: "slab" },
+        { id: "s2", text: "", model: "cut" },
+        { id: "s3", text: "", model: "table" },
       ],
       hotspots: [slabOnly, both, goalOnly, ownStep],
     } as unknown as Lesson;
 
     it("modelForStep gives the step's model, and the goal for a null step", () => {
-      expect(["s1", "s3", null].map((id) => modelForStep(lesson, id))).toEqual(["slab.glb", "goal.glb", "goal.glb"]);
+      expect(["s1", "s3", null].map((id) => modelForStep(lesson, id))).toEqual(["slab", "table", "table"]);
     });
 
     it("hotspotsForModel follows `models`, and without it means only the goal model", () => {
-      expect(hotspotsForModel(lesson, "slab.glb")).toEqual([slabOnly, both, ownStep]);
-      expect(hotspotsForModel(lesson, "goal.glb")).toEqual([both, goalOnly]);
+      expect(hotspotsForModel(lesson, "slab")).toEqual([slabOnly, both, ownStep]);
+      expect(hotspotsForModel(lesson, "table")).toEqual([both, goalOnly]);
     });
 
     it("stepShowing stays on the current step, then tries the finished model, the part's own step and any other", () => {
@@ -92,10 +92,9 @@ describe("hotspots", () => {
     };
     const legs = [-1, 1].flatMap((sx) => [-1, 1].map((sy) => [sx, sy]));
     const topFace = range(-1, 1, 41).flatMap((x) => range(-0.6, 0.6, 25).map((y): Vec3 => [x, y, 0.8]));
-    const SLABS = ["slab.glb", "select.glb"];
 
     it("every pick point lies on the box of each model it claims", () => {
-      for (const [model, lowest] of [["slab.glb", 0.7], ["select.glb", 0.7], ["goal.glb", 0]] as const) {
+      for (const [model, lowest] of [["slab", 0.7], ["table", 0]] as const) {
         for (const h of hotspotsForModel(lesson, model)) {
           for (const [x, y, z] of [h.at, ...(h.also ?? [])]) {
             const inside = Math.abs(x) <= 1 && Math.abs(y) <= 0.6 && z >= lowest && z <= 0.8;
@@ -105,13 +104,13 @@ describe("hotspots", () => {
       }
     });
 
-    it.each([...SLABS, "goal.glb"])("the whole top face of %s selects the table top", (model) => {
+    it.each(["slab", "table"])("the whole top face of %s selects the table top", (model) => {
       expectAll(model, topFace, "top");
     });
 
-    it.each(SLABS)("all four corner squares under %s select the corner square", (model) => {
+    it("all four corner squares under the slab select the corner square", () => {
       const across = range(0, 0.15, 7);
-      expectAll(model, legs.flatMap(([sx, sy]) => across.flatMap((dx) => across.map((dy): Vec3 => [sx * (1 - dx), sy * (0.6 - dy), 0.7]))), "square");
+      expectAll("slab", legs.flatMap(([sx, sy]) => across.flatMap((dx) => across.map((dy): Vec3 => [sx * (1 - dx), sy * (0.6 - dy), 0.7]))), "square");
     });
 
     it("the outer faces of all four legs select the leg", () => {
@@ -119,19 +118,19 @@ describe("hotspots", () => {
       const points = legs.flatMap(([sx, sy]) =>
         range(0.12, 0.58, 12).flatMap((z) => across.flatMap((d): Vec3[] => [[sx * (1 - d), sy * 0.6, z], [sx, sy * (0.6 - d), z]])),
       );
-      expectAll("goal.glb", points, "leg");
+      expectAll("table", points, "leg");
     });
 
     it("all four feet select the foot", () => {
       const across = range(0, 0.15, 4);
-      expectAll("goal.glb", legs.flatMap(([sx, sy]) => across.flatMap((dx) => across.map((dy): Vec3 => [sx * (1 - dx), sy * (0.6 - dy), 0]))), "foot");
+      expectAll("table", legs.flatMap(([sx, sy]) => across.flatMap((dx) => across.map((dy): Vec3 => [sx * (1 - dx), sy * (0.6 - dy), 0]))), "foot");
     });
 
     it("all four places where a leg meets the slab select that corner", () => {
-      expectAll("goal.glb", legs.flatMap(([sx, sy]): Vec3[] => [[sx * 0.85, sy * 0.6, 0.7], [sx, sy * 0.6, 0.7], [sx, sy * 0.45, 0.7]]), "corner");
+      expectAll("table", legs.flatMap(([sx, sy]): Vec3[] => [[sx * 0.85, sy * 0.6, 0.7], [sx, sy * 0.6, 0.7], [sx, sy * 0.45, 0.7]]), "corner");
     });
 
-    it.each([...SLABS, "goal.glb"])("the sides and underside of the slab in %s always select something", (model) => {
+    it.each(["slab", "table"])("the sides and underside of the slab in %s always select something", (model) => {
       const around = range(-1, 1, 21).flatMap((x) => range(-0.6, 0.6, 13).map((y): Vec3 => [x, y, 0.7]));
       expect(around.filter((p) => pick(model, p) === null)).toEqual([]);
     });

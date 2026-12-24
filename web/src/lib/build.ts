@@ -14,8 +14,13 @@ export interface Build {
   shapes: Record<string, number[]>;
 }
 
-type Edge = [number, number];
-type Positions = ArrayLike<number>;
+export type Edge = [number, number];
+export type Positions = ArrayLike<number>;
+/** A drawn edge and the numbers of the drawn faces that meet there. */
+export interface EdgeSides {
+  edge: Edge;
+  faces: number[];
+}
 
 const MIN_FACE_AREA = 1e-8;
 const MIN_EDGE_LENGTH = 1e-5;
@@ -78,7 +83,8 @@ export function mixPositions(a: Positions, b: Positions, t: number, out: Float32
 const difference = (positions: Positions, from: number, to: number) =>
   [0, 1, 2].map((axis) => positions[to * 3 + axis] - positions[from * 3 + axis]);
 
-function faceArea(face: number[], positions: Positions): number {
+/** Points out of the front of a face, twice as long as the face's area. */
+export function faceNormal(face: number[], positions: Positions): [number, number, number] {
   let [x, y, z] = [0, 0, 0];
   for (let i = 1; i + 1 < face.length; i++) {
     const a = difference(positions, face[0], face[i]);
@@ -87,33 +93,53 @@ function faceArea(face: number[], positions: Positions): number {
     y += a[2] * b[0] - a[0] * b[2];
     z += a[0] * b[1] - a[1] * b[0];
   }
-  return Math.hypot(x, y, z) / 2;
+  return [x, y, z];
 }
+
+const faceArea = (face: number[], positions: Positions) => Math.hypot(...faceNormal(face, positions)) / 2;
 
 /** The numbers of the faces that have an area. The others are folded and must not be drawn. */
 export function drawnFaces(build: Build, positions: Positions): number[] {
   return build.faces.flatMap((face, i) => (faceArea(face, positions) > MIN_FACE_AREA ? [i] : []));
 }
 
-/** The edges of the drawn faces, each once, as pairs of vertex numbers. */
-export function drawnEdges(build: Build, positions: Positions): Edge[] {
+/** The edges of the drawn faces, each once, with the faces on its sides. */
+export function edgeSides(build: Build, positions: Positions): EdgeSides[] {
   // A folded part has its own vertices on top of others, so compare places, not vertex numbers.
   const place = (vertex: number) =>
     [0, 1, 2].map((axis) => Math.round(positions[vertex * 3 + axis] / MIN_EDGE_LENGTH)).join();
-  const seen = new Set<string>();
-  const edges: Edge[] = [];
+  const found = new Map<string, EdgeSides>();
   for (const number of drawnFaces(build, positions)) {
     const face = build.faces[number];
     face.forEach((a, i) => {
       const b = face[(i + 1) % face.length];
       if (Math.hypot(...difference(positions, a, b)) <= MIN_EDGE_LENGTH) return;
       const key = [place(a), place(b)].sort().join("|");
-      if (seen.has(key)) return;
-      seen.add(key);
-      edges.push([a, b]);
+      const known = found.get(key);
+      if (known) known.faces.push(number);
+      else found.set(key, { edge: [a, b], faces: [number] });
     });
   }
-  return edges;
+  return [...found.values()];
+}
+
+/** The edges of the drawn faces, each once, as pairs of vertex numbers. */
+export const drawnEdges = (build: Build, positions: Positions): Edge[] => edgeSides(build, positions).map(({ edge }) => edge);
+
+/** The edges between a face that faces the eye and one that does not. `eye` is in Blender coordinates. */
+export function silhouette(build: Build, positions: Positions, sides: EdgeSides[], eye: [number, number, number]): Edge[] {
+  const faces = new Map<number, boolean>();
+  const facesEye = (number: number): boolean => {
+    let facing = faces.get(number);
+    if (facing === undefined) {
+      const face = build.faces[number];
+      const normal = faceNormal(face, positions);
+      facing = normal.reduce((sum, value, axis) => sum + value * (eye[axis] - positions[face[0] * 3 + axis]), 0) > 0;
+      faces.set(number, facing);
+    }
+    return facing;
+  };
+  return sides.filter((side) => side.faces.some(facesEye) && !side.faces.every(facesEye)).map(({ edge }) => edge);
 }
 
 /** Splits faces into triangles. `face` holds, for each triangle, the number of the face it came from. */

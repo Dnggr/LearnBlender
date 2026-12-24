@@ -7,7 +7,7 @@
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/extrude_faces.html",
     "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many low-poly props start this way, including the tables and crates that fill a tavern or an arena.",
     "goal": {
-      "model": "goal.glb",
+      "model": "table",
       "caption": "A four-legged table made from one slab, with every leg pulled out of the slab itself."
     },
     "steps": [
@@ -16,19 +16,22 @@
         "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the slab. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab appears, already selected and floating 0.7 m above the grid.",
         "key": "N",
         "menu": "View > Sidebar",
-        "model": "slab.glb"
+        "model": "slab",
+        "mode": "object"
       },
       {
         "id": "s2",
         "text": "Click the slab to make sure it is the active object, then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector at the left of the viewport header.",
         "key": "Tab",
-        "model": "slab.glb"
+        "model": "slab",
+        "mode": "edit"
       },
       {
         "id": "s3",
         "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces. The three small buttons beside the mode selector do the same job: vertex, edge, face.",
         "key": "3",
-        "model": "slab.glb"
+        "model": "slab",
+        "mode": "edit"
       },
       {
         "id": "s4",
@@ -36,34 +39,45 @@
         "key": "Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "view": "below",
-        "model": "slab.glb"
+        "model": "slab",
+        "mode": "edit"
       },
       {
         "id": "s5",
         "text": "Click one of the small square faces in a corner, then hold Shift and click the other three corners. All four small squares should be highlighted, and nothing else.",
         "key": "Shift + Left Click",
         "view": "below",
-        "model": "select.glb"
+        "model": "slab",
+        "mode": "edit",
+        "select": [
+          "feet"
+        ]
       },
       {
         "id": "s6",
         "text": "Press E, type 0.7, then press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. From straight below you won't see much change, so orbit the view by dragging with the middle mouse button to see all four legs.",
         "key": "E",
         "menu": "Face > Extrude Faces",
-        "model": "goal.glb"
+        "model": "table",
+        "mode": "edit",
+        "select": [
+          "feet"
+        ]
       },
       {
         "id": "s7",
         "text": "Press Tab again to go back to Object Mode. The table is one object, and its feet rest on the grid.",
         "key": "Tab",
-        "model": "goal.glb"
+        "model": "table",
+        "mode": "object"
       },
       {
         "id": "s8",
         "text": "With the mouse over the viewport, press F2, type Table and press Enter. Your practice table is finished. Now go to Your turn on this page and use the same moves to build something else.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
-        "model": "goal.glb"
+        "model": "table",
+        "mode": "object"
       }
     ],
     "hotspots": [
@@ -188,9 +202,12 @@
           ]
         ],
         "models": [
-          "slab.glb",
-          "select.glb",
-          "goal.glb"
+          "slab",
+          "table"
+        ],
+        "faces": [
+          "top",
+          "back_top"
         ],
         "how": "This is the starter slab, 2 m long, 1.2 m wide and 0.1 m thick. Its cut lines were made for you, and you will cut your own in the loop cut lesson. Extruding only moves the faces you select, so the top stays flat while the legs grow from the four small corner squares underneath.",
         "step": "s1"
@@ -285,6 +302,10 @@
             0.5
           ]
         ],
+        "faces": [
+          "leg_sides",
+          "feet"
+        ],
         "do": [
           "If you are in Object Mode, press Tab to enter Edit Mode.",
           "Press 3 on the number row for face select.",
@@ -321,6 +342,9 @@
             0.6,
             0
           ]
+        ],
+        "faces": [
+          "feet"
         ],
         "do": [
           "If you are in Object Mode, press Tab to enter Edit Mode.",
@@ -497,8 +521,10 @@
           ]
         ],
         "models": [
-          "slab.glb",
-          "select.glb"
+          "slab"
+        ],
+        "faces": [
+          "feet"
         ],
         "do": [
           "If you are in Object Mode, press Tab to enter Edit Mode.",
@@ -539,7 +565,7 @@
       }
     ],
     "exercise": "Now build a bench, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the slab. Load a fresh starter slab from the Blearn tab. The slab is the seat. Give it four legs 0.7 m long and, along one long edge, a backrest 0.6 m tall. Name the object Bench. Then press Check my work, and press Send to site when every check passes.",
-    "exerciseModel": "bench.glb",
+    "exerciseModel": "bench",
     "starter": "starter.blend",
     "checks": [
       {

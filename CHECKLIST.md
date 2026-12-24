@@ -75,9 +75,9 @@ Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
 Small gaps left from the task reviews:
 
 - The result-link vector test in Node does not re-encode the payload. The Python test does.
-- The sync does not fail when a lesson names a missing `.glb` or `.blend`. A web test and the solution script do. Add it before Phase 2.
+- The sync does not fail when a lesson names a missing `.blend`. Add it before Phase 2.
 - The test that checks leave the scene alone does not compare edges or edge and face selection, and there is no test with a Curve.
-- The solution script does not open `slab.glb` and `select.glb` again, checks the size but not the position of `goal.glb`, and deletes the old files before it builds.
+- The solution script deletes the old files before it builds.
 - The panel has no message for an empty lesson list, and a damaged `starter.blend` gives a raw error.
 - The verdict on `/r` is not announced to screen readers.
 - The viewer can leak if it fails halfway through starting, and does not free textures. Needed once models have textures.

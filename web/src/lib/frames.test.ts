@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { buildUrl, exerciseFrame, frameForStep } from "./frames";
+import { getLesson } from "./lessons";
+
+const lesson = getLesson("2-03-extrude")!;
+
+describe("frames", () => {
+  it("frameForStep gives the shape, mode, selection and view of a step", () => {
+    expect(frameForStep(lesson, "s5")).toEqual({ model: "slab", mode: "edit", select: ["feet"], view: "below" });
+    expect(frameForStep(lesson, "s1")).toEqual({ model: "slab", mode: "object", select: [], view: "above" });
+    expect(frameForStep(lesson, "s6")).toEqual({ model: "table", mode: "edit", select: ["feet"], view: "above" });
+  });
+
+  it("frameForStep gives the finished model for null and for a step that does not exist", () => {
+    const finished = { model: "table", mode: "object", select: [], view: "above" };
+    expect(frameForStep(lesson, null)).toEqual(finished);
+    expect(frameForStep(lesson, "s99")).toEqual(finished);
+  });
+
+  it("exerciseFrame shows what the exercise asks for, or is null when the lesson has no model of it", () => {
+    expect(exerciseFrame(lesson)).toEqual({ model: "bench", mode: "object", select: [], view: "above" });
+    expect(exerciseFrame({ ...lesson, exerciseModel: undefined })).toBeNull();
+  });
+
+  it("buildUrl points at the lesson's build.json", () => {
+    expect(buildUrl(lesson)).toBe("/lessons/2-03-extrude/build.json");
+  });
+});

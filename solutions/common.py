@@ -36,23 +36,6 @@ def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def export_glb(path: Path, objects: list):
-    """Write only the given objects to a binary glTF file, Y up."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    for obj in bpy.context.view_layer.objects:
-        obj.select_set(obj in objects)
-    bpy.ops.export_scene.gltf(
-        filepath=str(path),
-        export_format="GLB",
-        use_selection=True,
-        export_yup=True,
-        export_apply=True,
-        export_cameras=False,
-        export_lights=False,
-        export_animations=False,
-    )
-
-
 def export_build(path: Path, mesh, shapes: dict, groups: dict):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -200,7 +183,7 @@ def _describe_starter(path: Path) -> list:
 
 
 def lesson_models(lesson: dict) -> set[str]:
-    """Every model file the steps and the goal show. These are the ones with hotspots."""
+    """Every shape the steps and the goal show. These are the ones with hotspots."""
     return {lesson["goal"]["model"], *(step["model"] for step in lesson["steps"])}
 
 
@@ -229,7 +212,7 @@ def assert_only_failure(lesson: dict, what: str, rule: str, detail: str) -> str:
 
 
 def assert_hotspots_on_surface(lesson: dict, model: str, obj, max_distance: float = 0.05) -> int:
-    """Check the hotspots that claim `model`, the file that shows `obj`. Returns how many.
+    """Check the hotspots that claim `model`, the shape that `obj` has. Returns how many.
 
     Each one and its extra pick points must sit on `obj`, or markers float and clicks miss.
     """

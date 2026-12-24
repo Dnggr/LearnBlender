@@ -1,11 +1,17 @@
 import generated from "../generated/lessons.json";
+import type { Mode } from "./frames";
 
 export interface Step {
   id: string;
   text: string;
   key?: string;
   menu?: string;
+  /** a shape in the lesson's build.json */
   model: string;
+  /** the mode Blender is in at the end of the step */
+  mode: Mode;
+  /** groups of faces that are selected, only in Edit Mode */
+  select?: string[];
   /** where the camera starts; left out means from above */
   view?: "below";
 }
@@ -17,8 +23,10 @@ export interface Hotspot {
   at: [number, number, number];
   /** more points that select this hotspot when clicked, without a dot of their own */
   also?: [number, number, number][];
-  /** the model files this hotspot is true for; left out means only the goal model */
+  /** the shapes this hotspot is true for; left out means only the goal model */
   models?: string[];
+  /** the groups of faces that are this part */
+  faces?: string[];
   /** 1 to 5 short actions that make this part, shown before `how` */
   do?: string[];
   /** with `do`, the reason behind it; without, the whole explanation */
@@ -48,7 +56,7 @@ export interface Lesson {
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];
   exercise: string;
-  /** a model of what the exercise asks for */
+  /** the shape of what the exercise asks for */
   exerciseModel?: string;
   starter?: string;
   checks: Check[];
@@ -60,8 +68,6 @@ export interface Lesson {
 export const LESSONS = generated as unknown as Lesson[];
 
 export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
-
-export const modelUrl = (lesson: Lesson, file: string): string => `/lessons/${lesson.id}/${file}`;
 
 /** The thing the exercise asks for, such as "bench": the object its checks look for, in lower case. */
 export const exerciseName = (lesson: Lesson): string => {

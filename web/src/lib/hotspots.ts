@@ -2,7 +2,7 @@ import type { Hotspot, Lesson } from "./lessons";
 
 export type Vec3 = [number, number, number];
 
-/** Blender is Z up; the exported .glb files and three.js are Y up. */
+/** Blender is Z up; three.js is Y up. */
 export const blenderToThree = ([x, y, z]: Vec3): Vec3 => [x, z, 0 - y];
 
 /** The hotspot with a pick point (`at` or `also`) closest to a point in three.js space, or null if none is within maxDistance. */
@@ -22,11 +22,11 @@ export function nearestHotspot(point: Vec3, hotspots: Hotspot[], maxDistance: nu
   return nearest;
 }
 
-/** The model file shown for a step. A null step is the finished model. */
+/** The shape shown for a step. A null step is the finished model. */
 export const modelForStep = (lesson: Lesson, stepId: string | null): string =>
   lesson.steps.find((s) => s.id === stepId)?.model ?? lesson.goal.model;
 
-/** The hotspots that are true for a model file. */
+/** The hotspots that are true for a shape. */
 export const hotspotsForModel = (lesson: Lesson, model: string): Hotspot[] =>
   lesson.hotspots.filter((h) => (h.models ?? [lesson.goal.model]).includes(model));
 

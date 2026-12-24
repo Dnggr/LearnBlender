@@ -19,12 +19,19 @@ const isFileName = (value, extension) =>
   isText(value) && /^[\w.-]+$/.test(value) && value.endsWith(extension);
 /** The most lines a hotspot's `do` can have. */
 const MAX_ACTIONS = 5;
+/** What a shape or a group of faces in a build.json can be called. */
+const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
+/** The modes a step can be in. */
+const STEP_MODES = ["object", "edit"];
 /** Camera positions a step can ask for. Leaving `view` out means the default one. */
 const STEP_VIEWS = ["below"];
 const isPoint = (value) =>
   Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
-/** Returns every problem found in a lesson. An empty array means it is valid. */
+/**
+ * Returns every problem found in a lesson on its own. An empty array means it is valid.
+ * `validateLessonBuild` checks what it says about its build.json.
+ */
 export function validateLesson(lesson) {
   if (lesson === null || typeof lesson !== "object" || Array.isArray(lesson)) {
     return ["lesson must be a JSON object"];
@@ -39,7 +46,7 @@ export function validateLesson(lesson) {
   const optionalText = (object, where, keys) =>
     requireText(object, where, keys.filter((key) => object?.[key] !== undefined));
   const requireModel = (value, where) => {
-    if (!isFileName(value, ".glb")) problems.push(`${where} must be a .glb file name`);
+    if (!isShapeName(value)) problems.push(`${where} must be a shape name made of a-z, 0-9 and _`);
   };
   const requireList = (key) => {
     if (Array.isArray(lesson[key]) && lesson[key].length > 0) return lesson[key];
@@ -94,7 +101,7 @@ export function validateLesson(lesson) {
     }
     if (hotspot?.models !== undefined) {
       if (!Array.isArray(hotspot.models) || hotspot.models.length === 0) {
-        problems.push(`${where}models must be a non-empty list of model files`);
+        problems.push(`${where}models must be a non-empty list of shape names`);
       } else {
         for (const model of hotspot.models.filter((name) => !usedModels.includes(name))) {
           problems.push(`${where}models names ${JSON.stringify(model)}, which no step or goal of this lesson shows`);
@@ -189,6 +196,43 @@ export function validateBuild(build) {
   return problems;
 }
 
+/**
+ * Returns every problem in how a valid lesson uses its valid build.json: the shapes and groups of faces
+ * it names, and the mode of each step, which decides whether faces can be selected.
+ */
+export function validateLessonBuild(lesson, build) {
+  const problems = [];
+  const requireShape = (name, where) => {
+    if (!Object.hasOwn(build.shapes, name)) problems.push(`${where} names the shape ${JSON.stringify(name)}, which build.json does not have`);
+  };
+  const requireGroups = (names, where) => {
+    if (!Array.isArray(names) || names.length === 0) {
+      problems.push(`${where} must be a non-empty list of face groups`);
+      return;
+    }
+    for (const name of names.filter((group) => !Object.hasOwn(build.groups, group))) {
+      problems.push(`${where} names the group ${JSON.stringify(name)}, which build.json does not have`);
+    }
+  };
+
+  requireShape(lesson.goal.model, "goal.model");
+  if (lesson.exerciseModel !== undefined) requireShape(lesson.exerciseModel, "exerciseModel");
+  for (const step of lesson.steps) {
+    const where = `step "${step.id}": `;
+    requireShape(step.model, `${where}model`);
+    if (!STEP_MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${STEP_MODES.join(", ")}`);
+    if (step.select === undefined) continue;
+    if (step.mode === "object") problems.push(`${where}select has no meaning in Object Mode`);
+    else requireGroups(step.select, `${where}select`);
+  }
+  for (const hotspot of lesson.hotspots) {
+    const where = `hotspot "${hotspot.id}": `;
+    for (const model of hotspot.models ?? []) requireShape(model, `${where}models`);
+    if (hotspot.faces !== undefined) requireGroups(hotspot.faces, `${where}faces`);
+  }
+  return problems;
+}
+
 const toJson = (value) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
 
 /** Every file below root/dir, as forward-slash paths relative to root. */
@@ -201,18 +245,21 @@ function listFiles(root, dir) {
   });
 }
 
-/** The problems in a lesson's build.json, each with the file's path. A lesson may have no such file. */
-function buildProblems(root, lessonId) {
-  const relative = `lessons/assets/${lessonId}/build.json`;
+/** The problems in a valid lesson's build.json and in how the lesson uses it, each with the path of the file to change. */
+function buildProblems(root, lesson) {
+  const relative = `lessons/assets/${lesson.id}/build.json`;
   const file = path.join(root, relative);
-  if (!fs.existsSync(file)) return [];
+  if (!fs.existsSync(file)) return [`${relative}: the file is missing (run "npm run solutions")`];
+  let build;
   let found;
   try {
-    found = validateBuild(JSON.parse(fs.readFileSync(file, "utf8")));
+    build = JSON.parse(fs.readFileSync(file, "utf8"));
+    found = validateBuild(build);
   } catch (error) {
     found = [error.message];
   }
-  return found.map((problem) => `${relative}: ${problem}`);
+  if (found.length > 0) return found.map((problem) => `${relative}: ${problem}`);
+  return validateLessonBuild(lesson, build).map((problem) => `lessons/${lesson.id}.json: ${problem}`);
 }
 
 /** Reads and validates every lesson and its build.json, throwing one error that lists all problems. */
@@ -234,7 +281,7 @@ function readLessons(root) {
       found.push(`id "${lesson.id}" does not match the file name`);
     }
     problems.push(...found.map((problem) => `lessons/${name}: ${problem}`));
-    if (found.length === 0) problems.push(...buildProblems(root, lesson.id));
+    if (found.length === 0) problems.push(...buildProblems(root, lesson));
     lessons.push({ lesson, source });
   }
   if (problems.length > 0) throw new Error(`Invalid lessons:\n${problems.join("\n")}`);
@@ -263,7 +310,7 @@ function expectedOutputs(root) {
     if (!fs.existsSync(assets)) continue;
     for (const name of fs.readdirSync(assets)) {
       const read = () => fs.readFileSync(path.join(assets, name));
-      if (name.endsWith(".glb") || name === "build.json") {
+      if (name === "build.json") {
         outputs.set(`${SITE_ASSETS}/${lesson.id}/${name}`, read());
       }
       if (name.endsWith(".blend")) {

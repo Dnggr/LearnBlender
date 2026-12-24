@@ -6,7 +6,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { DOWNLOADS, hashExtension, ZIP_FILES_LIST } from "./extension-zip.mjs";
-import { syncLessons, validateBuild, validateLesson } from "./sync-lessons.mjs";
+import { syncLessons, validateBuild, validateLesson, validateLessonBuild } from "./sync-lessons.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LESSON_ID = "2-03-extrude";
@@ -14,6 +14,7 @@ const SITE_JSON = "web/src/generated/lessons.json";
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const realLesson = () => readJson(path.join(repoRoot, "lessons", `${LESSON_ID}.json`));
+const realBuild = () => readJson(path.join(repoRoot, "lessons/assets", LESSON_ID, "build.json"));
 
 function write(root, relative, content) {
   const file = path.join(root, relative);
@@ -21,9 +22,11 @@ function write(root, relative, content) {
   fs.writeFileSync(file, content);
 }
 
+/** A lesson with its build.json, as every lesson must have. */
 function writeLesson(root, overrides = {}) {
   const lesson = { ...realLesson(), ...overrides };
   write(root, `lessons/${lesson.id}.json`, JSON.stringify(lesson, null, 2));
+  write(root, `lessons/assets/${lesson.id}/build.json`, `${JSON.stringify(realBuild())}\n`);
   return lesson;
 }
 
@@ -82,13 +85,13 @@ test("validateLesson reports extra pick points that are not lists of 3 numbers",
 
 test("validateLesson accepts the models a hotspot is valid on, or none", () => {
   const lesson = realLesson();
-  lesson.hotspots[1].models = ["slab.glb", "goal.glb"];
+  lesson.hotspots[1].models = ["slab", "table"];
   delete lesson.hotspots[0].models;
   assert.deepEqual(validateLesson(lesson), []);
 });
 
 test("validateLesson reports hotspot models that the lesson does not show", () => {
-  for (const models of ["goal.glb", null, [], ["other.glb"], ["goal.glb", 3]]) {
+  for (const models of ["table", null, [], ["other"], ["table", 3]]) {
     const lesson = realLesson();
     lesson.hotspots[1].models = models;
     const problems = validateLesson(lesson);
@@ -126,17 +129,17 @@ test("validateLesson reports an unknown view", () => {
 });
 
 test("validateLesson accepts a model for the exercise, or none", () => {
-  const lesson = { ...realLesson(), exerciseModel: "bench.glb" };
+  const lesson = { ...realLesson(), exerciseModel: "bench" };
   assert.deepEqual(validateLesson(lesson), []);
   delete lesson.exerciseModel;
   assert.deepEqual(validateLesson(lesson), []);
 });
 
-test("validateLesson reports an exerciseModel that is not a .glb file name", () => {
-  for (const exerciseModel of [5, "", null, "bench", "bench.blend"]) {
+test("validateLesson reports an exerciseModel that is not a shape name", () => {
+  for (const exerciseModel of [5, "", null, "bench.glb", "Bench", "the bench"]) {
     const problems = validateLesson({ ...realLesson(), exerciseModel });
     assert.equal(problems.length, 1, JSON.stringify(exerciseModel));
-    assert.match(problems[0], /^exerciseModel must be a \.glb file name/);
+    assert.match(problems[0], /^exerciseModel must be a shape name/);
   }
 });
 
@@ -188,6 +191,46 @@ test("validateBuild reports a value that is not an object", () => {
   }
 });
 
+test("validateLessonBuild accepts the real lesson with its build", () => {
+  assert.deepEqual(validateLessonBuild(realLesson(), realBuild()), []);
+});
+
+test("validateLessonBuild reports one problem that names the step, hotspot or field", () => {
+  const cases = [
+    ["a step's shape", (lesson) => { lesson.steps[0].model = "chair"; }, /step "s1".*"chair"/],
+    ["the goal's shape", (lesson) => { lesson.goal.model = "chair"; }, /goal\.model.*"chair"/],
+    ["a name every object has", (lesson) => { lesson.steps[0].model = "constructor"; }, /step "s1".*"constructor"/],
+    ["an unknown group", (lesson) => { lesson.steps[4].select = ["feet", "hands"]; }, /step "s5".*"hands"/],
+    ["a select that is not a list", (lesson) => { lesson.steps[4].select = "feet"; }, /step "s5".*select must be/],
+    ["an empty select", (lesson) => { lesson.steps[4].select = []; }, /step "s5".*select must be/],
+    ["select in Object Mode", (lesson) => { lesson.steps[0].select = ["feet"]; }, /step "s1".*select.*Object Mode/],
+    ["no mode", (lesson) => { delete lesson.steps[2].mode; }, /step "s3".*mode must be/],
+    ["a wrong mode", (lesson) => { lesson.steps[2].mode = "sculpt"; }, /step "s3".*mode must be/],
+    ["an unknown group of a part", (lesson) => { lesson.hotspots[1].faces = ["hands"]; }, /hotspot "leg".*faces.*"hands"/],
+    ["faces that is not a list", (lesson) => { lesson.hotspots[1].faces = "feet"; }, /hotspot "leg".*faces must be/],
+    ["an unknown shape of a part", (lesson) => { lesson.hotspots[0].models = ["slab", "chair"]; }, /hotspot "top".*models.*"chair"/],
+    ["the exercise's shape", (lesson) => { lesson.exerciseModel = "chair"; }, /exerciseModel.*"chair"/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const lesson = realLesson();
+    spoil(lesson);
+    const problems = validateLessonBuild(lesson, realBuild());
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
+test("syncLessons reports a lesson without a build.json, and one that names a shape it does not have", (t) => {
+  const root = tempRoot(t);
+  const lesson = writeLesson(root);
+  lesson.steps[0].model = "chair";
+  write(root, `lessons/${LESSON_ID}.json`, JSON.stringify(lesson));
+  assert.throws(() => syncLessons({ root }), /lessons\/2-03-extrude\.json: step "s1".*"chair"/);
+  fs.rmSync(path.join(root, "lessons/assets"), { recursive: true });
+  assert.throws(() => syncLessons({ root }), /assets\/2-03-extrude\/build\.json: .*missing.*npm run solutions/);
+  assert.ok(!fs.existsSync(path.join(root, "web")));
+});
+
 test("syncLessons throws one error listing every problem and writes nothing", (t) => {
   const root = tempRoot(t);
   writeLesson(root, { id: "1-01-a", hints: [] });
@@ -209,31 +252,20 @@ test("syncLessons writes lessons.json sorted by level then order", (t) => {
   assert.deepEqual(ids, ["c", "b", "a"]);
 });
 
-test("syncLessons copies .glb to web/public and .blend to the extension, not the other way round", (t) => {
+test("syncLessons copies build.json to web/public and .blend to the extension, byte for byte, and nothing else", (t) => {
   const root = tempRoot(t);
   writeLesson(root);
-  const glb = Buffer.from([0x67, 0x6c, 0x54, 0x46, 0xff, 0x00, 0x0d, 0x0a]);
   const blend = Buffer.from([0x42, 0x4c, 0x00, 0xfe]);
-  write(root, `lessons/assets/${LESSON_ID}/goal.glb`, glb);
   write(root, `lessons/assets/${LESSON_ID}/starter.blend`, blend);
+  write(root, `lessons/assets/${LESSON_ID}/old.glb`, "glb");
   syncLessons({ root });
   const web = path.join(root, "web/public/lessons", LESSON_ID);
   const extension = path.join(root, "extension/blearn/lessons/assets", LESSON_ID);
-  assert.deepEqual(fs.readdirSync(web), ["goal.glb"]);
+  assert.deepEqual(fs.readdirSync(web), ["build.json"]);
   assert.deepEqual(fs.readdirSync(extension), ["starter.blend"]);
-  assert.deepEqual(fs.readFileSync(path.join(web, "goal.glb")), glb);
+  const source = path.join(root, "lessons/assets", LESSON_ID, "build.json");
+  assert.deepEqual(fs.readFileSync(path.join(web, "build.json")), fs.readFileSync(source));
   assert.deepEqual(fs.readFileSync(path.join(extension, "starter.blend")), blend);
-});
-
-test("syncLessons copies build.json to web/public byte for byte, and not to the extension", (t) => {
-  const root = tempRoot(t);
-  writeLesson(root);
-  const source = `${JSON.stringify(smallBuild())}\n`;
-  write(root, `lessons/assets/${LESSON_ID}/build.json`, source);
-  const copy = `web/public/lessons/${LESSON_ID}/build.json`;
-  const { changed } = syncLessons({ root });
-  assert.deepEqual(changed.filter((file) => file.endsWith("build.json")), [copy]);
-  assert.equal(fs.readFileSync(path.join(root, copy), "utf8"), source);
 });
 
 test("syncLessons names the lesson whose build.json is invalid and writes nothing", (t) => {
@@ -267,12 +299,13 @@ test("syncLessons rejects a siteUrl that a browser can't open", (t) => {
   }
 });
 
-test("syncLessons works when a lesson has no assets folder yet", (t) => {
+test("syncLessons works when a lesson has no starter file yet", (t) => {
   const root = tempRoot(t);
   writeLesson(root);
   assert.deepEqual(syncLessons({ root }).changed.sort(), [
     "extension/blearn/config.json",
     `extension/blearn/lessons/${LESSON_ID}.json`,
+    `web/public/lessons/${LESSON_ID}/build.json`,
     SITE_JSON,
   ]);
   assert.deepEqual(syncLessons({ root }).changed, []);
@@ -292,7 +325,6 @@ test("syncLessons removes a copied lesson whose source was deleted", (t) => {
   const root = tempRoot(t);
   writeLesson(root, { id: "keep" });
   writeLesson(root, { id: "gone" });
-  write(root, "lessons/assets/gone/goal.glb", "glb");
   write(root, "lessons/assets/gone/starter.blend", "blend");
   syncLessons({ root });
   fs.rmSync(path.join(root, "lessons/gone.json"));
@@ -301,7 +333,7 @@ test("syncLessons removes a copied lesson whose source was deleted", (t) => {
   const stale = [
     "extension/blearn/lessons/assets/gone/starter.blend",
     "extension/blearn/lessons/gone.json",
-    "web/public/lessons/gone/goal.glb",
+    "web/public/lessons/gone/build.json",
     SITE_JSON,
   ];
   assert.deepEqual(syncLessons({ root, check: true }).changed.sort(), stale);

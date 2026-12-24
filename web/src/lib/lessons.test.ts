@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { exerciseName, getLesson, LESSONS, lessonNumber, modelUrl } from "./lessons";
+import { parseBuild } from "./build";
+import { buildUrl } from "./frames";
+import { exerciseName, getLesson, LESSONS, lessonNumber } from "./lessons";
 
 const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
 const sourceDir = fileURLToPath(new URL("../../../lessons", import.meta.url));
@@ -22,20 +24,20 @@ describe("lessons", () => {
     }
   });
 
-  it("every model named by a lesson exists in public/lessons/<id>/", () => {
+  it("every shape and group of faces named by a lesson is in its build.json", () => {
     for (const lesson of LESSONS) {
+      const build = parseBuild(JSON.parse(readFileSync(publicDir + buildUrl(lesson), "utf8")));
       const exercise = lesson.exerciseModel ? [lesson.exerciseModel] : [];
-      for (const file of [lesson.goal.model, ...lesson.steps.map((s) => s.model), ...exercise]) {
-        const url = modelUrl(lesson, file);
-        expect(url).toBe(`/lessons/${lesson.id}/${file}`);
-        expect(existsSync(publicDir + url), url).toBe(true);
-      }
+      const models = [lesson.goal.model, ...lesson.steps.map((s) => s.model), ...lesson.hotspots.flatMap((h) => h.models ?? []), ...exercise];
+      for (const model of models) expect(Object.keys(build.shapes), lesson.id).toContain(model);
+      const groups = [...lesson.steps.flatMap((s) => s.select ?? []), ...lesson.hotspots.flatMap((h) => h.faces ?? [])];
+      for (const group of groups) expect(Object.keys(build.groups), lesson.id).toContain(group);
     }
   });
 
   it("2-03 shows a different model for the exercise than for the steps", () => {
     const lesson = getLesson("2-03-extrude")!;
-    expect(lesson.exerciseModel).toBe("bench.glb");
+    expect(lesson.exerciseModel).toBe("bench");
     expect([lesson.goal.model, ...lesson.steps.map((s) => s.model)]).not.toContain(lesson.exerciseModel);
   });
 

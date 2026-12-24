@@ -1,4 +1,4 @@
-"""Builds the table and the bench of lesson 2-03, proves its checks work and exports its models.
+"""Builds the table and the bench of lesson 2-03, proves its checks work and exports its shapes.
 
 The steps build the table. The exercise asks for the bench, so the table must fail it.
 
@@ -20,13 +20,10 @@ import common  # noqa: E402
 
 LESSON_ID = "2-03-extrude"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
-MAX_GLB_BYTES = 200_000
 MAX_BUILD_BYTES = 60_000
 
 LEG_LENGTH = 0.7
 BACKREST_HEIGHT = 0.6
-TABLE_SIZE = (2.0, 1.2, 0.8)
-BENCH_SIZE = (2.0, 1.2, 1.4)
 # Point and normal of each cut that turns the slab into a 3x3 grid.
 CUTS = (
     ((-0.85, 0, 0), (1, 0, 0)),
@@ -37,7 +34,6 @@ CUTS = (
 
 # Linear RGBA.
 WOOD = (0.60, 0.38, 0.19, 1.0)
-ORANGE = (1.0, 0.16, 0.0, 1.0)
 
 THREE_LEGS_DETAIL = "Rests on 3 places, needs 4"
 FLAT_TOP_DETAIL = (
@@ -86,19 +82,6 @@ def corner_faces(faces):
     if len(corners) != 4:
         common.fail(f"found {len(corners)} corner faces under the slab, expected 4")
     return corners
-
-
-def build_selected_slab():
-    """The slab with its four corner faces picked out in orange."""
-    slab = build_slab()
-    slab.data.materials.append(add_material("Selected", ORANGE))
-    bm = bmesh.new()
-    bm.from_mesh(slab.data)
-    for face in corner_faces(bm.faces):
-        face.material_index = 1
-    bm.to_mesh(slab.data)
-    bm.free()
-    return slab
 
 
 def extrude_legs(bm, legs):
@@ -172,6 +155,13 @@ def build_bench(legs):
     return bench
 
 
+# The lesson's shapes, as Blender builds them. The export and the hotspots are checked against these.
+MODELS = {
+    "slab": build_slab,
+    "table": lambda: build_table(legs=4),
+    "bench": lambda: build_bench(legs=4),
+}
+
 # The parts of the finished bench, by the normal and the centre of a face.
 GROUPS = {
     "top": lambda normal, center: normal.z > 0.99 and center.y < 0.45,
@@ -230,17 +220,12 @@ def export_shapes(path):
         common.fail(f"{path.name} is {len(written)} bytes, the limit is {MAX_BUILD_BYTES}")
 
     build = json.loads(written)
-    expected = {
-        "slab": build_slab,
-        "table": lambda: build_table(legs=4),
-        "bench": lambda: build_bench(legs=4),
-    }
-    if build["shapes"].keys() != expected.keys():
-        common.fail(f"no proof for the shapes {sorted(build['shapes'].keys() ^ expected.keys())}")
+    if build["shapes"].keys() != MODELS.keys():
+        common.fail(f"no proof for the shapes {sorted(build['shapes'].keys() ^ MODELS.keys())}")
     proofs = [
         f"shape {name} equals Blender's: "
         f"{common.assert_shape_matches(build, name, build_model().data)} faces"
-        for name, build_model in expected.items()
+        for name, build_model in MODELS.items()
     ]
     sizes = ", ".join(f"{name} {len(faces)}" for name, faces in build["groups"].items())
     return [
@@ -273,79 +258,31 @@ def prove_checks(lesson):
     return proofs
 
 
-def check_files_exist(lesson):
-    """Every file the lesson names must exist. Returns those names."""
-    names = sorted(
-        {*common.lesson_models(lesson), lesson["exerciseModel"], lesson["starter"]}
-    )
-    missing = [name for name in names if not (ASSETS / name).is_file()]
-    if missing:
-        common.fail(f"missing from {ASSETS}: {', '.join(missing)}")
-    return names
-
-
-def check_import(file, expected_size):
-    """Import a model again: one mesh, with the size it should have."""
-    common.reset_scene()
-    bpy.ops.import_scene.gltf(filepath=str(ASSETS / file))
-    bpy.context.view_layer.update()
-    names = [obj.name for obj in bpy.data.objects]
-    if len(names) != 1 or bpy.data.objects[0].type != "MESH":
-        common.fail(f"{file} should hold one mesh, found {names}")
-    size = tuple(bpy.data.objects[0].dimensions)
-    if any(abs(got - want) > 0.001 for got, want in zip(size, expected_size)):
-        common.fail(f"{file} measures {size}, expected {expected_size}")
-    width, depth, height = size
-    return f"{file} imports as one mesh: {width:.3f} x {depth:.3f} x {height:.3f} m"
-
-
-# What the model of each step and the goal shows. Hotspots are checked against these.
-MODELS = {
-    "slab.glb": build_slab,
-    "select.glb": build_selected_slab,
-    "goal.glb": lambda: build_table(legs=4),
-}
-
-
 def check_hotspots(lesson):
-    """Returns how many hotspots each model has."""
-    unknown = common.lesson_models(lesson) - MODELS.keys()
+    """Returns how many hotspots each shape in the steps and the goal has."""
+    shown = common.lesson_models(lesson)
+    unknown = {*shown, lesson["exerciseModel"]} - MODELS.keys()
     if unknown:
-        common.fail(f"no geometry to check hotspots on for: {', '.join(sorted(unknown))}")
+        common.fail(f"the lesson names shapes that are not built: {', '.join(sorted(unknown))}")
     return {
-        model: common.assert_hotspots_on_surface(lesson, model, build())
-        for model, build in MODELS.items()
+        model: common.assert_hotspots_on_surface(lesson, model, MODELS[model]())
+        for model in sorted(shown)
     }
 
 
 def main():
     lesson = common.load_lesson(LESSON_ID)
-    starter = ASSETS / "starter.blend"
+    starter = ASSETS / lesson["starter"]
     old_starter = starter.read_bytes() if starter.exists() else None
     # Old exports would hide a file this script no longer writes.
     for old in ASSETS.glob("*"):
         old.unlink()
 
-    slab = build_slab()
-    common.export_glb(ASSETS / "slab.glb", [slab])
-    common.save_starter(starter, [slab])
+    common.save_starter(starter, [build_slab()])
     kept_starter = common.keep_if_same(starter, old_starter)
-    common.export_glb(ASSETS / "select.glb", [build_selected_slab()])
-
-    common.export_glb(ASSETS / "goal.glb", [build_table(legs=4)])
-    common.export_glb(ASSETS / lesson["exerciseModel"], [build_bench(legs=4)])
-    proofs = [*export_shapes(ASSETS / "build.json"), *prove_checks(lesson)]
+    build_file = ASSETS / "build.json"
+    proofs = [*export_shapes(build_file), *prove_checks(lesson)]
     on_surface = check_hotspots(lesson)
-
-    names = check_files_exist(lesson)
-    imports = [
-        check_import("goal.glb", TABLE_SIZE),
-        check_import(lesson["exerciseModel"], BENCH_SIZE),
-    ]
-    sizes = {name: (ASSETS / name).stat().st_size for name in names}
-    for name, size in sizes.items():
-        if name.endswith(".glb") and size > MAX_GLB_BYTES:
-            common.fail(f"{name} is {size} bytes, the limit is {MAX_GLB_BYTES}")
 
     print(f"\nLesson {LESSON_ID}")
     print("  the starter is saved with nothing selected")
@@ -353,11 +290,8 @@ def main():
         print(f"  {proof}")
     for model, count in on_surface.items():
         print(f"  hotspots on the surface of {model}: {count}")
-    for line in imports:
-        print(f"  {line}")
-    for name, size in sizes.items():
-        action = "kept" if name == starter.name and kept_starter else "wrote"
-        print(f"  {action} {name}: {size} bytes")
+    print(f"  {'kept' if kept_starter else 'wrote'} {starter.name}: {starter.stat().st_size} bytes")
+    print(f"  wrote {build_file.name}: {build_file.stat().st_size} bytes")
 
 
 main()

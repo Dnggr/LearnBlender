@@ -208,3 +208,21 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - `npm run solutions` passes on both Blender versions and writes the same `build.json` bytes on each. The `.glb` files saved by 5.3.1 are the same as before.
 - The lesson page was opened in Chrome at 1280 x 800 and 360 x 740: it loads as before with no console errors.
 - Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: Blender look, task 2, the viewer
+
+**Built**
+
+- The lesson's 3D viewer draws `build.json` the way Blender draws a mesh: flat grey faces, dark edges, a grid floor with a red X line and a green Y line. Edit Mode steps show black points and orange selected faces. Object Mode steps show the orange outline.
+- Every step names its mode (`mode`) and what is selected (`select`), and a part names its faces (`faces`), which turn orange while its card is open. A label in the viewer says Object Mode or Edit Mode.
+- A ghost of the finished shape in dashes on the steps that don't have it yet.
+- Tools on the left edge: Wire, Ghost and the four views, which fold into one View button under 1024 px. Play is there but does nothing yet. Choosing a view now glides, and jumps with reduced motion.
+- A hint line under the picture instead of the two paragraphs. It also says when the model is loading.
+- The `.glb` files are gone from the lesson, the site and the solution script. `npm run sync` now fails when a lesson has no `build.json`, or names a shape or a group of faces it does not have.
+- A model file that is damaged says it could not be shown. One that can't be downloaded has Try again, as before.
+
+**Tested**
+
+- 36 root tests, 111 web tests and 73 extension tests (Blender 5.3.1 and 5.2.6 LTS, background mode) pass. Lint and the production build are clean. `npm run solutions` writes the same `build.json` on both versions. The zip was rebuilt with 5.3.1.
+- The production build was driven in Chrome at 1280 x 800, 360 x 740 and 360 x 640: every step, the bench, open parts, each tool, a blocked, damaged and slow download, lost WebGL contexts, no WebGL, reduced motion, and the View button from the keyboard. The tools were also checked in seven other window sizes.
+- Not tested: a real phone, Safari and Firefox.
