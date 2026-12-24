@@ -6,14 +6,16 @@
     "checker.py": "fc0e694555a018e1e15f98636be9c92732fd3d37ed5172943138590eea3b4349",
     "config.json": "e8ce4a3d375dfd8544887422b0299ae8a63af64ee6d45f913e2a08699e71fb84",
     "lessons.py": "d29a90f70303b6b8ab2f10874372e49b5fe3868ea6ad93ea8c97f70fd9dcae0f",
+    "lessons/2-02-select-loops.json": "62af821f1b168f1afd3e6f2847158b7f37e706b237718d33190075c3881bc9cd",
     "lessons/2-03-extrude.json": "965b741aa313e033ffe36b2d090a3dd195acff8bbdbdb97be048aa8ec22cfbb7",
     "lessons/2-04-inset.json": "bc62736d16269000f289d3c4c25f8238f339686f7f53ac99c2cb71b4a047faa1",
     "lessons/2-05-loop-cut.json": "3b326bfb542c7a557e92b1dcb052cbbd493cd70baecb547e49ce722248265508",
+    "lessons/assets/2-02-select-loops/starter.blend": "0208cbed5ed478d9913f3403ff77261766204d04005827603a0b2113caab27a6",
     "lessons/assets/2-03-extrude/starter.blend": "1474b503defea8ebc2cb668bf0d343e6ab239d90289139d8f7fdcbd3745df345",
     "lessons/assets/2-04-inset/starter.blend": "50337d840d4dc7a05638541b9305bd49735f5d2a3163db985bca3605fc21c5e3",
     "lessons/assets/2-05-loop-cut/starter.blend": "43f5f2b0cd607b2047438e223b9421a8572164e182d8e6c9d2cd37f26771cb50",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rules.py": "452c9e2c83f1a7b4444e15e261f6a652cb339145cb49881650c87c07737f4f83",
+    "rules.py": "5df2209fe8b4a7fc025e9a1d28d019cfd6cca0c8eef3a11f40e1db1a3b631da6",
     "ui.py": "5d4734d185b5ddd03f199b950c1c4d5b1f3e57b3bcf0f0c9611311af4029c838"
   }
 }
