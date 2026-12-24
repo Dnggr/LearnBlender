@@ -195,3 +195,60 @@ def push_in(bm, faces, depth):
     for vert in (item for item in pushed if isinstance(item, bmesh.types.BMVert)):
         vert.co.y += depth
     bm.normal_update()
+
+
+# The stone of the 2-06 starter file: 1.2 by 0.8 and 0.4 high, standing on the floor.
+BLOCK_SIZE = (1.2, 0.8, 0.4)
+# Which edges of the stone to bevel, by the two ends of an edge.
+BLOCK_EDGES = {
+    "all": lambda a, b: True,
+    "none": lambda a, b: False,
+    "top": lambda a, b: a.z > 0.39 and b.z > 0.39,
+    "front top": lambda a, b: a.z > 0.39 and b.z > 0.39 and a.y < 0 and b.y < 0,
+    "upright": lambda a, b: abs(a.z - b.z) > 0.1,
+}
+
+
+def make_block(
+    edges="all",
+    width=0.1,
+    segments=1,
+    affect="EDGES",
+    name="Block",
+    location=(0, 0, 0),
+    rotation=(0, 0, 0),
+    scale=(1, 1, 1),
+):
+    """A stone block with some of its edges bevelled as Ctrl + B does. `edges` is a key of BLOCK_EDGES."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for vert in bm.verts:
+        x, y, z = vert.co
+        vert.co = (x * BLOCK_SIZE[0], y * BLOCK_SIZE[1], (z + 0.5) * BLOCK_SIZE[2])
+    bevel(bm, [edge for edge in bm.edges if BLOCK_EDGES[edges](*(v.co for v in edge.verts))], width, segments, affect)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler = rotation
+    obj.scale = scale
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+def bevel(bm, edges, width, segments=1, affect="EDGES"):
+    """Bevel edges, or with `affect` "VERTICES" their ends, with the settings the tool starts with."""
+    geometry = {vert for edge in edges for vert in edge.verts} if affect == "VERTICES" else edges
+    if geometry:
+        bmesh.ops.bevel(
+            bm,
+            geom=list(geometry),
+            offset=width,
+            offset_type="OFFSET",
+            segments=segments,
+            profile=0.5,
+            affect=affect,
+            clamp_overlap=False,
+        )
+    bm.normal_update()

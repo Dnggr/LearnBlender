@@ -12,6 +12,7 @@ import bmesh
 from mathutils import Vector
 from mathutils.geometry import intersect_line_line, intersect_ray_tri
 from mathutils.kdtree import KDTree
+from mathutils.bvhtree import BVHTree
 
 # (ok, detail). detail is "" when ok, else one sentence for the user.
 Result = tuple[bool, str]
@@ -236,6 +237,57 @@ def no_crossed_faces(context, name: str) -> Result:
         return False, f"{faces} folded over, with edges that cross"
 
 
+def no_intersecting_faces(context, name: str) -> Result:
+    """No face may pass through another one, as the faces of a bevel that is too wide do.
+
+    Faces that only touch, or that share an edge or a corner, are fine.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        if _faces_intersect(*_welded(obj, bm)):
+            return False, "Some faces pass through each other"
+        return OK
+
+
+def no_sharp_edges(
+    context, name: str, max_angle: float = 80.0, min_width: float = 0.0
+) -> Result:
+    """No edge may be sharp: where two faces meet, the surface turns `max_angle` degrees at most.
+
+    A box turns 90 degrees at each of its 12 edges. A bevel leaves turns of 45
+    degrees, or 60 where two bevels meet at a corner. Angles are measured in the
+    world, and an edge that points inwards counts like one that points outwards.
+
+    With `min_width`, in metres, the surface may not turn that much within that
+    distance either. A bevel that is too narrow to see then leaves its edge
+    sharp, and so does a bevel so wide that only a sliver of a face is left.
+
+    The rule reads the mesh. A Bevel modifier changes what is shown and not the
+    mesh, and the message says so. Edges where more than two faces meet are skipped.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        points, faces = _welded(obj, bm)
+        if _faces_intersect(points, faces):
+            return False, "Some faces pass through each other, so the edges can't be judged"
+        normals = _face_normals(obj, faces)
+        if _has_sharp_edge(faces, normals, max_angle):
+            if any(modifier.type == "BEVEL" for modifier in obj.modifiers):
+                return False, (
+                    "Some edges are still sharp in the mesh itself. "
+                    "A Bevel modifier only counts after it is applied"
+                )
+            return False, "Some edges are still sharp"
+        if min_width > 0 and _turns_within(points, faces, normals, max_angle, min_width):
+            return False, (
+                "Some edges still look sharp, because a face along them is narrower "
+                f"than {min_width:g} m"
+            )
+        return OK
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
@@ -247,6 +299,8 @@ RULES: dict[str, Callable[..., Result]] = {
     "sunken_panels": sunken_panels,
     "panel_depth": panel_depth,
     "no_crossed_faces": no_crossed_faces,
+    "no_intersecting_faces": no_intersecting_faces,
+    "no_sharp_edges": no_sharp_edges,
 }
 
 
@@ -564,4 +618,153 @@ def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
                 for point, start, end in ((on_first, a, b), (on_second, c, d))
             ):
                 return True
+    return False
+
+
+# Points closer together than this are in the same place.
+_SAME_PLACE = 1e-5
+
+
+def _welded(obj, bm) -> tuple[list[Vector], dict]:
+    """The faces of a mesh, with the vertices that lie in one place counted as one point.
+
+    Returns the points, and for each face the numbers of its points in order. A
+    face without area, or with fewer than three points, is left out. Everything
+    has the size and direction it has in the world, measured from the object's
+    origin. Vertices without a face are ignored.
+    """
+    verts = [vert for vert in bm.verts if vert.link_faces]
+    turned = obj.matrix_world.to_3x3()
+    points = [turned @ vert.co for vert in verts]
+    tree = KDTree(len(verts))
+    for number, point in enumerate(points):
+        tree.insert(point, number)
+    tree.balance()
+    place = {}
+    for number, vert in enumerate(verts):
+        if vert not in place:
+            for _co, near, _distance in tree.find_range(points[number], _SAME_PLACE):
+                place.setdefault(verts[near], number)
+
+    faces = {}
+    for face in bm.faces:
+        numbers = [place[vert] for vert in face.verts]
+        ring = [number for i, number in enumerate(numbers) if number != numbers[i - 1]]
+        if len(set(ring)) >= 3 and _area_normal([points[number] for number in ring]).length > 1e-8:
+            faces[face] = ring
+    return points, faces
+
+
+def _face_normals(obj, faces: dict) -> dict:
+    """The direction each face of `_welded` points in, in the world. Mirroring turns all of them."""
+    turned = obj.matrix_world.to_3x3()
+    return {
+        face: _area_normal([turned @ vert.co for vert in face.verts]).normalized() for face in faces
+    }
+
+
+def _faces_intersect(points: list[Vector], faces: dict) -> bool:
+    """Whether a face passes through another one. Faces that share an edge or a corner do not."""
+    if not faces:
+        return False
+    tree = BVHTree.FromPolygons(points, list(faces.values()), epsilon=_SAME_PLACE)
+    return bool(tree.overlap(tree))
+
+
+def _has_sharp_edge(faces: dict, normals: dict, max_angle: float) -> bool:
+    """Whether the surface turns more than `max_angle` degrees at an edge between two faces."""
+    # At each edge, the normal of every face there. It is reversed for a face that goes
+    # round the other way, so two faces that agree on what is outside give opposite ones.
+    # That makes the turn the same when one of the two faces is inside out.
+    beside = {}
+    for face, ring in faces.items():
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            normal = normals[face] if a < b else -normals[face]
+            beside.setdefault((min(a, b), max(a, b)), []).append(normal)
+    limit = math.radians(max_angle) + 1e-4
+    return any(
+        len(found) == 2 and math.pi - found[0].angle(found[1]) > limit for found in beside.values()
+    )
+
+
+def _turns_within(
+    points: list[Vector], faces: dict, normals: dict, max_angle: float, width: float
+) -> bool:
+    """Whether the surface turns more than `max_angle` degrees somewhere within `width` metres.
+
+    Looks at the faces that come within half of `width` of the middle of a narrow
+    face, or of the end of a short edge. So a face narrower than `width` doesn't
+    hide that the faces on its two sides meet sharply. Which way a face points out
+    is not used, only how far two faces are from lying flat together.
+
+    Only narrow faces and short edges can hide such a turn, so a model without them
+    takes no time. A turn between two faces that share an edge is `_has_sharp_edge`.
+    """
+    rings = list(faces.values())
+    # Faces that point the same way are of one kind: a cut-up flat face is hundreds of them.
+    kinds = {}
+    kind = [
+        kinds.setdefault(tuple(round(value, 3) for value in normal), len(kinds))
+        for normal in normals.values()
+    ]
+    directions = [Vector(rounded) for rounded in kinds]
+    # The surface turns at the points where faces of two kinds meet. Only the faces
+    # there are looked at, which leaves out the inside of every flat part.
+    first_kind = {}
+    turning = set()
+    for ring, its_kind in zip(rings, kind):
+        for number in ring:
+            if first_kind.setdefault(number, its_kind) != its_kind:
+                turning.add(number)
+    at_a_turn = [index for index, ring in enumerate(rings) if not turning.isdisjoint(ring)]
+
+    middles = []
+    short = set()
+    for ring in rings:
+        corners = [points[number] for number in ring]
+        lengths = [(b - a).length for a, b in zip(corners, corners[1:] + corners[:1])]
+        for number, length in zip(ring, lengths):
+            if length < width:
+                short.add(number)
+        # The area of a strip is its length times its width.
+        if _area_normal(corners).length < width * max(lengths):
+            middles.append(sum(corners, Vector()) / len(corners))
+    middles += [points[number] for number in short]
+    if not middles or not at_a_turn:
+        return False
+
+    tree = BVHTree.FromPolygons(points, [rings[index] for index in at_a_turn])
+    limit = math.cos(math.radians(max_angle) + 1e-4)
+    # When every face is within half the angle of the first one, no two are further apart.
+    close = math.cos(math.radians(max_angle) / 2)
+
+    def sharp_turn(found, reach):
+        near = {kind[at_a_turn[index]] for _at, _normal, index, distance in found if distance <= reach}
+        return any(
+            abs(directions[one].dot(directions[other])) < limit
+            for one, other in itertools.combinations(near, 2)
+        )
+
+    # A fine mesh has many middles close together. When nothing turns sharply within
+    # a wider reach of one of them, the middles that the extra reach covers are done.
+    beside = KDTree(len(middles))
+    for number, middle in enumerate(middles):
+        beside.insert(middle, number)
+    beside.balance()
+    done = [False] * len(middles)
+    for number, middle in enumerate(middles):
+        if done[number]:
+            continue
+        found = tree.find_nearest_range(middle, width)
+        first, *others = {kind[at_a_turn[index]] for _at, _normal, index, _distance in found} or [0]
+        if all(abs(directions[first].dot(directions[other])) >= close for other in others):
+            covered = width / 2
+        elif not sharp_turn(found, width * 3 / 4):
+            covered = width / 4
+        elif sharp_turn(found, width / 2):
+            return True
+        else:
+            continue
+        for _co, other, _distance in beside.find_range(middle, covered):
+            done[other] = True
     return False
