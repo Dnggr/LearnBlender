@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { hotspotsForStep } from "@/lib/hotspots";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { hotspotsForModel, modelForStep, stepShowing } from "@/lib/hotspots";
 import { lessonNumber, modelUrl, type Hotspot, type Lesson } from "@/lib/lessons";
 import { Hints, ReviewCards, Section, Shortcut, YourTurn } from "./LessonParts";
 import ModelView from "./ModelView";
@@ -10,9 +11,9 @@ import { Icon } from "./ui";
 const stepButtonId = (stepId: string) => `show-${stepId}`;
 const partButtonId = (hotspotId: string) => `part-${hotspotId}`;
 
-/** Scrolls smoothly unless the person asked for less motion. */
-function scrollTo(el: HTMLElement | null, block: ScrollLogicalPosition) {
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Scrolls smoothly unless the person asked for less motion, or it is a long way. */
+function scrollTo(el: HTMLElement | null, block: ScrollLogicalPosition, jump = false) {
+  const calm = jump || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block });
 }
 
@@ -21,33 +22,62 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const [stepId, setStepId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  /** where the learner was reading, if opening the card took them away from it */
+  const readingAt = useRef<number | null>(null);
 
-  const spots = useMemo(() => hotspotsForStep(lesson.hotspots, stepId), [lesson, stepId]);
+  const model = modelForStep(lesson, stepId);
+  const spots = useMemo(() => hotspotsForModel(lesson, model), [lesson, model]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const stepIndex = lesson.steps.findIndex((s) => s.id === stepId);
   const step = lesson.steps[stepIndex];
   const selected = lesson.hotspots.find((h) => h.id === selectedId);
 
-  // On a phone the card opens under the viewer, which can be below the fold.
+  // On a phone the card is part of the page, under the place where the viewer starts. That can be
+  // below the fold, or far above the step the learner is reading.
   useEffect(() => {
-    if (selectedId) scrollTo(cardRef.current, "nearest");
+    if (!selectedId) return;
+    const card = cardRef.current!;
+    // the scroll margins are the room taken by the viewer above and the navigation below
+    const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(card);
+    const room = window.innerHeight - parseFloat(scrollMarginTop) - parseFloat(scrollMarginBottom);
+    // A card that does not fit starts at its heading, not at its last line.
+    scrollTo(card, card.offsetHeight > room ? "start" : "nearest", readingAt.current !== null);
   }, [selectedId]);
+
+  const select = (id: string | null) => {
+    if (!id) readingAt.current = null;
+    else if (!selectedId && cardRef.current!.getBoundingClientRect().top < 0) readingAt.current = window.scrollY;
+    setSelectedId(id);
+  };
 
   const showStep = (id: string | null) => {
     setStepId(id);
-    setSelectedId(null);
+    select(null);
   };
 
-  /** From the list: a part that is not on the current step's model is shown on the finished one. */
+  /** From the list: a part that is not on the current model is shown on one that has it. */
   const choosePart = (h: Hotspot) => {
-    if (!spots.includes(h)) setStepId(null);
-    setSelectedId(h.id);
+    setStepId(stepShowing(lesson, h, stepId));
+    select(h.id);
   };
 
+  /** Closes the card and goes back to where the learner was reading. */
   const closeCard = () => {
     if (selectedId) document.getElementById(partButtonId(selectedId))?.focus({ preventScroll: true });
-    setSelectedId(null);
+    const back = readingAt.current;
+    const cardInView = cardRef.current!.getBoundingClientRect().bottom > 0;
+    flushSync(() => select(null));
+    if (back !== null && cardInView) window.scrollTo({ top: back });
   };
+
+  const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key === "Escape" && selectedId) closeCard();
+  });
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => onKeyDown(e);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
 
   /** Shows a step and brings its text into view, clear of the viewer on a phone. */
   const goToStep = (id: string, block: ScrollLogicalPosition = "start") => {
@@ -65,15 +95,16 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
       </header>
 
       <div className="mt-4 md:mt-6 md:grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start md:gap-10">
-        {/* On a phone only the viewer sticks, with the card hanging under it. On wide screens the whole column does. */}
+        {/* On a phone only the viewer sticks, and the card scrolls away with the page. On wide screens the whole column sticks. */}
         <div className="contents md:sticky md:top-4 md:-mx-2 md:flex md:max-h-[calc(100svh-2rem)] md:flex-col md:overflow-y-auto md:px-2 md:pb-2">
           <div className="sticky top-0 z-20 -mx-5 md:contents">
             <div className="relative shrink-0 border-y border-line bg-[#12161f] md:order-1 md:overflow-hidden md:rounded-3xl md:border">
               <ModelView
-                url={modelUrl(lesson, step?.model ?? lesson.goal.model)}
+                url={modelUrl(lesson, model)}
                 hotspots={spots}
                 selectedId={selectedId}
-                onSelect={setSelectedId}
+                stepId={step?.id}
+                onSelect={select}
                 numbers={numbers}
                 view={step?.view}
                 label={step ? `3D model at step ${stepIndex + 1}` : `3D model: ${lesson.goal.caption}`}
@@ -88,31 +119,27 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                 </button>
               )}
               {spots.length === 0 && (
-                <p className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-1.5 px-4 text-sm text-muted">
+                <p className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-1.5 px-4 text-sm text-muted">
                   No parts to tap in this step.
-                  <button type="button" onClick={() => showStep(null)} className="min-h-11 text-fg underline underline-offset-4">
+                  <button type="button" onClick={() => showStep(null)} className="pointer-events-auto min-h-11 text-fg underline underline-offset-4">
                     See the finished model
                   </button>
                 </p>
               )}
             </div>
+          </div>
 
-            <div
-              ref={cardRef}
-              aria-live="polite"
-              className="absolute inset-x-0 top-full scroll-mb-16 md:static md:order-3 md:scroll-mb-0"
-            >
-              {selected && (
-                <PartCard
-                  key={selected.id}
-                  hotspot={selected}
-                  number={numbers[selected.id]}
-                  stepNumber={lesson.steps.findIndex((s) => s.id === selected.step) + 1}
-                  onGoToStep={goToStep}
-                  onClose={closeCard}
-                />
-              )}
-            </div>
+          <div ref={cardRef} aria-live="polite" className="-mx-5 scroll-mt-[calc(44svh+2px)] scroll-mb-16 md:order-3 md:mx-0 md:scroll-m-0">
+            {selected && (
+              <PartCard
+                key={selected.id}
+                hotspot={selected}
+                number={numbers[selected.id]}
+                stepNumber={lesson.steps.findIndex((s) => s.id === selected.step) + 1}
+                onGoToStep={goToStep}
+                onClose={closeCard}
+              />
+            )}
           </div>
 
           <div className="mt-4 md:order-2">
@@ -233,7 +260,7 @@ function PartCard({ hotspot, number, stepNumber, onGoToStep, onClose }: PartCard
   return (
     <section
       aria-label="How to make this"
-      className="fade-up max-h-[calc(56svh-4rem)] overflow-y-auto rounded-b-3xl border-b border-accent/50 bg-[#1a202d] px-5 pt-3 pb-5 shadow-[0_24px_40px_rgba(0,0,0,0.6)] md:mt-3 md:max-h-none md:rounded-3xl md:border md:shadow-none"
+      className="fade-up rounded-b-3xl border-b border-accent/50 bg-[#1a202d] px-5 pt-3 pb-5 md:mt-3 md:rounded-3xl md:border"
     >
       <div className="flex items-start gap-3">
         <span aria-hidden className="mt-1.5 grid size-8 shrink-0 place-items-center rounded-full bg-accent font-bold text-black">

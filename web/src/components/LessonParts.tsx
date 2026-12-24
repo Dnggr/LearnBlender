@@ -57,8 +57,8 @@ export function YourTurn({ lesson }: { lesson: Lesson }) {
       <p className="mt-3 leading-relaxed">{lesson.exercise}</p>
       <h3 className="mt-6 font-semibold">What the extension will check</h3>
       <ul className="mt-2 grid list-disc gap-1.5 pl-5 text-muted marker:text-accent">
-        {lesson.checks.map((check) => (
-          <li key={check.label}>{check.label}</li>
+        {lesson.checks.map((check, i) => (
+          <li key={i}>{check.label}</li>
         ))}
       </ul>
       <Link href="/extension" className="btn btn-primary mt-6 px-6 py-3.5">

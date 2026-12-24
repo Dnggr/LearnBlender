@@ -14,6 +14,8 @@ interface ModelViewProps {
   /** must be memoised or constant: the dots are placed again when it changes */
   hotspots: Hotspot[];
   selectedId: string | null;
+  /** hotspots of this step stand out */
+  stepId?: string;
   onSelect(id: string | null): void;
   /** describes the picture for screen readers */
   label: string;
@@ -27,6 +29,8 @@ interface ModelViewProps {
 
 /** How far from a pick point a click on the model still counts, in metres. */
 const PICK_DISTANCE = 0.5;
+/** How often the viewer starts again after the browser takes its WebGL context away. */
+const MAX_RESTARTS = 3;
 /** A press that moves further than this is a drag, in pixels. */
 const DRAG_SLOP = 6;
 /** In front, to the right and above, as Blender's default view is. */
@@ -36,9 +40,9 @@ const BELOW_DIR = new THREE.Vector3(DEFAULT_DIR.x, -DEFAULT_DIR.y, DEFAULT_DIR.z
 const SELECTED_MATERIAL = "Selected";
 
 interface Stage {
-  /** Replaces the model and frames it. Null leaves the stage empty. */
-  show(model: THREE.Object3D | null): void;
-  /** Sets the starting view, for this model and later ones, and goes there. */
+  /** Replaces the model and frames it from its starting view. Null leaves the stage empty. */
+  show(model: THREE.Object3D | null, view?: Step["view"]): void;
+  /** Goes to another starting view of the same model. */
   look(view: Step["view"]): void;
   /** Where a point is on screen, and whether the model is in front of it. */
   project(at: Vec3): { x: number; y: number; hidden: boolean };
@@ -226,9 +230,14 @@ function createStage(host: HTMLElement, events: StageEvents): Stage {
     model = null;
   };
 
+  const setHome = (view: Step["view"]) => {
+    homeDir = view === "below" ? BELOW_DIR : DEFAULT_DIR;
+  };
+
   return {
-    show(next) {
+    show(next, view) {
       clear();
+      setHome(view);
       if (next) {
         dressModel(next);
         scene.add(next);
@@ -238,7 +247,7 @@ function createStage(host: HTMLElement, events: StageEvents): Stage {
       requestDraw();
     },
     look(view) {
-      homeDir = view === "below" ? BELOW_DIR : DEFAULT_DIR;
+      setHome(view);
       frameModel();
       requestDraw();
     },
@@ -273,17 +282,20 @@ function createStage(host: HTMLElement, events: StageEvents): Stage {
 }
 
 /** A lesson model to orbit and click, with a numbered button on each hotspot. */
-export default function ModelView({ url, hotspots, selectedId, onSelect, label, numbers, className = "", view }: ModelViewProps) {
+export default function ModelView({ url, hotspots, selectedId, stepId, onSelect, label, numbers, className = "", view }: ModelViewProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const dots = useRef(new Map<string, HTMLButtonElement>());
-  const latest = useRef({ hotspots, onSelect, ready: false });
+  const latest = useRef({ hotspots, onSelect, view, ready: false });
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
   const [noWebGL, setNoWebGL] = useState(false);
+  /** goes up when the learner asks to load the model again */
+  const [retry, setRetry] = useState(0);
   const [loaded, setLoaded] = useState<{ url: string; ok: boolean } | null>(null);
 
-  const status = noWebGL ? "failed" : loaded?.url !== url ? "loading" : loaded.ok ? "ready" : "failed";
+  const unsupported = noWebGL || attempt > MAX_RESTARTS;
+  const status = unsupported ? "failed" : loaded?.url !== url ? "loading" : loaded.ok ? "ready" : "failed";
 
   const placeDots = () => {
     for (const h of latest.current.hotspots) {
@@ -296,11 +308,12 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
   };
 
   useLayoutEffect(() => {
-    latest.current = { hotspots, onSelect, ready: status === "ready" };
+    latest.current = { hotspots, onSelect, view, ready: status === "ready" };
     placeDots();
   });
 
   useEffect(() => {
+    if (attempt > MAX_RESTARTS) return; // a device that keeps losing its context would loop for ever
     try {
       stage.current = createStage(hostRef.current!, {
         onPick: (point) => {
@@ -325,7 +338,10 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
     };
   }, [attempt]);
 
-  useEffect(() => stage.current?.look(view), [view, attempt]);
+  // While another model loads, the old one stays as it is. The new one is shown from its own view.
+  useEffect(() => {
+    if (latest.current.ready) stage.current?.look(view);
+  }, [view]);
 
   useEffect(() => {
     const target = stage.current;
@@ -335,7 +351,7 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
       .loadAsync(url)
       .then((gltf) => {
         if (stale) return disposeModel(gltf.scene);
-        target.show(gltf.scene);
+        target.show(gltf.scene, latest.current.view);
         setLoaded({ url, ok: true });
       })
       .catch((error) => {
@@ -347,7 +363,7 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
     return () => {
       stale = true;
     };
-  }, [url, attempt]);
+  }, [url, attempt, retry]);
 
   return (
     <div className={`relative overflow-clip ${className}`} data-failed={status === "failed" || undefined}>
@@ -355,6 +371,11 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
       {status === "ready" &&
         hotspots.map((h, i) => {
           const selected = h.id === selectedId;
+          const look = selected
+            ? "size-9 bg-accent text-base text-black ring-2 ring-white"
+            : stepId !== undefined && h.step === stepId
+              ? "size-8 bg-fg text-sm text-bg ring-4 ring-accent group-hover:size-9"
+              : "size-6 bg-fg text-xs text-bg ring-2 ring-black/50 group-hover:size-7";
           return (
             <button
               key={h.id}
@@ -369,9 +390,7 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
               className={`group absolute left-0 top-0 grid size-11 place-items-center rounded-full data-behind:opacity-35 ${selected ? "z-10" : ""}`}
             >
               <span
-                className={`grid place-items-center rounded-full font-bold tabular-nums shadow-[0_1px_6px_rgba(0,0,0,0.6)] transition-[width,height,background-color] duration-200 ${
-                  selected ? "size-9 bg-accent text-base text-black ring-2 ring-white" : "size-6 bg-fg text-xs text-bg ring-2 ring-black/50 group-hover:size-7"
-                }`}
+                className={`grid place-items-center rounded-full font-bold tabular-nums shadow-[0_1px_6px_rgba(0,0,0,0.6)] transition-[width,height,background-color] duration-200 ${look}`}
               >
                 {numbers?.[h.id] ?? i + 1}
               </span>
@@ -380,9 +399,21 @@ export default function ModelView({ url, hotspots, selectedId, onSelect, label, 
         })}
       {status === "loading" && <p className="absolute inset-0 grid place-items-center text-sm text-muted">Loading the 3D model…</p>}
       {status === "failed" && (
-        <p role="status" className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted">
-          The 3D model could not load on this device.
-        </p>
+        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm text-muted">
+          <p>{unsupported ? "This device can't show the 3D model." : "The 3D model could not be downloaded."}</p>
+          {!unsupported && (
+            <button
+              type="button"
+              onClick={() => {
+                setLoaded(null);
+                setRetry(retry + 1);
+              }}
+              className="min-h-11 text-fg underline underline-offset-4"
+            >
+              Try again
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

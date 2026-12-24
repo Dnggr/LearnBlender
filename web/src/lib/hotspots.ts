@@ -1,4 +1,4 @@
-import type { Hotspot } from "./lessons";
+import type { Hotspot, Lesson } from "./lessons";
 
 export type Vec3 = [number, number, number];
 
@@ -22,6 +22,16 @@ export function nearestHotspot(point: Vec3, hotspots: Hotspot[], maxDistance: nu
   return nearest;
 }
 
-/** The hotspots that belong to a step. A null step is the finished model, which shows them all. */
-export const hotspotsForStep = (hotspots: Hotspot[], stepId: string | null): Hotspot[] =>
-  stepId === null ? hotspots : hotspots.filter((h) => h.step === stepId);
+/** The model file shown for a step. A null step is the finished model. */
+export const modelForStep = (lesson: Lesson, stepId: string | null): string =>
+  lesson.steps.find((s) => s.id === stepId)?.model ?? lesson.goal.model;
+
+/** The hotspots that are true for a model file. */
+export const hotspotsForModel = (lesson: Lesson, model: string): Hotspot[] =>
+  lesson.hotspots.filter((h) => (h.models ?? [lesson.goal.model]).includes(model));
+
+/** Where to show a part: the current step if it is there, else the finished model, else the part's own step. */
+export function stepShowing(lesson: Lesson, hotspot: Hotspot, stepId: string | null): string | null {
+  const shows = (id: string | null) => hotspotsForModel(lesson, modelForStep(lesson, id)).includes(hotspot);
+  return [stepId, null, hotspot.step ?? null, ...lesson.steps.map((s) => s.id)].find(shows) ?? null;
+}

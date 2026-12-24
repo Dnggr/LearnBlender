@@ -53,6 +53,15 @@ export type Verdict =
   | { kind: "failed"; lesson: Lesson; failed: Check[]; passed: number; total: number }
   | { kind: "passed"; lesson: Lesson; total: number };
 
+/**
+ * The advice for one failed check. Without the named object no other check on it could run, so only
+ * the object_exists check gives advice then. The link does not carry the extension's own message.
+ */
+export function adviceFor(check: Check, failed: Check[]): string | undefined {
+  const waiting = check.rule !== "object_exists" && failed.some((f) => f.rule === "object_exists" && f.name === check.name);
+  return waiting ? `Not checked yet, because there is no object named ${check.name}.` : check.hint;
+}
+
 /** Decides from `checks` alone. The link's own `passed` and `total` are not trusted. */
 export function judgeResult(payload: ResultPayload | null, lessons: Lesson[] = LESSONS): Verdict {
   if (!payload) return { kind: "invalid" };

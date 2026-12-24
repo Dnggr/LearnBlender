@@ -13,10 +13,12 @@ export interface Step {
 export interface Hotspot {
   id: string;
   label: string;
-  /** a point on the goal model, in Blender coordinates (Z up, metres) */
+  /** a point on every model in `models`, in Blender coordinates (Z up, metres) */
   at: [number, number, number];
   /** more points that select this hotspot when clicked, without a dot of their own */
   also?: [number, number, number][];
+  /** the model files this hotspot is true for; left out means only the goal model */
+  models?: string[];
   how: string;
   key?: string;
   menu?: string;

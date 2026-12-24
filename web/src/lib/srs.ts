@@ -51,9 +51,9 @@ export function formatGap(ms: number): string {
   return `${m} ${m === 1 ? "month" : "months"}`;
 }
 
-export function loadDeck(): Deck {
+export function loadDeck(storage?: Storage): Deck {
   try {
-    const d = JSON.parse(localStorage.getItem(SRS_STORE) ?? "null") as Deck | null;
+    const d = JSON.parse((storage ?? localStorage).getItem(SRS_STORE) ?? "null") as Deck | null;
     if (!d || typeof d !== "object") return {};
     const out: Deck = {};
     for (const [id, c] of Object.entries(d)) if (c && typeof c.due === "number" && typeof c.ease === "number") out[id] = c;
@@ -63,4 +63,4 @@ export function loadDeck(): Deck {
   }
 }
 
-export const saveDeck = (d: Deck) => localStorage.setItem(SRS_STORE, JSON.stringify(d));
+export const saveDeck = (d: Deck, storage?: Storage) => (storage ?? localStorage).setItem(SRS_STORE, JSON.stringify(d));

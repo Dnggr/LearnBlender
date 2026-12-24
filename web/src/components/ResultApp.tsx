@@ -3,30 +3,23 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { lessonNumber, type Lesson } from "@/lib/lessons";
-import { loadProgress, markPassed } from "@/lib/progress";
-import { decodeResult, judgeResult, type Verdict } from "@/lib/result";
-import { loadDeck, newCard, saveDeck } from "@/lib/srs";
+import { recordPass, type Recorded } from "@/lib/recordPass";
+import { adviceFor, decodeResult, judgeResult, type Verdict } from "@/lib/result";
 import { Confetti, Icon } from "./ui";
 
-/** Ticks the lesson and adds its review cards. Returns false if this browser can't save. */
-function recordPass(lesson: Lesson, total: number): boolean {
-  const fresh = Object.fromEntries(lesson.cards.map((_, i) => [`${lesson.id}:${i}`, newCard()]));
-  try {
-    saveDeck({ ...fresh, ...loadDeck() });
-  } catch {
-    return false;
-  }
-  markPassed(lesson.id, total, total);
-  return lesson.id in loadProgress();
+function savedMessage(saved: Recorded): string {
+  if (!saved.lesson) return "Your browser blocked saving, so the lesson is not ticked off. Allow this site to store data, then press Send to site in Blender again.";
+  if (!saved.cards) return "The lesson is ticked off, but your browser had no room for its review cards.";
+  return "The lesson is ticked off, and its review cards are saved in this browser.";
 }
 
 /** Reads the result in the address after `#`, shows it, and saves it if it is a pass. */
 export default function ResultApp() {
-  const [result, setResult] = useState<{ verdict: Verdict; saved: boolean } | null>(null);
+  const [result, setResult] = useState<{ verdict: Verdict; saved: Recorded | null } | null>(null);
   useEffect(() => {
     const read = () => {
       const verdict = judgeResult(decodeResult(location.hash));
-      setResult({ verdict, saved: verdict.kind === "passed" && recordPass(verdict.lesson, verdict.total) });
+      setResult({ verdict, saved: verdict.kind === "passed" ? recordPass(verdict.lesson, verdict.total) : null });
     };
     read();
     window.addEventListener("hashchange", read);
@@ -47,11 +40,7 @@ export default function ResultApp() {
             <Icon.Check aria-hidden />
             All {verdict.total} checks passed
           </p>
-          <p className="mt-3 text-muted leading-relaxed">
-            {saved
-              ? "The lesson is ticked off, and its review cards are saved in this browser."
-              : "Your browser blocked saving, so the lesson is not ticked off. Allow this site to store data, then press Send to site in Blender again."}
-          </p>
+          {saved && <p className="mt-3 text-muted leading-relaxed">{savedMessage(saved)}</p>}
           <BackLink lesson={verdict.lesson} />
         </>
       );
@@ -64,12 +53,12 @@ export default function ResultApp() {
             {verdict.passed} of {verdict.total} checks passed. Fix this in Blender, then press Check my work again:
           </p>
           <ul className="mt-5 grid gap-3">
-            {verdict.failed.map((check) => (
-              <li key={check.label} className="glass rounded-2xl p-4 flex gap-3">
+            {verdict.failed.map((check, i) => (
+              <li key={i} className="glass rounded-2xl p-4 flex gap-3">
                 <Icon.Close className="shrink-0 mt-0.5 text-bad" aria-hidden />
                 <div>
                   <p className="font-semibold">{check.label}</p>
-                  {check.hint && <p className="mt-1 text-sm text-muted leading-relaxed">{check.hint}</p>}
+                  <p className="mt-1 text-sm text-muted leading-relaxed">{adviceFor(check, verdict.failed)}</p>
                 </div>
               </li>
             ))}

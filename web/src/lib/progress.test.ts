@@ -1,24 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { loadProgress, markPassed, PROGRESS_STORE } from "./progress";
+import { fakeStorage, throwingStorage } from "./testStorage";
 
-function fakeStorage(value?: string): Storage {
-  const map = new Map<string, string>(value === undefined ? [] : [[PROGRESS_STORE, value]]);
-  return {
-    get length() {
-      return map.size;
-    },
-    key: (i) => [...map.keys()][i] ?? null,
-    getItem: (k) => map.get(k) ?? null,
-    setItem: (k, v) => void map.set(k, v),
-    removeItem: (k) => void map.delete(k),
-    clear: () => map.clear(),
-  };
-}
-
-const blocked = () => {
-  throw new Error("storage is blocked");
-};
-const throwingStorage = (): Storage => ({ ...fakeStorage(), getItem: blocked, setItem: blocked });
+const stored = (value: string) => fakeStorage({ [PROGRESS_STORE]: value });
 
 const first = new Date("2026-12-24T10:00:00.000Z");
 const later = new Date("2026-12-25T10:00:00.000Z");
@@ -26,8 +10,8 @@ const later = new Date("2026-12-25T10:00:00.000Z");
 describe("progress", () => {
   it("loads {} for missing, corrupt JSON, a non-object, and a storage that throws", () => {
     expect(loadProgress(fakeStorage())).toEqual({});
-    expect(loadProgress(fakeStorage("{oops"))).toEqual({});
-    for (const value of ["null", "7", '"text"', "[1,2]"]) expect(loadProgress(fakeStorage(value)), value).toEqual({});
+    expect(loadProgress(stored("{oops"))).toEqual({});
+    for (const value of ["null", "7", '"text"', "[1,2]"]) expect(loadProgress(stored(value)), value).toEqual({});
     expect(loadProgress(throwingStorage())).toEqual({});
     // no localStorage at all, as on the server
     expect(loadProgress()).toEqual({});
@@ -35,8 +19,8 @@ describe("progress", () => {
 
   it("drops malformed entries and keeps the good ones", () => {
     const good = { passedAt: first.toISOString(), passed: 4, total: 4 };
-    const stored = { good, a: null, b: "yes", c: { passedAt: 5, passed: 4, total: 4 }, d: { passedAt: first.toISOString() } };
-    expect(loadProgress(fakeStorage(JSON.stringify(stored)))).toEqual({ good });
+    const entries = { good, a: null, b: "yes", c: { passedAt: 5, passed: 4, total: 4 }, d: { passedAt: first.toISOString() } };
+    expect(loadProgress(stored(JSON.stringify(entries)))).toEqual({ good });
   });
 
   it("markPassed stores passedAt, passed and total and keeps other lessons", () => {
