@@ -27,17 +27,17 @@ export default function PartCard({ hotspot, number, stepNumber, player, onGoToSt
   return (
     <section
       aria-label="How to make this"
-      className="fade-up rounded-b-3xl border-b border-accent/50 bg-[#1a202d] px-5 pt-3 pb-5 md:mt-3 md:rounded-3xl md:border"
+      className="rounded-b-md bg-card px-5 pt-3 pb-5 md:mt-3 md:rounded-md"
     >
       <div className="flex items-start gap-3">
-        <span aria-hidden className="mt-1.5 grid size-8 shrink-0 place-items-center rounded-full bg-accent font-bold text-black">
+        <span aria-hidden className="mt-1.5 grid size-8 shrink-0 place-items-center rounded-full bg-select font-bold text-black">
           {number}
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm text-muted">How to make this</p>
           <h2 className="text-lg leading-snug font-bold">{hotspot.label}</h2>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close" className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:text-fg">
+        <button type="button" onClick={onClose} aria-label="Close" className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-sm text-muted hover:text-fg">
           <Icon.Close aria-hidden />
         </button>
       </div>
@@ -63,7 +63,7 @@ export default function PartCard({ hotspot, number, stepNumber, player, onGoToSt
               <li
                 key={i}
                 aria-current={now || undefined}
-                className={`flex gap-2.5 rounded-[4px] px-2 py-0.5 ${now ? "bg-[#4772b3] text-white" : seen ? "text-muted" : ""}`}
+                className={`flex gap-2.5 rounded-sm px-2 py-0.5 ${now ? "bg-accent text-white" : seen ? "text-muted" : ""}`}
               >
                 <span className="grid h-6 w-5 shrink-0 place-items-center font-bold tabular-nums">
                   {seen ? <Icon.Check width={18} height={18} className="text-good" aria-hidden /> : i + 1}

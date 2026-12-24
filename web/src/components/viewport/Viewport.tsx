@@ -242,7 +242,7 @@ export default function Viewport({
 
   return (
     <div className={`flex flex-col ${className}`} data-failed={status === "failed" || undefined}>
-      <div className="relative min-h-0 flex-1 viewport-picture overflow-clip bg-[#3d3d3d]">
+      <div className="relative min-h-0 flex-1 viewport-picture overflow-clip bg-viewport">
         <div
           ref={hostRef}
           role="img"
@@ -254,10 +254,10 @@ export default function Viewport({
           hotspots.map((h, i) => {
             const selected = h.id === selectedId;
             const look = selected
-              ? "size-9 bg-[#ff9a2e] text-base ring-2 ring-white"
+              ? "size-9 bg-select text-base ring-2 ring-white"
               : stepId !== undefined && h.step === stepId
                 ? "size-8 bg-white text-sm ring-4 ring-white/40 group-hover:size-9"
-                : "size-6 bg-[#e6e6e6] text-xs ring-2 ring-black/50 group-hover:size-7";
+                : "size-6 bg-fg text-xs ring-2 ring-black/50 group-hover:size-7";
             return (
               <button
                 key={h.id}
@@ -289,13 +289,13 @@ export default function Viewport({
               onView={(view) => stage.current?.look(view === "home" ? frame.view : view)}
             />
             <div className="tools-room pointer-events-none absolute top-1 left-0">
-              <p className="flex h-8 items-center rounded-[4px] bg-[#232323] px-2.5 text-xs text-[#e6e6e6]">{mode === "edit" ? "Edit Mode" : "Object Mode"}</p>
+              <p className="flex h-8 items-center rounded-sm bg-head px-2.5 text-xs text-fg">{mode === "edit" ? "Edit Mode" : "Object Mode"}</p>
             </div>
             {timeline && player!.status !== "idle" && <KeyCaps timeline={timeline} index={player!.index} />}
           </>
         )}
         {problem && (
-          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-9 text-center text-sm text-[#e6e6e6]">
+          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-9 text-center text-sm text-fg">
             <p>{PROBLEM_TEXT[problem]}</p>
             {problem === "download" && (
               <button

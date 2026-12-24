@@ -16,7 +16,7 @@ export default function KeyCaps({ timeline, index }: KeyCapsProps) {
         return keys.length > 0 ? (
           <p key={at} data-keys={at === index ? "now" : "before"} className={`flex gap-1 transition-opacity duration-200 ${at === index ? "" : "opacity-35"}`}>
             {keys.map((key, i) => (
-              <kbd key={i} className="rounded-[4px] border-b-2 border-black/60 bg-[#181818] px-1.5 py-0.5 font-sans text-xs leading-5 font-semibold lg:px-2.5 lg:text-sm text-white">
+              <kbd key={i} className="key-chip min-w-0 px-1.5 py-0.5 text-xs leading-5 lg:px-2.5 lg:text-sm">
                 {key}
               </kbd>
             ))}

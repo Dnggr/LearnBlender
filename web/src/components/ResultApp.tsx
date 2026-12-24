@@ -54,7 +54,7 @@ export default function ResultApp() {
           </p>
           <ul className="mt-5 grid gap-3">
             {verdict.failed.map((check, i) => (
-              <li key={i} className="glass rounded-2xl p-4 flex gap-3">
+              <li key={i} className="rounded-md bg-card p-4 flex gap-3">
                 <Icon.Close className="shrink-0 mt-0.5 text-bad" aria-hidden />
                 <div>
                   <p className="font-semibold">{check.label}</p>
@@ -80,7 +80,7 @@ export default function ResultApp() {
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold tracking-tight">{children}</h1>;
+  return <h1 className="font-display text-4xl md:text-5xl font-semibold">{children}</h1>;
 }
 
 function LessonName({ lesson }: { lesson: Lesson }) {

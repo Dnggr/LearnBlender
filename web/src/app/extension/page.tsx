@@ -32,7 +32,7 @@ const STEPS: { title: string; body: React.ReactNode }[] = [
     title: "Open the Blearn tab",
     body: (
       <>
-        Close Preferences, move the mouse over the 3D viewport and press <kbd className="key-chip inline-block bg-white/10 text-fg">N</kbd>. Click the <Menu>Blearn</Menu> tab at the edge of the sidebar.
+        Close Preferences, move the mouse over the 3D viewport and press <kbd className="key-chip">N</kbd>. Click the <Menu>Blearn</Menu> tab at the edge of the sidebar.
       </>
     ),
   },
@@ -42,12 +42,12 @@ export default function ExtensionPage() {
   return (
     <>
       <SiteNav active="/extension" />
-      <main className="flex-1 w-full mx-auto max-w-2xl px-5 pt-8 md:pt-16 pb-28 md:pb-16">
-        <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold tracking-tight">Install the extension</h1>
+      <main className="area pt-8 md:pt-16 pb-28 md:pb-16">
+        <h1 className="font-display text-4xl md:text-5xl font-semibold">Install the extension</h1>
         <p className="mt-4 text-muted leading-relaxed">
           The extension adds a Blearn tab to Blender. It loads the starter file for a lesson, checks your work without the internet and tells you what to fix.
         </p>
-        <p className="mt-6 rounded-2xl border border-accent/50 bg-accent/10 p-4 leading-relaxed">
+        <p className="mt-6 rounded-md bg-card p-4 leading-relaxed">
           <strong className="font-semibold">Open this page on the PC where you use Blender.</strong> The download has to land on that PC, not on your phone.
         </p>
         <a href={`/downloads/blearn-${VERSION}.zip`} download className="btn btn-primary mt-8 px-6 py-3.5 text-base">
@@ -55,11 +55,11 @@ export default function ExtensionPage() {
         </a>
         <p className="mt-3 text-sm text-muted">Version {VERSION}. Needs Blender 5.2 LTS or newer.</p>
 
-        <h2 className="mt-12 text-xl font-bold">Install it</h2>
+        <h2 className="mt-12 font-display text-2xl font-semibold">Install it</h2>
         <ol className="mt-5 grid gap-6">
           {STEPS.map((step, i) => (
             <li key={step.title} className="flex gap-4">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent font-bold text-black" aria-hidden>
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-field font-bold" aria-hidden>
                 {i + 1}
               </span>
               <div>
@@ -70,7 +70,7 @@ export default function ExtensionPage() {
           ))}
         </ol>
 
-        <h2 className="mt-12 text-xl font-bold">Use it</h2>
+        <h2 className="mt-12 font-display text-2xl font-semibold">Use it</h2>
         <p className="mt-3 text-muted leading-relaxed">
           In a new Blender file, first click the grey cube in the middle and press <Menu>Delete</Menu>, because it can hide the starter object. Pick a lesson in the Blearn tab and press <Menu>Load starter file</Menu>. When you finish the exercise, press <Menu>Check my work</Menu>, then <Menu>Send to site</Menu> to tick the lesson off here.
         </p>

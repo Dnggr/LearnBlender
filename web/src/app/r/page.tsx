@@ -11,7 +11,7 @@ export default function ResultPage() {
   return (
     <>
       <SiteNav />
-      <main className="flex-1 w-full mx-auto max-w-2xl px-5 pt-8 md:pt-16 pb-28 md:pb-16">
+      <main className="area pt-8 md:pt-16 pb-28 md:pb-16">
         <ResultApp />
       </main>
     </>

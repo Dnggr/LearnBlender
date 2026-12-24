@@ -26,10 +26,10 @@ export default function StepNav({ index, count, status, onMove, onRead }: StepNa
             {index >= 0 && <span className="block text-xs font-normal text-muted">Your place: step {index + 1}</span>}
           </>
         ) : (
-          <button type="button" onClick={onRead} className="inline-flex min-h-11 items-center gap-1 rounded-xl px-2 hover:text-accent">
+          <button type="button" onClick={onRead} className="inline-flex min-h-11 items-center gap-1 rounded-sm px-2 hover:text-accent-text">
             Step {index + 1} of {count}
             <span className="sr-only">, go to its text</span>
-            <Icon.Next width={16} height={16} className="rotate-90 text-accent" aria-hidden />
+            <Icon.Next width={16} height={16} className="rotate-90 text-accent-text" aria-hidden />
           </button>
         )}
       </div>

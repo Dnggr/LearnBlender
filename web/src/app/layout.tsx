@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Barlow_Semi_Condensed, Inter } from "next/font/google";
+import { COLORS } from "@/lib/ui/colors";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700"] });
+// Inter is the font of Blender's own interface. globals.css makes these `font-sans` and `font-display`.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const barlow = Barlow_Semi_Condensed({ variable: "--font-barlow", subsets: ["latin"], weight: "600" });
 
 export const metadata: Metadata = {
   title: { default: "Blearn: learn Blender by building", template: "%s | Blearn" },
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06080e",
+  themeColor: COLORS.head,
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -21,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${barlow.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

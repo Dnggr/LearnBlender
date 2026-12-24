@@ -117,7 +117,7 @@ function Tool({ label, hint, children, className = "", ...button }: ToolProps) {
     <button
       type="button"
       {...button}
-      className={`grid size-11 place-content-center place-items-center rounded-[4px] bg-[#232323] text-[0.6875rem] leading-tight font-semibold text-[#e6e6e6] hover:bg-[#545454] focus-visible:-outline-offset-2! disabled:cursor-default disabled:bg-[#232323] disabled:text-[#8a8a8a] aria-expanded:bg-[#4772b3] aria-pressed:bg-[#4772b3] ${className}`}
+      className={`grid size-11 place-content-center place-items-center rounded-sm bg-head text-[0.6875rem] leading-tight font-semibold text-fg hover:bg-field focus-visible:-outline-offset-2 disabled:cursor-default disabled:bg-head disabled:text-[#8a8a8a] aria-expanded:bg-accent aria-expanded:outline-white aria-pressed:bg-accent aria-pressed:outline-white ${className}`}
     >
       {children}
       <span>

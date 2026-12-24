@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+/*
+ * Blender's greys. Orange (`select`) means selected and blue (`accent`) means the control you are on.
+ * Nothing else is orange or blue. lib/ui/colors.ts repeats the few that are needed outside CSS.
+ */
 :root {
-  --bg: #06080e;
-  --fg: #eef1f8;
-  --muted: #8b93a7;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #ff8a1f;
-  --good: #3ecf7a;
-  --bad: #ff5c6c;
+  /* the page, and the gaps between areas */
+  --gap: #151515;
+  --bg: var(--gap);
+  /* bars: the top bar, the hint line */
+  --head: #232323;
+  /* areas of the page */
+  --panel: #303030;
+  /* cards in an area */
+  --card: #282828;
+  /* controls that are not active */
+  --field: #545454;
+  --viewport: #3d3d3d;
+  --fg: #e6e6e6;
+  --muted: #a9a9a9;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #4772b3;
+  /* links and small blue text, because `accent` is too dark for text on grey */
+  --accent-text: #8fb4ee;
+  --select: #ff9a2e;
+  --good: #8cc152;
+  --bad: #e5484d;
 }
 
 @theme inline {
+  --color-gap: var(--gap);
   --color-bg: var(--bg);
+  --color-head: var(--head);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-field: var(--field);
+  --color-viewport: var(--viewport);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-select: var(--select);
   --color-good: var(--good);
   --color-bad: var(--bad);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-display);
+}
+
+/* the two fonts come from layout.tsx */
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-barlow), var(--font-inter), sans-serif;
 }
 
 html {
@@ -31,13 +60,13 @@ html {
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: var(--field) transparent;
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
   /* no rubber-band refresh while dragging the 3D model */
   overscroll-behavior-y: none;
@@ -58,25 +87,37 @@ button,
   cursor: pointer;
 }
 
-/* keyboard focus is always visible; mouse and touch stay clean */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 0.5rem;
-}
-:focus:not(:focus-visible) {
-  outline: none;
+/*
+ * Keyboard focus is always visible; mouse and touch stay clean. The dark band inside the blue ring keeps it
+ * apart from anything it is drawn on, also a blue button or the model.
+ */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--gap);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 ::selection {
-  background: rgba(255, 138, 31, 0.35);
+  background: color-mix(in srgb, var(--select) 35%, transparent);
 }
 
-.glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
-  border: 1px solid var(--line);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+/* The main area of a page: it fills the window under the top bar, with its text in a column of `--column` in the middle. */
+.area {
+  --column: 42rem;
+  flex: 1;
+  width: 100%;
+  margin-block: 2px;
+  padding-inline: max(1.25rem, calc(50% - var(--column) / 2 + 1.25rem));
+  border-radius: 6px;
+  background: var(--panel);
+}
+.area-wide {
+  --column: 72rem;
 }
 
 .btn {
@@ -84,12 +125,11 @@ button,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.9rem;
+  border-radius: 4px;
   font-weight: 600;
   transition:
     transform 0.15s ease,
     background 0.2s ease,
-    border-color 0.2s ease,
     opacity 0.2s;
   user-select: none;
 }
@@ -101,94 +141,79 @@ button,
   cursor: not-allowed;
 }
 .btn-primary {
-  position: relative;
-  overflow: hidden;
-  color: #121212;
-  background: linear-gradient(135deg, #ffb25c, var(--accent) 45%, #ff7a0a);
-  box-shadow:
-    0 8px 30px -8px rgba(255, 138, 31, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: var(--accent);
+  color: #fff;
 }
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-}
-.btn-primary:hover::after {
-  transform: translateX(120%);
+/* darker, because white on a lighter blue is hard to read */
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent), black 14%);
 }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--line);
+  background: var(--field);
   color: var(--fg);
 }
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--field), white 10%);
 }
 
-.key-chip {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-weight: 600;
-  border-radius: 0.55rem;
-  padding: 0.2rem 0.5rem;
-  min-width: 2.2rem;
-  text-align: center;
-  transition: all 0.2s ease;
+/* a key of the keyboard */
+@layer components {
+  .key-chip {
+    display: inline-block;
+    min-width: 2.2rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--field);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--gap);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-align: center;
+  }
 }
 
 /*
- * The space the 3D viewer's tools take on its left edge. A button is 44 px with 2 px between them, and there are
- * 4 px around them, so n rows need 46n + 6 px. There are 4 buttons, and 7 from 1024 px wide.
+ * The space the 3D viewer's tools take on its left edge. A button is 2.75rem with 0.125rem between them, and
+ * there is 0.25rem around them, so n rows need 2.875n + 0.375 rem. There are 4 buttons, and 7 from 64rem wide.
+ * All of it is in rem, as the buttons are, so it still fits when the browser's text size is changed.
  */
 .viewport-picture {
   container: viewport / size;
 }
 .tools-room {
-  padding-left: 52px;
+  padding-left: 3.25rem;
 }
-@container viewport (height < 190px) {
+@container viewport (height < 11.875rem) {
   .tools-room {
-    padding-left: 98px;
+    padding-left: 6.125rem;
   }
 }
-@container viewport (height < 98px) {
+@container viewport (height < 6.125rem) {
   .tools-room {
-    padding-left: 190px;
+    padding-left: 11.875rem;
   }
 }
-@media (width >= 1024px) {
-  @container viewport (height < 328px) {
+@media (width >= 64rem) {
+  @container viewport (height < 20.5rem) {
     .tools-room {
-      padding-left: 98px;
+      padding-left: 6.125rem;
     }
   }
-  @container viewport (height < 190px) {
+  @container viewport (height < 11.875rem) {
     .tools-room {
-      padding-left: 144px;
+      padding-left: 9rem;
     }
   }
-  @container viewport (height < 144px) {
+  @container viewport (height < 9rem) {
     .tools-room {
-      padding-left: 190px;
+      padding-left: 11.875rem;
     }
   }
-  @container viewport (height < 98px) {
+  @container viewport (height < 6.125rem) {
     .tools-room {
-      padding-left: 328px;
+      padding-left: 20.5rem;
     }
-  }
-}
-
-.fade-up {
-  animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
   }
 }
 

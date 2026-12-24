@@ -187,17 +187,17 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   };
 
   return (
-    <main className="mx-auto [overflow-anchor:none] w-full max-w-6xl flex-1 px-5 pt-3 pb-28 md:pt-5 md:pb-16">
+    <main className="area area-wide [overflow-anchor:none] pt-3 pb-28 md:pt-5 md:pb-16">
       <header>
         <p className="text-sm text-muted">Lesson {lessonNumber(lesson)}</p>
-        <h1 className="font-[family-name:var(--font-display)] text-[1.7rem] leading-tight font-bold tracking-tight md:text-4xl">{lesson.title}</h1>
+        <h1 className="font-display text-[1.7rem] leading-tight font-semibold md:text-4xl">{lesson.title}</h1>
       </header>
 
       <div className="mt-4 md:mt-6 md:grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start md:gap-10">
         {/* On a phone only the viewer sticks, and the card scrolls away with the page. On wide screens the whole column sticks. */}
         <div className="contents md:sticky md:top-4 md:-mx-2 md:flex md:max-h-[calc(100svh-2rem)] md:flex-col md:overflow-y-auto md:px-2 md:pb-2">
           <div className="sticky top-0 z-20 -mx-5 md:contents">
-            <div ref={viewerRef} className="shrink-0 border-y border-line bg-[#12161f] md:order-1 md:overflow-hidden md:rounded-md md:border">
+            <div ref={viewerRef} className="shrink-0 border-y border-gap bg-head md:order-1 md:overflow-hidden md:rounded-md md:border">
               <Viewport
                 buildUrl={buildUrl(lesson)}
                 frame={frame}
@@ -232,7 +232,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                   <button
                     type="button"
                     onClick={showFinished}
-                    className="absolute top-1 right-1 inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-[#232323] px-2.5 text-xs text-[#e6e6e6] after:absolute after:inset-x-0 after:-top-1 after:-bottom-2 hover:bg-[#545454]"
+                    className="absolute top-1 right-1 inline-flex h-8 items-center gap-1.5 rounded-sm bg-head px-2.5 text-xs text-fg after:absolute after:inset-x-0 after:-top-1 after:-bottom-2 hover:bg-field"
                   >
                     <Icon.Eye width={16} height={16} aria-hidden />
                     {exercise ? "See the steps' finished model" : "See finished model"}
@@ -282,11 +282,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                     type="button"
                     aria-pressed={h.id === selectedId}
                     onClick={() => openCard(h)}
-                    className={`flex min-h-11 w-full items-center gap-3 rounded-xl py-1.5 text-left ${h.id === selectedId ? "font-semibold text-accent" : "hover:text-accent"}`}
+                    className={`flex min-h-11 w-full items-center gap-3 rounded-sm py-1.5 text-left ${h.id === selectedId ? "font-semibold text-select" : "hover:text-accent-text"}`}
                   >
                     <span
                       aria-hidden
-                      className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${h.id === selectedId ? "bg-accent text-black" : "bg-fg text-bg"}`}
+                      className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${h.id === selectedId ? "bg-select text-black" : "bg-fg text-bg"}`}
                     >
                       {numbers[h.id]}
                     </span>
@@ -311,7 +311,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             <p className="mt-3 text-muted leading-relaxed">Press Next under the model, or tap a step, to see it in 3D.</p>
             <p id={NEEDS_ID} className="mt-4 scroll-mt-[calc(44svh+0.75rem)] scroll-mb-20 text-sm leading-relaxed md:scroll-my-4">
               Before step 1, you need Blender 5.2 or newer on your PC, with the Blearn extension installed.{" "}
-              <Link href="/extension" className="relative z-10 py-3.5 text-accent underline underline-offset-4">
+              <Link href="/extension" className="relative z-10 py-3.5 text-accent-text underline underline-offset-4">
                 Install the extension
               </Link>
             </p>
@@ -322,14 +322,14 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                   <li
                     key={s.id}
                     aria-current={active ? "step" : undefined}
-                    className={`relative scroll-mt-[calc(44svh+0.75rem)] scroll-mb-20 rounded-2xl border p-4 transition-colors md:scroll-my-4 ${
-                      active ? "border-accent bg-accent/10" : "border-line bg-white/[0.04] hover:bg-white/[0.07]"
+                    className={`relative scroll-mt-[calc(44svh+0.75rem)] scroll-mb-20 rounded-md border-l-4 p-4 transition-colors md:scroll-my-4 ${
+                      active ? "border-accent bg-card" : "border-transparent bg-card hover:bg-white/5"
                     }`}
                   >
                     <div className="flex gap-3.5">
                       <span
                         aria-hidden
-                        className={`grid size-8 shrink-0 place-items-center rounded-full font-bold ${active ? "bg-accent text-black" : "bg-white/10"}`}
+                        className={`grid size-8 shrink-0 place-items-center rounded-full font-bold ${active ? "bg-accent text-white" : "bg-field"}`}
                       >
                         {i + 1}
                       </span>
@@ -342,7 +342,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                           type="button"
                           aria-pressed={active && shownId === stepId}
                           onClick={() => goToStep(s.id, { block: "nearest" })}
-                          className="mt-3 text-sm font-semibold text-accent after:absolute after:inset-0 after:rounded-2xl"
+                          className="mt-3 text-sm font-semibold text-accent-text after:absolute after:inset-0"
                         >
                           {active && shownId === stepId ? `Showing step ${i + 1}` : `Show step ${i + 1} in 3D`}
                         </button>
@@ -356,7 +356,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
               href={lesson.manual}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+              className="mt-4 inline-flex min-h-11 items-center text-accent-text underline underline-offset-4"
             >
               Read more in the Blender Manual (new tab)
             </a>

@@ -7,8 +7,8 @@ export default function Home() {
   return (
     <>
       <SiteNav active="/" />
-      <main className="flex-1 w-full mx-auto max-w-6xl px-5 pt-10 md:pt-24 pb-28 md:pb-16">
-        <h1 className="font-[family-name:var(--font-display)] text-[2.6rem] sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-[-0.03em]">
+      <main className="area area-wide pt-10 md:pt-24 pb-28 md:pb-16">
+        <h1 className="font-display text-[2.6rem] sm:text-6xl lg:text-7xl font-semibold leading-none">
           Learn Blender
           <br />
           <span className="text-muted">by building things.</span>
@@ -19,7 +19,7 @@ export default function Home() {
         <HomeProgress lessons={LESSONS.map((l) => ({ id: l.id, name: `${lessonNumber(l)} ${l.title}` }))} />
         <p className="mt-10 text-sm text-muted max-w-[34rem] leading-relaxed">
           First time here?{" "}
-          <Link href="/extension" className="text-accent underline underline-offset-4">
+          <Link href="/extension" className="text-accent-text underline underline-offset-4">
             Install the extension
           </Link>{" "}
           first. Blearn is free, needs no account and saves your progress in this browser.

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { COLORS } from "@/lib/ui/colors";
 
 /** Lets phones "Add to Home Screen" and open Blearn like an app. */
 export default function manifest(): MetadataRoute.Manifest {
@@ -9,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#06080e",
-    theme_color: "#06080e",
+    background_color: COLORS.gap,
+    theme_color: COLORS.head,
     icons: [
       { src: "/icon", sizes: "512x512", type: "image/png", purpose: "any" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png", purpose: "any" },

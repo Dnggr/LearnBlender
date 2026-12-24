@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type SVGProps } from "react";
+import { COLORS } from "@/lib/ui/colors";
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="flex items-center gap-2.5 group" aria-label="Blearn home">
-      {/* a table: the top is the starting slab, the orange legs are extruded from it */}
-      <svg width="28" height="28" viewBox="0 0 28 28" className="rounded-md bg-black/60 ring-1 ring-white/10" aria-hidden>
-        <rect x="4" y="7" width="20" height="5" rx="1.2" fill="#f4f6fb" />
-        <g fill="var(--accent)" className="origin-[50%_12px] transition-transform duration-500 group-hover:scale-y-75">
+      {/* a table: the top is the starting slab, the darker legs are extruded from it */}
+      <svg width="28" height="28" viewBox="0 0 28 28" className="rounded-sm bg-gap" aria-hidden>
+        <rect x="4" y="7" width="20" height="5" rx="1.2" fill="var(--fg)" />
+        <g fill="var(--muted)" className="origin-[50%_12px] transition-transform duration-500 group-hover:scale-y-75">
           <rect x="5" y="13" width="4" height="9" rx="1" />
           <rect x="19" y="13" width="4" height="9" rx="1" />
         </g>
       </svg>
-      <span className="font-[family-name:var(--font-display)] font-bold text-lg tracking-tight">Blearn</span>
+      <span className="font-display font-semibold text-xl">Blearn</span>
     </Link>
   );
 }
@@ -121,7 +122,7 @@ export function Confetti({ fire }: { fire: boolean }) {
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
     ctx.scale(dpr, dpr);
-    const colors = ["#ff8a1f", "#ffb25c", "#f4f6fb", "#3ecf7a", "#1d5fd1"];
+    const colors = [COLORS.good, COLORS.fg, COLORS.muted];
     const parts = Array.from({ length: 160 }, () => ({
       x: innerWidth / 2 + (Math.random() - 0.5) * 120,
       y: innerHeight * 0.45,

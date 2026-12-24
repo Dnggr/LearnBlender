@@ -51,22 +51,22 @@ export default function ScrubBar({ timeline, player }: ScrubBarProps) {
   };
 
   return (
-    <div className="flex h-11 shrink-0 items-center gap-1 bg-[#303030] pr-2">
+    <div className="flex h-11 shrink-0 items-center gap-1 bg-panel pr-2">
       <button
         type="button"
         onClick={running ? player.pause : player.play}
         aria-label={running ? "Pause" : "Play"}
-        className="grid size-11 shrink-0 place-items-center text-[#e6e6e6] hover:bg-[#545454] focus-visible:-outline-offset-2!"
+        className="grid size-11 shrink-0 place-items-center text-fg hover:bg-field focus-visible:-outline-offset-2"
       >
         {running ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
       </button>
-      <div ref={track} className="relative h-11 min-w-0 flex-1 rounded-[4px] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-white">
-        <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-[#181818]" style={{ left: THUMB, right: THUMB }} />
-        <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-[#4772b3]" style={{ left: THUMB, width: `calc((100% - 2 * ${THUMB}) * var(--at, 0))` }} />
+      <div ref={track} className="relative h-11 min-w-0 flex-1 rounded-sm has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-white">
+        <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-gap" style={{ left: THUMB, right: THUMB }} />
+        <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-accent" style={{ left: THUMB, width: `calc((100% - 2 * ${THUMB}) * var(--at, 0))` }} />
         {actions.map(({ start }) => (
-          <span key={start} data-mark className="absolute inset-y-0 my-auto h-3.5 w-0.5 -translate-x-1/2 bg-[#a9a9a9]" style={{ left: along(start / duration) }} />
+          <span key={start} data-mark className="absolute inset-y-0 my-auto h-3.5 w-0.5 -translate-x-1/2 bg-muted" style={{ left: along(start / duration) }} />
         ))}
-        <span className="absolute inset-y-0 my-auto h-5 w-2.5 -translate-x-1/2 rounded-[3px] bg-[#e6e6e6] shadow-[0_0_0_2px_#303030]" style={{ left: along("var(--at, 0)") }} />
+        <span className="absolute inset-y-0 my-auto h-5 w-2.5 -translate-x-1/2 rounded-[3px] bg-fg shadow-[0_0_0_2px_var(--panel)]" style={{ left: along("var(--at, 0)") }} />
         {/* The browser's own slider lies over the drawing and does the work. */}
         <input
           ref={slider}

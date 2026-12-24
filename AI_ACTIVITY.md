@@ -245,3 +245,21 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - 36 root tests and 139 web tests pass. Lint and the production build are clean. The zip was rebuilt with 5.3.1. No Python changed, so the extension tests were not run again.
 - The production build was driven in Chrome at 1280 x 800, 360 x 740, 360 x 640 and 320 x 568: playing to the end, dragging, keys, another part or Next or Esc in the middle, the learner's own angle, a slow and a blocked download, a lost WebGL context, and reduced motion.
 - Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: Blender look, task 4, every page in Blender's greys
+
+**Built**
+
+- Home, the lesson, the extension page, the result page and the not-found page moved from navy to Blender's greys. Blur, gradients, glows and large round corners are gone.
+- Blue is the control you are on, a link or a main button. Orange is only for selected things: the open part's number and its row in the list. The current step has a blue left edge.
+- The logo, the app icon and the confetti have no orange or blue any more, because those two colours have a meaning.
+- The fonts are Inter and, for headings, Barlow Semi Condensed.
+- The keyboard focus ring is light blue with a dark band inside it, so it shows on every grey, on blue buttons and on the model.
+- The room kept free for the viewer's tools grows with the browser's text size, as the tools do.
+
+**Tested**
+
+- 36 root tests and 139 web tests pass. Lint, the production build and `npm run sync:check` are clean. No lesson or Python file changed, so the extension tests were not run.
+- Contrast was calculated from the colours in the CSS: all text is at least 4.5 to 1.
+- The production build was opened in Chrome at 1280 x 800 and 360 x 740: every page, a passed and a failed result, a part being played, and Tab through every control. The viewer's tools were also checked with a browser text size of 20 and 24 px.
+- Not tested: a real phone, Safari and Firefox.

@@ -17,7 +17,7 @@ export default function LessonPage({ params }: PageProps<"/learn/[lesson]">) {
   return (
     <>
       <SiteNav active="/learn/2-03-extrude" />
-      <Suspense fallback={<main className="flex-1 px-5 pt-8 text-muted">Loading the lesson…</main>}>
+      <Suspense fallback={<main className="area area-wide pt-8 text-muted">Loading the lesson…</main>}>
         <LessonFromParams params={params} />
       </Suspense>
     </>

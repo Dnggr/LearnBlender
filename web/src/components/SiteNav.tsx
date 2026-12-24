@@ -43,29 +43,31 @@ const LINKS: { href: string; label: string; icon: (p: IconProps) => React.ReactN
 export default function SiteNav({ active, children, tabs = true }: { active?: string; children?: React.ReactNode; tabs?: boolean }) {
   return (
     <>
-      <header className="w-full mx-auto max-w-6xl px-4 md:px-5 pt-[max(0.9rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-3">
-        <Logo />
-        <div className="flex items-center gap-5">
-          <nav className="hidden md:flex items-center gap-1 text-sm" aria-label="Main">
-            {LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={l.href === active ? "page" : undefined}
-                className={`rounded-lg px-3 py-1.5 transition-colors ${l.href === active ? "bg-white/10 text-fg font-semibold" : "text-muted hover:text-fg hover:bg-white/5"}`}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          {children}
+      <header className="bg-head pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-between gap-3 px-5">
+          <Logo />
+          <div className="flex h-full items-center gap-5">
+            <nav className="hidden h-full items-end gap-0.5 text-sm md:flex" aria-label="Main">
+              {LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={l.href === active ? "page" : undefined}
+                  className={`flex h-11 items-center rounded-t-md px-4 transition-colors focus-visible:-outline-offset-2 ${l.href === active ? "bg-panel text-fg font-semibold" : "text-muted hover:text-fg hover:bg-white/5"}`}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            {children}
+          </div>
         </div>
       </header>
 
       {tabs && (
         <nav
           aria-label="Main"
-          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-bg/85 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)]"
         >
           <ul className="grid grid-cols-3">
             {LINKS.map((l) => {
@@ -75,7 +77,7 @@ export default function SiteNav({ active, children, tabs = true }: { active?: st
                   <Link
                     href={l.href}
                     aria-current={on ? "page" : undefined}
-                    className={`flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] ${on ? "text-accent font-semibold" : "text-muted"}`}
+                    className={`flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] focus-visible:-outline-offset-2 ${on ? "text-accent-text font-semibold" : "text-muted"}`}
                   >
                     {l.icon({ className: "w-[22px] h-[22px]" })}
                     {l.label}
