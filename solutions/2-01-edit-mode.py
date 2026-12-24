@@ -877,9 +877,6 @@ def main():
     lesson = common.load_lesson(LESSON_ID)
     starter = ASSETS / lesson["starter"]
     old_starter = starter.read_bytes() if starter.exists() else None
-    # Old exports would hide a file this script no longer writes.
-    for old in ASSETS.glob("*"):
-        old.unlink()
 
     common.save_starter(starter, [build_block()])
     kept_starter = common.keep_if_same(starter, old_starter)
@@ -893,6 +890,7 @@ def main():
     ]
     on_surface = check_hotspots(lesson)
 
+    common.remove_others(ASSETS, {starter, build_file})
     print(f"\nLesson {LESSON_ID}")
     print("  the starter is saved with nothing selected")
     for proof in proofs:

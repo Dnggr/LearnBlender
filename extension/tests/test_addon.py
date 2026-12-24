@@ -216,7 +216,7 @@ class AddonTests(unittest.TestCase):
             "passed": 4,
             "total": 5,
             "checks": [1, 1, 1, 0, 1],
-            "ext": "0.1.0",
+            "ext": "0.2.0",
             "blender": ".".join(map(str, bpy.app.version)),
             "at": 1766563200,
         }

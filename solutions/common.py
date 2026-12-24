@@ -208,6 +208,16 @@ def save_starter(path: Path, objects: list):
     bpy.data.libraries.write(str(path), set(objects), compress=True)
 
 
+def remove_others(folder: Path, written: set[Path]):
+    """Remove what an earlier version of the script exported and this one no longer writes.
+
+    Call it when every proof has passed, so that a run that fails takes nothing away.
+    """
+    for old in folder.iterdir():
+        if old not in written:
+            old.unlink()
+
+
 def keep_if_same(path: Path, old: bytes | None) -> bool:
     """Put the old starter file back when the new one holds the same objects.
 

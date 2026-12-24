@@ -4,7 +4,7 @@ Blearn is a free site that teaches Blender, plus a Blender extension that checks
 
 "Blearn" is a working name. Rename it before buying a domain or publishing the extension.
 
-The full plan is in [PLAN.md](PLAN.md). Only Phase 0 and Phase 1 are being built now: one lesson, `2-03-extrude`, end to end. [CHECKLIST.md](CHECKLIST.md) shows what is done.
+The full plan is in [PLAN.md](PLAN.md). Seven lessons of level 2 (Modeling) are built. [CHECKLIST.md](CHECKLIST.md) shows what is done and what the owner has to do, and [docs/STATUS.md](docs/STATUS.md) what is left.
 
 ## Folders
 
@@ -27,7 +27,7 @@ You need Node 22. The root scripts have no dependencies, so there is nothing to 
 | --- | --- |
 | `npm run sync` | Copies lessons and assets into `web/` and `extension/` |
 | `npm run sync:check` | Changes nothing. Exits 1 and lists the paths if a copy or the extension zip is out of date. It does not need Blender |
-| `npm run solutions` | Builds the 2-03 table and bench in Blender, proves that the bench passes the checks and the table does not, exports the models and starter file, then syncs. It keeps the old `starter.blend` when the slab has not changed |
+| `npm run solutions` | Builds every lesson's models in Blender, proves that the exercise passes its checks and that wrong models fail, exports the models and starter files, then syncs. `npm run solutions -- 2-08` runs one lesson. It keeps the old `starter.blend` when nothing in it has changed |
 | `npm test` | Runs the tests for the root scripts |
 | `npm run test:blender` | Runs the extension tests in Blender without a window. Set `BLENDER` to the path of `blender.exe` if it is not in the default folder |
 | `npm run build:extension` | Syncs, then builds `dist/blearn-<version>.zip` and copies it to `web/public/downloads/` with `blearn-files.json`, a list of what is in it. Commit both. Warns when the site address only works on this PC |
@@ -54,9 +54,8 @@ In Blender, open Edit > Preferences > Get Extensions, choose Install from Disk i
 
 ## Deploying
 
-The site is live at https://web-kappa-ashen-47.vercel.app, from a Vercel project whose root directory is `web/`. `siteUrl` in `blearn.config.json` is still `http://localhost:3000`. That address is built into the extension zip, so **Send to site only works on this PC** until you do this:
+The site is live at https://web-kappa-ashen-47.vercel.app, from a Vercel project whose root directory is `web/`. A push to `main` deploys it.
 
-1. Done: the Vercel project exists and is deployed.
-2. Put `https://web-kappa-ashen-47.vercel.app` in `blearn.config.json`.
-3. Run `npm run build:extension`. The warning about localhost should be gone.
-4. Commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`, then deploy again.
+`siteUrl` in `blearn.config.json` is the address that **Send to site** opens. It is built into the extension zip, so after a change run `npm run build:extension` and commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`.
+
+When the extension changes, raise `version` in `extension/blearn/blender_manifest.toml` and `VERSION` in `web/src/app/extension/page.tsx`, build it, and delete the old zip from `web/public/downloads/`.

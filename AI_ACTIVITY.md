@@ -414,3 +414,28 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - The page and the home page were looked at in Chrome at 360 x 740, 768 x 1024 and 1280 x 800. The four navigation items fit at 360 px.
 - The terms of 7 entries were read on their own sites. The 9 on blender.org and kenney.nl refuse automated reading, so theirs were read in search results of those sites.
 - Not tested: opening those 9 links, a production build, a real phone, Safari, Firefox and a screen reader.
+
+## 2026-12-24: Array lesson, review page and bug fixes
+
+Branch `claude/sweet-heisenberg-ubrtwx`, made in a cloud session while the owner was away. Not merged.
+
+**Built**
+
+- Lesson 2-08, Array: stone stairs, with the rules `copy_count`, `copies_level` and `copies_apart`.
+- `/review`, saving progress to a file and opening it elsewhere, ticking a lesson off by hand, a screen that stays on, arrow keys for the model.
+- Extension 0.2.0, built with the live address. A damaged starter file and an empty lesson list now give a message.
+- `npm run solutions` finds every script, runs up to four side by side and takes lesson numbers. A script removes old exports only after its proofs pass.
+
+**Fixed**
+
+- The lesson screen: the end of the progress line, focus, numbers over a moving model, the line that made the text jump, a double tap on Next, the camera after the learner turned the model, and small phones with large text.
+- A pillar pinched with a negative scale passed the select loops check.
+- An unknown lesson answered 200 instead of 404, and a lesson page was empty without JavaScript.
+- `sync:check` did not notice a zip that was not the one in its list, and the sync did not name a missing starter file.
+
+**Tested**
+
+- 228 extension tests pass on Blender 5.2.6 and 5.3.1, 326 web tests and 50 root tests pass. All seven solution scripts pass on 5.2.6. Blender ran as its Python module, without a window.
+- The new features and the lesson screen were tried by script in Chrome at 360 px and desktop size, and lesson 2-08 was looked at step by step at 360 x 640.
+- The Blender Manual could not be opened from the session. That the Array page exists was only seen in search results, for the latest version.
+- Not tested: a real Blender window, Send to site from Blender to the live site, a real phone, Safari, Firefox and a screen reader.

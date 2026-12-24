@@ -61,12 +61,13 @@ The script validates every lesson, its `build.json` and the names one uses from 
     { "rule": "ground_contacts", "label": "Rests on 4 feet of equal length", "name": "Bench", "count": 4, "hint": "…" }
   ],
   "hints": ["…", "…", "…"],
-  "cards": [ { "q": "Extrude hotkey", "a": "E" } ]
+  "cards": [ { "id": "c1", "q": "Extrude hotkey", "a": "E" } ]
 }
 ```
 
 - Every `model`, `models` and `exerciseModel` value is the name of a shape in the lesson's `build.json`, made of a-z, 0-9 and _.
 - `key` and `menu` are optional on steps and hotspots.
+- `cards[].id` is what the review deck saves a card by, so never change or reuse one. A new card gets a new id, wherever it stands in the list.
 - `steps[].mode` is required: `"object"` or `"edit"`, the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners.
 - `steps[].select` is an optional list of groups from `build.json`, shown selected. Only on Edit Mode steps. An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.
@@ -135,6 +136,12 @@ Blender coordinates, in metres:
 - `build.json` holds the shapes `board`, `strips`, `bookshelf` and `wall`. Its mesh has both sets of cuts. A cut that a shape does not have is folded onto the nearest end of the board, so the strip in the middle is the whole face and does not move. Use an even number of cuts for this.
 - Loop cut runs in background mode only with a 3D viewport in the context. See `in_viewport` in the solution script.
 
+## Stairs and path for 2-08
+
+- In Blender 5.2, Add Modifier > Generate > Array adds a node group that comes with Blender, and the modifier of older versions is called Array (Legacy). A new one has a Count of 3 and an Offset of 1, 0, 0. The solution script checks that.
+- The steps make stairs of 8 blocks and the exercise a level path of 5 with gaps, so the stairs fail three of its checks.
+- The lesson stays in Object Mode. Each block is a face group. A copy that a shape does not have yet is folded to a point inside the last block that it has.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -188,10 +195,17 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `stepChange` in the same file makes a timeline of one action from the step before to a step. It is null when the learner would see no difference.
 - `usePlayer.ts` plays a timeline, and starts by itself as soon as there is a picture. `LessonView` holds the player and hands it to the viewer and the open part. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`.
 - While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
+- The picture can have the focus. The arrow keys turn it and + and - zoom (`Stage.nudge`). A drag that starts on a number turns the model too, and a tap on it still opens the part.
+- When the browser takes the graphics context away, the viewer starts again. After several losses within 30 seconds it stops and offers Try again.
 - With reduced motion nothing glides. A part starts at once and shows each action as it is when it is done, one after another (`inSteps`), and the main action does not repeat. A step's change shows the step before, then this one. The camera jumps.
 - The dashed outline (`Stage.setGhost`) shows what is left to make. On a step it is always there. In a part's animation it shows only while the main action repeats.
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps.
 - Orange `#ff9a2e` means selected and blue `#4772b3` the control that is on.
+
+## Review and backup
+
+- `/review` shows the cards that are due, from every passed lesson. `web/src/lib/cards.ts` lists the cards of the course and says which are due, and `srs.ts` works out when a card comes back. The page gives the cards to `ReviewApp.tsx`, so the browser does not download every lesson.
+- `web/src/lib/backup.ts` writes the progress and the deck to a file and adds such a file to what is there. It takes nothing away. `BackupPanel.tsx` on `/learn` has the buttons.
 
 ## The lesson list
 
@@ -222,6 +236,10 @@ A lesson is a row of screens, one at a time: start, one per step, common mistake
 - `TopLine.tsx` is the way back to the lessons, the name of the screen and the progress line. The name opens `ScreenList.tsx`, every screen to jump to. When the text is large for the window, the way back is only its arrow.
 - `BottomBar.tsx` is Back and Next. A small arrow on it says that the text goes on below (`useMoreBelow.ts`).
 - The layout is only CSS. The picture is above the text, with the same share of the height on every screen. From 1024 px (`lg:`), and on a phone on its side (`beside:` in `globals.css`), it is beside the text.
+- Every lesson page is built ahead of time, and an unknown id is a 404 (`dynamicParams = false`). Without JavaScript the page lists the steps (`<noscript>`).
+- On a touch screen `useAwake.ts` keeps the screen on during a step and the exercise.
+- Your turn has a button that ticks the lesson off by hand, for a learner who reads on the phone and has Blender on the PC.
+- `low:` in `globals.css` styles what is in a container lower than 320 px, such as smaller numbers on a low picture.
 - Only the steps have numbers on the model. A part keeps its number through the lesson.
 - Under the picture a line says that the numbers can be tapped, until one was tapped in this browser (`web/src/lib/tapped.ts`).
 
@@ -248,6 +266,8 @@ What a tap does:
 - `sunken_panels` counts flat areas with a wall rising from every edge, on any side of the object. Joined faces in one plane are one panel, so three faces inset as one region count as 1. It judges what can be seen: points in the same place count as one and faces without area are ignored, so a cancelled extrude changes nothing.
 - `panel_depth` measures how high those walls climb, in world space. In 2-04 the limit is 0.06 with a tolerance of 0.01, so the practice door's 0.04 fails.
 - `no_crossed_faces` finds faces whose edges cross, as an inset that is too wide makes.
+- `narrow_rings` also fails for a ring that was scaled by a negative number, because it is turned inside out although it is narrow.
+- `copy_count`, `copies_level` and `copies_apart` judge a row of copies, as an Array modifier makes. They read the object with its modifiers, as it is on screen. So the new Array, Array (Legacy), one that keeps instances and an applied one all count. The row may run along any axis and be turned.
 - When the two panel rules can't measure a shape reliably (crossed faces, walls on top of each other, a panel through the back), they say so with advice that is safe in every case. They never give a number the learner can't see on the model.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 

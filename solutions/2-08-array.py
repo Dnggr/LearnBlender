@@ -234,6 +234,7 @@ def main():
     proofs = [*export_shapes(build_file), prove_new_array(), *prove_checks(lesson)]
     on_surface = check_hotspots(lesson)
 
+    common.remove_others(ASSETS, {starter, build_file})
     print(f"\nLesson {LESSON_ID}")
     print("  the starter is saved with nothing selected")
     for proof in proofs:

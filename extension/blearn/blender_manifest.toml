@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "blearn"
-version = "0.1.0"
+version = "0.2.0"
 name = "Blearn"
 tagline = "Check your Blearn lesson exercises and see what to fix"
 maintainer = "Dnggr"

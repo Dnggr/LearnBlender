@@ -1,5 +1,32 @@
 # Checklist
 
+## Needs you
+
+In this order. Nothing here can be done from a cloud session.
+
+- [ ] **Merge `claude/sweet-heisenberg-ubrtwx` into `main`.** Vercel deploys `main`. Until then the live site has none of the work under "Waiting on the branch", and its zip still opens localhost
+- [ ] **Push your local lesson branches:** `lesson-2-07`, `lesson-1-02`, `lesson-1-03`, `lesson-2-10`, `lesson-3-01` and `minimal-lesson` are only on your PC. If the disk fails they are gone. They also block more lessons: 1-01 and 1-04 need one object outlined, and 2-09 needs copies without edit lines, and those branches may already have both. `git push origin lesson-2-07 lesson-1-02 lesson-1-03 lesson-2-10 lesson-3-01 minimal-lesson`
+- [ ] **Install the new extension** (0.2.0) from the Extension page after the deploy. Remove 0.1.0 first
+- [ ] **Pass one lesson on the live site:** Check my work in Blender, then Send to site. It closes Phase 1
+- [ ] **Try lesson 2-08 (array) in a real Blender window.** The numbers, menus and results are proven in Blender without a window. These were written without seeing them on screen: the blue wrench, the three Offset fields X, Y and Z, the small screen icon and arrow on the panel, and that the manual link opens the right page
+- [ ] **Choose a licence** (R-17). The add-on says GPL-3.0-or-later, but neither the repo nor the zip has a licence text
+- [ ] **Try a real phone, Safari, Firefox and a screen reader**, and the hand checks further down
+- [ ] Decide: lock a level until the one before is passed (S-5)? Accept a Diffuse BSDF in 3-01? Number the parts from 1 on every step? List Blender Stack Exchange?
+- [ ] Optional: replace the Vercel token saved in the cloud environment. Vercel rejects it (403, invalid token). Only needed if a session should read deployments
+
+## Waiting on the branch
+
+Done on `claude/sweet-heisenberg-ubrtwx`, live after the merge:
+
+- [x] Lesson 2-08, Array: stone stairs. Three new rules: `copy_count`, `copies_level`, `copies_apart`
+- [x] Review page: the cards of passed lessons, when they are due
+- [x] Save progress to a file and open it on another device
+- [x] Tick a lesson off on the phone when Blender runs on the PC
+- [x] The phone's screen stays on during a step
+- [x] The model turns with the arrow keys, and by a drag that starts on a number
+- [x] Extension 0.2.0, built with the live address
+- [x] All the bugs of the lesson screen and the select loops check listed in `docs/STATUS.md`
+
 ## Phases
 
 ### Phase 0: Setup
@@ -30,12 +57,12 @@
 
 ### Deploying
 
-The site is live at https://web-kappa-ashen-47.vercel.app. On 2026-12-24 it served the home page, the resources page and the same zip as `main`. The zip there still opens localhost, so Send to site only works on the build PC until the rest is done. It needs Blender, so do it on the build PC, in one commit.
+The site is live at https://web-kappa-ashen-47.vercel.app.
 
 - [x] Create the Vercel project with root directory `web/` and deploy it
-- [ ] Put `https://web-kappa-ashen-47.vercel.app` in `blearn.config.json`
-- [ ] Run `npm run build:extension` and see no warning about localhost
-- [ ] Commit the new zip and its file list, then deploy again
+- [x] Put `https://web-kappa-ashen-47.vercel.app` in `blearn.config.json`
+- [x] Run `npm run build:extension` and see no warning about localhost
+- [ ] Merge to `main`, so that Vercel deploys the new zip
 
 ## Check by hand in Blender 5.2
 
@@ -63,35 +90,21 @@ In a real Blender 5.2 window:
 
 ## Bugs
 
-Reported on 2026-12-24 and not fixed. The ids match `docs/reports/2026-12-24/`.
+Open. The ids match `docs/reports/2026-12-24/`.
 
-- Q-6, R-2: the zip still opens `http://localhost:3000`. The site is deployed, but the zip has not been built with its address; see Deploying. The build now warns.
 - Q-10: Send to site sends the last Check, even if the scene changed since. By plan.
-- Q-11, R-9: a leftover bench named Bench passes for a new one. The lesson now warns about it, but the checker can't tell them apart.
-- Q-13: the first request for an unknown lesson returns HTTP 200 instead of 404. Next.js behaviour. The page itself is fixed.
-- Q-14: without JavaScript the lesson page stays on "Loading the lesson…". Needs a change to how the page is rendered.
-- Q-15: the model can't be turned from the keyboard, and the bottom nav can cover a focused control on the pages that have it. The rest is fixed.
+- Q-11, R-9: a leftover bench named Bench passes for a new one. The lesson warns about it, but the checker can't tell them apart.
+- Q-15, in part: the bottom nav can cover a focused control on the pages that have it.
 - Q-16: the mouse wheel over the viewer zooms instead of scrolling the page. Normal for a 3D viewer.
 - Q-18: at 200% zoom little text is visible under the model. It scrolls, and Back and Next stay in view.
-- X-3: after four lost WebGL contexts the viewer stops until the page is reloaded, even if each recovery worked. On a graphics card shared with Blender over a long session, "This device can't show the 3D model" can be wrong. Count only losses that come close together, or offer Try again.
-- X-5: `sync:check` compares the files inside the zip with a saved list, but not the zip's own bytes. Committing the new list without the new zip passes. Store the zip's SHA-256 in the list as well.
 - R-13: scale inherited from a scaled parent passes. Harmless here; decide before the export lessons.
-- R-17: the add-on declares GPL-3.0-or-later, but the repo and the zip hold no licence text. The owner should choose the licence for the whole repo before sharing it.
-
-Small gaps left from the task reviews:
-
-- The result-link vector test in Node does not re-encode the payload. The Python test does.
-- The sync does not fail when a lesson names a missing `.blend`. Add it before Phase 2.
-- The test that checks leave the scene alone does not compare edges or edge and face selection, and there is no test with a Curve.
-- The solution script deletes the old files before it builds.
-- The panel has no message for an empty lesson list, and a damaged `starter.blend` gives a raw error.
-- The verdict on `/r` is not announced to screen readers.
-- The viewer can leak if it fails halfway through starting, and does not free textures. Needed once models have textures.
-- A drag that starts on a dot does not turn the model.
+- R-17: no licence text. See "Needs you".
 - A flat table whose faces point the wrong way passes the backrest check. It belongs in a separate rule for flipped faces.
+- The viewer does not free textures. Needed once models have textures.
 - No automated test covers the lesson screen in a browser. The browser scripts used for those checks are not in the repo.
-- The extension is still version 0.1.0 although its checks changed from four to five. Raise the version before the first public release.
 - `PLAN.md` still describes the exercise as a table with four rules, and the improvements plan in `docs/superpowers/plans/` still gives the backrest limit as 25%. The lesson uses a bench, five rules and a 20% limit.
+
+Fixed on 2026-12-24: Q-6 and R-2 (zip opened localhost), Q-13 (404), Q-14 (no JavaScript), Q-15 (arrow keys), X-3 (lost graphics), X-5 (the zip's own hash), and the small gaps from the task reviews that are no longer listed.
 
 ## Suggestions
 
@@ -108,11 +121,13 @@ Done:
 - S-18: every step shows the model from its own side, and a button resets the view
 - S-6: the parts that are selected turn orange
 - S-10: tapping a part plays how it is made, and arriving on a step plays what it changes
+- S-2: a pass on the PC can be ticked off on the phone
+- S-4: the screen stays on during a step
+- S-13: `npm run solutions` runs every script, or only some: `npm run solutions -- 2-08`
+- S-14: each review card has an id
 
 Do these first:
 
-- S-2 (S): let a pass on the PC be ticked off on the phone
-- S-4 (S): the rest of hands-busy mode, a phone screen that stays on during a step
 - S-5 (S): make "I learned it" a gate, so the next lesson can't start before the owner has passed this one
 
 The rest, ranked:
@@ -120,7 +135,14 @@ The rest, ranked:
 - S-9 (M): add a rule for doubled vertices
 - S-11 (M): allow a cropped Blender screenshot on a step
 - S-12 (M): let the extension read lessons from a folder, with a Reload button
-- S-13 (M): make `npm run solutions` run every script, or one by id
-- S-14 (S): give each review card an id instead of using its position
 - S-15 (S): change the order of Phase 2: review page, backup, Level 1 lessons, then the map
 - S-16 (S): replace two review cards and limit a lesson to 5
+
+New, from the work of 2026-12-24, most useful first:
+
+- N-1 (S): run `npm test`, `sync:check` and the site's tests in GitHub Actions on every push. Nothing stops a broken `main` from being deployed now
+- N-2 (M): put the browser checks of the lesson screen in the repo, and run them there too
+- N-3 (M): lesson 1-01, looking around the viewport. Every later lesson expects it. Idea: three crates, and only one has a hollow in its underside. Find it by turning the view, and rename it. The rule `sunken_panels` can check that already
+- N-4 (M): the level 2 project, the fire brazier. It uses extrude, inset, loop cut, bevel and array, and has no lesson file yet
+- N-5 (S): say on the site and in the panel when an installed extension is older than the one on the site. The result link already carries the version
+- N-6 (S): show how many lessons are ready next to each level on the home page, so that an empty level 1 does not look broken to a new visitor. Better still, finish level 1 first

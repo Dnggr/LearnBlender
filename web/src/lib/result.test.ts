@@ -20,6 +20,10 @@ describe.skipIf(!hasContract)("decodeResult", () => {
     expect(decodeResult(vector.fragment)).toEqual(vector.payload);
   });
 
+  it("encodes the payload to the same text as the extension does", () => {
+    expect(encode({})).toBe(vector.fragment);
+  });
+
   it("decodes with a leading #", () => {
     expect(decodeResult(`#${vector.fragment}`)).toEqual(vector.payload);
   });

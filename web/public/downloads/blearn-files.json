@@ -1,9 +1,9 @@
 {
-  "zip": "blearn-0.1.0.zip",
-  "sha256": "3bb2e0b2ba1102e3999cea07774e8c8f1d71dced9d44913753691628c539194d",
+  "zip": "blearn-0.2.0.zip",
+  "sha256": "03dab7795917d9bdb34d9711fa06eefc2fbfaf1ad4d8cb35f5cd1d44db89b538",
   "files": {
     "__init__.py": "e261701b38240f153404402cd87557ea86d91592b45dce03703b45eee8655c70",
-    "blender_manifest.toml": "41fa4ee8c7b9489f8df7a908de10f372090b256a83cdfe5cce426b4501cb0a0c",
+    "blender_manifest.toml": "a02422b2db1f9ed02f41f174d7bac694918edba0d84370b4f1f6e996ba9dcd29",
     "checker.py": "fc0e694555a018e1e15f98636be9c92732fd3d37ed5172943138590eea3b4349",
     "config.json": "9bda6cfbf86b3eefd828399203a6243da33a168c7ed00406d997d8f361628c5e",
     "lessons.py": "d29a90f70303b6b8ab2f10874372e49b5fe3868ea6ad93ea8c97f70fd9dcae0f",
