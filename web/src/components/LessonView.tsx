@@ -80,12 +80,15 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   useEffect(() => comeBack(), [lesson]);
 
   const goTo = (index: number) => {
-    const fromBar = bar.current!.contains(document.activeElement);
+    const focused = document.activeElement!;
+    const fromBar = bar.current!.contains(focused);
+    // Safari gives a tapped button no focus, so then there is none to lose. The list gives its focus back by itself.
+    const hadFocus = focused !== document.body && !focused.closest("dialog");
     flushSync(() => show(index));
     saveStep(lesson.id, placeOf(screens[index]));
     text.current!.scrollTop = 0;
     // Back, or Next at the last screen, may be gone. What took its place gets the focus.
-    if (document.activeElement === document.body) (fromBar ? bar.current!.querySelector<HTMLElement>("[data-forward]") : text.current)!.focus();
+    if (hadFocus && document.activeElement === document.body) (fromBar ? bar.current!.querySelector<HTMLElement>("[data-forward]") : text.current)!.focus();
   };
 
   const openCard = (hotspot: Hotspot) => {

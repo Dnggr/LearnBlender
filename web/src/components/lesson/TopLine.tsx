@@ -10,19 +10,22 @@ interface TopLineProps {
   onOpenList(): void;
 }
 
-/** The one bar at the top of a lesson: the way out, where the learner is, and how far that is. */
+/**
+ * The one bar at the top of a lesson: the way out, where the learner is, and how far that is. With large text on a
+ * phone the way out is only its arrow, so the longest label fits. A label that still does not fit goes on a second line.
+ */
 export default function TopLine({ label, progress, onOpenList }: TopLineProps) {
   return (
-    <header className="shrink-0 bg-head pt-[env(safe-area-inset-top)]">
-      <div className="flex h-12 items-center justify-between gap-2 px-2 whitespace-nowrap">
-        <Link href="/learn" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2 text-muted hover:text-fg focus-visible:-outline-offset-2">
+    <header className="@container shrink-0 bg-head pt-[env(safe-area-inset-top)]">
+      <div className="flex min-h-12 items-center justify-between px-2">
+        <Link href="/learn" className="relative inline-flex min-h-11 min-w-11 shrink-0 items-center gap-1.5 rounded-sm px-2 text-muted hover:text-fg focus-visible:-outline-offset-2">
           <Icon.Back width={18} height={18} aria-hidden />
-          Lessons
+          <span className="@max-[18.5rem]:sr-only">Lessons</span>
         </Link>
-        <button type="button" aria-haspopup="dialog" onClick={onOpenList} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2 font-semibold hover:bg-white/5 focus-visible:-outline-offset-2">
+        <button type="button" aria-haspopup="dialog" onClick={onOpenList} className="relative inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-sm px-2 text-right font-semibold hover:bg-white/5 focus-visible:-outline-offset-2">
           {label}
           <span className="sr-only">, show all screens</span>
-          <Icon.Next width={16} height={16} className="rotate-90 text-muted" aria-hidden />
+          <Icon.Next width={16} height={16} className="shrink-0 rotate-90 text-muted" aria-hidden />
         </button>
       </div>
       {/* The label says the same in words. */}
