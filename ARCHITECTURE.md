@@ -180,6 +180,9 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
 - `Viewport.tsx` downloads the build, places the numbered dots and holds the Wire, Ghost and Compare switches. `ToolColumn.tsx` is the tools on the left edge and `HintLine.tsx` the line under the picture.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
+- `web/src/lib/selection.ts` works out what is selected in a look that has a select mode, as Blender does: which faces, edges and corners turn orange in vertex, edge and face mode, and what a mode switch keeps (`passed`). It uses only the shape on screen and draws nothing. A look without a select mode uses `selectionAt` in `build.ts`, which knows faces only.
+- `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a colour at each end, so in vertex mode it fades from a selected corner to one that is not.
+- `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the step, the ghost, the highlight, the step to compare with, and the animation and the faces of the open part. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
 - `usePlayer.ts` plays a timeline. `LessonView` holds the player and hands it to the viewer and the card. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`. `KeyCaps.tsx` shows the keys.
 - While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
@@ -187,8 +190,18 @@ The solution script proves that each shape draws exactly the faces Blender build
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps. The left padding of the scene's element (`.tools-room` in `globals.css`) is room for the tools, which the model stays out of. Change it with the number of tools.
 - `PointingCard.tsx` keeps the open part's card inside the picture, with a line to the part. While the animation is part way the card is small: the part, the action on screen and Close. `placeClear` in `web/src/lib/cardPlace.ts` picks its place for each action, off the faces, edges and vertices that are selected and the edges that move (`Stage.boxes`) and off the rest of the model. While the camera moves by itself, it counts with where the camera will stop. The card then stays put unless turning the model would make it cover a change. At the start and the end the whole card shows, and `placeCard` puts it on the side away from the part.
 - `PieMenu.tsx` is the round menu of a part, laid out by `web/src/lib/pie.ts`. `useHold.ts` opens it.
-- Compare draws the scene twice with one camera, each time on one side of a line: left the step before, right this step (`Stage.setCompare`). `CompareHandle.tsx` is the line. `frameBefore` says what to compare with. It is null when only the view changed, because both halves would look the same.
+- Compare draws the scene twice with one camera, each time on one side of a line: left the step before, right this step (`Stage.setCompare`). The stage holds two models from `createModel` for this, each with its own look, selection and buffers, so a half shows its own step's selection. They share the build, the ghost and Wire. `CompareHandle.tsx` is the line. `frameBefore` says what to compare with. It is null when both halves would look the same: when only the view changed, or edge mode became face mode or the other way round with nothing selected.
 - Orange `#ff9a2e` means selected and blue `#4772b3` the control that is on.
+
+## The lesson list
+
+`/learn` lists the whole course: `web/src/components/LessonList.tsx` shows the levels, each with its lessons under it.
+
+- `web/src/lib/course.ts` holds the eight levels (`LEVELS`) and is pure: `groupByLevel` puts the lessons under them, `nextLesson` is the first one that is not passed, and `countPassed` counts. The Continue button on the home page uses `nextLesson` too.
+- A level without lessons is listed and says so. A lesson whose `level` is not in `LEVELS` would not be listed, so a test checks the real lessons.
+- Nothing is locked. The next lesson is the blue row.
+- `usePassed.ts` reads the passed lessons in the browser. Until then no row says whether it is passed.
+- The page gets `LESSON_ROWS` from `lessons.ts`, only what a row shows, so the full lessons are not sent for it.
 
 ## The lesson page
 
