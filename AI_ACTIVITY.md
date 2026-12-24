@@ -236,11 +236,12 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - A bar under the picture plays, pauses and can be dragged both ways. Left and Right move one action, Home and End go to the ends.
 - At the end the main action repeats three times at half speed, with arrows and the ghost for the extrude. Then the viewer goes back to the learner's own step and the card says to do it in Blender, with Watch again.
 - With reduced motion nothing starts by itself, the camera jumps and there are no repeats.
+- Fixed after review: choosing the part that is already open plays it from the start. Before, a finished one jumped to the finished model and did not play.
 - In the lesson file `make` replaces `do`. The sentences are the same. The sync script checks it.
 - Fixed in the viewer: the picture no longer snaps when a view is chosen while the model still turns, and a tap no longer stops a camera movement part way. Drawing changes buffers in place while the same faces show.
 
 **Tested**
 
-- 36 root tests and 136 web tests pass. Lint and the production build are clean. The zip was rebuilt with 5.3.1. No Python changed, so the extension tests were not run again.
+- 36 root tests and 139 web tests pass. Lint and the production build are clean. The zip was rebuilt with 5.3.1. No Python changed, so the extension tests were not run again.
 - The production build was driven in Chrome at 1280 x 800, 360 x 740, 360 x 640 and 320 x 568: playing to the end, dragging, keys, another part or Next or Esc in the middle, the learner's own angle, a slow and a blocked download, a lost WebGL context, and reduced motion.
 - Not tested: a real phone, Safari and Firefox.

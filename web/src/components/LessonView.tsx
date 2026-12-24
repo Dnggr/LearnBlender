@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
-import { hotspotsForModel, stepShowing } from "@/lib/hotspots";
+import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, lessonNumber, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
-import { buildTimeline } from "@/lib/timeline";
+import { openPart, type OpenPart } from "@/lib/timeline";
 import { Hints, ReviewCards, Section, Shortcut, YourTurn } from "./LessonParts";
 import PartCard from "./PartCard";
 import StepNav from "./StepNav";
@@ -43,7 +43,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
    * That can be another model than the learner's step has. It is only a look: closing the card ends it.
    * `autoplay` is whether its animation starts by itself.
    */
-  const [open, setOpen] = useState<{ id: string; on: string | null; autoplay: boolean } | null>(null);
+  const [open, setOpen] = useState<(OpenPart & { autoplay: boolean }) | null>(null);
   /** whether the viewer has a picture; an animation waits for it */
   const [ready, setReady] = useState(false);
   /** the viewer with Back and Next; on a phone it stays at the top of the screen */
@@ -64,7 +64,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const shown = lesson.steps[shownIndex];
   const selected = lesson.hotspots.find((h) => h.id === selectedId);
 
-  const timeline = useMemo(() => (selected ? buildTimeline(lesson, selected) : null), [lesson, selected]);
+  const timeline = open?.timeline ?? null;
   const player = usePlayer(timeline, {
     autoplay: ready && open !== null && open.autoplay,
     // The viewer goes back to the learner's own step.
@@ -127,7 +127,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
 
   /**
    * Opens a part's card and brings it into view. On a phone it can be far above the step being read.
-   * A part that is not on the model on screen is shown on one that has it.
+   * A part that is not on the model on screen is shown on one that has it. The part that is open plays again.
    */
   const openCard = (h: Hotspot) => {
     const card = cardRef.current!;
@@ -136,7 +136,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     // Reading below the card, or below where it will be. The place is stored as it is without a card.
     if (top < viewerBottom - 1 && bottom <= viewerBottom) readingAt.current = window.scrollY - height;
     const autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    flushSync(() => setOpen({ id: h.id, on: stepShowing(lesson, h, stepId, shownId), autoplay }));
+    flushSync(() => setOpen({ ...openPart(lesson, h, stepId, open), autoplay }));
     bringIntoView(card, "nearest", readingAt.current !== null);
   };
 

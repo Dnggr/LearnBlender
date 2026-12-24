@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getLesson, type Hotspot } from "./lessons";
-import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, playAt, REPEATS, sampleTimeline } from "./timeline";
+import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, openPart, playAt, REPEATS, sampleTimeline } from "./timeline";
 
 const lesson = getLesson("2-03-extrude")!;
 const part = (id: string) => lesson.hotspots.find((h) => h.id === id)!;
@@ -117,5 +117,28 @@ describe("neighbourTime", () => {
     const starts = leg.actions.map((action) => action.start);
     expect(neighbourTime(leg, starts[3] - 1e-9, 1)).toBe(starts[4]);
     expect(neighbourTime(leg, starts[3] + 1e-9, -1)).toBe(starts[2]);
+  });
+});
+
+describe("openPart", () => {
+  it("shows a part on a step that has it", () => {
+    expect(openPart(lesson, part("leg"), "s5", null)).toMatchObject({ id: "leg", on: null, timeline: { main: 4 } });
+    expect(openPart(lesson, part("square"), "s5", null)).toMatchObject({ id: "square", on: "s5" });
+    expect(openPart(lesson, part("top"), "s5", null)).toEqual({ id: "top", on: "s5", timeline: null });
+  });
+
+  it("opening the open part again keeps the step it is shown on, and gives it a new timeline to play", () => {
+    // After the animation the part is shown on the learner's own step, which does not have the leg.
+    const watched = { ...openPart(lesson, part("leg"), "s5", null), on: "s5" };
+    const again = openPart(lesson, part("leg"), "s5", watched);
+    expect(again.on).toBe("s5");
+    expect(again.timeline).toEqual(watched.timeline);
+    expect(again.timeline).not.toBe(watched.timeline);
+  });
+
+  it("stays on the model on screen when it has the next part too", () => {
+    const leg = openPart(lesson, part("leg"), "s5", null);
+    expect(openPart(lesson, part("foot"), "s5", leg).on).toBeNull();
+    expect(openPart(lesson, part("square"), "s5", leg).on).toBe("s5");
   });
 });

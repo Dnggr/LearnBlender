@@ -1,4 +1,5 @@
 import { frameForStep, type Frame } from "./frames";
+import { stepShowing } from "./hotspots";
 import type { Hotspot, Lesson } from "./lessons";
 
 /** How long an action plays when the lesson does not say. */
@@ -44,6 +45,24 @@ export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null
     return action;
   });
   return { actions, duration: start, main: actions.findIndex((action) => action.main) };
+}
+
+/** A part whose card is open. */
+export interface OpenPart {
+  id: string;
+  /** the step whose model it is shown on when nothing plays; null is the finished model */
+  on: string | null;
+  /** its animation, or null when it has none */
+  timeline: Timeline | null;
+}
+
+/**
+ * Opens a part, for a learner who is on `stepId`. Every opening has a timeline of its own, because a new timeline is
+ * what makes the player start again: so choosing the part that is already open (`now`) plays it from the start.
+ */
+export function openPart(lesson: Lesson, hotspot: Hotspot, stepId: string | null, now: OpenPart | null): OpenPart {
+  const on = now?.id === hotspot.id ? now.on : stepShowing(lesson, hotspot, stepId, now ? now.on : stepId);
+  return { id: hotspot.id, on, timeline: buildTimeline(lesson, hotspot) };
 }
 
 /** The action that plays at a time, and how far it is, from 0 to 1. It starts and ends slowly. */
