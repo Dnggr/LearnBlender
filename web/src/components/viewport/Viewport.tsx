@@ -6,6 +6,7 @@ import type { Box } from "@/lib/cardPlace";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
+import { canSelect } from "@/lib/selection";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
 import CompareHandle from "./CompareHandle";
@@ -152,11 +153,11 @@ export default function Viewport({
   const modeRef = useRef<HTMLParagraphElement>(null);
 
   const current = loaded?.url === buildUrl ? loaded : null;
-  const usable = current?.build && hasAll(
-    current.build,
-    [frame.model, ghost ?? frame.model, compare.before?.model ?? frame.model],
-    [...frame.select, ...(highlight ?? []), ...(compare.before?.select ?? [])],
-  );
+  const usable =
+    current?.build &&
+    hasAll(current.build, [frame.model, ghost ?? frame.model, compare.before?.model ?? frame.model], highlight ?? []) &&
+    canSelect(current.build, frame) &&
+    (!compare.before || canSelect(current.build, compare.before));
   const build = usable ? current.build! : null;
   const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";

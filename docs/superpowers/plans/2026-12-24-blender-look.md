@@ -22,8 +22,8 @@
 - With `prefers-reduced-motion: reduce`, nothing animates by itself and the camera jumps instead of gliding.
 - Next.js: read `web/AGENTS.md` and the docs in `web/node_modules/next/dist/docs` before writing Next.js code. Read `window`, `localStorage` and `matchMedia` only in effects or handlers.
 - Tests: `npm test` and `npm run sync:check` at the root; `npm test`, `npm run lint` and `npm run build` in `web/`; `npm run test:blender` when Python changed. All must pass at the end of every task.
-- Look at your work in a browser before reporting. `playwright-core` is at `C:/Users/MY PC/AppData/Local/Temp/claude/s/034906089425/scratchpad/t2/node_modules` (launch with `channel: "chrome"`); keep scripts and screenshots in the scratchpad, not the repo. Check 1280x800 and 360x740 at least, and read the browser console for errors.
-- This PC's PATH breaks `npm run`: in Git Bash first run `export PATH="/c/Users/MY PC/AppData/Local/pi-node/current:$PATH"`. Do not change system settings.
+- Look at your work in a browser before reporting. `playwright-core` is in the session's scratch folder, given in each task's brief (launch with `channel: "chrome"`); keep scripts and screenshots in the scratchpad, not the repo. Check 1280x800 and 360x740 at least, and read the browser console for errors.
+- This PC's PATH breaks `npm run`: in Git Bash first put the local Node folder at the front of `PATH` (the exact line is in each task's brief). Do not change system settings.
 - Every task appends a dated entry to `AI_ACTIVITY.md` and updates `ARCHITECTURE.md` when a contract changes.
 - Commit locally on branch `blender-look`. Never push, never deploy. No personal names or email addresses in anything written. Do not edit `PLAN.md`.
 

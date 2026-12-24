@@ -110,3 +110,88 @@ def add_object(name, data=None):
     obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
     return obj
+
+
+def make_battlements(edges, raised, name="Wall", rotation_z=0.0, heights=None):
+    """A wall cut into strips at each x in `edges`, with the strips in `raised` pulled up 0.2 m.
+
+    `heights` maps a raised strip to another height.
+    """
+    bm = bmesh.new()
+    rows = [
+        [bm.verts.new((x, y, z)) for y, z in ((-0.1, 0), (0.1, 0), (0.1, 0.9), (-0.1, 0.9))]
+        for x in edges
+    ]
+    tops = []
+    for a, b in zip(rows, rows[1:]):
+        for i in range(4):
+            j = (i + 1) % 4
+            face = bm.faces.new((a[i], b[i], b[j], a[j]))
+            if i == 2:
+                tops.append(face)
+    for end in (rows[0], rows[-1]):
+        bm.faces.new(end)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    height_at = {tops[index].calc_center_median().x: (heights or {}).get(index, 0.2) for index in raised}
+    strips = [tops[index] for index in raised]
+    # Strips next to each other rise as one part, as they do with E.
+    edges = {edge for face in strips for edge in face.edges}
+    lifted = bmesh.ops.extrude_face_region(bm, geom=[*strips, *edges])["geom"]
+    for face in (item for item in lifted if isinstance(item, bmesh.types.BMFace)):
+        for vert in face.verts:
+            vert.co.z = 0.9 + height_at[face.calc_center_median().x]
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.rotation_euler.z = rotation_z
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+# The three faces on the front of the 2-04 starter file, as bottom and top z.
+BOARD_CELLS = ((0.0, 0.5), (0.5, 1.2), (1.2, 2.0))
+
+
+def make_board(
+    panels=3, depth=0.06, thickness=0.1, name="Board", location=(0, 0, 0), rotation_z=0.0
+):
+    """A tall board, 0.9 by 0.1 by 2, with the front faces inset and pushed in, from the top down.
+
+    `thickness` is the width of the border round each panel. `depth` is one
+    number, or one for each panel. A negative one makes a panel stick out.
+    """
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for vert in bm.verts:
+        x, y, z = vert.co
+        vert.co = (x * 0.9, y * 0.1, z * 2 + 1)
+    for _bottom, height in BOARD_CELLS[:-1]:
+        geometry = [*bm.verts, *bm.edges, *bm.faces]
+        bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(0, 0, height), plane_no=(0, 0, 1))
+    front = [face for face in bm.faces if face.normal.y < -0.99]
+    front.sort(key=lambda face: -face.calc_center_median().z)
+    front = front[:panels]
+    if front:
+        bmesh.ops.inset_individual(bm, faces=front, thickness=thickness, use_even_offset=True)
+    depths = depth if isinstance(depth, tuple) else (depth,) * panels
+    for face, pushed in zip(front, depths, strict=True):
+        push_in(bm, [face], pushed)
+
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler.z = rotation_z
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+def push_in(bm, faces, depth):
+    """Extrude faces on the front of a board together, into the board."""
+    edges = {edge for face in faces for edge in face.edges}
+    pushed = bmesh.ops.extrude_face_region(bm, geom=[*faces, *edges])["geom"]
+    for vert in (item for item in pushed if isinstance(item, bmesh.types.BMVert)):
+        vert.co.y += depth
+    bm.normal_update()

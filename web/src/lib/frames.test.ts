@@ -31,6 +31,13 @@ describe("frames", () => {
     expect(frameBefore(lesson, "s4")).toBeNull();
   });
 
+  it("frameForStep gives the select mode of a step that has one, and no other key for one that has not", () => {
+    const steps = lesson.steps.map((step) => (step.id === "s5" ? { ...step, selectMode: "face" as const } : step));
+    expect(frameForStep({ ...lesson, steps }, "s5").selectMode).toBe("face");
+    expect(frameForStep({ ...lesson, steps }, "s6").selectMode).toBeUndefined();
+    expect(frameForStep(lesson, null).selectMode).toBeUndefined();
+  });
+
   it("exerciseFrame shows what the exercise asks for, or is null when the lesson has no model of it", () => {
     expect(exerciseFrame(lesson)).toEqual({ model: "bench", mode: "object", select: [], view: "above" });
     expect(exerciseFrame({ ...lesson, exerciseModel: undefined })).toBeNull();

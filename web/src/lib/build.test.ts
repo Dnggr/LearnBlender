@@ -8,6 +8,7 @@ import {
   drawnFaces,
   edgeSides,
   groupFaces,
+  hasGroup,
   mixPositions,
   movedEdges,
   movedFaces,
@@ -25,6 +26,9 @@ const real = parseBuild(realJson());
 const slab = shapePositions(real, "slab");
 const table = shapePositions(real, "table");
 const bench = shapePositions(real, "bench");
+
+/** `small` with a group of each kind. */
+const smallGrouped = (): Build => ({ ...small(), edgeGroups: { seam: [[1, 2]], rim: [[0, 1], [4, 1]] }, vertexGroups: { tips: [4, 5] } });
 
 /** A square and a second one that grows out of its right side. Folded, it lies on that side. */
 const small = (): Build => ({
@@ -45,6 +49,7 @@ describe("parseBuild", () => {
     expect(real).toEqual(realJson());
     expect(Object.keys(real.shapes).sort()).toEqual(["bench", "slab", "table"]);
     expect(parseBuild(small())).toEqual(small());
+    expect(parseBuild(smallGrouped())).toEqual(smallGrouped());
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -61,6 +66,18 @@ describe("parseBuild", () => {
     ["a face past the last vertex", { ...small(), faces: [[0, 1, 2], [0, 1, 6]] }, /face 1/],
     ["no groups", { ...small(), groups: undefined }, /groups/],
     ["a group past the last face", { ...small(), groups: { left: [2] } }, /"left"/],
+    ["edge groups that are a list", { ...small(), edgeGroups: [] }, /edgeGroups/],
+    ["an edge group that is not a list", { ...small(), edgeGroups: { seam: 1 } }, /"seam"/],
+    ["an edge with 3 ends", { ...small(), edgeGroups: { seam: [[0, 1, 2]] } }, /"seam"/],
+    ["an edge past the last vertex", { ...small(), edgeGroups: { seam: [[1, 6]] } }, /"seam"/],
+    ["an edge that no face has", { ...small(), edgeGroups: { seam: [[1, 2], [0, 2]] } }, /"seam"/],
+    ["an edge with ends that are text", { ...small(), edgeGroups: { seam: [["1", "2"]] } }, /"seam"/],
+    ["an edge with ends that are lists", { ...small(), edgeGroups: { seam: [[[1], [2]]] } }, /"seam"/],
+    ["an edge that is there twice", { ...small(), edgeGroups: { seam: [[1, 2], [2, 1]] } }, /"seam".*more than once/],
+    ["vertex groups that are null", { ...small(), vertexGroups: null }, /vertexGroups/],
+    ["a vertex group past the last vertex", { ...small(), vertexGroups: { tips: [6] } }, /"tips"/],
+    ["a name for faces and edges", { ...small(), edgeGroups: { left: [[1, 2]] } }, /"left".*more than one/],
+    ["a name for edges and vertices", { ...small(), edgeGroups: { a: [[1, 2]] }, vertexGroups: { a: [1] } }, /"a".*more than one/],
   ])("throws a readable error for %s", (_name, value, message) => {
     expect(() => parseBuild(value)).toThrow(message);
   });
@@ -180,6 +197,13 @@ describe("groupFaces", () => {
     const sizes = Object.fromEntries(Object.entries(real.groups).map(([name, faces]) => [name, faces.length]));
     expect(sizes).toEqual({ top: 6, back_top: 3, under: 5, feet: 4, leg_sides: 16, slab_sides: 12, backrest_sides: 8 });
     expect(groupFaces(real, Object.keys(real.groups)).size).toBe(real.faces.length);
+  });
+});
+
+describe("hasGroup", () => {
+  it("finds a group of any kind, also in a build without edge and vertex groups", () => {
+    for (const name of ["left", "seam", "tips"]) expect(hasGroup(smallGrouped(), name), name).toBe(true);
+    for (const name of ["seam", "tips", "constructor"]) expect(hasGroup(small(), name), name).toBe(false);
   });
 });
 

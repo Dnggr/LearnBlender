@@ -12,7 +12,7 @@ export interface Stage {
   setBuild(build: Build | null): void;
   /**
    * Draws `look`. With `to` and `mix` (0 to 1) it draws the blend: the positions move, points and the outline
-   * fade, and newly selected faces turn orange one after another.
+   * fade, and newly selected parts turn orange one after another.
    */
   show(look: Look, to?: Look, mix?: number): void;
   /** The shape drawn over the model in dashes, only where the two differ. */

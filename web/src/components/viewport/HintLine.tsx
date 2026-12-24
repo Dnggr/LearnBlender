@@ -19,8 +19,8 @@ export default function HintLine({ hint, loading, hasParts, onShowFinished }: Hi
       ) : !hasParts && onShowFinished ? (
         <>
           <p>No parts to tap in this step</p>
-          {/* 44 px to tap, 32 px to see */}
-          <button type="button" onClick={onShowFinished} className="relative underline underline-offset-4 after:absolute after:-inset-x-2 after:-inset-y-3.5">
+          {/* 44 px to tap, 32 px to see. Under 1024 px it goes further up, because the sheet's handle needs the lower edge. */}
+          <button type="button" onClick={onShowFinished} className="relative underline underline-offset-4 after:absolute after:-inset-x-2 after:-inset-y-3.5 max-lg:after:-top-6 max-lg:after:-bottom-1">
             See the finished model
           </button>
         </>

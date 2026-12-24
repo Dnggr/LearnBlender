@@ -247,7 +247,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   );
 
   return (
-    <main className="my-0.5 flex min-h-0 flex-1 flex-col gap-0.5 max-md:mb-0 beside:flex-row lg:flex-row">
+    // Clear of a notch at either side, and of the home indicator where there is no tab bar.
+    <main className="my-0.5 flex min-h-0 flex-1 flex-col gap-0.5 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] max-md:mb-0 md:pb-[env(safe-area-inset-bottom)] beside:flex-row lg:flex-row">
       <Viewport
         buildUrl={buildUrl(lesson)}
         frame={frame}
@@ -362,7 +363,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                   parts={lesson.hotspots}
                   numbers={numbers}
                   selectedId={selectedId}
-                  onChoose={(h) => openCard(h, false)}
+                  onChoose={(h) => h.id !== selectedId && openCard(h, false)}
                   onPlay={(h) => openCard(h, true)}
                 />
                 <div ref={cardRef} aria-live="polite" className="mt-3">

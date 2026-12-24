@@ -277,6 +277,7 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - Back and Next keep the keyboard focus at the first and last step.
 - The focus ring of the bar under the picture is blue like the others.
 - Fixed in the viewer: when the picture was low, the second column of tools stood too far to the right.
+- Fixed after review: the sheet's handle can be pressed over 44 px instead of 38, the picture and the panel stay clear of a notch and the home indicator, and choosing the row of the part that is open no longer stops its animation.
 
 **Tested**
 

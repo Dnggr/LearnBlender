@@ -28,6 +28,34 @@ describe("buildTimeline", () => {
     for (let i = 1; i < 5; i++) expect(leg.actions[i].from).toEqual(leg.actions[i - 1].to);
   });
 
+  it("carries the select mode over, and starts without one", () => {
+    const [tab, press3, ...rest] = part("leg").make!;
+    const make: Hotspot["make"] = [tab, { ...press3, selectMode: "edge" }, rest[0], { ...rest[1], selectMode: "face" }, rest[2]];
+    // The first step's own select mode does not count: the animation starts in Object Mode.
+    const steps = lesson.steps.map((step, i) => (i === 0 ? { ...step, mode: "edit" as const, selectMode: "vertex" as const } : step));
+    const { actions } = buildTimeline({ ...lesson, steps }, { ...part("leg"), make })!;
+    expect(actions[0].from.selectMode).toBeUndefined();
+    expect(actions.map((action) => action.to.selectMode)).toEqual([undefined, "edge", "edge", "face", "face"]);
+    expect(actions[3].from.selectMode).toBe("edge");
+    for (const action of leg.actions) expect(action.to.selectMode).toBeUndefined();
+  });
+
+  it("remembers the select modes a selection has been through, until something else is clicked", () => {
+    const text = "Do it.";
+    const make: Hotspot["make"] = [
+      { text, mode: "edit", selectMode: "edge", select: ["feet"], together: true },
+      { text, selectMode: "face" },
+      { text, selectMode: "face" },
+      { text, selectMode: "vertex" },
+      { text, select: [], main: true },
+    ];
+    const { actions } = buildTimeline(lesson, { ...part("leg"), make })!;
+    expect(actions.map((action) => action.to.passed)).toEqual([undefined, ["edge"], ["edge"], ["edge", "face"], undefined]);
+    expect(actions[4].to.select).toEqual([]);
+    // Only the action that says so selects at once.
+    expect(actions.map((action) => action.to.together)).toEqual([true, undefined, undefined, undefined, undefined]);
+  });
+
   it("gives every action its text and keys", () => {
     expect(leg.actions.map((action) => action.text)).toEqual(part("leg").make!.map((action) => action.text));
     expect(leg.actions[4].keys).toEqual(["E", "0.7", "Enter"]);

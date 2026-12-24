@@ -21,6 +21,8 @@ export const SELECTED_EDGE_WIDTH = 1.6;
 export const OUTLINE_WIDTH = 2.5;
 const ARROW_WIDTH = 3;
 const POINT_SIZE = 5;
+/** How much larger a selected point is in vertex select mode, so it stands out from the orange edges that end there. */
+export const SELECTED_POINT_GROWTH = 0.6;
 /** Half the width of the floor grid and the space between its lines, in metres. */
 const GRID_REACH = 8;
 const GRID_STEP = 0.5;
@@ -72,25 +74,28 @@ export const faceMaterial = () =>
 /** Round points of one size on screen, drawn a little nearer than they are so the faces around them don't cut into them. */
 export const pointMaterial = (pixelRatio: number) =>
   new THREE.ShaderMaterial({
-    uniforms: { size: { value: POINT_SIZE * pixelRatio }, opacity: { value: 1 } },
+    uniforms: { size: { value: POINT_SIZE * pixelRatio }, growth: { value: 0 }, opacity: { value: 1 } },
     transparent: true,
     depthWrite: false,
     vertexShader: /* glsl */ `
       uniform float size;
+      uniform float growth;
       attribute float selected;
       varying float vSelected;
+      varying float vSize;
       void main() {
         vSelected = selected;
+        vSize = size * (1.0 + growth * selected);
         gl_Position = projectionMatrix * vec4((modelViewMatrix * vec4(position, 1.0)).xyz * 0.995, 1.0);
-        gl_PointSize = size;
+        gl_PointSize = vSize;
       }`,
     fragmentShader: /* glsl */ `
       ${SHARED_GLSL}
-      uniform float size;
       uniform float opacity;
       varying float vSelected;
+      varying float vSize;
       void main() {
-        float inside = (0.5 - length(gl_PointCoord - 0.5)) * size;
+        float inside = (0.5 - length(gl_PointCoord - 0.5)) * vSize;
         if (inside <= 0.0) discard;
         gl_FragColor = vec4(SELECT * vSelected, min(1.0, inside) * opacity);
       }`,

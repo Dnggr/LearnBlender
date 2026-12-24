@@ -14,7 +14,7 @@ interface OutlinerProps {
   /** the number of each part, by its id */
   numbers: Record<string, number>;
   selectedId: string | null;
-  /** opens a part to look at */
+  /** opens a part to look at; for the part that is open it changes nothing */
   onChoose(part: Hotspot): void;
   /** opens a part and plays how it is made */
   onPlay(part: Hotspot): void;
@@ -63,7 +63,6 @@ export default function Outliner({ object, parts, numbers, selectedId, onChoose,
         id={ROOT_ID}
         role="treeitem"
         aria-level={1}
-        aria-expanded
         aria-selected={false}
         aria-labelledby={labelId(ROOT_ID)}
         tabIndex={current === ROOT_ID ? 0 : -1}

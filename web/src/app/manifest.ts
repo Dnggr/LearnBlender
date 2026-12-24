@@ -17,7 +17,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/apple-icon", sizes: "180x180", type: "image/png", purpose: "any" },
     ],
     shortcuts: [
-      { name: "Lesson", url: "/learn/2-03-extrude" },
+      { name: "Lessons", url: "/learn" },
       { name: "Extension", url: "/extension" },
     ],
   };

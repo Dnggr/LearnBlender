@@ -36,12 +36,37 @@ def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def export_build(path: Path, mesh, shapes: dict, groups: dict):
+def _grouped(kind: str, groups: dict, items) -> dict:
+    """The named `items` of a mesh. Every group has some, each once, and each one is part of a face."""
+    for name, numbers in groups.items():
+        wrong = [number for number in numbers if not 0 <= number < len(items)]
+        if wrong or not numbers or len(set(numbers)) != len(numbers):
+            fail(f"{kind} group {name} is {numbers}, expected different numbers below {len(items)}")
+    return {name: [items[number] for number in numbers] for name, numbers in groups.items()}
+
+
+def export_build(
+    path: Path,
+    mesh,
+    shapes: dict,
+    groups: dict,
+    edge_groups: dict | None = None,
+    vertex_groups: dict | None = None,
+):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
     `shapes` maps a name to one position for each vertex of `mesh`. `groups` maps a
     name to face numbers. Every face must be in exactly one group.
+
+    `edge_groups` and `vertex_groups` map a name to edge numbers and vertex numbers of
+    `mesh`. They may overlap and leave parts out. A name can be used only once among all
+    the groups. An edge is written as its two vertices, so the order in which Blender
+    keeps the edges doesn't matter. Sort the vertices first, as for the faces.
     """
+    edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
+    names = [*groups, *edge_groups, *vertex_groups]
+    if len(set(names)) != len(names):
+        fail(f"a name is used for more than one group: {sorted(names)}")
     for face in mesh.polygons:
         inside = [name for name, faces in groups.items() if face.index in faces]
         if len(inside) != 1:
@@ -62,13 +87,28 @@ def export_build(path: Path, mesh, shapes: dict, groups: dict):
             for name, positions in shapes.items()
         },
     }
+    # A lesson without these keeps the file it had.
+    if edge_groups:
+        ends = _grouped("edge", edge_groups, [sorted(edge.vertices) for edge in mesh.edges])
+        build["edgeGroups"] = {name: sorted(edges) for name, edges in ends.items()}
+    if vertex_groups:
+        numbers = _grouped("vertex", vertex_groups, range(len(mesh.vertices)))
+        build["vertexGroups"] = {name: sorted(verts) for name, verts in numbers.items()}
+    in_faces = {key for face in mesh.polygons for key in face.edge_keys}
+    for name, edges in build.get("edgeGroups", {}).items():
+        loose = [edge for edge in edges if tuple(edge) not in in_faces]
+        if loose:
+            fail(f"edge group {name} has edges that no face has: {loose}")
     text = json.dumps(build, sort_keys=True, separators=(",", ":"), allow_nan=False)
     path.write_bytes(f"{text}\n".encode())
 
 
 def _face_corners(positions) -> tuple:
-    """The corners of a face in a form that doesn't depend on where the face starts."""
-    return tuple(sorted(tuple(round(value, 4) + 0.0 for value in at) for at in positions))
+    """The corners of a face in a form that doesn't depend on where the face starts.
+
+    Each place counts once: beside a folded part, such as a bevel, a face has several there.
+    """
+    return tuple(sorted({tuple(round(value, 4) + 0.0 for value in at) for at in positions}))
 
 
 def assert_shape_matches(build: dict, shape: str, mesh) -> int:
@@ -94,6 +134,55 @@ def assert_shape_matches(build: dict, shape: str, mesh) -> int:
             f"  only in the shape: {sorted(extra)}\n  only in Blender: {sorted(missing)}"
         )
     return len(drawn)
+
+
+def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
+    """A group must be exactly what is selected in `mesh`, which has the shape. Returns how many parts.
+
+    Select in `mesh` the way the lesson says, with Blender's own operators, and leave Edit
+    Mode before this. Parts are compared by position, so the meshes may order them differently.
+
+    Prove each group on a shape where its parts are unfolded. Where a part is folded, two
+    edges can lie in one place, and there the wrong one of the two would pass. A group that
+    is selected before a bevel has to be proved on the folded shape too, because only that
+    one has the edge the learner clicks. Edges folded to a point are left out.
+    """
+    if mesh.is_editmode:
+        fail(f"{mesh.name} is in Edit Mode, so what is selected in it is not up to date")
+    flat = build["shapes"][shape]
+    points = [flat[start : start + 3] for start in range(0, len(flat), 3)]
+    if name in build["groups"]:
+        parts = [build["faces"][face] for face in build["groups"][name]]
+        items = mesh.polygons
+    elif name in build.get("edgeGroups", {}):
+        parts, items = build["edgeGroups"][name], mesh.edges
+    elif name in build.get("vertexGroups", {}):
+        parts = [[vertex] for vertex in build["vertexGroups"][name]]
+        items = mesh.vertices
+    else:
+        fail(f"there is no group {name}")
+
+    # In a shape where a part is folded, two edges or vertices may lie in one place.
+    grouped = {_face_corners(points[vertex] for vertex in part) for part in parts}
+    if name in build.get("edgeGroups", {}):
+        grouped = {ends for ends in grouped if len(ends) == 2}
+    if not grouped:
+        fail(f"group {name} is folded away on {shape}, so there is nothing to select")
+    selected = {
+        # Edges and faces know their vertices. A vertex has only itself.
+        _face_corners(
+            mesh.vertices[vertex].co for vertex in getattr(item, "vertices", [item.index])
+        )
+        for item in items
+        if item.select
+    }
+    if grouped != selected:
+        fail(
+            f"group {name} is not what is selected on {shape}\n"
+            f"  only in the group: {sorted(grouped - selected)}\n"
+            f"  only selected in Blender: {sorted(selected - grouped)}"
+        )
+    return len(grouped)
 
 
 def _selected(mesh) -> list[int]:

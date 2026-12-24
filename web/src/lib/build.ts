@@ -10,6 +10,10 @@ export interface Build {
   faces: number[][];
   /** Face numbers by group name. */
   groups: Record<string, number[]>;
+  /** Edges by group name, each as the vertex numbers of its two ends. A name is used by one kind of group only. */
+  edgeGroups?: Record<string, Edge[]>;
+  /** Vertex numbers by group name. */
+  vertexGroups?: Record<string, number[]>;
   /** x, y, z of every vertex in one flat list, by shape name. */
   shapes: Record<string, number[]>;
 }
@@ -77,8 +81,33 @@ export function parseBuild(value: unknown): Build {
       return fail(`group "${name}" is not a list of faces that exist`);
     }
   }
+
+  // Two vertices have an edge when they are next to each other round a face.
+  const edgeKey = ([a, b]: number[]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const known = new Set((faces as number[][]).flatMap((face) => face.map((vertex, i) => edgeKey([vertex, face[(i + 1) % face.length]]))));
+  const isEdge = (edge: unknown) =>
+    Array.isArray(edge) && edge.length === 2 && edge.every((end) => isIndex(end, vertexCount)) && known.has(edgeKey(edge));
+  const names = new Set(Object.keys(groups));
+  for (const [key, isPart, parts] of [
+    ["edgeGroups", isEdge, "edges of its faces"],
+    ["vertexGroups", (vertex: unknown) => isIndex(vertex, vertexCount), "vertices that exist"],
+  ] as const) {
+    const named = value[key];
+    if (named === undefined) continue;
+    if (!isObject(named)) return fail(`its ${key} are not an object`);
+    for (const [name, group] of Object.entries(named)) {
+      if (!Array.isArray(group) || !group.every(isPart)) return fail(`group "${name}" is not a list of ${parts}`);
+      if (key === "edgeGroups" && new Set(group.map(edgeKey)).size !== group.length) return fail(`group "${name}" has an edge more than once`);
+      if (names.has(name)) return fail(`group "${name}" names more than one kind of part`);
+      names.add(name);
+    }
+  }
   return value as unknown as Build;
 }
+
+/** Whether there is a group of faces, edges or vertices with this name. */
+export const hasGroup = (build: Build, name: string): boolean =>
+  [build.groups, build.edgeGroups, build.vertexGroups].some((groups) => groups !== undefined && Object.hasOwn(groups, name));
 
 /** The positions of a shape's vertices, as a new array. */
 export function shapePositions(build: Build, shape: string): Float32Array {
@@ -116,7 +145,7 @@ export function drawnFaces(build: Build, positions: Positions): number[] {
 }
 
 /** Where a vertex is, to compare. A folded part has its own vertices on top of others, so their numbers don't say. */
-const placeOf = (positions: Positions, vertex: number) =>
+export const placeOf = (positions: Positions, vertex: number) =>
   [0, 1, 2].map((axis) => Math.round(positions[vertex * 3 + axis] / MIN_EDGE_LENGTH)).join();
 
 /** The edges of the drawn faces, each once, with the faces on its sides. */
@@ -234,13 +263,20 @@ export function partPoint(build: Build, positions: Positions, groups: string[], 
 }
 
 /**
+ * How much each item is selected, 0 to 1, part way from `before` to `after`. New ones join one after another,
+ * or all at once with `together`. The ones that leave fade together.
+ */
+export function amountsAt<T>(before: Set<T>, after: Set<T>, mix: number, together = false): Map<T, number> {
+  const amounts = new Map([...before].map((item) => [item, after.has(item) ? 1 : 1 - mix]));
+  const added = [...after].filter((item) => !before.has(item));
+  added.forEach((item, i) => amounts.set(item, together ? mix : Math.min(1, Math.max(0, mix * added.length - i))));
+  return amounts;
+}
+
+/**
  * How much each face is selected, 0 to 1, part way from one selection to another. New faces join one after
  * another, as if they were clicked. The ones that leave fade together.
  */
 export function selectionAt(build: Build, from: string[], to: string[], mix: number): Map<number, number> {
-  const [before, after] = [groupFaces(build, from), groupFaces(build, to)];
-  const amounts = new Map([...before].map((face) => [face, after.has(face) ? 1 : 1 - mix]));
-  const added = [...after].filter((face) => !before.has(face));
-  added.forEach((face, i) => amounts.set(face, Math.min(1, Math.max(0, mix * added.length - i))));
-  return amounts;
+  return amountsAt(groupFaces(build, from), groupFaces(build, to), mix);
 }

@@ -29,7 +29,8 @@ export default function Sheet({ arrangement, snap, onSnap, children }: SheetProp
 
   useLayoutEffect(() => {
     const parent = sheet.current!.parentElement!;
-    const measure = () => setRoom(Math.floor(parent.getBoundingClientRect().height));
+    // without the padding, which keeps clear of the phone's home indicator
+    const measure = () => setRoom(Math.floor(parent.getBoundingClientRect().height - parseFloat(getComputedStyle(parent).paddingBottom)));
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(parent);
@@ -37,6 +38,14 @@ export default function Sheet({ arrangement, snap, onSnap, children }: SheetProp
   }, []);
 
   const isSheet = arrangement === "sheet";
+  // The handle goes away when the phone is turned, also under a finger, and then no pointerup follows.
+  useLayoutEffect(() => {
+    if (!isSheet) return;
+    return () => {
+      press.current = null;
+      setDragged(null);
+    };
+  }, [isSheet]);
   const heights = snapHeights(room ?? 0);
   const height = isSheet && room !== null ? (dragged ?? heights[snap]) : undefined;
 
@@ -81,12 +90,12 @@ export default function Sheet({ arrangement, snap, onSnap, children }: SheetProp
     <div
       ref={sheet}
       style={{ height }}
-      className={`flex h-1/2 shrink-0 flex-col overflow-hidden rounded-t-md bg-panel beside:h-auto beside:w-[max(50%,19rem)] beside:rounded-md lg:h-auto lg:w-100 lg:rounded-md ${dragged === null ? "transition-[height] duration-200" : ""}`}
+      className={`flex h-1/2 shrink-0 flex-col rounded-t-md bg-panel beside:h-auto beside:w-[max(50%,19rem)] beside:overflow-hidden beside:rounded-md lg:h-auto lg:w-100 lg:overflow-hidden lg:rounded-md ${dragged === null ? "transition-[height] duration-200" : ""}`}
     >
       {/* the room for the handle, Back and Next until it is known whether they are needed */}
       {arrangement === null && <div className="h-22 shrink-0 beside:h-14 lg:hidden" />}
       {isSheet && (
-        // 32 px to see and 44 px to press: the rest is the empty edge of what is above and below
+        // 32 px to see and 44 px to press: the rest is the edge of what is above and below, so the sheet must not clip it
         <button
           type="button"
           aria-label={`Sheet height: ${HEIGHT_NAMES[snap]}`}
