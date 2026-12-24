@@ -37,8 +37,8 @@ export const RESOURCES: Resource[] = [
   {
     group: "blender",
     name: "Default keys",
-    url: "https://docs.blender.org/manual/en/latest/interface/keymap/blender_default.html",
-    about: "The most used keys on one page. It is from the manual of the newest Blender, so a key can differ from 5.2.",
+    url: "https://docs.blender.org/manual/en/5.2/interface/keymap/blender_default.html",
+    about: "The most used keys on one page, from the manual for Blender 5.2.",
     terms: "Free to read. The text is CC BY-SA.",
   },
   {
@@ -107,8 +107,8 @@ export const RESOURCES: Resource[] = [
   {
     group: "more",
     name: "Glossary",
-    url: "https://docs.blender.org/manual/en/latest/glossary/",
-    about: "Short meanings of Blender words such as armature, bevel and mesh. From the manual of the newest Blender.",
+    url: "https://docs.blender.org/manual/en/5.2/glossary/",
+    about: "Short meanings of Blender words such as armature, bevel and mesh.",
     terms: "Free to read. The text is CC BY-SA.",
   },
   {
