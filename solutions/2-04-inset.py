@@ -290,6 +290,20 @@ def prove_inset():
     def box(x, bottom, top):
         return [(-x, bottom), (-x, top), (x, bottom), (x, top)]
 
+    # What the lesson says to do about a cancelled extrude: A, then M and By Distance.
+    for depth in (0, CUPBOARD_DEPTH):
+        board = build_board()
+        select_front(board, (0, 1, 2))
+        inset()
+        push_in(0)
+        if depth:
+            push_in(depth)
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.remove_doubles()
+        merged = len(bmesh.from_edit_mesh(board.data).faces)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        expect("faces after merging by distance", merged, 38 if depth else 26)
+
     properties = bpy.ops.mesh.inset.get_rna_type().properties
     expect("Individual starts on", properties["use_individual"].default, False)
     expect("each face on its own", selected_after(0.1), ([box(0.35, 0.6, 1.1), box(0.35, 1.3, 1.9)], 22))
@@ -311,6 +325,7 @@ def prove_inset():
     bpy.ops.object.mode_set(mode="OBJECT")
     return [
         "inset: touching faces share one border unless Individual is on, which it is not at first",
+        "extrude: merging by distance removes what a cancelled one leaves behind",
         "inset: a second one adds a second border",
         "inset: the edges meet at half of the shorter side and cross beyond it",
     ]
@@ -354,6 +369,29 @@ def prove_checks(lesson):
     proofs.append(only("one shared border", "sunken_panels", "Has 1 sunken panel, needs 3"))
     build_cupboard(cells=(0, 1))
     proofs.append(only("only two panels", "sunken_panels", "Has 2 sunken panels, needs 3"))
+    # E, Esc, then E again: the first one leaves faces that nobody can see.
+    board = build_board()
+    select_front(board, (0, 1, 2))
+    inset()
+    push_in(0)
+    push_in(CUPBOARD_DEPTH)
+    finish(board, "Cupboard")
+    common.assert_checks(lesson, expect_failed=[])
+    proofs.append(f"a cancelled extrude before the real one: {passed}/{total} checks pass")
+
+    no_border = ["sunken_panels", "panel_depth"]
+    board = build_board()
+    select_front(board, (0, 1, 2))
+    push_in(CUPBOARD_DEPTH)
+    finish(board, "Cupboard")
+    proofs.append(fails("pushed in together without an inset", no_border))
+    board = build_board()
+    for cell in (0, 1, 2):
+        select_front(board, (cell,))
+        push_in(CUPBOARD_DEPTH)
+        finish(board, "Cupboard")
+    proofs.append(fails("pushed in one by one without an inset", no_border))
+
     # Crossed faces have no clear direction, so the panels can't be judged either.
     for what, width in (("lowest border too wide", 0.3), ("1 typed instead of 0.1", 1)):
         build_cupboard(width=width)

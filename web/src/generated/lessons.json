@@ -797,7 +797,7 @@
       },
       {
         "id": "s2",
-        "text": "Click the board to make sure it is the active object, then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
+        "text": "Move the mouse back over the model, because the next keys do nothing over the sidebar. Click the board to make sure it is the active object, then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
         "key": "Tab",
         "model": "board",
         "mode": "edit"
@@ -821,7 +821,7 @@
       },
       {
         "id": "s5",
-        "text": "Press I to start the inset and move the mouse until a border appears. If one border runs round both faces together, press I once more, so that each face gets its own border. Then type 0.1 and press Enter. Each face now has a border 0.1 m wide, and the two smaller faces inside stay selected.",
+        "text": "Put the mouse near the outer edge of the board and press I to start the inset. Move the mouse towards the middle of the two selected faces until a border appears. If one border runs round both faces together, press I once more, so that each face gets its own border. Then type 0.1 and press Enter. Each face now has a border 0.1 m wide, and the two smaller faces inside stay selected.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "inset",
@@ -963,7 +963,7 @@
         ],
         "make": [
           {
-            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.",
             "keys": [
               "Tab"
             ],
@@ -986,10 +986,10 @@
             ]
           },
           {
-            "text": "Press I and move the mouse until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
-              "I",
+              "I if needed",
               "0.1",
               "Enter"
             ],
@@ -1146,7 +1146,7 @@
         ],
         "make": [
           {
-            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.",
             "keys": [
               "Tab"
             ],
@@ -1169,10 +1169,10 @@
             ]
           },
           {
-            "text": "Press I and move the mouse until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
-              "I",
+              "I if needed",
               "0.1",
               "Enter"
             ],
@@ -1324,7 +1324,7 @@
         ],
         "make": [
           {
-            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.",
             "keys": [
               "Tab"
             ],
@@ -1347,10 +1347,10 @@
             ]
           },
           {
-            "text": "Press I and move the mouse until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
-              "I",
+              "I if needed",
               "0.1",
               "Enter"
             ],
@@ -1432,7 +1432,7 @@
         ],
         "make": [
           {
-            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.",
             "keys": [
               "Tab"
             ],
@@ -1455,10 +1455,10 @@
             ]
           },
           {
-            "text": "Press I and move the mouse until a border appears. If nothing separates the two faces, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If nothing separates the two faces, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
-              "I",
+              "I if needed",
               "0.1",
               "Enter"
             ],
@@ -1579,7 +1579,7 @@
         ],
         "make": [
           {
-            "text": "If you are in Object Mode, press Tab to enter Edit Mode.",
+            "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.",
             "keys": [
               "Tab"
             ],
@@ -1777,19 +1777,23 @@
     "mistakes": [
       {
         "problem": "One border runs round both faces together, so your door has one tall panel instead of two.",
-        "fix": "Press Ctrl + Z until the border is gone. Press I, move the mouse, and press I once more to give each face its own border. If you have only just pressed Enter, you can also open the Inset Faces panel at the bottom left of the viewport and tick Individual."
+        "fix": "If the inset is still running, press I once more. If you have just pressed Enter, open the Inset Faces panel at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
       },
       {
         "problem": "The number was too large, so the new edges cross each other and the faces look folded.",
-        "fix": "Press Ctrl + Z and inset again with a smaller number. The border has to fit on both sides, so keep it under half of the face's shorter side. Check that you typed 0.1 and not 1."
+        "fix": "If the inset is still running, press Esc. If you have already pressed Enter, press Ctrl + Z. Then inset again with a smaller number. The border has to fit on both sides, so keep it under half of the face's shorter side. Check that you typed 0.1 and not 1."
       },
       {
         "problem": "You had already pressed Enter when you pressed I again, so there is a second border inside the first one.",
-        "fix": "Press Ctrl + Z until only one border is left. During an inset, a second I switches between one shared border and one for each face. After Enter, it starts another inset."
+        "fix": "If the second inset is still running, press Esc. If you have already confirmed it, press Ctrl + Z until only one border is left. During an inset, a second I switches between one shared border and one for each face. After Enter, it starts another inset."
       },
       {
         "problem": "The panels stick out of the door instead of going in.",
-        "fix": "The minus sign was missing. Press Ctrl + Z once, then press E, type -0.04 and press Enter."
+        "fix": "The minus sign was missing. If the extrude is still running, press Enter first. Press Ctrl + Z once, then press E, type -0.04 and press Enter."
+      },
+      {
+        "problem": "You pressed E, then cancelled with right-click or Esc. The faces look the same as before, but new ones are still there, lying exactly on top of the old edges.",
+        "fix": "Press Ctrl + Z until the extra faces are undone. If you noticed too late, press A in Edit Mode to select everything, then M and choose By Distance to merge the doubled points."
       },
       {
         "problem": "You pressed I in Object Mode. No border appears, because there the key adds a keyframe for animation.",
@@ -1797,14 +1801,14 @@
       },
       {
         "problem": "You resized the board in Object Mode, so the borders are wider one way than the other and the scale check in Your turn fails.",
-        "fix": "Undo the inset. In Object Mode, press Ctrl + A and choose Scale (Object > Apply > Scale). Then inset again."
+        "fix": "Press Ctrl + Z until the borders are gone, then press Tab to go back to Object Mode. Press Ctrl + A and choose Scale (Object > Apply > Scale). Then inset again."
       },
       {
         "problem": "You kept an earlier cupboard door, so Blender named the new one Cupboard.001 and the checker still looked at the old one.",
         "fix": "In Object Mode, click the old one and press Delete. Then click the new one, press F2 and name it Cupboard."
       }
     ],
-    "exercise": "Now build a tall cupboard door, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would cover part of the board. Load a fresh starter board from the Blearn tab. This door has three panels, one in each face on the front. Give every panel its own border 0.1 m wide and push it in 0.06 m. Name the object Cupboard. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a tall cupboard door, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would cover part of the board. Load a fresh starter board from the Blearn tab, then move the mouse back over the model. This door has three panels, one in each face on the front. Give every panel its own border 0.1 m wide and push it in 0.06 m. The checker measures the depth, but it only looks whether each panel has a border, not how wide it is. Name the object Cupboard. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "cupboard",
     "starter": "starter.blend",
     "checks": [
@@ -1837,7 +1841,7 @@
         "label": "Has 3 separate sunken panels",
         "name": "Cupboard",
         "count": 3,
-        "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If one border runs round all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, extrude again with a minus sign."
+        "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If there is no border yet, press Ctrl + Z until the front is flat and inset the faces first. If one border runs round all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, extrude again with a minus sign."
       },
       {
         "rule": "panel_depth",
@@ -1845,13 +1849,13 @@
         "name": "Cupboard",
         "depth": 0.06,
         "tolerance": 0.01,
-        "hint": "Press Ctrl + Z until the panels are flat again. Select all three inner faces, press E, type -0.06 and press Enter, so every panel gets the same depth."
+        "hint": "Press Ctrl + Z until the panels are flat again. Select all three inner faces, press E, type -0.06 and press Enter, so every panel gets the same depth. If you pressed E and cancelled it, see Common mistakes on the lesson page."
       }
     ],
     "hints": [
       "A cupboard door is the practice door with one more panel. You need two moves for all of it: inset makes the borders, and extrude pushes the faces inside them into the board.",
       "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterwards the three inner faces are still selected, ready to be pushed in together.",
-      "Press Tab, then 3. Click one face on the front and Shift-click the other two. Press I and move the mouse. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
+      "With the mouse over the model, press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it towards the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
     ],
     "cards": [
       {

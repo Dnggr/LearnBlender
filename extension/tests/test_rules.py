@@ -531,9 +531,61 @@ class SunkenPanelTests(unittest.TestCase):
             with self.subTest(thickness):
                 scenes.reset()
                 scenes.make_board(thickness=thickness)
-                folded = "Some faces are folded over, so the panels can't be"
-                self.assertEqual(self.count(), (False, f"{folded} counted"))
-                self.assertEqual(self.depth(), (False, f"{folded} measured"))
+                folded = "Some faces are folded over, so the panels can't be judged"
+                self.assertEqual(self.count(), (False, folded))
+                self.assertEqual(self.depth(), (False, folded))
+
+    def push_again(self, bm, depth):
+        """Extrude the floor of each panel once more."""
+        # The panels made with depth 0 lie inside their border, which is 0.1 wide.
+        for face in self.floors(bm):
+            scenes.push_in(bm, [face], depth)
+
+    def floors(self, bm):
+        return [
+            face
+            for face in bm.faces
+            if face.normal.y < -0.99 and all(abs(vert.co.x) < 0.36 for vert in face.verts)
+        ]
+
+    def test_cancelled_extrude_changes_nothing(self):
+        for depth in (0.06, 0.02):
+            for turn in TURNS:
+                with self.subTest(depth=depth, turn=turn):
+                    scenes.reset()
+                    board = scenes.make_board(depth=0, location=(3, -2, 1.5), rotation_z=turn)
+                    self.edit(board, lambda bm: self.push_again(bm, 0))
+                    self.assertEqual(self.count(0), (True, ""))
+                    self.edit(board, lambda bm: self.push_again(bm, depth))
+                    self.edit(board, lambda bm: self.push_again(bm, 0))
+                    self.assertEqual(self.count(), (True, ""))
+                    self.assertEqual(self.depth(depth), (True, ""))
+                    self.assertEqual(self.depth(depth + 0.02)[0], False)
+
+    def test_sunken_without_a_border(self):
+        def front(bm):
+            return [face for face in bm.faces if face.normal.y < -0.99]
+
+        def together(bm):
+            scenes.push_in(bm, front(bm), 0.06)
+
+        def one_at_a_time(bm):
+            for face in front(bm):
+                scenes.push_in(bm, [face], 0.06)
+
+        def only_the_lowest(bm):
+            low = min(front(bm), key=lambda face: face.calc_center_median().z)
+            scenes.push_in(bm, [low], 0.06)
+
+        no_border = "A sunken part has no border around it. Inset the face first, then push it in"
+        for push, panels in ((together, 0), (one_at_a_time, 0), (only_the_lowest, 2)):
+            for turn in TURNS:
+                with self.subTest(push.__name__, turn=turn):
+                    scenes.reset()
+                    board = scenes.make_board(panels=panels, location=(3, -2, 1.5), rotation_z=turn)
+                    self.edit(board, push)
+                    self.assertEqual(self.count(), (False, no_border))
+                    self.assertEqual(self.depth(), (False, no_border))
 
     def test_no_crossed_faces_allows_a_table_and_a_folded_face(self):
         scenes.make_table(name="Board")

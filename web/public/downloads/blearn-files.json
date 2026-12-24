@@ -7,11 +7,11 @@
     "config.json": "e8ce4a3d375dfd8544887422b0299ae8a63af64ee6d45f913e2a08699e71fb84",
     "lessons.py": "d29a90f70303b6b8ab2f10874372e49b5fe3868ea6ad93ea8c97f70fd9dcae0f",
     "lessons/2-03-extrude.json": "965b741aa313e033ffe36b2d090a3dd195acff8bbdbdb97be048aa8ec22cfbb7",
-    "lessons/2-04-inset.json": "52671a885b3efead4549cc77a4a1c8d6afd71db97ee2142d49453e00ea5a3fa3",
+    "lessons/2-04-inset.json": "7f0ab13c252217a339493c7365c3b6f644dfc0dc4c822e5f6f695185122e12bd",
     "lessons/assets/2-03-extrude/starter.blend": "1474b503defea8ebc2cb668bf0d343e6ab239d90289139d8f7fdcbd3745df345",
     "lessons/assets/2-04-inset/starter.blend": "50337d840d4dc7a05638541b9305bd49735f5d2a3163db985bca3605fc21c5e3",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rules.py": "d4df6aefd9c9d3663b8735672f6a22a108ea573e9df29d8e7ff90eb019a02433",
+    "rules.py": "846edfec3be058d63284105e14b4654d24ac706eac8d590be6dd42f2a110c165",
     "ui.py": "5d4734d185b5ddd03f199b950c1c4d5b1f3e57b3bcf0f0c9611311af4029c838"
   }
 }

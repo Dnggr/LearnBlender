@@ -10,6 +10,7 @@ from contextlib import contextmanager
 import bmesh
 from mathutils import Vector
 from mathutils.geometry import intersect_line_line
+from mathutils.kdtree import KDTree
 
 # (ok, detail). detail is "" when ok, else one sentence for the user.
 Result = tuple[bool, str]
@@ -117,9 +118,10 @@ def sunken_panels(context, name: str, count: int) -> Result:
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        if _count_crossed_faces(obj, bm):
-            return False, "Some faces are folded over, so the panels can't be counted"
-        found = len(_sunken_panels(obj, bm))
+        depths, problem = _sunken_panels(obj, bm)
+        if problem:
+            return False, problem
+        found = len(depths)
         if found == count:
             return OK
         panels = "1 sunken panel" if found == 1 else f"{found} sunken panels"
@@ -131,9 +133,9 @@ def panel_depth(context, name: str, depth: float, tolerance: float = 0.01) -> Re
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        if _count_crossed_faces(obj, bm):
-            return False, "Some faces are folded over, so the panels can't be measured"
-        depths = _sunken_panels(obj, bm)
+        depths, problem = _sunken_panels(obj, bm)
+        if problem:
+            return False, problem
         if not depths:
             return False, "There is no sunken panel to measure"
         worst = max(depths, key=lambda found: abs(found - depth))
@@ -234,62 +236,107 @@ def _count_groups(verts: set) -> int:
     return groups
 
 
-def _sunken_panels(obj, bm, parallel: float = 0.999, flat: float = 0.001) -> list[float]:
-    """The depth in metres of each sunken panel.
+def _sunken_panels(obj, bm, parallel: float = 0.999, flat: float = 0.001) -> tuple[list[float], str]:
+    """The depth in metres of each sunken panel, and why they can't be judged, or "".
 
     A panel is one or more joined faces in one plane, with a wall that rises
     from every edge around them. The depth is how high those walls climb, up to
     the next face that is parallel to the panel. A wall may be slanted or cut
-    into several faces.
+    into several faces. Only what can be seen counts, see _visible_faces.
     """
-    matrix = obj.matrix_world
-    at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
-    normals = {face: _area_normal([at[vert] for vert in face.verts]) for face in bm.faces}
+    if _count_crossed_faces(obj, bm):
+        return [], "Some faces are folded over, so the panels can't be judged"
+    corners, neighbours = _visible_faces(obj, bm)
+    normals = {face: _area_normal(points) for face, points in corners.items()}
     # Which side is the outside: a mirrored or inside out mesh has its normals reversed.
-    middle = sum(at.values(), Vector((0.0, 0.0, 0.0))) / len(at)
-    volume = sum((at[face.verts[0]] - middle).dot(normal) for face, normal in normals.items())
+    points = [point for face in corners.values() for point in face]
+    middle = sum(points, Vector((0.0, 0.0, 0.0))) / max(1, len(points))
+    volume = sum((corners[face][0] - middle).dot(normal) for face, normal in normals.items())
     outside = -1.0 if volume < 0 else 1.0
-    # Folded faces without area have no direction. They count as walls.
-    normals = {
-        face: normal.normalized() * outside if normal.length > 1e-8 else Vector((0.0, 0.0, 0.0))
-        for face, normal in normals.items()
-    }
+    normals = {face: normal.normalized() * outside for face, normal in normals.items()}
 
     depths = []
     seen = set()
-    for start in bm.faces:
-        if start in seen or normals[start].length == 0:
+    for start, up in normals.items():
+        if start in seen:
             continue
-        up, origin = normals[start], at[start.verts[0]]
+        origin = corners[start][0]
 
         def heights(face):
-            return [(at[vert] - origin).dot(up) for vert in face.verts]
+            return [(point - origin).dot(up) for point in corners[face]]
 
         def in_plane(face):
             return normals[face].dot(up) > parallel and all(abs(h) <= flat for h in heights(face))
 
-        floor = _spread([start], in_plane)
+        floor = _spread([start], neighbours, in_plane)
         seen |= floor
-        edges = {edge for face in floor for edge in face.edges}
-        around = {face for edge in edges for face in edge.link_faces} - floor
-        if not around or any(edge.is_boundary for edge in edges):
+        edges = [others for face in floor for others in neighbours[face]]
+        around = set().union(*edges) - floor
+        if not around or not all(edges):  # an edge without a neighbour is open
             continue
         if any(min(heights(face)) < -flat for face in around):
             continue
-        walls = _spread(around, lambda face: abs(normals[face].dot(up)) <= parallel)
+        walls = _spread(around, neighbours, lambda face: abs(normals[face].dot(up)) <= parallel)
+        # A wall that folds straight back at its top has no border beside it.
+        if any(
+            normals[wall].dot(normals[other]) < -parallel
+            for wall in walls
+            for others in neighbours[wall]
+            for other in others
+        ):
+            return [], "A sunken part has no border around it. Inset the face first, then push it in"
         depth = max(max(heights(face)) for face in walls)
-        if depth > flat:  # an extrude that was cancelled leaves walls without height
+        if depth > flat:
             depths.append(depth)
-    return depths
+    return depths, ""
 
 
-def _spread(start, belongs: Callable) -> set:
+def _visible_faces(obj, bm, same_place: float = 1e-5) -> tuple[dict, dict]:
+    """The corners of each face that has an area, and its neighbours at each of its edges.
+
+    Points in the same place count as one, and faces without area are left out.
+    So what a cancelled extrude leaves behind, which nobody can see, does not
+    come between the faces on its two sides. Everything is in world space.
+    """
+    verts = [vert for vert in bm.verts if vert.link_faces]
+    at = {vert: obj.matrix_world @ vert.co for vert in verts}
+    tree = KDTree(len(verts))
+    for number, vert in enumerate(verts):
+        tree.insert(at[vert], number)
+    tree.balance()
+    place = {}
+    for number, vert in enumerate(verts):
+        if vert not in place:
+            for _co, near, _distance in tree.find_range(at[vert], same_place):
+                place.setdefault(verts[near], number)
+
+    corners = {}
+    for face in bm.faces:
+        points = [at[vert] for vert in face.verts]
+        if _area_normal(points).length > 1e-8:
+            corners[face] = points
+    edges = {
+        face: {
+            frozenset(ends)
+            for ends in ((place[a], place[b]) for a, b in (edge.verts for edge in face.edges))
+            if ends[0] != ends[1]
+        }
+        for face in corners
+    }
+    faces_at = {}
+    for face, ends in edges.items():
+        for edge in ends:
+            faces_at.setdefault(edge, set()).add(face)
+    return corners, {face: [faces_at[edge] - {face} for edge in edges[face]] for face in corners}
+
+
+def _spread(start, neighbours: dict, belongs: Callable) -> set:
     """The faces in `start`, and every face joined to them by edges that `belongs`."""
     found = set(start)
     stack = list(found)
     while stack:
-        for edge in stack.pop().edges:
-            for other in edge.link_faces:
+        for others in neighbours[stack.pop()]:
+            for other in others:
                 if other not in found and belongs(other):
                     found.add(other)
                     stack.append(other)
