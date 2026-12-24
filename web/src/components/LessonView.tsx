@@ -73,7 +73,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         ? "Choose a step to compare it with the one before"
         : stepIndex === 0
           ? "There is no step before step 1"
-          : "This step looks the same as the one before";
+          : frame.view !== frameForStep(lesson, lesson.steps[stepIndex - 1].id).view
+            ? "Only the view changes in this step"
+            : "This step looks the same as the one before";
   const selected = lesson.hotspots.find((h) => h.id === selectedId);
 
   const timeline = open?.timeline ?? null;
@@ -86,6 +88,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const done = player.status === "done";
   /** a part that was chosen in the list is shown in orange until its animation is started */
   const resting = open !== null && !open.play && player.status === "idle";
+  /** Whether the card in the picture only has the action on screen, so the model can be seen while the part is made. */
+  const small = pointing && timeline !== null && (player.partWay || (open!.play && !open!.calm && player.status === "idle"));
   /** the animation on screen */
   const playing = done || resting ? null : timeline;
   /** the shape it shows, to know which parts can be tapped */
@@ -110,6 +114,20 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         : shownId !== stepId
           ? `Model of step ${shownIndex + 1}`
           : undefined;
+
+  // The card moves from the picture to the Parts tab, for example when a tablet is turned: that tab must show it.
+  const [wasPointing, setWasPointing] = useState(pointing);
+  if (pointing !== wasPointing) {
+    setWasPointing(pointing);
+    if (!pointing && open) {
+      setTab("parts");
+      setSnap(raised);
+    }
+  }
+  const showMovedCard = useEffectEvent(() => {
+    if (open && !pointing && !showsInPanel(cardRef.current!)) scrollInPanel(cardRef.current!, true);
+  });
+  useEffect(() => showMovedCard(), [pointing]);
 
   // Come back to the step from last time.
   useEffect(() => {
@@ -222,7 +240,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
       number={numbers[selected.id]}
       player={player}
       stepNumber={lesson.steps.findIndex((s) => s.id === selected.step) + 1}
-      floating={pointing}
+      size={!pointing ? "panel" : small ? "small" : "floating"}
       onGoToStep={goToStepFromPart}
       onClose={closeCard}
     />
@@ -243,7 +261,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         playback={timeline && { timeline, player, resting }}
         playbackHotspots={playingSpots}
         onGoToStep={goToStepFromPart}
-        pointing={pointing && selected ? { part: selected, card } : null}
+        pointing={pointing && selected ? { part: selected, card, small } : null}
         compare={{ step: stepIndex + 1, before, note: compareNote }}
         onPlay={stepPart && (() => openCard(stepPart, true))}
         onReady={setReady}

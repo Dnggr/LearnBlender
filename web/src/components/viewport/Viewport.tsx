@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { parseBuild, type Build } from "@/lib/build";
+import type { Box } from "@/lib/cardPlace";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
@@ -45,7 +46,7 @@ interface ViewportProps {
   /** offered in the round menu of a part that has a step */
   onGoToStep(stepId: string): void;
   /** The open part and its card, to show inside the picture with a line to the part. Null shows it elsewhere or nowhere. */
-  pointing: { part: Hotspot; card: ReactNode } | null;
+  pointing: { part: Hotspot; card: ReactNode; /** whether the card only has the action being shown */ small: boolean } | null;
   compare: {
     /** the number of the step on screen */
     step: number;
@@ -87,6 +88,8 @@ const PROBLEM_TEXT: Record<Problem, string> = {
   unsupported: "This device can't show the 3D model.",
 };
 
+/** How far the small card stays from what changes, in pixels: room for the lines and points round it. */
+const CLEAR = 8;
 /** How long the hint line says why there is nothing to compare. */
 const NOTE_MS = 5000;
 
@@ -128,7 +131,7 @@ export default function Viewport({
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const dots = useRef(new Map<string, HTMLButtonElement>());
-  const latest = useRef({ picks: hotspots, hotspots, part: pointing?.part, onSelect, ready: false });
+  const latest = useRef({ picks: hotspots, hotspots, pointing, action: null as number | null, onSelect, ready: false });
   const onPlace = useRef(() => {});
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
@@ -146,6 +149,7 @@ export default function Viewport({
   /** the part with the round menu, where it is, and whether the model is seen from below */
   const [menu, setMenu] = useState<{ part: Hotspot; at: { x: number; y: number }; below: boolean } | null>(null);
   const card = useRef<CardHandle>(null);
+  const modeRef = useRef<HTMLParagraphElement>(null);
 
   const current = loaded?.url === buildUrl ? loaded : null;
   const usable = current?.build && hasAll(
@@ -190,13 +194,22 @@ export default function Viewport({
       dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       dot.toggleAttribute("data-behind", hidden);
     }
-    const { part } = latest.current;
-    if (part && stage.current) card.current?.point(stage.current.project(part.at));
+    const { pointing, action } = latest.current;
+    if (!pointing || !stage.current) return;
+    const { part, small } = pointing;
+    // The line goes to the dot. Without one it goes to what there is of the part, because it may still have to be made.
+    const point = dots.current.has(part.id) && action === null ? part.at : stage.current.partAt(part.faces, part.at);
+    const at = stage.current.project(point);
+    if (!small) return card.current?.point(at);
+    const { change, model, at: rest } = stage.current.boxes(point);
+    const grow = (box: Box) => ({ left: box.left - CLEAR, top: box.top - CLEAR, right: box.right + CLEAR, bottom: box.bottom + CLEAR });
+    const target = { left: rest.x, top: rest.y, right: rest.x, bottom: rest.y };
+    card.current?.point(at, { change: [...change, target].map(grow), model, part: rest, action: action ?? 0 });
   };
   const placeAgain = useCallback(() => stage.current && onPlace.current(), []);
 
   useLayoutEffect(() => {
-    latest.current = { picks: (timeline && playbackHotspots) || hotspots, hotspots, part: pointing?.part, onSelect, ready: status === "ready" };
+    latest.current = { picks: (timeline && playbackHotspots) || hotspots, hotspots, pointing, action: timeline && player!.index, onSelect, ready: status === "ready" };
     onPlace.current = placeDots;
     placeDots();
   });
@@ -326,7 +339,7 @@ export default function Viewport({
           hidden={status === "failed"}
           className="absolute inset-0 cursor-grab active:cursor-grabbing tools-room"
         />
-        <PointingCard ref={card} card={ready ? pointing?.card : null} onResize={placeAgain}>
+        <PointingCard ref={card} card={ready ? pointing?.card : null} small={pointing?.small ?? false} onResize={placeAgain} corner={modeRef}>
           {/* The two halves show different shapes, and the dots would be true for one of them. */}
           {ready &&
             !before &&
@@ -376,7 +389,7 @@ export default function Viewport({
               onView={(view) => stage.current?.look(view === "home" ? frame.view : view)}
             />
             <div className="tools-room pointer-events-none absolute top-1 left-0">
-              <p className="flex h-8 items-center rounded-sm bg-head px-2.5 text-xs text-fg">
+              <p ref={modeRef} className="flex h-8 items-center rounded-sm bg-head px-2.5 text-xs text-fg">
                 {before && before.mode !== mode && `${MODE_TEXT[before.mode]}, then `}
                 {MODE_TEXT[mode]}
               </p>

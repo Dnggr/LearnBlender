@@ -10,6 +10,8 @@ interface PlayerState {
   status: PlayerStatus;
   /** the action being shown */
   index: number;
+  /** Whether it runs, or stands still somewhere between its start and its end. */
+  partWay: boolean;
 }
 
 export interface Player extends PlayerState {
@@ -27,7 +29,7 @@ export interface Player extends PlayerState {
 /** The longest a frame can count for, so a tab that was in the background goes on where it was. */
 const MAX_FRAME_SECONDS = 0.1;
 
-const IDLE: PlayerState = { status: "idle", index: 0 };
+const IDLE: PlayerState = { status: "idle", index: 0, partWay: false };
 
 /** Plays a timeline on requestAnimationFrame. No React in here. */
 export function createPlayer(timeline: Timeline, repeats: boolean) {
@@ -46,9 +48,11 @@ export function createPlayer(timeline: Timeline, repeats: boolean) {
   };
   const update = (status: PlayerStatus) => {
     timeListeners.forEach(tell);
-    const { index } = sampleTimeline(timeline, now().seconds);
-    if (status === state.status && index === state.index) return;
-    state = { status, index };
+    const { seconds } = now();
+    const { index } = sampleTimeline(timeline, seconds);
+    const partWay = status === "playing" || status === "repeating" || (status === "paused" && seconds > 0 && seconds < timeline.duration);
+    if (status === state.status && index === state.index && partWay === state.partWay) return;
+    state = { status, index, partWay };
     stateListeners.forEach((listener) => listener(state));
   };
   const stop = () => {

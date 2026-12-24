@@ -51,7 +51,10 @@ export default function PieMenu({ at, label, items, onClose }: PieMenuProps) {
     onClose();
     // The rest of this press would take the focus away again, unless it is on something that wants it.
     if (!target.closest("button, a, input, [tabindex]")) {
-      window.addEventListener("mousedown", (mouse) => mouse.preventDefault(), { once: true, capture: true });
+      const press = new AbortController();
+      const { signal } = press;
+      window.addEventListener("mousedown", (mouse) => mouse.preventDefault(), { signal, capture: true });
+      for (const end of ["pointerup", "pointercancel"]) window.addEventListener(end, () => press.abort(), { signal, capture: true });
     }
   });
   useEffect(() => {

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { movedFaces, shapePositions, type Build } from "@/lib/build";
+import type { Box } from "@/lib/cardPlace";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
 import { arrowGroup, COLOR, floorLines } from "./drawing";
 import { createModel, type Look } from "./model";
@@ -36,6 +37,13 @@ export interface Stage {
   isBelow(): boolean;
   /** Where a point is on screen, and whether the model is in front of it. */
   project(at: Vec3): { x: number; y: number; hidden: boolean };
+  /** Where a part is on the shape that shows now, for its faces and the place it has when finished. */
+  partAt(groups: string[] | undefined, at: Vec3): Vec3;
+  /**
+   * The boxes on screen round what changes in the look or the blend on show, and round each face of the model, and
+   * where `at` is. While the camera moves by itself, all of them are as they will be when it stops.
+   */
+  boxes(at: Vec3): { change: Box[]; model: Box[]; at: { x: number; y: number } };
   dispose(): void;
 }
 
@@ -109,6 +117,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   let fit = 1;
   /** the part of the host that is not padding, in pixels */
   let free = { width: 1, height: 1 };
+  /** all of the host */
+  let size = { width: 1, height: 1 };
   /** a camera movement in progress */
   let glide: { start: number; from: Pose; to: Pose } | null = null;
   /**
@@ -272,6 +282,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     const { paddingLeft, paddingRight, paddingTop, paddingBottom } = getComputedStyle(host);
     const [left, right, top, bottom] = [paddingLeft, paddingRight, paddingTop, paddingBottom].map(parseFloat);
     free = { width: Math.max(1, width - left - right), height: Math.max(1, height - top - bottom) };
+    size = { width, height };
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // Moves the middle of the picture to the middle of the free part.
@@ -336,6 +347,24 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   canvas.addEventListener("wheel", takeOver, { passive: true });
   canvas.addEventListener("webglcontextlost", events.onContextLost);
 
+  /** the camera as it will be after a movement in progress */
+  const ahead = camera.clone();
+  const cameraAtRest = () => {
+    const turning = ride && !ride.taken && ride.views[0] !== ride.views[1];
+    const goal = glide?.to ?? (turning ? ride!.to : null);
+    if (!goal) return camera;
+    ahead.copy(camera);
+    ahead.position.setFromSpherical(goal.at).add(goal.target);
+    ahead.lookAt(goal.target);
+    ahead.updateMatrixWorld();
+    return ahead;
+  };
+
+  const toScreen = (at: Vec3, from = camera) => {
+    const { x, y } = new THREE.Vector3(...blenderToThree(at)).project(from);
+    return { x: ((x + 1) / 2) * size.width, y: ((1 - y) / 2) * size.height };
+  };
+
   return {
     setBuild(next) {
       build = next;
@@ -384,6 +413,22 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       if (from === null || to === undefined) ride = null;
       else turn(from, to, mix);
     },
+    partAt: model.partAt,
+    boxes(at) {
+      const from = cameraAtRest();
+      const around = (points: number[]): Box => {
+        const box = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
+        for (let i = 0; i < points.length; i += 3) {
+          const { x, y } = toScreen([points[i], points[i + 1], points[i + 2]], from);
+          box.left = Math.min(box.left, x);
+          box.right = Math.max(box.right, x);
+          box.top = Math.min(box.top, y);
+          box.bottom = Math.max(box.bottom, y);
+        }
+        return box;
+      };
+      return { change: model.changes().map(around), model: model.outlines().map(around), at: toScreen(at, from) };
+    },
     isBelow: () => camera.position.y < controls.target.y,
     project(at) {
       const point = new THREE.Vector3(...blenderToThree(at));
@@ -391,10 +436,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       const distance = toPoint.length();
       raycaster.set(camera.position, toPoint.normalize());
       const hit = wire ? undefined : firstHit();
-      const p = point.project(camera);
       return {
-        x: ((p.x + 1) / 2) * host.clientWidth,
-        y: ((1 - p.y) / 2) * host.clientHeight,
+        ...toScreen(at),
         hidden: hit !== undefined && hit.distance < distance - 0.02,
       };
     },

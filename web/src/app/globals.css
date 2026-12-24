@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* A picture too low for a card above or below the model: the small card becomes one flat row. */
+@custom-variant low (@container viewport (height < 20rem));
+
 /* A phone on its side: too low for a sheet, so the lesson's panel goes beside the picture. The same as in useArrangement.ts. */
 @custom-variant beside (@media (width >= 35rem) and (width < 64rem) and (height < 30rem));
 

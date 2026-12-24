@@ -44,7 +44,7 @@ function watch(repeats = true) {
 describe("createPlayer", () => {
   it("waits at the first frame, and tells a new listener where it is at once", () => {
     const { player, seen } = watch();
-    expect(player.state()).toEqual({ status: "idle", index: 0 });
+    expect(player.state()).toMatchObject({ status: "idle", index: 0 });
     expect(seen).toEqual([[0, false]]);
     expect(frames.size).toBe(0);
   });
@@ -74,7 +74,7 @@ describe("createPlayer", () => {
     run(2);
     player.pause();
     const [paused] = seen.at(-1)!;
-    expect(player.state()).toEqual({ status: "paused", index: 1 });
+    expect(player.state()).toMatchObject({ status: "paused", index: 1 });
     expect(frames.size).toBe(0);
     now += 60_000;
     player.play();
@@ -89,25 +89,47 @@ describe("createPlayer", () => {
     expect(player.state().status).toBe("repeating");
   });
 
+  it("says whether the time is between the ends, and always while it runs", () => {
+    const { player } = watch();
+    const partWay = () => player.state().partWay;
+    expect(partWay()).toBe(false);
+    player.seek(5);
+    expect(partWay()).toBe(true);
+    player.seek(leg.duration);
+    expect(partWay()).toBe(false);
+    player.seek(leg.duration - 0.1);
+    expect(partWay()).toBe(true);
+    player.seek(0);
+    expect(partWay()).toBe(false);
+    player.play();
+    expect(partWay()).toBe(true);
+    run(1);
+    player.pause();
+    expect(partWay()).toBe(true);
+    player.play();
+    run(60);
+    expect(partWay()).toBe(false);
+  });
+
   it("seek pauses, is clamped, and works from every state", () => {
     const { player, seen } = watch();
     player.play();
     run(1);
     player.seek(5);
-    expect(player.state()).toEqual({ status: "paused", index: 3 });
+    expect(player.state()).toMatchObject({ status: "paused", index: 3 });
     expect(frames.size).toBe(0);
     player.seek(-3);
     expect(seen.at(-1)).toEqual([0, false]);
     player.seek(99);
     expect(seen.at(-1)).toEqual([leg.duration, false]);
-    expect(player.state()).toEqual({ status: "paused", index: 4 });
+    expect(player.state()).toMatchObject({ status: "paused", index: 4 });
     // from the end, play starts again
     player.play();
-    expect(player.state()).toEqual({ status: "playing", index: 0 });
+    expect(player.state()).toMatchObject({ status: "playing", index: 0 });
     run(60);
     expect(player.state().status).toBe("done");
     player.seek(2);
-    expect(player.state()).toEqual({ status: "paused", index: 1 });
+    expect(player.state()).toMatchObject({ status: "paused", index: 1 });
   });
 
   it("replay starts again from any state", () => {
@@ -115,10 +137,10 @@ describe("createPlayer", () => {
     player.play();
     run(60);
     player.replay();
-    expect(player.state()).toEqual({ status: "playing", index: 0 });
+    expect(player.state()).toMatchObject({ status: "playing", index: 0 });
     run(3);
     player.replay();
-    expect(player.state()).toEqual({ status: "playing", index: 0 });
+    expect(player.state()).toMatchObject({ status: "playing", index: 0 });
     expect(frames.size).toBe(1);
   });
 

@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   type Build,
+  changedAreas,
+  partPoint,
   drawnEdges,
   drawnFaces,
   edgeSides,
@@ -207,6 +209,50 @@ describe("movedFaces", () => {
 
   it("is empty when nothing moves", () => {
     expect(movedFaces(real, slab, slab)).toEqual([]);
+  });
+});
+
+describe("changedAreas", () => {
+  /** lowest and highest z of an area */
+  const heights = (area: number[]) => {
+    const z = area.filter((_, i) => i % 3 === 2);
+    return [Math.min(...z), Math.max(...z)].map((value) => Math.round(value * 1000) / 1000);
+  };
+
+  it("is each selected face when nothing moves", () => {
+    const areas = changedAreas(real, slab, slab, ["feet"]);
+    expect(areas).toHaveLength(4);
+    for (const area of areas) expect(heights(area)).toEqual([0.7, 0.7]);
+  });
+
+  it("covers the whole way of what moves", () => {
+    const areas = changedAreas(real, slab, table, ["feet"]);
+    expect(areas.slice(0, 4).map(heights)).toEqual([[0, 0.7], [0, 0.7], [0, 0.7], [0, 0.7]]);
+    const moving = changedAreas(real, slab, table, []);
+    expect(moving.length).toBeGreaterThan(0);
+    for (const area of moving) expect(heights(area)[0]).toBe(0);
+  });
+
+  it("is empty when nothing is selected and nothing moves", () => {
+    expect(changedAreas(real, slab, slab, [])).toEqual([]);
+  });
+});
+
+describe("partPoint", () => {
+  const leg: [number, number, number] = [-0.925, -0.6, 0.35];
+
+  it("gives the middle of the nearest drawn face of a part", () => {
+    const [x, y, z] = partPoint(real, table, ["leg_sides", "feet"], leg)!;
+    expect([x, y, z].map((v) => Math.round(v * 1000) / 1000)).toEqual([-0.925, -0.6, 0.35]);
+  });
+
+  it("points at what is there while the part is still folded", () => {
+    const [x, y, z] = partPoint(real, slab, ["leg_sides", "feet"], leg)!;
+    expect([x, y, z].map((v) => Math.round(v * 1000) / 1000)).toEqual([-0.925, -0.525, 0.7]);
+  });
+
+  it("is null when none of the faces are drawn", () => {
+    expect(partPoint(real, slab, ["leg_sides"], leg)).toBeNull();
   });
 });
 

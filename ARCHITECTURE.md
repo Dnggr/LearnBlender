@@ -146,7 +146,7 @@ The solution script proves that each shape draws exactly the faces Blender build
 - While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
 - With reduced motion an animation waits for Play, does not repeat, and the camera jumps.
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps. The left padding of the scene's element (`.tools-room` in `globals.css`) is room for the tools, which the model stays out of. Change it with the number of tools.
-- `PointingCard.tsx` keeps the open part's card inside the picture, with a line to the part. `placeCard` in `web/src/lib/cardPlace.ts` decides where, each time the picture is drawn.
+- `PointingCard.tsx` keeps the open part's card inside the picture, with a line to the part. While the animation is part way the card is small: the part, the action on screen and Close. `placeClear` in `web/src/lib/cardPlace.ts` picks its place for each action, off the faces that are selected or move (`Stage.boxes`) and off the rest of the model. While the camera moves by itself, it counts with where the camera will stop. The card then stays put unless turning the model would make it cover a change. At the start and the end the whole card shows, and `placeCard` puts it on the side away from the part.
 - `PieMenu.tsx` is the round menu of a part, laid out by `web/src/lib/pie.ts`. `useHold.ts` opens it.
 - Compare draws the scene twice with one camera, each time on one side of a line: left the step before, right this step (`Stage.setCompare`). `CompareHandle.tsx` is the line. `frameBefore` says what to compare with. It is null when only the view changed, because both halves would look the same.
 - Orange `#ff9a2e` means selected and blue `#4772b3` the control that is on.
@@ -160,7 +160,7 @@ The page is as tall as the window and does not scroll. `LessonView.tsx` holds th
 - `SidePanel.tsx` is the three tabs, in the side panel and in the sheet. All three stay in the page and only the chosen one shows. Each scrolls on its own.
 - `web/src/lib/sheet.ts` has the heights of the sheet and where it settles. They are measured against the space between the top bar and the tab bar. `web/src/lib/rove.ts` has the arrow keys of the tabs and the tree.
 - `Outliner.tsx` is the tree of parts.
-- The open part's card (`PartCard.tsx`) floats in the picture in the `wide` arrangement, and opening a part leaves the tab alone there. In the other two, and while there is no picture, it is in the Parts tab, which then opens.
+- The open part's card (`PartCard.tsx`) floats in the picture in the `wide` arrangement, and opening a part leaves the tab alone there. In the other two, and while there is no picture, it is in the Parts tab. That tab opens with the part, and also when a card moves there because the window changed.
 
 What each tap does:
 

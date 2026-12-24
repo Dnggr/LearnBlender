@@ -214,6 +214,26 @@ export function movedFaces(build: Build, from: Positions, to: Positions): { from
 }
 
 /**
+ * The areas where something changes between two shapes, each as a flat list of points (x, y, z) round it: every
+ * selected face and every edge that moves, over the whole way from its place in `from` to that in `to`.
+ */
+export function changedAreas(build: Build, from: Positions, to: Positions, selected: string[]): number[][] {
+  const way = (vertices: number[]) =>
+    [from, to].flatMap((positions) => vertices.flatMap((vertex) => [0, 1, 2].map((axis) => positions[vertex * 3 + axis])));
+  return [...[...groupFaces(build, selected)].map((face) => build.faces[face]), ...movedEdges(build, from, to)].map(way);
+}
+
+/** Where to point for a part: the middle of its drawn face that is nearest to `at`. Null when none of them is drawn yet. */
+export function partPoint(build: Build, positions: Positions, groups: string[], at: [number, number, number]): [number, number, number] | null {
+  const part = groupFaces(build, groups);
+  const away = (point: number[]) => Math.hypot(...point.map((value, axis) => value - at[axis]));
+  return drawnFaces(build, positions)
+    .filter((face) => part.has(face))
+    .map((face) => faceCenter(build.faces[face], positions))
+    .reduce<[number, number, number] | null>((best, point) => (best && away(best) <= away(point) ? best : point), null);
+}
+
+/**
  * How much each face is selected, 0 to 1, part way from one selection to another. New faces join one after
  * another, as if they were clicked. The ones that leave fade together.
  */

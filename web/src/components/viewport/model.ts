@@ -1,6 +1,7 @@
 import * as THREE from "three";
-import { faceNormal, mixPositions, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type Surface } from "@/lib/build";
+import { changedAreas, faceNormal, mixPositions, movedEdges, partPoint, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type Surface } from "@/lib/build";
 import type { Mode } from "@/lib/frames";
+import type { Vec3 } from "@/lib/hotspots";
 import {
   COLOR,
   EDGE_WIDTH,
@@ -70,6 +71,8 @@ export function createModel(pixelRatio: number) {
   let ghostKey = "";
   /** how much of the outline shows, 0 to 1 */
   let outlined = 0;
+  /** what changes between the two looks, and what that belongs to */
+  let changed: { key: string; areas: number[][] } = { key: "", areas: [] };
   /** the edges in the outline now, to notice when it changes */
   let outlineKey = "";
 
@@ -148,6 +151,7 @@ export function createModel(pixelRatio: number) {
       ghostShape = null;
       skinKey = "";
       ghostKey = "";
+      changed = { key: "", areas: [] };
       rebuild();
     },
     /** See `Stage.show`. */
@@ -166,6 +170,19 @@ export function createModel(pixelRatio: number) {
       faces.material.depthWrite = !wire;
       setOutlineWidth();
     },
+    /** Where faces are selected or move between the two looks: points round each place, over the whole way. */
+    changes(): number[][] {
+      if (!build || !shown) return [];
+      const { look, to = look } = shown;
+      const selected = [...new Set([...look.select, ...to.select])];
+      const key = [look.model, to.model, ...selected].join(">");
+      if (key !== changed.key) changed = { key, areas: changedAreas(build, shapePositions(build, look.model), shapePositions(build, to.model), selected) };
+      return changed.areas;
+    },
+    /** The points round each drawn face. */
+    outlines: (): number[][] => (build && shown ? skin.faces.map((face) => build!.faces[face].flatMap((vertex) => pointAt(positions, vertex))) : []),
+    /** Where a part is now: the middle of its face nearest to `at`, or `at` itself when it has none yet. */
+    partAt: (groups: string[] | undefined, at: Vec3): Vec3 => (build && shown && groups && partPoint(build, positions, groups, at)) || at,
     /** The outline depends on where the camera is, so it is found again before each drawing. */
     updateOutline(camera: THREE.Camera) {
       if (!build || !shown || outlined === 0) return;
