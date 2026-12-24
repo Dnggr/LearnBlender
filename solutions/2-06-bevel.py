@@ -38,10 +38,13 @@ BLOCK_WIDTH = 0.1
 STONE = (0.42, 0.42, 0.40, 1.0)
 
 SHARP = "Some edges are still sharp"
-NARROW = "Some edges still look sharp, because a face along them is narrower than 0.03 m"
+NARROW = (
+    "Some edges still look sharp, because the bevel is too narrow to see "
+    "or leaves only a thin strip of a side"
+)
 THROUGH = "Some faces pass through each other"
 CANT_JUDGE = "Some faces pass through each other, so the edges can't be judged"
-MODIFIER = "Some edges are still sharp in the mesh itself. A Bevel modifier only counts after it is applied"
+MODIFIER = "Some edges are still sharp in the mesh itself. A modifier that is not applied only changes what you see"
 
 
 def in_viewport():
@@ -91,6 +94,11 @@ def front_top_edge(a, b):
 
 def upright_edges(a, b):
     return abs(a.z - b.z) > 0.1
+
+
+def upright_edges_left(a, b):
+    """The upright edges that are still sharp after the top and the bottom have been bevelled."""
+    return abs(a.x - b.x) < 0.001 and abs(a.y - b.y) < 0.001
 
 
 def select_edges(obj, wanted):
@@ -439,10 +447,10 @@ def apply_scale():
     bpy.context.view_layer.update()
 
 
-def add_bevel_modifier(obj):
-    """Add Modifier > Generate > Bevel, with the settings it starts with."""
+def add_modifier(obj, kind="BEVEL"):
+    """Add Modifier > Generate > Bevel, or another one, with the settings it starts with."""
     with in_viewport():
-        bpy.ops.object.modifier_add(type="BEVEL")
+        bpy.ops.object.modifier_add(type=kind)
     return obj.modifiers[-1]
 
 
@@ -451,7 +459,7 @@ def prove_checks(lesson):
     build_block()
     proofs = [passes(lesson, "block, every edge bevelled 0.1 m wide")]
 
-    # Blender remembers the segments of the seat, so the block may well come out round.
+    # Any width near 0.1 will do, flat or round. The exercise starts in a new file, where a bevel starts flat again.
     for width, segments in ((0.1, SEAT_SEGMENTS), (0.1, 2), (0.05, 1), (0.15, 1), (0.03, 1), (0.1, 8)):
         build_block(width, segments)
         proofs.append(passes(lesson, f"block bevelled {width} m wide in {segments} segments"))
@@ -565,8 +573,21 @@ def prove_checks(lesson):
             )
         )
 
-    add_bevel_modifier(named(build_stone(), "Block"))
-    proofs.append(only_failures(lesson, "plain stone with a Bevel modifier", {"no_sharp_edges": MODIFIER}))
+    for kind in ("BEVEL", "SUBSURF"):
+        add_modifier(named(build_stone(), "Block"), kind)
+        proofs.append(only_failures(lesson, f"plain stone with a {kind} modifier", {"no_sharp_edges": MODIFIER}))
+
+    # Bevelled in goes: each edge has its bevel, but the later ones stop at corners.
+    block = named(bevel(build_stone(), top_edges, 0.1), "Block")
+    bevel(block, lambda a, b: abs(a.z - b.z) < 0.001 and a.z < 0.01, 0.1)
+    bevel(block, upright_edges_left, 0.1)
+    proofs.append(
+        only_failures(
+            lesson,
+            "top, then bottom, then the upright edges",
+            {"no_ngons": "8 faces have more than 4 sides"},
+        )
+    )
 
     block = named(build_stone(), "Block")
     block.scale = (1.5, 1, 1)
@@ -615,12 +636,53 @@ def prove_fixes(lesson):
     bevel_all(stone)
     proofs.append(passes(lesson, "  then A and the bevel again"))
 
-    # Enter without a width: nothing changes. Then the bevel again with a width.
+    # One corner selected in vertex select: the bevel runs, changes nothing and leaves nothing selected.
+    stone = named(build_stone(), "Block")
+    with in_viewport():
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="DESELECT")
+    bm = bmesh.from_edit_mesh(stone.data)
+    bm.verts.ensure_lookup_table()
+    bm.verts[0].select = True
+    result = run_bevel(0.1)
+    bm = bmesh.from_edit_mesh(stone.data)
+    found = result, len(bm.verts), sum(vert.select for vert in bm.verts)
+    expect("Ctrl + B with one corner selected", found, ({"FINISHED"}, 8, 0))
+    leave_edit_mode()
+    proofs.append(only_failures(lesson, "bevel with one corner selected", {"no_sharp_edges": SHARP}))
+    bevel(stone, every_edge, 0.1)
+    proofs.append(passes(lesson, "  then 2, every edge selected and the bevel again"))
+
+    # Enter straight away: a width of 0, or almost 0 when the mouse had moved a little.
     stone = named(bevel_all(build_stone(), 0.0), "Block")
     expect("a bevel of 0 m leaves the vertices", len(stone.data.vertices), 8)
-    proofs.append(only_failures(lesson, "bevel confirmed without a width", {"no_sharp_edges": SHARP}))
-    bevel_all(stone)
-    proofs.append(passes(lesson, "  then the bevel again with 0.1"))
+    for width, message in ((0.0, SHARP), (0.00001, NARROW), (0.001, NARROW), (0.02, NARROW)):
+        proofs += taken_back(
+            lesson,
+            f"bevel confirmed straight away, {width:g} m wide",
+            {"no_sharp_edges": message},
+            [{"offset": width}],
+        )
+        proofs.append(one_edge_taken_back(width))
+        if width:
+            # Why the fix starts with Ctrl + Z.
+            named(bevel_all(bevel_all(build_stone(), width), 0.1), "Block")
+            proofs.append(
+                only_failures(
+                    lesson,
+                    "  without Ctrl + Z, bevelled again with 0.1",
+                    {"no_intersecting_faces": THROUGH, "no_sharp_edges": CANT_JUDGE},
+                )
+            )
+
+    # The hints of the three mesh checks, each on a finished block that fails that check.
+    for rule, what, wanted, settings in (
+        ("no_ngons", "corners bevelled", every_edge, {"offset": 0.1, "affect": "VERTICES"}),
+        ("no_intersecting_faces", "bevelled 1 m wide", every_edge, {"offset": 1.0}),
+        ("no_sharp_edges", "only the top edges bevelled", top_edges, {"offset": 0.1}),
+        ("no_sharp_edges", "a bevel too narrow to see", every_edge, {"offset": 0.00001}),
+    ):
+        proofs += hint_followed(lesson, rule, what, wanted, settings)
 
     # A wrong bevel, taken back with Ctrl + Z, and the right one after it.
     proofs += taken_back(
@@ -644,13 +706,13 @@ def prove_fixes(lesson):
 
     # A Bevel modifier: remove it and bevel the mesh, or apply it.
     stone = named(build_stone(), "Block")
-    modifier = add_bevel_modifier(stone)
+    modifier = add_modifier(stone)
     with in_viewport():
         bpy.ops.object.modifier_remove(modifier=modifier.name)
     bevel_all(stone)
     proofs.append(passes(lesson, "Bevel modifier removed, then the mesh bevelled"))
     stone = named(build_stone(), "Block")
-    modifier = add_bevel_modifier(stone)
+    modifier = add_modifier(stone)
     with in_viewport():
         bpy.ops.object.modifier_apply(modifier=modifier.name)
     proofs.append(passes(lesson, "Bevel modifier applied as it comes"))
@@ -703,6 +765,85 @@ def taken_back(lesson, what, details, bevels):
     run_bevel(BLOCK_WIDTH)
     leave_edit_mode()
     proofs.append(passes(lesson, "  then Ctrl + Z until the stone is plain, Ctrl + B, 0.1 and Enter"))
+    return proofs
+
+
+def one_edge_taken_back(width):
+    """The same accident on the one edge of step 6: Ctrl + Z, and the bevel that the step asks for."""
+    stone = build_stone()
+    select_edges(stone, front_top_edge)
+    with in_viewport():
+        bpy.ops.ed.undo_push(message="Select")
+        bpy.ops.mesh.bevel(offset=width)
+        bpy.ops.ed.undo_push(message="Bevel")
+        bpy.ops.ed.undo()
+    run_bevel(TRY_WIDTH)
+    leave_edit_mode()
+    return expect("  the same in step 6: faces by number of corners", sides(bpy.data.objects["Stone"]), {4: 5, 5: 2})
+
+
+def corners_now(obj):
+    """How many vertices the mesh has, also in Edit Mode."""
+    return len(bmesh.from_edit_mesh(obj.data).verts) if obj.mode == "EDIT" else len(obj.data.vertices)
+
+
+def hint_followed(lesson, rule, what, wanted, settings):
+    """A check's hint, done word for word on a block that fails it.
+
+    All of them lead to a plain stone by loading a fresh one, and two also by Ctrl + Z. The hint
+    of no_sharp_edges doesn't: a stone with a bevel that is too narrow to see already looks plain.
+    """
+    hint = next(check["hint"] for check in lesson["checks"] if check["rule"] == rule)
+    for part in (
+        "delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A",
+        "ype 0.1",
+        "Name the stone Block when you are done.",
+    ):
+        if part not in hint:
+            common.fail(f"the hint of {rule} no longer says {part!r}")
+
+    proofs = []
+    ways = ("Ctrl + Z", "a fresh stone") if "Press Ctrl + Z until" in hint else ("a fresh stone",)
+    for way in ways:
+        build_stone()
+        with in_viewport():
+            bpy.ops.ed.undo_push(message="Load starter file")
+        stone = bpy.data.objects["Stone"]
+        select_edges(stone, wanted)
+        with in_viewport():
+            bpy.ops.ed.undo_push(message="Select")
+            bpy.ops.mesh.bevel(**settings)
+            bpy.ops.ed.undo_push(message="Bevel")
+        leave_edit_mode()
+        named(stone, "Block")
+        with in_viewport():
+            bpy.ops.ed.undo_push(message="Rename")
+        failed = {result["rule"] for result in common.run_checks(bpy.context, lesson) if not result["ok"]}
+        if rule not in failed:
+            common.fail(f"{what} does not fail {rule}")
+
+        if way == "Ctrl + Z":
+            presses = 0
+            while presses == 0 or corners_now(bpy.context.object) != 8:
+                with in_viewport():
+                    bpy.ops.ed.undo()
+                presses += 1
+                if presses > 3:
+                    common.fail("Ctrl + Z does not lead back to the plain stone")
+        else:
+            with in_viewport():
+                bpy.ops.object.delete()
+            with bpy.data.libraries.load(str(ASSETS / lesson["starter"])) as (source, target):
+                target.objects = source.objects
+            stone = target.objects[0]
+            bpy.context.scene.collection.objects.link(stone)
+            bpy.context.view_layer.objects.active = stone
+            stone.select_set(True)
+        # Both ways lead to a stone that is not called Block, so the hint has to say it.
+        stone = bpy.context.object
+        expect(f"the plain stone after {way} is called", stone.name, "Stone")
+        named(bevel_all(stone, 0.1), "Block")
+        proofs.append(passes(lesson, f"hint of {rule} after {what}, with {way}"))
     return proofs
 
 
@@ -834,7 +975,7 @@ def prove_facts():
 
     # A Bevel modifier leaves the mesh as it is.
     stone = build_stone()
-    modifier = add_bevel_modifier(stone)
+    modifier = add_modifier(stone)
     note("a new Bevel modifier has width, segments", [round(modifier.width, 4), modifier.segments], [0.1, 1])
     note("  and the mesh keeps its vertices", len(stone.data.vertices), 8)
     return facts

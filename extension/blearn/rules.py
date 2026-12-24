@@ -263,8 +263,10 @@ def no_sharp_edges(
     distance either. A bevel that is too narrow to see then leaves its edge
     sharp, and so does a bevel so wide that only a sliver of a face is left.
 
-    The rule reads the mesh. A Bevel modifier changes what is shown and not the
-    mesh, and the message says so. Edges where more than two faces meet are skipped.
+    The rule reads the mesh. A modifier that is not applied changes what is shown
+    and not the mesh, and the message says so. Edges where more than two faces meet
+    are skipped, and so are edges with a face on one side only: a model that misses
+    a face can pass.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -274,16 +276,16 @@ def no_sharp_edges(
             return False, "Some faces pass through each other, so the edges can't be judged"
         normals = _face_normals(obj, faces)
         if _has_sharp_edge(faces, normals, max_angle):
-            if any(modifier.type == "BEVEL" for modifier in obj.modifiers):
+            if _modifiers_change_shape(context, obj, bm):
                 return False, (
                     "Some edges are still sharp in the mesh itself. "
-                    "A Bevel modifier only counts after it is applied"
+                    "A modifier that is not applied only changes what you see"
                 )
             return False, "Some edges are still sharp"
         if min_width > 0 and _turns_within(points, faces, normals, max_angle, min_width):
             return False, (
-                "Some edges still look sharp, because a face along them is narrower "
-                f"than {min_width:g} m"
+                "Some edges still look sharp, because the bevel is too narrow to see "
+                "or leaves only a thin strip of a side"
             )
         return OK
 
@@ -768,3 +770,20 @@ def _turns_within(
         for _co, other, _distance in beside.find_range(middle, covered):
             done[other] = True
     return False
+
+
+def _modifiers_change_shape(context, obj, bm) -> bool:
+    """Whether the object is shown in another shape than its mesh has, because of its modifiers.
+
+    One that is switched off, or that only changes the shading, does not count.
+    """
+    if not obj.modifiers:
+        return False
+    shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    mesh = shown.to_mesh()
+    try:
+        return len(mesh.vertices) != len(bm.verts) or any(
+            (seen.co - vert.co).length > _SAME_PLACE for seen, vert in zip(mesh.vertices, bm.verts)
+        )
+    finally:
+        shown.to_mesh_clear()

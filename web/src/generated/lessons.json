@@ -2946,7 +2946,7 @@
       },
       {
         "id": "s5",
-        "text": "Click the long edge at the top of the stone that is nearest to you. It is highlighted now, and it is the first edge you will bevel.",
+        "text": "Find the corner at the top of the stone that is nearest to you. Two edges of the top start there, one to the left and one to the right. Click the one to the left. It is highlighted now, and it is the first edge you will bevel. It is one of the two long edges, but in Blender you see it at a slant, so it may look short.",
         "key": "Left Click",
         "model": "stone",
         "mode": "edit",
@@ -2957,7 +2957,7 @@
       },
       {
         "id": "s6",
-        "text": "Press Ctrl + B and move the mouse slowly away from the edge. The edge splits into two lines with a flat strip between them. A dashed line runs to your mouse, and the further away the mouse is, the wider the strip gets. Now type 0.1 and press Enter. Each of the two lines lies exactly 0.1 m from where the edge was. Look at the short ends of the stone as well: the bevel cut a corner off each of them.",
+        "text": "Press Ctrl + B and move the mouse slowly away from the edge. The edge splits into two lines with a flat strip between them. A dashed line runs to your mouse, and the further away the mouse is, the wider the strip gets. Now type 0.1 and press Enter. Each of the two lines lies exactly 0.1 m from where the edge was. Now look at the end of the stone, to the right of the strip: the bevel cut a corner off it. It did the same at the far end, which you can't see from here.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "model": "one",
@@ -3155,7 +3155,7 @@
             "selectMode": "edge"
           },
           {
-            "text": "Click the long edge at the top that is nearest to you.",
+            "text": "At the top corner nearest to you, click the edge that runs to the left.",
             "keys": [
               "Click"
             ],
@@ -3223,7 +3223,7 @@
             "selectMode": "edge"
           },
           {
-            "text": "Click the long edge at the top that is nearest to you.",
+            "text": "At the top corner nearest to you, click the edge that runs to the left.",
             "keys": [
               "Click"
             ],
@@ -3243,7 +3243,7 @@
             "main": true
           }
         ],
-        "how": "Ctrl + B took the sharp edge away and put this flat face in its place. You typed 0.1, so each long side of the face lies 0.1 m from where the edge was. The face itself is a little wider, about 0.14 m, because it runs at a slant from the top to the front.",
+        "how": "Ctrl + B took the sharp edge away and put this flat face in its place. You typed 0.1, so each long side of the face lies 0.1 m from where the edge was. The face itself is a little wider, about 0.14 m, because it runs at a slant from the top to the side.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "step": "s6"
@@ -3641,12 +3641,12 @@
         "fix": "You are in Object Mode, where Ctrl + B starts a tool for choosing a part of the view to render. Press Esc to end it. If you already dragged a box, press Ctrl + Alt + B to clear it. Then move the mouse over the stone, press Tab to enter Edit Mode and press Ctrl + B again."
       },
       {
-        "problem": "You pressed Ctrl + B in Edit Mode and nothing happened at all.",
-        "fix": "Nothing is selected, so there is nothing to bevel. In edge select, click the edge you want, or press A to select everything. Then press Ctrl + B again."
+        "problem": "You pressed Ctrl + B in Edit Mode and the stone does not change, whatever you do.",
+        "fix": "No edge is selected, or only one corner is. If a dashed line follows the mouse, press Esc to end the bevel. Press 2 for edge select, then click the edge you want, or press A to select everything. Then press Ctrl + B again."
       },
       {
         "problem": "You pressed Ctrl + B and then Enter or a click straight away, and the edge looks the same as before.",
-        "fix": "The bevel was made with a width of 0, which changes nothing. Press Ctrl + B again, and this time type the width before you press Enter."
+        "fix": "The bevel was made with a width of 0 or almost 0, too narrow to see. Press Ctrl + Z first, because a second bevel on top of it would make a mess. Then press Ctrl + B again, and this time type the width before you press Enter."
       },
       {
         "problem": "You pressed Esc or the right mouse button, and the bevel disappeared.",
@@ -3662,26 +3662,26 @@
       },
       {
         "problem": "Your bevel comes out round, or flat, when you wanted the other.",
-        "fix": "Blender remembers the number of segments from your last bevel. While the bevel is running, turn the mouse wheel towards you for fewer segments and away from you for more. The text at the top of the viewport shows the number. After the bevel, you can change Segments in the Bevel panel at the bottom left."
+        "fix": "Until you start a new file, Blender remembers the number of segments from your last bevel. While the bevel is running, turn the mouse wheel towards you for fewer segments and away from you for more. The text at the top of the viewport shows the number. After the bevel, you can change Segments in the Bevel panel at the bottom left."
       },
       {
         "problem": "You pressed Ctrl + Z while the bevel was still running, and since then your round bevels come out flat.",
-        "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport, scroll to its end and click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
+        "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport, scroll to its end and click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
       },
       {
         "problem": "The bevel is wider on one side of the edge than on the other.",
         "fix": "The stone was resized in Object Mode and its scale was not applied. Press Ctrl + Z until the bevel is gone, press Tab to go to Object Mode, then press Ctrl + A and choose Scale (Object > Apply > Scale). Press Tab again and make the bevel once more."
       },
       {
-        "problem": "You added a Bevel modifier, the block looks bevelled, and the check still says its edges are sharp.",
-        "fix": "A modifier only changes what you see, and the check reads the mesh itself. In the Modifiers tab of the Properties editor, click the X at the top right of the Bevel modifier to remove it. Then bevel the mesh in Edit Mode with Ctrl + B."
+        "problem": "You added a modifier, such as Bevel or Subdivision Surface, the block looks right, and the check still says its edges are sharp.",
+        "fix": "A modifier only changes what you see, and the check reads the mesh itself. In the Modifiers tab of the Properties editor, click the X at the top right of the modifier to remove it. Then bevel the mesh in Edit Mode with Ctrl + B."
       },
       {
         "problem": "You kept an earlier block, so Blender named the new one Block.001 and the checker still looked at the old one.",
         "fix": "In Object Mode, click the old block and press Delete. Then click the new one, press F2 and name it Block."
       }
     ],
-    "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine, but no face may end up with more than four corners. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "block",
     "starter": "starter.blend",
     "checks": [
@@ -3701,20 +3701,20 @@
         "rule": "no_ngons",
         "label": "No faces with more than 4 sides",
         "name": "Block",
-        "hint": "A face gets extra sides when a bevel stops at a corner, or when you bevel the corners instead of the edges. Press Ctrl + Z until the stone is plain again, or load a fresh starter stone. In Edit Mode, press A to select everything, then press Ctrl + B without Shift, type 0.1 and press Enter."
+        "hint": "A face gets extra sides when a bevel stops at a corner, or when you bevel the corners instead of the edges. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything, then press Ctrl + B without Shift, type 0.1 and press Enter. Name the stone Block when you are done."
       },
       {
         "rule": "no_intersecting_faces",
         "label": "No faces pass through each other",
         "name": "Block",
-        "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or load a fresh starter stone. Then bevel it once, and type 0.1 for the width with the full stop in it."
+        "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the full stop in it, and press Enter. Name the stone Block when you are done."
       },
       {
         "rule": "no_sharp_edges",
         "label": "Every edge has a bevel that is wide enough to see",
         "name": "Block",
         "min_width": 0.03,
-        "hint": "Press Ctrl + Z until the stone is plain again, or load a fresh starter stone. In Edit Mode, press A so that all twelve edges are selected, then press Ctrl + B, type 0.1 and press Enter. A bevel much narrower than that can't be seen, and one of 0.2 or more leaves nothing of the sides of the stone. A Bevel modifier does not count, so bevel the mesh itself."
+        "hint": "A bevel can be there and still be too narrow to see, so start again from a plain stone: delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A so that all twelve edges are selected, then press Ctrl + B, type 0.1 and press Enter. Name the stone Block when you are done. A width of 0.2 or more leaves nothing of the sides of the stone. A modifier does not count, so bevel the mesh itself."
       }
     ],
     "hints": [

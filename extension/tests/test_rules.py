@@ -860,7 +860,11 @@ class SunkenPanelTests(unittest.TestCase):
 BLOCK = "Block"
 SHARP = "Some edges are still sharp"
 CANT_JUDGE = "Some faces pass through each other, so the edges can't be judged"
-NARROW = "Some edges still look sharp, because a face along them is narrower than 0.03 m"
+NARROW = (
+    "Some edges still look sharp, because the bevel is too narrow to see "
+    "or leaves only a thin strip of a side"
+)
+MODIFIER = "Some edges are still sharp in the mesh itself. A modifier that is not applied only changes what you see"
 # Tilted as well as turned, so no face stays square to an axis.
 TILTS = ((0, 0, 0), (0, 0, 0.6), (0.4, 0.9, 1.5), (2.0, -0.7, 2.2))
 
@@ -1031,20 +1035,36 @@ class BevelTests(unittest.TestCase):
         self.assertEqual(self.sharp(max_angle=65), (True, ""))
         self.assertEqual(self.sharp(max_angle=55), (False, SHARP))
 
-    def test_bevel_modifier_does_not_count(self):
-        obj = scenes.make_block("none")
-        obj.modifiers.new("Bevel", "BEVEL")
-        self.assertEqual(
-            self.sharp(),
-            (
-                False,
-                "Some edges are still sharp in the mesh itself. "
-                "A Bevel modifier only counts after it is applied",
-            ),
-        )
+    def test_unapplied_modifier_that_changes_the_shape_does_not_count(self):
+        # A new Displace or Remesh modifier isn't shown in Edit Mode, so there the block looks as sharp as it is.
+        for kind, modes in (
+            ("BEVEL", ("OBJECT", "EDIT")),
+            ("SUBSURF", ("OBJECT", "EDIT")),
+            ("REMESH", ("OBJECT",)),
+            ("DISPLACE", ("OBJECT",)),
+        ):
+            for mode in modes:
+                with self.subTest(kind=kind, mode=mode):
+                    scenes.reset()
+                    obj = scenes.make_block("none")
+                    modifier = obj.modifiers.new("Modifier", kind)
+                    self.assertEqual(modifier.show_in_editmode, "EDIT" in modes)
+                    if mode == "EDIT":
+                        enter_edit_mode(obj)
+                    self.assertEqual(self.sharp(), (False, MODIFIER))
+                    self.assertEqual(obj.mode, mode)
         scenes.reset()
         scenes.make_block().modifiers.new("Bevel", "BEVEL")
         self.assertEqual(self.sharp(), (True, ""))
+
+    def test_modifier_that_changes_nothing_you_see_is_not_blamed(self):
+        for kind in ("WEIGHTED_NORMAL", "TRIANGULATE", "SUBSURF"):
+            with self.subTest(kind=kind):
+                scenes.reset()
+                modifier = scenes.make_block("none").modifiers.new("Modifier", kind)
+                if kind == "SUBSURF":
+                    modifier.show_viewport = False
+                self.assertEqual(self.sharp(), (False, SHARP))
 
     def test_resized_mirrored_and_inside_out(self):
         scenes.make_block(scale=(-1, 1, 1), rotation=TILTS[2])
