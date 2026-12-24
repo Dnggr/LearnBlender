@@ -7,10 +7,11 @@ import itertools
 import math
 from collections.abc import Callable
 from contextlib import contextmanager
+from typing import NamedTuple
 
 import bmesh
 from mathutils import Vector
-from mathutils.geometry import intersect_line_line, intersect_ray_tri
+from mathutils.geometry import box_fit_2d, convex_hull_2d, intersect_line_line, intersect_ray_tri
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 
@@ -922,3 +923,187 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
         )
     finally:
         shown.to_mesh_clear()
+
+
+# Rules for a whole object that was moved, turned or sized in Object Mode, such as a crate in a pile.
+# They measure where the faces are in the world and never read the location, rotation or scale. So it
+# makes no difference whether a transform was applied, or whether the work was done in Edit Mode.
+
+
+def box_size(context, name: str, size: list[float], tolerance: float = 0.02) -> Result:
+    """The object must be `size` metres big: its two sides on the ground, in any order, and its height.
+
+    The sides are measured along the object itself, so it can be turned round the Z axis.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        box = _standing_box(obj, bm)
+        if box.tilted:
+            # Its own axes still show the size, as long as the rotation is not applied.
+            if _close(sorted(_own_size(obj, bm)), sorted(size), tolerance):
+                return OK
+            return False, f'"{name}" is tilted, so its size can\'t be measured'
+        *ground, height = size
+        tall = box.high - box.low
+        if _close([*sorted(box.sides), tall], [*sorted(ground), height], tolerance):
+            return OK
+        return False, (
+            f'"{name}" is {box.sides[0]:.2f} by {box.sides[1]:.2f} m and {tall:.2f} m high, '
+            f"needs {ground[0]:.2f} by {ground[1]:.2f} m and {height:.2f} m high"
+        )
+
+
+def stands_on(
+    context, name: str, other: str, off_center: float = 0.05, tolerance: float = 0.01
+) -> Result:
+    """The object must stand on top of `other`, with its middle over the middle of `other`.
+
+    The middles may be `off_center` metres apart, seen from above.
+    """
+    box, below, failure = _two_boxes(context, name, other)
+    if failure:
+        return failure
+    problems = []
+    gap = box.low - below.high
+    if abs(gap) > tolerance:
+        level = "above" if gap > 0 else "below"
+        problems.append(f'its underside is {abs(gap):.2f} m {level} the top of "{other}"')
+    apart = (box.middle - below.middle).length
+    if apart > off_center:
+        problems.append(f'its middle is {apart:.2f} m to the side of the middle of "{other}"')
+    if problems:
+        return False, f'"{name}" does not stand on the middle of "{other}": {" and ".join(problems)}'
+    return OK
+
+
+def stands_beside(
+    context, name: str, other: str, max_gap: float = 0.02, tolerance: float = 0.01
+) -> Result:
+    """The object must stand on the same level as `other` and against one of its sides.
+
+    Any side will do. At least half of the object must be in front of that side,
+    so touching no more than a corner is not enough.
+    """
+    box, beside, failure = _two_boxes(context, name, other)
+    if failure:
+        return failure
+    rise = box.low - beside.low
+    if abs(rise) > tolerance:
+        level = "higher" if rise > 0 else "lower"
+        return False, f'The underside of "{name}" is {abs(rise):.2f} m {level} than that of "{other}"'
+    # How far apart the two are along each side of `other`. Below zero they overlap.
+    gaps, widths = [], []
+    for axis, side in zip(beside.axes, beside.sides):
+        along = [(corner - beside.middle).dot(axis) for corner in box.outline]
+        gaps.append(max(min(along) - side / 2, -side / 2 - max(along)))
+        widths.append(max(along) - min(along))
+    nearest = gaps.index(max(gaps))
+    if gaps[nearest] < -max_gap:
+        return False, f'"{name}" goes {-gaps[nearest]:.2f} m into "{other}"'
+    if -gaps[1 - nearest] < widths[1 - nearest] / 2 - tolerance:
+        return False, f'"{name}" stands past a corner of "{other}" and not in front of one of its sides'
+    if gaps[nearest] > max_gap:
+        return False, f'There is a gap of {gaps[nearest]:.2f} m between "{name}" and "{other}"'
+    return OK
+
+
+def turned_from(context, name: str, other: str, degrees: float, tolerance: float = 2.0) -> Result:
+    """The sides of the object must be turned `degrees` away from those of `other`, seen from above.
+
+    The rule sees a box, which looks the same after every quarter turn. So the
+    angle between the sides is 0 to 45 degrees, and 45, 135 and -45 are all the
+    same. Which way it was turned makes no difference either.
+    """
+    box, still, failure = _two_boxes(context, name, other)
+    if failure:
+        return failure
+
+    def between_sides(angle):
+        return min(angle % 90, -angle % 90)
+
+    first, second = (math.degrees(math.atan2(found.axes[0].y, found.axes[0].x)) for found in (box, still))
+    found, wanted = between_sides(first - second), between_sides(degrees)
+    if abs(found - wanted) <= tolerance + 0.01:
+        return OK
+    if found < 0.5:
+        return False, f'The sides of "{name}" run the same way as those of "{other}", needs a turn of {wanted:g} degrees'
+    return False, f'The sides of "{name}" are turned {found:.0f} degrees from those of "{other}", needs {wanted:g}'
+
+
+RULES |= {
+    "box_size": box_size,
+    "stands_on": stands_on,
+    "stands_beside": stands_beside,
+    "turned_from": turned_from,
+}
+
+
+class _StandingBox(NamedTuple):
+    """The box round an object, in the world. It stands upright and is turned to fit the object."""
+
+    tilted: bool  # the object does not rest on a flat side
+    low: float
+    high: float
+    middle: Vector  # x and y
+    axes: tuple[Vector, Vector]  # x and y, the way its two sides run
+    sides: tuple[float, float]
+    outline: list[Vector]  # x and y of the corners of the object, seen from above
+
+
+def _standing_box(obj, bm, flat: float = 0.01) -> _StandingBox:
+    """Fit the smallest upright box round an object. Vertices without a face are ignored.
+
+    A tilted box rests on a corner or an edge. So the points at the lowest level,
+    which may differ by `flat` metres, must cover half of what is seen from above.
+    """
+    points = [obj.matrix_world @ vert.co for vert in bm.verts if vert.link_faces]
+    low, high = min(point.z for point in points), max(point.z for point in points)
+    outline = _outline(points)
+    underside = _outline([point for point in points if point.z - low <= flat])
+    angle = -box_fit_2d(outline)
+    axes = Vector((math.cos(angle), math.sin(angle))), Vector((-math.sin(angle), math.cos(angle)))
+    middle, sides = Vector((0.0, 0.0)), []
+    for axis in axes:
+        along = [corner.dot(axis) for corner in outline]
+        middle += axis * (min(along) + max(along)) / 2
+        sides.append(max(along) - min(along))
+    tilted = _outline_area(underside) < _outline_area(outline) / 2
+    return _StandingBox(tilted, low, high, middle, axes, (sides[0], sides[1]), outline)
+
+
+def _two_boxes(context, name: str, other: str) -> tuple:
+    """The standing boxes of two objects and None, or the reason why they can't be compared as the third."""
+    boxes = []
+    for who in (name, other):
+        with _open_mesh(context, who) as (obj, bm, failure):
+            if failure:
+                return None, None, failure
+            boxes.append(_standing_box(obj, bm))
+        if boxes[-1].tilted:
+            return None, None, (False, f'"{who}" is tilted, so it does not stand flat')
+    return *boxes, None
+
+
+def _outline(points: list[Vector]) -> list[Vector]:
+    """The corners of the line round points that are seen from above."""
+    flat = [point.to_2d() for point in points]
+    return [flat[index] for index in convex_hull_2d(flat)]
+
+
+def _outline_area(corners: list[Vector]) -> float:
+    return abs(sum(a.cross(b) for a, b in zip(corners, [*corners[1:], *corners[:1]]))) / 2
+
+
+def _own_size(obj, bm) -> list[float]:
+    """How long the object is along its own three axes, in the world's metres."""
+    points = [vert.co for vert in bm.verts if vert.link_faces]
+    return [
+        (max(point[axis] for point in points) - min(point[axis] for point in points)) * column.length
+        for axis, column in enumerate(obj.matrix_world.to_3x3().col)
+    ]
+
+
+def _close(found: list[float], wanted: list[float], tolerance: float) -> bool:
+    # The small extra keeps a rounding error from failing a size exactly at the limit.
+    return all(abs(a - b) <= tolerance + 1e-5 for a, b in zip(found, wanted, strict=True))

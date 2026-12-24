@@ -81,6 +81,10 @@ class RuleTests(unittest.TestCase):
                 "top_slope": rules.top_slope,
                 "no_intersecting_faces": rules.no_intersecting_faces,
                 "no_sharp_edges": rules.no_sharp_edges,
+                "box_size": rules.box_size,
+                "stands_on": rules.stands_on,
+                "stands_beside": rules.stands_beside,
+                "turned_from": rules.turned_from,
             },
         )
 

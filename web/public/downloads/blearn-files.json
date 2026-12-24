@@ -3,21 +3,23 @@
   "files": {
     "__init__.py": "e261701b38240f153404402cd87557ea86d91592b45dce03703b45eee8655c70",
     "blender_manifest.toml": "41fa4ee8c7b9489f8df7a908de10f372090b256a83cdfe5cce426b4501cb0a0c",
-    "checker.py": "fc0e694555a018e1e15f98636be9c92732fd3d37ed5172943138590eea3b4349",
+    "checker.py": "fb1a85ccf67ac2af51c07232ed4f7d67aa45205b5ddef15c0e292a155bd95e7b",
     "config.json": "e8ce4a3d375dfd8544887422b0299ae8a63af64ee6d45f913e2a08699e71fb84",
     "lessons.py": "d29a90f70303b6b8ab2f10874372e49b5fe3868ea6ad93ea8c97f70fd9dcae0f",
+    "lessons/1-02-move-rotate-scale.json": "fc3ee456b82880c8f90407c2f8f24be9ff642eee8d5e767b8a993ad9ec0559ab",
     "lessons/2-01-edit-mode.json": "fcda5f642ea3198d185b0876cc47e352fc176765cb88c67cb99200f2422f0bb5",
     "lessons/2-03-extrude.json": "965b741aa313e033ffe36b2d090a3dd195acff8bbdbdb97be048aa8ec22cfbb7",
     "lessons/2-04-inset.json": "bc62736d16269000f289d3c4c25f8238f339686f7f53ac99c2cb71b4a047faa1",
     "lessons/2-05-loop-cut.json": "3b326bfb542c7a557e92b1dcb052cbbd493cd70baecb547e49ce722248265508",
     "lessons/2-06-bevel.json": "51607470e7e6f8c241a61fef37f2a5a028554db09a68c4cd382e40be0d5c7df8",
+    "lessons/assets/1-02-move-rotate-scale/starter.blend": "70b354aa1324a62074bbdfdd53014b537cf442ed05969266c28a6fa395a7d3ce",
     "lessons/assets/2-01-edit-mode/starter.blend": "ea3e133f2c8ca283836476540a32ff8e7b96db86871c1126ec20c38807ba52b8",
     "lessons/assets/2-03-extrude/starter.blend": "1474b503defea8ebc2cb668bf0d343e6ab239d90289139d8f7fdcbd3745df345",
     "lessons/assets/2-04-inset/starter.blend": "50337d840d4dc7a05638541b9305bd49735f5d2a3163db985bca3605fc21c5e3",
     "lessons/assets/2-05-loop-cut/starter.blend": "43f5f2b0cd607b2047438e223b9421a8572164e182d8e6c9d2cd37f26771cb50",
     "lessons/assets/2-06-bevel/starter.blend": "26a8dcbd3bbe0c89b1a958d5440fc2c8ad23791d0c66ab1c032ca116a5d5e1b4",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rules.py": "62a9a6345481dca611399f0882784c16f83210c4150e721d215b80521268052a",
+    "rules.py": "c7e198c63d0f4267cf13b71602783a1799a6ff643fad5f3c671e56aaa3ff2ef9",
     "ui.py": "5d4734d185b5ddd03f199b950c1c4d5b1f3e57b3bcf0f0c9611311af4029c838"
   }
 }
