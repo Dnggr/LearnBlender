@@ -12,6 +12,7 @@ import { Icon } from "../ui";
 import CompareHandle from "./CompareHandle";
 import HintLine from "./HintLine";
 import KeyCaps from "./KeyCaps";
+import ModeLabel from "./ModeLabel";
 import PieMenu from "./PieMenu";
 import PointingCard, { type CardHandle } from "./PointingCard";
 import ScrubBar, { isRunning } from "./ScrubBar";
@@ -82,7 +83,6 @@ const PICK_DISTANCE = 0.5;
 const MAX_RESTARTS = 3;
 
 type Problem = "download" | "damaged" | "unsupported";
-const MODE_TEXT: Record<Mode, string> = { object: "Object Mode", edit: "Edit Mode" };
 const PROBLEM_TEXT: Record<Problem, string> = {
   download: "The 3D model could not be downloaded.",
   damaged: "The 3D model could not be shown.",
@@ -391,8 +391,7 @@ export default function Viewport({
             />
             <div className="tools-room pointer-events-none absolute top-1 left-0">
               <p ref={modeRef} className="flex h-8 items-center rounded-sm bg-head px-2.5 text-xs text-fg">
-                {before && before.mode !== mode && `${MODE_TEXT[before.mode]}, then `}
-                {MODE_TEXT[mode]}
+                <ModeLabel mode={mode} before={before?.mode} />
               </p>
             </div>
             {timeline && player!.status !== "idle" && <KeyCaps timeline={timeline} index={player!.index} />}
