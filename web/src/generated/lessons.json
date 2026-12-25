@@ -1,5 +1,1331 @@
 [
   {
+    "id": "1-03-add-objects",
+    "level": 1,
+    "order": 3,
+    "title": "Add, copy, delete and name objects",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/primitives.html",
+    "why": "Almost every model starts as a simple shape that you add to the scene: a cube, a cylinder, a ball. The barrels, crates and fence posts in your game begin like that, and one good post becomes a whole fence when you copy it.",
+    "goal": {
+      "model": "gate",
+      "caption": "The two posts of a gate: one cylinder with eight sides, and its copy."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The large area with the grid is the 3D viewport. The grey cube in the middle has an orange outline. The outline means that the cube is selected.",
+        "menu": "File > New > General",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
+      },
+      {
+        "id": "s2",
+        "text": "Move the mouse over the 3D viewport and press Shift + A. The Add menu opens at the mouse. A key works in the area that the mouse is over. So keep the mouse over the 3D viewport every time you press a key in this lesson.",
+        "key": "Shift + A",
+        "menu": "Add",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
+      },
+      {
+        "id": "s3",
+        "text": "In the menu, go to Mesh and click Cylinder. A new object always appears at the 3D cursor. That is the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside the cube and you see little of it. Nothing is wrong. The cylinder is selected now, and the cube is not. The picture here shows the outline of the cylinder as a thin line through the cube.",
+        "menu": "Add > Mesh > Cylinder",
+        "model": "inside",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s4",
+        "text": "Look at the bottom left corner of the 3D viewport. A small panel named Add Cylinder is there. If you see only its name, click the name to open the panel. It shows the settings of the object you just added.",
+        "model": "inside",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s5",
+        "text": "In the panel, double-click the number next to Location X. Type 3 and press Enter. The cylinder moves 3 m along the red line and comes out of the cube.",
+        "model": "beside",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s6",
+        "text": "In the same panel, Vertices is the number of sides. Double-click its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
+        "model": "eight",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s7",
+        "text": "Double-click the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m. Set these numbers right after you add an object. The panel always shows the last thing you did. After your next action, the settings of the cylinder are gone from it.",
+        "model": "post",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s8",
+        "text": "Move the mouse to the middle of the 3D viewport and press F2. A small box opens with the name Cylinder. Type Post and press Enter. The new name replaces the old one. The list at the top right of the window now says Post too. That list is the Outliner. It shows every object in your scene.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "post",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s9",
+        "text": "Keep the mouse over the 3D viewport and press Shift + D. Blender makes a copy of the post. The copy follows the mouse at once. Don't click, and go on with the next step. In the picture here, the copy is still exactly on the post, so you see only one.",
+        "key": "Shift + D",
+        "menu": "Object > Duplicate Objects",
+        "model": "doubled",
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
+      },
+      {
+        "id": "s10",
+        "text": "Press X. Now the copy can only move along the red line. Type -6, with the minus sign, and press Enter. The copy now stands on the other side of the cube. In Blender, a part of it may be hidden behind the cube. The copy is selected now, and the first post is not.",
+        "key": "X",
+        "model": "pair",
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
+      },
+      {
+        "id": "s11",
+        "text": "Two objects can't have the same name, so Blender named the copy Post.001. Find that name in the Outliner at the top right and double-click it. Type Post 2 and press Enter. This does the same as F2.",
+        "key": "Double Click",
+        "model": "pair",
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
+      },
+      {
+        "id": "s12",
+        "text": "You don't need the cube any more. Move the mouse back to the 3D viewport and click the cube. The orange outline is round the cube now, and no longer round the copy. Always look where the outline is before you delete. Deleting removes everything that is selected.",
+        "key": "Left Click",
+        "model": "pair",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
+      },
+      {
+        "id": "s13",
+        "text": "Keep the mouse over the 3D viewport and press X. A small box asks: Delete selected objects? Click Delete. The cube is gone, and the two posts are left. Nothing is selected now, so nothing has an outline. The Delete key does the same without asking.",
+        "key": "X",
+        "menu": "Object > Delete",
+        "model": "gate",
+        "mode": "object"
+      },
+      {
+        "id": "s14",
+        "text": "New objects appear at the 3D cursor, and you can move it by accident. Try it once. Hold Shift and click an empty place in the 3D viewport with the right mouse button. The red and white ring jumps there. An object that you add now would appear there.",
+        "key": "Shift + Right Click",
+        "model": "gate",
+        "mode": "object"
+      },
+      {
+        "id": "s15",
+        "text": "Press Shift + C. The 3D cursor goes back to the middle of the world, where the red line and the green line cross. The view changes too, so that you see everything in the scene. Your two posts are finished. Now go to Your turn and add some objects on your own.",
+        "key": "Shift + C",
+        "menu": "View > Align View > Center Cursor and Frame All",
+        "model": "gate",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "cube",
+        "label": "Grey cube",
+        "at": [
+          -0.7,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            -0.7,
+            -1,
+            -0.7
+          ],
+          [
+            -0.7,
+            -1,
+            0.7
+          ],
+          [
+            0,
+            -1,
+            -0.7
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0.7
+          ],
+          [
+            0.7,
+            -1,
+            -0.7
+          ],
+          [
+            0.7,
+            -1,
+            0
+          ],
+          [
+            0.7,
+            -1,
+            0.7
+          ],
+          [
+            1,
+            -0.7,
+            -0.7
+          ],
+          [
+            1,
+            -0.7,
+            0
+          ],
+          [
+            1,
+            -0.7,
+            0.7
+          ],
+          [
+            1,
+            0,
+            -0.7
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.7
+          ],
+          [
+            1,
+            0.7,
+            -0.7
+          ],
+          [
+            1,
+            0.7,
+            0
+          ],
+          [
+            1,
+            0.7,
+            0.7
+          ],
+          [
+            -1,
+            -0.5,
+            -0.5
+          ],
+          [
+            -1,
+            -0.5,
+            0.5
+          ],
+          [
+            -1,
+            0.5,
+            -0.5
+          ],
+          [
+            -1,
+            0.5,
+            0.5
+          ],
+          [
+            -0.5,
+            1,
+            -0.5
+          ],
+          [
+            -0.5,
+            1,
+            0.5
+          ],
+          [
+            0.5,
+            1,
+            -0.5
+          ],
+          [
+            0.5,
+            1,
+            0.5
+          ],
+          [
+            0.85,
+            -0.85,
+            1
+          ],
+          [
+            -0.85,
+            -0.85,
+            1
+          ],
+          [
+            0.85,
+            0.85,
+            1
+          ],
+          [
+            -0.85,
+            0.85,
+            1
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "cube",
+          "inside",
+          "beside",
+          "eight",
+          "post",
+          "doubled",
+          "pair"
+        ],
+        "faces": [
+          "cube"
+        ],
+        "how": "Every new Blender file starts with this cube, a camera and a light. The cube is 2 m wide and stands in the middle of the world, with half of it below the grid. When you don't need it, click it and press Delete.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "step": "s1"
+      },
+      {
+        "id": "new",
+        "label": "New cylinder",
+        "at": [
+          0,
+          0,
+          1
+        ],
+        "also": [
+          [
+            0.4,
+            0,
+            1
+          ],
+          [
+            -0.4,
+            0,
+            1
+          ],
+          [
+            0,
+            0.4,
+            1
+          ],
+          [
+            0,
+            -0.4,
+            1
+          ]
+        ],
+        "models": [
+          "inside"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post",
+            "main": true
+          }
+        ],
+        "how": "A new object has its middle at the 3D cursor. If another object is there already, one is inside the other. Nothing is broken. Move the new one away.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "step": "s3"
+      },
+      {
+        "id": "moved",
+        "label": "Moved cylinder",
+        "at": [
+          3,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            3,
+            -1,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0.75
+          ],
+          [
+            2,
+            0,
+            0.75
+          ],
+          [
+            3,
+            1,
+            0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0
+          ],
+          [
+            3.7071,
+            0.7071,
+            0
+          ],
+          [
+            2.2929,
+            0.7071,
+            0
+          ],
+          [
+            3,
+            -1,
+            -0.75
+          ],
+          [
+            4,
+            0,
+            -0.75
+          ],
+          [
+            2,
+            0,
+            -0.75
+          ],
+          [
+            3,
+            1,
+            -0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            -0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            -0.75
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3.5,
+            0,
+            1
+          ],
+          [
+            2.5,
+            0,
+            1
+          ],
+          [
+            3,
+            0.5,
+            1
+          ],
+          [
+            3,
+            -0.5,
+            1
+          ],
+          [
+            3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "beside"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "keys": [
+              "Location X",
+              "3",
+              "Enter"
+            ],
+            "model": "beside",
+            "main": true
+          }
+        ],
+        "how": "X is the red line on the grid, Y is the green line, and Z is up. The panel puts the object at the exact place you type.",
+        "step": "s5"
+      },
+      {
+        "id": "sides",
+        "label": "Eight sides",
+        "at": [
+          3,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            3,
+            -1,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0.75
+          ],
+          [
+            2,
+            0,
+            0.75
+          ],
+          [
+            3,
+            1,
+            0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0
+          ],
+          [
+            3.7071,
+            0.7071,
+            0
+          ],
+          [
+            2.2929,
+            0.7071,
+            0
+          ],
+          [
+            3,
+            -1,
+            -0.75
+          ],
+          [
+            4,
+            0,
+            -0.75
+          ],
+          [
+            2,
+            0,
+            -0.75
+          ],
+          [
+            3,
+            1,
+            -0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            -0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            -0.75
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3.5,
+            0,
+            1
+          ],
+          [
+            2.5,
+            0,
+            1
+          ],
+          [
+            3,
+            0.5,
+            1
+          ],
+          [
+            3,
+            -0.5,
+            1
+          ],
+          [
+            3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "eight"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "keys": [
+              "Location X",
+              "3",
+              "Enter"
+            ],
+            "model": "beside"
+          },
+          {
+            "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+            "keys": [
+              "Vertices",
+              "8",
+              "Enter"
+            ],
+            "model": "eight",
+            "main": true
+          }
+        ],
+        "how": "Blender starts with 32 sides, which looks round. Games often use fewer, because every side is work for the computer. With eight sides you can see each one.",
+        "step": "s6"
+      },
+      {
+        "id": "post",
+        "label": "Post",
+        "at": [
+          3,
+          -0.5,
+          0
+        ],
+        "also": [
+          [
+            3,
+            -0.5,
+            0.75
+          ],
+          [
+            3.5,
+            0,
+            0.75
+          ],
+          [
+            2.5,
+            0,
+            0.75
+          ],
+          [
+            3,
+            0.5,
+            0.75
+          ],
+          [
+            3.3536,
+            -0.3536,
+            0.75
+          ],
+          [
+            2.6464,
+            -0.3536,
+            0.75
+          ],
+          [
+            3.3536,
+            0.3536,
+            0.75
+          ],
+          [
+            2.6464,
+            0.3536,
+            0.75
+          ],
+          [
+            3,
+            -0.5,
+            -0.75
+          ],
+          [
+            3.5,
+            0,
+            -0.75
+          ],
+          [
+            2.5,
+            0,
+            -0.75
+          ],
+          [
+            3,
+            0.5,
+            -0.75
+          ],
+          [
+            3.3536,
+            -0.3536,
+            -0.75
+          ],
+          [
+            2.6464,
+            -0.3536,
+            -0.75
+          ],
+          [
+            3.3536,
+            0.3536,
+            -0.75
+          ],
+          [
+            2.6464,
+            0.3536,
+            -0.75
+          ],
+          [
+            3.5,
+            0,
+            0
+          ],
+          [
+            2.5,
+            0,
+            0
+          ],
+          [
+            3,
+            0.5,
+            0
+          ],
+          [
+            3.3536,
+            -0.3536,
+            0
+          ],
+          [
+            2.6464,
+            -0.3536,
+            0
+          ],
+          [
+            3.3536,
+            0.3536,
+            0
+          ],
+          [
+            2.6464,
+            0.3536,
+            0
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "post",
+          "doubled",
+          "pair",
+          "gate"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "keys": [
+              "Location X",
+              "3",
+              "Enter"
+            ],
+            "model": "beside"
+          },
+          {
+            "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+            "keys": [
+              "Vertices",
+              "8",
+              "Enter"
+            ],
+            "model": "eight"
+          },
+          {
+            "text": "Double-click the number next to Radius, type 0.5 and press Enter.",
+            "keys": [
+              "Radius",
+              "0.5",
+              "Enter"
+            ],
+            "model": "post",
+            "main": true
+          }
+        ],
+        "how": "The panel shows the last thing you did. As long as you do nothing else, you can change every number in it as often as you like.",
+        "step": "s7"
+      },
+      {
+        "id": "copy",
+        "label": "Copy of the post",
+        "at": [
+          -3,
+          -0.5,
+          0
+        ],
+        "also": [
+          [
+            -3,
+            -0.5,
+            0.75
+          ],
+          [
+            -2.5,
+            0,
+            0.75
+          ],
+          [
+            -3.5,
+            0,
+            0.75
+          ],
+          [
+            -3,
+            0.5,
+            0.75
+          ],
+          [
+            -2.6464,
+            -0.3536,
+            0.75
+          ],
+          [
+            -3.3536,
+            -0.3536,
+            0.75
+          ],
+          [
+            -2.6464,
+            0.3536,
+            0.75
+          ],
+          [
+            -3.3536,
+            0.3536,
+            0.75
+          ],
+          [
+            -3,
+            -0.5,
+            -0.75
+          ],
+          [
+            -2.5,
+            0,
+            -0.75
+          ],
+          [
+            -3.5,
+            0,
+            -0.75
+          ],
+          [
+            -3,
+            0.5,
+            -0.75
+          ],
+          [
+            -2.6464,
+            -0.3536,
+            -0.75
+          ],
+          [
+            -3.3536,
+            -0.3536,
+            -0.75
+          ],
+          [
+            -2.6464,
+            0.3536,
+            -0.75
+          ],
+          [
+            -3.3536,
+            0.3536,
+            -0.75
+          ],
+          [
+            -2.5,
+            0,
+            0
+          ],
+          [
+            -3.5,
+            0,
+            0
+          ],
+          [
+            -3,
+            0.5,
+            0
+          ],
+          [
+            -2.6464,
+            -0.3536,
+            0
+          ],
+          [
+            -3.3536,
+            -0.3536,
+            0
+          ],
+          [
+            -2.6464,
+            0.3536,
+            0
+          ],
+          [
+            -3.3536,
+            0.3536,
+            0
+          ],
+          [
+            -3,
+            0,
+            1
+          ],
+          [
+            -3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "pair",
+          "gate"
+        ],
+        "faces": [
+          "post_copy"
+        ],
+        "make": [
+          {
+            "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Location X to 3, Vertices to 8 and Radius to 0.5.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "post",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "Move the mouse back over the 3D viewport and press Shift + D. The copy is in the same place as the post, and it follows the mouse. Don't click.",
+            "keys": [
+              "Shift + D"
+            ],
+            "model": "doubled",
+            "select": [
+              "post_copy"
+            ],
+            "active": "post_copy"
+          },
+          {
+            "text": "Press X, type -6 with the minus sign and press Enter.",
+            "keys": [
+              "X",
+              "-6",
+              "Enter"
+            ],
+            "model": "pair",
+            "main": true
+          }
+        ],
+        "how": "A copy has the same sides and the same size as the first object, so you set the numbers only once. After that the two are separate objects, each with its own name.",
+        "key": "Shift + D",
+        "menu": "Object > Duplicate Objects",
+        "step": "s10"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You press a key and nothing happens.",
+        "fix": "The mouse is probably over another part of the window. Move it over the 3D viewport, the large area with the grid, and press the key again."
+      },
+      {
+        "problem": "There is no panel in the bottom left corner, or it shows something else.",
+        "fix": "If you just added the object and did nothing after it, press F9 with the mouse over the 3D viewport. The same settings open at the mouse. If you did something else after it, the settings can't be changed this way any more. Click the object, press Delete and add it again."
+      },
+      {
+        "problem": "The new object is not in the middle, or you can't find it.",
+        "fix": "The 3D cursor was somewhere else. Press Delete right after you added the object, while it is still selected. Then press Shift + C and add the object again."
+      },
+      {
+        "problem": "You add an object and see almost nothing of it.",
+        "fix": "The new object is inside another one, because both are at the 3D cursor. Set Location X in the panel in the bottom left corner. If the panel shows something else, press G, then X, type 3 and press Enter."
+      },
+      {
+        "problem": "You pressed Shift + D and then Esc, and it looks as if there is no copy.",
+        "fix": "Esc only stops the move. The copy is there, exactly in the same place as the first object, and it is selected. Press Delete to remove it. Or press G, then X, type a number and press Enter to move it away."
+      },
+      {
+        "problem": "After Shift + D you clicked, and the copy is in the wrong place.",
+        "fix": "A click ends the move. Press Ctrl + Z once. The copy is gone, and you can press Shift + D again. If you pressed X after the click, Blender asks: Delete selected objects? Press Esc to close that box."
+      },
+      {
+        "problem": "You deleted the wrong object.",
+        "fix": "Press Ctrl + Z with the mouse over the 3D viewport until the object is back. Then click the object that you want to delete, and check that the orange outline is round it."
+      },
+      {
+        "problem": "Blender put .001 behind the name you typed.",
+        "fix": "Another object already has that name. Look for both names in the Outliner. If you don't need the other object, click its name and press Delete. If you do need it, double-click its name and type another one. Then double-click the name with .001 and type the name you want."
+      },
+      {
+        "problem": "The new shape has no name of its own in the Outliner. It is part of an older object.",
+        "fix": "You were in Edit Mode. There, a new shape becomes a part of the object you are editing. The box at the top left of the 3D viewport then says Edit Mode. Press Ctrl + Z until the shape is gone. If the box still says Edit Mode, press Tab. Then add the object again."
+      }
+    ],
+    "exercise": "Now make a barrel and two crates, without step-by-step help. Start a new file with File > New > General. If Blender asks about saving the posts, click Don't Save. The barrel is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Name it Barrel. The crate is a cube with a size of 1 m. Name it Crate. Then copy the crate with Shift + D. The copy can keep the name that Blender gives it. The three objects stand next to each other, and none is inside another. Nothing else may be left in the scene, so delete the grey cube of the new file. The camera and the light can stay. When you are done, move the mouse over the 3D viewport and press N to open the sidebar. Click the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes. This lesson has no starter file.",
+    "exerciseModel": "goods",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Barrel exists",
+        "name": "Barrel",
+        "mesh": true,
+        "hint": "Click your barrel, move the mouse over the 3D viewport and press F2. Type Barrel with a capital B and press Enter. If the line above says that it is not a mesh, it came from another part of the Add menu. Click it, press Delete and add it again from Shift + A, Mesh."
+      },
+      {
+        "rule": "object_exists",
+        "label": "An object named Crate exists",
+        "name": "Crate",
+        "mesh": true,
+        "hint": "Click your crate, move the mouse over the 3D viewport and press F2. Type Crate with a capital C and press Enter. If the line above says that it is not a mesh, it came from another part of the Add menu. Click it, press Delete and add it again from Shift + A, Mesh."
+      },
+      {
+        "rule": "round_shape",
+        "label": "The barrel has 12 sides, a radius of 0.4 m and a depth of 1 m",
+        "name": "Barrel",
+        "sides": 12,
+        "radius": 0.4,
+        "depth": 1,
+        "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, look at the panel in the bottom left corner. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
+      },
+      {
+        "rule": "box_shape",
+        "label": "The crate is a cube of 1 m",
+        "name": "Crate",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, look at the panel in the bottom left corner. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
+      },
+      {
+        "rule": "alike_objects",
+        "label": "There are two crates of the same size",
+        "name": "Crate",
+        "count": 2,
+        "hint": "Click the crate and press Shift + D. Press X, type 1.5 and press Enter. If you already have a second crate, it has another size, or it is a linked copy made with Alt + D. Click it, press Delete and make a new copy with Shift + D."
+      },
+      {
+        "rule": "stands_free",
+        "label": "No crate is inside another object",
+        "name": "Crate",
+        "hint": "If one of the two is a copy that you did not move, click its name in the Outliner. Move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others. If one of the two is the grey cube of the new file, click its name and press Delete."
+      },
+      {
+        "rule": "stands_free",
+        "label": "The barrel is not inside another object",
+        "name": "Barrel",
+        "hint": "Click the name of one of the two in the Outliner. If you don't need that object, press Delete. If you do need it, move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others."
+      },
+      {
+        "rule": "nothing_else",
+        "label": "Nothing else is in the scene",
+        "names": [
+          "Barrel",
+          "Crate"
+        ],
+        "copies": {
+          "Crate": 1
+        },
+        "hint": "Only the barrel, the crate and one copy of the crate belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. The grey cube of a new file is such an object. A hidden object is still in the file, so delete it too. The camera and the light can stay."
+      }
+    ],
+    "hints": [
+      "You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.",
+      "Delete the grey cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.",
+      "Click the grey cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."
+    ],
+    "cards": [
+      {
+        "q": "Open the menu that adds an object",
+        "a": "Shift + A, with the mouse over the 3D viewport"
+      },
+      {
+        "q": "Where does a new object appear?",
+        "a": "At the 3D cursor, the small red and white ring"
+      },
+      {
+        "q": "Put the 3D cursor back in the middle of the world",
+        "a": "Shift + C. The view also changes to show everything."
+      },
+      {
+        "q": "What does Shift + Right Click do in the 3D viewport?",
+        "a": "It moves the 3D cursor to that place."
+      },
+      {
+        "q": "Where do you change the size or the number of sides of an object you just added?",
+        "a": "In the panel in the bottom left corner of the 3D viewport"
+      },
+      {
+        "q": "How long can you use that panel for the new object?",
+        "a": "Until your next action. The panel always shows the last thing you did."
+      },
+      {
+        "q": "Which setting gives a cylinder its number of sides?",
+        "a": "Vertices"
+      },
+      {
+        "q": "Copy the selected object",
+        "a": "Shift + D. The copy follows the mouse until you press Enter or click."
+      },
+      {
+        "q": "You press Esc after Shift + D. Is the copy gone?",
+        "a": "No. It is in the same place as the first object."
+      },
+      {
+        "q": "Delete the selected object: which two keys?",
+        "a": "X asks first. Delete does it at once."
+      },
+      {
+        "q": "Two ways to rename an object",
+        "a": "F2 with the object selected, or a double click on its name in the Outliner"
+      },
+      {
+        "q": "What is the Outliner?",
+        "a": "The list at the top right that shows every object in the scene"
+      }
+    ]
+  },
+  {
     "id": "2-01-edit-mode",
     "level": 2,
     "order": 1,

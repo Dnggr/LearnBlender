@@ -387,3 +387,60 @@ def make_post(
     obj.scale = scale
     bpy.context.view_layer.update()  # refreshes matrix_world
     return obj
+
+
+def make_box(size=(1, 1, 1), name="Thing", location=(0, 0, 0)):
+    """A plain box with its middle at `location`, as Shift + A adds it."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for vert in bm.verts:
+        vert.co = [value * length for value, length in zip(vert.co, size)]
+    return _placed(bm, name, location)
+
+
+def make_cylinder(sides=12, radius=0.4, depth=1.0, top=None, name="Thing", location=(0, 0, 0)):
+    """An upright cylinder, or a cut-off cone with another radius at the `top`."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(
+        bm,
+        cap_ends=True,
+        segments=sides,
+        radius1=radius,
+        radius2=radius if top is None else top,
+        depth=depth,
+    )
+    return _placed(bm, name, location)
+
+
+def _placed(bm, name, location):
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+def bake(obj, matrix):
+    """Move the points of the mesh itself, as applying the location, rotation and scale does."""
+    obj.data.transform(matrix)
+    obj.data.update()
+
+
+def cut(obj, at, normal):
+    """Cut a line round the object."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=at, plane_no=normal)
+    bm.to_mesh(obj.data)
+    bm.free()
+
+
+def delete_faces(obj, unwanted):
+    """Delete the faces for which `unwanted` is true."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.delete(bm, geom=[face for face in bm.faces if unwanted(face)], context="FACES_ONLY")
+    bm.to_mesh(obj.data)
+    bm.free()
