@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { faceNormal, mixPositions, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type Surface } from "../../lib/build";
+import { faceNormal, mixPositions, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Surface } from "../../lib/build";
+import { objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
@@ -9,6 +10,7 @@ import {
   faceMaterial,
   GHOST_DASH,
   lineSegments,
+  objectOutline,
   ORDER,
   OUTLINE_WIDTH,
   pointAt,
@@ -26,13 +28,15 @@ export interface Look {
   mode: Mode;
   /** what a click selects in Edit Mode; without one there are dots and selected faces */
   selectMode?: SelectMode;
-  /** groups that are selected */
+  /** groups that are selected. In Object Mode of a build that names its objects: the selected objects */
   select: string[];
+  /** the selected object that is the active one, as in `Frame` */
+  active?: string;
   /** the select modes the selection has been through, as in `Frame` */
   passed?: SelectMode[];
   /** new parts are selected all at once, as in `Frame` */
   together?: true;
-  /** the orange line round a selected object */
+  /** the orange line round a selected object: round the whole model, or round each selected object of a build that names them */
   outline: boolean;
   /** groups of faces to show in orange on the solid look, in place of `select` */
   highlight?: string[];
@@ -81,6 +85,9 @@ export function createModel(pixelRatio: number) {
   let outlined = 0;
   /** the edges in the outline now, to notice when it changes */
   let outlineKey = "";
+  /** The outline of each object, in a build that names its objects. `amount`, `sides` and `key` are as above, for one object. */
+  let rings: (ReturnType<typeof objectOutline> & { name: string; sides: EdgeSides[]; amount: number; key: string })[] = [];
+  const [activeColor, selectedColor] = [new THREE.Color(COLOR.select), new THREE.Color(COLOR.selectedObject)];
 
   /** The dashes only depend on the shape a blend starts from, so they stay the same while it plays. */
   const updateGhost = () => {
@@ -109,15 +116,18 @@ export function createModel(pixelRatio: number) {
       const at = blending ? mixPositions(start, end, 0.5, start.slice()) : positions;
       skin = surface(build, at);
       joints = jointsOf(build, at, skin);
+      for (const ring of rings) ring.sides = objectSides(build, skin.sides, ring.name);
     }
 
     const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
     const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
     const hasSelectMode = !look.highlight && !to.highlight && (look.selectMode ?? to.selectMode) !== undefined;
-    const parts = hasSelectMode ? selectedParts(build, skin, joints, look, to, mix) : null;
+    // Where `select` names objects, no part of the mesh is selected.
+    const [inMesh, toInMesh] = [look, to].map((style) => (picksObjects(build!, style) ? { ...style, select: [] } : style));
+    const parts = hasSelectMode ? selectedParts(build, skin, joints, inMesh, toInMesh, mix) : null;
     const selection = parts
       ? new Map(skin.faces.map((face, i) => [face, parts.faces[i]]))
-      : selectionAt(build, look.highlight ?? look.select, to.highlight ?? to.select, mix);
+      : selectionAt(build, look.highlight ?? inMesh.select, to.highlight ?? toInMesh.select, mix);
     const amountOf = (face: number) => selection.get(face) ?? 0;
     const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
 
@@ -145,7 +155,23 @@ export function createModel(pixelRatio: number) {
       selected: { values: parts ? parts.corners : skin.corners.map((corner) => mostOf(corner.faces)), size: 1 },
     });
 
-    outlined = THREE.MathUtils.lerp(look.outline ? 1 : 0, to.outline ? 1 : 0, mix);
+    const [ringed, toRinged] = [look, to].map((style) => (style.outline ? style : { ...style, select: [] }));
+    objectOutlines(build, ringed, toRinged, mix).forEach(({ amount, active }, i) => {
+      const ring = rings[i];
+      ring.amount = amount;
+      ring.key = "";
+      ring.mask.visible = amount > 0;
+      const own = new Set(build!.groups[ring.name]);
+      const corners = split.index.filter((_, corner) => own.has(perCorner[corner]));
+      setAttributes(ring.mask, { position: { values: corners.flatMap((vertex) => pointAt(positions, vertex)), size: 3 } });
+      for (const line of [ring.line, ring.behind]) {
+        line.visible = false;
+        line.material.linewidth = OUTLINE_WIDTH * 2 * amount; // only the outer half is drawn
+        line.material.color.lerpColors(selectedColor, activeColor, active);
+      }
+    });
+    // With objects, the line is round the selected ones and never round the whole model.
+    outlined = build.objects ? 0 : THREE.MathUtils.lerp(look.outline ? 1 : 0, to.outline ? 1 : 0, mix);
     outline.material.linewidth = OUTLINE_WIDTH * 2 * outlined; // the solid faces cover its inner half
     outline.visible = false;
     outlineKey = "";
@@ -158,6 +184,13 @@ export function createModel(pixelRatio: number) {
     faces,
     setBuild(next: Build | null) {
       build = next;
+      for (const { mask, line, behind } of rings) {
+        group.remove(mask, line, behind);
+        for (const part of [mask, line]) part.geometry.dispose(); // `behind` has the geometry of `line`
+        for (const part of [mask, line, behind]) part.material.dispose();
+      }
+      rings = (next?.objects ?? []).map((name, i) => ({ ...objectOutline(i), name, sides: [], amount: 0, key: "" }));
+      for (const { mask, line, behind } of rings) group.add(mask, line, behind);
       shown = null; // it may name shapes the new build does not have
       ghostShape = null;
       skinKey = "";
@@ -175,8 +208,18 @@ export function createModel(pixelRatio: number) {
     },
     /** The outline depends on where the camera is, so it is found again before each drawing. */
     updateOutline(camera: THREE.Camera) {
-      if (!build || !shown || outlined === 0) return;
+      if (!build || !shown) return;
       const eye = group.worldToLocal(camera.position.clone());
+      for (const ring of rings) {
+        if (ring.amount === 0) continue;
+        const rim = silhouette(build, positions, ring.sides, [eye.x, eye.y, eye.z]);
+        if (rim.join("|") === ring.key) continue;
+        ring.key = rim.join("|");
+        setLines(ring.line, endPoints(rim, positions));
+        ring.behind.geometry = ring.line.geometry;
+        ring.behind.visible = ring.line.visible;
+      }
+      if (outlined === 0) return;
       const found = silhouette(build, positions, skin.sides, [eye.x, eye.y, eye.z]);
       const key = found.join("|");
       if (key === outlineKey) return;

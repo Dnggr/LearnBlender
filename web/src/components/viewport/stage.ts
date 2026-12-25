@@ -64,7 +64,7 @@ const VIEW_DIRS: Record<View, THREE.Vector3> = {
 
 /** The three.js side of the viewer. The padding of `host` is room the model stays out of. Throws if WebGL is unavailable. */
 export function createStage(host: HTMLElement, events: StageEvents): Stage {
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true }); // the stencil is for `objectOutline`
   const canvas = renderer.domElement;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(COLOR.background);

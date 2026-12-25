@@ -68,7 +68,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - Every `model`, `models` and `exerciseModel` value is the name of a shape in the lesson's `build.json`, made of a-z, 0-9 and _.
 - `key` and `menu` are optional on steps and hotspots.
 - `steps[].mode` is required: `"object"` or `"edit"`, the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners.
-- `steps[].select` is an optional list of groups from `build.json`, shown selected. Only on Edit Mode steps. An empty list is the same as none.
+- `steps[].select` is an optional list of groups from `build.json`, shown selected. On Edit Mode steps, and on Object Mode steps of a build that names its objects (see Several objects). An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.
 - What `select` can name depends on the select mode: in face mode groups of faces, in edge mode also groups of edges, in vertex mode groups of any kind. As in Blender, a face also turns orange when all its edges (edge mode) or corners (vertex mode) are selected.
 - `hotspots[].faces` is an optional list of face groups: the faces that are this part. They turn orange while the part is open, if it has no `make`. Leave it out for a part that is not made of faces, such as the place where two meet.
@@ -157,6 +157,24 @@ Blender coordinates, in metres:
 - For a bevel, make one edge group of every edge of the finished strip's faces: the long sides, the ends and any edges between segments. In the shape before the bevel it shows as the original edge, and after it as the selected strip, without changing `select`. One long side alone stays a line, and the strip's faces show nothing before the bevel.
 - Edge and vertex groups may overlap and don't have to cover the mesh. A name is used only once among the three kinds, because a lesson names a group without saying its kind. In a shape where a part is folded, its edges and vertices are found where they lie.
 
+### Several objects
+
+A lesson about several objects joins them into the one mesh of `build.json`, each as its own group of faces, and names those groups in `objects`:
+
+```json
+{ "v": 1, "faces": [], "groups": { "red": [0, 1], "blue": [2, 3], "floor": [4] }, "objects": ["red", "blue"], "shapes": {} }
+```
+
+- `objects` is optional: a list of different names of groups of faces. A build without it is one object, and its Object Mode steps have the line round the whole model, as before.
+- With `objects`, an Object Mode step or action says which objects are selected with `select`, and which of those is the active one with `active`: `{ "mode": "object", "select": ["red", "blue"], "active": "blue" }`. The viewer draws a line round each selected object and none round the others. Without `select` nothing is selected.
+- The line of the active object is the orange of the site, `#ff9a2e`. The other selected objects have Blender's darker `object_selected`, `#ed5700`. Blender's own `object_active` is `#ffa028`. Both were read from the theme of 5.2.6.
+- `active` is optional and must be in `select`. Without it no object is active, as after a box select. After a click, name the clicked object in both.
+- In an action, `active` belongs to its `select`: an action that gives `select` without `active` leaves no object active, and one that gives neither keeps both. An action that changes the mode while objects or faces are selected must give `select`, because the names mean something else in the other mode.
+- In Edit Mode `select` names groups of faces, edges or vertices as in every build, and `active` is not allowed.
+- An object that a shape does not have yet, or no longer has, is folded like any other part. It then has no line.
+- An object moves, turns or changes size between two shapes as every part does: each vertex goes straight to its new place. A turn of 30 degrees looks right. One of 90 degrees or more would shrink the object on the way.
+- `export_build` takes `objects` and refuses an object that shares a vertex with other faces. `assert_objects_selected` in `solutions/common.py` proves that a step or action selects exactly what is selected in Blender at that point, and that its `active` is Blender's active object.
+
 The groups of 2-03, all named from the finished bench:
 
 | Group | Faces |
@@ -182,6 +200,7 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
 - `web/src/lib/selection.ts` works out what is selected in a look that has a select mode, as Blender does: which faces, edges and corners turn orange in vertex, edge and face mode, and what a mode switch keeps (`passed`). It uses only the shape on screen and draws nothing. A look without a select mode uses `selectionAt` in `build.ts`, which knows faces only.
+- `web/src/lib/objects.ts` says how much of each object's line shows in a build that names its objects. `objectOutline` in `drawing.ts` draws it, in the outer half of a wide line on the object's rim, as the line round the whole model is. A mask in the stencil buffer keeps the line off the object itself, so it also shows on another object behind it. Where something lies in front, the line is fainter, as in Blender.
 - `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a colour at each end, so in vertex mode it fades from a selected corner to one that is not.
 - `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the frame, the ghost, the highlight and the animation. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
