@@ -269,7 +269,7 @@ class PileRuleTests(unittest.TestCase):
             self.assertEqual(found, (False, 'No object named "Base" in this scene'))
         scenes.add_object("Base")
         for found in (self.on(), self.turned(), self.beside(), self.size("Base", 1, 1, 1)):
-            self.assertEqual(found, (False, '"Base" is not a mesh (type: EMPTY)'))
+            self.assertEqual(found, (False, '"Base" is an empty, not a mesh'))
 
     def test_a_missing_object_to_compare_with_gives_no_hint(self):
         check = {"rule": "stands_on", "label": "On", "name": "Top", "other": "Base", "hint": "Lift it."}

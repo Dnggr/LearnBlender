@@ -353,7 +353,7 @@ def prove_checks(lesson):
     build_cupboard().scale.z = 1.2
     bpy.context.view_layer.update()
     proofs.append(
-        only("stretched", "scale_applied", "Scale is (1.000, 1.000, 1.200). Apply it with Ctrl+A > Scale")
+        only("stretched", "scale_applied", "Scale is (1.000, 1.000, 1.200). Apply it with Ctrl + A > Scale")
     )
 
     cupboard = build_cupboard()

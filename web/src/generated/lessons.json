@@ -2432,7 +2432,7 @@
         "label": "There are two crates of the same size",
         "name": "Crate",
         "count": 2,
-        "hint": "Click the crate and press Shift + D. Press X, type 1.5 and press Enter. If you already have a second crate, it has another size, or it is a linked copy made with Alt + D. Click it, press Delete and make a new copy with Shift + D."
+        "hint": "If the line above says that a crate is hidden, do what it says. Otherwise, click the crate and press Shift + D. Press X, type 1.5 and press Enter. If you already have a second crate, it has another size, or it is a linked copy made with Alt + D. Click it, press Delete and make a new copy with Shift + D."
       },
       {
         "rule": "stands_free",
@@ -12549,7 +12549,7 @@
         "rule": "object_exists",
         "label": "An object named Crate exists",
         "name": "Crate",
-        "hint": "In Object Mode, click your crate, press F2, type Crate with a capital C and press Enter."
+        "hint": "The crate comes with the starter. If it is gone, start a new Blender file, click the grey cube and press Delete. Then load the starter file from the Blearn tab. If your crate is still there and only has another name, click it in Object Mode, press F2, type Crate with a capital C and press Enter."
       },
       {
         "rule": "material_on_faces",

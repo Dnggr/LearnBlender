@@ -152,14 +152,14 @@ class RuleTests(unittest.TestCase):
         scenes.make_table(scale=(2, 1, 1))
         self.assertEqual(
             rules.scale_applied(bpy.context, NAME),
-            (False, "Scale is (2.000, 1.000, 1.000). Apply it with Ctrl+A > Scale"),
+            (False, "Scale is (2.000, 1.000, 1.000). Apply it with Ctrl + A > Scale"),
         )
 
     def test_scale_message_shows_a_small_difference(self):
         scenes.make_table(scale=(1.002, 1, 1))
         self.assertEqual(
             rules.scale_applied(bpy.context, NAME),
-            (False, "Scale is (1.002, 1.000, 1.000). Apply it with Ctrl+A > Scale"),
+            (False, "Scale is (1.002, 1.000, 1.000). Apply it with Ctrl + A > Scale"),
         )
 
     def test_no_ngons_ok(self):
@@ -342,7 +342,7 @@ class RuleTests(unittest.TestCase):
         )
         bench = scenes.add_object("Bench")
         self.assertEqual(
-            self.top_coverage(), (False, '"Bench" is not a mesh (type: EMPTY)')
+            self.top_coverage(), (False, '"Bench" is an empty, not a mesh')
         )
         bench.name = "Other"
         scenes.add_object("Bench", bpy.data.meshes.new("Bench"))
@@ -563,7 +563,7 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(rules.object_exists(bpy.context, NAME), (True, ""))
         for rule, result in mesh_rule_results().items():
             with self.subTest(rule):
-                self.assertEqual(result, (False, '"Table" is not a mesh (type: EMPTY)'))
+                self.assertEqual(result, (False, '"Table" is an empty, not a mesh'))
 
     def test_rules_on_empty_mesh(self):
         scenes.add_object(NAME, bpy.data.meshes.new(NAME))
@@ -2863,20 +2863,29 @@ class MaterialTests(unittest.TestCase):
         self.assert_good()
 
     def test_other_shaders(self):
-        for kind, title, metallic in (
-            ("ShaderNodeBsdfDiffuse", "Diffuse BSDF", (True, "")),
+        choose = "Principled BSDF lets you choose"
+        for kind, title, wrong in (
             (
-                "ShaderNodeBsdfAnisotropic",
-                "Glossy BSDF",
-                (False, 'The material uses "Glossy BSDF", which makes it a metal. Principled BSDF lets you choose'),
+                "ShaderNodeBsdfDiffuse",
+                "Diffuse BSDF",
+                {"Metallic": "which is never a metal", "Roughness": "which is always dull"},
             ),
+            ("ShaderNodeBsdfAnisotropic", "Glossy BSDF", {"Metallic": "which makes it a metal"}),
+            ("ShaderNodeBsdfMetallic", "Metallic BSDF", {"Metallic": "which makes it a metal"}),
         ):
             with self.subTest(title):
                 shader = self.nodes.new(kind)
-                self.links.new(self.ramp.outputs["Color"], shader.inputs["Color"])
+                self.links.new(self.ramp.outputs["Color"], shader.inputs[0])
                 self.links.new(shader.outputs[0], self.output.inputs["Surface"])
                 self.assert_good()
-                self.assertEqual(self.setting("Metallic", at_most=0.1), metallic)
+                for setting, reason in wrong.items():
+                    # What the shader is suits one of the two limits, and the message is for the other.
+                    limits = [{"at_most": 0.1}, {"at_least": 0.7}]
+                    if reason == "which is never a metal":
+                        limits.reverse()
+                    message = f'The material uses "{title}", {reason}. {choose}'
+                    self.assertEqual(self.setting(setting, **limits[0]), (False, message))
+                    self.assertEqual(self.setting(setting, **limits[1]), (True, ""))
         glow = self.nodes.new("ShaderNodeEmission")
         self.links.new(self.ramp.outputs["Color"], glow.inputs["Color"])
         self.links.new(glow.outputs[0], self.output.inputs["Surface"])
@@ -3170,8 +3179,20 @@ class SimpleShapeTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.assertFalse(self.alike()[0])
         other.scale = (1, 1, 1)
+        bpy.context.view_layer.update()
         other.hide_set(True)
-        self.assertFalse(self.alike()[0])
+        self.assertEqual(
+            self.alike(),
+            (
+                False,
+                '"Other" is hidden, so it does not count. '
+                "Move the mouse over the 3D viewport and press Alt + H to show it",
+            ),
+        )
+        # Showing it is not enough for three.
+        self.assertEqual(self.alike(3), (False, '1 object has the shape and size of "Thing", needs 3'))
+        other.hide_set(False)
+        self.assertEqual(self.alike(), (True, ""))
 
     def test_stands_free(self):
         scenes.make_box()
@@ -3203,6 +3224,35 @@ class SimpleShapeTests(unittest.TestCase):
         scenes.make_box(name="Copy", location=(5, 0, 0))
         scenes.make_cylinder(name="Barrel", location=(5, 0, 0))
         self.assertEqual(self.free(), (False, '"Copy" and "Barrel" are in the same place or overlap'))
+
+    def test_a_ring_round_a_crate_does_not_overlap_it(self):
+        scenes.make_box()
+        # The middle of the ring is in the crate, and the ring itself is not.
+        bpy.ops.mesh.primitive_torus_add(major_radius=2, minor_radius=0.3)
+        self.assertEqual(self.free(), (True, ""))
+        bpy.context.object.scale = (0.4, 0.4, 0.4)
+        bpy.context.view_layer.update()
+        self.assertFalse(self.free()[0])
+
+    def test_an_open_mesh_beside_a_crate_does_not_overlap_it(self):
+        scenes.make_box()
+        # Two walls of a room and its ceiling, or its floor: the box round them holds the crate too.
+        for kept in ((1, 1, 1), (-1, 1, 1), (1, -1, 1), (-1, -1, 1), (1, 1, -1), (-1, -1, -1)):
+            with self.subTest(kept=kept):
+                room = scenes.make_box(name="Room", size=(3, 3, 3))
+                scenes.delete_faces(room, lambda face: face.normal.dot(Vector(kept)) < 0.5)
+                self.assertEqual(len(room.data.polygons), 3)
+                self.assertEqual(self.free(), (True, ""))
+                bpy.data.objects.remove(room)
+
+    def test_a_crate_in_an_open_box_is_inside_it(self):
+        for side in ((0, 0, 1), (0, 0, -1), (1, 0, 0), (0, -1, 0)):
+            with self.subTest(side=side):
+                scenes.reset()
+                scenes.make_box()
+                room = scenes.make_box(name="Room", size=(3, 3, 3))
+                scenes.delete_faces(room, lambda face: face.normal.dot(Vector(side)) > 0.9)
+                self.assertEqual(self.free(), (False, '"Thing" and "Room" are in the same place or overlap'))
 
     def test_flat_and_hidden_objects_are_not_in_the_way(self):
         scenes.make_box()
@@ -3274,13 +3324,23 @@ class SimpleShapeTests(unittest.TestCase):
         scenes.make_box(name="Big", size=(2, 2, 2), location=(9, 0, 0))
         self.assertEqual(self.nothing_else(copies={"Thing": 5}), (False, '"Big" does not belong here'))
 
+    def test_nothing_else_leaves_a_hidden_copy_to_alike_objects(self):
+        scenes.make_box()
+        copy = scenes.make_box(name="Copy", location=(3, 0, 0))
+        copy.hide_set(True)
+        self.assertEqual(self.nothing_else(), (False, '"Copy" (hidden) does not belong here'))
+        self.assertEqual(self.nothing_else(copies={"Thing": 1}), (True, ""))
+        # With a copy that can be seen, the hidden one is too many.
+        scenes.make_box(name="Seen", location=(6, 0, 0))
+        self.assertEqual(self.nothing_else(copies={"Thing": 1}), (False, '"Copy" (hidden) does not belong here'))
+
     def test_nothing_else_waits_for_the_names(self):
         scenes.make_box(name="Cube")
         missing = (False, 'No object named "Thing" in this scene')
         self.assertEqual(self.nothing_else(), missing)
         self.assertEqual(self.nothing_else(names=("Cube", "Thing")), missing)
         scenes.add_object("Thing")
-        self.assertEqual(self.nothing_else(), (False, '"Thing" is not a mesh (type: EMPTY)'))
+        self.assertEqual(self.nothing_else(), (False, '"Thing" is an empty, not a mesh'))
 
     def test_object_exists_names_a_near_miss(self):
         missing = 'No object named "Thing" in this scene'

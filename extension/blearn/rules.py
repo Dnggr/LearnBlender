@@ -33,8 +33,7 @@ def object_exists(context, name: str, mesh: bool = False) -> Result:
         near = _near_name(context, name)
         return False, f"{missing}. {near}" if near else missing
     if mesh and obj.type != "MESH":
-        kind = _KINDS.get(obj.type, "another kind of object")
-        return False, f'"{name}" is {kind}, not a mesh'
+        return False, not_a_mesh(context, name)
     return OK
 
 
@@ -80,7 +79,7 @@ def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
             return OK
         x, y, z = obj.scale
         return False, (
-            f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl+A > Scale"
+            f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl + A > Scale"
         )
 
 
@@ -814,6 +813,14 @@ def alike_objects(context, name: str, count: int, tolerance: float = 0.02) -> Re
             f'"{linked[0].name}" is a linked copy of "{name}". The two share one mesh, '
             "so a change to one changes the other too"
         )
+    hidden = _hidden_alike(context, name, tolerance)
+    if hidden and len(own) + len(hidden) >= count:
+        names = " and ".join(f'"{other.name}"' for other in hidden)
+        one = len(hidden) == 1
+        return False, (
+            f"{names} {'is' if one else 'are'} hidden, so {'it does' if one else 'they do'} not count. "
+            f"Move the mouse over the 3D viewport and press Alt + H to show {'it' if one else 'them'}"
+        )
     found = len(own)
     objects = "1 object has" if found == 1 else f"{found} objects have"
     return False, f'{objects} the shape and size of "{name}", needs {count}'
@@ -853,7 +860,8 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
 
     `copies` says how many more objects may be alike one of them: {"Crate": 1} allows one
     copy of the crate, whatever its name. A hidden object counts too, because hiding is
-    not deleting. While one of the names is missing or not a mesh, this says only that:
+    not deleting. A hidden copy that is allowed is not too many: `alike_objects` asks to
+    show it. While one of the names is missing or not a mesh, this says only that:
     nobody can tell yet which objects are too many.
     """
     for name in names:
@@ -862,7 +870,8 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
             return False, problem
     kept = [context.scene.objects[name] for name in names]
     for name, allowed in (copies or {}).items():
-        others = [obj for obj in _alike(context, name)[1:] if obj not in kept]
+        alike = [*_alike(context, name)[1:], *_hidden_alike(context, name)]
+        others = [obj for obj in alike if obj not in kept]
         kept += others[:allowed]
     extra = [
         f'"{obj.name}"' if obj.visible_get(view_layer=context.view_layer) else f'"{obj.name}" (hidden)'
@@ -917,7 +926,9 @@ def not_a_mesh(context, name: str) -> str:
     obj = context.scene.objects.get(name)
     if obj is None:
         return f'No object named "{name}" in this scene'
-    return "" if obj.type == "MESH" else f'"{name}" is not a mesh (type: {obj.type})'
+    if obj.type == "MESH":
+        return ""
+    return f'"{name}" is {_KINDS.get(obj.type, "another kind of object")}, not a mesh'
 
 
 @contextmanager
@@ -1957,7 +1968,8 @@ def material_setting(
             if not low and not high:
                 continue
             if fixed is not None:
-                return False, f"The material uses {_title(shader)}, which makes it a metal. Principled BSDF lets you choose"
+                always = _FIXED_REASONS[setting, fixed]
+                return False, f"The material uses {_title(shader)}, which {always}. Principled BSDF lets you choose"
             limit = f"{_number(at_least)} or more" if low else f"{_number(at_most)} or less"
             return False, f"{setting} is {_number(value)}, needs {limit}"
         return OK
@@ -1988,6 +2000,12 @@ _FIXED_SETTINGS = {
     ("ShaderNodeBsdfDiffuse", "Roughness"): 1.0,
     ("ShaderNodeBsdfAnisotropic", "Metallic"): 1.0,
     ("ShaderNodeBsdfMetallic", "Metallic"): 1.0,
+}
+# What to say of a shader whose setting is always this.
+_FIXED_REASONS = {
+    ("Metallic", 0.0): "is never a metal",
+    ("Metallic", 1.0): "makes it a metal",
+    ("Roughness", 1.0): "is always dull",
 }
 
 
@@ -2401,14 +2419,30 @@ def _box_of(points: list[Vector], faces: dict) -> list[float] | None:
 def _alike(context, name: str, tolerance: float = 0.02) -> list:
     """The visible mesh objects with the shape and size of this one. The first is the object itself."""
     obj = context.scene.objects[name]
+    return [obj, *_alike_among(context, obj, _visible_meshes(context), tolerance)]
+
+
+def _hidden_alike(context, name: str, tolerance: float = 0.02) -> list:
+    """The copies of this object that H has hidden, which Alt + H shows. A linked copy is none."""
+    obj = context.scene.objects[name]
+    hidden = [
+        other
+        for other in context.scene.objects
+        if other.type == "MESH" and other.data != obj.data and other.hide_get(view_layer=context.view_layer)
+    ]
+    return _alike_among(context, obj, hidden, tolerance)
+
+
+def _alike_among(context, obj, others: list, tolerance: float) -> list:
+    """Those of the other mesh objects that have the shape and size of this one."""
     wanted = _distances(context, obj)
     if not wanted:
-        return [obj]
+        return []
     # Reading a fine mesh takes long, and one with many times the faces is not alike.
     most = 10 * max(len(obj.data.polygons), 10)
-    return [obj] + [
+    return [
         other
-        for other in _visible_meshes(context)
+        for other in others
         if other != obj
         and len(other.data.polygons) <= most
         and _alike_distances(wanted, _distances(context, other), tolerance)
@@ -2481,18 +2515,35 @@ def _overlap(one: tuple, other: tuple) -> bool:
     if one[1].overlap(other[1]):
         return True
     # Without faces that cross, one lies wholly inside the other or they are apart. The
-    # last point is the middle, which settles it for two that are in the same place.
+    # last point is the middle, which settles it for two that are in the same place. The
+    # middle of a ring or of an open mesh is not in it, so there it says nothing.
     return any(
-        _is_inside(point, solid[1])
-        for points, solid in ((one[0], other), (other[0], one))
-        for point in (points[0], points[-1])
+        _is_inside(points[0], solid[1])
+        or (_is_inside(points[-1], solid[1]) and _is_inside(points[-1], own[1]))
+        for points, own, solid in ((one[0], one, other), (other[0], other, one))
     )
 
 
+# Directions spread evenly over a ball. No edge or corner of a plain model lies in one of them.
+_ALL_ROUND = [
+    Vector((math.cos(turn) * across, math.sin(turn) * across, height))
+    for turn, height in ((0.3 + 2.39996 * number, (2 * number + 1) / 24 - 1) for number in range(24))
+    for across in [math.sqrt(1 - height**2)]
+]
+
+
 def _is_inside(point: Vector, tree: BVHTree) -> bool:
+    """Whether the surface closes the point in, on three sides out of four at least.
+
+    An open mesh, such as two walls and a floor, has no inside. Something in front of it is not
+    in it, but something in a box without a lid is.
+    """
+    leaves = sum(_leaves_through(point, direction, tree) for direction in _ALL_ROUND)
+    return leaves >= 0.75 * len(_ALL_ROUND)
+
+
+def _leaves_through(point: Vector, direction: Vector, tree: BVHTree) -> bool:
     """Whether a line from the point leaves through the surface: it crosses it an odd number of times."""
-    # A direction that no edge or corner of a plain model lies in.
-    direction = Vector((0.5377, 0.3189, 0.7805)).normalized()
     crossed = 0
     while crossed < 1000:
         hit, _normal, _index, _distance = tree.ray_cast(point, direction)

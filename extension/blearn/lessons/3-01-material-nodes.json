@@ -573,7 +573,7 @@
       "rule": "object_exists",
       "label": "An object named Crate exists",
       "name": "Crate",
-      "hint": "In Object Mode, click your crate, press F2, type Crate with a capital C and press Enter."
+      "hint": "The crate comes with the starter. If it is gone, start a new Blender file, click the grey cube and press Delete. Then load the starter file from the Blearn tab. If your crate is still there and only has another name, click it in Object Mode, press F2, type Crate with a capital C and press Enter."
     },
     {
       "rule": "material_on_faces",
