@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { edgeLines, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Surface } from "../../lib/build";
 import { objectOutlines, objectSides, picksObjects } from "../../lib/objects";
+import { facePaints, paintNumbers, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
@@ -43,6 +44,18 @@ export interface Look {
 }
 
 const NO_FACES: Set<number> = new Set();
+
+/** The paints of two shapes for each corner of the drawn faces, as the shader of `faceMaterial` takes them. */
+function paintAttributes(perCorner: number[], from: (Paint | null)[], to: (Paint | null)[]) {
+  const sides = [from, to].map((paints) => {
+    const numbers = paints.map(paintNumbers);
+    return {
+      paint: { values: perCorner.flatMap((face) => numbers[face].slice(0, 4)), size: 4 },
+      finish: { values: perCorner.flatMap((face) => numbers[face].slice(4)), size: 2 },
+    };
+  });
+  return { paintA: sides[0].paint, finishA: sides[0].finish, paintB: sides[1].paint, finishB: sides[1].finish };
+}
 
 /** The lesson's mesh in one look, or part way between two. In Blender coordinates. It does not draw itself. */
 export function createModel(pixelRatio: number) {
@@ -95,6 +108,9 @@ export function createModel(pixelRatio: number) {
   /** The outline of each object, in a build that names its objects. `amount`, `sides` and `key` are as above, for one object. */
   let rings: (ReturnType<typeof objectOutline> & { name: string; sides: EdgeSides[]; amount: number; key: string })[] = [];
   const [activeColor, selectedColor] = [new THREE.Color(COLOR.select), new THREE.Color(COLOR.selectedObject)];
+  /** the paint of every face, by shape, in a build that has paints */
+  const coats = new Map<string, (Paint | null)[]>();
+  const coatsOf = (shape: string) => coats.get(shape) ?? coats.set(shape, facePaints(build!, shape)).get(shape)!;
 
   /** The dashes only depend on the shape a blend starts from, so they stay the same while it plays. */
   const updateGhost = () => {
@@ -152,7 +168,10 @@ export function createModel(pixelRatio: number) {
       position: { values: split.index.flatMap((vertex) => pointAt(positions, vertex)), size: 3 },
       normal: { values: perCorner.flatMap((face) => normals.get(face)!), size: 3 },
       selected: { values: perCorner.map(amountOf), size: 1 },
+      ...(build.paints && paintAttributes(perCorner, coatsOf(look.model), coatsOf(to.model))),
     });
+    // Each face has the paint of both shapes, and the shader goes from one to the other.
+    faces.material.uniforms.blend.value = mix;
 
     const lines = edgeLines(skin.sides, plainFrom, plainTo);
     setLines(edges, endPoints(lines.steady, positions));
@@ -202,6 +221,12 @@ export function createModel(pixelRatio: number) {
     /** the solid faces, to find what is under the pointer */
     faces,
     setBuild(next: Build | null) {
+      const painted = Boolean(next?.paints);
+      if (painted !== "PAINTED" in faces.material.defines) {
+        faces.material.dispose();
+        faces.material = faceMaterial(painted);
+      }
+      coats.clear();
       build = next;
       for (const { mask, line, behind } of rings) {
         group.remove(mask, line, behind);

@@ -27,6 +27,8 @@ const slab = shapePositions(real, "slab");
 const table = shapePositions(real, "table");
 const bench = shapePositions(real, "bench");
 
+const iron = { color: "#7A7D82", metallic: 1, roughness: 0.2 };
+
 /** `small` with a group of each kind. */
 const smallGrouped = (): Build => ({ ...small(), edgeGroups: { seam: [[1, 2]], rim: [[0, 1], [4, 1]] }, vertexGroups: { tips: [4, 5] } });
 
@@ -55,6 +57,7 @@ describe("parseBuild", () => {
     expect(parseBuild(smallGrouped())).toEqual(smallGrouped());
     expect(parseBuild(smallMirrored())).toEqual(smallMirrored());
     expect(parseBuild({ ...small(), objects: ["right", "left"] }).objects).toEqual(["right", "left"]);
+    expect(parseBuild({ ...small(), paints: { open: { "*": iron, right: iron } } }).paints).toEqual({ open: { "*": iron, right: iron } });
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -95,6 +98,15 @@ describe("parseBuild", () => {
     ["an object twice", { ...small(), objects: ["left", "left"] }, /objects/],
     ["an object that is no group of faces", { ...smallGrouped(), objects: ["left", "seam"] }, /"seam"/],
     ["an object that is not a name", { ...small(), objects: [0] }, /object 0/],
+    ["paints that are a list", { ...small(), paints: [] }, /paints/],
+    ["paints of a shape it does not have", { ...small(), paints: { shut: { "*": iron } } }, /paints.*"shut"/],
+    ["paints of a shape every object has", { ...small(), paints: { constructor: { "*": iron } } }, /paints.*"constructor"/],
+    ["paints of a shape without a paint", { ...small(), paints: { open: {} } }, /paints.*"open"/],
+    ["paints of a shape that are a paint", { ...small(), paints: { open: iron } }, /paints.*"open"/],
+    ["a paint for an unknown group", { ...small(), paints: { open: { middle: iron } } }, /paints.*"middle"/],
+    ["a paint for a group of edges", { ...smallGrouped(), paints: { open: { seam: iron } } }, /paints.*"seam"/],
+    ["a paint without a color", { ...small(), paints: { open: { "*": { metallic: 1, roughness: 0.2 } } } }, /paint of "\*" in "open".*color/],
+    ["a paint with a number that is too large", { ...small(), paints: { open: { left: { ...iron, roughness: 2 } } } }, /paint of "left" in "open".*roughness/],
   ])("throws a readable error for %s", (_name, value, message) => {
     expect(() => parseBuild(value)).toThrow(message);
   });

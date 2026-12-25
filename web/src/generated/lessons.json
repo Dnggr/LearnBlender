@@ -6725,14 +6725,14 @@
         "id": "s10",
         "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker, cooler grey now. The picture on this page stays grey, so watch the brazier in Blender.",
         "key": "Enter",
-        "model": "iron",
+        "model": "painted",
         "mode": "object"
       },
       {
         "id": "s11",
         "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets much darker and starts to mirror what is around it. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
         "menu": "Material tab > Surface > Metallic",
-        "model": "iron",
+        "model": "metal",
         "mode": "object"
       },
       {
@@ -7356,6 +7356,8 @@
           ]
         ],
         "models": [
+          "painted",
+          "metal",
           "iron"
         ],
         "make": [
@@ -7384,7 +7386,7 @@
               "7A7D82",
               "Enter"
             ],
-            "model": "iron",
+            "model": "painted",
             "main": true
           }
         ],
@@ -7478,6 +7480,8 @@
           ]
         ],
         "models": [
+          "painted",
+          "metal",
           "iron"
         ],
         "make": [
@@ -7486,7 +7490,7 @@
             "keys": [
               "Click"
             ],
-            "model": "iron"
+            "model": "painted"
           },
           {
             "text": "Double-click the number beside Metallic, type 1 and press Enter.",
@@ -7495,6 +7499,7 @@
               "1",
               "Enter"
             ],
+            "model": "metal",
             "main": true
           }
         ],
@@ -7713,6 +7718,8 @@
           ]
         ],
         "models": [
+          "painted",
+          "metal",
           "iron"
         ],
         "make": [
@@ -7721,7 +7728,7 @@
             "keys": [
               "Click"
             ],
-            "model": "iron"
+            "model": "metal"
           },
           {
             "text": "Double-click the number beside Roughness, type 0.2 and press Enter.",
@@ -7730,6 +7737,7 @@
               "0.2",
               "Enter"
             ],
+            "model": "iron",
             "main": true
           }
         ],

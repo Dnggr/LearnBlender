@@ -4,6 +4,7 @@ Every assert_* function ends the run with exit code 1 and a readable report.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -54,6 +55,7 @@ def export_build(
     vertex_groups: dict | None = None,
     by_modifier: dict | None = None,
     objects: list | None = None,
+    paints: dict | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -74,6 +76,10 @@ def export_build(
     that are one object each. In Object Mode the site then draws the outline round the
     objects a step selects, and not round the whole model. An object shares no vertex with
     faces outside it. Prove what a step selects with `assert_objects_selected`.
+
+    `paints` maps the name of a shape to what its faces look like: a paint from `paint_of`
+    for a group of faces, or for `*`, which is every face whose group has none. The site
+    draws a face without a paint in its plain grey.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -127,6 +133,15 @@ def export_build(
         if joined:
             fail(f"objects {joined} share vertices with faces of another group")
         build["objects"] = list(objects)
+    for shape, coats in (paints or {}).items():
+        unknown = sorted(set(coats) - set(groups) - {"*"})
+        wrong = [f"{name}: {problem}" for name, paint in coats.items() if (problem := _paint_problem(paint))]
+        if shape not in shapes or not coats or unknown or wrong:
+            fail(
+                f"paints of {shape} is for {sorted(coats)}, expected paints from paint_of for groups of faces "
+                f"or *, for a shape that is exported{'. ' + '; '.join(wrong) if wrong else ''}"
+            )
+        build.setdefault("paints", {})[shape] = {name: dict(paint) for name, paint in coats.items()}
     in_faces = {key for face in mesh.polygons for key in face.edge_keys}
     for name, edges in build.get("edgeGroups", {}).items():
         loose = [edge for edge in edges if tuple(edge) not in in_faces]
@@ -134,6 +149,95 @@ def export_build(
             fail(f"edge group {name} has edges that no face has: {loose}")
     text = json.dumps(build, sort_keys=True, separators=(",", ":"), allow_nan=False)
     path.write_bytes(f"{text}\n".encode())
+
+
+def linear_of(code: str) -> tuple:
+    """The color that Blender keeps for a Hex code, with an alpha of 1."""
+    channels = [int(code[start : start + 2], 16) / 255 for start in (1, 3, 5)]
+    return (*(value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels), 1.0)
+
+
+def hex_of(color) -> str:
+    """The Hex code that Blender's color picker shows for a color it keeps."""
+    channels = [12.92 * value if value <= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055 for value in color[:3]]
+    return "#" + "".join(f"{round(min(1, max(0, value)) * 255):02X}" for value in channels)
+
+
+PAINT_NUMBERS = ("metallic", "roughness")
+
+
+def _paint_problem(paint) -> str | None:
+    """Why the site could not draw a paint, or None. The same rules as `validateBuild` of the sync."""
+    if not isinstance(paint, dict):
+        return "it is not a paint"
+    if sorted(paint) != sorted(("color", *PAINT_NUMBERS)):
+        return f"it has {sorted(paint)}, expected color, metallic and roughness"
+    if not isinstance(paint["color"], str) or not re.fullmatch(r"#[0-9A-F]{6}", paint["color"]):
+        return f"color is {paint['color']!r}, expected a Hex code such as #7A7D82"
+    for name in PAINT_NUMBERS:
+        value = paint[name]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
+            return f"{name} is {value!r}, expected a number from 0 to 1"
+    return None
+
+
+def _settings(node) -> dict:
+    """Every value of a node that changes what it does: its inputs without a wire, and its own menus and switches."""
+    every_node = {prop.identifier for prop in bpy.types.ShaderNode.bl_rna.properties}
+    found = {}
+    for prop in node.bl_rna.properties:
+        if prop.identifier not in every_node and prop.type in ("BOOLEAN", "INT", "FLOAT", "ENUM", "STRING"):
+            value = getattr(node, prop.identifier)
+            found[prop.identifier] = value if isinstance(value, (bool, int, float, str)) else tuple(value)
+    for socket in node.inputs:
+        if socket.is_linked:
+            found[socket.name] = "a wire"
+        elif hasattr(socket, "default_value"):
+            value = socket.default_value
+            found[socket.name] = (
+                round(value, 5) if isinstance(value, (int, float)) else tuple(round(part, 5) for part in value)
+            )
+    return found
+
+
+def _changed(node, free: tuple) -> list:
+    """The settings of a node that are not as on a new node of its kind, apart from the `free` ones."""
+    scratch = bpy.data.node_groups.new("Blearn paint", "ShaderNodeTree")
+    try:
+        fresh = _settings(scratch.nodes.new(node.bl_idname))
+    finally:
+        bpy.data.node_groups.remove(scratch)
+    return sorted(name for name, value in _settings(node).items() if name not in free and fresh.get(name) != value)
+
+
+def paint_of(material) -> dict:
+    """What a material looks like, in the form the site can draw: its color, Metallic and Roughness.
+
+    Read from the node tree, so the picture on the site is the material that the steps make. It
+    ends the run when the material has anything the site would not show: another shader, a wire
+    into the shader, or a setting that is not as the New button leaves it.
+    """
+    what = f'the material "{material.name}"'
+    output = material.node_tree.get_output_node("ALL")
+    wires = [found for found in output.inputs["Surface"].links if not found.is_muted] if output else []
+    if not wires:
+        fail(f"{what} has no wire to Surface on a Material Output, so there is nothing to draw")
+    shader = wires[0].from_node
+    if shader.bl_idname != "ShaderNodeBsdfPrincipled":
+        fail(f"{what} uses {shader.bl_label}, and the site can only draw Principled BSDF")
+    if shader.mute:
+        fail(f"{what} has its Principled BSDF switched off")
+    free = ("Base Color", "Metallic", "Roughness")
+    changed = _changed(shader, free)
+    if changed:
+        fail(f"{what} changes {', '.join(changed)} on Principled BSDF, which the site can't draw")
+    wired = [name for name in free if shader.inputs[name].is_linked]
+    if wired:
+        fail(f"{what} has a wire into {', '.join(wired)}, which the site can't draw")
+    paint = {"color": hex_of(shader.inputs["Base Color"].default_value)}
+    for name in PAINT_NUMBERS:
+        paint[name] = round(shader.inputs[name.capitalize()].default_value, 4) + 0.0
+    return paint
 
 
 def _face_corners(positions) -> tuple:

@@ -44,10 +44,45 @@ const SHARED_GLSL = /* glsl */ `
   const vec3 SELECT = vec3(255.0, 154.0, 46.0) / 255.0;
 `;
 
-/** Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera. */
-export const faceMaterial = () =>
+/**
+ * What a painted face adds to the shader. A paint is given for each corner twice, `A` and `B`, and `blend` goes from
+ * one to the other: that is how the color changes between two shapes.
+ *
+ * The color is the paint's own in the same light as the grey, so a paint looks as flat as the rest of the model.
+ * Two things are added, because they are what Metallic and Roughness teach. A metal shows a mirror image and no
+ * color of its own, so it gets made-up surroundings to mirror: light above the horizon and dark below it. And
+ * Roughness blurs what is mirrored: that horizon, and the spot of the light.
+ */
+const PAINT_GLSL = /* glsl */ `
+  /* Blender keeps a color as amounts of light. This is what the screen needs. */
+  vec3 onScreen(vec3 light) {
+    return mix(12.92 * light, 1.055 * pow(max(light, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, light));
+  }
+
+  vec3 painted(vec4 paint, vec2 finish, vec3 normal, vec3 toEye, float lit) {
+    vec3 color = onScreen(paint.rgb);
+    float metallic = paint.a;
+    float roughness = finish.x;
+    vec3 mirrored = reflect(-toEye, normal);
+    // How far above the horizon the mirrored direction points. The world's up is Y.
+    float up = (vec4(mirrored, 0.0) * viewMatrix).y;
+    float blur = 0.03 + 1.6 * roughness * roughness;
+    float sky = smoothstep(-blur, blur, up);
+    float spot = pow(max(0.0, dot(mirrored, LIGHT)), mix(60.0, 2.0, sqrt(roughness))) * (1.0 - 0.75 * roughness);
+    vec3 plain = color * lit + vec3(0.22 * spot);
+    vec3 metal = color * (0.5 + 0.12 * up + 0.55 * sky + 0.9 * spot);
+    return mix(plain, metal, metallic);
+  }
+`;
+
+/**
+ * Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera.
+ * `painted` is for a build with paints: its faces have the color of their paint, or the same grey without one.
+ */
+export const faceMaterial = (painted = false) =>
   new THREE.ShaderMaterial({
-    uniforms: { opacity: { value: 1 } },
+    uniforms: { opacity: { value: 1 }, blend: { value: 0 } },
+    defines: painted ? { PAINTED: "" } : {},
     // Moved back a little, so the edges on them stay clean.
     polygonOffset: true,
     polygonOffsetFactor: 1,
@@ -56,9 +91,27 @@ export const faceMaterial = () =>
       attribute float selected;
       varying vec3 vNormal;
       varying float vSelected;
+      #ifdef PAINTED
+        attribute vec4 paintA;
+        attribute vec2 finishA;
+        attribute vec4 paintB;
+        attribute vec2 finishB;
+        varying vec4 vPaintA;
+        varying vec2 vFinishA;
+        varying vec4 vPaintB;
+        varying vec2 vFinishB;
+        varying vec3 vToEye;
+      #endif
       void main() {
         vNormal = normalMatrix * normal;
         vSelected = selected;
+        #ifdef PAINTED
+          vPaintA = paintA;
+          vFinishA = finishA;
+          vPaintB = paintB;
+          vFinishB = finishB;
+          vToEye = -(modelViewMatrix * vec4(position, 1.0)).xyz;
+        #endif
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: /* glsl */ `
@@ -68,8 +121,23 @@ export const faceMaterial = () =>
       uniform float opacity;
       varying vec3 vNormal;
       varying float vSelected;
+      #ifdef PAINTED
+        uniform float blend;
+        varying vec4 vPaintA;
+        varying vec2 vFinishA;
+        varying vec4 vPaintB;
+        varying vec2 vFinishB;
+        varying vec3 vToEye;
+        ${PAINT_GLSL}
+      #endif
       void main() {
         vec3 lit = GREY * min(1.0, 0.62 + 0.43 * max(0.0, dot(normalize(vNormal), LIGHT)));
+        #ifdef PAINTED
+          float light = min(1.0, 0.62 + 0.43 * max(0.0, dot(normalize(vNormal), LIGHT)));
+          vec3 from = vFinishA.y > 0.5 ? painted(vPaintA, vFinishA, normalize(vNormal), normalize(vToEye), light) : lit;
+          vec3 to = vFinishB.y > 0.5 ? painted(vPaintB, vFinishB, normalize(vNormal), normalize(vToEye), light) : lit;
+          lit = mix(from, to, blend);
+        #endif
         gl_FragColor = vec4(mix(lit, SELECT, 0.6 * vSelected), opacity);
       }`,
   });

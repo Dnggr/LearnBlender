@@ -1,3 +1,5 @@
+import { EVERY_FACE, paintProblem, type Paint } from "./paint";
+
 /**
  * A lesson's mesh, exported from Blender by its solution script as build.json.
  *
@@ -23,6 +25,11 @@ export interface Build {
    * the learner's: Edit Mode shows them shaded, without lines or points, and nothing of them can be selected.
    */
   byModifier?: Record<string, string[]>;
+  /**
+   * What the faces look like, by the name of each shape that is not all grey, then by group of faces. `*` is
+   * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
+   */
+  paints?: Record<string, Record<string, Paint>>;
 }
 
 export type Edge = [number, number];
@@ -125,6 +132,19 @@ export function parseBuild(value: unknown): Build {
   if (objects !== undefined) {
     if (!Array.isArray(objects) || objects.length === 0 || new Set(objects).size !== objects.length) return fail("its objects are not a list of different names");
     for (const name of objects) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`object ${JSON.stringify(name)} is not a group of faces`);
+  }
+  const { paints } = value;
+  if (paints !== undefined) {
+    if (!isObject(paints)) return fail("its paints are not an object");
+    for (const [shape, coats] of Object.entries(paints)) {
+      if (!Object.hasOwn(shapes, shape)) return fail(`paints names the shape "${shape}", which it does not have`);
+      if (!isObject(coats) || Object.keys(coats).length === 0) return fail(`paints of "${shape}" is not a paint for each group`);
+      for (const [name, paint] of Object.entries(coats)) {
+        if (name !== EVERY_FACE && !Object.hasOwn(groups, name)) return fail(`paints of "${shape}" names "${name}", which is not a group of faces`);
+        const problem = paintProblem(paint);
+        if (problem) return fail(`the paint of "${name}" in "${shape}" ${problem}`);
+      }
+    }
   }
   return value as unknown as Build;
 }

@@ -80,14 +80,14 @@
       "id": "s10",
       "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker, cooler grey now. The picture on this page stays grey, so watch the brazier in Blender.",
       "key": "Enter",
-      "model": "iron",
+      "model": "painted",
       "mode": "object"
     },
     {
       "id": "s11",
       "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets much darker and starts to mirror what is around it. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
       "menu": "Material tab > Surface > Metallic",
-      "model": "iron",
+      "model": "metal",
       "mode": "object"
     },
     {
@@ -280,7 +280,7 @@
         [-0.314, -0.314, 1.03], [0.0, -0.314, 0.83], [0.222, -0.222, 0.83], [0.314, 0.0, 0.83], [0.222, 0.222, 0.83], [0.0, 0.314, 0.83],
         [-0.222, 0.222, 0.83], [-0.314, 0.0, 0.83], [-0.222, -0.222, 0.83]
       ],
-      "models": ["iron"],
+      "models": ["painted", "metal", "iron"],
       "make": [
         {
           "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
@@ -298,7 +298,7 @@
         {
           "text": "Click the field beside Hex, type 7A7D82 and press Enter.",
           "keys": ["7A7D82", "Enter"],
-          "model": "iron",
+          "model": "painted",
           "main": true
         }
       ],
@@ -315,16 +315,17 @@
         [-0.154, -0.154, 0.13], [0.0, -0.314, 0.04], [0.222, -0.222, 0.04], [0.314, 0.0, 0.04], [0.222, 0.222, 0.04], [0.0, 0.314, 0.04],
         [-0.222, 0.222, 0.04], [-0.314, 0.0, 0.04], [-0.222, -0.222, 0.04]
       ],
-      "models": ["iron"],
+      "models": ["painted", "metal", "iron"],
       "make": [
         {
           "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
           "keys": ["Click"],
-          "model": "iron"
+          "model": "painted"
         },
         {
           "text": "Double-click the number beside Metallic, type 1 and press Enter.",
           "keys": ["Double Click", "1", "Enter"],
+          "model": "metal",
           "main": true
         }
       ],
@@ -345,16 +346,17 @@
         [-0.11, 0.0, 0.3], [-0.078, -0.078, 0.3], [0.0, -0.092, 0.52], [0.065, -0.065, 0.52], [0.092, 0.0, 0.52], [0.065, 0.065, 0.52],
         [0.0, 0.092, 0.52], [-0.065, 0.065, 0.52], [-0.092, 0.0, 0.52], [-0.065, -0.065, 0.52]
       ],
-      "models": ["iron"],
+      "models": ["painted", "metal", "iron"],
       "make": [
         {
           "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
           "keys": ["Click"],
-          "model": "iron"
+          "model": "metal"
         },
         {
           "text": "Double-click the number beside Roughness, type 0.2 and press Enter.",
           "keys": ["Double Click", "0.2", "Enter"],
+          "model": "iron",
           "main": true
         }
       ],

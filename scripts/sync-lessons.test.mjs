@@ -214,6 +214,41 @@ test("validateBuild reports one problem in a group of edges or vertices", () => 
   }
 });
 
+const IRON = { color: "#7A7D82", metallic: 1, roughness: 0.2 };
+/** `smallBuild` whose open shape is iron, with a right square of its own. */
+const paintedBuild = () => ({ ...smallBuild(), paints: { open: { "*": { ...IRON }, right: { ...IRON, metallic: 0 } } } });
+
+test("validateBuild accepts paints for the faces of a shape", () => {
+  assert.deepEqual(validateBuild(paintedBuild()), []);
+  assert.deepEqual(validateBuild({ ...smallBuild(), paints: { folded: { left: IRON } } }), []);
+});
+
+test("validateBuild reports one problem in the paints", () => {
+  const cases = [
+    ["a list", (build) => { build.paints = []; }, /^paints must be an object/],
+    ["a shape the build does not have", (build) => { build.paints = { shut: { "*": IRON } }; }, /^paints\.shut.*shape/],
+    ["a name every object has", (build) => { build.paints = { constructor: { "*": IRON } }; }, /^paints\.constructor.*shape/],
+    ["no paint for a shape", (build) => { build.paints.open = {}; }, /^paints\.open must be an object with a paint/],
+    ["a paint in place of the groups", (build) => { build.paints.open = "#7A7D82"; }, /^paints\.open must be an object with a paint/],
+    ["an unknown group", (build) => { build.paints.open = { middle: IRON }; }, /^paints\.open.*"middle".*not a group of faces/],
+    ["a group of edges", (build) => { build.edgeGroups = { seam: [[1, 2]] }; build.paints.open = { seam: IRON }; }, /^paints\.open.*"seam".*not a group of faces/],
+    ["a paint that is text", (build) => { build.paints.open.right = "red"; }, /^paints\.open\.right is not a paint/],
+    ["a color name", (build) => { build.paints.open["*"].color = "grey"; }, /^paints\.open\.\* needs a color/],
+    ["a Hex code in small letters", (build) => { build.paints.open["*"].color = "#7a7d82"; }, /^paints\.open\.\* needs a color/],
+    ["no Metallic", (build) => { delete build.paints.open.right.metallic; }, /^paints\.open\.right needs metallic/],
+    ["a Roughness above 1", (build) => { build.paints.open.right.roughness = 1.2; }, /^paints\.open\.right needs roughness/],
+    ["a Roughness that is text", (build) => { build.paints.open.right.roughness = "0.2"; }, /^paints\.open\.right needs roughness/],
+    ["something the viewer does not know", (build) => { build.paints.open.right.glow = 1; }, /^paints\.open\.right has glow/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = paintedBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
 /** `smallBuild` whose right square is made by a modifier once it is open. */
 const mirroredBuild = () => ({ ...smallBuild(), byModifier: { open: ["right"] } });
 

@@ -173,6 +173,20 @@ export function validateLesson(lesson) {
   return problems;
 }
 
+const PAINT_KEYS = ["color", "metallic", "roughness"];
+
+/** Why a value is no paint the viewer can draw, or null. */
+function paintProblem(paint) {
+  if (paint === null || typeof paint !== "object" || Array.isArray(paint)) return "is not a paint";
+  const unknown = Object.keys(paint).filter((key) => !PAINT_KEYS.includes(key));
+  if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw`;
+  if (typeof paint.color !== "string" || !/^#[0-9A-F]{6}$/.test(paint.color)) return "needs a color such as #7A7D82";
+  for (const key of ["metallic", "roughness"]) {
+    if (typeof paint[key] !== "number" || !(paint[key] >= 0 && paint[key] <= 1)) return `needs ${key} from 0 to 1`;
+  }
+  return null;
+}
+
 /**
  * Returns every problem found in a lesson's build.json. An empty array means it is valid.
  * `parseBuild` in web/src/lib/build.ts checks the same rules in the browser.
@@ -293,6 +307,25 @@ export function validateBuild(build) {
     } else {
       for (const name of made.filter((name) => !isText(name) || !isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
         problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+    }
+  }
+
+  // What the faces look like, by shape and then by group of faces. `paintProblem` in web/src/lib/paint.ts has the same rules.
+  if (build.paints !== undefined && !isObject(build.paints)) problems.push("paints must be an object of paints, by shape name and group");
+  for (const [shape, coats] of namedGroups("paints")) {
+    const where = `paints.${shape}`;
+    if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
+      problems.push(`${where} is for a shape that build.json does not have`);
+    } else if (!isObject(coats) || Object.keys(coats).length === 0) {
+      problems.push(`${where} must be an object with a paint for a group of faces or for *`);
+    } else {
+      for (const [name, paint] of Object.entries(coats)) {
+        if (name !== "*" && (!isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
+          problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of faces`);
+        }
+        const problem = paintProblem(paint);
+        if (problem) problems.push(`${where}.${name} ${problem}`);
       }
     }
   }

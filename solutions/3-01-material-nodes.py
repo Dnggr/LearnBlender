@@ -45,7 +45,12 @@ CRATE_SIZE = 0.8
 CRATE_BORDER = 0.1
 CRATE_DEPTH = 0.04
 CRATE_AT = (0.9, 0.9, 0.0)  # beside the brazier, on the right in Blender's first view
-MODELS = ("bare", "iron", "clouds", "brazier")  # one shape, at four moments of the lesson
+# The brazier at each moment of the lesson where its material looks different: one shape under several names.
+# Each is the step that makes it and the name its steps use, in the order of the lesson.
+STAGES = (("s1", "bare"), ("s10", "painted"), ("s11", "metal"), ("s12", "iron"), ("s20", "clouds"), ("s22", "brazier"))
+MODELS = tuple(name for _step, name in STAGES)
+# The stages whose material the site can draw. It shows the others in grey.
+PAINTED = ("painted", "metal", "iron")
 
 PRINCIPLED, OUTPUT = "ShaderNodeBsdfPrincipled", "ShaderNodeOutputMaterial"
 NOISE, WAVE, CHECKER = "ShaderNodeTexNoise", "ShaderNodeTexWave", "ShaderNodeTexChecker"
@@ -123,15 +128,7 @@ def click(obj):
 # What a learner does in the Material tab and the Shader Editor.
 
 
-def linear(code: str) -> tuple:
-    """The color that Blender keeps for a Hex code."""
-    channels = [int(code[start : start + 2], 16) / 255 for start in (1, 3, 5)]
-    return (*(value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels), 1.0)
-
-
-def hex_code(color) -> str:
-    channels = [12.92 * value if value <= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055 for value in color[:3]]
-    return "#" + "".join(f"{round(value * 255):02X}" for value in channels)
+linear, hex_code = common.linear_of, common.hex_of
 
 
 def press_new(obj, name=None):
@@ -215,18 +212,26 @@ def wooden_crate(**settings):
     return crate, make_wood(crate, **settings)
 
 
-def make_iron(brazier):
-    """The steps that change the material, in their order. The ids are those of the lesson's steps."""
+def make_iron(brazier, seen=lambda step, material: None):
+    """The steps that change the material, in their order. The ids are those of the lesson's steps.
+
+    `seen` is called with a step and the material after each step that starts a stage.
+    """
     material = press_new(brazier)  # s7
     material.name = "Old iron"  # s8
     shader = node_of(material, PRINCIPLED)
     shader.inputs["Base Color"].default_value = linear("#7A7D82")  # s9, s10
+    seen("s10", material)
     shader.inputs["Metallic"].default_value = 1  # s11
+    seen("s11", material)
     shader.inputs["Roughness"].default_value = 0.2  # s12
+    seen("s12", material)
     noise = add_node(material, NOISE)  # s18, s19
     wire(material, noise, "Color", shader, "Base Color")  # s20
+    seen("s20", material)
     ramp = add_node(material, RAMP)  # s21
     drop_on_wire(material, ramp, shader, "Base Color")  # s22
+    seen("s22", material)
     set_stop(ramp, 0, position=0.45)  # s24
     set_stop(ramp, 1, position=0.55)  # s26
     set_stop(ramp, 1, "#B5602D")  # s27, s28
@@ -335,12 +340,42 @@ def build_shapes():
     return mesh, {**{name: only_brazier for name in MODELS}, "crate": only_crate}, groups
 
 
+def stage_paints() -> dict:
+    """What the brazier looks like at each stage that the site can draw, read from the material the steps make."""
+    paints = {}
+    shape_of = dict(STAGES)
+
+    def seen(step, material):
+        if shape_of[step] in PAINTED:
+            paints[shape_of[step]] = {"*": common.paint_of(material)}
+
+    brazier, _crate = build_starter()
+    make_iron(brazier, seen)
+    if sorted(paints) != sorted(PAINTED):
+        common.fail(f"the steps paint {sorted(paints)}, expected {sorted(PAINTED)}")
+    return paints
+
+
+def prove_stages(lesson) -> list[str]:
+    """Every step shows the stage that the brazier is in after it."""
+    shape_of = dict(STAGES)
+    shown = STAGES[0][1]
+    for step in lesson["steps"]:
+        shown = shape_of.get(step["id"], shown)
+        if step["model"] != shown:
+            common.fail(f"step {step['id']} shows {step['model']}, and the brazier is in the stage {shown} there")
+    return [f"each of the {len(lesson['steps'])} steps shows its stage of the material: {', '.join(MODELS)}"]
+
+
 def export_shapes(path) -> list[str]:
-    common.export_build(path, *build_shapes())
+    paints = stage_paints()
+    common.export_build(path, *build_shapes(), paints=paints)
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shapes())
+        # Reading the paints starts a new scene, so they come before the mesh.
+        paints_again = stage_paints()
+        common.export_build(again, *build_shapes(), paints=paints_again)
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:
@@ -354,7 +389,8 @@ def export_shapes(path) -> list[str]:
         for name, model in (*((name, brazier) for name in MODELS), ("crate", crate))
     ]
     sizes = ", ".join(f"{name} {len(faces)}" for name, faces in build["groups"].items())
-    return [*proofs, f"faces in each group: {sizes}", f"two exports of {path.name} are the same {len(written)} bytes"]
+    looks = [f"{name} is {paint['*']}" for name, paint in paints.items()]
+    return [*proofs, *looks, f"faces in each group: {sizes}", f"two exports of {path.name} are the same {len(written)} bytes"]
 
 
 # The checks.
@@ -1002,6 +1038,7 @@ def main():
     proofs = [
         *export_shapes(build_file),
         *prove_steps(lesson),
+        *prove_stages(lesson),
         *prove_correct(lesson),
         *prove_wrong(lesson),
         *prove_fixes(lesson),
