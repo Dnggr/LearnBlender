@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { isAtEnd, neighbourTime, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
 import type { Player } from "./usePlayer";
@@ -32,7 +32,7 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   // Let go with the bar at the end, the animation is done. Until then the bar stays, because it is what the finger holds.
   // The bar itself says where it is: with less motion it stands at the end all through the last action, and React
   // does not tell of a drag that leaves it there.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const letGo = () => {
       if (held.current && isAtEnd(timeline, Number(slider.current!.value))) seek(duration);
       held.current = false;
@@ -45,8 +45,9 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
     };
   }, [seek, timeline, duration]);
 
-  // Without React, because this happens at every frame.
-  useEffect(
+  // Without React, because this happens at every frame. In a layout effect, here and above: when the lesson is left, a
+  // plain effect ends some time after the elements are gone, and a frame in between would find no bar to move.
+  useLayoutEffect(
     () =>
       subscribe((seconds) => {
         slider.current!.value = String(seconds);
