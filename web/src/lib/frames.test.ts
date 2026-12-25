@@ -2,17 +2,23 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { boxRound, parseBuild } from "./build";
-import { buildUrl, exerciseFrame, frameForStep, looksSame, sameShot, type SelectMode } from "./frames";
+import { buildUrl, exerciseFrame, frameForStep, ghostForStep, looksSame, sameShot, type SelectMode } from "./frames";
 import { hotspotsForModel } from "./hotspots";
-import { getLesson, LESSONS } from "./lessons";
+import { getLesson, LESSONS, type Lesson } from "./lessons";
 
 const lesson = getLesson("2-03-extrude")!;
+/** The lesson without its select modes, as one that does not use them. */
+const plain: Lesson = {
+  ...lesson,
+  steps: lesson.steps.map((step) => ({ ...step, selectMode: undefined })),
+  hotspots: lesson.hotspots.map((spot) => ({ ...spot, make: spot.make?.map((action) => ({ ...action, selectMode: undefined })) })),
+};
 
 describe("frames", () => {
   it("frameForStep gives the shape, mode, selection and view of a step", () => {
-    expect(frameForStep(lesson, "s5")).toEqual({ model: "slab", mode: "edit", select: ["feet"], view: "below" });
+    expect(frameForStep(lesson, "s5")).toEqual({ model: "slab", mode: "edit", selectMode: "face", select: ["feet"], view: "below" });
     expect(frameForStep(lesson, "s1")).toEqual({ model: "slab", mode: "object", select: [], view: "above" });
-    expect(frameForStep(lesson, "s6")).toEqual({ model: "table", mode: "edit", select: ["feet"], view: "above" });
+    expect(frameForStep(lesson, "s6")).toEqual({ model: "table", mode: "edit", selectMode: "face", select: ["feet"], view: "above" });
   });
 
   it("frameForStep gives a view straight at a side, as lesson 1-01 has for Front, Right and Top", () => {
@@ -29,7 +35,7 @@ describe("frames", () => {
   it("looksSame compares the shape, the mode and the selection of two frames, not the view", () => {
     const same = (a: string, b: string) => looksSame(frameForStep(lesson, a), frameForStep(lesson, b));
     for (const [a, b] of [["s1", "s2"], ["s4", "s5"], ["s5", "s6"]]) expect(same(a, b), b).toBe(false);
-    expect(same("s2", "s3")).toBe(true);
+    expect(same("s2", "s3"), "the dots go").toBe(false);
     expect(same("s3", "s4")).toBe(true);
   });
 
@@ -58,9 +64,9 @@ describe("frames", () => {
   });
 
   it("frameForStep gives the select mode of a step that has one, and no other key for one that has not", () => {
-    const steps = lesson.steps.map((step) => (step.id === "s5" ? { ...step, selectMode: "face" as const } : step));
+    const steps = plain.steps.map((step) => (step.id === "s5" ? { ...step, selectMode: "face" as const } : step));
     expect(frameForStep({ ...lesson, steps }, "s5").selectMode).toBe("face");
-    expect(frameForStep({ ...lesson, steps }, "s6").selectMode).toBeUndefined();
+    expect(Object.hasOwn(frameForStep({ ...lesson, steps }, "s6"), "selectMode")).toBe(false);
     expect(frameForStep(lesson, null).selectMode).toBeUndefined();
   });
 
@@ -91,6 +97,19 @@ describe("frames", () => {
         }
       }
     }
+  });
+
+  it("ghostForStep is the goal until the last step that shows it, and nothing after that", () => {
+    const uv = getLesson("3-03-uv-unwrap")!; // the goal is the open map, and the crate closes again after it
+    const ghosts = uv.steps.map(({ id }) => ghostForStep(uv, id));
+    expect(ghosts.slice(0, 24)).toEqual(Array(24).fill("apart"));
+    expect(ghosts.slice(24)).toEqual(Array(uv.steps.length - 24).fill(null));
+    expect(lesson.steps.map(({ id }) => ghostForStep(lesson, id))).toEqual(lesson.steps.map(() => "table"));
+    // Here the goal goes away in a step and comes back, so the dashes show what is missing.
+    const yard = getLesson("1-04-collections")!;
+    expect(yard.steps.some(({ model }) => model !== yard.goal.model)).toBe(true);
+    for (const { id } of yard.steps) expect(ghostForStep(yard, id)).toBe(yard.goal.model);
+    expect(ghostForStep(lesson, null)).toBeNull();
   });
 
   it("exerciseFrame shows what the exercise asks for, or is null when the lesson has no model of it", () => {

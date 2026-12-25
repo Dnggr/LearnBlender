@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
-import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
+import { buildUrl, exerciseFrame, frameForStep, ghostForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
@@ -78,8 +78,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     const next = screens[index];
     setAt(index);
     setOpen(null);
-    // The camera is in the view of the picture on show.
-    setChange(next.kind === "step" ? stepChange(lesson, next.stepId, frame.view) : null);
+    // The camera starts from the view of the picture on show.
+    setChange(next.kind === "step" ? stepChange(lesson, next.stepId, frame) : null);
   };
 
   // Come back to the screen from last time.
@@ -166,7 +166,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             buildUrl={buildUrl(lesson)}
             frame={frame}
             outline={step !== undefined && frame.mode === "object"}
-            ghost={step ? lesson.goal.model : null}
+            ghost={ghostForStep(lesson, stepId)}
             highlight={timeline ? undefined : part?.faces}
             hotspots={spots}
             selectedId={part?.id ?? null}

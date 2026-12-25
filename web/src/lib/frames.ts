@@ -59,6 +59,16 @@ const shownSelectMode = ({ selectMode }: Frame) => (selectMode === "edge" ? "fac
 export const looksSame = (a: Frame, b: Frame): boolean =>
   a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join() && a.active === b.active;
 
+/**
+ * The shape that a step shows in dashes over its own: the goal, as what is left to make. Once the last step with the goal
+ * is over the learner has made it, and what comes after has nothing left. Null for that and for no step.
+ */
+export function ghostForStep(lesson: Lesson, stepId: string | null): string | null {
+  const index = lesson.steps.findIndex((step) => step.id === stepId);
+  const made = lesson.steps.findLastIndex((step) => step.model === lesson.goal.model);
+  return index < 0 || (made >= 0 && index > made) ? null : lesson.goal.model;
+}
+
 /** What the exercise asks for, or null when the lesson has no model of it. */
 export const exerciseFrame = (lesson: Lesson): Frame | null =>
   lesson.exerciseModel ? { model: lesson.exerciseModel, mode: "object", select: [], view: "above" } : null;

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { blendShapes, cageFaces, edgeLines, edgeSides, faceNormal, modifierFaces, movedEdges, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { blendShapes, cageFaces, drawnFaces, edgeLines, edgeSides, faceNormal, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { marksParts, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
@@ -87,20 +87,31 @@ function paintAttributes(faces: number[], vertices: number[], from: Coat, to: Co
   return { attributes, blend: same ? 0 : mix };
 }
 
-/** For each vertex of the faces, the mean of their normals, of length 1. A larger face counts for more, as its normal is longer. */
-function smoothNormals(build: Build, faces: number[], normals: Map<number, number[]>): Map<number, number[]> {
-  const sums = new Map<number, number[]>();
-  for (const face of faces) {
-    for (const vertex of build.faces[face]) {
-      const sum = sums.get(vertex) ?? sums.set(vertex, [0, 0, 0]).get(vertex)!;
-      normals.get(face)!.forEach((value, axis) => (sum[axis] += value));
+/** A direction of length 1. One without a length stays without. */
+const unit = (direction: number[]) => {
+  const length = Math.hypot(...direction) || 1;
+  return direction.map((value) => value / length);
+};
+
+/**
+ * For each vertex of a shape, the mean of the normals of the faces that meet at its place, of length 1. A larger face
+ * counts for more, as its normal is longer. A folded strip has vertices of its own on both of its sides, in one place:
+ * they get one normal, or there would be a crease. A vertex that only folded faces have is where no face is drawn: 0.
+ */
+function smoothNormals(build: Build, shape: string): number[][] {
+  const at = shapePositions(build, shape);
+  const places = Array.from({ length: at.length / 3 }, (_, vertex) => placeOf(at, vertex));
+  const cage = cageFaces(build, shape);
+  const sums = new Map<string, number[]>();
+  for (const face of drawnFaces(build, at)) {
+    if (cage.has(face)) continue;
+    const normal = faceNormal(build.faces[face], at);
+    for (const place of new Set(build.faces[face].map((vertex) => places[vertex]))) {
+      const sum = sums.get(place) ?? sums.set(place, [0, 0, 0]).get(place)!;
+      normal.forEach((value, axis) => (sum[axis] += value));
     }
   }
-  for (const sum of sums.values()) {
-    const length = Math.hypot(...sum) || 1;
-    sum.forEach((value, axis) => (sum[axis] = value / length));
-  }
-  return sums;
+  return places.map((place) => unit(sums.get(place) ?? [0, 0, 0]));
 }
 
 /** How strong the dashes of the goal are. */
@@ -165,6 +176,10 @@ export function createModel(pixelRatio: number) {
   const coats = new Map<string, (Paint | null)[]>();
   const coatsOf = (shape: string) => coats.get(shape) ?? coats.set(shape, facePaints(build!, shape)).get(shape)!;
 
+  /** the normals of `smoothNormals`, by shape */
+  const rounds = new Map<string, number[][]>();
+  const roundsOf = (shape: string) => rounds.get(shape) ?? rounds.set(shape, smoothNormals(build!, shape)).get(shape)!;
+
   /** The dashes only depend on the shape a blend starts from, so they stay the same while it plays. */
   const updateGhost = () => {
     if (!build || !shown) return;
@@ -175,7 +190,7 @@ export function createModel(pixelRatio: number) {
     ghostKey = key;
     if (ghostShape === null) return setLines(ghost, []);
     const goal = shapePositions(build, ghostShape);
-    setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal, surfaceFaces(build, ghostShape)), goal));
+    setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal, surfaceFaces(build, ghostShape), surfaceFaces(build, from)), goal));
   };
 
   /** A cage shows only in Edit Mode, so the dashes of a goal that has one do too. */
@@ -235,14 +250,16 @@ export function createModel(pixelRatio: number) {
     const split = triangles(build, solid);
     const normals = new Map(solid.map((face) => [face, faceNormal(build!.faces[face], positions)]));
     const perCorner = split.face.flatMap((face) => [face, face, face]);
-    // Shade Smooth: each corner gets the mean of the faces that meet in its vertex, so the light blends across them.
+    // Shade Smooth: each corner gets the mean of the faces that meet there, so the light blends across them. On the way
+    // between two shapes it goes from the one to the other: worked out on the way, a strip that opens would jump.
     const smooth = THREE.MathUtils.lerp(...(ends.map((style) => (build!.smooth?.includes(style.model) ? 1 : 0)) as [number, number]), mix);
-    const rounded = smooth > 0 ? smoothNormals(build, solid, normals) : null;
+    const [roundFrom, roundTo] = smooth > 0 ? ends.map((style) => roundsOf(style.model)) : [];
     const normalAt = (face: number, corner: number) => {
       const flat = normals.get(face)!;
-      if (!rounded) return flat;
-      const [length, mean] = [Math.hypot(...flat) || 1, rounded.get(split.index[corner])!];
-      return flat.map((value, axis) => (value / length) * (1 - smooth) + mean[axis] * smooth);
+      if (!roundFrom) return flat;
+      const [before, after] = [roundFrom, roundTo].map((round) => round[split.index[corner]]);
+      const mean = unit(before.map((value, axis) => value * (1 - mix) + after[axis] * mix));
+      return unit(flat).map((value, axis) => value * (1 - smooth) + mean[axis] * smooth);
     };
     // Each face has the paint of both shapes. A pattern lies on a shape as that shape is, not as the blend is.
     const coat = build.paints && paintAttributes(perCorner, split.index, { paints: coatsOf(look.model), positions: start }, { paints: coatsOf(to.model), positions: end }, mix);
@@ -313,6 +330,7 @@ export function createModel(pixelRatio: number) {
         faces.material = faceMaterial(painted);
       }
       coats.clear();
+      rounds.clear();
       build = next;
       for (const { mask, line, behind } of rings) {
         group.remove(mask, line, behind);

@@ -3,6 +3,7 @@ import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import type { Edge, Positions } from "@/lib/build";
+import { LENS } from "./lens";
 
 /** The colours, sizes and materials of the viewer, and how lines and points get into them. */
 
@@ -242,7 +243,9 @@ export const pointMaterial = (pixelRatio: number) =>
       void main() {
         vSelected = selected;
         vSize = size * (1.0 + growth * selected);
-        gl_Position = projectionMatrix * vec4((modelViewMatrix * vec4(position, 1.0)).xyz * 0.995, 1.0);
+        // 0.5% of the distance. A long lens stands further away, and its first number there is that much larger.
+        float nearer = 0.005 * ${(1 / Math.tan((LENS * Math.PI) / 360)).toFixed(4)} / projectionMatrix[1][1];
+        gl_Position = projectionMatrix * vec4((modelViewMatrix * vec4(position, 1.0)).xyz * (1.0 - nearer), 1.0);
         gl_PointSize = vSize;
       }`,
     fragmentShader: /* glsl */ `

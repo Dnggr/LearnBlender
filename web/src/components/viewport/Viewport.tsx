@@ -228,9 +228,9 @@ export default function Viewport({
       const sample = sampleTimeline(timeline, seconds);
       const { index } = sample;
       const progress = calm ? Math.round(sample.progress) : sample.progress;
-      const { from, to } = timeline.actions[index];
+      const { from, to, fromHere } = timeline.actions[index];
       now.show(lookOf(from), lookOf(to), progress);
-      now.turn(from, to, progress);
+      now.turn(from, to, progress, fromHere);
       const shown = progress > 0 ? to.mode : from.mode;
       setSeen((last) => (last.mode === shown && last.repeating === repeating ? last : { mode: shown, repeating }));
     });
