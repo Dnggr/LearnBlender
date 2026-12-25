@@ -17,9 +17,9 @@ import rigging  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "6-01-armature"
-FLAME = "Flame"
-ENDS = {**rigging.skeleton(), FLAME: (Vector((0, 0, 1.75)), Vector((0, 0.09, 1.93)))}
-PARENTS = {**rigging.PARENTS, FLAME: "Head"}
+FLAME = rigging.FLAME
+ENDS = rigging.skeleton()
+PARENTS = {name: parent for name, parent in rigging.PARENTS.items() if name != FLAME}  # what the steps make
 LEFT = [f"{name}.L" for name in (*rigging.ARM, *rigging.LEG)]
 ARM, LEG = LEFT[:4], LEFT[4:]
 
@@ -36,14 +36,14 @@ def stage(names, ends=None):
     def make():
         body = rigging.add_body()
         if names:
-            facts.click(rigging.add_rig(ends or ENDS, names, PARENTS))
+            facts.click(rigging.add_rig(ends or ENDS, names))
         return body
 
     return make
 
 
 def posed():
-    stage(rigging.PARENTS)()
+    stage(list(PARENTS))()
     rig = bpy.data.objects["Rig"]
     rigging.turn(rig, "Upper Arm.L", "Y", -50)
     rigging.turn(rig, "Lower Arm.L", "Y", -60)
@@ -58,14 +58,14 @@ STAGES = {
     "arm": stage([*MIDDLE, *ARM], straight()),
     "leg": stage([*MIDDLE, *LEFT], straight()),
     "bent": stage([*MIDDLE, *LEFT]),
-    "rest": stage(list(rigging.PARENTS)),
+    "rest": stage(list(PARENTS)),
     "posed": posed,
     "own": stage(list(ENDS)),
 }
 
 
 def export(path):
-    rigging.export_rig(path, STAGES, list(ENDS), parents=PARENTS)
+    rigging.export_rig(path, STAGES, [*PARENTS, FLAME])
 
 
 def starter():
@@ -76,7 +76,7 @@ def starter():
 def exercise(ends=None, parents=None, names=None):
     common.reset_scene()
     rigging.add_body()
-    return rigging.add_rig(ends or ENDS, names, parents or PARENTS)
+    return rigging.add_rig(ends or ENDS, names, parents)
 
 
 def prove_checks(lesson):
@@ -91,11 +91,11 @@ def prove_checks(lesson):
     bpy.ops.object.mode_set(mode="OBJECT")
     exercise(names=[name for name in ENDS if name != FLAME])
     bad("without the bone for the flame", "A bone named Flame")
-    exercise(parents={**PARENTS, FLAME: "Neck"})
+    exercise(parents={**rigging.PARENTS, FLAME: "Neck"})
     bad("the flame hangs on the neck", "A bone named Flame")
     exercise(names=[name for name in ENDS if not name.endswith(".R")])
     bad("only one side", "All 19 bones", "The bones hang", "Both sides")
-    exercise(parents={**PARENTS, "Upper Leg.L": None})
+    exercise(parents={**rigging.PARENTS, "Upper Leg.L": None})
     bad("a leg that hangs on nothing", "The bones hang")
     ends = {name: tuple(end.copy() for end in pair) for name, pair in ENDS.items()}
     ends["Hand.L"][1].x += 0.2
@@ -171,7 +171,7 @@ def by_hand():
     bpy.ops.armature.symmetrize()
     found = {bone.name: (bone.parent.name if bone.parent else None, bone.head.copy(), bone.tail.copy()) for bone in bones}
     bpy.ops.object.mode_set(mode="OBJECT")
-    if {name: parent for name, (parent, *_ends) in found.items()} != rigging.PARENTS:
+    if {name: parent for name, (parent, *_ends) in found.items()} != PARENTS:
         common.fail(f"the steps make {found}")
     off = max((one - other).length for name, (_parent, *ends) in found.items() for one, other in zip(ends, ENDS[name]))
     if off > 0.002:

@@ -811,9 +811,19 @@ def _describe_starter(path: Path) -> list:
             rounded([inputs["Roughness"].default_value]),
         )
 
+    def described_binding(obj):
+        """What an armature does with a mesh: its modifiers, and how much each point follows each bone."""
+        names = [group.name for group in obj.vertex_groups]
+        weights = sorted((rounded(vert.co), sorted((names[entry.group], round(entry.weight, 4)) for entry in vert.groups)) for vert in obj.data.vertices) if names else []
+        return [(modifier.type, modifier.name) for modifier in obj.modifiers], obj.parent.name if obj.parent else None, obj.parent_bone, weights
+
     def described_other(obj):
-        """A light or a camera."""
+        """A light, a camera or an armature."""
         data = obj.data
+        if obj.type == "ARMATURE":
+            bones = [(bone.name, bone.parent.name if bone.parent else None, rounded((*bone.head_local, *bone.tail_local)), bone.use_deform) for bone in data.bones]
+            bound = [(bone.name, limit.type, getattr(limit, "subtarget", "")) for bone in obj.pose.bones for limit in bone.constraints]
+            return [bones, bound, obj.show_in_front]
         if obj.type == "CAMERA":
             return [rounded([data.lens, data.sensor_width, data.clip_end, data.dof.aperture_fstop]), data.type, data.dof.use_dof]
         return [data.type, rounded([data.energy, getattr(data, "size", 0), data.temperature]), rounded(data.color), data.use_temperature]
@@ -828,6 +838,7 @@ def _describe_starter(path: Path) -> list:
             sorted(described_face(obj.data, face) for face in obj.data.polygons),
             _selected(obj.data),
             [described_material(material) for material in obj.data.materials],
+            described_binding(obj),
         )
         for name, obj in zip(names, target.objects, strict=True)
     ]

@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (36 in all now; levels 1 to 5 are complete, level 6 is begun):
+Lessons (37 in all now; levels 1 to 5 are complete, level 6 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -87,6 +87,7 @@ Lessons (36 in all now; levels 1 to 5 are complete, level 6 is begun):
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
 - [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
+- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
 
 Viewer:
 
@@ -387,5 +388,11 @@ Lesson 6-01, armatures:
 - [ ] In Front and Names are in the green Data tab, under Viewport Display
 - [ ] Ctrl + Tab goes from Object Mode to Pose Mode at once
 - [ ] A skeleton made by hand passes 7 of 7
+
+Lesson 6-02, parenting:
+
+- [ ] Clicking the body and then a bone with Shift makes the armature the active object
+- [ ] Ctrl + P in Pose Mode shows Bone in its menu, with the sword still selected
+- [ ] A stance made by hand passes 4 of 4
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

@@ -99,6 +99,18 @@ describe("a build with a rig", () => {
     expect(model.cover(ray(), 10)?.distance).toBeCloseTo(10);
   });
 
+  it("has dashes for a bone that is not there yet, and not for one that is turned", () => {
+    const folded = parseBuild({ ...raw(), shapes: { ...raw().shapes, none: [...raw().shapes.rest.slice(0, 24), ...Array(8).fill([0.5, 0, 0.5]).flat()] } });
+    const dashes = (shape: string) => {
+      const model = createRigged(1);
+      model.setBuild(folded);
+      model.setGhost("posed");
+      model.show(look("pose", [], shape));
+      return [model.body, model.bones].map((part) => part.group.children[6].visible);
+    };
+    expect([dashes("none"), dashes("rest")]).toEqual([[false, true], [false, false]]);
+  });
+
   it("is one model without a rig", () => {
     const model = createRigged(1);
     model.setBuild({ ...build, rig: undefined });

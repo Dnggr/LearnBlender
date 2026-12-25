@@ -1,0 +1,357 @@
+{
+  "id": "6-02-parenting",
+  "level": 6,
+  "order": 2,
+  "title": "Parenting: the body follows the bones",
+  "manual": "https://docs.blender.org/manual/en/5.2/animation/armatures/skinning/parenting.html",
+  "why": "This is the moment when a model becomes a character. One key connects the skin with the skeleton. After that, a pose takes seconds, and each animation of your game is made of poses.",
+  "goal": {
+    "model": "strike",
+    "caption": "The body bends with the bones. The sword hangs on one bone and stays stiff."
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. A sword and a shield lie on the ground beside it.",
+      "model": "rest",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s2",
+      "text": "The order of your clicks matters. Click the body of the fighter first. Then hold Shift and click a bone. Both have an outline now. The one you clicked last has the lighter one: it is the active object, and it becomes the parent. So the bones come last.",
+      "key": "Shift + Left Click",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter", "rig"],
+      "active": "rig"
+    },
+    {
+      "id": "s3",
+      "text": "Press Ctrl + P. In the menu, choose With Automatic Weights. For each point of the body, Blender now looks which bones are near. A near bone gets a large weight there, a far one gets nothing. The weight says how much the point follows the bone.",
+      "key": "Ctrl + P",
+      "menu": "Object > Parent > With Automatic Weights",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter", "rig"],
+      "active": "rig"
+    },
+    {
+      "id": "s4",
+      "text": "Look at what you got. Click only the body. In the Properties editor, open the tab with the blue wrench: there is a modifier named Armature, and its Object is Rig. Open the green Data tab: under Vertex Groups there is one group for each bone. The weights are in there.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter"
+    },
+    {
+      "id": "s5",
+      "text": "Now the best moment. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 1. Click Upper Arm.L, press R, move the mouse up and click. Then click Lower Arm.L and turn it too. The body follows, and the elbow bends.",
+      "key": "Ctrl + Tab, R",
+      "menu": "Pose > Transform > Rotate",
+      "model": "wave",
+      "mode": "pose",
+      "select": ["lower_arm_l", "lower_arm_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s6",
+      "text": "In the front view, R turns a bone to the left and right. A knee must bend forward, so you need another axis. Click Upper Leg.R. Press R, then X, -60 and Enter. Click Lower Leg.R. Press R, then X, 75 and Enter. Turn the view to look at the knee.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "knee",
+      "mode": "pose",
+      "select": ["lower_leg_r", "lower_leg_r_tip"]
+    },
+    {
+      "id": "s7",
+      "text": "Undo a pose without fear: the bones know their rest pose. Press A to select all bones. Press Alt + R, and every turn is gone. If you moved a bone with G, press Alt + G too. Remember these two keys, because you need them all the time.",
+      "key": "A, Alt + R",
+      "menu": "Pose > Clear Transform > Rotation",
+      "model": "rest",
+      "mode": "pose",
+      "select": [
+        "lower_leg_r",
+        "lower_leg_r_tip",
+        "upper_leg_r",
+        "upper_leg_r_tip",
+        "upper_arm_l",
+        "upper_arm_l_tip",
+        "lower_arm_l",
+        "lower_arm_l_tip"
+      ]
+    },
+    {
+      "id": "s8",
+      "text": "A sword must not bend, so it needs no weights. It hangs on one single bone. Press Ctrl + Tab for Object Mode. Click the sword and press G, then Z, 1 and Enter. The right glove holds its grip now. When you make your own weapon, put its origin in the grip.",
+      "key": "G, Z",
+      "menu": "Object > Transform > Move",
+      "model": "armed",
+      "mode": "object",
+      "select": ["sword"],
+      "active": "sword"
+    },
+    {
+      "id": "s9",
+      "text": "With the sword selected, hold Shift and click a bone. Press Ctrl + Tab for Pose Mode. Click Hand.R, so that this bone is blue. Press Ctrl + P and choose Bone. The sword does not move now, and that is right.",
+      "key": "Ctrl + P",
+      "menu": "Pose > Parent > Bone",
+      "model": "armed",
+      "mode": "pose",
+      "select": ["hand_r", "hand_r_tip"]
+    },
+    {
+      "id": "s10",
+      "text": "Test it. Press Numpad 1. Click Upper Arm.R, press R and swing it. Do the same with Lower Arm.R. The sword goes with the hand and stays stiff. From now on, move the fighter only by its bones. In Object Mode, click a bone and press G: body and sword come along.",
+      "key": "R",
+      "menu": "Pose > Transform > Rotate",
+      "model": "strike",
+      "mode": "pose",
+      "select": ["lower_arm_r", "lower_arm_r_tip", "upper_arm_r", "upper_arm_r_tip"],
+      "view": "front"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "body",
+      "label": "Fighter",
+      "at": [-0.0475, -0.1089, 1.1232],
+      "models": ["rest", "wave", "knee", "armed", "strike"],
+      "faces": ["shirt", "trousers", "skin", "leather", "fire", "eyes"],
+      "make": [
+        {
+          "text": "Click the body, then the bones with Shift.",
+          "keys": ["Shift", "Click"],
+          "model": "rest",
+          "mode": "object",
+          "select": ["fighter", "rig"],
+          "active": "rig"
+        },
+        {
+          "text": "Choose With Automatic Weights.",
+          "keys": ["Ctrl", "P"],
+          "model": "rest",
+          "mode": "object",
+          "select": ["fighter", "rig"],
+          "active": "rig"
+        },
+        {
+          "text": "Turn a bone. The body follows.",
+          "keys": ["R"],
+          "model": "wave",
+          "mode": "pose",
+          "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+          "view": "front",
+          "main": true
+        }
+      ],
+      "how": "Binding is one key. It works well here because the arms stand away from the body and each joint has its rings. In the next lesson you repair the places where Blender guessed wrong.",
+      "key": "Ctrl + P",
+      "step": "s3"
+    },
+    {
+      "id": "arm",
+      "label": "Upper arm",
+      "at": [0.3086, -0.0107, 1.3522],
+      "models": ["rest", "armed", "strike"],
+      "faces": ["upper_arm_l"],
+      "make": [
+        {
+          "text": "Turn the upper arm. All that hangs on it comes along.",
+          "keys": ["R"],
+          "model": "wave",
+          "mode": "pose",
+          "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+          "view": "front",
+          "main": true
+        },
+        {
+          "text": "Clear all turns.",
+          "keys": ["Alt", "R"],
+          "model": "rest",
+          "mode": "pose",
+          "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+          "view": "front"
+        }
+      ],
+      "how": "Pose from the body outward: first the upper arm, then the lower arm, then the hand. If you start with the hand, each later turn moves it away again.",
+      "key": "R",
+      "step": "s5"
+    },
+    {
+      "id": "leg",
+      "label": "Knee",
+      "at": [-0.09, -0.3153, 0.5666],
+      "models": ["knee"],
+      "faces": ["upper_leg_r", "lower_leg_r"],
+      "make": [
+        {
+          "text": "Turn the upper leg forward.",
+          "keys": ["R", "X"],
+          "model": "knee",
+          "mode": "pose",
+          "select": ["upper_leg_r", "upper_leg_r_tip", "lower_leg_r", "lower_leg_r_tip"],
+          "view": "above",
+          "main": true
+        }
+      ],
+      "how": "After R, press X, Y or Z to turn around that axis of the world. Press the same key twice, and it is the axis of the bone itself.",
+      "key": "R, X",
+      "step": "s6"
+    },
+    {
+      "id": "sword",
+      "label": "Sword",
+      "at": [-0.7, -0.4225, 1.0316],
+      "models": ["armed"],
+      "faces": ["sword"],
+      "make": [
+        {
+          "text": "Lift the sword into the glove.",
+          "keys": ["G", "Z"],
+          "model": "armed",
+          "mode": "object",
+          "select": ["sword"],
+          "active": "sword",
+          "view": "above"
+        },
+        {
+          "text": "Hang it on the bone of the hand.",
+          "keys": ["Ctrl", "P"],
+          "model": "armed",
+          "mode": "pose",
+          "select": ["hand_r", "hand_r_tip"],
+          "main": true
+        },
+        {
+          "text": "Swing the arm.",
+          "keys": ["R"],
+          "model": "strike",
+          "mode": "pose",
+          "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip"],
+          "view": "front"
+        }
+      ],
+      "how": "What is hard hangs on one bone: weapons, helmets, armor. What bends gets weights. In a game engine you can then take the sword away and give the hand another one.",
+      "key": "Ctrl + P",
+      "step": "s9"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The body does not move with the bones.",
+      "fix": "The order was wrong or you chose Object in the menu. Click the body, hold Shift and click the bones. Press Ctrl + P and choose With Automatic Weights again."
+    },
+    {
+      "problem": "Blender says: Bone Heat Weighting: failed to find solution for one or more bones.",
+      "fix": "The mesh has points in one place or faces inside. In Edit Mode of the body, press A, then M and choose By Distance. Then bind it again."
+    },
+    {
+      "problem": "A part of the body stays where it is and becomes very long.",
+      "fix": "Its points follow no bone. Press Ctrl + Z until the body is not bound, check that it is one clean mesh, and bind it again."
+    },
+    {
+      "problem": "The body moves twice as far as the bones.",
+      "fix": "It has two Armature modifiers, because you bound it two times. In the tab with the blue wrench, delete one of them."
+    },
+    {
+      "problem": "Ctrl + P in Pose Mode has no effect on the sword.",
+      "fix": "The sword was not selected. In Object Mode, click the sword first, then hold Shift and click a bone. Then go to Pose Mode and click only the bone, without the sword."
+    },
+    {
+      "problem": "You can't turn a bone, only the whole skeleton.",
+      "fix": "You are in Object Mode. Click a bone and press Ctrl + Tab."
+    },
+    {
+      "problem": "The pose is gone and the numbers of the bones are still there.",
+      "fix": "In the green Data tab of the armature, Rest Position is on. Click Pose Position."
+    }
+  ],
+  "exercise": "Now get the fighter ready for a fight. Go on in the same file, or load the starter file in a new one. The body is bound to the bones and the sword hangs on Hand.R, as in the steps. Put the shield at the outside of the left lower arm and hang it on Lower Arm.L. Then make a fighting stance: turn at least six bones by 10 degrees or more. The sword is ready to hit, the shield covers the body, and the legs stand apart. When you are done, press Check my work.",
+  "exerciseModel": "own",
+  "checks": [
+    {
+      "rule": "follows_rig",
+      "label": "The body follows the bones, with every point",
+      "rig": "Rig",
+      "name": "Fighter",
+      "hint": "In Object Mode, click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. If there is an Armature modifier from an earlier try, delete it first."
+    },
+    {
+      "rule": "hangs_on_bone",
+      "label": "The sword hangs on Hand.R",
+      "rig": "Rig",
+      "name": "Sword",
+      "bone": "Hand.R",
+      "within": 0.05,
+      "hint": "In Object Mode, click the sword, hold Shift and click a bone. Go to Pose Mode, click Hand.R, press Ctrl + P and choose Bone. The grip must be in the glove before you do it."
+    },
+    {
+      "rule": "hangs_on_bone",
+      "label": "The shield hangs on Lower Arm.L",
+      "rig": "Rig",
+      "name": "Shield",
+      "bone": "Lower Arm.L",
+      "within": 0.15,
+      "hint": "Put the shield at the outside of the left lower arm first. Then hang it on Lower Arm.L in the same way as the sword on Hand.R."
+    },
+    {
+      "rule": "bones_posed",
+      "label": "At least six bones are turned for the stance",
+      "rig": "Rig",
+      "count": 6,
+      "degrees": 10,
+      "hint": "In Pose Mode, turn bones with R. Count both arms, the back, the head and the legs. If the fighter stands in the rest pose, click Pose Position in the green Data tab."
+    }
+  ],
+  "selfCheck": [
+    {
+      "ask": "Does the fighter stand, or does it seem to fall over?",
+      "fix": "The head should be between the two feet when you look from the front. Turn one leg forward and the other one back by the same amount."
+    },
+    {
+      "ask": "Can you read the pose as a black shape?",
+      "fix": "Sword and shield should stick out of the shape of the body. Turn the arm with the sword away from the body."
+    },
+    {
+      "ask": "Do the elbows and knees bend the right way?",
+      "fix": "An elbow bends to the front and a knee to the back, as your own. Press R, then X, and turn the lower leg or the lower arm to the other side."
+    },
+    {
+      "ask": "Do both sides of the body do something different?",
+      "fix": "The same pose left and right looks stiff. Turn Chest and Spine a little to one side, and Head back to the enemy."
+    }
+  ],
+  "hints": [
+    "Place the shield before you hang it on the bone. The arm should be in its rest pose for that, so press A and Alt + R in Pose Mode first.",
+    "In Object Mode, click the shield. Turn it with R, then Y, 50, and move it with G until its back touches the outside of the left lower arm. Then select it, add the bones with Shift, go to Pose Mode, click Lower Arm.L and press Ctrl + P, then Bone.",
+    "For the stance in the picture, turn with R, an axis and a number: Spine Z 12, Chest Z 10, Head Z -22. Upper Arm.R Y 45, then Z 35. Lower Arm.R Y 50. Upper Arm.L Y 10, then Z -55. Lower Arm.L Z -60. Upper Leg.L X -28, Lower Leg.L X 32. Upper Leg.R X 16, Lower Leg.R X 14."
+  ],
+  "cards": [
+    {
+      "q": "What do you click first when you bind a body to its bones?",
+      "a": "The body. The bones come last, because the active object becomes the parent"
+    },
+    {
+      "q": "What is a weight?",
+      "a": "How much a point of the mesh follows a bone, from 0 to 1"
+    },
+    {
+      "q": "Which keys clear all turns of a pose?",
+      "a": "A, then Alt + R in Pose Mode"
+    },
+    {
+      "q": "How do you hang a sword on a hand?",
+      "a": "Ctrl + P, then Bone, in Pose Mode with the bone of the hand active"
+    },
+    {
+      "q": "Why does a sword get no weights?",
+      "a": "It must not bend. It follows one bone as a whole"
+    },
+    {
+      "q": "How do you turn a bone around the X axis of the world?",
+      "a": "R, then X"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Bones are judged in their rest pose, as Edit Mode shows them, except by the rule
 of the armature the new bones are only in `edit_bones`, so they are read from there.
 """
 
+import math
+
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -167,6 +169,85 @@ def bone_ends(context, rig: str, name: str, ends: dict[str, list[float]]) -> Res
     return OK
 
 
+def _deforming(context, rig: str) -> set:
+    """The names of the bones that move a mesh."""
+    return {bone.name for bone in _bones(context, rig)[0].values() if bone.deforms}
+
+
+def follows_rig(context, rig: str, name: str) -> Result:
+    """The mesh must have an Armature modifier for this armature, and every point must follow a bone of it at least a little."""
+    _found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    problem = rules.not_a_mesh(context, name)
+    if problem:
+        return False, problem
+    obj, armature = context.scene.objects[name], context.scene.objects[rig]
+    modifiers = [modifier for modifier in obj.modifiers if modifier.type == "ARMATURE"]
+    ours = [modifier for modifier in modifiers if modifier.object is armature]
+    if not ours:
+        if not modifiers:
+            return False, f'"{name}" has no Armature modifier'
+        other = modifiers[0].object
+        return False, f'The Armature modifier of "{name}" is for {_listed([other.name]) if other else "no object"}, needs "{rig}"'
+    if len(modifiers) > 1:
+        return False, f'"{name}" has {len(modifiers)} Armature modifiers, needs 1'
+    if not ours[0].show_viewport:
+        return False, f'The Armature modifier of "{name}" is switched off'
+    loose = sum(not follows for follows in _weights(context, obj, rig))
+    if loose:
+        return False, f"{loose} point{'' if loose == 1 else 's'} of {len(obj.data.vertices)} follow{'s' if loose == 1 else ''} no bone"
+    return OK
+
+
+def _weights(context, obj, rig: str, least: float = 0.001) -> list[dict]:
+    """For each point of a mesh, how much it follows each bone, by name. In Edit Mode it is what the mesh had before."""
+    bones = _deforming(context, rig)
+    names = {group.index: group.name for group in obj.vertex_groups if group.name in bones}
+    return [{names[entry.group]: entry.weight for entry in vert.groups if entry.group in names and entry.weight > least} for vert in obj.data.vertices]
+
+
+def hangs_on_bone(context, rig: str, name: str, bone: str, within: float | None = None) -> Result:
+    """The object must be the child of one bone. With `within`, some of it must be at most that many meters from the bone."""
+    problem = bones_exist(context, rig, [bone])
+    if not problem[0]:
+        return problem
+    obj = context.scene.objects.get(name)
+    if obj is None:
+        return rules.object_exists(context, name)
+    armature = context.scene.objects[rig]
+    if obj.parent is not armature:
+        return False, f'"{name}" hangs on {_listed([obj.parent.name]) if obj.parent else "nothing"}, needs the bone "{bone}" of "{rig}"'
+    if obj.parent_type != "BONE":
+        return False, f'"{name}" hangs on all of "{rig}" and not on one bone'
+    if obj.parent_bone != bone:
+        return False, f'"{name}" hangs on the bone "{obj.parent_bone}", needs "{bone}"'
+    if within is not None and obj.type == "MESH":
+        posed = armature.pose.bones[bone]
+        head, tail = (armature.matrix_world @ end for end in (posed.head, posed.tail))
+        points = [obj.matrix_world @ vert.co for vert in obj.data.vertices]
+        tree = BVHTree.FromPolygons(points, [face.vertices for face in obj.data.polygons])
+        # Along the bone, so that a hand may hold a stick anywhere.
+        off = min(tree.find_nearest(head.lerp(tail, step / 8))[3] for step in range(9))
+        if off > within:
+            return False, f'"{name}" is {off:.2f} m away from the bone "{bone}", needs at most {within:g} m'
+    return OK
+
+
+def bones_posed(context, rig: str, count: int, degrees: float = 10) -> Result:
+    """At least `count` bones must be turned away from their rest pose by `degrees` or more."""
+    _found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    obj = context.scene.objects[rig]
+    turned = [bone.name for bone in obj.pose.bones if math.degrees(bone.matrix_basis.to_quaternion().angle) % 360 >= degrees]
+    if obj.data.pose_position == "REST":
+        return False, f'"{rig}" shows its rest position, so nobody sees the pose'
+    if len(turned) >= count:
+        return OK
+    return False, f"{len(turned) or 'No'} bone{' is' if len(turned) == 1 else 's are'} turned by {degrees:g} degrees or more, needs {count}"
+
+
 def no_armature(context, name: str) -> bool:
     """Whether there is no armature with this name and with bones. Then a rule for its bones has nothing to judge."""
     return _bones(context, name)[1] is not None
@@ -179,5 +260,8 @@ RIG_RULES = {
     "bones_mirrored": bones_mirrored,
     "bones_inside": bones_inside,
     "bone_ends": bone_ends,
+    "follows_rig": follows_rig,
+    "hangs_on_bone": hangs_on_bone,
+    "bones_posed": bones_posed,
 }
 rules.RULES |= RIG_RULES

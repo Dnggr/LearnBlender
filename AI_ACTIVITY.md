@@ -557,3 +557,5 @@ Tested:
 - Lesson 6-01, armatures: a skeleton of 19 bones inside the fire fighter. The exercise is a bone for the flame.
 - The viewer can show bones over the body, Pose Mode and Weight Paint.
 - The checker has a second file of rules, `rig_rules.py`: `armature_exists`, `bones_exist`, `bone_parents`, `bones_mirrored`, `bones_inside`, `bone_ends`.
+- Lesson 6-02, parenting: the body is bound with automatic weights, the sword and the shield hang on one bone each. The exercise is a fighting stance.
+- Three rules: `follows_rig`, `hangs_on_bone`, `bones_posed`. The viewer has dashes only for bones that are still to be made.

@@ -303,7 +303,7 @@ Blender coordinates, in metres:
 
 - A build with bones has `rig` in build.json: the names of the armature and of the body in Object Mode, and the groups of faces that are bones. A bone is a small mesh, as Blender draws it: a pyramid and a ball at its tip. `solutions/rigging.py` makes them from the armature of each stage, and takes the body as its modifiers leave it.
 - `web/src/lib/rig.ts` splits such a build into the body and the bones. `rigged.ts` draws them with two copies of the same model code. The bones come last and get a small part of the depth in front of everything, so they lie over the body as with In Front in Blender.
-- With a rig, a step in Edit Mode or Pose Mode selects bones. A selected bone is orange in Edit Mode and blue in Pose Mode. The body has no lines, and only bones have dashes.
+- With a rig, a step in Edit Mode or Pose Mode selects bones. A selected bone is orange in Edit Mode and blue in Pose Mode. The body has no lines. Dashes show only bones that are still to be made, not bones that will be turned.
 - `weights` in build.json says how much each point follows a bone, for a step in Weight Paint. The shader has Blender's colors, from blue to red.
 - The rules are in `extension/blearn/rig_rules.py`, because `rules.py` is long. The checker loads both. A rule for bones gets the armature as `rig` and the mesh as `name`. Bones are read from `edit_bones` in Edit Mode, and always in the rest pose.
 - Blender does not number the points of the fighter the same way each time it is built. So `rigging.add_body` builds it once and copies it.

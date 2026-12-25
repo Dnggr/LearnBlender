@@ -29,6 +29,9 @@ PARENTS = {
 }
 MATERIALS = {fighter.SHIRT: "Shirt", fighter.TROUSERS: "Trousers", fighter.LEATHER: "Leather", fighter.SKIN: "Skin", fighter.FIRE: "Fire", fighter.LIGHT: "Eyes"}
 LOOSE = ("Upper Leg.L", "Upper Leg.R")
+# The bone that the exercise of 6-01 adds.
+FLAME = "Flame"
+PARENTS[FLAME] = HEAD
 
 
 def skeleton(plan=fighter.FIGHTER) -> dict:
@@ -48,7 +51,8 @@ def skeleton(plan=fighter.FIGHTER) -> dict:
     hip, knee = Vector((side, 0, low - 0.02)), Vector((side, -0.02, low - plan["leg"][0] - plan["leg"][1]))
     ankle, toes = Vector((side, 0, plan["boot"] - 0.04)), Vector((side + 0.02, -0.17, 0.03))
     points = [Vector((0, 0, z)) for z in (low + 0.03, low + 0.16, low + 0.32, top - 0.02, above + 0.03, crown)]
-    ends = {name: (points[number], points[number + 1]) for number, name in enumerate(MIDDLE)}
+    back = sum(plan["flame_back"])
+    ends = {FLAME: (points[5], points[5] + Vector((0, 0.75 * back, 0.86 * sum(plan["flame"])))), **{name: (points[number], points[number + 1]) for number, name in enumerate(MIDDLE)}}
     for names, line in ((ARM, (points[3], shoulder, elbow, wrist, fist)), (LEG, (hip, knee, ankle, toes))):
         for number, name in enumerate(names):
             ends[f"{name}.L"] = line[number], line[number + 1]
@@ -148,6 +152,62 @@ class editing:
 
     def __exit__(self, *_error):
         bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def add_prop(name: str, points: list, faces: list, color: str, metallic: float = 0.0):
+    """A thing that the fighter carries, in one color."""
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(points, [], faces)
+    mesh.update()
+    material = bpy.data.materials.new(name)
+    shader = material.node_tree.nodes["Principled BSDF"]
+    shader.inputs["Base Color"].default_value = common.linear_of(color)
+    shader.inputs["Metallic"].default_value = metallic
+    shader.inputs["Roughness"].default_value = 0.5
+    mesh.materials.append(material)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def _box(low, high, taper=1.0):
+    """The points and faces of a box. `taper` makes its upper end smaller."""
+    middle = [(a + b) / 2 for a, b in zip(low, high)]
+    points = [
+        (*(middle[axis] + ((low, high)[pick[axis]][axis] - middle[axis]) * (taper if pick[2] else 1) for axis in (0, 1)), (low, high)[pick[2]][2])
+        for pick in ((x, y, z) for z in (0, 1) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1)))
+    ]
+    return points, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+
+
+def add_sword():
+    """A sword with its origin in the grip. It points along its own Z."""
+    points, faces = [], []
+    for low, high, taper in (((-0.018, -0.018, -0.1), (0.018, 0.018, 0.09), 1), ((-0.1, -0.022, 0.09), (0.1, 0.022, 0.125), 1), ((-0.036, -0.011, 0.125), (0.036, 0.011, 0.72), 0.75), ((-0.027, -0.00825, 0.72), (0.027, 0.00825, 0.8), 0.08)):
+        own, sides = _box(low, high, taper)
+        faces += [tuple(len(points) + vertex for vertex in face) for face in sides]
+        points += own
+    return add_prop("Sword", points, faces, "#C2C7CF", 0.0)
+
+
+def add_shield():
+    """A round shield with its origin at the back, where the arm is. Its front looks along its own Z."""
+    rings = [(0.24, 0.02), (0.25, 0.045), (0.12, 0.07)]
+    points = [(radius * math.cos(math.tau * side / 10), radius * math.sin(math.tau * side / 10), z) for radius, z in rings for side in range(10)] + [(0, 0, 0.02), (0, 0, 0.09)]
+    faces = [(start + side, start + (side + 1) % 10, start + 10 + (side + 1) % 10, start + 10 + side) for start in (0, 10) for side in range(10)]
+    faces += [(30, (side + 1) % 10, side) for side in range(10)] + [(20 + side, 20 + (side + 1) % 10, 31) for side in range(10)]
+    return add_prop("Shield", points, faces, "#A97B32", 0.0)
+
+
+def hang(thing, rig, bone: str):
+    """Ctrl + P > Bone in Pose Mode: the thing keeps its place and follows one bone."""
+    facts.click(thing)
+    rig.select_set(True)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="POSE")
+    rig.data.bones.active = rig.data.bones[bone]
+    bpy.ops.object.parent_set(type="BONE")
+    bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def bind(body, rig):

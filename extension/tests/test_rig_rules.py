@@ -144,6 +144,70 @@ class RigRuleTests(unittest.TestCase):
         self.check("bone_ends", 'There is no bone named "Toe"', rig=RIG, name="Body", ends={"Toe": [0, 0.1]})
         self.check("bone_ends", 'The tip of "Hips" is too high', rig=RIG, name="Body", ends={"Hips": [0.2, 0.3]})
 
+    def bound(self):
+        obj, body = rig(), block()
+        click(body)
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+        return obj, body
+
+    def test_follows_rig(self):
+        obj, body = self.bound()
+        self.check("follows_rig", rig=RIG, name="Body")
+        body.modifiers[0].show_viewport = False
+        self.check("follows_rig", 'The Armature modifier of "Body" is switched off', rig=RIG, name="Body")
+        body.modifiers[0].show_viewport = True
+        body.modifiers.new("Two", "ARMATURE").object = obj
+        self.check("follows_rig", '"Body" has 2 Armature modifiers', rig=RIG, name="Body")
+        body.modifiers.remove(body.modifiers[0])
+        body.modifiers[0].object = None
+        self.check("follows_rig", 'The Armature modifier of "Body" is for no object, needs "Rig"', rig=RIG, name="Body")
+        body.modifiers[0].object = obj
+        for group in body.vertex_groups:
+            group.remove([0])
+        self.check("follows_rig", "1 point of 8 follows no bone", rig=RIG, name="Body")
+        body.modifiers.clear()
+        self.check("follows_rig", '"Body" has no Armature modifier', rig=RIG, name="Body")
+
+    def test_weights_of_a_bone_that_moves_nothing_do_not_count(self):
+        obj, _body = self.bound()
+        for bone in obj.data.bones:
+            bone.use_deform = False
+        self.check("follows_rig", "8 points of 8 follow no bone", rig=RIG, name="Body")
+
+    def test_hangs_on_bone(self):
+        obj, ball = rig(), block((0.1, 0.1, 0.1), (0.2, 0, 0.5), "Ball")
+        self.check("hangs_on_bone", '"Ball" hangs on nothing, needs the bone "Leg.L" of "Rig"', rig=RIG, name="Ball", bone="Leg.L")
+        ball.parent = obj
+        self.check("hangs_on_bone", '"Ball" hangs on all of "Rig"', rig=RIG, name="Ball", bone="Leg.L")
+        place = ball.matrix_world.copy()
+        ball.parent_type, ball.parent_bone = "BONE", "Leg.L"
+        bpy.context.view_layer.update()
+        ball.matrix_world = place
+        bpy.context.view_layer.update()
+        self.check("hangs_on_bone", rig=RIG, name="Ball", bone="Leg.L", within=0.06)
+        self.check("hangs_on_bone", '"Ball" hangs on the bone "Leg.L", needs "Leg.R"', rig=RIG, name="Ball", bone="Leg.R")
+        self.check("hangs_on_bone", 'There is no bone named "Arm"', rig=RIG, name="Ball", bone="Arm")
+        obj.pose.bones["Leg.L"].rotation_quaternion = (0.7, 0.7, 0, 0)
+        bpy.context.view_layer.update()
+        self.check("hangs_on_bone", rig=RIG, name="Ball", bone="Leg.L", within=0.06)
+        ball.location.x += 1
+        bpy.context.view_layer.update()
+        self.check("hangs_on_bone", '"Ball" is ', rig=RIG, name="Ball", bone="Leg.L", within=0.06)
+
+    def test_posed(self):
+        obj = rig()
+        self.check("bones_posed", "No bones are turned by 10 degrees or more, needs 1", rig=RIG, count=1)
+        obj.pose.bones["Leg.L"].rotation_mode = "XYZ"
+        obj.pose.bones["Leg.L"].rotation_euler.x = 0.5
+        obj.pose.bones["Leg.R"].rotation_quaternion = (0.999, 0.04, 0, 0)
+        bpy.context.view_layer.update()
+        self.check("bones_posed", rig=RIG, count=1)
+        self.check("bones_posed", "1 bone is turned by 10 degrees or more, needs 2", rig=RIG, count=2)
+        obj.data.pose_position = "REST"
+        self.check("bones_posed", '"Rig" shows its rest position', rig=RIG, count=1)
+
     def test_no_hint_without_an_armature(self):
         check = {"rule": "bones_exist", "label": "Bones", "rig": RIG, "bones": ["Hips"], "hint": "Rename it."}
         self.assertEqual(checker.run_checks(bpy.context, {"checks": [check]})[0]["hint"], "")
