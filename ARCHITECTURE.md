@@ -162,6 +162,16 @@ Blender coordinates, in metres:
 - The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
 - The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
 
+## Block, log and stone geometry for 2-09
+
+Blender coordinates, in metres:
+
+- The starter holds one mesh, `Block`: 1.2 long (X), 0.4 wide and 0.4 high, standing on the grid, with six faces and no modifier.
+- The steps give it a Subdivision Surface modifier at level 2, shade it smooth and cut two lines round X, 0.06 from each end: first the one at +X, which faces the learner. The exercise asks for a `Stone`: the same block with two level lines, 0.05 under the top and 0.05 above the underside.
+- `build.json` holds one mesh with two parts. The cage is the learner's mesh: the block with both lines, 16 points and 14 faces. The surface is what the modifier makes of that cage at level 2: 224 faces. A line that is not cut yet is folded onto the end it will lie close to, and the surface of that strip has no area. In `block` the whole surface is folded into one point. `stone` is the same mesh with X, Y and Z changed in a circle, so the lines run round Z.
+- The shapes are `block`, `sub1`, `sub2`, `smooth`, `mid`, `one`, `second`, `log` and `stone`. The solution script takes each from the real object at that step and proves that the faces with area are exactly the ones Blender's modifier makes. `sub1` is level 1: each of Blender's 24 faces is drawn as four quarters that lie flat in it.
+- The surface is in `byModifier` and the cage in `cage` for every shape but `block` (see Build data), and the shapes from `smooth` on are in `smooth`.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -184,6 +194,8 @@ Blender coordinates, in metres:
 - For a bevel, make one edge group of every edge of the finished strip's faces: the long sides, the ends and any edges between segments. In the shape before the bevel it shows as the original edge, and after it as the selected strip, without changing `select`. One long side alone stays a line, and the strip's faces show nothing before the bevel.
 - Edge and vertex groups may overlap and don't have to cover the mesh. A name is used only once among the three kinds, because a lesson names a group without saying its kind. In a shape where a part is folded, its edges and vertices are found where they lie.
 - `byModifier` is optional and maps the name of a shape to the groups of faces that a modifier makes in it: `{ "mirrored": ["copy_grip"] }`. They are faces like the others, with their own vertices, so they fold and blend the same way. In an Edit Mode step the viewer draws them as Blender does: shaded, without lines or points, and never orange. An edge they share with the learner's mesh keeps its line. In Object Mode they look like the rest. A step or an action can't `select` them in that shape. A shape that is not named has them as mesh, so the same faces become selectable in the shape after Apply. A lesson without modifiers has no such key.
+- `cage` is optional and goes with `byModifier`. It maps the name of a shape to the groups of faces that are the learner's mesh under a surface that a modifier makes of it, as Subdivision Surface does: `{ "log": ["cage_ends", "cage_sides"] }`. The viewer never fills these faces. In Edit Mode it draws their lines and points over the surface, and they are what a step selects. In Object Mode it draws nothing of them, and the surface has no lines. The dashed lines of the goal and the arrows leave the surface out. A shape that is not named has these faces as an ordinary mesh.
+- `smooth` is optional and lists the shapes that are shaded smooth. The viewer then lights each point with the mean of the faces round it. Between a flat and a smooth shape the shading blends.
 
 ### Paints
 
@@ -336,6 +348,7 @@ What a tap does:
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
+- `subdivision_modifier`, `shaded_smooth`, `faces_at_most`, `tight_ends` and `round_sides` are for a mesh under a Subdivision Surface modifier (lesson 2-09). The first wants exactly one, switched on, Catmull-Clark, with Levels Viewport from `min_levels` to `max_levels` and Render the same or higher, up to `max_levels`. `faces_at_most` counts the faces of the mesh itself, so it fails a mesh whose modifier was applied. `tight_ends` and `round_sides` measure the surface the modifiers make, in the object's own axes. `tight_ends` cuts it at a tenth of its size from each end of `axis` and compares the area of that cut with the outline seen along `axis`: a flat end with a tight edge fills at least 0.9 of it, a dome far less. `round_sides` compares that outline with the smallest rectangle round it, turned any way: an oval fills 0.79 of it, a shape with corners nearly all, and the rule passes up to 0.9.
 
 ## What the browser remembers
 
