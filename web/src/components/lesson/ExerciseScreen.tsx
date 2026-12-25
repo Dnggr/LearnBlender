@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { Lesson } from "@/lib/lessons";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
@@ -20,7 +20,7 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
   const hintList = useRef<HTMLOListElement>(null);
   const asked = useRef(false);
   // The button moves down below the new hint, and the focus with it. So the hint gets the focus, which also reads it out.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!asked.current) return;
     asked.current = false;
     (hintList.current?.lastElementChild as HTMLElement | null)?.focus();
