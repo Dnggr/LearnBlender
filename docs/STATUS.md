@@ -67,20 +67,30 @@ Text and checkers:
 
 ## On branch `claude/peaceful-tesla-30c405`, not on main yet
 
-Made on 2026-12-25, on top of the work above. 65 root tests, 805 web tests and 710 extension tests on Blender 5.2.6 pass.
+Made on 2026-12-25, on top of the work above. 66 root tests, 872 web tests and 751 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 28 lessons.
 
-Lessons (24 in all now; levels 1, 2 and 3 are complete):
+Lessons (28 in all now; levels 1 to 4 are complete):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
 - [x] Lesson 3-06, baking: a stool, 20 steps
 - [x] Lesson 3-07, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
+- [x] Lesson 4-01, three-point lighting, 20 steps, 17 checks
+- [x] Lesson 4-02, the camera, 14 steps, 8 checks
+- [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
+- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 11 steps, 22 checks
 
 Viewer:
 
 - [x] A picture on a model, laid by its UV map (`images`, `uvs`; used from 3-04 on)
 - [x] A step can offer a picture to download (`download`)
 - [x] The mode "Texture Paint" (`mode: "paint"`)
+- [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
+
+Extension:
+
+- [x] Load starter file makes the camera of a starter the one that renders
+- [x] The checker mistakes that were listed here before are fixed, except those that are still under "Known bugs"
 
 ## Known bugs
 
@@ -135,8 +145,10 @@ Viewer:
 
 Lessons:
 
-- [ ] Levels 4 to 8 (the viewer cannot show lights, sculpting, rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
+- [ ] Levels 5 to 8 (the viewer cannot show sculpting, rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
+
+- [ ] A place where the learner puts their own render beside the one of the lesson (`PLAN.md` calls it a side-by-side self-check, phase 4). The render of the exercise is on the page now, without the learner's own next to it
 
 Checks nobody has done:
 
@@ -286,5 +298,29 @@ Lesson 3-06, baking:
 Lesson 3-07, the level 3 project:
 
 - [ ] The whole plan done by hand gives 18 of 18; the same with the brazier of lesson 2-11
+
+Lesson 4-01, three-point lighting. The numbers and the light are proved by renders, the clicks are not:
+
+- [ ] After Load starter file, Numpad 0 looks through the camera; the lamps show their line and their square
+- [ ] Shift + T over the brazier turns the selected lamp to the place of the click, and the click ends it
+- [ ] The Data tab is a green lamp for a light; Temperature has a tick box, and Color is called Tint after that
+- [ ] The camera icon in the Outliner's funnel, as the last mistake says
+
+Lesson 4-02, the camera:
+
+- [ ] Camera to View under Lock in the View tab; orbiting then moves the camera
+- [ ] Composition Guides are inside Viewport Display; Thirds shows its lines in the camera view
+- [ ] The Focus on Object field lets you pick Brazier; F-Stop is under Aperture
+
+Lesson 4-03, EEVEE and Cycles:
+
+- [ ] The top of the render window shows the samples; how long 128 samples take on a PC with and without a graphics card
+- [ ] Cycles Render Devices in the Preferences, and Device after that. The machine used here has no graphics card
+- [ ] Shift + Alt + S over the render opens the file window with .png and RGBA chosen; Send to site gets 10 of 10
+
+Lesson 4-04, the level 4 project:
+
+- [ ] The whole plan done by hand gives 22 of 22
+- [ ] The same with the brazier of lesson 3-07 in place of the starter's
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

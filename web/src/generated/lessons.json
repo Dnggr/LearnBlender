@@ -28617,5 +28617,610 @@
         "a": "A .jpg can't keep empty parts, so they turn black"
       }
     ]
+  },
+  {
+    "id": "4-04-portfolio",
+    "level": 4,
+    "order": 4,
+    "title": "Project: a portfolio render of the brazier",
+    "manual": "https://docs.blender.org/manual/en/5.2/render/index.html",
+    "why": "You modeled a brazier, cut it open, painted it and lit it. Now all of that goes into one picture that you can show. For people who hire artists, a few good pictures count more than a long list of skills.",
+    "goal": {
+      "model": "lit",
+      "caption": "A brazier at night, ready for a portfolio.",
+      "render": {
+        "file": "final.webp",
+        "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+      }
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp. Stuck? Lesson 4-01.",
+        "key": "N",
+        "menu": "World tab > Surface > Strength",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "First decide what the picture is about, before you place anything. Here it is the fire: a brazier at night. So the coals are the brightest and the warmest thing. All other light is weak and cold, like the moon. Say it in one sentence for each picture you make. Then every choice after it is easy.",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Add a camera. Set Location X to 2.2, Y to -3.8 and Z to 2.2. Set Rotation X to 72, Y to 0 and Z to 30. In the Data tab, set Focal Length to 85 mm. In the Output tab, set Resolution X to 1080 and Y to 1350. The camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
+        "key": "Shift + A",
+        "menu": "Add > Camera",
+        "model": "camera",
+        "mode": "object",
+        "select": [
+          "camera"
+        ],
+        "active": "camera"
+      },
+      {
+        "id": "s4",
+        "text": "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Press Numpad 0, then Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
+        "key": "Numpad 0, Z",
+        "menu": "Render tab > Render Engine > Cycles",
+        "model": "camera",
+        "mode": "object",
+        "render": {
+          "file": "fire.webp",
+          "label": "A black picture. Only the coals glow, and they light the bowl from inside"
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Now the moon. Add an area light and name it Key. Set Location X to -2, Y to -2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to -45. In the Data tab, set Power to 50 W and Size to 1 m. Tick Temperature and set Temperature to 9000. It is weak on purpose: with 150 W the fire would not look bright any more. Stuck? Lesson 4-01.",
+        "key": "Shift + A",
+        "menu": "Add > Light > Area",
+        "model": "key",
+        "mode": "object",
+        "select": [
+          "key"
+        ],
+        "active": "key",
+        "render": {
+          "file": "key.webp",
+          "label": "Cold light from the left shows the brazier and the crate"
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Add an area light and name it Fill. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50. Set Power to 8 W and Size to 2 m. Tick Temperature and set Temperature to 4000. This light is a little warm, as if it came from the fire.",
+        "key": "Shift + A",
+        "menu": "Add > Light > Area",
+        "model": "fill",
+        "mode": "object",
+        "select": [
+          "fill"
+        ],
+        "active": "fill",
+        "render": {
+          "file": "fill.webp",
+          "label": "The right side of the brazier is not black any more"
+        }
+      },
+      {
+        "id": "s7",
+        "text": "Add an area light and name it Rim. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145. Set Power to 200 W and Size to 0.5 m. Tick Temperature and set Temperature to 9000. At night the rim light may be strong. It draws the edge between a dark model and a dark wall.",
+        "key": "Shift + A",
+        "menu": "Add > Light > Area",
+        "model": "lit",
+        "mode": "object",
+        "select": [
+          "rim"
+        ],
+        "active": "rim",
+        "render": {
+          "file": "rim.webp",
+          "label": "Blue light on the edges of the bowl, the stem and the foot"
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 2. The crate gets a little blurry. You still see what it is, and that is enough. Stuck? Lesson 4-02.",
+        "menu": "Data tab > Depth of Field",
+        "model": "lit",
+        "mode": "object",
+        "select": [
+          "camera"
+        ],
+        "active": "camera",
+        "render": {
+          "file": "blur.webp",
+          "label": "The brazier is sharp, and the crate behind it is a little blurry"
+        }
+      },
+      {
+        "id": "s9",
+        "text": "A new trick for the end. In the Render tab, open Color Management. Choose Medium High Contrast beside Look. Dark parts get darker, and the colors get stronger. It works on the finished picture, so you don't wait for it.",
+        "menu": "Render tab > Color Management > Look",
+        "model": "lit",
+        "mode": "object",
+        "render": {
+          "file": "final.webp",
+          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Do a quick test before the real render. In the Output tab, set the percentage under Resolution to 50. The render is four times as fast. Press F12 and look at it from far away. Is the fire the first thing you see? Is there a bright spot that pulls your eye away? Change it now.",
+        "key": "F12",
+        "menu": "Output tab > Format > Resolution > %",
+        "model": "lit",
+        "mode": "object",
+        "render": {
+          "file": "final.webp",
+          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Set the percentage back to 100. Press Ctrl + S and save the Blender file. Press F12 and wait for the render. In its window, press Shift + Alt + S, go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
+        "key": "Ctrl + S, F12",
+        "menu": "Image > Save As",
+        "model": "lit",
+        "mode": "object",
+        "render": {
+          "file": "final.webp",
+          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        }
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "coals",
+        "label": "Coals",
+        "at": [
+          -0.1199,
+          0.0256,
+          1.1409
+        ],
+        "models": [
+          "start",
+          "camera",
+          "key",
+          "fill",
+          "lit"
+        ],
+        "faces": [
+          "embers"
+        ],
+        "how": "The coals are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
+        "menu": "Material tab > Emission",
+        "step": "s2"
+      },
+      {
+        "id": "camera",
+        "label": "Camera",
+        "at": [
+          2.3427,
+          -4.0471,
+          2.2927
+        ],
+        "models": [
+          "camera",
+          "key",
+          "fill",
+          "lit"
+        ],
+        "faces": [
+          "camera"
+        ],
+        "make": [
+          {
+            "text": "Add a camera, and set its Location and Rotation.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "camera",
+            "mode": "object",
+            "select": [
+              "camera"
+            ],
+            "active": "camera",
+            "main": true
+          }
+        ],
+        "how": "It is just high enough to look into the bowl. A lower camera would hide the coals, and then the picture has no subject.",
+        "key": "Shift + A",
+        "menu": "Add > Camera",
+        "step": "s3"
+      },
+      {
+        "id": "key",
+        "label": "Key light",
+        "at": [
+          -2.0145,
+          -2.0145,
+          2.5143
+        ],
+        "models": [
+          "key",
+          "fill",
+          "lit"
+        ],
+        "faces": [
+          "key"
+        ],
+        "make": [
+          {
+            "text": "Add the key light in front, to the left and above.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "key",
+            "mode": "object",
+            "select": [
+              "key"
+            ],
+            "active": "key",
+            "main": true
+          }
+        ],
+        "how": "Its cold blue is the opposite of the orange fire. Two colors that are opposites make both look stronger. Films use blue and orange all the time.",
+        "key": "Shift + A",
+        "menu": "Add > Light > Area",
+        "step": "s5"
+      },
+      {
+        "id": "fill",
+        "label": "Fill light",
+        "at": [
+          2.5185,
+          -2.0155,
+          1.5065
+        ],
+        "models": [
+          "fill",
+          "lit"
+        ],
+        "faces": [
+          "fill"
+        ],
+        "make": [
+          {
+            "text": "Add the fill light on the other side of the camera.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "fill",
+            "mode": "object",
+            "select": [
+              "fill"
+            ],
+            "active": "fill",
+            "main": true
+          }
+        ],
+        "how": "It is very weak, because the night should stay dark. It only makes sure that the dark side is not one black shape.",
+        "key": "Shift + A",
+        "menu": "Add > Light > Area",
+        "step": "s6"
+      },
+      {
+        "id": "rim",
+        "label": "Rim light",
+        "at": [
+          1.5117,
+          2.0168,
+          2.5143
+        ],
+        "models": [
+          "lit"
+        ],
+        "faces": [
+          "rim"
+        ],
+        "make": [
+          {
+            "text": "Add the rim light behind the brazier.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "lit",
+            "mode": "object",
+            "select": [
+              "rim"
+            ],
+            "active": "rim",
+            "main": true
+          }
+        ],
+        "how": "In a dark picture this is the most important lamp. Turn it off for a moment with the eye in the Outliner, and see how the brazier disappears in the wall.",
+        "key": "Shift + A",
+        "menu": "Add > Light > Area",
+        "step": "s7"
+      },
+      {
+        "id": "crate",
+        "label": "Crate",
+        "at": [
+          -0.931,
+          0.8375,
+          0.75
+        ],
+        "models": [
+          "start",
+          "camera",
+          "key",
+          "fill",
+          "lit"
+        ],
+        "faces": [
+          "crate"
+        ],
+        "how": "One simple thing behind the subject tells a small story: somebody uses this place. It stays dark and blurry, so it does not become the subject."
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The picture is nice, but you don't know where to look.",
+        "fix": "Too many things are bright. Turn off all lamps with the eye in the Outliner. Then turn them on one after another, and make each only as strong as it must be. The subject stays the brightest."
+      },
+      {
+        "problem": "The coals are white and not orange.",
+        "fix": "They are too bright for the picture. Click the brazier. In the Material tab, choose Embers and set the Strength under Emission lower."
+      },
+      {
+        "problem": "The picture is too dark on your phone.",
+        "fix": "Most people will see it on a phone. Give the key and the rim light a third more Power, or set Exposure under Color Management to 0.3."
+      },
+      {
+        "problem": "There are bright dots in the dark parts.",
+        "fix": "Denoise is off, or there are too few samples. Tick Denoise and set Max Samples to 256."
+      },
+      {
+        "problem": "The saved picture is small.",
+        "fix": "The percentage under Resolution is still at 50 from the test. Set it to 100, press F12 and save again."
+      }
+    ],
+    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop. These things must be true. The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it. The lens is 50 to 135 mm. Three lamps named Key, Fill and Rim light it, and no other lamp does. The picture is 1080 x 1350, made with Cycles and Denoise, and saved as a .png beside the Blender file. The rest is up to you: the angle, the colors, how dark it is, and what else stands there. Do you want to show the brazier you painted in lesson 3-07? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete one of the two crates, too.",
+    "exerciseModel": "own",
+    "exerciseRender": {
+      "file": "own.webp",
+      "label": "The same brazier in warm evening light from the right, seen from lower down"
+    },
+    "starter": "starter.blend",
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Brazier exists",
+        "name": "Brazier",
+        "mesh": true,
+        "shown": true,
+        "hint": "The brazier came with the starter file. If it is hidden, press Alt + H. If you use your own one, click it, press F2 and type Brazier."
+      },
+      {
+        "rule": "camera_active",
+        "label": "The scene has an active camera",
+        "hint": "Press Shift + A and choose Camera. Then press Ctrl + Numpad 0 with the mouse over the model."
+      },
+      {
+        "rule": "camera_lens",
+        "label": "The lens is 50 to 135 mm",
+        "at_least": 50,
+        "at_most": 135,
+        "hint": "Click the camera. In the Data tab, the green camera, set Focal Length to 85 mm. Then move the camera until the brazier fits."
+      },
+      {
+        "rule": "camera_frames",
+        "label": "The whole brazier is on the picture and fills 45 to 90% of it",
+        "name": "Brazier",
+        "fills": [
+          0.45,
+          0.9
+        ],
+        "hint": "Look through the camera with Numpad 0. If the brazier is too small, go closer. If it is cut off, go further away. You can tick Camera to View in the View tab of the sidebar and zoom."
+      },
+      {
+        "rule": "camera_clear",
+        "label": "Nothing stands between the camera and the brazier",
+        "name": "Brazier",
+        "hint": "Press Numpad 0 to look through the camera. Move what is in front of the brazier to the side, or move the camera."
+      },
+      {
+        "rule": "camera_focus",
+        "label": "The brazier is sharp and the background is blurry",
+        "name": "Brazier",
+        "f_stop": 4,
+        "hint": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 2."
+      },
+      {
+        "rule": "light_exists",
+        "label": "There is a light named Key",
+        "light": "Key",
+        "kinds": [
+          "AREA",
+          "SPOT",
+          "POINT"
+        ],
+        "hint": "Press Shift + A, choose Light > Area, press F2, type Key and press Enter. If it is hidden, click the eye on its line in the Outliner."
+      },
+      {
+        "rule": "light_from",
+        "label": "The key light stands to one side and above",
+        "light": "Key",
+        "on": "Brazier",
+        "side": "either",
+        "around": [
+          15,
+          100
+        ],
+        "raised": [
+          10,
+          70
+        ],
+        "hint": "Look at the scene from above with Numpad 7. The key light belongs on the side of the camera, but not right beside it. Move it to the left or to the right, and up."
+      },
+      {
+        "rule": "light_aimed",
+        "label": "The key light points at the brazier",
+        "light": "Key",
+        "on": "Brazier",
+        "hint": "Click Key in the Outliner. With the mouse over the brazier, press Shift + T and click the brazier."
+      },
+      {
+        "rule": "light_bright",
+        "label": "The key light is neither too weak nor too strong",
+        "light": "Key",
+        "on": "Brazier",
+        "at_least": 0.1,
+        "at_most": 4,
+        "hint": "Click Key in the Outliner. In the Data tab, set Power. For a lamp 3 m away, 50 W is good at night and 150 W is good for a bright picture."
+      },
+      {
+        "rule": "light_exists",
+        "label": "There is a light named Fill",
+        "light": "Fill",
+        "kinds": [
+          "AREA",
+          "SPOT",
+          "POINT"
+        ],
+        "hint": "Press Shift + A, choose Light > Area, press F2, type Fill and press Enter. If it is hidden, click the eye on its line in the Outliner."
+      },
+      {
+        "rule": "light_aimed",
+        "label": "The fill light points at the brazier",
+        "light": "Fill",
+        "on": "Brazier",
+        "hint": "Click Fill in the Outliner. With the mouse over the brazier, press Shift + T and click the brazier."
+      },
+      {
+        "rule": "light_weaker",
+        "label": "The fill light is weaker than the key light",
+        "light": "Fill",
+        "than": "Key",
+        "on": "Brazier",
+        "at_least": 0.03,
+        "at_most": 0.6,
+        "hint": "Click Fill in the Outliner and set Power in the Data tab. If both lamps are as far away, a quarter of the Power of the key is good."
+      },
+      {
+        "rule": "light_exists",
+        "label": "There is a light named Rim",
+        "light": "Rim",
+        "kinds": [
+          "AREA",
+          "SPOT",
+          "POINT"
+        ],
+        "hint": "Press Shift + A, choose Light > Area, press F2, type Rim and press Enter. If it is hidden, click the eye on its line in the Outliner."
+      },
+      {
+        "rule": "light_from",
+        "label": "The rim light stands behind the brazier and above it",
+        "light": "Rim",
+        "on": "Brazier",
+        "side": "either",
+        "around": [
+          110,
+          180
+        ],
+        "raised": [
+          10,
+          80
+        ],
+        "hint": "Look at the scene from above with Numpad 7. The rim light belongs on the other side of the brazier than the camera. Then move it up, higher than the brazier."
+      },
+      {
+        "rule": "light_aimed",
+        "label": "The rim light points at the brazier",
+        "light": "Rim",
+        "on": "Brazier",
+        "hint": "Click Rim in the Outliner. With the mouse over the brazier, press Shift + T and click the brazier."
+      },
+      {
+        "rule": "only_lights",
+        "label": "No other light shines, and the world is dark",
+        "lights": [
+          "Key",
+          "Fill",
+          "Rim"
+        ],
+        "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0. The glow of the coals does not count as a lamp."
+      },
+      {
+        "rule": "render_engine",
+        "label": "The render engine is Cycles",
+        "engine": "CYCLES",
+        "hint": "In the Render tab, click the field beside Render Engine and choose Cycles."
+      },
+      {
+        "rule": "render_samples",
+        "label": "Max Samples is 64 to 1024",
+        "at_least": 64,
+        "at_most": 1024,
+        "hint": "In the Render tab, open Sampling and then Render. Set Max Samples to 128."
+      },
+      {
+        "rule": "render_denoised",
+        "label": "Denoise is on",
+        "hint": "In the Render tab, open Sampling and then Render, and tick Denoise."
+      },
+      {
+        "rule": "render_size",
+        "label": "The picture is 1080 x 1350",
+        "width": 1080,
+        "height": 1350,
+        "hint": "In the Output tab, set Resolution X to 1080, Y to 1350 and the percentage under them to 100."
+      },
+      {
+        "rule": "picture_saved",
+        "label": "The picture is saved beside the Blender file",
+        "width": 1080,
+        "height": 1350,
+        "hint": "First save the Blender file with Ctrl + S. Then press F12. In the window with the render, choose Image > Save As, go to the same folder and save it as a .png. Then check again."
+      }
+    ],
+    "hints": [
+      "Say in one sentence what the picture is about. Then go in this order: camera, key, fill, rim, blur. Look at the picture after each one, and don't start the next before you like it.",
+      "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a grey morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",
+      "For an evening sun, start from the plan. Camera: Location -2.6, -3.7 and 1.1, then Rotation 84, 0 and -35. Key: Location 1.8, -2.4 and 1.6, Power 160 W, Size 0.4 m, Temperature 2800. Fill: Location -2.4, -2 and 2, Power 20 W, Temperature 10000. Rim: Location 0.6, 2.4 and 2.6, Power 160 W, Temperature 6500. Turn each lamp to the brazier: click it in the Outliner, press Shift + T with the mouse over the brazier and click the brazier. Then save, render and save the picture."
+    ],
+    "cards": [
+      {
+        "q": "What do you decide before you place a camera or a lamp?",
+        "a": "What the picture is about, in one sentence"
+      },
+      {
+        "q": "What should be the brightest thing in a picture?",
+        "a": "The subject, or the place where you want people to look"
+      },
+      {
+        "q": "Which two colors make each other stronger in many films?",
+        "a": "Blue and orange"
+      },
+      {
+        "q": "Which lamp matters most in a dark picture?",
+        "a": "The rim light. It separates a dark model from a dark background"
+      },
+      {
+        "q": "Where do you find Look with its contrast settings?",
+        "a": "Render tab > Color Management"
+      },
+      {
+        "q": "How do you make a fast test render?",
+        "a": "Output tab: set the percentage under Resolution to 50, and back to 100 for the real one"
+      },
+      {
+        "q": "Which key turns a selected lamp to the place that you click?",
+        "a": "Shift + T"
+      },
+      {
+        "q": "What do you save besides the picture?",
+        "a": "The Blender file, so you can change the picture later"
+      }
+    ]
   }
 ]

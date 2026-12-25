@@ -3,9 +3,7 @@
 Run it with `node scripts/run-blender.mjs solutions/4-03-eevee-cycles.py`, then `npm run sync`.
 """
 
-import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 import bpy
@@ -101,30 +99,16 @@ def assert_text(lesson) -> str:
     return "the steps and the last hint say the size, the samples and the power"
 
 
-def save_picture(folder: Path, side=SHOP_SIDE, color="RGBA"):
-    """A .png of this size, as Image > Save As writes it."""
-    image = bpy.data.images.new("shop", side, side, alpha=True)
-    now = bpy.context.scene.render.image_settings
-    now.file_format, now.color_mode = "PNG", color
-    image.save_render(str(folder / "shop.png"))
-    bpy.data.images.remove(image)
-
-
 def prove_checks(lesson):
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
-    folder = Path(tempfile.mkdtemp(prefix="blearn-"))
+    with studio.saved_with_picture((SHOP_SIDE, SHOP_SIDE)) as save:
 
-    def saved():
-        bpy.ops.wm.save_as_mainfile(filepath=str(folder / "shop.blend"))
+        def again():
+            """The finished exercise with its files."""
+            shop()
+            save()
 
-    def again():
-        """The finished exercise with its files."""
-        shop()
-        save_picture(folder)
-        saved()
-
-    try:
         again()
         good("the exercise as the last hint does it")
         bpy.context.scene.cycles.samples = 300
@@ -156,23 +140,20 @@ def prove_checks(lesson):
         bpy.data.objects["Key"].data.energy *= WEAK
         bad("the weak lamps of the starter", "The key light")
         again()
-        save_picture(folder, SIDE)
+        save((SIDE, SIDE))
         bad("a picture of the size of the steps", "The picture is saved")
         again()
-        save_picture(folder, color="RGB")
+        save(color="RGB")
         bad("a picture saved without transparency", "The picture is saved")
         again()
-        (folder / "shop.png").unlink()
+        save(picture=False)
         bad("no picture saved", "The picture is saved")
-        shop()
         bpy.ops.wm.read_factory_settings(use_empty=True)
         starter()
         results = common.run_checks(bpy.context, lesson)
         proofs.append(f"the starter alone: {common.summarize(results)[0]} of {len(results)} checks pass")
         if common.summarize(results)[0] > 3:
             common.fail(f"{proofs[-1]} {[r['label'] for r in results if r['ok']]}")
-    finally:
-        shutil.rmtree(folder)
     return proofs
 
 

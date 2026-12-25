@@ -6,7 +6,10 @@ files stay small. The renders are what the page shows, because the viewer has a 
 
 import json
 import math
+import shutil
 import sys
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import bmesh
@@ -51,14 +54,14 @@ def add_brazier():
     return obj
 
 
-def add_backdrop():
+def add_backdrop(color: str = "#7C7F86"):
     """A floor that curves up into a wall, so no line shows behind the model."""
     curve = [(3.5 + 1.5 * math.sin(turn), 1.5 - 1.5 * math.cos(turn)) for turn in (step * math.pi / 16 for step in range(9))]
     line = [(-5.0, 0.0), *curve, (5.0, 6.0)]
     mesh = bpy.data.meshes.new("Backdrop")
     mesh.from_pydata([(x, y, z) for y, z in line for x in (-7, 7)], [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(line) - 1)])
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
-    mesh.materials.append(_material("Paper", "#7C7F86", 0.9))
+    mesh.materials.append(_material("Paper", color, 0.9))
     obj = bpy.data.objects.new("Backdrop", mesh)
     bpy.context.scene.collection.objects.link(obj)
     return obj
@@ -290,6 +293,28 @@ class Proofs(list):
             if not result["hint"] and not result["detail"].startswith(silent):
                 common.fail(f"{what}: {result['label']} has no hint")
         self.append(f"{what}: fails " + "; ".join(result["detail"] for result in results))
+
+
+@contextmanager
+def saved_with_picture(size):
+    """Gives a function that saves the open file in a scratch folder with a rendered .png of `size` beside it."""
+    folder = Path(tempfile.mkdtemp(prefix="blearn-"))
+
+    def save(size=size, color="RGBA", picture=True):
+        file = folder / "picture.png"
+        file.unlink(missing_ok=True)
+        if picture:
+            image = bpy.data.images.new("picture", *size, alpha=True)
+            settings = bpy.context.scene.render.image_settings
+            settings.file_format, settings.color_mode = "PNG", color
+            image.save_render(str(file))
+            bpy.data.images.remove(image)
+        bpy.ops.wm.save_as_mainfile(filepath=str(folder / "work.blend"))
+
+    try:
+        yield save
+    finally:
+        shutil.rmtree(folder)
 
 
 def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dict, limits=(80_000, 80_000)):

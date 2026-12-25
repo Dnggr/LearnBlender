@@ -508,3 +508,22 @@ Tested:
 **Tested**
 
 - Each fix has tests with right and wrong models. The solution scripts of the lessons that use these rules pass.
+
+## 2026-12-25: Level 4: light, camera and render
+
+**Built**
+
+- The viewer can show a picture that Blender rendered in place of the 3D model, with a switch between the two.
+- Lesson 4-01, three-point lighting. Lesson 4-02, the camera. Lesson 4-03, EEVEE and Cycles. Lesson 4-04, the level 4 project, a portfolio render.
+- 20 rules for lights, cameras and render settings, at the end of `rules.py`.
+- `solutions/studio.py`, shared by the four solution scripts.
+- Load starter file makes the camera of a starter the active one.
+
+**Tested**
+
+- The four solution scripts run in Blender 5.2.6 without a window. They do the steps, render a picture for each, prove right and wrong exercises, and prove the keys, menus and labels they can read.
+- What the rules say about the strength of a lamp was measured with Cycles.
+- A new camera does not render before it is made active, and Ctrl + Alt + Numpad 0 is refused until then. The camera lesson says so.
+- Lesson 3-06 had a wrong name: the field is Render Engine, not Engine. Its script checked the name of the setting and not the label. Both are fixed.
+- 66 root tests, 872 web tests and 751 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 28 lessons.
+- Each lesson was looked at in Chromium. Not tested: a real Blender window and a graphics card. The list is in `docs/STATUS.md`.

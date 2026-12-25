@@ -263,6 +263,27 @@ Blender coordinates, in metres:
 - The brazier needs a ring of seams wherever its shape changes direction. Alt + Click does not go round its underside or the floor of its bowl, because three faces meet in the corners there. The plan uses Boundary of Selected for these two.
 - The limit of 20 pieces leaves room for the brazier of lesson 2-11, which has more bends: 13 pieces with a ring at each.
 
+## Light, camera and render: level 4
+
+- The viewer has one light of its own, so it can't show what a lamp does. Each step of level 4 shows a picture that Blender rendered (`render`, see Renders below), and the 3D model shows where the lamps and the camera stand.
+- `solutions/studio.py` is shared by these lessons: the brazier with plain colors, the backdrop, the crates, the lamps as 4-01 leaves them, the renders, and the small models of a lamp and a camera for the viewer (`export_studio`). `write_lesson_files` is the main part of each script, and `Proofs` checks that exactly the named checks fail. `--no-renders` keeps the pictures that are there, which makes a run take seconds in place of minutes.
+- A starter can hold lights and a camera. A file without a scene has no active camera, so Load starter makes the camera of the starter the active one. The world, the engine and the size of the picture are not in a starter. The steps set them.
+- The rules measure the light that arrives at the middle of the model, in watts for each square meter, not Power. So a lamp that is close and weak counts as much as one that is far and strong. Measured with Cycles in 5.2.6: a point or spot light gives P / (4 pi^2 d^2), an area light 4 times that in front of it, and a sun its Strength / pi. `light_weaker` compares two lamps in this way.
+- Left, right, in front and behind are as the active camera sees them (`light_from`). `around` is the angle between the camera and the lamp, seen from above: 0 is at the camera and 180 is right behind the model. `raised` is the angle over the middle of the model.
+- `light_tone` counts Temperature and Color together. `only_lights` also wants a dark world.
+- `camera_frames` projects the corners of the evaluated mesh into the picture. `camera_clear` sends a line from the camera to each face that is turned to it, and lets a quarter of them be hidden.
+- `picture_saved` looks for a `.png` of the right size in the folder of the open file and reads only its first 26 bytes. It can't tell what is on the picture.
+- The props of 4-04 are those that `3-07-textured-props.py` finishes. The script imports that file, and packs both pictures into the starter.
+
+## Renders
+
+`steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
+
+- `RenderView` lays the picture over the 3D model, with a switch between Render and 3D model. Every new screen starts with the render again. While it is up, the numbers are hidden and nothing plays. "Watch again" switches to the model.
+- A part that is open is always on the model.
+- `renderOf` in `web/src/lib/renders.ts` says which picture belongs to a screen.
+- The pictures are the solution scripts' own renders with 960 pixels or less, as WebP with a quality of 82 to 88. Most are under 15 kB. Grain makes a file ten times larger.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.

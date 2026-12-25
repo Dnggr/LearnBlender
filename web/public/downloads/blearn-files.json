@@ -33,6 +33,7 @@
     "lessons/4-01-three-point-light.json": "0abf2f3125c544eebdfe3bc84e7fd7f6f06a819a914d0d7a06c6ec7c67f467bc",
     "lessons/4-02-camera.json": "c62dcaa847299135938d06a01652c1d414d54d3dbdcdd17c06a072080b2c21e0",
     "lessons/4-03-eevee-cycles.json": "65128d8fe8c6a4474d9afdb3124464e13df83179bf2df2c3f2a4779c3e54e585",
+    "lessons/4-04-portfolio.json": "f15b6a54749b49821db5367529f444a3277dc1b39232dfea8e9f72ec068877e5",
     "lessons/assets/1-01-look-around/starter.blend": "1b5d40164d13cfd3e1f778b9499a89c7b6b7d75adb620bc68c3aca725b3577b2",
     "lessons/assets/1-02-move-rotate-scale/starter.blend": "70b354aa1324a62074bbdfdd53014b537cf442ed05969266c28a6fa395a7d3ce",
     "lessons/assets/1-04-collections/starter.blend": "478edec7fd3249b555d9633e666b94c55c04a1c132ca0b826f19f8ef43e7c363",
@@ -56,6 +57,7 @@
     "lessons/assets/4-01-three-point-light/starter.blend": "75c8743f45ccd2136b06beec401a074966d805c1cd4891a3bf764b35d0e47943",
     "lessons/assets/4-02-camera/starter.blend": "695e934bccf29d889ce15d8e7654cc0e2b31fcec00356f192b2dcac42d190421",
     "lessons/assets/4-03-eevee-cycles/starter.blend": "5a734004025c2fade49cb4c66475a874b49b728293a763d6fc9e9e2fbb56999a",
+    "lessons/assets/4-04-portfolio/starter.blend": "b31043b706b83c7ace341c56a9a8f39a57b9254c40c9aa6ff4436f80712ece25",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
     "rules.py": "2441d168ec57034b6e1b9472f6a1f4273c3f7e458f12e5faaa4226a9961f07ad",
     "ui.py": "b4599fddbbe9e19e007c9b44a939ad5ec477570283382164d56cf0d47cf6694b"

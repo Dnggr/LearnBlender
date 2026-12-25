@@ -603,4 +603,6 @@ def main():
     print(f"  wrote {build_file.name}: {build_file.stat().st_size} bytes")
 
 
-main()
+# Lesson 4-04 uses the finished props, so it imports this file.
+if __name__ == "__main__":
+    main()
