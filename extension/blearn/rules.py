@@ -2700,3 +2700,125 @@ def _own_size(obj, bm) -> list[float]:
 def _close(found: list[float], wanted: list[float], tolerance: float) -> bool:
     # The small extra keeps a rounding error from failing a size exactly at the limit.
     return all(abs(a - b) <= tolerance + 1e-5 for a, b in zip(found, wanted, strict=True))
+
+
+# A pile of several named objects, for the project of level 1. `each` runs a rule above on every
+# object of a list, so a pile of six needs one line in the panel and not six.
+
+
+def objects_named(context, wanted: list[str]) -> Result:
+    """Every one of these names must be on a mesh object of the scene.
+
+    It says what object_exists says about the first one that is missing, and lists the rest.
+    """
+    problems = {name: detail for name in wanted if (detail := object_exists(context, name, mesh=True)[1])}
+    if not problems:
+        return OK
+    first, *others = problems
+    return False, problems[first] + (f". Also missing: {_quoted(others)}" if others else "")
+
+
+def each(context, names: list[str], check: str, **arguments) -> Result:
+    """The rule named `check` must pass for every one of these objects. Up to two problems are named."""
+    problems = []
+    for name in names:
+        ok, detail = RULES[check](context, name=name, **arguments)
+        if not ok:
+            problems.append(detail if f'"{name}"' in detail else f'"{name}": {detail}')
+    if not problems:
+        return OK
+    more = len(problems) - 2
+    return False, ". ".join(problems[:2]) + (f". And {more} more" if more > 0 else "")
+
+
+def own_meshes(context, names: list[str]) -> Result:
+    """None of these objects may share its mesh with another object of the scene, as a copy made with Alt + D does."""
+    for name in names:
+        problem = not_a_mesh(context, name)
+        if problem:
+            return False, problem
+    objects = context.scene.objects
+    for name in reversed(names):
+        # The later one of two in the list is called the copy. Nothing in the file tells which it is.
+        shared = [obj.name for obj in objects if obj.name != name and obj.data == objects[name].data]
+        if shared:
+            first = next((other for other in names if other in shared), shared[0])
+            return False, (
+                f'"{name}" is a linked copy of "{first}". The two share one mesh, '
+                "so a change to one changes the other too"
+            )
+    return OK
+
+
+def stands_on_grid(context, name: str, tolerance: float = 0.01) -> Result:
+    """The object must stand flat on the grid: its underside is at the height 0 of the world."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        box = _standing_box(obj, bm)
+    if box.tilted:
+        return False, f'"{name}" is tilted, so it does not stand flat'
+    if abs(box.low) <= tolerance + 1e-5:
+        return OK
+    level = "above" if box.low > 0 else "below"
+    return False, f'The underside of "{name}" is {abs(box.low):.2f} m {level} the grid'
+
+
+def sorted_into(context, names: list[str], into: str) -> Result:
+    """The collection named `into` must hold exactly these objects, and they may be in no other collection.
+
+    Only what is directly in it counts. Where the collection itself hangs does not matter.
+    """
+    for name in names:
+        problem = not_a_mesh(context, name)
+        if problem:
+            return False, problem
+    top = context.scene.collection
+    places = {top.name: top, **{found.name: found for found in top.children_recursive}}
+    if into not in places:
+        near = next((name for name in places if "".join(name.split()).lower() == into.lower()), None)
+        missing = f'No collection named "{into}" in this scene'
+        return False, missing + (f'. There is one named "{near}"' if near else "")
+    problems = []
+    for name in names:
+        homes = [place for place, found in places.items() if name in found.objects]
+        others = [place for place in homes if place != into]
+        if into not in homes:
+            problems.append(f'"{name}" is in {_quoted(others)} and not in "{into}"')
+        elif others:
+            problems.append(f'"{name}" is in "{into}" and also in {_quoted(others)}')
+    problems += [
+        f'"{obj.name}" is in "{into}" and does not belong there' for obj in places[into].objects if obj.name not in names
+    ]
+    if not problems:
+        return OK
+    more = len(problems) - 2
+    return False, ". ".join(problems[:2]) + (f". And {more} more" if more > 0 else "")
+
+
+def all_shown(context, names: list[str]) -> Result:
+    """None of these objects may be hidden, whether by its own eye or by its collection."""
+    for name in names:
+        problem = not_a_mesh(context, name)
+        if problem:
+            return False, problem
+    hidden = [name for name in names if not context.scene.objects[name].visible_get(view_layer=context.view_layer)]
+    if not hidden:
+        return OK
+    return False, f"{_quoted(hidden)} {'is' if len(hidden) == 1 else 'are'} hidden"
+
+
+def _quoted(names: list[str]) -> str:
+    """Names in quotes, as "A", "B" and "C"."""
+    quoted = [f'"{name}"' for name in names]
+    return " and ".join([", ".join(quoted[:-1]), quoted[-1]] if len(quoted) > 1 else quoted)
+
+
+RULES |= {
+    "objects_named": objects_named,
+    "each": each,
+    "own_meshes": own_meshes,
+    "stands_on_grid": stands_on_grid,
+    "sorted_into": sorted_into,
+    "all_shown": all_shown,
+}

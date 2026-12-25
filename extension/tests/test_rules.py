@@ -124,6 +124,12 @@ class RuleTests(unittest.TestCase):
                 "no_loose_parts": rules.no_loose_parts,
                 "corners_in_place": rules.corners_in_place,
                 "narrow_rings": rules.narrow_rings,
+                "objects_named": rules.objects_named,
+                "each": rules.each,
+                "own_meshes": rules.own_meshes,
+                "stands_on_grid": rules.stands_on_grid,
+                "sorted_into": rules.sorted_into,
+                "all_shown": rules.all_shown,
             },
         )
 
