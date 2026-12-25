@@ -352,7 +352,7 @@ class RigRuleTests(unittest.TestCase):
         self.check("joints_at", rig=RIG, places=places)
         places["Leg.L"][0] += 0.2
         self.check("joints_at", '1 of 2 joints are not in their place, "Leg.L" is 0.20 m off', rig=RIG, places=places)
-        self.check("joints_at", "Missing", rig=RIG, places={"Missing": [0, 0, 0]})
+        self.check("joints_at", 'There is no bone named "Missing"', rig=RIG, places={"Missing": [0, 0, 0]})
 
     def test_limited(self):
         obj = rig()
