@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { faceNormal, mixPositions, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type Surface } from "../../lib/build";
+import { edgeLines, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type Surface } from "../../lib/build";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
@@ -38,6 +38,8 @@ export interface Look {
   highlight?: string[];
 }
 
+const NO_FACES: Set<number> = new Set();
+
 /** The lesson's mesh in one look, or part way between two. In Blender coordinates. It does not draw itself. */
 export function createModel(pixelRatio: number) {
   /** The parts of the model. Which of them show depends on the look. */
@@ -62,9 +64,12 @@ export function createModel(pixelRatio: number) {
     dashSize: GHOST_DASH[0],
     gapSize: GHOST_DASH[1],
   });
+  // The lines of a part that a modifier makes. Edit Mode has none on it, so they go and come with the mode.
+  const leavingEdges = lineSegments(COLOR.edge, EDGE_WIDTH, ORDER.edges);
+  const arrivingEdges = lineSegments(COLOR.edge, EDGE_WIDTH, ORDER.edges);
   const group = new THREE.Group();
   group.visible = false;
-  group.add(faces, points, edges, selectedEdges, pickedEdges, outline, ghost);
+  group.add(faces, points, edges, selectedEdges, pickedEdges, outline, ghost, leavingEdges, arrivingEdges);
 
   let build: Build | null = null;
   let shown: { look: Look; to?: Look; mix: number } | null = null;
@@ -72,8 +77,10 @@ export function createModel(pixelRatio: number) {
   /** the shown positions, and what is drawn of them */
   let positions: Float32Array = new Float32Array();
   let skin: Surface = { faces: [], sides: [], corners: [] };
+  /** `skin` without the faces that are plain all the way: what Edit Mode has lines, points and a selection on */
+  let mesh: Surface = skin;
   let joints: Joints = { cornerOf: [], ends: [], around: new Map() };
-  /** the shape or the blend that `skin` belongs to: a blend draws the same faces and edges all the way */
+  /** the shape or the blend that `skin` and `mesh` belong to: a blend draws the same faces and edges all the way */
   let skinKey = "";
   /** the shape and the ghost that the dashes belong to */
   let ghostKey = "";
@@ -103,20 +110,27 @@ export function createModel(pixelRatio: number) {
     const [start, end] = [shapePositions(build, look.model), shapePositions(build, to.model)];
     positions = mixPositions(start, end, mix, start.slice());
     const blending = look.model !== to.model && mix > 0 && mix < 1;
-    const key = blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model;
+    const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
+    const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
+    // What a modifier makes is plain in Edit Mode: shaded, and nothing else. At an end of the way only that look counts.
+    const ends = [mix < 1 ? look : to, mix > 0 ? to : look];
+    const [plainFrom, plainTo] = ends.map((style) => (style.mode === "edit" ? modifierFaces(build!, style.model) : NO_FACES));
+    // Points and a selection are only in Edit Mode, so a look in Object Mode has no say in where they are.
+    const [sayFrom, sayTo] = ends.map((style) => style.mode === "edit");
+    const plain = !sayFrom ? plainTo : !sayTo ? plainFrom : new Set([...plainFrom].filter((face) => plainTo.has(face)));
+    const key = `${blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model} ${[...plain]}`;
     if (key !== skinKey) {
       skinKey = key;
       const at = blending ? mixPositions(start, end, 0.5, start.slice()) : positions;
       skin = surface(build, at);
-      joints = jointsOf(build, at, skin);
+      mesh = plain.size > 0 ? surface(build, at, plain) : skin;
+      joints = jointsOf(build, at, mesh);
     }
 
-    const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
-    const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
     const hasSelectMode = !look.highlight && !to.highlight && (look.selectMode ?? to.selectMode) !== undefined;
-    const parts = hasSelectMode ? selectedParts(build, skin, joints, look, to, mix) : null;
+    const parts = hasSelectMode ? selectedParts(build, mesh, joints, look, to, mix) : null;
     const selection = parts
-      ? new Map(skin.faces.map((face, i) => [face, parts.faces[i]]))
+      ? new Map(mesh.faces.map((face, i) => [face, parts.faces[i]]))
       : selectionAt(build, look.highlight ?? look.select, to.highlight ?? to.select, mix);
     const amountOf = (face: number) => selection.get(face) ?? 0;
     const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
@@ -130,19 +144,24 @@ export function createModel(pixelRatio: number) {
       selected: { values: perCorner.map(amountOf), size: 1 },
     });
 
-    setLines(edges, endPoints(skin.sides.map(({ edge }) => edge), positions));
-    const selectedSides = skin.sides.filter((side) => !parts && editing > 0 && mostOf(side.faces) >= 0.5);
+    const lines = edgeLines(skin.sides, plainFrom, plainTo);
+    setLines(edges, endPoints(lines.steady, positions));
+    setLines(leavingEdges, endPoints(lines.leaving, positions));
+    leavingEdges.material.linewidth = EDGE_WIDTH * (1 - mix);
+    setLines(arrivingEdges, endPoints(lines.arriving, positions));
+    arrivingEdges.material.linewidth = EDGE_WIDTH * mix;
+    const selectedSides = mesh.sides.filter((side) => !parts && editing > 0 && mostOf(side.faces) >= 0.5);
     setLines(selectedEdges, endPoints(selectedSides.map(({ edge }) => edge), positions));
     const pickedAt = THREE.MathUtils.lerp(pickedWidth(look.selectMode), pickedWidth(to.selectMode), mix);
-    setPickedEdges(pickedEdges, skin.sides, parts?.ends ?? skin.sides.map(() => [0, 0]), positions, pickedAt);
+    setPickedEdges(pickedEdges, mesh.sides, parts?.ends ?? mesh.sides.map(() => [0, 0]), positions, pickedAt);
 
     const dots = parts ? parts.dots : editing;
     points.visible = dots > 0;
     points.material.uniforms.opacity.value = dots;
     points.material.uniforms.growth.value = parts ? SELECTED_POINT_GROWTH : 0;
     setAttributes(points, {
-      position: { values: skin.corners.flatMap(({ vertex }) => pointAt(positions, vertex)), size: 3 },
-      selected: { values: parts ? parts.corners : skin.corners.map((corner) => mostOf(corner.faces)), size: 1 },
+      position: { values: mesh.corners.flatMap(({ vertex }) => pointAt(positions, vertex)), size: 3 },
+      selected: { values: parts ? parts.corners : mesh.corners.map((corner) => mostOf(corner.faces)), size: 1 },
     });
 
     outlined = THREE.MathUtils.lerp(look.outline ? 1 : 0, to.outline ? 1 : 0, mix);

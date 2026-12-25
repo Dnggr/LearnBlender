@@ -27,6 +27,11 @@ def mesh_rule_results():
         "sunken_panels": rules.sunken_panels(bpy.context, NAME, count=3),
         "panel_depth": rules.panel_depth(bpy.context, NAME, depth=0.06),
         "no_crossed_faces": rules.no_crossed_faces(bpy.context, NAME),
+        "top_parts with modifiers": rules.top_parts(bpy.context, NAME, count=4, modifiers=True),
+        "mirror_modifier": rules.mirror_modifier(bpy.context, NAME),
+        "mirror_one_side": rules.mirror_one_side(bpy.context, NAME),
+        "mirror_joined": rules.mirror_joined(bpy.context, NAME),
+        "mirror_no_inner_faces": rules.mirror_no_inner_faces(bpy.context, NAME),
         "face_count": rules.face_count(bpy.context, NAME, count=6),
         "top_slope": rules.top_slope(bpy.context, NAME, drop=0.8, low=0.2),
         "no_intersecting_faces": rules.no_intersecting_faces(bpy.context, NAME),
@@ -79,6 +84,10 @@ class RuleTests(unittest.TestCase):
                 "sunken_panels": rules.sunken_panels,
                 "panel_depth": rules.panel_depth,
                 "no_crossed_faces": rules.no_crossed_faces,
+                "mirror_modifier": rules.mirror_modifier,
+                "mirror_one_side": rules.mirror_one_side,
+                "mirror_joined": rules.mirror_joined,
+                "mirror_no_inner_faces": rules.mirror_no_inner_faces,
                 "face_count": rules.face_count,
                 "top_slope": rules.top_slope,
                 "no_intersecting_faces": rules.no_intersecting_faces,
@@ -468,6 +477,49 @@ class RuleTests(unittest.TestCase):
                 scenes.make_battlements(WALL_CUTS, raised, heights=dict.fromkeys(raised, height))
                 self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.1), expected)
                 self.assertEqual(rules.top_parts(bpy.context, "Wall", 4), (True, ""))
+
+    def test_top_parts_min_height_ignores_slanted_tips(self):
+        """A tip that slopes belongs to its own part. It is not the next level down."""
+        high = (False, "The parts at the top rise only 0.20 m, needs at least 0.3 m")
+        for drop in (0.02, 0.05, 0.1, 0.19):
+            for lines in (0, 3):  # lines across a slanted top make faces that don't touch the highest edge
+                for turn in TURNS:
+                    with self.subTest((drop, lines, turn)):
+                        scenes.reset()
+                        wall = scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6), rotation_z=turn)
+                        bm = bmesh.new()
+                        bm.from_mesh(wall.data)
+                        for vert in bm.verts:
+                            if vert.co.z > 1 and any(abs(vert.co.x - x) < 1e-4 for x in WALL_CUTS[1::2]):
+                                vert.co.z -= drop
+                        across = [
+                            edge
+                            for edge in bm.edges
+                            if all(vert.co.z > 0.905 for vert in edge.verts)
+                            and abs(edge.verts[0].co.x - edge.verts[1].co.x) > 0.1
+                        ]
+                        self.assertEqual(len(across), 8)
+                        if lines:
+                            bmesh.ops.subdivide_edges(bm, edges=across, cuts=lines)
+                        bm.to_mesh(wall.data)
+                        bm.free()
+                        self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.2), (True, ""))
+                        self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.3), high)
+
+    def test_top_parts_min_height_measures_a_zigzag(self):
+        """Ridges with only slopes between them rise as far as the valleys are deep."""
+        for depth, expected in (
+            (0.05, (False, "The parts at the top rise only 0.05 m, needs at least 0.1 m")),
+            (0.2, (True, "")),
+        ):
+            with self.subTest(depth):
+                scenes.reset()
+                wall = scenes.make_battlements(WALL_CUTS, ())
+                for vert in wall.data.vertices:
+                    if vert.co.z > 0.5 and any(abs(vert.co.x - x) < 1e-4 for x in WALL_CUTS[1::2]):
+                        vert.co.z -= depth
+                wall.data.update()
+                self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.1), expected)
 
     def test_top_parts_ignore_loose_vertices(self):
         mesh = scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6)).data
@@ -862,6 +914,424 @@ class SunkenPanelTests(unittest.TestCase):
         scenes.reset()
         scenes.make_board(depth=0)  # its walls have no area
         self.assertEqual(rules.no_crossed_faces(bpy.context, "Board"), (True, ""))
+
+
+HALF = "Half"
+NO_MIRROR = '"Half" has no Mirror modifier'
+BOTH_SIDES = 'Parts of "Half" lie on both sides of the middle, but only one half should be modelled'
+CLOSED = '"Half" is closed all round, but a half needs an open side in the middle'
+CLOSED_IN_MIDDLE = '"Half" is closed in the middle, but a half needs its open side there'
+GAP = 'The open side of "Half" does not reach the middle, so there is a gap between the two halves'
+OVERLAP = 'The open side of "Half" lies past the middle, so the two halves overlap'
+PARTLY = (
+    'The open side of "Half" has points that are not in the middle, '
+    "or a face next to it is missing"
+)
+INNER = 'At least one face of "Half" lies flat in the middle, hidden between the two halves'
+
+
+class MirrorTests(unittest.TestCase):
+    """A half with a Mirror modifier, as lesson 2-07 asks for."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def results(self, **options):
+        axis = {key: value for key, value in options.items() if key == "axis"}
+        return {
+            "modifier": rules.mirror_modifier(bpy.context, HALF, **axis),
+            "one_side": rules.mirror_one_side(bpy.context, HALF, **options),
+            "joined": rules.mirror_joined(bpy.context, HALF, **options),
+            "inner": rules.mirror_no_inner_faces(bpy.context, HALF, **options),
+        }
+
+    def failures(self, **options):
+        return {rule: detail for rule, (passed, detail) in self.results(**options).items() if not passed}
+
+    def parts(self, count, **options):
+        return rules.top_parts(bpy.context, HALF, count=count, modifiers=True, **options)
+
+    def move(self, obj, pick, offset):
+        for vert in obj.data.vertices:
+            if pick(vert.co):
+                vert.co.x += offset
+        obj.data.update()
+        bpy.context.view_layer.update()
+
+    def test_half_ok(self):
+        for side in (1, -1):
+            for raised in ((), (0,), (2,), (0, 2)):
+                with self.subTest(side=side, raised=raised):
+                    scenes.reset()
+                    scenes.make_half(raised, side=side)
+                    self.assertEqual(self.failures(), {})
+
+    def test_half_ok_wherever_it_stands(self):
+        for scale in ((1, 1, 1), (3, 0.5, 2), (-1, 1, 1), (0.01, 0.01, 0.01)):
+            for turn in TURNS:
+                with self.subTest(scale=scale, turn=turn):
+                    scenes.reset()
+                    obj = scenes.make_half((0, 2), location=(3, -2, 1.5), rotation_z=turn)
+                    obj.rotation_euler.x = turn / 2
+                    obj.scale = scale
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.failures(), {})
+
+    def test_other_axes(self):
+        obj = scenes.make_half(axis="Y")
+        obj.data.transform(Matrix.Rotation(1.5707963267948966, 4, "Z"))  # the open side now faces y
+        self.assertEqual(self.failures(axis="Y"), {})
+        self.assertEqual(
+            self.failures(axis="X"),
+            {
+                "modifier": "The Mirror modifier mirrors along Y, needs X only. "
+                "In its row called Axis, click the letters until only X is highlighted",
+                "one_side": BOTH_SIDES,
+                "joined": OVERLAP,
+            },
+        )
+        self.assertEqual(self.failures(axis="y"), {})
+        obj.modifiers[0].use_axis = (True, True, False)
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF, axis="XY"), (True, ""))
+        self.assertEqual(
+            rules.mirror_modifier(bpy.context, HALF, axis="Y"),
+            (False, "The Mirror modifier mirrors along X and Y, needs Y only. "
+                "In its row called Axis, click the letters until only Y is highlighted"),
+        )
+        self.assertEqual(
+            rules.mirror_modifier(bpy.context, HALF, axis="XZ"),
+            (False, "The Mirror modifier mirrors along X and Y, needs X and Z only. "
+                "In its row called Axis, click the letters until only X and Z are highlighted"),
+        )
+
+    def test_mirror_modifier_missing_or_doubled(self):
+        obj = scenes.make_half(axis=None)
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (False, NO_MIRROR))
+        obj.modifiers.new("Bevel", "BEVEL")
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (False, NO_MIRROR))
+        obj.modifiers.new("Mirror", "MIRROR")
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (True, ""))
+        obj.modifiers.new("Mirror", "MIRROR")
+        self.assertEqual(
+            rules.mirror_modifier(bpy.context, HALF),
+            (
+                False,
+                '"Half" has 2 Mirror modifiers, needs 1. '
+                "Click the X in the top row of a panel you don't need",
+            ),
+        )
+
+    def test_mirror_modifier_axis(self):
+        obj = scenes.make_half()
+        for axes, found in (
+            ((False, True, False), "Y"),
+            ((False, False, True), "Z"),
+            ((True, True, False), "X and Y"),
+            ((True, True, True), "X and Y and Z"),
+            ((False, False, False), "no axis"),
+        ):
+            with self.subTest(found):
+                obj.modifiers[0].use_axis = axes
+                self.assertEqual(
+                    rules.mirror_modifier(bpy.context, HALF),
+                    (False, f"The Mirror modifier mirrors along {found}, needs X only. "
+                "In its row called Axis, click the letters until only X is highlighted"),
+                )
+
+    def test_mirror_modifier_settings(self):
+        target = scenes.add_object("Empty")
+        for setting, value, detail in (
+            ("show_viewport", False, "The Mirror modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel"),
+            ("show_in_editmode", False, "The Mirror modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"),
+            (
+                "mirror_object",
+                target,
+                'The Mirror modifier has a Mirror Object, "Empty". '
+                'Clear that field, so the middle is at the origin of "Half"',
+            ),
+            (
+                "use_bisect_axis",
+                (True, False, False),
+                "Bisect is on in the Mirror modifier. Switch it off, so nothing is cut away",
+            ),
+            (
+                "use_mirror_merge",
+                False,
+                "Merge is off in the Mirror modifier, so the two halves touch but are not joined. "
+                "Tick Merge in its panel",
+            ),
+            (
+                "merge_threshold",
+                0.5,
+                "The number beside Merge in the Mirror panel is 0.5 m. "
+                "Set it to 0.001 m, so only the points in the middle are joined",
+            ),
+        ):
+            with self.subTest(setting):
+                obj = scenes.make_half(name=HALF)
+                setattr(obj.modifiers[0], setting, value)
+                self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (False, detail))
+                bpy.data.objects.remove(obj)
+
+    def test_mirror_modifier_allows_what_changes_nothing(self):
+        mirror = scenes.make_half().modifiers[0]
+        mirror.use_clip = True
+        mirror.show_render = False
+        mirror.show_on_cage = True
+        mirror.use_bisect_axis = (False, True, True)  # only cuts along an axis that is mirrored
+        mirror.use_bisect_flip_axis = (True, False, False)
+        mirror.merge_threshold = 0.01
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (True, ""))
+
+    def test_one_side(self):
+        obj = scenes.make_half()
+        self.move(obj, lambda co: co.x > 0.5 and co.z > 0.5, -0.7)
+        self.assertEqual(rules.mirror_one_side(bpy.context, HALF), (False, BOTH_SIDES))
+        self.assertEqual(rules.mirror_one_side(bpy.context, HALF, axis="Y"), (False, BOTH_SIDES))
+        self.assertEqual(rules.mirror_one_side(bpy.context, HALF, axis="Z"), (True, ""))
+
+    def test_one_side_tolerance_and_loose_points(self):
+        obj = scenes.make_half()
+        self.move(obj, lambda co: co.x < 0.001, -0.0004)
+        self.assertEqual(self.failures(), {})
+        self.move(obj, lambda co: co.x < 0.001, -0.0002)
+        self.assertEqual(self.failures(), {"one_side": BOTH_SIDES, "joined": OVERLAP})
+        self.assertEqual(self.failures(tolerance=0.002), {})
+        scenes.reset()
+        mesh = scenes.make_half().data
+        mesh.vertices.add(1)
+        mesh.vertices[-1].co = (-2, 0, 0)
+        self.assertEqual(self.failures(), {})
+
+    def test_whole_model_is_not_a_half(self):
+        scenes.make_table(name=HALF)
+        self.assertEqual(
+            self.failures(), {"modifier": NO_MIRROR, "one_side": BOTH_SIDES, "joined": CLOSED}
+        )
+        scenes.reset()
+        obj = scenes.make_half((0, 2))
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier="Mirror")
+        self.assertEqual(
+            self.failures(), {"modifier": NO_MIRROR, "one_side": BOTH_SIDES, "joined": CLOSED}
+        )
+        # A new mirror on a whole model doubles it, and nothing shows that.
+        obj.modifiers.new("Mirror", "MIRROR")
+        self.assertEqual(self.failures(), {"one_side": BOTH_SIDES, "joined": CLOSED})
+
+    def test_gap_and_overlap(self):
+        for side in (1, -1):
+            for start, expected in (
+                (0.03, {"joined": GAP}),
+                (0.0006, {"joined": GAP}),
+                (-0.03, {"one_side": BOTH_SIDES, "joined": OVERLAP}),
+            ):
+                with self.subTest(side=side, start=start):
+                    scenes.reset()
+                    scenes.make_half((0, 2), start=start, side=side)
+                    self.assertEqual(self.failures(), expected)
+
+    def test_open_side_partly_in_the_middle(self):
+        for side in (1, -1):
+            for offset, expected in (
+                (0.02, {"joined": PARTLY}),
+                (-0.02, {"one_side": BOTH_SIDES, "joined": PARTLY}),
+            ):
+                with self.subTest(side=side, offset=offset):
+                    scenes.reset()
+                    obj = scenes.make_half(side=side)
+                    self.move(obj, lambda co: abs(co.x) < 0.001 and co.z > 0.5, offset * side)
+                    self.assertEqual(self.failures(), expected)
+
+    def test_passes_only_when_merge_joins_the_halves(self):
+        """Merge joins points up to 1 mm apart, and a point and its copy are twice as far apart as the point is out."""
+        for offset in (0.0, 0.0002, 0.0004, 0.0006, 0.0009, 0.002):
+            for side in (1, -1):
+                with self.subTest(offset=offset, side=side):
+                    scenes.reset()
+                    obj = scenes.make_half(side=side)
+                    self.move(obj, lambda co: abs(co.x) < 0.001 and co.z < 0.5, offset * side)
+                    shown = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+                    bm = bmesh.new()
+                    bm.from_mesh(shown.to_mesh())
+                    closed = all(len(edge.link_faces) == 2 for edge in bm.edges)
+                    bm.free()
+                    self.assertEqual(closed, offset < 0.0005)
+                    self.assertEqual(rules.mirror_joined(bpy.context, HALF), (True, "") if closed else (False, PARTLY))
+
+    def test_missing_face_next_to_the_open_side(self):
+        """The hole and the open side are then one loop, and the halves do meet."""
+        obj = scenes.make_half()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        under = [face for face in bm.faces if all(vert.co.z < 0.001 and vert.co.x < 0.3 for vert in face.verts)]
+        self.assertEqual(len(under), 1)
+        bmesh.ops.delete(bm, geom=under, context="FACES")
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {"joined": PARTLY})
+
+    def test_other_holes_are_not_judged(self):
+        obj = scenes.make_half()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        end = [face for face in bm.faces if all(vert.co.x > 0.5 for vert in face.verts)]
+        bmesh.ops.delete(bm, geom=end, context="FACES")
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {})
+
+    def test_wall_in_the_middle(self):
+        scenes.make_half((0,), clip=False)
+        self.assertEqual(self.failures(), {"inner": INNER})
+        self.assertEqual(rules.mirror_no_inner_faces(bpy.context, HALF, axis="Y"), (True, ""))
+        scenes.reset()
+        scenes.make_half((2,), clip=False)
+        self.assertEqual(self.failures(), {})
+        # A closed half has a wall over the whole middle.
+        scenes.reset()
+        obj = scenes.make_half()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bm.faces.new([vert for vert in bm.verts if vert.co.x < 0.001])
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {"joined": CLOSED, "inner": INNER})
+        # With a hole somewhere else it is still closed in the middle.
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        end = [face for face in bm.faces if all(vert.co.x > 0.5 for vert in face.verts)]
+        bmesh.ops.delete(bm, geom=end, context="FACES")
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {"joined": CLOSED_IN_MIDDLE, "inner": INNER})
+
+    def test_face_without_area_in_the_middle_is_ignored(self):
+        # A cancelled extrude with Clipping on leaves the new points where the old ones are.
+        obj = scenes.make_half((0,), clip=False)
+        for vert in obj.data.vertices:
+            vert.co.z = min(vert.co.z, 0.9)
+        obj.data.update()
+        self.assertEqual(self.failures(), {})
+
+    def test_top_parts_with_modifiers(self):
+        for raised, alone, mirrored in (((2,), 1, 2), ((0,), 1, 1), ((0, 2), 2, 3), ((1,), 1, 2)):
+            for side in (1, -1):
+                with self.subTest(raised=raised, side=side):
+                    scenes.reset()
+                    scenes.make_half(raised, side=side)
+                    self.assertEqual(rules.top_parts(bpy.context, HALF, count=alone), (True, ""))
+                    self.assertEqual(self.parts(mirrored), (True, ""))
+                    self.assertEqual(self.parts(mirrored, min_height=0.2), (True, ""))
+                    self.assertEqual(
+                        self.parts(mirrored, min_height=0.3),
+                        (False, "The parts at the top rise only 0.20 m, needs at least 0.3 m"),
+                    )
+
+    def test_sharpened_prongs_keep_their_height(self):
+        """A trident with 0.5 m prongs, each sharpened by lowering its outer top edge."""
+        for width, drop in ((0.1, 0.1), (0.1, 0.15), (0.1, 0.2), (0.15, 0.2), (0.2, 0.2)):
+            for side in (1, -1):
+                with self.subTest(width=width, drop=drop, side=side):
+                    scenes.reset()
+                    obj = scenes.make_half((0, 2), side=side)
+                    for vert in obj.data.vertices:
+                        x, top = abs(vert.co.x), vert.co.z > 1
+                        if x > 0.5:
+                            vert.co.x = (0.4 + width) * side
+                        if top:
+                            vert.co.z = 1.4 - (drop if abs(x - 0.2) < 1e-4 or x > 0.5 else 0)
+                    obj.data.update()
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.parts(3, min_height=0.2), (True, ""))
+                    self.assertEqual(
+                        self.parts(3, min_height=0.6),
+                        (False, "The parts at the top rise only 0.50 m, needs at least 0.6 m"),
+                    )
+
+    def test_top_parts_with_modifiers_counts_what_is_shown(self):
+        obj = scenes.make_half((0, 2))
+        mirror = obj.modifiers[0]
+        self.assertEqual(self.parts(3), (True, ""))
+        # Points in the same place count as one, joined or not.
+        mirror.use_mirror_merge = False
+        self.assertEqual(self.parts(3), (True, ""))
+        mirror.use_mirror_merge = True
+        mirror.show_viewport = False
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        mirror.show_viewport = True
+        mirror.use_axis = (False, True, False)
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        obj.modifiers.remove(mirror)
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        self.assertEqual(self.parts(2), (True, ""))
+
+    def test_gap_splits_the_part_in_the_middle(self):
+        scenes.make_half((0, 2), start=0.03)
+        self.assertEqual(
+            self.parts(3), (False, "4 separate parts reach the full height, needs 3")
+        )
+
+    def test_edit_mode_reads_live_mesh_and_modifier(self):
+        obj = scenes.make_half((0, 2))
+        enter_edit_mode(obj)
+        self.assertEqual(self.failures(), {})
+        self.assertEqual(self.parts(3), (True, ""))
+        bm = bmesh.from_edit_mesh(obj.data)
+        for vert in bm.verts:
+            if vert.co.x > 0.3 and vert.co.z > 1:
+                vert.co.z = 0.9
+        bmesh.update_edit_mesh(obj.data)
+        self.assertEqual(
+            self.parts(3), (False, "1 part reaches the full height, needs 3")
+        )
+        for vert in bm.verts:
+            if vert.co.x < 0.001:
+                vert.co.x = 0.03
+        bmesh.update_edit_mesh(obj.data)
+        self.assertEqual(self.failures(), {"joined": GAP})
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        self.assertEqual(obj.mode, "EDIT")
+
+    def test_checks_do_not_change_scene(self):
+        for mode in ("OBJECT", "EDIT"):
+            with self.subTest(mode):
+                scenes.reset()
+                obj = scenes.make_half((0, 2))
+                bpy.context.view_layer.objects.active = obj
+                obj.select_set(True)
+                if mode == "EDIT":
+                    enter_edit_mode(obj)
+                before = self.snapshot(obj)
+                self.results()
+                self.parts(3)
+                self.assertEqual(self.snapshot(obj), before)
+
+    def snapshot(self, obj):
+        if obj.mode == "EDIT":
+            coords = [tuple(vert.co) for vert in bmesh.from_edit_mesh(obj.data).verts]
+        else:
+            coords = [tuple(vert.co) for vert in obj.data.vertices]
+        mirror = obj.modifiers[0]
+        return {
+            "mode": obj.mode,
+            "coords": coords,
+            "meshes": sorted(mesh.name for mesh in bpy.data.meshes),
+            "objects": sorted(item.name for item in bpy.data.objects),
+            "modifiers": [(item.name, item.type) for item in obj.modifiers],
+            "settings": (tuple(mirror.use_axis), mirror.use_clip, mirror.use_mirror_merge, mirror.show_viewport),
+            "matrix": [tuple(row) for row in obj.matrix_world],
+        }
 
 
 LEVEL_TOP = "The top is level, so it does not slope yet"

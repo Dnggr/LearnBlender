@@ -113,7 +113,12 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
 
 
 def top_parts(
-    context, name: str, count: int, min_height: float = 0.0, tolerance: float = 0.01
+    context,
+    name: str,
+    count: int,
+    min_height: float = 0.0,
+    tolerance: float = 0.01,
+    modifiers: bool = False,
 ) -> Result:
     """Count the separate parts that reach the object's highest level.
 
@@ -121,9 +126,13 @@ def top_parts(
     lower than the highest one does not count. The opposite of ground_contacts.
 
     With `min_height` the parts must also rise that many metres above the next
-    level that faces up. Lines cut round a part add no such level.
+    level that faces up. Lines cut round a part add no such level, and neither
+    does a slanted tip. See _top_rise.
+
+    With `modifiers` the parts are counted on the mesh as the object's modifiers
+    make it, so a half with a Mirror modifier counts on both sides. See _open_result.
     """
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with (_open_result if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
         found = len(_top_parts(obj, bm, tolerance))
@@ -235,6 +244,150 @@ def no_crossed_faces(context, name: str) -> Result:
             return OK
         faces = "1 face is" if crossed == 1 else f"{crossed} faces are"
         return False, f"{faces} folded over, with edges that cross"
+
+
+def mirror_modifier(context, name: str, axis: str = "X") -> Result:
+    """The object must have one Mirror modifier that is switched on and mirrors along `axis` only.
+
+    `axis` is one or more of X, Y and Z. The other mirror rules measure the mesh
+    against a plane through the object's origin, so the settings that move or
+    cut that plane must be as Blender sets them: no Mirror Object, no Bisect,
+    and Merge on at a small distance. Each message names something the panel shows.
+    """
+    with _open_mesh(context, name) as (obj, _bm, failure):
+        if failure:
+            return failure
+        mirrors = [modifier for modifier in obj.modifiers if modifier.type == "MIRROR"]
+        if not mirrors:
+            return False, f'"{name}" has no Mirror modifier'
+        if len(mirrors) > 1:
+            return False, (
+                f'"{name}" has {len(mirrors)} Mirror modifiers, needs 1. '
+                "Click the X in the top row of a panel you don't need"
+            )
+        mirror = mirrors[0]
+        if not mirror.show_viewport:
+            return False, (
+                "The Mirror modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel"
+            )
+        # A check in Edit Mode would otherwise see another mesh than one in Object Mode.
+        if not mirror.show_in_editmode:
+            return False, (
+                "The Mirror modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"
+            )
+        wanted = "".join(letter for letter in "XYZ" if letter in axis.upper())
+        found = "".join(letter for letter, on in zip("XYZ", mirror.use_axis) if on)
+        if found != wanted:
+            along = " and ".join(found) or "no axis"
+            needed = " and ".join(wanted)
+            return False, (
+                f"The Mirror modifier mirrors along {along}, needs {needed} only. In its row called Axis, "
+                f"click the letters until only {needed} {'is' if len(wanted) == 1 else 'are'} highlighted"
+            )
+        if mirror.mirror_object is not None:
+            return False, (
+                f'The Mirror modifier has a Mirror Object, "{mirror.mirror_object.name}". '
+                f'Clear that field, so the middle is at the origin of "{name}"'
+            )
+        if any(mirror.use_bisect_axis[number] for number in _axis_numbers(axis)):
+            return False, "Bisect is on in the Mirror modifier. Switch it off, so nothing is cut away"
+        if not mirror.use_mirror_merge:
+            return False, (
+                "Merge is off in the Mirror modifier, so the two halves touch but are not joined. "
+                "Tick Merge in its panel"
+            )
+        if mirror.merge_threshold > 0.0101:
+            return False, (
+                f"The number beside Merge in the Mirror panel is {mirror.merge_threshold:.3g} m. "
+                "Set it to 0.001 m, so only the points in the middle are joined"
+            )
+        return OK
+
+
+def mirror_one_side(context, name: str, axis: str = "X", tolerance: float = 0.0005) -> Result:
+    """Only one half may be modelled: the mesh must stay on one side of the mirror plane.
+
+    The plane goes through the object's origin, square to `axis`, as the plane
+    of a Mirror modifier does. Points within `tolerance` of it count as on it,
+    in the object's own units. It is half of what Merge joins unless that is
+    changed, because a point and its copy are twice as far apart. This looks at
+    the mesh itself and not at the copy a modifier makes, and it ignores
+    vertices that belong to no face.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        for number in _axis_numbers(axis):
+            along = [vert.co[number] for vert in bm.verts if vert.link_faces]
+            if min(along) < -tolerance and max(along) > tolerance:
+                return False, (
+                    f'Parts of "{name}" lie on both sides of the middle, '
+                    "but only one half should be modelled"
+                )
+        return OK
+
+
+def mirror_joined(context, name: str, axis: str = "X", tolerance: float = 0.0005) -> Result:
+    """The open side of the half must lie in the mirror plane, where the mirror closes it.
+
+    An open side is a loop of edges with a face on one side only. A loop that
+    touches the plane must lie in it all the way round, and at least one must
+    touch it. A hole next to the open side is part of the same loop. Other holes in the mesh are not judged. See mirror_one_side for
+    the plane and `tolerance`.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        numbers = _axis_numbers(axis)
+
+        def in_middle(vert):
+            return any(abs(vert.co[number]) <= tolerance for number in numbers)
+
+        loops = _open_loops(bm)
+        if not loops:
+            return False, f'"{name}" is closed all round, but a half needs an open side in the middle'
+        touching = [loop for loop in loops if any(in_middle(vert) for vert in loop)]
+        if not touching:
+            along = [vert.co[numbers[0]] for vert in bm.verts if vert.link_faces]
+            if min(along) < -tolerance and max(along) > tolerance:
+                return False, f'The open side of "{name}" lies past the middle, so the two halves overlap'
+            if min(abs(value) for value in along) > tolerance:
+                return False, (
+                    f'The open side of "{name}" does not reach the middle, '
+                    "so there is a gap between the two halves"
+                )
+            return False, f'"{name}" is closed in the middle, but a half needs its open side there'
+        if not all(in_middle(vert) for loop in touching for vert in loop):
+            return False, (
+                f'The open side of "{name}" has points that are not in the middle, '
+                "or a face next to it is missing"
+            )
+        return OK
+
+
+def mirror_no_inner_faces(
+    context, name: str, axis: str = "X", tolerance: float = 0.001
+) -> Result:
+    """No face may lie flat in the mirror plane, where it ends up inside the mirrored model.
+
+    Extruding a face that touches the middle makes one, unless Clipping is on.
+    Faces without area, which a cancelled extrude leaves behind, can't be seen
+    and are ignored. See mirror_one_side for the plane and `tolerance`.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        for number in _axis_numbers(axis):
+            for face in bm.faces:
+                flat = all(abs(vert.co[number]) <= tolerance for vert in face.verts)
+                if flat and face.calc_area() > 1e-8:
+                    return False, (
+                        f'At least one face of "{name}" lies flat in the middle, '
+                        "hidden between the two halves"
+                    )
+        return OK
 
 
 def face_count(context, name: str, count: int) -> Result:
@@ -422,6 +575,10 @@ RULES: dict[str, Callable[..., Result]] = {
     "sunken_panels": sunken_panels,
     "panel_depth": panel_depth,
     "no_crossed_faces": no_crossed_faces,
+    "mirror_modifier": mirror_modifier,
+    "mirror_one_side": mirror_one_side,
+    "mirror_joined": mirror_joined,
+    "mirror_no_inner_faces": mirror_no_inner_faces,
     "face_count": face_count,
     "top_slope": top_slope,
     "no_intersecting_faces": no_intersecting_faces,
@@ -514,18 +671,78 @@ def _top_parts(obj, bm, tolerance: float) -> list[list[Vector]]:
 
 
 def _top_rise(obj, bm, tolerance: float) -> float | None:
-    """How far the highest level is above the next one that faces up, or None without one."""
+    """How far the highest level is above the next one, or None when nothing else faces up.
+
+    The next one is the highest level that faces up, or the height at which two
+    parts at the top join, whichever is higher. A slanted tip belongs to its own
+    part, so the slopes that lead down from the top are not a level. That goes on
+    until a slope ends at a wall or at a level face.
+    """
     matrix = obj.matrix_world
     mirrored = matrix.determinant() < 0  # this turns the corner order round
-    levels = []
+    corners = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
+    highest = max(corner.z for corner in corners.values())
+    top = {vert for vert, corner in corners.items() if highest - corner.z <= tolerance}
+
+    levels, slopes = {}, set()
     for face in bm.faces:
-        corners = [matrix @ vert.co for vert in face.verts]
-        normal = _area_normal(corners)
-        if (-normal.z if mirrored else normal.z) > 0.5 * normal.length:
-            levels.append(sum(corner.z for corner in corners) / len(corners))
-    highest = max((matrix @ vert.co).z for vert in bm.verts if vert.link_faces)
-    lower = [level for level in levels if highest - level > tolerance]
+        points = [corners[vert] for vert in face.verts]
+        normal = _area_normal(points)
+        up = -normal.z if mirrored else normal.z
+        if up > 0.5 * normal.length:
+            levels[face] = sum(point.z for point in points) / len(points)
+        if 0.1 * normal.length < up < 0.999 * normal.length:
+            slopes.add(face)
+
+    own = {face for vert in top for face in vert.link_faces}
+    stack = [face for face in own if face in slopes]
+    while stack:
+        for edge in stack.pop().edges:
+            for face in edge.link_faces:
+                if face in slopes and face not in own:
+                    own.add(face)
+                    stack.append(face)
+
+    lower = [level for face, level in levels.items() if face not in own and highest - level > tolerance]
+    joined = _height_where_joined(corners, _groups(top))
+    if joined is not None:
+        lower.append(joined)
     return highest - max(lower) if lower else None
+
+
+def _height_where_joined(corners: dict, parts: list[list]) -> float | None:
+    """The height of the highest way along edges from one of `parts` to another, at its lowest point.
+
+    Between two battlements that is the height of the gap. `corners` gives the
+    place of each vertex. None when there is no way, or only one part.
+    """
+    parent = {vert: vert for vert in corners}
+
+    def find(vert):
+        while parent[vert] != vert:
+            parent[vert] = parent[parent[vert]]
+            vert = parent[vert]
+        return vert
+
+    for part in parts:
+        for vert in part:
+            parent[vert] = part[0]
+    ends = {part[0] for part in parts}
+    if len(ends) < 2:
+        return None
+    edges = {edge for vert in corners for edge in vert.link_edges if edge.link_faces}
+    lowest = lambda edge: min(corners[vert].z for vert in edge.verts)  # noqa: E731
+    for edge in sorted(edges, key=lowest, reverse=True):
+        first, second = (find(vert) for vert in edge.verts)
+        if first == second:
+            continue
+        if first in ends and second in ends:
+            return lowest(edge)
+        # A joined group keeps the end of its part, so it is still known as one.
+        if first in ends:
+            first, second = second, first
+        parent[first] = second
+    return None
 
 
 def _sunken_panels(obj, bm, parallel: float = 0.999) -> tuple[list[float], str]:
@@ -745,6 +962,60 @@ def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
             ):
                 return True
     return False
+
+
+@contextmanager
+def _open_result(context, name: str):
+    """Like _open_mesh, but for the mesh as the object's modifiers make it, the way it is shown.
+
+    The mesh is a copy, so nothing of the user's is touched. Points in the same
+    place are joined in it, because nobody can see that they are separate. In
+    Edit Mode it holds the modifiers that are shown there.
+    """
+    problem = not_a_mesh(context, name)
+    if problem:
+        yield None, None, (False, problem)
+        return
+    obj = context.scene.objects[name]
+    shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(shown.to_mesh())
+        shown.to_mesh_clear()
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        if len(bm.faces) == 0:
+            yield None, None, (False, f'"{name}" has no faces')
+        else:
+            yield obj, bm, None
+    finally:
+        bm.free()
+
+
+def _axis_numbers(axis: str) -> list[int]:
+    """0, 1 and 2 for the letters X, Y and Z in `axis`."""
+    return [number for number, letter in enumerate("XYZ") if letter in axis.upper()]
+
+
+def _open_loops(bm) -> list[set]:
+    """The vertices of each open loop: edges with a face on one side only, joined end to end."""
+    ends = {}
+    for edge in bm.edges:
+        if len(edge.link_faces) == 1:
+            for vert in edge.verts:
+                ends.setdefault(vert, []).append(edge.other_vert(vert))
+    remaining = set(ends)
+    loops = []
+    while remaining:
+        loops.append(set())
+        stack = [remaining.pop()]
+        while stack:
+            vert = stack.pop()
+            loops[-1].add(vert)
+            for other in ends[vert]:
+                if other in remaining:
+                    remaining.remove(other)
+                    stack.append(other)
+    return loops
 
 
 _NO_TOP = "No face points up, so there is no top to measure"

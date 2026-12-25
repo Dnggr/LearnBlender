@@ -5732,5 +5732,915 @@
         "a": "Esc or the right mouse button"
       }
     ]
+  },
+  {
+    "id": "2-07-mirror",
+    "level": 2,
+    "order": 7,
+    "title": "Mirror modifier: a sword",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/mirror.html",
+    "why": "A Mirror modifier builds one half of a model for you, so you model only the other half and both sides always match. In a game, swords, shields, vehicles and nearly every character are made this way.",
+    "goal": {
+      "model": "sword",
+      "caption": "A sword modelled on its right half only. A Mirror modifier made the left half."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A small block called Half appears, already selected and standing on the grid. It is the right half of a sword's grip. Its left side, which you can't see from here, is open. There is no face on it, because the other half will join on there.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "half",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block, then press the full stop key on the numpad to fill the view with it. No numpad? Choose View > Frame Selected at the top of the viewport. The block is small, and you are about to click small faces on it.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "half",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
+        "key": "Left Click",
+        "model": "half",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Mirror. The left half of the grip appears. Blender made it by mirroring your half, and from now on it repeats there everything you do on the right.",
+        "menu": "Add Modifier > Generate > Mirror",
+        "model": "mirrored",
+        "mode": "object"
+      },
+      {
+        "id": "s5",
+        "text": "The Properties editor now has a panel called Mirror. In its row called Axis, X is highlighted. X runs from left to right, so the mirror stands in the middle between left and right. It goes through the object's origin, the small orange dot at the bottom of the block. The open side of your half lies exactly there, so the two halves touch. You only have to look here, not change anything.",
+        "menu": "Mirror panel > Axis",
+        "model": "mirrored",
+        "mode": "object"
+      },
+      {
+        "id": "s6",
+        "text": "In the same panel, tick Clipping. With Clipping on, points in the middle stay in the middle, so the two halves can't come apart. Leave Merge ticked, and leave Bisect and Flip alone.",
+        "menu": "Mirror panel > Clipping",
+        "model": "mirrored",
+        "mode": "object"
+      },
+      {
+        "id": "s7",
+        "text": "Move the mouse back over the model and press Tab to enter Edit Mode. Then press 3 on the number row, not the numpad, for face select. Thin black lines appear on the right half only. That half is the mesh you model. The left half stays plain, because it is not real mesh. Blender only shows it.",
+        "key": "Tab",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face"
+      },
+      {
+        "id": "s8",
+        "text": "Press A to select everything. Only the right half turns orange, because it is all the mesh there is.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "blade_sides",
+          "side_prong"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Now click the left half, close to its left edge. Nothing on the left turns orange, because there is nothing you can select. The right half may lose its orange. That is fine, because the next step selects what you need.",
+        "key": "Left Click",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face"
+      },
+      {
+        "id": "s10",
+        "text": "Near the top of your half, a line runs round it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle. Only that face is highlighted now.",
+        "key": "Left Click",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "band_end"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Press E, type 0.2, then press Enter. The face moves 0.2 m to the right, and Blender builds the sides behind it. On the left, the same piece grows by itself. This is the guard, the cross piece that protects the hand.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "model": "guard",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "band_end"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Look at the top of your half. Click the small face just right of the middle line, not the long one, which is the guard. The small one is the top of your half of the grip, and only that face is highlighted now.",
+        "key": "Left Click",
+        "model": "guard",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Press E, type 0.9, then press Enter. The blade grows 0.9 m straight up, on both sides at once, and its top leaves the view. Clipping helped here, although you can't see it. This face touches the middle, and without Clipping Blender would build a wall there, hidden between the two halves of the blade.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "The top face of the blade is still selected, so you can bring it into view. Press the full stop key on the numpad, or choose View > Frame Selected. You now look at the top of the blade from close by. The highlighted face is yours, and the plain one next to it is the mirrored half.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Press 2 on the number row for edge select. All four edges round the top face are highlighted now. In the next step you pick just one of them.",
+        "key": "2",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Click the edge where the top meets the right side of the blade. Of the four edges, it is the one furthest from the mirrored half. Only that edge is highlighted now.",
+        "key": "Left Click",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press G to move the edge, then Z so that it only moves up and down. Type -0.2 and press Enter. The edge drops 0.2 m, out of the bottom of the view, and so does its copy on the left.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "sword",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "Zoom out with the mouse wheel until you see the highlighted edge again. The middle of the blade stayed up, and the outer edge went down on both sides. Seen from the front, the blade now ends in a point.",
+        "key": "Mouse Wheel",
+        "model": "sword",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Now try what Clipping does. Press G, then X, and move the mouse to the left, past the middle. The edge follows until it reaches the middle and stops there, because nothing can cross to the other side. Don't click the left button. Click the right mouse button to cancel, and the edge goes back to where it was. If you clicked left by mistake, press Ctrl + Z once.",
+        "key": "G",
+        "model": "sword",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "Press Tab to go back to Object Mode. Then press the full stop key on the numpad, or choose View > Frame Selected, to see the whole sword. It is still half a mesh with a Mirror modifier on it. You can keep working like that for as long as you want, and Your turn asks you to.",
+        "key": "Tab",
+        "model": "sword",
+        "mode": "object"
+      },
+      {
+        "id": "s21",
+        "text": "Here, make the left half real, to see what that changes. Put the mouse over the Mirror panel in the Properties editor and press Ctrl + A. You can also click the small arrow that points down in the panel's top row, next to the X, and choose Apply. The panel disappears. Blender has built the left half into the mesh, and the modifier is gone. Applying only works in Object Mode.",
+        "key": "Ctrl + A",
+        "menu": "Mirror panel > Apply",
+        "model": "sword",
+        "mode": "object"
+      },
+      {
+        "id": "s22",
+        "text": "Move the mouse back over the sword and press Tab, then A. This time both halves turn orange, because both are real mesh now. From here on, a change on one side is no longer repeated on the other.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "applied",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "blade_sides",
+          "side_prong",
+          "copy_grip",
+          "copy_guard",
+          "copy_top",
+          "copy_blade",
+          "copy_prong"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go to Your turn on this page and use a mirror to build something else.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "applied",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "own",
+        "label": "Your half",
+        "at": [
+          0.025,
+          -0.02,
+          0.04
+        ],
+        "also": [
+          [
+            0.025,
+            -0.02,
+            0.2
+          ],
+          [
+            0.025,
+            -0.02,
+            0.33
+          ],
+          [
+            0.05,
+            0,
+            0.1
+          ],
+          [
+            0.05,
+            0,
+            0.25
+          ],
+          [
+            0.025,
+            0.02,
+            0.1
+          ],
+          [
+            0.025,
+            0.02,
+            0.3
+          ]
+        ],
+        "models": [
+          "half",
+          "mirrored",
+          "guard",
+          "blade",
+          "sword"
+        ],
+        "faces": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "blade_sides",
+          "side_prong"
+        ],
+        "how": "This is the half you model. It is real mesh, with points, edges and faces that you can select and move. The starter gives you the right half of a grip, because cutting a mesh in half needs tools from later lessons. Everything on the right of the middle line stays yours for the whole lesson.",
+        "step": "s1"
+      },
+      {
+        "id": "open",
+        "label": "Open side",
+        "at": [
+          0,
+          -0.02,
+          0.25
+        ],
+        "also": [
+          [
+            0,
+            -0.02,
+            0.1
+          ],
+          [
+            0,
+            -0.02,
+            0.4
+          ],
+          [
+            0,
+            0,
+            0.46
+          ],
+          [
+            0,
+            0.02,
+            0.25
+          ]
+        ],
+        "models": [
+          "half"
+        ],
+        "how": "The left side of the starter has no face on it, so the block is open there. The mirror will stand on this side and the other half will join on. A face here would end up hidden inside the sword. In Blender this side looks away from you at first. To see it, turn the view with the middle mouse button.",
+        "step": "s1"
+      },
+      {
+        "id": "copy",
+        "label": "Mirrored half",
+        "at": [
+          -0.025,
+          -0.02,
+          0.36
+        ],
+        "also": [
+          [
+            -0.025,
+            -0.02,
+            0.07
+          ],
+          [
+            -0.025,
+            -0.02,
+            0.17
+          ],
+          [
+            -0.05,
+            0,
+            0.1
+          ],
+          [
+            -0.05,
+            0,
+            0.25
+          ],
+          [
+            -0.025,
+            0.02,
+            0.1
+          ],
+          [
+            -0.025,
+            0.02,
+            0.3
+          ]
+        ],
+        "models": [
+          "mirrored",
+          "guard",
+          "blade",
+          "sword"
+        ],
+        "faces": [
+          "copy_grip",
+          "copy_guard",
+          "copy_top",
+          "copy_blade",
+          "copy_prong"
+        ],
+        "make": [
+          {
+            "text": "Click the wrench in the Properties editor to open the Modifiers tab."
+          },
+          {
+            "text": "Click Add Modifier, move to Generate and click Mirror.",
+            "model": "mirrored",
+            "main": true
+          }
+        ],
+        "how": "The modifier makes this half from yours, again and again, every time you change something. It is not real mesh, so in Edit Mode it has no points and you can't select it. In Blender the copy appears at once. The animation lets it grow out of the middle only to show where it comes from.",
+        "menu": "Add Modifier > Generate > Mirror",
+        "step": "s4"
+      },
+      {
+        "id": "guard",
+        "label": "Guard",
+        "at": [
+          0.2,
+          -0.02,
+          0.43
+        ],
+        "also": [
+          [
+            -0.2,
+            -0.02,
+            0.43
+          ],
+          [
+            0.25,
+            0,
+            0.43
+          ],
+          [
+            -0.25,
+            0,
+            0.43
+          ],
+          [
+            0.15,
+            0,
+            0.46
+          ],
+          [
+            -0.15,
+            0,
+            0.46
+          ],
+          [
+            0.1,
+            -0.02,
+            0.43
+          ],
+          [
+            -0.1,
+            -0.02,
+            0.43
+          ],
+          [
+            0.15,
+            -0.02,
+            0.43
+          ],
+          [
+            -0.15,
+            -0.02,
+            0.43
+          ]
+        ],
+        "models": [
+          "guard",
+          "blade",
+          "sword",
+          "applied"
+        ],
+        "faces": [
+          "band_end",
+          "guard_sides",
+          "copy_guard"
+        ],
+        "make": [
+          {
+            "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
+            "model": "mirrored"
+          },
+          {
+            "text": "With the mouse over the model, press Tab, then 3 for face select.",
+            "keys": [
+              "Tab",
+              "3"
+            ],
+            "mode": "edit",
+            "selectMode": "face"
+          },
+          {
+            "text": "Click the small face on the right end of the band.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "band_end"
+            ]
+          },
+          {
+            "text": "Press E to extrude, type 0.2 and press Enter.",
+            "keys": [
+              "E",
+              "0.2",
+              "Enter"
+            ],
+            "model": "guard",
+            "main": true
+          }
+        ],
+        "how": "You extrude only the right end of the band, and the mirror makes the left end. Both ends are always equally long, without any measuring.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "step": "s11"
+      },
+      {
+        "id": "blade",
+        "label": "Blade",
+        "at": [
+          0.025,
+          -0.02,
+          0.7
+        ],
+        "also": [
+          [
+            -0.025,
+            -0.02,
+            0.7
+          ],
+          [
+            0.025,
+            -0.02,
+            0.55
+          ],
+          [
+            -0.025,
+            -0.02,
+            0.55
+          ],
+          [
+            0.025,
+            -0.02,
+            0.9
+          ],
+          [
+            -0.025,
+            -0.02,
+            0.9
+          ],
+          [
+            0.05,
+            0,
+            0.7
+          ],
+          [
+            0.05,
+            0,
+            0.95
+          ],
+          [
+            -0.05,
+            0,
+            0.7
+          ],
+          [
+            -0.05,
+            0,
+            0.95
+          ],
+          [
+            0.025,
+            0.02,
+            0.8
+          ],
+          [
+            -0.025,
+            0.02,
+            0.8
+          ]
+        ],
+        "models": [
+          "blade",
+          "sword",
+          "applied"
+        ],
+        "faces": [
+          "blade_sides",
+          "copy_blade"
+        ],
+        "make": [
+          {
+            "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
+            "model": "mirrored"
+          },
+          {
+            "text": "With the mouse over the model, press Tab, then 3 for face select.",
+            "keys": [
+              "Tab",
+              "3"
+            ],
+            "mode": "edit",
+            "selectMode": "face"
+          },
+          {
+            "text": "Make the guard: click the right end of the band, press E, type 0.2 and press Enter.",
+            "keys": [
+              "Click",
+              "E",
+              "0.2",
+              "Enter"
+            ],
+            "model": "guard"
+          },
+          {
+            "text": "Click the top face of your half of the grip.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "top"
+            ]
+          },
+          {
+            "text": "Press E, type 0.9 and press Enter.",
+            "keys": [
+              "E",
+              "0.9",
+              "Enter"
+            ],
+            "model": "blade",
+            "main": true
+          }
+        ],
+        "how": "The face you extrude touches the middle. With Clipping on, Blender builds no wall on that side, so the two halves of the blade stay open towards each other and join into one piece. Without Clipping there would be a wall in the middle, hidden inside the blade.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "step": "s13"
+      },
+      {
+        "id": "middle",
+        "label": "Middle line",
+        "at": [
+          0,
+          -0.02,
+          0.2
+        ],
+        "also": [
+          [
+            0,
+            -0.02,
+            0.07
+          ],
+          [
+            0,
+            -0.02,
+            0.32
+          ],
+          [
+            0,
+            -0.02,
+            0.43
+          ],
+          [
+            0,
+            0.02,
+            0.1
+          ],
+          [
+            0,
+            0.02,
+            0.3
+          ]
+        ],
+        "models": [
+          "mirrored",
+          "guard",
+          "blade",
+          "sword"
+        ],
+        "how": "The mirror stands here, at the object's origin, and the two halves meet on this line. The origin is the small orange dot at the bottom, and the starter has it on the open side of your half. With the origin somewhere else, the mirror would stand there too, and the halves would overlap or leave a gap. Merge joins the points of both halves that lie on this line, so the sword is one piece. Clipping keeps those points on the line while you work, and stops anything you move at the line. In Object Mode you can move or turn the whole sword freely, because the mirror moves with its origin.",
+        "step": "s5"
+      },
+      {
+        "id": "tip",
+        "label": "Tip",
+        "at": [
+          0,
+          -0.02,
+          1.3
+        ],
+        "also": [
+          [
+            0.04,
+            0,
+            1.2
+          ],
+          [
+            -0.04,
+            0,
+            1.2
+          ],
+          [
+            0,
+            0.02,
+            1.3
+          ],
+          [
+            0.03,
+            -0.02,
+            1.2
+          ],
+          [
+            -0.03,
+            -0.02,
+            1.2
+          ]
+        ],
+        "models": [
+          "sword",
+          "applied"
+        ],
+        "faces": [
+          "top",
+          "copy_top"
+        ],
+        "make": [
+          {
+            "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
+            "model": "mirrored"
+          },
+          {
+            "text": "Press Tab, then 3, and make the guard and the blade with two extrudes.",
+            "keys": [
+              "Tab",
+              "3",
+              "E"
+            ],
+            "mode": "edit",
+            "selectMode": "face",
+            "model": "blade"
+          },
+          {
+            "text": "Press 2 for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click the top edge that is furthest from the middle.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "tip_edge"
+            ],
+            "main": true
+          },
+          {
+            "text": "Press G, then Z, type -0.2 and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "-0.2",
+              "Enter"
+            ],
+            "model": "sword"
+          }
+        ],
+        "how": "The edge you pick decides the shape. You move the outer edge down, and the mirror moves its copy on the other side. The edges in the middle stay where they are, so the top becomes a point that sits exactly in the middle.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s17"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "In Edit Mode you click the left half, and nothing is selected.",
+        "fix": "The left half is the copy that the modifier makes, and it has nothing you can select. Click the same place on the right half. Whatever you do there happens on the left too."
+      },
+      {
+        "problem": "You chose Mirror twice, so there are two Mirror panels. The model looks the same, but everything is now built twice in the same place.",
+        "fix": "Put the mouse over one of the two panels and press X, or click the X in its top row. One Mirror modifier is enough."
+      },
+      {
+        "problem": "The copy is not on the left. It sits in the same place as your half, or under the grid.",
+        "fix": "The mirror uses the wrong axis. In the Mirror panel, in the row called Axis, click X so that it is highlighted, and click Y and Z so that they are not."
+      },
+      {
+        "problem": "Clipping was off, and you moved points in the middle sideways. Now there is a gap between the halves, or they push through each other.",
+        "fix": "Press Ctrl + Z until the halves touch again, then tick Clipping in the Mirror panel. If that is too far back, delete the object, load a fresh starter half, and add the modifier and tick Clipping before you model anything."
+      },
+      {
+        "problem": "You extruded a face that touches the middle while Clipping was off. The model looks right, but a wall is hidden inside it, between the two halves.",
+        "fix": "Press Ctrl + Z until that extrude is gone. Tick Clipping in the Mirror panel, then extrude again."
+      },
+      {
+        "problem": "You pressed Ctrl + A and a menu called Apply opened, with Location, Rotation and Scale in it.",
+        "fix": "The mouse was over the 3D viewport. Press Esc to close the menu. Move the mouse over the Mirror panel in the Properties editor, then press Ctrl + A again."
+      },
+      {
+        "problem": "Ctrl + A over the Mirror panel does nothing, and Apply in the panel's menu is grey.",
+        "fix": "You are in Edit Mode, and a modifier can only be applied in Object Mode. Move the mouse over the viewport, press Tab, then try again."
+      },
+      {
+        "problem": "You applied the modifier in Your turn, so the Mirror check fails and both halves are real mesh.",
+        "fix": "Press Ctrl + Z until the Mirror panel is back. If that is too far back, delete the object, load a fresh starter half and build it again. In Your turn, leave the modifier on."
+      },
+      {
+        "problem": "With Clipping on, you moved a point all the way to the middle, and now it won't come back.",
+        "fix": "Press Ctrl + Z to undo the move. A point that reaches the middle stays there for as long as Clipping is on."
+      },
+      {
+        "problem": "You kept an earlier trident, so Blender named the new one Trident.001 and the checker still looked at the old one.",
+        "fix": "In Object Mode, click the old trident and press Delete. Then click the new one, press F2 and name it Trident."
+      }
+    ],
+    "exercise": "Now build a trident, a spear with three prongs, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the starter. Load a fresh starter half from the Blearn tab. Move the mouse back over it and press the full stop key on the numpad to see it from close by. Add a Mirror modifier and tick Clipping before you model anything. The grip is the trident's handle. Give it a cross bar that sticks out on both sides, and three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between the prongs. All three are equally high and at least 0.2 m tall. Model only the right half and let the mirror make the left. Leave the Mirror modifier on and don't apply it, because the checker looks at it. Name the object Trident. Then press Check my work, and press Send to site when every check passes.",
+    "exerciseModel": "trident",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Trident exists",
+        "name": "Trident",
+        "hint": "In Object Mode, click your trident, press F2, type Trident with a capital T and press Enter."
+      },
+      {
+        "rule": "mirror_modifier",
+        "label": "Has one Mirror modifier, switched on, that mirrors along X",
+        "name": "Trident",
+        "axis": "X",
+        "hint": "If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, load a fresh starter half and build the trident again without applying. If you never added one, click the wrench in the Properties editor and choose Add Modifier > Generate > Mirror. For anything else, do what the line above says."
+      },
+      {
+        "rule": "mirror_one_side",
+        "label": "Only one half is modelled",
+        "name": "Trident",
+        "hint": "Everything you model has to stay on one side of the middle line. If you applied the modifier, both halves are real mesh, and a new Mirror modifier does not change that. Press Ctrl + Z until the first Mirror panel is back. If some points went past the middle, press Ctrl + Z until they are back on your side, then make sure that Clipping is ticked. If that is too far back, load a fresh starter half and start again."
+      },
+      {
+        "rule": "mirror_joined",
+        "label": "The two halves meet in the middle",
+        "name": "Trident",
+        "hint": "The open side of your half has to lie exactly in the middle, where the mirror stands. Press Ctrl + Z until the halves touch again and no face is missing or added, then make sure that Clipping is ticked in the Mirror panel. If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, load a fresh starter half, add the Mirror modifier and tick Clipping before you model anything."
+      },
+      {
+        "rule": "mirror_no_inner_faces",
+        "label": "No faces hidden between the two halves",
+        "name": "Trident",
+        "hint": "You extruded a face that touches the middle while Clipping was off, or before the Mirror modifier was there. Press Ctrl + Z until that extrude is gone. Tick Clipping in the Mirror panel, then extrude again. If that is too far back, load a fresh starter half, add the Mirror modifier and tick Clipping before you model anything."
+      },
+      {
+        "rule": "top_parts",
+        "label": "3 prongs, equally high and at least 0.2 m tall",
+        "name": "Trident",
+        "count": 3,
+        "min_height": 0.2,
+        "modifiers": true,
+        "hint": "If a check above this one fails, fix that first, because a missing mirror, a gap or an overlap changes what is counted here. If the prongs are too low, press Ctrl + Z until the top is flat again and type 0.5 when you extrude. 1 part means that one prong is higher than the others, that only one was raised or none at all, or that the raised faces touch each other. 2 parts mean that the middle prong is missing or lower than the others. The fix is the same each time. Press Ctrl + Z until the top is flat again. If the top of the cross bar is one long face, go on until the bar is gone, and extrude the end of the band twice, so that the bar has two pieces. Then click the top of the handle, hold Shift and click the top at the bar's far end, and extrude both faces in one go."
+      }
+    ],
+    "hints": [
+      "A trident is the same on both sides, so you only build its right half: half of the middle prong and one side prong. The mirror makes the rest, and Clipping keeps the middle prong in one piece.",
+      "Add the Mirror modifier and tick Clipping first. Then work in Edit Mode with face select on. Extrude the right end of the band twice, so that the cross bar has two pieces with a line between them. The top of the bar then has two faces. The one next to the handle stays down and is the gap. The one at the far end becomes a prong. Extrude it together with the top of the handle, so that the prongs get the same height.",
+      "Click the wrench in the Properties editor, choose Add Modifier > Generate > Mirror and tick Clipping. Move the mouse over the model and press Tab, then 3. Click the small face on the right end of the band. Press E, type 0.1 and press Enter, then press E, type 0.1 and press Enter once more. Click the top face of your half of the handle, hold Shift and click the top face at the far end of the bar. Press E, type 0.5 and press Enter. The prongs grow out of the view. Press Tab, then the full stop key on the numpad to see the whole trident. Press F2, type Trident and press Enter. Don't apply the modifier."
+    ],
+    "cards": [
+      {
+        "q": "What does a Mirror modifier do?",
+        "a": "It makes the other half of a mesh, so you model one half and both sides match"
+      },
+      {
+        "q": "Where do you add a modifier?",
+        "a": "Properties editor, the wrench tab (Modifiers), Add Modifier. Mirror is under Generate."
+      },
+      {
+        "q": "Shortcut for the Add Modifier menu",
+        "a": "Shift + A with the mouse over the Modifiers tab"
+      },
+      {
+        "q": "Where does the mirror of a Mirror modifier stand?",
+        "a": "At the object's origin, across the axis that is highlighted in the panel. X is left to right."
+      },
+      {
+        "q": "What does Clipping do in the Mirror modifier?",
+        "a": "Points in the middle stay there, and nothing you move can cross to the other side"
+      },
+      {
+        "q": "Why can't you select the mirrored half in Edit Mode?",
+        "a": "It is not real mesh. Blender only shows it until you apply the modifier."
+      },
+      {
+        "q": "Apply a modifier",
+        "a": "Ctrl + A with the mouse over its panel, in Object Mode. Or the down arrow in the panel's top row, then Apply."
+      },
+      {
+        "q": "Remove a modifier",
+        "a": "X with the mouse over its panel"
+      },
+      {
+        "q": "Move along one axis only",
+        "a": "G, then X, Y or Z"
+      }
+    ]
   }
 ]

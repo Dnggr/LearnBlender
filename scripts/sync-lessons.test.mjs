@@ -214,6 +214,56 @@ test("validateBuild reports one problem in a group of edges or vertices", () => 
   }
 });
 
+/** `smallBuild` whose right square is made by a modifier once it is open. */
+const mirroredBuild = () => ({ ...smallBuild(), byModifier: { open: ["right"] } });
+
+test("validateBuild accepts groups of faces that a modifier makes in a shape", () => {
+  assert.deepEqual(validateBuild(mirroredBuild()), []);
+});
+
+test("validateBuild reports one problem in what a modifier makes", () => {
+  const cases = [
+    ["a list", (build) => { build.byModifier = []; }, /^byModifier must be an object/],
+    ["a shape the build does not have", (build) => { build.byModifier = { shut: ["right"] }; }, /^byModifier\.shut.*shape/],
+    ["a name every object has", (build) => { build.byModifier = { constructor: ["right"] }; }, /^byModifier\.constructor.*shape/],
+    ["groups that are text", (build) => { build.byModifier.open = "right"; }, /^byModifier\.open must be a non-empty list/],
+    ["no groups", (build) => { build.byModifier.open = []; }, /^byModifier\.open must be a non-empty list/],
+    ["an unknown group", (build) => { build.byModifier.open = ["right", "middle"]; }, /^byModifier\.open.*"middle".*not a group of faces/],
+    ["a group of edges", (build) => { build.edgeGroups = { seam: [[1, 2]] }; build.byModifier.open = ["seam"]; }, /^byModifier\.open.*"seam".*not a group of faces/],
+    ["a group that is a number", (build) => { build.byModifier.open = [1]; }, /^byModifier\.open.*1.*not a group of faces/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = mirroredBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
+test("validateLessonBuild refuses to select what a modifier makes, in the shapes where it does", () => {
+  // As if a modifier made the sides of the legs of the table in 2-03, and they were real mesh in the bench.
+  const build = () => ({ ...realBuild(), byModifier: { table: ["leg_sides"] } });
+  const refused = (where) => new RegExp(`${where}.*"leg_sides".*a modifier makes.*"table"`);
+  assert.deepEqual(validateLessonBuild(realLesson(), build()), []);
+
+  const cases = [
+    ["a step", (lesson) => { lesson.steps[5].select = ["feet", "leg_sides"]; }, refused('step "s6": select')],
+    ["an action", (lesson) => { lesson.hotspots[1].make[4].select = ["leg_sides"]; }, refused('hotspot "leg": make\\[4\\]\\.select')],
+    // The action before it selects them where they are still mesh, and this one only changes the shape.
+    ["an action that keeps a selection", (lesson) => { lesson.hotspots[1].make[3].select = ["feet", "leg_sides"]; }, refused('hotspot "leg": make\\[4\\]\\.select')],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const lesson = realLesson();
+    spoil(lesson);
+    const problems = validateLessonBuild(lesson, build());
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+    // The same faces can be selected in a shape that the build does not name.
+    assert.deepEqual(validateLessonBuild(lesson, { ...realBuild(), byModifier: { bench: ["leg_sides"] } }), [], name);
+  }
+});
+
 test("validateLesson reports an unknown select mode", () => {
   for (const selectMode of ["faces", "", null, 3]) {
     const lesson = realLesson();
