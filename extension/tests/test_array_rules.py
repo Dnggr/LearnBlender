@@ -368,6 +368,14 @@ class ArrayRuleTests(unittest.TestCase):
         make_drum(closed=True)
         self.assertEqual(rules.array_no_inner_faces(bpy.context, NAME), OK)
 
+    def test_drums_that_touch_along_an_edge_hide_nothing(self):
+        # Side by side, the collars meet at one edge, which then has four faces.
+        make_column(Offset=(1, 0, 0))
+        self.assertEqual(rules.array_no_inner_faces(bpy.context, NAME), OK)
+        scenes.reset()
+        make_column(closed=True, Offset=(1, 0, 0))
+        self.assertEqual(rules.array_no_inner_faces(bpy.context, NAME), OK)
+
     def test_closed_drums_apart_hide_nothing(self):
         make_column(closed=True, Offset=(0, 0, 1.5))
         self.assertEqual(rules.array_no_inner_faces(bpy.context, NAME), OK)

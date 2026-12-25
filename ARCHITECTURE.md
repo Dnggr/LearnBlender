@@ -162,6 +162,17 @@ Blender coordinates, in metres:
 - The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
 - The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
 
+## Section, fence, drum and column for 2-08
+
+Blender coordinates, in metres:
+
+- The starter holds two meshes. `Section` is one section of a fence: a box from x 0 to 0.5, y -0.1 to 0.1 and z 0 to 0.2, cut across at x = 0.15 and 0.35, without faces on its two ends. `Drum` stands behind where the fence grows, at x = 1.25 and y = 0.8: rings of six corners, 0.5 high, open at the top and the bottom.
+- The steps delete the drum and build the fence from the section. The exercise deletes the section and stacks 4 drums into a column. The pictures of the steps never show the drum, and the first step says so.
+- Blender 5.2 has two Array modifiers. Add Modifier > Generate > Array adds the node group `Array` from `datafiles/assets/nodes/geometry_nodes_essentials.blend`, a Geometry Nodes modifier. Array (Legacy) is the older kind. The lesson teaches the first, and the rules accept both.
+- Without a window Blender does not load its asset library, so the menu's operator can't find the group by its path there. The solution script and the tests link the group from the same file and give it to the same operator, `object.modifier_add_node_group`.
+- A field of that modifier is read with `modifier.properties.inputs.<identifier>.value`. The identifier comes from the node group's interface, looked up by the name the panel shows (`_array_value` in `rules.py`).
+- `build.json` holds the shapes `section`, `three`, `apart`, `metres`, `five`, `posts`, `applied`, `fence` and `column`. Every copy has its own vertices. A copy that a shape lacks is folded onto the middle line of the end it grows out of, and the fence or the column that a shape does not show onto one point.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -335,6 +346,8 @@ What a tap does:
 - `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
+- The `array_` rules are for one piece that an Array modifier repeats. `array_modifier` wants one Array, switched on, with `count` copies in a line, and no setting that turns, resizes or scatters them. `array_in_a_row` measures what the modifier makes: from the first copy to the last the model must be as long as all copies together along `axis`, and no wider than one copy. So every way of setting the distance passes, and so does a model that is moved, turned or resized as a whole. `array_one_piece` counts the pieces without joining points itself, which is how it sees Merge. `array_no_inner_faces` finds a face that has more than two faces at every edge, as a closed end leaves in every joint. Copies that touch along one edge hide nothing.
+- These four don't notice a model that was applied and given a new array. In 2-08 `corners_in_place` stops that: the mesh must still be the one drum.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

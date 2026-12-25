@@ -2813,14 +2813,19 @@ def array_no_inner_faces(context, name: str, distance: float = 0.0001) -> Result
     """No face may be hidden inside the model, where one copy meets the next.
 
     A piece that is closed where the next copy joins on leaves its end faces inside the
-    row. They show as edges with more than two faces, once the points in one place count
-    as one, whether Merge is on or not. Faces without area are ignored.
+    row. Once the points in one place count as one, such a face has more than two faces at
+    every one of its edges, whether Merge is on or not. Copies that only touch along one
+    edge hide nothing. Faces without area are ignored.
     """
     with _shown_mesh(context, name, weld=distance) as (_obj, shown, failure):
         if failure:
             return failure
-        for edge in shown.edges:
-            if sum(face.calc_area() > 1e-8 for face in edge.link_faces) > 2:
+
+        def crowded(edge):
+            return sum(face.calc_area() > 1e-8 for face in edge.link_faces) > 2
+
+        for face in shown.faces:
+            if face.calc_area() > 1e-8 and all(crowded(edge) for edge in face.edges):
                 return False, f'Faces of "{name}" are hidden inside it, where one copy meets the next'
         return OK
 
