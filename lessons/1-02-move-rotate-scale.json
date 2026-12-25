@@ -82,7 +82,7 @@
     },
     {
       "id": "s9",
-      "text": "Now move the crate exactly. Blender has three directions. X runs along the red line on the grid. Y runs along the green line. Z goes straight up. Keep the mouse over the viewport. Press G, then Z. Type 1 and press Enter. The yellow crate rises 1 m and hangs in the air. 1 m is the height of one crate.",
+      "text": "Now move the crate exactly. Blender has three directions. X runs along the red line on the grid. Y runs along the green line. Z goes straight up. Keep the mouse over the viewport. Press G, then Z. Type 1 and press Enter. The yellow crate rises 1 m and hangs in the air. 1 m is the height of one crate. Did something else happen? Press Ctrl + Z, which takes back the last thing you did. Press it again to go back one more step. That works for nearly everything in Blender.",
       "key": "G",
       "menu": "Object > Transform > Move",
       "model": "lifted",
@@ -165,7 +165,7 @@
     },
     {
       "id": "s17",
-      "text": "Put the mouse on the green arrow. Hold the left mouse button and pull the arrow a little towards the blue crate. Let go while there is still a gap between the two crates. The red crate slides along the green line and nowhere else. It doesn't have to be exact. The two buttons under Move are Rotate and Scale. They work the same way: you pull a coloured ring to turn, and a coloured handle to resize.",
+      "text": "Put the mouse on the green arrow. Hold the left mouse button and pull the arrow a little towards the blue crate. Let go while there is still a gap between the two crates. The red crate slides along the green line and nowhere else. It doesn't have to be exact. The two buttons under Move are Rotate and Scale. They work the same way: you pull a colored ring to turn, and a colored handle to resize.",
       "key": "Drag",
       "model": "dragged",
       "mode": "object",

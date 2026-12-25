@@ -134,7 +134,7 @@
     },
     {
       "id": "s15",
-      "text": "Press Shift + C. The 3D cursor goes back to the middle of the world, where the red line and the green line cross. The view changes too, so that you see everything in the scene. Your two posts are finished. Now go to Your turn and add some objects on your own.",
+      "text": "Press Shift + C. The 3D cursor goes back to the middle of the world, where the red line and the green line cross. The view changes too, so that you see everything in the scene. Your two posts are finished. Now go on to Your turn and add some objects on your own.",
       "key": "Shift + C",
       "menu": "View > Align View > Center Cursor and Frame All",
       "model": "gate",

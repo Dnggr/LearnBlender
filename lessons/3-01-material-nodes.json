@@ -12,14 +12,14 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows the brazier of this lesson, with the outline it gets when you load it in step 2.",
       "key": "Delete",
       "model": "bare",
       "mode": "object"
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear. Both are grey, because they have no material yet. This page shows only the brazier. The crate is for Your turn.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are grey, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "bare",
@@ -27,7 +27,7 @@
     },
     {
       "id": "s3",
-      "text": "Both models are selected now. Move the mouse back over the models and click the brazier. The outline round the crate goes away. A new material goes on the model you clicked last, so this click matters.",
+      "text": "In Blender, both models are selected now. Move the mouse back over the models and click the brazier. The outline round the crate goes away, and only the brazier has one, as in the picture here. A new material goes on the model you clicked last, so this click matters.",
       "key": "Left Click",
       "model": "bare",
       "mode": "object"

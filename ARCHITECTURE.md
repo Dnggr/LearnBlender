@@ -66,7 +66,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 ```
 
 - Every `model`, `models` and `exerciseModel` value is the name of a shape in the lesson's `build.json`, made of a-z, 0-9 and _.
-- `key` and `menu` are optional on steps and hotspots.
+- `key` and `menu` are optional on steps and hotspots. In `key`, `Ctrl + A` is keys held together and `Tab, 3` is keys pressed one after the other.
 - `steps[].mode` is required: `"object"` or `"edit"`, the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners.
 - `steps[].select` is an optional list of groups from `build.json`, shown selected. On Edit Mode steps, and on Object Mode steps of a build that names its objects (see Several objects). An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.

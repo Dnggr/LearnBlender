@@ -88,7 +88,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     for (const [i, step] of lesson.steps.entries()) {
       const html = htmlOf(lesson, screens[i + 1]);
       shows(html, [step.text, step.menu]);
-      showsKeys(html, step.key?.split(" + "));
+      showsKeys(html, step.key?.split(/ \+ |, /));
     }
   });
 
@@ -142,7 +142,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
       });
       const end = partHtml(lesson, hotspot, hotspot.make ? "done" : "idle", (hotspot.make?.length ?? 1) - 1);
       shows(end, [hotspot.label, hotspot.how, hotspot.menu]);
-      showsKeys(end, hotspot.key?.split(" + "));
+      showsKeys(end, hotspot.key?.split(/ \+ |, /));
     }
   });
 });

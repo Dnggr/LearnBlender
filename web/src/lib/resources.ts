@@ -129,7 +129,7 @@ export const RESOURCES: Resource[] = [
     group: "more",
     name: "GIMP",
     url: "https://www.gimp.org/downloads/",
-    about: "An image editor. Use it to crop a photo or change its colours before it becomes a texture.",
+    about: "An image editor. Use it to crop a photo or change its colors before it becomes a texture.",
     terms: "Free and open source (GNU GPL).",
   },
 ];

@@ -27,7 +27,7 @@
     },
     {
       "id": "s3",
-      "text": "Keep the mouse over the stand and press the full stop key on the numpad. The stand fills the view. No numpad? Choose View > Frame Selected at the top of the viewport. Don't turn the view in this lesson. Then left and right are the same for you as in the steps.",
+      "text": "Keep the mouse over the stand and press the full stop key on the numpad. The stand fills the view. No numpad? Choose View > Frame Selected at the top of the viewport. Don't turn the view in Blender while you follow the steps. Then left and right are the same for you as in the steps. The picture on this page is not Blender, so you can always turn that one.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "broken",
@@ -102,7 +102,7 @@
     },
     {
       "id": "s11",
-      "text": "Press Alt + A to select nothing. The highlight goes away, so you can see the colours of the next steps.",
+      "text": "Press Alt + A to select nothing. The highlight goes away, so you can see the colors of the next steps.",
       "key": "Alt + A",
       "menu": "Select > None",
       "model": "broken",
@@ -112,7 +112,7 @@
     },
     {
       "id": "s12",
-      "text": "Every face has a front and a back, and the front should look outwards. Blender can colour the faces that look the wrong way. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow directly to the right of it. A panel opens with the words Viewport Overlays at the top.",
+      "text": "Every face has a front and a back, and the front should look outwards. Blender can color the faces that look the wrong way. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow directly to the right of it. A panel opens with the words Viewport Overlays at the top.",
       "menu": "Viewport Overlays",
       "model": "broken",
       "mode": "edit",
@@ -121,7 +121,7 @@
     },
     {
       "id": "s13",
-      "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The good faces keep their colour. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. The picture here can't show red. Tap number 2 on it to see the three faces in orange. Drag the picture to turn it and see the one on the far side.",
+      "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. The picture on this page can't show red. Tap the part Faces that look inwards on it, number 2, to see the three faces in orange. Drag that picture, not your view in Blender, to see the one on the far side.",
       "menu": "Viewport Overlays > Face Orientation",
       "model": "broken",
       "mode": "edit",
@@ -178,7 +178,7 @@
     },
     {
       "id": "s19",
-      "text": "Look at the bottom left of the viewport for a small panel called Select Faces by Sides. If you only see its name, click the arrow beside it to open it. Change Type from Equal To to Greater Than. Now only the top is selected, because it has six corners. That is the third fault. A face with more than four corners is called an n-gon, and tools such as the loop cut stop at it. Now move the mouse back over the stand.",
+      "text": "Look at the bottom left of the viewport for a small panel called Select Faces by Sides. If you only see its name, click the arrow beside it to open it. F9 opens the same settings at the mouse. Change Type from Equal To to Greater Than. Now only the top is selected, because it has six corners. That is the third fault. A face with more than four corners is called an n-gon, and tools such as the loop cut stop at it. Now move the mouse back over the stand.",
       "key": "F9",
       "menu": "Edit > Adjust Last Operation",
       "model": "broken",
@@ -232,7 +232,7 @@
     },
     {
       "id": "s25",
-      "text": "With the mouse over the viewport, press F2, type Stand and press Enter. The stand is repaired. Now go to Your turn on this page and repair the bowl on your own.",
+      "text": "With the mouse over the viewport, press F2, type Stand and press Enter. The stand is repaired. Now go on to Your turn and repair the bowl on your own.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "stand",
@@ -267,7 +267,7 @@
       ],
       "models": ["broken"],
       "faces": ["inside_out"],
-      "how": "These three faces of the broken stand show you their back. With Face Orientation on, Blender colours them red. This picture can't show red, so they are orange here. A game engine usually draws only the front of a face, so in a game you would look straight through these three.",
+      "how": "These three faces of the broken stand show you their back. With Face Orientation on, Blender colors them red. This picture can't show red, so they are orange here. A game engine usually draws only the front of a face, so in a game you would look straight through these three.",
       "menu": "Viewport Overlays > Face Orientation",
       "step": "s13"
     },
@@ -433,7 +433,7 @@
       "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
     }
   ],
-  "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. Repair all three. Don't delete or move any part of the bowl. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. For that, you can turn the view in Blender again, with the middle mouse button. Repair all three. Don't delete or move any part of the bowl. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
   "exerciseModel": "bowl",
   "starter": "starter.blend",
   "exerciseContinues": true,

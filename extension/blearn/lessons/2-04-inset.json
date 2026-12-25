@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Move the mouse back over the model, because the next keys do nothing over the sidebar. Click the board to make sure it is the active object, then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
+      "text": "Move the mouse back over the model, because the next keys do nothing over the sidebar. Click the board, so that it is the active object, the one that the next keys work on. Then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
       "key": "Tab",
       "model": "board",
       "mode": "edit"
@@ -67,7 +67,7 @@
     },
     {
       "id": "s8",
-      "text": "With the mouse over the viewport, press F2, type Door and press Enter. Your practice door is finished. Now go to Your turn on this page and use the same moves to build something else.",
+      "text": "With the mouse over the viewport, press F2, type Door and press Enter. Your practice door is finished. Now go on to Your turn and use the same moves to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "door",

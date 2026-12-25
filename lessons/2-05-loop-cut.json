@@ -28,20 +28,13 @@
     },
     {
       "id": "s3",
-      "text": "Keep the mouse over the board and press Tab to enter Edit Mode. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
+      "text": "Keep the mouse over the board and press Tab to enter Edit Mode. A dot appears on every corner. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
       "key": "Tab",
       "model": "board",
       "mode": "edit"
     },
     {
       "id": "s4",
-      "text": "Press 3 on the number row for face select. The board does not change yet, but the cut you make next will be easier to read.",
-      "key": "3",
-      "model": "board",
-      "mode": "edit"
-    },
-    {
-      "id": "s5",
       "text": "Put the mouse over one of the upright edges at the side of the front and press Ctrl + R. A yellow line appears that lies flat across the board. It shows where the cut will go, and nothing is cut yet. If the yellow line stands upright, move the mouse closer to an upright edge.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
@@ -49,35 +42,35 @@
       "mode": "edit"
     },
     {
-      "id": "s6",
+      "id": "s5",
       "text": "Keep the mouse where it is and type 8. The one yellow line turns into eight, all evenly spaced. Turning the mouse wheel changes the number too, and so do Page Up and Page Down, but typing works on every laptop. The top of the viewport shows the number of cuts.",
       "key": "8",
       "model": "board",
       "mode": "edit"
     },
     {
-      "id": "s7",
+      "id": "s6",
       "text": "Click once with the left button to make the cuts. The front is now nine strips. In your Blender the new lines are highlighted and follow the mouse, because Blender lets you slide them. Don't click left again and don't press any other key yet.",
       "key": "Left Click",
       "model": "strips",
       "mode": "edit"
     },
     {
-      "id": "s8",
+      "id": "s7",
       "text": "Click the right button to end the slide. The cuts stay, and the lines go back to where they were, evenly spaced. Each strip is now 0.1 m high.",
       "key": "Right Click",
       "model": "strips",
       "mode": "edit"
     },
     {
-      "id": "s9",
-      "text": "Press 3 on the number row again. A loop cut takes Blender out of face select, so without this you would click lines instead of strips. The highlight on the new lines goes away. Are many strips highlighted instead? That is fine, because your next click replaces them.",
+      "id": "s8",
+      "text": "Press 3 on the number row for face select. After these cuts, Blender is in edge select, so without this you would click lines instead of strips. The highlight on the new lines goes away. Are many strips highlighted instead? That is fine, because your next click replaces them.",
       "key": "3",
       "model": "strips",
       "mode": "edit"
     },
     {
-      "id": "s10",
+      "id": "s9",
       "text": "Click the lowest strip on the front. Then hold Shift and click the strip in the middle and the highest one. Count to be sure: there are three plain strips between each pair of highlighted ones.",
       "key": "Shift + Left Click",
       "model": "strips",
@@ -85,7 +78,7 @@
       "select": ["shelf_fronts"]
     },
     {
-      "id": "s11",
+      "id": "s10",
       "text": "Press E, type 0.3, then press Enter. All three strips move 0.3 m forward together and become shelves. The strips you did not select stay behind as the back of the bookshelf.",
       "key": "E",
       "menu": "Face > Extrude Faces",
@@ -94,15 +87,15 @@
       "select": ["shelf_fronts"]
     },
     {
-      "id": "s12",
+      "id": "s11",
       "text": "Press Tab again to go back to Object Mode. The bookshelf is one object. The two spaces between its shelves are both 0.3 m high.",
       "key": "Tab",
       "model": "bookshelf",
       "mode": "object"
     },
     {
-      "id": "s13",
-      "text": "With the mouse over the viewport, press F2, type Bookshelf and press Enter. Your practice bookshelf is finished. Now go to Your turn on this page and use loop cut to build something else.",
+      "id": "s12",
+      "text": "With the mouse over the viewport, press F2, type Bookshelf and press Enter. Your practice bookshelf is finished. Now go on to Your turn and use loop cut to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "bookshelf",
@@ -144,7 +137,7 @@
       "how": "The edge under the mouse decides which way the cut goes. A cut always runs across that edge, so an upright edge gives lines that lie flat. Over a long edge at the top or bottom, the lines would stand upright.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
-      "step": "s5"
+      "step": "s4"
     },
     {
       "id": "line",
@@ -167,7 +160,7 @@
       "how": "Each line runs all the way round the board, over the front, the sides and the back. That is why it is called a loop. Eight lines make nine strips, always one strip more than the number of cuts. In Blender the lines appear evenly spaced at once. The animation only spreads them out to show where the strips come from.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
-      "step": "s7"
+      "step": "s6"
     },
     {
       "id": "strip",
@@ -189,7 +182,7 @@
       ],
       "how": "These three strips become the shelves. There are three plain strips between each pair, so the shelves end up evenly spaced without any measuring.",
       "key": "Shift + Left Click",
-      "step": "s10"
+      "step": "s9"
     },
     {
       "id": "shelf",
@@ -216,7 +209,7 @@
       "how": "The strips come from one loop cut, so every shelf is 0.1 m thick. One extrude on all three makes them equally deep.",
       "key": "E",
       "menu": "Face > Extrude Faces",
-      "step": "s11"
+      "step": "s10"
     },
     {
       "id": "space",
@@ -239,7 +232,7 @@
         { "text": "Press E, type 0.3 and press Enter. The strips you left out stay behind.", "keys": ["E", "0.3", "Enter"], "model": "bookshelf", "main": true }
       ],
       "how": "Three strips of 0.1 m make each space 0.3 m high. Both spaces are equal, because the right-click kept the cuts even and you left out the same number of strips each time.",
-      "step": "s10"
+      "step": "s9"
     },
     {
       "id": "back",
@@ -254,7 +247,7 @@
       "models": ["bookshelf"],
       "faces": ["top", "ends", "back"],
       "how": "This is what is left of the starter board. Extruding only moves the strips you selected, so the board stays where it was and holds the shelves together. The cut lines still run round it, and they don't change its shape.",
-      "step": "s11"
+      "step": "s10"
     }
   ],
   "mistakes": [

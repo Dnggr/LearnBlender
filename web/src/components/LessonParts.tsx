@@ -26,19 +26,22 @@ export function Keys({ keys }: { keys: string[] }) {
   );
 }
 
-/** The hotkey as keycaps, and the menu path that does the same thing. */
+/** The hotkey as keycaps ("Ctrl + A" together, "Tab, 3" one after the other), and the menu path that does the same thing. */
 export function Shortcut({ keys, menu }: { keys?: string; menu?: string }) {
   if (!keys && !menu) return null;
   return (
     <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-muted">
       {keys && (
         <span className="inline-flex flex-wrap items-center gap-1">
-          {keys.split(" + ").map((k, i) => (
-            <span key={k} className="inline-flex items-center gap-1">
-              {i > 0 && "+"}
-              <kbd className="key-chip">{k}</kbd>
-            </span>
-          ))}
+          {keys.split(/( \+ |, )/).map((part, i) =>
+            i % 2 === 0 ? (
+              <kbd key={i} className="key-chip">
+                {part}
+              </kbd>
+            ) : (
+              <span key={i}>{part === ", " ? "then" : "+"}</span>
+            ),
+          )}
         </span>
       )}
       {keys && menu && "or"}

@@ -38,7 +38,7 @@
     },
     {
       "id": "s4",
-      "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Mirror. The left half of the grip appears. Blender made it by mirroring your half, and from now on it repeats there everything you do on the right.",
+      "text": "At the top of that tab, click Add Modifier. Shift + A opens the same menu while the mouse is over this tab. In the menu, move to Generate and click Mirror. The left half of the grip appears. Blender made it by mirroring your half, and from now on it repeats there everything you do on the right.",
       "menu": "Add Modifier > Generate > Mirror",
       "model": "mirrored",
       "mode": "object",
@@ -63,7 +63,7 @@
     {
       "id": "s7",
       "text": "Move the mouse back over the model and press Tab to enter Edit Mode. Then press 3 on the number row, not the numpad, for face select. Thin black lines appear on the right half only. That half is the mesh you model. The left half stays plain, because it is not real mesh. Blender only shows it.",
-      "key": "Tab",
+      "key": "Tab, 3",
       "model": "mirrored",
       "mode": "edit",
       "selectMode": "face",
@@ -187,7 +187,7 @@
     {
       "id": "s20",
       "text": "Press Tab to go back to Object Mode. Then press the full stop key on the numpad, or choose View > Frame Selected, to see the whole sword. It is still half a mesh with a Mirror modifier on it. You can keep working like that for as long as you want, and Your turn asks you to.",
-      "key": "Tab",
+      "key": "Tab, Numpad .",
       "model": "sword",
       "mode": "object"
     },
@@ -202,7 +202,7 @@
     {
       "id": "s22",
       "text": "Move the mouse back over the sword and press Tab, then A. This time both halves turn orange, because both are real mesh now. From here on, a change on one side is no longer repeated on the other.",
-      "key": "A",
+      "key": "Tab, A",
       "menu": "Select > All",
       "model": "applied",
       "mode": "edit",
@@ -211,8 +211,8 @@
     },
     {
       "id": "s23",
-      "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go to Your turn on this page and use a mirror to build something else.",
-      "key": "F2",
+      "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go on to Your turn and use a mirror to build something else.",
+      "key": "Tab, F2",
       "menu": "Edit > Rename Active Item",
       "model": "applied",
       "mode": "object"
