@@ -368,7 +368,7 @@ def prove_wrong(lesson):
 
     _shield, banner, _groups = build_starter()
     image, canvas = make(banner, paint=None)
-    unpainted = '"Banner paint" is a new picture, and nothing is painted on it yet'
+    unpainted = '"Banner paint" is a new picture, and nothing is in it yet'
     bad("a slot, and nothing painted", image_on_color=unpainted, image_own=unpainted, painted_colors=unpainted, image_kept=unpainted)
     sign(canvas)
     canvas.fill_image(image)

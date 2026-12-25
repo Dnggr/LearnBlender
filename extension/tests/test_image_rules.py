@@ -114,7 +114,7 @@ class ImageOnColorTests(ImageCase):
     def test_a_new_picture_of_blender(self):
         bpy.ops.image.new(name="Untitled")
         self.material(bpy.data.images["Untitled"])
-        self.fails(self.image(), '"Untitled" is a new picture, and nothing is painted on it yet')
+        self.fails(self.image(), '"Untitled" is a new picture, and nothing is in it yet')
 
     def test_a_lost_file(self):
         image = self.picture()

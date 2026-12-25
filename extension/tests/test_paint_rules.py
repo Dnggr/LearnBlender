@@ -73,6 +73,33 @@ class PaintedColorsTests(PaintCase):
         self.assertTrue(self.ask("painted_colors")[0])
 
 
+class BakedColorsTests(PaintCase):
+    def test_its_own_colors_pass_at_any_size(self):
+        image = self.new((slice(0, 16), slice(None), GOLD))
+        colors = rules.surface_colors(bpy.context, NAME)
+        self.assertEqual(len(colors), 16)
+        self.assertEqual(self.ask("baked_colors", colors=colors), OK)
+        image.scale(SIZE * 2, SIZE * 2)
+        self.assertEqual(self.ask("baked_colors", colors=colors), OK)
+
+    def test_what_is_beside_the_faces_does_not_count(self):
+        self.new((slice(32, 64), slice(None), GOLD))
+        self.lay(((0, 0), (1, 0), (1, 0.45), (0, 0.45)))
+        self.assertEqual(self.ask("baked_colors", colors=["#1E508C"] * 16), OK)
+
+    def test_other_colors(self):
+        self.new()
+        self.assertEqual(self.ask("baked_colors", colors=["#808080"] * 16), (False, '"Paint" has other colors than the material that was baked'))
+
+    def test_black(self):
+        self.new((slice(None), slice(None), (0, 0, 0)))
+        self.assertEqual(self.ask("baked_colors", colors=["#808080"] * 16), (False, '"Paint" is all black'))
+
+    def test_no_picture(self):
+        with self.assertRaises(ValueError):
+            rules.surface_colors(bpy.context, NAME)
+
+
 class ImageOwnTests(PaintCase):
     def test_own(self):
         self.new()
@@ -114,4 +141,4 @@ class ImageKeptTests(PaintCase):
         bpy.ops.image.new(name="Untitled")
         self.material(bpy.data.images["Untitled"])
         for rule in ("image_kept", "image_own", "painted_colors"):
-            self.fails(self.ask(rule), "nothing is painted on it yet")
+            self.fails(self.ask(rule), "nothing is in it yet")

@@ -1,0 +1,394 @@
+{
+  "id": "3-06-baking",
+  "level": 3,
+  "order": 6,
+  "title": "Baking: turn a material into one picture",
+  "manual": "https://docs.blender.org/manual/en/5.2/render/cycles/baking.html",
+  "why": "Materials made of nodes only work inside Blender. A game engine needs a picture for each model. Baking makes that picture from any material, however many nodes it has. It is the last step before a model leaves Blender.",
+  "goal": {
+    "model": "baked",
+    "caption": "A stool whose wood came from nodes. Now it is one picture that any game can use."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "key": "Delete",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A stool and a milestone appear. A milestone is a stone at the side of a road. This page shows only the stool. The stone is for Your turn.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Both models are selected now. Move the mouse back over them and click the stool, so that only the stool is selected.",
+      "key": "Left Click",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Click Shading in the row at the top of the window. The stool is made of wood here. Move the mouse over the large view in the middle and press the full stop key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of this view.",
+      "key": "Numpad .",
+      "menu": "Shading, in the row at the top of the window",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s5",
+      "text": "Move the mouse over the Shader Editor below and press Home. You know these nodes from lesson 3-01: a Wave Texture, a Color Ramp and Principled BSDF. Blender works out the wood again and again while you look at it. A game can't do that, because it does not know Blender's nodes. It needs a picture.",
+      "key": "Home",
+      "menu": "View > Frame All",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s6",
+      "text": "So you let Blender make a picture of the wood. That is called baking. First you need an empty picture. Press Shift + A and choose Texture > Image Texture. Move the new node to empty space below the others and click. Do not connect it to anything.",
+      "key": "Shift + A",
+      "menu": "Add > Texture > Image Texture",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s7",
+      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press OK. The picture is black, because nothing is in it yet.",
+      "menu": "Image Texture > New",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s8",
+      "text": "Click the title of the Image Texture node. It gets a white outline. This matters: Blender bakes into the picture of the node you clicked last.",
+      "key": "Left Click",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s9",
+      "text": "Look at the Properties editor at the right edge of the window. Click the Render icon near the top of its column. It looks like the back of a camera. Click the field beside Engine and choose Cycles. Blender has more than one way to make pictures, and only Cycles can bake.",
+      "menu": "Properties editor > Render tab > Engine > Cycles",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s10",
+      "text": "Below it, open Sampling, then Render, if they are closed. Double-click the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
+      "menu": "Render tab > Sampling > Render > Max Samples",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s11",
+      "text": "Scroll down in the Render tab and click Bake to open that part. Click the field beside Bake Type and choose Diffuse. Diffuse is the color of a surface.",
+      "menu": "Render tab > Bake > Bake Type > Diffuse",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s12",
+      "text": "Open Influence, just below. Take the ticks away from Direct and Indirect, and leave the tick at Color. Direct and Indirect are light. With them, the light and the shadows of this scene would be baked into the wood, and in a game they would never move.",
+      "menu": "Render tab > Bake > Influence",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s13",
+      "text": "The stool is still selected, and the Image Texture node still has its white outline. Press the Bake button at the top of the Bake part. A bar at the bottom of the window shows the progress. It takes a few seconds.",
+      "menu": "Render tab > Bake > Bake",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s14",
+      "text": "Now look at your picture. The Image Editor is at the bottom left, beside the nodes. Move the mouse over it and press Home. You see round and long pieces of wood: the seat, its edge and the four legs. Another picture there, or none? Click the picture icon at the top of the Image Editor and choose Stool baked.",
+      "key": "Home",
+      "menu": "View > Frame All",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s15",
+      "text": "The stool does not use the picture yet. Look at the Shader Editor again. Its color still comes from the Color Ramp. Always bake first and connect afterwards. If the picture is connected while you bake, Blender would have to read the picture that it is just making. The result is black.",
+      "model": "nodes",
+      "mode": "object"
+    },
+    {
+      "id": "s16",
+      "text": "Now connect it. Put the mouse on the yellow dot beside Color on the Image Texture node. Hold the left mouse button, drag to the yellow dot beside Base Color on Principled BSDF and let go. The new wire takes the place of the old one. The stool looks just as before. That is what you want.",
+      "key": "Drag",
+      "model": "baked",
+      "mode": "object"
+    },
+    {
+      "id": "s17",
+      "text": "The Wave Texture and the Color Ramp are still there, but nothing uses them now. Keep them. If you want lighter wood later, you change the Color Ramp, connect it to Base Color again and bake once more.",
+      "model": "baked",
+      "mode": "object"
+    },
+    {
+      "id": "s18",
+      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked.",
+      "menu": "UV Editing, in the row at the top of the window",
+      "model": "baked",
+      "mode": "object"
+    },
+    {
+      "id": "s19",
+      "text": "Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
+      "key": "Shift + Alt + S",
+      "menu": "Image > Save As",
+      "model": "baked",
+      "mode": "object"
+    },
+    {
+      "id": "s20",
+      "text": "Click Layout in the row at the top of the window. You are back in the view you know. Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "baked",
+      "mode": "object"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "grain",
+      "label": "Wood from nodes",
+      "at": [-0.1, -0.1, 0.5],
+      "also": [[0.1, -0.1, 0.5], [0.1, 0.1, 0.5], [-0.1, 0.1, 0.5]],
+      "models": ["nodes"],
+      "how": "This wood is not a picture. Blender works it out from three nodes. That is good while you are still trying things out: you can change the color or the size of the lines at any time, and it is sharp from every distance.",
+      "step": "s5"
+    },
+    {
+      "id": "target",
+      "label": "Empty picture",
+      "at": [0.1888, -0.1449, 0.47],
+      "models": ["nodes"],
+      "make": [
+        {
+          "text": "Click the stool, then click Shading at the top of the window.",
+          "keys": ["Click"],
+          "model": "nodes",
+          "mode": "object"
+        },
+        {
+          "text": "In the Shader Editor, press Shift + A and choose Texture > Image Texture. Click to put it down.",
+          "keys": ["Shift + A"]
+        },
+        {
+          "text": "Press New on the node, type a name and press OK.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Click the title of the node, so that it has a white outline.",
+          "keys": ["Click"],
+          "main": true
+        }
+      ],
+      "how": "The node is not connected to anything. It only tells Blender where the baked picture goes. A model with two materials needs such a node with the same picture in both of them.",
+      "step": "s8"
+    },
+    {
+      "id": "bake",
+      "label": "Baked wood",
+      "at": [-0.1, -0.1, 0.5],
+      "also": [[0.1, -0.1, 0.5], [0.1, 0.1, 0.5], [-0.1, 0.1, 0.5]],
+      "models": ["baked"],
+      "make": [
+        {
+          "text": "Start in Shading, with the stool selected and the empty Image Texture node clicked last.",
+          "keys": ["Click"],
+          "model": "nodes",
+          "mode": "object"
+        },
+        {
+          "text": "In the Render tab, choose Cycles as the Engine.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Open Bake. Choose Diffuse, and leave only Color ticked under Influence.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Press Bake and wait for the bar at the bottom.",
+          "keys": ["Click"],
+          "main": true
+        },
+        {
+          "text": "Drag from Color on the Image Texture to Base Color.",
+          "keys": ["Drag"],
+          "model": "baked"
+        }
+      ],
+      "how": "The wood is a picture now, with 1024 pixels on each side. It looks the same as before. But every game engine and every other 3D program can read it. If you come very close, you see the pixels. That is the price.",
+      "step": "s16"
+    },
+    {
+      "id": "legs",
+      "label": "Legs",
+      "at": [-0.13, -0.155, 0.22],
+      "also": [[0.13, -0.155, 0.22], [-0.155, 0.13, 0.22], [0.155, 0.13, 0.22]],
+      "models": ["nodes", "baked"],
+      "how": "Each leg has its own place on the UV map. Baking needs that. If two legs shared one place, both would get the same wood, and Blender would write one over the other. A model needs a UV map without overlaps before you bake it.",
+      "step": "s18"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "There is no Bake part in the Render tab.",
+      "fix": "The Engine is still EEVEE. Only Cycles can bake. Click the field beside Engine at the top of the Render tab and choose Cycles."
+    },
+    {
+      "problem": "Blender says: No active and selected image texture node found in material.",
+      "fix": "Blender does not know which picture to use. Click the title of the Image Texture node in the Shader Editor, so that it has a white outline, and press Bake again. If there is no such node, add one with Shift + A and press New on it."
+    },
+    {
+      "problem": "The picture is all black after baking.",
+      "fix": "There are two common reasons. The picture was already connected to Base Color: drag from Color on the Color Ramp to Base Color again, then bake. Or Metallic is at 1: metal has no Diffuse color, so set it to 0, bake, and set it back."
+    },
+    {
+      "problem": "One side of the baked wood is light and the other side is dark.",
+      "fix": "The light of the scene was baked in. Open Bake, then Influence, and take the ticks away from Direct and Indirect. Connect the Color Ramp to Base Color again, click the title of the Image Texture node and bake once more."
+    },
+    {
+      "problem": "Blender says: No active UV layer found in the object.",
+      "fix": "The model has no UV map, so Blender does not know where in the picture each face goes. Unwrap it first, as in lesson 3-03. Both models of this lesson have a UV map."
+    },
+    {
+      "problem": "Baking takes minutes.",
+      "fix": "Max Samples is still high. Press Esc to stop. In the Render tab, open Sampling, then Render, and set Max Samples to 16."
+    },
+    {
+      "problem": "The picture of another model changed.",
+      "fix": "Blender bakes into the picture of the node that was clicked last, in the material of the selected model. Press Ctrl + Z. In Layout, click the right model. Then click the title of its own Image Texture node, and bake."
+    },
+    {
+      "problem": "You baked, but in the Image Editor you still see an old picture.",
+      "fix": "Click the picture icon at the top of the Image Editor and choose the picture by its name."
+    },
+    {
+      "problem": "You opened the file again, and the picture is black or gone.",
+      "fix": "The picture was not saved, only the Blender file. Bake again, then choose Image > Save As in the left half of UV Editing, and save the Blender file after that."
+    },
+    {
+      "problem": "You loaded the starter file twice, and the check looks at the wrong stone.",
+      "fix": "The second stone is called Milestone.001, and the check looks for Milestone. Click Layout. Look at the list of names at the top right of the window. Double-click Milestone there, type Old stone and press Enter. Then double-click Milestone.001, type Milestone and press Enter."
+    }
+  ],
+  "exercise": "Now bake the milestone, without step-by-step help. It is the stone that came with the stool. Its material is called Old stone: a Noise Texture and a Color Ramp make grey stone with green moss. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the stone first. Then go to Shading. Make a new picture for the stone and bake only its color into it, without light. A picture of 1024 by 1024 pixels is right. Do not change the colors of the stone. Put the baked picture on the stone and save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exerciseModel": "milestone",
+  "starter": "starter.blend",
+  "exerciseContinues": true,
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Milestone exists",
+      "name": "Milestone",
+      "mesh": true,
+      "hint": "In Object Mode, click your stone, press F2, type Milestone with a capital M and press Enter. If the stone is gone, load the starter file again."
+    },
+    {
+      "rule": "corners_in_place",
+      "label": "It is still the stone from the starter file",
+      "name": "Milestone",
+      "places": [[-0.17, -0.1, 0], [0.17, -0.1, 0], [-0.17, 0.1, 0], [0.17, 0.1, 0], [0, -0.1, 0.67], [0, 0.1, 0.67]],
+      "hint": "Baking never moves a corner of the model. Name this object Old stone. Then load the starter file again and bake the new stone."
+    },
+    {
+      "rule": "image_on_color",
+      "label": "A picture gives the milestone its color",
+      "name": "Milestone",
+      "hint": "In Shading, click the stone. Bake first, as in the second hint. Then drag from Color on the Image Texture to Base Color on Principled BSDF."
+    },
+    {
+      "rule": "baked_colors",
+      "label": "The picture shows the colors of the stone, without light",
+      "name": "Milestone",
+      "colors": [
+        "#727566",
+        "#696F5B",
+        "#717565",
+        "#777A6C",
+        "#717565",
+        "#747768",
+        "#747768",
+        "#717564",
+        "#707564",
+        "#6D7260",
+        "#6D7260",
+        "#686E5A",
+        "#727666",
+        "#6F7363",
+        "#6E7261",
+        "#707463"
+      ],
+      "hint": "Is the picture all black, or has it other colors? Drag from Color on the Color Ramp to Base Color. Click the title of the Image Texture node. In the Render tab, open Bake and choose Diffuse. Under Influence, tick only Color. Set Metallic to 0. Press Bake. Only then, drag from Color on the Image Texture to Base Color. If you changed the UV map or the colors of the stone, load the starter file again."
+    },
+    {
+      "rule": "image_own",
+      "label": "The milestone has a picture of its own",
+      "name": "Milestone",
+      "hint": "The stone needs its own picture, not the one of another model. Click the stone and go to Shading. On its Image Texture node, press the X beside the name of the picture. Then press New and bake again."
+    },
+    {
+      "rule": "image_kept",
+      "label": "The picture is saved",
+      "name": "Milestone",
+      "hint": "Click UV Editing at the top of the window. Click the picture icon at the top of the left half and choose the picture of the stone. Then choose Image > Save As, pick a folder and press Save As Image. Do this again after every new bake."
+    }
+  ],
+  "hints": [
+    "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
+    "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
+    "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press OK. Click the title of the node. In the Render tab, choose Cycles beside Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+  ],
+  "cards": [
+    {
+      "q": "What is baking?",
+      "a": "Blender writes the look of a material into a picture"
+    },
+    {
+      "q": "Why do you bake a material made of nodes?",
+      "a": "Games and other programs can't read Blender's nodes, but they can read a picture"
+    },
+    {
+      "q": "Which engine can bake?",
+      "a": "Cycles"
+    },
+    {
+      "q": "Into which picture does Blender bake?",
+      "a": "The one in the Image Texture node you clicked last"
+    },
+    {
+      "q": "What must a model have before you bake it?",
+      "a": "A UV map without overlaps"
+    },
+    {
+      "q": "Which Bake Type gives you the color of a surface?",
+      "a": "Diffuse, with only Color ticked under Influence"
+    },
+    {
+      "q": "What happens if Direct is ticked?",
+      "a": "The light and the shadows of the scene are baked into the picture"
+    },
+    {
+      "q": "When do you connect the Image Texture to Base Color?",
+      "a": "After the bake. If it is connected while you bake, the picture gets black"
+    },
+    {
+      "q": "How do you get the baked picture as a file?",
+      "a": "Image > Save As in the Image Editor"
+    },
+    {
+      "q": "The material has Metallic at 1. What does a Diffuse bake show?",
+      "a": "Black, because metal has no Diffuse color"
+    }
+  ]
+}

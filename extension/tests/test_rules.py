@@ -181,6 +181,7 @@ class RuleTests(unittest.TestCase):
                 "uv_inside": rules.uv_inside,
                 "image_on_color": rules.image_on_color,
                 "uv_whole_picture": rules.uv_whole_picture,
+                "baked_colors": rules.baked_colors,
                 "image_own": rules.image_own,
                 "image_kept": rules.image_kept,
                 "painted_colors": rules.painted_colors,

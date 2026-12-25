@@ -4564,13 +4564,9 @@ def image_on_color(context, name: str, picture: list[str] | None = None) -> Resu
         tree, shaders, problem = _surface(obj, bm)
         if problem:
             return False, problem
-        reached = [node for shader in shaders for node in _nodes_behind(_colour_input(shader))]
-        images = [node for node in reached if node.bl_idname == "ShaderNodeTexImage"]
-        if not images:
-            other = next((node for node in reached if _is_texture(node)), None)
-            if other:
-                return False, f"The color comes from {_title(other)}, not from an Image Texture"
-            return False, _where_the_texture_goes(tree, shaders)
+        images, problem = _images_behind(tree, shaders)
+        if problem:
+            return False, problem
         problems = [_image_problem(obj, node, picture) for node in images]
         return OK if "" in problems else (False, problems[0])
 
@@ -4606,13 +4602,25 @@ RULES |= {
 _MAX_PIXELS = 2048 * 2048
 
 
+def _images_behind(tree, shaders) -> tuple:
+    """The Image Textures that reach the colour, or why there are none: (nodes, problem)."""
+    reached = [node for shader in shaders for node in _nodes_behind(_colour_input(shader))]
+    images = [node for node in reached if node.bl_idname == "ShaderNodeTexImage"]
+    if images:
+        return images, ""
+    other = next((node for node in reached if _is_texture(node)), None)
+    if other:
+        return [], f"The color comes from {_title(other)}, not from an Image Texture"
+    return [], _where_the_texture_goes(tree, shaders)
+
+
 def _image_problem(obj, node, picture: list[str] | None = None) -> str:
     """Why an Image Texture does not put the wanted picture on the object, or ""."""
     image = node.image
     if image is None:
         return "The Image Texture has no picture in it yet"
     if image.source == "GENERATED" and not image.is_dirty and not image.packed_file:
-        return f'"{image.name}" is a new picture, and nothing is painted on it yet'
+        return f'"{image.name}" is a new picture, and nothing is in it yet'
     if not all(image.size):
         return f'Blender can\'t find the file of the picture "{image.name}"'
     if picture is not None and not _shows(image, picture):
@@ -4734,7 +4742,44 @@ def painted_colors(context, name: str, colors: int = 2, at_least: float = 0.05) 
         return False, f'"{name}" has {len(enough)} colors that cover {at_least:.0%} or more of it, needs {colors}'
 
 
+def baked_colors(context, name: str, colors: list[str], tolerance: float = 0.05) -> Result:
+    """The picture must show these colours where the object uses it, as a bake of its material does.
+
+    Each colour is the mean over an equal share of the surface, in the order of the faces. Only where the
+    faces lie in the UV map counts, so the size of the picture and what is beside them make no difference.
+    `surface_colors(context, name, parts)` gives them.
+    """
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+        if failure:
+            return failure
+        image, problem = _picture_on(obj, bm)
+        if problem:
+            return False, problem
+        found = _colors_on(image, bm, uvs)
+        if found.max() < 0.02:
+            return False, f'"{image.name}" is all black'
+        wanted = numpy.array([[int(code[start : start + 2], 16) / 255 for start in (1, 3, 5)] for code in colors])
+        if numpy.abs(_part_means(found, len(colors)) - wanted).max() > tolerance:
+            return False, f'"{image.name}" has other colors than the material that was baked'
+        return OK
+
+
+def surface_colors(context, name: str, parts: int = 16) -> list[str]:
+    """What `baked_colors` needs as `colors`, read from the picture that is on the object now."""
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+        image, problem = (None, failure[1]) if failure else _picture_on(obj, bm)
+        if problem:
+            raise ValueError(problem)
+        means = _part_means(_colors_on(image, bm, uvs), parts)
+        return ["#" + "".join(f"{round(value * 255):02X}" for value in mean) for mean in means.tolist()]
+
+
+def _part_means(colors, parts: int):
+    return numpy.array([part.mean(axis=0) for part in numpy.array_split(colors, parts)])
+
+
 RULES |= {
+    "baked_colors": baked_colors,
     "image_own": image_own,
     "image_kept": image_kept,
     "painted_colors": painted_colors,
@@ -4746,9 +4791,9 @@ def _picture_on(obj, bm) -> tuple:
     tree, shaders, problem = _surface(obj, bm)
     if problem:
         return None, problem
-    nodes = [node for shader in shaders for node in _nodes_behind(_colour_input(shader)) if node.bl_idname == "ShaderNodeTexImage"]
-    if not nodes:
-        return None, _where_the_texture_goes(tree, shaders)
+    nodes, problem = _images_behind(tree, shaders)
+    if problem:
+        return None, problem
     problem = _image_problem(obj, nodes[0])
     return (None, problem) if problem else (nodes[0].image, "")
 
