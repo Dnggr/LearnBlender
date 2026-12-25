@@ -135,6 +135,13 @@ Blender coordinates, in metres:
 - `build.json` holds the shapes `board`, `strips`, `bookshelf` and `wall`. Its mesh has both sets of cuts. A cut that a shape does not have is folded onto the nearest end of the board, so the strip in the middle is the whole face and does not move. Use an even number of cuts for this.
 - Loop cut runs in background mode only with a 3D viewport in the context. See `in_viewport` in the solution script.
 
+## Brazier and crate for 3-01
+
+- The starter has two meshes without a material: `Brazier` at the origin, 1.1 m high, and `Crate`, 0.8 m wide, beside it at x 0.9 and y 0.9.
+- `build.json` holds one mesh with both. The shapes `bare`, `iron`, `clouds` and `brazier` are all the brazier, with the crate folded to a point. They only differ in name, so each stage of the material has its own parts. `crate` is the crate alone.
+- The picture stays grey: the viewer has no colour per part and no node diagram yet. The lesson says so.
+- The solution script presses New with Blender's own operator, follows the steps on the real node tree and proves the Add menu paths, the socket names and the Shading workspace against the Blender it runs in.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -270,6 +277,10 @@ What a tap does:
 - `panel_depth` measures how high those walls climb, in world space. In 2-04 the limit is 0.06 with a tolerance of 0.01, so the practice door's 0.04 fails.
 - `no_crossed_faces` finds faces whose edges cross, as an inset that is too wide makes.
 - When the two panel rules can't measure a shape reliably (crossed faces, walls on top of each other, a panel through the back), they say so with advice that is safe in every case. They never give a number the learner can't see on the model.
+- The `material_` rules judge the material on the largest part of the object. They follow the wires back from the Material Output that is in use, never the names of nodes, and go through reroutes, node groups and mix nodes. A muted node or wire and the side of a mix that its Factor leaves out don't count.
+- `material_texture` wants a texture behind the colour of the surface shader. `material_ramp` wants a Color Ramp between the two, with `colors` stops that are not black, white or grey, that differ, and that both show in the middle of the range. A wire that starts at Alpha on a Color Ramp with solid stops carries one number, so it counts as no texture and no ramp.
+- `material_setting` reads a number such as Metallic on that shader, and fails when a wire replaces it. The colour and numbers under Viewport Display are not looked at.
+- A Diffuse BSDF passes all of them: it counts as Metallic 0 and Roughness 1. Whether it should is an open question for the owner.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

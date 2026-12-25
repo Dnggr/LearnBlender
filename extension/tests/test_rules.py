@@ -36,6 +36,10 @@ def mesh_rule_results():
         "top_slope": rules.top_slope(bpy.context, NAME, drop=0.8, low=0.2),
         "no_intersecting_faces": rules.no_intersecting_faces(bpy.context, NAME),
         "no_sharp_edges": rules.no_sharp_edges(bpy.context, NAME),
+        "material_on_faces": rules.material_on_faces(bpy.context, NAME),
+        "material_texture": rules.material_texture(bpy.context, NAME),
+        "material_ramp": rules.material_ramp(bpy.context, NAME),
+        "material_setting": rules.material_setting(bpy.context, NAME, setting="Metallic", at_most=0.1),
         "narrow_rings": rules.narrow_rings(bpy.context, NAME, count=1),
     }
 
@@ -92,6 +96,10 @@ class RuleTests(unittest.TestCase):
                 "top_slope": rules.top_slope,
                 "no_intersecting_faces": rules.no_intersecting_faces,
                 "no_sharp_edges": rules.no_sharp_edges,
+                "material_on_faces": rules.material_on_faces,
+                "material_texture": rules.material_texture,
+                "material_ramp": rules.material_ramp,
+                "material_setting": rules.material_setting,
                 "narrow_rings": rules.narrow_rings,
             },
         )
@@ -2376,3 +2384,331 @@ class NarrowRingTests(unittest.TestCase):
         # A plank with a waist: every line round it is thin, so the ring is no thinner than the rest.
         scenes.make_post(WAIST, scale=(1, 0.02, 1))
         self.assertEqual(self.rings(), (True, ""))
+
+
+BROWNS = ((0.10, 0.03, 0.01, 1), (0.39, 0.16, 0.05, 1))
+
+
+class MaterialTests(unittest.TestCase):
+    """The material_ rules, on a block with a wave texture, a ramp and a shader in a row."""
+
+    def setUp(self):
+        scenes.reset()
+        self.obj = scenes.make_block("none")
+        self.material = bpy.data.materials.new("Wood")
+        self.obj.data.materials.append(self.material)
+        self.nodes, self.links = self.material.node_tree.nodes, self.material.node_tree.links
+        self.shader = self.nodes["Principled BSDF"]
+        self.output = self.nodes["Material Output"]
+        self.wave = self.nodes.new("ShaderNodeTexWave")
+        self.ramp = self.nodes.new("ShaderNodeValToRGB")
+        for stop, color in zip(self.ramp.color_ramp.elements, BROWNS):
+            stop.color = color
+        self.links.new(self.wave.outputs["Color"], self.ramp.inputs[0])
+        self.links.new(self.ramp.outputs["Color"], self.shader.inputs["Base Color"])
+
+    def on_faces(self):
+        return rules.material_on_faces(bpy.context, BLOCK)
+
+    def texture(self):
+        return rules.material_texture(bpy.context, BLOCK)
+
+    def colors(self, colors=2):
+        return rules.material_ramp(bpy.context, BLOCK, colors=colors)
+
+    def setting(self, name="Roughness", **limits):
+        return rules.material_setting(bpy.context, BLOCK, setting=name, **limits)
+
+    def assert_good(self):
+        self.assertEqual((self.on_faces(), self.texture(), self.colors()), ((True, ""),) * 3)
+
+    def test_good_material(self):
+        self.assert_good()
+        self.assertEqual(self.setting(at_least=0.5, at_most=0.5), (True, ""))
+
+    def test_no_material(self):
+        self.obj.data.materials.clear()
+        self.assertEqual(self.on_faces(), (False, f'"{BLOCK}" has no material yet'))
+        self.obj.data.materials.append(None)
+        self.assertEqual(self.on_faces(), (False, f'"{BLOCK}" has no material yet'))
+        nothing = (False, f'"{BLOCK}" has no material on its faces, so there is nothing to look at yet')
+        self.assertEqual((self.texture(), self.colors(), self.setting()), (nothing,) * 3)
+
+    def test_material_on_the_object_instead_of_the_mesh(self):
+        self.obj.data.materials[0] = None
+        self.obj.material_slots[0].link = "OBJECT"
+        self.obj.material_slots[0].material = self.material
+        self.assert_good()
+
+    def test_faces_on_an_empty_slot(self):
+        self.obj.data.materials.append(None)
+        self.assert_good()
+        self.obj.data.polygons[0].material_index = 1
+        empty = f'faces of "{BLOCK}" use a material slot that is empty'
+        self.assertEqual(self.on_faces(), (False, f"Some of the {empty}"))
+        for face in self.obj.data.polygons:
+            face.material_index = 1
+        self.assertEqual(self.on_faces(), (False, f"The {empty}"))
+
+    def test_slot_number_past_the_last_slot_shows_the_last(self):
+        for face in self.obj.data.polygons:
+            face.material_index = 7
+        self.assert_good()
+
+    def test_the_material_on_most_of_the_object_is_judged(self):
+        self.obj.data.materials.append(bpy.data.materials.new("Plain"))
+        self.obj.data.polygons[0].material_index = 1
+        self.assertEqual(self.texture(), (True, ""))
+        for face in self.obj.data.polygons:
+            face.material_index = 1
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+
+    def test_edit_mode_reads_the_live_faces(self):
+        self.obj.data.materials.append(None)
+        enter_edit_mode(self.obj)
+        bmesh.from_edit_mesh(self.obj.data).faces.ensure_lookup_table()
+        bmesh.from_edit_mesh(self.obj.data).faces[0].material_index = 1
+        self.assertFalse(self.on_faces()[0])
+        self.assertEqual(self.texture(), (True, ""))
+        self.assertEqual(self.obj.mode, "EDIT")
+
+    def test_texture_without_a_wire(self):
+        self.links.remove(self.ramp.inputs[0].links[0])
+        self.assertEqual(
+            self.texture(), (False, '"Wave Texture" is in the material, but no wire leads from it to Base Color')
+        )
+        self.assertEqual(self.colors(), (False, "Nothing is wired to Factor on the Color Ramp, so it gives one flat color"))
+        self.nodes.remove(self.wave)
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+
+    def test_texture_coordinate_is_no_texture(self):
+        place = self.nodes.new("ShaderNodeTexCoord")
+        self.nodes.remove(self.wave)
+        self.links.new(place.outputs["Object"], self.ramp.inputs[0])
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+        self.assertEqual(self.colors(), (False, "No texture reaches Factor on the Color Ramp"))
+
+    def test_texture_on_another_input(self):
+        for socket in ("Roughness", "Metallic"):
+            with self.subTest(socket):
+                self.links.clear()
+                self.links.new(self.shader.outputs[0], self.output.inputs["Surface"])
+                self.links.new(self.wave.outputs["Color"], self.shader.inputs[socket])
+                self.assertEqual(self.texture(), (False, f'"Wave Texture" is wired to {socket}, not to Base Color'))
+                self.assertEqual(
+                    self.setting(socket, at_most=1),
+                    (False, f"A wire is connected to {socket}, so the number you set there is not used"),
+                )
+
+    def test_straight_to_the_output(self):
+        self.links.new(self.wave.outputs["Color"], self.output.inputs["Surface"])
+        message = (
+            '"Wave Texture" is wired straight to the Material Output, so light and shadow don\'t work on it. '
+            "A Principled BSDF belongs between them"
+        )
+        self.assertEqual((self.texture(), self.colors(), self.setting()), ((False, message),) * 3)
+
+    def test_nothing_reaches_the_output(self):
+        self.nodes.remove(self.shader)
+        self.assertEqual(
+            self.texture(), (False, "No wire reaches Surface on the Material Output node, so the material is not used")
+        )
+        self.nodes.remove(self.output)
+        self.assertEqual(
+            self.texture(), (False, "The material has no Material Output node, so nothing of it can be seen")
+        )
+
+    def test_the_active_output_counts(self):
+        other = self.nodes.new("ShaderNodeOutputMaterial")
+        for output in (self.output, other):
+            output.is_active_output = output == other
+        self.assertFalse(self.texture()[0])
+        self.output.is_active_output = True
+        self.assertEqual(self.texture(), (True, ""))
+
+    def test_output_for_cycles_only(self):
+        self.output.target = "CYCLES"
+        self.assert_good()
+
+    def test_other_shaders(self):
+        for kind, title, metallic in (
+            ("ShaderNodeBsdfDiffuse", "Diffuse BSDF", (True, "")),
+            (
+                "ShaderNodeBsdfAnisotropic",
+                "Glossy BSDF",
+                (False, 'The material uses "Glossy BSDF", which makes it a metal. Principled BSDF lets you choose'),
+            ),
+        ):
+            with self.subTest(title):
+                shader = self.nodes.new(kind)
+                self.links.new(self.ramp.outputs["Color"], shader.inputs["Color"])
+                self.links.new(shader.outputs[0], self.output.inputs["Surface"])
+                self.assert_good()
+                self.assertEqual(self.setting("Metallic", at_most=0.1), metallic)
+        glow = self.nodes.new("ShaderNodeEmission")
+        self.links.new(self.ramp.outputs["Color"], glow.inputs["Color"])
+        self.links.new(glow.outputs[0], self.output.inputs["Surface"])
+        self.assertEqual(self.texture(), (False, 'The material uses "Emission" instead of Principled BSDF'))
+
+    def test_shader_without_the_setting(self):
+        toon = self.nodes.new("ShaderNodeBsdfToon")
+        self.links.new(toon.outputs[0], self.output.inputs["Surface"])
+        self.assertEqual(
+            self.setting("Metallic", at_most=0.1),
+            (False, 'The material uses "Toon BSDF", which has no Metallic. Principled BSDF has it'),
+        )
+
+    def test_mix_shader_is_followed_and_its_factor_counts(self):
+        mix, plain = self.nodes.new("ShaderNodeMixShader"), self.nodes.new("ShaderNodeBsdfPrincipled")
+        self.links.new(plain.outputs[0], mix.inputs[1])
+        self.links.new(self.shader.outputs[0], mix.inputs[2])
+        self.links.new(mix.outputs[0], self.output.inputs["Surface"])
+        self.assertEqual(self.texture(), (True, ""))
+        mix.inputs[0].default_value = 0
+        self.assertFalse(self.texture()[0])
+        mix.inputs[0].default_value = 1
+        self.assertEqual(self.texture(), (True, ""))
+
+    def test_node_group_and_reroute(self):
+        group = bpy.data.node_groups.new("Pattern", "ShaderNodeTree")
+        group.interface.new_socket("Value", in_out="INPUT", socket_type="NodeSocketFloat")
+        group.interface.new_socket("Color", in_out="OUTPUT", socket_type="NodeSocketColor")
+        inner_ramp = group.nodes.new("ShaderNodeValToRGB")
+        for stop, color in zip(inner_ramp.color_ramp.elements, BROWNS):
+            stop.color = color
+        group.links.new(group.nodes.new("NodeGroupInput").outputs[0], inner_ramp.inputs[0])
+        group.links.new(inner_ramp.outputs[0], group.nodes.new("NodeGroupOutput").inputs[0])
+        node, knot = self.nodes.new("ShaderNodeGroup"), self.nodes.new("NodeReroute")
+        node.node_tree = group
+        self.nodes.remove(self.ramp)
+        self.links.new(self.wave.outputs["Color"], knot.inputs[0])
+        self.links.new(knot.outputs[0], node.inputs[0])
+        self.links.new(node.outputs[0], self.shader.inputs["Base Color"])
+        self.assertEqual(self.texture(), (True, ""))
+        # The ramp in a group is found. What reaches it comes from outside the group.
+        self.assertEqual(self.colors(), (True, ""))
+
+    def test_a_ring_of_wires_ends(self):
+        self.links.new(self.ramp.outputs["Color"], self.wave.inputs["Scale"])
+        self.texture(), self.colors()
+
+    def test_muted(self):
+        self.wave.mute = True
+        self.assertIn("switched off (muted)", self.texture()[1])
+        self.wave.mute, self.ramp.mute = False, True
+        self.assertEqual(self.texture(), (True, ""))
+        self.assertIn("switched off (muted)", self.colors()[1])
+        self.ramp.mute = False
+        self.shader.inputs["Base Color"].links[0].is_muted = True
+        self.assertIn("switched off (muted)", self.texture()[1])
+
+    def test_mix_color_with_a_factor_that_leaves_the_texture_out(self):
+        mix = self.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        inputs = {socket.name: socket for socket in mix.inputs if socket.enabled}
+        self.links.new(self.ramp.outputs["Color"], inputs["B"])
+        self.links.new(next(s for s in mix.outputs if s.enabled), self.shader.inputs["Base Color"])
+        for factor, good in ((0.5, True), (0, False), (1, True)):
+            with self.subTest(factor=factor):
+                inputs["Factor"].default_value = factor
+                self.assertEqual(self.texture()[0], good)
+
+    def test_textures_that_show_nothing(self):
+        self.wave.inputs["Scale"].default_value = 0
+        self.assertEqual(
+            self.texture(), (False, 'Scale on "Wave Texture" is 0, so the texture is one flat color. Set it to 5')
+        )
+        picture = self.nodes.new("ShaderNodeTexImage")
+        self.links.new(picture.outputs["Color"], self.ramp.inputs[0])
+        self.assertIn("has no image in it", self.texture()[1])
+        picture.image = bpy.data.images.new("Planks", 4, 4)
+        while self.obj.data.uv_layers:
+            self.obj.data.uv_layers.remove(self.obj.data.uv_layers[0])
+        self.assertIn("needs a UV map", self.texture()[1])
+        self.obj.data.uv_layers.new()
+        self.assertEqual(self.texture(), (True, ""))
+
+    def test_ramp_colors(self):
+        def stops(*colors):
+            for stop, color in zip(self.ramp.color_ramp.elements, colors):
+                stop.color = (*color, 1)
+            return self.colors()
+
+        black, white, dark, light = (0, 0, 0), (1, 1, 1), BROWNS[0][:3], BROWNS[1][:3]
+        self.assertEqual(stops(black, white), (False, "The Color Ramp has only black, white or grey in it"))
+        self.assertIn("a stop is still black, white or grey", stops(dark, white)[1])
+        self.assertIn("almost the same color", stops(dark, dark)[1])
+        self.assertEqual(stops(dark, light), (True, ""))
+        self.ramp.color_ramp.elements.new(0.5).color = (0, 0, 0, 1)
+        self.assertEqual(self.colors(), (True, ""))
+        self.assertFalse(self.colors(colors=3)[0])
+
+    def test_ramp_stops_at_one_end(self):
+        self.ramp.color_ramp.elements[1].position = 0.05
+        self.assertIn("only one color shows", self.colors()[1])
+
+    def test_ramp_that_is_not_in_between(self):
+        self.links.new(self.wave.outputs["Color"], self.shader.inputs["Base Color"])
+        self.assertEqual(
+            self.colors(),
+            (False, "There is a Color Ramp in the material, but it is not between the texture and Base Color"),
+        )
+        self.nodes.remove(self.ramp)
+        self.assertEqual(self.colors(), (False, "There is no Color Ramp between the texture and Base Color"))
+
+    def test_setting_limits(self):
+        self.assertEqual(self.setting(at_least=0.7), (False, "Roughness is 0.5, needs 0.7 or more"))
+        self.assertEqual(self.setting(at_most=0.2), (False, "Roughness is 0.5, needs 0.2 or less"))
+        # Blender keeps 0.7 as 0.69999999.
+        self.shader.inputs["Roughness"].default_value = 0.7
+        self.assertEqual(self.setting(at_least=0.7), (True, ""))
+
+    def test_wire_from_alpha_on_the_ramp_shows_no_colors(self):
+        # Alpha is the dot under Color. With solid stops it is 1 everywhere, so the surface is white.
+        self.links.new(self.ramp.outputs["Alpha"], self.shader.inputs["Base Color"])
+        alpha = (
+            False,
+            "The wire to Base Color starts at Alpha on the Color Ramp, which is one number and has no colors. "
+            "It must start at Color, the dot above it",
+        )
+        self.assertEqual((self.texture(), self.colors()), (alpha, alpha))
+        # Stops that are not equally solid do make a pattern of it.
+        self.ramp.color_ramp.elements[0].alpha = 0
+        self.assert_good()
+
+    def test_alpha_beside_color_changes_nothing(self):
+        self.links.new(self.ramp.outputs["Alpha"], self.shader.inputs["Alpha"])
+        self.assert_good()
+
+    def test_ramp_with_one_stop(self):
+        stops = self.ramp.color_ramp.elements
+        stops.remove(stops[1])
+        self.assertEqual(
+            self.colors(),
+            (
+                False,
+                "The Color Ramp has only 1 stop, so it gives one flat color. "
+                "Press the + button on the Color Ramp node to add a stop",
+            ),
+        )
+
+    def test_nodes_on_a_shader_that_is_not_in_use(self):
+        # A second Principled BSDF took the place of the first one on Surface.
+        other = self.nodes.new("ShaderNodeBsdfPrincipled")
+        self.links.new(other.outputs["BSDF"], self.output.inputs["Surface"])
+        unused = (
+            False,
+            "Your nodes are wired to a Principled BSDF node that the material does not use. "
+            "Drag from BSDF on that node to Surface on the Material Output",
+        )
+        self.assertEqual((self.texture(), self.colors()), (unused, unused))
+        self.links.new(self.shader.outputs["BSDF"], self.output.inputs["Surface"])
+        self.assert_good()
+
+    def test_viewport_display_color_is_not_the_material(self):
+        # The color and the numbers under Viewport Display only show in Solid view.
+        for node in (self.wave, self.ramp):
+            self.nodes.remove(node)
+        self.material.diffuse_color, self.material.roughness = BROWNS[1], 0.9
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+        self.assertEqual(self.setting(at_least=0.7), (False, "Roughness is 0.5, needs 0.7 or more"))
