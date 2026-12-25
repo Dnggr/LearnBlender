@@ -16,7 +16,8 @@
       "key": "N",
       "menu": "View > Sidebar",
       "model": "section",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body"]
     },
     {
       "id": "s2",
@@ -24,14 +25,16 @@
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "section",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body"]
     },
     {
       "id": "s3",
       "text": "Click the section. It gets an orange outline, so it is selected. Its two short ends are open. There is no face on them, because the next section will join on there.",
       "key": "Left Click",
       "model": "section",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body"]
     },
     {
       "id": "s4",
@@ -39,42 +42,48 @@
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "section",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body"]
     },
     {
       "id": "s5",
       "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
       "key": "Left Click",
       "model": "section",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body"]
     },
     {
       "id": "s6",
       "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Array, the first entry. Don't take Array (Legacy) below it, which is the older kind. Three sections now stand in a row. Only the first one is your mesh. The Array modifier makes the two others as copies. If they don't fit in the view, move the mouse over the viewport and press Home.",
       "menu": "Add Modifier > Generate > Array",
       "model": "three",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "copies"]
     },
     {
       "id": "s7",
       "text": "The Properties editor now has a panel called Array. Find the word Offset in it, with three numbers: X, Y and Z. X is 1. That means each copy moves along X by 1 time the length of your section, so the sections touch. Double-click the number of X, type 1.5 and press Enter. Now each copy moves one and a half lengths, and gaps open between the sections.",
       "menu": "Array panel > Offset",
       "model": "apart",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "copies"]
     },
     {
       "id": "s8",
       "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in metres. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
       "menu": "Array panel > Offset",
       "model": "metres",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "copies"]
     },
     {
       "id": "s9",
       "text": "Double-click the number of X under Translation, type 0.5 and press Enter. Each copy now starts 0.5 m after the one before it. That is exactly the length of a section, so the sections touch again.",
       "menu": "Array panel > Translation",
       "model": "three",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "copies"]
     },
     {
       "id": "s10",
@@ -82,7 +91,8 @@
       "key": "Home",
       "menu": "Array panel > Count",
       "model": "five",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
       "id": "s11",
@@ -90,6 +100,7 @@
       "key": "Tab",
       "model": "five",
       "mode": "edit",
+      "closeup": ["body", "post_sides", "post_top", "copies"],
       "selectMode": "face"
     },
     {
@@ -98,6 +109,7 @@
       "key": "Left Click",
       "model": "five",
       "mode": "edit",
+      "closeup": ["body", "post_sides", "post_top", "copies"],
       "selectMode": "face",
       "select": [
         "post_top"
@@ -110,6 +122,7 @@
       "menu": "Face > Extrude Faces",
       "model": "posts",
       "mode": "edit",
+      "closeup": ["body", "post_sides", "post_top", "copies"],
       "selectMode": "face",
       "select": [
         "post_top"
@@ -120,14 +133,16 @@
       "text": "Press Tab to go back to Object Mode. The fence looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
       "key": "Tab",
       "model": "posts",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
       "id": "s15",
       "text": "Look near the bottom of the Array panel for the word Merge, with a small box in front of it. Tick the box. Blender now turns points that lie in the same place into one point, so the five sections become one piece. You see no change in the viewport.",
       "menu": "Array panel > Merge",
       "model": "posts",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
       "id": "s16",
@@ -135,7 +150,8 @@
       "key": "Ctrl + A",
       "menu": "Array panel > Apply",
       "model": "posts",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
       "id": "s17",
@@ -144,6 +160,7 @@
       "menu": "Select > All",
       "model": "applied",
       "mode": "edit",
+      "closeup": ["body", "post_sides", "post_top", "copies"],
       "selectMode": "face",
       "select": [
         "body",
@@ -158,6 +175,7 @@
       "menu": "Mesh > Clean Up > Fill Holes",
       "model": "fence",
       "mode": "edit",
+      "closeup": ["body", "post_sides", "post_top", "copies"],
       "selectMode": "face",
       "select": [
         "body",
@@ -173,7 +191,8 @@
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "fence",
-      "mode": "object"
+      "mode": "object",
+      "closeup": ["body", "post_sides", "post_top", "copies"]
     }
   ],
   "hotspots": [
@@ -270,7 +289,8 @@
       ],
       "make": [
         {
-          "text": "Click the wrench in the Properties editor to open the Modifiers tab."
+          "text": "Click the wrench in the Properties editor to open the Modifiers tab.",
+          "closeup": ["body", "copies"]
         },
         {
           "text": "Click Add Modifier, move to Generate and click Array.",
@@ -309,7 +329,8 @@
       "make": [
         {
           "text": "In the Modifiers tab, choose Add Modifier > Generate > Array.",
-          "model": "three"
+          "model": "three",
+          "closeup": ["body", "copies"]
         },
         {
           "text": "Under Offset, double-click the number of X, type 1.5 and press Enter.",
@@ -421,7 +442,8 @@
       "make": [
         {
           "text": "Add the Array modifier and set Count to 5.",
-          "model": "five"
+          "model": "five",
+          "closeup": ["body", "post_sides", "post_top", "copies"]
         },
         {
           "text": "With the mouse over the model, press Tab, then 3 for face select.",
@@ -503,7 +525,8 @@
       "make": [
         {
           "text": "Add the Array modifier, set Count to 5 and extrude the post.",
-          "model": "posts"
+          "model": "posts",
+          "closeup": ["body", "post_sides", "post_top", "copies"]
         },
         {
           "text": "Tick the box in front of Merge, near the bottom of the Array panel."
@@ -561,7 +584,8 @@
             "Ctrl",
             "A"
           ],
-          "model": "applied"
+          "model": "applied",
+          "closeup": ["body", "post_sides", "post_top", "copies"]
         },
         {
           "text": "With the mouse over the model, press Tab, then A to select everything.",

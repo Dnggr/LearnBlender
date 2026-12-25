@@ -298,7 +298,7 @@ def at(items, where, middle_of):
 def build_shapes():
     """The block's mesh, the lesson's shapes on its vertices, and its groups.
 
-    No step adds or removes a part, so every shape is the block with some vertices moved.
+    No step adds or removes a part, so every shape is the block with some vertices moved. Returns the paints of the shapes too.
     """
     # Every model starts as the same block, so its vertices have the numbers of the block's.
     # Building one empties the scene, so the positions are copied before the next is built.
@@ -336,7 +336,9 @@ def build_shapes():
         if len(positions) != len(start) or faces != len(mesh.polygons):
             common.fail(f"{name} does not have the vertices and faces of the block")
         shapes[name] = [positions[number] for number in order]
-    return mesh, shapes, groups, edge_groups, vertex_groups
+    # The block is blue in Blender, and no step changes its material.
+    paint = common.paint_of(block.active_material)
+    return (mesh, shapes, groups, edge_groups, vertex_groups), {name: {"*": paint} for name in shapes}
 
 
 def triangles_of(points, faces):
@@ -388,11 +390,16 @@ def assert_folds_match(build, shape, obj) -> int:
 
 def export_shapes(path):
     """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
-    common.export_build(path, *build_shapes())
+
+    def export(to):
+        parts, paints = build_shapes()
+        common.export_build(to, *parts, paints=paints)
+
+    export(path)
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shapes())
+        export(again)
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:

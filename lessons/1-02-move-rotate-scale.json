@@ -224,7 +224,7 @@
         [-0.45, 0.45, 0],
         [-0.45, -0.45, 0]
       ],
-      "models": ["start"],
+      "models": ["start", "red_placed"],
       "faces": ["blue"],
       "how": "This crate stays in the middle of the grid, where the red line and the green line cross. That place is 0 for X, Y and Z. The numbers of the other two crates are counted from there.",
       "step": "s4"
@@ -262,7 +262,7 @@
         [-0.45, 2.45, 0],
         [-0.45, 1.55, 0]
       ],
-      "models": ["start"],
+      "models": ["start", "red_placed"],
       "faces": ["yellow"],
       "make": [
         { "text": "Click the yellow crate. Now only this one is selected.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
@@ -378,7 +378,7 @@
       "models": ["small", "dragged", "stack"],
       "faces": ["yellow"],
       "make": [
-        { "text": "Click the yellow crate.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
+        { "text": "Click the yellow crate.", "keys": ["Click"], "select": ["yellow"], "active": "yellow", "closeup": ["blue", "yellow"] },
         { "text": "Press G, then Z, type 1 and press Enter. Press G, then Y, type -2 and press Enter.", "keys": ["G", "Z", "1", "Enter", "G", "Y", "-2", "Enter"], "model": "over" },
         { "text": "Press R, then Z, type 30 and press Enter.", "keys": ["R", "Z", "30", "Enter"], "model": "turned" },
         { "text": "Press S, type 0.5 and press Enter.", "keys": ["S", "0.5", "Enter"], "model": "small", "main": true },
@@ -403,10 +403,10 @@
         [0.48, -1.15, 0],
         [-0.48, -1.15, 0]
       ],
-      "models": ["dragged", "stack"],
+      "models": ["dragged", "stack", "red_placed"],
       "faces": ["red"],
       "make": [
-        { "text": "Click the red crate.", "keys": ["Click"], "select": ["red"], "active": "red" },
+        { "text": "Click the red crate.", "keys": ["Click"], "select": ["red"], "active": "red", "closeup": ["blue", "red"] },
         { "text": "Choose Move in the toolbar. Pull the green arrow a little towards the blue crate and let go.", "keys": ["Drag"], "model": "red_dragged", "main": true },
         { "text": "In the Item tab, click the middle of the number at Location Y. Type -1.5 and press Enter.", "keys": ["Click", "-1.5", "Enter"], "model": "red_placed" }
       ],

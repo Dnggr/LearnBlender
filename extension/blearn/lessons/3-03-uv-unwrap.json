@@ -354,8 +354,9 @@
       "models": ["crate", "sides_marked", "marked", "closed"],
       "make": [
         {
-          "text": "Click the crate and press Tab for Edit Mode.",
+          "text": "Start with the four upright seams on the crate. Click it and press Tab for Edit Mode.",
           "keys": ["Click", "Tab"],
+          "model": "sides_marked",
           "mode": "edit",
           "selectMode": "vertex"
         },
@@ -377,7 +378,7 @@
         {
           "text": "Press Ctrl + E and choose Mark Seam.",
           "keys": ["Ctrl + E"],
-          "model": "bottom_marked",
+          "model": "marked",
           "main": true
         }
       ],

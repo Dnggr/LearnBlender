@@ -523,7 +523,8 @@ def main():
     common.save_starter(starter, [build_board()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_facts()]
+    # In a window the cut goes back to vertex select, so only the 3 of step 8 changes the select mode. See prove_select_mode.
+    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_checks(lesson), *prove_facts()]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")
