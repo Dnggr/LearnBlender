@@ -137,8 +137,17 @@ test("validateLesson reports one problem in make, naming the hotspot", () => {
   }
 });
 
+test("validateLesson accepts a view straight at the front, the right side and the top", () => {
+  for (const view of ["front", "right", "top"]) {
+    const lesson = realLesson();
+    lesson.steps[1].view = view;
+    lesson.hotspots[1].make[2].view = view;
+    assert.deepEqual(validateLesson(lesson), [], view);
+  }
+});
+
 test("validateLesson reports an unknown view", () => {
-  for (const view of ["above", "", null, 1]) {
+  for (const view of ["above", "back", "side", "", null, 1]) {
     const lesson = realLesson();
     lesson.steps[2].view = view;
     const problems = validateLesson(lesson);

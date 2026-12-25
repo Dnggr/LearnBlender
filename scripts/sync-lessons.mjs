@@ -28,9 +28,9 @@ const SELECT_MODES = ["vertex", "edge", "face"];
 /** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
 const GROUP_MODES = { groups: SELECT_MODES, edgeGroups: ["edge", "vertex"], vertexGroups: ["vertex"] };
 /** Camera positions a step can ask for. Leaving `view` out means the default one. */
-const STEP_VIEWS = ["below"];
+const STEP_VIEWS = ["below", "front", "right", "top"];
 /** Camera positions an action can ask for. It names both, because what it leaves out carries over. */
-const ACTION_VIEWS = ["above", "below"];
+const ACTION_VIEWS = ["above", ...STEP_VIEWS];
 const OBJECT_NAME = "the name of an object, made of a-z, 0-9 and _";
 const isPoint = (value) =>
   Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);

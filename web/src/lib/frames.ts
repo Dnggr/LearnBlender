@@ -4,7 +4,8 @@ import type { Lesson } from "./lessons";
 export type Mode = "object" | "edit";
 /** What a click selects in Edit Mode: the 1, 2 and 3 keys. */
 export type SelectMode = "vertex" | "edge" | "face";
-export type View = "above" | "below";
+/** Where the camera is. "front", "right" and "top" look straight at that side, as Blender's Numpad 1, 3 and 7 do. */
+export type View = "above" | "below" | "front" | "right" | "top";
 
 /** What the viewer shows at rest. */
 export interface Frame {
