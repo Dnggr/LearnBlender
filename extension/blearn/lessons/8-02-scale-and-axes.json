@@ -1,0 +1,270 @@
+{
+  "id": "8-02-scale-and-axes",
+  "level": 8,
+  "order": 2,
+  "title": "Scale and axes: clean numbers in Unity",
+  "manual": "https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html",
+  "why": "A crate with a scale of 100 looks right until a script makes it bigger, or until you hang a torch on it. A door that is turned by -90 degrees falls over when you rotate it. With two settings in the export, both problems are gone for good.",
+  "goal": {
+    "model": "unity",
+    "caption": "0.9 meters long, the lock to the front. In Unity: Rotation 0, Scale 1."
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the grey cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The grey box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
+      "key": "N",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Make it half as big: press S, type 0.5 and press Enter. Now it is 0.9 meters long. Always repair the size in Blender and not in Unity. Then every chest in your game is right, not only the one in this scene.",
+      "key": "S",
+      "menu": "Object > Transform > Scale",
+      "model": "small",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "A game must know where the front of a thing is. In Blender, the front is what Numpad 1 looks at. Press Numpad 1: you see the side of the chest, so the lock looks to the right. Press R, then Z, type -90 and press Enter. Now the lock looks at you.",
+      "key": "R, Z",
+      "menu": "Object > Transform > Rotate",
+      "model": "front",
+      "mode": "object",
+      "view": "front"
+    },
+    {
+      "id": "s4",
+      "text": "Press Ctrl + A and choose Rotation & Scale. In the sidebar, Rotation is 0 and Scale is 1. Save your file.",
+      "key": "Ctrl + A",
+      "menu": "Object > Apply > Rotation & Scale",
+      "model": "front",
+      "mode": "object"
+    },
+    {
+      "id": "s5",
+      "text": "Click the chest and choose File > Export > FBX (.fbx). Tick Selected Objects, as before. Then look at the panel Transform. Set Apply Scalings to FBX All. An FBX file counts in centimeters. By default, Blender makes up for that with a scale of 100 on each object, and you see it in Unity. With FBX All it writes the unit into the file only once.",
+      "menu": "Transform > Apply Scalings > FBX All",
+      "model": "front",
+      "mode": "object"
+    },
+    {
+      "id": "s6",
+      "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender lays the model down and turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself. Leave Forward at -Z Forward and Up at Y Up. The warning sign beside it is about bones and animations. For a prop without bones it works well. For your fighter you will leave it off.",
+      "menu": "Transform > Apply Transform",
+      "model": "front",
+      "mode": "object"
+    },
+    {
+      "id": "s7",
+      "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Save your settings there: click the plus and use the name Unity Prop. From now on you only choose Unity Prop there. Type chest.fbx as the name and click Export FBX.",
+      "menu": "Operator Presets",
+      "model": "front",
+      "mode": "object"
+    },
+    {
+      "id": "s8",
+      "text": "Drag chest.fbx into the folder Assets of your Unity project, and from there into the scene. Look at Transform in the Inspector: Rotation is 0, 0, 0 and Scale is 1, 1, 1.",
+      "model": "unity",
+      "mode": "unity"
+    },
+    {
+      "id": "s9",
+      "text": "Click the chest in the scene and press W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction. Now export your brazier again with Unity Prop, and it is clean too.",
+      "model": "unity",
+      "mode": "unity"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "side",
+      "label": "Lock",
+      "at": [0.62, 0.0, 0.64],
+      "models": ["start"],
+      "faces": ["lock"],
+      "how": "The lock is the front of the chest, and it looks to the right. A script that opens the chest from the front would send the player to the wrong side.",
+      "key": "R, Z",
+      "menu": "Object > Transform > Rotate",
+      "step": "s3",
+      "make": [
+        {
+          "text": "Half as big.",
+          "keys": ["S", "0.5", "Enter"],
+          "model": "small",
+          "mode": "object"
+        },
+        {
+          "text": "Turn the lock to the front.",
+          "keys": ["R", "Z", "-90", "Enter"],
+          "model": "front",
+          "mode": "object",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Lock",
+      "at": [0.31, 0.0, 0.32],
+      "models": ["small"],
+      "faces": ["lock"],
+      "how": "The size is right now, but the front still looks to the right. Numpad 1 shows it at once.",
+      "key": "R, Z",
+      "menu": "Object > Transform > Rotate",
+      "step": "s3"
+    },
+    {
+      "id": "front",
+      "label": "Front",
+      "at": [0.0, -0.31, 0.32],
+      "models": ["front", "unity"],
+      "faces": ["lock"],
+      "how": "What Numpad 1 looks at in Blender becomes forward in Unity, the blue arrow. All your models should keep to that, and your fighter does already.",
+      "key": "Numpad 1",
+      "step": "s3"
+    },
+    {
+      "id": "person",
+      "label": "1.8 meters",
+      "at": [-1.25, -0.33, 0.9],
+      "models": ["start", "small", "front"],
+      "faces": ["person"],
+      "how": "A simple box with the height of a person. Put one into every file with props. The eye judges sizes only by comparison.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Cube",
+      "step": "s1"
+    }
+  ],
+  "exerciseModel": "own",
+  "exerciseFromNothing": true,
+  "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file. One object with the name Signpost: a post with a board, 1.5 to 2.5 meters high and at most 1.5 meters wide, standing on the floor. The side of the board with the writing has a material with the name Front, and it looks to the front. Export it as signpost.fbx beside your .blend, with FBX All and Apply Transform. Press Check my work, and then look at it in Unity.",
+  "mistakes": [
+    {
+      "problem": "Scale is still 100 in Unity.",
+      "fix": "Apply Scalings was at All Local. Set it to FBX All and export again. In Unity, drag the new file into the scene again."
+    },
+    {
+      "problem": "Rotation X is still -90 in Unity.",
+      "fix": "Apply Transform was off. Tick it in the panel Transform and export again."
+    },
+    {
+      "problem": "The thing is tiny or huge in Unity.",
+      "fix": "Look at Scale at the top of the panel Transform in the export window. It must be 1. Then look at Dimensions in Blender."
+    },
+    {
+      "problem": "The front looks to the side in Unity.",
+      "fix": "In Blender, press Numpad 1. You must see the front. Turn it with R, Z and apply Rotation & Scale, then export again."
+    },
+    {
+      "problem": "You repaired the scale by hand in Unity.",
+      "fix": "Then only this one is right. Undo it, export again with the right settings, and every copy is right."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "There is an object named Signpost",
+      "name": "Signpost",
+      "hint": "Click the signpost, press F2, type Signpost and press Enter. If post and board are two objects, click both and press Ctrl + J."
+    },
+    {
+      "rule": "height_and_width",
+      "label": "It is as tall as a real one",
+      "name": "Signpost",
+      "height": [1.5, 2.5],
+      "width": [0.02, 1.5],
+      "hint": "Press N and look at Dimensions. Make it bigger or smaller with S, and then press Ctrl + A and choose Scale."
+    },
+    {
+      "rule": "stands_on_ground",
+      "label": "It stands on the floor",
+      "name": "Signpost",
+      "hint": "Press Numpad 1 and move it with G, then Z, until the lower end of the post is on the red line."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "The scale is applied",
+      "name": "Signpost",
+      "hint": "In Object Mode, press Ctrl + A and choose Rotation & Scale."
+    },
+    {
+      "rule": "looks_front",
+      "label": "The board looks to the front",
+      "name": "Signpost",
+      "material": "Front",
+      "hint": "In Edit Mode, select only the front face of the board. In the Material tab, make a new material, name it Front and click Assign. Then press Numpad 1: you must see that face. If not, turn the signpost with R, Z in Object Mode."
+    },
+    {
+      "rule": "file_beside",
+      "label": "signpost.fbx is in the folder of your .blend",
+      "file": "signpost.fbx",
+      "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder, type signpost.fbx and click Export FBX."
+    },
+    {
+      "rule": "fbx_same_size",
+      "label": "The file is up to date",
+      "file": "signpost.fbx",
+      "name": "Signpost",
+      "hint": "The size in the file is another one. In the export window, Scale must be 1. If you changed the signpost after the export, export it again."
+    },
+    {
+      "rule": "fbx_scale",
+      "label": "In the file its scale is 1",
+      "file": "signpost.fbx",
+      "hint": "In Blender, apply the scale with Ctrl + A. In the export window, set Apply Scalings to FBX All and leave Scale at 1."
+    },
+    {
+      "rule": "fbx_straight",
+      "label": "In the file it is not turned",
+      "file": "signpost.fbx",
+      "hint": "In Blender, apply the rotation with Ctrl + A. In the export window, tick Apply Transform."
+    }
+  ],
+  "tickList": [
+    {
+      "see": "In the Inspector, Rotation is 0, 0, 0 and Scale is 1, 1, 1.",
+      "fix": "Export again with the preset Unity Prop. Then delete the old signpost from the scene and drag the new one in."
+    },
+    {
+      "see": "The blue arrow of the Move tool comes out of the side with the writing.",
+      "fix": "If the arrows do not turn with the object, switch Global to Local at the top of the Scene view. If it is still wrong, turn the signpost in Blender."
+    },
+    {
+      "see": "Beside a cube from Unity, which is 1 meter, the signpost looks right.",
+      "fix": "Look at Dimensions in Blender. Repair the size there and export again."
+    },
+    {
+      "see": "It stands on the ground.",
+      "fix": "In Blender, its lowest point must be at height 0, and its origin too."
+    }
+  ],
+  "hints": [
+    "Start with a cube for the post. Scale it, and in Edit Mode add a second cube with Shift + A for the board. So both are one object from the start.",
+    "Give the whole signpost a material first. Then select the front face of the board, add a second material, name it Front and click Assign.",
+    "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets. Then only the name and Selected Objects are left."
+  ],
+  "cards": [
+    {
+      "q": "How long is 1 in Unity and in Blender?",
+      "a": "1 meter in both"
+    },
+    {
+      "q": "Which axis is up in Unity, and which in Blender?",
+      "a": "Y in Unity, Z in Blender"
+    },
+    {
+      "q": "Which side of a model becomes forward in Unity?",
+      "a": "The side that Numpad 1 looks at in Blender"
+    },
+    {
+      "q": "What does Apply Scalings: FBX All do?",
+      "a": "The objects have the scale 1 in Unity, not 100"
+    },
+    {
+      "q": "When do you leave Apply Transform off?",
+      "a": "For everything with bones or animations"
+    }
+  ]
+}
