@@ -12490,5 +12490,1160 @@
         "a": "Scale, to a smaller number"
       }
     ]
+  },
+  {
+    "id": "3-03-uv-unwrap",
+    "level": 3,
+    "order": 3,
+    "title": "UV unwrap: lay a model flat",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/unwrapping/seams.html",
+    "why": "A picture is flat, and a model is not. Before you can put a picture of planks or bricks on a model, Blender must know which part of the picture goes where. So you cut the model open and lay it flat, like a cardboard box. Every crate, weapon and character with a painted surface in a game has such a flat map.",
+    "goal": {
+      "model": "apart",
+      "caption": "A crate, cut open along its seams and laid flat. Each square is one side of the crate."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "key": "Delete",
+        "model": "crate",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A crate and a barrel appear. This page shows only the crate. The barrel is for Your turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "crate",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Both models are selected now. Move the mouse back over them and click the crate. The outline round the barrel goes away. The next steps must change only the crate.",
+        "key": "Left Click",
+        "model": "crate",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "Look at the row of names at the very top of the window. Click UV Editing. The window now has two large halves. The right half is a 3D viewport. The left half is new: it is the UV Editor. Blender also goes into Edit Mode for you. No dots on the corners of the crate? Move the mouse over the right half and press Tab.",
+        "menu": "UV Editing, in the row at the top of the window",
+        "model": "crate",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": []
+      },
+      {
+        "id": "s5",
+        "text": "Move the mouse over the right half and press A. The whole crate is selected. The left half stays empty, and that is the problem to solve. A picture is flat, and a crate is not. Blender does not know yet which part of a picture goes on which side of this crate.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "crate",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Keep the mouse over the right half and press the full stop key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the right half.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "crate",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Press 2 on the number row for edge select. Now think of a cardboard box. To lay it flat, you cut some of its edges and fold it open. You do the same here. An edge that Blender may cut open is called a seam, like the seam in a shirt where two pieces of cloth meet.",
+        "key": "2",
+        "model": "crate",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Hold Ctrl and Alt together and click one of the upright edges of the crate, about halfway up. All four upright edges are selected, the hidden one at the back too. Alt + Click follows a line from end to end. With Ctrl as well, you get the edges that stand side by side.",
+        "key": "Ctrl + Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Rings",
+        "model": "crate",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "uprights"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Keep the mouse over the right half. Press Ctrl + E and choose Mark Seam. The four edges turn red at their sides. Red means seam. The shape of the crate is the same as before. A seam is only a mark that says: you may cut here.",
+        "key": "Ctrl + E",
+        "menu": "Edge > Mark Seam",
+        "model": "sides_marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "uprights"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Press Ctrl + Numpad 7 to look at the crate from below. No numpad? Drag the round axis gizmo in the top right corner of the right half until you see the underside.",
+        "key": "Ctrl + Numpad 7",
+        "menu": "View > Viewpoint > Bottom",
+        "model": "sides_marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "uprights"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s11",
+        "text": "You see the square underside. Click its right edge. Then hold Shift and click its left edge and its lower edge. Leave the upper edge alone. It is the front edge of the crate, and the underside will hang on it like the lid of a box.",
+        "key": "Shift + Left Click",
+        "model": "sides_marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "bottom_three"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s12",
+        "text": "Press Ctrl + E and choose Mark Seam again. Now seven edges are seams. The four seams from before are still there. You can't see them from straight below.",
+        "key": "Ctrl + E",
+        "menu": "Edge > Mark Seam",
+        "model": "marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "bottom_three"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s13",
+        "text": "Hold the middle mouse button and move the mouse until you see the crate from above again.",
+        "key": "Drag with the middle mouse button",
+        "model": "marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "bottom_three"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Press A to select the whole crate. This matters: Blender only lays flat what is selected.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based. To unwrap is to cut the model open at its seams and lay it flat. The left half now shows the crate as a flat cross. This page plays how the sides fold out. In Blender the crate on the right stays closed. Only its flat map is new. The two rows below it in the menu do the same job in another way.",
+        "key": "U",
+        "menu": "UV > Unwrap Angle Based",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. It is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Move the mouse back over the right half and press 3 on the number row for face select.",
+        "key": "3",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "Click the top of the crate in the right half. In the left half one square lights up too, the one in the middle of the four arms. The two are the same face, once on the model and once on the map. Click the other sides as well, if you like. The numbers on this page help you find them.",
+        "key": "Left Click",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "The map is one piece now. You can also cut the underside off. Press 2 for edge select.",
+        "key": "2",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "In the right half, click the lower front edge of the crate. It is the one edge of the underside that you left alone. On this page the crate stays open, and you see the edge where the last square hangs on the cross.",
+        "key": "Left Click",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_low"
+        ]
+      },
+      {
+        "id": "s21",
+        "text": "Press Ctrl + E and choose Mark Seam. The edge turns red, but the map in the left half did not change. A new seam does nothing until you unwrap again.",
+        "key": "Ctrl + E",
+        "menu": "Edge > Mark Seam",
+        "model": "flat_marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_low"
+        ]
+      },
+      {
+        "id": "s22",
+        "text": "Press A to select the whole crate again.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "flat_marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island a little, so that both have more room. An island comes loose only when seams run all the way round it.",
+        "key": "U",
+        "menu": "UV > Unwrap Angle Based",
+        "model": "apart",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s24",
+        "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it. Find UV Stretch in the list and tick its box. All faces turn blue. Blue means that a face has the same shape on the map as on the model. Green, yellow and red would mean that a picture gets stretched there. Click the box again to switch it off.",
+        "menu": "UV Editor > Overlays > UV Stretch",
+        "model": "apart",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s25",
+        "text": "Now test the map with a picture. In the Properties editor at the right edge of the window, click the Material icon, the small ball. Then press New. The page shows the crate closed again, as it is in Blender.",
+        "menu": "Properties editor > Material tab > New",
+        "model": "closed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s26",
+        "text": "Find Base Color under Surface. Click the small dot between its name and its color field, and choose Image Texture in the list that opens.",
+        "menu": "Material tab > Surface > Base Color > Image Texture",
+        "model": "closed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s27",
+        "text": "Below Base Color there are two buttons now, New and Open. Press New. A small window opens, where you set up an empty picture.",
+        "menu": "Material tab > Surface > Base Color > New",
+        "model": "closed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s28",
+        "text": "In that small window, click the word Blank beside Generated Type and choose Color Grid. Then press the button New Image. Blender makes a test picture of colored squares, each with a letter and a number.",
+        "menu": "Generated Type > Color Grid",
+        "model": "closed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s29",
+        "text": "Move the mouse over the right half, press Z and click Material Preview. The squares are on the crate. This page can't show them, so look at your Blender window.",
+        "key": "Z",
+        "model": "closed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ]
+      },
+      {
+        "id": "s30",
+        "text": "Press Tab to leave Edit Mode, so that you see the picture without lines on it. Look at the crate from all sides. The squares must be square, and about the same size everywhere. Long or crooked squares would mean that the map is stretched there. Letters may be turned or cut off at a seam. A real picture would be cut there too. So put seams where nobody looks: underneath, at the back, or along a sharp edge.",
+        "key": "Tab",
+        "model": "closed",
+        "mode": "object"
+      },
+      {
+        "id": "s31",
+        "text": "Click Layout in the row at the top of the window. You are back in the view you know. Now go on to Your turn and unwrap the barrel.",
+        "menu": "Layout, in the row at the top of the window",
+        "model": "closed",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "uprights",
+        "label": "Upright seams",
+        "at": [
+          0.4,
+          -0.4,
+          0.4
+        ],
+        "also": [
+          [
+            -0.4,
+            -0.4,
+            0.4
+          ],
+          [
+            0.4,
+            0.4,
+            0.4
+          ],
+          [
+            -0.4,
+            0.4,
+            0.4
+          ],
+          [
+            0.4,
+            -0.4,
+            0.7
+          ],
+          [
+            0,
+            -0.4,
+            0.5
+          ],
+          [
+            0.4,
+            0,
+            0.5
+          ]
+        ],
+        "models": [
+          "crate",
+          "sides_marked",
+          "marked",
+          "closed"
+        ],
+        "make": [
+          {
+            "text": "Click the crate and press Tab for Edit Mode.",
+            "keys": [
+              "Click",
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Hold Ctrl and Alt and click one upright edge.",
+            "keys": [
+              "Ctrl + Alt + Click"
+            ],
+            "select": [
+              "uprights"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press Ctrl + E and choose Mark Seam.",
+            "keys": [
+              "Ctrl + E"
+            ],
+            "model": "sides_marked",
+            "main": true
+          }
+        ],
+        "how": "The four seams let the sides fold out. They run along sharp corners, where the light changes anyway. So nobody notices that the picture is cut there. Did you mark a wrong edge? Click it, press Ctrl + E and choose Clear Seam.",
+        "key": "Ctrl + E",
+        "menu": "Edge > Mark Seam",
+        "step": "s9"
+      },
+      {
+        "id": "underside",
+        "label": "Seams underneath",
+        "at": [
+          0.4,
+          0,
+          0
+        ],
+        "also": [
+          [
+            -0.4,
+            0,
+            0
+          ],
+          [
+            0,
+            0.4,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.4,
+            0.25,
+            0
+          ],
+          [
+            0.4,
+            -0.25,
+            0
+          ]
+        ],
+        "models": [
+          "crate",
+          "sides_marked",
+          "marked",
+          "closed"
+        ],
+        "make": [
+          {
+            "text": "Click the crate and press Tab for Edit Mode.",
+            "keys": [
+              "Click",
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Press Ctrl + Numpad 7 to look from below.",
+            "keys": [
+              "Ctrl",
+              "Numpad 7"
+            ],
+            "view": "below"
+          },
+          {
+            "text": "Click the right edge, then Shift-click the left one and the lower one.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "bottom_three"
+            ]
+          },
+          {
+            "text": "Press Ctrl + E and choose Mark Seam.",
+            "keys": [
+              "Ctrl + E"
+            ],
+            "model": "bottom_marked",
+            "main": true
+          }
+        ],
+        "how": "A crate stands on its underside, so nobody ever sees these seams. Three of the four edges are enough to open it like a lid. With the fourth one it comes off completely.",
+        "key": "Ctrl + E",
+        "menu": "Edge > Mark Seam",
+        "step": "s12"
+      },
+      {
+        "id": "test",
+        "label": "Test picture",
+        "at": [
+          0,
+          0,
+          0.8
+        ],
+        "also": [
+          [
+            0.2,
+            -0.2,
+            0.8
+          ],
+          [
+            -0.2,
+            0.2,
+            0.8
+          ],
+          [
+            0.2,
+            0.2,
+            0.8
+          ],
+          [
+            -0.2,
+            -0.2,
+            0.8
+          ]
+        ],
+        "models": [
+          "closed"
+        ],
+        "how": "The colored squares show in one look what the map does. Square squares: no stretch. Squares of the same size: every side gets the same amount of picture. In a game, one stretched side on a crate looks like a mistake at once.",
+        "step": "s30"
+      },
+      {
+        "id": "cross",
+        "label": "Top",
+        "at": [
+          -0.25,
+          0.25,
+          0.01
+        ],
+        "also": [
+          [
+            -0.1,
+            0.4,
+            0.01
+          ],
+          [
+            -0.4,
+            0.4,
+            0.01
+          ],
+          [
+            -0.1,
+            0.1,
+            0.01
+          ],
+          [
+            -0.4,
+            0.1,
+            0.01
+          ]
+        ],
+        "models": [
+          "flat",
+          "flat_marked"
+        ],
+        "make": [
+          {
+            "text": "Start with the seven seams on the crate. Press Tab for Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex",
+            "model": "marked"
+          },
+          {
+            "text": "Press 2 for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Press A to select the whole crate.",
+            "keys": [
+              "A"
+            ],
+            "select": [
+              "top",
+              "front",
+              "right",
+              "back",
+              "left",
+              "bottom"
+            ],
+            "together": true
+          },
+          {
+            "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based.",
+            "keys": [
+              "U"
+            ],
+            "model": "flat",
+            "seconds": 4,
+            "main": true
+          }
+        ],
+        "how": "The top has no seam round it, so all four sides stay joined to it. Every square of the cross is one side of the crate. Nothing was stretched, because a box is made of flat sides and needs only to be folded open.",
+        "key": "U",
+        "menu": "UV > Unwrap Angle Based",
+        "step": "s15"
+      },
+      {
+        "id": "hanging",
+        "label": "Underside",
+        "at": [
+          -0.25,
+          -0.75,
+          0.01
+        ],
+        "also": [
+          [
+            -0.1,
+            -0.6,
+            0.01
+          ],
+          [
+            -0.4,
+            -0.6,
+            0.01
+          ],
+          [
+            -0.1,
+            -0.9,
+            0.01
+          ],
+          [
+            -0.4,
+            -0.9,
+            0.01
+          ]
+        ],
+        "models": [
+          "flat",
+          "flat_marked"
+        ],
+        "how": "This square is the underside of the crate. It still hangs on the front, at the one edge that is not a seam. You could leave it so. One large piece is fine when nothing on it is stretched.",
+        "step": "s20"
+      },
+      {
+        "id": "sides",
+        "label": "Front",
+        "at": [
+          -0.25,
+          -0.25,
+          0.01
+        ],
+        "also": [
+          [
+            0.25,
+            0.25,
+            0.01
+          ],
+          [
+            -0.25,
+            0.75,
+            0.01
+          ],
+          [
+            -0.75,
+            0.25,
+            0.01
+          ]
+        ],
+        "models": [
+          "flat",
+          "flat_marked"
+        ],
+        "how": "This arm is the front of the crate. The arm on the right is its right side, the arm on the left is its left side, and the one above the middle is its back. If you paint on this square of a picture, the paint shows on the front of the crate.",
+        "step": "s18"
+      },
+      {
+        "id": "island",
+        "label": "Small island",
+        "at": [
+          -0.739,
+          0.739,
+          0.01
+        ],
+        "also": [
+          [
+            -0.589,
+            0.889,
+            0.01
+          ],
+          [
+            -0.889,
+            0.889,
+            0.01
+          ],
+          [
+            -0.589,
+            0.589,
+            0.01
+          ],
+          [
+            -0.889,
+            0.589,
+            0.01
+          ]
+        ],
+        "models": [
+          "apart"
+        ],
+        "make": [
+          {
+            "text": "Start with a seam all the way round the underside. Press Tab for Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex",
+            "model": "flat_marked"
+          },
+          {
+            "text": "Press 2 for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Press A to select the whole crate.",
+            "keys": [
+              "A"
+            ],
+            "select": [
+              "top",
+              "front",
+              "right",
+              "back",
+              "left",
+              "bottom"
+            ],
+            "together": true
+          },
+          {
+            "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based.",
+            "keys": [
+              "U"
+            ],
+            "model": "apart",
+            "seconds": 4,
+            "main": true
+          }
+        ],
+        "how": "Seams run all the way round the underside now, so it came loose. Fewer islands mean fewer places where a picture is cut. More islands mean less stretch. A good map is somewhere in between.",
+        "key": "U",
+        "menu": "UV > Unwrap Angle Based",
+        "step": "s23"
+      },
+      {
+        "id": "plus",
+        "label": "Large island",
+        "at": [
+          -0.261,
+          -0.261,
+          0.01
+        ],
+        "also": [
+          [
+            0.108,
+            -0.631,
+            0.01
+          ],
+          [
+            0.108,
+            0.108,
+            0.01
+          ],
+          [
+            -0.631,
+            0.108,
+            0.01
+          ],
+          [
+            -0.631,
+            -0.631,
+            0.01
+          ]
+        ],
+        "models": [
+          "apart"
+        ],
+        "how": "The top and the four sides are still one island. Blender puts the islands into the square so that they fill it well and do not touch. For that it may turn them or change their size, always all of them by the same amount.",
+        "step": "s23"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You press U and no menu opens.",
+        "fix": "In Object Mode, U does nothing. Is the word Object Mode at the top left of the right half? Then move the mouse over the right half and press Tab. In Edit Mode, look where the mouse is. A key goes to the part of the window under the mouse, and U does nothing over the Properties editor. Over the left half U works too: its menu has the same three Unwrap rows."
+      },
+      {
+        "problem": "You choose Unwrap Angle Based and nothing happens.",
+        "fix": "Nothing is selected, and Blender only unwraps what is. Press A with the mouse over the right half. Then press U and choose Unwrap Angle Based."
+      },
+      {
+        "problem": "Only a part of the model is on the map, or pieces lie on top of each other.",
+        "fix": "Only some faces were selected when you unwrapped. Blender gave those the whole square and left the others where they were. Press A, then U, and choose Unwrap Angle Based."
+      },
+      {
+        "problem": "You marked a seam and the map did not change.",
+        "fix": "A seam is only a mark. The map changes when you unwrap. Press A, then U, and choose Unwrap Angle Based. Do this again after every change to the seams."
+      },
+      {
+        "problem": "A part did not come loose, although you marked seams round it.",
+        "fix": "The ring of seams has a gap. One edge is enough to hold the part. Turn the model and look for an edge of the ring that is not red. Press 2, click it, press Ctrl + E and choose Mark Seam. Then press A, then U, and unwrap again."
+      },
+      {
+        "problem": "Every face became its own little square, and a line at the bottom of the window says that unwrap failed to solve an island.",
+        "fix": "Blender found no way to open the model, because it has no seams or too few. Mark seams first. Then press A, then U, and unwrap again."
+      },
+      {
+        "problem": "You unwrapped the grey cube of a new file and nothing seemed to change.",
+        "fix": "Models from the Add menu come with a UV map, and the cube has a cross already. Nothing went wrong. The crate of this lesson was made without a map, so you can see the difference."
+      },
+      {
+        "problem": "The map looks fine, but the squares of the test picture are long on the model.",
+        "fix": "The model was scaled in Object Mode, more in one direction than in another. Unwrap does not look at that scale. In Object Mode, press Ctrl + A and choose Scale. Then press Tab, A and U, and unwrap again."
+      },
+      {
+        "problem": "You marked a wrong edge.",
+        "fix": "In edge select, click that edge. Press Ctrl + E and choose Clear Seam. Then unwrap again."
+      },
+      {
+        "problem": "Ctrl + Alt + Click does not select the four edges.",
+        "fix": "On some computers another program uses these keys. Click one upright edge instead. Then choose Select > Select Loops > Edge Rings at the top of the right half."
+      },
+      {
+        "problem": "You chose Smart UV Project and got a map without any seams.",
+        "fix": "Smart UV Project cuts the model by itself, wherever the surface bends. That is good enough for a stone, or for something small and far away. But you can't say where the cuts go, and there are often many. In this lesson you choose them yourself."
+      },
+      {
+        "problem": "You loaded the starter file twice, and the check looks at the wrong barrel.",
+        "fix": "The second barrel is called Barrel.001, and the check looks for Barrel. Look at the list of names at the top right of the window. Double-click Barrel there, type Old barrel and press Enter. Then double-click Barrel.001, type Barrel and press Enter."
+      }
+    ],
+    "exercise": "Now unwrap the barrel, without step-by-step help. It is the barrel that came with the crate. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the barrel first, so that only the barrel is selected. A barrel is round, so the seams of a crate don't fit. Think of a tin can with a paper label: which cuts take off its two round ends, and which cut lets the label roll out flat? Choose the edges yourself, mark them as seams and unwrap. Use no more than 6 pieces. Nothing may be stretched much, no pieces may lie on top of each other, and all of it must be inside the square. Smart UV Project does not count here, because it cuts without your seams. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exerciseModel": "barrel",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Barrel exists",
+        "name": "Barrel",
+        "mesh": true,
+        "hint": "In Object Mode, click your barrel, press F2, type Barrel with a capital B and press Enter. If the barrel is gone, load the starter file again."
+      },
+      {
+        "rule": "corners_in_place",
+        "label": "It is still the barrel from the starter file",
+        "name": "Barrel",
+        "places": [
+          [
+            0.3,
+            0,
+            0
+          ],
+          [
+            0,
+            0.3,
+            0
+          ],
+          [
+            -0.3,
+            0,
+            0
+          ],
+          [
+            0,
+            -0.3,
+            0
+          ],
+          [
+            0.36,
+            0,
+            0.3
+          ],
+          [
+            0,
+            0.36,
+            0.3
+          ],
+          [
+            -0.36,
+            0,
+            0.3
+          ],
+          [
+            0,
+            -0.36,
+            0.3
+          ],
+          [
+            0.36,
+            0,
+            0.7
+          ],
+          [
+            0,
+            0.36,
+            0.7
+          ],
+          [
+            -0.36,
+            0,
+            0.7
+          ],
+          [
+            0,
+            -0.36,
+            0.7
+          ],
+          [
+            0.3,
+            0,
+            1
+          ],
+          [
+            0,
+            0.3,
+            1
+          ],
+          [
+            -0.3,
+            0,
+            1
+          ],
+          [
+            0,
+            -0.3,
+            1
+          ]
+        ],
+        "hint": "Unwrapping never moves a corner of the model. Name this object Old barrel. Then load the starter file again and unwrap the new barrel."
+      },
+      {
+        "rule": "uv_map",
+        "label": "The barrel has a UV map",
+        "name": "Barrel",
+        "hint": "The barrel was not unwrapped yet. Click the barrel, go to UV Editing and press 2 with the mouse over the right half. Alt-click the upper rim, press Ctrl + E and choose Mark Seam. Do the same with the lower rim, and with one upright line. Press A, then U, and choose Unwrap Angle Based."
+      },
+      {
+        "rule": "uv_seams",
+        "label": "The barrel is cut open along seams",
+        "name": "Barrel",
+        "at_most": 6,
+        "hint": "Click the barrel, go to UV Editing and press 2 with the mouse over the right half. Alt-click the upper rim, press Ctrl + E and choose Mark Seam. Do the same with the lower rim, and with one upright line. Then unwrap, because a seam alone changes nothing. Press A, then U, and choose Unwrap Angle Based. Are there too many pieces? Press A, Ctrl + E and Clear Seam first, and then mark only these three lines."
+      },
+      {
+        "rule": "uv_area",
+        "label": "Every face has room on the map",
+        "name": "Barrel",
+        "hint": "Often only some faces were selected, or the map was made very small. Press A, then U, and choose Unwrap Angle Based. If that does not help, a seam is missing. The upper rim, the lower rim and one upright line from rim to rim must all be red. Mark what is missing and unwrap again."
+      },
+      {
+        "rule": "uv_stretch",
+        "label": "Nothing is stretched",
+        "name": "Barrel",
+        "hint": "Was the barrel scaled? In Object Mode, press Ctrl + A and choose Scale. Then look at the seams in Edit Mode. The upper rim and the lower rim must be red all the way round, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based."
+      },
+      {
+        "rule": "uv_no_overlap",
+        "label": "No faces lie on top of each other on the map",
+        "name": "Barrel",
+        "hint": "All faces must be unwrapped at the same time, so that Blender puts the pieces side by side. With the mouse over the right half, press A, then U, and choose Unwrap Angle Based. If that does not help, a seam is missing: both rims and one upright line must be red."
+      },
+      {
+        "rule": "uv_inside",
+        "label": "The map lies inside the square",
+        "name": "Barrel",
+        "hint": "A piece was moved out of the square, and the picture is only inside it. With the mouse over the right half, press A, then U, and choose Unwrap Angle Based. Blender puts all pieces back into the square."
+      }
+    ],
+    "hints": [
+      "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way round. The side is still a closed tube then. It needs one more cut before it can lie flat.",
+      "Work in UV Editing, in the right half, with edge select. Alt + Click selects a whole line. The upper rim and the lower rim are one line each. The third seam is one upright line from rim to rim, best at the back where nobody looks. Mark all three with Ctrl + E, and don't forget to select everything before you unwrap.",
+      "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half and press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
+    ],
+    "cards": [
+      {
+        "q": "What is a UV map?",
+        "a": "The model laid flat. It says which part of a picture goes on which face."
+      },
+      {
+        "q": "What do U and V mean?",
+        "a": "U is how far to the right a corner lies on the map, V how far up"
+      },
+      {
+        "q": "What is a seam?",
+        "a": "An edge where Blender may cut the model open. It is red in Edit Mode."
+      },
+      {
+        "q": "How do you mark the selected edges as a seam?",
+        "a": "Ctrl + E > Mark Seam"
+      },
+      {
+        "q": "How do you take a seam away?",
+        "a": "Select the edge, then Ctrl + E > Clear Seam"
+      },
+      {
+        "q": "How do you unwrap a model?",
+        "a": "In Edit Mode: A to select all, then U > Unwrap Angle Based"
+      },
+      {
+        "q": "You marked a new seam and the map is the same. Why?",
+        "a": "A seam does nothing until you unwrap again"
+      },
+      {
+        "q": "What is an island?",
+        "a": "One piece of a UV map. Seams run all the way round it."
+      },
+      {
+        "q": "Which seams does a cylinder need?",
+        "a": "Both rims, and one upright line from rim to rim"
+      },
+      {
+        "q": "Where do you put seams?",
+        "a": "Where nobody looks: underneath, at the back, or along a sharp edge"
+      },
+      {
+        "q": "In the UV Stretch overlay, what do blue and red mean?",
+        "a": "Blue: the face has the right shape on the map. Red: a picture would be stretched there."
+      },
+      {
+        "q": "Which test picture shows whether a map is stretched?",
+        "a": "A new image with Generated Type set to Color Grid or UV Grid. Its squares must stay square."
+      },
+      {
+        "q": "Select all the edges that stand side by side round a crate",
+        "a": "Ctrl + Alt + Left Click on one of them, in edge select"
+      },
+      {
+        "q": "When is Smart UV Project good enough?",
+        "a": "For a stone, or something small and far away. It chooses the cuts itself."
+      }
+    ]
   }
 ]

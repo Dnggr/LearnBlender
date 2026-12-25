@@ -162,6 +162,13 @@ Blender coordinates, in metres:
 - The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
 - The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
 
+## Crate and barrel for 3-03
+
+- The starter has two meshes without a UV map and without a seam: `Crate`, a plain box of 0.8 m on the floor at the origin, and `Barrel` at (1.0, 0.9, 0), four rings of 12 corners with one face at each end.
+- The crate is cut along all its seams in `build.json`, so a corner is there once for each island it is on. Closed, the copies lie in one place and look like one corner.
+- `flat`, `flat_marked` and `apart` are the UV maps that Unwrap made, as squares of 2 m on the floor: U runs along X and V along Y. `open_1` to `open_8` turn each face about the edge it hangs on. The viewer has no UV Editor, no picture on a model and no stretch overlay, and the lesson says so.
+- The rules `uv_map`, `uv_seams`, `uv_area`, `uv_stretch`, `uv_no_overlap` and `uv_inside` judge the active UV map. `uv_seams` counts the pieces from the map itself and compares them with the seams, so a map from Smart UV Project fails. The limit of `uv_stretch` was found by unwrapping barrels with good and bad seams. See its docstring.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -184,6 +191,9 @@ Blender coordinates, in metres:
 - For a bevel, make one edge group of every edge of the finished strip's faces: the long sides, the ends and any edges between segments. In the shape before the bevel it shows as the original edge, and after it as the selected strip, without changing `select`. One long side alone stays a line, and the strip's faces show nothing before the bevel.
 - Edge and vertex groups may overlap and don't have to cover the mesh. A name is used only once among the three kinds, because a lesson names a group without saying its kind. In a shape where a part is folded, its edges and vertices are found where they lie.
 - `byModifier` is optional and maps the name of a shape to the groups of faces that a modifier makes in it: `{ "mirrored": ["copy_grip"] }`. They are faces like the others, with their own vertices, so they fold and blend the same way. In an Edit Mode step the viewer draws them as Blender does: shaded, without lines or points, and never orange. An edge they share with the learner's mesh keeps its line. In Object Mode they look like the rest. A step or an action can't `select` them in that shape. A shape that is not named has them as mesh, so the same faces become selectable in the shape after Apply. A lesson without modifiers has no such key.
+
+- `seams` is optional and maps the name of a shape to the edge groups that are marked as a seam in it: `{ "marked": ["uprights"] }`. Edit Mode draws them in `#db2512`, Blender's `seam` colour in the theme of 5.2.6, under the orange of a selection. `assert_seams` in `solutions/common.py` proves a shape.
+- `between` is optional and names the shapes that a blend passes through: `{ "marked": { "flat": ["open_1", "open_2"] } }`. The way back passes through them too. A blend moves each corner straight, so a part that turns by 90 degrees would shrink without them.
 
 ### Paints
 
