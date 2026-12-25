@@ -43,6 +43,7 @@
     "lessons/5-07-fire-fighter.json": "76e4725507062ec2825f66494c182c040cda91922920ce4334517a0beda1a5df",
     "lessons/6-01-armature.json": "8d81a3783d0de2ea84f42da9f52652feff3ad526686a3938716dc85a27a3bef8",
     "lessons/6-02-parenting.json": "794759c8d25b7730de0f20d2ab5207b7a181121191d79ec59ba49e3852aa9991",
+    "lessons/6-03-weight-painting.json": "21c992878a942beb7335dc73b4e0e5a3c8471530259ec6f81a5ea1f684b0b959",
     "lessons/assets/1-01-look-around/starter.blend": "1b5d40164d13cfd3e1f778b9499a89c7b6b7d75adb620bc68c3aca725b3577b2",
     "lessons/assets/1-02-move-rotate-scale/starter.blend": "70b354aa1324a62074bbdfdd53014b537cf442ed05969266c28a6fa395a7d3ce",
     "lessons/assets/1-04-collections/starter.blend": "478edec7fd3249b555d9633e666b94c55c04a1c132ca0b826f19f8ef43e7c363",
@@ -73,8 +74,9 @@
     "lessons/assets/5-04-retopology/starter.blend": "5b82d2bebefdf5745cbf0b810674a32a453872e0c6325856788ce684813a598f",
     "lessons/assets/6-01-armature/starter.blend": "77366138a1406bf731c2463f4735edbe4d1e59df131aa3cb14dcea75797fa53e",
     "lessons/assets/6-02-parenting/starter.blend": "a6a7425b05c423dceb33ba2715b1187ed79d9d3097fa34ffd5acef6e6f91ac98",
+    "lessons/assets/6-03-weight-painting/starter.blend": "44290efcb61e889fbb83c48aa880cd57bb23ac069aca9844eb0120fc49e89076",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rig_rules.py": "36ea3a8531cbb74e3ebbc8e2477f2cfb8ec0e36ed03e4959e722c6f8b3b3f4d9",
+    "rig_rules.py": "fb8e231adc598f3b50fa251e19587158e0c4ef03b8b5587a759be2a67047ccff",
     "rules.py": "b257029d667433a79f8cb58d363beb55da08dd6b46bb0e8c4800ee59d131a404",
     "ui.py": "b4599fddbbe9e19e007c9b44a939ad5ec477570283382164d56cf0d47cf6694b"
   }

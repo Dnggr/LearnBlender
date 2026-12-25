@@ -559,3 +559,4 @@ Tested:
 - The checker has a second file of rules, `rig_rules.py`: `armature_exists`, `bones_exist`, `bone_parents`, `bones_mirrored`, `bones_inside`, `bone_ends`.
 - Lesson 6-02, parenting: the body is bound with automatic weights, the sword and the shield hang on one bone each. The exercise is a fighting stance.
 - Three rules: `follows_rig`, `hangs_on_bone`, `bones_posed`. The viewer has dashes only for bones that are still to be made.
+- Lesson 6-03, weight painting: the boots and the face become stiff. Three rules: `region_follows`, `bones_per_point`, `weights_add_up`.

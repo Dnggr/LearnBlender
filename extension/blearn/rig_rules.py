@@ -207,6 +207,72 @@ def _weights(context, obj, rig: str, least: float = 0.001) -> list[dict]:
     return [{names[entry.group]: entry.weight for entry in vert.groups if entry.group in names and entry.weight > least} for vert in obj.data.vertices]
 
 
+def _bound(context, rig: str, name: str) -> Result | None:
+    """What is wrong when the weights of this mesh for this armature can't be read, or None."""
+    _found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    problem = rules.not_a_mesh(context, name)
+    if problem:
+        return False, problem
+    if not any(_weights(context, context.scene.objects[name], rig)):
+        return False, f'No point of "{name}" follows a bone of "{rig}"'
+    return None
+
+
+def region_follows(context, rig: str, name: str, bone: str, low: list, high: list, least: float = 0.9) -> Result:
+    """Every point in a box must follow one bone with at least this share of its weights, so that this part stays stiff.
+
+    `low` and `high` are two corners of the box, in meters from the origin of the armature, in the rest pose.
+    """
+    problem = _bound(context, rig, name) or _no(bones_exist(context, rig, [bone]))
+    if problem:
+        return problem
+    obj, armature = context.scene.objects[name], context.scene.objects[rig]
+    place = armature.matrix_world.inverted() @ obj.matrix_world
+    inside = [vert.index for vert in obj.data.vertices if all(a <= value <= b for a, value, b in zip(low, place @ vert.co, high))]
+    if not inside:
+        return False, f'"{name}" has no points where "{bone}" is, so it is not in its place'
+    follows = _weights(context, obj, rig)
+    shares = {index: follows[index].get(bone, 0) / (sum(follows[index].values()) or 1) for index in inside}
+    soft = [index for index, share in shares.items() if share < least - 0.005]
+    if not soft:
+        return OK
+    worst = min(soft, key=shares.get)
+    other = max((follow for follow in follows[worst] if follow != bone), key=follows[worst].get, default=None)
+    also = f', and one of them follows "{other}" with {follows[worst][other]:.2f}' if other else ""
+    return False, f'{len(soft)} of {len(inside)} points there follow "{bone}" too little{also}'
+
+
+def _no(result: Result) -> Result | None:
+    """A result only when it is a failure."""
+    return None if result[0] else result
+
+
+def bones_per_point(context, rig: str, name: str, most: int = 4) -> Result:
+    """No point may follow more bones than a game engine takes."""
+    problem = _bound(context, rig, name)
+    if problem:
+        return problem
+    counts = [len(follows) for follows in _weights(context, context.scene.objects[name], rig, 0)]
+    over = sum(count > most for count in counts)
+    if not over:
+        return OK
+    return False, f"{over} point{' follows' if over == 1 else 's follow'} more than {most} bones, the most is {max(counts)}"
+
+
+def weights_add_up(context, rig: str, name: str, within: float = 0.01) -> Result:
+    """The weights of each point must add up to 1."""
+    problem = _bound(context, rig, name)
+    if problem:
+        return problem
+    sums = [sum(follows.values()) for follows in _weights(context, context.scene.objects[name], rig, 0)]
+    off = [total for total in sums if abs(total - 1) > within]
+    if not off:
+        return OK
+    return False, f"The weights of {len(off)} point{'' if len(off) == 1 else 's'} do not add up to 1, one has {max(off, key=lambda total: abs(total - 1)):.2f}"
+
+
 def hangs_on_bone(context, rig: str, name: str, bone: str, within: float | None = None) -> Result:
     """The object must be the child of one bone. With `within`, some of it must be at most that many meters from the bone."""
     problem = bones_exist(context, rig, [bone])
@@ -263,5 +329,8 @@ RIG_RULES = {
     "follows_rig": follows_rig,
     "hangs_on_bone": hangs_on_bone,
     "bones_posed": bones_posed,
+    "region_follows": region_follows,
+    "bones_per_point": bones_per_point,
+    "weights_add_up": weights_add_up,
 }
 rules.RULES |= RIG_RULES

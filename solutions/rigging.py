@@ -218,6 +218,26 @@ def bind(body, rig):
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
 
 
+def paint(body, bone: str, low, high, side: int = 0):
+    """Makes every point in a box follow only this bone, as painting it red with Auto Normalize does. `side` 1 is only +X."""
+    group = body.vertex_groups[bone]
+    for vert in body.data.vertices:
+        if all(a <= value <= b for a, value, b in zip(low, vert.co, high)) and vert.co.x * side >= 0:
+            for other in body.vertex_groups:
+                other.remove([vert.index])
+            group.add([vert.index], 1.0, "REPLACE")
+
+
+def clean_weights(body, rig, most: int = 4):
+    """Weights > Limit Total and Weights > Normalize All, in Weight Paint."""
+    facts.click(body)
+    rig.select_set(True)
+    bpy.ops.object.mode_set(mode="WEIGHT_PAINT")
+    bpy.ops.object.vertex_group_limit_total(limit=most)
+    bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def turn(rig, bone: str, axis: str, degrees: float):
     """R, X or Y or Z, a number: turns a bone in Pose Mode round an axis of the world."""
     posed = rig.pose.bones[bone]

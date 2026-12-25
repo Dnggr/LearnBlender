@@ -1,0 +1,283 @@
+{
+  "id": "6-03-weight-painting",
+  "level": 6,
+  "order": 3,
+  "title": "Weight painting: tell each point whom to follow",
+  "manual": "https://docs.blender.org/manual/en/5.2/sculpt_paint/weight_paint/introduction.html",
+  "why": "Bad weights are the reason why many beginner characters look like rubber. Boots bend, helmets melt and faces wobble. With a brush and four rules you repair this in ten minutes, and Unity gets a clean mesh.",
+  "goal": {
+    "model": "stiff",
+    "caption": "The boot turns as one hard piece. Only the ankle bends."
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones.",
+      "model": "rest",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s2",
+      "text": "Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3 to look from the side. Click Foot.L. Press R, then X, -35 and Enter. The toe goes up, but the heel stays behind. The sole bends like rubber. A boot should be stiff.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "toe",
+      "mode": "pose",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s3",
+      "text": "Press Alt + R to turn the foot back. Now you want to see why. Press Ctrl + Tab for Object Mode. Click a bone first. Then hold Shift and click the body. This time the body comes last. Press Ctrl + Tab and choose Weight Paint in the ring of modes.",
+      "key": "Ctrl + Tab",
+      "model": "map",
+      "mode": "weight",
+      "select": [],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s4",
+      "text": "Hold Alt and click Foot.L. The body shows the weights of this bone in colors. Red is 1: the point follows only this bone. Blue is 0: not at all. The toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
+      "key": "Alt + Left Click",
+      "model": "map",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s5",
+      "text": "Two settings first. Press N and open the Tool tab. Under Options, turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less. Under Symmetry, turn on Mirror X. Then the right boot gets the same paint for Foot.R.",
+      "model": "map",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s6",
+      "text": "At the top of the viewport, set Weight to 1 and Strength to 1. Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the back and the sole. F changes the size of the brush.",
+      "key": "F",
+      "model": "red",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s7",
+      "text": "Test it without leaving this mode. Foot.L is still selected, so press R, then X, -35 and Enter. Now the whole boot turns as one hard piece, and the bend is at the ankle. Press Alt + R to turn it back.",
+      "key": "R, X",
+      "model": "stiff",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right",
+      "closeup": ["foot_l", "lower_leg_l"]
+    },
+    {
+      "id": "s8",
+      "text": "Not everything has to be red. Hold Alt and click Lower Leg.L. The shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round. To soften a hard border, hold Shift while you paint: that blurs.",
+      "key": "Alt + Left Click",
+      "model": "knee",
+      "mode": "weight",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s9",
+      "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, Limit is 4. The smallest weights are gone now. Nobody sees a difference, but the game gets what it needs.",
+      "menu": "Weights > Limit Total",
+      "model": "knee",
+      "mode": "weight",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s10",
+      "text": "After you remove weights, the rest does not add up to 1 any more. Choose Weights > Normalize All. In the panel at the lower left, turn off Lock Active, so that no bone keeps a wrong number. Do these two at the end, each time: first Limit Total, then Normalize All.",
+      "menu": "Weights > Normalize All",
+      "model": "knee",
+      "mode": "weight",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "front"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "boot",
+      "label": "Boot",
+      "at": [0.1106, -0.068, 0.0868],
+      "models": ["rest", "map", "red"],
+      "faces": ["foot_l"],
+      "make": [
+        {
+          "text": "Look at the weights of Foot.L.",
+          "keys": ["Alt", "Click"],
+          "model": "map",
+          "mode": "weight",
+          "select": ["foot_l", "foot_l_tip"],
+          "view": "right"
+        },
+        {
+          "text": "Paint the boot red.",
+          "model": "red",
+          "mode": "weight",
+          "select": ["foot_l", "foot_l_tip"],
+          "view": "right",
+          "main": true
+        },
+        {
+          "text": "Turn the foot. The boot stays stiff.",
+          "keys": ["R", "X"],
+          "model": "stiff",
+          "mode": "weight",
+          "select": ["foot_l", "foot_l_tip"],
+          "view": "right"
+        }
+      ],
+      "how": "There is an exact way for hard pieces too. In Edit Mode, select the points of the boot. In the green Data tab, under Vertex Groups, click Foot.L. Set Weight to 1, turn on Auto Normalize and press Assign. Do the same with the other boot and Foot.R.",
+      "step": "s6"
+    },
+    {
+      "id": "sole",
+      "label": "Turned boot",
+      "at": [0.1106, -0.0747, 0.1318],
+      "models": ["toe", "stiff"],
+      "faces": ["foot_l"],
+      "how": "Always test weights with a pose. A big turn shows each mistake at once. If a point stays behind, look which other bone has color there.",
+      "key": "R, X",
+      "step": "s2"
+    },
+    {
+      "id": "knee",
+      "label": "Knee",
+      "at": [0.09, -0.0387, 0.3587],
+      "models": ["knee", "rest", "map", "red"],
+      "faces": ["lower_leg_l"],
+      "how": "A joint needs a soft change over two or three rings of points. That is why you made three rings at each joint in lesson 5-03. With only one ring, no paint can make the bend round.",
+      "step": "s8"
+    },
+    {
+      "id": "body",
+      "label": "Body",
+      "at": [0.0475, -0.115, 1.2575],
+      "models": ["rest", "map", "red", "knee"],
+      "faces": ["shirt"],
+      "how": "In Weight Paint, blue is not a problem. It says only that the selected bone does nothing here. Look for the wrong colors: green on the other leg, or yellow on a hard piece.",
+      "step": "s10"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "Weight Paint is not in the ring of modes.",
+      "fix": "The armature is the active object. In Object Mode, click a bone first, then hold Shift and click the body. The one you click last counts."
+    },
+    {
+      "problem": "Alt + Left Click does not select a bone.",
+      "fix": "The armature was not selected when you went into Weight Paint. Go back to Object Mode and click the bone and then the body with Shift."
+    },
+    {
+      "problem": "You paint and nothing happens.",
+      "fix": "Look at Weight at the top of the viewport. If it is 0, you paint blue. If it is 1 and the place is already red, there is nothing left to do."
+    },
+    {
+      "problem": "Some corners of the boot still stay behind.",
+      "fix": "You missed points at the back or below. Turn the view and paint those too, or use Assign as in the text of the boot."
+    },
+    {
+      "problem": "The right boot did not change.",
+      "fix": "Mirror X was off. Turn it on under Symmetry and paint once more. Don't use Weights > Mirror for this: it can take the paint away from the side where you worked."
+    },
+    {
+      "problem": "You removed too much, and a point stays in the air.",
+      "fix": "It has no weight left. Select the right bone and paint the place red."
+    }
+  ],
+  "exercise": "Now repair the head. Go on in the same file, with the two stiff boots from the steps. In Pose Mode, turn the bone Flame: the forehead and the eyes go with it, because Flame is near. In Weight Paint, make the whole face follow Head, from the mouth to the edge of the flame, on all sides of the head. The flame itself may stay as it is. At the end, use Limit Total with 4 and then Normalize All without Lock Active. When you are done, press Check my work.",
+  "exerciseModel": "own",
+  "checks": [
+    {
+      "rule": "region_follows",
+      "label": "The left boot is stiff: below the ankle, all of it follows Foot.L",
+      "rig": "Rig",
+      "name": "Fighter",
+      "bone": "Foot.L",
+      "low": [0, -0.3, -0.02],
+      "high": [0.3, 0.3, 0.155],
+      "least": 0.9,
+      "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below."
+    },
+    {
+      "rule": "region_follows",
+      "label": "The right boot is stiff too",
+      "rig": "Rig",
+      "name": "Fighter",
+      "bone": "Foot.R",
+      "low": [-0.3, -0.3, -0.02],
+      "high": [0, 0.3, 0.155],
+      "least": 0.9,
+      "hint": "Turn on Mirror X under Symmetry before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
+    },
+    {
+      "rule": "region_follows",
+      "label": "The face is stiff: from the mouth to the forehead it follows Head",
+      "rig": "Rig",
+      "name": "Fighter",
+      "bone": "Head",
+      "low": [-0.2, -0.3, 1.56],
+      "high": [0.2, 0.3, 1.7],
+      "least": 0.9,
+      "hint": "Hold Alt and click Head. Paint the skin and the eyes red, all around the head, up to the edge of the flame. Auto Normalize must be on, so that Flame gets less."
+    },
+    {
+      "rule": "bones_per_point",
+      "label": "No point follows more than four bones",
+      "rig": "Rig",
+      "name": "Fighter",
+      "most": 4,
+      "hint": "In Weight Paint, choose Weights > Limit Total. In the panel at the lower left, set Limit to 4 and Subset to All Groups."
+    },
+    {
+      "rule": "weights_add_up",
+      "label": "The weights of each point add up to 1",
+      "rig": "Rig",
+      "name": "Fighter",
+      "hint": "In Weight Paint, choose Weights > Normalize All. In the panel at the lower left, set Subset to All Groups and turn off Lock Active."
+    }
+  ],
+  "hints": [
+    "The colors always belong to the selected bone. Hold Alt and click Flame first, and look how far its color goes down over the face. That is what must go away.",
+    "You don't have to paint Flame blue. Select Head, set Weight to 1, turn on Auto Normalize, and paint the face red. What Head gets, Flame, Neck and the shoulders lose.",
+    "For the exact way, select the body in Object Mode and press Tab. Press Alt + Z, then Numpad 1. Drag a box around the points from the mouth to the last row below the flame. In the green Data tab, click Head under Vertex Groups, set Weight to 1, turn on Auto Normalize and press Assign."
+  ],
+  "cards": [
+    {
+      "q": "What do red and blue mean in Weight Paint?",
+      "a": "Red is 1, the point follows only this bone. Blue is 0, it does not follow it"
+    },
+    {
+      "q": "What does Auto Normalize do?",
+      "a": "It keeps the sum of the weights of a point at 1. When one bone gets more, the others get less"
+    },
+    {
+      "q": "How do you select a bone in Weight Paint?",
+      "a": "Hold Alt and click it. The armature must be selected before you enter the mode"
+    },
+    {
+      "q": "How many bones may one point follow in Unity by default?",
+      "a": "Four. Weights > Limit Total removes the rest"
+    },
+    {
+      "q": "What do you do after Limit Total?",
+      "a": "Weights > Normalize All, with Lock Active off"
+    },
+    {
+      "q": "Which parts must be fully red, and which not?",
+      "a": "Hard pieces such as boots are fully red. Joints need a soft change of color"
+    }
+  ]
+}

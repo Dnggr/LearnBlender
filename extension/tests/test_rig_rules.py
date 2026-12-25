@@ -196,6 +196,52 @@ class RigRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("hangs_on_bone", '"Ball" is ', rig=RIG, name="Ball", bone="Leg.L", within=0.06)
 
+    def weigh(self, body, **weights):
+        """Gives the first point these weights and no other."""
+        for group in body.vertex_groups:
+            group.remove([0])
+        for name, weight in weights.items():
+            body.vertex_groups[name.replace("_", ".")].add([0], weight, "REPLACE")
+
+    def test_region_follows(self):
+        obj, body = self.bound()
+        for vert in body.data.vertices:
+            for group in body.vertex_groups:
+                group.remove([vert.index])
+            body.vertex_groups["Hips"].add([vert.index], 0.5, "REPLACE")
+        box = {"low": [-9, -9, -9], "high": [9, 9, 9]}
+        # A share counts, so weights that add up to less are fine here.
+        self.check("region_follows", rig=RIG, name="Body", bone="Hips", **box)
+        self.weigh(body, Hips=0.6, Leg_L=0.4)
+        self.check("region_follows", '1 of 8 points there follow "Hips" too little, and one of them follows "Leg.L" with 0.40', rig=RIG, name="Body", bone="Hips", **box)
+        self.check("region_follows", rig=RIG, name="Body", bone="Hips", least=0.6, **box)
+        self.check("region_follows", '"Body" has no points where "Hips" is', rig=RIG, name="Body", bone="Hips", low=[5, 5, 5], high=[6, 6, 6])
+        self.check("region_follows", 'There is no bone named "Arm"', rig=RIG, name="Body", bone="Arm", **box)
+        # The two move together, and the box moves with them.
+        corner = obj.matrix_world.inverted() @ body.matrix_world @ body.data.vertices[0].co
+        small = {"low": [value - 0.01 for value in corner], "high": [value + 0.01 for value in corner]}
+        obj.location.x = 3
+        bpy.context.view_layer.update()
+        self.check("region_follows", "1 of 1 points", rig=RIG, name="Body", bone="Hips", **small)
+
+    def test_bones_per_point_and_sums(self):
+        _obj, body = self.bound()
+        for vert in body.data.vertices:
+            for group in body.vertex_groups:
+                group.remove([vert.index])
+            body.vertex_groups["Hips"].add([vert.index], 1, "REPLACE")
+        both = {"rig": RIG, "name": "Body"}
+        self.check("weights_add_up", **both)
+        self.weigh(body, Hips=0.5, Leg_L=0.25, Leg_R=0.25)
+        self.check("weights_add_up", **both)
+        self.check("bones_per_point", **both)
+        self.check("bones_per_point", "1 point follows more than 2 bones, the most is 3", most=2, **both)
+        self.weigh(body, Hips=0.7, Leg_L=0.6)
+        self.check("weights_add_up", "The weights of 1 point do not add up to 1, one has 1.30", **both)
+        body.vertex_groups.clear()
+        for rule in ("weights_add_up", "bones_per_point"):
+            self.check(rule, 'No point of "Body" follows a bone of "Rig"', **both)
+
     def test_posed(self):
         obj = rig()
         self.check("bones_posed", "No bones are turned by 10 degrees or more, needs 1", rig=RIG, count=1)

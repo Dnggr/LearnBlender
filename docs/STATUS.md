@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (37 in all now; levels 1 to 5 are complete, level 6 is begun):
+Lessons (38 in all now; levels 1 to 5 are complete, level 6 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -88,6 +88,7 @@ Lessons (37 in all now; levels 1 to 5 are complete, level 6 is begun):
 - [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
 - [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
+- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
 
 Viewer:
 
@@ -394,5 +395,12 @@ Lesson 6-02, parenting:
 - [ ] Clicking the body and then a bone with Shift makes the armature the active object
 - [ ] Ctrl + P in Pose Mode shows Bone in its menu, with the sword still selected
 - [ ] A stance made by hand passes 4 of 4
+
+Lesson 6-03, weight painting:
+
+- [ ] Alt + Left Click selects a bone in Weight Paint
+- [ ] Painting with Auto Normalize and Mirror X makes both boots red, and takes weight from the lower legs
+- [ ] Limit Total and Normalize All use All Groups for their Subset at once
+- [ ] A face painted by hand passes 5 of 5
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.
