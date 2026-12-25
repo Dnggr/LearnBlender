@@ -106,17 +106,17 @@ def _listed(names) -> str:
     return ", ".join(f'"{name}"' for name in names)
 
 
-def fbx_holds(context, file: str, objects: list[str]) -> Result:
-    """The file holds these objects and no others."""
+def fbx_holds(context, file: str, objects: list[str], others: bool = False) -> Result:
+    """The file holds these objects. It may hold more only with `others`."""
     found, problem = _file(context, file)
     if problem:
         return problem
     missing = [name for name in objects if name not in found.objects]
     if missing:
         return False, f'{_listed(missing)} {"is" if len(missing) == 1 else "are"} not in "{file}"'
-    others = sorted(set(found.objects) - set(objects))
-    if others:
-        return False, f'"{file}" holds {_listed(others)} too'
+    more = sorted(set(found.objects) - set(objects))
+    if more and not others:
+        return False, f'"{file}" holds {_listed(more)} too'
     return OK
 
 

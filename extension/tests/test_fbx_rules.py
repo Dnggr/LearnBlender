@@ -86,6 +86,7 @@ class FbxRuleTests(unittest.TestCase):
         self.export()
         self.check("fbx_holds", '"prop.fbx" holds "Cube" too', file="prop.fbx", objects=["Chest"])
         self.check("fbx_holds", file="prop.fbx", objects=["Chest", "Cube"])
+        self.check("fbx_holds", file="prop.fbx", objects=["Chest"], others=True)
         self.check("fbx_holds", '"Sword" is not in "prop.fbx"', file="prop.fbx", objects=["Chest", "Sword"])
 
     def test_scale_and_turn_of_each_way_to_export(self):

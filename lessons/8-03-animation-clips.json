@@ -1,0 +1,245 @@
+{
+  "id": "8-03-animation-clips",
+  "level": 8,
+  "order": 3,
+  "title": "Animation clips: the fighter in Unity",
+  "manual": "https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html",
+  "why": "Your fighter has a body, bones, weights and four clips. All of that fits into one file. With the wrong settings, Unity gets 15 bones that nobody needs, or no clips at all. You set it once, save it as a preset, and never think about it again.",
+  "goal": {
+    "model": "guard",
+    "caption": "One file with the body, 20 bones and four clips. This is what the clips look like one after another.",
+    "clip": "fight"
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and look at the list in the panel Animation. Unity gets every clip in this list. So only what the game needs may be there.",
+      "model": "guard",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s2",
+      "text": "Save your file, and then choose File > Export > FBX (.fbx). In the panel Include, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are blue. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
+      "menu": "Include > Object Types",
+      "model": "guard",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s3",
+      "text": "In the panel Transform, set Apply Scalings to FBX All, as for a prop. But this time leave Apply Transform off. Blender warns that it does not work well with bones and animations. The body can twist as soon as it moves.",
+      "menu": "Transform > Apply Scalings > FBX All",
+      "model": "guard",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s4",
+      "text": "Open the panel Armature. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs. Then turn Add Leaf Bones off. It would add a useless bone behind the last bone of each arm and leg. The game gets 20 bones and not 35.",
+      "menu": "Armature > Only Deform Bones",
+      "model": "guard",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s5",
+      "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file. Save these settings in Operator Presets with the name Unity Fighter. Type fighter.fbx as the name and click Export FBX.",
+      "menu": "Animation > All Actions",
+      "model": "guard",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s6",
+      "text": "Drag fighter.fbx into the folder Assets of your Unity project and click it there. The Inspector shows the tabs Model, Rig, Animation and Materials. Open Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Root node stays None, because your clips walk on the spot. Click Apply.",
+      "model": "guard",
+      "mode": "unity"
+    },
+    {
+      "id": "s7",
+      "text": "Open the tab Animation. Under Clips you see all four: Rig|Attack, Rig|Hit, Rig|Idle and Rig|Walk. Rig is the name of your armature. Click Rig|Idle and tick Loop Time. Click Rig|Walk and tick Loop Time there too. Without that tick, a walk stops after one second. Leave it off for Attack and Hit. Scroll down and click Apply.",
+      "model": "stride",
+      "mode": "unity",
+      "view": "right",
+      "clip": "walk"
+    },
+    {
+      "id": "s8",
+      "text": "Choose a clip and look at the bottom of the Inspector. There is a small window with your fighter and a play button. Look at each clip once. The walk must go on without a jump, and the feet must stay on the floor.",
+      "model": "guard",
+      "mode": "unity",
+      "clip": "fight"
+    },
+    {
+      "id": "s9",
+      "text": "Drag fighter.fbx from the Project window into the scene. It stands on the floor, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
+      "model": "guard",
+      "mode": "unity"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "body",
+      "label": "Body",
+      "at": [0.2433, -0.2105, 1.1938],
+      "models": ["guard"],
+      "faces": ["shirt"],
+      "how": "The body is a Mesh. It goes into the file once, in its rest pose. The bones carry it in every clip.",
+      "menu": "Include > Object Types",
+      "step": "s2"
+    },
+    {
+      "id": "arm",
+      "label": "Forearm",
+      "at": [-0.462, -0.0176, 1.3049],
+      "models": ["guard"],
+      "faces": ["skin"],
+      "how": "The bones of the arm move this part, so they go to Unity. The rules and handles that helped you in Blender do not.",
+      "menu": "Armature > Only Deform Bones",
+      "step": "s4"
+    },
+    {
+      "id": "boot",
+      "label": "Boot",
+      "at": [0.1546, -0.4686, 0.097],
+      "models": ["guard"],
+      "faces": ["leather"],
+      "how": "In Blender, a handle with IK holds this foot. The export looks at each frame and writes down how the leg really stood. So the foot is just as still in Unity.",
+      "step": "s4"
+    },
+    {
+      "id": "step",
+      "label": "Walk",
+      "at": [-0.03, -0.1201, 1.1905],
+      "models": ["stride"],
+      "faces": ["shirt"],
+      "how": "This clip begins and ends with the same pose. With Loop Time, Unity plays it again and again, and nobody sees where it begins.",
+      "step": "s7"
+    }
+  ],
+  "exerciseModel": "own",
+  "exerciseClip": "answer",
+  "exercise": "Bring your own fighter into Unity with all its clips. Open your file from lesson 7-08. If you have none, load the starter file again in a new file. Save the .blend and export fighter.fbx into the same folder, with the settings of this lesson. The extension opens the file and looks at the scale, the bones and the length of each clip. Then set up the tabs Rig and Animation in Unity and go through the list below. Keep the Unity project for the last lesson.",
+  "mistakes": [
+    {
+      "problem": "There are no clips in the tab Animation in Unity.",
+      "fix": "In the export window, the panel Animation must be ticked, and All Actions inside it too. Export again over the old file."
+    },
+    {
+      "problem": "There is a clip in Unity that you do not know.",
+      "fix": "It is still in your .blend. Turn off its shield, choose Idle, click File > Clean Up > Purge Unused Data... and export again."
+    },
+    {
+      "problem": "The arms and legs are twisted as soon as a clip plays.",
+      "fix": "Apply Transform was ticked. It does not work with bones. Turn it off and export again."
+    },
+    {
+      "problem": "The walk stops after one second.",
+      "fix": "Click fighter.fbx, open the tab Animation, choose Rig|Walk, tick Loop Time and click Apply."
+    },
+    {
+      "problem": "Your changes in the Inspector are gone.",
+      "fix": "You did not click Apply. The button is at the lower end of each tab."
+    },
+    {
+      "problem": "A sword or a hat lies on the ground in Unity.",
+      "fix": "It does not hang on a bone. In Blender, click it, then Shift-click the rig, choose the bone in Pose Mode, press Ctrl + P and choose Bone."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "only_clips",
+      "label": "Your .blend has the four clips and no more",
+      "object": "Rig",
+      "actions": ["Idle", "Walk", "Attack", "Hit"],
+      "start": 1,
+      "hint": "The clips are named Idle, Walk, Attack and Hit. Turn off the shield of every other clip, choose Idle, and click File > Clean Up > Purge Unused Data..."
+    },
+    {
+      "rule": "file_beside",
+      "label": "fighter.fbx is in the folder of your .blend",
+      "file": "fighter.fbx",
+      "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder, type fighter.fbx and click Export FBX."
+    },
+    {
+      "rule": "fbx_holds",
+      "label": "The body and the rig are in the file",
+      "file": "fighter.fbx",
+      "objects": ["Fighter", "Rig"],
+      "others": true,
+      "hint": "In the panel Include, Object Types must have Armature and Mesh. If Selected Objects is ticked, press A over the viewport before you export. The body is named Fighter and the armature Rig."
+    },
+    {
+      "rule": "fbx_scale",
+      "label": "In the file its scale is 1",
+      "file": "fighter.fbx",
+      "hint": "In the panel Transform, set Apply Scalings to FBX All and leave Scale at 1. If it still fails, apply the scale of the body and the rig with Ctrl + A."
+    },
+    {
+      "rule": "fbx_bones",
+      "label": "Only the bones that move the body are in the file",
+      "file": "fighter.fbx",
+      "rig": "Rig",
+      "hint": "In the panel Armature, tick Only Deform Bones and turn Add Leaf Bones off."
+    },
+    {
+      "rule": "fbx_clips",
+      "label": "The file holds the four clips, as long as they are now",
+      "file": "fighter.fbx",
+      "rig": "Rig",
+      "actions": ["Idle", "Walk", "Attack", "Hit"],
+      "hint": "In the panel Animation, tick All Actions. If you changed a clip after the export, export again with the same name."
+    }
+  ],
+  "tickList": [
+    {
+      "see": "The tab Animation shows Rig|Idle, Rig|Walk, Rig|Attack and Rig|Hit.",
+      "fix": "Tick Animation and All Actions in the export window, and export over the old file."
+    },
+    {
+      "see": "In the small window, the fighter moves as in Blender. No arm and no leg is twisted.",
+      "fix": "Turn Apply Transform off and export again. If one part is still wrong, look at its weights in Blender."
+    },
+    {
+      "see": "Idle and Walk go on without a jump.",
+      "fix": "Tick Loop Time for both and click Apply. If you still see a jump, the last pose is not the first one: copy it in Blender."
+    },
+    {
+      "see": "Sword and shield stay in the hands.",
+      "fix": "In Blender they must hang on the bones of the hands, with Ctrl + P and Bone."
+    },
+    {
+      "see": "In the scene, the fighter stands on the floor and is as tall as you want.",
+      "fix": "Beside a cube from Unity, which is 1 meter, a fighter of 1.8 meters is almost two cubes high. Set Apply Scalings to FBX All."
+    }
+  ],
+  "hints": [
+    "If you have the preset Unity Fighter from this lesson, choose it first. Then only the name and the folder are left.",
+    "Check my work names the setting that is wrong. Change only that one, and export with the same name again.",
+    "The armature must have the name Rig and the body the name Fighter. Click it in the Outliner with a double click to change its name."
+  ],
+  "cards": [
+    {
+      "q": "Which two Object Types does a fighter with bones need in the FBX export?",
+      "a": "Armature and Mesh"
+    },
+    {
+      "q": "What does Only Deform Bones do?",
+      "a": "The handles stay in Blender, and only bones that move the body go into the file"
+    },
+    {
+      "q": "Why is Add Leaf Bones off?",
+      "a": "It adds an extra bone to each end, and the game does not need them"
+    },
+    {
+      "q": "How does a clip play again and again in Unity?",
+      "a": "Loop Time in the tab Animation, then Apply"
+    },
+    {
+      "q": "Which Animation Type fits a fighter with its own clips?",
+      "a": "Generic"
+    }
+  ]
+}

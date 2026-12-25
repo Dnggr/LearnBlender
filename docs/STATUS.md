@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (52 in all now; levels 1 to 7 are complete, level 8 is begun):
+Lessons (53 in all now; levels 1 to 7 are complete, level 8 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -103,6 +103,7 @@ Lessons (52 in all now; levels 1 to 7 are complete, level 8 is begun):
 - [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 8 steps, 12 checks
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, 9 steps, 6 checks, 4 ticks for Unity
 - [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 9 steps, 9 checks, 4 ticks for Unity
+- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 9 steps, 6 checks, 5 ticks for Unity
 
 Viewer:
 
@@ -513,5 +514,13 @@ Lesson 8-02, Scale and axes:
 - [ ] In Unity the chest has Rotation 0, 0, 0 and Scale 1, 1, 1
 - [ ] The blue arrow comes out of the lock
 - [ ] The signpost passes 9 of 9
+
+Lesson 8-03, Animation clips:
+
+- [ ] Object Types, Only Deform Bones, Add Leaf Bones and All Actions are where the steps say
+- [ ] Unity shows the four clips with names such as Rig|Idle
+- [ ] Loop Time makes Idle and Walk go on
+- [ ] No arm or leg is twisted in Unity
+- [ ] Your own fighter passes 6 of 6
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.
