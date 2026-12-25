@@ -2,6 +2,8 @@
 
 What is done and what is left. Updated 2026-12-25.
 
+The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are not tested and phone problems are not listed.
+
 ## On main
 
 - [x] Site: home, lesson list with all eight levels, extension page
@@ -67,11 +69,9 @@ Text and checkers:
 
 Lesson screen and viewer:
 
-- [ ] On a small phone the number marks cover part of a small model. Worst in 1-01 (six marks), 2-08, 1-06, 2-01 and 2-10. Needs a decision: numbers beside the model, or a larger model on phones
-- [ ] At 360x640 with very large text (24 px) the longest action text does not fit under the picture
 - [ ] A part whose animation ends in a shape of its own shows no numbers at the end (for example "Crate pulled closer" in 1-02)
 - [ ] A tapped red crate looks pink while its part is open
-- [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a real phone; needs WebGL2
+- [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
 - [ ] Lesson 3-01, not confirmed: the wood pattern is probably sampled from the wrong place, because the paint's box is in world coordinates and the shape in local ones
 - [ ] In a model of several objects, Edit Mode draws points and lines on every object; Blender draws them only on the edited one
 - [ ] An object can be only one group of faces, so the crate of 3-02 (four groups) has no outline in Object Mode, and 2-08 leaves the drum out of its pictures
@@ -128,7 +128,7 @@ Lessons:
 Checks nobody has done:
 
 - [ ] A person follows each lesson by hand in a real Blender window; see "Check by hand" below
-- [ ] A real phone, Safari, Firefox and a screen reader
+- [ ] Safari, Firefox and a screen reader
 - [ ] A second review, of the nine new lessons and of how the merged viewer features work together in a browser. Each lesson was walked in a browser on its own branch only
 
 For the owner to decide:
@@ -139,7 +139,6 @@ For the owner to decide:
 - [ ] Should a level stay locked until the one before is passed? (all are open now)
 - [ ] Should a Diffuse BSDF pass the shader nodes and material slots exercises? (it does now)
 - [ ] Should parts be numbered from 1 on every step? (they keep one number through the lesson now)
-- [ ] Numbers beside the model on phones, or a larger model?
 - [ ] A "Model | Nodes" switch on the picture for the shader nodes lesson?
 - [ ] Add Blender Stack Exchange to the resources after looking at it
 
