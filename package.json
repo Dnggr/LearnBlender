@@ -7,7 +7,7 @@
     "sync:check": "node scripts/sync-lessons.mjs --check",
     "test": "node --test \"scripts/**/*.test.mjs\"",
     "test:blender": "node scripts/run-blender.mjs extension/tests/run_tests.py",
-    "solutions": "node scripts/run-blender.mjs solutions/2-01-edit-mode.py && node scripts/run-blender.mjs solutions/2-03-extrude.py && node scripts/run-blender.mjs solutions/2-04-inset.py && node scripts/run-blender.mjs solutions/2-05-loop-cut.py && node scripts/run-blender.mjs solutions/2-06-bevel.py && node scripts/sync-lessons.mjs",
+    "solutions": "node scripts/run-blender.mjs solutions/1-03-add-objects.py && node scripts/run-blender.mjs solutions/2-01-edit-mode.py && node scripts/run-blender.mjs solutions/2-02-select-loops.py && node scripts/run-blender.mjs solutions/2-03-extrude.py && node scripts/run-blender.mjs solutions/2-04-inset.py && node scripts/run-blender.mjs solutions/2-05-loop-cut.py && node scripts/run-blender.mjs solutions/2-06-bevel.py && node scripts/sync-lessons.mjs",
     "build:extension": "node scripts/build-extension.mjs"
   }
 }
