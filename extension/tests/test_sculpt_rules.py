@@ -1,0 +1,120 @@
+"""Tests for the rules of level 5: a bump and a dent on a sculpt, symmetry and proportion."""
+
+import math
+import unittest
+
+import bmesh
+import bpy
+from blearn import rules
+from mathutils import Matrix
+
+import scenes
+
+CLAY = "Clay"
+
+
+def clay(place=lambda x, y, z: (x, y, z)):
+    """A ball of radius 1, with each point sent through `place`."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=32, radius=1)
+    for vert in bm.verts:
+        vert.co = place(*vert.co)
+    mesh = bpy.data.meshes.new(CLAY)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(CLAY, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.context.view_layer.update()
+    return obj
+
+
+def hill(x, z, width=0.3):
+    return math.exp(-(x * x + z * z) / (width * width))
+
+
+def nose(by):
+    return lambda x, y, z: (x, y - by * hill(x, z), z) if y < 0 else (x, y, z)
+
+
+class SculptRules(unittest.TestCase):
+    def setUp(self):
+        scenes.reset()
+
+    def relief(self, kind="bump", by=0.1, **more):
+        return rules.relief(bpy.context, CLAY, kind, more.pop("across", [-0.05, 0.05]), more.pop("up", [0.4, 0.6]), by, **more)
+
+    def test_a_plain_ball_has_no_nose_and_no_dent(self):
+        clay()
+        self.assertEqual(self.relief(), (False, "From the front, it sticks out by 2.5% of the height there, needs 10%"))
+        self.assertEqual(self.relief("dent", 0.02), (False, "From the front, nothing is pressed in there, needs 2.0%"))
+
+    def test_a_bump_counts_only_on_its_own_side(self):
+        clay(nose(0.5))
+        self.assertEqual(self.relief(), rules.OK)
+        for look in ("back", "left", "right"):
+            self.assertFalse(self.relief(look=look)[0], look)
+
+    def test_a_dent_is_found_by_where_it_is(self):
+        clay(lambda x, y, z: (x, y + 0.4 * hill(x - 0.4, z), z) if y < 0 else (x, y, z))
+        self.assertEqual(self.relief("dent", 0.05, across=[0.1, 0.3]), rules.OK)
+        self.assertFalse(self.relief("dent", 0.05, across=[-0.3, -0.1])[0])
+
+    def test_the_other_sides_are_seen_as_blender_shows_them(self):
+        # In the Right view +Y is on the right, in the Back view -X is.
+        clay(lambda x, y, z: (x + 0.5 * hill(y - 0.4, z), y, z) if x > 0 else (x, y, z))
+        self.assertEqual(self.relief(across=[0.15, 0.25], look="right"), rules.OK)
+        self.assertFalse(self.relief(across=[-0.25, -0.15], look="right")[0])
+        scenes.reset()
+        clay(lambda x, y, z: (x, y + 0.5 * hill(x + 0.4, z), z) if y > 0 else (x, y, z))
+        self.assertEqual(self.relief(across=[0.15, 0.25], look="back"), rules.OK)
+
+    def test_size_and_place_of_the_object_make_no_difference(self):
+        obj = clay(nose(0.5))
+        obj.matrix_world = Matrix.Translation((5, -3, 2)) @ Matrix.Scale(3, 4)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.relief(), rules.OK)
+
+    def test_beside_the_model_there_is_no_surface(self):
+        clay()
+        self.assertEqual(self.relief(across=[2, 3]), (False, f'"{CLAY}" has no surface there'))
+
+    def test_a_flat_mesh_is_refused_without_an_error(self):
+        clay(lambda x, y, z: (x, y, 0))
+        self.assertEqual(self.relief(), (False, f'"{CLAY}" is flat'))
+        self.assertFalse(rules.proportion(bpy.context, CLAY, "x", "z", 1, 2)[0])
+
+    def test_symmetry_is_about_the_two_sides_of_x(self):
+        clay(nose(0.5))
+        self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
+        scenes.reset()
+        clay(lambda x, y, z: (x + (0.5 * hill(y, z) if x > 0 else 0), y, z))
+        ok, detail = rules.symmetric(bpy.context, CLAY)
+        self.assertFalse(ok)
+        self.assertRegex(detail, r"^\d+% of the points have no partner on the other side$")
+
+    def test_symmetry_goes_with_the_object(self):
+        obj = clay(nose(0.5))
+        obj.location.x = 4
+        bpy.context.view_layer.update()
+        self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
+
+    def test_proportion_counts_the_size_in_the_world(self):
+        obj = clay()
+        self.assertEqual(rules.proportion(bpy.context, CLAY, "x", "z", 1.2, 2), (False, "It is 1.00 times as wide as it is high, needs 1.2 to 2"))
+        obj.scale.x = 1.5
+        bpy.context.view_layer.update()
+        self.assertEqual(rules.proportion(bpy.context, CLAY, "x", "z", 1.2, 2), rules.OK)
+
+    def test_all_of_them_work_in_sculpt_mode_and_edit_mode(self):
+        obj = clay(nose(0.5))
+        bpy.context.view_layer.objects.active = obj
+        for mode in ("SCULPT", "EDIT"):
+            bpy.ops.object.mode_set(mode=mode)
+            self.assertEqual(self.relief(), rules.OK, mode)
+            self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK, mode)
+            self.assertTrue(rules.proportion(bpy.context, CLAY, "x", "z", 0.9, 1.1)[0], mode)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
+if __name__ == "__main__":
+    unittest.main()

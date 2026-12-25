@@ -5531,3 +5531,109 @@ def _lines_of(context, obj) -> list:
 
 
 RULES |= {"camera_clear": camera_clear, "hidden_in_render": hidden_in_render}
+
+
+# Rules for level 5: a sculpted form, and the character that is built from it.
+
+# The way to look at a model: where the eye is, and which way is to the right as it sees the model.
+_LOOKS = {
+    "front": (Vector((0, -1, 0)), Vector((1, 0, 0))),
+    "back": (Vector((0, 1, 0)), Vector((-1, 0, 0))),
+    "right": (Vector((1, 0, 0)), Vector((0, 1, 0))),
+    "left": (Vector((-1, 0, 0)), Vector((0, -1, 0))),
+}
+
+
+def _world_tree(obj, bm) -> tuple[BVHTree, Vector, Vector]:
+    """The surface of a mesh in the world, with the lowest and the highest corner of its box."""
+    points = [obj.matrix_world @ vert.co for vert in bm.verts]
+    tree = BVHTree.FromPolygons(points, [[vert.index for vert in face.verts] for face in bm.faces])
+    low, high = (Vector([pick(point[axis] for point in points) for axis in range(3)]) for pick in (min, max))
+    return tree, low, high
+
+
+def relief(context, name: str, kind: str, across: list[float], up: list[float], by: float, reach: float = 0.15, look: str = "front") -> Result:
+    """Somewhere in a part of the model there must be a bump or a dent.
+
+    `look` is the side it is seen from: "front", "back", "right" or "left". `across` is measured from the origin of
+    the object and `up` from its lowest point, both in shares of its height. A bump rises over the places `reach` to
+    its left and right. A dent lies under the places `reach` above and below it, so a ball has no dent anywhere.
+    `by` is how far, as a share of the height too.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        bm.verts.index_update()
+        tree, low, high = _world_tree(obj, bm)
+    height = high.z - low.z
+    if height < 1e-6:
+        return False, f'"{name}" is flat'
+    eye, right = _LOOKS[look]
+    # From the origin, where Symmetry has its mirror. The middle of the box moves when one ear is missing.
+    middle = obj.matrix_world.translation.copy()
+
+    def depth(over, above) -> float | None:
+        """How far towards the eye the surface lies there, or None beside the model."""
+        start = Vector((middle.x, middle.y, low.z + above * height)) + right * over * height + eye * 10 * (high - low).length
+        place, _normal, _index, _distance = tree.ray_cast(start, -eye)
+        return None if place is None else (place - middle).dot(eye) / height
+
+    best = None
+    for column in range(13):
+        for row in range(13):
+            over, above = (low_ + (high_ - low_) * step / 12 for (low_, high_), step in ((across, column), (up, row)))
+            steps = ((reach, 0), (-reach, 0)) if kind == "bump" else ((0, reach), (0, -reach))
+            here, *around = [depth(over + one, above + two) for one, two in ((0, 0), *steps)]
+            if here is None or None in around:
+                continue
+            found = here - sum(around) / 2 if kind == "bump" else sum(around) / 2 - here
+            best = found if best is None else max(best, found)
+    if best is None:
+        return False, f'"{name}" has no surface there'
+    if best >= by:
+        return OK
+    found = "nothing sticks out" if kind == "bump" else "nothing is pressed in"
+    if best > 0.2 * by:
+        what = "sticks out" if kind == "bump" else "is pressed in"
+        found = f"it {what} by {_percent(best)} of the height"
+    return False, f"From the {look}, {found} there, needs {_percent(by)}"
+
+
+def _percent(share: float) -> str:
+    return f"{100 * share:.0f}%" if share >= 0.095 else f"{100 * share:.1f}%"
+
+
+def symmetric(context, name: str, within: float = 0.01, share: float = 0.98) -> Result:
+    """The left half must be a mirror image of the right half, across the X axis of the object.
+
+    `within` is how far apart the two sides may be, as a share of the largest size. `share` of the points must fit.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        tree = BVHTree.FromBMesh(bm)
+        points = [vert.co.copy() for vert in bm.verts]
+    size = max(max(point[axis] for point in points) - min(point[axis] for point in points) for axis in range(3))
+    off = sum(1 for point in points if (tree.find_nearest(Vector((-point.x, point.y, point.z)))[3] or 0) > within * size)
+    if off <= (1 - share) * len(points):
+        return OK
+    return False, f"{100 * off / len(points):.0f}% of the points have no partner on the other side"
+
+
+def proportion(context, name: str, of: str, to: str, at_least: float, at_most: float) -> Result:
+    """One size of the object divided by another must be within these limits. `of` and `to` are "x", "y" or "z"."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        _tree, low, high = _world_tree(obj, bm)
+    words = {"x": "wide", "y": "deep", "z": "high"}
+    one, other = ((high - low)["xyz".index(axis)] for axis in (of, to))
+    if other < 1e-6:
+        return False, f'"{name}" is flat'
+    found = one / other
+    if at_least - 0.005 <= found <= at_most + 0.005:
+        return OK
+    return False, f"It is {found:.2f} times as {words[of]} as it is {words[to]}, needs {at_least:g} to {at_most:g}"
+
+
+RULES |= {"relief": relief, "symmetric": symmetric, "proportion": proportion}

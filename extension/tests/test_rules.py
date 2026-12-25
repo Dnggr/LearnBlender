@@ -205,6 +205,9 @@ class RuleTests(unittest.TestCase):
                 "picture_saved": rules.picture_saved,
                 "camera_clear": rules.camera_clear,
                 "hidden_in_render": rules.hidden_in_render,
+                "relief": rules.relief,
+                "symmetric": rules.symmetric,
+                "proportion": rules.proportion,
             },
         )
 

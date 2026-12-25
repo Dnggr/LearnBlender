@@ -33,6 +33,8 @@ export interface Build {
   cage?: Record<string, string[]>;
   /** The shapes that are shaded smooth, as after Shade Smooth: the light blends from face to face. */
   smooth?: string[];
+  /** The shapes with a dense mesh, as a sculpt has. They have lines only in Edit Mode, and no dashes or arrows lead to them. */
+  clay?: string[];
   /**
    * What the faces look like, by the name of each shape that is not all grey, then by group of faces. `*` is
    * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
@@ -153,10 +155,11 @@ export function parseBuild(value: unknown): Build {
       }
     }
   }
-  const { smooth } = value;
-  if (smooth !== undefined) {
-    if (!Array.isArray(smooth) || smooth.length === 0 || new Set(smooth).size !== smooth.length) return fail("its smooth is not a list of different shapes");
-    for (const shape of smooth) if (typeof shape !== "string" || !Object.hasOwn(shapes, shape)) return fail(`smooth names the shape ${JSON.stringify(shape)}, which it does not have`);
+  for (const list of ["smooth", "clay"] as const) {
+    const named = value[list];
+    if (named === undefined) continue;
+    if (!Array.isArray(named) || named.length === 0 || new Set(named).size !== named.length) return fail(`its ${list} is not a list of different shapes`);
+    for (const shape of named) if (typeof shape !== "string" || !Object.hasOwn(shapes, shape)) return fail(`${list} names the shape ${JSON.stringify(shape)}, which it does not have`);
   }
   const { objects } = value;
   if (objects !== undefined) {
@@ -349,8 +352,19 @@ export function cageFaces(build: Build, shape: string): Set<number> {
   return cage && Object.hasOwn(cage, shape) ? groupFaces(build, cage[shape]) : NO_FACES;
 }
 
-/** The surface a modifier makes of a cage in a shape. It has no lines in any mode, no dashes and no arrows. */
-export const surfaceFaces = (build: Build, shape: string): Set<number> => (cageFaces(build, shape).size > 0 ? modifierFaces(build, shape) : NO_FACES);
+const everyFace = new WeakMap<Build, Set<number>>();
+
+/** All faces of a shape that is clay, else none. */
+export function clayFaces(build: Build, shape: string): Set<number> {
+  if (!build.clay?.includes(shape)) return NO_FACES;
+  return everyFace.get(build) ?? everyFace.set(build, new Set(build.faces.keys())).get(build)!;
+}
+
+/** The faces of a shape that no dashes and no arrows lead to: clay, or the surface a modifier makes of a cage. */
+export const surfaceFaces = (build: Build, shape: string): Set<number> => {
+  const clay = clayFaces(build, shape);
+  return clay.size > 0 ? clay : cageFaces(build, shape).size > 0 ? modifierFaces(build, shape) : NO_FACES;
+};
 
 /**
  * Which edges get a dark line on the way from one look to another. A plain face is one that Edit Mode shows
@@ -429,10 +443,28 @@ function distanceToEdge(at: Positions, vertex: number, positions: Positions, [a,
  * not those that lie on a line of `from`: dashes there would only cover that line. The faces in `lineless` have none.
  */
 export function movedEdges(build: Build, from: Positions, to: Positions, without?: Set<number>, lineless?: Set<number>): Edge[] {
+  if (without?.size === build.faces.length) return [];
   const moved = (vertex: number) =>
     Math.hypot(...[0, 1, 2].map((axis) => to[vertex * 3 + axis] - from[vertex * 3 + axis])) > MIN_MOVE;
   const lines = surface(build, from, lineless).sides.map(({ edge }) => edge);
-  const covered = (edge: Edge) => lines.some((line) => edge.every((vertex) => distanceToEdge(to, vertex, from, line) < MIN_MOVE));
+  // The box round each line, a little larger. Most lines are far from an edge, and a sculpt has thousands of both.
+  const boxes = new Float64Array(lines.length * 6);
+  lines.forEach(([a, b], i) => {
+    for (let axis = 0; axis < 3; axis++) {
+      const [one, other] = [from[a * 3 + axis], from[b * 3 + axis]];
+      boxes[i * 6 + axis] = Math.min(one, other) - MIN_MOVE;
+      boxes[i * 6 + axis + 3] = Math.max(one, other) + MIN_MOVE;
+    }
+  });
+  const near = (vertex: number, line: number) => {
+    for (let axis = 0; axis < 3; axis++) {
+      const value = to[vertex * 3 + axis];
+      if (value < boxes[line * 6 + axis] || value > boxes[line * 6 + axis + 3]) return false;
+    }
+    return true;
+  };
+  const covered = ([a, b]: Edge) =>
+    lines.some((line, i) => near(a, i) && near(b, i) && [a, b].every((vertex) => distanceToEdge(to, vertex, from, line) < MIN_MOVE));
   return surface(build, to, without).sides.map(({ edge }) => edge).filter((edge) => edge.some(moved) && !covered(edge));
 }
 

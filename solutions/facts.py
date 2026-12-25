@@ -115,8 +115,11 @@ def fails(lesson: dict, what: str, **details) -> str:
     return f"{what}: fails " + "; ".join(f"{rule}: {detail}" for rule, detail in found.items())
 
 
-def check_hotspots(lesson: dict, build: dict) -> dict:
-    """The numbers must lie on every shape they are for. Returns how many there are on each."""
+def check_hotspots(lesson: dict, build: dict, near: float = 0.01) -> dict:
+    """The numbers must lie on every shape they are for. Returns how many there are on each.
+
+    `near` is how far off one may be, in meters. Clay moves a little with every stroke, so there it is more.
+    """
     counts = {}
     for name in sorted(common.lesson_models(lesson)):
         flat = build["shapes"][name]
@@ -126,6 +129,6 @@ def check_hotspots(lesson: dict, build: dict) -> dict:
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.scene.collection.objects.link(obj)
         bpy.context.view_layer.update()
-        counts[name] = common.assert_hotspots_on_surface(lesson, name, obj, 0.01)
+        counts[name] = common.assert_hotspots_on_surface(lesson, name, obj, near)
         bpy.data.objects.remove(obj)
     return counts

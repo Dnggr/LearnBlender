@@ -67,7 +67,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 
 - Every `model`, `models` and `exerciseModel` value is the name of a shape in the lesson's `build.json`, made of a-z, 0-9 and _.
 - `key` and `menu` are optional on steps and hotspots. In `key`, `Ctrl + A` is keys held together and `Tab, 3` is keys pressed one after the other.
-- `steps[].mode` is required: `"object"`, `"edit"` or `"paint"` (Texture Paint), the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners. A step in Texture Paint has neither, and no `select`.
+- `steps[].mode` is required: `"object"`, `"edit"`, `"paint"` (Texture Paint) or `"sculpt"` (Sculpt Mode), the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners. A step in Texture Paint or Sculpt Mode has neither, and no `select`.
 - `steps[].select` is an optional list of groups from `build.json`, shown selected. On Edit Mode steps, and on Object Mode steps of a build that names its objects (see Several objects). An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.
 - What `select` can name depends on the select mode: in face mode groups of faces, in edge mode also groups of edges, in vertex mode groups of any kind. As in Blender, a face also turns orange when all its edges (edge mode) or corners (vertex mode) are selected.
@@ -275,6 +275,16 @@ Blender coordinates, in metres:
 - `picture_saved` looks for a `.png` of the right size in the folder of the open file and reads only its first 26 bytes. It can't tell what is on the picture.
 - The props of 4-04 are those that `3-07-textured-props.py` finishes. The script imports that file, and packs both pictures into the starter.
 
+## Sculpting: level 5
+
+- A script has no mouse, and Blender can't draw a brush stroke without a window. `solutions/sculpting.py` has strokes of its own (`Clay`): Grab, Draw (also pressed in), Inflate and Smooth, with a radius, a soft edge and Symmetry on X. They move the points as Blender's brushes do, but not by the same numbers. So the shapes prove the checks and the pictures, not how a brush feels. That needs a person with Blender open.
+- `add_ball` makes the clay of the starter: a ball of even squares, with no poles where the faces get thin.
+- `relief` looks for a bump or a dent. It sends lines at a place on the model from the front, the back or a side, and compares how far the surface lies there with the places round it. All its sizes are shares of the height of the model, and it measures from the origin, which is where Symmetry has its mirror. A plain ball has a small bump everywhere and no dent anywhere.
+- `symmetric` looks for the nearest surface at the mirrored place of each point, so the two sides need no equal faces. `proportion` compares two sizes of the object.
+- No rule can tell whether a face is good. The checks say only that its parts are there.
+- A sculpt has thousands of faces. The shapes are named in `clay` (see Build data), and a `build.json` of about 2000 faces and nine shapes has 420 kB, about 100 kB as it is sent.
+- `web/src/components/viewport/model.ts` works out every frame of an animation again. It fills typed arrays for that. Measured in Node on the head of 5-01: 8 ms for a frame. `movedEdges` compares each edge with each line, so it first looks at the box round the line.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
@@ -308,6 +318,7 @@ Blender coordinates, in metres:
 - `byModifier` is optional and maps the name of a shape to the groups of faces that a modifier makes in it: `{ "mirrored": ["copy_grip"] }`. They are faces like the others, with their own vertices, so they fold and blend the same way. In an Edit Mode step the viewer draws them as Blender does: shaded, without lines or points, and never orange. An edge they share with the learner's mesh keeps its line. In Object Mode they look like the rest. A step or an action can't `select` them in that shape. A shape that is not named has them as mesh, so the same faces become selectable in the shape after Apply. A lesson without modifiers has no such key.
 - `cage` is optional and goes with `byModifier`. It maps the name of a shape to the groups of faces that are the learner's mesh under a surface that a modifier makes of it, as Subdivision Surface does: `{ "log": ["cage_ends", "cage_sides"] }`. The viewer never fills these faces. In Edit Mode it draws their lines and points over the surface, and they are what a step selects. In Object Mode it draws nothing of them, and the surface has no lines. The dashed lines of the goal and the arrows leave the surface out. A shape that is not named has these faces as an ordinary mesh.
 - `smooth` is optional and lists the shapes that are shaded smooth. The viewer then lights each point with the mean of the faces round it. Points in one place share that light, so a folded strip leaves no crease. Between a flat and a smooth shape the shading blends.
+- `clay` is optional and lists the shapes whose mesh is so dense that its lines would hide the form, as in a sculpt. The viewer draws their edges only in Edit Mode, and no dashes or arrows lead to them. A clean mesh that is built on top of clay still has its dashes.
 
 - `seams` is optional and maps the name of a shape to the edge groups that are marked as a seam in it: `{ "marked": ["uprights"] }`. Edit Mode draws them in `#db2512`, Blender's `seam` colour in the theme of 5.2.6, under the orange of a selection. `assert_seams` in `solutions/common.py` proves a shape.
 - `between` is optional and names the shapes that a blend passes through: `{ "marked": { "flat": ["open_1", "open_2"] } }`. The way back passes through them too. A blend moves each corner straight, so a part that turns by 90 degrees would shrink without them.

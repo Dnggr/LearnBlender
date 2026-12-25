@@ -67,9 +67,9 @@ Text and checkers:
 
 ## On branch `claude/peaceful-tesla-30c405`, not on main yet
 
-Made on 2026-12-25, on top of the work above. 66 root tests, 872 web tests and 751 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 28 lessons.
+Made on 2026-12-25, on top of the work above. 66 root tests, 893 web tests and 762 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
 
-Lessons (28 in all now; levels 1 to 4 are complete):
+Lessons (29 in all now; levels 1 to 4 are complete, level 5 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -79,6 +79,7 @@ Lessons (28 in all now; levels 1 to 4 are complete):
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
 - [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 11 steps, 22 checks
+- [x] Lesson 5-01, sculpt brushes: a head from clay, 13 steps, 9 checks
 
 Viewer:
 
@@ -86,6 +87,8 @@ Viewer:
 - [x] A step can offer a picture to download (`download`)
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
+- [x] The mode "Sculpt Mode" (`mode: "sculpt"`), and dense shapes without lines (`clay`)
+- [x] An animation takes far less work for each frame: 60 ms before, 8 ms now, on a mesh with 2000 faces
 
 Extension:
 
@@ -145,7 +148,7 @@ Viewer:
 
 Lessons:
 
-- [ ] Levels 5 to 8 (the viewer cannot show sculpting, rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
+- [ ] The rest of level 5, and levels 6 to 8 (the viewer cannot show rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
 
 - [ ] A place where the learner puts their own render beside the one of the lesson (`PLAN.md` calls it a side-by-side self-check, phase 4). The render of the exercise is on the page now, without the learner's own next to it
@@ -322,5 +325,12 @@ Lesson 4-04, the level 4 project:
 
 - [ ] The whole plan done by hand gives 22 of 22
 - [ ] The same with the brazier of lesson 3-07 in place of the starter's
+
+Lesson 5-01, sculpt brushes. No stroke could be tried, because Blender needs a window for that:
+
+- [ ] Each brush does what its step says on the ball of the starter, with the size and strength it has at first
+- [ ] The X beside the butterfly is at the top right of the viewport in Sculpt Mode, and Symmetrize is behind the small arrow next to it
+- [ ] The ball has enough faces for the mouth. If not, `CUTS` in the solution script must go up
+- [ ] A goblin sculpted by hand passes 9 of 9. If a check is too strict, change its `by` in the lesson
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

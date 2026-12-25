@@ -62,6 +62,7 @@ def export_build(
     paints: dict | None = None,
     cage: dict | None = None,
     smooth: list | None = None,
+    clay: list | None = None,
     seams: dict | None = None,
     between: dict | None = None,
     images: dict | None = None,
@@ -96,7 +97,8 @@ def export_build(
     names that surface for the same shape. The site fills only the surface, and draws the
     cage as lines and points over it in Edit Mode. Prove each shape with assert_cage_faces.
 
-    `smooth` lists the shapes that are shaded smooth, as after Shade Smooth.
+    `smooth` lists the shapes that are shaded smooth, as after Shade Smooth. `clay` lists those with a mesh so dense
+    that its lines would hide the form.
     `seams` maps the name of a shape to the edge groups that are marked as a seam in it. The
     site draws them in red in Edit Mode. Prove each shape with `assert_seams`.
 
@@ -169,10 +171,11 @@ def export_build(
                 "that is exported and that has other groups in by_modifier"
             )
         build.setdefault("cage", {})[shape] = sorted(names)
-    if smooth:
-        if any(shape not in shapes for shape in smooth) or len(set(smooth)) != len(smooth):
-            fail(f"smooth is {list(smooth)}, expected different shapes that are exported")
-        build["smooth"] = sorted(smooth)
+    for key, listed in (("smooth", smooth), ("clay", clay)):
+        if listed:
+            if any(shape not in shapes for shape in listed) or len(set(listed)) != len(listed):
+                fail(f"{key} is {list(listed)}, expected different shapes that are exported")
+            build[key] = sorted(listed)
     if images:
         if len({image["size"] for image in images.values()}) != 1:
             fail(f"the images {sorted(images)} are not all of the same size")

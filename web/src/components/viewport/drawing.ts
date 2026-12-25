@@ -352,12 +352,12 @@ export const pointAt = (positions: Positions, vertex: number) => [0, 1, 2].map((
 export const endPoints = (edges: Edge[], positions: Positions) => edges.flatMap(([a, b]) => [...pointAt(positions, a), ...pointAt(positions, b)]);
 
 /** Replaces what a mesh or a cloud of points is made of. The same number of values are changed in place. */
-export function setAttributes(object: THREE.Mesh | THREE.Points, attributes: Record<string, { values: number[]; size: number }>) {
+export function setAttributes(object: THREE.Mesh | THREE.Points, attributes: Record<string, { values: ArrayLike<number>; size: number }>) {
   const all = Object.entries(attributes);
   if (all.some(([name, { values }]) => object.geometry.getAttribute(name)?.array.length !== values.length)) {
     object.geometry.dispose();
     object.geometry = new THREE.BufferGeometry();
-    for (const [name, { values, size }] of all) object.geometry.setAttribute(name, new THREE.Float32BufferAttribute(values, size));
+    for (const [name, { values, size }] of all) object.geometry.setAttribute(name, new THREE.Float32BufferAttribute(Array.isArray(values) ? values : new Float32Array(values), size));
     return;
   }
   for (const [name, { values }] of all) {

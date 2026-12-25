@@ -138,7 +138,7 @@ test("validateLesson reports one problem in make, naming the hotspot", () => {
     ["blank text", (leg) => { leg.make[1].text = " "; }, /make\[1\]\.text/],
     ["keys that is text", (leg) => { leg.make[0].keys = "Tab"; }, /make\[0\]\.keys/],
     ["a key that is a number", (leg) => { leg.make[1].keys = [3]; }, /make\[1\]\.keys/],
-    ["an unknown mode", (leg) => { leg.make[0].mode = "sculpt"; }, /make\[0\]\.mode.*object, edit/],
+    ["an unknown mode", (leg) => { leg.make[0].mode = "sleep"; }, /make\[0\]\.mode.*object, edit/],
     ["an unknown view", (leg) => { leg.make[2].view = "side"; }, /make\[2\]\.view.*above, below/],
     ["no time", (leg) => { leg.make[2].seconds = 0; }, /make\[2\]\.seconds/],
     ["no main action", (leg) => { delete leg.make[4].main; }, /make.*exactly one/],
@@ -374,7 +374,7 @@ test("validateBuild reports one problem in what a modifier makes", () => {
 });
 
 test("validateBuild accepts a cage under what a modifier makes, and smooth shapes, and reports one problem in them", () => {
-  const cagedBuild = () => ({ ...mirroredBuild(), cage: { open: ["left"] }, smooth: ["open"] });
+  const cagedBuild = () => ({ ...mirroredBuild(), cage: { open: ["left"] }, smooth: ["open"], clay: ["open"] });
   assert.deepEqual(validateBuild(cagedBuild()), []);
   const cases = [
     ["a cage that is a list", (build) => { build.cage = []; }, /^cage must be an object/],
@@ -387,6 +387,8 @@ test("validateBuild accepts a cage under what a modifier makes, and smooth shape
     ["no smooth shapes", (build) => { build.smooth = []; }, /^smooth must be a non-empty list/],
     ["a smooth shape twice", (build) => { build.smooth = ["open", "open"]; }, /^smooth must be a non-empty list of different/],
     ["a smooth shape the build does not have", (build) => { build.smooth = ["shut"]; }, /^smooth names "shut"/],
+    ["no clay shapes", (build) => { build.clay = []; }, /^clay must be a non-empty list/],
+    ["a clay shape the build does not have", (build) => { build.clay = ["shut"]; }, /^clay names "shut"/],
     ["a smooth shape every object has", (build) => { build.smooth = ["constructor"]; }, /^smooth names "constructor"/],
   ];
   for (const [name, spoil, expected] of cases) {
@@ -499,6 +501,7 @@ test("validateLessonBuild reports a selection that the select mode can't hold", 
     ["an action after face mode", (lesson) => { lesson.hotspots[1].make[1].selectMode = "face"; lesson.hotspots[1].make[3].select = ["foot_edge"]; }, /hotspot "leg": make\[3\]\.select.*"foot_edge"/],
     ["a select mode in Object Mode", (lesson) => { lesson.steps[0].selectMode = "face"; }, /step "s1": selectMode has no meaning in Object Mode/],
     ["a selection in Texture Paint", (lesson) => { Object.assign(lesson.steps[0], { mode: "paint", select: ["feet"] }); }, /step "s1": select has no meaning in Texture Paint/],
+    ["a selection in Sculpt Mode", (lesson) => { Object.assign(lesson.steps[0], { mode: "sculpt", select: ["feet"] }); }, /step "s1": select has no meaning in Sculpt Mode/],
     ["a select mode in Texture Paint", (lesson) => { Object.assign(lesson.steps[0], { mode: "paint", selectMode: "face" }); }, /step "s1": selectMode has no meaning in Texture Paint/],
     ["an action's select mode before Edit Mode", (lesson) => { delete lesson.hotspots[1].make[0].mode; lesson.hotspots[1].make[0].selectMode = "face"; }, /hotspot "leg": make\[0\]\.selectMode has no meaning in Object Mode/],
     ["edges as the faces of a part", (lesson) => { lesson.hotspots[1].faces = ["foot_edge"]; }, /hotspot "leg": faces.*"foot_edge".*not a group of faces/],
@@ -681,7 +684,7 @@ test("validateLessonBuild reports one problem that names the step, hotspot or fi
     ["a part with no faces", (lesson) => { lesson.hotspots[1].faces = []; }, /hotspot "leg".*faces must be/],
     ["select in Object Mode", (lesson) => { lesson.steps[0].select = ["feet"]; }, /step "s1".*select.*Object Mode/],
     ["no mode", (lesson) => { delete lesson.steps[2].mode; }, /step "s3".*mode must be/],
-    ["a wrong mode", (lesson) => { lesson.steps[2].mode = "sculpt"; }, /step "s3".*mode must be/],
+    ["a wrong mode", (lesson) => { lesson.steps[2].mode = "sleep"; }, /step "s3".*mode must be/],
     ["an unknown group of a part", (lesson) => { lesson.hotspots[1].faces = ["hands"]; }, /hotspot "leg".*faces.*"hands"/],
     ["faces that is not a list", (lesson) => { lesson.hotspots[1].faces = "feet"; }, /hotspot "leg".*faces must be/],
     ["an unknown shape of a part", (lesson) => { lesson.hotspots[0].models = ["slab", "chair"]; }, /hotspot "top".*models.*"chair"/],

@@ -317,7 +317,7 @@ def saved_with_picture(size):
         shutil.rmtree(folder)
 
 
-def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dict, limits=(80_000, 80_000)):
+def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dict, limits=(80_000, 80_000), near=0.01):
     """The main part of a solution script of level 4: starter, shapes, proofs and renders, and the report of them.
 
     `export` gets the path of build.json, and `prove` the lesson and returns lines. `renders` maps a name to a function
@@ -339,7 +339,7 @@ def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dic
     build = json.loads(build_file.read_text())
     proofs = prove(lesson)
     common.reset_scene()
-    counts = facts.check_hotspots(lesson, build)
+    counts = facts.check_hotspots(lesson, build, near)
     sizes = {}
     for name, make in ({} if keep else renders).items():
         sizes[name] = render(assets / f"{name}.webp", **(make() or {}))

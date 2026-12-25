@@ -317,6 +317,42 @@ describe("createModel", () => {
     });
   });
 
+  describe("with clay", () => {
+    const clayBuild = parseBuild({
+      v: 1,
+      faces: [[0, 1, 2, 3], [3, 2, 4, 5]],
+      groups: { low: [0], high: [1] },
+      shapes: { flat: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0, 4, 8, 0, 0, 8, 0], bent: [0, 0, 0, 4, 0, 0, 4, 4, 1, 0, 4, 1, 4, 8, 0, 0, 8, 0], clean: [0, 0, 1, 4, 0, 1, 4, 4, 1, 0, 4, 1, 4, 8, 1, 0, 8, 1] },
+      clay: ["flat", "bent"],
+    });
+    const look = (more: Partial<Frame>) => lookOf({ model: "flat", mode: "sculpt", select: [], view: "above", ...more });
+    const lines = (ghost: string, from: Look, to?: Look, mix?: number) => {
+      const model = modelOf(clayBuild);
+      model.setGhost(ghost);
+      model.show(from, to, mix);
+      const [faces, points, edges, , , , dashes, leaving, arriving] = drawn(model);
+      expect(faces![4]).toHaveLength(4 * 9);
+      return [points, edges, dashes, leaving, arriving].map((part) => part && part[0]);
+    };
+
+    it("has no lines, no points and no dashes to the goal, in Sculpt Mode and in Object Mode", () => {
+      for (const mode of ["sculpt", "object"] as const) expect(lines("bent", look({ mode }))).toEqual([null, null, null, null, null]);
+      expect(lines("bent", look({}), look({ model: "bent" }), 0.5)).toEqual([null, null, null, null, null]);
+    });
+
+    it("has them all in Edit Mode, and they come on the way there", () => {
+      const [points, edges] = lines("bent", look({ mode: "edit" }));
+      expect(points).not.toBeNull();
+      expect(edges).toBe(7);
+      expect(lines("bent", look({}), look({ mode: "edit" }), 0.5)[4]).toBe(7);
+    });
+
+    it("has the dashes of a clean mesh that is built on top of it", () => {
+      expect(lines("clean", look({}))[2]).toBe(7);
+      expect(lines("clean", look({ model: "clean", mode: "object" }))[1]).toBe(7);
+    });
+  });
+
   describe("with a cage under the surface that a modifier makes of it", () => {
     // A square that is the learner's mesh, and a roof of two faces inside it that a modifier makes of it once it is `soft`.
     const cageBuild = parseBuild({

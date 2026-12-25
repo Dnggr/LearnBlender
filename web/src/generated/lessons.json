@@ -29222,5 +29222,525 @@
         "a": "The Blender file, so you can change the picture later"
       }
     ]
+  },
+  {
+    "id": "5-01-sculpt-brushes",
+    "level": 5,
+    "order": 1,
+    "title": "Sculpt brushes: a head from clay",
+    "manual": "https://docs.blender.org/manual/en/5.2/sculpt_paint/sculpting/index.html",
+    "why": "Heads, hands, animals and monsters start as a sculpt in almost every studio. You can try ten faces in the time that one takes with single points. Later you build a clean, light mesh on top of the sculpt, and that goes into the game.",
+    "goal": {
+      "model": "smooth",
+      "caption": "A head, sculpted from a ball with five brushes."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "So far you built models from clean faces. A face or an animal is hard to make that way. Sculpting is like working with clay: you push and pull the surface with brushes. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "ball",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Click the ball. Press Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle round the mouse shows how large the brush is.",
+        "key": "Ctrl + Tab",
+        "menu": "Mode menu > Sculpt Mode",
+        "model": "ball",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s3",
+        "text": "Turn on Symmetry first. At the top right of the viewport, click the X beside the small butterfly. It turns blue. From now on, each stroke also happens on the other side. Without it, you must make each eye twice, and they never match.",
+        "model": "ball",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "Learn three things before you start. Press F, move the mouse and click: that sets the size of the brush. Press Shift + F in the same way: that sets its strength. Press Ctrl + Z to take a stroke back. Try some strokes and take them all back.",
+        "key": "F",
+        "model": "ball",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s5",
+        "text": "Begin with the big shape. Press G for the Grab brush, and Numpad 1 for the front view. Make the brush almost as large as the ball. Drag the sides in a little. Then drag the lower part down, to make a chin. Grab moves a large piece at once, as your hand would.",
+        "key": "G",
+        "model": "shape",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s6",
+        "text": "Look from the side with Numpad 3. Pull the chin a little to the front and the back of the head a little to the back. A head is about as deep as it is high. Turn the view often: a shape that is good from the front can be wrong from the side.",
+        "key": "Numpad 3",
+        "menu": "View > Viewpoint > Right",
+        "model": "shape",
+        "mode": "sculpt",
+        "view": "right"
+      },
+      {
+        "id": "s7",
+        "text": "Press V for the Draw brush. It lifts the clay under it. Hold Ctrl and it presses the clay in. Make the brush as large as an eye. Hold Ctrl and rub in one place until you have a deep eye socket. It sits at half the height of the head, not higher.",
+        "key": "V",
+        "model": "sockets",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "Let go of Ctrl. With a smaller brush, draw a line above both eyes, from the middle to the outside. That is the brow. It makes a face look strong or angry.",
+        "key": "V",
+        "model": "brow",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "Draw a short line down the middle, from between the eyes: the nose. Then press G, make the brush small and pull the tip of the nose to the front. You can pull it further from the side view.",
+        "key": "V, G",
+        "model": "nose",
+        "mode": "sculpt",
+        "view": "right"
+      },
+      {
+        "id": "s10",
+        "text": "Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side. Then press V and draw a little under the line, for the lower lip.",
+        "key": "Shift + C",
+        "model": "mouth",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s11",
+        "text": "Press I for the Inflate/Deflate brush. It blows the clay up like a balloon. Touch the cheeks with it. Then use Grab once more to bring the chin to the front.",
+        "key": "I",
+        "model": "cheeks",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s12",
+        "text": "The surface has bumps from all the strokes. Hold Shift and draw over them. Shift makes any brush smooth. The brush that does only this is Smooth, on the S key. Use it a little and often, or your nose will melt away.",
+        "key": "S",
+        "model": "smooth",
+        "mode": "sculpt",
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "Turn the head round and compare all sides. Then press Ctrl + Tab and choose Object Mode. Big shapes first, then the small ones, then smooth: work in this order every time.",
+        "key": "Ctrl + Tab",
+        "menu": "Mode menu > Object Mode",
+        "model": "smooth",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "skull",
+        "label": "Clay",
+        "at": [
+          0.0865,
+          -0.2993,
+          0.9901
+        ],
+        "models": [
+          "ball",
+          "shape",
+          "sockets",
+          "brow",
+          "nose",
+          "mouth",
+          "cheeks",
+          "smooth"
+        ],
+        "faces": [
+          "skull"
+        ],
+        "how": "The clay is a mesh like any other. It has many small faces, all of about the same size, so it can bend anywhere. A cube with six faces can't be sculpted, because there is nothing to push."
+      },
+      {
+        "id": "sockets",
+        "label": "Eye socket",
+        "at": [
+          0.1631,
+          -0.3819,
+          0.6513
+        ],
+        "models": [
+          "sockets",
+          "brow",
+          "nose",
+          "mouth",
+          "cheeks",
+          "smooth"
+        ],
+        "faces": [
+          "sockets"
+        ],
+        "make": [
+          {
+            "text": "Take the Draw brush and make it as large as an eye.",
+            "keys": [
+              "V"
+            ],
+            "model": "shape",
+            "mode": "sculpt"
+          },
+          {
+            "text": "Hold Ctrl and rub in one place.",
+            "keys": [
+              "Ctrl"
+            ],
+            "model": "sockets",
+            "mode": "sculpt",
+            "main": true
+          }
+        ],
+        "how": "Eyes lie deep, under the brow and beside the nose. So the hole comes first and the eyeball later. Artists who start with the eyeball get eyes that stand out like those of a frog.",
+        "key": "V",
+        "step": "s7"
+      },
+      {
+        "id": "brow",
+        "label": "Brow",
+        "at": [
+          0.1533,
+          -0.4594,
+          0.8344
+        ],
+        "models": [
+          "brow",
+          "nose",
+          "mouth",
+          "cheeks",
+          "smooth"
+        ],
+        "faces": [
+          "brow"
+        ],
+        "make": [
+          {
+            "text": "Draw a line above the eyes.",
+            "keys": [
+              "V"
+            ],
+            "model": "brow",
+            "mode": "sculpt",
+            "main": true
+          }
+        ],
+        "how": "The brow throws a shadow on the eyes. Low and close to the nose it looks angry. High it looks surprised.",
+        "key": "V",
+        "step": "s8"
+      },
+      {
+        "id": "nose",
+        "label": "Nose",
+        "at": [
+          0.0215,
+          -0.5903,
+          0.4945
+        ],
+        "models": [
+          "nose",
+          "mouth",
+          "cheeks",
+          "smooth"
+        ],
+        "faces": [
+          "nose"
+        ],
+        "make": [
+          {
+            "text": "Draw a line down the middle.",
+            "keys": [
+              "V"
+            ],
+            "model": "brow",
+            "mode": "sculpt"
+          },
+          {
+            "text": "Grab the tip and pull it to the front.",
+            "keys": [
+              "G"
+            ],
+            "model": "nose",
+            "mode": "sculpt",
+            "main": true
+          }
+        ],
+        "how": "The nose needs two brushes. Draw makes the long ridge, and Grab pulls the tip out. On the middle line, Symmetry keeps it straight.",
+        "key": "G",
+        "step": "s9"
+      },
+      {
+        "id": "mouth",
+        "label": "Mouth",
+        "at": [
+          0.021,
+          -0.5007,
+          0.2772
+        ],
+        "models": [
+          "mouth",
+          "cheeks",
+          "smooth"
+        ],
+        "faces": [
+          "mouth"
+        ],
+        "make": [
+          {
+            "text": "Cut the line of the mouth.",
+            "keys": [
+              "Shift",
+              "C"
+            ],
+            "model": "mouth",
+            "mode": "sculpt",
+            "main": true
+          }
+        ],
+        "how": "A mouth is first of all a dark line. The soft edge under it makes the lower lip. For a character that you see from far away in a game, this is all you need.",
+        "key": "Shift + C",
+        "step": "s10"
+      },
+      {
+        "id": "cheeks",
+        "label": "Cheek and chin",
+        "at": [
+          0.3014,
+          -0.4127,
+          0.4125
+        ],
+        "models": [
+          "cheeks",
+          "smooth"
+        ],
+        "faces": [
+          "cheeks"
+        ],
+        "make": [
+          {
+            "text": "Inflate the cheek a little, and pull the chin to the front.",
+            "keys": [
+              "I"
+            ],
+            "model": "cheeks",
+            "mode": "sculpt",
+            "main": true
+          }
+        ],
+        "how": "These two make the difference between a skull and a face. A strong chin and high cheeks make a fighter. Round cheeks make a child.",
+        "key": "I",
+        "step": "s11"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Only one side changes.",
+        "fix": "Symmetry is off. Click the X beside the butterfly at the top right of the viewport. What you already made on one side stays there. Press Ctrl + Z until both sides are the same again."
+      },
+      {
+        "problem": "The surface looks torn or has sharp spikes.",
+        "fix": "You pulled one place too far, so its faces got very long. Press Ctrl + Z and use a larger brush. In the next lesson you learn Remesh, which gives the clay new faces."
+      },
+      {
+        "problem": "Your strokes do nothing.",
+        "fix": "Check at the top left that you are in Sculpt Mode. Then look at Strength at the top: it may be 0. Also click on the clay and not beside it."
+      },
+      {
+        "problem": "The circle of the brush is larger than the screen, or too small to see.",
+        "fix": "Press F, move the mouse to the middle of the screen and click. The [ and ] keys make it smaller and larger step by step."
+      },
+      {
+        "problem": "The nose got flat after you made the surface smooth.",
+        "fix": "Smooth pulls everything towards the middle. Press Ctrl + Z. Use a smaller brush, and stay away from the parts that must stay sharp."
+      },
+      {
+        "problem": "You press Tab to leave, and orange points cover the head.",
+        "fix": "Tab goes to Edit Mode. Press Tab again. The menu on Ctrl + Tab has all modes."
+      }
+    ],
+    "exercise": "Now sculpt a goblin. In a new file, delete the cube, load the starter file and begin with the ball again. The goblin looks to the front, the side you see with Numpad 1. It has deep eyes, a mouth and a long nose. It has two ears that stick out, so with its ears the head is wider than it is high. Both halves are alike. The rest is up to you: how angry it is, how large the chin is, and where the ears point. Go back to Object Mode before you check.",
+    "exerciseModel": "goblin",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Clay exists",
+        "name": "Clay",
+        "mesh": true,
+        "shown": true,
+        "hint": "The ball from the starter file is called Clay. If you renamed it, press Ctrl + Tab and choose Object Mode. Then press F2, type Clay and press Enter."
+      },
+      {
+        "rule": "symmetric",
+        "label": "Both halves are alike",
+        "name": "Clay",
+        "within": 0.015,
+        "share": 0.95,
+        "hint": "Turn on Symmetry: the X beside the butterfly, at the top right of the viewport in Sculpt Mode. If only a small place is different, click the small arrow after X, Y and Z and press Symmetrize. It copies one half to the other."
+      },
+      {
+        "rule": "relief",
+        "label": "The nose is long",
+        "name": "Clay",
+        "kind": "bump",
+        "across": [
+          -0.06,
+          0.06
+        ],
+        "up": [
+          0.25,
+          0.75
+        ],
+        "by": 0.18,
+        "reach": 0.12,
+        "hint": "Look from the side with Numpad 3. Press G, make the brush a bit larger than the nose, and pull it to the left, away from the face. Then make the brush smaller and pull the tip again. The face must look to the front, the side you see with Numpad 1."
+      },
+      {
+        "rule": "relief",
+        "label": "The right eye lies deep, seen from the front",
+        "name": "Clay",
+        "kind": "dent",
+        "across": [
+          0.12,
+          0.34
+        ],
+        "up": [
+          0.45,
+          0.88
+        ],
+        "by": 0.045,
+        "hint": "Press Numpad 1. Press V, hold Ctrl and rub where the eye is. A brow above it makes the eye look deeper."
+      },
+      {
+        "rule": "relief",
+        "label": "The left eye lies deep, seen from the front",
+        "name": "Clay",
+        "kind": "dent",
+        "across": [
+          -0.34,
+          -0.12
+        ],
+        "up": [
+          0.45,
+          0.88
+        ],
+        "by": 0.045,
+        "hint": "Press Numpad 1. Press V, hold Ctrl and rub where the eye is. If only the other eye is there, Symmetry was off."
+      },
+      {
+        "rule": "relief",
+        "label": "The mouth is pressed in",
+        "name": "Clay",
+        "kind": "dent",
+        "across": [
+          0.08,
+          0.2
+        ],
+        "up": [
+          0.1,
+          0.4
+        ],
+        "by": 0.015,
+        "reach": 0.045,
+        "hint": "Press Shift + C and draw the mouth again on the same line. Each stroke makes it deeper. Hold Ctrl with the Draw brush for an open mouth."
+      },
+      {
+        "rule": "relief",
+        "label": "The right ear sticks out",
+        "name": "Clay",
+        "kind": "bump",
+        "across": [
+          -0.35,
+          0.35
+        ],
+        "up": [
+          0.35,
+          0.95
+        ],
+        "by": 0.18,
+        "look": "right",
+        "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outwards. Then pull the tip again with a smaller brush."
+      },
+      {
+        "rule": "relief",
+        "label": "The left ear sticks out",
+        "name": "Clay",
+        "kind": "bump",
+        "across": [
+          -0.35,
+          0.35
+        ],
+        "up": [
+          0.35,
+          0.95
+        ],
+        "by": 0.18,
+        "look": "left",
+        "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outwards. If only the other ear is there, Symmetry was off."
+      },
+      {
+        "rule": "proportion",
+        "label": "The head is wider than it is high, with its ears",
+        "name": "Clay",
+        "of": "x",
+        "to": "z",
+        "at_least": 1.05,
+        "at_most": 2.5,
+        "hint": "Pull the ears further out with Grab, or make the head less high."
+      }
+    ],
+    "hints": [
+      "Start as with the head: Symmetry, then the big shape, then the eyes. Leave the nose and the ears for the end, because every large stroke moves them.",
+      "Pull the nose in the side view and the ears in the front view. Pull twice each time: first with a large brush, so the root is thick, and then with a small brush, so the tip is thin. A single pull with a small brush makes a thorn.",
+      "Click the X beside the butterfly. Press Numpad 1. With G and a large brush, push the sides in and pull the chin down. With V and Ctrl held, press the eyes in. With V alone, draw the brow. With Shift + C, draw the mouth. Press Numpad 3, then G, and pull the nose out by a third of the height of the head. Press Numpad 1 and pull each ear out by as much. Hold Shift to smooth. Press Ctrl + Tab and choose Object Mode."
+    ],
+    "cards": [
+      {
+        "q": "Which menu brings you to Sculpt Mode?",
+        "a": "Ctrl + Tab, then Sculpt Mode"
+      },
+      {
+        "q": "What do you turn on before the first stroke of a face?",
+        "a": "Symmetry: the X beside the butterfly"
+      },
+      {
+        "q": "Which keys set the size and the strength of a brush?",
+        "a": "F for the size, Shift + F for the strength"
+      },
+      {
+        "q": "Which brush moves a large piece of clay, and what is its key?",
+        "a": "Grab, on G"
+      },
+      {
+        "q": "What does Ctrl do while you draw?",
+        "a": "It turns the brush around: Draw presses the clay in"
+      },
+      {
+        "q": "What does Shift do while you draw?",
+        "a": "It makes the surface smooth, with any brush"
+      },
+      {
+        "q": "Which brush cuts a thin line, and what is its key?",
+        "a": "Crease Polish, on Shift + C"
+      },
+      {
+        "q": "In which order do you sculpt?",
+        "a": "Big shapes, then small ones, then smooth"
+      },
+      {
+        "q": "Where do the eyes sit on a head?",
+        "a": "At half of its height"
+      }
+    ]
   }
 ]

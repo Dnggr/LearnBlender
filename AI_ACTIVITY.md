@@ -527,3 +527,19 @@ Tested:
 - Lesson 3-06 had a wrong name: the field is Render Engine, not Engine. Its script checked the name of the setting and not the label. Both are fixed.
 - 66 root tests, 872 web tests and 751 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 28 lessons.
 - Each lesson was looked at in Chromium. Not tested: a real Blender window and a graphics card. The list is in `docs/STATUS.md`.
+
+## 2026-12-25: Level 5 begun: sculpting
+
+**Built**
+
+- Lesson 5-01, sculpt brushes: a head from a ball of clay. The exercise is a goblin.
+- Three rules: `relief` (a bump or a dent somewhere on the model), `symmetric` and `proportion`.
+- `solutions/sculpting.py`, brush strokes for a script.
+- The viewer has Sculpt Mode, and shows a dense mesh without its lines (`clay` in `build.json`).
+- The viewer does far less work for each frame.
+
+**Tested**
+
+- The solution script proves nine checks on right and wrong heads, and the keys of the brushes.
+- The first try took 4.6 seconds to show the ball. The dashes to the goal compared each edge with each line. Now it takes 0.05 seconds.
+- Not tested: a real brush. Blender can't draw a stroke without a window. The list is in `docs/STATUS.md`.

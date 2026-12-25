@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { blendShapes, cageFaces, drawnFaces, edgeLines, edgeSides, faceNormal, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { marksParts, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
@@ -66,28 +66,40 @@ interface Coat {
  */
 function paintAttributes(build: Build, faces: number[], vertices: number[], from: Coat, to: Coat, mix: number) {
   const pictures = Object.keys(build.images ?? {});
-  const sides = [from, to].map(({ paints }) => paints.map((paint) => paintNumbers(paint, pictures.indexOf(paint?.image ?? ""))));
-  const glides = from.paints.map((paint, face) => alike(paint, to.paints[face]));
-  const attributes: Record<string, { values: number[]; size: number }> = {};
-  let same = true;
-  const filled = sides.map((numbers, side) => {
-    const { paints, positions } = side === 0 ? from : to;
-    return faces.map((face, corner) => {
-      const [paint, vertex] = [paints[face], vertices[corner]];
-      return [...numbers[face], ...(paint?.image !== undefined ? uvAt(build, paint, face, vertex) : placeIn(paint, ...(pointAt(positions, vertex) as [number, number, number])))];
-    });
-  });
-  faces.forEach((face, corner) => {
-    if (glides[face]) filled[0][corner] = filled[1][corner] = mixNumbers(filled[0][corner], filled[1][corner], mix);
-    else same = false;
-  });
-  filled.forEach((corners, side) => {
+  // Most faces share a paint, and a sculpt has thousands of faces.
+  const known = new Map<Paint | null, number[]>();
+  const numbersOf = (paint: Paint | null) =>
+    known.get(paint) ?? known.set(paint, paintNumbers(paint, pictures.indexOf(paint?.image ?? ""))).get(paint)!;
+  const placeOn = ({ paints, positions }: Coat, face: number, vertex: number) => {
+    const paint = paints[face];
+    if (paint?.image !== undefined) return uvAt(build, paint, face, vertex);
+    return placeIn(paint, positions[vertex * 3], positions[vertex * 3 + 1], positions[vertex * 3 + 2]);
+  };
+  const attributes: Record<string, { values: Float32Array; size: number }> = {};
+  const parts = ["A", "B"].map((side) => PAINT_PARTS.map(([name, size]) => (attributes[name + side] = { values: new Float32Array(faces.length * size), size })));
+  const fill = (side: number, corner: number, numbers: number[], place: number[]) => {
     let at = 0;
-    for (const [name, size] of PAINT_PARTS) {
-      const start = at;
-      attributes[name + "AB"[side]] = { values: corners.flatMap((numbers) => numbers.slice(start, start + size)), size };
-      at += size;
+    for (const { values, size } of parts[side]) {
+      for (let i = 0; i < size; i++, at++) values[corner * size + i] = at < numbers.length ? numbers[at] : place[at - numbers.length];
     }
+  };
+  let same = true;
+  let last = -1; // the corners of a face follow each other
+  let [before, after] = [[] as number[], [] as number[]];
+  let glides = true;
+  faces.forEach((face, corner) => {
+    const vertex = vertices[corner];
+    if (face !== last) {
+      last = face;
+      [before, after] = [numbersOf(from.paints[face]), numbersOf(to.paints[face])];
+      glides = alike(from.paints[face], to.paints[face]);
+      if (glides && before !== after) before = after = mixNumbers(before, after, mix);
+      if (!glides) same = false;
+    }
+    let [start, end]: number[][] = [placeOn(from, face, vertex), placeOn(to, face, vertex)];
+    if (glides) start = end = mixNumbers(start, end, mix);
+    fill(0, corner, before, start);
+    fill(1, corner, after, end);
   });
   return { attributes, blend: same ? 0 : mix };
 }
@@ -223,10 +235,11 @@ export function createModel(pixelRatio: number) {
     // A cage is not filled. On the way between two looks that goes for both, so that it never hides the surface inside it.
     const cages = ends.map((style) => cageFaces(build!, style.model));
     const hollow = cages[0].size + cages[1].size > 0 ? new Set([...cages[0], ...cages[1]]) : NO_FACES;
-    // Object Mode has no lines on a cage, nor on the surface a modifier makes of it.
-    const [plainFrom, plainTo] = ends.map((style, end) =>
-      style.mode === "edit" ? modifierFaces(build!, style.model) : cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : NO_FACES,
-    );
+    // The other modes have no lines on a cage, nor on the surface a modifier makes of it, nor on clay.
+    const [plainFrom, plainTo] = ends.map((style, end) => {
+      if (style.mode === "edit") return modifierFaces(build!, style.model);
+      return cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : clayFaces(build!, style.model);
+    });
     // Points and a selection are only in Edit Mode, so a look in Object Mode has no say in where they are.
     const [sayFrom, sayTo] = ends.map((style) => style.mode === "edit");
     const plain = !sayFrom ? plainTo : !sayTo ? plainFrom : new Set([...plainFrom].filter((face) => plainTo.has(face)));
@@ -252,25 +265,33 @@ export function createModel(pixelRatio: number) {
     const amountOf = (face: number) => selection.get(face) ?? 0;
     const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
 
-    const split = triangles(build, solid);
-    const normals = new Map(solid.map((face) => [face, faceNormal(build!.faces[face], positions)]));
-    const perCorner = split.face.flatMap((face) => [face, face, face]);
     // Shade Smooth: each corner gets the mean of the faces that meet there, so the light blends across them. On the way
     // between two shapes it goes from the one to the other: worked out on the way, a strip that opens would jump.
     const smooth = THREE.MathUtils.lerp(...(ends.map((style) => (build!.smooth?.includes(style.model) ? 1 : 0)) as [number, number]), mix);
     const [roundFrom, roundTo] = smooth > 0 ? ends.map((style) => roundsOf(style.model)) : [];
-    const normalAt = (face: number, corner: number) => {
+    const split = triangles(build, solid);
+    const normals = new Map(solid.map((face) => {
+      const normal = faceNormal(build!.faces[face], positions);
+      return [face, smooth > 0 ? unit(normal) : normal];
+    }));
+    const perCorner = split.face.flatMap((face) => [face, face, face]);
+    // The normal of each vertex part way. Worked out once: a vertex of a sculpt has six corners.
+    const means = roundFrom?.map((before, vertex) => unit(before.map((value, axis) => value * (1 - mix) + roundTo[vertex][axis] * mix)));
+    const facing = new Float32Array(perCorner.length * 3);
+    const places = new Float32Array(perCorner.length * 3);
+    perCorner.forEach((face, corner) => {
+      const vertex = split.index[corner];
       const flat = normals.get(face)!;
-      if (!roundFrom) return flat;
-      const [before, after] = [roundFrom, roundTo].map((round) => round[split.index[corner]]);
-      const mean = unit(before.map((value, axis) => value * (1 - mix) + after[axis] * mix));
-      return unit(flat).map((value, axis) => value * (1 - smooth) + mean[axis] * smooth);
-    };
+      for (let axis = 0; axis < 3; axis++) {
+        facing[corner * 3 + axis] = means ? flat[axis] * (1 - smooth) + means[vertex][axis] * smooth : flat[axis];
+        places[corner * 3 + axis] = positions[vertex * 3 + axis];
+      }
+    });
     // Each face has the paint of both shapes. A pattern lies on a shape as that shape is, not as the blend is.
     const coat = build.paints && paintAttributes(build, perCorner, split.index, { paints: coatsOf(look.model), positions: start }, { paints: coatsOf(to.model), positions: end }, mix);
     setAttributes(faces, {
-      position: { values: split.index.flatMap((vertex) => pointAt(positions, vertex)), size: 3 },
-      normal: { values: perCorner.flatMap(normalAt), size: 3 },
+      position: { values: places, size: 3 },
+      normal: { values: facing, size: 3 },
       selected: { values: perCorner.map(amountOf), size: 1 },
       ...coat?.attributes,
     });
