@@ -2863,3 +2863,185 @@ def _objects_in(context, path: str) -> set[str] | None:
             return set(source.objects)
     except (OSError, ValueError, RuntimeError):
         return None
+# Rules for lesson 1-01, about looking: which object is selected, whether anything was moved, and how
+# the 3D viewport looks at the scene. A view is not part of the scene. It belongs to the 3D viewport
+# whose Blearn tab the check was started from, so without a viewport the two view rules fail and say so.
+# They are worked out by `side_seen`, `view_problem` and `view_fill`, which take plain values.
+
+
+class View(NamedTuple):
+    """How a 3D viewport looks at the scene."""
+
+    kind: str  # "PERSP", "ORTHO" or "CAMERA"
+    rotation: object  # a Quaternion: it turns the direction to the eye from Z to where it is
+    location: Vector  # the point the view turns round
+    distance: float  # from the eye to that point
+    lens: float  # the focal length of the viewport, 50 mm in a new file
+    quad: bool  # whether the viewport is split into four views
+
+
+NO_VIEW = "This check needs the 3D viewport. Press Check my work in the Blearn tab of the 3D viewport"
+# The directions to the eye, in the words of View > Viewpoint.
+_SIDES = {
+    "front": (Vector((0, -1, 0)), "the front"),
+    "back": (Vector((0, 1, 0)), "the back"),
+    "right": (Vector((1, 0, 0)), "the right"),
+    "left": (Vector((-1, 0, 0)), "the left"),
+    "top": (Vector((0, 0, 1)), "the top"),
+    "bottom": (Vector((0, 0, -1)), "below"),
+}
+# Both sides of a viewport lens of 50 mm show 72 mm of its sensor, whether in perspective or not.
+_VIEW_SENSOR = 72.0
+
+
+def view_of(context) -> View | None:
+    """The view of the 3D viewport that the context is in, or None when it is in none."""
+    space = getattr(context, "space_data", None)
+    if space is None or space.type != "VIEW_3D" or space.region_3d is None:
+        return None
+    view = space.region_3d
+    return View(
+        kind=view.view_perspective,
+        rotation=view.view_rotation.copy(),
+        location=view.view_location.copy(),
+        distance=view.view_distance,
+        lens=space.lens,
+        quad=len(space.region_quadviews) > 0,
+    )
+
+
+def view_problem(view: View | None) -> str:
+    """Why this view has no side and no distance to judge, or ""."""
+    if view is None:
+        return NO_VIEW
+    if view.quad:
+        return "The viewport is split into four views"
+    if view.kind == "CAMERA":
+        return "The viewport looks through the camera"
+    return ""
+
+
+def side_seen(rotation, tolerance: float = 10.0) -> str | None:
+    """The side a view looks from, such as "front", or None when it looks from an angle.
+
+    `tolerance` is how many degrees the eye may be away from straight in front of that side.
+    """
+    eye = rotation.normalized() @ Vector((0, 0, 1))
+    for side, (direction, _words) in _SIDES.items():
+        if eye.angle(direction) <= math.radians(tolerance):
+            return side
+    return None
+
+
+def view_fill(radius: float, distance: float, lens: float) -> float:
+    """The share of the view's longer side that a ball of this radius takes up, in the middle of the view."""
+    if distance <= 0:
+        return math.inf
+    return 2 * radius * lens / (distance * _VIEW_SENSOR)
+
+
+def _selected(context) -> list:
+    layer = context.view_layer
+    return [obj for obj in layer.objects if obj.select_get(view_layer=layer) and obj.visible_get(view_layer=layer)]
+
+
+def _world_corners(obj) -> list[Vector]:
+    """The corners of the box round the object, in the world."""
+    return [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+
+
+def _span(points: list[Vector]) -> tuple[Vector, Vector]:
+    return Vector(map(min, zip(*points))), Vector(map(max, zip(*points)))
+
+
+def only_selected(context, name: str) -> Result:
+    """The object with this name must be selected, and nothing else.
+
+    A message never names the object, because finding it can be the exercise. Whether it is
+    also the active object makes no difference: a box select leaves none active.
+    """
+    wanted = context.scene.objects.get(name)
+    if wanted is None:
+        return False, "The object to select is not in this scene"
+    selected = _selected(context)
+    if not selected:
+        return False, "Nothing is selected"
+    if len(selected) > 1:
+        return False, f"{len(selected)} objects are selected, needs only one"
+    if selected[0] != wanted:
+        return False, f'"{selected[0].name}" is selected, and that is not the right object'
+    return OK
+
+
+def objects_in_place(context, places: dict, tolerance: float = 0.01) -> Result:
+    """Every named object must still fill the box it filled at the start.
+
+    `places` maps a name to the lowest and the highest corner of the box round the object, in the
+    world: {"Box": [[0, 0, 0], [1, 1, 1]]}. Moving, turning and resizing all change that box, in
+    Object Mode and in Edit Mode. While an object is missing, this says only that.
+    """
+    missing = [name for name in places if context.scene.objects.get(name) is None]
+    if missing:
+        return False, f"{_listed(missing)} {'is' if len(missing) == 1 else 'are'} not in this scene any more"
+    changed = []
+    for name, (low, high) in places.items():
+        found = _span(_world_corners(context.scene.objects[name]))
+        if not all(_close(list(a), list(b), tolerance) for a, b in zip(found, (low, high))):
+            changed.append(name)
+    if changed:
+        return False, f"{_listed(changed)} {'was' if len(changed) == 1 else 'were'} moved, turned or resized"
+    return OK
+
+
+def _listed(names: list[str]) -> str:
+    quoted = [f'"{name}"' for name in names]
+    return quoted[0] if len(quoted) == 1 else f"{', '.join(quoted[:-1])} and {quoted[-1]}"
+
+
+def view_from(context, side: str, tolerance: float = 10.0) -> Result:
+    """The 3D viewport must look at the scene straight from this side: front, back, left, right, top or bottom.
+
+    It may be `tolerance` degrees away from it. Whether the view is in perspective, how far it
+    is and what it looks at make no difference.
+    """
+    words = _SIDES[side][1]
+    view = view_of(context)
+    problem = view_problem(view)
+    if problem:
+        return False, problem
+    found = side_seen(view.rotation, tolerance)
+    if found == side:
+        return OK
+    seen = f"from {_SIDES[found][1]}" if found else "from an angle"
+    return False, f"The view looks {seen}, needs straight from {words}"
+
+
+def selection_fills_view(context, at_least: float = 0.25) -> Result:
+    """What is selected must be in the middle of the 3D viewport and large in it, as after Frame Selected.
+
+    The point the view turns round must lie inside the ball round the selection. That ball must
+    take up `at_least` of the view's longer side. Frame Selected leaves it at about 0.75, so
+    the default allows a view that is three times as far away.
+    """
+    view = view_of(context)
+    problem = view_problem(view)
+    if problem:
+        return False, problem
+    selected = _selected(context)
+    if not selected:
+        return False, "Nothing is selected"
+    low, high = _span([corner for obj in selected for corner in _world_corners(obj)])
+    radius = (high - low).length / 2
+    if (view.location - (low + high) / 2).length > radius + 1e-4:
+        return False, "What is selected is not in the middle of the view"
+    if view_fill(radius, view.distance, view.lens) < at_least:
+        return False, "What is selected is small in the view. The view is too far away"
+    return OK
+
+
+RULES |= {
+    "only_selected": only_selected,
+    "objects_in_place": objects_in_place,
+    "view_from": view_from,
+    "selection_fills_view": selection_fills_view,
+}

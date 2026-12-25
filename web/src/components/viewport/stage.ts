@@ -61,6 +61,11 @@ const ABOVE = new THREE.Vector3(0.5, 0.5, 1).normalize();
 const VIEW_DIRS: Record<View, THREE.Vector3> = {
   above: ABOVE,
   below: new THREE.Vector3(ABOVE.x, -ABOVE.y, ABOVE.z),
+  // Straight at one side, as Numpad 1, 3 and 7 look in Blender. Blender's -Y, the front, is +Z here.
+  front: new THREE.Vector3(0, 0, 1),
+  right: new THREE.Vector3(1, 0, 0),
+  // A camera exactly overhead has no upright. This little lean keeps Blender's Y pointing up on the screen.
+  top: new THREE.Vector3(0, 1, 0.001).normalize(),
 };
 
 /** The three.js side of the viewer. The padding of `host` is room the model stays out of. Throws if WebGL is unavailable. */

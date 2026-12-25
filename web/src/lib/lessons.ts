@@ -17,7 +17,7 @@ export interface Step {
   /** the object in `select` that is the active one, only in Object Mode */
   active?: string;
   /** where the camera starts; left out means from above */
-  view?: "below";
+  view?: Exclude<View, "above">;
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */

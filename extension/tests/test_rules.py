@@ -129,6 +129,10 @@ class RuleTests(unittest.TestCase):
                 "file_later_version": rules.file_later_version,
                 "file_beside": rules.file_beside,
                 "file_objects": rules.file_objects,
+                "only_selected": rules.only_selected,
+                "objects_in_place": rules.objects_in_place,
+                "view_from": rules.view_from,
+                "selection_fills_view": rules.selection_fills_view,
             },
         )
 
