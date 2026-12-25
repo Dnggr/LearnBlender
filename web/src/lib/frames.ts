@@ -1,7 +1,8 @@
 import { modelForStep } from "./hotspots";
 import type { Lesson } from "./lessons";
 
-export type Mode = "object" | "edit" | "paint" | "sculpt" | "pose" | "weight";
+/** "unity" is no mode of Blender: the learner works in Unity, and the picture is what they see there. */
+export type Mode = "object" | "edit" | "paint" | "sculpt" | "pose" | "weight" | "unity";
 /** What a click selects in Edit Mode: the 1, 2 and 3 keys. */
 export type SelectMode = "vertex" | "edge" | "face";
 /** Where the camera is. "front", "right" and "top" look straight at that side, as Blender's Numpad 1, 3 and 7 do. */
@@ -29,7 +30,7 @@ export interface Frame {
   clip?: string;
   /** whether the curves of the clip show too */
   graph?: true;
-  /** the bones of a rig are hidden: the goal and the exercise show a clip as a player sees it */
+  /** the bones of a rig are hidden: the goal, the exercise and a step in Unity show the model as a player sees it */
   noBones?: true;
 }
 
@@ -54,7 +55,7 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     ...(step?.closeup && { closeup: step.closeup }),
     ...(clip && { clip }),
     ...(clip && graph && { graph }),
-    ...(clip && stepId === null && { noBones: true as const }),
+    ...(((clip && stepId === null) || step?.mode === "unity") && { noBones: true as const }),
   };
 }
 

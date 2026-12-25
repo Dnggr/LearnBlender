@@ -33,7 +33,7 @@ const partHtml = (lesson: Lesson, hotspot: Hotspot, status: PlayerStatus = "play
 
 /** What this test looks for on a screen, and what is not text for the learner on this site. A new key must join one of them. */
 const SHOWN = {
-  lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "starter", "manual", "checks", "selfCheck", "hints", "cards"],
+  lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "starter", "manual", "checks", "selfCheck", "tickList", "hints", "cards"],
   goal: ["caption"],
   step: ["text", "key", "menu", "download"],
   hotspot: ["label", "how", "key", "menu", "make"],
@@ -42,6 +42,7 @@ const SHOWN = {
   check: ["label"],
   card: ["q", "a"],
   selfQuestion: ["ask", "fix"],
+  tick: ["see", "fix"],
 };
 // A `render` shows where the model does, and its label is the text of the picture there.
 const NOT_TEXT = {
@@ -55,6 +56,7 @@ const NOT_TEXT = {
   check: null,
   card: [],
   selfQuestion: [],
+  tick: [],
 };
 const expectKnown = (kind: keyof typeof SHOWN, value: object) => {
   const others = NOT_TEXT[kind];
@@ -79,6 +81,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     lesson.mistakes.forEach((mistake) => expectKnown("mistake", mistake));
     lesson.cards.forEach((card) => expectKnown("card", card));
     lesson.selfCheck?.forEach((question) => expectKnown("selfQuestion", question));
+    lesson.tickList?.forEach((entry) => expectKnown("tick", entry));
     lesson.hotspots.forEach((hotspot) => {
       expectKnown("hotspot", hotspot);
       hotspot.make?.forEach((action) => expectKnown("action", action));
@@ -118,6 +121,12 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     // An exercise that continues is about a model that came with the starter of the steps.
     expect(page.includes("don't load the starter again")).toBe(lesson.exerciseContinues === true);
     expect(page.includes("Get the starter")).toBe(lesson.starter !== undefined && !lesson.exerciseContinues && !lesson.exerciseFromNothing);
+  });
+
+  it("lists what to see in Unity, with the way out, only where the lesson ends there", () => {
+    const html = htmlOf(lesson, find("exercise"));
+    expect(words(html).includes("Look at it in Unity")).toBe(lesson.tickList !== undefined);
+    shows(html, lesson.tickList?.flatMap(({ see, fix }) => [see, fix]) ?? []);
   });
 
   it("asks what no check can see, only where the lesson has questions for it", () => {

@@ -1,0 +1,270 @@
+"""The rules of level 8: a prop that is ready for Unity, and what is inside the .fbx that the learner exported.
+
+The file is read again with the parser of Blender's own FBX add-on, so these rules see what Unity gets, whatever the
+learner clicked in the export window. The file must be in the folder of the open .blend.
+"""
+
+import os
+from functools import lru_cache
+
+from mathutils import Vector
+
+from . import rules
+from .rules import OK, Result
+
+# One second in an FBX file.
+SECOND = 46186158000
+# What an empty and an armature are in the file. A bone is a "LimbNode".
+OBJECT_KINDS = {"Mesh", "Null", "Root", "Camera", "Light"}
+
+
+class _File:
+    """What an .fbx holds, with sizes in meters."""
+
+    def __init__(self, path: str):
+        from io_scene_fbx import parse_fbx
+
+        root, _version = parse_fbx.parse(path)
+        parts = {part.id: part for part in root.elems}
+        # Everything in the file is in centimeters, times this.
+        self.unit = _settings(parts[b"GlobalSettings"]).get("UnitScaleFactor", [1.0])[0]
+        things = parts[b"Objects"].elems
+        names = {}
+        self.objects, self.bones = {}, []
+        for thing in things:
+            if thing.id != b"Model":
+                continue
+            name, kind = _name(thing), thing.props[2].decode()
+            names[thing.props[0]] = name
+            if kind == "LimbNode":
+                self.bones.append(name)
+            elif kind in OBJECT_KINDS:
+                settings = _settings(thing)
+                self.objects[name] = {
+                    "place": settings.get("Lcl Translation", [0.0] * 3),
+                    "turn": settings.get("Lcl Rotation", [0.0] * 3),
+                    "scale": settings.get("Lcl Scaling", [1.0] * 3),
+                    "size": None,
+                }
+        shapes = {thing.props[0]: thing for thing in things if thing.id == b"Geometry"}
+        for link in parts[b"Connections"].elems:
+            child, parent = link.props[1:3]
+            if child in shapes and names.get(parent) in self.objects:
+                self.objects[names[parent]]["size"] = self._size(shapes[child], self.objects[names[parent]]["scale"])
+        self.clips = {_name(thing): _settings(thing).get("LocalStop", [0])[0] / SECOND for thing in things if thing.id == b"AnimationStack"}
+
+    def _size(self, shape, scale) -> list[float]:
+        """The lengths of the box round a mesh along its own axes."""
+        points = next(part.props[0] for part in shape.elems if part.id == b"Vertices")
+        return [(max(points[axis::3]) - min(points[axis::3])) * abs(scale[axis]) * self.unit / 100 for axis in range(3)]
+
+
+def _name(thing) -> str:
+    return thing.props[1].split(b"\0")[0].decode("utf-8", "replace")
+
+
+def _settings(thing) -> dict[str, list]:
+    """The values in the settings of a part of the file."""
+    found = next((part for part in thing.elems if part.id == b"Properties70"), None)
+    return {line.props[0].decode(): list(line.props[4:]) for line in found.elems} if found else {}
+
+
+@lru_cache(maxsize=4)
+def _read(path: str, _changed: int, _bytes: int) -> _File:
+    return _File(path)
+
+
+def _file(context, file: str) -> tuple[_File | None, Result | None]:
+    """An exported file beside the open one, and why there is none to look at."""
+    path = context.blend_data.filepath
+    if not path:
+        return None, (False, rules._NEVER_SAVED)
+    found = rules._beside(path, file)
+    if not found:
+        return None, (False, rules._no_file_beside(path, file))
+    state = os.stat(found)
+    try:
+        return _read(found, state.st_mtime_ns, state.st_size), None
+    except Exception:  # half a file, or another kind of file with this name
+        return None, (False, f'"{file}" can\'t be read as an FBX file. Export it again')
+
+
+def no_fbx_to_judge(context, check: dict) -> bool:
+    """Whether a check about what is in an .fbx has none to look at. The check that it is there gives the advice then."""
+    return check["rule"] in FBX_RULES and "file" in check and _file(context, check["file"])[0] is None
+
+
+def _plain(number: float) -> str:
+    return f"{number:.2f}".rstrip("0").rstrip(".")
+
+
+def _bones(names) -> str:
+    return "1 bone" if len(names) == 1 else f"{len(names)} bones"
+
+
+def _listed(names) -> str:
+    return ", ".join(f'"{name}"' for name in names)
+
+
+def fbx_holds(context, file: str, objects: list[str]) -> Result:
+    """The file holds these objects and no others."""
+    found, problem = _file(context, file)
+    if problem:
+        return problem
+    missing = [name for name in objects if name not in found.objects]
+    if missing:
+        return False, f'{_listed(missing)} {"is" if len(missing) == 1 else "are"} not in "{file}"'
+    others = sorted(set(found.objects) - set(objects))
+    if others:
+        return False, f'"{file}" holds {_listed(others)} too'
+    return OK
+
+
+def fbx_scale(context, file: str) -> Result:
+    """No object in the file may have a scale of its own, and the file must say that 1 is one meter."""
+    found, problem = _file(context, file)
+    if problem:
+        return problem
+    for name, thing in found.objects.items():
+        wrong = [axis for axis in thing["scale"] if abs(axis - 1) > 0.001]
+        if wrong:
+            return False, f'"{name}" has the scale {_plain(wrong[0])} in "{file}", needs 1'
+    if abs(found.unit - 100) > 0.1:
+        return False, f'"{file}" makes everything {_plain(found.unit / 100)} times as big as it is in Blender'
+    return OK
+
+
+def fbx_straight(context, file: str) -> Result:
+    """No object in the file may be turned. By default Blender turns all of them by 90 degrees, because its Z axis is up."""
+    found, problem = _file(context, file)
+    if problem:
+        return problem
+    for name, thing in found.objects.items():
+        wrong = [(axis, by) for axis, by in zip("XYZ", thing["turn"]) if abs(by) > 0.05]
+        if wrong:
+            axis, by = wrong[0]
+            return False, f'"{name}" is turned by {_plain(by)}° round {axis} in "{file}", needs 0'
+    return OK
+
+
+def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02) -> Result:
+    """The object is as big in the file as it is now. If not, it was changed after the export."""
+    found, problem = _file(context, file)
+    if problem:
+        return problem
+    obj = context.scene.objects.get(name)
+    if obj is None:
+        return False, rules.not_a_mesh(context, name)
+    thing = found.objects.get(name)
+    if thing is None or thing["size"] is None:
+        return False, f'"{name}" is not in "{file}"'
+    # Sorted, because the axes in the file are others.
+    there, here = sorted(thing["size"]), sorted(obj.dimensions)
+    if all(abs(one - other) <= max(tolerance * other, 0.001) for one, other in zip(there, here)):
+        return OK
+    return False, f'"{name}" is {_plain(there[-1])} m long in "{file}", and {_plain(here[-1])} m now. Export it again'
+
+
+def fbx_bones(context, file: str, rig: str) -> Result:
+    """The file holds the bones that move the body, and no handles and no end bones."""
+    found, problem = _file(context, file)
+    if problem:
+        return problem
+    obj = context.scene.objects.get(rig)
+    if obj is None or obj.type != "ARMATURE":
+        return False, f'No armature named "{rig}" in this scene'
+    ends = [name for name in found.bones if name.endswith("_end") and name not in obj.data.bones]
+    if ends:
+        return False, f'"{file}" has {_bones(ends)} that you never made, such as "{ends[0]}"'
+    wanted = {bone.name for bone in obj.data.bones if bone.use_deform}
+    handles = [name for name in found.bones if name in obj.data.bones and name not in wanted]
+    if handles:
+        return False, f'"{file}" has {_bones(handles)} without a part of the body, such as "{handles[0]}"'
+    missing = sorted(wanted - set(found.bones))
+    if missing:
+        return False, f'"{missing[0]}" is not in "{file}". It has {len(found.bones)} of {len(wanted)} bones'
+    return OK
+
+
+def fbx_clips(context, file: str, rig: str, actions: list[str]) -> Result:
+    """The file holds these clips and no others, and each is as long as it is now."""
+    found, problem = _file(context, file)
+    if problem:
+        return problem
+    # Blender writes the name of the object and a line before the name of the action.
+    clips = {name.removeprefix(f"{rig}|"): seconds for name, seconds in found.clips.items()}
+    missing = [name for name in actions if name not in clips]
+    if missing:
+        there = f"It has {_listed(sorted(clips))}" if clips else "It has no clips at all"
+        return False, f'{_listed(missing)} {"is" if len(missing) == 1 else "are"} not in "{file}". {there}'
+    others = sorted(set(clips) - set(actions))
+    if others:
+        return False, f'"{file}" has {_listed(others)} too'
+    render = context.scene.render
+    for name in actions:
+        action = context.blend_data.actions.get(name)
+        if action is None:
+            return False, f'There is no action named "{name}" in this file'
+        frames = action.frame_range[1] - action.frame_range[0]
+        there = clips[name] * render.fps / render.fps_base
+        if abs(frames - there) > 0.5:
+            return False, f'"{name}" is {round(there) + 1} frames long in "{file}", and {round(frames) + 1} now. Export it again'
+    return OK
+
+
+def pivot_below(context, name: str, tolerance: float = 0.02) -> Result:
+    """The object is at the middle of the world, and its origin is at the middle of its underside. A game puts it there."""
+    missing = rules.not_a_mesh(context, name)
+    if missing:
+        return False, missing
+    obj = context.scene.objects[name]
+    if obj.location.length > 0.001:
+        x, y, z = obj.location
+        return False, f'"{name}" is at ({x:.2f}, {y:.2f}, {z:.2f}), needs (0, 0, 0)'
+    corners = [obj.matrix_world.to_3x3() @ Vector(corner) for corner in obj.bound_box]
+    low = min(corner.z for corner in corners)
+    big = max(obj.dimensions)
+    if abs(low) > tolerance * big:
+        return False, f'The origin of "{name}" is {abs(low):.2f} m {"above" if low < 0 else "below"} its underside'
+    for axis, side in ((0, "X"), (1, "Y")):
+        middle = (min(corner[axis] for corner in corners) + max(corner[axis] for corner in corners)) / 2
+        if abs(middle) > max(tolerance * big, 0.05 * obj.dimensions[axis]):
+            return False, f'The origin of "{name}" is {abs(middle):.2f} m from its middle along {side}'
+    return OK
+
+
+def looks_front(context, name: str, material: str) -> Result:
+    """The faces with this material must look to the front, against the Y axis. Unity makes that its forward."""
+    missing = rules.not_a_mesh(context, name)
+    if missing:
+        return False, missing
+    obj = context.scene.objects[name]
+    slots = [number for number, slot in enumerate(obj.material_slots) if slot.material and slot.material.name == material]
+    if obj.mode == "EDIT":
+        obj.update_from_editmode()
+    faces = [face for face in obj.data.polygons if face.material_index in slots]
+    if not faces:
+        return False, f'No face of "{name}" has a material named "{material}"'
+    way = obj.matrix_world.to_3x3().inverted_safe().transposed() @ sum((face.normal * face.area for face in faces), Vector())
+    sides = {"to the front": (0, -1, 0), "to the back": (0, 1, 0), "to the right": (1, 0, 0), "to the left": (-1, 0, 0), "up": (0, 0, 1), "down": (0, 0, -1)}
+    if way.length < 1e-6:
+        return False, f'The faces with "{material}" look in opposite directions'
+    if way.normalized().dot(Vector(sides["to the front"])) > 0.985:
+        return OK
+    nearest = max(sides, key=lambda side: way.dot(Vector(sides[side])))
+    if nearest == "to the front":
+        return False, f'The faces with "{material}" look a little past the front'
+    return False, f'The faces with "{material}" look {nearest}, seen with Numpad 1'
+
+
+FBX_RULES = {
+    "fbx_holds": fbx_holds,
+    "fbx_scale": fbx_scale,
+    "fbx_straight": fbx_straight,
+    "fbx_same_size": fbx_same_size,
+    "fbx_bones": fbx_bones,
+    "fbx_clips": fbx_clips,
+    "pivot_below": pivot_below,
+    "looks_front": looks_front,
+}
+rules.RULES |= FBX_RULES

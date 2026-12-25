@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (50 in all now; levels 1 to 7 are complete):
+Lessons (51 in all now; levels 1 to 7 are complete, level 8 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -101,6 +101,7 @@ Lessons (50 in all now; levels 1 to 7 are complete):
 - [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
 - [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
 - [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 8 steps, 12 checks
+- [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, 9 steps, 6 checks, 4 ticks for Unity
 
 Viewer:
 
@@ -497,5 +498,12 @@ Lesson 7-08, project:
 - [ ] The icon beside the name Idle opens a list with four clips
 - [ ] Purge Unused Data removes RigAction after its shield is off
 - [ ] A file with four own clips passes 12 of 12
+
+Lesson 8-01, FBX export:
+
+- [ ] The export window shows Selected Objects on its right side
+- [ ] The brazier stands on the ground in Unity
+- [ ] Unity shows about -90 and 100 in Transform
+- [ ] Your own brazier passes 6 of 6
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

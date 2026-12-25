@@ -1,6 +1,7 @@
 """Runs the checks of one lesson against the current scene."""
 
 from .animation_rules import nothing_to_judge
+from .fbx_rules import no_fbx_to_judge
 from .rig_rules import no_armature
 from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not_a_mesh
 
@@ -41,7 +42,7 @@ def _hint(context, check: dict) -> str:
     if no_file_to_judge(context, check):
         # The same for a check about a file that is not there to look at.
         return ""
-    if nothing_to_judge(context, check):
+    if nothing_to_judge(context, check) or no_fbx_to_judge(context, check):
         return ""
     if check["rule"] not in ABOUT_A_NAME:
         # `other` is the object that a rule compares `name` with, and `names` is a list of them.

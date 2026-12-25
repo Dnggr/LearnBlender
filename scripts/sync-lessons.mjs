@@ -22,12 +22,16 @@ const MAX_ACTIONS = 5;
 /** What a shape or a group of faces in a build.json can be called. */
 const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
 /** The modes a step or an action can be in. */
-const MODES = ["object", "edit", "paint", "sculpt", "pose", "weight"];
+const MODES = ["object", "edit", "paint", "sculpt", "pose", "weight", "unity"];
 /** The modes in which a brush works and nothing is selected. */
 const BRUSH_MODES = ["paint", "sculpt"];
+/** Not a mode of Blender: the learner works in Unity, where the site shows nothing as selected. */
+const UNITY = "unity";
+/** The modes in which a step has nothing to select. */
+const BARE_MODES = [...BRUSH_MODES, UNITY];
 /** The modes that need a rig. In them, and in Edit Mode of a build with a rig, a step selects bones. */
 const RIG_MODES = ["pose", "weight"];
-const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode", pose: "Pose Mode", weight: "Weight Paint" };
+const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode", pose: "Pose Mode", weight: "Weight Paint", unity: "Unity" };
 /** What a click can select in Edit Mode. */
 const SELECT_MODES = ["vertex", "edge", "face"];
 /** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
@@ -148,7 +152,7 @@ export function validateLesson(lesson) {
       problems.push(`${where}view must be one of: ${STEP_VIEWS.join(", ")}`);
     }
     if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
-    if (step?.download !== undefined && !isFileName(step.download, ".png")) problems.push(`${where}download must be a .png file name`);
+    if (step?.download !== undefined && ![".png", ".cs"].some((kind) => isFileName(step.download, kind))) problems.push(`${where}download must be a .png or .cs file name`);
     optionalRender(step?.render, `${where}render`);
     optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
@@ -197,6 +201,14 @@ export function validateLesson(lesson) {
   if (lesson.selfCheck !== undefined) {
     if (!Array.isArray(lesson.selfCheck) || lesson.selfCheck.length < 4 || lesson.selfCheck.length > 5) problems.push("selfCheck must have 4 or 5 questions, or be left out");
     else lesson.selfCheck.forEach((question, index) => requireText(question, `selfCheck[${index}].`, ["ask", "fix"]));
+  }
+  if (lesson.tickList !== undefined) {
+    if (!Array.isArray(lesson.tickList) || lesson.tickList.length < 3 || lesson.tickList.length > 8) problems.push("tickList must have 3 to 8 entries, or be left out");
+    else {
+      lesson.tickList.forEach((entry, index) => requireText(entry, `tickList[${index}].`, ["see", "fix"]));
+      // The site remembers a tick by its text.
+      if (new Set(lesson.tickList.map((entry) => entry?.see)).size < lesson.tickList.length) problems.push("tickList has the same text twice");
+    }
   }
   if (!Array.isArray(lesson.hints) || lesson.hints.length !== 3 || !lesson.hints.every(isText)) {
     problems.push("hints must have exactly 3 entries of non-empty text");
@@ -637,13 +649,13 @@ export function validateLessonBuild(lesson, build) {
     requireClip(step.clip, step.model, `${where}clip`, step.graph);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
-    if (step.selectMode !== undefined && ["object", ...BRUSH_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
+    if (step.selectMode !== undefined && ["object", ...BARE_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
-    if (["edit", ...BRUSH_MODES, ...RIG_MODES].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
+    if (["edit", ...BARE_MODES, ...RIG_MODES].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
     if (step.mode === "object") requireObjects(step, where, "");
     requireRig(step.mode, step.model, step.select, where);
     if (step.select === undefined) continue;
-    if (BRUSH_MODES.includes(step.mode)) {
+    if (BARE_MODES.includes(step.mode)) {
       problems.push(`${where}select has no meaning in ${MODE_NAMES[step.mode]}`);
     } else if (step.mode === "object") {
       if (objects.length === 0) problems.push(`${where}select has no meaning in Object Mode, because build.json names no objects`);
@@ -676,7 +688,7 @@ export function validateLessonBuild(lesson, build) {
       // A selection that is kept may not turn into a modifier's part in another shape either.
       if (action.model !== undefined || action.select !== undefined) refuseMade(select, `${where}make[${index}].select`, model);
       if (action.selectMode !== undefined && mode !== "edit") problems.push(`${where}make[${index}].selectMode has no meaning in ${MODE_NAMES[mode]}`);
-      if (action.select?.length && BRUSH_MODES.includes(mode)) problems.push(`${where}make[${index}].select has no meaning in ${MODE_NAMES[mode]}`);
+      if (action.select?.length && BARE_MODES.includes(mode)) problems.push(`${where}make[${index}].select has no meaning in ${MODE_NAMES[mode]}`);
       if (usesSelectModes && selectMode === undefined && mode === "edit" && !toldMissing) {
         problems.push(`${where}make[${index}].${missing}`);
         toldMissing = true;

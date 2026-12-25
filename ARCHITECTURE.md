@@ -87,6 +87,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then shows it in the viewer, without numbers.
 - `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
 - `selfCheck` is optional and has 4 or 5 yes/no questions about how the exercise looks, which no check can measure: `{ "ask": "…?", "fix": "what to do after a No" }`. The site shows them under the hints (`SelfCheck.tsx`). The learner pastes or picks a picture of their own work and sees it beside the model of the lesson. The picture stays in the browser, and the answers are not kept.
+- `tickList` is optional and has 3 to 8 things that the learner must see in Unity, where the extension cannot look: `{ "see": "It stands on the ground.", "fix": "what to do when not" }`. The site shows them under the hints (`TickList.tsx`) and remembers the ticks in the browser, by their text. They do not count for passing the lesson.
 - `starter` is a file name inside `lessons/assets/<id>/`.
 - `exerciseContinues: true` says that the exercise goes on in the file of the steps, on a model that came with the starter. Your turn then says not to load the starter again, because a second one gets names such as `Crate.001`, which the checks don't look at. Leave it out when the exercise starts in a new file. The extension ignores it.
 - `exerciseFromNothing: true` says that the exercise starts from an empty file, in a lesson whose steps have a starter. Your turn then doesn't mention the starter.
@@ -318,6 +319,14 @@ Blender coordinates, in metres:
 - The clips of the fighter come from `solutions/acting.py`: poses at frames, as the learner sets them. `rigging.export_rig` plays them and keeps the shapes that the viewer needs. In the goal and in the exercise, a clip shows without bones (`noBones` in `web/src/lib/frames.ts`).
 - The rules are in `extension/blearn/animation_rules.py`. They read the curves of an action and never change the frame of the scene. Blender 5 keeps the curves in a slot of a layer (`strip.channelbag(slot)`), and `Action.fcurves` is gone.
 
+## Into Unity: level 8
+
+- The rules are in `extension/blearn/fbx_rules.py`. They open the exported `.fbx` in the folder of the `.blend` with the parser of Blender's own FBX add-on (`io_scene_fbx.parse_fbx`), so they see what Unity gets. An `.fbx` is read once and kept until it changes. While there is no file, only `file_beside` gives advice.
+- What Blender writes with its first settings: each object has the scale 100 and is turned by -90 degrees round X. "FBX All" removes the first, "Apply Transform" the second. "Apply Transform" is not for a rig: Blender says so in its own text.
+- `solutions/shipping.py` has the export settings of the lessons (`PROP`, `RIGGED`), a folder for real exports in the proofs, and `export` for the shapes of a scene with several objects. An object that is missing in a shape is folded to a point.
+- A step in Unity has `mode: "unity"`. The site then shows the word Unity in place of the mode, and hides bones. Such a step has no `select`.
+- Unity itself was never run for these lessons. The names in its windows come from Unity's manual.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
@@ -390,7 +399,7 @@ A paint can also be a picture laid on the model with a UV map:
 - `paint_of(material, obj, image="bricks", uv="cube")` reads the paint of an Image Texture that is wired to Base Color. A picture goes on outside the square, as with Extension Repeat.
 - Between two paints with the same picture and different maps the picture glides over the model. Another picture fades in.
 - The pictures that lessons use are drawn by `solutions/pictures.py`, so they are the project's own. `write_png` writes a file for the learner, and leaves the file alone when it has the same pixels.
-- `steps[].download` is the name of a `.png` in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
+- `steps[].download` is the name of a `.png`, or of a `.cs` script for Unity, in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
 
 ### Several objects
 
@@ -560,6 +569,7 @@ Everything is in `localStorage`. Missing, corrupt or blocked storage reads as em
 | `blearn:progress:v1` | Passed lessons, by lesson id |
 | `blearn:srs:v1` | The review deck, by card |
 | `blearn:step:v1` | The place each lesson was left at, by lesson id: a step id, or `start`, `mistakes`, `exercise` or `review`. A place the lesson no longer has is ignored |
+| `blearn:ticks:v1` | What is ticked in the Unity list of each lesson, by its text |
 | `blearn:tapped:v1` | There once a number on a model was tapped |
 
 ## Result link

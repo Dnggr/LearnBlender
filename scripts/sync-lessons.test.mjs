@@ -64,6 +64,15 @@ test("validateLesson wants 4 or 5 questions with an ask and a fix in a self-chec
   assert.match(problemsOf([question, question, question, { ask: "Is it?" }])[0], /selfCheck\[3\]\.fix/);
 });
 
+test("validateLesson wants 3 to 8 different entries with a see and a fix in a tick list", () => {
+  const entries = (count) => Array.from({ length: count }, (_, index) => ({ see: `Thing ${index} is there.`, fix: "Do it again." }));
+  const problemsOf = (tickList) => validateLesson({ ...realLesson(), tickList });
+  for (const count of [3, 8]) assert.deepEqual(problemsOf(entries(count)), []);
+  for (const wrong of [[], entries(2), entries(9), "yes"]) assert.match(problemsOf(wrong)[0], /tickList must have 3 to 8/);
+  assert.match(problemsOf([...entries(3), { see: "It moves." }])[0], /tickList\[3\]\.fix/);
+  assert.match(problemsOf([...entries(3), entries(1)[0]])[0], /same text twice/);
+});
+
 test("validateLesson reports hints that are not exactly 3", () => {
   for (const hints of [["one", "two"], ["1", "2", "3", "4"], undefined]) {
     const problems = validateLesson({ ...realLesson(), hints });
@@ -519,6 +528,7 @@ test("validateLessonBuild reports a selection that the select mode can't hold", 
     ["an action after face mode", (lesson) => { lesson.hotspots[1].make[1].selectMode = "face"; lesson.hotspots[1].make[3].select = ["foot_edge"]; }, /hotspot "leg": make\[3\]\.select.*"foot_edge"/],
     ["a select mode in Object Mode", (lesson) => { lesson.steps[0].selectMode = "face"; }, /step "s1": selectMode has no meaning in Object Mode/],
     ["a selection in Texture Paint", (lesson) => { Object.assign(lesson.steps[0], { mode: "paint", select: ["feet"] }); }, /step "s1": select has no meaning in Texture Paint/],
+    ["a selection in Unity", (lesson) => { Object.assign(lesson.steps[0], { mode: "unity", select: ["feet"] }); }, /step "[^"]+": select has no meaning in Unity$/],
     ["a selection in Sculpt Mode", (lesson) => { Object.assign(lesson.steps[0], { mode: "sculpt", select: ["feet"] }); }, /step "s1": select has no meaning in Sculpt Mode/],
     ["a select mode in Texture Paint", (lesson) => { Object.assign(lesson.steps[0], { mode: "paint", selectMode: "face" }); }, /step "s1": selectMode has no meaning in Texture Paint/],
     ["an action's select mode before Edit Mode", (lesson) => { delete lesson.hotspots[1].make[0].mode; lesson.hotspots[1].make[0].selectMode = "face"; }, /hotspot "leg": make\[0\]\.selectMode has no meaning in Object Mode/],
@@ -804,7 +814,7 @@ test("syncLessons copies a picture that a step lets the learner download, and sa
   assert.deepEqual(fs.readdirSync(web).sort(), ["bricks.png", "build.json"]);
   assert.deepEqual(fs.readFileSync(path.join(web, "bricks.png")), picture);
   writeLesson(root, { steps: [{ ...first, download: "../bricks.png" }, ...rest] });
-  assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png file name/);
+  assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png or \.cs file name/);
 });
 
 test("syncLessons copies the renders that a lesson shows, and says when one is not there", (t) => {

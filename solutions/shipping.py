@@ -1,0 +1,120 @@
+"""What the solution scripts of level 8 share: props on their way to Unity, their shapes for the site and real exports."""
+
+import contextlib
+import io
+import shutil
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+import animating
+import common
+import studio
+
+# The settings of the export window that lesson 8-02 saves as a preset for props.
+PROP = {"apply_scale_options": "FBX_SCALE_ALL", "bake_space_transform": True}
+# Those of lesson 8-03, for a body with bones.
+RIGGED = {"apply_scale_options": "FBX_SCALE_ALL", "object_types": {"ARMATURE", "MESH"}, "use_armature_deform_only": True, "add_leaf_bones": False}
+ORIGIN = {"color": "#F0A030", "roughness": 1}
+
+
+def add_origin(obj, size=0.045):
+    """A small mark where the origin of an object is, as Blender's orange point."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=size)
+    mark = animating.made("Origin", bm, ORIGIN)
+    mark.location = obj.matrix_world.translation
+    return mark
+
+
+def export(path: Path, stages: dict, parts: dict, paints: dict, slots: dict | None = None, shown: tuple = (), apart=None):
+    """Writes the build.json of a lesson with several objects.
+
+    `stages` maps a shape to a function that builds the scene. `parts` maps a group to the name of its object, or to a
+    name and a function that says for a face, in the axes of the object, whether it is in the group. The first group that
+    fits a face gets it. An object that is not in a scene is folded to a point. `paints` maps a group to its color.
+    """
+    named = {group: part if isinstance(part, tuple) else (part, None) for group, part in parts.items()}
+    order = list(dict.fromkeys(name for name, _test in named.values()))
+    meshes, scenes = {}, {}
+    for shape, make in stages.items():
+        common.reset_scene()
+        make()
+        bpy.context.view_layer.update()
+        scenes[shape] = {}
+        for name in order:
+            obj = bpy.context.scene.objects.get(name)
+            if obj is None:
+                continue
+            faces = [tuple(face.vertices) for face in obj.data.polygons]
+            looks = [(Vector(face.center), Vector(face.normal), face.material_index) for face in obj.data.polygons]
+            if meshes.setdefault(name, (faces, looks))[0] != faces:
+                common.fail(f"{name} has other faces in {shape}")
+            scenes[shape][name] = [tuple(obj.matrix_world @ vert.co) for vert in obj.data.vertices]
+    if missing := [name for name in order if name not in meshes]:
+        common.fail(f"{missing} is in no scene")
+    faces, groups, first = [], {group: [] for group in named}, 0
+    placed = {shape: [] for shape in stages}
+    for name in order:
+        sides, looks = meshes[name]
+        for side, look in zip(sides, looks):
+            group = next((group for group, (owner, test) in named.items() if owner == name and (test is None or test(*look))), None)
+            if group is None:
+                common.fail(f"a face of {name} is in no group: {look}")
+            groups[group].append(len(faces))
+            faces.append(tuple(first + vertex for vertex in side))
+        count = max(max(side) for side in sides) + 1
+        first += count
+        for shape, there in scenes.items():
+            placed[shape] += there.get(name, [(0.0, 0.0, 0.0)] * count)
+    common.reset_scene()
+    mesh = bpy.data.meshes.new("Props")
+    mesh.from_pydata(placed[next(iter(placed))], [], faces)
+    whole = [group for group, (owner, _test) in named.items() if sum(owner == other for other, _ in named.values()) == 1]
+    looks = {group: {"color": paint["color"], "metallic": paint.get("metallic", 0), "roughness": paint.get("roughness", 0.7)} for group, paint in paints.items()}
+    common.export_build(path, mesh, placed, groups, objects=whole or None, paints={shape: looks for shape in placed}, apart=apart)
+
+
+def crate(name="Test Crate", size=0.5, place=(0, 0)):
+    bm = bmesh.new()
+    animating.box(bm, (-size / 2, -size / 2, 0), (size / 2, size / 2, size))
+    obj = animating.made(name, bm, {"color": "#8A5A32"})
+    obj.location = (*place, 0)
+    return obj
+
+
+@contextmanager
+def folder():
+    """A new folder for the .blend and the .fbx of a proof. It gives a function that saves and exports.
+
+    That function gets the name of the .fbx, the objects to select and the settings of the export window.
+    """
+    where = Path(tempfile.mkdtemp(prefix="blearn-"))
+
+    def ship(file: str | None, only: list | None = None, **settings):
+        for old in where.glob("*.fbx"):
+            old.unlink()
+        bpy.ops.wm.save_as_mainfile(filepath=str(where / "work.blend"))
+        if file is None:
+            return
+        for obj in bpy.context.scene.objects:
+            obj.select_set(only is None or obj.name in only)
+        with contextlib.redirect_stdout(io.StringIO()):
+            bpy.ops.export_scene.fbx(filepath=str(where / file), use_selection=only is not None, **settings)
+
+    try:
+        yield ship
+    finally:
+        shutil.rmtree(where)
+
+
+def brazier(times=(1, 1, 1)):
+    """The brazier of the level 2 project with its origin under it, `times` as big along each axis."""
+    obj = studio.add_brazier()
+    for vert in obj.data.vertices:
+        vert.co = [value * by for value, by in zip(vert.co, times)]
+    return obj

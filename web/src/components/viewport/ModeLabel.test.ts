@@ -8,6 +8,7 @@ it("ModeLabel names the mode as Blender does", () => {
   expect(renderToStaticMarkup(createElement(ModeLabel, { mode: "edit" }))).toBe("Edit Mode");
   expect(renderToStaticMarkup(createElement(ModeLabel, { mode: "paint" }))).toBe("Texture Paint");
   expect(renderToStaticMarkup(createElement(ModeLabel, { mode: "sculpt" }))).toBe("Sculpt Mode");
+  expect(renderToStaticMarkup(createElement(ModeLabel, { mode: "unity" }))).toBe("Unity");
   expect(renderToStaticMarkup(createElement(ModeLabel, { mode: "pose" }))).toBe("Pose Mode");
   expect(renderToStaticMarkup(createElement(ModeLabel, { mode: "weight" }))).toBe("Weight Paint");
 });

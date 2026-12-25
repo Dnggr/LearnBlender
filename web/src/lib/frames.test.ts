@@ -131,6 +131,8 @@ describe("a frame with a clip", () => {
     expect(frameForStep(moving, moving.steps[1].id)).toMatchObject({ clip: "hop" });
     expect(frameForStep(moving, moving.steps[1].id)).not.toHaveProperty("graph");
     expect(frameForStep(moving, moving.steps[1].id)).not.toHaveProperty("noBones");
+    const inUnity = { ...moving, steps: moving.steps.map((step) => ({ ...step, mode: "unity" as const })) };
+    expect(frameForStep(inUnity, moving.steps[1].id)).toMatchObject({ mode: "unity", noBones: true });
     expect(frameForStep(moving, moving.steps[0].id)).not.toHaveProperty("clip");
     expect(exerciseFrame(moving)).toMatchObject({ clip: "ride", noBones: true });
   });

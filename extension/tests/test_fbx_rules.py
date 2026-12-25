@@ -1,0 +1,161 @@
+"""Tests of the rules about what an exported .fbx holds. Every file is written by Blender's own export."""
+
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix
+
+import scenes
+from blearn import checker
+
+CLEAN = {"apply_scale_options": "FBX_SCALE_ALL", "bake_space_transform": True}
+RIGGED = {"apply_scale_options": "FBX_SCALE_ALL", "add_leaf_bones": False, "use_armature_deform_only": True}
+
+
+def chest():
+    """A box with its origin under it. The face at the front has the material "Lock"."""
+    box = scenes.make_box(size=(0.9, 0.6, 0.5), name="Chest")
+    box.data.transform(Matrix.Translation((0, 0, 0.25 - box.location.z)))
+    box.location = (0, 0, 0)
+    for name in ("Wood", "Lock"):
+        box.data.materials.append(bpy.data.materials.new(name))
+    for face in box.data.polygons:
+        face.material_index = int(face.normal.y < -0.9)
+    bpy.context.view_layer.update()
+    return box
+
+
+def fighter():
+    """Two bones that move a box, a handle that moves nothing, and two clips."""
+    data = bpy.data.armatures.new("Rig")
+    rig = bpy.data.objects.new("Rig", data)
+    bpy.context.scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for name, low, high in (("Hips", 0, 1), ("Chest", 1, 2), ("Look", 3, 3.2)):
+        bone = data.edit_bones.new(name)
+        bone.head, bone.tail = (0, 0, low), (0, 0, high)
+    data.edit_bones["Chest"].parent = data.edit_bones["Hips"]
+    data.edit_bones["Look"].use_deform = False
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for name, last in (("Idle", 25), ("Walk", 13)):
+        rig.animation_data_create().action = None
+        for frame in (1, last):
+            rig.pose.bones["Hips"].location.x = frame / 100
+            rig.pose.bones["Hips"].keyframe_insert("location", frame=frame)
+        rig.animation_data.action.name = name
+        rig.animation_data.action.use_fake_user = True
+    return rig
+
+
+class FbxRuleTests(unittest.TestCase):
+    def setUp(self):
+        scenes.reset()
+        self.folder = Path(tempfile.mkdtemp(prefix="blearn-"))
+        self.addCleanup(shutil.rmtree, self.folder)
+
+    def save(self):
+        bpy.ops.wm.save_as_mainfile(filepath=str(self.folder / "work.blend"))
+
+    def export(self, **options):
+        bpy.ops.export_scene.fbx(filepath=str(self.folder / "prop.fbx"), **options)
+
+    def check(self, rule, detail="", hint="Do this.", **options):
+        [result] = checker.run_checks(bpy.context, {"checks": [{"rule": rule, "label": "", "hint": "Do this.", **options}]})
+        self.assertEqual((result["ok"], result["detail"]), (not detail, detail))
+        if detail:
+            self.assertEqual(result["hint"], hint)
+
+    def test_without_a_file_only_its_own_check_gives_advice(self):
+        chest()
+        self.check("fbx_scale", "This file was never saved, so it has no name yet", hint="", file="prop.fbx")
+        self.save()
+        missing = f'No file named "prop.fbx" in the folder "{self.folder.name}", where the open file is'
+        self.check("fbx_scale", missing, hint="", file="prop.fbx")
+        self.check("file_beside", missing, file="prop.fbx")
+        (self.folder / "prop.fbx").write_text("a letter")
+        self.check("fbx_scale", '"prop.fbx" can\'t be read as an FBX file. Export it again', hint="", file="prop.fbx")
+
+    def test_what_is_in_the_file(self):
+        chest()
+        scenes.make_box(size=(2, 2, 2), name="Cube")
+        self.save()
+        self.export()
+        self.check("fbx_holds", '"prop.fbx" holds "Cube" too', file="prop.fbx", objects=["Chest"])
+        self.check("fbx_holds", file="prop.fbx", objects=["Chest", "Cube"])
+        self.check("fbx_holds", '"Sword" is not in "prop.fbx"', file="prop.fbx", objects=["Chest", "Sword"])
+
+    def test_scale_and_turn_of_each_way_to_export(self):
+        chest()
+        self.save()
+        self.export()
+        self.check("fbx_scale", '"Chest" has the scale 100 in "prop.fbx", needs 1', file="prop.fbx")
+        self.check("fbx_straight", '"Chest" is turned by -90° round X in "prop.fbx", needs 0', file="prop.fbx")
+        self.export(apply_scale_options="FBX_SCALE_ALL")
+        self.check("fbx_scale", file="prop.fbx")
+        self.check("fbx_straight", '"Chest" is turned by -90° round X in "prop.fbx", needs 0', file="prop.fbx")
+        self.export(**CLEAN)
+        self.check("fbx_scale", file="prop.fbx")
+        self.check("fbx_straight", file="prop.fbx")
+        self.export(**CLEAN | {"global_scale": 0.01})
+        self.check("fbx_scale", '"prop.fbx" makes everything 0.01 times as big as it is in Blender', file="prop.fbx")
+
+    def test_the_size_in_the_file_is_the_size_now(self):
+        obj = chest()
+        self.save()
+        for options in ({}, CLEAN, {"apply_scale_options": "FBX_SCALE_UNITS"}):
+            self.export(**options)
+            self.check("fbx_same_size", file="prop.fbx", name="Chest")
+        obj.scale = (2, 2, 2)
+        bpy.context.view_layer.update()
+        self.check("fbx_same_size", '"Chest" is 0.9 m long in "prop.fbx", and 1.8 m now. Export it again', file="prop.fbx", name="Chest")
+        self.check("fbx_same_size", 'No object named "Sword" in this scene', hint="", file="prop.fbx", name="Sword")
+
+    def test_bones(self):
+        fighter()
+        self.save()
+        self.export()
+        self.check("fbx_bones", '"prop.fbx" has 2 bones that you never made, such as "Chest_end"', file="prop.fbx", rig="Rig")
+        self.export(add_leaf_bones=False)
+        self.check("fbx_bones", '"prop.fbx" has 1 bone without a part of the body, such as "Look"', file="prop.fbx", rig="Rig")
+        self.export(**RIGGED)
+        self.check("fbx_bones", file="prop.fbx", rig="Rig")
+
+    def test_clips(self):
+        rig = fighter()
+        self.save()
+        both = {"file": "prop.fbx", "rig": "Rig", "actions": ["Idle", "Walk"]}
+        self.export(**RIGGED)
+        self.check("fbx_clips", **both)
+        self.check("fbx_clips", '"prop.fbx" has "Walk" too', **{**both, "actions": ["Idle"]})
+        self.check("fbx_clips", '"Hit" is not in "prop.fbx". It has "Idle", "Walk"', **{**both, "actions": ["Idle", "Walk", "Hit"]})
+        rig.animation_data.action = bpy.data.actions["Walk"]
+        rig.pose.bones["Hips"].keyframe_insert("location", frame=20)
+        self.check("fbx_clips", '"Walk" is 13 frames long in "prop.fbx", and 20 now. Export it again', **both)
+        self.export(**RIGGED, bake_anim=False)
+        self.check("fbx_clips", '"Idle", "Walk" are not in "prop.fbx". It has no clips at all', **both)
+
+    def test_the_origin_is_under_the_object(self):
+        obj = chest()
+        self.check("pivot_below", name="Chest")
+        obj.location = (1, 0, 0)
+        self.check("pivot_below", '"Chest" is at (1.00, 0.00, 0.00), needs (0, 0, 0)', name="Chest")
+        obj.location = (0, 0, 0)
+        obj.data.transform(Matrix.Translation((0, 0, -0.25)))
+        bpy.context.view_layer.update()
+        self.check("pivot_below", 'The origin of "Chest" is 0.25 m above its underside', name="Chest")
+        obj.data.transform(Matrix.Translation((0.3, 0, 0.25)))
+        bpy.context.view_layer.update()
+        self.check("pivot_below", 'The origin of "Chest" is 0.30 m from its middle along X', name="Chest")
+
+    def test_the_front(self):
+        obj = chest()
+        self.check("looks_front", name="Chest", material="Lock")
+        self.check("looks_front", 'No face of "Chest" has a material named "Gold"', name="Chest", material="Gold")
+        for turn, words in ((90, "look to the right, seen with Numpad 1"), (180, "look to the back, seen with Numpad 1"), (20, "look a little past the front")):
+            obj.rotation_euler.z = turn * 3.14159265 / 180
+            bpy.context.view_layer.update()
+            self.check("looks_front", f'The faces with "Lock" {words}', name="Chest", material="Lock")

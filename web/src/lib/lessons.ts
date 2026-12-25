@@ -16,7 +16,7 @@ export interface Step {
   menu?: string;
   /** a shape in the lesson's build.json */
   model: string;
-  /** the mode Blender is in at the end of the step */
+  /** the mode Blender is in at the end of the step, or "unity" for a step in Unity */
   mode: Mode;
   /** what a click selects, only in Edit Mode; needed to select groups of edges or vertices */
   selectMode?: SelectMode;
@@ -28,7 +28,7 @@ export interface Step {
   view?: Exclude<View, "above">;
   /** groups of faces the camera comes close to, as they are in `model`; left out means the whole lesson fits */
   closeup?: string[];
-  /** a picture that the step needs in Blender: the name of a file beside the lesson's build.json */
+  /** a picture for Blender or a script for Unity that the step needs: the name of a file beside the lesson's build.json */
   download?: string;
   /** shown in place of the model, until the learner chooses that */
   render?: Render;
@@ -96,6 +96,12 @@ export interface SelfQuestion {
   fix: string;
 }
 
+/** What the learner must see in Unity, where no check of the extension can look. `fix` is what to do when it is not so. */
+export interface Tick {
+  see: string;
+  fix: string;
+}
+
 export interface Lesson {
   id: string;
   level: number;
@@ -120,6 +126,7 @@ export interface Lesson {
   exerciseFromNothing?: true;
   checks: Check[];
   selfCheck?: SelfQuestion[];
+  tickList?: Tick[];
   hints: string[];
   cards: { q: string; a: string }[];
 }
