@@ -149,6 +149,12 @@ class RuleTests(unittest.TestCase):
                 "array_in_a_row": rules.array_in_a_row,
                 "array_one_piece": rules.array_one_piece,
                 "array_no_inner_faces": rules.array_no_inner_faces,
+                "objects_named": rules.objects_named,
+                "each": rules.each,
+                "own_meshes": rules.own_meshes,
+                "stands_on_grid": rules.stands_on_grid,
+                "sorted_into": rules.sorted_into,
+                "all_shown": rules.all_shown,
             },
         )
 

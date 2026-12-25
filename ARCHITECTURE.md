@@ -82,7 +82,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - `steps[].view` is optional. `"below"` starts the camera under the model. `"front"`, `"right"` and `"top"` look straight at that side, as Numpad 1, 3 and 7 do in Blender. Without it the camera starts above. Every step starts from its own view, and the reset button goes back to it.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
 - The hint of a failed check is left out when its object (`name`, or one of `names`) is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
-- The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson.
+- The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson. A project is the exception: see The project of level 1.
 - `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then shows it in the viewer, without numbers.
 - `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
 - `starter` is a file name inside `lessons/assets/<id>/`.
@@ -152,6 +152,13 @@ Blender coordinates, in metres:
 - A collection changes the Outliner and not the model, and the viewer does not draw the Outliner. So the steps about its lines are told in words, and the picture shows which objects are selected and which are hidden.
 - The steps sort by kind, into `Crates` and `Barrels`. The exercise sorts by colour, into `Red`, `Blue` and `Yellow`.
 - Blender has no window when the solution script runs, and most of the Outliner's operators need its drawn lines. New Collection runs there. A drag, the eye, the tick box and Select Objects are done on the data, and the script prints that list.
+## The project of level 1, 1-06
+
+- A project teaches nothing new. Its steps are the plan of the exercise itself, one screen for each stage, with what to measure and the lesson to go back to, and not every key. The keys are in the parts: a tap on a number plays how that object is made. So the finished steps pass the checks, and the solution script proves that no earlier step does.
+- There is no starter file. The grey cube of a new file, 2 m wide, becomes the `Big Crate`.
+- The Big Crate is 1.5 m, with its middle at (0, 0, 0.75). The `Crate` is 1 m, at (1.25, 0, 0.5). The `Small Crate` is 0.5 m, at (1.25, 0, 1.25) and turned 30 degrees. `Barrel 1` and `Barrel 2`, the barrel of 1-03, are at (-0.4, -1.15, 0.5) and (0.4, -1.15, 0.5), and the `Top Barrel` is at (0, 0, 2).
+- `build.json` has one group of faces for each object, all six as its `objects`. An object that is not made yet is folded to a point at the object it is copied from, or where it will stand. The objects are grey, because no lesson before this one gives an object a material.
+- For each wrong stack the solution script does what the hint of the first failed check says, and checks again, until all pass. A change to a hint needs the same change in `follow_hint`.
 
 ## Board, bookshelf and wall geometry for 2-05
 
@@ -397,6 +404,11 @@ What a tap does:
 - `collections_apart` fails when one of the named collections is inside another of them. `collections_shown` names the first thing that hides one: a missing tick on its own line, a closed eye on its line or on one above it, or an object's own eye. A tick is the collection's own, so one inside a collection without a tick can still be shown.
 - `no_parents` fails for an object that is the child of another, as a drop on an object in the Outliner makes it. `objects_exist` is `object_exists` for a whole starter file.
 - In a check, `collection` and `collections` name collections. While one is missing, the hint of every other check on it is left out, as for objects.
+- `each` runs the rule in `check` on every object in `names`, with the other keys as its arguments, and names up to two problems. It keeps the list of checks short in a lesson with many objects.
+- `objects_named` is `object_exists` for several meshes at once. Its list is `wanted` and not `names`, because the hint of a check with `names` is left out while one of them is missing.
+- `own_meshes` fails for a linked copy, and calls the later one in the list the copy. `stands_on_grid` wants the underside at the height 0 of the world, unlike the rules above that compare two objects.
+- `sorted_into` wants exactly the named objects directly in the collection `into`, and each in no other collection. `all_shown` fails for an object that is hidden by its own eye or by its collection.
+- A barrel can stand against a crate: `stands_beside` with `max_turn` 45 leaves out how its sides run.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers
