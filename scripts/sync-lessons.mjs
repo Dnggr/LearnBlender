@@ -132,8 +132,10 @@ export function validateLesson(lesson) {
   });
   requireUniqueIds("steps", steps);
 
-  const usedModels = [lesson.goal, ...steps].map((shown) => shown?.model).filter(isText);
   const hotspots = requireList("hotspots");
+  // The shape that a part's animation ends with stays on the picture until the part is closed, so it can have numbers too.
+  const lastModels = hotspots.map((hotspot) => Array.isArray(hotspot?.make) ? hotspot.make.findLast((action) => isText(action?.model)) : null);
+  const usedModels = [lesson.goal, ...steps, ...lastModels].map((shown) => shown?.model).filter(isText);
   hotspots.forEach((hotspot, index) => {
     const where = `hotspots[${index}].`;
     requireText(hotspot, where, ["id", "label", "how"]);
@@ -147,7 +149,7 @@ export function validateLesson(lesson) {
         problems.push(`${where}models must be a non-empty list of shape names`);
       } else {
         for (const model of hotspot.models.filter((name) => !usedModels.includes(name))) {
-          problems.push(`${where}models names ${JSON.stringify(model)}, which no step or goal of this lesson shows`);
+          problems.push(`${where}models names ${JSON.stringify(model)}, which no step, goal or end of a part of this lesson shows`);
         }
       }
     }

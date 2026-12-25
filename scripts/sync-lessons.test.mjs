@@ -14,6 +14,12 @@ const SITE_JSON = "web/src/generated/lessons.json";
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const realLesson = () => readJson(path.join(repoRoot, "lessons", `${LESSON_ID}.json`));
+/** The real lesson as one that uses no select modes: its Edit Mode has dots and only faces can be selected. */
+function lessonWithoutModes() {
+  const lesson = realLesson();
+  for (const shown of [...lesson.steps, ...lesson.hotspots.flatMap((hotspot) => hotspot.make ?? [])]) delete shown.selectMode;
+  return lesson;
+}
 const realBuild = () => readJson(path.join(repoRoot, "lessons/assets", LESSON_ID, "build.json"));
 
 function write(root, relative, content) {
@@ -87,6 +93,18 @@ test("validateLesson accepts the models a hotspot is valid on, or none", () => {
   const lesson = realLesson();
   lesson.hotspots[1].models = ["slab", "table"];
   delete lesson.hotspots[0].models;
+  assert.deepEqual(validateLesson(lesson), []);
+});
+
+test("validateLesson accepts a hotspot on the shape that a part's animation ends with", () => {
+  const lesson = realLesson();
+  lesson.hotspots[1].models = ["table", "half"];
+  assert.equal(validateLesson(lesson).length, 1);
+  lesson.hotspots[0].make = [
+    { text: "Tab.", mode: "edit" },
+    { text: "Pull.", model: "half", main: true },
+    { text: "Look." },
+  ];
   assert.deepEqual(validateLesson(lesson), []);
 });
 
@@ -409,7 +427,7 @@ test("validateLesson reports an unknown select mode", () => {
 
 /** The real lesson with a select mode wherever one is needed once a lesson uses them. */
 const lessonInMode = (selectMode) => {
-  const lesson = realLesson();
+  const lesson = lessonWithoutModes();
   for (const step of lesson.steps) if (step.mode === "edit") step.selectMode = selectMode;
   for (const { make } of lesson.hotspots) if (make) make[0].selectMode = selectMode;
   return lesson;
@@ -455,7 +473,7 @@ test("validateLessonBuild reports a selection that the select mode can't hold", 
 });
 
 test("validateLessonBuild only lets a lesson without select modes select faces", () => {
-  const lesson = realLesson();
+  const lesson = lessonWithoutModes();
   lesson.steps[4].select = ["foot_edge"];
   const problems = validateLessonBuild(lesson, editBuild());
   assert.equal(problems.length, 1);
@@ -463,7 +481,7 @@ test("validateLessonBuild only lets a lesson without select modes select faces",
 });
 
 test("an empty select clears the selection, in a step and in an action", () => {
-  for (const lesson of [realLesson(), lessonInMode("vertex")]) {
+  for (const lesson of [lessonWithoutModes(), lessonInMode("vertex")]) {
     lesson.steps[4].select = [];
     lesson.hotspots[1].make[4].select = [];
     assert.deepEqual([...validateLesson(lesson), ...validateLessonBuild(lesson, editBuild())], []);
@@ -485,7 +503,7 @@ test("together is for an action that selects something in a select mode", () => 
     assert.equal(problems.length, 1, problems.join(" / "));
     assert.match(problems[0], /hotspot "leg": make\[3\]\.together needs a select/);
   }
-  const old = realLesson();
+  const old = lessonWithoutModes();
   old.hotspots[1].make[3].together = true;
   assert.match(validateLessonBuild(old, editBuild()).join(), /hotspot "leg": make\[3\]\.together needs a selectMode/);
 });
@@ -511,7 +529,7 @@ test("validateBuild accepts the groups of faces that are objects, and reports on
 const objectsBuild = () => ({ ...realBuild(), objects: ["top", "feet"] });
 /** The real lesson with a part whose actions stay in Object Mode. */
 const lessonOfObjects = () => {
-  const lesson = realLesson();
+  const lesson = lessonWithoutModes();
   lesson.hotspots[1].make = [{ text: "Click it.", select: ["top", "feet"], active: "feet" }, { text: "Move it.", model: "table", main: true }, { text: "Click nothing.", select: [] }];
   return lesson;
 };
@@ -607,7 +625,7 @@ test("validateBuild reports a value that is not an object", () => {
 });
 
 test("validateLessonBuild accepts the real lesson with its build", () => {
-  assert.deepEqual(validateLessonBuild(realLesson(), realBuild()), []);
+  assert.deepEqual(validateLessonBuild(lessonWithoutModes(), realBuild()), []);
 });
 
 test("validateLessonBuild reports one problem that names the step, hotspot or field", () => {
@@ -630,7 +648,7 @@ test("validateLessonBuild reports one problem that names the step, hotspot or fi
     ["the exercise's shape", (lesson) => { lesson.exerciseModel = "chair"; }, /exerciseModel.*"chair"/],
   ];
   for (const [name, spoil, expected] of cases) {
-    const lesson = realLesson();
+    const lesson = lessonWithoutModes();
     spoil(lesson);
     const problems = validateLessonBuild(lesson, realBuild());
     assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
@@ -639,7 +657,7 @@ test("validateLessonBuild reports one problem that names the step, hotspot or fi
 });
 
 test("validateLessonBuild accepts a closeup of groups of faces, and an action that goes back to the whole lesson", () => {
-  const [lesson, build] = [realLesson(), realBuild()];
+  const [lesson, build] = [lessonWithoutModes(), realBuild()];
   lesson.steps[2].closeup = ["feet"];
   lesson.hotspots.find((h) => h.make).make[0].closeup = ["feet", "leg_sides"];
   lesson.hotspots.find((h) => h.make).make[1].closeup = [];
@@ -648,14 +666,14 @@ test("validateLessonBuild accepts a closeup of groups of faces, and an action th
 
 test("validateLessonBuild reports a closeup that is not a list of groups of faces", () => {
   for (const [closeup, expected] of [[[], /non-empty list/], ["feet", /non-empty list/], [["wheels"], /"wheels", which build.json does not have/]]) {
-    const [lesson, build] = [realLesson(), realBuild()];
+    const [lesson, build] = [lessonWithoutModes(), realBuild()];
     lesson.steps[2].closeup = closeup;
     const problems = validateLessonBuild(lesson, build);
     assert.equal(problems.length, 1, JSON.stringify(closeup));
     assert.match(problems[0], /step "s3": closeup/);
     assert.match(problems[0], expected);
   }
-  const [lesson, build] = [realLesson(), realBuild()];
+  const [lesson, build] = [lessonWithoutModes(), realBuild()];
   lesson.hotspots.find((h) => h.make).make[0].closeup = ["wheels"];
   assert.match(validateLessonBuild(lesson, build).join(), /make\[0\]\.closeup names the group "wheels"/);
 });
