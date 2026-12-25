@@ -30,6 +30,13 @@ export interface Build {
    * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
    */
   paints?: Record<string, Record<string, Paint>>;
+  /** The groups of edges that are marked as a seam, by the name of each shape that has any. Edit Mode shows them in red. */
+  seams?: Record<string, string[]>;
+  /**
+   * The shapes that a blend passes through, in order: `between.closed.flat` on the way from `closed` to `flat`. The way
+   * back passes through them too. Each corner goes straight from one shape to the next, so a part that turns needs some.
+   */
+  between?: Record<string, Record<string, string[]>>;
 }
 
 export type Edge = [number, number];
@@ -146,6 +153,28 @@ export function parseBuild(value: unknown): Build {
       }
     }
   }
+  const { seams, between } = value;
+  if (seams !== undefined) {
+    if (!isObject(seams)) return fail("its seams are not an object");
+    for (const [shape, names] of Object.entries(seams)) {
+      if (!Object.hasOwn(shapes, shape)) return fail(`seams names the shape "${shape}", which it does not have`);
+      if (!Array.isArray(names) || names.length === 0) return fail(`seams of "${shape}" is not a list of groups`);
+      for (const name of names) {
+        if (typeof name !== "string" || !isObject(value.edgeGroups) || !Object.hasOwn(value.edgeGroups, name)) return fail(`seams of "${shape}" names ${JSON.stringify(name)}, which is not a group of edges`);
+      }
+    }
+  }
+  if (between !== undefined) {
+    if (!isObject(between)) return fail("its between is not an object");
+    for (const [from, ways] of Object.entries(between)) {
+      if (!isObject(ways)) return fail(`between of "${from}" is not an object`);
+      for (const [to, stops] of Object.entries(ways)) {
+        if (!Array.isArray(stops) || stops.length === 0) return fail(`between "${from}" and "${to}" is not a list of shapes`);
+        const missing = [from, to, ...stops].find((name) => typeof name !== "string" || !Object.hasOwn(shapes, name));
+        if (missing !== undefined) return fail(`between "${from}" and "${to}" names ${JSON.stringify(missing)}, which is not a shape`);
+      }
+    }
+  }
   return value as unknown as Build;
 }
 
@@ -164,6 +193,23 @@ export function mixPositions(a: Positions, b: Positions, t: number, out: Float32
   for (let i = 0; i < out.length; i++) out[i] = a[i] * (1 - t) + b[i] * t;
   return out;
 }
+
+/** The positions part way (`mix`, 0 to 1) from one shape to another, through the shapes that `between` names. */
+export function blendShapes(build: Build, from: string, to: string, mix: number): Float32Array {
+  const stopsOf = (a: string, b: string) => {
+    const ways = build.between && Object.hasOwn(build.between, a) ? build.between[a] : {};
+    return Object.hasOwn(ways, b) ? ways[b] : undefined;
+  };
+  const stops = [from, ...(stopsOf(from, to) ?? stopsOf(to, from)?.toReversed() ?? []), to];
+  const at = Math.min(1, Math.max(0, mix)) * (stops.length - 1);
+  const index = Math.min(stops.length - 2, Math.floor(at));
+  const [start, end] = [stops[index], stops[index + 1]].map((name) => shapePositions(build, name));
+  return mixPositions(start, end, at - index, start);
+}
+
+/** The edges that are marked as a seam in a shape. */
+export const seamEdges = (build: Build, shape: string): Edge[] =>
+  build.seams && Object.hasOwn(build.seams, shape) ? build.seams[shape].flatMap((name) => build.edgeGroups![name]) : [];
 
 const difference = (positions: Positions, from: number, to: number) =>
   [0, 1, 2].map((axis) => positions[to * 3 + axis] - positions[from * 3 + axis]);

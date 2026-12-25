@@ -15,11 +15,15 @@ export const COLOR = {
   select: "#ff9a2e",
   /** a selected object that is not the active one: `object_selected` in Blender's theme */
   selectedObject: "#ed5700",
+  /** an edge that is marked as a seam: `seam` in Blender's theme */
+  seam: "#db2512",
   ghost: "#ffffff",
 };
 /** Line widths and point sizes, in CSS pixels. */
 export const EDGE_WIDTH = 1.2;
 export const SELECTED_EDGE_WIDTH = 1.6;
+/** Wider than a selected edge, so the red shows on both sides of one, as in Blender. */
+export const SEAM_WIDTH = 5;
 export const OUTLINE_WIDTH = 2.5;
 /** How much of an object's outline shows where something lies in front of it. Blender draws it fainter there too. */
 const HIDDEN_OUTLINE = 0.35;
@@ -37,7 +41,7 @@ export const GHOST_DASH = [0.04, 0.03];
  * What is drawn over what. The outline lies under the faces, which leave only the part of it outside
  * the model visible.
  */
-export const ORDER = { grid: 0, axes: 1, outline: 2, faces: 3, edges: 4, objectOutline: 4.5, ghost: 5, arrows: 5, selectedEdges: 6, points: 7 };
+export const ORDER = { grid: 0, axes: 1, outline: 2, faces: 3, edges: 4, seams: 4.2, objectOutline: 4.5, ghost: 5, arrows: 5, selectedEdges: 6, points: 7 };
 
 /* The shaders write the colours of the design as they are, so there is no light or colour conversion in them. */
 const SHARED_GLSL = /* glsl */ `

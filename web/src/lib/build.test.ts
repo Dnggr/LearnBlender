@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   type Build,
+  blendShapes,
   drawnEdges,
   drawnFaces,
   edgeLines,
@@ -13,6 +14,7 @@ import {
   movedEdges,
   movedFaces,
   parseBuild,
+  seamEdges,
   selectionAt,
   shapePositions,
   silhouette,
@@ -93,6 +95,17 @@ describe("parseBuild", () => {
     ["modifier parts in an unknown group", { ...small(), byModifier: { open: ["middle"] } }, /byModifier.*"middle"/],
     ["modifier parts that are edges", { ...smallGrouped(), byModifier: { open: ["seam"] } }, /byModifier.*"seam"/],
     ["modifier parts in a group every object has", { ...small(), byModifier: { open: ["constructor"] } }, /byModifier.*"constructor"/],
+    ["seams that are a list", { ...smallGrouped(), seams: [] }, /seams/],
+    ["seams of a shape it does not have", { ...smallGrouped(), seams: { shut: ["seam"] } }, /seams.*"shut"/],
+    ["seams without a group", { ...smallGrouped(), seams: { open: [] } }, /seams.*"open"/],
+    ["seams that are faces", { ...smallGrouped(), seams: { open: ["left"] } }, /seams.*"left"/],
+    ["seams in a build without edge groups", { ...small(), seams: { open: ["seam"] } }, /seams.*"seam"/],
+    ["a way between shapes that is a list", { ...small(), between: [] }, /between/],
+    ["a way from a shape that is a list", { ...small(), between: { folded: ["open"] } }, /between.*"folded"/],
+    ["a way without shapes on it", { ...small(), between: { folded: { open: [] } } }, /between "folded" and "open"/],
+    ["a way from a shape it does not have", { ...small(), between: { shut: { open: ["folded"] } } }, /between.*"shut"/],
+    ["a way to a shape it does not have", { ...small(), between: { folded: { shut: ["open"] } } }, /between.*"shut"/],
+    ["a way through a shape it does not have", { ...small(), between: { folded: { open: ["half"] } } }, /between.*"half"/],
     ["objects that are not a list", { ...small(), objects: { left: 1 } }, /objects/],
     ["no objects in the list", { ...small(), objects: [] }, /objects/],
     ["an object twice", { ...small(), objects: ["left", "left"] }, /objects/],
@@ -109,6 +122,37 @@ describe("parseBuild", () => {
     ["a paint with a number that is too large", { ...small(), paints: { open: { left: { ...iron, roughness: 2 } } } }, /paint of "left" in "open".*roughness/],
   ])("throws a readable error for %s", (_name, value, message) => {
     expect(() => parseBuild(value)).toThrow(message);
+  });
+});
+
+describe("blendShapes", () => {
+  const { shapes, ...rest } = small();
+  // On the way from folded to open, the right square stands up straight.
+  const up = [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1];
+  const turning: Build = { ...rest, shapes: { ...shapes, up }, between: { folded: { open: ["up"] } } };
+  const tip = (positions: ArrayLike<number>) => [positions[12], positions[14]];
+
+  it("goes straight from one shape to the other", () => {
+    expect(tip(blendShapes(small(), "folded", "open", 0.5))).toEqual([1.5, 0]);
+    expect([...blendShapes(small(), "folded", "open", 0)]).toEqual(small().shapes.folded);
+    expect([...blendShapes(small(), "folded", "open", 1)]).toEqual(small().shapes.open);
+    expect([...blendShapes(small(), "open", "open", 0.3)]).toEqual(small().shapes.open);
+  });
+
+  it("passes through the shapes in between, there and back", () => {
+    const build = parseBuild(turning);
+    expect([0, 0.25, 0.5, 0.75, 1].map((mix) => tip(blendShapes(build, "folded", "open", mix)))).toEqual([[1, 0], [1, 0.5], [1, 1], [1.5, 0.5], [2, 0]]);
+    expect([0, 0.25, 0.5, 1].map((mix) => tip(blendShapes(build, "open", "folded", mix)))).toEqual([[2, 0], [1.5, 0.5], [1, 1], [1, 0]]);
+    expect(tip(blendShapes(build, "up", "open", 0.5))).toEqual([1.5, 0.5]);
+  });
+});
+
+describe("seamEdges", () => {
+  it("gives the edges that are a seam in a shape", () => {
+    const build = parseBuild({ ...smallGrouped(), seams: { open: ["seam", "rim"] } });
+    expect(seamEdges(build, "open")).toEqual([[1, 2], [0, 1], [4, 1]]);
+    expect(seamEdges(build, "folded")).toEqual([]);
+    expect(seamEdges(small(), "open")).toEqual([]);
   });
 });
 

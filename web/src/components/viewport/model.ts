@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { edgeLines, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { blendShapes, edgeLines, faceNormal, modifierFaces, movedEdges, seamEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
@@ -17,6 +17,7 @@ import {
   PAINT_PARTS,
   pointAt,
   pointMaterial,
+  SEAM_WIDTH,
   SELECTED_EDGE_WIDTH,
   SELECTED_POINT_GROWTH,
   setAttributes,
@@ -98,6 +99,7 @@ export function createModel(pixelRatio: number) {
     polygonOffsetUnits: -2,
   });
   const pickedEdges = pickedEdgeLines();
+  const seams = lineSegments(COLOR.seam, SEAM_WIDTH, ORDER.seams);
   const outline = lineSegments(COLOR.select, OUTLINE_WIDTH * 2, ORDER.outline, { depthTest: false, depthWrite: false });
   const ghost = lineSegments(COLOR.ghost, 1, ORDER.ghost, {
     transparent: true,
@@ -112,7 +114,7 @@ export function createModel(pixelRatio: number) {
   const arrivingEdges = lineSegments(COLOR.edge, EDGE_WIDTH, ORDER.edges);
   const group = new THREE.Group();
   group.visible = false;
-  group.add(faces, points, edges, selectedEdges, pickedEdges, outline, ghost, leavingEdges, arrivingEdges);
+  group.add(faces, points, edges, selectedEdges, pickedEdges, outline, ghost, leavingEdges, arrivingEdges, seams);
 
   let build: Build | null = null;
   let shown: { look: Look; to?: Look; mix: number } | null = null;
@@ -157,7 +159,7 @@ export function createModel(pixelRatio: number) {
     if (!build || !shown) return;
     const { look, to = look, mix } = shown;
     const [start, end] = [shapePositions(build, look.model), shapePositions(build, to.model)];
-    positions = mixPositions(start, end, mix, start.slice());
+    positions = blendShapes(build, look.model, to.model, mix);
     const blending = look.model !== to.model && mix > 0 && mix < 1;
     const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
     const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
@@ -170,7 +172,7 @@ export function createModel(pixelRatio: number) {
     const key = `${blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model} ${[...plain]}`;
     if (key !== skinKey) {
       skinKey = key;
-      const at = blending ? mixPositions(start, end, 0.5, start.slice()) : positions;
+      const at = blending ? blendShapes(build, look.model, to.model, 0.5) : positions;
       skin = surface(build, at);
       mesh = plain.size > 0 ? surface(build, at, plain) : skin;
       joints = jointsOf(build, at, mesh);
@@ -210,6 +212,10 @@ export function createModel(pixelRatio: number) {
     setLines(selectedEdges, endPoints(selectedSides.map(({ edge }) => edge), positions));
     const pickedAt = THREE.MathUtils.lerp(pickedWidth(look.selectMode), pickedWidth(to.selectMode), mix);
     setPickedEdges(pickedEdges, mesh.sides, parts?.ends ?? mesh.sides.map(() => [0, 0]), positions, pickedAt);
+
+    // An edge is a seam or it is not, so the red comes and goes at once, half way.
+    const nearest = mix < 0.5 ? look : to;
+    setLines(seams, isEditing(nearest) ? endPoints(seamEdges(build, nearest.model), positions) : []);
 
     const dots = parts ? parts.dots : editing;
     points.visible = dots > 0;

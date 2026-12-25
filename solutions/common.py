@@ -56,6 +56,8 @@ def export_build(
     by_modifier: dict | None = None,
     objects: list | None = None,
     paints: dict | None = None,
+    seams: dict | None = None,
+    between: dict | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -80,6 +82,13 @@ def export_build(
     `paints` maps the name of a shape to what its faces look like: a paint from `paint_of`
     for a group of faces, or for `*`, which is every face whose group has none. The site
     draws a face without a paint in its plain grey.
+
+    `seams` maps the name of a shape to the edge groups that are marked as a seam in it. The
+    site draws them in red in Edit Mode. Prove each shape with `assert_seams`.
+
+    `between` maps the name of a shape to the shapes a blend can go to from there, and each of
+    those to the shapes on the way: `{"closed": {"flat": ["half_open"]}}`. A blend moves every
+    corner straight, so a part that turns far needs some.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -142,6 +151,16 @@ def export_build(
                 f"or *, for a shape that is exported{'. ' + '; '.join(wrong) if wrong else ''}"
             )
         build.setdefault("paints", {})[shape] = {name: dict(paint) for name, paint in coats.items()}
+    for shape, names in (seams or {}).items():
+        unknown = sorted(set(names) - set(edge_groups))
+        if shape not in shapes or not names or unknown or len(set(names)) != len(names):
+            fail(f"seams of {shape} is {list(names)}, expected different groups of edges, for a shape that is exported")
+        build.setdefault("seams", {})[shape] = sorted(names)
+    for start, ways in (between or {}).items():
+        for end, stops in ways.items():
+            if not stops or set((start, end, *stops)) - set(shapes):
+                fail(f"between {start} and {end} is {list(stops)}, expected shapes that are exported")
+            build.setdefault("between", {}).setdefault(start, {})[end] = list(stops)
     in_faces = {key for face in mesh.polygons for key in face.edge_keys}
     for name, edges in build.get("edgeGroups", {}).items():
         loose = [edge for edge in edges if tuple(edge) not in in_faces]
@@ -464,6 +483,24 @@ def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
             f"  only selected in Blender: {sorted(selected - grouped)}"
         )
     return len(grouped)
+
+
+def assert_seams(build: dict, shape: str, mesh) -> int:
+    """The red edges of a shape must be exactly the seams of `mesh`, which has the shape. Returns how many.
+
+    Compared by position: where the export split the mesh along a seam, two edges lie in one place.
+    """
+    flat = build["shapes"][shape]
+    points = [flat[start : start + 3] for start in range(0, len(flat), 3)]
+    names = build.get("seams", {}).get(shape, [])
+    said = {_face_corners(points[vertex] for vertex in edge) for name in names for edge in build["edgeGroups"][name]}
+    marked = {_face_corners(mesh.vertices[vertex].co for vertex in edge.vertices) for edge in mesh.edges if edge.use_seam}
+    if said != marked:
+        fail(
+            f"the seams of {shape} are not the ones in Blender\n"
+            f"  only in the build: {sorted(said - marked)}\n  only in Blender: {sorted(marked - said)}"
+        )
+    return len(said)
 
 
 def assert_objects_selected(shown: dict, names: dict, what: str = "it") -> str:
