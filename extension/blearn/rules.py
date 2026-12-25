@@ -520,26 +520,40 @@ def narrow_rings(
     the neck under it into a ring.
 
     A single narrow level is a line and not a ring, and a ring that is squeezed to
-    almost nothing is no ring either.
+    almost nothing is no ring either, from all sides or from two.
+
+    Widths can't tell a ring that was scaled with -0.5 from one scaled with 0.5: its
+    points are as far from the middle, on the other side. The faces above and below
+    it then cross in the middle. So an edge that crosses over fails the whole model.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        profiles = _profiles(obj, bm, tolerance)
+        profiles, crossed = _profiles(obj, bm, tolerance)
         if profiles is None:
             return False, (
                 "Some points are not level with the points next to them, so the rings can't "
                 "be measured. Press Ctrl + Z until the lines round the model are level again"
             )
+        if crossed:
+            return False, (
+                "A ring is turned inside out. Its points went through the middle to the other "
+                "side, so the model is pinched above and below the ring. A minus sign before "
+                "the number does that, as in -0.5. Press Ctrl + Z until the pinch is gone, "
+                "then scale the ring with a number between 0 and 1"
+            )
         found = lines = 0
-        shut = False
+        shut = flat = False
         for levels in profiles:
             widths = _widths(levels)
+            widest = _thickness(levels[widths.index(max(widths))][0])
             for ring in _narrow_runs(widths, at_most):
                 if min(widths[number] for number in ring) <= SHUT_WIDTH * max(widths):
                     shut = True
                 elif len(ring) == 1:
                     lines += 1
+                elif min(_thickness(levels[number][0]) for number in ring) < SHUT_WIDTH * widest:
+                    flat = True
                 else:
                     found += 1
         if found == count:
@@ -551,15 +565,22 @@ def narrow_rings(
             return False, (
                 "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
             )
+        if flat:
+            return False, (
+                "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+                "Press Ctrl + Z until it is round again"
+            )
         if lines > 1:
             return False, (
                 "Some narrow lines have a wider line between them, so they don't make one ring. "
-                "Press Ctrl + Z, then scale one whole ring of faces"
+                "Press Ctrl + Z until those lines are as wide as before, "
+                "then scale one whole ring of faces"
             )
         if lines:
             return False, (
                 "Only one line round the model is narrower than the parts above and below it. "
-                "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+                "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
+                "then scale one whole ring of faces"
             )
         return False, _why_no_ring(profiles)
 
@@ -1254,10 +1275,15 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
 SHUT_WIDTH = 0.05
 # A level with more than this share of another one's width looks as wide as that one.
 SAME_WIDTH = 0.99
+# An edge crosses over when it ends more than a third of a turn round its level from where
+# it starts on its own. The diagonal of a square post's side goes a quarter of a turn.
+CROSSED_OVER = -0.5
 
 
-def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]] | None:
-    """The levels of each separate part of the mesh, from the lowest up.
+def _profiles(
+    obj, bm, tolerance: float
+) -> tuple[list[list[tuple[list[Vector], int]]] | None, bool]:
+    """The levels of each separate part of the mesh, from the lowest up, and whether an edge crosses over.
 
     A level is the vertices of a part that are at one height along the object's own
     Z axis, within `tolerance`, or within 1% of the part's size when the part is so
@@ -1273,16 +1299,22 @@ def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]]
     ends, then the line where the part above starts. So a spool has a narrow ring
     between its two ends, and so has a post whose narrow ring stands on a step.
 
-    Returns None when a level is not whole: one of its vertices has fewer than two
+    The levels are None when one is not whole: one of its vertices has fewer than two
     neighbours at its own height. That is what moving one side of a ring leaves
     behind, and such a shape has no width that means anything. A single vertex,
     such as the tip of a roof, is a level of its own. This is made for shapes that
     are stacked from lines round them, such as a post, a vase or a tower.
+
+    An edge crosses over when it goes up from one side of its level to the other side
+    of a higher one, each seen from the middle of the level's own vertices. Scaling a
+    ring with a negative number does that to every edge above and below the ring, and
+    so does turning the ring half way round.
     """
     matrix = _without_rotation(obj)
     at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
     seen = set()
     profiles = []
+    crossed = False
     for part in _groups(set(at)):
         places = frozenset(tuple(at[vert]) for vert in part)
         if places in seen:
@@ -1316,7 +1348,7 @@ def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]]
                     else:
                         beside += 1
                 if beside < 2 and len(level) > 1:
-                    return None
+                    return None, False
                 if not above:
                     ends.append(vert)
                 if not below:
@@ -1329,18 +1361,24 @@ def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]]
         levels = stacked
         level_of = {vert: number for number, level in enumerate(levels) for vert in level}
         reach = [[at[vert] for vert in level] for level in levels]
+        middles = [sum(points, Vector()).to_2d() / len(points) for points in reach]
         for number, level in enumerate(levels):
             for vert in level:
                 for other in higher[vert]:
                     # Each edge once, from its lower end. It passes the levels in between.
                     low, high = at[vert], at[other]
+                    out = low.to_2d() - middles[number]
+                    to = high.to_2d() - middles[level_of[other]]
+                    # A point in the middle of its level, such as a tip, is on no side.
+                    if min(out.length, to.length) > 1e-6 * size:
+                        crossed = crossed or out.dot(to) < CROSSED_OVER * out.length * to.length
                     for passed in range(number + 1, level_of[other]):
                         height = reach[passed][0].z
                         reach[passed].append(low.lerp(high, (height - low.z) / (high.z - low.z)))
         profiles.append(
             [([p.to_2d() for p in points], len(level)) for level, points in zip(levels, reach)]
         )
-    return profiles
+    return profiles, crossed
 
 
 def _without_rotation(obj) -> Matrix:
@@ -1362,6 +1400,19 @@ def _widths(levels: list[tuple[list[Vector], int]]) -> list[float]:
         middle = sum(points[:own], Vector((0.0, 0.0))) / own
         widths.append(max((point - middle).length for point in points))
     return widths
+
+
+def _thickness(points: list[Vector]) -> float:
+    """How far a level reaches from side to side where it is thinnest, as half of that."""
+    middle = sum(points, Vector((0.0, 0.0))) / len(points)
+    spread = [point - middle for point in points]
+    xx = sum(point.x * point.x for point in spread)
+    yy = sum(point.y * point.y for point in spread)
+    xy = sum(point.x * point.y for point in spread)
+    # The direction in which the points lie closest together.
+    turn = 0.5 * math.atan2(2 * xy, xx - yy) + math.pi / 2
+    across = [point.dot(Vector((math.cos(turn), math.sin(turn)))) for point in spread]
+    return (max(across) - min(across)) / 2
 
 
 def _why_no_ring(profiles: list[list[tuple[list[Vector], int]]]) -> str:
