@@ -9,6 +9,7 @@ In this order. Nothing here can be done from a cloud session.
 - [ ] **Install the new extension** (0.2.0) from the Extension page after the deploy. Remove 0.1.0 first
 - [ ] **Pass one lesson on the live site:** Check my work in Blender, then Send to site. It closes Phase 1
 - [ ] **Try lesson 2-08 (array) in a real Blender window.** The numbers, menus and results are proven in Blender without a window. These were written without seeing them on screen: the blue wrench, the three Offset fields X, Y and Z, the small screen icon and arrow on the panel, and that the manual link opens the right page
+- [ ] **Try the project 2-11 (fire brazier) by hand** as well. Every key and number was run in Blender without a window, and nobody has followed it with a mouse
 - [ ] **Choose a licence** (R-17). The add-on says GPL-3.0-or-later, but neither the repo nor the zip has a licence text
 - [ ] **Try a real phone, Safari, Firefox and a screen reader**, and the hand checks further down
 - [ ] Decide: lock a level until the one before is passed (S-5)? Accept a Diffuse BSDF in 3-01? Number the parts from 1 on every step? List Blender Stack Exchange?
@@ -19,6 +20,9 @@ In this order. Nothing here can be done from a cloud session.
 Done on `claude/sweet-heisenberg-ubrtwx`, live after the merge:
 
 - [x] Lesson 2-08, Array: stone stairs. Three new rules: `copy_count`, `copies_level`, `copies_apart`
+- [x] Project 2-11, a fire brazier, which closes level 2. Two new rules: `faces_outward`, `no_doubled_vertices`
+- [x] GitHub runs the tests on every push, with 20 checks in a real browser. The Blender tests still have to be run by hand
+- [x] The result page says when the installed extension is older than the one on the site
 - [x] Review page: the cards of passed lessons, when they are due
 - [x] Save progress to a file and open it on another device
 - [x] Tick a lesson off on the phone when Blender runs on the PC
@@ -99,9 +103,7 @@ Open. The ids match `docs/reports/2026-12-24/`.
 - Q-18: at 200% zoom little text is visible under the model. It scrolls, and Back and Next stay in view.
 - R-13: scale inherited from a scaled parent passes. Harmless here; decide before the export lessons.
 - R-17: no licence text. See "Needs you".
-- A flat table whose faces point the wrong way passes the backrest check. It belongs in a separate rule for flipped faces.
 - The viewer does not free textures. Needed once models have textures.
-- No automated test covers the lesson screen in a browser. The browser scripts used for those checks are not in the repo.
 - `PLAN.md` still describes the exercise as a table with four rules, and the improvements plan in `docs/superpowers/plans/` still gives the backrest limit as 25%. The lesson uses a bench, five rules and a 20% limit.
 
 Fixed on 2026-12-24: Q-6 and R-2 (zip opened localhost), Q-13 (404), Q-14 (no JavaScript), Q-15 (arrow keys), X-3 (lost graphics), X-5 (the zip's own hash), and the small gaps from the task reviews that are no longer listed.
@@ -125,6 +127,7 @@ Done:
 - S-4: the screen stays on during a step
 - S-13: `npm run solutions` runs every script, or only some: `npm run solutions -- 2-08`
 - S-14: each review card has an id
+- S-9: a rule for doubled vertices, used by the project 2-11
 
 Do these first:
 
@@ -132,7 +135,6 @@ Do these first:
 
 The rest, ranked:
 
-- S-9 (M): add a rule for doubled vertices
 - S-11 (M): allow a cropped Blender screenshot on a step
 - S-12 (M): let the extension read lessons from a folder, with a Reload button
 - S-15 (S): change the order of Phase 2: review page, backup, Level 1 lessons, then the map
@@ -140,9 +142,9 @@ The rest, ranked:
 
 New, from the work of 2026-12-24, most useful first:
 
-- N-1 (S): run `npm test`, `sync:check` and the site's tests in GitHub Actions on every push. Nothing stops a broken `main` from being deployed now
-- N-2 (M): put the browser checks of the lesson screen in the repo, and run them there too
+- N-1 (S): in the GitHub settings, protect `main` so that it only takes a merge when the Test workflow passes. The workflow alone reports a problem and does not stop a deploy
+- N-2 (M): run the Blender tests on GitHub too, with the `bpy` package from PyPI. All of them pass that way in the cloud session
 - N-3 (M): lesson 1-01, looking around the viewport. Every later lesson expects it. Idea: three crates, and only one has a hollow in its underside. Find it by turning the view, and rename it. The rule `sunken_panels` can check that already
-- N-4 (M): the level 2 project, the fire brazier. It uses extrude, inset, loop cut, bevel and array, and has no lesson file yet
-- N-5 (S): say on the site and in the panel when an installed extension is older than the one on the site. The result link already carries the version
+- N-4 (S): use `faces_outward` and `no_doubled_vertices` in 2-03 to 2-05 as well. It changes the number of checks, so do it together with a new extension version
+- N-5 (S): show the outdated notice in the Blender panel too. It works offline now, so that needs a request to the site, and Blender wants the owner to declare that in the manifest
 - N-6 (S): show how many lessons are ready next to each level on the home page, so that an empty level 1 does not look broken to a new visitor. Better still, finish level 1 first

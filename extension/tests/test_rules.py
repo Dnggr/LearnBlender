@@ -79,6 +79,8 @@ class RuleTests(unittest.TestCase):
                 "sunken_panels": rules.sunken_panels,
                 "panel_depth": rules.panel_depth,
                 "no_crossed_faces": rules.no_crossed_faces,
+                "faces_outward": rules.faces_outward,
+                "no_doubled_vertices": rules.no_doubled_vertices,
                 "face_count": rules.face_count,
                 "top_slope": rules.top_slope,
                 "no_intersecting_faces": rules.no_intersecting_faces,
@@ -213,6 +215,21 @@ class RuleTests(unittest.TestCase):
     def test_top_coverage_plain_table_fails(self):
         scenes.make_table(name="Bench")
         self.assertEqual(self.top_coverage(), (False, FLAT_TOP))
+
+    def test_top_coverage_inside_out_fails(self):
+        # Seen from above, only the underside of a flipped table points up.
+        for build in (scenes.make_table, scenes.make_bench):
+            for scale in ((1, 1, 1), (-1, 1, 1)):
+                with self.subTest(build.__name__, scale=scale):
+                    scenes.reset()
+                    bench = build(name="Bench")
+                    bench.scale = scale
+                    bpy.context.view_layer.update()
+                    self.assertNotIn("Shift + N", self.top_coverage()[1])
+                    bench.data.flip_normals()
+                    ok, detail = self.top_coverage()
+                    self.assertFalse(ok)
+                    self.assertIn("press A and then Shift + N", detail)
 
     def test_top_coverage_middle_backrest_ok(self):
         scenes.make_bench(backrest="middle")
@@ -1820,6 +1837,91 @@ class NarrowRingTests(unittest.TestCase):
             lambda bm: bmesh.ops.duplicate(bm, geom=[*bm.verts, *bm.edges, *bm.faces]),
         )
         self.assertEqual(self.rings(), (True, ""))
+
+
+class CleanMeshTests(unittest.TestCase):
+    """faces_outward and no_doubled_vertices."""
+
+    INWARDS = (False, "The object is inside out: its faces point inwards")
+    MIXED = (False, "Some faces point the other way than the faces beside them")
+
+    def setUp(self):
+        scenes.reset()
+
+    def edit(self, obj, change):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bm.faces.ensure_lookup_table()
+        change(bm)
+        bm.to_mesh(obj.data)
+        bm.free()
+
+    def outward(self):
+        return rules.faces_outward(bpy.context, "Bench")
+
+    def doubled(self):
+        return rules.no_doubled_vertices(bpy.context, "Bench")
+
+    def test_good_models_pass_wherever_they_stand(self):
+        for turn in TURNS:
+            for scale in ((1, 1, 1), (-1, 1, 1), (0.1, 3, 1)):
+                with self.subTest(turn=turn, scale=scale):
+                    scenes.reset()
+                    bench = scenes.make_bench(location=(300, -200, 50), rotation_z=turn)
+                    bench.scale = scale
+                    bpy.context.view_layer.update()
+                    self.assertEqual((self.outward(), self.doubled()), (OK, OK))
+
+    def test_inside_out(self):
+        bench = scenes.make_bench()
+        bench.data.flip_normals()
+        self.assertEqual(self.outward(), self.INWARDS)
+        enter_edit_mode(bench)
+        self.assertEqual(self.outward(), self.INWARDS)
+        # What the advice says to press.
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.normals_make_consistent(inside=False)
+        self.assertEqual(self.outward(), OK)
+
+    def test_one_face_or_one_part_the_wrong_way(self):
+        bench = scenes.make_bench()
+        self.edit(bench, lambda bm: bm.faces[0].normal_flip())
+        self.assertEqual(self.outward(), self.MIXED)
+
+        def add_flipped_cube(bm):
+            verts = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+            bmesh.ops.reverse_faces(bm, faces=list({f for v in verts for f in v.link_faces}))
+
+        scenes.reset()
+        self.edit(scenes.make_bench(), add_flipped_cube)
+        self.assertEqual(self.outward(), self.INWARDS)
+
+    def test_open_mesh_has_no_inside(self):
+        bench = scenes.make_bench()
+        self.edit(bench, lambda bm: bm.faces.remove(bm.faces[0]))
+        bench.data.flip_normals()
+        self.assertEqual(self.outward(), OK)
+
+    def test_a_cancelled_extrude_leaves_doubled_vertices(self):
+        bench = scenes.make_bench()
+        self.edit(bench, lambda bm: bmesh.ops.extrude_discrete_faces(bm, faces=[bm.faces[0]]))
+        detail = "4 vertices lie in the same place as another one"
+        self.assertEqual(self.doubled(), (False, detail))
+        enter_edit_mode(bench)
+        self.assertEqual(self.doubled(), (False, detail))
+        # What the advice says to do.
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.remove_doubles()
+        self.assertEqual(self.doubled(), OK)
+
+    def test_one_doubled_vertex_and_one_close_by(self):
+        bench = scenes.make_bench()
+        at = bench.data.vertices[0].co.copy()
+        self.edit(bench, lambda bm: bm.verts.new((at.x, at.y, at.z + 0.001)))
+        self.assertEqual(self.doubled(), OK)
+        self.edit(bench, lambda bm: bm.verts.new(at))
+        detail = "1 vertex lies in the same place as another one"
+        self.assertEqual(self.doubled(), (False, detail))
 
 
 class ArrayTests(unittest.TestCase):

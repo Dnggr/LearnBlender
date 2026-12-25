@@ -18,6 +18,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+from common import edge_along, in_viewport, loop_cut  # noqa: E402
 
 LESSON_ID = "2-05-loop-cut"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -44,14 +45,6 @@ SLID_DETAIL = "The parts at the top are 0.12 m to 0.28 m wide, but should all be
 GAPS_DETAIL = "The gaps at the top are 0.20 m to 0.60 m wide, but should all be equally wide"
 
 
-def in_viewport():
-    """The loop cut operators need a 3D viewport to run in, also without a window."""
-    window = bpy.context.window_manager.windows[0]
-    area = next(area for area in window.screen.areas if area.type == "VIEW_3D")
-    region = next(region for region in area.regions if region.type == "WINDOW")
-    return bpy.context.temp_override(window=window, area=area, region=region)
-
-
 def build_board():
     """Start a new scene holding only the starter board. Its six faces have no cut lines."""
     common.reset_scene()
@@ -75,30 +68,6 @@ def build_board():
     board.select_set(True)
     bpy.context.view_layer.update()
     return board
-
-
-def edge_along(mesh, axis):
-    """The number of an edge that runs along `axis`, the one the mouse would be over."""
-    for edge in mesh.edges:
-        a, b = (mesh.vertices[index].co for index in edge.vertices)
-        if abs((a - b).normalized()[axis]) > 0.99:
-            return edge.index
-    return common.fail(f"no edge runs along axis {axis}")
-
-
-def loop_cut(obj, axis, cuts, slide=0.0):
-    """Ctrl + R with the mouse over an edge that runs along `axis`, `cuts` typed, then a click.
-
-    `slide` 0 is the right-click that leaves the cuts where they are.
-    """
-    edge = edge_along(obj.data, axis)
-    with in_viewport():
-        bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.loopcut_slide(
-            MESH_OT_loopcut={"number_cuts": cuts, "object_index": 0, "edge_index": edge},
-            TRANSFORM_OT_edge_slide={"value": slide},
-        )
-        bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def strips_of(faces, normal, axis, wanted):

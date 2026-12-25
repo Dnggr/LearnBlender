@@ -20,10 +20,12 @@ What is done and what is left. Updated 2026-12-24. What the owner has to do is a
 ## On branch `claude/sweet-heisenberg-ubrtwx`, ready to merge
 
 - [x] Lesson 2-08, array
+- [x] Project 2-11, a fire brazier
+- [x] Tests on GitHub on every push, with 20 browser checks
 - [x] Review page, progress backup, ticking a lesson off on the phone
 - [x] The bugs of the lesson screen that were listed here, and the pinched pillar that passed the select loops check
 - [x] Extension 0.2.0, built with the live address
-- [x] Checked on Blender 5.2.6 and 5.3.1: 228 extension tests pass. Every solution script passes on 5.2.6
+- [x] Checked on Blender 5.2.6 and 5.3.1: 235 extension tests pass. Every solution script passes on 5.2.6
 
 ## Known bugs
 
@@ -55,7 +57,7 @@ Lessons:
 
 - [ ] Review the four unreviewed lessons against Blender, fix them, merge them
 - [ ] Level 1: 1-01 look around the viewport, 1-04 collections, 1-05 saving
-- [ ] Level 2: 2-09 subdivision, the level project (fire brazier)
+- [ ] Level 2: 2-09 subdivision
 - [ ] Level 3: 3-02 material slots, then UV unwrap, image textures, texture painting, baking
 - [ ] Levels 4 to 8
 

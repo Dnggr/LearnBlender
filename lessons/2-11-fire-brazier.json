@@ -1,0 +1,679 @@
+{
+  "id": "2-11-fire-brazier",
+  "level": 2,
+  "order": 11,
+  "title": "Project: a fire brazier",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/extrude_faces.html",
+  "why": "A brazier is a bowl on a stand that holds a fire, and a torch-lit arena or dungeon needs a lot of them. This project has no new keys. It shows how far extrude, inset, scale and loop cut take you together, and that most game props start as one plain block.",
+  "goal": {
+    "model": "stand",
+    "caption": "A fire brazier on a pillar, made out of one block with inset, extrude and scale."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the block. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A block called Block appears, already selected and floating 0.5 m above the grid. It is 0.8 m wide and 0.3 m high, and it becomes the bowl.",
+      "model": "block",
+      "mode": "object",
+      "key": "N",
+      "menu": "View > Sidebar"
+    },
+    {
+      "id": "s2",
+      "text": "Move the mouse back over the block and press Tab to enter Edit Mode. Then press 3 on the number row for face select and click the top of the block.",
+      "model": "block",
+      "mode": "edit",
+      "key": "Left Click",
+      "select": [
+        "floor"
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "Press I, type 0.1 and press Enter. The top now has a border 0.1 m wide. That is the rim of the bowl, and the face inside it stays selected.",
+      "model": "rim",
+      "mode": "edit",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "select": [
+        "floor"
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "Press E, type -0.2 and press Enter. The minus sign pushes the face into the block, and you have a bowl. The block is 0.3 m high, so 0.1 m is left under the fire. A number past -0.3 would go right through.",
+      "model": "bowl",
+      "mode": "edit",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "select": [
+        "floor"
+      ]
+    },
+    {
+      "id": "s5",
+      "text": "The bowl needs something to stand on. Press Ctrl + Numpad 7 to look from below, then click the large underside. No numpad? Choose View > Viewpoint > Bottom at the top of the viewport.",
+      "model": "bowl",
+      "mode": "edit",
+      "key": "Ctrl + Numpad 7",
+      "menu": "View > Viewpoint > Bottom",
+      "view": "below",
+      "select": [
+        "foot"
+      ]
+    },
+    {
+      "id": "s6",
+      "text": "Press I, type 0.25 and press Enter. The small square in the middle is as thick as the pillar will be, 0.3 m.",
+      "model": "neck",
+      "mode": "edit",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "view": "below",
+      "select": [
+        "foot"
+      ]
+    },
+    {
+      "id": "s7",
+      "text": "Press E, type 0.4 and press Enter. The square moves 0.4 m down and leaves the pillar behind it. From straight below you won't see much change, so drag with the middle mouse button to look at it from the side.",
+      "model": "pillar",
+      "mode": "edit",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "select": [
+        "foot"
+      ]
+    },
+    {
+      "id": "s8",
+      "text": "The end of the pillar is still selected. Press E again, type 0.1 and press Enter. The pillar looks as if it only got longer, but there is now a line round it, 0.1 m above the grid. Everything below that line becomes the foot.",
+      "model": "longer",
+      "mode": "edit",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "select": [
+        "foot"
+      ]
+    },
+    {
+      "id": "s9",
+      "text": "Press S, type 2 and press Enter. The lowest face gets twice as wide, and the last piece of the pillar spreads out into a foot. Only that piece changes, because of the line you made in the step before.",
+      "model": "stand",
+      "mode": "edit",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "select": [
+        "foot"
+      ]
+    },
+    {
+      "id": "s10",
+      "text": "Press Tab to go back to Object Mode. Orbit the view and look at your brazier from every side. It is still one object, and it stands on the grid.",
+      "model": "stand",
+      "mode": "object",
+      "key": "Tab"
+    },
+    {
+      "id": "s11",
+      "text": "With the mouse over the viewport, press F2, type Stand and press Enter. Now go to Your turn on this page, and build a brazier of another kind on your own.",
+      "model": "stand",
+      "mode": "object",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "block",
+      "label": "Block",
+      "at": [
+        0.1,
+        -0.1,
+        0.8
+      ],
+      "also": [
+        [
+          -0.2,
+          0.2,
+          0.8
+        ],
+        [
+          0.2,
+          0.2,
+          0.8
+        ],
+        [
+          0,
+          -0.4,
+          0.65
+        ],
+        [
+          0.4,
+          0,
+          0.65
+        ]
+      ],
+      "models": [
+        "block"
+      ],
+      "faces": [
+        "floor",
+        "sides"
+      ],
+      "how": "This is the starter block, 0.8 m wide and 0.3 m high. It floats 0.5 m above the grid, so there is exactly enough room below it for a stand. It has only six faces, and every other face of the brazier grows out of the top one and the bottom one.",
+      "step": "s1"
+    },
+    {
+      "id": "rim",
+      "label": "Rim",
+      "at": [
+        0.35,
+        -0.1,
+        0.8
+      ],
+      "also": [
+        [
+          -0.35,
+          0,
+          0.8
+        ],
+        [
+          0,
+          -0.35,
+          0.8
+        ],
+        [
+          0,
+          0.35,
+          0.8
+        ],
+        [
+          0.35,
+          0.2,
+          0.8
+        ]
+      ],
+      "models": [
+        "rim",
+        "bowl"
+      ],
+      "faces": [
+        "rim"
+      ],
+      "make": [
+        {
+          "text": "Put the mouse over the block. Press Tab for Edit Mode, then 3 on the number row for face select.",
+          "keys": [
+            "Tab",
+            "3"
+          ],
+          "mode": "edit"
+        },
+        {
+          "text": "Click the top of the block.",
+          "keys": [
+            "Click"
+          ],
+          "select": [
+            "floor"
+          ]
+        },
+        {
+          "text": "Press I, type 0.1 and press Enter.",
+          "keys": [
+            "I",
+            "0.1",
+            "Enter"
+          ],
+          "model": "rim",
+          "main": true
+        }
+      ],
+      "how": "An inset makes a smaller face inside the selected one and keeps a border round it. Without that border the whole top would sink, and you would have a lower block and not a bowl.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "step": "s3"
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "at": [
+        0,
+        0.1,
+        0.6
+      ],
+      "also": [
+        [
+          0.1,
+          0.2,
+          0.6
+        ],
+        [
+          -0.2,
+          0.2,
+          0.6
+        ],
+        [
+          0,
+          0.3,
+          0.7
+        ],
+        [
+          -0.3,
+          0,
+          0.7
+        ]
+      ],
+      "models": [
+        "bowl",
+        "stand"
+      ],
+      "faces": [
+        "floor",
+        "bowl_walls"
+      ],
+      "make": [
+        {
+          "text": "Put the mouse over the block. Press Tab for Edit Mode, then 3 on the number row for face select.",
+          "keys": [
+            "Tab",
+            "3"
+          ],
+          "mode": "edit"
+        },
+        {
+          "text": "Click the top of the block.",
+          "keys": [
+            "Click"
+          ],
+          "select": [
+            "floor"
+          ]
+        },
+        {
+          "text": "Press I, type 0.1 and press Enter.",
+          "keys": [
+            "I",
+            "0.1",
+            "Enter"
+          ],
+          "model": "rim"
+        },
+        {
+          "text": "Press E, type -0.2 and press Enter.",
+          "keys": [
+            "E",
+            "-0.2",
+            "Enter"
+          ],
+          "model": "bowl",
+          "main": true
+        }
+      ],
+      "how": "E follows the direction the face points in, which is up here. A minus sign turns that round, so the face goes down into the block and Blender builds the four walls behind it. Fire and coal go in here later.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "step": "s4"
+    },
+    {
+      "id": "under",
+      "label": "Underside",
+      "at": [
+        -0.3,
+        0,
+        0.5
+      ],
+      "also": [
+        [
+          0.3,
+          0,
+          0.5
+        ],
+        [
+          0,
+          -0.3,
+          0.5
+        ],
+        [
+          0,
+          0.3,
+          0.5
+        ],
+        [
+          -0.3,
+          -0.3,
+          0.5
+        ]
+      ],
+      "models": [
+        "neck"
+      ],
+      "faces": [
+        "under"
+      ],
+      "make": [
+        {
+          "text": "Put the mouse over the block. Press Tab for Edit Mode, then 3 on the number row for face select.",
+          "keys": [
+            "Tab",
+            "3"
+          ],
+          "mode": "edit"
+        },
+        {
+          "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+          "keys": [
+            "Ctrl",
+            "Numpad 7"
+          ],
+          "view": "below"
+        },
+        {
+          "text": "Click the large underside.",
+          "keys": [
+            "Click"
+          ],
+          "select": [
+            "foot"
+          ]
+        },
+        {
+          "text": "Press I, type 0.25 and press Enter.",
+          "keys": [
+            "I",
+            "0.25",
+            "Enter"
+          ],
+          "model": "neck",
+          "main": true
+        }
+      ],
+      "how": "The underside is 0.8 m wide. A border of 0.25 m on both sides leaves 0.3 m in the middle, and that is the thickness of the pillar. To plan an inset, take the width you want off the width you have and halve what is left.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "step": "s6"
+    },
+    {
+      "id": "pillar",
+      "label": "Pillar",
+      "at": [
+        0.15,
+        0,
+        0.3
+      ],
+      "also": [
+        [
+          0,
+          -0.15,
+          0.3
+        ],
+        [
+          0.15,
+          -0.1,
+          0.2
+        ],
+        [
+          0,
+          -0.15,
+          0.2
+        ],
+        [
+          0.15,
+          0,
+          0.4
+        ]
+      ],
+      "models": [
+        "pillar",
+        "stand"
+      ],
+      "faces": [
+        "pillar"
+      ],
+      "make": [
+        {
+          "text": "Put the mouse over the block. Press Tab for Edit Mode, then 3 on the number row for face select.",
+          "keys": [
+            "Tab",
+            "3"
+          ],
+          "mode": "edit"
+        },
+        {
+          "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
+          "keys": [
+            "Ctrl",
+            "Numpad 7"
+          ],
+          "view": "below"
+        },
+        {
+          "text": "Click the large underside.",
+          "keys": [
+            "Click"
+          ],
+          "select": [
+            "foot"
+          ]
+        },
+        {
+          "text": "Press I, type 0.25 and press Enter.",
+          "keys": [
+            "I",
+            "0.25",
+            "Enter"
+          ],
+          "model": "neck"
+        },
+        {
+          "text": "Press E, type 0.4 and press Enter.",
+          "keys": [
+            "E",
+            "0.4",
+            "Enter"
+          ],
+          "model": "pillar",
+          "view": "above",
+          "main": true
+        }
+      ],
+      "how": "This face points down, so a plain 0.4 without a minus sign already goes down. The number is always along the direction the face points in, not up or down.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "step": "s7"
+    },
+    {
+      "id": "line",
+      "label": "Line for the foot",
+      "at": [
+        0.15,
+        0,
+        0.05
+      ],
+      "also": [
+        [
+          0,
+          -0.15,
+          0.05
+        ],
+        [
+          0.15,
+          -0.1,
+          0.05
+        ],
+        [
+          0,
+          -0.15,
+          0.1
+        ],
+        [
+          0.15,
+          0,
+          0.1
+        ]
+      ],
+      "models": [
+        "longer"
+      ],
+      "faces": [
+        "foot_sides"
+      ],
+      "how": "The second extrude added a piece 0.1 m high to the end of the pillar. The shape is the same as with one extrude of 0.5, but the line between the two pieces is what counts: it is where the pillar can start to spread. Without it, scaling the end would turn the whole pillar into a cone.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "step": "s8"
+    },
+    {
+      "id": "foot",
+      "label": "Foot",
+      "at": [
+        0.225,
+        0,
+        0.05
+      ],
+      "also": [
+        [
+          0,
+          -0.225,
+          0.05
+        ],
+        [
+          0.225,
+          -0.15,
+          0.05
+        ],
+        [
+          -0.1,
+          -0.225,
+          0.05
+        ]
+      ],
+      "models": [
+        "stand"
+      ],
+      "faces": [
+        "foot_sides"
+      ],
+      "how": "The foot is one extrude of 0.1 m, scaled to twice its width at the end. A wide foot makes the brazier look heavy and steady. The same two keys, E and then S, also make a vase, a tower with a spreading base or the leg of a throne.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "step": "s9"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You pressed E and typed 0.2, and a tower grew out of the block.",
+      "fix": "The minus sign is missing. Press Ctrl + Z once, press E again and type -0.2."
+    },
+    {
+      "problem": "The floor of the bowl came out at the bottom of the block.",
+      "fix": "The number was larger than the block is high, such as -2 or -0.5. Press Ctrl + Z once, press E again and type -0.2, with the full stop in it."
+    },
+    {
+      "problem": "Pressing S made the whole pillar wide, or the whole brazier.",
+      "fix": "More than the lowest face was selected, or you were in Object Mode. Press Ctrl + Z, make sure only the face at the very bottom is highlighted, and press S again."
+    },
+    {
+      "problem": "You pressed E and then Esc or the right mouse button, and now the check says that vertices lie in the same place.",
+      "fix": "Cancelling an extrude only cancels the move. The new faces stay, on top of the old ones. In Edit Mode, press A to select everything, then press M and choose By Distance. Next time, press Ctrl + Z after you cancel."
+    },
+    {
+      "problem": "The check says that faces point the other way or that the object is inside out.",
+      "fix": "In Edit Mode, press A to select everything, then press Shift + N (Mesh > Normals > Recalculate Outside). In a game, a face that points the wrong way is invisible."
+    },
+    {
+      "problem": "You made loop cuts, and now a click selects a line and not a face.",
+      "fix": "A loop cut switches from face select to edge select. Press 3 on the number row and click again."
+    }
+  ],
+  "exercise": "Now build a brazier for an arena, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the block. Load a fresh starter block from the Blearn tab. Your brazier has the same bowl, about 0.2 m deep with a rim all the way round, but it stands on four separate legs, one under each corner. All four are equally long. Keep it clean: no faces with more than four corners, nothing doubled, and every face pointing outwards. Name the object Brazier. Then press Check my work, and press Send to site when every check passes.",
+  "exerciseModel": "brazier",
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Brazier exists",
+      "name": "Brazier",
+      "hint": "In Object Mode, click your brazier, press F2, type Brazier with a capital B and press Enter."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "Scale is applied",
+      "name": "Brazier",
+      "hint": "In Object Mode, click the brazier and choose Object > Apply > Scale (Ctrl + A, then Scale). It keeps its size."
+    },
+    {
+      "rule": "no_ngons",
+      "label": "No faces with more than 4 sides",
+      "name": "Brazier",
+      "hint": "Loop cuts, insets and extrudes don't make such faces, but a bevel that stops at a corner or a deleted line does. Press Ctrl + Z until it is gone, or start again from a fresh starter block."
+    },
+    {
+      "rule": "no_doubled_vertices",
+      "label": "No vertices on top of each other",
+      "name": "Brazier",
+      "hint": "An extrude that was cancelled leaves its faces behind. In Edit Mode, press A to select everything, then press M and choose By Distance."
+    },
+    {
+      "rule": "faces_outward",
+      "label": "Every face points outwards",
+      "name": "Brazier",
+      "hint": "In Edit Mode, press A to select everything, then press Shift + N, or choose Mesh > Normals > Recalculate Outside."
+    },
+    {
+      "rule": "sunken_panels",
+      "label": "Has one bowl with a rim all the way round",
+      "name": "Brazier",
+      "count": 1,
+      "hint": "The bowl is the top of the block, inset by 0.1 and then pushed in with E and -0.2. If you cut the block first, the top is made of many faces. Select all of them before you press I, and make sure one border runs round all of them together. If each face gets its own border, press I once more during the inset."
+    },
+    {
+      "rule": "panel_depth",
+      "label": "The bowl is about 0.2 m deep",
+      "name": "Brazier",
+      "depth": 0.2,
+      "tolerance": 0.05,
+      "hint": "Press Ctrl + Z until the bowl is flat again. Then press E, type -0.2 and press Enter."
+    },
+    {
+      "rule": "ground_contacts",
+      "label": "Stands on 4 legs of equal length",
+      "name": "Brazier",
+      "count": 4,
+      "hint": "You need a small square in each corner of the underside. Loop cuts in both directions make them. Select the four corner squares together and extrude them in one go, so that they get the same length."
+    }
+  ],
+  "hints": [
+    "The bowl is the same as before. For the legs, think of the table from the extrude lesson: its underside had a small square in each corner. This block has only one face there, so you have to cut those squares yourself.",
+    "Make the bowl first. Then use Ctrl + R to cut the block in both directions. Three evenly spaced cuts each way leave corner squares of 0.2 m, which is a good thickness for a leg. End each cut with a right-click, so the cuts stay evenly spaced.",
+    "Tab, 3, click the top, I, 0.1, Enter, E, -0.2, Enter. Put the mouse over a long edge at the bottom of a side, press Ctrl + R, type 3, click, then right-click. Do the same on the side next to it. Press 3, look from below with Ctrl + Numpad 7, click one corner square and Shift + click the other three. Press E, type 0.5 and press Enter. Press Tab, then F2, and name it Brazier."
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "q": "How do you turn a flat top into a bowl?",
+      "a": "Inset it with I for the rim, then press E and type a minus number"
+    },
+    {
+      "id": "c2",
+      "q": "You extrude a face on the underside and type 0.4. Which way does it go?",
+      "a": "Down. The number follows the direction the face points in."
+    },
+    {
+      "id": "c3",
+      "q": "How do you make a pillar spread out into a foot?",
+      "a": "Extrude the end a short way, then scale it with S"
+    },
+    {
+      "id": "c4",
+      "q": "What does a cancelled extrude leave behind?",
+      "a": "New faces on top of the old ones. Press Ctrl + Z, or merge them with M and By Distance."
+    },
+    {
+      "id": "c5",
+      "q": "How do you turn all faces outwards?",
+      "a": "In Edit Mode, press A, then Shift + N"
+    }
+  ]
+}

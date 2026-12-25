@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
+import { EXTENSION_VERSION as VERSION } from "@/lib/extension";
 
 export const metadata: Metadata = {
   title: "Install the extension",
   description: "Download the Blearn extension and install it in Blender 5.2 LTS or newer.",
 };
-
-const VERSION = "0.2.0";
 
 const Menu = ({ children }: { children: React.ReactNode }) => <strong className="font-semibold text-fg">{children}</strong>;
 

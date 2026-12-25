@@ -4,7 +4,7 @@ Blearn is a free site that teaches Blender, plus a Blender extension that checks
 
 "Blearn" is a working name. Rename it before buying a domain or publishing the extension.
 
-The full plan is in [PLAN.md](PLAN.md). Seven lessons of level 2 (Modeling) are built. [CHECKLIST.md](CHECKLIST.md) shows what is done and what the owner has to do, and [docs/STATUS.md](docs/STATUS.md) what is left.
+The full plan is in [PLAN.md](PLAN.md). Seven lessons of level 2 (Modeling) and its project are built. [CHECKLIST.md](CHECKLIST.md) shows what is done and what the owner has to do, and [docs/STATUS.md](docs/STATUS.md) what is left.
 
 ## Folders
 
@@ -40,6 +40,7 @@ The site has its own dependencies. Run `npm install` in `web/` once, then run th
 | `npm test` | Runs the site's tests |
 | `npm run lint` | Checks the code with ESLint |
 | `npm run build` | Makes the production build |
+| `npm run e2e` | Tries the built site in a real browser. Run `npm run build` first, and `npx playwright install chromium` once. GitHub runs this and the other tests that don't need Blender on every push |
 
 ## Installing the extension
 
@@ -58,4 +59,4 @@ The site is live at https://web-kappa-ashen-47.vercel.app, from a Vercel project
 
 `siteUrl` in `blearn.config.json` is the address that **Send to site** opens. It is built into the extension zip, so after a change run `npm run build:extension` and commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`.
 
-When the extension changes, raise `version` in `extension/blearn/blender_manifest.toml` and `VERSION` in `web/src/app/extension/page.tsx`, build it, and delete the old zip from `web/public/downloads/`.
+When the extension changes, raise `version` in `extension/blearn/blender_manifest.toml` and `EXTENSION_VERSION` in `web/src/lib/extension.ts`, build it, and delete the old zip from `web/public/downloads/`.

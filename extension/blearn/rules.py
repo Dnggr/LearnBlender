@@ -93,10 +93,17 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
             normal = _area_normal(corners)
             area = normal.length
             up = -normal.z if mirrored else normal.z
+            at_top = all(highest - corner.z <= tolerance for corner in corners)
+            if at_top and up < -0.5 * area:
+                # Nothing is above it, so it can only be inside out.
+                return False, (
+                    "The faces at the very top point into the object. In Edit Mode, press A and "
+                    "then Shift + N to turn all faces outwards"
+                )
             if up <= 0.5 * area:
                 continue
             total += area
-            if all(highest - corner.z <= tolerance for corner in corners):
+            if at_top:
                 top += area
         if total == 0:
             return False, f'"{name}" has no faces that point up'
@@ -223,6 +230,56 @@ def panel_depth(context, name: str, depth: float, tolerance: float = 0.01) -> Re
             return OK
         panel = "The panel is" if len(depths) == 1 else "At least one panel is"
         return False, f"{panel} {worst:.3f} m deep, needs {depth:.3f} m"
+
+
+
+def faces_outward(context, name: str) -> Result:
+    """Every face must point out of the object, as it does on a model that was only extruded outwards.
+
+    Two faces side by side must agree on what is outside, and a closed part must not be
+    inside out as a whole. An open part has no inside, so only the first is asked of it.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        for edge in bm.edges:
+            loops = edge.link_loops
+            # Round each of the two faces, the edge has to run the other way.
+            if len(loops) == 2 and loops[0].vert == loops[1].vert:
+                return False, "Some faces point the other way than the faces beside them"
+        for part in _groups({vert for vert in bm.verts if vert.link_faces}):
+            faces = {face for vert in part for face in vert.link_faces}
+            if any(len(edge.link_faces) != 2 for face in faces for edge in face.edges):
+                continue
+            # Six times the volume, measured from a corner of the part so rounding stays small.
+            start = part[0].co
+            volume = 0.0
+            for face in faces:
+                first, *rest = (vert.co - start for vert in face.verts)
+                volume += sum(first.dot(a.cross(b)) for a, b in itertools.pairwise(rest))
+            if volume < 0:
+                return False, "The object is inside out: its faces point inwards"
+        return OK
+
+
+def no_doubled_vertices(context, name: str, distance: float = 0.0001) -> Result:
+    """No two vertices may lie in the same place, as an extrude that is cancelled leaves them."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        tree = KDTree(len(bm.verts))
+        places = [obj.matrix_world @ vert.co for vert in bm.verts]
+        for index, place in enumerate(places):
+            tree.insert(place, index)
+        tree.balance()
+        doubled = sum(
+            any(other < index for _co, other, _distance in tree.find_range(place, distance))
+            for index, place in enumerate(places)
+        )
+        if doubled == 0:
+            return OK
+        vertices = "1 vertex lies" if doubled == 1 else f"{doubled} vertices lie"
+        return False, f"{vertices} in the same place as another one"
 
 
 def no_crossed_faces(context, name: str) -> Result:
@@ -492,6 +549,8 @@ RULES: dict[str, Callable[..., Result]] = {
     "sunken_panels": sunken_panels,
     "panel_depth": panel_depth,
     "no_crossed_faces": no_crossed_faces,
+    "faces_outward": faces_outward,
+    "no_doubled_vertices": no_doubled_vertices,
     "face_count": face_count,
     "top_slope": top_slope,
     "no_intersecting_faces": no_intersecting_faces,

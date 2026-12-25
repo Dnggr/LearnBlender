@@ -142,6 +142,11 @@ Blender coordinates, in metres:
 - The steps make stairs of 8 blocks and the exercise a level path of 5 with gaps, so the stairs fail three of its checks.
 - The lesson stays in Object Mode. Each block is a face group. A copy that a shape does not have yet is folded to a point inside the last block that it has.
 
+## Two braziers for 2-11
+
+- The project's steps make a brazier on a pillar, and the exercise asks for one on four legs. The two have different meshes, so `build.json` holds both as separate parts, and each shape folds the other part to a point.
+- The solution script makes both with the operators that the keys start. It builds the exercise in two orders, bowl first and cuts first, and proves that the advice for doubled vertices and flipped faces repairs the model.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -267,6 +272,7 @@ What a tap does:
 - `panel_depth` measures how high those walls climb, in world space. In 2-04 the limit is 0.06 with a tolerance of 0.01, so the practice door's 0.04 fails.
 - `no_crossed_faces` finds faces whose edges cross, as an inset that is too wide makes.
 - `narrow_rings` also fails for a ring that was scaled by a negative number, because it is turned inside out although it is narrow.
+- `faces_outward` fails when two faces side by side disagree on what is outside, or when a closed part is inside out. An open part has no inside, so there it only asks for the first. `no_doubled_vertices` compares places in the world, and finds what a cancelled extrude leaves.
 - `copy_count`, `copies_level` and `copies_apart` judge a row of copies, as an Array modifier makes. They read the object with its modifiers, as it is on screen. So the new Array, Array (Legacy), one that keeps instances and an applied one all count. The row may run along any axis and be turned.
 - When the two panel rules can't measure a shape reliably (crossed faces, walls on top of each other, a panel through the back), they say so with advice that is safe in every case. They never give a number the learner can't see on the model.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
@@ -281,6 +287,12 @@ Everything is in `localStorage`. Missing, corrupt or blocked storage reads as em
 | `blearn:srs:v1` | The review deck, by card |
 | `blearn:step:v1` | The place each lesson was left at, by lesson id: a step id, or `start`, `mistakes`, `exercise` or `review`. A place the lesson no longer has is ignored |
 | `blearn:tapped:v1` | There once a number on a model was tapped |
+
+## Tests on GitHub
+
+`.github/workflows/test.yml` runs on every push: the script tests, `sync:check`, and for the site lint, unit tests, the build and the browser tests in `web/e2e/`. `sync:check` also fails when the extension zip is out of date. The Blender tests and the solution scripts are not in it.
+
+The browser tests open the built site at 360 x 740 with the graphics drawn by the processor. Every lesson has to draw its model. A test fails when the page throws an error.
 
 ## Result link
 

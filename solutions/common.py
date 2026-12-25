@@ -36,6 +36,38 @@ def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
+def in_viewport():
+    """The loop cut operators need a 3D viewport to run in, also without a window."""
+    window = bpy.context.window_manager.windows[0]
+    area = next(area for area in window.screen.areas if area.type == "VIEW_3D")
+    region = next(region for region in area.regions if region.type == "WINDOW")
+    return bpy.context.temp_override(window=window, area=area, region=region)
+
+
+def edge_along(mesh, axis):
+    """The number of an edge that runs along `axis`, the one the mouse would be over."""
+    for edge in mesh.edges:
+        a, b = (mesh.vertices[index].co for index in edge.vertices)
+        if abs((a - b).normalized()[axis]) > 0.99:
+            return edge.index
+    return fail(f"no edge runs along axis {axis}")
+
+
+def loop_cut(obj, axis, cuts, slide=0.0):
+    """Ctrl + R with the mouse over an edge that runs along `axis`, `cuts` typed, then a click.
+
+    `slide` 0 is the right-click that leaves the cuts where they are.
+    """
+    edge = edge_along(obj.data, axis)
+    with in_viewport():
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.loopcut_slide(
+            MESH_OT_loopcut={"number_cuts": cuts, "object_index": 0, "edge_index": edge},
+            TRANSFORM_OT_edge_slide={"value": slide},
+        )
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def _grouped(kind: str, groups: dict, items) -> dict:
     """The named `items` of a mesh. Every group has some, each once, and each one is part of a face."""
     for name, numbers in groups.items():

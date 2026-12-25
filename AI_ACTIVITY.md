@@ -439,3 +439,23 @@ Branch `claude/sweet-heisenberg-ubrtwx`, made in a cloud session while the owner
 - The new features and the lesson screen were tried by script in Chrome at 360 px and desktop size, and lesson 2-08 was looked at step by step at 360 x 640.
 - The Blender Manual could not be opened from the session. That the Array page exists was only seen in search results, for the latest version.
 - Not tested: a real Blender window, Send to site from Blender to the live site, a real phone, Safari, Firefox and a screen reader.
+
+## 2026-12-25: The level 2 project and tests on GitHub
+
+Same branch, not merged.
+
+**Built**
+
+- Project 2-11, a fire brazier, with the rules `faces_outward` and `no_doubled_vertices`.
+- A workflow that runs every test that does not need Blender on each push, and 20 browser tests in `web/e2e/`.
+- The result page offers the new extension when the result came from an older one.
+
+**Fixed**
+
+- A table with its faces turned inwards could pass the backrest check of 2-03.
+
+**Tested**
+
+- 235 extension tests pass on Blender 5.2.6 and 5.3.1. 341 web tests, 50 root tests and 20 browser tests pass. All eight solution scripts pass on 5.2.6.
+- The project was looked at step by step at 360 x 640.
+- Not tested: a real Blender window, a real phone, Safari, Firefox and a screen reader.

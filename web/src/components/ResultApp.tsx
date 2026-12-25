@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { isOlder } from "@/lib/extension";
 import { lessonNumber, type Lesson } from "@/lib/lessons";
 import { recordPass, type Recorded } from "@/lib/recordPass";
 import { adviceFor, decodeResult, judgeResult, type Verdict } from "@/lib/result";
@@ -15,11 +16,12 @@ function savedMessage(saved: Recorded): string {
 
 /** Reads the result in the address after `#`, shows it, and saves it if it is a pass. */
 export default function ResultApp() {
-  const [result, setResult] = useState<{ verdict: Verdict; saved: Recorded | null } | null>(null);
+  const [result, setResult] = useState<{ verdict: Verdict; saved: Recorded | null; old: boolean } | null>(null);
   useEffect(() => {
     const read = () => {
-      const verdict = judgeResult(decodeResult(location.hash));
-      setResult({ verdict, saved: verdict.kind === "passed" ? recordPass(verdict.lesson, verdict.total) : null });
+      const payload = decodeResult(location.hash);
+      const verdict = judgeResult(payload);
+      setResult({ verdict, saved: verdict.kind === "passed" ? recordPass(verdict.lesson, verdict.total) : null, old: payload !== null && isOlder(payload.ext) });
     };
     read();
     window.addEventListener("hashchange", read);
@@ -32,7 +34,15 @@ export default function ResultApp() {
       <p role="status" className="sr-only">
         {result && summaryOf(result.verdict)}
       </p>
-      {result ? <Result {...result} /> : <p className="text-muted">Reading your result…</p>}
+      {result ? <Result verdict={result.verdict} saved={result.saved} /> : <p className="text-muted">Reading your result…</p>}
+      {result?.old && (
+        <p className="mt-8 rounded-md bg-card p-4 leading-relaxed">
+          There is a newer Blearn extension, with more lessons and better checks.{" "}
+          <Link href="/extension" className="text-accent-text underline underline-offset-4">
+            Get the new version
+          </Link>
+        </p>
+      )}
       <noscript>This page needs JavaScript to read the result.</noscript>
     </>
   );
