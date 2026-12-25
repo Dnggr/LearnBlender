@@ -6812,70 +6812,70 @@
         "id": "s22",
         "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy grey, because a new Color Ramp runs from black to white.",
         "key": "Left Click",
-        "model": "brazier",
+        "model": "ramp",
         "mode": "object"
       },
       {
         "id": "s23",
         "text": "The next steps are all on the Color Ramp node. Put the mouse on it and turn the mouse wheel away from you, until you can read the node well. Its strip runs from black to white, with a small handle at each end. A handle is called a stop.",
         "key": "Mouse Wheel",
-        "model": "brazier",
+        "model": "ramp",
         "mode": "object"
       },
       {
         "id": "s24",
         "text": "The left stop is already chosen, so the number under the strip is 0. Double-click Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
         "key": "Double Click",
-        "model": "brazier",
+        "model": "dark",
         "mode": "object"
       },
       {
         "id": "s25",
         "text": "Click the handle at the right end of the strip. The number under the strip changes to 1. Now the right stop is chosen.",
         "key": "Left Click",
-        "model": "brazier",
+        "model": "dark",
         "mode": "object"
       },
       {
         "id": "s26",
         "text": "Double-click Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
         "key": "Double Click",
-        "model": "brazier",
+        "model": "patches",
         "mode": "object"
       },
       {
         "id": "s27",
         "text": "The right stop is still chosen. Click the white field below Pos. The color picker opens.",
         "key": "Left Click",
-        "model": "brazier",
+        "model": "patches",
         "mode": "object"
       },
       {
         "id": "s28",
         "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then move the mouse away, and the picker closes. The white patches turn into rust.",
         "key": "Enter",
-        "model": "brazier",
+        "model": "rust",
         "mode": "object"
       },
       {
         "id": "s29",
         "text": "Click the left handle on the strip. The number under the strip is 0 again. Now the left stop is chosen.",
         "key": "Left Click",
-        "model": "brazier",
+        "model": "rust",
         "mode": "object"
       },
       {
         "id": "s30",
         "text": "Click the black field below Pos. The color picker opens.",
         "key": "Left Click",
-        "model": "brazier",
+        "model": "rust",
         "mode": "object"
       },
       {
         "id": "s31",
         "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then move the mouse away, and the picker closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
         "key": "Enter",
-        "model": "brazier",
+        "model": "fine",
         "mode": "object"
       },
       {
@@ -8236,6 +8236,14 @@
             0.83
           ]
         ],
+        "models": [
+          "ramp",
+          "dark",
+          "patches",
+          "rust",
+          "fine",
+          "brazier"
+        ],
         "make": [
           {
             "text": "Start with a Noise Texture that is wired to Base Color.",
@@ -8252,7 +8260,7 @@
             "keys": [
               "Click"
             ],
-            "model": "brazier"
+            "model": "ramp"
           },
           {
             "text": "On the Color Ramp node, double-click Pos, type 0.45 and press Enter.",
@@ -8260,7 +8268,8 @@
               "Double Click",
               "0.45",
               "Enter"
-            ]
+            ],
+            "model": "dark"
           },
           {
             "text": "Click the right handle on the strip. Double-click Pos, type 0.55 and press Enter.",
@@ -8269,6 +8278,7 @@
               "0.55",
               "Enter"
             ],
+            "model": "patches",
             "main": true
           }
         ],
@@ -8360,13 +8370,21 @@
             0.04
           ]
         ],
+        "models": [
+          "ramp",
+          "dark",
+          "patches",
+          "rust",
+          "fine",
+          "brazier"
+        ],
         "make": [
           {
             "text": "On the Color Ramp node, click the right handle on the strip.",
             "keys": [
               "Click"
             ],
-            "model": "brazier"
+            "model": "patches"
           },
           {
             "text": "Click the color field below Pos. Beside Hex, type B5602D and press Enter.",
@@ -8375,6 +8393,7 @@
               "B5602D",
               "Enter"
             ],
+            "model": "rust",
             "main": true
           },
           {
@@ -8389,7 +8408,8 @@
               "Click",
               "3C3F45",
               "Enter"
-            ]
+            ],
+            "model": "fine"
           }
         ],
         "how": "The Color Ramp swaps every value for a color. You can change the two colors as often as you like, and the patches stay where they are. A green and a brown make moss on a stone. A black and an orange make lava.",
@@ -8606,10 +8626,18 @@
             0.84
           ]
         ],
+        "models": [
+          "ramp",
+          "dark",
+          "patches",
+          "rust",
+          "fine",
+          "brazier"
+        ],
         "make": [
           {
             "text": "In the Shader Editor, find the Noise Texture node on the left.",
-            "model": "brazier"
+            "model": "fine"
           },
           {
             "text": "Double-click the number beside Scale, type 3 and press Enter.",
@@ -8618,6 +8646,7 @@
               "3",
               "Enter"
             ],
+            "model": "brazier",
             "main": true
           }
         ],

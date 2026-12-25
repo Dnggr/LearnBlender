@@ -337,6 +337,16 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def make_box_mesh():
+    """A mesh of a box from -1 to 1, in the scene that is there."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    mesh = bpy.data.meshes.new("Box")
+    bm.to_mesh(mesh)
+    bm.free()
+    return mesh
+
+
 def new_material(color="#7A7D82", metallic=1.0, roughness=0.2):
     """A material as the New button makes it, with the three values a lesson sets."""
     common.reset_scene()
@@ -404,6 +414,111 @@ class PaintTests(unittest.TestCase):
         material.node_tree.nodes.remove(shader)
         self.refuses("Surface", common.paint_of, material)
 
+    def textured(self, texture="ShaderNodeTexNoise", ramp=True, output="Color"):
+        """The material on a box from -1 to 1, with a texture wired to Base Color, through a Color Ramp or not."""
+        material, shader = new_material(metallic=0.0, roughness=0.8)
+        box = bpy.data.objects.new("Box", make_box_mesh())
+        bpy.context.scene.collection.objects.link(box)
+        box.active_material = material
+        nodes, links = material.node_tree.nodes, material.node_tree.links
+        pattern = nodes.new(texture)
+        source = pattern.outputs[output]
+        if ramp:
+            stops = nodes.new("ShaderNodeValToRGB")
+            links.new(source, stops.inputs["Factor"])
+            stops.color_ramp.elements[0].position = 0.45
+            stops.color_ramp.elements[0].color = common.linear_of("#3C3F45")
+            stops.color_ramp.elements[1].position = 0.55
+            stops.color_ramp.elements[1].color = common.linear_of("#B5602D")
+            source = stops.outputs["Color"]
+        links.new(source, shader.inputs["Base Color"])
+        bpy.context.view_layer.update()
+        return material, box, pattern
+
+    def test_reads_a_noise_texture_with_and_without_a_color_ramp(self):
+        material, box, pattern = self.textured(ramp=False)
+        clouds = {"pattern": "noise", "scale": 5.0, "box": [-1.0, -1.0, -1.0, 2.0, 2.0, 2.0], "metallic": 0.0, "roughness": 0.8}
+        self.assertEqual(common.paint_of(material, box), clouds)
+        material, box, pattern = self.textured()
+        pattern.inputs["Scale"].default_value = 3
+        rust = {**clouds, "scale": 3.0, "ramp": [[0.45, "#3C3F45"], [0.55, "#B5602D"]]}
+        self.assertEqual(common.paint_of(material, box), rust)
+
+    def test_reads_a_wave_texture_and_where_the_object_is(self):
+        material, box, pattern = self.textured("ShaderNodeTexWave")
+        pattern.bands_direction = "Z"
+        pattern.inputs["Distortion"].default_value = 5
+        box.location = (1, 2, 3)
+        box.scale = (1, 1, 0.5)
+        bpy.context.view_layer.update()
+        paint = common.paint_of(material, box)
+        self.assertEqual(paint["box"], [0.0, 1.0, 2.5, 2.0, 2.0, 1.0])
+        self.assertEqual({key: paint[key] for key in ("pattern", "scale", "distortion", "along")}, {"pattern": "wave", "scale": 5.0, "distortion": 5.0, "along": "z"})
+        # Both outputs of a wave carry the same values.
+        material, box, pattern = self.textured("ShaderNodeTexWave", output="Factor")
+        self.assertEqual(common.paint_of(material, box)["along"], "x")
+
+    def test_refuses_a_texture_the_site_cannot_draw(self):
+        material, box, _pattern = self.textured()
+        self.refuses("needs the object", common.paint_of, material)
+
+        material, box, _pattern = self.textured(output="Factor")
+        self.refuses("Factor from the Noise Texture", common.paint_of, material, box)
+
+        material, box, pattern = self.textured()
+        pattern.inputs["Detail"].default_value = 5
+        self.refuses("Detail on Noise Texture", common.paint_of, material, box)
+
+        material, box, pattern = self.textured()
+        pattern.noise_dimensions = "2D"
+        self.refuses("noise_dimensions", common.paint_of, material, box)
+
+        material, box, pattern = self.textured()
+        place = material.node_tree.nodes.new("ShaderNodeTexCoord")
+        material.node_tree.links.new(place.outputs["Object"], pattern.inputs["Vector"])
+        self.refuses("Vector on Noise Texture", common.paint_of, material, box)
+
+        material, box, pattern = self.textured("ShaderNodeTexWave")
+        pattern.wave_type = "RINGS"
+        self.refuses("wave_type", common.paint_of, material, box)
+
+        material, box, pattern = self.textured("ShaderNodeTexWave")
+        pattern.bands_direction = "DIAGONAL"
+        self.refuses("DIAGONAL bands", common.paint_of, material, box)
+
+        material, box, _pattern = self.textured("ShaderNodeTexChecker")
+        self.refuses("Checker Texture", common.paint_of, material, box)
+
+        material, box, pattern = self.textured()
+        pattern.mute = True
+        self.refuses("switched off", common.paint_of, material, box)
+
+        material, box, _pattern = self.textured()
+        box.rotation_euler.z = 0.5
+        bpy.context.view_layer.update()
+        self.refuses("turned", common.paint_of, material, box)
+
+    def test_refuses_a_color_ramp_the_site_cannot_draw(self):
+        def ramp_of(material):
+            return next(node for node in material.node_tree.nodes if node.bl_idname == "ShaderNodeValToRGB")
+
+        material, box, _pattern = self.textured()
+        ramp_of(material).color_ramp.elements.new(0.5)
+        self.refuses("Color Ramp that the site can't draw", common.paint_of, material, box)
+
+        material, box, _pattern = self.textured()
+        ramp_of(material).color_ramp.interpolation = "CONSTANT"
+        self.refuses("CONSTANT", common.paint_of, material, box)
+
+        material, box, _pattern = self.textured()
+        ramp_of(material).color_ramp.elements[0].color[3] = 0.5
+        self.refuses("Color Ramp that the site can't draw", common.paint_of, material, box)
+
+        material, box, _pattern = self.textured()
+        shader = material.node_tree.nodes["Principled BSDF"]
+        material.node_tree.links.new(ramp_of(material).outputs["Alpha"], shader.inputs["Base Color"])
+        self.refuses("gives Alpha", common.paint_of, material, box)
+
     def export(self, paints):
         mesh = make_box()
         end = [face.index for face in mesh.polygons if near(face.center.x, 1)]
@@ -420,8 +535,14 @@ class PaintTests(unittest.TestCase):
         build = self.export({"box": {"*": iron, "end": red}})
         self.assertEqual(build["paints"], {"box": {"*": iron, "end": red}})
 
+    def test_writes_a_pattern_as_it_was_read(self):
+        material, box, _pattern = self.textured()
+        rust = common.paint_of(material, box)
+        self.assertEqual(self.export({"same": {"end": rust}})["paints"], {"same": {"end": rust}})
+
     def test_refuses_wrong_paints(self):
         iron = {"color": "#7A7D82", "metallic": 1.0, "roughness": 0.2}
+        rust = {"pattern": "noise", "scale": 3.0, "box": [0, 0, 0, 1, 1, 1], "ramp": [[0.45, "#3C3F45"], [0.55, "#B5602D"]], "metallic": 1.0, "roughness": 0.2}
         for wrong in (
             {"ball": {"*": iron}},
             {"box": {}},
@@ -432,5 +553,12 @@ class PaintTests(unittest.TestCase):
             {"box": {"*": {**iron, "roughness": "0.2"}}},
             {"box": {"*": {"color": "#7A7D82"}}},
             {"box": {"*": {**iron, "glow": 1}}},
+            {"box": {"*": {**rust, "pattern": "voronoi"}}},
+            {"box": {"*": {**rust, "color": "#7A7D82"}}},
+            {"box": {"*": {**rust, "box": [0, 0, 0, 1, 1, 0]}}},
+            {"box": {"*": {**rust, "ramp": [[0.55, "#000000"], [0.45, "#FFFFFF"]]}}},
+            {"box": {"*": {**rust, "ramp": [[0.5, "#000000"]]}}},
+            {"box": {"*": {**rust, "distortion": 5}}},
+            {"box": {"*": {**rust, "pattern": "wave"}}},
         ):
             self.refuses("paints of", self.export, wrong)

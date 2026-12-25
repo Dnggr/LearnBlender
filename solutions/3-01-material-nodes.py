@@ -47,10 +47,22 @@ CRATE_DEPTH = 0.04
 CRATE_AT = (0.9, 0.9, 0.0)  # beside the brazier, on the right in Blender's first view
 # The brazier at each moment of the lesson where its material looks different: one shape under several names.
 # Each is the step that makes it and the name its steps use, in the order of the lesson.
-STAGES = (("s1", "bare"), ("s10", "painted"), ("s11", "metal"), ("s12", "iron"), ("s20", "clouds"), ("s22", "brazier"))
+STAGES = (
+    ("s1", "bare"),
+    ("s10", "painted"),
+    ("s11", "metal"),
+    ("s12", "iron"),
+    ("s20", "clouds"),
+    ("s22", "ramp"),
+    ("s24", "dark"),
+    ("s26", "patches"),
+    ("s28", "rust"),
+    ("s31", "fine"),
+    ("s32", "brazier"),
+)
 MODELS = tuple(name for _step, name in STAGES)
-# The stages whose material the site can draw. It shows the others in grey.
-PAINTED = ("painted", "metal", "iron")
+# The stages that have a material. Before them the brazier is the plain grey of the site.
+PAINTED = MODELS[1:]
 
 PRINCIPLED, OUTPUT = "ShaderNodeBsdfPrincipled", "ShaderNodeOutputMaterial"
 NOISE, WAVE, CHECKER = "ShaderNodeTexNoise", "ShaderNodeTexWave", "ShaderNodeTexChecker"
@@ -233,10 +245,15 @@ def make_iron(brazier, seen=lambda step, material: None):
     drop_on_wire(material, ramp, shader, "Base Color")  # s22
     seen("s22", material)
     set_stop(ramp, 0, position=0.45)  # s24
+    seen("s24", material)
     set_stop(ramp, 1, position=0.55)  # s26
+    seen("s26", material)
     set_stop(ramp, 1, "#B5602D")  # s27, s28
+    seen("s28", material)
     set_stop(ramp, 0, "#3C3F45")  # s30, s31
+    seen("s31", material)
     noise.inputs["Scale"].default_value = 3  # s32
+    seen("s32", material)
     return material
 
 
@@ -341,18 +358,15 @@ def build_shapes():
 
 
 def stage_paints() -> dict:
-    """What the brazier looks like at each stage that the site can draw, read from the material the steps make."""
+    """What the brazier looks like at each stage, read from the material the steps make, and the crate of the last hint."""
     paints = {}
     shape_of = dict(STAGES)
-
-    def seen(step, material):
-        if shape_of[step] in PAINTED:
-            paints[shape_of[step]] = {"*": common.paint_of(material)}
-
     brazier, _crate = build_starter()
-    make_iron(brazier, seen)
+    make_iron(brazier, lambda step, material: paints.update({shape_of[step]: {"*": common.paint_of(material, brazier)}}))
     if sorted(paints) != sorted(PAINTED):
         common.fail(f"the steps paint {sorted(paints)}, expected {sorted(PAINTED)}")
+    crate, wood = wooden_crate()
+    paints["crate"] = {"*": common.paint_of(wood, crate)}
     return paints
 
 

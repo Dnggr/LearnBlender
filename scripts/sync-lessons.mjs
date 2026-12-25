@@ -173,16 +173,38 @@ export function validateLesson(lesson) {
   return problems;
 }
 
-const PAINT_KEYS = ["color", "metallic", "roughness"];
+const PAINT_FINISH = ["metallic", "roughness"];
+/** What a paint can say: one with a color, and one with each pattern the viewer knows. */
+const PAINT_KEYS = {
+  color: ["color", ...PAINT_FINISH],
+  noise: ["pattern", "scale", "box", "ramp", ...PAINT_FINISH],
+  wave: ["pattern", "scale", "box", "ramp", "distortion", "along", ...PAINT_FINISH],
+};
 
-/** Why a value is no paint the viewer can draw, or null. */
+/** Why a value is no paint the viewer can draw, or null. `paintProblem` in web/src/lib/paint.ts has the same rules. */
 function paintProblem(paint) {
   if (paint === null || typeof paint !== "object" || Array.isArray(paint)) return "is not a paint";
-  const unknown = Object.keys(paint).filter((key) => !PAINT_KEYS.includes(key));
-  if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw`;
-  if (typeof paint.color !== "string" || !/^#[0-9A-F]{6}$/.test(paint.color)) return "needs a color such as #7A7D82";
-  for (const key of ["metallic", "roughness"]) {
-    if (typeof paint[key] !== "number" || !(paint[key] >= 0 && paint[key] <= 1)) return `needs ${key} from 0 to 1`;
+  const isShare = (value) => typeof value === "number" && value >= 0 && value <= 1;
+  const isHex = (value) => typeof value === "string" && /^#[0-9A-F]{6}$/.test(value);
+  const { pattern, ramp, box } = paint;
+  if (pattern !== undefined && pattern !== "noise" && pattern !== "wave") return `has the pattern ${JSON.stringify(pattern)}, which the viewer can't draw`;
+  const unknown = Object.keys(paint).filter((key) => !PAINT_KEYS[pattern ?? "color"].includes(key));
+  if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw${pattern ? ` for ${pattern}` : ""}`;
+  for (const key of PAINT_FINISH) if (!isShare(paint[key])) return `needs ${key} from 0 to 1`;
+  if (pattern === undefined) return isHex(paint.color) ? null : "needs a color such as #7A7D82";
+  if (!Number.isFinite(paint.scale)) return "needs a scale";
+  if (!Array.isArray(box) || box.length !== 6 || !box.every(Number.isFinite) || !box.slice(3).every((size) => size > 0)) {
+    return "needs a box: the lowest corner and the size of what the pattern lies on";
+  }
+  if (ramp !== undefined) {
+    const isStop = (stop) => Array.isArray(stop) && stop.length === 2 && isShare(stop[0]) && isHex(stop[1]);
+    if (!Array.isArray(ramp) || ramp.length !== 2 || !ramp.every(isStop) || ramp[0][0] > ramp[1][0]) {
+      return "needs a ramp of 2 stops from left to right, each a place from 0 to 1 and a color such as #7A7D82";
+    }
+  }
+  if (pattern === "wave") {
+    if (!Number.isFinite(paint.distortion)) return "needs a distortion";
+    if (!["x", "y", "z"].includes(paint.along)) return "needs along: x, y or z";
   }
   return null;
 }

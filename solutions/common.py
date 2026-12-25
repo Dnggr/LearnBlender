@@ -164,20 +164,51 @@ def hex_of(color) -> str:
 
 
 PAINT_NUMBERS = ("metallic", "roughness")
+PAINT_KEYS = {
+    None: {"color", *PAINT_NUMBERS},
+    "noise": {"pattern", "scale", "box", "ramp", *PAINT_NUMBERS},
+    "wave": {"pattern", "scale", "box", "ramp", "distortion", "along", *PAINT_NUMBERS},
+}
 
 
 def _paint_problem(paint) -> str | None:
-    """Why the site could not draw a paint, or None. The same rules as `validateBuild` of the sync."""
+    """Why the site could not draw a paint, or None. The same rules as `paintProblem` of the sync."""
+
+    def is_number(value, low=float("-inf"), high=float("inf")):
+        return not isinstance(value, bool) and isinstance(value, (int, float)) and low <= value <= high
+
+    def is_hex(value):
+        return isinstance(value, str) and re.fullmatch(r"#[0-9A-F]{6}", value) is not None
+
     if not isinstance(paint, dict):
         return "it is not a paint"
-    if sorted(paint) != sorted(("color", *PAINT_NUMBERS)):
-        return f"it has {sorted(paint)}, expected color, metallic and roughness"
-    if not isinstance(paint["color"], str) or not re.fullmatch(r"#[0-9A-F]{6}", paint["color"]):
-        return f"color is {paint['color']!r}, expected a Hex code such as #7A7D82"
+    pattern = paint.get("pattern")
+    if pattern not in PAINT_KEYS:
+        return f"the site can't draw the pattern {pattern!r}"
+    unknown = sorted(set(paint) - PAINT_KEYS[pattern])
+    if unknown:
+        return f"the site can't draw {', '.join(unknown)}"
     for name in PAINT_NUMBERS:
-        value = paint[name]
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
-            return f"{name} is {value!r}, expected a number from 0 to 1"
+        if not is_number(paint.get(name), 0, 1):
+            return f"{name} is {paint.get(name)!r}, expected a number from 0 to 1"
+    if pattern is None:
+        return None if is_hex(paint.get("color")) else f"color is {paint.get('color')!r}, expected a Hex code such as #7A7D82"
+    if not is_number(paint.get("scale")):
+        return "it needs a scale"
+    box = paint.get("box")
+    if not isinstance(box, list) or len(box) != 6 or not all(map(is_number, box)) or min(box[3:]) <= 0:
+        return f"box is {box!r}, expected the lowest corner and the size of what the pattern lies on"
+    if "ramp" in paint:
+        ramp = paint["ramp"]
+        if (
+            not isinstance(ramp, list)
+            or len(ramp) != 2
+            or not all(isinstance(stop, list) and len(stop) == 2 and is_number(stop[0], 0, 1) and is_hex(stop[1]) for stop in ramp)
+            or ramp[0][0] > ramp[1][0]
+        ):
+            return f"ramp is {ramp!r}, expected 2 stops from left to right"
+    if pattern == "wave" and (not is_number(paint.get("distortion")) or paint.get("along") not in ("x", "y", "z")):
+        return "a wave needs a distortion, and along: x, y or z"
     return None
 
 
@@ -210,12 +241,45 @@ def _changed(node, free: tuple) -> list:
     return sorted(name for name, value in _settings(node).items() if name not in free and fresh.get(name) != value)
 
 
-def paint_of(material) -> dict:
-    """What a material looks like, in the form the site can draw: its color, Metallic and Roughness.
+def _wire_into(socket, what: str):
+    """The node and the output that a socket gets its value from, through its one wire."""
+    wires = socket.links
+    if len(wires) != 1 or wires[0].is_muted or wires[0].from_node.mute:
+        fail(f"{what} has a wire into {socket.name} on {socket.node.bl_label} that is switched off")
+    return wires[0].from_node, wires[0].from_socket.name
+
+
+def _texture_box(obj, what: str) -> list:
+    """Where a texture without a wire into Vector lies on an object: the lowest corner of its box and its size.
+
+    Blender lays such a texture across the box round the mesh, from 0 to 1 on each side.
+    The shapes of a build are in world coordinates, so the box is too.
+    """
+    matrix = obj.matrix_world
+    askew = [matrix[row][column] for row in range(3) for column in range(3) if row != column]
+    if any(abs(value) > 1e-6 for value in askew) or min(matrix[axis][axis] for axis in range(3)) <= 0:
+        fail(f"{obj.name} is turned or mirrored, so the site can't say where a texture of {what} lies on it")
+    if not obj.data.use_auto_texspace:
+        fail(f"{obj.name} has a texture space of its own, which the site can't draw")
+    corners = [matrix @ Vector(corner) for corner in obj.bound_box]
+    low = [min(corner[axis] for corner in corners) for axis in range(3)]
+    size = [max(corner[axis] for corner in corners) - low[axis] for axis in range(3)]
+    if min(size) <= 1e-6:
+        fail(f"{obj.name} is flat, so a texture has no box to lie in")
+    return [round(value, 4) + 0.0 for value in (*low, *size)]
+
+
+def paint_of(material, obj=None) -> dict:
+    """What a material looks like, in the form the site can draw.
+
+    That is Metallic and Roughness of its Principled BSDF with either Base Color, or the
+    texture that is wired to Base Color: a Noise Texture from its Color, or a Wave Texture
+    with bands, each straight or through a Color Ramp with two stops. A texture needs `obj`,
+    the object that has the material, because the pattern lies across that object.
 
     Read from the node tree, so the picture on the site is the material that the steps make. It
-    ends the run when the material has anything the site would not show: another shader, a wire
-    into the shader, or a setting that is not as the New button leaves it.
+    ends the run when the material has anything the site would not show: another node, a wire
+    to another socket, or a setting it does not know that is not as on a new node.
     """
     what = f'the material "{material.name}"'
     output = material.node_tree.get_output_node("ALL")
@@ -227,17 +291,56 @@ def paint_of(material) -> dict:
         fail(f"{what} uses {shader.bl_label}, and the site can only draw Principled BSDF")
     if shader.mute:
         fail(f"{what} has its Principled BSDF switched off")
-    free = ("Base Color", "Metallic", "Roughness")
-    changed = _changed(shader, free)
-    if changed:
-        fail(f"{what} changes {', '.join(changed)} on Principled BSDF, which the site can't draw")
-    wired = [name for name in free if shader.inputs[name].is_linked]
+
+    def unchanged(node, free):
+        changed = _changed(node, free)
+        if changed:
+            fail(f"{what} changes {', '.join(changed)} on {node.bl_label}, which the site can't draw")
+
+    unchanged(shader, ("Base Color", "Metallic", "Roughness"))
+    wired = [name for name in ("Metallic", "Roughness") if shader.inputs[name].is_linked]
     if wired:
         fail(f"{what} has a wire into {', '.join(wired)}, which the site can't draw")
-    paint = {"color": hex_of(shader.inputs["Base Color"].default_value)}
-    for name in PAINT_NUMBERS:
-        paint[name] = round(shader.inputs[name.capitalize()].default_value, 4) + 0.0
-    return paint
+    finish = {name: round(shader.inputs[name.capitalize()].default_value, 4) + 0.0 for name in PAINT_NUMBERS}
+    base = shader.inputs["Base Color"]
+    if not base.is_linked:
+        return {"color": hex_of(base.default_value), **finish}
+
+    paint = {}
+    node, output = _wire_into(base, what)
+    if node.bl_idname == "ShaderNodeValToRGB":
+        ramp = node.color_ramp
+        stops = [(round(stop.position, 4) + 0.0, hex_of(stop.color), stop.color[3]) for stop in ramp.elements]
+        plain = (ramp.interpolation, ramp.color_mode) == ("LINEAR", "RGB") and all(alpha == 1 for *_stop, alpha in stops)
+        if output != "Color" or len(stops) != 2 or not plain:
+            fail(
+                f"{what} has a Color Ramp that the site can't draw. It draws the Color of one with "
+                f"two solid stops, Linear and RGB, and this one gives {output} from {stops}, "
+                f"{ramp.interpolation} and {ramp.color_mode}"
+            )
+        paint["ramp"] = [[position, color] for position, color, _alpha in stops]
+        node, output = _wire_into(node.inputs["Factor"], what)
+    if node.bl_idname == "ShaderNodeTexNoise":
+        # Color and Factor differ: Factor is the first of the three clouds that Color is made of.
+        if output != "Color":
+            fail(f"{what} takes {output} from the Noise Texture, and the site can only draw its Color")
+        unchanged(node, ("Scale",))
+        paint.update(pattern="noise", scale=round(node.inputs["Scale"].default_value, 4) + 0.0)
+    elif node.bl_idname == "ShaderNodeTexWave":
+        unchanged(node, ("Scale", "Distortion", "bands_direction"))
+        if node.bands_direction not in ("X", "Y", "Z"):
+            fail(f"{what} has a Wave Texture with {node.bands_direction} bands, and the site draws X, Y or Z")
+        paint.update(
+            pattern="wave",
+            scale=round(node.inputs["Scale"].default_value, 4) + 0.0,
+            distortion=round(node.inputs["Distortion"].default_value, 4) + 0.0,
+            along=node.bands_direction.lower(),
+        )
+    else:
+        fail(f"{what} gets its color from {node.bl_label}, which the site can't draw")
+    if obj is None:
+        fail(f"{what} has a texture, so paint_of needs the object it is on")
+    return {**paint, "box": _texture_box(obj, what), **finish}
 
 
 def _face_corners(positions) -> tuple:
