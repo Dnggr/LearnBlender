@@ -62,6 +62,12 @@ export function stepChange(lesson: Lesson, stepId: string): Timeline | null {
   return { actions: [action], duration: ACTION_SECONDS, main: 0 };
 }
 
+/**
+ * What the picture shows at rest: the step's frame, or with a part's animation what that ends with. The end stays until
+ * the part is closed, because its text is about that picture and the step may have another object selected.
+ */
+export const restFrame = (part: Timeline | null, step: Frame): Frame => (part ? part.actions[part.actions.length - 1].to : step);
+
 /** The action that plays at a time, and how far it is, from 0 to 1. It starts and ends slowly. */
 export function sampleTimeline({ actions }: Timeline, seconds: number): { index: number; progress: number } {
   const next = actions.findIndex((action) => seconds < action.end);

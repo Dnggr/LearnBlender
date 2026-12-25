@@ -8,7 +8,7 @@ import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { hasTapped, saveTapped } from "@/lib/tapped";
-import { buildTimeline, stepChange, type Timeline } from "@/lib/timeline";
+import { buildTimeline, restFrame, stepChange, type Timeline } from "@/lib/timeline";
 import BottomBar from "./lesson/BottomBar";
 import PartScreen from "./lesson/PartScreen";
 import ScreenList from "./lesson/ScreenList";
@@ -54,8 +54,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   /** null when the picture is the finished model, or that of the exercise */
   const step = lesson.steps.find((s) => s.id === stepId);
   const exercise = useMemo(() => (screen.kind === "exercise" ? exerciseFrame(lesson) : null), [lesson, screen]);
-  const frame = useMemo(() => exercise ?? frameForStep(lesson, stepId), [lesson, exercise, stepId]);
-  // Only a step has numbers. The other screens have nothing to do on the model.
+  const stepFrame = useMemo(() => exercise ?? frameForStep(lesson, stepId), [lesson, exercise, stepId]);
+  /** With an open part that was played, the picture its animation ends with: it stays until the part is closed. */
+  const frame = restFrame(open?.timeline ?? null, stepFrame);
+  // Only a step has numbers. The other screens have nothing to do on the model. The numbers are those of the picture on show.
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const part = open?.part;
@@ -162,7 +164,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           <Viewport
             buildUrl={buildUrl(lesson)}
             frame={frame}
-            outline={step?.mode === "object"}
+            outline={step !== undefined && frame.mode === "object"}
             ghost={step ? lesson.goal.model : null}
             highlight={timeline ? undefined : part?.faces}
             hotspots={spots}

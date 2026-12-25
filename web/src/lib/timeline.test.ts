@@ -1,7 +1,13 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { frameForStep } from "./frames";
+import { modifierFaces, parseBuild, selectionAt, shapePositions, surface, type Build } from "./build";
+import { buildUrl, frameForStep, type Frame } from "./frames";
+import { objectOutlines } from "./objects";
+import { facePaints } from "./paint";
+import { jointsOf, selectedParts } from "./selection";
 import { getLesson, LESSONS, type Hotspot } from "./lessons";
-import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, playAt, REPEATS, sampleTimeline, stepChange } from "./timeline";
+import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, playAt, REPEATS, restFrame, sampleTimeline, stepChange } from "./timeline";
 
 const lesson = getLesson("2-03-extrude")!;
 const part = (id: string) => lesson.hotspots.find((h) => h.id === id)!;
@@ -192,5 +198,55 @@ describe("stepChange", () => {
         if (found) expect(found.actions[0].to).toEqual(frameForStep(each, id));
       }
     }
+  });
+});
+
+describe("restFrame", () => {
+  it("is the step's frame while no part with an animation is open", () => {
+    const frame = frameForStep(lesson, "s6");
+    expect(restFrame(null, frame)).toBe(frame);
+  });
+
+  it("is what the part's animation ends with, so the picture does not go back to the step under the part's text", () => {
+    const crates = getLesson("1-02-move-rotate-scale")!;
+    const small = buildTimeline(crates, crates.hotspots.find((h) => h.id === "small")!)!;
+    // Step 17 has the red crate selected, and the part is about the yellow one.
+    const step = frameForStep(crates, "s17");
+    expect(step).toMatchObject({ model: "dragged", select: ["red"], active: "red" });
+    expect(restFrame(small, step)).toMatchObject({ model: "small", mode: "object", select: ["yellow"], active: "yellow" });
+    expect(restFrame(leg, frameForStep(lesson, "s8"))).toBe(leg.actions[4].to);
+  });
+});
+
+/**
+ * Everything the viewer draws of a frame, worked out from the build and not from names: where the vertices are, the
+ * paint of each face, the lines and points of Edit Mode, what is orange, the lines round objects, and the camera.
+ * Two frames with the same text look the same. Only the width of an orange edge is left out: it is wider in edge mode
+ * than in face mode, which nobody sees on a small face.
+ */
+function picture(build: Build, frame: Frame): string {
+  const positions = shapePositions(build, frame.model);
+  const drawn: unknown[] = [Array.from(positions), build.paints ? facePaints(build, frame.model) : null, frame.mode, frame.view];
+  if (frame.mode === "object") drawn.push(build.objects ? objectOutlines(build, frame, frame, 0) : "one line round the model");
+  else {
+    const plain = modifierFaces(build, frame.model);
+    const mesh = surface(build, positions, plain);
+    drawn.push([...plain]);
+    if (frame.selectMode) drawn.push(selectedParts(build, mesh, jointsOf(build, positions, mesh), frame, frame, 0));
+    else drawn.push([...selectionAt(build, frame.select, frame.select, 0)].filter(([face, amount]) => amount > 0 && mesh.faces.includes(face)).sort());
+  }
+  return JSON.stringify(drawn);
+}
+
+describe("every step of every lesson", () => {
+  const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
+
+  it.each(LESSONS.map((each) => [each.id, each] as const))("plays, and offers Watch again, exactly when its picture differs from the step before: %s", (_, each) => {
+    const build = parseBuild(JSON.parse(readFileSync(publicDir + buildUrl(each), "utf8")));
+    const pictures = each.steps.map(({ id }) => picture(build, frameForStep(each, id)));
+    each.steps.forEach(({ id }, i) => {
+      const differs = i > 0 && pictures[i] !== pictures[i - 1];
+      expect(stepChange(each, id) !== null, `step ${i + 1} (${id}) ${differs ? "changes the picture and does not play" : "plays and nothing changes"}`).toBe(differs);
+    });
   });
 });
