@@ -144,6 +144,14 @@ Blender coordinates, in metres:
 - Box D has a white cross on its back (+Y). `build.json` has one shape, `yard`, without the cross, because finding it in Blender is the exercise. The five objects are its `objects`.
 - The lesson changes nothing in the scene. Its steps differ only in `select` and `view`. The picture has no zoom or pan of its own for a step, and it stays in perspective.
 - The solution script runs Blender's own view operators in the 3D viewport that Blender has without a window. A drag and the mouse wheel do not run there, and Quad View crashes there.
+## Crates and barrels for 1-04
+
+- The starter has six meshes on the grid: `Red Crate`, `Blue Crate` and `Yellow Crate`, the crate of 1-02, and `Red Barrel`, `Blue Barrel` and `Yellow Barrel`, the barrel of 1-03. They stand mixed up, so that neither the kinds nor the colours are together. Each has a material with its colour.
+- Load starter file puts them in the active collection. In a new file that is `Collection`.
+- `build.json` has one group of faces for each object, all six as its `objects`, and a paint with its colour for each (see Paints). `yard` is all six. `barrels_only` has the crates folded to the point they stand on, for the steps in which their collection is hidden.
+- A collection changes the Outliner and not the model, and the viewer does not draw the Outliner. So the steps about its lines are told in words, and the picture shows which objects are selected and which are hidden.
+- The steps sort by kind, into `Crates` and `Barrels`. The exercise sorts by colour, into `Red`, `Blue` and `Yellow`.
+- Blender has no window when the solution script runs, and most of the Outliner's operators need its drawn lines. New Collection runs there. A drag, the eye, the tick box and Select Objects are done on the data, and the script prints that list.
 
 ## Board, bookshelf and wall geometry for 2-05
 
@@ -384,6 +392,11 @@ What a tap does:
 - `view_from` allows 10 degrees. `selection_fills_view` wants the point the view turns round inside the ball round the selection, and that ball at least a quarter of the view's longer side. Frame Selected leaves it at three quarters.
 - The `array_` rules are for one piece that an Array modifier repeats. `array_modifier` wants one Array, switched on, with `count` copies in a line, and no setting that turns, resizes or scatters them. `array_in_a_row` measures what the modifier makes: from the first copy to the last the model must be as long as all copies together along `axis`, and no wider than one copy. So every way of setting the distance passes, and so does a model that is moved, turned or resized as a whole. `array_one_piece` counts the pieces without joining points itself, which is how it sees Merge. `array_no_inner_faces` finds a face that has more than two faces at every edge, as a closed end leaves in every joint. Copies that touch along one edge hide nothing.
 - These four don't notice a model that was applied and given a new array. In 2-08 `corners_in_place` stops that: the mesh must still be the one drum.
+- The collection rules look only at the collections of the scene, which are the ones the Outliner lists. A collection that no scene has, as Ctrl + G makes, counts as missing, and `collection_exists` says that it is in the file.
+- `collection_holds` wants exactly the named objects directly in the collection, each in no other collection of the scene. An object in a collection inside it is not in it. Where the collection hangs does not matter: under the Scene Collection or inside `Collection`.
+- `collections_apart` fails when one of the named collections is inside another of them. `collections_shown` names the first thing that hides one: a missing tick on its own line, a closed eye on its line or on one above it, or an object's own eye. A tick is the collection's own, so one inside a collection without a tick can still be shown.
+- `no_parents` fails for an object that is the child of another, as a drop on an object in the Outliner makes it. `objects_exist` is `object_exists` for a whole starter file.
+- In a check, `collection` and `collections` name collections. While one is missing, the hint of every other check on it is left out, as for objects.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

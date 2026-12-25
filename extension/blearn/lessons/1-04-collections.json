@@ -1,0 +1,473 @@
+{
+  "id": "1-04-collections",
+  "level": 1,
+  "order": 4,
+  "title": "Collections and the Outliner: sort a scene",
+  "manual": "https://docs.blender.org/manual/en/5.2/scene_layout/collections/collections.html",
+  "why": "A scene grows fast, and a long list of objects is hard to work with. Collections put the objects in named groups, so that you can find, hide or select a whole group at once. A game level is sorted the same way: the crates in one collection, the walls in another.",
+  "goal": {
+    "model": "yard",
+    "caption": "Three crates and three barrels. In the Outliner they are sorted into two collections, Crates and Barrels."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The picture on this page already shows the six objects of this lesson: three crates and three barrels, in red, blue and yellow. They have no orange line yet. You load them in step 4.",
+      "menu": "File > New > General",
+      "model": "yard",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "A new file has a grey cube in the middle of the grid. It would be in the way. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "yard",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Keep the mouse over the 3D viewport and press N. The sidebar opens on the right side of the viewport. Click the Blearn tab on its edge.",
+      "key": "N",
+      "model": "yard",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Pick this lesson from the list in the Blearn tab. Then press Load starter file. Three crates and three barrels appear on the grid. Each has an orange line around it, because all six are selected.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "red_barrel", "blue_crate", "blue_barrel", "yellow_crate", "yellow_barrel"],
+      "active": "blue_barrel"
+    },
+    {
+      "id": "s5",
+      "text": "Now look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. The first line says Scene Collection. Under it is a line named Collection. Under that are the names of the six new objects, of a camera and of a light. If you can't see all the names, move the mouse over the list and turn the mouse wheel.",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "red_barrel", "blue_crate", "blue_barrel", "yellow_crate", "yellow_barrel"],
+      "active": "blue_barrel"
+    },
+    {
+      "id": "s6",
+      "text": "A collection is a named group of objects, like a folder for files. A new file has one group, named Collection, and everything is in it. In front of the name Collection is a small arrow. Click it. The names under Collection fold away. Click the arrow again, and the names are back.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "red_barrel", "blue_crate", "blue_barrel", "yellow_crate", "yellow_barrel"],
+      "active": "blue_barrel"
+    },
+    {
+      "id": "s7",
+      "text": "Now sort the scene. First the crates get a collection of their own. Click the red crate in the 3D viewport. Only this crate has the orange line now. Its name lights up in the Outliner too.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate"],
+      "active": "red_crate"
+    },
+    {
+      "id": "s8",
+      "text": "Hold Shift and click the blue crate. Keep Shift down and click the yellow crate. All three crates have an orange line now, and the barrels have none.",
+      "key": "Shift + Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "active": "yellow_crate"
+    },
+    {
+      "id": "s9",
+      "text": "Keep the mouse over the 3D viewport and press M. A menu named Move to Collection opens at the mouse. It has the names of the collections in your scene, and an entry named New Collection.",
+      "key": "M",
+      "menu": "Object > Collection > Move to Collection",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "active": "yellow_crate"
+    },
+    {
+      "id": "s10",
+      "text": "Click New Collection. A small box opens and asks for a name. Click the Name field. Press Ctrl + A, so that the whole old name is marked. Type Crates and press Enter. Then click Create, the button under the field. Blender makes the collection and moves the three crates into it.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "active": "yellow_crate"
+    },
+    {
+      "id": "s11",
+      "text": "Look at the Outliner. It has a new line named Crates, and the names of the three crates are under it. If you see no names there, click the small arrow in front of Crates. In the 3D viewport nothing moved. A collection changes the list, and not the place of an object.",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "active": "yellow_crate"
+    },
+    {
+      "id": "s12",
+      "text": "The barrels get a collection too. This time, make it in the Outliner. Right-click the first line of the Outliner, the one that says Scene Collection. A menu opens. Click New Collection. A new line appears, named Collection 3. It is empty.",
+      "key": "Right Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "active": "yellow_crate"
+    },
+    {
+      "id": "s13",
+      "text": "Double-click the name Collection 3 in the Outliner. Type Barrels and press Enter. You rename a collection the same way as an object.",
+      "key": "Double Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "active": "yellow_crate"
+    },
+    {
+      "id": "s14",
+      "text": "Find the name Red Barrel in the Outliner and click it. The red barrel in the 3D viewport gets the orange line. A click on a name selects the object, like a click on the object itself.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_barrel"],
+      "active": "red_barrel"
+    },
+    {
+      "id": "s15",
+      "text": "Now drag that name. Press the left mouse button on the name Red Barrel and keep it down. Move the mouse onto the name Barrels and let go. Red Barrel is now under Barrels. Let go on the collection, and not on the name of another object.",
+      "key": "Drag",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_barrel"],
+      "active": "red_barrel"
+    },
+    {
+      "id": "s16",
+      "text": "The other two barrels go together, with M. Click the blue barrel in the 3D viewport. Then hold Shift and click the yellow barrel.",
+      "key": "Shift + Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["blue_barrel", "yellow_barrel"],
+      "active": "yellow_barrel"
+    },
+    {
+      "id": "s17",
+      "text": "Keep the mouse over the 3D viewport and press M. This time, click Barrels in the menu. Both barrels move to that collection. Now the Outliner is easy to read: Crates holds the three crates, Barrels holds the three barrels, and Collection holds only the camera and the light.",
+      "key": "M",
+      "menu": "Object > Collection > Move to Collection",
+      "model": "yard",
+      "mode": "object",
+      "select": ["blue_barrel", "yellow_barrel"],
+      "active": "yellow_barrel"
+    },
+    {
+      "id": "s18",
+      "text": "A collection can hide all its objects at once. Find the line Crates in the Outliner. At its right end are a tick box, an eye and a camera. Click the eye. The three crates disappear from the 3D viewport, and only the barrels are left. The crates are not deleted. Their names are still in the Outliner.",
+      "key": "Left Click",
+      "model": "barrels_only",
+      "mode": "object",
+      "select": ["blue_barrel", "yellow_barrel"],
+      "active": "yellow_barrel"
+    },
+    {
+      "id": "s19",
+      "text": "Click the same eye again. The crates are back. Use the eye when you want a short look at the rest of the scene.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["blue_barrel", "yellow_barrel"],
+      "active": "yellow_barrel"
+    },
+    {
+      "id": "s20",
+      "text": "Now click the tick box on the line Crates, so that its tick is gone. The crates disappear again. This is stronger than the eye. Without the tick, Blender leaves the whole collection out. A picture that you render later does not show it. A collection that is hidden with the eye is still in that picture.",
+      "key": "Left Click",
+      "model": "barrels_only",
+      "mode": "object",
+      "select": ["blue_barrel", "yellow_barrel"],
+      "active": "yellow_barrel"
+    },
+    {
+      "id": "s21",
+      "text": "Click the box again, so that it has its tick. The crates are back.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["blue_barrel", "yellow_barrel"],
+      "active": "yellow_barrel"
+    },
+    {
+      "id": "s22",
+      "text": "Click an empty place in the 3D viewport, away from the objects. Now nothing is selected, and no object has an orange line.",
+      "key": "Left Click",
+      "model": "yard",
+      "mode": "object"
+    },
+    {
+      "id": "s23",
+      "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once, without a click on each one. What you do next happens to all of them. Your scene is sorted. Now go to Your turn and sort it another way.",
+      "key": "Right Click",
+      "model": "yard",
+      "mode": "object",
+      "select": ["red_crate", "blue_crate", "yellow_crate"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "crates",
+      "label": "The collection Crates",
+      "at": [-1.7, -1.36, 0.5],
+      "also": [[-1.24, -0.9, 0.5], [-2.16, -0.9, 0.5], [-1.7, -0.44, 0.5], [-1.7, -0.9, 1.0], [-2.15, -1.35, 1.0], [-2.15, -0.45, 1.0], [-1.25, -1.35, 1.0], [-1.25, -0.45, 1.0], [-2.15, -1.35, 0.0], [-2.15, -0.45, 0.0], [-1.25, -1.35, 0.0], [-1.25, -0.45, 0.0], [0.0, 0.44, 0.5], [0.46, 0.9, 0.5], [-0.46, 0.9, 0.5], [0.0, 1.36, 0.5], [0.0, 0.9, 1.0], [-0.45, 0.45, 1.0], [-0.45, 1.35, 1.0], [0.45, 0.45, 1.0], [0.45, 1.35, 1.0], [-0.45, 0.45, 0.0], [-0.45, 1.35, 0.0], [0.45, 0.45, 0.0], [0.45, 1.35, 0.0]],
+      "models": ["yard"],
+      "faces": ["red_crate", "blue_crate", "yellow_crate"],
+      "make": [
+        {
+          "text": "Click the red crate in the 3D viewport.",
+          "keys": ["Left Click"],
+          "select": ["red_crate"],
+          "active": "red_crate"
+        },
+        {
+          "text": "Hold Shift and click the blue crate and the yellow crate.",
+          "keys": ["Shift + Left Click"],
+          "select": ["red_crate", "blue_crate", "yellow_crate"],
+          "active": "yellow_crate",
+          "main": true
+        },
+        {
+          "text": "Keep the mouse over the 3D viewport and press M. Click New Collection in the menu.",
+          "keys": ["M", "New Collection"]
+        },
+        {
+          "text": "Click the Name field, press Ctrl + A and type Crates. Press Enter and click Create.",
+          "keys": ["Ctrl + A", "Crates", "Enter", "Create"]
+        }
+      ],
+      "how": "M moves everything that is selected, so you select first. The crates stay where they are in the 3D viewport. Only the list in the Outliner changes.",
+      "key": "M",
+      "menu": "Object > Collection > Move to Collection",
+      "step": "s10"
+    },
+    {
+      "id": "barrels",
+      "label": "The collection Barrels",
+      "at": [1.7, 0.9, 1.0],
+      "also": [[2.1, 0.9, 0.5], [2.0464, 1.1, 0.5], [1.9, 1.2464, 0.5], [1.7, 1.3, 0.5], [1.5, 1.2464, 0.5], [1.3536, 1.1, 0.5], [1.3, 0.9, 0.5], [1.3536, 0.7, 0.5], [1.5, 0.5536, 0.5], [1.7, 0.5, 0.5], [1.9, 0.5536, 0.5], [2.0464, 0.7, 0.5], [2.0, 0.9, 1.0], [1.7, 1.2, 1.0], [1.4, 0.9, 1.0], [1.7, 0.6, 1.0], [0.0, -0.9, 1.0], [0.4, -0.9, 0.5], [0.3464, -0.7, 0.5], [0.2, -0.5536, 0.5], [0.0, -0.5, 0.5], [-0.2, -0.5536, 0.5], [-0.3464, -0.7, 0.5], [-0.4, -0.9, 0.5], [-0.3464, -1.1, 0.5], [-0.2, -1.2464, 0.5], [0.0, -1.3, 0.5], [0.2, -1.2464, 0.5], [0.3464, -1.1, 0.5], [0.3, -0.9, 1.0], [0.0, -0.6, 1.0], [-0.3, -0.9, 1.0], [0.0, -1.2, 1.0], [-1.7, 0.9, 1.0], [-1.3, 0.9, 0.5], [-1.3536, 1.1, 0.5], [-1.5, 1.2464, 0.5], [-1.7, 1.3, 0.5], [-1.9, 1.2464, 0.5], [-2.0464, 1.1, 0.5], [-2.1, 0.9, 0.5], [-2.0464, 0.7, 0.5], [-1.9, 0.5536, 0.5], [-1.7, 0.5, 0.5], [-1.5, 0.5536, 0.5], [-1.3536, 0.7, 0.5], [-1.4, 0.9, 1.0], [-1.7, 1.2, 1.0], [-2.0, 0.9, 1.0], [-1.7, 0.6, 1.0]],
+      "models": ["yard"],
+      "faces": ["red_barrel", "blue_barrel", "yellow_barrel"],
+      "make": [
+        {
+          "text": "Right-click the line Scene Collection in the Outliner and click New Collection.",
+          "keys": ["Right Click", "New Collection"]
+        },
+        {
+          "text": "Double-click the new name, type Barrels and press Enter.",
+          "keys": ["Double Click", "Barrels", "Enter"]
+        },
+        {
+          "text": "Click the red barrel in the 3D viewport. Hold Shift and click the blue barrel and the yellow barrel.",
+          "keys": ["Left Click", "Shift + Left Click"],
+          "select": ["red_barrel", "blue_barrel", "yellow_barrel"],
+          "active": "yellow_barrel",
+          "main": true
+        },
+        {
+          "text": "Keep the mouse over the 3D viewport and press M. Click Barrels in the menu.",
+          "keys": ["M", "Barrels"]
+        }
+      ],
+      "how": "A collection that you make in the Outliner is empty. You fill it with M, or you drag names onto it in the Outliner. Both ways do the same.",
+      "key": "M",
+      "menu": "Object > Collection > Move to Collection",
+      "step": "s17"
+    },
+    {
+      "id": "whole",
+      "label": "All crates at once",
+      "at": [1.7, -1.36, 0.5],
+      "also": [[2.16, -0.9, 0.5], [1.24, -0.9, 0.5], [1.7, -0.44, 0.5], [1.7, -0.9, 1.0], [1.25, -1.35, 1.0], [1.25, -0.45, 1.0], [2.15, -1.35, 1.0], [2.15, -0.45, 1.0], [1.25, -1.35, 0.0], [1.25, -0.45, 0.0], [2.15, -1.35, 0.0], [2.15, -0.45, 0.0]],
+      "models": ["yard"],
+      "faces": ["yellow_crate"],
+      "make": [
+        {
+          "text": "Right-click the name Crates in the Outliner and click Select Objects.",
+          "keys": ["Right Click", "Select Objects"],
+          "select": ["red_crate", "blue_crate", "yellow_crate"],
+          "main": true
+        }
+      ],
+      "how": "A collection knows its objects. So one click selects them all, even when they stand far apart or behind other objects.",
+      "key": "Right Click",
+      "step": "s23"
+    },
+    {
+      "id": "hidden",
+      "label": "The barrels, with the crates hidden",
+      "at": [0.0, -0.9, 1.0],
+      "also": [[0.4, -0.9, 0.5], [0.3464, -0.7, 0.5], [0.2, -0.5536, 0.5], [0.0, -0.5, 0.5], [-0.2, -0.5536, 0.5], [-0.3464, -0.7, 0.5], [-0.4, -0.9, 0.5], [-0.3464, -1.1, 0.5], [-0.2, -1.2464, 0.5], [0.0, -1.3, 0.5], [0.2, -1.2464, 0.5], [0.3464, -1.1, 0.5], [0.3, -0.9, 1.0], [0.0, -0.6, 1.0], [-0.3, -0.9, 1.0], [0.0, -1.2, 1.0], [1.7, 0.9, 1.0], [2.1, 0.9, 0.5], [2.0464, 1.1, 0.5], [1.9, 1.2464, 0.5], [1.7, 1.3, 0.5], [1.5, 1.2464, 0.5], [1.3536, 1.1, 0.5], [1.3, 0.9, 0.5], [1.3536, 0.7, 0.5], [1.5, 0.5536, 0.5], [1.7, 0.5, 0.5], [1.9, 0.5536, 0.5], [2.0464, 0.7, 0.5], [2.0, 0.9, 1.0], [1.7, 1.2, 1.0], [1.4, 0.9, 1.0], [1.7, 0.6, 1.0], [-1.7, 0.9, 1.0], [-1.3, 0.9, 0.5], [-1.3536, 1.1, 0.5], [-1.5, 1.2464, 0.5], [-1.7, 1.3, 0.5], [-1.9, 1.2464, 0.5], [-2.0464, 1.1, 0.5], [-2.1, 0.9, 0.5], [-2.0464, 0.7, 0.5], [-1.9, 0.5536, 0.5], [-1.7, 0.5, 0.5], [-1.5, 0.5536, 0.5], [-1.3536, 0.7, 0.5], [-1.4, 0.9, 1.0], [-1.7, 1.2, 1.0], [-2.0, 0.9, 1.0], [-1.7, 0.6, 1.0]],
+      "models": ["barrels_only"],
+      "faces": ["red_barrel", "blue_barrel", "yellow_barrel"],
+      "make": [
+        {
+          "text": "Click the eye at the right end of the line Crates in the Outliner.",
+          "keys": ["Left Click"],
+          "model": "barrels_only",
+          "main": true
+        }
+      ],
+      "how": "The eye hides every object of the collection in the 3D viewport, and nothing else. The barrels are in another collection, so they stay. Click the eye again to get the crates back.",
+      "step": "s18"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You dropped a name on another object in the Outliner. Now it is under that object, or you can't see it any more.",
+      "fix": "The object is now a child of the other one. It moves when the other one moves. Its name is under the other object. Click the small arrow in front of that object to see it. Click the child in the 3D viewport. Keep the mouse there, press Alt + P and click Clear and Keep Transformation. Then drag its name again, and let go on the name of the collection."
+    },
+    {
+      "problem": "The new collection is inside another collection.",
+      "fix": "Its line is under the other collection and starts a little further to the right. This happens when the line of that collection was marked while you made the new one. Press the left mouse button on the name of the new collection, move the mouse onto the first line, Scene Collection, and let go."
+    },
+    {
+      "problem": "An object or a whole collection is gone from the 3D viewport.",
+      "fix": "It is probably hidden. Find the line of its collection in the Outliner. If the eye is closed, click it. If the box has no tick, click the box. Look at the eye on the line of the object too. If you pressed H over the 3D viewport by accident, move the mouse there and press Alt + H."
+    },
+    {
+      "problem": "You press M and no menu opens.",
+      "fix": "The mouse is probably over another part of the window. Move it over the 3D viewport and press M again. If another menu opens, look at the box at the top left of the 3D viewport. If it says Edit Mode, press Esc and then Tab, and press M again."
+    },
+    {
+      "problem": "You made a new collection, but it is empty.",
+      "fix": "A collection that you make in the Outliner is always empty at first. With M, only the selected objects move, so nothing moves when nothing is selected. Select the objects, press M over the 3D viewport and click the name of the collection."
+    },
+    {
+      "problem": "You pressed Ctrl + G, and a box named Create New Collection opened.",
+      "fix": "Press Esc to close the box. This key makes a collection that the Outliner does not list, and the objects stay where they were. In this lesson, always use M."
+    },
+    {
+      "problem": "A new object is in the wrong collection.",
+      "fix": "A new object goes into the active collection. That is the collection whose line is lit in the Outliner, the one you clicked last. Select the object, press M over the 3D viewport and click the collection where it belongs."
+    },
+    {
+      "problem": "Blender put .001 behind the name of your collection.",
+      "fix": "Another collection already has that name. Give the other one a new name first: double-click its name in the Outliner and type another one. Then double-click the name with .001 and type the name you want."
+    }
+  ],
+  "exercise": "Now sort the same objects another way, without step-by-step help: by colour. Choose File > New > General. If Blender asks about saving, choose Don't Save. Click the grey cube and press Delete. Then press N, pick this lesson in the Blearn tab and load a fresh starter. Make three collections named Red, Blue and Yellow. Red holds the red crate and the red barrel. Blue holds the blue crate and the blue barrel. Yellow holds the yellow crate and the yellow barrel. Each object is in one collection only, and none of the three collections is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are. Then press Check my work in the Blearn tab, and press Send to site when every check passes.",
+  "exerciseModel": "yard",
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "objects_exist",
+      "label": "The six objects of the starter file are there",
+      "names": ["Red Crate", "Red Barrel", "Blue Crate", "Blue Barrel", "Yellow Crate", "Yellow Barrel"],
+      "hint": "The starter file has six objects: Red Crate, Red Barrel, Blue Crate, Blue Barrel, Yellow Crate and Yellow Barrel. Choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of them."
+    },
+    {
+      "rule": "collection_exists",
+      "label": "A collection named Red exists",
+      "collection": "Red",
+      "hint": "If you have a collection for the red objects, double-click its name in the Outliner, type Red with a capital R and press Enter. If you have none, right-click the line Scene Collection in the Outliner and click New Collection. Then double-click the new name, type Red and press Enter. If Blender puts .001 behind the name, or the line above says that the collection is not in this scene, a collection that you can't see has the name. Then start again in a new file with a fresh starter, and make collections only with M or in the Outliner."
+    },
+    {
+      "rule": "collection_exists",
+      "label": "A collection named Blue exists",
+      "collection": "Blue",
+      "hint": "If you have a collection for the blue objects, double-click its name in the Outliner, type Blue with a capital B and press Enter. If you have none, right-click the line Scene Collection in the Outliner and click New Collection. Then double-click the new name, type Blue and press Enter. If Blender puts .001 behind the name, or the line above says that the collection is not in this scene, a collection that you can't see has the name. Then start again in a new file with a fresh starter, and make collections only with M or in the Outliner."
+    },
+    {
+      "rule": "collection_exists",
+      "label": "A collection named Yellow exists",
+      "collection": "Yellow",
+      "hint": "If you have a collection for the yellow objects, double-click its name in the Outliner, type Yellow with a capital Y and press Enter. If you have none, right-click the line Scene Collection in the Outliner and click New Collection. Then double-click the new name, type Yellow and press Enter. If Blender puts .001 behind the name, or the line above says that the collection is not in this scene, a collection that you can't see has the name. Then start again in a new file with a fresh starter, and make collections only with M or in the Outliner."
+    },
+    {
+      "rule": "collection_holds",
+      "label": "Red holds the red crate and the red barrel, and nothing else",
+      "collection": "Red",
+      "names": ["Red Crate", "Red Barrel"],
+      "hint": "The line above names an object and says where it is. Click that object in the 3D viewport, or click its name in the Outliner. Move the mouse over the 3D viewport and press M. Then click the collection where the object belongs: Red for a red object, Blue for a blue one and Yellow for a yellow one. For the camera, the light or anything else, click Scene Collection. M also takes the object out of every other collection. Do this for each object that is named, and check again."
+    },
+    {
+      "rule": "collection_holds",
+      "label": "Blue holds the blue crate and the blue barrel, and nothing else",
+      "collection": "Blue",
+      "names": ["Blue Crate", "Blue Barrel"],
+      "hint": "The line above names an object and says where it is. Click that object in the 3D viewport, or click its name in the Outliner. Move the mouse over the 3D viewport and press M. Then click the collection where the object belongs: Red for a red object, Blue for a blue one and Yellow for a yellow one. For the camera, the light or anything else, click Scene Collection. M also takes the object out of every other collection. Do this for each object that is named, and check again."
+    },
+    {
+      "rule": "collection_holds",
+      "label": "Yellow holds the yellow crate and the yellow barrel, and nothing else",
+      "collection": "Yellow",
+      "names": ["Yellow Crate", "Yellow Barrel"],
+      "hint": "The line above names an object and says where it is. Click that object in the 3D viewport, or click its name in the Outliner. Move the mouse over the 3D viewport and press M. Then click the collection where the object belongs: Red for a red object, Blue for a blue one and Yellow for a yellow one. For the camera, the light or anything else, click Scene Collection. M also takes the object out of every other collection. Do this for each object that is named, and check again."
+    },
+    {
+      "rule": "collections_apart",
+      "label": "None of the three collections is inside another",
+      "collections": ["Red", "Blue", "Yellow"],
+      "hint": "In the Outliner, a collection that is inside another one has its line under that one, a little further to the right. Press the left mouse button on the name of the collection that is inside. Keep the button down, move the mouse onto the first line, Scene Collection, and let go. Do this for each collection that is named."
+    },
+    {
+      "rule": "collections_shown",
+      "label": "Nothing in the three collections is hidden",
+      "collections": ["Red", "Blue", "Yellow"],
+      "hint": "Find the line that the message names in the Outliner, and look at its right end. If the box has no tick, click the box. If the eye is closed, click the eye. If the message says that a collection is switched off in all viewports, right-click its name, go to Visibility and click Enable in Viewports. Then check again, because the message names one thing at a time."
+    },
+    {
+      "rule": "no_parents",
+      "label": "No object is a child of another object",
+      "names": ["Red Crate", "Red Barrel", "Blue Crate", "Blue Barrel", "Yellow Crate", "Yellow Barrel"],
+      "hint": "This happens when you drop a name on another object in the Outliner. Click the object that the message names first, in the 3D viewport. Keep the mouse there, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named. Then check again: the object may still have to go into its collection."
+    }
+  ],
+  "hints": ["The crates and the barrels stay where they are. You only change the list in the Outliner. You need three new collections, and each one gets two objects: the crate and the barrel of one colour.", "Select the two objects of one colour: click one, then hold Shift and click the other. Press M over the 3D viewport and click New Collection. Give the collection the name of the colour. Do the same for the other two colours, and look at the Outliner after each one.", "Click the red crate, hold Shift and click the red barrel. Press M and click New Collection. Click the Name field, press Ctrl + A, type Red, press Enter and click Create. Do the same with the blue crate and the blue barrel and the name Blue, and then with the yellow two and the name Yellow. Keep the mouse over the 3D viewport every time you press M. In the Outliner, the lines Red, Blue and Yellow must be straight under Scene Collection, each with its tick and an open eye."],
+  "cards": [
+    {
+      "q": "What is a collection?",
+      "a": "A named group of objects in the Outliner, like a folder for files"
+    },
+    {
+      "q": "Move the selected objects to another collection",
+      "a": "M, with the mouse over the 3D viewport. Then click the collection."
+    },
+    {
+      "q": "Make a new collection and move the selected objects into it at once",
+      "a": "M, then New Collection"
+    },
+    {
+      "q": "Make a new, empty collection in the Outliner",
+      "a": "Right-click the line Scene Collection, then New Collection"
+    },
+    {
+      "q": "Rename a collection",
+      "a": "Double-click its name in the Outliner"
+    },
+    {
+      "q": "Does an object move in the 3D viewport when it changes collection?",
+      "a": "No. Only the list in the Outliner changes."
+    },
+    {
+      "q": "What does the eye on the line of a collection do?",
+      "a": "It hides the objects of the collection in the 3D viewport. A rendered picture still shows them."
+    },
+    {
+      "q": "What does the tick box on the line of a collection do?",
+      "a": "Without the tick, Blender leaves the collection out: in the 3D viewport and in a rendered picture."
+    },
+    {
+      "q": "Select every object of a collection",
+      "a": "Right-click its name in the Outliner, then Select Objects"
+    },
+    {
+      "q": "You drop a name on another object in the Outliner. What happens?",
+      "a": "It becomes a child of that object. Take it back with Alt + P, Clear and Keep Transformation."
+    },
+    {
+      "q": "Into which collection does a new object go?",
+      "a": "Into the active one: the collection whose line is lit in the Outliner"
+    },
+    {
+      "q": "An object is gone from the 3D viewport. What do you look at in the Outliner?",
+      "a": "The eye and the tick box of its collection, and the eye of the object"
+    }
+  ]
+}

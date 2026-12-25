@@ -1,9 +1,12 @@
 """Runs the checks of one lesson against the current scene."""
 
 from .rules import RULES, Result, no_file_to_judge, not_a_mesh
+from .rules import RULES, Result, no_collection, not_a_mesh
 
 # Every other key in a check is a keyword argument for its rule.
 NOT_ARGUMENTS = {"rule", "label", "hint"}
+# The checks that are about a name being there. Their hint says what to do when it is not.
+ABOUT_A_NAME = {"object_exists", "objects_exist", "collection_exists"}
 
 
 def run_checks(context, lesson: dict) -> list[dict]:
@@ -31,16 +34,21 @@ def summarize(results: list[dict]) -> tuple[int, int]:
 def _hint(context, check: dict) -> str:
     """The lesson's advice for a failed check.
 
-    A rule that never got a mesh to look at has nothing to advise on, and its
-    detail already says so. object_exists is the check that is about that.
+    A rule that never got a mesh or a collection to look at has nothing to advise on,
+    and its detail already says so. The checks in ABOUT_A_NAME are about that.
     """
     if no_file_to_judge(context, check):
         # The same for a check about a file that is not there to look at.
         return ""
     if check["rule"] != "object_exists":
+    if check["rule"] not in ABOUT_A_NAME:
         # `other` is the object that a rule compares `name` with, and `names` is a list of them.
         names = [check[key] for key in ("name", "other") if key in check]
         if any(not_a_mesh(context, name) for name in [*names, *check.get("names", [])]):
+            return ""
+        # The same for collections: `collection` is one, and `collections` a list of them.
+        collections = [check[key] for key in ("collection",) if key in check]
+        if any(no_collection(context, name) for name in [*collections, *check.get("collections", [])]):
             return ""
     return check.get("hint", "")
 
