@@ -3,6 +3,7 @@ import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, fa
 import { marksParts, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
+import { BONE_MODES, isBlue } from "../../lib/rig";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
   COLOR,
@@ -134,8 +135,28 @@ function smoothNormals(build: Build, shape: string): number[][] {
 /** How strong the dashes of the goal are. */
 const GHOST_OPACITY = 0.4;
 
-/** The lesson's mesh in one look, or part way between two. In Blender coordinates. It does not draw itself. */
-export function createModel(pixelRatio: number) {
+/** What is drawn of the bones comes after all of the body, in this small part of the depth in front of it. */
+const BONE_ORDER = 10;
+const BONE_DEPTH = 0.05;
+/** The outlines of bones and of the body use the same stencil, so they count from different numbers. */
+const BONE_STENCIL = 200;
+
+/** Draws an object in front of everything else, as In Front does in Blender. Among each other such objects keep their depth. */
+function putInFront(object: THREE.Object3D) {
+  object.renderOrder += BONE_ORDER;
+  const before = object.onBeforeRender;
+  object.onBeforeRender = function (this: THREE.Object3D, renderer, ...rest) {
+    before.call(this, renderer, ...rest);
+    (renderer.getContext() as WebGL2RenderingContext).depthRange(0, BONE_DEPTH);
+  };
+  object.onAfterRender = (renderer) => (renderer.getContext() as WebGL2RenderingContext).depthRange(0, 1);
+}
+
+/**
+ * The lesson's mesh in one look, or part way between two. In Blender coordinates. It does not draw itself.
+ * With `bones` it is the rig of a build, see lib/rig.ts: in front of the body, and selected in every mode of bones.
+ */
+export function createModel(pixelRatio: number, bones = false) {
   /** The parts of the model. Which of them show depends on the look. */
   const faces = new THREE.Mesh(new THREE.BufferGeometry(), faceMaterial());
   faces.renderOrder = ORDER.faces;
@@ -165,6 +186,7 @@ export function createModel(pixelRatio: number) {
   const group = new THREE.Group();
   group.visible = false;
   group.add(faces, points, edges, selectedEdges, pickedEdges, outline, ghost, leavingEdges, arrivingEdges, seams);
+  if (bones) for (const part of group.children) putInFront(part);
 
   let build: Build | null = null;
   let shown: { look: Look; to?: Look; mix: number } | null = null;
@@ -188,6 +210,7 @@ export function createModel(pixelRatio: number) {
   let outlineKey = "";
   /** The outline of each object, in a build that names its objects. `amount`, `sides` and `key` are as above, for one object. */
   let rings: (ReturnType<typeof objectOutline> & { name: string; sides: EdgeSides[]; amount: number; key: string })[] = [];
+  const [pickColor, poseColor] = [new THREE.Color(COLOR.select), new THREE.Color(COLOR.pose)];
   const [activeColor, selectedColor] = [new THREE.Color(COLOR.select), new THREE.Color(COLOR.selectedObject)];
   /** the paint of every face, by shape, in a build that has paints */
   const coats = new Map<string, (Paint | null)[]>();
@@ -228,7 +251,7 @@ export function createModel(pixelRatio: number) {
     const [start, end] = [shapePositions(build, look.model), shapePositions(build, to.model)];
     positions = blendShapes(build, look.model, to.model, mix);
     const blending = look.model !== to.model && mix > 0 && mix < 1;
-    const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
+    const isEditing = (style: Look) => ((bones ? BONE_MODES.includes(style.mode) : style.mode === "edit") && !style.highlight ? 1 : 0);
     const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
     // What a modifier makes is plain in Edit Mode: shaded, and nothing else. At an end of the way only that look counts.
     const ends = [mix < 1 ? look : to, mix > 0 ? to : look];
@@ -237,14 +260,14 @@ export function createModel(pixelRatio: number) {
     const hollow = cages[0].size + cages[1].size > 0 ? new Set([...cages[0], ...cages[1]]) : NO_FACES;
     // The other modes have no lines on a cage, nor on the surface a modifier makes of it, nor on clay.
     const [plainFrom, plainTo] = ends.map((style, end) => {
-      if (style.mode === "edit") {
+      if (style.mode === "edit" && !bones) {
         const made = modifierFaces(build!, style.model);
         return build!.clayGroups ? new Set([...made, ...groupFaces(build!, build!.clayGroups)]) : made;
       }
       return cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : clayFaces(build!, style.model);
     });
     // Points and a selection are only in Edit Mode, so a look in Object Mode has no say in where they are.
-    const [sayFrom, sayTo] = ends.map((style) => style.mode === "edit");
+    const [sayFrom, sayTo] = ends.map((style) => !bones && style.mode === "edit");
     const plain = !sayFrom ? plainTo : !sayTo ? plainFrom : new Set([...plainFrom].filter((face) => plainTo.has(face)));
     const key = `${blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model} ${[...plain]} ${[...hollow]}`;
     if (key !== skinKey) {
@@ -292,10 +315,18 @@ export function createModel(pixelRatio: number) {
     });
     // Each face has the paint of both shapes. A pattern lies on a shape as that shape is, not as the blend is.
     const coat = build.paints && paintAttributes(build, perCorner, split.index, { paints: coatsOf(look.model), positions: start }, { paints: coatsOf(to.model), positions: end }, mix);
+    // On the way into or out of Weight Paint there is one list of weights, and its colors come and go.
+    const listed = [look, to].map((style) => (style.mode === "weight" ? build!.weights?.[style.model] : undefined));
+    const [weightFrom, weightTo] = [listed[0] ?? listed[1], listed[1] ?? listed[0]];
+    faces.material.uniforms.weighted.value = THREE.MathUtils.lerp(listed[0] ? 1 : 0, listed[1] ? 1 : 0, mix);
+    const blue = THREE.MathUtils.lerp(...([look, to].map((style) => (isBlue(style.mode) ? 1 : 0)) as [number, number]), mix);
+    selectedEdges.material.color.lerpColors(pickColor, poseColor, bones ? blue : 0);
+    faces.material.uniforms.pick.value.copy(selectedEdges.material.color).convertLinearToSRGB();
     setAttributes(faces, {
       position: { values: places, size: 3 },
       normal: { values: facing, size: 3 },
       selected: { values: perCorner.map(amountOf), size: 1 },
+      ...(build.weights && { weight: { values: split.index.map((vertex) => THREE.MathUtils.lerp(weightFrom?.[vertex] ?? 0, weightTo?.[vertex] ?? 0, mix)), size: 1 } }),
       ...coat?.attributes,
     });
     faces.material.uniforms.blend.value = coat?.blend ?? 0;
@@ -316,7 +347,7 @@ export function createModel(pixelRatio: number) {
     const nearest = mix < 0.5 ? look : to;
     setLines(seams, isEditing(nearest) ? endPoints(seamEdges(build, nearest.model), positions) : []);
 
-    const dots = parts ? parts.dots : editing;
+    const dots = bones ? 0 : parts ? parts.dots : editing;
     points.visible = dots > 0;
     points.material.uniforms.opacity.value = dots;
     points.material.uniforms.growth.value = parts ? SELECTED_POINT_GROWTH : 0;
@@ -367,8 +398,11 @@ export function createModel(pixelRatio: number) {
         for (const part of [mask, line]) part.geometry.dispose(); // `behind` has the geometry of `line`
         for (const part of [mask, line, behind]) part.material.dispose();
       }
-      rings = (next?.objects ?? []).map((name, i) => ({ ...objectOutline(i), name, sides: [], amount: 0, key: "" }));
-      for (const { mask, line, behind } of rings) group.add(mask, line, behind);
+      rings = (next?.objects ?? []).map((name, i) => ({ ...objectOutline(i, bones ? BONE_STENCIL : 0), name, sides: [], amount: 0, key: "" }));
+      for (const { mask, line, behind } of rings) {
+        group.add(mask, line, behind);
+        if (bones) for (const part of [mask, line, behind]) putInFront(part);
+      }
       shown = null; // it may name shapes the new build does not have
       ghostShape = null;
       skinKey = "";

@@ -1,11 +1,12 @@
 """Runs the checks of one lesson against the current scene."""
 
+from .rig_rules import no_armature
 from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not_a_mesh
 
 # Every other key in a check is a keyword argument for its rule.
 NOT_ARGUMENTS = {"rule", "label", "hint"}
 # The checks that are about a name being there. Their hint says what to do when it is not.
-ABOUT_A_NAME = {"object_exists", "objects_exist", "collection_exists", "light_exists"}
+ABOUT_A_NAME = {"object_exists", "objects_exist", "collection_exists", "light_exists", "armature_exists"}
 
 
 def run_checks(context, lesson: dict) -> list[dict]:
@@ -46,6 +47,9 @@ def _hint(context, check: dict) -> str:
             return ""
         # The same for a light, and for the one that it is compared with.
         if any(no_light(context, check[key]) for key in ("light", "than") if key in check):
+            return ""
+        # The same for an armature.
+        if "rig" in check and no_armature(context, check["rig"]):
             return ""
         # The same for collections: `collection` is one, and `collections` a list of them.
         collections = [check[key] for key in ("collection",) if key in check]

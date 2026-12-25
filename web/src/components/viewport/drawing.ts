@@ -17,6 +17,8 @@ export const COLOR = {
   select: "#ff9a2e",
   /** a selected object that is not the active one: `object_selected` in Blender's theme */
   selectedObject: "#ed5700",
+  /** a selected bone in Pose Mode: `bone_pose` in Blender's theme */
+  pose: "#50c8ff",
   /** an edge that is marked as a seam: `seam` in Blender's theme */
   seam: "#db2512",
   ghost: "#ffffff",
@@ -184,7 +186,7 @@ const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${cap
  */
 export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture | null = null) => {
   const material = new THREE.ShaderMaterial({
-    uniforms: { opacity: { value: 1 }, blend: { value: 0 }, mark: { value: 0 }, ...(pictures && { pictures: { value: pictures } }) },
+    uniforms: { opacity: { value: 1 }, blend: { value: 0 }, mark: { value: 0 }, pick: { value: new THREE.Color().setStyle(COLOR.select, THREE.LinearSRGBColorSpace) }, weighted: { value: 0 }, ...(pictures && { pictures: { value: pictures } }) },
     defines: { ...(painted && { PAINTED: "" }), ...(pictures && { PICTURES: "" }) },
     // Moved back a little, so the edges on them stay clean.
     polygonOffset: true,
@@ -192,6 +194,8 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
     polygonOffsetUnits: 1,
     vertexShader: /* glsl */ `
       attribute float selected;
+      attribute float weight;
+      varying float vWeight;
       varying vec3 vNormal;
       varying float vSelected;
       #ifdef PAINTED
@@ -202,6 +206,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       void main() {
         vNormal = normalMatrix * normal;
         vSelected = selected;
+        vWeight = weight;
         #ifdef PAINTED
         ${eachPart((name) => `v${capital(name)} = ${name};`)}
           vToEye = -(modelViewMatrix * vec4(position, 1.0)).xyz;
@@ -210,12 +215,14 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       }`,
     fragmentShader: /* glsl */ `
       ${pictures ? "precision highp sampler2DArray;" : ""}
-      ${SHARED_GLSL}
       const vec3 LIGHT = vec3(-0.447, 0.745, 0.496);
       const vec3 GREY = vec3(158.0, 160.0, 172.0) / 255.0;
       const float MARK = 0.45;
       uniform float opacity;
       uniform float mark;
+      uniform vec3 pick;
+      uniform float weighted;
+      varying float vWeight;
       varying vec3 vNormal;
       varying float vSelected;
       #ifdef PAINTED
@@ -224,6 +231,11 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
         varying vec3 vToEye;
         ${PAINT_GLSL}
       #endif
+      /* Blender's colors in Weight Paint: blue for 0, then green and yellow, and red for 1. */
+      vec3 heat(float w) {
+        float strong = 0.5 + 0.5 * w;
+        return strong * clamp(vec3(4.0 * w - 2.0, w < 0.5 ? 4.0 * w : 4.0 - 4.0 * w, 2.0 - 4.0 * w), 0.0, 1.0);
+      }
       void main() {
         vec3 lit = GREY * min(1.0, 0.62 + 0.43 * max(0.0, dot(normalize(vNormal), LIGHT)));
         #ifdef PAINTED
@@ -233,8 +245,9 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
           if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : grey;
           if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : grey, blend);
         #endif
+        if (weighted > 0.0) lit = mix(lit, heat(vWeight) * min(1.0, 0.72 + 0.33 * max(0.0, dot(normalize(vNormal), LIGHT))), weighted);
         // With mark, the faces that stand out are lighter and not orange: see marksParts in lib/objects.ts.
-        gl_FragColor = vec4(mix(lit, mix(SELECT, vec3(1.0), mark), mix(0.6, MARK, mark) * vSelected), opacity);
+        gl_FragColor = vec4(mix(lit, mix(pick, vec3(1.0), mark), mix(0.6, MARK, mark) * vSelected), opacity);
       }`,
   });
   if (pictures) material.addEventListener("dispose", () => pictures.dispose());
@@ -325,14 +338,14 @@ export function setLines(lines: LineSegments2, points: number[]) {
 /**
  * The outline of one object among several. `mask` draws nothing: it marks every pixel the object covers, hidden or
  * not. The two lines lie on the object's rim and are only drawn outside those pixels: `line` where the rim is in
- * front, and `behind` fainter where something covers it. `number` is different for every object, from 0 to 254.
+ * front, and `behind` fainter where something covers it. `first + number` is different for every object, from 0 to 254.
  *
  * All three are transparent, because only those are drawn in the order given: after everything solid, object by object.
  * The renderer needs a stencil buffer.
  */
-export function objectOutline(number: number) {
+export function objectOutline(number: number, first = 0) {
   const order = ORDER.objectOutline + number / 1000;
-  const marked = { transparent: true, depthWrite: false, stencilWrite: true, stencilRef: number + 1 };
+  const marked = { transparent: true, depthWrite: false, stencilWrite: true, stencilRef: first + number + 1 };
   const outside = { ...marked, stencilFunc: THREE.NotEqualStencilFunc };
   const mask = new THREE.Mesh(
     new THREE.BufferGeometry(),

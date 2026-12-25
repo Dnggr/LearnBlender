@@ -3,7 +3,7 @@
   "files": {
     "__init__.py": "e261701b38240f153404402cd87557ea86d91592b45dce03703b45eee8655c70",
     "blender_manifest.toml": "41fa4ee8c7b9489f8df7a908de10f372090b256a83cdfe5cce426b4501cb0a0c",
-    "checker.py": "1967460830ad8a603534a7b28e56b311a5c360551bcb43b3df1a3ab9dd43d9c4",
+    "checker.py": "f3e4a5fdfb96dae506a5326348200fe382e9e1ac0a5d0c24ec7f6d52db78ae5e",
     "config.json": "e8ce4a3d375dfd8544887422b0299ae8a63af64ee6d45f913e2a08699e71fb84",
     "lessons.py": "d29a90f70303b6b8ab2f10874372e49b5fe3868ea6ad93ea8c97f70fd9dcae0f",
     "lessons/1-01-look-around.json": "7ddbba684cc83e8099a0f8e418b327a222a226bc3b8ae0123ace40b93daf9ad8",
@@ -41,6 +41,7 @@
     "lessons/5-05-hands.json": "28ea56448ada0d9f4c5c49ddfdd162828f90f78cad62a355f476db75d27c70b7",
     "lessons/5-06-face.json": "6ed3e825caf2811156d6b1632d9aceb0770ee923999b3748940ef8a0605db616",
     "lessons/5-07-fire-fighter.json": "76e4725507062ec2825f66494c182c040cda91922920ce4334517a0beda1a5df",
+    "lessons/6-01-armature.json": "8d81a3783d0de2ea84f42da9f52652feff3ad526686a3938716dc85a27a3bef8",
     "lessons/assets/1-01-look-around/starter.blend": "1b5d40164d13cfd3e1f778b9499a89c7b6b7d75adb620bc68c3aca725b3577b2",
     "lessons/assets/1-02-move-rotate-scale/starter.blend": "70b354aa1324a62074bbdfdd53014b537cf442ed05969266c28a6fa395a7d3ce",
     "lessons/assets/1-04-collections/starter.blend": "478edec7fd3249b555d9633e666b94c55c04a1c132ca0b826f19f8ef43e7c363",
@@ -69,7 +70,9 @@
     "lessons/assets/5-02-remesh/starter.blend": "551a319613a76729804576e2c46d6fdca65c7a040944cde40d779760ee446671",
     "lessons/assets/5-03-blockout/starter.blend": "739511a1fe288aba26ed24277493ba1e18afda5172e946ea46b2da4af41219b8",
     "lessons/assets/5-04-retopology/starter.blend": "5b82d2bebefdf5745cbf0b810674a32a453872e0c6325856788ce684813a598f",
+    "lessons/assets/6-01-armature/starter.blend": "4dddd109a3831e68d20793c9e84b5c8a7c5cd4c73fbd217a9bc07a9e4f8ecd36",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
+    "rig_rules.py": "3e33275897cb7b58fc6e4ceaaa90892086535b8c0ad176afad596f447198d255",
     "rules.py": "b257029d667433a79f8cb58d363beb55da08dd6b46bb0e8c4800ee59d131a404",
     "ui.py": "b4599fddbbe9e19e007c9b44a939ad5ec477570283382164d56cf0d47cf6694b"
   }

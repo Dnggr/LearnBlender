@@ -1,0 +1,183 @@
+"""The rules of level 6: bones, what hangs on them and how the mesh follows.
+
+Bones are judged in their rest pose, as Edit Mode shows them, except by the rules that are about a pose. In Edit Mode
+of the armature the new bones are only in `edit_bones`, so they are read from there.
+"""
+
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+from . import rules
+from .rules import OK, Result
+
+
+class _Bone:
+    """A bone in its rest pose, with its two ends in the world."""
+
+    def __init__(self, obj, bone, head, tail):
+        self.name = bone.name
+        self.parent = bone.parent.name if bone.parent else None
+        self.head, self.tail = obj.matrix_world @ head, obj.matrix_world @ tail
+        self.deforms = bone.use_deform
+
+
+def _bones(context, name: str) -> tuple[dict, Result | None]:
+    """The bones of an armature by name, and why there are none."""
+    obj = context.scene.objects.get(name)
+    if obj is None:
+        return {}, rules.object_exists(context, name)
+    if obj.type != "ARMATURE":
+        return {}, (False, f'"{name}" is not an armature')
+    if obj.mode == "EDIT":
+        found = {bone.name: _Bone(obj, bone, bone.head, bone.tail) for bone in obj.data.edit_bones}
+    else:
+        found = {bone.name: _Bone(obj, bone, bone.head_local, bone.tail_local) for bone in obj.data.bones}
+    return found, None if found else (False, f'"{name}" has no bones')
+
+
+def _listed(names: list, most: int = 3) -> str:
+    """Some names, and how many more there are."""
+    shown = ", ".join(f'"{name}"' for name in names[:most])
+    return f"{shown} and {len(names) - most} more" if len(names) > most else shown
+
+
+def armature_exists(context, rig: str) -> Result:
+    """An armature with this name must be in the scene."""
+    return _bones(context, rig)[1] or OK
+
+
+def bones_exist(context, rig: str, bones: list[str]) -> Result:
+    """The armature must have a bone with each of these names. It may have others."""
+    found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    missing = [bone for bone in bones if bone not in found]
+    if not missing:
+        return OK
+
+    def plain(text: str) -> str:
+        return "".join(letter for letter in text.lower() if letter.isalnum())
+
+    detail = f"There is no bone named {_listed(missing)}"
+    near = next((other for other in found if plain(other) == plain(missing[0])), None)
+    if near:
+        detail += f'. There is one named "{near}". The name must be the same letter for letter'
+    return False, detail
+
+
+def bone_parents(context, rig: str, parents: dict[str, str]) -> Result:
+    """Each bone in `parents` must hang on the bone it names."""
+    found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    problem = bones_exist(context, rig, list(dict.fromkeys([*parents, *parents.values()])))
+    if not problem[0]:
+        return problem
+    wrong = [bone for bone, parent in parents.items() if found[bone].parent != parent]
+    if not wrong:
+        return OK
+    first = found[wrong[0]]
+    has = f'hangs on "{first.parent}"' if first.parent else "hangs on no bone"
+    more = f". {len(wrong) - 1} more {'is' if len(wrong) == 2 else 'are'} wrong" if len(wrong) > 1 else ""
+    return False, f'"{first.name}" {has}, needs "{parents[first.name]}"{more}'
+
+
+def bones_mirrored(context, rig: str, tolerance: float = 0.01) -> Result:
+    """Each bone with .L at the end of its name must have one with .R that is its mirror image, left and right of X 0."""
+    found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    ends = {".L": ".R", ".R": ".L"}
+    sided = [bone for bone in found.values() if bone.name[-2:] in ends]
+    if not sided:
+        return False, "No bone has .L or .R at the end of its name"
+    alone = [bone.name for bone in sided if bone.name[:-2] + ends[bone.name[-2:]] not in found]
+    if alone:
+        return False, f"{_listed(alone)} {'has' if len(alone) == 1 else 'have'} no partner on the other side"
+    for bone in sided:
+        other = found[bone.name[:-2] + ends[bone.name[-2:]]]
+        for one, two in ((bone.head, other.head), (bone.tail, other.tail)):
+            if (Vector((-one.x, one.y, one.z)) - two).length > tolerance:
+                return False, f'"{bone.name}" and "{other.name}" are not mirror images of each other'
+    # The front of a character looks along -Y, so its own left is on the side of +X.
+    swapped = [bone.name for bone in sided if bone.name.endswith(".L") and (bone.head + bone.tail).x < 0]
+    if swapped:
+        return False, f"{_listed(swapped)} {'is' if len(swapped) == 1 else 'are'} on the right side of the character"
+    return OK
+
+
+def _body(context, name: str) -> tuple:
+    """The surface of a mesh in the world as it is before an armature bends it, and why there is none."""
+    problem = rules.not_a_mesh(context, name)
+    if problem:
+        return None, (False, problem)
+    obj = context.scene.objects[name]
+    bent = any(modifier.type == "ARMATURE" for modifier in obj.modifiers)
+    with (rules._open_mesh if bent else rules._open_shown)(context, name) as (obj, bm, failure):
+        if failure:
+            return None, failure
+        points = [obj.matrix_world @ vert.co for vert in bm.verts]
+        return (points, [[vert.index for vert in face.verts] for face in bm.faces]), None
+
+
+def bones_inside(context, rig: str, name: str, bones: list[str] | None = None, within: float = 0.01) -> Result:
+    """Both ends of each bone must be inside the mesh, or at most `within` meters outside. Without `bones`, of all that deform it."""
+    found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    body, problem = _body(context, name)
+    if problem:
+        return problem
+    tree = BVHTree.FromPolygons(*body)
+    if bones:
+        problem = bones_exist(context, rig, bones)
+        if not problem[0]:
+            return problem
+    outside = [
+        bone.name
+        for bone in found.values()
+        if (bone.name in bones if bones else bone.deforms)
+        and any(tree.find_nearest(end)[3] > within and not rules._is_inside(end, tree) for end in (bone.head, bone.tail))
+    ]
+    if not outside:
+        return OK
+    return False, f'{_listed(outside)} {"reaches" if len(outside) == 1 else "reach"} out of "{name}"'
+
+
+def bone_ends(context, rig: str, name: str, ends: dict[str, list[float]]) -> Result:
+    """The tip of each bone must be at a height of the mesh: from and to, as a part of its height from 0 to 1.
+
+    A bone that is not there is left to `bones_exist`, unless none of them is.
+    """
+    found, problem = _bones(context, rig)
+    if problem:
+        return problem
+    known = {bone: place for bone, place in ends.items() if bone in found}
+    if not known:
+        return bones_exist(context, rig, list(ends))
+    body, problem = _body(context, name)
+    if problem:
+        return problem
+    low, high = (pick(point.z for point in body[0]) for pick in (min, max))
+    for bone, (lowest, highest) in known.items():
+        up = (found[bone].tail.z - low) / max(high - low, 1e-6)
+        if not lowest <= up <= highest:
+            way = "low" if up < lowest else "high"
+            return False, f'The tip of "{bone}" is too {way}: at {up:.0%} of the height, needs {lowest:.0%} to {highest:.0%}'
+    return OK
+
+
+def no_armature(context, name: str) -> bool:
+    """Whether there is no armature with this name and with bones. Then a rule for its bones has nothing to judge."""
+    return _bones(context, name)[1] is not None
+
+
+RIG_RULES = {
+    "armature_exists": armature_exists,
+    "bones_exist": bones_exist,
+    "bone_parents": bone_parents,
+    "bones_mirrored": bones_mirrored,
+    "bones_inside": bones_inside,
+    "bone_ends": bone_ends,
+}
+rules.RULES |= RIG_RULES

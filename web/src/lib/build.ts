@@ -1,4 +1,5 @@
 import { EVERY_FACE, imageProblem, paintProblem, type Paint, type Picture } from "./paint";
+import type { Rig } from "./rig";
 
 /**
  * A lesson's mesh, exported from Blender by its solution script as build.json.
@@ -37,6 +38,10 @@ export interface Build {
   clay?: string[];
   /** Groups of faces that are clay in every shape, under a light mesh that has its lines. */
   clayGroups?: string[];
+  /** The bones, when the model has a rig. See rig.ts. */
+  rig?: Rig;
+  /** How much each vertex follows the selected bone, from 0 to 1, by the name of each shape that Weight Paint shows. */
+  weights?: Record<string, number[]>;
   /**
    * What the faces look like, by the name of each shape that is not all grey, then by group of faces. `*` is
    * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
@@ -172,6 +177,19 @@ export function parseBuild(value: unknown): Build {
   if (objects !== undefined) {
     if (!Array.isArray(objects) || objects.length === 0 || new Set(objects).size !== objects.length) return fail("its objects are not a list of different names");
     for (const name of objects) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`object ${JSON.stringify(name)} is not a group of faces`);
+  }
+  const { rig, weights } = value;
+  if (rig !== undefined) {
+    if (!isObject(rig) || rig.object === rig.body || [rig.object, rig.body].some((name) => typeof name !== "string" || Object.hasOwn(groups, name))) return fail("its rig and its body have no names of their own");
+    if (!Array.isArray(rig.bones) || rig.bones.length === 0) return fail("its rig has no list of bones");
+    for (const name of rig.bones) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`the bone ${JSON.stringify(name)} is not a group of faces`);
+  }
+  if (weights !== undefined) {
+    if (!isObject(weights)) return fail("its weights are not an object");
+    for (const [shape, list] of Object.entries(weights)) {
+      if (!Object.hasOwn(shapes, shape)) return fail(`weights names the shape "${shape}", which it does not have`);
+      if (!Array.isArray(list) || list.length !== vertexCount || !list.every((weight) => typeof weight === "number" && weight >= 0 && weight <= 1)) return fail(`weights of "${shape}" is not a number from 0 to 1 for each vertex`);
+    }
   }
   const { images, uvs, paints } = value;
   if (images !== undefined) {

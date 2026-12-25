@@ -357,7 +357,7 @@ class ObjectsTests(unittest.TestCase):
 
     refuses = ExportBuildTests.refuses
 
-    def export(self, objects, groups=None):
+    def export(self, objects, groups=None, **more):
         """Two boxes side by side as one mesh, with a group for each."""
         common.reset_scene()
         bm = bmesh.new()
@@ -370,8 +370,17 @@ class ObjectsTests(unittest.TestCase):
         bm.free()
         shapes = {"row": [tuple(vert.co) for vert in mesh.vertices]}
         groups = groups or {"left": [0, 1, 2, 3, 4, 5], "right": [6, 7, 8, 9, 10, 11]}
-        common.export_build(self.path, mesh, shapes, groups, objects=objects)
+        common.export_build(self.path, mesh, shapes, groups, objects=objects, **more)
         return json.loads(self.path.read_bytes())
+
+    def test_writes_a_rig_and_weights(self):
+        rig = {"object": "rig", "body": "fighter", "bones": ["right"]}
+        build = self.export(None, rig=rig, weights={"row": [0.254] * 16})
+        self.assertEqual((build["rig"], build["weights"]), (rig, {"row": [0.25] * 16}))
+        for wrong in ({**rig, "object": "left"}, {**rig, "object": "fighter"}, {**rig, "bones": []}, {**rig, "bones": ["leg"]}):
+            self.refuses("expected two names", self.export, None, rig=wrong)
+        for weights in ({"row": [1]}, {"row": [2] * 16}, {"other": [1] * 16}):
+            self.refuses("from 0 to 1", self.export, None, rig=rig, weights=weights)
 
     def test_writes_the_objects_in_the_order_given(self):
         self.assertEqual(self.export(["right", "left"])["objects"], ["right", "left"])

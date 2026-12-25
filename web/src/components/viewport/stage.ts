@@ -5,7 +5,8 @@ import { sameShot, type Shot, type View } from "@/lib/frames";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
 import { arrowGroup, COLOR, floorLines } from "./drawing";
 import { FLAT, LENS, lensAt } from "./lens";
-import { createModel, type Look } from "./model";
+import type { Look } from "./model";
+import { createRigged } from "./rigged";
 
 export interface Stage {
   setBuild(build: Build | null): void;
@@ -99,7 +100,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   const floor = new THREE.Group();
   floor.add(...floorLines());
-  const model = createModel(renderer.getPixelRatio());
+  const model = createRigged(renderer.getPixelRatio());
   const arrows = arrowGroup();
   world.add(floor, model.group, arrows.group);
   world.updateMatrixWorld(true);
@@ -351,7 +352,6 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   /* clicking the model ---------------------------------------------------- */
   const raycaster = new THREE.Raycaster();
-  const firstHit = () => (model.group.visible ? raycaster.intersectObject(model.faces, false)[0] : undefined);
   /** `tap` turns false when it can't be a tap any more, `moved` true when it turns or moves the model */
   let press: { id: number; x: number; y: number; tap: boolean; moved: boolean } | null = null;
   const onDown = (e: PointerEvent) => {
@@ -380,7 +380,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     const box = canvas.getBoundingClientRect();
     const at = new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2);
     raycaster.setFromCamera(at, camera);
-    const hit = firstHit();
+    const hit = model.hit(raycaster);
     events.onPick(hit ? hit.point.toArray() : null);
   };
   const onCancel = () => {
@@ -414,7 +414,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       requestDraw();
     },
     setArrows(from, to) {
-      if (!build) return;
+      if (!build || model.hasRig()) return; // one bone moves a whole arm, and that many arrows would hide it
       // The surface over a cage moves with every face of it, and one arrow for each small face would hide the model.
       arrows.set(from && to ? movedFaces(build, shapePositions(build, from.model), shapePositions(build, to.model), surfaceFaces(build, to.model)) : []);
       requestDraw();
@@ -439,7 +439,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       const toPoint = point.clone().sub(camera.position);
       const distance = toPoint.length();
       raycaster.set(camera.position, toPoint.normalize());
-      const hit = firstHit();
+      const hit = model.cover(raycaster, distance);
       return {
         x: ((onScreen.x + 1) / 2) * host.clientWidth,
         y: ((1 - onScreen.y) / 2) * host.clientHeight,

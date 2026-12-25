@@ -11,6 +11,7 @@ import { buildTimeline, stepChange } from "../../lib/timeline";
 import { KIND } from "../../lib/paint";
 import { EDGE_WIDTH } from "./drawing";
 import { createModel, type Look } from "./model";
+import { createRigged } from "./rigged";
 
 const publicDir = fileURLToPath(new URL("../../../public", import.meta.url));
 const load = (lesson: Lesson) => parseBuild(JSON.parse(readFileSync(publicDir + buildUrl(lesson), "utf8")));
@@ -47,15 +48,16 @@ describe("createModel", () => {
   // None of these may throw: the viewer calls them in effects, where an error takes the whole page down.
   it.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("draws every step and action of %s", (_, lesson) => {
     const build = load(lesson);
-    const model = modelOf(build);
+    const model = createRigged(1);
+    model.setBuild(build);
     const ghost = lesson.goal.model;
     model.setGhost(ghost);
     for (const id of [null, ...lesson.steps.map((step) => step.id)]) {
       const frame = frameForStep(lesson, id);
       const timeline = id === null ? null : stepChange(lesson, id);
       expect(canShow(build, { frame, ghost, timeline }), `${id}`).toBe(true);
-      for (const { from, to } of timeline?.actions ?? []) for (const mix of MIXES) expectDrawn(model, () => model.show(lookOf(from), lookOf(to), mix), id!);
-      expectDrawn(model, () => model.show(lookOf(frame)), `${id}`);
+      for (const { from, to } of timeline?.actions ?? []) for (const mix of MIXES) expectDrawn(model.body, () => model.show(lookOf(from), lookOf(to), mix), id!);
+      expectDrawn(model.body, () => model.show(lookOf(frame)), `${id}`);
     }
     const exercise = exerciseFrame(lesson);
     if (exercise) model.show(lookOf(exercise));
@@ -66,7 +68,7 @@ describe("createModel", () => {
       expect(canShow(build, { frame, ghost, timeline, highlight: part.faces }), part.id).toBe(true);
       model.show({ ...lookOf(frame), highlight: part.faces });
       for (const { from, to } of timeline?.actions ?? []) {
-        for (const mix of MIXES) expectDrawn(model, () => model.show(lookOf(from), lookOf(to), mix), part.id);
+        for (const mix of MIXES) expectDrawn(model.body, () => model.show(lookOf(from), lookOf(to), mix), part.id);
       }
     }
   });

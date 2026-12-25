@@ -551,3 +551,9 @@ Tested:
 - The solution script proves nine checks on right and wrong heads, and the keys of the brushes.
 - The first try took 4.6 seconds to show the ball. The dashes to the goal compared each edge with each line. Now it takes 0.05 seconds.
 - Not tested: a real brush. Blender can't draw a stroke without a window. The list is in `docs/STATUS.md`.
+
+## 2026-12-25: Level 6 begun: rigging
+
+- Lesson 6-01, armatures: a skeleton of 19 bones inside the fire fighter. The exercise is a bone for the flame.
+- The viewer can show bones over the body, Pose Mode and Weight Paint.
+- The checker has a second file of rules, `rig_rules.py`: `armature_exists`, `bones_exist`, `bone_parents`, `bones_mirrored`, `bones_inside`, `bone_ends`.

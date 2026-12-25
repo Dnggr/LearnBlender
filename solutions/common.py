@@ -68,6 +68,8 @@ def export_build(
     between: dict | None = None,
     images: dict | None = None,
     uvs: dict | None = None,
+    rig: dict | None = None,
+    weights: dict | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -111,6 +113,10 @@ def export_build(
     `images` maps a name to a picture from `picture_of`, and `uvs` maps a name to a UV map: for
     each face of `mesh` the places of its corners, in the order of its vertices, as `uvs_of`
     gives them. A paint of `paint_of` with an image names one of each.
+
+    `rig` is for a model with bones: `object` and `body` are the names of the armature and of the mesh in Object Mode,
+    and `bones` lists the groups of faces that are bones. The site draws them in front of all other faces. `weights`
+    maps the name of a shape to how much each vertex follows the selected bone, which Weight Paint shows.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -182,6 +188,15 @@ def export_build(
             if any(shape not in shapes for shape in listed) or len(set(listed)) != len(listed):
                 fail(f"{key} is {list(listed)}, expected different shapes that are exported")
             build[key] = sorted(listed)
+    if rig:
+        taken = set(groups) & {rig["object"], rig["body"]}
+        if taken or rig["object"] == rig["body"] or not rig["bones"] or set(rig["bones"]) - set(groups):
+            fail(f"rig is {rig}, expected two names that no group has, and bones that are groups of faces")
+        build["rig"] = {"object": rig["object"], "body": rig["body"], "bones": sorted(rig["bones"])}
+    for shape, listed in (weights or {}).items():
+        if shape not in shapes or len(listed) != len(mesh.vertices) or not all(0 <= weight <= 1 for weight in listed):
+            fail(f"weights of {shape} is not a number from 0 to 1 for each vertex, for a shape that is exported")
+        build.setdefault("weights", {})[shape] = [round(weight, 2) + 0.0 for weight in listed]
     if images:
         if len({image["size"] for image in images.values()}) != 1:
             fail(f"the images {sorted(images)} are not all of the same size")

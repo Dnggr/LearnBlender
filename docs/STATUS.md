@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (35 in all now; levels 1 to 5 are complete):
+Lessons (36 in all now; levels 1 to 5 are complete, level 6 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -86,6 +86,7 @@ Lessons (35 in all now; levels 1 to 5 are complete):
 - [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
 - [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
+- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
 
 Viewer:
 
@@ -155,7 +156,7 @@ Viewer:
 
 Lessons:
 
-- [ ] Levels 6 to 8 (the viewer cannot show rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
+- [ ] The rest of level 6, and levels 7 and 8 (the viewer shows rigs, but no animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
 
 
@@ -379,5 +380,12 @@ Lesson 5-07, project fire fighter:
 - [ ] R with Ctrl held shows 40 degrees in the header
 - [ ] Statistics in the Overlays menu shows 696 triangles for the fighter of the steps
 - [ ] A fighter made by hand passes 15 of 15
+
+Lesson 6-01, armatures:
+
+- [ ] F2 renames the active bone in Edit Mode, and not the armature
+- [ ] In Front and Names are in the green Data tab, under Viewport Display
+- [ ] Ctrl + Tab goes from Object Mode to Pose Mode at once
+- [ ] A skeleton made by hand passes 7 of 7
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

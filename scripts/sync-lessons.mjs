@@ -22,10 +22,12 @@ const MAX_ACTIONS = 5;
 /** What a shape or a group of faces in a build.json can be called. */
 const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
 /** The modes a step or an action can be in. */
-const MODES = ["object", "edit", "paint", "sculpt"];
+const MODES = ["object", "edit", "paint", "sculpt", "pose", "weight"];
 /** The modes in which a brush works and nothing is selected. */
 const BRUSH_MODES = ["paint", "sculpt"];
-const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode" };
+/** The modes that need a rig. In them, and in Edit Mode of a build with a rig, a step selects bones. */
+const RIG_MODES = ["pose", "weight"];
+const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint", sculpt: "Sculpt Mode", pose: "Pose Mode", weight: "Weight Paint" };
 /** What a click can select in Edit Mode. */
 const SELECT_MODES = ["vertex", "edge", "face"];
 /** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
@@ -356,6 +358,25 @@ export function validateBuild(build) {
       }
     }
   }
+  // The bones of a rig, and how much the body follows one. `parseBuild` in web/src/lib/build.ts has the same rules.
+  if (build.rig !== undefined) {
+    const { object, body, bones } = isObject(build.rig) ? build.rig : {};
+    const groups = isObject(build.groups) ? build.groups : {};
+    if (![object, body].every((name) => isText(name) && !Object.hasOwn(groups, name)) || object === body) {
+      problems.push("rig.object and rig.body must be two names that no group has");
+    }
+    if (!Array.isArray(bones) || bones.length === 0 || new Set(bones).size !== bones.length || !bones.every((name) => isText(name) && Object.hasOwn(groups, name))) {
+      problems.push("rig.bones must be a non-empty list of different groups of faces that build.json has");
+    }
+  }
+  if (build.weights !== undefined && !isObject(build.weights)) problems.push("weights must be an object of lists, by shape name");
+  for (const [shape, list] of namedGroups("weights")) {
+    if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
+      problems.push(`weights.${shape} is for a shape that build.json does not have`);
+    } else if (!Array.isArray(list) || list.length !== vertexCount || !list.every((weight) => typeof weight === "number" && weight >= 0 && weight <= 1)) {
+      problems.push(`weights.${shape} must be a number from 0 to 1 for each vertex`);
+    }
+  }
   // A lesson names a group without saying its kind.
   const kinds = new Map();
   for (const key of Object.keys(GROUP_MODES)) {
@@ -521,18 +542,28 @@ export function validateLessonBuild(lesson, build) {
     }
   };
   /** In Object Mode `select` names objects, and `active` one of them. Only a build that names its objects has any. */
+  const objects = [...(build.objects ?? []), ...(build.rig ? [build.rig.object, build.rig.body] : [])];
   const requireObjects = (shown, where, dot) => {
     const { select, active } = shown;
-    if (!build.objects) {
+    if (objects.length === 0) {
       if (active !== undefined) problems.push(`${where}${dot}active needs a build.json that names its objects`);
       return;
     }
     if (select !== undefined && !Array.isArray(select)) problems.push(`${where}${dot}select must be a list of objects`);
-    for (const name of Array.isArray(select) ? select.filter((name) => !build.objects.includes(name)) : []) {
-      problems.push(`${where}${dot}select names the group ${JSON.stringify(name)}, which is not one of the objects (${build.objects.join(", ")})`);
+    for (const name of Array.isArray(select) ? select.filter((name) => !objects.includes(name)) : []) {
+      problems.push(`${where}${dot}select names the group ${JSON.stringify(name)}, which is not one of the objects (${objects.join(", ")})`);
     }
     if (active !== undefined && !(Array.isArray(select) && select.includes(active))) {
       problems.push(`${where}${dot}active is ${JSON.stringify(active)}, which select does not name`);
+    }
+  };
+  /** With a rig, Edit Mode is that of the bones. The other modes of a rig need one, and Weight Paint needs weights to show. */
+  const requireRig = (mode, model, select, where) => {
+    if (RIG_MODES.includes(mode) && !build.rig) problems.push(`${where}mode is ${MODE_NAMES[mode]}, and build.json has no rig`);
+    if (mode === "weight" && build.rig && !Object.hasOwn(build.weights ?? {}, model)) problems.push(`${where}mode is Weight Paint, and build.json has no weights for the shape ${JSON.stringify(model)}`);
+    if (!build.rig || !["edit", ...RIG_MODES].includes(mode)) return;
+    for (const name of (Array.isArray(select) ? select : []).filter((name) => Object.hasOwn(build.groups, name) && !build.rig.bones.includes(name))) {
+      problems.push(`${where}select names the group ${JSON.stringify(name)}, which is not a bone of the rig`);
     }
   };
   // The camera fits the faces, so an empty list leaves it nothing to look at. An action can go back to the whole lesson.
@@ -551,15 +582,16 @@ export function validateLessonBuild(lesson, build) {
     requireShape(step.model, `${where}model`);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
-    if (step.selectMode !== undefined && ["object", ...BRUSH_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
+    if (step.selectMode !== undefined && ["object", ...BRUSH_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
-    if (["edit", ...BRUSH_MODES].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
+    if (["edit", ...BRUSH_MODES, ...RIG_MODES].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
     if (step.mode === "object") requireObjects(step, where, "");
+    requireRig(step.mode, step.model, step.select, where);
     if (step.select === undefined) continue;
     if (BRUSH_MODES.includes(step.mode)) {
       problems.push(`${where}select has no meaning in ${MODE_NAMES[step.mode]}`);
     } else if (step.mode === "object") {
-      if (!build.objects) problems.push(`${where}select has no meaning in Object Mode, because build.json names no objects`);
+      if (objects.length === 0) problems.push(`${where}select has no meaning in Object Mode, because build.json names no objects`);
     } else {
       requireSelection(step.select, `${where}select`, step.selectMode);
       refuseMade(step.select, `${where}select`, step.model);
@@ -578,7 +610,7 @@ export function validateLessonBuild(lesson, build) {
     let selected = false;
     (hotspot.make ?? []).forEach((action, index) => {
       // The names of objects would carry over as groups of faces, or the other way round.
-      if (build.objects && selected && (action.mode ?? mode) !== mode && action.select === undefined) {
+      if (objects.length > 0 && selected && [action.mode ?? mode, mode].filter((one) => one === "object").length === 1 && action.select === undefined) {
         problems.push(`${where}make[${index}] changes the mode, so it must give select: what is selected in the new mode`);
       }
       selected = action.select === undefined ? selected : action.select.length > 0;
@@ -602,7 +634,8 @@ export function validateLessonBuild(lesson, build) {
       requireCloseup(action.closeup, `${where}make[${index}].`, true);
       if (mode !== "object" && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in ${MODE_NAMES[mode]}`);
       if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");
-      if (action.select !== undefined && !(mode === "object" && build.objects)) requireSelection(action.select, `${where}make[${index}].select`, selectMode);
+      requireRig(mode, model, select, `${where}make[${index}].`);
+      if (action.select !== undefined && !(mode === "object" && objects.length > 0)) requireSelection(action.select, `${where}make[${index}].select`, selectMode);
     });
   }
   return problems;

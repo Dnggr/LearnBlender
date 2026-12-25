@@ -938,3 +938,41 @@ test("result-link vector: fragment decodes to payload", () => {
   const json = Buffer.from(fragment.slice("v1.".length), "base64url").toString("utf8");
   assert.deepEqual(JSON.parse(json), payload);
 });
+
+/** The real build, where the feet are the bones of a rig. */
+const rigBuild = () => {
+  const build = realBuild();
+  const count = Object.values(build.shapes)[0].length / 3;
+  return { ...build, rig: { object: "rig", body: "table", bones: ["feet"] }, weights: { [Object.keys(build.shapes)[0]]: Array(count).fill(0.5) } };
+};
+
+test("validateLessonBuild accepts bones in the modes of a rig, and its two objects in Object Mode", () => {
+  const lesson = lessonWithoutModes();
+  const weighted = Object.keys(realBuild().shapes)[0];
+  Object.assign(lesson.steps[0], { mode: "object", select: ["table", "rig"], active: "rig" });
+  Object.assign(lesson.steps[1], { mode: "pose", select: ["feet"] });
+  Object.assign(lesson.steps[2], { mode: "weight", select: ["feet"], model: weighted });
+  for (const step of lesson.steps.slice(3)) if (step.mode === "edit") step.select = ["feet"];
+  for (const hotspot of lesson.hotspots) for (const action of hotspot.make ?? []) if (action.select) action.select = ["feet"];
+  assert.deepEqual(validateLessonBuild(lesson, rigBuild()), []);
+});
+
+test("validateLessonBuild reports what is wrong with a rig", () => {
+  const other = Object.keys(realBuild().groups).find((name) => name !== "feet");
+  const cases = [
+    ["Pose Mode without a rig", (lesson, build) => { delete build.rig; Object.assign(lesson.steps[0], { mode: "pose", select: [] }); }, /mode is Pose Mode, and build\.json has no rig/],
+    ["Weight Paint without weights", (lesson, build) => { delete build.weights; Object.assign(lesson.steps[0], { mode: "weight", select: [] }); }, /no weights for the shape/],
+    ["the body in Pose Mode", (lesson) => { Object.assign(lesson.steps[0], { mode: "pose", select: [other] }); }, /which is not a bone of the rig/],
+    ["a select mode in Pose Mode", (lesson) => { Object.assign(lesson.steps[0], { mode: "pose", select: [], selectMode: "face" }); }, /selectMode has no meaning in Pose Mode/],
+    ["a rig with the name of a group", (_lesson, build) => { build.rig.object = "feet"; }, /two names that no group has/],
+    ["a rig without bones", (_lesson, build) => { build.rig.bones = []; }, /rig\.bones must be/],
+    ["too few weights", (_lesson, build) => { build.weights[Object.keys(build.weights)[0]] = [1]; }, /must be a number from 0 to 1 for each vertex/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const [lesson, build] = [lessonWithoutModes(), rigBuild()];
+    for (const step of lesson.steps) delete step.select;
+    for (const hotspot of lesson.hotspots) for (const action of hotspot.make ?? []) if (action.select) action.select = [];
+    spoil(lesson, build);
+    assert.match([...validateBuild(build), ...validateLessonBuild(lesson, build)].join(" / "), expected, name);
+  }
+});

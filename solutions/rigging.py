@@ -1,0 +1,304 @@
+"""The rig of level 6: the fighter of lesson 5-07 as one mesh, its bones, and the shapes that the site draws of them.
+
+A bone of the site is a few faces, as Blender draws it: a long pyramid with a ball at its tip. `export_rig` reads them
+from the armature in each stage, together with the body as its modifiers leave it.
+"""
+
+import json
+import math
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+import common
+import facts
+import fighter
+
+HIPS, SPINE, CHEST, NECK, HEAD = "Hips", "Spine", "Chest", "Neck", "Head"
+MIDDLE = (HIPS, SPINE, CHEST, NECK, HEAD)
+ARM = ("Shoulder", "Upper Arm", "Lower Arm", "Hand")
+LEG = ("Upper Leg", "Lower Leg", "Foot")
+# What each bone hangs on. A bone starts at the tip of its parent, except for the upper legs.
+PARENTS = {
+    HIPS: None, SPINE: HIPS, CHEST: SPINE, NECK: CHEST, HEAD: NECK,
+    **{f"{name}.{side}": parent for side in "LR" for name, parent in (
+        ("Shoulder", CHEST), ("Upper Arm", f"Shoulder.{side}"), ("Lower Arm", f"Upper Arm.{side}"), ("Hand", f"Lower Arm.{side}"),
+        ("Upper Leg", HIPS), ("Lower Leg", f"Upper Leg.{side}"), ("Foot", f"Lower Leg.{side}"),
+    )},
+}
+MATERIALS = {fighter.SHIRT: "Shirt", fighter.TROUSERS: "Trousers", fighter.LEATHER: "Leather", fighter.SKIN: "Skin", fighter.FIRE: "Fire", fighter.LIGHT: "Eyes"}
+LOOSE = ("Upper Leg.L", "Upper Leg.R")
+
+
+def skeleton(plan=fighter.FIGHTER) -> dict:
+    """The two ends of every bone, by name, for a body of this plan."""
+    wide, _deep, high = plan["size"]
+    low, top = plan["up"] - high, plan["up"] + high
+    above = top + plan["neck"]
+    crown = above + plan["under"] + plan["cheek"] + plan["eyes"] + plan["crown"]
+    turn = math.radians(plan["arm_turn"])
+    way = Vector((math.cos(turn), 0, -math.sin(turn)))
+    start = Vector((wide + plan["chest"] + plan["arm_out"], 0, plan["up"] + high * 0.75))
+    first, bend, more, fore = plan["arm"]
+    whole = sum(plan["arm"])
+    shoulder, elbow, wrist, fist = (start + way * by for by in (-0.05, first + bend, whole + 0.015, whole + plan["cuff"] + plan["fist"] + plan["fingers"]))
+    elbow.y = 0.02
+    side = (wide + plan["hips"]) / 2
+    hip, knee = Vector((side, 0, low - 0.02)), Vector((side, -0.02, low - plan["leg"][0] - plan["leg"][1]))
+    ankle, toes = Vector((side, 0, plan["boot"] - 0.04)), Vector((side + 0.02, -0.17, 0.03))
+    points = [Vector((0, 0, z)) for z in (low + 0.03, low + 0.16, low + 0.32, top - 0.02, above + 0.03, crown)]
+    ends = {name: (points[number], points[number + 1]) for number, name in enumerate(MIDDLE)}
+    for names, line in ((ARM, (points[3], shoulder, elbow, wrist, fist)), (LEG, (hip, knee, ankle, toes))):
+        for number, name in enumerate(names):
+            ends[f"{name}.L"] = line[number], line[number + 1]
+            ends[f"{name}.R"] = tuple(Vector((-end.x, end.y, end.z)) for end in line[number : number + 2])
+    return {name: tuple(Vector([round(value, 3) + 0.0 for value in end]) for end in ends[name]) for name in PARENTS}
+
+
+_BODIES = {}
+
+
+def add_body(plan=fighter.FIGHTER, name="Fighter"):
+    """The finished fighter: both halves as one mesh, with a material for each color.
+
+    Blender's tools do not number the points the same way each time, so each plan is built once and copied after that.
+    """
+    key = id(plan)
+    if key not in _BODIES:
+        _BODIES[key] = _grown_body(plan)
+        common.reset_scene()
+    points, faces, colors = _BODIES[key]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(points, [], faces)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    for number, color in enumerate(dict.fromkeys(colors)):
+        material = bpy.data.materials.new(MATERIALS[color])
+        shader = material.node_tree.nodes["Principled BSDF"]
+        shader.inputs["Base Color"].default_value = common.linear_of(color)
+        shader.inputs["Roughness"].default_value = 0.8
+        mesh.materials.append(material)
+        for face, own in zip(mesh.polygons, colors):
+            if own == color:
+                face.material_index = number
+    return obj
+
+
+def _grown_body(plan) -> tuple:
+    """The points and faces of the whole body, and the color of each face."""
+    grown = fighter.fighter(plan)
+    obj = grown.obj
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.modifier_apply(modifier="Mirror")
+    half = sum(len(faces) for faces in grown.groups.values())
+    if len(obj.data.polygons) != 2 * half:
+        common.fail(f"the whole body has {len(obj.data.polygons)} faces, expected {2 * half}")
+    colors = [None] * (2 * half)
+    for part, faces in grown.groups.items():
+        for face in faces:
+            colors[face] = colors[face + half] = fighter.COLORS[part]
+    return [tuple(vert.co) for vert in obj.data.vertices], [tuple(face.vertices) for face in obj.data.polygons], colors
+
+
+def color_groups(obj) -> tuple[dict, dict]:
+    """The faces of each material, and what they look like on the site."""
+    groups, paints = {}, {}
+    for number, slot in enumerate(obj.material_slots):
+        name = slot.material.name.lower()
+        faces = [face.index for face in obj.data.polygons if face.material_index == number]
+        if faces:
+            groups[name] = faces
+            color = slot.material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value
+            paints[name] = {"color": common.hex_of(color), "metallic": 0, "roughness": 0.8}
+    return groups, paints
+
+
+def add_rig(ends: dict | None = None, names=None, parents: dict | None = None, name="Rig"):
+    """An armature with these bones. `names` leaves out the others."""
+    ends, parents = ends or skeleton(), parents or PARENTS
+    armature = bpy.data.armatures.new(name)
+    rig = bpy.data.objects.new(name, armature)
+    bpy.context.scene.collection.objects.link(rig)
+    rig.show_in_front = True
+    with editing(rig) as bones:
+        for bone in names or ends:
+            made = bones.new(bone)
+            made.head, made.tail = ends[bone]
+        for bone in bones:
+            parent = parents.get(bone.name)
+            if parent and parent in bones:
+                bone.parent = bones[parent]
+                bone.use_connect = (bone.head - bone.parent.tail).length < 1e-4
+        bpy.ops.armature.select_all(action="SELECT")
+        bpy.ops.armature.calculate_roll(type="GLOBAL_POS_Y")
+    return rig
+
+
+class editing:
+    """Edit Mode of an armature, and back to Object Mode after it."""
+
+    def __init__(self, rig):
+        self.rig = rig
+
+    def __enter__(self):
+        facts.click(self.rig)
+        bpy.ops.object.mode_set(mode="EDIT")
+        return self.rig.data.edit_bones
+
+    def __exit__(self, *_error):
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def bind(body, rig):
+    """Ctrl + P > With Automatic Weights: the body first, then the rig."""
+    facts.click(body)
+    rig.select_set(True)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+
+
+def turn(rig, bone: str, axis: str, degrees: float):
+    """R, X or Y or Z, a number: turns a bone in Pose Mode round an axis of the world."""
+    posed = rig.pose.bones[bone]
+    bpy.context.view_layer.update()
+    matrix = rig.matrix_world @ posed.matrix
+    about = Matrix.Translation(matrix.translation)
+    posed.matrix = rig.matrix_world.inverted() @ about @ Matrix.Rotation(math.radians(degrees), 4, axis) @ about.inverted() @ matrix
+    bpy.context.view_layer.update()
+
+
+# The bones as the site draws them.
+
+
+def slug(bone: str) -> str:
+    return bone.lower().replace(".", "_").replace(" ", "_").replace("-", "_")
+
+
+_PYRAMID = [(0, 0, 0), (0.1, 0.1, 0.1), (-0.1, 0.1, 0.1), (-0.1, 0.1, -0.1), (0.1, 0.1, -0.1), (0, 1, 0)]
+_PYRAMID_FACES = [(0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 1), (5, 2, 1), (5, 3, 2), (5, 4, 3), (5, 1, 4)]
+
+
+def _ball():
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1)
+    points = [tuple(vert.co) for vert in bm.verts]
+    faces = [tuple(vert.index for vert in face.verts) for face in bm.faces]
+    bm.free()
+    return points, faces
+
+
+BALL, BALL_FACES = None, None
+
+
+def _pieces(bones: list, loose: list) -> list:
+    """What there is to draw: a name, whether it is a ball, the bone, and for a ball the end of the bone."""
+    return [piece for bone in bones for piece in (
+        (slug(bone), "bone", bone),
+        *([(f"{slug(bone)}_root", "head", bone)] if bone in loose else []),
+        (f"{slug(bone)}_tip", "tail", bone),
+    )]
+
+
+def _placed(rig, bone: str) -> Matrix | None:
+    posed = rig.pose.bones.get(bone) if rig else None
+    if posed is None:
+        return None
+    return rig.matrix_world @ posed.matrix @ Matrix.Scale(posed.length, 4)
+
+
+def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: dict | None = None, body="Fighter", rig="Rig", weights: dict | None = None, props: dict | None = None, between: dict | None = None):
+    """Writes build.json: the body and the bones in every stage.
+
+    `stages` maps the name of a shape to a function that builds the scene. `bones` are all bones of the lesson. One that
+    a stage does not have yet is folded to a point at the tip of its parent, or where it will start. `weights` maps a
+    shape to the bone whose weights it shows. `props` maps a group to the name of one more mesh that every stage has.
+    """
+    global BALL, BALL_FACES
+    BALL, BALL_FACES = BALL or _ball()[0], BALL_FACES or _ball()[1]
+    parents = {**PARENTS, **(parents or {})}
+    pieces = _pieces(bones, [bone for bone in bones if bone in loose])
+    faces, groups, colors, seen, starts = [], {}, {}, {}, {}
+    read = {}
+    for shape, make in stages.items():
+        common.reset_scene()
+        make()
+        bpy.context.view_layer.update()
+        graph = bpy.context.evaluated_depsgraph_get()
+        points, meshes = [], []
+        for name in (body, *(props or {}).values()):
+            obj = bpy.data.objects[name].evaluated_get(graph)
+            points += [tuple(obj.matrix_world @ vert.co) for vert in obj.data.vertices]
+            meshes.append(bpy.data.objects[name])
+        armature = bpy.data.objects.get(rig)
+        placed = {bone: _placed(armature, bone) for bone in bones}
+        for bone, matrix in placed.items():
+            if matrix is not None:
+                starts.setdefault(bone, matrix.translation.copy())
+        shown = {}
+        if weights and shape in weights:
+            shown = _weights(meshes[0], weights[shape])
+        read[shape] = points, placed, shown
+        if not faces:
+            first = 0
+            for number, obj in enumerate(meshes):
+                own = len(faces)
+                faces += [tuple(first + vertex for vertex in face.vertices) for face in obj.data.polygons]
+                if number == 0:
+                    groups, colors = color_groups(obj)
+                else:
+                    group = list(props)[number - 1]
+                    groups[group] = list(range(own, len(faces)))
+                    shader = obj.material_slots[0].material.node_tree.nodes["Principled BSDF"]
+                    colors[group] = {"color": common.hex_of(shader.inputs["Base Color"].default_value), "metallic": 0, "roughness": 0.8}
+                first += len(obj.data.vertices)
+            seen = {"points": first, "faces": len(faces)}
+        elif len(points) != seen["points"]:
+            common.fail(f"{shape} has {len(points)} points, and the first shape {seen['points']}")
+    for name, kind, _bone in pieces:
+        start = seen["points"] + sum(len(_PYRAMID) if other == "bone" else len(BALL) for _name, other, _ in pieces[: [piece[0] for piece in pieces].index(name)])
+        own = len(faces)
+        faces += [tuple(start + vertex for vertex in face) for face in (_PYRAMID_FACES if kind == "bone" else BALL_FACES)]
+        groups[name] = list(range(own, len(faces)))
+    shapes, heat = {}, {}
+    for shape, (points, placed, shown) in read.items():
+        all_points = list(points)
+        for _name, kind, bone in pieces:
+            matrix = placed[bone]
+            if matrix is None:
+                parent = parents.get(bone)
+                there = placed.get(parent)
+                fold = there @ Vector((0, 1, 0)) if there is not None and bone not in loose else starts[bone]
+                all_points += [tuple(fold)] * (len(_PYRAMID) if kind == "bone" else len(BALL))
+            elif kind == "bone":
+                all_points += [tuple(matrix @ Vector(corner)) for corner in _PYRAMID]
+            else:
+                middle = matrix @ Vector((0, 1 if kind == "tail" else 0, 0))
+                size = 0.008 + 0.04 * matrix.to_scale().y
+                all_points += [tuple(middle + Vector(corner) * size) for corner in BALL]
+        shapes[shape] = all_points
+        if shown:
+            heat[shape] = [shown.get(vertex, 0.0) for vertex in range(len(all_points))]
+    mesh = bpy.data.meshes.new("Rigged")
+    mesh.from_pydata(shapes[next(iter(shapes))], [], faces)
+    names = [name for name, _kind, _bone in pieces]
+    common.export_build(
+        path, mesh, shapes, groups,
+        objects=list(props or {}) or None,
+        paints={shape: colors for shape in shapes},
+        clay_groups=[name for name, kind, _bone in pieces if kind != "bone"],
+        rig={"object": "rig", "body": "fighter", "bones": names},
+        weights=heat or None,
+        between=between,
+    )
+    return names
+
+
+def _weights(obj, bone: str) -> dict:
+    """How much each vertex follows a bone, as Weight Paint shows it."""
+    group = obj.vertex_groups[bone].index
+    return {vert.index: entry.weight for vert in obj.data.vertices for entry in vert.groups if entry.group == group}
+
+
+def shapes_of(path) -> dict:
+    return json.loads(path.read_text())["shapes"]

@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import scenes
-from blearn import rules
+from blearn import rig_rules, rules
 
 NAME = "Table"
 MISSING = 'No object named "Table" in this scene'
@@ -217,7 +217,8 @@ class RuleTests(unittest.TestCase):
                 "rings_between": rules.rings_between,
                 "rings_round": rules.rings_round,
                 "triangles_at_most": rules.triangles_at_most,
-            },
+            }
+            | rig_rules.RIG_RULES,
         )
 
     def test_object_exists_ok(self):
