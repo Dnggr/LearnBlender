@@ -132,6 +132,7 @@ Blender coordinates, in metres:
 - The starter has three meshes of 1 m each way: `Blue Crate` at the middle of the grid, `Red Crate` at y = -2 and `Yellow Crate` at y = 2. In Blender's first view the red one is on the left and nearest, and the yellow one on the right.
 - The origin of a crate is in the middle of its underside, so it stays standing when it is resized.
 - Each side has a board that lies 0.04 deep in a frame of 0.1. The top and the underside are flat.
+- Each crate has one material in its colour: Base Color of a Principled BSDF, and the same colour under Viewport Display, which is what Solid view shows in a new file. The solution script proves both. `build.json` has those colours as `paints` for every shape, read from the materials with `paint_of`, so the picture shows a blue, a red and a yellow crate.
 - `build.json` has one group of faces for each crate (`blue`, `red`, `yellow`), and every shape has all three crates. The three groups are its `objects`, so a step outlines only the crates that are selected then. After Load starter file all three are, and the blue one is the active one. `loose` is the yellow crate while it follows the mouse, and `red_dragged` and `red_placed` are the red crate moved alone, for the part that shows it.
 - The steps end with `stack`, and the exercise asks for `pile`.
 
