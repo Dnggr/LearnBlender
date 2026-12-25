@@ -187,6 +187,16 @@ describe("stepChange", () => {
     for (const id of ["s1", "s3", "s8", "start"]) expect(change(id), id).toBeNull();
   });
 
+  it("is null for a step that only changes the view when the camera is there already, as after Back from the next step", () => {
+    // Step 4 looks at the slab from below, and so does step 5. Playing it would cut to the view from above first.
+    expect(stepChange(lesson, "s4", "below")).toBeNull();
+    expect(stepChange(lesson, "s4", "above")).not.toBeNull();
+    expect(stepChange(lesson, "s4")).not.toBeNull();
+    // A step that changes more than the view plays from wherever the camera is.
+    expect(stepChange(lesson, "s5", "below")).not.toBeNull();
+    expect(stepChange(lesson, "s6", "above")).not.toBeNull();
+  });
+
   it("is new every time, because a new timeline is what makes the player start again", () => {
     expect(change("s6")).not.toBe(change("s6"));
   });

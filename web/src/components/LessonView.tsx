@@ -78,7 +78,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     const next = screens[index];
     setAt(index);
     setOpen(null);
-    setChange(next.kind === "step" ? stepChange(lesson, next.stepId) : null);
+    // The camera is in the view of the picture on show.
+    setChange(next.kind === "step" ? stepChange(lesson, next.stepId, frame.view) : null);
   };
 
   // Come back to the screen from last time.
