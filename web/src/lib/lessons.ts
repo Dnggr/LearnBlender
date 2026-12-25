@@ -20,6 +20,8 @@ export interface Step {
   view?: Exclude<View, "above">;
   /** groups of faces the camera comes close to, as they are in `model`; left out means the whole lesson fits */
   closeup?: string[];
+  /** a picture that the step needs in Blender: the name of a file beside the lesson's build.json */
+  download?: string;
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */
@@ -100,6 +102,9 @@ export interface Lesson {
 export const LESSONS = generated as unknown as Lesson[];
 
 export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
+
+/** Where the file is that a step lets the learner download. */
+export const downloadUrl = (lesson: Lesson, step: Step): string | undefined => step.download && `/lessons/${lesson.id}/${step.download}`;
 
 /** The thing the exercise asks for, such as "bench": the object its checks look for, in lower case. */
 export const exerciseName = (lesson: Lesson): string => {

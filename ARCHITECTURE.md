@@ -290,6 +290,21 @@ Blender coordinates, in metres:
 - The light is the viewer's own, so a colour is not the one of Material Preview. A metal mirrors made-up surroundings, light above the horizon and dark below, and Roughness blurs them. There is no image of surroundings.
 - A step or an action names a shape, so the paint changes with `model`. Between two paints that are alike (two colours, or the same pattern in the same box) the numbers move: a stop slides, a pattern grows. Other paints fade into each other (`alike`).
 
+A paint can also be a picture laid on the model with a UV map:
+
+```json
+"images": { "bricks": { "size": 64, "colors": ["#7E3426", "#B0A89C"], "pixels": "AAEA…" } },
+"uvs": { "cube": [[0, 0, 2, 0, 2, 1, 0, 1]] },
+"paints": { "wall": { "*": { "image": "bricks", "uv": "cube", "metallic": 0, "roughness": 0.9 } } }
+```
+
+- `images` holds small copies of the pictures, all of one size and square. `colors` has at most 256 Hex codes. `pixels` is base64 with one byte for each pixel, the place of its color in that list, with rows from the bottom up as Blender has them. `picture_of(pixels, size)` in `common.py` makes one. 64 pixels each way are about 7 kB, 128 about 24 kB.
+- `uvs` holds UV maps by name: for each face, U and V of its corners, in the order of `faces`. `uvs_of(mesh)` reads the map of a mesh. `export_build` turns them in the same way as it turns the faces, so the mesh of the map must be the one that is exported.
+- `paint_of(material, obj, image="bricks", uv="cube")` reads the paint of an Image Texture that is wired to Base Color. A picture goes on outside the square, as with Extension Repeat.
+- Between two paints with the same picture and different maps the picture glides over the model. Another picture fades in.
+- The pictures that lessons use are drawn by `solutions/pictures.py`, so they are the project's own. `write_png` writes a file for the learner, and leaves the file alone when it has the same pixels.
+- `steps[].download` is the name of a `.png` in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
+
 ### Several objects
 
 A lesson about several objects joins them into the one mesh of `build.json`, each as its own group of faces, and names those groups in `objects`:

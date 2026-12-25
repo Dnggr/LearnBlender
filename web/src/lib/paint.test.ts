@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseBuild, type Build } from "./build";
-import { alike, facePaints, KIND, linearOf, mixNumbers, paintNumbers, paintProblem, placeIn, type Paint } from "./paint";
+import { alike, facePaints, imageLayers, imageProblem, KIND, linearOf, mixNumbers, paintNumbers, paintProblem, placeIn, uvAt, type Paint, type Picture } from "./paint";
 
 const iron: Paint = { color: "#7A7D82", metallic: 1, roughness: 0.2 };
 const red: Paint = { color: "#FF0000", metallic: 0, roughness: 0.5 };
@@ -8,6 +8,10 @@ const box = [-0.5, -0.5, 0, 1, 1, 2];
 const clouds: Paint = { pattern: "noise", scale: 5, box, metallic: 1, roughness: 0.2 };
 const rust: Paint = { ...clouds, scale: 3, ramp: [[0.45, "#000000"], [0.55, "#FF0000"]] };
 const wood: Paint = { pattern: "wave", scale: 5, box, distortion: 5, along: "z", ramp: [[0, "#FF0000"], [1, "#FFFFFF"]], metallic: 0, roughness: 0.8 };
+
+const bricks: Paint = { image: "bricks", uv: "whole", metallic: 0, roughness: 0.8 };
+/** Two pixels each way: red and black at the bottom, black and red above. */
+const picture: Picture = { size: 2, colors: ["#FF0000", "#000000"], pixels: btoa(String.fromCharCode(0, 1, 1, 0)) };
 
 /** Two squares side by side, in three shapes that only differ in their paints. */
 const squares = (paints?: Build["paints"]): Build =>
@@ -31,7 +35,16 @@ describe("paintProblem", () => {
     }
   });
 
+  it("accepts an image with the UV map it lies on", () => {
+    expect(paintProblem(bricks)).toBeNull();
+  });
+
   it.each<[string, unknown, RegExp]>([
+    ["an image without a UV map", { image: "bricks", metallic: 0, roughness: 1 }, /uv/],
+    ["an image without a name", { ...bricks, image: "" }, /image/],
+    ["an image and a color", { ...bricks, color: "#7A7D82" }, /color/],
+    ["an image and a pattern", { ...clouds, image: "bricks", uv: "whole" }, /image/],
+    ["a color with a UV map", { ...iron, uv: "whole" }, /uv/],
     ["text", "#7A7D82", /not a paint/],
     ["a list", [iron], /not a paint/],
     ["no color", { metallic: 1, roughness: 0.2 }, /color/],
@@ -106,6 +119,69 @@ describe("paintNumbers", () => {
     expect(paintNumbers(wood)).toEqual([1, 0, 0, 0, 1, 1, 1, 0.8, KIND.waveRamp, 5, 0, 1, 5, 2]);
     // A wave without a ramp shows its values from black to white.
     expect(paintNumbers({ ...wood, ramp: undefined })).toEqual([0, 0, 0, 0, 1, 1, 1, 0.8, KIND.waveRamp, 5, 0, 1, 5, 2]);
+  });
+});
+
+describe("imageProblem", () => {
+  it("accepts a square picture", () => {
+    expect(imageProblem(picture)).toBeNull();
+  });
+
+  it.each<[string, unknown, RegExp]>([
+    ["text", "bricks.png", /not a picture/],
+    ["no size", { ...picture, size: 0 }, /size/],
+    ["no colors", { ...picture, colors: [] }, /colors/],
+    ["a color name", { ...picture, colors: ["red", "#000000"] }, /colors/],
+    ["more colors than a byte can name", { ...picture, colors: Array(257).fill("#000000") }, /colors/],
+    ["pixels that are no base64", { ...picture, pixels: "*" }, /pixels/],
+    ["a pixel too few", { ...picture, pixels: btoa(String.fromCharCode(0, 1, 1)) }, /pixels/],
+    ["a pixel of a color it does not have", { ...picture, pixels: btoa(String.fromCharCode(0, 1, 1, 2)) }, /pixels/],
+    ["something else", { ...picture, url: "bricks.png" }, /url/],
+  ])("says what is wrong with %s", (_name, value, message) => {
+    expect(imageProblem(value)).toMatch(message);
+  });
+});
+
+describe("imageLayers", () => {
+  it("puts the colors of every pixel in one list, picture after picture, from the bottom row up", () => {
+    const green: Picture = { size: 2, colors: ["#00FF00"], pixels: btoa(String.fromCharCode(0, 0, 0, 0)) };
+    const { size, count, data } = imageLayers({ red: picture, green })!;
+    expect([size, count]).toEqual([2, 2]);
+    expect([...data.slice(0, 16)]).toEqual([255, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 0, 0, 255]);
+    expect([...data.slice(16, 20)]).toEqual([0, 255, 0, 255]);
+  });
+
+  it("is nothing for a build without pictures", () => {
+    expect(imageLayers(undefined)).toBeNull();
+  });
+});
+
+describe("a paint with an image", () => {
+  const painted = (more: Partial<Build> = {}) =>
+    parseBuild({
+      ...squares(),
+      paints: { one: { "*": bricks } },
+      images: { bricks: picture },
+      uvs: { whole: [[0, 0, 1, 0, 1, 1, 0, 1], [0, 0, 2, 0, 2, 1, 0, 1]] },
+      ...more,
+    });
+
+  it("has the place of its picture among the others in its numbers", () => {
+    expect(paintNumbers(bricks, 3).slice(8, 10)).toEqual([KIND.image, 3]);
+    expect([3, 7].map((at) => paintNumbers(bricks)[at])).toEqual([0, 0.8]);
+  });
+
+  it("lies where the UV map puts each corner of a face", () => {
+    expect(uvAt(painted(), bricks, 0, 2)).toEqual([1, 1, 0]);
+    // The same corner is somewhere else on the face beside it.
+    expect(uvAt(painted(), bricks, 1, 2)).toEqual([0, 1, 0]);
+    expect(uvAt(painted(), bricks, 1, 4)).toEqual([2, 0, 0]);
+  });
+
+  it("slides to another UV map, and fades into another picture", () => {
+    expect(alike(bricks, { ...bricks, uv: "other" })).toBe(true);
+    expect(alike(bricks, { ...bricks, image: "planks" })).toBe(false);
+    expect(alike(bricks, iron)).toBe(false);
   });
 });
 

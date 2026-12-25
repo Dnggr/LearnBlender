@@ -64,6 +64,11 @@ export const Icon = {
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   ),
+  Download: (p: IconProps) => (
+    <svg {...base(p)}>
+      <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+    </svg>
+  ),
   Lock: (p: IconProps) => (
     <svg {...base(p)}>
       <rect x="5" y="11" width="14" height="9" rx="2" />

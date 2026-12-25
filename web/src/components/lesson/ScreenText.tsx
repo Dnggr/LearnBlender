@@ -1,5 +1,5 @@
 import type { Screen } from "@/lib/flow";
-import type { Lesson } from "@/lib/lessons";
+import { downloadUrl, type Lesson } from "@/lib/lessons";
 import ExerciseScreen from "./ExerciseScreen";
 import MistakesScreen from "./MistakesScreen";
 import ReviewScreen from "./ReviewScreen";
@@ -21,8 +21,10 @@ export default function ScreenText({ lesson, screen, hintsShown, onShowHint, onW
   switch (screen.kind) {
     case "start":
       return <StartScreen lesson={lesson} />;
-    case "step":
-      return <StepScreen step={lesson.steps[screen.number - 1]} number={screen.number} onWatchAgain={onWatchAgain} />;
+    case "step": {
+      const step = lesson.steps[screen.number - 1];
+      return <StepScreen step={step} number={screen.number} downloadUrl={downloadUrl(lesson, step)} onWatchAgain={onWatchAgain} />;
+    }
     case "mistakes":
       return <MistakesScreen mistakes={lesson.mistakes} />;
     case "exercise":

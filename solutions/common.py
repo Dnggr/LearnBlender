@@ -3,12 +3,16 @@
 Every assert_* function ends the run with exit code 1 and a readable report.
 """
 
+import base64
 import json
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 EXTENSION = Path(__file__).resolve().parent.parent / "extension"
@@ -60,6 +64,8 @@ def export_build(
     smooth: list | None = None,
     seams: dict | None = None,
     between: dict | None = None,
+    images: dict | None = None,
+    uvs: dict | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -97,6 +103,10 @@ def export_build(
     `between` maps the name of a shape to the shapes a blend can go to from there, and each of
     those to the shapes on the way: `{"closed": {"flat": ["half_open"]}}`. A blend moves every
     corner straight, so a part that turns far needs some.
+
+    `images` maps a name to a picture from `picture_of`, and `uvs` maps a name to a UV map: for
+    each face of `mesh` the places of its corners, in the order of its vertices, as `uvs_of`
+    gives them. A paint of `paint_of` with an image names one of each.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -163,7 +173,27 @@ def export_build(
         if any(shape not in shapes for shape in smooth) or len(set(smooth)) != len(smooth):
             fail(f"smooth is {list(smooth)}, expected different shapes that are exported")
         build["smooth"] = sorted(smooth)
+    if images:
+        if len({image["size"] for image in images.values()}) != 1:
+            fail(f"the images {sorted(images)} are not all of the same size")
+        build["images"] = dict(images)
+    for name, places in (uvs or {}).items():
+        if [len(face) for face in places] != [len(face.vertices) for face in mesh.polygons]:
+            fail(f"the UV map {name} does not have a place for each corner of each face")
+        turned = []
+        for face, corners in zip(mesh.polygons, places):
+            start = list(face.vertices).index(min(face.vertices))  # as `from_lowest` turns the face itself
+            turned.append([round(value, 4) + 0.0 for corner in (*corners[start:], *corners[:start]) for value in corner])
+        build.setdefault("uvs", {})[name] = turned
     for shape, coats in (paints or {}).items():
+        lost = sorted(
+            f"{key} {paint[key]}"
+            for paint in coats.values()
+            for key, known in (("image", images), ("uv", uvs))
+            if isinstance(paint, dict) and key in paint and paint[key] not in (known or {})
+        )
+        if lost:
+            fail(f"paints of {shape} name {', '.join(lost)}, which is not exported")
         unknown = sorted(set(coats) - set(groups) - {"*"})
         wrong = [f"{name}: {problem}" for name, paint in coats.items() if (problem := _paint_problem(paint))]
         if shape not in shapes or not coats or unknown or wrong:
@@ -209,7 +239,71 @@ PAINT_KEYS = {
     None: {"color", *PAINT_NUMBERS},
     "noise": {"pattern", "scale", "box", "ramp", *PAINT_NUMBERS},
     "wave": {"pattern", "scale", "box", "ramp", "distortion", "along", *PAINT_NUMBERS},
+    "image": {"image", "uv", *PAINT_NUMBERS},
 }
+
+
+def uvs_of(mesh, layer: str | None = None) -> list:
+    """The place of each corner of each face in a UV map of a mesh: the active one, or the one named `layer`."""
+    data = (mesh.uv_layers[layer] if layer else mesh.uv_layers.active).data
+    return [[tuple(data[loop].uv) for loop in face.loop_indices] for face in mesh.polygons]
+
+
+def pixels_of(image) -> np.ndarray:
+    """The pixels of an image in Blender as rows from the bottom up, each with red, green and blue from 0 to 255."""
+    width, height = image.size
+    values = np.empty(width * height * image.channels, dtype=np.float32)
+    image.pixels.foreach_get(values)
+    return np.rint(np.clip(values.reshape(height, width, image.channels)[:, :, :3], 0, 1) * 255).astype(np.uint8)
+
+
+def picture_of(pixels: np.ndarray, size: int = 64) -> dict:
+    """A picture as the site draws it: made smaller to `size` pixels each way, with at most 256 colors.
+
+    `pixels` is what `pixels_of` gives, and square. A pixel of the small one is the mean of those it stands for.
+    """
+    large = len(pixels)
+    if pixels.shape != (large, large, 3) or large % size:
+        fail(f"a picture of {pixels.shape} can't be made into one of {size} pixels each way")
+    step = large // size
+    small = pixels.reshape(size, step, size, step, 3).mean(axis=(1, 3))
+    # Coarser colors until a byte can name them all. The eye does not see it on a small picture.
+    for coarse in (1, 2, 4, 6, 8, 12, 16, 24, 32, 52):
+        colors, numbers = np.unique(
+            np.clip(np.rint(small / coarse) * coarse, 0, 255).astype(np.uint8).reshape(-1, 3), axis=0, return_inverse=True
+        )
+        if len(colors) <= 256:
+            break
+    return {
+        "size": size,
+        "colors": ["#" + "".join(f"{value:02X}" for value in color) for color in colors],
+        "pixels": base64.b64encode(numbers.astype(np.uint8).tobytes()).decode(),
+    }
+
+
+def write_png(path: Path, pixels: np.ndarray) -> bool:
+    """Write a picture as a PNG file, unless the file there has the same pixels already. Returns whether it wrote it.
+
+    The file has nothing but the picture, so it does not say on which computer or when it was made.
+    """
+    height, width, _channels = pixels.shape
+    lines = b"".join(b"\0" + row.tobytes() for row in pixels[::-1])  # a PNG starts at the top
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    if path.exists():
+        old, at, packed, header = path.read_bytes(), 8, b"", b""
+        while at < len(old):
+            length = struct.unpack(">I", old[at : at + 4])[0]
+            kind, data = old[at + 4 : at + 8], old[at + 8 : at + 8 + length]
+            packed, header = packed + data * (kind == b"IDAT"), data if kind == b"IHDR" else header
+            at += length + 12
+        if header[:8] == struct.pack(">II", width, height) and zlib.decompress(packed) == lines:
+            return False
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(lines, 9)) + chunk(b"IEND", b""))
+    return True
 
 
 def _paint_problem(paint) -> str | None:
@@ -223,7 +317,7 @@ def _paint_problem(paint) -> str | None:
 
     if not isinstance(paint, dict):
         return "it is not a paint"
-    pattern = paint.get("pattern")
+    pattern = "image" if "image" in paint else paint.get("pattern")
     if pattern not in PAINT_KEYS:
         return f"the site can't draw the pattern {pattern!r}"
     unknown = sorted(set(paint) - PAINT_KEYS[pattern])
@@ -232,6 +326,8 @@ def _paint_problem(paint) -> str | None:
     for name in PAINT_NUMBERS:
         if not is_number(paint.get(name), 0, 1):
             return f"{name} is {paint.get(name)!r}, expected a number from 0 to 1"
+    if pattern == "image":
+        return None if all(isinstance(paint.get(key), str) and paint[key] for key in ("image", "uv")) else "it needs the names of its image and of its uv"
     if pattern is None:
         return None if is_hex(paint.get("color")) else f"color is {paint.get('color')!r}, expected a Hex code such as #7A7D82"
     if not is_number(paint.get("scale")):
@@ -330,7 +426,7 @@ def _texture_box(obj, what: str, local: bool) -> list:
     return [round(value, 4) + 0.0 for value in (*low, *size)]
 
 
-def paint_of(material, obj=None, local: bool = False) -> dict:
+def paint_of(material, obj=None, local: bool = False, image: str | None = None, uv: str | None = None) -> dict:
     """What a material looks like, in the form the site can draw.
 
     That is Metallic and Roughness of its Principled BSDF with either Base Color, or the
@@ -338,6 +434,9 @@ def paint_of(material, obj=None, local: bool = False) -> dict:
     with bands, each straight or through a Color Ramp with two stops. A texture needs `obj`,
     the object that has the material, because the pattern lies across that object. With `local`
     it lies there in the object's own coordinates, for a shape that is exported in those.
+
+    An Image Texture lies on the UV map of `obj`. `image` and `uv` are what the build calls its
+    picture and that map: see `images` and `uvs` of export_build.
 
     Read from the node tree, so the picture on the site is the material that the steps make. It
     ends the run when the material has anything the site would not show: another node, a wire
@@ -382,6 +481,15 @@ def paint_of(material, obj=None, local: bool = False) -> dict:
             )
         paint["ramp"] = [[position, color] for position, color, _alpha in stops]
         node, output = _wire_into(node.inputs["Factor"], what)
+    if node.bl_idname == "ShaderNodeTexImage":
+        if output != "Color" or paint:
+            fail(f"{what} takes {output} from the Image Texture{' through a Color Ramp' if paint else ''}, and the site can only draw its Color")
+        unchanged(node, ())
+        if node.image is None or node.image.colorspace_settings.name != "sRGB":
+            fail(f"{what} has no image in its Image Texture, or one that is not a picture of colors")
+        if obj is None or not obj.data.uv_layers or not image or not uv:
+            fail(f"{what} has an image, so paint_of needs an object with a UV map, and names for the image and the map")
+        return {"image": image, "uv": uv, **finish}
     if node.bl_idname == "ShaderNodeTexNoise":
         # Color and Factor differ: Factor is the first of the three clouds that Color is made of.
         if output != "Color":

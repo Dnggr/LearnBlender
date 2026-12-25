@@ -2,7 +2,8 @@ import * as THREE from "three";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
-import type { Edge, Positions } from "@/lib/build";
+import type { Build, Edge, Positions } from "@/lib/build";
+import { imageLayers } from "../../lib/paint";
 import { LENS } from "./lens";
 
 /** The colours, sizes and materials of the viewer, and how lines and points get into them. */
@@ -130,6 +131,9 @@ const PATTERN_GLSL = /* glsl */ `
  */
 const PAINT_GLSL = /* glsl */ `
   ${PATTERN_GLSL}
+  #ifdef PICTURES
+    uniform sampler2DArray pictures;
+  #endif
 
   /* Blender keeps a color as amounts of light. This is what the screen needs. */
   vec3 onScreen(vec3 light) {
@@ -140,6 +144,10 @@ const PAINT_GLSL = /* glsl */ `
   vec3 baseColor(vec4 first, vec4 second, vec4 pattern, vec2 bands, vec3 place) {
     float kind = pattern.x;
     if (kind < 1.5) return first.rgb;
+    #ifdef PICTURES
+      // The texture gives amounts of light, and starts again outside the square, as an Image Texture does.
+      if (kind > 4.5) return texture(pictures, vec3(place.xy, floor(pattern.y + 0.5))).rgb;
+    #endif
     vec3 p = place * pattern.y;
     if (kind < 2.5) return noiseColor(p);
     float value = kind < 3.5 ? dot(noiseColor(p), vec3(0.2126, 0.7152, 0.0722)) : wave(p, bands.x, bands.y);
@@ -172,11 +180,12 @@ const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${cap
 /**
  * Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera.
  * `painted` is for a build with paints: its faces have the look of their paint, or the same grey without one.
+ * `pictures` holds the images of those paints, and is freed with the material.
  */
-export const faceMaterial = (painted = false) =>
-  new THREE.ShaderMaterial({
-    uniforms: { opacity: { value: 1 }, blend: { value: 0 }, mark: { value: 0 } },
-    defines: painted ? { PAINTED: "" } : {},
+export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture | null = null) => {
+  const material = new THREE.ShaderMaterial({
+    uniforms: { opacity: { value: 1 }, blend: { value: 0 }, mark: { value: 0 }, ...(pictures && { pictures: { value: pictures } }) },
+    defines: { ...(painted && { PAINTED: "" }), ...(pictures && { PICTURES: "" }) },
     // Moved back a little, so the edges on them stay clean.
     polygonOffset: true,
     polygonOffsetFactor: 1,
@@ -200,6 +209,7 @@ export const faceMaterial = (painted = false) =>
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: /* glsl */ `
+      ${pictures ? "precision highp sampler2DArray;" : ""}
       ${SHARED_GLSL}
       const vec3 LIGHT = vec3(-0.447, 0.745, 0.496);
       const vec3 GREY = vec3(158.0, 160.0, 172.0) / 255.0;
@@ -227,6 +237,24 @@ export const faceMaterial = (painted = false) =>
         gl_FragColor = vec4(mix(lit, mix(SELECT, vec3(1.0), mark), mix(0.6, MARK, mark) * vSelected), opacity);
       }`,
   });
+  if (pictures) material.addEventListener("dispose", () => pictures.dispose());
+  return material;
+};
+
+/** The pictures of a build as the shader takes them, or null without any. */
+export function pictureTexture(images: Build["images"]): THREE.DataArrayTexture | null {
+  const layers = imageLayers(images);
+  if (!layers) return null;
+  const texture = new THREE.DataArrayTexture(layers.data, layers.size, layers.size, layers.count);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
 
 /** Round points of one size on screen, drawn a little nearer than they are so the faces around them don't cut into them. */
 export const pointMaterial = (pixelRatio: number) =>

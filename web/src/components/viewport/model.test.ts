@@ -261,6 +261,42 @@ describe("createModel", () => {
       expect(corner(model, "placeA")).toEqual([[0, 0, 0], [0, 0, 0]]);
     });
 
+    it("lays a picture on each face by its own place in the UV map, and slides it to another map", () => {
+      const pixel = (color: string) => ({ size: 1, colors: [color], pixels: "AA==" });
+      const image = (name: string, uv = "near") => ({ "*": { image: name, uv, metallic: 0, roughness: 1 } });
+      const model = modelOf(
+        parseBuild({
+          v: 1,
+          faces: [[0, 1, 2, 3], [1, 4, 5, 2]],
+          groups: { left: [0], right: [1] },
+          shapes: Object.fromEntries(["one", "moved", "other"].map((name) => [name, [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0]])),
+          images: { black: pixel("#000000"), white: pixel("#FFFFFF") },
+          uvs: { near: [[0, 0, 1, 0, 1, 1, 0, 1], [0, 0, 1, 0, 1, 1, 0, 1]], far: [[2, 0, 3, 0, 3, 1, 2, 1], [0, 0, 1, 0, 1, 1, 0, 1]] },
+          paints: { one: image("white"), moved: image("white", "far"), other: image("black") },
+        }),
+      );
+      const [faces] = model.group.children as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[];
+      expect(faces.material.uniforms.pictures.value.image).toMatchObject({ width: 1, height: 1, depth: 2 });
+      const of = (name: string, corner: number, size: number) => Array.from(faces.geometry.getAttribute(name).array).slice(corner * size, (corner + 1) * size);
+      const look = (name: string) => lookOf({ model: name, mode: "object", select: [], view: "above" });
+      model.show(look("one"));
+      expect(of("patternA", 0, 4).slice(0, 2)).toEqual([KIND.image, 1]);
+      // Corner 1 of the left square and corner 0 of the right one are the same vertex.
+      expect([of("placeA", 1, 3), of("placeA", 6, 3)]).toEqual([[1, 0, 0], [0, 0, 0]]);
+      model.show(look("one"), look("moved"), 0.5);
+      expect(faces.material.uniforms.blend.value).toBe(0);
+      expect([of("placeA", 1, 3), of("placeA", 6, 3)]).toEqual([[2, 0, 0], [0, 0, 0]]);
+      model.show(look("one"), look("other"), 0.5);
+      expect(faces.material.uniforms.blend.value).toBe(0.5);
+      // A build without pictures has the material without them.
+      const { pictures } = faces.material.uniforms;
+      let freed = false;
+      pictures.value.addEventListener("dispose", () => (freed = true));
+      model.setBuild(null);
+      expect(faces.material.defines).toEqual({});
+      expect(freed).toBe(true);
+    });
+
     it("keeps the selection in orange over a paint", () => {
       const model = modelOf(build);
       model.show({ ...look("both"), highlight: ["right"] });

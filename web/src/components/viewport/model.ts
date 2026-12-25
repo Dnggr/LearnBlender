@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { blendShapes, cageFaces, drawnFaces, edgeLines, edgeSides, faceNormal, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { marksParts, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
-import { alike, facePaints, mixNumbers, paintNumbers, placeIn, type Paint } from "../../lib/paint";
+import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
@@ -15,6 +15,7 @@ import {
   ORDER,
   OUTLINE_WIDTH,
   PAINT_PARTS,
+  pictureTexture,
   pointAt,
   pointMaterial,
   SEAM_WIDTH,
@@ -63,14 +64,18 @@ interface Coat {
  * Where the two paints of a face are alike, both sides get the paint part way between them. Then a stop moves and
  * a pattern grows, as in Blender, and nothing fades. When that is so for every face, the shader has nothing to blend.
  */
-function paintAttributes(faces: number[], vertices: number[], from: Coat, to: Coat, mix: number) {
-  const sides = [from, to].map(({ paints }) => paints.map(paintNumbers));
+function paintAttributes(build: Build, faces: number[], vertices: number[], from: Coat, to: Coat, mix: number) {
+  const pictures = Object.keys(build.images ?? {});
+  const sides = [from, to].map(({ paints }) => paints.map((paint) => paintNumbers(paint, pictures.indexOf(paint?.image ?? ""))));
   const glides = from.paints.map((paint, face) => alike(paint, to.paints[face]));
   const attributes: Record<string, { values: number[]; size: number }> = {};
   let same = true;
   const filled = sides.map((numbers, side) => {
     const { paints, positions } = side === 0 ? from : to;
-    return faces.map((face, corner) => [...numbers[face], ...placeIn(paints[face], ...(pointAt(positions, vertices[corner]) as [number, number, number]))]);
+    return faces.map((face, corner) => {
+      const [paint, vertex] = [paints[face], vertices[corner]];
+      return [...numbers[face], ...(paint?.image !== undefined ? uvAt(build, paint, face, vertex) : placeIn(paint, ...(pointAt(positions, vertex) as [number, number, number])))];
+    });
   });
   faces.forEach((face, corner) => {
     if (glides[face]) filled[0][corner] = filled[1][corner] = mixNumbers(filled[0][corner], filled[1][corner], mix);
@@ -262,7 +267,7 @@ export function createModel(pixelRatio: number) {
       return unit(flat).map((value, axis) => value * (1 - smooth) + mean[axis] * smooth);
     };
     // Each face has the paint of both shapes. A pattern lies on a shape as that shape is, not as the blend is.
-    const coat = build.paints && paintAttributes(perCorner, split.index, { paints: coatsOf(look.model), positions: start }, { paints: coatsOf(to.model), positions: end }, mix);
+    const coat = build.paints && paintAttributes(build, perCorner, split.index, { paints: coatsOf(look.model), positions: start }, { paints: coatsOf(to.model), positions: end }, mix);
     setAttributes(faces, {
       position: { values: split.index.flatMap((vertex) => pointAt(positions, vertex)), size: 3 },
       normal: { values: perCorner.flatMap(normalAt), size: 3 },
@@ -325,9 +330,10 @@ export function createModel(pixelRatio: number) {
     faces,
     setBuild(next: Build | null) {
       const painted = Boolean(next?.paints);
-      if (painted !== "PAINTED" in faces.material.defines) {
+      // The pictures belong to one build, so a build with any gets a material of its own.
+      if (painted !== "PAINTED" in faces.material.defines || next?.images || "PICTURES" in faces.material.defines) {
         faces.material.dispose();
-        faces.material = faceMaterial(painted);
+        faces.material = faceMaterial(painted, pictureTexture(next?.images));
       }
       coats.clear();
       rounds.clear();

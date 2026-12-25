@@ -126,6 +126,7 @@ export function validateLesson(lesson) {
       problems.push(`${where}view must be one of: ${STEP_VIEWS.join(", ")}`);
     }
     if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
+    if (step?.download !== undefined && !isFileName(step.download, ".png")) problems.push(`${where}download must be a .png file name`);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
     }
@@ -184,18 +185,40 @@ const PAINT_KEYS = {
   color: ["color", ...PAINT_FINISH],
   noise: ["pattern", "scale", "box", "ramp", ...PAINT_FINISH],
   wave: ["pattern", "scale", "box", "ramp", "distortion", "along", ...PAINT_FINISH],
+  image: ["image", "uv", ...PAINT_FINISH],
 };
+const isHex = (value) => typeof value === "string" && /^#[0-9A-F]{6}$/.test(value);
+
+/** Why a value is no picture the viewer can draw, or null. `imageProblem` in web/src/lib/paint.ts has the same rules. */
+function imageProblem(image) {
+  if (image === null || typeof image !== "object" || Array.isArray(image)) return "is not a picture";
+  const unknown = Object.keys(image).filter((key) => !["size", "colors", "pixels"].includes(key));
+  if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw`;
+  const { size, colors, pixels } = image;
+  if (!Number.isInteger(size) || size < 1) return "needs a size in pixels";
+  if (!Array.isArray(colors) || colors.length < 1 || colors.length > 256 || !colors.every(isHex)) return "needs 1 to 256 colors such as #7A7D82";
+  const bytes = typeof pixels === "string" ? Buffer.from(pixels, "base64") : null;
+  // Buffer skips what is no base64, so it has to give the same text back.
+  if (bytes === null || bytes.toString("base64") !== pixels || bytes.length !== size ** 2 || bytes.some((color) => color >= colors.length)) {
+    return "needs pixels: a byte in base64 for each one, with the number of its color";
+  }
+  return null;
+}
 
 /** Why a value is no paint the viewer can draw, or null. `paintProblem` in web/src/lib/paint.ts has the same rules. */
 function paintProblem(paint) {
   if (paint === null || typeof paint !== "object" || Array.isArray(paint)) return "is not a paint";
   const isShare = (value) => typeof value === "number" && value >= 0 && value <= 1;
-  const isHex = (value) => typeof value === "string" && /^#[0-9A-F]{6}$/.test(value);
   const { pattern, ramp, box } = paint;
+  const kind = "image" in paint ? "image" : (pattern ?? "color");
   if (pattern !== undefined && pattern !== "noise" && pattern !== "wave") return `has the pattern ${JSON.stringify(pattern)}, which the viewer can't draw`;
-  const unknown = Object.keys(paint).filter((key) => !PAINT_KEYS[pattern ?? "color"].includes(key));
-  if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw${pattern ? ` for ${pattern}` : ""}`;
+  const unknown = Object.keys(paint).filter((key) => !PAINT_KEYS[kind].includes(key));
+  if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw${kind === "color" ? "" : ` for ${kind}`}`;
   for (const key of PAINT_FINISH) if (!isShare(paint[key])) return `needs ${key} from 0 to 1`;
+  if (kind === "image") {
+    const missing = ["image", "uv"].find((key) => !isText(paint[key]));
+    return missing ? `needs ${missing}: the name of ${missing === "image" ? "one of the images" : "the UV map it lies on"}` : null;
+  }
   if (pattern === undefined) return isHex(paint.color) ? null : "needs a color such as #7A7D82";
   if (!Number.isFinite(paint.scale)) return "needs a scale";
   if (!Array.isArray(box) || box.length !== 6 || !box.every(Number.isFinite) || !box.slice(3).every((size) => size > 0)) {
@@ -366,6 +389,19 @@ export function validateBuild(build) {
     }
   }
 
+  // The pictures that a paint can name, and the UV maps they lie on. `parseBuild` in web/src/lib/build.ts has the same rules.
+  if (build.images !== undefined && !isObject(build.images)) problems.push("images must be an object of pictures, by name");
+  for (const [name, image] of namedGroups("images")) {
+    const problem = imageProblem(image);
+    if (problem) problems.push(`images.${name} ${problem}`);
+  }
+  if (new Set(namedGroups("images").map(([, image]) => image?.size)).size > 1) problems.push("images must all have the same size");
+  if (build.uvs !== undefined && !isObject(build.uvs)) problems.push("uvs must be an object of UV maps, by name");
+  for (const [name, map] of namedGroups("uvs")) {
+    const fits = Array.isArray(map) && map.length === faces.length && map.every((places, i) => Array.isArray(places) && places.length === 2 * faces[i].length && places.every(Number.isFinite));
+    if (!fits) problems.push(`uvs.${name} must have a U and a V for each corner of each face`);
+  }
+
   // What the faces look like, by shape and then by group of faces. `paintProblem` in web/src/lib/paint.ts has the same rules.
   if (build.paints !== undefined && !isObject(build.paints)) problems.push("paints must be an object of paints, by shape name and group");
   for (const [shape, coats] of namedGroups("paints")) {
@@ -381,6 +417,13 @@ export function validateBuild(build) {
         }
         const problem = paintProblem(paint);
         if (problem) problems.push(`${where}.${name} ${problem}`);
+        else {
+          for (const [key, known] of [["image", build.images], ["uv", build.uvs]]) {
+            if (paint[key] !== undefined && !(isObject(known) && Object.hasOwn(known, paint[key]))) {
+              problems.push(`${where}.${name} names the ${key} ${JSON.stringify(paint[key])}, which build.json does not have`);
+            }
+          }
+        }
       }
     }
   }
@@ -550,6 +593,13 @@ function listFiles(root, dir) {
   });
 }
 
+/** The files that a valid lesson lets the learner download and that are not there. */
+function downloadProblems(root, lesson) {
+  return lesson.steps
+    .filter((step) => step.download !== undefined && !fs.existsSync(path.join(root, "lessons/assets", lesson.id, step.download)))
+    .map((step) => `lessons/${lesson.id}.json: step "${step.id}": download names ${step.download}, which is not in lessons/assets/${lesson.id}/`);
+}
+
 /** The problems in a valid lesson's build.json and in how the lesson uses it, each with the path of the file to change. */
 function buildProblems(root, lesson) {
   const relative = `lessons/assets/${lesson.id}/build.json`;
@@ -586,7 +636,7 @@ function readLessons(root) {
       found.push(`id "${lesson.id}" does not match the file name`);
     }
     problems.push(...found.map((problem) => `lessons/${name}: ${problem}`));
-    if (found.length === 0) problems.push(...buildProblems(root, lesson));
+    if (found.length === 0) problems.push(...buildProblems(root, lesson), ...downloadProblems(root, lesson));
     lessons.push({ lesson, source });
   }
   if (problems.length > 0) throw new Error(`Invalid lessons:\n${problems.join("\n")}`);
@@ -615,7 +665,7 @@ function expectedOutputs(root) {
     if (!fs.existsSync(assets)) continue;
     for (const name of fs.readdirSync(assets)) {
       const read = () => fs.readFileSync(path.join(assets, name));
-      if (name === "build.json") {
+      if (name === "build.json" || lesson.steps.some((step) => step.download === name)) {
         outputs.set(`${SITE_ASSETS}/${lesson.id}/${name}`, read());
       }
       if (name.endsWith(".blend")) {

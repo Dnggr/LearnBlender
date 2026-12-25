@@ -1,4 +1,4 @@
-import { EVERY_FACE, paintProblem, type Paint } from "./paint";
+import { EVERY_FACE, imageProblem, paintProblem, type Paint, type Picture } from "./paint";
 
 /**
  * A lesson's mesh, exported from Blender by its solution script as build.json.
@@ -38,6 +38,10 @@ export interface Build {
    * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
    */
   paints?: Record<string, Record<string, Paint>>;
+  /** The pictures that a paint can name, all of one size. See paint.ts. */
+  images?: Record<string, Picture>;
+  /** UV maps by name: for each face U and V of its corners, in the order of `faces`. */
+  uvs?: Record<string, number[][]>;
   /** The groups of edges that are marked as a seam, by the name of each shape that has any. Edit Mode shows them in red. */
   seams?: Record<string, string[]>;
   /**
@@ -159,7 +163,22 @@ export function parseBuild(value: unknown): Build {
     if (!Array.isArray(objects) || objects.length === 0 || new Set(objects).size !== objects.length) return fail("its objects are not a list of different names");
     for (const name of objects) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`object ${JSON.stringify(name)} is not a group of faces`);
   }
-  const { paints } = value;
+  const { images, uvs, paints } = value;
+  if (images !== undefined) {
+    if (!isObject(images)) return fail("its images are not an object");
+    for (const [name, image] of Object.entries(images)) {
+      const problem = imageProblem(image);
+      if (problem) return fail(`the image "${name}" ${problem}`);
+    }
+    if (new Set(Object.values(images).map((image) => (image as Picture).size)).size > 1) return fail("its images are not all of the same size");
+  }
+  if (uvs !== undefined) {
+    if (!isObject(uvs)) return fail("its uvs are not an object");
+    for (const [name, map] of Object.entries(uvs)) {
+      const fits = Array.isArray(map) && map.length === faces.length && map.every((places, i) => Array.isArray(places) && places.length === 2 * faces[i].length && places.every(Number.isFinite));
+      if (!fits) return fail(`the UV map "${name}" does not have a U and a V for each corner of each face`);
+    }
+  }
   if (paints !== undefined) {
     if (!isObject(paints)) return fail("its paints are not an object");
     for (const [shape, coats] of Object.entries(paints)) {
@@ -169,6 +188,10 @@ export function parseBuild(value: unknown): Build {
         if (name !== EVERY_FACE && !Object.hasOwn(groups, name)) return fail(`paints of "${shape}" names "${name}", which is not a group of faces`);
         const problem = paintProblem(paint);
         if (problem) return fail(`the paint of "${name}" in "${shape}" ${problem}`);
+        for (const [key, known] of [["image", images], ["uv", uvs]] as const) {
+          const named = (paint as Paint)[key];
+          if (named !== undefined && !(isObject(known) && Object.hasOwn(known, named))) return fail(`the paint of "${name}" in "${shape}" names the ${key} "${named}", which it does not have`);
+        }
       }
     }
   }

@@ -305,6 +305,47 @@ test("validateBuild reports one problem in the paints", () => {
   }
 });
 
+/** One pixel, a UV map for both squares and a paint that lays the one on the other. */
+const PIXEL = { size: 1, colors: ["#000000"], pixels: "AA==" };
+const DOTTED = { image: "dot", uv: "flat", metallic: 0, roughness: 0.5 };
+const picturedBuild = () => ({
+  ...smallBuild(),
+  images: { dot: { ...PIXEL } },
+  uvs: { flat: [[0, 0, 1, 0, 1, 1, 0, 1], [0, 0, 1, 0, 1, 1, 0, 1]] },
+  paints: { open: { "*": { ...DOTTED } } },
+});
+
+test("validateBuild accepts a picture on a UV map", () => {
+  assert.deepEqual(validateBuild(picturedBuild()), []);
+});
+
+test("validateBuild reports one problem in a picture or a UV map", () => {
+  const cases = [
+    ["images that are a list", (build) => { build.images = []; delete build.paints; }, /^images must be an object/],
+    ["an image that is an address", (build) => { build.images.dot = "dot.png"; }, /^images\.dot is not a picture/],
+    ["an image without a size", (build) => { build.images.dot.size = 0; }, /^images\.dot needs a size/],
+    ["an image with a color name", (build) => { build.images.dot.colors = ["black"]; }, /^images\.dot needs 1 to 256 colors/],
+    ["an image with a pixel too many", (build) => { build.images.dot.pixels = "AAA="; }, /^images\.dot needs pixels/],
+    ["pixels that are no base64", (build) => { build.images.dot.pixels = "A*=="; }, /^images\.dot needs pixels/],
+    ["a pixel of a color it does not have", (build) => { build.images.dot.pixels = "AQ=="; }, /^images\.dot needs pixels/],
+    ["images of different sizes", (build) => { build.images.large = { ...PIXEL, size: 2, pixels: "AAAAAA==" }; }, /^images must all have the same size/],
+    ["uvs that are a list", (build) => { build.uvs = []; delete build.paints; }, /^uvs must be an object/],
+    ["a UV map without a face", (build) => { build.uvs.flat.pop(); }, /^uvs\.flat must have a U and a V/],
+    ["a UV map without a corner", (build) => { build.uvs.flat[1].splice(0, 2); }, /^uvs\.flat must have a U and a V/],
+    ["a paint with an unknown image", (build) => { build.paints.open["*"].image = "line"; }, /^paints\.open\.\* names the image "line"/],
+    ["a paint with an unknown UV map", (build) => { build.paints.open["*"].uv = "round"; }, /^paints\.open\.\* names the uv "round"/],
+    ["a paint with an image and no UV map", (build) => { delete build.paints.open["*"].uv; }, /^paints\.open\.\* needs uv/],
+    ["a paint with an image and a color", (build) => { build.paints.open["*"].color = "#000000"; }, /^paints\.open\.\* has color.*for image/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = picturedBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
 /** `smallBuild` whose right square is made by a modifier once it is open. */
 const mirroredBuild = () => ({ ...smallBuild(), byModifier: { open: ["right"] } });
 
@@ -724,6 +765,23 @@ test("syncLessons copies build.json to web/public and .blend to the extension, b
   const source = path.join(root, "lessons/assets", LESSON_ID, "build.json");
   assert.deepEqual(fs.readFileSync(path.join(web, "build.json")), fs.readFileSync(source));
   assert.deepEqual(fs.readFileSync(path.join(extension, "starter.blend")), blend);
+});
+
+test("syncLessons copies a picture that a step lets the learner download, and says when it is not there", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const steps = [{ ...first, download: "bricks.png" }, ...rest];
+  writeLesson(root, { steps });
+  assert.throws(() => syncLessons({ root }), /step ".*": download names bricks\.png, which is not in lessons\/assets\/2-03-extrude\//);
+  const picture = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+  write(root, `lessons/assets/${LESSON_ID}/bricks.png`, picture);
+  write(root, `lessons/assets/${LESSON_ID}/unused.png`, picture);
+  syncLessons({ root });
+  const web = path.join(root, "web/public/lessons", LESSON_ID);
+  assert.deepEqual(fs.readdirSync(web).sort(), ["bricks.png", "build.json"]);
+  assert.deepEqual(fs.readFileSync(path.join(web, "bricks.png")), picture);
+  writeLesson(root, { steps: [{ ...first, download: "../bricks.png" }, ...rest] });
+  assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png file name/);
 });
 
 test("syncLessons names the lesson whose build.json is invalid and writes nothing", (t) => {

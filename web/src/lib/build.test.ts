@@ -35,6 +35,11 @@ const bench = shapePositions(real, "bench");
 
 const iron = { color: "#7A7D82", metallic: 1, roughness: 0.2 };
 
+/** One black pixel, and a paint and a UV map to put it on `small` with. */
+const dots = { size: 1, colors: ["#000000"], pixels: "AA==" };
+const dotted = { image: "dots", uv: "flat", metallic: 0, roughness: 0.5 };
+const flat = () => [[0, 0, 1, 0, 1, 1, 0, 1], [0, 0, 1, 0, 1, 1, 0, 1]];
+
 /** `small` with a group of each kind. */
 const smallGrouped = (): Build => ({ ...small(), edgeGroups: { seam: [[1, 2]], rim: [[0, 1], [4, 1]] }, vertexGroups: { tips: [4, 5] } });
 
@@ -64,6 +69,8 @@ describe("parseBuild", () => {
     expect(parseBuild(smallMirrored())).toEqual(smallMirrored());
     expect(parseBuild({ ...small(), objects: ["right", "left"] }).objects).toEqual(["right", "left"]);
     expect(parseBuild({ ...small(), paints: { open: { "*": iron, right: iron } } }).paints).toEqual({ open: { "*": iron, right: iron } });
+    const pictured = { ...small(), images: { dots }, uvs: { flat: flat() }, paints: { open: { "*": dotted } } };
+    expect(parseBuild(pictured)).toEqual(pictured);
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -126,6 +133,15 @@ describe("parseBuild", () => {
     ["an object twice", { ...small(), objects: ["left", "left"] }, /objects/],
     ["an object that is no group of faces", { ...smallGrouped(), objects: ["left", "seam"] }, /"seam"/],
     ["an object that is not a name", { ...small(), objects: [0] }, /object 0/],
+    ["images that are a list", { ...small(), images: [] }, /images/],
+    ["an image that is an address", { ...small(), images: { dots: "dots.png" } }, /image "dots"/],
+    ["images of different sizes", { ...small(), images: { dots, large: { ...dots, size: 2, pixels: "AAAAAA==" } } }, /same size/],
+    ["uvs that are a list", { ...small(), uvs: [] }, /uvs/],
+    ["a UV map with a face too few", { ...small(), uvs: { flat: flat().slice(1) } }, /UV map "flat"/],
+    ["a UV map with a corner too few", { ...small(), uvs: { flat: [flat()[0].slice(2), ...flat().slice(1)] } }, /UV map "flat"/],
+    ["a paint with an unknown image", { ...small(), images: { dots }, uvs: { flat: flat() }, paints: { open: { "*": { ...dotted, image: "stripes" } } } }, /"stripes"/],
+    ["a paint with an unknown UV map", { ...small(), images: { dots }, uvs: { flat: flat() }, paints: { open: { "*": { ...dotted, uv: "round" } } } }, /"round"/],
+    ["a paint with an image in a build without any", { ...small(), paints: { open: { "*": dotted } } }, /"dots"/],
     ["paints that are a list", { ...small(), paints: [] }, /paints/],
     ["paints of a shape it does not have", { ...small(), paints: { shut: { "*": iron } } }, /paints.*"shut"/],
     ["paints of a shape every object has", { ...small(), paints: { constructor: { "*": iron } } }, /paints.*"constructor"/],
