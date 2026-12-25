@@ -84,8 +84,8 @@ def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
         )
 
 
-def no_ngons(context, name: str) -> Result:
-    with _open_mesh(context, name) as (_obj, bm, failure):
+def no_ngons(context, name: str, modifiers: bool = False) -> Result:
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (_obj, bm, failure):
         if failure:
             return failure
         ngons = sum(len(face.verts) > 4 for face in bm.faces)
@@ -501,12 +501,12 @@ def top_slope(
         return result
 
 
-def no_intersecting_faces(context, name: str) -> Result:
+def no_intersecting_faces(context, name: str, modifiers: bool = False) -> Result:
     """No face may pass through another one, as the faces of a bevel that is too wide do.
 
     Faces that only touch, or that share an edge or a corner, are fine.
     """
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
         if _faces_intersect(*_welded(obj, bm)):
@@ -631,14 +631,14 @@ def narrow_rings(
         return False, _why_no_ring(profiles)
 
 
-def no_doubled_vertices(context, name: str, distance: float = 0.0001) -> Result:
+def no_doubled_vertices(context, name: str, distance: float = 0.0001, modifiers: bool = False) -> Result:
     """No two vertices may be closer together than `distance`, as those of parts that are not joined are.
 
     The distance is measured in the mesh, as Merge by Distance does, and starts at that
     tool's own default. A vertex exactly that far away does not count, so a mesh that was
     just merged always passes. Vertices that belong to no face count too.
     """
-    with _open_mesh(context, name) as (_obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (_obj, bm, failure):
         if failure:
             return failure
         tree = KDTree(len(bm.verts))
@@ -653,7 +653,7 @@ def no_doubled_vertices(context, name: str, distance: float = 0.0001) -> Result:
         return OK
 
 
-def faces_outward(context, name: str) -> Result:
+def faces_outward(context, name: str, modifiers: bool = False) -> Result:
     """Every face must show its front to the outside, as Recalculate Outside leaves it.
 
     Judged for each separate part of the model by itself. Vertices in one place count as
@@ -662,7 +662,7 @@ def faces_outward(context, name: str) -> Result:
     rule only finds faces that disagree with most of the others. Use `no_holes` with it.
     A mirrored object is judged as Blender shows it.
     """
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
         points, faces = _welded(obj, bm)
@@ -676,13 +676,13 @@ def faces_outward(context, name: str) -> Result:
         return False, "Some faces look inwards, with their back to the outside"
 
 
-def no_holes(context, name: str) -> Result:
+def no_holes(context, name: str, modifiers: bool = False) -> Result:
     """The surface must be closed: exactly two faces meet at every edge.
 
     Vertices in one place count as one, so parts that touch without being joined leave no
     hole here. That is what `no_doubled_vertices` is for.
     """
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
         _points, faces = _welded(obj, bm)
@@ -697,9 +697,9 @@ def no_holes(context, name: str) -> Result:
         return OK
 
 
-def no_loose_parts(context, name: str) -> Result:
+def no_loose_parts(context, name: str, modifiers: bool = False) -> Result:
     """No vertex and no edge may be left without a face."""
-    with _open_mesh(context, name) as (_obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (_obj, bm, failure):
         if failure:
             return failure
         if any(not vert.link_faces for vert in bm.verts) or any(
@@ -2700,3 +2700,270 @@ def _own_size(obj, bm) -> list[float]:
 def _close(found: list[float], wanted: list[float], tolerance: float) -> bool:
     # The small extra keeps a rounding error from failing a size exactly at the limit.
     return all(abs(a - b) <= tolerance + 1e-5 for a, b in zip(found, wanted, strict=True))
+
+
+# --- The level 2 project, a fire brazier ------------------------------------------------------
+#
+# These measure the model as it is shown, with its modifiers, so half a model with a Mirror
+# modifier is judged like a whole one. They look at the shape and never at how it was made.
+# With `modifiers=True` no_ngons, no_doubled_vertices, no_intersecting_faces, no_holes,
+# faces_outward and no_loose_parts do the same.
+
+
+@contextmanager
+def _open_shown(context, name: str):
+    """Like _open_mesh, but for the mesh as the object's modifiers make it, with nothing merged.
+
+    _open_result merges points in one place, which hides the ones a Mirror modifier without
+    Merge leaves behind. Without modifiers this is the learner's own mesh.
+    """
+    obj = context.scene.objects.get(name)
+    if not_a_mesh(context, name) or not any(modifier.show_viewport for modifier in obj.modifiers):
+        with _open_mesh(context, name) as opened:
+            yield opened
+        return
+    shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(shown.to_mesh())
+        shown.to_mesh_clear()
+        if len(bm.faces) == 0:
+            yield None, None, (False, f'"{name}" has no faces')
+        else:
+            yield obj, bm, None
+    finally:
+        bm.free()
+
+
+def _in_world(obj, bm) -> dict:
+    """The place in the world of every vertex that a face uses."""
+    return {vert: obj.matrix_world @ vert.co for vert in bm.verts if vert.link_faces}
+
+
+def _hull(points: list) -> list[Vector]:
+    """The corners of the line round some points, seen from above. Empty when they have no area."""
+    flat = [Vector((point.x, point.y)) for point in points]
+    if len(flat) < 3:
+        return []
+    corners = [flat[number] for number in convex_hull_2d(flat)]
+    return corners if len(corners) >= 3 and _outline_area(corners) > 1e-6 else []
+
+
+def stands_on_ground(context, name: str, tolerance: float = 0.01) -> Result:
+    """The object must stand on the grid, at height 0, without falling over.
+
+    The places it rests on must reach round its middle, seen from above. One flat foot does
+    that and so do three legs. An edge or a corner does not. The middle is that of its surface.
+    """
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        at = _in_world(obj, bm)
+        lowest = min(point.z for point in at.values())
+        # The small extra keeps a rounding error from failing a height exactly at the limit.
+        if abs(lowest) > tolerance + 1e-5:
+            side = "above" if lowest > 0 else "below"
+            return False, f"The lowest point is {abs(lowest):.3f} m {side} the grid"
+        middle, total = Vector((0.0, 0.0, 0.0)), 0.0
+        for face in bm.faces:
+            corners = [at[vert] for vert in face.verts]
+            area = _area_normal(corners).length
+            middle += area * sum(corners, Vector((0.0, 0.0, 0.0))) / len(corners)
+            total += area
+        base = _hull([point for point in at.values() if point.z - lowest <= tolerance])
+        # A square centimetre is still a point to stand on.
+        if base and _outline_area(base) > 1e-4 and total > 0:
+            spot = (middle / total).to_2d()
+            sides = [(b - a).cross(spot - a) for a, b in zip(base, base[1:] + base[:1])]
+            if min(sides) > 0 or max(sides) < 0:
+                return OK
+        return False, "It would fall over, because it does not rest on a flat foot under its middle"
+
+
+def height_and_width(
+    context, name: str, height: list[float], width: list[float], tolerance: float = 0.005
+) -> Result:
+    """The object must be `height` high and `width` wide, each as the least and the most in metres.
+
+    The width counts from left to right and from front to back. These are the numbers that
+    the sidebar shows as Dimensions, as long as the object is not turned.
+    """
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        _low, size = _box(list(_in_world(obj, bm).values()))
+        for what, found, (least, most) in (
+            ("high", size.z, height),
+            ("wide", min(size.x, size.y), width),
+            ("wide", max(size.x, size.y), width),
+        ):
+            if not least - tolerance <= found <= most + tolerance:
+                return False, f"It is {found:.2f} m {what}, needs {least:g} to {most:g} m"
+        return OK
+
+
+# At how many heights slim_stem looks at an object.
+_SLICES = 60
+
+
+def slim_stem(
+    context, name: str, of_bowl: float = 0.6, of_foot: float = 0.8, length: float = 0.1
+) -> Result:
+    """Somewhere the object must be narrow, with a wider part above it and a wider part below it.
+
+    The narrow part may be `of_bowl` times as wide as the widest part above it at most, and
+    `of_foot` times as wide as the widest below it, for `length` metres of its height. The
+    width at a height is that of a circle with the area inside the line round the object there,
+    so round, square, turned and leaning models, and three legs, are all measured alike.
+    """
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        at = _in_world(obj, bm)
+        low = min(point.z for point in at.values())
+        step = (max(point.z for point in at.values()) - low) / _SLICES
+        no_stem = False, "No part of it is narrow like a stem"
+        if step < 1e-6:
+            return no_stem
+        slices = [[] for _number in range(_SLICES)]
+        for edge in bm.edges:
+            if not edge.link_faces:
+                continue
+            a, b = sorted((at[vert] for vert in edge.verts), key=lambda point: point.z)
+            # The slices lie at half a step, one and a half steps, and so on above the lowest point.
+            first = max(0, math.ceil((a.z - low) / step - 0.5))
+            last = min(_SLICES - 1, math.floor((b.z - low) / step - 0.5))
+            for number in range(first, last + 1) if b.z - a.z > 1e-9 else ():
+                height = low + (number + 0.5) * step
+                slices[number].append(a.lerp(b, (height - a.z) / (b.z - a.z)))
+        widths = []
+        for points in slices:
+            outline = _hull(points)
+            widths.append(math.sqrt(4 * _outline_area(outline) / math.pi) if outline else 0.0)
+        above = [max(widths[number + 1 :], default=0.0) for number in range(_SLICES)]
+        below = [max(widths[:number], default=0.0) for number in range(_SLICES)]
+        under_bowl = [0 < width <= of_bowl * most + 1e-6 for width, most in zip(widths, above)]
+        slim = [fits and width <= of_foot * most + 1e-6 for fits, width, most in zip(under_bowl, widths, below)]
+        needed = max(1, round(length / step) - 1)
+
+        def longest(row):
+            return max(len(list(run)) if fits else 0 for fits, run in itertools.groupby(row))
+
+        if longest(slim) >= needed:
+            return OK
+        if longest(under_bowl) >= needed:
+            return False, "The stem has no foot: nothing below it is clearly wider"
+        if any(slim):
+            return False, f"The narrow part is too short to be a stem, needs {length:g} m"
+        return no_stem
+
+
+def hollow_bowl(context, name: str, depth: float = 0.1, at_least: float = 0.15) -> Result:
+    """The top must be a hollow that is open upwards and `depth` metres deep, so that it can hold a fire.
+
+    Looks straight down at many places. A place is in the hollow when, `depth` above what is
+    seen there, the model is all the way round it. The hollow must take up the share
+    `at_least` of the model seen from above, and lie in its upper part. Its form is free, and
+    points or bars that rise from the rim change nothing.
+    """
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        at = _in_world(obj, bm)
+        numbers = {vert: number for number, vert in enumerate(at)}
+        tree = BVHTree.FromPolygons(
+            list(at.values()), [[numbers[vert] for vert in face.verts] for face in bm.faces]
+        )
+        low, size = _box(list(at.values()))
+        top = low.z + size.z
+        down, across = Vector((0, 0, -1)), 25
+        # Not along the axes, where a ray can run exactly along the edge between two faces.
+        around = [
+            Vector((math.cos(0.1 + math.pi * turn / 8), math.sin(0.1 + math.pi * turn / 8), 0)) for turn in range(16)
+        ]
+        seen = []
+        for i, j in itertools.product(range(across), repeat=2):
+            x, y = low.x + size.x * (i + 0.5) / across, low.y + size.y * (j + 0.5) / across
+            place = tree.ray_cast(Vector((x, y, top + 1)), down)[0]
+            if place is not None:
+                seen.append(place)
+
+        def share(deep):
+            """The part of the places seen that lie this deep in a hollow."""
+            inside = 0
+            for place in seen:
+                if place.z >= low.z + 0.4 * size.z and place.z + deep < top:
+                    start = place + Vector((0, 0, deep))
+                    # One way out is allowed, for a rare ray that slips between two faces.
+                    inside += sum(tree.ray_cast(start, way)[0] is None for way in around) <= 1
+            return inside / len(seen) if seen else 0.0
+
+        # A little less, so a hollow of exactly this depth does not end level with its rim.
+        if share(depth - 0.005) >= at_least:
+            return OK
+        if share(0.01) < at_least:
+            if share(depth - 0.005) > 0:
+                return False, "The hollow in the top is too narrow for a fire"
+            return False, "The top is not hollow, so it can't hold a fire"
+        return False, f"The hollow in the top is not deep enough or too narrow, needs {depth:g} m of depth"
+
+
+def face_budget(context, name: str, at_most: int) -> Result:
+    """The object may have `at_most` faces, counted as it is shown, with its modifiers."""
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        found = len(bm.faces)
+        if found <= at_most:
+            return OK
+        with _open_mesh(context, name) as (_obj, own, _failure):
+            by_modifiers = own is not None and len(own.faces) < found
+        made = " with its modifiers" if by_modifiers else ""
+        return False, f"Has {found} faces{made}, needs {at_most} or fewer"
+
+
+def one_piece(context, name: str) -> Result:
+    """All faces must hang together. Points in one place count as one here."""
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        _points, faces = _welded(obj, bm)
+        beside = {}
+        for ring in faces.values():
+            for number in ring:
+                beside.setdefault(number, set()).update(ring)
+        remaining, pieces = set(beside), 0
+        while remaining:
+            pieces += 1
+            stack = [remaining.pop()]
+            while stack:
+                near = beside[stack.pop()] & remaining
+                remaining -= near
+                stack.extend(near)
+        if pieces == 1:
+            return OK
+        return False, f"It is made of {pieces} separate pieces that are not joined"
+
+
+def not_from_lesson(context, name: str, lesson: str, places: list) -> Result:
+    """The object may not be the model that another lesson hands out, which has a corner at each of `places`.
+
+    See corners_in_place: a model that was moved, resized or cut further is still that model.
+    """
+    with _open_mesh(context, name) as (_obj, _bm, failure):
+        if failure:
+            return failure
+    if corners_in_place(context, name, places)[0]:
+        return False, f"This is the model from the starter file of lesson {lesson}"
+    return OK
+
+
+RULES |= {
+    "stands_on_ground": stands_on_ground,
+    "height_and_width": height_and_width,
+    "slim_stem": slim_stem,
+    "hollow_bowl": hollow_bowl,
+    "face_budget": face_budget,
+    "one_piece": one_piece,
+    "not_from_lesson": not_from_lesson,
+}
