@@ -69,6 +69,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   });
   /** whether an animation of the open part is on the picture; then a tap on that plays and pauses */
   const playing = open !== null && timeline !== null && player.status !== "done";
+  /** whether the numbers are on the model: there is a picture, and nothing plays on it */
+  const numbersShown = ready && (timeline === null || player.status === "done");
 
   const show = (index: number) => {
     const next = screens[index];
@@ -186,7 +188,12 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             // The same share on every screen, so the model keeps its size and place.
             className="min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-1 lg:flex-1"
           />
-          {cue && ready && spots.length > 0 && <p className="shrink-0 bg-head px-4 py-2 text-sm">Tap a number to see how that part is made.</p>}
+          {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
+          {cue && spots.length > 0 && (
+            <p className="shrink-0 bg-head px-4 py-2 text-sm">
+              <span className={numbersShown ? "" : "invisible"}>Tap a number to see how that part is made.</span>
+            </p>
+          )}
         </div>
         <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-panel beside:flex-[0_0_50%] lg:flex-[0_0_26rem]">
           {/* Said once for each screen and each action. */}
