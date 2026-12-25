@@ -341,11 +341,11 @@ def assert_faces_outward(build, shape):
 
 def export_shapes(path):
     """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
-    common.export_build(path, *build_shapes())
+    common.export_build(path, *build_shapes(), objects=list(PARTS))
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shapes())
+        common.export_build(again, *build_shapes(), objects=list(PARTS))
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:
@@ -536,6 +536,35 @@ def prove_facts():
     facts.append(expect("a cylinder added in Edit Mode leaves the objects", names(), ["Cube"]))
     facts.append(expect("  and the cube has faces", len(bpy.data.objects["Cube"].data.polygons), 6 + ROUND + 2))
     return facts
+
+
+# The step after which the scene is what an action of a part shows, by the action's shape.
+AFTER = {"inside": 3, "beside": 5, "eight": 6, "post": 8, "doubled": 9, "pair": 10}
+
+
+def prove_selection(lesson):
+    """Every step and action outlines the objects that are selected in Blender then. Returns summary lines."""
+
+    def named(model, step):
+        """The Blender object of each part after this step. The post gets its name in step 8, the copy in 11."""
+        early = {"Post": "Cylinder"} if step < 8 else {"Post 2": "Post.001"} if step < 11 else {}
+        return {part: early.get(name, name) for part, name in OBJECTS[model].items()}
+
+    for number, step in enumerate(lesson["steps"], 1):
+        follow(number)
+        common.assert_objects_selected(step, named(step["model"], number), f"step {number}")
+    actions = 0
+    for hotspot in lesson["hotspots"]:
+        # An action that gives no selection keeps the one before it. The first starts with none.
+        shown = {}
+        for number, action in enumerate(hotspot.get("make", []), 1):
+            if "select" in action:
+                shown = {key: action[key] for key in ("select", "active") if key in action}
+            follow(AFTER[action["model"]])
+            names = named(action["model"], AFTER[action["model"]])
+            common.assert_objects_selected(shown, names, f"action {number} of {hotspot['id']}")
+            actions += 1
+    return [f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender"]
 
 
 def failures(lesson, what, wanted):
@@ -909,6 +938,7 @@ def main():
     proofs = [
         *export_shapes(build_file),
         *prove_keys(),
+        *prove_selection(lesson),
         *prove_facts(),
         *prove_checks(lesson),
         time_checks(lesson),

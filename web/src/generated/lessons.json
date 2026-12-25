@@ -16,7 +16,11 @@
         "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The large area with the grid is the 3D viewport. The grey cube in the middle has an orange outline. The outline means that the cube is selected.",
         "menu": "File > New > General",
         "model": "cube",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s2",
@@ -24,38 +28,62 @@
         "key": "Shift + A",
         "menu": "Add",
         "model": "cube",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s3",
-        "text": "In the menu, go to Mesh and click Cylinder. A new object always appears at the 3D cursor. That is the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside the cube and you see little of it. Nothing is wrong. The cylinder is selected now, and the cube is not. In Blender, only the selected object has the orange outline. In the picture here, every object has one.",
+        "text": "In the menu, go to Mesh and click Cylinder. A new object always appears at the 3D cursor. That is the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside the cube and you see little of it. Nothing is wrong. The cylinder is selected now, and the cube is not. The picture here shows the outline of the cylinder as a thin line through the cube.",
         "menu": "Add > Mesh > Cylinder",
         "model": "inside",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
       },
       {
         "id": "s4",
         "text": "Look at the bottom left corner of the 3D viewport. A small panel named Add Cylinder is there. If you see only its name, click the name to open the panel. It shows the settings of the object you just added.",
         "model": "inside",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
       },
       {
         "id": "s5",
         "text": "In the panel, double-click the number next to Location X. Type 3 and press Enter. The cylinder moves 3 m along the red line and comes out of the cube.",
         "model": "beside",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
       },
       {
         "id": "s6",
         "text": "In the same panel, Vertices is the number of sides. Double-click its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
         "model": "eight",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
       },
       {
         "id": "s7",
         "text": "Double-click the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m. Set these numbers right after you add an object. The panel always shows the last thing you did. After your next action, the settings of the cylinder are gone from it.",
         "model": "post",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
       },
       {
         "id": "s8",
@@ -63,40 +91,60 @@
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "post",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
       },
       {
         "id": "s9",
-        "text": "Keep the mouse over the 3D viewport and press Shift + D. Blender makes a copy of the post. The copy follows the mouse at once. Don't click, and go on with the next step.",
+        "text": "Keep the mouse over the 3D viewport and press Shift + D. Blender makes a copy of the post. The copy follows the mouse at once. Don't click, and go on with the next step. In the picture here, the copy is still exactly on the post, so you see only one.",
         "key": "Shift + D",
         "menu": "Object > Duplicate Objects",
         "model": "doubled",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
       },
       {
         "id": "s10",
         "text": "Press X. Now the copy can only move along the red line. Type -6, with the minus sign, and press Enter. The copy now stands on the other side of the cube. In Blender, a part of it may be hidden behind the cube. The copy is selected now, and the first post is not.",
         "key": "X",
         "model": "pair",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
       },
       {
         "id": "s11",
         "text": "Two objects can't have the same name, so Blender named the copy Post.001. Find that name in the Outliner at the top right and double-click it. Type Post 2 and press Enter. This does the same as F2.",
         "key": "Double Click",
         "model": "pair",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
       },
       {
         "id": "s12",
         "text": "You don't need the cube any more. Move the mouse back to the 3D viewport and click the cube. The orange outline is round the cube now, and no longer round the copy. Always look where the outline is before you delete. Deleting removes everything that is selected.",
         "key": "Left Click",
         "model": "pair",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s13",
-        "text": "Keep the mouse over the 3D viewport and press X. A small box asks: Delete selected objects? Click Delete. The cube is gone, and the two posts are left. The Delete key does the same without asking.",
+        "text": "Keep the mouse over the 3D viewport and press X. A small box asks: Delete selected objects? Click Delete. The cube is gone, and the two posts are left. Nothing is selected now, so nothing has an outline. The Delete key does the same without asking.",
         "key": "X",
         "menu": "Object > Delete",
         "model": "gate",
@@ -341,6 +389,10 @@
               "Cylinder"
             ],
             "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post",
             "main": true
           }
         ],
@@ -518,7 +570,11 @@
               "Mesh",
               "Cylinder"
             ],
-            "model": "inside"
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
           },
           {
             "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
@@ -703,7 +759,11 @@
               "Mesh",
               "Cylinder"
             ],
-            "model": "inside"
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
           },
           {
             "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
@@ -880,7 +940,11 @@
               "Mesh",
               "Cylinder"
             ],
-            "model": "inside"
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
           },
           {
             "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
@@ -1064,14 +1128,22 @@
               "Mesh",
               "Cylinder"
             ],
-            "model": "post"
+            "model": "post",
+            "select": [
+              "post"
+            ],
+            "active": "post"
           },
           {
             "text": "Move the mouse back over the 3D viewport and press Shift + D. The copy is in the same place as the post, and it follows the mouse. Don't click.",
             "keys": [
               "Shift + D"
             ],
-            "model": "doubled"
+            "model": "doubled",
+            "select": [
+              "post_copy"
+            ],
+            "active": "post_copy"
           },
           {
             "text": "Press X, type -6 with the minus sign and press Enter.",
