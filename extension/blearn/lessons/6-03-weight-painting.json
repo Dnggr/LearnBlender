@@ -51,7 +51,7 @@
     },
     {
       "id": "s5",
-      "text": "Two settings first. Press N and open the Tool tab. Under Options, turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less. Under Symmetry, turn on Mirror X. Then the right boot gets the same paint for Foot.R.",
+      "text": "Two settings first. Press N and open the Tool tab. Under Options, turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less. Then turn on the X beside the butterfly at the top right. Now the right boot gets the same paint for Foot.R.",
       "model": "map",
       "mode": "weight",
       "select": ["foot_l", "foot_l_tip"],
@@ -190,7 +190,7 @@
     },
     {
       "problem": "The right boot did not change.",
-      "fix": "Mirror X was off. Turn it on under Symmetry and paint once more. Don't use Weights > Mirror for this: it can take the paint away from the side where you worked."
+      "fix": "The X beside the butterfly was off. Turn it on and paint once more. Don't use Weights > Mirror for this: it can take the paint away from the side where you worked."
     },
     {
       "problem": "You removed too much, and a point stays in the air.",
@@ -220,7 +220,7 @@
       "low": [-0.3, -0.3, -0.02],
       "high": [0, 0.3, 0.155],
       "least": 0.9,
-      "hint": "Turn on Mirror X under Symmetry before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
+      "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
     },
     {
       "rule": "region_follows",

@@ -34215,7 +34215,7 @@
       },
       {
         "id": "s5",
-        "text": "Two settings first. Press N and open the Tool tab. Under Options, turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less. Under Symmetry, turn on Mirror X. Then the right boot gets the same paint for Foot.R.",
+        "text": "Two settings first. Press N and open the Tool tab. Under Options, turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less. Then turn on the X beside the butterfly at the top right. Now the right boot gets the same paint for Foot.R.",
         "model": "map",
         "mode": "weight",
         "select": [
@@ -34437,7 +34437,7 @@
       },
       {
         "problem": "The right boot did not change.",
-        "fix": "Mirror X was off. Turn it on under Symmetry and paint once more. Don't use Weights > Mirror for this: it can take the paint away from the side where you worked."
+        "fix": "The X beside the butterfly was off. Turn it on and paint once more. Don't use Weights > Mirror for this: it can take the paint away from the side where you worked."
       },
       {
         "problem": "You removed too much, and a point stays in the air.",
@@ -34483,7 +34483,7 @@
           0.155
         ],
         "least": 0.9,
-        "hint": "Turn on Mirror X under Symmetry before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
+        "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
       },
       {
         "rule": "region_follows",
@@ -35544,6 +35544,514 @@
       {
         "q": "How do you copy handles and rules from left to right?",
         "a": "In Edit Mode, select the bones of the left side and choose Armature > Symmetrize"
+      }
+    ]
+  },
+  {
+    "id": "6-06-rigify",
+    "level": 6,
+    "order": 6,
+    "title": "Rigify: a full rig with one button",
+    "manual": "https://docs.blender.org/manual/en/5.2/addons/rigging/rigify/index.html",
+    "why": "Studios don't build each rig by hand. You put a plan of bones into the body, press one button and get a rig with over 200 bones. And because you built one yourself, you understand what the program did.",
+    "goal": {
+      "model": "wave",
+      "caption": "Three controls make this pose. Rigify built all of them."
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off. Choose Edit > Preferences, click Add-ons, type Rigify in the search field and tick it. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab.",
+        "menu": "Edit > Preferences",
+        "model": "body",
+        "mode": "object",
+        "select": []
+      },
+      {
+        "id": "s2",
+        "text": "Press Shift + A and choose Armature > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits. In the green Data tab, under Viewport Display, turn on In Front.",
+        "key": "Shift + A",
+        "menu": "Add > Armature > Basic > Basic Human",
+        "model": "meta",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s3",
+        "text": "Press Tab for Edit Mode. The breast and pelvis bones have no use here. Click breast.L, hold Shift and click breast.R, pelvis.L and pelvis.R. Press X and choose Bones. Then turn on the X beside the butterfly at the top right. Now the right side does what the left side does.",
+        "key": "X",
+        "menu": "Armature > Delete > Bones",
+        "model": "meta",
+        "mode": "edit",
+        "select": [],
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "Move each ball into its joint, as in lesson 6-01. Press Numpad 1. Start with the seven bones of the spine, from below: 0.95, 1.08, 1.24, 1.34, 1.44, 1.49, 1.54 and 1.75 m high. Click a ball and press N: in the Item tab, you can type its place. X and Y are 0 for all of them.",
+        "key": "N",
+        "model": "fit",
+        "mode": "edit",
+        "select": [
+          "spine",
+          "spine_tip",
+          "spine_001",
+          "spine_001_tip",
+          "spine_002",
+          "spine_002_tip",
+          "spine_003",
+          "spine_003_tip",
+          "spine_004",
+          "spine_004_tip",
+          "spine_005",
+          "spine_005_tip",
+          "spine_006",
+          "spine_006_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s5",
+        "text": "Now the left arm and the left leg: shoulder, elbow, wrist, hip, knee, ankle, ball of the foot and tip of the toe. The knee must be a little to the front and the elbow a little to the back. Rigify sees from this bend how a joint works. heel.02.L lies on the floor under the heel.",
+        "key": "G",
+        "menu": "Armature > Transform > Move",
+        "model": "fit",
+        "mode": "edit",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "forearm_l",
+          "forearm_l_tip",
+          "hand_l",
+          "hand_l_tip",
+          "thigh_l",
+          "thigh_l_tip",
+          "shin_l",
+          "shin_l_tip",
+          "foot_l",
+          "foot_l_tip",
+          "toe_l",
+          "toe_l_tip"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press Tab for Object Mode. In the green Data tab, open the panel Rigify and press Generate Rig. After a moment there is a second armature with the name rig. Click the meta-rig in the Outliner and press H to hide it. Keep it: if a joint is wrong, you change it there and generate again.",
+        "model": "rig",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s7",
+        "text": "The new rig has more than 200 bones, but you see only its handles. Click one and press Ctrl + Tab for Pose Mode. Press N. In the Item tab, under Rig Layers, turn off each (FK) and each (Tweak). Now it looks like the picture. A box or a ring is one control for a hand, a foot or the body.",
+        "key": "Ctrl + Tab",
+        "model": "rig",
+        "mode": "pose",
+        "select": [
+          "ctrl_torso"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Bind the body as in lesson 6-02. Press Ctrl + Tab for Object Mode. Click the body, hold Shift and click the rig. Press Ctrl + P and choose With Automatic Weights. Only the bones whose names start with DEF get weights. You don't have to know them.",
+        "key": "Ctrl + P",
+        "menu": "Object > Parent > With Automatic Weights",
+        "model": "rig",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s9",
+        "text": "Click the rig and press Ctrl + Tab. Click the frame around the left foot: foot_ik.L. Press G, then Z, 0.16 and Enter. Press G, then Y, -0.3 and Enter. The knee bends to the front by itself. This is the IK of lesson 6-05, and you did not have to build it.",
+        "key": "G, Z",
+        "menu": "Pose > Transform > Move",
+        "model": "step",
+        "mode": "pose",
+        "select": [
+          "ctrl_foot_ik_l"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Click the box around the belly: torso. Press G, then Z, -0.14 and Enter. The body goes down, and both feet stay where they are. torso moves everything but the hands and feet. root is the large ring on the floor: it moves the whole fighter.",
+        "key": "G, Z",
+        "menu": "Pose > Transform > Move",
+        "model": "crouch",
+        "mode": "pose",
+        "select": [
+          "ctrl_torso"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Click hand_ik.L at the left glove. Press G and lift the hand over the head. The arm follows. Compare the work: you made one step, one crouch and one greeting with three controls.",
+        "key": "G",
+        "menu": "Pose > Transform > Move",
+        "model": "wave",
+        "mode": "pose",
+        "select": [
+          "ctrl_hand_ik_l"
+        ]
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "body",
+        "label": "Body",
+        "at": [
+          0.0475,
+          -0.115,
+          1.2575
+        ],
+        "models": [
+          "body",
+          "meta",
+          "fit",
+          "rig"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "make": [
+          {
+            "text": "Add the meta-rig.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "meta",
+            "mode": "object",
+            "select": [
+              "rig"
+            ],
+            "active": "rig"
+          },
+          {
+            "text": "Move its bones into the joints.",
+            "keys": [
+              "G"
+            ],
+            "model": "fit",
+            "mode": "edit",
+            "select": [],
+            "main": true
+          },
+          {
+            "text": "Press Generate Rig.",
+            "model": "rig",
+            "mode": "object",
+            "select": [
+              "rig"
+            ],
+            "active": "rig"
+          },
+          {
+            "text": "Bind the body and move a foot.",
+            "keys": [
+              "G"
+            ],
+            "model": "step",
+            "mode": "pose",
+            "select": [
+              "ctrl_foot_ik_l"
+            ]
+          }
+        ],
+        "how": "Rigify asks one thing of you: joints in the right place. What it builds after that is always correct. So take your time for the meta-rig and not for the rest.",
+        "step": "s6"
+      },
+      {
+        "id": "knee",
+        "label": "Knee",
+        "at": [
+          0.0592,
+          -0.084,
+          0.5
+        ],
+        "models": [
+          "body",
+          "fit",
+          "rig",
+          "meta"
+        ],
+        "faces": [
+          "trousers"
+        ],
+        "how": "If the knee of the meta-rig is quite straight, Rigify can't know where the front is. Then the leg bends to the side. Pull the ball of the knee 2 cm to the front and generate again.",
+        "step": "s5"
+      },
+      {
+        "id": "chest",
+        "label": "Chest",
+        "at": [
+          0.0491,
+          -0.1652,
+          1.251
+        ],
+        "models": [
+          "crouch",
+          "wave"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "There are two more controls in the body: chest and hips. Turn them with R. The spine between them bends, as with the Copy Rotation of lesson 6-04.",
+        "key": "R",
+        "step": "s10"
+      },
+      {
+        "id": "boot",
+        "label": "Standing leg",
+        "at": [
+          0.0445,
+          -0.3246,
+          0.4763
+        ],
+        "models": [
+          "step"
+        ],
+        "faces": [
+          "trousers"
+        ],
+        "how": "Is Rigify better than your own rig? For a film or a picture, yes. For a game, often not: some of its DEF bones hang on hidden helpers, and a game engine wants one clean tree. Your 20 bones from lesson 6-01 are such a tree. That is why the project uses them.",
+        "step": "s9"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "There is no Basic in the menu Armature.",
+        "fix": "Rigify is off. Choose Edit > Preferences > Add-ons, search for Rigify and tick it."
+      },
+      {
+        "problem": "There is no button Generate Rig.",
+        "fix": "The meta-rig is not the active object. Click it in Object Mode and look in the green Data tab, in the panel Rigify."
+      },
+      {
+        "problem": "Generate Rig shows an error.",
+        "fix": "Read which bone it names. Most often a bone was deleted that Rigify needs, or two balls of one chain came apart. Press Ctrl + Z until the chain is whole again."
+      },
+      {
+        "problem": "A leg or an arm turns away at once when you move its control.",
+        "fix": "The joint has no bend or a bend in the wrong direction. Correct the ball in the meta-rig and press Re-Generate Rig."
+      },
+      {
+        "problem": "The body follows the wrong armature.",
+        "fix": "You bound it to the meta-rig. Delete the Armature modifier of the body, hide the meta-rig, and bind the body to rig."
+      },
+      {
+        "problem": "You move a control and only a small part of the body follows.",
+        "fix": "You took a tweak control. Turn off (Tweak) under Rig Layers and use the boxes and large rings."
+      }
+    ],
+    "exercise": "Now let the fighter attack. Go on in the same file, with the bound body and the rig from the steps. Press A and Alt + G in Pose Mode, so that all controls are in their place. Lift the sword by 1 m and put its grip into the right glove, then hang it on the control hand_ik.R, as in lesson 6-02. Now the pose: torso at least 0.1 m lower, the left foot at least 0.2 m in front, the right foot at least 0.15 m behind, and the right hand with the sword at least 0.4 m higher. When you are done, press Check my work.",
+    "exerciseModel": "own",
+    "checks": [
+      {
+        "rule": "joints_at",
+        "label": "The joints of the rig are in the joints of the body",
+        "rig": "rig",
+        "places": {
+          "DEF-spine": [
+            0,
+            0,
+            0.95
+          ],
+          "DEF-spine.006": [
+            0,
+            0,
+            1.54
+          ],
+          "DEF-upper_arm.L": [
+            0.22,
+            0,
+            1.42
+          ],
+          "DEF-forearm.L": [
+            0.44,
+            0.02,
+            1.24
+          ],
+          "DEF-hand.L": [
+            0.61,
+            0,
+            1.1
+          ],
+          "DEF-thigh.L": [
+            0.09,
+            0,
+            0.9
+          ],
+          "DEF-shin.L": [
+            0.09,
+            -0.02,
+            0.52
+          ],
+          "DEF-foot.L": [
+            0.09,
+            0,
+            0.12
+          ],
+          "DEF-upper_arm.R": [
+            -0.22,
+            0,
+            1.42
+          ],
+          "DEF-forearm.R": [
+            -0.44,
+            0.02,
+            1.24
+          ],
+          "DEF-hand.R": [
+            -0.61,
+            0,
+            1.1
+          ],
+          "DEF-thigh.R": [
+            -0.09,
+            0,
+            0.9
+          ],
+          "DEF-shin.R": [
+            -0.09,
+            -0.02,
+            0.52
+          ],
+          "DEF-foot.R": [
+            -0.09,
+            0,
+            0.12
+          ]
+        },
+        "within": 0.05,
+        "hint": "Show the meta-rig again in the Outliner. In Edit Mode, move the ball of this joint into the middle of the body there. In the green Data tab, press Re-Generate Rig."
+      },
+      {
+        "rule": "follows_rig",
+        "label": "The body follows the rig, with every point",
+        "rig": "rig",
+        "name": "Fighter",
+        "hint": "In Object Mode, click the body, hold Shift and click rig, not the meta-rig. Press Ctrl + P and choose With Automatic Weights."
+      },
+      {
+        "rule": "hangs_on_bone",
+        "label": "The sword hangs on hand_ik.R",
+        "rig": "rig",
+        "name": "Sword",
+        "bone": "hand_ik.R",
+        "within": 0.06,
+        "hint": "Put the grip of the sword into the right glove first. Click the sword, hold Shift and click the rig, go to Pose Mode, click hand_ik.R, press Ctrl + P and choose Bone."
+      },
+      {
+        "rule": "bone_moved",
+        "label": "The body is at least 0.1 m lower",
+        "rig": "rig",
+        "bone": "torso",
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "least": 0.1,
+        "hint": "Click torso in Pose Mode. Press G, then Z, -0.16 and Enter."
+      },
+      {
+        "rule": "bone_moved",
+        "label": "One foot is at least 0.2 m in front",
+        "rig": "rig",
+        "bone": "foot_ik.L",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "least": 0.2,
+        "hint": "Click foot_ik.L in Pose Mode. Press G, then Y, -0.3 and Enter."
+      },
+      {
+        "rule": "bone_moved",
+        "label": "The other foot is at least 0.15 m behind",
+        "rig": "rig",
+        "bone": "foot_ik.R",
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "least": 0.15,
+        "hint": "Click foot_ik.R in Pose Mode. Press G, then Y, 0.22 and Enter."
+      },
+      {
+        "rule": "bone_moved",
+        "label": "The right hand is at least 0.4 m higher",
+        "rig": "rig",
+        "bone": "hand_ik.R",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "least": 0.4,
+        "hint": "Click hand_ik.R in Pose Mode. Press G, then Z, 0.6 and Enter. The sword goes with it."
+      }
+    ],
+    "selfCheck": [
+      {
+        "ask": "Does the sword point at an enemy or to the sky, and not through the head?",
+        "fix": "Click hand_ik.R and turn it with R, then X or Z, until the blade is free."
+      },
+      {
+        "ask": "Is the head turned to the enemy?",
+        "fix": "Click head and turn it with R, then Z. The chest turns a little to one side, and the head turns back."
+      },
+      {
+        "ask": "Are both feet flat on the floor?",
+        "fix": "Move the foot controls only with G, then X or Y. If one is too high, press Alt + G and start again with it."
+      },
+      {
+        "ask": "Is the left arm part of the pose?",
+        "fix": "Move hand_ik.L to the front, as if the fighter holds a shield. An arm that hangs down looks asleep."
+      }
+    ],
+    "hints": [
+      "Do the sword before the pose. In the rest pose, the right glove is where you know it from lesson 6-02: lift the sword with G, Z, 1.",
+      "In Object Mode, click the sword, hold Shift and click the rig. Press Ctrl + Tab, click hand_ik.R, press Ctrl + P and choose Bone. Then move hand_ik.R a little: the sword must go with it.",
+      "For the pose in the picture: torso G, Z, -0.16. foot_ik.L G, Y, -0.3. foot_ik.R G, Y, 0.22. hand_ik.R G, Z, 0.62 and G, Y, -0.12. chest R, Z, 14 and head R, Z, -10."
+    ],
+    "cards": [
+      {
+        "q": "What is a meta-rig?",
+        "a": "A plan of simple bones. Rigify makes the finished rig from it"
+      },
+      {
+        "q": "Where do you turn on Rigify?",
+        "a": "Edit > Preferences > Add-ons"
+      },
+      {
+        "q": "Why must the knee of a meta-rig have a small bend?",
+        "a": "Rigify sees from it in which direction the leg bends"
+      },
+      {
+        "q": "Which bones of a Rigify rig move the body?",
+        "a": "Those whose names start with DEF"
+      },
+      {
+        "q": "A joint is wrong after you generated the rig. What do you do?",
+        "a": "Correct the meta-rig and press Re-Generate Rig"
+      },
+      {
+        "q": "Why does a game often use a simpler rig?",
+        "a": "A game engine wants one clean tree of bones, and Rigify adds many helpers"
       }
     ]
   }

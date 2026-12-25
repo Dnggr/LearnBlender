@@ -65,8 +65,8 @@ class _Recorder:
 
     def menu_contents(self, name):
         menu = getattr(bpy.types, name)
-        # A menu can have helpers of its own, as Weights in Weight Paint does.
-        helpers = {name: item for name, item in vars(menu).items() if isinstance(item, staticmethod)}
+        # A menu can have helpers or a list of its own, as Weights in Weight Paint and the meta-rigs of Rigify do.
+        helpers = {name: item for name, item in vars(menu).items() if isinstance(item, (staticmethod, list))}
         menu.draw(type("Menu", (), {**helpers, "layout": self, "bl_label": menu.bl_label})(), bpy.context)
 
     def row(self, *_args, **_options):

@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (40 in all now; levels 1 to 5 are complete, level 6 is begun):
+Lessons (41 in all now; levels 1 to 5 are complete, level 6 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -91,6 +91,7 @@ Lessons (40 in all now; levels 1 to 5 are complete, level 6 is begun):
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 11 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 10 steps, 6 checks
+- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
 
 Viewer:
 
@@ -401,7 +402,7 @@ Lesson 6-02, parenting:
 Lesson 6-03, weight painting:
 
 - [ ] Alt + Left Click selects a bone in Weight Paint
-- [ ] Painting with Auto Normalize and Mirror X makes both boots red, and takes weight from the lower legs
+- [ ] Painting with Auto Normalize and the X beside the butterfly makes both boots red, and takes weight from the lower legs
 - [ ] Limit Total and Normalize All use All Groups for their Subset at once
 - [ ] A face painted by hand passes 5 of 5
 
@@ -417,5 +418,14 @@ Lesson 6-05, Inverse Kinematics:
 - [ ] The Length field is under Transform in the Bone tab, in Edit Mode
 - [ ] Symmetrize with the five left bones selected gives the right leg its own rules
 - [ ] A stance made by hand passes 6 of 6
+
+Lesson 6-06, Rigify:
+
+- [ ] Rigify is in the list under Edit > Preferences > Add-ons
+- [ ] Generate Rig is in the panel Rigify of the green Data tab
+- [ ] Rig Layers is in the Item tab, with the buttons (FK) and (Tweak)
+- [ ] With the X beside the butterfly on, the right bones of the meta-rig follow the left ones
+- [ ] The rig looks like the picture of step 7 with (FK) and (Tweak) off
+- [ ] A pose made by hand passes 7 of 7
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

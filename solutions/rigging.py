@@ -337,6 +337,51 @@ def _pieces(bones: list, loose: list) -> list:
     )]
 
 
+def _wire(rig, bone: str) -> list:
+    """The lines of the shape that a control shows instead of a bone, with at most twelve lines for a ring. In the space of the bone."""
+    mesh = rig.pose.bones[bone].custom_shape.data
+    near = {vert.index: [] for vert in mesh.vertices}
+    for edge in mesh.edges:
+        for one, other in (edge.vertices, reversed(edge.vertices)):
+            near[one].append(other)
+    lines, done = [], set()
+    # Corners where a line ends or splits first, and then rings, which have none.
+    for start in sorted(near, key=lambda vertex: len(near[vertex]) == 2):
+        for follow in near[start]:
+            chain, last = [start], start
+            step = follow
+            while frozenset((last, step)) not in done:
+                done.add(frozenset((last, step)))
+                chain.append(step)
+                if len(near[step]) != 2 or step == start:
+                    break
+                last, step = step, next(other for other in near[step] if other != last)
+            if len(chain) > 1:
+                every = max(1, math.ceil((len(chain) - 1) / 12))
+                kept = [*chain[:-1:every], chain[-1]]
+                lines += zip(kept, kept[1:])
+    return [(mesh.vertices[one].co.copy(), mesh.vertices[other].co.copy()) for one, other in lines]
+
+
+def _wire_place(rig, bone: str) -> Matrix:
+    posed = rig.pose.bones[bone]
+    size = Matrix.Diagonal((*(value * (posed.length if posed.use_custom_shape_bone_size else 1) for value in posed.custom_shape_scale_xyz), 1))
+    turn = Matrix.LocRotScale(posed.custom_shape_translation, posed.custom_shape_rotation_euler, None)
+    return rig.matrix_world @ (posed.custom_shape_transform or posed).matrix @ turn @ size
+
+
+def _tube(start, end, width=0.004) -> list:
+    """A thin bar with three sides, for a line that has to be seen."""
+    along = (end - start).normalized()
+    side = along.cross(Vector((0, 0, 1)) if abs(along.z) < 0.9 else Vector((1, 0, 0))).normalized()
+    up = along.cross(side)
+    around = [side * math.cos(angle) * width + up * math.sin(angle) * width for angle in (0, math.tau / 3, 2 * math.tau / 3)]
+    return [tuple(end_ + offset) for end_ in (start, end) for offset in around]
+
+
+_TUBE_FACES = [(0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
+
+
 def _placed(rig, bone: str) -> Matrix | None:
     posed = rig.pose.bones.get(bone) if rig else None
     if posed is None:
@@ -344,19 +389,20 @@ def _placed(rig, bone: str) -> Matrix | None:
     return rig.matrix_world @ posed.matrix @ Matrix.Scale(posed.length, 4)
 
 
-def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: dict | None = None, body="Fighter", rig="Rig", weights: dict | None = None, props: dict | None = None, between: dict | None = None):
+def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: dict | None = None, body="Fighter", rig="Rig", weights: dict | None = None, props: dict | None = None, between: dict | None = None, controls: tuple | None = None):
     """Writes build.json: the body and the bones in every stage.
 
     `stages` maps the name of a shape to a function that builds the scene. `bones` are all bones of the lesson. One that
     a stage does not have yet is folded to a point at the tip of its parent, or where it will start. `weights` maps a
     shape to the bone whose weights it shows. `props` maps a group to the name of one more mesh that every stage has.
+    `controls` is the name of a second armature with wire shapes, as Rigify makes it, and those of its bones to draw.
     """
     global BALL, BALL_FACES
     BALL, BALL_FACES = BALL or _ball()[0], BALL_FACES or _ball()[1]
     parents = {**PARENTS, **(parents or {})}
     pieces = _pieces(bones, [bone for bone in bones if bone in loose])
     faces, groups, colors, seen, starts = [], {}, {}, {}, {}
-    read = {}
+    read, lines = {}, {}
     for shape, make in stages.items():
         common.reset_scene()
         make()
@@ -375,7 +421,13 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
         shown = {}
         if weights and shape in weights:
             shown = _weights(meshes[0], weights[shape])
-        read[shape] = points, placed, shown
+        wires = {}
+        maker = bpy.data.objects.get(controls[0]) if controls else None
+        for bone in controls[1] if maker else ():
+            place = _wire_place(maker, bone)
+            lines.setdefault(bone, _wire(maker, bone))
+            wires[bone] = [corner for one, other in lines[bone] for corner in _tube(place @ one, place @ other)]
+        read[shape] = points, placed, shown, wires
         if not faces:
             first = 0
             for number, obj in enumerate(meshes):
@@ -397,8 +449,16 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
         own = len(faces)
         faces += [tuple(start + vertex for vertex in face) for face in (_PYRAMID_FACES if kind == "bone" else BALL_FACES)]
         groups[name] = list(range(own, len(faces)))
+    first = seen["points"] + sum(len(_PYRAMID) if kind == "bone" else len(BALL) for _name, kind, _ in pieces)
+    drawn = [bone for bone in controls[1] if bone in lines] if controls else []
+    for bone in drawn:
+        own = len(faces)
+        for _line in lines[bone]:
+            faces += [tuple(first + vertex for vertex in face) for face in _TUBE_FACES]
+            first += 6
+        groups[f"ctrl_{slug(bone)}"] = list(range(own, len(faces)))
     shapes, heat = {}, {}
-    for shape, (points, placed, shown) in read.items():
+    for shape, (points, placed, shown, wires) in read.items():
         all_points = list(points)
         for _name, kind, bone in pieces:
             matrix = placed[bone]
@@ -413,17 +473,21 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
                 middle = matrix @ Vector((0, 1 if kind == "tail" else 0, 0))
                 size = 0.008 + 0.04 * matrix.to_scale().y
                 all_points += [tuple(middle + Vector(corner) * size) for corner in BALL]
+        for bone in drawn:
+            at = next(other[3][bone] for other in read.values() if bone in other[3])
+            middle = tuple(sum(axis) / len(at) for axis in zip(*at))
+            all_points += wires.get(bone) or [middle] * len(at)
         shapes[shape] = all_points
         if shown:
             heat[shape] = [shown.get(vertex, 0.0) for vertex in range(len(all_points))]
     mesh = bpy.data.meshes.new("Rigged")
     mesh.from_pydata(shapes[next(iter(shapes))], [], faces)
-    names = [name for name, _kind, _bone in pieces]
+    names = [name for name, _kind, _bone in pieces] + [f"ctrl_{slug(bone)}" for bone in drawn]
     common.export_build(
         path, mesh, shapes, groups,
         objects=list(props or {}) or None,
         paints={shape: colors for shape in shapes},
-        clay_groups=[name for name, kind, _bone in pieces if kind != "bone"],
+        clay_groups=[name for name, kind, _bone in pieces if kind != "bone"] + names[len(pieces):],
         rig={"object": "rig", "body": "fighter", "bones": names},
         weights=heat or None,
         between=between,

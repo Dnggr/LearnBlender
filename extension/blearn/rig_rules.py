@@ -457,6 +457,20 @@ def bone_limited(context, rig: str, bone: str, axis: str, low: list, high: list)
     return OK
 
 
+def joints_at(context, rig: str, places: dict[str, list[float]], within: float = 0.05) -> Result:
+    """The root of each bone must be near a place, in meters from the origin of the armature, in the rest pose."""
+    problem = _no(bones_exist(context, rig, list(places)))
+    if problem:
+        return problem
+    found = _bones(context, rig)[0]
+    off = {name: (found[name].head - Vector(place)).length for name, place in places.items()}
+    far = [name for name, distance in off.items() if distance > within]
+    if not far:
+        return OK
+    worst = max(far, key=off.get)
+    return False, f'{len(far)} of {len(places)} joints are not in their place, "{worst}" is {off[worst]:.2f} m off'
+
+
 def no_armature(context, name: str) -> bool:
     """Whether there is no armature with this name and with bones. Then a rule for its bones has nothing to judge."""
     return _bones(context, name)[1] is not None
@@ -481,5 +495,6 @@ RIG_RULES = {
     "bone_limited": bone_limited,
     "bone_has_ik": bone_has_ik,
     "bone_moved": bone_moved,
+    "joints_at": joints_at,
 }
 rules.RULES |= RIG_RULES

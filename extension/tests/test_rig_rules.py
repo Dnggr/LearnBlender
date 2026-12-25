@@ -343,6 +343,17 @@ class RigRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("bone_moved", '"Hips" is moved by 0.00 m', **down)
 
+    def test_joints(self):
+        obj = rig()
+        places = {name: list(obj.data.bones[name].head_local) for name in ("Hips", "Leg.L")}
+        self.check("joints_at", rig=RIG, places=places)
+        obj.pose.bones["Leg.L"].location.y = 1  # a pose does not count
+        bpy.context.view_layer.update()
+        self.check("joints_at", rig=RIG, places=places)
+        places["Leg.L"][0] += 0.2
+        self.check("joints_at", '1 of 2 joints are not in their place, "Leg.L" is 0.20 m off', rig=RIG, places=places)
+        self.check("joints_at", "Missing", rig=RIG, places={"Missing": [0, 0, 0]})
+
     def test_limited(self):
         obj = rig()
         knee = {"rig": RIG, "bone": "Leg.L", "axis": "X", "low": [0, 5], "high": [150, 150]}
