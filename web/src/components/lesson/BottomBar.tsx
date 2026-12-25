@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { MouseEvent, Ref } from "react";
+import { isHeldKey } from "@/lib/flow";
 import { Icon } from "../ui";
 
 const FORWARD = "btn btn-primary min-h-12 flex-1";
@@ -13,8 +14,9 @@ interface BottomBarProps {
   /** While a part is open: where closing it goes, such as "step 6". Then that is the only button. */
   closesTo?: string;
   onClose(): void;
-  onBack(): void;
-  onNext(): void;
+  /** They get the click, whose time says whether it is the second tap of a double tap. */
+  onBack(event: MouseEvent): void;
+  onNext(event: MouseEvent): void;
   /** The way out of the lesson was pressed. Preventing the default keeps the learner here. */
   onLeave(event: MouseEvent): void;
 }
@@ -22,7 +24,15 @@ interface BottomBarProps {
 /** Back and Next, always in the same place. The first screen only has Start, and the last one leads to the lessons. */
 export default function BottomBar({ ref, more, first, last, closesTo, onClose, onBack, onNext, onLeave }: BottomBarProps) {
   return (
-    <nav ref={ref} aria-label="Lesson" className="relative flex shrink-0 gap-2 border-t-2 border-gap bg-panel px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+    <nav
+      ref={ref}
+      aria-label="Lesson"
+      // A held Enter presses nothing here after its first time.
+      onKeyDown={(e) => {
+        if (isHeldKey(e)) e.preventDefault();
+      }}
+      className="relative flex shrink-0 gap-2 border-t-2 border-gap bg-panel px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+    >
       {more && (
         <span aria-hidden className="pointer-events-none absolute -top-4 right-1 grid size-7 place-items-center rounded-full bg-field text-fg">
           <Icon.Next width={16} height={16} className="rotate-90" />

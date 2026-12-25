@@ -236,9 +236,14 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             last={at === screens.length - 1}
             closesTo={part && (screen.kind === "step" ? `step ${screen.number}` : "the lesson")}
             onClose={closePart}
-            onBack={() => goTo(at - 1)}
-            onNext={() => goTo(at + 1)}
-            // On the last screen the way out takes the place of Next. The second tap of a double tap on Next is not for it.
+            // The second tap of a double tap is not for the screen that the first one brought.
+            onBack={(e) => {
+              if (!isSecondTap(wentAt.current, e.timeStamp)) goTo(at - 1);
+            }}
+            onNext={(e) => {
+              if (!isSecondTap(wentAt.current, e.timeStamp)) goTo(at + 1);
+            }}
+            // On the last screen the way out takes the place of Next, and the same goes for it.
             onLeave={(e) => {
               if (isSecondTap(wentAt.current, e.timeStamp)) e.preventDefault();
             }}

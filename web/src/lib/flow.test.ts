@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "./flow";
+import { isHeldKey, isSecondTap, labelOf, placeOf, screenAt, screensOf } from "./flow";
 import { LESSONS, type Lesson } from "./lessons";
 import { loadStep, STEP_STORE } from "./lessonStep";
 import { fakeStorage } from "./testStorage";
@@ -73,5 +73,17 @@ describe("isSecondTap", () => {
     expect(isSecondTap(1000, 9000)).toBe(false);
     // no screen was gone to yet
     expect(isSecondTap(-Infinity, 5)).toBe(false);
+  });
+});
+
+describe("isHeldKey", () => {
+  it("is Enter while it is held down: the keyboard sends it again and again, and each would press Next", () => {
+    expect(isHeldKey({ key: "Enter", repeat: true })).toBe(true);
+  });
+
+  it("is not the first press, and not a key that is held to move through a text", () => {
+    expect(isHeldKey({ key: "Enter", repeat: false })).toBe(false);
+    expect(isHeldKey({ key: "Tab", repeat: true })).toBe(false);
+    expect(isHeldKey({ key: "ArrowDown", repeat: true })).toBe(false);
   });
 });
