@@ -60,6 +60,23 @@ class StackRuleTests(unittest.TestCase):
     def own(self, names=NAMES):
         return rules.own_meshes(bpy.context, list(names))
 
+    def test_a_modifier_adds_more(self):
+        names = [*CRATES, *BARRELS]
+        self.assertEqual(rules.nothing_else(bpy.context, names, plain=True), (True, ""))
+        self.small.modifiers.new("Array", "ARRAY")
+        self.assertEqual(rules.nothing_else(bpy.context, names), (True, ""))
+        ok, detail = rules.nothing_else(bpy.context, names, plain=True)
+        self.assertFalse(ok)
+        self.assertIn('"Small" has a modifier, Array', detail)
+
+    def test_hidden_object_exists_but_is_not_shown(self):
+        self.small.hide_set(True)
+        self.assertEqual(rules.object_exists(bpy.context, "Small"), (True, ""))
+        self.assertEqual(
+            rules.object_exists(bpy.context, "Small", shown=True),
+            (False, '"Small" is there, but it is hidden. In Object Mode, press Alt + H with the mouse over the model'),
+        )
+
     def test_all_ok(self):
         found = [self.named(), self.each("scale_applied"), self.own(), self.grid(), self.sorted(), self.shown()]
         self.assertEqual(found, [OK] * 6)

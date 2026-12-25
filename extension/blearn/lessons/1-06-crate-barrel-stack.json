@@ -668,6 +668,7 @@
     },
     {
       "rule": "nothing_else",
+      "plain": true,
       "label": "Nothing else is in the scene",
       "names": [
         "Big Crate",

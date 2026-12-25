@@ -97,6 +97,22 @@ class MaterialSlotTests(unittest.TestCase):
         bm.free()
         self.assert_good()
 
+    def test_turned_and_applied(self):
+        # Only with the corners of the starter file can the rule tell the parts of a turned mesh apart.
+        places = [list(vert.co) for vert in self.obj.data.vertices]
+        parts = (("head", HEAD, "iron"), ("handle", HANDLE, "wood"), ("ring", RING, "iron"))
+        for turn in (0.4, 1.5708, 3.14159):
+            for axis in "XYZ":
+                with self.subTest(turn=turn, axis=axis):
+                    self.obj.data.transform(Matrix.Rotation(turn, 4, axis))
+                    self.assertEqual([rules.material_look(bpy.context, TOOL, *part, places=places) for part in parts], [OK] * 3)
+        self.use([self.wood, self.iron], head=0, handle=1, ring=1)
+        self.assertEqual([rules.material_look(bpy.context, TOOL, *part, places=places)[0] for part in parts], [False, False, True])
+
+    def test_see_through_wood(self):
+        self.shader(self.wood).inputs["Alpha"].default_value = 0
+        self.assertEqual(self.looks()[1], (False, 'The handle uses "Wood". Alpha is 0, so the material can\'t be seen. Set Alpha to 1'))
+
     def test_materials_on_the_object_instead_of_the_mesh(self):
         for number, material in enumerate((self.wood, self.iron)):
             self.obj.data.materials[number] = None

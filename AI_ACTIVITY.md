@@ -489,3 +489,22 @@ Tested:
 - 65 root tests, 805 web tests and 710 extension tests pass. Each lesson was looked at in Chromium.
 - Not tested: a real brush stroke and everything else that needs a window. The list is in `docs/STATUS.md`.
 - Two older solution scripts do not pass on the machine used here, which has Blender as a Python module: 2-09 needs a language file that is missing there, and in 3-03 Smart UV Project gives another map than expected. They passed on the PC before.
+
+## 2026-12-25: Checker mistakes from the status list
+
+**Fixed: a right result that failed**
+
+- Clean topology and material slots: a model that was turned in Object Mode and then given Apply > Rotation passes now. `corners_in_place` finds how the mesh was turned.
+
+**Fixed: wrong results that passed**
+
+- Select loops: a ring moved to one side, and a ring whose faces were deleted.
+- Shader nodes and material slots: a material that can't be seen (Alpha 0) or that glows, and a texture so large that it is one flat color.
+- Clean topology and the brazier: a smaller copy hidden inside the model.
+- Move, rotate, scale and material slots: a hidden object.
+- Level 1 project: a modifier on one of the objects, such as an Array.
+- Collections: an object with Disable in Viewports.
+
+**Tested**
+
+- Each fix has tests with right and wrong models. The solution scripts of the lessons that use these rules pass.

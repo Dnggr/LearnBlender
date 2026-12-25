@@ -26,8 +26,8 @@ Result = tuple[bool, str]
 OK: Result = (True, "")
 
 
-def object_exists(context, name: str, mesh: bool = False) -> Result:
-    """An object with exactly this name must be in the scene. With `mesh`, it must be a mesh.
+def object_exists(context, name: str, mesh: bool = False, shown: bool = False) -> Result:
+    """An object with exactly this name must be in the scene. With `mesh`, it must be a mesh, and with `shown` not hidden.
 
     When there is none, the message names an object whose name is nearly the same, or whose
     mesh has the name: those are the two ways a rename goes wrong.
@@ -39,6 +39,8 @@ def object_exists(context, name: str, mesh: bool = False) -> Result:
         return False, f"{missing}. {near}" if near else missing
     if mesh and obj.type != "MESH":
         return False, not_a_mesh(context, name)
+    if shown and not obj.visible_get(view_layer=context.view_layer):
+        return False, f'"{name}" is there, but it is hidden. In Object Mode, press Alt + H with the mouse over the model'
     return OK
 
 
@@ -579,6 +581,8 @@ def narrow_rings(
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
+        if any(not edge.link_faces and all(vert.link_faces for vert in edge.verts) for edge in bm.edges):
+            return False, "Some faces were deleted and only their edges are left. Press Ctrl + Z until they are back"
         profiles, crossed = _profiles(obj, bm, tolerance)
         if profiles is None:
             return False, (
@@ -593,9 +597,10 @@ def narrow_rings(
                 "then scale the ring with a number between 0 and 1"
             )
         found = lines = 0
-        shut = flat = False
+        shut = flat = aside = False
         for levels in profiles:
             widths = _widths(levels)
+            middles = [sum(points[:own], Vector((0.0, 0.0))) / own for points, own in levels]
             widest = _thickness(levels[widths.index(max(widths))][0])
             for ring in _narrow_runs(widths, at_most):
                 if min(widths[number] for number in ring) <= SHUT_WIDTH * max(widths):
@@ -604,6 +609,11 @@ def narrow_rings(
                     lines += 1
                 elif min(_thickness(levels[number][0]) for number in ring) < SHUT_WIDTH * widest:
                     flat = True
+                elif (
+                    sum((middles[number] for number in ring), Vector((0.0, 0.0))) / len(ring)
+                    - (middles[ring[0] - 1] + middles[ring[-1] + 1]) / 2
+                ).length > ASIDE * min(widths[ring[0] - 1], widths[ring[-1] + 1]):
+                    aside = True
                 else:
                     found += 1
         if found == count:
@@ -611,6 +621,11 @@ def narrow_rings(
         if found:
             rings = "1 narrow ring" if found == 1 else f"{found} narrow rings"
             return False, f"Has {rings}, needs {count}"
+        if aside:
+            return False, (
+                "A ring was moved to one side, so it is not in the middle any more. "
+                "Press Ctrl + Z until it is back, and scale it without moving it"
+            )
         if shut:
             return False, (
                 "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
@@ -689,8 +704,9 @@ def no_holes(context, name: str, modifiers: bool = False) -> Result:
     with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        _points, faces = _welded(obj, bm)
-        meeting = [len(beside) for beside in _faces_beside(faces).values()]
+        points, faces = _welded(obj, bm)
+        beside_edges = _faces_beside(faces)
+        meeting = [len(beside) for beside in beside_edges.values()]
         if 1 in meeting:
             return False, "The surface has a hole or a gap in it"
         if any(count > 2 for count in meeting):
@@ -698,7 +714,38 @@ def no_holes(context, name: str, modifiers: bool = False) -> Result:
                 "More than two faces meet at some edges, "
                 "so a face probably lies inside the model or on top of another one"
             )
+        if _hidden_part(points, faces, beside_edges):
+            return False, "A separate part lies hidden inside the model"
         return OK
+
+
+def _hidden_part(points: list[Vector], faces: dict, beside_edges: dict) -> bool:
+    """Whether one closed part of a mesh lies wholly inside another one."""
+    neighbours = {face: [] for face in faces}
+    for beside in beside_edges.values():
+        for face, _up in beside:
+            neighbours[face] += [other for other, _other_up in beside]
+    left, parts = set(faces), []
+    while left:
+        stack = [left.pop()]
+        part = []
+        while stack:
+            face = stack.pop()
+            part.append(face)
+            new = left.intersection(neighbours[face])
+            left -= new
+            stack += new
+        parts.append(part)
+    if len(parts) == 1 or len(parts) > 50:
+        return False
+    corners = [{number for face in part for number in faces[face]} for part in parts]
+    trees = [BVHTree.FromPolygons(points, [faces[face] for face in part]) for part in parts]
+    return any(
+        all(_is_inside(points[number], tree) for number in inner)
+        for outer, tree in enumerate(trees)
+        for index, inner in enumerate(corners)
+        if index != outer
+    )
 
 
 def no_loose_parts(context, name: str, modifiers: bool = False) -> Result:
@@ -721,39 +768,87 @@ def corners_in_place(context, name: str, places: list, tolerance: float = 0.002)
     else takes corners away from their places. Joining and cutting faces does not, and
     corners that a cut adds are fine.
 
-    Measured in the mesh, so moving, turning and resizing the object change nothing. The
-    places are fitted to the box round the corners found, so a mesh that was moved, or
-    resized along its axes, as Apply does it, still passes. One that was turned does not.
-    A part added outside that box makes the rule fail. Vertices in one place count as one,
+    Measured in the mesh, so moving, turning and resizing the object change nothing. See
+    `_fits`: a mesh that was moved, resized along its axes or turned, as Apply does it, still
+    passes. One that was turned and also resized along one axis only does not. A part added outside that box makes the rule fail. Vertices in one place count as one,
     and vertices without a face are ignored. `tolerance` is in the units of `places`.
     """
     with _open_mesh(context, name) as (_obj, bm, failure):
         if failure:
             return failure
-        missing = False, "Some corners of the model are missing or not in their place"
         found = [vert.co for vert in bm.verts if vert.link_faces]
-        wanted = [Vector(place) for place in places]
-        if not found:
-            return missing
-        low, size = _box(wanted)
-        found_low, found_size = _box(found)
-        # How much the mesh was resized along each axis. A flat side has no size to compare.
-        factors = [got / had if had > 1e-9 else 1.0 for got, had in zip(found_size, size)]
-        if min(factors) < 1e-6:
-            return missing
-        tree = KDTree(len(found))
-        for number, point in enumerate(found):
-            tree.insert(point, number)
-        tree.balance()
-        reach = tolerance * max(factors)
-        for place in wanted:
-            fitted = Vector(
-                start + (value - first) * factor
-                for value, first, start, factor in zip(place, low, found_low, factors)
-            )
-            if tree.find(fitted)[2] > reach:
-                return missing
-        return OK
+        if next(_fits(found, places, tolerance), None):
+            return OK
+        return False, "Some corners of the model are missing or not in their place"
+
+
+def _fits(found: list, places: list, tolerance: float = 0.002):
+    """The ways in which all of `places` lie on points of `found`: each a function from a place to its point.
+
+    First the places are fitted to the box round the points, so a mesh that was moved or resized
+    along its axes fits. Then they are turned: the two places that are furthest apart are laid on
+    each two points that are as far apart, and a third place says how to turn round that line.
+    """
+    if not found:
+        return
+    tree = KDTree(len(found))
+    for number, point in enumerate(found):
+        tree.insert(point, number)
+    tree.balance()
+    wanted = [Vector(place) for place in places]
+    low, size = _box(wanted)
+    found_low, found_size = _box(found)
+    # How much the mesh was resized along each axis. A flat side has no size to compare.
+    factors = [got / had if had > 1e-9 else 1.0 for got, had in zip(found_size, size)]
+    if min(factors) > 1e-6:
+
+        def to_box(place):
+            return Vector(start + (value - first) * factor for value, first, start, factor in zip(place, low, found_low, factors))
+
+        if all(tree.find(to_box(place))[2] <= tolerance * max(factors) for place in wanted):
+            yield to_box
+    # Comparing all points with each other takes too long for a large mesh.
+    if len(found) > 2000:
+        return
+    spots = numpy.array([tuple(point) for point in wanted])
+    points = numpy.array([tuple(point) for point in found])
+    apart = numpy.linalg.norm(spots[:, None] - spots[None], axis=2)
+    between = numpy.linalg.norm(points[:, None] - points[None], axis=2)
+    if apart.max() < 1e-9 or between.max() < 1e-9:
+        return
+    scale = float(between.max() / apart.max())
+    reach = tolerance * scale
+    a, b = numpy.unravel_index(apart.argmax(), apart.shape)
+    line = (spots[b] - spots[a]) / apart[a, b]
+    c = int(numpy.linalg.norm(numpy.cross(spots - spots[a], line), axis=1).argmax())
+    frame = _frame(wanted[a], wanted[b], wanted[c])
+    if frame is None:
+        return
+    for first, second in numpy.argwhere(between >= between.max() - reach):
+        near = (numpy.abs(between[first] - apart[a, c] * scale) <= 2 * reach) & (numpy.abs(between[second] - apart[b, c] * scale) <= 2 * reach)
+        for third in numpy.flatnonzero(near):
+            other = _frame(found[first], found[second], found[third])
+            if other is None:
+                continue
+            turn = other @ frame.transposed() * scale
+
+            def turned(place, turn=turn, start=found[first].copy(), origin=wanted[a]):
+                return start + turn @ (Vector(place) - origin)
+
+            # The three points may each be a little off, so what they place may be further off.
+            if all(tree.find(turned(place))[2] <= 2 * reach for place in wanted):
+                yield turned
+                return
+
+
+def _frame(a, b, c):
+    """The directions from a to b, across that towards c, and out of the plane of the three, or None in a line."""
+    along = (b - a).normalized()
+    out = along.cross(c - a)
+    if out.length < 1e-6 * (b - a).length:
+        return None
+    out.normalize()
+    return Matrix((along, out.cross(along), out)).transposed()
 
 
 def round_shape(
@@ -860,14 +955,15 @@ def stands_free(context, name: str) -> Result:
 _NOT_COUNTED = {"CAMERA", "LIGHT"}
 
 
-def nothing_else(context, names: list[str], copies: dict[str, int] | None = None) -> Result:
+def nothing_else(context, names: list[str], copies: dict[str, int] | None = None, plain: bool = False) -> Result:
     """The scene may hold only the objects with these names, and no camera or light counts.
 
     `copies` says how many more objects may be alike one of them: {"Crate": 1} allows one
     copy of the crate, whatever its name. A hidden object counts too, because hiding is
     not deleting. A hidden copy that is allowed is not too many: `alike_objects` asks to
     show it. While one of the names is missing or not a mesh, this says only that:
-    nobody can tell yet which objects are too many.
+    nobody can tell yet which objects are too many. With `plain`, none of the named objects
+    may have a modifier, because an Array shows more objects than the scene has.
     """
     for name in names:
         problem = not_a_mesh(context, name)
@@ -883,6 +979,12 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
         for obj in context.scene.objects
         if obj.type not in _NOT_COUNTED and obj not in kept
     ]
+    changed = next((obj for obj in kept if plain and obj.modifiers), None)
+    if not extra and changed:
+        return False, (
+            f'"{changed.name}" has a modifier, {changed.modifiers[0].name}, which can add more shapes. '
+            "Click the object, open the Modifiers tab with the wrench icon and click the X on the modifier"
+        )
     if not extra:
         return OK
     if len(extra) == 1:
@@ -1655,6 +1757,8 @@ def _faces_inward(points: list[Vector], faces: dict) -> int:
     return wrong
 
 
+# A ring that is further out of the middle than this share of its neighbours' width was moved.
+ASIDE = 0.2
 # A level with at most this share of the widest one's width counts as squeezed shut.
 SHUT_WIDTH = 0.05
 # A level with more than this share of another one's width looks as wide as that one.
@@ -2031,7 +2135,20 @@ def _surface(obj, bm) -> tuple:
     areas.pop(None, None)
     if not areas:
         return None, [], f'"{obj.name}" has no material on its faces, so there is nothing to look at yet'
-    return _shaders_of(max(areas, key=areas.get))
+    tree, shaders, problem = _shaders_of(max(areas, key=areas.get))
+    return tree, shaders, problem or _why_not_plain(shaders)
+
+
+def _why_not_plain(shaders) -> str:
+    """Why the colour of a surface can't be seen as it is set, or "": it is see-through, or it glows."""
+    for shader in shaders:
+        alpha, strength, glow = (shader.inputs.get(name) for name in ("Alpha", "Emission Strength", "Emission Color"))
+        if alpha is not None and not alpha.is_linked and alpha.default_value < 0.1:
+            return f"Alpha is {_number(alpha.default_value)}, so the material can't be seen. Set Alpha to 1"
+        if strength is not None and not strength.is_linked and strength.default_value > 0.1:
+            if glow.is_linked or max(glow.default_value[:3]) > 0.01:
+                return f"The material glows. Under Emission, set Strength to 0, not {_number(strength.default_value)}"
+    return ""
 
 
 def _shaders_of(material) -> tuple:
@@ -2189,8 +2306,13 @@ def _texture_problem(obj, texture) -> str:
                 f'{_title(texture)} needs a UV map, and "{obj.name}" has none. {instead}'
             )
     scale = texture.inputs.get("Scale")
-    if scale is not None and not scale.is_linked and scale.default_value == 0:
-        return f"Scale on {_title(texture)} is 0, so the texture is one flat color. Set it to 5"
+    if scale is not None and not scale.is_linked:
+        value = abs(scale.default_value)
+        if value == 0:
+            return f"Scale on {_title(texture)} is 0, so the texture is one flat color. Set it to 5"
+        # Without a wire into Vector the texture lies across the whole object once.
+        if value < 0.1 and not texture.inputs["Vector"].is_linked:
+            return f"Scale on {_title(texture)} is only {_number(value)}, so the texture looks like one flat color. Set it to 5"
     return ""
 
 
@@ -3385,13 +3507,14 @@ def material_slots_used(context, name: str) -> Result:
         return OK
 
 
-def material_look(context, name: str, part: str, at: list, look: str) -> Result:
+def material_look(context, name: str, part: str, at: list, look: str, places: list | None = None) -> Result:
     """Every face of one part of the object must have a material that looks like `look`: "iron" or "wood".
 
     A part is a piece of the mesh that no edge joins to the rest, as L selects it. It is the
     one whose middle lies at `at`, in the box round the whole mesh, from 0 to 1 along each
     axis. So moving, turning and resizing the object change nothing, and neither do cuts.
-    `part` is what the message calls it.
+    `part` is what the message calls it. With `places`, the corners of the model as `corners_in_place`
+    takes them, turning the mesh changes nothing either, as Apply > Rotation does.
 
     Iron is a metal with some grey in its colour, so the rusty iron of 3-01 is iron too. Wood
     is no metal, and at least half of its colours are brown.
@@ -3400,7 +3523,7 @@ def material_look(context, name: str, part: str, at: list, look: str) -> Result:
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        faces = _faces_of_part(bm, at)
+        faces = _faces_of_part(bm, at, places)
         if not faces:
             return False, f"The {part} is not where it was in the starter file"
         slots = [slot.material for slot in obj.material_slots]
@@ -3412,6 +3535,7 @@ def material_look(context, name: str, part: str, at: list, look: str) -> Result:
         for material in sorted(materials, key=lambda found: found.name):
             uses = f'{who} {"use" if some else "uses"} "{material.name}"'
             _tree, shaders, problem = _shaders_of(material)
+            problem = problem or _why_not_plain(shaders)
             if problem:
                 return False, f"{uses}. {problem}"
             for shader in shaders:
@@ -3443,12 +3567,22 @@ RULES |= {
 }
 
 
-def _faces_of_part(bm, at: list, reach: float = 0.04) -> set:
+def _faces_of_part(bm, at: list, places: list | None = None, reach: float = 0.04) -> set:
     """The faces of the pieces of the mesh whose middle lies at `at`. See `material_look`."""
-    low, size = _box([vert.co for vert in bm.verts if vert.link_faces])
+    corners = [vert.co for vert in bm.verts if vert.link_faces]
+    fit = next(_fits(corners, places), None) if places else None
+    at_rest = Matrix()
+    if fit:
+        # Lay the mesh back as it was handed out, so the boxes round its parts are the same again.
+        start = fit((0, 0, 0))
+        at_rest = Matrix([fit(axis) - start for axis in Matrix.Identity(3)]).transposed().to_4x4()
+        at_rest.translation = start
+        at_rest.invert()
+        corners = [at_rest @ corner for corner in corners]
+    low, size = _box(corners)
     faces = set()
     for verts in _groups({vert for vert in bm.verts if vert.link_faces}):
-        start, length = _box([vert.co for vert in verts])
+        start, length = _box([at_rest @ vert.co for vert in verts])
         middle = start + length / 2
         if all(abs((middle[axis] - low[axis]) - at[axis] * size[axis]) <= reach * size[axis] + 1e-6 for axis in range(3)):
             faces.update(face for vert in verts for face in vert.link_faces)
@@ -3580,6 +3714,8 @@ def collections_shown(context, collections: list[str]) -> Result:
         for obj in lines[-1].collection.objects:
             if obj.hide_get(view_layer=context.view_layer):
                 return False, f'"{obj.name}" is hidden: the eye on its line is closed'
+            if obj.hide_viewport:
+                return False, f'"{obj.name}" is hidden: the screen on its line, Disable in Viewports, is off'
     return OK
 
 

@@ -684,14 +684,14 @@ def prove_checks(lesson, starter):
         good(f"bowl {what} with its scale applied, turned and moved")
         bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
         good("  and with its location applied")
-    # Apply > All Transforms on a bowl that was turned turns the mesh itself. The check can't follow that.
+    # Apply > All Transforms on a bowl that was turned turns the mesh itself. It is still the same bowl.
     bowl = mend_bowl()
     bpy.ops.object.transform_apply()
     good("bowl with all transforms applied")
     bowl.rotation_euler = (0.4, 1.9, 0.7)
     bpy.ops.object.transform_apply()
     bpy.context.view_layer.update()
-    bad("bowl turned in Object Mode, with all transforms applied", {"corners_in_place": MOVED})
+    good("bowl turned in Object Mode, with all transforms applied")
 
     mend_bowl()
     tab()

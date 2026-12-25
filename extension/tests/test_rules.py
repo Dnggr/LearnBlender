@@ -2211,12 +2211,48 @@ class CleanMeshTests(unittest.TestCase):
         self.edit(scenes.make_block("none"), lambda bm: bmesh.ops.translate(bm, verts=bm.verts[:], vec=(4, 0, -2)))
         self.assertEqual(self.in_place(), (True, ""))
 
-    def test_corners_of_a_turned_mesh_are_not_in_place(self):
-        obj = scenes.make_block("none", rotation=TILTS[2])
-        obj.select_set(True)
-        bpy.context.view_layer.objects.active = obj
-        bpy.ops.object.transform_apply()
-        self.assertEqual(self.in_place(), (False, MOVED))
+    def test_corners_of_a_turned_mesh_are_in_place(self):
+        # Apply > Rotation turns the mesh itself. It is still the model that was handed out.
+        for number, scale in enumerate((1, 2, 0.5)):
+            for turn in TILTS:
+                with self.subTest(turn=turn, scale=scale):
+                    scenes.reset()
+                    obj = scenes.make_block("none", rotation=turn, scale=(scale,) * 3)
+                    obj.location = (number, -2, 1)
+                    obj.select_set(True)
+                    bpy.context.view_layer.objects.active = obj
+                    bpy.ops.object.transform_apply()
+                    self.assertEqual(self.in_place(), (True, ""))
+
+    def test_a_turned_mesh_with_a_moved_corner_is_not_in_place(self):
+        for turn in TILTS:
+            for distance in (0.05, -0.05, 0.4):
+                with self.subTest(turn=turn, distance=distance):
+                    scenes.reset()
+                    obj = scenes.make_block("none", rotation=turn)
+                    obj.data.vertices[0].co.x += distance
+                    obj.select_set(True)
+                    bpy.context.view_layer.objects.active = obj
+                    bpy.ops.object.transform_apply()
+                    self.assertEqual(self.in_place(), (False, MOVED))
+
+    def test_a_smaller_copy_inside_is_found(self):
+        def add_copy(times, offset=(0, 0, 0)):
+            def add(bm):
+                found = bmesh.ops.duplicate(bm, geom=[*bm.verts, *bm.edges, *bm.faces])["geom"]
+                middle = sum((vert.co for vert in bm.verts), Vector()) / len(bm.verts)
+                for vert in (part for part in found if isinstance(part, bmesh.types.BMVert)):
+                    vert.co = middle + (vert.co - middle) * times + Vector(offset)
+
+            return add
+
+        hidden = {"holes": "A separate part lies hidden inside the model"}
+        for turn in TILTS:
+            for times, offset, wanted in ((0.8, (0, 0, 0), hidden), (0.2, (0, 0, 0), hidden), (0.8, (5, 0, 0), {})):
+                with self.subTest(turn=turn, times=times, offset=offset):
+                    scenes.reset()
+                    self.edit(scenes.make_block("none", rotation=turn), add_copy(times, offset))
+                    self.assertEqual(self.failures(), wanted)
 
     def test_corners_missing_or_moved(self):
         def merge_edge(bm):
@@ -2676,6 +2712,25 @@ class NarrowRingTests(unittest.TestCase):
         scenes.make_post({2: (0.3, 0.12), 3: (0.3, 0.18)})
         self.assertEqual(self.rings(), (False, NO_RING))
 
+    def test_a_ring_moved_to_one_side(self):
+        moved = (False, "A ring was moved to one side, so it is not in the middle any more. Press Ctrl + Z until it is back, and scale it without moving it")
+        for distance, wanted in ((0.02, (True, "")), (0.1, moved), (0.25, moved)):
+            with self.subTest(distance=distance):
+                scenes.reset()
+                post = scenes.make_post(WAIST)
+                for vert in post.data.vertices:
+                    if 0.3 < vert.co.z < 0.7:
+                        vert.co.x += distance
+                self.assertEqual(self.rings(), wanted)
+
+    def test_a_ring_without_its_faces(self):
+        def delete_ring(bm):
+            ring = [face for face in bm.faces if all(0.3 < vert.co.z < 0.7 for vert in face.verts)]
+            bmesh.ops.delete(bm, geom=ring, context="FACES_ONLY")
+
+        self.edit(scenes.make_post(WAIST), delete_ring)
+        self.assertEqual(self.rings(), (False, "Some faces were deleted and only their edges are left. Press Ctrl + Z until they are back"))
+
     def test_faces_left_behind_in_the_same_place_count_once(self):
         # E on everything and then Esc leaves a second copy exactly on the first.
         self.edit(
@@ -2799,6 +2854,24 @@ class MaterialTests(unittest.TestCase):
             stop.color = color
         self.links.new(self.wave.outputs["Color"], self.ramp.inputs[0])
         self.links.new(self.ramp.outputs["Color"], self.shader.inputs["Base Color"])
+
+    def test_see_through_or_glowing(self):
+        self.assertEqual(self.texture(), (True, ""))
+        self.shader.inputs["Alpha"].default_value = 0
+        self.assertEqual(self.texture(), (False, "Alpha is 0, so the material can't be seen. Set Alpha to 1"))
+        self.shader.inputs["Alpha"].default_value = 1
+        self.shader.inputs["Emission Strength"].default_value = 5
+        self.assertEqual(self.texture(), (False, "The material glows. Under Emission, set Strength to 0, not 5"))
+        self.shader.inputs["Emission Color"].default_value = (0, 0, 0, 1)
+        self.assertEqual(self.texture(), (True, ""))
+
+    def test_a_texture_that_is_far_too_large(self):
+        self.wave.inputs["Scale"].default_value = 0.01
+        ok, detail = self.texture()
+        self.assertFalse(ok)
+        self.assertIn("is only 0.01, so the texture looks like one flat color. Set it to 5", detail)
+        self.wave.inputs["Scale"].default_value = 0.5
+        self.assertEqual(self.texture(), (True, ""))
 
     def on_faces(self):
         return rules.material_on_faces(bpy.context, BLOCK)

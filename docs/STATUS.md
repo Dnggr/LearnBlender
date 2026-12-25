@@ -21,9 +21,9 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 - [x] Lessons 1-02, 1-03, 2-07, 2-10 and 3-01, pushed on 2026-12-25
 - [x] Viewer: what a modifier makes is drawn as a copy; a stage's material; the outline round selected objects
 
-## On branch `blender-look`, not on main yet
+## From branch `blender-look`, on main now
 
-Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons. Not pushed.
+Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons.
 
 Lessons (20 in all now; levels 1 and 2 are complete):
 
@@ -97,19 +97,18 @@ Lesson screen and viewer:
 
 Checkers, wrong results that still pass:
 
-- [ ] Select loops: a narrowed ring moved sideways; the lines above and below widened instead; a ring twisted 60 or 90 degrees; a ring with its faces deleted; a thin oval
-- [ ] Shader nodes: Alpha 0; strong emission; Wave Scale 0.01; two colors that are not wood colors
-- [ ] Clean topology: a smaller copy of the bowl left inside the mesh
-- [ ] Move, rotate, scale: a tilt under half a degree; a gap up to 2 cm; the yellow crate hidden
-- [ ] Level 1 project: an Array modifier on a crate (it adds crates); faces turned inward; a parented crate; nothing checks that the file was saved
+- [ ] Select loops: the lines above and below widened instead; a ring twisted 60 or 90 degrees; a thin oval; a narrow ring moved less than a fifth of its neighbors' width
+- [ ] Shader nodes: two colors that are not wood colors
+- [ ] Move, rotate, scale: a tilt under half a degree; a gap up to 2 cm
+- [ ] Level 1 project: faces turned inward; a parented crate; nothing checks that the file was saved
 - [ ] Saving: a cylinder saved into `stack.blend` before it was named; any file name that starts with "stack"
-- [ ] Collections: an object also linked into a collection outside the scene; an object with "Disable in Viewports" on
-- [ ] Material slots: orange "wood", Alpha 0, emission, a hidden hammer (read from the rules, not tested)
+- [ ] Collections: an object also linked into a collection outside the scene
+- [ ] Material slots: orange "wood"
 - [ ] Look around: a lucky guess of the box (1 in 4)
 
 Checkers, right results that fail:
 
-- [ ] Clean topology, material slots and the brazier check: a model rotated in Object Mode and then given Apply > Rotation fails
+- [ ] Clean topology and material slots: a model rotated, then resized along one axis, with both applied, fails. Rotated and applied alone passes now
 - [ ] Move, rotate, scale: for a crate scaled by a negative number, only the last sentence of the hint helps
 - [ ] Add objects: with the two names swapped, one extra message says "Barrel.001 does not belong here"
 - [ ] UV unwrap: Smart UV Project fails on purpose, and the lesson says so
@@ -147,7 +146,7 @@ Checks nobody has done:
 
 For the owner to decide:
 
-- [ ] Push `blender-look` to main
+- [ ] Merge `claude/peaceful-tesla-30c405` into main
 - [ ] A licence (GPL-3.0-or-later was recommended)
 - [ ] Deploy the site, then put its address in `blearn.config.json` and build the extension again (the zip opens `http://localhost:3000` until then)
 - [ ] Should a level stay locked until the one before is passed? (all are open now)

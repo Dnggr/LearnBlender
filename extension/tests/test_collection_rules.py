@@ -357,6 +357,13 @@ class CollectionRuleTests(unittest.TestCase):
         self.assertEqual(self.failed(), {})
         self.assertTrue(self.get("Red Crate").visible_get())
 
+    def test_disabled_in_viewports(self):
+        self.sort()
+        self.get("Red Barrel").hide_viewport = True
+        self.assertEqual(
+            self.failed(), {"Shown": '"Red Barrel" is hidden: the screen on its line, Disable in Viewports, is off'}
+        )
+
     def test_object_hidden_on_its_own(self):
         self.sort()
         self.get("Red Barrel").hide_set(True)
