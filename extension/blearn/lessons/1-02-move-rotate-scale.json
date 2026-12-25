@@ -1,0 +1,557 @@
+{
+  "id": "1-02-move-rotate-scale",
+  "level": 1,
+  "order": 2,
+  "title": "Move, rotate and scale: a pile of crates",
+  "manual": "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/introduction.html",
+  "why": "Almost everything you do in Blender starts with putting an object in the right place, turning it and giving it the right size. A game level is built this way too: a few crates, moved, turned and resized, become a pile that a player can hide behind or climb.",
+  "goal": {
+    "model": "stack",
+    "caption": "A small pile: the yellow crate stands on the blue one, turned and at half its size, and the red crate stands close beside them."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Open Blender. A welcome picture may cover the middle of the window. Click beside it, and it goes away. The large area with the grid is the 3D viewport. There you see and change your models. The picture on this page already shows the three crates of this lesson, in grey. They have no orange line yet. You load them in step 4.",
+      "key": "Left Click",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "A new file has a grey cube in the middle of the grid. It would be in the way. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens on the right side of the viewport. It has a few tabs on its edge. N closes it too, so press N only once.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Click the Blearn tab on the edge of the sidebar. Pick this lesson from the list. Then press Load starter file. A red, a blue and a yellow crate appear in a row on the grid. Each has an orange line around it, because all three are selected. The line around the blue crate is lighter than the other two. That makes no difference here. The picture on this page shows them in grey: the red crate on the left, the blue one in the middle and the yellow one on the right.",
+      "key": "Left Click",
+      "model": "start",
+      "mode": "object",
+      "select": ["blue", "red", "yellow"],
+      "active": "blue"
+    },
+    {
+      "id": "s5",
+      "text": "Blender sends each key to the part of the window that is under the mouse. Your mouse is over the sidebar now, and most keys do nothing there. Move it back over the crates. Then press the full stop key on the numpad. The crates fill the view. No numpad? Choose View > Frame Selected in the menus at the top of the viewport.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "start",
+      "mode": "object",
+      "select": ["blue", "red", "yellow"],
+      "active": "blue"
+    },
+    {
+      "id": "s6",
+      "text": "What you do next happens to everything that is selected. That is still all three crates. Click the yellow crate, the one on the right. Now only the yellow crate has the orange line.",
+      "key": "Left Click",
+      "model": "start",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s7",
+      "text": "Keep the mouse over the viewport. Press G once and let go of the key. Now move the mouse. Don't hold a mouse button. The yellow crate follows the mouse. The move is now running, and Blender waits until you end it.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "model": "loose",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s8",
+      "text": "You can end a move in two ways. Enter or a left click keeps the new place. Esc or a right click cancels the move. Press Esc now. The crate jumps back to where it was.",
+      "key": "Esc",
+      "model": "start",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s9",
+      "text": "Now move the crate exactly. Blender has three directions. X runs along the red line on the grid. Y runs along the green line. Z goes straight up. Keep the mouse over the viewport. Press G, then Z. Type 1 and press Enter. The yellow crate rises 1 m and hangs in the air. 1 m is the height of one crate.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "model": "lifted",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s10",
+      "text": "The blue crate stands 2 m to the left, along the green line. Press G, then Y. Type -2 and press Enter. The minus sign sends the crate the other way along the line, here to the left. The yellow crate now stands on the blue one.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "model": "over",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s11",
+      "text": "R rotates, which means it turns things. Press R, then Z. Type 30 and press Enter. The crate turns 30 degrees and stays flat on the blue one. Don't leave out the Z. Without it, the crate turns around the line from your eye to the crate, and ends up tilted.",
+      "key": "R",
+      "menu": "Object > Transform > Rotate",
+      "model": "turned",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s12",
+      "text": "S scales, which means it makes things larger or smaller. Press S. Type 0.5 and press Enter. The crate is now half as big. The number multiplies, so 2 would make it twice as big. You need no X, Y or Z this time, because the crate should shrink in every direction. It shrinks towards its origin, the small orange dot. On these crates the dot is in the middle of the underside. So the crate still stands on the blue one.",
+      "key": "S",
+      "menu": "Object > Transform > Scale",
+      "model": "small",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s13",
+      "text": "Look at the sidebar and click the Item tab on its edge. If the sidebar is closed, move the mouse over the viewport and press N. The Item tab lists what you just did. Location says 1 m at Z. Rotation says 30° at Z. Scale says 0.500 three times. Dimensions is the real size of the crate: 0.5 m each way.",
+      "key": "Left Click",
+      "model": "small",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s14",
+      "text": "Scale 0.500 means that Blender still sees a crate of 1 m and shows it at half size. That causes trouble later. If you round its edges by 2 cm, for example, you get only 1 cm. So make the small size the real size. Move the mouse back over the crates. Press Ctrl + A and choose Scale in the menu that opens. The crate looks the same. But in the Item tab, Scale is now 1.000 and Dimensions is still 0.5 m. This is called applying the scale. Do it each time you resize an object with S.",
+      "key": "Ctrl + A",
+      "menu": "Object > Apply > Scale",
+      "model": "small",
+      "mode": "object",
+      "select": ["yellow"],
+      "active": "yellow"
+    },
+    {
+      "id": "s15",
+      "text": "Now the red crate, this time without keys. Click the red crate, the one on the left. The orange line moves to the red crate. The Item tab now shows the numbers of the red crate.",
+      "key": "Left Click",
+      "model": "small",
+      "mode": "object",
+      "select": ["red"],
+      "active": "red"
+    },
+    {
+      "id": "s16",
+      "text": "The column of buttons on the left side of the viewport is the toolbar. If you see no toolbar, move the mouse over the viewport and press T. Rest the mouse on a button and its name appears. Click the third button from the top, called Move. Three arrows appear on the red crate: red for X, green for Y and blue for Z.",
+      "key": "Left Click",
+      "menu": "Toolbar > Move",
+      "model": "small",
+      "mode": "object",
+      "select": ["red"],
+      "active": "red"
+    },
+    {
+      "id": "s17",
+      "text": "Put the mouse on the green arrow. Hold the left mouse button and pull the arrow a little towards the blue crate. Let go while there is still a gap between the two crates. The red crate slides along the green line and nowhere else. It doesn't have to be exact. The two buttons under Move are Rotate and Scale. They work the same way: you pull a coloured ring to turn, and a coloured handle to resize.",
+      "key": "Drag",
+      "model": "dragged",
+      "mode": "object",
+      "select": ["red"],
+      "active": "red"
+    },
+    {
+      "id": "s18",
+      "text": "Pulling is quick, but a number is exact. In the Item tab, find Location. Click the middle of the number at Y, and keep the mouse still while you click. Now you can type in it. Type -1.5 and press Enter. The red crate jumps to that place. The gap between it and the blue crate is now exactly 0.5 m.",
+      "key": "Left Click",
+      "menu": "Sidebar > Item > Location",
+      "model": "stack",
+      "mode": "object",
+      "select": ["red"],
+      "active": "red"
+    },
+    {
+      "id": "s19",
+      "text": "Click the top button of the toolbar, called Select Box. The arrows disappear, so you can't pull one by accident. Your practice pile is finished.",
+      "key": "Left Click",
+      "menu": "Toolbar > Select Box",
+      "model": "stack",
+      "mode": "object",
+      "select": ["red"],
+      "active": "red"
+    },
+    {
+      "id": "s20",
+      "text": "Look at your pile from another side. Put the mouse over the viewport, hold the middle mouse button and move the mouse. Then go on to Your turn and build a pile on your own.",
+      "key": "Middle Mouse",
+      "model": "stack",
+      "mode": "object",
+      "select": ["red"],
+      "active": "red"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "blue",
+      "label": "Blue crate",
+      "at": [0.46, 0, 0.5],
+      "also": [
+        [0, -0.46, 0.5],
+        [-0.46, 0, 0.5],
+        [0, 0.46, 0.5],
+        [0.45, -0.45, 1],
+        [0.45, 0.45, 1],
+        [-0.45, 0.45, 1],
+        [-0.45, -0.45, 1],
+        [0.45, -0.45, 0],
+        [0.45, 0.45, 0],
+        [-0.45, 0.45, 0],
+        [-0.45, -0.45, 0]
+      ],
+      "models": ["start"],
+      "faces": ["blue"],
+      "how": "This crate stays in the middle of the grid, where the red line and the green line cross. That place is 0 for X, Y and Z. The numbers of the other two crates are counted from there.",
+      "step": "s4"
+    },
+    {
+      "id": "red",
+      "label": "Red crate",
+      "at": [0, -2, 1],
+      "also": [
+        [0.46, -2, 0.5],
+        [0, -2.46, 0.5],
+        [-0.46, -2, 0.5],
+        [0, -1.54, 0.5],
+        [0.45, -2.45, 0],
+        [0.45, -1.55, 0],
+        [-0.45, -1.55, 0],
+        [-0.45, -2.45, 0]
+      ],
+      "models": ["start", "small"],
+      "faces": ["red"],
+      "how": "The red crate stands 2 m from the middle, on the left in Blender. Its Location says -2 m at Y. The minus sign tells you on which side of the middle it stands. It waits here until step 15.",
+      "step": "s15"
+    },
+    {
+      "id": "yellow",
+      "label": "Yellow crate",
+      "at": [0, 2, 1],
+      "also": [
+        [0.46, 2, 0.5],
+        [0, 2.46, 0.5],
+        [-0.46, 2, 0.5],
+        [0, 1.54, 0.5],
+        [0.45, 1.55, 0],
+        [0.45, 2.45, 0],
+        [-0.45, 2.45, 0],
+        [-0.45, 1.55, 0]
+      ],
+      "models": ["start"],
+      "faces": ["yellow"],
+      "make": [
+        { "text": "Click the yellow crate, the one on the right. Now only this one is selected.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
+        { "text": "Keep the mouse over the viewport and press G once. Move the mouse, and the crate follows it.", "keys": ["G"], "model": "loose", "main": true },
+        { "text": "Press Esc to cancel. The crate jumps back.", "keys": ["Esc"], "model": "start" }
+      ],
+      "how": "A move that you started runs until you end it. Enter or a left click keeps the new place. Esc or a right click puts the crate back, so you can try without risk.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "step": "s8"
+    },
+    {
+      "id": "loose",
+      "label": "Crate that follows the mouse",
+      "at": [0.4, 2.9, 1.35],
+      "also": [
+        [0.86, 2.9, 0.85],
+        [0.4, 2.44, 0.85],
+        [-0.06, 2.9, 0.85],
+        [0.4, 3.36, 0.85]
+      ],
+      "models": ["loose"],
+      "faces": ["yellow"],
+      "make": [
+        { "text": "Click the yellow crate, the one on the right. Now only this one is selected.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
+        { "text": "Keep the mouse over the viewport and press G once. Move the mouse without holding a button.", "keys": ["G"], "model": "loose", "main": true }
+      ],
+      "how": "G starts a move, and the crate then follows the mouse in every direction. Nothing is fixed yet. The crate stays loose until you keep the new place or cancel.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "step": "s7"
+    },
+    {
+      "id": "lifted",
+      "label": "Lifted crate",
+      "at": [0, 2, 2],
+      "also": [
+        [0.46, 2, 1.5],
+        [0, 2.46, 1.5],
+        [-0.46, 2, 1.5],
+        [0, 1.54, 1.5],
+        [0.45, 1.55, 1],
+        [0.45, 2.45, 1],
+        [-0.45, 2.45, 1],
+        [-0.45, 1.55, 1]
+      ],
+      "models": ["lifted"],
+      "faces": ["yellow"],
+      "make": [
+        { "text": "Click the yellow crate, the one on the right.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
+        { "text": "Press G, then Z, type 1 and press Enter.", "keys": ["G", "Z", "1", "Enter"], "model": "lifted", "main": true }
+      ],
+      "how": "G moves. Z allows only up and down. The number says how far, in metres.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "step": "s9"
+    },
+    {
+      "id": "over",
+      "label": "Crate on top",
+      "at": [0, 0, 2],
+      "also": [
+        [0.46, 0, 1.5],
+        [0, -0.46, 1.5],
+        [-0.46, 0, 1.5],
+        [0, 0.46, 1.5]
+      ],
+      "models": ["over"],
+      "faces": ["yellow"],
+      "make": [
+        { "text": "Click the yellow crate, the one on the right.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
+        { "text": "Press G, then Z, type 1 and press Enter.", "keys": ["G", "Z", "1", "Enter"], "model": "lifted" },
+        { "text": "Press G, then Y, type -2 with the minus sign and press Enter.", "keys": ["G", "Y", "-2", "Enter"], "model": "over", "main": true }
+      ],
+      "how": "Two short moves, each along one line, bring the crate exactly to its place. A number with a minus sign goes the other way along the same line.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "step": "s10"
+    },
+    {
+      "id": "turned",
+      "label": "Turned crate",
+      "at": [0, 0, 2],
+      "also": [
+        [0.398, 0.23, 1.5],
+        [-0.23, 0.398, 1.5],
+        [-0.398, -0.23, 1.5],
+        [0.23, -0.398, 1.5]
+      ],
+      "models": ["turned"],
+      "faces": ["yellow"],
+      "make": [
+        { "text": "Click the yellow crate, the one on the right.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
+        { "text": "Press G, then Z, type 1 and press Enter.", "keys": ["G", "Z", "1", "Enter"], "model": "lifted" },
+        { "text": "Press G, then Y, type -2 and press Enter.", "keys": ["G", "Y", "-2", "Enter"], "model": "over" },
+        { "text": "Press R, then Z, type 30 and press Enter.", "keys": ["R", "Z", "30", "Enter"], "model": "turned", "main": true }
+      ],
+      "how": "R rotates, and Z is the line it turns around: straight up through the crate. That is why the crate stays flat. The number is in degrees. 90 is a quarter turn and 360 is all the way round.",
+      "key": "R",
+      "menu": "Object > Transform > Rotate",
+      "step": "s11"
+    },
+    {
+      "id": "small",
+      "label": "Small crate",
+      "at": [0, 0, 1.5],
+      "also": [
+        [0.199, 0.115, 1.25],
+        [-0.115, 0.199, 1.25],
+        [-0.199, -0.115, 1.25],
+        [0.115, -0.199, 1.25]
+      ],
+      "models": ["small", "dragged", "stack"],
+      "faces": ["yellow"],
+      "make": [
+        { "text": "Click the yellow crate, the one on the right.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
+        { "text": "Press G, then Z, type 1 and press Enter. Press G, then Y, type -2 and press Enter.", "keys": ["G", "Z", "1", "Enter", "G", "Y", "-2", "Enter"], "model": "over" },
+        { "text": "Press R, then Z, type 30 and press Enter.", "keys": ["R", "Z", "30", "Enter"], "model": "turned" },
+        { "text": "Press S, type 0.5 and press Enter.", "keys": ["S", "0.5", "Enter"], "model": "small", "main": true },
+        { "text": "Press Ctrl + A and choose Scale. The crate looks the same.", "keys": ["Ctrl + A", "Scale"] }
+      ],
+      "how": "S multiplies the size, so 0.5 makes the crate half as big. Applying the scale makes that its real size. Scale goes back to 1 in the Item tab, and the crate keeps the size you see.",
+      "key": "S",
+      "menu": "Object > Transform > Scale",
+      "step": "s12"
+    },
+    {
+      "id": "beside",
+      "label": "Crate pulled closer",
+      "at": [0, -1.5, 1],
+      "also": [
+        [0.46, -1.5, 0.5],
+        [-0.46, -1.5, 0.5],
+        [0, -1.95, 1],
+        [0, -1.15, 1],
+        [0.48, -1.95, 0],
+        [-0.48, -1.95, 0],
+        [0.48, -1.15, 0],
+        [-0.48, -1.15, 0]
+      ],
+      "models": ["dragged", "stack"],
+      "faces": ["red"],
+      "make": [
+        { "text": "Click the red crate, the one on the left.", "keys": ["Click"], "select": ["red"], "active": "red" },
+        { "text": "Choose Move in the toolbar. Pull the green arrow a little towards the blue crate and let go.", "keys": ["Drag"], "model": "red_dragged", "main": true },
+        { "text": "In the Item tab, click the middle of the number at Location Y. Type -1.5 and press Enter.", "keys": ["Click", "-1.5", "Enter"], "model": "red_placed" }
+      ],
+      "how": "The arrow keeps the crate on one line while you judge the distance by eye. The number in the Item tab makes it exact. G, then Y does the same with keys. Use the way you like better.",
+      "menu": "Toolbar > Move",
+      "step": "s17"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You press G, R or S and nothing happens.",
+      "fix": "Blender sends keys to the part of the window under the mouse. Move the mouse over the crates, not over the sidebar, and press the key again. If it still does nothing, no crate is selected. Click one first."
+    },
+    {
+      "problem": "A crate sticks to your mouse, or keeps turning or changing its size.",
+      "fix": "A move, a turn or a resize is still running. Press Esc or click the right mouse button to cancel it, and the crate goes back to how it was. Or press Enter to keep it."
+    },
+    {
+      "problem": "All three crates moved, turned or changed size, and not only one.",
+      "fix": "All of them were selected, as they are right after you load the starter file. If it is still running, press Esc. If you already pressed Enter, move the mouse over the crates and press Ctrl + Z once. Then click the one crate you want and do it again."
+    },
+    {
+      "problem": "The crate went the wrong way.",
+      "fix": "You left out the axis key or the minus sign. If you type a number without X, Y or Z, the crate moves along X, the red line. If the move is still running, press Esc. If you already pressed Enter, move the mouse over the crates and press Ctrl + Z once. Then press G, then the axis key, and type the number."
+    },
+    {
+      "problem": "The crate is tilted and no longer stands flat.",
+      "fix": "You pressed R without Z. If it is still turning, press Esc. If you already pressed Enter, move the mouse over the crates and press Ctrl + Z once. Then press R, then Z, and type the number. You can also click the crate and type 0 for X and for Y under Rotation in the Item tab."
+    },
+    {
+      "problem": "The crate is much too large or too small.",
+      "fix": "S multiplies the size the crate has now. S with 0.5, done twice, gives a quarter of the size, not half. Press Ctrl + Z once if you just did it. Or click the crate and type the size you want in metres for X, Y and Z under Dimensions in the Item tab. Then move the mouse over the crates, press Ctrl + A and choose Scale."
+    },
+    {
+      "problem": "With the Move tool, the crate slid in some other direction and not along the arrow.",
+      "fix": "You pressed the mouse button beside the arrow and not on it. Then the crate moves freely. Move the mouse over the crates and press Ctrl + Z once. Put the mouse on the green arrow and try again."
+    },
+    {
+      "problem": "You clicked a number in the Item tab, and it changed before you typed anything.",
+      "fix": "You clicked one of the small arrows at the ends of the number, or you moved the mouse while you held the button. Both change the number a little. Press Ctrl + Z once. Then click the middle of the number and keep the mouse still."
+    },
+    {
+      "problem": "After Ctrl + A, the small orange dot is no longer under the crate.",
+      "fix": "You chose Location or All Transforms in the menu, and not Scale. Those two also move the origin to the middle of the grid. Move the mouse over the crates and press Ctrl + Z once. Then press Ctrl + A and choose Scale."
+    },
+    {
+      "problem": "You can't find the crates any more.",
+      "fix": "The view has moved away from them. Choose View > Frame All in the menus at the top of the viewport. It shows everything in the scene, also the camera and the light that a new file has. Then click a crate and choose View > Frame Selected to get close to it."
+    },
+    {
+      "problem": "The new crates are called Red Crate.001 and the like, and the check looks at the old ones.",
+      "fix": "You loaded the starter file twice into the same scene. Choose File > New > General, delete the grey cube and load the starter file once."
+    },
+    {
+      "problem": "There is no Blearn tab in the sidebar.",
+      "fix": "The Blearn extension is not installed yet. Open the Extension page of this site and follow the steps there."
+    }
+  ],
+  "exercise": "Now build another pile, without step-by-step help. Choose File > New > General. If Blender asks about saving, choose Don't Save. Click the grey cube and press Delete. Then press N, pick this lesson in the Blearn tab and load a fresh starter. This time the red crate is the base. Make it 1.5 m wide, deep and high. Put the blue crate on top of it, in the middle, and turn it 45 degrees. The blue crate keeps its size of 1 m. Make the yellow crate 0.5 m wide, deep and high. Stand it on the grid with one side flat against a side of the red crate, so that the two touch. Any side of the red crate will do. Apply the scale of each crate you resized. Then press Check my work in the Blearn tab, and press Send to site when every check passes.",
+  "exerciseModel": "pile",
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Red Crate exists",
+      "name": "Red Crate",
+      "hint": "The starter file has a crate with this name. Choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+    },
+    {
+      "rule": "object_exists",
+      "label": "An object named Blue Crate exists",
+      "name": "Blue Crate",
+      "hint": "The starter file has a crate with this name. Choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+    },
+    {
+      "rule": "object_exists",
+      "label": "An object named Yellow Crate exists",
+      "name": "Yellow Crate",
+      "hint": "The starter file has a crate with this name. Choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of the crates."
+    },
+    {
+      "rule": "box_size",
+      "label": "The red crate is 1.5 m wide, deep and high",
+      "name": "Red Crate",
+      "size": [1.5, 1.5, 1.5],
+      "hint": "Click the red crate and open the Item tab in the sidebar. If the crate is tilted, type 0 for X and for Y under Rotation. Then type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the crates, press Ctrl + A and choose Scale."
+    },
+    {
+      "rule": "box_size",
+      "label": "The blue crate is still 1 m wide, deep and high",
+      "name": "Blue Crate",
+      "size": [1, 1, 1],
+      "hint": "Did you resize all three crates at once? Click the blue crate and open the Item tab in the sidebar. If the crate is tilted, type 0 for X and for Y under Rotation. Then type 1 for X, for Y and for Z under Dimensions. Move the mouse over the crates, press Ctrl + A and choose Scale."
+    },
+    {
+      "rule": "box_size",
+      "label": "The yellow crate is 0.5 m wide, deep and high",
+      "name": "Yellow Crate",
+      "size": [0.5, 0.5, 0.5],
+      "hint": "Click the yellow crate and open the Item tab in the sidebar. If the crate is tilted, type 0 for X and for Y under Rotation. Then type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the crates, press Ctrl + A and choose Scale."
+    },
+    {
+      "rule": "stands_on",
+      "label": "The blue crate stands on the middle of the red crate",
+      "name": "Blue Crate",
+      "other": "Red Crate",
+      "hint": "First give both crates the right size, and 0 for X and for Y under Rotation in the Item tab. Click the red crate and read its Location there. Then click the blue crate. Under its Location, type the same X and Y as the red crate has, and for Z a number that is 1.5 higher. If that does not help, start again in a new file with a fresh starter."
+    },
+    {
+      "rule": "turned_from",
+      "label": "The blue crate is turned 45 degrees",
+      "name": "Blue Crate",
+      "other": "Red Crate",
+      "degrees": 45,
+      "hint": "Click the red crate and type 0 for X, for Y and for Z under Rotation in the Item tab. Then click the blue crate and type 0 for X, 0 for Y and 45 for Z under Rotation. With keys, you turn a crate with R, then Z, the number and Enter."
+    },
+    {
+      "rule": "stands_beside",
+      "label": "The yellow crate stands flat against a side of the red crate",
+      "name": "Yellow Crate",
+      "other": "Red Crate",
+      "hint": "First give both crates the right size, and 0 for X, for Y and for Z under Rotation in the Item tab. Click the red crate and read its Location there. Then click the yellow crate. Under its Location, type the same Y and Z as the red crate has, and for X a number that is 1 higher. If that does not help, start again in a new file with a fresh starter."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "The scale of the red crate is applied",
+      "name": "Red Crate",
+      "hint": "Click the red crate, keep the mouse over the viewport, press Ctrl + A and choose Scale (Object > Apply > Scale). The crate keeps its size."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "The scale of the blue crate is applied",
+      "name": "Blue Crate",
+      "hint": "Click the blue crate, keep the mouse over the viewport, press Ctrl + A and choose Scale (Object > Apply > Scale). The crate keeps its size."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "The scale of the yellow crate is applied",
+      "name": "Yellow Crate",
+      "hint": "Click the yellow crate, keep the mouse over the viewport, press Ctrl + A and choose Scale (Object > Apply > Scale). The crate keeps its size."
+    }
+  ],
+  "hints": ["Work on one crate at a time, and click it first so that only this one is selected. Start with the red crate, because the other two are placed on it and beside it.", "A crate is 1 m high at the start, and S multiplies. So 1.5 makes it 1.5 m and 0.5 makes it 0.5 m. The top of the red crate is then 1.5 m above the grid, and that is how far the blue crate goes up. For the yellow crate, add half the width of each crate: 0.75 m and 0.25 m. If its middle is 1 m from the middle of the red crate, the two just touch.", "Keep the mouse over the viewport. Click the red crate on the left: S, 1.5, Enter, then Ctrl + A and Scale. Click the blue crate: G, Z, 1.5, Enter. G, Y, -2, Enter. R, Z, 45, Enter. Click the yellow crate on the right: S, 0.5, Enter, then Ctrl + A and Scale. G, Y, -4, Enter. G, X, 1, Enter."],
+  "cards": [
+    { "q": "Move, rotate and scale: which keys?", "a": "G, R and S, with the mouse over the 3D viewport" },
+    { "q": "Move an object straight up by exactly 1 m", "a": "G, then Z, type 1 and press Enter" },
+    { "q": "How do you keep a move that is running, and how do you cancel it?", "a": "Enter or a left click keeps it. Esc or a right click cancels it." },
+    { "q": "What do the red, green and blue arrows of the Move tool stand for?", "a": "Red is X, green is Y and blue is Z, which is up" },
+    { "q": "Turn a crate without tilting it", "a": "R, then Z, type the degrees and press Enter" },
+    { "q": "What does S, 0.5 and Enter do?", "a": "It makes the selected object half as big as it is now. The number multiplies." },
+    { "q": "You resized an object with S. What do you do next?", "a": "Apply the scale: Ctrl + A, then Scale. The size stays and Scale goes back to 1." },
+    { "q": "Where do you read and type the exact place, turn and size of an object?", "a": "In the Item tab of the sidebar, which N opens and closes" },
+    { "q": "Scale and Dimensions in the Item tab: what is the difference?", "a": "Dimensions is the real size in metres. Scale is the number that the size is multiplied by, and 1 is normal." },
+    { "q": "A key does nothing in Blender. What do you check first?", "a": "Whether the mouse is over the 3D viewport" },
+    { "q": "Take back the last thing you did", "a": "Ctrl + Z (Edit > Undo)" }
+  ]
+}
