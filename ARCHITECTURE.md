@@ -135,6 +135,15 @@ Blender coordinates, in metres:
 - `build.json` has one group of faces for each crate (`blue`, `red`, `yellow`), and every shape has all three crates. The three groups are its `objects`, so a step outlines only the crates that are selected then. After Load starter file all three are, and the blue one is the active one. `loose` is the yellow crate while it follows the mouse, and `red_dragged` and `red_placed` are the red crate moved alone, for the part that shows it.
 - The steps end with `stack`, and the exercise asks for `pile`.
 
+## Crates and barrels for 1-04
+
+- The starter has six meshes on the grid: `Red Crate`, `Blue Crate` and `Yellow Crate`, the crate of 1-02, and `Red Barrel`, `Blue Barrel` and `Yellow Barrel`, the barrel of 1-03. They stand mixed up, so that neither the kinds nor the colours are together. Each has a material with its colour.
+- Load starter file puts them in the active collection. In a new file that is `Collection`.
+- `build.json` has one group of faces for each object, all six as its `objects`, and a paint with its colour for each (see Paints). `yard` is all six. `barrels_only` has the crates folded to the point they stand on, for the steps in which their collection is hidden.
+- A collection changes the Outliner and not the model, and the viewer does not draw the Outliner. So the steps about its lines are told in words, and the picture shows which objects are selected and which are hidden.
+- The steps sort by kind, into `Crates` and `Barrels`. The exercise sorts by colour, into `Red`, `Blue` and `Yellow`.
+- Blender has no window when the solution script runs, and most of the Outliner's operators need its drawn lines. New Collection runs there. A drag, the eye, the tick box and Select Objects are done on the data, and the script prints that list.
+
 ## Board, bookshelf and wall geometry for 2-05
 
 Blender coordinates, in metres:
@@ -335,6 +344,11 @@ What a tap does:
 - `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
+- The collection rules look only at the collections of the scene, which are the ones the Outliner lists. A collection that no scene has, as Ctrl + G makes, counts as missing, and `collection_exists` says that it is in the file.
+- `collection_holds` wants exactly the named objects directly in the collection, each in no other collection of the scene. An object in a collection inside it is not in it. Where the collection hangs does not matter: under the Scene Collection or inside `Collection`.
+- `collections_apart` fails when one of the named collections is inside another of them. `collections_shown` names the first thing that hides one: a missing tick on its own line, a closed eye on its line or on one above it, or an object's own eye. A tick is the collection's own, so one inside a collection without a tick can still be shown.
+- `no_parents` fails for an object that is the child of another, as a drop on an object in the Outliner makes it. `objects_exist` is `object_exists` for a whole starter file.
+- In a check, `collection` and `collections` name collections. While one is missing, the hint of every other check on it is left out, as for objects.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

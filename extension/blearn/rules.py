@@ -2747,7 +2747,9 @@ def collection_holds(context, collection: str, names: list[str]) -> Result:
                 "An object belongs in one collection only"
             )
     problems += [
-        f'"{obj.name}" is in "{collection}" and does not belong there' for obj in found.objects if obj.name not in names
+        f'"{name}" is in "{collection}" and does not belong there'
+        for name in sorted(obj.name for obj in found.objects)
+        if name not in names
     ]
     if not problems:
         return OK
