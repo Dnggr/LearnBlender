@@ -1,0 +1,539 @@
+{
+  "id": "3-05-texture-paint",
+  "level": 3,
+  "order": 5,
+  "title": "Texture painting: paint a shield",
+  "manual": "https://docs.blender.org/manual/en/5.2/sculpt_paint/texture_paint/introduction.html",
+  "why": "Not every picture comes from a file. The sign on a shield, dirt on a wall or a number on a door is something you paint yourself, right on the model. You see at once how it looks, and Blender puts the paint in the right place of the picture.",
+  "goal": {
+    "model": "cross",
+    "caption": "A shield with one painted picture on it. The iron, the wood and the cross are only colors."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "key": "Delete",
+      "model": "bare",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A round shield and a banner appear. This page shows only the shield. The banner is for Your turn. Both have a UV map already.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "bare",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Both models are selected now. Move the mouse back over them and click the shield. The outline round the banner goes away. You paint on the model you clicked last.",
+      "key": "Left Click",
+      "model": "bare",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Click Texture Paint in the row of names at the very top of the window. The window now has two large halves. The right half shows the model, and you can paint on it with the mouse. The left half shows the picture that the paint goes into. It is still empty, because there is no picture yet.",
+      "menu": "Texture Paint, in the row at the top of the window",
+      "model": "bare",
+      "mode": "paint"
+    },
+    {
+      "id": "s5",
+      "text": "Move the mouse over the right half and press 1 on the numpad to look at the shield from the front. No numpad? Choose View > Viewpoint > Front. Then turn the mouse wheel until the shield fills most of the right half.",
+      "key": "Numpad 1",
+      "menu": "View > Viewpoint > Front",
+      "model": "bare",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s6",
+      "text": "Click Texture Slots in the bar at the top of the right half. A small panel opens. A slot is a place for one picture. Press the + button there and choose Base Color. A window for the new picture opens.",
+      "menu": "Texture Slots > + > Base Color",
+      "model": "bare",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s7",
+      "text": "Double-click the field beside Name and type Shield paint. Then click the field beside Color, type 8A5A32 beside Hex and press Enter. Move the mouse out of the color picker and press OK. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it.",
+      "menu": "Texture Slots > + > Base Color",
+      "model": "wood",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s8",
+      "text": "Now the iron parts. Paint must not run onto the wood, so you cover the wood first. Keep the mouse over the shield and press 1 on the number row, not on the numpad. This switches on the paint mask. From now on, you can only paint on faces that are selected. Nothing is selected yet.",
+      "key": "1",
+      "model": "wood",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s9",
+      "text": "Put the mouse on the outer ring of the shield, the rim, and press L. The whole rim is selected, because L takes everything that hangs together.",
+      "key": "L",
+      "model": "wood",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s10",
+      "text": "Put the mouse on the round knob in the middle and press L again. It is called the boss. Now the rim and the boss are both selected.",
+      "key": "L",
+      "model": "wood",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s11",
+      "text": "Look at the column of tools at the left edge of the right half. Rest the mouse on a tool to see its name. Click Fill, the bucket. It gives everything one color with a single click. No tools there? Press T.",
+      "menu": "Tools at the left edge > Fill",
+      "model": "wood",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s12",
+      "text": "The bar at the top of the right half has two color fields side by side. Click the left one. Click the field beside Hex, type 5B6068 and press Enter. Move the mouse away, and the color picker closes.",
+      "key": "Enter",
+      "model": "wood",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s13",
+      "text": "Click the rim. The rim and the boss turn dark grey, like iron. The wood stays brown, because it is not selected.",
+      "key": "Left Click",
+      "model": "iron",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s14",
+      "text": "Next comes the wood. Press Alt + A, so that nothing is selected. Then put the mouse on the wood and press L.",
+      "key": "Alt + A, L",
+      "model": "iron",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s15",
+      "text": "Click the left color field again, type 9E2B25 beside Hex and press Enter. Move the mouse away and click the wood. The board turns red.",
+      "key": "Left Click",
+      "model": "red",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s16",
+      "text": "Now you paint by hand. Click Brush at the top of the tools. Then click the left color field, type E8DFC8 beside Hex and press Enter. That is the color of old linen.",
+      "menu": "Tools at the left edge > Brush",
+      "model": "red",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s17",
+      "text": "Keep the mouse over the shield and press F. A circle appears: the size of your brush. Move the mouse to make it larger or smaller, and click when it is about as wide as the iron rim. F always changes the size of a brush, in every mode of Blender that has one.",
+      "key": "F",
+      "model": "red",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s18",
+      "text": "A straight line is hard to draw by hand. Press Alt + E and choose Line. Now Blender draws a straight line from the point where you press the mouse button to the point where you let go.",
+      "key": "Alt + E",
+      "menu": "Stroke > Stroke Method > Line",
+      "model": "red",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s19",
+      "text": "Put the mouse on the upper end of the wood, just under the rim. Hold the left mouse button, drag straight down to the lower end and let go. A light stripe runs down the shield. The rim and the boss stay clean, although you drew right over them. That is what the mask is for.",
+      "key": "Drag",
+      "model": "stroke",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s20",
+      "text": "Draw the second stripe in the same way, from the left end of the wood to the right end. Not happy with a stripe? Press Ctrl + Z and draw it again.",
+      "key": "Drag",
+      "model": "cross",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s21",
+      "text": "Press 1 on the number row to switch the paint mask off. Then look at the left half of the window. It shows the picture, with the red circle and the cross in it. No picture there? Click the picture icon at the top of the left half and choose Shield paint. You can paint on this side too.",
+      "key": "1",
+      "model": "cross",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s22",
+      "text": "Your picture is only in the memory of the computer. Blender does not save it by itself. Look at the bar at the top of the right half again. Where Texture Slots was, it now says Shield paint. Click it and press Save All Images. The picture is now a part of the Blender file.",
+      "menu": "Shield paint > Save All Images",
+      "model": "cross",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s23",
+      "text": "Click Layout in the row at the top of the window. You are back in Object Mode. Press Ctrl + S to save the Blender file, and the picture is saved with it. Do both again after you paint more: first Save All Images, then Ctrl + S. Now go on to Your turn.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "cross",
+      "mode": "object"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "parts",
+      "label": "Rim",
+      "at": [0.318, -0.045, 0.868],
+      "also": [
+        [0, -0.045, 1.0],
+        [0.45, -0.045, 0.55],
+        [-0.45, -0.045, 0.55],
+        [0, -0.045, 0.1],
+        [-0.318, -0.045, 0.868],
+        [0.318, -0.045, 0.232],
+        [-0.318, -0.045, 0.232]
+      ],
+      "faces": ["rim"],
+      "models": ["bare", "wood"],
+      "how": "The rim is a part of its own. No edge joins it to the wood, so L takes the rim and nothing else. If you build a model from loose parts, you can paint each part without a mask drawn by hand.",
+      "step": "s9"
+    },
+    {
+      "id": "knob",
+      "label": "Boss",
+      "at": [0, -0.125, 0.55],
+      "faces": ["boss"],
+      "models": ["bare", "wood"],
+      "how": "The iron knob in the middle of a shield is called a boss. It protected the hand of the person who held the shield. Here it is a loose part too, so L selects it with one press.",
+      "step": "s10"
+    },
+    {
+      "id": "plain",
+      "label": "Board",
+      "at": [-0.2, -0.044, 0.75],
+      "also": [[0.2, -0.044, 0.35], [-0.2, -0.044, 0.35], [0.2, -0.044, 0.75]],
+      "faces": ["board"],
+      "models": ["bare"],
+      "how": "The board has no material yet. Its UV map is ready: the front is one large round piece, and the back is a small one, because nobody looks at it. More room on the map means a sharper picture."
+    },
+    {
+      "id": "slot",
+      "label": "First color",
+      "at": [-0.2, -0.044, 0.75],
+      "also": [[0.2, -0.044, 0.35], [-0.2, -0.044, 0.35], [0.2, -0.044, 0.75]],
+      "models": ["wood"],
+      "make": [
+        {
+          "text": "Click the shield, then click Texture Paint at the top of the window.",
+          "keys": ["Click"],
+          "model": "bare",
+          "mode": "paint",
+          "view": "front"
+        },
+        {
+          "text": "Click Texture Slots, press + and choose Base Color.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Type a name, pick a color and press OK.",
+          "keys": ["Enter"],
+          "model": "wood",
+          "main": true
+        }
+      ],
+      "how": "A brush needs a picture to paint on. A slot makes three things at once: a picture in this color, a material, and an Image Texture that is wired to Base Color. It is the same material that you made by hand in lesson 3-04.",
+      "step": "s7"
+    },
+    {
+      "id": "iron",
+      "label": "Iron rim",
+      "at": [0.318, -0.045, 0.868],
+      "also": [
+        [0, -0.045, 1.0],
+        [0.45, -0.045, 0.55],
+        [-0.45, -0.045, 0.55],
+        [0, -0.045, 0.1],
+        [-0.318, -0.045, 0.868],
+        [0.318, -0.045, 0.232],
+        [-0.318, -0.045, 0.232]
+      ],
+      "models": ["iron", "red", "stroke", "cross"],
+      "make": [
+        {
+          "text": "Click the shield, then click Texture Paint at the top of the window.",
+          "keys": ["Click"],
+          "model": "wood",
+          "mode": "paint",
+          "view": "front"
+        },
+        {
+          "text": "Press 1 for the paint mask. Put the mouse on the rim and press L, then on the boss and press L.",
+          "keys": ["1", "L", "L"]
+        },
+        {
+          "text": "Click Fill and pick a dark grey in the left color field.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Click the rim.",
+          "keys": ["Click"],
+          "model": "iron",
+          "main": true
+        }
+      ],
+      "how": "Fill colors every selected face with one click. That is faster than a brush, and it leaves no gaps. Start a painting with large areas of plain color, and add the small things later.",
+      "step": "s13"
+    },
+    {
+      "id": "red",
+      "label": "Red board",
+      "at": [-0.2, -0.044, 0.75],
+      "also": [[0.2, -0.044, 0.35], [-0.2, -0.044, 0.35], [0.2, -0.044, 0.75]],
+      "models": ["red", "stroke", "cross"],
+      "make": [
+        {
+          "text": "Start in Texture Paint with the mask on. Press Alt + A, so that nothing is selected.",
+          "keys": ["Alt + A"],
+          "model": "iron",
+          "mode": "paint",
+          "view": "front"
+        },
+        {
+          "text": "Put the mouse on the wood and press L.",
+          "keys": ["L"]
+        },
+        {
+          "text": "Click Fill, pick a red in the left color field and click the wood.",
+          "keys": ["Click"],
+          "model": "red",
+          "main": true
+        }
+      ],
+      "how": "The brown is gone. A picture has only one layer, so new paint takes the place of the old one. Painters of game models work from back to front for this reason: the ground color first, the sign on top of it last.",
+      "step": "s15"
+    },
+    {
+      "id": "down",
+      "label": "First stripe",
+      "at": [0, -0.0425, 0.85],
+      "also": [[0, -0.0475, 0.75], [0, -0.0475, 0.35], [0, -0.0425, 0.25]],
+      "models": ["stroke", "cross"],
+      "make": [
+        {
+          "text": "Start in Texture Paint. Click Brush and pick a light color.",
+          "keys": ["Click"],
+          "model": "red",
+          "mode": "paint",
+          "view": "front"
+        },
+        {
+          "text": "Press F, move the mouse and click to set the size.",
+          "keys": ["F", "Click"]
+        },
+        {
+          "text": "Press Alt + E and choose Line.",
+          "keys": ["Alt + E"]
+        },
+        {
+          "text": "Drag from the top of the wood to the bottom.",
+          "keys": ["Drag"],
+          "model": "stroke",
+          "main": true
+        }
+      ],
+      "how": "With Line, only the two ends of your movement count, so your hand can shake on the way. For normal strokes, press Alt + E and choose Space.",
+      "key": "Alt + E",
+      "step": "s19"
+    },
+    {
+      "id": "across",
+      "label": "Second stripe",
+      "at": [0.3, -0.0425, 0.55],
+      "also": [[0.2, -0.0475, 0.55], [-0.2, -0.0475, 0.55], [-0.3, -0.0425, 0.55]],
+      "models": ["cross"],
+      "make": [
+        {
+          "text": "Start in Texture Paint with the stroke method Line and a light color.",
+          "keys": ["Alt + E"],
+          "model": "stroke",
+          "mode": "paint",
+          "view": "front"
+        },
+        {
+          "text": "Drag from the left end of the wood to the right end.",
+          "keys": ["Drag"],
+          "model": "cross",
+          "main": true
+        }
+      ],
+      "how": "A simple sign in two strong colors can be seen from far away. That is why real shields and banners had such signs, and why games use them to show who is on which side.",
+      "step": "s20"
+    },
+    {
+      "id": "clean",
+      "label": "Clean boss",
+      "at": [0, -0.125, 0.55],
+      "models": ["stroke", "cross"],
+      "how": "The stripes run right over the boss, and it has no paint on it. It was not selected, so the mask kept the brush away. Without the mask you would have to paint it grey again.",
+      "step": "s21"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You drag over the model and no paint appears.",
+      "fix": "Most often the paint mask is on and nothing is selected. Press 1 on the number row to switch it off, or put the mouse on the part and press L. If the mask is off, look at the bar at the top of the right half: does it still say Texture Slots? Then there is no picture yet. Click it, press + and choose Base Color."
+    },
+    {
+      "problem": "You press 1 and the view turns, or nothing changes.",
+      "fix": "There are two keys with a 1. The one on the numpad turns the view to the front. The one on the number row switches the paint mask on and off."
+    },
+    {
+      "problem": "Fill colored the whole shield.",
+      "fix": "The paint mask was off. Press Ctrl + Z. Press 1 on the number row, put the mouse on the part you want and press L. Then click it with Fill again."
+    },
+    {
+      "problem": "Fill also changed the part you painted before.",
+      "fix": "That part was still selected. Press Ctrl + Z, then Alt + A. Now select only the part you want with L."
+    },
+    {
+      "problem": "The new color is lighter or darker than the one you typed.",
+      "fix": "Look at Strength in the bar at the top of the right half. Below 1, a brush mixes its color with what is there already. Set it to 1."
+    },
+    {
+      "problem": "The brush draws straight lines, and you want to paint freely.",
+      "fix": "Press Alt + E and choose Space. That is the normal way: the paint follows the mouse."
+    },
+    {
+      "problem": "You opened the file the next day, and the paint is gone.",
+      "fix": "The Blender file was saved, but the picture was not. Blender can't bring it back. After every painting, click the name of the picture in the bar at the top of the right half and press Save All Images. Then press Ctrl + S."
+    },
+    {
+      "problem": "In Layout the shield is grey.",
+      "fix": "You are in Solid view, which leaves pictures out. Move the mouse over the viewport, press Z and click Material Preview."
+    },
+    {
+      "problem": "The new paint shows up on another part of the model too.",
+      "fix": "In the UV map, two parts lie on top of each other, so they share the same place in the picture. The models of this lesson have a clean map. For your own models, unwrap them first, as in lesson 3-03."
+    },
+    {
+      "problem": "The edges of your strokes look like small steps.",
+      "fix": "The picture has too few pixels for this model, or the part is very small on the UV map. Use a picture of 2048 by 2048, or give the part more room on the map."
+    },
+    {
+      "problem": "You loaded the starter file twice, and the check looks at the wrong banner.",
+      "fix": "The second banner is called Banner.001, and the check looks for Banner. Click Layout. Look at the list of names at the top right of the window. Double-click Banner there, type Old banner and press Enter. Then double-click Banner.001, type Banner and press Enter."
+    }
+  ],
+  "exercise": "Now paint the banner, without step-by-step help. It is the banner that came with the shield. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the banner first, so that you paint on the banner. Give it a picture of its own, not the one of the shield. Choose a strong color for the cloth. Then paint a sign on it in a second color: a cross, a sun, a letter, whatever you like. The sign must be large enough to be seen from far away, so it must cover 5% of the banner or more. Two colors that look nearly the same do not count. Then save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exerciseModel": "banner",
+  "starter": "starter.blend",
+  "exerciseContinues": true,
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Banner exists",
+      "name": "Banner",
+      "mesh": true,
+      "hint": "In Object Mode, click your banner, press F2, type Banner with a capital B and press Enter. If the banner is gone, load the starter file again."
+    },
+    {
+      "rule": "corners_in_place",
+      "label": "It is still the banner from the starter file",
+      "name": "Banner",
+      "places": [[-0.3, 0, 0.05], [0.3, 0, 0.05], [0, 0, 0.27], [-0.3, 0, 1.25], [0.3, 0, 1.25], [0, 0, 1.25]],
+      "hint": "Paint never moves a corner of the model. Name this object Old banner. Then load the starter file again and paint the new banner."
+    },
+    {
+      "rule": "image_on_color",
+      "label": "A painted picture gives the banner its color",
+      "name": "Banner",
+      "hint": "In Layout, click the banner. Click Texture Paint at the top of the window. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Pick a color and press OK. Then paint on the banner."
+    },
+    {
+      "rule": "image_own",
+      "label": "The banner has a picture of its own",
+      "name": "Banner",
+      "hint": "The banner uses the same material or the same picture as another model, so paint on one shows on the other. Click the banner in Layout and open the Material tab. Press the X beside the name of the material. Then go to Texture Paint, click Texture Slots, press + and choose Base Color."
+    },
+    {
+      "rule": "painted_colors",
+      "label": "Two colors can be seen on the banner",
+      "name": "Banner",
+      "colors": 2,
+      "at_least": 0.05,
+      "hint": "Go to Texture Paint and click Brush at the top of the tools. Pick a color that is very different from the cloth. Press F to make the brush larger, and paint a large sign in the middle of the banner. If no paint appears, press 1 on the number row to switch the paint mask off."
+    },
+    {
+      "rule": "image_kept",
+      "label": "The picture is saved",
+      "name": "Banner",
+      "hint": "In Texture Paint, click the name of the picture in the bar at the top of the right half and press Save All Images. Do this again after every new stroke."
+    }
+  ],
+  "hints": [
+    "It is the same work as on the shield, only with one part instead of three. First the picture with the color of the cloth, then the sign, then save the picture. You need no mask.",
+    "In Layout, click the banner and go to Texture Paint. Make a new slot for Base Color and pick the color of the cloth right there, in the window that opens. Take the Brush tool, a very different color and a large brush. With Alt + E and Line you get straight stripes. Do not forget Save All Images.",
+    "Click Layout and click the banner. Click Texture Paint. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex, press Enter, and press OK. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex and press Enter. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
+  ],
+  "cards": [
+    {
+      "q": "Where do you paint on a model?",
+      "a": "In Texture Paint, one of the names at the top of the window"
+    },
+    {
+      "q": "What does a model need before you can paint on it?",
+      "a": "A UV map, and a picture to paint into: Texture Slots > + > Base Color"
+    },
+    {
+      "q": "How do you change the size of a brush?",
+      "a": "F, move the mouse, click"
+    },
+    {
+      "q": "Which tool colors a whole part with one click?",
+      "a": "Fill"
+    },
+    {
+      "q": "What does the paint mask do?",
+      "a": "You can only paint on faces that are selected"
+    },
+    {
+      "q": "How do you switch the paint mask on and off?",
+      "a": "1 on the number row, in Texture Paint"
+    },
+    {
+      "q": "The mask is on. How do you select a whole loose part?",
+      "a": "Put the mouse on it and press L"
+    },
+    {
+      "q": "How do you paint a straight line?",
+      "a": "Alt + E > Line, then drag from one end to the other"
+    },
+    {
+      "q": "How do you save what you painted?",
+      "a": "Save All Images, then Ctrl + S for the Blender file"
+    },
+    {
+      "q": "You drag and no paint appears. What is the most common reason?",
+      "a": "The paint mask is on, and nothing is selected"
+    },
+    {
+      "q": "In which order do you paint?",
+      "a": "Large plain areas first, small things on top of them last"
+    }
+  ]
+}

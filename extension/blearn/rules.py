@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from typing import NamedTuple
 
 import bmesh
+import bpy
 import numpy
 from mathutils import Matrix, Vector
 from mathutils.geometry import box_fit_2d, convex_hull_2d, intersect_line_line, intersect_ray_tri
@@ -4611,7 +4612,7 @@ def _image_problem(obj, node, picture: list[str] | None = None) -> str:
     if image is None:
         return "The Image Texture has no picture in it yet"
     if image.source == "GENERATED" and not image.is_dirty and not image.packed_file:
-        return f'"{image.name}" is a new picture that Blender made, not one from a file'
+        return f'"{image.name}" is a new picture, and nothing is painted on it yet'
     if not all(image.size):
         return f'Blender can\'t find the file of the picture "{image.name}"'
     if picture is not None and not _shows(image, picture):
@@ -4673,3 +4674,131 @@ def _is_whole_square(corners: list, tolerance: float) -> bool:
     return all(
         abs(ax - bx) + abs(ay - by) == 1 for (ax, ay), (bx, by) in zip(places, (*places[1:], places[0]))
     ) and len(set(places)) == 4
+
+
+# A picture that the learner painted or baked, for lessons 3-05 to 3-07.
+
+
+def image_own(context, name: str) -> Result:
+    """The picture on the object must not be on another object of the scene too."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        image, problem = _picture_on(obj, bm)
+        if problem:
+            return False, problem
+        for other in context.scene.objects:
+            if other is obj or other.type != "MESH":
+                continue
+            for slot in other.material_slots:
+                if slot.material and slot.material.node_tree and _uses_image(slot.material.node_tree, image):
+                    return False, f'"{other.name}" uses the picture "{image.name}" too'
+        return OK
+
+
+def image_kept(context, name: str) -> Result:
+    """The picture on the object must be stored: packed into the Blender file, or in a file of its own, as it is now."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        image, problem = _picture_on(obj, bm)
+        if problem:
+            return False, problem
+        if image.is_dirty:
+            return False, f'The picture "{image.name}" has changes that are not saved'
+        if not image.packed_file and not os.path.isfile(bpy.path.abspath(image.filepath, library=image.library)):
+            return False, f'The picture "{image.name}" is not saved'
+        return OK
+
+
+def painted_colors(context, name: str, colors: int = 2, at_least: float = 0.05) -> Result:
+    """The picture must show at least `colors` different colours on the object, each on `at_least` this share of it.
+
+    Read where the faces lie in the UV map, so what is painted beside them does not count. Colours that
+    look nearly alike are one.
+    """
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+        if failure:
+            return failure
+        image, problem = _picture_on(obj, bm)
+        if problem:
+            return False, problem
+        shares = _color_shares(_colors_on(image, bm, uvs))
+        enough = [share for share in shares if share >= at_least]
+        if len(enough) >= colors:
+            return OK
+        if len(shares) == 1 or shares[0] > 0.995:
+            return False, f'"{name}" has only one color'
+        if len(enough) < 2:
+            return False, f"One color covers {shares[0]:.0%} of \"{name}\". A second one must cover {at_least:.0%} or more"
+        return False, f'"{name}" has {len(enough)} colors that cover {at_least:.0%} or more of it, needs {colors}'
+
+
+RULES |= {
+    "image_own": image_own,
+    "image_kept": image_kept,
+    "painted_colors": painted_colors,
+}
+
+
+def _picture_on(obj, bm) -> tuple:
+    """The image that gives the object its colour, or why there is none: (image, problem)."""
+    tree, shaders, problem = _surface(obj, bm)
+    if problem:
+        return None, problem
+    nodes = [node for shader in shaders for node in _nodes_behind(_colour_input(shader)) if node.bl_idname == "ShaderNodeTexImage"]
+    if not nodes:
+        return None, _where_the_texture_goes(tree, shaders)
+    problem = _image_problem(obj, nodes[0])
+    return (None, problem) if problem else (nodes[0].image, "")
+
+
+def _uses_image(tree, image) -> bool:
+    return any(
+        getattr(node, "image", None) == image or (node.bl_idname == "ShaderNodeGroup" and node.node_tree and _uses_image(node.node_tree, image))
+        for node in tree.nodes
+    )
+
+
+def _colors_on(image, bm, uvs: dict, points: int = 4000):
+    """The colours of the image at about this many points, spread evenly over the surface: one row of three each."""
+    width, height = image.size
+    values = numpy.empty(width * height * image.channels, dtype=numpy.float32)
+    image.pixels.foreach_get(values)
+    values = values.reshape(height, width, image.channels)
+    if image.is_float:
+        values = numpy.where(values <= 0.0031308, values * 12.92, 1.055 * numpy.maximum(values, 0) ** (1 / 2.4) - 0.055)
+    solid, flat = [], []
+    for loops in bm.calc_loop_triangles():
+        a, b, c = (loop.vert.co for loop in loops)
+        solid.append((b - a).cross(c - a).length)
+        corners = uvs[loops[0].face]
+        at = {loop: uv for loop, uv in zip(loops[0].face.loops, corners)}
+        flat.append([tuple(at[loop]) for loop in loops])
+    share = numpy.cumsum(solid) / sum(solid)
+    steps = (numpy.arange(points) + 0.5) / points
+    chosen = numpy.array(flat)[numpy.minimum(numpy.searchsorted(share, steps), len(flat) - 1)]
+    # Two rows of numbers that fill the square evenly and are the same on every run.
+    one, two = (numpy.arange(points) * 0.7548776662) % 1, (numpy.arange(points) * 0.5698402910) % 1
+    over = one + two > 1
+    one, two = numpy.where(over, 1 - one, one), numpy.where(over, 1 - two, two)
+    places = chosen[:, 0] + (chosen[:, 1] - chosen[:, 0]) * one[:, None] + (chosen[:, 2] - chosen[:, 0]) * two[:, None]
+    columns = numpy.floor((places[:, 0] % 1) * width).astype(int) % width
+    rows = numpy.floor((places[:, 1] % 1) * height).astype(int) % height
+    found = values[rows, columns]
+    return found[:, :3] if image.channels >= 3 else numpy.repeat(found[:, :1], 3, axis=1)
+
+
+def _color_shares(colors, alike: float = 0.15) -> list[float]:
+    """How much each different colour covers, from the most to the least. Colours closer than `alike` count as one."""
+    left, shares = colors, []
+    while len(left) and len(shares) < 20:
+        rough = numpy.rint(left * 15).astype(int)
+        kinds, numbers, counts = numpy.unique(rough, axis=0, return_inverse=True, return_counts=True)
+        most = left[numbers.reshape(-1) == counts.argmax()].mean(axis=0)
+        near = numpy.abs(left - most).max(axis=1) <= alike
+        if not near.any():
+            break
+        shares.append(float(near.sum()) / len(colors))
+        left = left[~near]
+    return sorted(shares, reverse=True)

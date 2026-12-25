@@ -22,7 +22,8 @@ const MAX_ACTIONS = 5;
 /** What a shape or a group of faces in a build.json can be called. */
 const isShapeName = (value) => isText(value) && /^[a-z0-9_]+$/.test(value);
 /** The modes a step or an action can be in. */
-const MODES = ["object", "edit"];
+const MODES = ["object", "edit", "paint"];
+const MODE_NAMES = { object: "Object Mode", edit: "Edit Mode", paint: "Texture Paint" };
 /** What a click can select in Edit Mode. */
 const SELECT_MODES = ["vertex", "edge", "face"];
 /** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
@@ -527,12 +528,14 @@ export function validateLessonBuild(lesson, build) {
     requireShape(step.model, `${where}model`);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
-    if (step.selectMode !== undefined && step.mode === "object") problems.push(`${where}selectMode has no meaning in Object Mode`);
+    if (step.selectMode !== undefined && ["object", "paint"].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
-    if (step.mode === "edit" && step.active !== undefined) problems.push(`${where}active has no meaning in Edit Mode`);
+    if (["edit", "paint"].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
     if (step.mode === "object") requireObjects(step, where, "");
     if (step.select === undefined) continue;
-    if (step.mode === "object") {
+    if (step.mode === "paint") {
+      problems.push(`${where}select has no meaning in Texture Paint`);
+    } else if (step.mode === "object") {
       if (!build.objects) problems.push(`${where}select has no meaning in Object Mode, because build.json names no objects`);
     } else {
       requireSelection(step.select, `${where}select`, step.selectMode);
@@ -562,7 +565,8 @@ export function validateLessonBuild(lesson, build) {
       select = action.select ?? select;
       // A selection that is kept may not turn into a modifier's part in another shape either.
       if (action.model !== undefined || action.select !== undefined) refuseMade(select, `${where}make[${index}].select`, model);
-      if (action.selectMode !== undefined && mode === "object") problems.push(`${where}make[${index}].selectMode has no meaning in Object Mode`);
+      if (action.selectMode !== undefined && mode !== "edit") problems.push(`${where}make[${index}].selectMode has no meaning in ${MODE_NAMES[mode]}`);
+      if (action.select?.length && mode === "paint") problems.push(`${where}make[${index}].select has no meaning in Texture Paint`);
       if (usesSelectModes && selectMode === undefined && mode === "edit" && !toldMissing) {
         problems.push(`${where}make[${index}].${missing}`);
         toldMissing = true;
@@ -573,7 +577,7 @@ export function validateLessonBuild(lesson, build) {
       }
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
       requireCloseup(action.closeup, `${where}make[${index}].`, true);
-      if (mode === "edit" && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in Edit Mode`);
+      if (mode !== "object" && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in ${MODE_NAMES[mode]}`);
       if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");
       if (action.select !== undefined && !(mode === "object" && build.objects)) requireSelection(action.select, `${where}make[${index}].select`, selectMode);
     });

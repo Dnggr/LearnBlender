@@ -1,7 +1,7 @@
 import { modelForStep } from "./hotspots";
 import type { Lesson } from "./lessons";
 
-export type Mode = "object" | "edit";
+export type Mode = "object" | "edit" | "paint";
 /** What a click selects in Edit Mode: the 1, 2 and 3 keys. */
 export type SelectMode = "vertex" | "edge" | "face";
 /** Where the camera is. "front", "right" and "top" look straight at that side, as Blender's Numpad 1, 3 and 7 do. */
