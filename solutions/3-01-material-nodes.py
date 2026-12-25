@@ -134,11 +134,18 @@ def hex_code(color) -> str:
     return "#" + "".join(f"{round(value * 255):02X}" for value in channels)
 
 
-def press_new(obj, name="Material.001"):
-    """The New button: a new material in the slot that is chosen, or in a new one."""
+def press_new(obj, name=None):
+    """The New button: Blender's own operator, then the new material in the slot that is chosen, or in a new one."""
     click(obj)
-    material = bpy.data.materials.new(name)
+    before = set(bpy.data.materials)
+    if bpy.ops.material.new() != {"FINISHED"}:
+        common.fail("the New button did nothing")
+    (material,) = set(bpy.data.materials) - before
+    # Without the button, the operator keeps a user of its own. The button gives that one to the slot.
+    material.user_clear()
     obj.active_material = material
+    if name:
+        material.name = name
     return material
 
 
@@ -208,120 +215,88 @@ def wooden_crate(**settings):
     return crate, make_wood(crate, **settings)
 
 
-def follow_steps(brazier):
-    """Do the steps that change the material. Yields the number of each one just before doing it."""
-    yield 6
-    material = press_new(brazier)
-    yield 7
-    material.name = "Old iron"
-    yield 8
-    shader = node_of(material, PRINCIPLED)
-    shader.inputs["Base Color"].default_value = linear("#7A7D82")
-    yield 9
-    shader.inputs["Metallic"].default_value = 1
-    yield 10
-    shader.inputs["Roughness"].default_value = 0.2
-    yield 15
-    noise = add_node(material, NOISE)
-    yield 16
-    wire(material, noise, "Color", shader, "Base Color")
-    yield 17
-    ramp = add_node(material, RAMP)
-    drop_on_wire(material, ramp, shader, "Base Color")
-    yield 18
-    set_stop(ramp, 0, position=0.45)
-    yield 19
-    set_stop(ramp, 1, position=0.55)
-    yield 20
-    set_stop(ramp, 1, "#B5602D")
-    yield 21
-    set_stop(ramp, 0, "#3C3F45")
-    yield 22
-    noise.inputs["Scale"].default_value = 3
-
-
 def make_iron(brazier):
-    for _step in follow_steps(brazier):
-        pass
+    """The steps that change the material, in their order. The ids are those of the lesson's steps."""
+    material = press_new(brazier)  # s7
+    material.name = "Old iron"  # s8
+    shader = node_of(material, PRINCIPLED)
+    shader.inputs["Base Color"].default_value = linear("#7A7D82")  # s9, s10
+    shader.inputs["Metallic"].default_value = 1  # s11
+    shader.inputs["Roughness"].default_value = 0.2  # s12
+    noise = add_node(material, NOISE)  # s18, s19
+    wire(material, noise, "Color", shader, "Base Color")  # s20
+    ramp = add_node(material, RAMP)  # s21
+    drop_on_wire(material, ramp, shader, "Base Color")  # s22
+    set_stop(ramp, 0, position=0.45)  # s24
+    set_stop(ramp, 1, position=0.55)  # s26
+    set_stop(ramp, 1, "#B5602D")  # s27, s28
+    set_stop(ramp, 0, "#3C3F45")  # s30, s31
+    noise.inputs["Scale"].default_value = 3  # s32
+    return material
 
 
-# The data for the picture: what the lesson says about its materials is what Blender has.
+# What a material is, to compare two of them.
 
 
-def described(material, boxes: dict) -> dict:
-    """A material in the form the lesson uses for the picture."""
-    names = {box["type"]: name for name, box in boxes.items()}
-    nodes = {node.name: names[node.bl_idname] for node in material.node_tree.nodes}
+def described(material) -> dict:
+    """The nodes of a material, their wires, the values that no wire replaces and the stops of its ramps."""
     values = {}
     for node in material.node_tree.nodes:
-        name = nodes[node.name]
-        for socket in boxes[name]["inputs"]:
-            found = node.inputs[socket]
-            if found.is_linked or not hasattr(found, "default_value"):
-                continue
-            value = found.default_value
-            values[f"{name}.{socket}"] = hex_code(value) if found.type == "RGBA" else round(value, 4)
+        for socket in node.inputs:
+            if socket.enabled and not socket.is_linked and socket.type in ("VALUE", "RGBA"):
+                value = socket.default_value
+                values[f"{node.bl_label}.{socket.name}"] = hex_code(value) if socket.type == "RGBA" else round(value, 4)
         if node.bl_idname == RAMP:
-            values.pop(f"{name}.Factor", None)
-            values[f"{name}.stops"] = [[round(stop.position, 4), hex_code(stop.color)] for stop in node.color_ramp.elements]
-        if node.bl_idname == WAVE:
-            values[f"{name}.Bands Direction"] = node.bands_direction
+            values[f"{node.bl_label}.stops"] = [(round(stop.position, 4), hex_code(stop.color)) for stop in node.color_ramp.elements]
     return {
-        "name": material.name,
-        "boxes": sorted(nodes.values()),
+        "nodes": sorted(node.bl_label for node in material.node_tree.nodes),
         "wires": sorted(
-            [f"{nodes[found.from_node.name]}.{found.from_socket.name}", f"{nodes[found.to_node.name]}.{found.to_socket.name}"]
+            (found.from_node.bl_label, found.from_socket.name, found.to_node.bl_label, found.to_socket.name)
             for found in material.node_tree.links
         ),
         "values": values,
     }
 
 
-def compare(what, said, material, boxes):
-    found = described(material, boxes)
-    said = {**said, "boxes": sorted(said["boxes"]), "wires": sorted(said["wires"])}
-    if said != found:
-        common.fail(f"{what}: the lesson says\n  {said}\nand Blender has\n  {found}")
+def compare(what, wanted: dict, material):
+    found = described(material)
+    if wanted != found:
+        common.fail(f"{what}: expected\n  {wanted}\nand Blender has\n  {found}")
 
 
-def prove_materials(lesson) -> list[str]:
-    """Every step's `materials` are what Blender has after that step, and the boxes are Blender's own nodes."""
-    boxes = lesson["nodeBoxes"]
-    brazier, crate = build_starter()
-    test = bpy.data.materials.new("Boxes")
-    for name, box in boxes.items():
-        node = add_node(test, box["type"])
-        for sockets, wanted in ((node.inputs, box["inputs"]), (node.outputs, box["outputs"])):
-            missing = [socket for socket in wanted if not any(found.name == socket and found.enabled for found in sockets)]
-            if missing:
-                common.fail(f"{box['title']} has no {missing}")
-        if node.bl_label != box["title"]:
-            common.fail(f"{name} is called {node.bl_label} in Blender, not {box['title']}")
-
-    steps = follow_steps(brazier)
-    upcoming, seen = next(steps), []
-    for number, step in enumerate(lesson["steps"], 1):
-        if number == upcoming:
-            upcoming = next(steps, None)
-        said = step.get("materials", [])
-        if len(said) != len(brazier.data.materials):
-            common.fail(f"step s{number} shows {len(said)} materials, Blender has {len(brazier.data.materials)}")
-        if said:
-            compare(f"step s{number}", said[0], brazier.active_material, boxes)
-            seen.append(said[0])
-    if upcoming is not None:
-        common.fail(f"the lesson has no step s{upcoming}")
-    compare("the goal", lesson["goal"]["materials"][0], brazier.active_material, boxes)
-    # A part of the animation shows a state that a step has too.
-    actions = [action for spot in lesson["hotspots"] for action in spot.get("make", []) if "materials" in action]
-    for action in actions:
-        if action["materials"][0] not in seen:
-            common.fail(f"an action shows a material that no step has: {action['text']}")
-    compare("the exercise", lesson["exerciseMaterials"][0], make_wood(crate), boxes)
-    return [
-        f"the materials of {len(seen)} steps, the goal and the exercise are what Blender has",
-        f"the materials of {len(actions)} actions are those of a step",
-    ]
+def prove_steps(lesson) -> list[str]:
+    """The steps leave the material that the lesson describes, and each step that make_iron names is there."""
+    brazier, _crate = build_starter()
+    material = make_iron(brazier)
+    wanted = {
+        "nodes": ["Color Ramp", "Material Output", "Noise Texture", "Principled BSDF"],
+        "wires": [
+            ("Color Ramp", "Color", "Principled BSDF", "Base Color"),
+            ("Noise Texture", "Color", "Color Ramp", "Factor"),
+            ("Principled BSDF", "BSDF", "Material Output", "Surface"),
+        ],
+    }
+    found = described(material)
+    if {key: found[key] for key in wanted} != wanted:
+        common.fail(f"the steps leave\n  {found}")
+    said = {
+        "Principled BSDF.Metallic": 1.0,
+        "Principled BSDF.Roughness": 0.2,
+        "Noise Texture.Scale": 3.0,
+        "Color Ramp.stops": [(0.45, "#3C3F45"), (0.55, "#B5602D")],
+    }
+    for name, value in said.items():
+        if found["values"].get(name) != value:
+            common.fail(f"after the steps {name} is {found['values'].get(name)}, the lesson says {value}")
+    if "Principled BSDF.Base Color" in found["values"]:
+        common.fail("Base Color still shows its own color, although a wire ends there")
+    # Each number, name and Hex code that a step tells the learner to type is the one this script uses.
+    typed = {"s8": "Old iron", "s10": "7A7D82", "s11": "type 1 ", "s12": "0.2", "s18": "Noise Texture", "s21": "Color Ramp", "s24": "0.45", "s26": "0.55", "s28": "B5602D", "s31": "3C3F45", "s32": "type 3 "}
+    steps = {step["id"]: step["text"] for step in lesson["steps"]}
+    for step, words in typed.items():
+        if words not in steps.get(step, ""):
+            common.fail(f"step {step} does not say {words!r}")
+    return [f"the steps leave the brazier with {', '.join(wanted['nodes'])}, wired in a row, and the values of {len(typed)} steps"]
 
 
 # The shapes for the picture.
@@ -784,6 +759,47 @@ def prove_wrong(lesson) -> list[str]:
     crate.data.uv_layers.new()
     mended("a UV map added")
 
+    # The wire from the wrong dot of the ramp: Alpha is 1 everywhere, so the crate is white.
+    crate, material = wooden_crate()
+    wire(material, node_of(material, RAMP), "Alpha", node_of(material, PRINCIPLED), "Base Color")
+    from_alpha = (
+        "The wire to Base Color starts at Alpha on the Color Ramp, which is one number and has no colors. "
+        "It must start at Color, the dot above it"
+    )
+    bad("the wire from Alpha on the ramp", material_texture=from_alpha, material_ramp=from_alpha)
+    follow_texture_hint(material)
+    mended("the hint of the texture")
+
+    crate, material = wooden_crate()
+    stops = node_of(material, RAMP).color_ramp.elements
+    stops.remove(stops[1])
+    bad(
+        "a ramp with one stop left",
+        material_ramp="The Color Ramp has only 1 stop, so it gives one flat color. "
+        "Press the + button on the Color Ramp node to add a stop",
+    )
+    stops.new(1.0)
+    follow_ramp_hint(material)
+    mended("the + button and the hint of the ramp")
+
+    # A second Principled BSDF took the place of the first one on Surface.
+    crate, material = wooden_crate()
+    other = add_node(material, PRINCIPLED)
+    wire(material, other, "BSDF", node_of(material, OUTPUT), "Surface")
+    unused = (
+        "Your nodes are wired to a Principled BSDF node that the material does not use. "
+        "Drag from BSDF on that node to Surface on the Material Output"
+    )
+    bad("a second Principled BSDF on Surface", material_texture=unused, material_ramp=unused, roughness=dull)
+    wire(material, node_of(material, PRINCIPLED), "BSDF", node_of(material, OUTPUT), "Surface")
+    mended("the wire that the message names")
+
+    # The color and the numbers under Viewport Display, which only Solid view shows.
+    crate = crate_scene()
+    material = press_new(crate, "Wood")
+    material.diffuse_color, material.roughness = linear(LIGHT), 0.9
+    bad("only the color under Viewport Display", material_texture=none, material_ramp=NO_RAMP, roughness=dull)
+
     # The numbers.
     crate, material = wooden_crate()
     shader = node_of(material, PRINCIPLED)
@@ -799,24 +815,23 @@ def prove_wrong(lesson) -> list[str]:
 
 def prove_fixes(lesson) -> list[str]:
     """The fixes in `mistakes` that change the brazier's material give back the material of the steps."""
-    boxes, goal = lesson["nodeBoxes"], lesson["goal"]["materials"][0]
     proofs = []
 
     brazier, _crate = build_starter()
-    make_iron(brazier)
+    goal = described(make_iron(brazier))
     material = brazier.active_material
     material.node_tree.nodes.remove(node_of(material, PRINCIPLED))
     shader = add_node(material, PRINCIPLED)
     wire(material, shader, "BSDF", node_of(material, OUTPUT), "Surface")
     wire(material, node_of(material, RAMP), "Color", shader, "Base Color")
     shader.inputs["Metallic"].default_value, shader.inputs["Roughness"].default_value = 1, 0.2
-    compare("the fix for the deleted Principled BSDF", goal, material, boxes)
+    compare("the fix for the deleted Principled BSDF", goal, material)
     proofs.append("Principled BSDF deleted, then the fix: the brazier has the material of the goal")
 
     wire(material, node_of(material, RAMP), "Color", node_of(material, OUTPUT), "Surface")
     wire(material, shader, "BSDF", node_of(material, OUTPUT), "Surface")
     wire(material, node_of(material, RAMP), "Color", shader, "Base Color")
-    compare("the fix for the ramp in Surface", goal, material, boxes)
+    compare("the fix for the ramp in Surface", goal, material)
     proofs.append("the ramp wired to Surface, then the fix: the brazier has the material of the goal")
 
     # The number 2 beside the name of a shared material.
@@ -826,7 +841,7 @@ def prove_fixes(lesson) -> list[str]:
     expect("models that use Old iron", brazier.active_material.users, 2)
     crate.active_material = crate.active_material.copy()
     node_of(crate.active_material, PRINCIPLED).inputs["Metallic"].default_value = 0
-    compare("the brazier after the crate got its own copy", goal, brazier.active_material, boxes)
+    compare("the brazier after the crate got its own copy", goal, brazier.active_material)
     proofs.append("a shared material, then a copy for the crate: a change to the crate leaves the brazier alone")
 
     # The starter file loaded twice.
@@ -840,9 +855,9 @@ def prove_fixes(lesson) -> list[str]:
         material_on_faces='"Crate" has no material yet',
         **all_four('"Crate" has no material on its faces, so there is nothing to look at yet'),
     ))
-    bpy.data.objects.remove(old)
+    old.name = "Old crate"
     crate.name = "Crate"
-    proofs.append(passes(lesson, "  then the old crate deleted and the new one renamed"))
+    proofs.append(passes(lesson, "  then the first crate renamed Old crate and the second one Crate"))
     return proofs
 
 
@@ -893,7 +908,6 @@ def prove_facts(lesson) -> list[str]:
         facts.append(expect(what, found, wanted))
 
     bpy.ops.wm.read_factory_settings()
-    note("a new material in a new file is called", bpy.data.materials.new("Material").name, "Material.001")
     note("the default cube is in the way of the brazier: its size", [round(v, 3) for v in bpy.data.objects["Cube"].dimensions], [2, 2, 2])
     screen = bpy.data.workspaces["Shading"].screens[0]
     areas = {area.type: area for area in screen.areas}
@@ -906,9 +920,13 @@ def prove_facts(lesson) -> list[str]:
     names = [item.name for item in bpy.types.View3DShading.bl_rna.properties["type"].enum_items]
     note("the names in the round menu", names, ["Wireframe", "Solid", "Material Preview", "Rendered"])
 
-    material = bpy.data.materials.new("Facts")
+    mesh = bpy.data.meshes.new("Facts")
+    material = press_new(link(mesh))
+    note("the New button in a new file calls the material", material.name, "Material.001")
     kinds = sorted(node.bl_idname for node in material.node_tree.nodes)
-    note("a new material has the nodes", kinds, [PRINCIPLED, OUTPUT])
+    note("the New button makes a material with the nodes", kinds, [PRINCIPLED, OUTPUT])
+    left, right = node_of(material, PRINCIPLED), node_of(material, OUTPUT)
+    note("  Principled BSDF is left of Material Output", left.location.x < right.location.x, True)
     shader = node_of(material, PRINCIPLED)
     note("  wired", shader.outputs["BSDF"].links[0].to_socket.name, "Surface")
     note("  Base Color, Metallic, Roughness", [round(shader.inputs["Base Color"].default_value[0], 3), *(round(shader.inputs[name].default_value, 3) for name in ("Metallic", "Roughness"))], [0.8, 0, 0.5])
@@ -918,11 +936,16 @@ def prove_facts(lesson) -> list[str]:
     note("  Scale of a new Noise Texture", add_node(material, NOISE).inputs["Scale"].default_value, 5)
     wave = add_node(material, WAVE)
     note("  a new Wave Texture draws, along", (wave.wave_type, wave.bands_direction), ("BANDS", "X"))
+    note("  its outputs, from the top", [socket.name for socket in wave.outputs], ["Color", "Factor"])
+    note("  the outputs of a Noise Texture", [socket.name for socket in node_of(material, NOISE).outputs], ["Factor", "Color"])
+    note("  the outputs of a Color Ramp", [socket.name for socket in node_of(material, RAMP).outputs], ["Color", "Alpha"])
+    note("  the input of a Color Ramp", [socket.name for socket in node_of(material, RAMP).inputs], ["Factor"])
     for kind, title, menu in (
         (NOISE, "Noise Texture", "Texture"),
         (WAVE, "Wave Texture", "Texture"),
         (RAMP, "Color Ramp", "Color"),
         (PRINCIPLED, "Principled BSDF", "Shader"),
+        (OUTPUT, "Material Output", "Output"),
     ):
         note(f"in the Add menu under {menu}", (title, kind in menu_nodes(menu)), (bpy.types.Node.bl_rna_get_subclass(kind).name, True))
     return facts
@@ -978,7 +1001,7 @@ def main():
     build_file = ASSETS / "build.json"
     proofs = [
         *export_shapes(build_file),
-        *prove_materials(lesson),
+        *prove_steps(lesson),
         *prove_correct(lesson),
         *prove_wrong(lesson),
         *prove_fixes(lesson),

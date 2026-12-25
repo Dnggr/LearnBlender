@@ -4,361 +4,248 @@
   "order": 1,
   "title": "Shader nodes: color and texture",
   "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/introduction.html",
-  "why": "A model without a material is grey plastic. Shader nodes decide its color, its shine and its pattern, so one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
+  "why": "A model without a material is plain grey. Shader nodes decide its color, its shine and its pattern. So one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
   "goal": {
     "model": "brazier",
-    "caption": "A fire brazier of old iron with patches of rust. The pattern is a texture made of nodes, not an image.",
-    "materials": [
-      {
-        "name": "Old iron",
-        "boxes": ["noise", "ramp", "principled", "output"],
-        "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-        "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 3, "ramp.stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]] }
-      }
-    ]
-  },
-  "nodeBoxes": {
-    "noise": { "title": "Noise Texture", "type": "ShaderNodeTexNoise", "at": [0, 0], "inputs": ["Scale"], "outputs": ["Color"] },
-    "wave": { "title": "Wave Texture", "type": "ShaderNodeTexWave", "at": [0, 0], "inputs": ["Scale", "Distortion"], "outputs": ["Color"] },
-    "ramp": { "title": "Color Ramp", "type": "ShaderNodeValToRGB", "at": [1, 0], "inputs": ["Factor"], "outputs": ["Color"] },
-    "principled": {
-      "title": "Principled BSDF",
-      "type": "ShaderNodeBsdfPrincipled",
-      "at": [2, 0],
-      "inputs": ["Base Color", "Metallic", "Roughness"],
-      "outputs": ["BSDF"]
-    },
-    "output": { "title": "Material Output", "type": "ShaderNodeOutputMaterial", "at": [3, 0], "inputs": ["Surface"], "outputs": [] }
+    "caption": "A fire brazier of old iron with patches of rust. The pattern is a texture made of nodes, not an image. The picture on this page stays grey: it shows the shape. You see the colors in Blender."
   },
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because the new models would be hidden inside it. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear. Both are plain grey, because they have no material yet. The picture here shows only the brazier. The crate is for Your turn.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "key": "Delete",
+      "model": "bare",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear. Both are grey, because they have no material yet. This page shows only the brazier. The crate is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "bare",
       "mode": "object"
     },
     {
-      "id": "s2",
-      "text": "Both models are selected now. Click the brazier, so that the outline round the crate goes away. A material goes on the object you clicked last, so it matters which one that is.",
+      "id": "s3",
+      "text": "Both models are selected now. Move the mouse back over the models and click the brazier. The outline round the crate goes away. A new material goes on the model you clicked last, so this click matters.",
       "key": "Left Click",
       "model": "bare",
       "mode": "object"
     },
     {
-      "id": "s3",
-      "text": "Keep the mouse over the viewport and press the full stop key on the numpad to fill the view with the brazier. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "id": "s4",
+      "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The brazier fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "bare",
       "mode": "object"
     },
     {
-      "id": "s4",
-      "text": "Press Z. A round menu with four names opens around the mouse. Click Material Preview. The brazier now stands in soft light. Until now you were in Solid view, which is fast but does not show what a material really looks like. The first time, Blender may need a few seconds to get this view ready.",
+      "id": "s5",
+      "text": "Press Z. A round menu with four names opens around the mouse. Click Material Preview. The brazier now stands in soft light. Before, you were in Solid view, which is fast but does not show a material as it really looks. The first time, Blender may need a few seconds.",
       "key": "Z",
       "menu": "The third of the four round buttons at the top right of the viewport",
       "model": "bare",
       "mode": "object"
     },
     {
-      "id": "s5",
-      "text": "On the right side of the window is the Properties editor, with a column of small icons on its left edge. Rest the mouse on an icon to see its name. Near the bottom is a small round ball called Material. Click it. There is nothing here yet but an empty list and a button called New.",
-      "key": "Left Click",
+      "id": "s6",
+      "text": "Look at the right side of the window. The Properties editor is there, with a column of small icons on its left edge. Rest the mouse on an icon to see its name. Click the icon called Material. It is a small ball near the bottom of the column. You now see an empty list and a button called New.",
       "menu": "Properties editor > Material tab",
       "model": "bare",
       "mode": "object"
     },
     {
-      "id": "s6",
+      "id": "s7",
       "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light grey.",
-      "key": "Left Click",
       "menu": "Properties editor > Material tab > New",
       "model": "bare",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Material.001",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#E7E7E7", "principled.Metallic": 0, "principled.Roughness": 0.5 }
-        }
-      ]
-    },
-    {
-      "id": "s7",
-      "text": "Double-click the name of the material in the list at the top, type Old iron and press Enter. In a game you soon have dozens of materials, and a good name tells you which is which.",
-      "key": "Double Click",
-      "model": "bare",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#E7E7E7", "principled.Metallic": 0, "principled.Roughness": 0.5 }
-        }
-      ]
+      "mode": "object"
     },
     {
       "id": "s8",
-      "text": "Look further down, under Surface, for Base Color. Click the light grey field beside it and a color picker opens. Click the field beside Hex at the bottom of the picker, type 7A7D82 and press Enter. Then move the mouse away from the picker to close it. The brazier is a darker, cooler grey now. Base Color is the color of the surface itself, before any light falls on it.",
-      "key": "Left Click",
-      "menu": "Material tab > Surface > Base Color",
-      "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 0, "principled.Roughness": 0.5 }
-        }
-      ]
+      "text": "The list at the top now has one row, with the name of the material. Double-click that name, type Old iron and press Enter. A game soon has dozens of materials, and a good name tells you which is which.",
+      "key": "Double Click",
+      "model": "bare",
+      "mode": "object"
     },
     {
       "id": "s9",
-      "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets much darker and starts to mirror what is around it. That is how metal looks. Use 1 for bare metal and 0 for everything else, such as wood, stone, cloth and skin.",
-      "key": "Double Click",
-      "menu": "Material tab > Surface > Metallic",
-      "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.5 }
-        }
-      ]
+      "text": "Look further down, under Surface, and find Base Color. Click the wide light grey field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
+      "menu": "Material tab > Surface > Base Color",
+      "model": "bare",
+      "mode": "object"
     },
     {
       "id": "s10",
-      "text": "Double-click the number beside Roughness, type 0.2 and press Enter. The reflections get clearer, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror, and at 1 it is as dull as chalk.",
-      "key": "Double Click",
-      "menu": "Material tab > Surface > Roughness",
+      "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker, cooler grey now. The picture on this page stays grey, so watch the brazier in Blender.",
+      "key": "Enter",
       "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-        }
-      ]
+      "mode": "object"
     },
     {
       "id": "s11",
-      "text": "At the very top of the window is a row of names that starts with Layout. Click Shading. The window is divided in another way now. The large view in the middle is a 3D viewport, already in Material Preview. The wide editor below it, with the boxes in it, is the Shader Editor. The blurry landscape behind the brazier only lights this view. It is not part of your scene.",
-      "key": "Left Click",
-      "menu": "Shading, in the row at the top of the window",
+      "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets much darker and starts to mirror what is around it. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
+      "menu": "Material tab > Surface > Metallic",
       "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-        }
-      ]
+      "mode": "object"
     },
     {
       "id": "s12",
-      "text": "This view starts from far away again. Move the mouse over it and press the full stop key on the numpad, or choose View > Frame Selected at the top of this view.",
-      "key": "Numpad .",
-      "menu": "View > Frame Selected",
+      "text": "Double-click the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
+      "menu": "Material tab > Surface > Roughness",
       "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-        }
-      ]
+      "mode": "object"
     },
     {
       "id": "s13",
-      "text": "Move the mouse down over the Shader Editor and press Home, so that it shows everything in it. You see two boxes, called nodes, and a wire between them. Look at the left one, Principled BSDF. Base Color, Metallic and Roughness are in it, with the numbers you typed. It is the same material you made in the Material tab, drawn as boxes. The wire runs from BSDF to Surface on the Material Output node, and that is what puts the material on the model.",
-      "key": "Home",
-      "menu": "View > Frame All",
+      "text": "Look at the very top of the window. A row of names starts with Layout. Click Shading. The window changes. The large view in the middle is a 3D viewport, already in Material Preview. The wide editor below it is the Shader Editor. The blurry landscape behind the brazier only lights this view. It is not in your scene.",
+      "menu": "Shading, in the row at the top of the window",
       "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-        }
-      ],
-      "diagram": true
+      "mode": "object"
     },
     {
       "id": "s14",
-      "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel towards you a few notches, until the two nodes are about half as large.",
-      "key": "Mouse Wheel",
+      "text": "This view shows the brazier from far away again. Move the mouse over it and press the full stop key on the numpad. No numpad? Choose View > Frame Selected at the top of this view.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
       "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-        }
-      ],
-      "diagram": true
+      "mode": "object"
     },
     {
       "id": "s15",
-      "text": "With the mouse still over the Shader Editor, press Shift + A and choose Texture > Noise Texture. The new node hangs on your mouse. Move it to the empty space left of Principled BSDF and click to put it down. The brazier does not change, because no wire leads out of the new node yet.",
-      "key": "Shift + A",
-      "menu": "Add > Texture > Noise Texture",
+      "text": "Move the mouse down over the Shader Editor and press Home. The editor now shows everything in it: two boxes with a line between them. The boxes are called nodes, and the line is called a wire. No boxes? Click the brazier in the view above, and they appear.",
+      "key": "Home",
+      "menu": "View > Frame All",
       "model": "iron",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "principled", "output"],
-          "wires": [["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5 }
-        }
-      ],
-      "diagram": true
+      "mode": "object"
     },
     {
       "id": "s16",
-      "text": "Now draw the wire. On the right edge of the Noise Texture node is a yellow dot beside Color. Press the left mouse button on that dot and hold it, drag to the yellow dot beside Base Color on the Principled BSDF node, and let go. Soft clouds in many colors cover the brazier. The grey you chose is gone from the node, because Base Color now comes in through the wire.",
-      "key": "Drag",
-      "model": "clouds",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "principled", "output"],
-          "wires": [["noise.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5 }
-        }
-      ],
-      "diagram": true
+      "text": "Look at the left node. It is called Principled BSDF. Base Color, Metallic and Roughness are in it, with the values you typed. It is the same material as in the Material tab, drawn as a node. The wire runs from BSDF to Surface on the other node, Material Output. That wire puts the material on the model.",
+      "model": "iron",
+      "mode": "object"
     },
     {
       "id": "s17",
-      "text": "Press Shift + A and choose Color > Color Ramp, but don't click yet. Move the node onto the middle of the new wire until the wire lights up, then click. The node now sits in the wire: the clouds go in at Factor and new colors come out at Color. The brazier turns a cloudy grey, because a new Color Ramp runs from black to white.",
-      "key": "Shift + A",
-      "menu": "Add > Color > Color Ramp",
-      "model": "brazier",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "ramp", "principled", "output"],
-          "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0, "#000000"], [1, "#FFFFFF"]] }
-        }
-      ],
-      "diagram": true
+      "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel towards you a few notches. Stop when the two nodes are about half as large.",
+      "key": "Mouse Wheel",
+      "model": "iron",
+      "mode": "object"
     },
     {
       "id": "s18",
-      "text": "Look at the strip on the Color Ramp node. It has a small handle at each end, called a stop. The left stop is already chosen, so the number under the strip is 0. Double-click Pos beside it, type 0.45 and press Enter. The dark parts of the clouds turn black, because everything below 0.45 now gets the color of the left stop.",
-      "key": "Double Click",
-      "model": "brazier",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "ramp", "principled", "output"],
-          "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#000000"], [1, "#FFFFFF"]] }
-        }
-      ],
-      "diagram": true
+      "text": "Keep the mouse over the Shader Editor. Press Shift + A and choose Texture > Noise Texture. A new node hangs on your mouse. Don't click yet.",
+      "key": "Shift + A",
+      "menu": "Add > Texture > Noise Texture",
+      "model": "iron",
+      "mode": "object"
     },
     {
       "id": "s19",
-      "text": "Click the handle at the right end of the strip. The number under the strip changes to 1. Double-click Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
-      "key": "Double Click",
-      "model": "brazier",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "ramp", "principled", "output"],
-          "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#000000"], [0.55, "#FFFFFF"]] }
-        }
-      ],
-      "diagram": true
+      "text": "Move the new node to the empty space left of Principled BSDF and click. The node stays there. The brazier does not change, because no wire leads out of the new node yet.",
+      "key": "Left Click",
+      "model": "iron",
+      "mode": "object"
     },
     {
       "id": "s20",
-      "text": "The right stop is still chosen. Click the white field below Pos to open the color picker. Click the field beside Hex, type B5602D and press Enter. Then move the mouse away to close the picker. The white patches turn into rust.",
-      "key": "Left Click",
-      "model": "brazier",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "ramp", "principled", "output"],
-          "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#000000"], [0.55, "#B5602D"]] }
-        }
-      ],
-      "diagram": true
+      "text": "Now draw a wire. The Noise Texture node has two dots on its right edge. Put the mouse on the yellow dot, beside Color. Hold the left mouse button and drag to the yellow dot beside Base Color on the Principled BSDF node. Let go. Soft clouds in many colors now cover the brazier.",
+      "key": "Drag",
+      "model": "clouds",
+      "mode": "object"
     },
     {
       "id": "s21",
-      "text": "Click the left handle on the strip, so that the number under it is 0 again. Click the black field, type 3C3F45 beside Hex and press Enter. The black patches turn into dark iron. The texture says where each color goes, and the Color Ramp says which colors there are.",
-      "key": "Left Click",
-      "model": "brazier",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "ramp", "principled", "output"],
-          "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]] }
-        }
-      ],
-      "diagram": true
+      "text": "Press Shift + A again and choose Color > Color Ramp. The new node hangs on your mouse. Don't click yet.",
+      "key": "Shift + A",
+      "menu": "Add > Color > Color Ramp",
+      "model": "clouds",
+      "mode": "object"
     },
     {
       "id": "s22",
-      "text": "Now go to the Noise Texture node. Double-click the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern, and a larger number makes a finer one.",
-      "key": "Double Click",
+      "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy grey, because a new Color Ramp runs from black to white.",
+      "key": "Left Click",
       "model": "brazier",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "ramp", "principled", "output"],
-          "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 3, "ramp.stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]] }
-        }
-      ],
-      "diagram": true
+      "mode": "object"
     },
     {
       "id": "s23",
-      "text": "Click Layout in the row at the top of the window to go back to the view you know. It is still in Material Preview, so you see the finished brazier there too. Now go to Your turn on this page and turn the crate into wood.",
+      "text": "The next steps are all on the Color Ramp node. Put the mouse on it and turn the mouse wheel away from you, until you can read the node well. Its strip runs from black to white, with a small handle at each end. A handle is called a stop.",
+      "key": "Mouse Wheel",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s24",
+      "text": "The left stop is already chosen, so the number under the strip is 0. Double-click Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
+      "key": "Double Click",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s25",
+      "text": "Click the handle at the right end of the strip. The number under the strip changes to 1. Now the right stop is chosen.",
       "key": "Left Click",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s26",
+      "text": "Double-click Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
+      "key": "Double Click",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s27",
+      "text": "The right stop is still chosen. Click the white field below Pos. The color picker opens.",
+      "key": "Left Click",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s28",
+      "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then move the mouse away, and the picker closes. The white patches turn into rust.",
+      "key": "Enter",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s29",
+      "text": "Click the left handle on the strip. The number under the strip is 0 again. Now the left stop is chosen.",
+      "key": "Left Click",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s30",
+      "text": "Click the black field below Pos. The color picker opens.",
+      "key": "Left Click",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s31",
+      "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then move the mouse away, and the picker closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
+      "key": "Enter",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s32",
+      "text": "Now go to the Noise Texture node. Double-click the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
+      "key": "Double Click",
+      "model": "brazier",
+      "mode": "object"
+    },
+    {
+      "id": "s33",
+      "text": "Click Layout in the row at the top of the window. You are back in the view you know. It is still in Material Preview, so you see the finished brazier there too. Now go on to Your turn and turn the crate into wood.",
       "menu": "Layout, in the row at the top of the window",
       "model": "brazier",
-      "mode": "object",
-      "materials": [
-        {
-          "name": "Old iron",
-          "boxes": ["noise", "ramp", "principled", "output"],
-          "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-          "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 3, "ramp.stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]] }
-        }
-      ]
+      "mode": "object"
     }
   ],
   "hotspots": [
@@ -381,8 +268,8 @@
         [-0.305, 0.0, 0.97], [-0.216, -0.216, 0.97], [0.0, 0.0, 0.84], [0.154, -0.154, 0.13], [0.072, -0.072, 0.4], [0.0, -0.425, 1.1]
       ],
       "models": ["bare"],
-      "how": "A model without a material is always this plain grey, and so is one with a brand new material. The shape and the look are two separate things in Blender: the mesh says where the surface is, and the material says what it is made of. That is why you can give the same crate wood in one game and steel in another.",
-      "step": "s6"
+      "how": "A model without a material is always this plain grey, and so is one with a brand new material. The shape and the look are two separate things in Blender. The mesh says where the surface is. The material says what it is made of. That is why the same crate can be wood in one game and steel in another.",
+      "step": "s7"
     },
     {
       "id": "color",
@@ -395,38 +282,29 @@
       ],
       "models": ["iron"],
       "make": [
-        { "text": "Click the brazier. In the Properties editor on the right, open the Material tab.", "keys": ["Click"], "model": "bare" },
         {
-          "text": "If there is no material yet, press New.",
+          "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
           "keys": ["Click"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#E7E7E7", "principled.Metallic": 0, "principled.Roughness": 0.5 }
-            }
-          ]
+          "model": "bare"
         },
         {
-          "text": "Click the field beside Base Color. Click the field beside Hex, type 7A7D82 and press Enter.",
-          "keys": ["Click", "7A7D82", "Enter"],
+          "text": "If the list at the top is empty, press New.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Click the wide field beside Base Color. A color picker opens.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Click the field beside Hex, type 7A7D82 and press Enter.",
+          "keys": ["7A7D82", "Enter"],
           "model": "iron",
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 0, "principled.Roughness": 0.5 }
-            }
-          ],
           "main": true
         }
       ],
-      "how": "Base Color is the color of the surface itself. Light and shadow come on top of it, so pick the color you would see on a cloudy day and leave the shadows to Blender. A Hex code is a short way to write down one exact color, and you can copy it from any color picker.",
-      "key": "Left Click",
+      "how": "Base Color is the color of the surface itself. Light and shadow come on top of it. So pick the color you would see on a cloudy day and leave the shadows to Blender. A Hex code is a short way to write down one exact color. You can copy it from any color picker.",
       "menu": "Material tab > Surface > Base Color",
-      "step": "s8"
+      "step": "s10"
     },
     {
       "id": "metal",
@@ -440,35 +318,19 @@
       "models": ["iron"],
       "make": [
         {
-          "text": "Click the brazier. In the Properties editor on the right, open the Material tab.",
+          "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
           "keys": ["Click"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 0, "principled.Roughness": 0.5 }
-            }
-          ]
+          "model": "iron"
         },
         {
           "text": "Double-click the number beside Metallic, type 1 and press Enter.",
           "keys": ["Double Click", "1", "Enter"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.5 }
-            }
-          ],
           "main": true
         }
       ],
-      "how": "Metal has almost no color of its own in the shade. What you see on it is mostly a reflection of what is around it, tinted by Base Color. That is why the brazier got darker where it faces something dark. Real things are either metal or not, so use 1 or 0 and hardly ever a number in between.",
-      "key": "Double Click",
+      "how": "Metal has almost no color of its own in the shade. What you see on it is mostly a mirror image of what is around it, tinted by Base Color. That is why the brazier got darker where it faces something dark. Real things are either metal or not. So use 1 or 0, and hardly ever a number in between.",
       "menu": "Material tab > Surface > Metallic",
-      "step": "s9"
+      "step": "s11"
     },
     {
       "id": "rough",
@@ -486,35 +348,19 @@
       "models": ["iron"],
       "make": [
         {
-          "text": "Click the brazier. In the Properties editor on the right, open the Material tab.",
+          "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
           "keys": ["Click"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.5 }
-            }
-          ]
+          "model": "iron"
         },
         {
           "text": "Double-click the number beside Roughness, type 0.2 and press Enter.",
           "keys": ["Double Click", "0.2", "Enter"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-            }
-          ],
           "main": true
         }
       ],
-      "how": "A rough surface has tiny bumps that scatter the light, so its reflections are blurred. A smooth one keeps them sharp. Roughness often tells the eye more about a material than its color does: the same brown is dry wood at 0.8 and wet clay at 0.2.",
-      "key": "Double Click",
+      "how": "A rough surface has tiny bumps that scatter the light, so its reflections are blurred. A smooth one keeps them sharp. Roughness often tells the eye more about a material than its color does. The same brown is dry wood at 0.8 and wet clay at 0.2.",
       "menu": "Material tab > Surface > Roughness",
-      "step": "s10"
+      "step": "s12"
     },
     {
       "id": "wire",
@@ -537,48 +383,28 @@
       "models": ["clouds"],
       "make": [
         {
-          "text": "Click the brazier, then click Shading at the top of the window. The brazier needs a material. If the Shader Editor shows no nodes, press New at the top of it.",
+          "text": "Click the brazier. Then click Shading in the row at the top of the window.",
           "keys": ["Click"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-            }
-          ],
-          "diagram": true
+          "model": "iron"
         },
         {
-          "text": "Put the mouse over the Shader Editor. Press Shift + A, choose Texture > Noise Texture and click to put the node down on the left.",
-          "keys": ["Shift + A", "Click"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5 }
-            }
-          ]
+          "text": "Put the mouse over the Shader Editor. Press Shift + A and choose Texture > Noise Texture.",
+          "keys": ["Shift + A"]
         },
         {
-          "text": "Drag from the yellow dot beside Color on the Noise Texture to the yellow dot beside Base Color on the Principled BSDF.",
+          "text": "Move the node to the left of Principled BSDF and click.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Drag from the yellow dot beside Color on Noise Texture to the yellow dot beside Base Color on Principled BSDF.",
           "keys": ["Drag"],
           "model": "clouds",
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "principled", "output"],
-              "wires": [["noise.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5 }
-            }
-          ],
           "main": true
         }
       ],
-      "how": "A Noise Texture works out a cloudy pattern in space, and the model shows the part of it that its surface cuts through. That is why it covers every side at once, with no image file and no preparation of the model. Data in a node tree always runs from left to right, out of one node and into the next.",
+      "how": "A Noise Texture works out a cloudy pattern in space. The model shows the part of the pattern that its surface cuts through. That is why the clouds cover every side at once, with no image file and no other work on the model. The grey you chose is gone from the Principled BSDF node, because Base Color now comes in through the wire. In a node tree, everything runs from left to right, out of one node and into the next.",
       "key": "Drag",
-      "step": "s16"
+      "step": "s20"
     },
     {
       "id": "patches",
@@ -591,72 +417,30 @@
       ],
       "make": [
         {
-          "text": "Click the brazier, then click Shading at the top of the window. The brazier needs a material. If the Shader Editor shows no nodes, press New at the top of it.",
+          "text": "Start with a Noise Texture that is wired to Base Color.",
+          "model": "clouds"
+        },
+        {
+          "text": "Put the mouse over the Shader Editor. Press Shift + A and choose Color > Color Ramp.",
+          "keys": ["Shift + A"]
+        },
+        {
+          "text": "Move the node onto the wire. Click when the wire lights up.",
           "keys": ["Click"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2 }
-            }
-          ],
-          "diagram": true
+          "model": "brazier"
         },
         {
-          "text": "Put the mouse over the Shader Editor. Press Shift + A, choose Texture > Noise Texture and click to put the node down on the left.",
-          "keys": ["Shift + A", "Click"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "principled", "output"],
-              "wires": [["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Base Color": "#7A7D82", "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5 }
-            }
-          ]
+          "text": "On the Color Ramp node, double-click Pos, type 0.45 and press Enter.",
+          "keys": ["Double Click", "0.45", "Enter"]
         },
         {
-          "text": "Drag from the yellow dot beside Color on the Noise Texture to the yellow dot beside Base Color.",
-          "keys": ["Drag"],
-          "model": "clouds",
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "principled", "output"],
-              "wires": [["noise.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5 }
-            }
-          ]
-        },
-        {
-          "text": "Press Shift + A, choose Color > Color Ramp, move the node onto the wire until the wire lights up, and click.",
-          "keys": ["Shift + A", "Click"],
-          "model": "brazier",
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "ramp", "principled", "output"],
-              "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0, "#000000"], [1, "#FFFFFF"]] }
-            }
-          ]
-        },
-        {
-          "text": "Set Pos of the left stop to 0.45. Click the right handle and set its Pos to 0.55.",
-          "keys": ["0.45", "0.55"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "ramp", "principled", "output"],
-              "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#000000"], [0.55, "#FFFFFF"]] }
-            }
-          ],
+          "text": "Click the right handle on the strip. Double-click Pos, type 0.55 and press Enter.",
+          "keys": ["Click", "0.55", "Enter"],
           "main": true
         }
       ],
-      "how": "The values in the clouds lie mostly round 0.5, so a ramp from 0 to 1 shows little more than grey. With the stops at 0.45 and 0.55, everything below becomes one color, everything above the other, and the short way between them is the soft edge of a patch.",
-      "step": "s19"
+      "how": "Most values in the clouds lie near 0.5, so a ramp from 0 to 1 shows little more than grey. With the stops at 0.45 and 0.55, everything below becomes one color and everything above the other. The short way between the stops is the soft edge of a patch.",
+      "step": "s26"
     },
     {
       "id": "colors",
@@ -669,47 +453,27 @@
       ],
       "make": [
         {
-          "text": "In the Shader Editor, look at the Color Ramp node between Noise Texture and Principled BSDF. It needs a stop at 0.45 and one at 0.55.",
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "ramp", "principled", "output"],
-              "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#000000"], [0.55, "#FFFFFF"]] }
-            }
-          ],
-          "diagram": true,
+          "text": "On the Color Ramp node, click the right handle on the strip.",
+          "keys": ["Click"],
           "model": "brazier"
         },
         {
-          "text": "Click the right handle on the strip. Click the color field below Pos and type B5602D beside Hex.",
+          "text": "Click the color field below Pos. Beside Hex, type B5602D and press Enter.",
           "keys": ["Click", "B5602D", "Enter"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "ramp", "principled", "output"],
-              "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#000000"], [0.55, "#B5602D"]] }
-            }
-          ],
           "main": true
         },
         {
-          "text": "Click the left handle. Click the color field and type 3C3F45 beside Hex.",
-          "keys": ["Click", "3C3F45", "Enter"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "ramp", "principled", "output"],
-              "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]] }
-            }
-          ]
+          "text": "Click the left handle on the strip.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Click the color field below Pos. Beside Hex, type 3C3F45 and press Enter.",
+          "keys": ["Click", "3C3F45", "Enter"]
         }
       ],
-      "how": "The Color Ramp swaps every value for a color. You can change the two colors as often as you like and the patches stay where they are. A green and a brown make moss on a stone, a black and an orange make lava.",
+      "how": "The Color Ramp swaps every value for a color. You can change the two colors as often as you like, and the patches stay where they are. A green and a brown make moss on a stone. A black and an orange make lava.",
       "key": "Left Click",
-      "step": "s20"
+      "step": "s28"
     },
     {
       "id": "scale",
@@ -726,61 +490,48 @@
       ],
       "make": [
         {
-          "text": "In the Shader Editor, look at the Noise Texture node on the left.",
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "ramp", "principled", "output"],
-              "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 5, "ramp.stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]] }
-            }
-          ],
-          "diagram": true,
+          "text": "In the Shader Editor, find the Noise Texture node on the left.",
           "model": "brazier"
         },
         {
           "text": "Double-click the number beside Scale, type 3 and press Enter.",
           "keys": ["Double Click", "3", "Enter"],
-          "materials": [
-            {
-              "name": "Old iron",
-              "boxes": ["noise", "ramp", "principled", "output"],
-              "wires": [["noise.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-              "values": { "principled.Metallic": 1, "principled.Roughness": 0.2, "noise.Scale": 3, "ramp.stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]] }
-            }
-          ],
           "main": true
         }
       ],
-      "how": "Scale says how often the pattern fits on the model. A small number spreads it out, so the patches are large. Large patches read well from far away, as a player sees the brazier, and very fine ones turn into a flicker.",
+      "how": "Scale says how often the pattern fits on the model. A small number spreads the pattern out, so the patches are large. Large patches are easy to see from far away, as a player sees the brazier. Very fine ones turn into a flicker.",
       "key": "Double Click",
-      "step": "s22"
+      "step": "s32"
     }
   ],
   "mistakes": [
     {
       "problem": "You chose a color and the brazier stays grey.",
-      "fix": "You are in Solid view, which shows one plain color for each material and leaves out the nodes. Move the mouse over the viewport, press Z and click Material Preview. If you just switched to it, wait a few seconds, because Blender gets the material ready first."
+      "fix": "You are in Solid view. It shows one plain color for each material and leaves out the nodes. Move the mouse over the viewport, press Z and click Material Preview. If you just switched to it, wait a few seconds. Blender gets the material ready first."
     },
     {
       "problem": "The Material tab is not there, or a new material ended up on the wrong model.",
-      "fix": "The Properties editor shows the object you clicked last. Click the brazier in the viewport, and the Material tab and its material come back."
+      "fix": "The Properties editor shows the model you clicked last. Click the brazier in the viewport. The Material tab and its material come back."
+    },
+    {
+      "problem": "You clicked beside Base Color and a long list of node names opened.",
+      "fix": "You clicked the small dot, which swaps the color for a node. Press Esc. Then click the wide color field."
     },
     {
       "problem": "Shift + A opens a menu with Mesh, Curve and Light in it.",
-      "fix": "The mouse is over the 3D viewport, where Shift + A adds objects. Press Esc, move the mouse down over the Shader Editor and press Shift + A again."
+      "fix": "The mouse is over the 3D viewport, where Shift + A adds objects. Press Esc. Move the mouse down over the Shader Editor and press Shift + A again."
     },
     {
       "problem": "The Shader Editor is empty, and Shift + A does not add a node.",
-      "fix": "It shows the material of the object you clicked last, and this object has none. Click the brazier. If the Shader Editor stays empty, press New at the top of it."
+      "fix": "The Shader Editor shows the material of the model you clicked last, and that model has none. Click the brazier. If the Shader Editor stays empty, press New at the top of it."
     },
     {
       "problem": "You let go of a wire and a search menu opened.",
-      "fix": "The wire was let go over empty space, and Blender offers nodes to connect to it. Press Esc. Then drag again from the dot beside Color and let go right on the dot beside Base Color."
+      "fix": "You let go over empty space, and Blender offers you nodes for the end of the wire. Press Esc. Then drag again from the dot beside Color, and let go right on the dot beside Base Color."
     },
     {
       "problem": "The wire is on the wrong dot, for example on Roughness, and the brazier has no clouds on it.",
-      "fix": "Press the left mouse button on the dot where the wire ends, hold it and drag the end over to the dot beside Base Color. If you let go over empty space instead, the wire is gone and you can draw a new one."
+      "fix": "Put the mouse on the dot where the wire ends. Press the left mouse button, hold it and drag the end to the dot beside Base Color. If you let go over empty space, the wire is gone. Then draw a new one."
     },
     {
       "problem": "The Color Ramp lies beside the wire and nothing changed on the brazier.",
@@ -788,38 +539,23 @@
     },
     {
       "problem": "The brazier is completely black, without any light or shadow on it.",
-      "fix": "No shader is wired to the Material Output, for example because Principled BSDF was deleted. Put the mouse over the Shader Editor, press Shift + A and choose Shader > Principled BSDF. Click to put it down, drag from its BSDF dot to Surface on the Material Output, and drag from Color on the Color Ramp to its Base Color. Then set Metallic and Roughness again."
+      "fix": "No shader is wired to the Material Output, for example because Principled BSDF was deleted. Put the mouse over the Shader Editor, press Shift + A and choose Shader > Principled BSDF. Click to put it down. Drag from its BSDF dot to Surface on the Material Output. Drag from Color on the Color Ramp to its Base Color. Then set Metallic and Roughness again."
     },
     {
       "problem": "You wired the Color Ramp straight into Surface on the Material Output, and the brazier looks flat, as if it glows.",
-      "fix": "A color alone does not know what to do with light. Drag from BSDF on the Principled BSDF to Surface, and the new wire takes the place of the old one. Then drag from Color on the Color Ramp to Base Color."
+      "fix": "A color alone does not know what to do with light. Drag from BSDF on the Principled BSDF to Surface. The new wire takes the place of the old one. Then drag from Color on the Color Ramp to Base Color."
     },
     {
       "problem": "You changed the material of the crate and the brazier changed with it.",
-      "fix": "Both models use the same material. Click the crate and look in the Material tab. Beside the name of the material is the number 2. Click that number, and the crate gets a copy of its own that you can change."
+      "fix": "Both models use the same material. Click the crate and look in the Material tab. Beside the name of the material is the number 2. Click that number. The crate gets a copy of its own that you can change."
     },
     {
-      "problem": "You loaded the starter file twice, so the second crate is called Crate.001 and the checker still looks at the first one.",
-      "fix": "In Layout, click the old crate and press Delete. Then click the new one, press F2 and name it Crate."
+      "problem": "You loaded the starter file twice. Now there are two crates in the same place, and the check looks at the wrong one.",
+      "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
     }
   ],
-  "exercise": "Now turn the crate into wood, without step-by-step help. It is the crate that came with the brazier. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Give the crate a new material of its own, not Old iron. Wood is not a metal and it is dull, so Metallic stays at 0 and Roughness goes to 0.7 or more. Its color must come from a texture that runs through a Color Ramp into Base Color. Give the ramp two browns, a dark one and a light one. Any texture will do, but one in the Texture menu draws stripes that look like the grain of wood. When you are done, move the mouse over the 3D viewport, press N if the sidebar is closed, open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exercise": "Now turn the crate into wood, without step-by-step help. It is the crate that came with the brazier. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own, not Old iron. Wood is not a metal and it is dull, so Metallic stays at 0 and Roughness goes to 0.7 or more. The color must come from a texture that runs through a Color Ramp into Base Color. Give the Color Ramp two browns, a dark one and a light one. Any texture will do. One texture in the Texture menu draws stripes, which look like the grain of wood. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
   "exerciseModel": "crate",
-  "exerciseMaterials": [
-    {
-      "name": "Wood",
-      "boxes": ["wave", "ramp", "principled", "output"],
-      "wires": [["wave.Color", "ramp.Factor"], ["ramp.Color", "principled.Base Color"], ["principled.BSDF", "output.Surface"]],
-      "values": {
-        "principled.Metallic": 0,
-        "principled.Roughness": 0.8,
-        "wave.Bands Direction": "Z",
-        "wave.Scale": 5,
-        "wave.Distortion": 5,
-        "ramp.stops": [[0, "#5A3417"], [1, "#A86F3C"]]
-      }
-    }
-  ],
   "starter": "starter.blend",
   "checks": [
     {
@@ -832,20 +568,20 @@
       "rule": "material_on_faces",
       "label": "The crate has a material",
       "name": "Crate",
-      "hint": "In Object Mode, click the crate and open the Material tab in the Properties editor. If the list at the top is empty, or its only row has no name, press New. If it has more rows and one of them has no name, click that row and press the minus button beside the list."
+      "hint": "Click the crate and open the Material tab in the Properties editor. If the list at the top is empty, or its only row has no name, press New. Did you already make the material on another model? Then click the ball icon left of New and pick it from the list. If the list has more rows and one of them has no name, click that row and press the minus button beside the list."
     },
     {
       "rule": "material_texture",
       "label": "A texture gives the crate its color",
       "name": "Crate",
-      "hint": "Click the crate and look in the Shader Editor. The wires must run like this: from Color on the texture to Factor on the Color Ramp, from Color on the Color Ramp to Base Color on Principled BSDF, and from BSDF to Surface on Material Output. Drag from dot to dot where a wire is missing. A new wire takes the place of the old one. If a node is missing, add it with Shift + A: Texture > Wave Texture, Color > Color Ramp, Shader > Principled BSDF or Output > Material Output. If a node or its wire is switched off, click the node and press M."
+      "hint": "Click the crate and look in the Shader Editor. The wires must run like this: from Color on the texture to Factor on the Color Ramp, from Color on the Color Ramp to Base Color on Principled BSDF, and from BSDF to Surface on Material Output. Where a wire is missing, drag from dot to dot. A new wire takes the place of the old one. If a node is missing, add it with Shift + A: Texture > Wave Texture, Color > Color Ramp, Shader > Principled BSDF or Output > Material Output. If a node is switched off, click it and press M."
     },
     {
       "rule": "material_ramp",
       "label": "A Color Ramp gives the texture two colors of its own",
       "name": "Crate",
       "colors": 2,
-      "hint": "In the Shader Editor, the Color Ramp belongs between the texture and Principled BSDF: Color on the texture goes to its Factor, and its own Color goes only to Base Color. Drag the end of any other wire away from its dot and let go over empty space. If the node is switched off, click it and press M. Then click the left handle on its strip, click the color field below Pos and pick a dark brown. Click the right handle and pick a light brown. Keep one handle near each end of the strip."
+      "hint": "In the Shader Editor, the Color Ramp belongs between the texture and Principled BSDF. Color on the texture goes to its Factor. Its own Color, not Alpha, goes to Base Color and nowhere else. To take a wrong wire away, drag its end off the dot and let go over empty space. If the node is switched off, click it and press M. Then click the left handle on its strip, click the color field below Pos and pick a dark brown. Click the right handle and pick a light brown. Keep one handle near each end of the strip."
     },
     {
       "rule": "material_setting",
@@ -853,7 +589,7 @@
       "name": "Crate",
       "setting": "Metallic",
       "at_most": 0.1,
-      "hint": "On the Principled BSDF node, double-click the number beside Metallic, type 0 and press Enter. If a wire ends at Metallic, press the left mouse button on that dot, drag the wire away and let go over empty space. The number comes back. If the material has another shader, add Principled BSDF with Shift + A, drag from its BSDF to Surface on Material Output, and drag from Color on the Color Ramp to its Base Color."
+      "hint": "On the Principled BSDF node, double-click the number beside Metallic, type 0 and press Enter. If a wire ends at Metallic, drag its end off the dot and let go over empty space. The number comes back. If the material has another shader, add Principled BSDF with Shift + A. Drag from its BSDF to Surface on Material Output, and from Color on the Color Ramp to its Base Color."
     },
     {
       "rule": "material_setting",
@@ -861,33 +597,62 @@
       "name": "Crate",
       "setting": "Roughness",
       "at_least": 0.7,
-      "hint": "On the Principled BSDF node, double-click the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, press the left mouse button on that dot, drag the wire away and let go over empty space. The number comes back."
+      "hint": "On the Principled BSDF node, double-click the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, drag its end off the dot and let go over empty space. The number comes back. The numbers under Viewport Display in the Material tab don't count. They only change Solid view."
     }
   ],
-  "hints": [
-    "Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Only the pattern, the colors and the shine are different here.",
-    "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color, and drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
-    "Click the crate, click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field and type 5A3417 beside Hex. Click the right handle and type A86F3C in the same way."
-  ],
+  "hints": ["Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.", "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.", "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field and type 5A3417 beside Hex. Click the right handle and type A86F3C in the same way."],
   "cards": [
     {
       "q": "What does Material Preview show that Solid view does not?",
       "a": "What the material really looks like, with its nodes and with light and reflections"
     },
-    { "q": "How do you switch the viewport to Material Preview?", "a": "Press Z over the viewport and click Material Preview" },
-    { "q": "What is Base Color?", "a": "The color of the surface itself, before light and shadow" },
-    { "q": "Metallic: which number for iron, and which for wood?", "a": "1 for iron, 0 for wood" },
-    { "q": "What does a low Roughness do?", "a": "It makes reflections sharp. 0 is a mirror and 1 is as dull as chalk." },
+    {
+      "q": "How do you switch the viewport to Material Preview?",
+      "a": "Press Z over the viewport and click Material Preview"
+    },
+    {
+      "q": "What is Base Color?",
+      "a": "The color of the surface itself, before light and shadow"
+    },
+    {
+      "q": "Metallic: which number for iron, and which for wood?",
+      "a": "1 for iron, 0 for wood"
+    },
+    {
+      "q": "What does a low Roughness do?",
+      "a": "It makes reflections sharp. 0 is a mirror and 1 is as dull as chalk."
+    },
     {
       "q": "What are the boxes in the Shader Editor, and what are the lines?",
       "a": "Nodes, and the wires that carry a result from one node to the next, from left to right"
     },
-    { "q": "Which node must every material end in, and at which dot?", "a": "Material Output, at Surface" },
-    { "q": "How do you add a node?", "a": "Shift + A with the mouse over the Shader Editor" },
-    { "q": "Shift + A shows Mesh, Curve and Light. What is wrong?", "a": "The mouse is over the 3D viewport and not over the Shader Editor" },
-    { "q": "You want a texture to color the model. Which two dots do you connect?", "a": "Color on the texture and Base Color on Principled BSDF" },
-    { "q": "What does a Color Ramp do with a texture?", "a": "It swaps the values of the pattern for colors that you choose" },
-    { "q": "How do you put a node into a wire that is already there?", "a": "Move it onto the wire until the wire lights up, then click" },
-    { "q": "The patches of a Noise Texture are too small. What do you change?", "a": "Scale, to a smaller number" }
+    {
+      "q": "Which node must every material end in, and at which dot?",
+      "a": "Material Output, at Surface"
+    },
+    {
+      "q": "How do you add a node?",
+      "a": "Shift + A with the mouse over the Shader Editor"
+    },
+    {
+      "q": "Shift + A shows Mesh, Curve and Light. What is wrong?",
+      "a": "The mouse is over the 3D viewport and not over the Shader Editor"
+    },
+    {
+      "q": "You want a texture to color the model. Which two dots do you connect?",
+      "a": "Color on the texture and Base Color on Principled BSDF"
+    },
+    {
+      "q": "What does a Color Ramp do with a texture?",
+      "a": "It swaps the values of the pattern for colors that you choose"
+    },
+    {
+      "q": "How do you put a node into a wire that is already there?",
+      "a": "Move it onto the wire until the wire lights up, then click"
+    },
+    {
+      "q": "The patches of a Noise Texture are too small. What do you change?",
+      "a": "Scale, to a smaller number"
+    }
   ]
 }

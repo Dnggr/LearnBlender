@@ -1222,9 +1222,15 @@ def material_ramp(context, name: str, colors: int = 2) -> Result:
         if problem:
             return False, problem
         trails = [step for shader in shaders for step in _trail_behind(_colour_input(shader))]
-        ramps = [(node, groups) for node, groups in trails if node.bl_idname == _RAMP]
+        found = [(node, groups, output) for node, groups, output in trails if node.bl_idname == _RAMP]
+        ramps = [(node, groups) for node, groups, output in found if not _one_value(node, output)]
+        if found and not ramps:
+            return False, _alpha_problem(_colour_input(shaders[0]))
         if not ramps:
             place = f"between the texture and {_colour_input(shaders[0]).name}"
+            unused = _unused_shader(tree, shaders, lambda node: node.bl_idname == _RAMP)
+            if unused:
+                return False, unused
             wired = [node for shader in shaders for node in _nodes_behind(_colour_input(shader), switched_off=True)]
             if any(node.bl_idname == _RAMP for node in wired):
                 return False, f"There is a Color Ramp {place}, but it is switched off (muted) or left out by a mix node"
@@ -1363,15 +1369,17 @@ def _live_links(socket) -> list:
 
 def _nodes_behind(socket, **options):
     """Every node whose result reaches an input socket, nearest first."""
-    return (node for node, _groups in _trail_behind(socket, **options))
+    return (node for node, _groups, _output in _trail_behind(socket, **options))
 
 
 def _trail_behind(socket, groups: tuple = (), through_shaders: bool = False, switched_off: bool = False):
-    """Follow the wires back from an input socket. Yields each node with the group nodes it is inside of.
+    """Follow the wires back from an input socket.
 
-    Leaves out what a muted node or wire cuts off and the side of a mix node that its Factor
-    leaves out. With `switched_off` those count too. With `through_shaders` it only follows
-    shaders, so the nodes behind the colour of a shader are not part of it.
+    Yields each node with the group nodes it is inside of and the output that the wire starts at.
+    Leaves out what a muted node or wire cuts off, the side of a mix node that its Factor
+    leaves out, and what lies behind an output that gives one value everywhere. With
+    `switched_off` those count too. With `through_shaders` it only follows shaders, so the
+    nodes behind the colour of a shader are not part of it.
     """
     todo = [(socket, groups)]
     seen = set()
@@ -1397,7 +1405,9 @@ def _trail_behind(socket, groups: tuple = (), through_shaders: bool = False, swi
                 todo += [(inner, (*groups, node)) for inner in inputs]
                 continue
             if node.bl_idname != "NodeReroute":
-                yield node, groups
+                yield node, groups, output
+            if _one_value(node, output) and not switched_off:
+                continue
             inputs = [
                 inner
                 for inner in node.inputs
@@ -1406,6 +1416,34 @@ def _trail_behind(socket, groups: tuple = (), through_shaders: bool = False, swi
             if through_shaders:
                 inputs = [inner for inner in inputs if inner.type == "SHADER"]
             todo += [(inner, groups) for inner in inputs]
+
+
+def _one_value(node, output) -> bool:
+    """Whether an output gives the same value everywhere, whatever comes in: Alpha on a Color Ramp whose stops are all as solid."""
+    if node.bl_idname != _RAMP or output != node.outputs["Alpha"]:
+        return False
+    alphas = [stop.alpha for stop in node.color_ramp.elements]
+    return max(alphas) - min(alphas) < 0.01
+
+
+def _alpha_problem(colour) -> str:
+    return (
+        f"The wire to {colour.name} starts at Alpha on the Color Ramp, which is one number and has no colors. "
+        "It must start at Color, the dot above it"
+    )
+
+
+def _unused_shader(tree, shaders: list, wanted) -> str:
+    """Say so when a node that is looked for sits behind the colour of a shader that is not in use."""
+    for node in tree.nodes:
+        if node.bl_idname not in _SURFACE_SHADERS or node in shaders:
+            continue
+        if any(wanted(found) for found in _nodes_behind(_colour_input(node))):
+            return (
+                f"Your nodes are wired to a {node.label or node.bl_label} node that the material does not use. "
+                f"Drag from {node.outputs[0].name} on that node to Surface on the Material Output"
+            )
+    return ""
 
 
 def _factor_leaves_out(node, socket) -> bool:
@@ -1444,6 +1482,8 @@ def _where_the_texture_goes(tree, shaders: list) -> str:
     """Say what is wrong when no texture reaches the colour of the surface."""
     for shader in shaders:
         colour = _colour_input(shader)
+        if any(_one_value(node, output) for node, _groups, output in _trail_behind(colour)):
+            return _alpha_problem(colour)
         if any(_is_texture(node) for node in _nodes_behind(colour, switched_off=True)):
             return (
                 f"A texture is wired to {colour.name}, but something on the way is switched off (muted), "
@@ -1456,6 +1496,9 @@ def _where_the_texture_goes(tree, shaders: list) -> str:
         texture = next((found for found in _nodes_behind(socket) if _is_texture(found)), None)
         if texture:
             return f"{_title(texture)} is wired to {socket.name}, not to {_colour_input(shaders[0]).name}"
+    unused = _unused_shader(tree, shaders, _is_texture)
+    if unused:
+        return unused
     texture = next((node for node in tree.nodes if _is_texture(node)), None)
     if texture:
         return f"{_title(texture)} is in the material, but no wire leads from it to {_colour_input(shaders[0]).name}"
@@ -1470,6 +1513,11 @@ def _ramp_problem(ramp, groups: tuple, colors: int) -> str:
             return "No texture reaches Factor on the Color Ramp"
         return "Nothing is wired to Factor on the Color Ramp, so it gives one flat color"
     stops = [_seen_color(stop.color) for stop in ramp.color_ramp.elements]
+    if len(stops) < colors:
+        return (
+            f"The Color Ramp has only {len(stops)} stop, so it gives one flat color. "
+            "Press the + button on the Color Ramp node to add a stop"
+        )
     own = [stop for stop in stops if max(stop) - min(stop) > 0.05]
     different = []
     for stop in own:

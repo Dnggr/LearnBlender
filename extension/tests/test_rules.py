@@ -2088,3 +2088,53 @@ class MaterialTests(unittest.TestCase):
         # Blender keeps 0.7 as 0.69999999.
         self.shader.inputs["Roughness"].default_value = 0.7
         self.assertEqual(self.setting(at_least=0.7), (True, ""))
+
+    def test_wire_from_alpha_on_the_ramp_shows_no_colors(self):
+        # Alpha is the dot under Color. With solid stops it is 1 everywhere, so the surface is white.
+        self.links.new(self.ramp.outputs["Alpha"], self.shader.inputs["Base Color"])
+        alpha = (
+            False,
+            "The wire to Base Color starts at Alpha on the Color Ramp, which is one number and has no colors. "
+            "It must start at Color, the dot above it",
+        )
+        self.assertEqual((self.texture(), self.colors()), (alpha, alpha))
+        # Stops that are not equally solid do make a pattern of it.
+        self.ramp.color_ramp.elements[0].alpha = 0
+        self.assert_good()
+
+    def test_alpha_beside_color_changes_nothing(self):
+        self.links.new(self.ramp.outputs["Alpha"], self.shader.inputs["Alpha"])
+        self.assert_good()
+
+    def test_ramp_with_one_stop(self):
+        stops = self.ramp.color_ramp.elements
+        stops.remove(stops[1])
+        self.assertEqual(
+            self.colors(),
+            (
+                False,
+                "The Color Ramp has only 1 stop, so it gives one flat color. "
+                "Press the + button on the Color Ramp node to add a stop",
+            ),
+        )
+
+    def test_nodes_on_a_shader_that_is_not_in_use(self):
+        # A second Principled BSDF took the place of the first one on Surface.
+        other = self.nodes.new("ShaderNodeBsdfPrincipled")
+        self.links.new(other.outputs["BSDF"], self.output.inputs["Surface"])
+        unused = (
+            False,
+            "Your nodes are wired to a Principled BSDF node that the material does not use. "
+            "Drag from BSDF on that node to Surface on the Material Output",
+        )
+        self.assertEqual((self.texture(), self.colors()), (unused, unused))
+        self.links.new(self.shader.outputs["BSDF"], self.output.inputs["Surface"])
+        self.assert_good()
+
+    def test_viewport_display_color_is_not_the_material(self):
+        # The color and the numbers under Viewport Display only show in Solid view.
+        for node in (self.wave, self.ramp):
+            self.nodes.remove(node)
+        self.material.diffuse_color, self.material.roughness = BROWNS[1], 0.9
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+        self.assertEqual(self.setting(at_least=0.7), (False, "Roughness is 0.5, needs 0.7 or more"))
