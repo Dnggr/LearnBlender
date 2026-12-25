@@ -65,6 +65,23 @@ Text and checkers:
 - [x] `stands_free` no longer fails for an open room corner or a ring round a crate
 - [x] `npm run solutions` runs every solution script it finds, so a new lesson needs no change in `package.json`
 
+## On branch `claude/peaceful-tesla-30c405`, not on main yet
+
+Made on 2026-12-25, on top of the work above. 65 root tests, 805 web tests and 710 extension tests on Blender 5.2.6 pass.
+
+Lessons (24 in all now; levels 1, 2 and 3 are complete):
+
+- [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
+- [x] Lesson 3-05, texture painting: a shield, 23 steps
+- [x] Lesson 3-06, baking: a stool, 20 steps
+- [x] Lesson 3-07, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
+
+Viewer:
+
+- [x] A picture on a model, laid by its UV map (`images`, `uvs`; used from 3-04 on)
+- [x] A step can offer a picture to download (`download`)
+- [x] The mode "Texture Paint" (`mode: "paint"`)
+
 ## Known bugs
 
 Lesson screen and viewer:
@@ -119,7 +136,6 @@ Viewer:
 
 Lessons:
 
-- [ ] Level 3: image textures, texture painting, baking, the level project
 - [ ] Levels 4 to 8 (the viewer cannot show lights, sculpting, rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
 
@@ -249,5 +265,27 @@ Lesson 3-03, UV unwrap:
 - [ ] Clicking UV Editing switches to Edit Mode; the stretch overlay is where the text says and all faces turn blue
 - [ ] The dot beside Base Color leads to Image Texture, then New, and the button reads "New Image"
 - [ ] The squares of the Color Grid look right in Material Preview
+
+Lesson 3-04, image textures:
+
+- [ ] The browser saves both pictures; Open and the file window look as described; the wall turns pink when the picture is gone
+- [ ] Cube Projection shows its panel at the bottom left, with Cube Size
+
+Lesson 3-05, texture painting. No real brush stroke was ever made: a script has no mouse, so it colored the points that a brush would reach:
+
+- [ ] The + in Texture Slots opens a window with Name, Color, Width and Height; the color picker there has a Hex field
+- [ ] With the paint mask on and nothing selected, a stroke does nothing; L selects a part; Fill colors only that part
+- [ ] The two color fields in the bar; F for the size; Alt + E > Line draws one straight line
+- [ ] Where Texture Slots was, the bar shows the name of the picture; Save All Images is in that panel
+
+Lesson 3-06, baking:
+
+- [ ] The Shading workspace shows the picture at the bottom left after the bake
+- [ ] New on the Image Texture node; the white outline; the progress bar; how long the bake takes on a PC
+- [ ] Image > Save As in the UV Editing workspace
+
+Lesson 3-07, the level 3 project:
+
+- [ ] The whole plan done by hand gives 18 of 18; the same with the brazier of lesson 2-11
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

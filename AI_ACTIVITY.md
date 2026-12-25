@@ -473,3 +473,19 @@ Tested:
 - The fixes were looked at in headless Chrome at 1280x800 on the agent's branch. Not looked at again after the merge, which changed only the status file.
 - Not tested: a real Blender window, a PC with a graphics card, Safari, Firefox and a screen reader.
 
+## 2026-12-25: Level 3 finished: lessons 3-04 to 3-07
+
+**Built**
+
+- The viewer lays a picture on a model by its UV map, a step can offer a picture to download, and there is a mode for Texture Paint.
+- Lesson 3-04, image textures. Lesson 3-05, texture painting. Lesson 3-06, baking. Lesson 3-07, the level 3 project.
+- Rules `image_on_color`, `uv_whole_picture`, `painted_colors`, `baked_colors`, `image_own` and `image_kept`.
+- `solutions/facts.py`, `solutions/pictures.py` and `solutions/painting.py`, shared by the new solution scripts.
+
+**Tested**
+
+- The four solution scripts run in Blender 5.2.6 without a window. They do the steps, prove right and wrong exercises, and prove each key and menu they can read.
+- They found mistakes before a learner could: a tool is called Brush and not Paint, Blender refuses a bake with nothing ticked, and Alt + Click does not go round the floor of the bowl.
+- 65 root tests, 805 web tests and 710 extension tests pass. Each lesson was looked at in Chromium.
+- Not tested: a real brush stroke and everything else that needs a window. The list is in `docs/STATUS.md`.
+- Two older solution scripts do not pass on the machine used here, which has Blender as a Python module: 2-09 needs a language file that is missing there, and in 3-03 Smart UV Project gives another map than expected. They passed on the PC before.

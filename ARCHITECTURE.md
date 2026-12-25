@@ -241,6 +241,28 @@ Blender coordinates, in metres:
 - `flat`, `flat_marked` and `apart` are the UV maps that Unwrap made, as squares of 2 m on the floor: U runs along X and V along Y. `open_1` to `open_8` turn each face about the edge it hangs on. The viewer has no UV Editor, no picture on a model and no stretch overlay, and the lesson says so.
 - The rules `uv_map`, `uv_seams`, `uv_area`, `uv_stretch`, `uv_no_overlap` and `uv_inside` judge the active UV map. `uv_seams` counts the pieces from the map itself and compares them with the seams, so a map from Smart UV Project fails. The limit of `uv_stretch` was found by unwrapping barrels with good and bad seams. See its docstring.
 
+## Wall and crate for 3-04
+
+- The starter has `Wall`, a box of 2 by 0.3 by 1 m, and `Crate`, a cube of 0.8 m, both without a material and without a UV map. The learner downloads `bricks.png` and `crate.png` from the steps.
+- `image_on_color` knows a picture by its mean colors in 4 by 4 parts and never by the name of its file, because a browser changes that. `uv_whole_picture` wants the whole picture once on every face.
+
+## Shield and banner for 3-05
+
+- The starter has `Shield`, with loose parts for the board, the rim and the boss, and `Banner`, a flat cloth. Both have a UV map.
+- Blender can't draw a stroke without a window. `Canvas` in `solutions/painting.py` finds the place on the model of every point of the picture and colors the points a brush would reach. Slots, the mask and saving are Blender's own operators.
+- `painted_colors` reads the picture where the faces lie, spread evenly over the surface, and groups colors that look alike. `image_own` says when another object uses the same picture, and `image_kept` when it is not packed, has no file or was changed after that.
+
+## Stool and milestone for 3-06
+
+- The starter has `Stool` and `Milestone`, each with a UV map without overlaps and a material of nodes. The solution script bakes both with Cycles, with the settings of the lesson.
+- `baked_colors` compares the picture with the bake of the solution script, only where the faces lie. So the size of the picture and its empty parts make no difference. When the stone changes, the script prints the new colors for the lesson.
+
+## The brazier and the crate of the level 3 project, 3-07
+
+- Both are the models of lesson 3-01, read from its starter file. As in the other projects the finished plan passes, and the solution script proves that no stage before the last one does.
+- The brazier needs a ring of seams wherever its shape changes direction. Alt + Click does not go round its underside or the floor of its bowl, because three faces meet in the corners there. The plan uses Boundary of Selected for these two.
+- The limit of 20 pieces leaves room for the brazier of lesson 2-11, which has more bends: 13 pieces with a ring at each.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
