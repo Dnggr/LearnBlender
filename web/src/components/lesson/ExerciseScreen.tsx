@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import type { Lesson } from "@/lib/lessons";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
@@ -16,6 +17,18 @@ interface ExerciseScreenProps {
 /** What to build without steps, how it is checked, and help for it. */
 export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: ExerciseScreenProps) {
   const passed = usePassed()?.has(lesson.id);
+  const hintList = useRef<HTMLOListElement>(null);
+  const asked = useRef(false);
+  // The button moves down below the new hint, and the focus with it. So the hint gets the focus, which also reads it out.
+  useEffect(() => {
+    if (!asked.current) return;
+    asked.current = false;
+    (hintList.current?.lastElementChild as HTMLElement | null)?.focus();
+  }, [hintsShown]);
+  const showHint = () => {
+    asked.current = true;
+    onShowHint();
+  };
   const { exercise, exerciseContinues, starter, checks, hints, manual } = lesson;
   return (
     <>
@@ -58,16 +71,16 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
       {hints.length > 0 && (
         <Section title="Hints">
           <p className="mt-2 leading-relaxed text-muted">Stuck? Open one hint, then try again before you open the next.</p>
-          <ol aria-live="polite" className="grid">
+          <ol ref={hintList} className="grid">
             {hints.slice(0, hintsShown).map((hint, i) => (
-              <li key={hint} className="mt-3 rounded-md bg-card p-4 leading-relaxed">
+              <li key={hint} tabIndex={-1} className="mt-3 rounded-md bg-card p-4 leading-relaxed">
                 <span className="block text-sm font-semibold text-muted">Hint {i + 1}</span>
                 {hint}
               </li>
             ))}
           </ol>
           {hintsShown < hints.length && (
-            <button type="button" onClick={onShowHint} className="btn btn-ghost mt-4 min-h-11 px-5">
+            <button type="button" onClick={showHint} className="btn btn-ghost mt-4 min-h-11 px-5">
               Show hint {hintsShown + 1}
             </button>
           )}
