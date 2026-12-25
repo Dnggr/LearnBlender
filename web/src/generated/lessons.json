@@ -2704,7 +2704,7 @@
       },
       {
         "id": "s21",
-        "text": "Press Ctrl + S, so that the third crate is in a file of yours. Then look at the title bar: it shows crates2.blend and no star. If the Blender File View window opens, type crates2.blend as the name and save there.",
+        "text": "Press Ctrl + S, so that the third crate is in a file of yours. The star in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "tall",
