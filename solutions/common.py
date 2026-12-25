@@ -808,7 +808,7 @@ def _describe_starter(path: Path) -> list:
     """
     with bpy.data.libraries.load(str(path), link=False) as (source, target):
         target.objects = source.objects
-        names = list(source.objects)
+        names_in_file = list(source.objects)
         material_names = list(source.materials)
 
     def rounded(values):
@@ -831,7 +831,21 @@ def _describe_starter(path: Path) -> list:
         """What an armature does with a mesh: its modifiers, and how much each point follows each bone."""
         names = [group.name for group in obj.vertex_groups]
         weights = sorted((rounded(vert.co), sorted((names[entry.group], round(entry.weight, 4)) for entry in vert.groups)) for vert in obj.data.vertices) if names else []
-        return [(modifier.type, modifier.name) for modifier in obj.modifiers], obj.parent.name if obj.parent else None, obj.parent_bone, weights
+        # Blender may add a number to the name of an object that it loads. The name in the file has none.
+        parent = next((name for name, other in zip(names_in_file, target.objects) if other == obj.parent), None) if obj.parent else None
+        return [(modifier.type, modifier.name) for modifier in obj.modifiers], parent, obj.parent_bone, weights
+
+    def described_keyframes(obj):
+        data = obj.animation_data
+        if not (data and data.action and data.action_slot):
+            return []
+        bags = [strip.channelbag(data.action_slot) for layer in data.action.layers for strip in layer.strips]
+        return [
+            (curve.data_path, curve.array_index, [(rounded((*key.co, *key.handle_left, *key.handle_right)), key.interpolation, key.handle_left_type, key.handle_right_type) for key in curve.keyframe_points])
+            for bag in bags
+            if bag
+            for curve in bag.fcurves
+        ]
 
     def described_other(obj):
         """A light, a camera or an armature."""
@@ -845,7 +859,7 @@ def _describe_starter(path: Path) -> list:
         return [data.type, rounded([data.energy, getattr(data, "size", 0), data.temperature]), rounded(data.color), data.use_temperature]
 
     objects = [
-        (name, [rounded(row) for row in obj.matrix_basis], described_other(obj))
+        (name, [rounded(row) for row in obj.matrix_basis], described_other(obj), described_keyframes(obj))
         if obj.type != "MESH"
         else (
             name,
@@ -855,8 +869,9 @@ def _describe_starter(path: Path) -> list:
             _selected(obj.data),
             [described_material(material) for material in obj.data.materials],
             described_binding(obj),
+            described_keyframes(obj),
         )
-        for name, obj in zip(names, target.objects, strict=True)
+        for name, obj in zip(names_in_file, target.objects, strict=True)
     ]
     return [material_names, objects]
 

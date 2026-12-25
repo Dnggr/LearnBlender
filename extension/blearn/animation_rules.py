@@ -175,7 +175,48 @@ def travels(context, object: str, frames: list[int], least: float, action: str |
     return False, f'"{bone or object}" is moved by {found:.2f} m from frame {frames[0]} to {frames[1]}, needs {least:g} m or more'
 
 
+def spins_evenly(context, object: str, frames: list[int], turns: float, action: str | None = None) -> Result:
+    """Around one axis the object must make at least this many full turns, with the same speed all the time."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    first, last = frames
+    curves = [curve for axis in AXES if (curve := animation.curve("rotation_euler", axis))]
+    if not curves:
+        return False, f'"{object}" has no Rotation keyframes'
+    curve = max(curves, key=lambda curve: abs(curve.evaluate(last) - curve.evaluate(first)))
+    start, whole = curve.evaluate(first), curve.evaluate(last) - curve.evaluate(first)
+    if abs(whole) < turns * FULL_TURN - 0.01:
+        return False, f"It turns by {abs(math.degrees(whole)):.0f}° from frame {first} to {last}, needs {turns * 360:g}° or more"
+    off = max(abs(curve.evaluate(frame) - start - whole * (frame - first) / (last - first)) for frame in range(first, last + 1))
+    if off > math.radians(5):
+        return False, "It turns faster in one place and slower in another"
+    return OK
+
+
+def soft_ends(context, object: str, frames: list[int], action: str | None = None, bone: str | None = None) -> Result:
+    """The movement between two frames must start slowly and stop slowly: at both ends at most half as fast as on average."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    first, last = frames
+    curves = [curve for axis in AXES if (curve := animation.curve("location", axis, bone))]
+
+    def way(one, other):
+        return math.hypot(*(curve.evaluate(other) - curve.evaluate(one) for curve in curves))
+
+    average = way(first, last) / (last - first)
+    if average * (last - first) < SAME:
+        return False, f'"{bone or object}" does not move from frame {first} to {last}'
+    hard = [frame for frame, speed in ((first, way(first, first + 2) / 2), (last, way(last - 2, last) / 2)) if speed > average / 2]
+    if hard:
+        return False, f"It starts or stops hard at frame {_numbers(hard)}"
+    return OK
+
+
 ANIMATION_RULES = {
+    "spins_evenly": spins_evenly,
+    "soft_ends": soft_ends,
     "travels": travels,
     "frame_range": frame_range,
     "keys_at": keys_at,

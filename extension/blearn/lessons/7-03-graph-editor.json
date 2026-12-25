@@ -1,0 +1,290 @@
+{
+  "id": "7-03-graph-editor",
+  "level": 7,
+  "order": 3,
+  "title": "Graph Editor: the way between two keyframes",
+  "manual": "https://docs.blender.org/manual/en/5.2/editors/graph_editor/fcurves/introduction.html",
+  "why": "Two animations can have the same keyframes and still feel different. What happens between the keyframes makes a move soft, hard, heavy or light. The Graph Editor is the place where you see it and change it.",
+  "goal": {
+    "model": "low",
+    "caption": "The coin spins evenly and hops with a sharp start. Under it you see the curve of the hop.",
+    "clip": "hang",
+    "graph": true
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, as in many games. But look at the spin: it starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
+      "key": "Space",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "stutter"
+    },
+    {
+      "id": "s2",
+      "text": "The Graph Editor can. Drag the top edge of the Timeline up, so that it has half of the window. Hold the mouse over it and press Ctrl + Tab. The Timeline turns into the Graph Editor. It shows the same keyframes, but now with the way between them. Press Ctrl + Tab again if you want the other one back.",
+      "key": "Ctrl + Tab",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "stutter",
+      "graph": true
+    },
+    {
+      "id": "s3",
+      "text": "At the left is a list with all values that have keyframes. Click the small arrow in front of Object Transforms to open it. Then click Z Euler Rotation. Now hold the mouse over the curves and press Shift + H: all other curves are hidden. Press Home to see the whole curve. To the right is time, and up is the value, here in degrees. Steep means fast. Flat means still. The coin is still at both ends.",
+      "key": "Shift + H, Home",
+      "menu": "Channel > Hide Unselected Curves",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "stutter",
+      "graph": true
+    },
+    {
+      "id": "s4",
+      "text": "A spin must have the same speed all the time. In a curve, that is a straight line. Press A to select both keyframes. Press T and choose Linear. The soft ends are gone. Play it: the coin spins and spins, and nobody can tell where the loop begins.",
+      "key": "A, T",
+      "menu": "Key > Interpolation Mode > Linear",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "even",
+      "graph": true
+    },
+    {
+      "id": "s5",
+      "text": "Now the hop. Press Alt + H to show all curves. Click Z Location in the list, press Shift + H over the curves, and press Home. You see a hill. The coin goes up and comes down, with a soft turn at the top and a soft turn at the bottom. It looks as if it hangs in water.",
+      "key": "Alt + H",
+      "menu": "Channel > Reveal Curves",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "hill",
+      "graph": true
+    },
+    {
+      "id": "s6",
+      "text": "Something that jumps leaves the ground fast. So the curve needs a sharp corner there. Click the keyframe at frame 1. Hold Shift and click the one at frame 49. Press V and choose Vector. The two small arms of a keyframe are its handles. They say how the curve comes in and goes out. Now they point straight to the next keyframe.",
+      "key": "V",
+      "menu": "Key > Handle Type > Vector",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "bounce",
+      "graph": true
+    },
+    {
+      "id": "s7",
+      "text": "You can change a value right here, without the viewport. Click the keyframe at frame 25. Press G, then Y, 0.3 and Enter. In this editor, Y is the value and X is the time. The hill is higher, and so is the hop.",
+      "key": "G, Y",
+      "menu": "Key > Transform > Move",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "high",
+      "graph": true
+    },
+    {
+      "id": "s8",
+      "text": "A hero in a game often hangs in the air for a moment. That gives the player time. With the keyframe at frame 25 still selected, press S, then X, 1.5 and Enter. Its handles are longer now, and the top of the hill is wider. Play it. The coin takes the same time, but it feels lighter.",
+      "key": "S, X",
+      "menu": "Key > Transform > Scale",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "hang",
+      "graph": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "coin",
+      "label": "Coin",
+      "at": [0.0367, -0.0483, 1.1567],
+      "models": ["low"],
+      "how": "One object with two movements at once: it spins, and it hops. Each of them has its own curve, and you can change one without the other.",
+      "faces": ["coin"],
+      "step": "s1",
+      "make": [
+        {
+          "text": "Halfway through, the coin is at the top. It has turned by 180 degrees.",
+          "model": "top",
+          "mode": "object",
+          "select": ["coin"],
+          "active": "coin",
+          "main": true
+        },
+        {
+          "text": "In the Graph Editor, move the keyframe at frame 25 up.",
+          "keys": ["G", "Y", "0.3", "Enter"],
+          "model": "higher",
+          "mode": "object",
+          "select": ["coin"],
+          "active": "coin"
+        }
+      ]
+    },
+    {
+      "id": "rim",
+      "label": "Rim",
+      "at": [0.3262, 0.0, 1.2351],
+      "models": ["low"],
+      "how": "Look at the rim to judge a spin. It must pass you with the same speed all the time.",
+      "key": "T",
+      "menu": "Key > Interpolation Mode > Linear",
+      "faces": ["coin"],
+      "step": "s4"
+    },
+    {
+      "id": "pedestal",
+      "label": "Pedestal",
+      "at": [0.0, -0.2772, 0.33],
+      "models": ["low", "higher"],
+      "how": "The coin does not touch it, but you feel the ground: the curve has a sharp corner where the coin is lowest.",
+      "key": "V",
+      "menu": "Key > Handle Type > Vector",
+      "faces": ["pedestal"],
+      "step": "s6"
+    }
+  ],
+  "exerciseModel": "saw",
+  "exerciseClip": "saw",
+  "exerciseFromNothing": true,
+  "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge. In 96 frames it travels to the other side, at least 2 m, and back. It is on the other side at frame 49, and it slows down softly on both sides. In the same time it makes at least 2 full turns, always with the same speed. At frame 97 it is again as in frame 1. Set End so that the loop has no double picture. Teeth and rail are only for the look. When you are done, press Check my work.",
+  "mistakes": [
+    {
+      "problem": "You type R and 360, and the object does not turn.",
+      "fix": "After a full turn it stands as before, so Blender saves no change. Press N, open the Item tab and type 360 or more in the Rotation field. Then press I."
+    },
+    {
+      "problem": "You don't find Z Location in the list.",
+      "fix": "The list is folded. Click the small arrows in front of the name of your object and of Object Transforms."
+    },
+    {
+      "problem": "The Graph Editor is empty.",
+      "fix": "It shows only the curves of the selected object. Click the object in the viewport. If curves are hidden, press Alt + H over the Graph Editor."
+    },
+    {
+      "problem": "The curve is a flat line, although the object moves.",
+      "fix": "Another curve has much larger numbers, such as 360 degrees. Hide the others with Shift + H and press Home."
+    },
+    {
+      "problem": "T made everything linear, and now the hop is hard as well.",
+      "fix": "A selects the keyframes of all curves that you see. Press Ctrl + Z. Hide the other curves with Shift + H first."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "keys_at",
+      "label": "There is a keyframe at frame 1, 49 and 97",
+      "object": "Saw",
+      "frames": [1, 49, 97],
+      "hint": "Frame 1: on one side. Frame 49: on the other side. Frame 97: back again. Press I each time."
+    },
+    {
+      "rule": "travels",
+      "label": "It travels at least 2 m to the other side",
+      "object": "Saw",
+      "frames": [1, 49],
+      "least": 2,
+      "hint": "At frame 49, press G, then X, 2.8 and Enter. Then press I."
+    },
+    {
+      "rule": "soft_ends",
+      "label": "It starts and stops softly on the way there",
+      "object": "Saw",
+      "frames": [1, 49],
+      "hint": "The curve of X Location must be flat at frame 1 and at frame 49. Select its keyframes, press T and choose Bézier. Then press V and choose Auto Clamped."
+    },
+    {
+      "rule": "soft_ends",
+      "label": "It starts and stops softly on the way back",
+      "object": "Saw",
+      "frames": [49, 97],
+      "hint": "The curve of X Location must be flat at frame 97 too. Select its keyframes, press T and choose Bézier. Then press V and choose Auto Clamped."
+    },
+    {
+      "rule": "spins_evenly",
+      "label": "It spins evenly, at least 2 full turns",
+      "object": "Saw",
+      "frames": [1, 97],
+      "turns": 2,
+      "hint": "Type the turn in the Item tab: 0 at frame 1, and 720 at frame 97. Delete rotation keyframes between them. Then select both in the Graph Editor, press T and choose Linear."
+    },
+    {
+      "rule": "loops",
+      "label": "It ends as it began",
+      "object": "Saw",
+      "first": 1,
+      "last": 97,
+      "hint": "At frame 97 the place must be the same as at frame 1. The turn must be a full number of turns: 720 or 1080."
+    },
+    {
+      "rule": "frame_range",
+      "label": "The loop has no double picture",
+      "start": 1,
+      "end": 96,
+      "hint": "Frame 97 is the same picture as frame 1. Set Start to 1 and End to 96."
+    }
+  ],
+  "hints": [
+    "The saw has two movements, and they need two kinds of curves: a soft one for the way and a straight one for the spin.",
+    "To make the disc, add a cylinder and turn it by 90 degrees with R, X, 90. Press Ctrl + A and choose Rotation, so that the turns start at 0. Now the saw spins around its Y axis.",
+    "Set the place at 1, 49 and 97, and Rotation Y in the Item tab to 0, 360 and 720 at the same frames. Press I each time. In the Graph Editor, show only Y Euler Rotation, press A, then T, and choose Linear."
+  ],
+  "selfCheck": [
+    {
+      "ask": "Can you see where the loop begins?",
+      "fix": "If the spin stutters, its curve is not straight. Show only that curve and look at both ends."
+    },
+    {
+      "ask": "Does the saw look dangerous?",
+      "fix": "More turns make it faster. Try 1440 degrees at frame 97 and make the curve linear again."
+    },
+    {
+      "ask": "Does it slow down before it turns back?",
+      "fix": "Look at X Location in the Graph Editor. The hill must be round at the top and flat at both ends."
+    },
+    {
+      "ask": "Does the saw spin in the direction in which it rolls?",
+      "fix": "If it looks wrong, type a minus in front of the turns, and make the curve linear again."
+    }
+  ],
+  "cards": [
+    {
+      "q": "What does a steep curve mean in the Graph Editor?",
+      "a": "The value changes fast. A flat curve means that it stands still"
+    },
+    {
+      "q": "How do you make a movement with the same speed all the time?",
+      "a": "Select the keyframes, press T and choose Linear"
+    },
+    {
+      "q": "What are handles?",
+      "a": "The two arms of a keyframe. They say how the curve comes in and goes out"
+    },
+    {
+      "q": "How do you make a sharp corner in a curve?",
+      "a": "Select the keyframe, press V and choose Vector"
+    },
+    {
+      "q": "How do you turn the Timeline into the Graph Editor?",
+      "a": "With Ctrl + Tab, the mouse over the Timeline"
+    },
+    {
+      "q": "How do you hide all curves but the selected one?",
+      "a": "With Shift + H. Alt + H brings them back"
+    }
+  ]
+}

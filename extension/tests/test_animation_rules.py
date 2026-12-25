@@ -106,6 +106,40 @@ class AnimationRuleTests(unittest.TestCase):
         self.check("travels", object=NAME, frames=[1, 9], least=5)
         self.check("travels", '"Platform" is moved by 5.00 m from frame 1 to 9, needs 6 m or more', object=NAME, frames=[1, 9], least=6)
 
+    def test_spins_evenly(self):
+        obj = platform()
+        spin = {"object": NAME, "frames": [1, 49], "turns": 1}
+        key(obj, 1, location=(0, 0, 0))
+        self.check("spins_evenly", '"Platform" has no Rotation keyframes', **spin)
+        key(obj, 1, rotation_euler=(0, 0, 0))
+        key(obj, 49, rotation_euler=(0, -2 * math.pi, 0))
+        self.check("spins_evenly", "It turns faster in one place and slower in another", **spin)
+        for curve in curves(obj):
+            for point in curve.keyframe_points:
+                point.interpolation = "LINEAR"
+        self.check("spins_evenly", **spin)
+        self.check("spins_evenly", "It turns by 360° from frame 1 to 49, needs 720° or more", **{**spin, "turns": 2})
+
+    def test_soft_ends(self):
+        obj = platform()
+        ends = {"object": NAME, "frames": [1, 49]}
+        key(obj, 1, location=(0, 0, 0))
+        self.check("soft_ends", '"Platform" does not move from frame 1 to 49', **ends)
+        key(obj, 49, location=(3, 0, 0))
+        self.check("soft_ends", **ends)
+        for curve in curves(obj):
+            curve.keyframe_points[1].handle_left_type = "VECTOR"
+            curve.update()
+        self.check("soft_ends", "It starts or stops hard at frame 49", **ends)
+        for curve in curves(obj):
+            curve.keyframe_points[0].interpolation = "LINEAR"
+        self.check("soft_ends", "It starts or stops hard at frame 1, 49", **ends)
+
+
+def curves(obj):
+    data = obj.animation_data
+    return data.action.layers[0].strips[0].channelbag(data.action_slot).fcurves
+
 
 def scenes_rig():
     """An armature with two bones."""

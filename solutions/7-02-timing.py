@@ -41,32 +41,16 @@ COLORS = {
 PARTS = {"chest": "Chest", "lid": "Lid", "lock": "Lock", "gold": "Gold", "spikes": "Spikes", "floor": "Floor"}
 
 
-def _made(name: str, bm, color: str):
-    mesh = bpy.data.meshes.new(name)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-    mesh.materials.append(studio._material(name, COLORS[color]["color"], COLORS[color].get("roughness", 0.7)))
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    return obj
-
-
-def _box(bm, low, high):
-    for corner in bmesh.ops.create_cube(bm, size=1)["verts"]:
-        corner.co = [(one + other) / 2 + value * (other - one) for one, other, value in zip(low, high, corner.co)]
-
-
 def add_chest():
     """A chest without a lid: four walls and a floor."""
     x, y, wall = WIDE / 2, DEEP / 2, 0.07
     bm = bmesh.new()
-    _box(bm, (-x, -y, 0), (x, y, 0.08))
-    _box(bm, (-x, -y, 0.08), (x, -y + wall, HIGH))
-    _box(bm, (-x, y - wall, 0.08), (x, y, HIGH))
-    _box(bm, (-x, -y + wall, 0.08), (-x + wall, y - wall, HIGH))
-    _box(bm, (x - wall, -y + wall, 0.08), (x, y - wall, HIGH))
-    return _made("Chest", bm, "chest")
+    animating.box(bm, (-x, -y, 0), (x, y, 0.08))
+    animating.box(bm, (-x, -y, 0.08), (x, -y + wall, HIGH))
+    animating.box(bm, (-x, y - wall, 0.08), (x, y, HIGH))
+    animating.box(bm, (-x, -y + wall, 0.08), (-x + wall, y - wall, HIGH))
+    animating.box(bm, (x - wall, -y + wall, 0.08), (x, y - wall, HIGH))
+    return animating.made("Chest", bm, COLORS["chest"])
 
 
 def add_lid():
@@ -80,11 +64,11 @@ def add_lid():
         bm.faces.new((ends[0][i], ends[0][j], ends[1][j], ends[1][i]))
     for end in ends:
         bm.faces.new(end)
-    lid = _made("Lid", bm, "lid")
+    lid = animating.made("Lid", bm, COLORS["lid"])
     lid.location = (0, DEEP / 2, HIGH)
     bm = bmesh.new()
-    _box(bm, (-0.09, -DEEP - 0.09, -0.1), (0.09, -DEEP - 0.02, 0.12))
-    lock = _made("Lock", bm, "lock")
+    animating.box(bm, (-0.09, -DEEP - 0.09, -0.1), (0.09, -DEEP - 0.02, 0.12))
+    lock = animating.made("Lock", bm, COLORS["lock"])
     lock.parent = lid
     return lid, lock
 
@@ -99,7 +83,7 @@ def add_gold():
             corner.co.x += x
             corner.co.y += y
             corner.co.z += (top + 0.08) / 2
-    return _made("Gold", bm, "gold")
+    return animating.made("Gold", bm, COLORS["gold"])
 
 
 def turned(lid, keys, last: int = END):
@@ -140,11 +124,11 @@ def spikes(keys=SPIKES, last: int = 75, name="Spikes"):
                 corner.co.x += x
                 corner.co.y += y
                 corner.co.z += 0.5
-    obj = _made(name, bm, "spikes")
+    obj = animating.made(name, bm, COLORS["spikes"])
     bm = bmesh.new()
     for low, high in (((-1.4, -1.4), (1.4, -0.85)), ((-1.4, 0.85), (1.4, 1.4)), ((-1.4, -0.85), (-0.85, 0.85)), ((0.85, -0.85), (1.4, 0.85))):
-        _box(bm, (*low, -0.25), (*high, 0))
-    _made("Floor", bm, "floor")
+        animating.box(bm, (*low, -0.25), (*high, 0))
+    animating.made("Floor", bm, COLORS["floor"])
     for frame, height in keys:
         animating.key(obj, frame, location=(0, 0, height))
     animating.set_range(1, last)

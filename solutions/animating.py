@@ -7,12 +7,53 @@ A clip of build.json is a list of shapes with their frames. The viewer blends be
 import math
 from contextlib import contextmanager
 
+import bmesh
 import bpy
 
 import common
+import studio
 
 # How far the picture may be from Blender between two shapes, in meters.
 TRUE_TO = 0.006
+
+
+def made(name: str, bm, paint: dict):
+    """An object from a mesh that is being built, in one color."""
+    mesh = bpy.data.meshes.new(name)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.materials.append(studio._material(name, paint["color"], paint.get("roughness", 0.7)))
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def rings(bm, stack, sides: int):
+    """Closes a stack of rings, from bottom to top. A ring is its radius and its height, and a radius of 0 is a tip."""
+    built = []
+    for radius, height in stack:
+        turns = [2 * math.pi * (i + 0.5) / sides for i in range(sides)] if radius else [0]
+        built.append([bm.verts.new((radius * math.sin(turn), radius * math.cos(turn), height)) for turn in turns])
+    for lower, upper in zip(built, built[1:]):
+        for i in range(sides):
+            corners = [lower[i % len(lower)], lower[(i + 1) % len(lower)], upper[(i + 1) % len(upper)], upper[i % len(upper)]]
+            bm.faces.new(list(dict.fromkeys(corners)))
+    for ring in (built[0], built[-1]):
+        if len(ring) > 1:
+            bm.faces.new(ring)
+
+
+def box(bm, low, high):
+    for corner in bmesh.ops.create_cube(bm, size=1)["verts"]:
+        corner.co = [(one + other) / 2 + value * (other - one) for one, other, value in zip(low, high, corner.co)]
+
+
+def add_pedestal(paint: dict):
+    """The stone that a treasure floats over."""
+    bm = bmesh.new()
+    rings(bm, ((0.46, 0), (0.46, 0.12), (0.3, 0.2), (0.3, 0.46), (0.42, 0.54), (0.42, 0.66)), 8)
+    return made("Pedestal", bm, paint)
 
 
 def key(obj, frame: int, **values):
@@ -36,6 +77,27 @@ def curves_of(obj) -> list:
         return []
     bags = [strip.channelbag(data.action_slot) for layer in data.action.layers for strip in layer.strips]
     return [curve for bag in bags if bag for curve in bag.fcurves]
+
+
+@contextmanager
+def graph_editor():
+    """The Graph Editor, for an operator that a key starts there. The Timeline becomes it, as with Ctrl + Tab."""
+    window = bpy.context.window_manager.windows[0]
+    area = next(area for area in window.screen.areas if area.type in ("DOPESHEET_EDITOR", "GRAPH_EDITOR"))
+    area.type = "GRAPH_EDITOR"
+    region = next(region for region in area.regions if region.type == "WINDOW")
+    with bpy.context.temp_override(window=window, area=area, region=region):
+        yield
+
+
+def select_keys(obj, *wanted, frames=None):
+    """Clicks on the keyframes of some channels, such as ("location", "Z"), and only at some frames."""
+    channels = {(channel, "XYZ".index(axis)) for channel, axis in wanted}
+    for curve in curves_of(obj):
+        curve.select = (curve.data_path, curve.array_index) in channels
+        for point in curve.keyframe_points:
+            on = curve.select and (frames is None or round(point.co.x) in frames)
+            point.select_control_point = point.select_left_handle = point.select_right_handle = on
 
 
 def curve_of(obj, channel: str, axis: str):
@@ -76,7 +138,7 @@ def key_frames(obj) -> list[int]:
 
 def graph_of(obj, channels: list, first: int, last: int, degrees: bool = False) -> list:
     """What the Graph Editor draws of some channels, such as ("location", "Z"), between two frames."""
-    names = {"location": "Location", "rotation_euler": "Rotation", "scale": "Scale"}
+    names = {"location": "Location", "rotation_euler": "Euler Rotation", "scale": "Scale"}
     graph = []
     for channel, axis in channels:
         curve = curve_of(obj, channel, axis)
@@ -156,7 +218,7 @@ class Show:
             self.shape(names[-1], lambda part=part: make(part))
         self.ways.setdefault(one, {})[other] = names
 
-    def clip(self, name: str, start: str, make, first: int, last: int, end: int | None = None, obj: str | None = None, graph=None):
+    def clip(self, name: str, start: str, make, first: int, last: int, end: int | None = None, obj: str | None = None, graph=None, true_to: float = TRUE_TO):
         """What plays from frame to frame in the scene that `make` builds. `start` is the shape of its first frame.
 
         `obj` is the object whose keyframes the Timeline shows, and `graph` its channels for the Graph Editor.
@@ -173,7 +235,7 @@ class Show:
         keys = [frame for frame in key_frames(bpy.data.objects[obj]) if first <= frame <= last]
         flat = {frame: [value for part in places.values() for value in part] for frame, places in frames.items()}
         shown = []
-        for frame in thin(flat, keep=keys):
+        for frame in thin(flat, true_to, keep=keys):
             same = start if frame == first else next((other for other, places in self.shapes.items() if self._off(places, frames[frame]) < 5e-4), None)
             if same is None:
                 same = f"{name}_{frame:03}"

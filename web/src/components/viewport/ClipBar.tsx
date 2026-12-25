@@ -26,37 +26,40 @@ function Graph({ curves, first, last }: { curves: Curve[]; first: number; last: 
   const line = (places: [number, number][]) => places.map(([frame, value]) => `${x(frame).toFixed(2)},${y(value).toFixed(2)}`).join(" ");
   const marks = curves.flatMap(({ keys }, curve) => keys.map((key, i) => ({ ...key, id: `${curve}-${i}` })));
   return (
-    <div role="img" aria-label={`Graph Editor: ${curves.map(({ label }) => label).join(", ")}`} className="relative h-28 overflow-clip border-b border-gap bg-head lg:h-36">
-      {valueNumbers(range).map((value) => (
-        <div key={value} className="absolute inset-x-0 border-t border-white/10" style={{ top: `${y(value)}%` }}>
-          <span className="absolute left-1 -translate-y-1/2 bg-head pr-1 text-xs text-muted tabular-nums">{value}</span>
-        </div>
-      ))}
-      <div className="absolute inset-y-0" style={{ left: EDGE, right: EDGE }}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" fill="none">
-          {marks.map(({ id, at, left, right }) => (
-            <polyline key={id} points={line([left ?? at, at, right ?? at])} stroke="#e6e6e6" strokeOpacity={0.55} vectorEffect="non-scaling-stroke" />
-          ))}
-          {curves.map(({ label, axis, points }) => (
-            <polyline key={label} points={line(points)} stroke={AXIS_COLOR[axis]} strokeWidth={2} vectorEffect="non-scaling-stroke" />
-          ))}
-        </svg>
-        {marks.flatMap(({ id, at, left, right }) =>
-          [left, right, at].map(
-            (place, i) =>
-              place && (
-                <span key={`${id}-${i}`} className={`absolute -translate-1/2 rounded-full ${i === 2 ? "size-2 bg-select" : "size-1.5 border border-fg/80"}`} style={{ left: `${x(place[0])}%`, top: `${y(place[1])}%` }} />
-              ),
-          ),
-        )}
-      </div>
-      <p className="absolute top-1 right-2 flex gap-3 bg-head/80 px-1 text-xs">
+    <div role="img" aria-label={`Graph Editor: ${curves.map(({ label }) => label).join(", ")}`} className="border-b border-gap bg-head">
+      <p className="flex gap-3 border-b border-gap px-2 py-1 text-xs">
         {curves.map(({ label, axis }) => (
           <span key={label} style={{ color: AXIS_COLOR[axis] }}>
             {label}
           </span>
         ))}
       </p>
+      <div className="relative h-24 overflow-clip lg:h-32">
+        {valueNumbers(range).map((value) => (
+          <div key={value} className="absolute inset-x-0 border-t border-white/10" style={{ top: `${y(value)}%` }}>
+            {/* A number at the very edge would be cut in half. */}
+            {y(value) > 8 && y(value) < 92 && <span className="absolute left-1 -translate-y-1/2 bg-head pr-1 text-xs text-muted tabular-nums">{value}</span>}
+          </div>
+        ))}
+        <div className="absolute inset-y-0" style={{ left: EDGE, right: EDGE }}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" fill="none">
+            {marks.map(({ id, at, left, right }) => (
+              <polyline key={id} points={line([left ?? at, at, right ?? at])} stroke="#e6e6e6" strokeOpacity={0.55} vectorEffect="non-scaling-stroke" />
+            ))}
+            {curves.map(({ label, axis, points }) => (
+              <polyline key={label} points={line(points)} stroke={AXIS_COLOR[axis]} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+            ))}
+          </svg>
+          {marks.flatMap(({ id, at, left, right }) =>
+            [left, right, at].map(
+              (place, i) =>
+                place && (
+                  <span key={`${id}-${i}`} className={`absolute -translate-1/2 rounded-full ${i === 2 ? "size-2 bg-select" : "size-1.5 border border-fg/80"}`} style={{ left: `${x(place[0])}%`, top: `${y(place[1])}%` }} />
+                ),
+            ),
+          )}
+        </div>
+      </div>
     </div>
   );
 }

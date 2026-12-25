@@ -3,7 +3,6 @@
 Run it with `node scripts/run-blender.mjs solutions/7-01-keyframes.py`, then `npm run sync`.
 """
 
-import math
 import sys
 from pathlib import Path
 
@@ -31,49 +30,17 @@ COLORS = {
 PARTS = {"crystal": "Crystal", "pedestal": "Pedestal", "platform": "Platform", "ledge": "Ledges"}
 
 
-def _made(name: str, bm, color: str):
-    mesh = bpy.data.meshes.new(name)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-    mesh.materials.append(studio._material(name, COLORS[color]["color"], COLORS[color].get("roughness", 0.7)))
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    return obj
-
-
-def _rings(bm, rings, sides: int):
-    """Closes a stack of rings, from bottom to top. A ring is its radius and its height, and a radius of 0 is a tip."""
-    made = []
-    for radius, height in rings:
-        turns = [2 * math.pi * (i + 0.5) / sides for i in range(sides)] if radius else [0]
-        made.append([bm.verts.new((radius * math.sin(turn), radius * math.cos(turn), height)) for turn in turns])
-    for lower, upper in zip(made, made[1:]):
-        for i in range(sides):
-            corners = [lower[i % len(lower)], lower[(i + 1) % len(lower)], upper[(i + 1) % len(upper)], upper[i % len(upper)]]
-            bm.faces.new(list(dict.fromkeys(corners)))
-    for ring in (made[0], made[-1]):
-        if len(ring) > 1:
-            bm.faces.new(ring)
-
-
 def add_crystal():
     bm = bmesh.new()
-    _rings(bm, ((0, -0.42), (0.24, -0.1), (0.24, 0.12), (0, 0.42)), 6)
-    obj = _made("Crystal", bm, "crystal")
+    animating.rings(bm, ((0, -0.42), (0.24, -0.1), (0.24, 0.12), (0, 0.42)), 6)
+    obj = animating.made("Crystal", bm, COLORS["crystal"])
     obj.location.z = LOW
     return obj
 
 
-def add_pedestal():
-    bm = bmesh.new()
-    _rings(bm, ((0.46, 0), (0.46, 0.12), (0.3, 0.2), (0.3, 0.46), (0.42, 0.54), (0.42, 0.66)), 8)
-    return _made("Pedestal", bm, "pedestal")
-
-
 def starter():
     common.reset_scene()
-    return [add_crystal(), add_pedestal()]
+    return [add_crystal(), animating.add_pedestal(COLORS["pedestal"])]
 
 
 def floating(keys: int = 3, more: bool = False):
@@ -93,7 +60,7 @@ def ledges():
     for x in (-SIDE - 0.95, SIDE + 0.95):
         for corner in bmesh.ops.create_cube(bm, size=1)["verts"]:
             corner.co = (x + corner.co.x * 0.7, corner.co.y * 1.2, (corner.co.z + 0.5) * LEVEL)
-    return _made("Ledges", bm, "ledge")
+    return animating.made("Ledges", bm, COLORS["ledge"])
 
 
 def platform(around: bool = False, keys=((1, -SIDE), (OVER, SIDE), (BACK, -SIDE)), last: int = BACK - 1):
