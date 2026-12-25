@@ -573,3 +573,4 @@ Tested:
 - The numbers on a model move with the part they are about.
 - The checker has a third file of rules, `animation_rules.py`: `frame_range`, `keys_at`, `loops`, `channel_moves`, `travels`.
 - Lesson 7-01, keyframes: a crystal floats up and down. The exercise is a platform that travels to the other side and back.
+- Lesson 7-02, timing: a chest that bursts open, waits and slams shut. The exercise is a trap with spikes.

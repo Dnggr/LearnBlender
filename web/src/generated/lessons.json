@@ -37073,5 +37073,369 @@
         "a": "You changed the value on this frame and did not save it with I"
       }
     ]
+  },
+  {
+    "id": "7-02-timing",
+    "level": 7,
+    "order": 2,
+    "title": "Timing: the same poses, another feeling",
+    "manual": "https://docs.blender.org/manual/en/5.2/editors/dope_sheet/editing.html",
+    "why": "Good poses with bad timing look dead. Timing says how heavy a thing is and how strong a hit is. You change it in the Timeline, and you don't touch the model at all.",
+    "goal": {
+      "model": "closed",
+      "caption": "The lid bursts open, swings back, waits and slams shut. Five keyframes do all of it.",
+      "clip": "shut"
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds. It looks like a heavy gate and not like a surprise.",
+        "key": "Space",
+        "model": "closed",
+        "mode": "object",
+        "select": [],
+        "clip": "slow"
+      },
+      {
+        "id": "s2",
+        "text": "Give the Timeline more room: drag the line between it and the viewport up. Click the lid, so that its two diamonds show. Now click the diamond at frame 49. It has another color than the first one now, because it is selected. Hold the mouse there, press G, type -36 and press Enter. It is at frame 13. Play it: the same two poses, but now it is quick.",
+        "key": "G",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "fast"
+      },
+      {
+        "id": "s3",
+        "text": "A thing with weight does not stop at once. It goes too far and swings back. Drag the playhead to frame 13. With the mouse over the viewport press R, then X, -20 and Enter. Press I. The lid opens too far now.",
+        "key": "R, X, I",
+        "menu": "Object > Transform > Rotate",
+        "model": "over",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid"
+      },
+      {
+        "id": "s4",
+        "text": "Now the way back. Drag the playhead to frame 19. Press R, then X, 20 and Enter. Press I. Play it. Six frames are only a quarter of a second, but you feel that the lid is heavy. This is called an overshoot.",
+        "key": "R, X, I",
+        "menu": "Object > Transform > Rotate",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "heavy"
+      },
+      {
+        "id": "s5",
+        "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. There is a copy at frame 61. Between two equal keyframes nothing moves. That is a hold.",
+        "key": "Shift + D",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "held"
+      },
+      {
+        "id": "s6",
+        "text": "Close the lid with a bang. The closed pose is there already, at frame 1. Click that diamond, press Shift + D, type 68 and press Enter. The copy is at frame 69. The lid shuts in only 8 frames.",
+        "key": "Shift + D",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "shut"
+      },
+      {
+        "id": "s7",
+        "text": "You can change the speed of everything at once. Hold the mouse over the Timeline. Press Shift + Left Arrow, so that the playhead is at frame 1. Press A to select all diamonds. Press S, type 0.5 and press Enter. All of it is twice as fast, because S works around the playhead.",
+        "key": "A, S",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "twice"
+      },
+      {
+        "id": "s8",
+        "text": "That is too fast to enjoy. Press Ctrl + Z until the diamonds are at 1, 13, 19, 61 and 69 again. Remember some numbers for your game. A hit takes 2 to 4 frames. A quick move takes 6 to 12. A calm one takes 24 or more. And after a quick move, let it rest.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "shut"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "lid",
+        "label": "Lid",
+        "at": [
+          0,
+          -0.2596,
+          0.7149
+        ],
+        "models": [
+          "closed"
+        ],
+        "how": "Only the lid has keyframes. Its origin is at the hinge, so it turns there and nowhere else.",
+        "key": "R, X, I",
+        "faces": [
+          "lid"
+        ],
+        "step": "s3",
+        "make": [
+          {
+            "text": "Go to frame 13 and turn the lid further than it should stand.",
+            "keys": [
+              "R",
+              "X",
+              "-20",
+              "Enter"
+            ],
+            "model": "over",
+            "mode": "object",
+            "select": [
+              "lid"
+            ],
+            "active": "lid",
+            "main": true
+          },
+          {
+            "text": "Press I.",
+            "keys": [
+              "I"
+            ],
+            "model": "over",
+            "mode": "object",
+            "select": [
+              "lid"
+            ],
+            "active": "lid"
+          },
+          {
+            "text": "Go to frame 19, turn it back and press I.",
+            "keys": [
+              "R",
+              "X",
+              "20",
+              "Enter"
+            ],
+            "model": "open",
+            "mode": "object",
+            "select": [
+              "lid"
+            ],
+            "active": "lid"
+          }
+        ]
+      },
+      {
+        "id": "lock",
+        "label": "Lock",
+        "at": [
+          0,
+          -0.44,
+          0.51
+        ],
+        "models": [
+          "closed"
+        ],
+        "how": "It is a child of the lid, as in lesson 6-02. It goes along and needs no keyframes of its own.",
+        "faces": [
+          "lock"
+        ]
+      },
+      {
+        "id": "gold",
+        "label": "Gold",
+        "at": [
+          0,
+          -0.02,
+          0.44
+        ],
+        "models": [
+          "over",
+          "open"
+        ],
+        "how": "This is what the player wants to see. So the lid stays open for almost two seconds.",
+        "faces": [
+          "gold"
+        ],
+        "step": "s5"
+      },
+      {
+        "id": "chest",
+        "label": "Chest",
+        "at": [
+          0,
+          -0.35,
+          0.29
+        ],
+        "models": [
+          "closed",
+          "over",
+          "open"
+        ],
+        "how": "It stands still. The more a thing stands still, the more you see what moves.",
+        "faces": [
+          "chest"
+        ],
+        "step": "s1"
+      }
+    ],
+    "exerciseModel": "spikes",
+    "exerciseClip": "trap",
+    "exerciseFromNothing": true,
+    "exercise": "Build a trap. Start with a new file. Make spikes, one cone is enough, and give them the name Spikes. For one second they wait in the floor, from frame 1 to 25. Then they shoot up in only 3 frames, at least 0.5 m. They stay up for one second, from frame 28 to 52. Then they sink back slowly, until frame 76. Set End so that the loop has no double picture. The floor in the picture is only for the look. When you are done, press Check my work.",
+    "mistakes": [
+      {
+        "problem": "G in the Timeline moves the lid and not the diamond.",
+        "fix": "The mouse was over the viewport. Blender sends a key to the editor under the mouse. Hold the mouse over the Timeline and press G again."
+      },
+      {
+        "problem": "All diamonds move together.",
+        "fix": "All of them were selected. Press Ctrl + Z. Click one diamond, so that only this one is selected. Then press G."
+      },
+      {
+        "problem": "The object moves a little during a hold.",
+        "fix": "The two keyframes are not equal. Delete the second one. Click the first one, press Shift + D and move the copy. A copy is always equal."
+      },
+      {
+        "problem": "A diamond lies between two frames.",
+        "fix": "This happens after S. Hold the mouse over the Timeline, press A, then Shift + S and choose Selection to Nearest Frame."
+      },
+      {
+        "problem": "The lid turns around its middle.",
+        "fix": "The origin of your own model is not at the hinge. Put the 3D cursor there and choose Object > Set Origin > Origin to 3D Cursor, before you make keyframes."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "keys_at",
+        "label": "There is a keyframe at frame 1, 25, 28, 52 and 76",
+        "object": "Spikes",
+        "frames": [
+          1,
+          25,
+          28,
+          52,
+          76
+        ],
+        "channel": "location",
+        "hint": "Five keyframes: down, down, up, up, down. Click a diamond, press Shift + D over the Timeline, and type how many frames further the copy belongs."
+      },
+      {
+        "rule": "loops",
+        "label": "They wait 1 second in the floor",
+        "object": "Spikes",
+        "first": 1,
+        "last": 25,
+        "hint": "The keyframes at 1 and 25 must be equal. Click the diamond at frame 1, press Shift + D, type 24 and press Enter."
+      },
+      {
+        "rule": "channel_moves",
+        "label": "They shoot up by at least 0.5 m in 3 frames",
+        "object": "Spikes",
+        "channel": "location",
+        "axis": "Z",
+        "frames": [
+          25,
+          28
+        ],
+        "least": 0.5,
+        "hint": "Go to frame 28. Press G, then Z, 1 and Enter. Then press I."
+      },
+      {
+        "rule": "loops",
+        "label": "They wait 1 second above the floor",
+        "object": "Spikes",
+        "first": 28,
+        "last": 52,
+        "hint": "The keyframes at 28 and 52 must be equal. Click the diamond at frame 28, press Shift + D, type 24 and press Enter."
+      },
+      {
+        "rule": "loops",
+        "label": "They end where they began",
+        "object": "Spikes",
+        "first": 1,
+        "last": 76,
+        "hint": "Click the diamond at frame 1, press Shift + D, type 75 and press Enter."
+      },
+      {
+        "rule": "frame_range",
+        "label": "The loop has no double picture",
+        "start": 1,
+        "end": 75,
+        "hint": "Frame 76 is the same picture as frame 1. So set End to 75, and Start to 1."
+      }
+    ],
+    "hints": [
+      "You need only two poses: down and up. All the rest are copies of them with Shift + D.",
+      "Frame 1: the spikes are in the floor, press I. Frame 28: press G, Z, 1, Enter, then I. Now you have both poses.",
+      "Click the diamond at 1, press Shift + D and type 24. Click the one at 1 again, press Shift + D and type 75. Click the one at 28, press Shift + D and type 24. Set End to 75."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Would you be surprised as a player?",
+        "fix": "The wait must be still and the way up very short. Look for a diamond between 25 and 28 that does not belong there."
+      },
+      {
+        "ask": "Is there enough time to see the danger?",
+        "fix": "The spikes stay up for a whole second. Look at the keyframes at 28 and 52: they must be equal."
+      },
+      {
+        "ask": "Do the spikes sink slowly enough to tell the player: now you can go?",
+        "fix": "The way down goes from 52 to 76. If it is short, a diamond is on the wrong frame."
+      },
+      {
+        "ask": "Can you see nothing of the spikes while they wait?",
+        "fix": "Go to frame 1. If a tip looks out of the floor, move the spikes lower, press I, and make the copies again."
+      }
+    ],
+    "cards": [
+      {
+        "q": "How do you make a move faster without a new pose?",
+        "a": "Move its keyframes nearer to each other in the Timeline, with G"
+      },
+      {
+        "q": "What is a hold?",
+        "a": "Two equal keyframes. Between them nothing moves"
+      },
+      {
+        "q": "Which key copies a selected keyframe?",
+        "a": "Shift + D, with the mouse over the Timeline"
+      },
+      {
+        "q": "What is an overshoot?",
+        "a": "The movement goes too far and then comes back. It shows weight"
+      },
+      {
+        "q": "Around which frame does S change the time?",
+        "a": "Around the playhead"
+      },
+      {
+        "q": "How many frames does a hit take?",
+        "a": "About 2 to 4"
+      }
+    ]
   }
 ]
