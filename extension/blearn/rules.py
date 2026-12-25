@@ -20,10 +20,55 @@ Result = tuple[bool, str]
 OK: Result = (True, "")
 
 
-def object_exists(context, name: str) -> Result:
-    if context.scene.objects.get(name) is None:
-        return False, f'No object named "{name}" in this scene'
+def object_exists(context, name: str, mesh: bool = False) -> Result:
+    """An object with exactly this name must be in the scene. With `mesh`, it must be a mesh.
+
+    When there is none, the message names an object whose name is nearly the same, or whose
+    mesh has the name: those are the two ways a rename goes wrong.
+    """
+    obj = context.scene.objects.get(name)
+    if obj is None:
+        missing = f'No object named "{name}" in this scene'
+        near = _near_name(context, name)
+        return False, f"{missing}. {near}" if near else missing
+    if mesh and obj.type != "MESH":
+        kind = _KINDS.get(obj.type, "another kind of object")
+        return False, f'"{name}" is {kind}, not a mesh'
     return OK
+
+
+# What the other parts of the Add menu make, in the words of that menu.
+_KINDS = {
+    "CURVE": "a curve",
+    "SURFACE": "a surface",
+    "META": "a metaball",
+    "FONT": "a text",
+    "EMPTY": "an empty",
+    "LIGHT": "a light",
+    "CAMERA": "a camera",
+}
+
+
+def _near_name(context, name: str) -> str:
+    """What to say about an object that was nearly given this name, or ""."""
+
+    def plain(text: str) -> str:
+        return "".join(text.split()).lower()
+
+    for obj in context.scene.objects:
+        if plain(obj.name) == plain(name):
+            return (
+                f'There is one named "{obj.name}". The name must be the same letter for letter, '
+                "with the same capital letters and spaces"
+            )
+    for obj in context.scene.objects:
+        if obj.data is not None and obj.data.name == name:
+            return (
+                f'The mesh inside "{obj.name}" has that name, but the object itself does not'
+                if obj.type == "MESH"
+                else f'The data inside "{obj.name}" has that name, but the object itself does not'
+            )
+    return ""
 
 
 def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
@@ -456,14 +501,24 @@ def box_shape(context, name: str, size: list[float], tolerance: float = 0.02) ->
 def alike_objects(context, name: str, count: int, tolerance: float = 0.02) -> Result:
     """At least `count` visible objects must have the shape and size of this one, itself included.
 
-    A copy counts, and so does the same shape added again, whatever its name is.
+    A copy counts, and so does the same shape added again, whatever its name is. A linked
+    copy, as Alt + D makes, does not: it shares its mesh with the object it was made from.
     """
-    with _open_mesh(context, name) as (_obj, _bm, failure):
+    with _open_mesh(context, name) as (obj, _bm, failure):
         if failure:
             return failure
-    found = len(_alike(context, name, tolerance))
-    if found >= count:
+    alike = _alike(context, name, tolerance)
+    own, linked = [], []
+    for other in alike:
+        (linked if other != obj and other.data == obj.data else own).append(other)
+    if len(own) >= count:
         return OK
+    if linked and len(alike) >= count:
+        return False, (
+            f'"{linked[0].name}" is a linked copy of "{name}". The two share one mesh, '
+            "so a change to one changes the other too"
+        )
+    found = len(own)
     objects = "1 object has" if found == 1 else f"{found} objects have"
     return False, f'{objects} the shape and size of "{name}", needs {count}'
 
@@ -493,23 +548,39 @@ def stands_free(context, name: str) -> Result:
     return OK
 
 
-def no_box(context, size: list[float], ignore: str = "", tolerance: float = 0.02) -> Result:
-    """No visible object may be a plain box of this size, such as the cube of a new file.
+# Every new file has these, and they are not part of a model.
+_NOT_COUNTED = {"CAMERA", "LIGHT"}
 
-    `ignore` names an object that may be one, with those that are alike.
+
+def nothing_else(context, names: list[str], copies: dict[str, int] | None = None) -> Result:
+    """The scene may hold only the objects with these names, and no camera or light counts.
+
+    `copies` says how many more objects may be alike one of them: {"Crate": 1} allows one
+    copy of the crate, whatever its name. A hidden object counts too, because hiding is
+    not deleting. While one of the names is missing or not a mesh, this says only that:
+    nobody can tell yet which objects are too many.
     """
-    kept = _alike(context, ignore) if ignore and not not_a_mesh(context, ignore) else []
-    for obj in _visible_meshes(context):
-        if obj in kept:
-            continue
-        with _open_mesh(context, obj.name) as (_obj, bm, failure):
-            # Lines cut into a box make faces, but a box that nobody changed has few.
-            if failure or len(bm.faces) > 100:
-                continue
-            found = _box_of(*_welded(obj, bm))
-        if found and _same_lengths(found, size, tolerance):
-            return False, f'"{obj.name}" is a box of {_by(size)} that does not belong here'
-    return OK
+    for name in names:
+        problem = not_a_mesh(context, name)
+        if problem:
+            return False, problem
+    kept = [context.scene.objects[name] for name in names]
+    for name, allowed in (copies or {}).items():
+        others = [obj for obj in _alike(context, name)[1:] if obj not in kept]
+        kept += others[:allowed]
+    extra = [
+        f'"{obj.name}"' if obj.visible_get(view_layer=context.view_layer) else f'"{obj.name}" (hidden)'
+        for obj in context.scene.objects
+        if obj.type not in _NOT_COUNTED and obj not in kept
+    ]
+    if not extra:
+        return OK
+    if len(extra) == 1:
+        return False, f"{extra[0]} does not belong here"
+    shown = extra[:3]
+    more = len(extra) - len(shown)
+    listed = ", ".join(shown) + f" and {more} more" if more else ", ".join(shown[:-1]) + f" and {shown[-1]}"
+    return False, f"{len(extra)} objects do not belong here: {listed}"
 
 
 RULES: dict[str, Callable[..., Result]] = {
@@ -531,17 +602,16 @@ RULES: dict[str, Callable[..., Result]] = {
     "box_shape": box_shape,
     "alike_objects": alike_objects,
     "stands_free": stands_free,
-    "no_box": no_box,
+    "nothing_else": nothing_else,
     "narrow_rings": narrow_rings,
 }
 
 
 def not_a_mesh(context, name: str) -> str:
     """Say why there is no mesh object with this name, or "" when there is one."""
-    exists, detail = object_exists(context, name)
-    if not exists:
-        return detail
-    obj = context.scene.objects[name]
+    obj = context.scene.objects.get(name)
+    if obj is None:
+        return f'No object named "{name}" in this scene'
     return "" if obj.type == "MESH" else f'"{name}" is not a mesh (type: {obj.type})'
 
 

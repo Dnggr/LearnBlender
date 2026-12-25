@@ -90,6 +90,17 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual([r["ok"] for r in results], [True] + [False] * 4)
         self.assertEqual([r["hint"] for r in results], [""] * 5)
 
+    def test_a_check_on_several_names_gets_no_hint_while_one_is_missing(self):
+        checks = [{"rule": "nothing_else", "label": "Only these", "names": ["Bench", "Seat"], "hint": "Delete it."}]
+        scenes.make_bench()
+        scenes.make_table(name="Cube")
+        result = self.run_checks(checks)[0]
+        self.assertEqual((result["detail"], result["hint"]), ('No object named "Seat" in this scene', ""))
+        bpy.context.scene.objects["Cube"].name = "Seat"
+        scenes.make_table(name="Left over")
+        result = self.run_checks(checks)[0]
+        self.assertEqual((result["detail"], result["hint"]), ('"Left over" does not belong here', "Delete it."))
+
     def test_run_checks_unknown_rule(self):
         results = self.run_checks([{"rule": "x", "label": "New check"}])
         self.assertEqual(

@@ -43,6 +43,12 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
             ))}
           </ul>
           <p className="mt-3 leading-relaxed text-muted">When you are done, press Check my work in the Blearn tab. It tells you what to fix. When every check passes, press Send to site.</p>
+          {/* A lesson with a starter has this link above, where the starter is. */}
+          {!starter && (
+            <Link href="/extension" className={LINK}>
+              Get the extension
+            </Link>
+          )}
         </Section>
       )}
       {hints.length > 0 && (

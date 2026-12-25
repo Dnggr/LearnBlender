@@ -91,7 +91,7 @@ class RuleTests(unittest.TestCase):
                 "box_shape": rules.box_shape,
                 "alike_objects": rules.alike_objects,
                 "stands_free": rules.stands_free,
-                "no_box": rules.no_box,
+                "nothing_else": rules.nothing_else,
                 "narrow_rings": rules.narrow_rings,
             },
         )
@@ -1818,7 +1818,7 @@ NOT_A_BOX = '"Thing" is not a plain box'
 
 
 class SimpleShapeTests(unittest.TestCase):
-    """round_shape, box_shape, alike_objects, stands_free and no_box."""
+    """round_shape, box_shape, alike_objects, stands_free, nothing_else and the names object_exists finds."""
 
     def setUp(self):
         scenes.reset()
@@ -1835,8 +1835,8 @@ class SimpleShapeTests(unittest.TestCase):
     def free(self, name="Thing"):
         return rules.stands_free(bpy.context, name)
 
-    def no_box(self, ignore=""):
-        return rules.no_box(bpy.context, size=[2, 2, 2], ignore=ignore)
+    def nothing_else(self, names=("Thing",), copies=None):
+        return rules.nothing_else(bpy.context, names=list(names), copies=copies)
 
     def test_cylinder(self):
         scenes.make_cylinder()
@@ -1881,7 +1881,6 @@ class SimpleShapeTests(unittest.TestCase):
         scenes.make_box(size=(2, 2, 2)).scale = (0.5, 0.5, 0.5)
         bpy.context.view_layer.update()
         self.assertEqual(self.box(), (True, ""))
-        self.assertEqual(self.no_box(), (True, ""))
 
     def test_cuts_change_nothing(self):
         for shape, passes in ((scenes.make_cylinder, self.round), (scenes.make_box, self.box)):
@@ -1979,14 +1978,128 @@ class SimpleShapeTests(unittest.TestCase):
         scenes.make_box(name="Hidden").hide_set(True)
         self.assertEqual(self.free(), (True, ""))
 
-    def test_no_box(self):
-        self.assertEqual(self.no_box(), (True, ""))
-        scenes.make_cylinder(name="Barrel", sides=12, radius=1, depth=2)
-        self.assertEqual(self.no_box(), (True, ""))
-        scenes.make_box(size=(2, 2, 2))
-        self.assertEqual(self.no_box(), (False, '"Thing" is a box of 2.00 by 2.00 by 2.00 m that does not belong here'))
-        scenes.make_box(name="Copy", size=(2, 2, 2), location=(5, 0, 0))
-        self.assertEqual(self.no_box(ignore="Thing"), (True, ""))
+    def test_a_linked_copy_is_not_a_copy(self):
+        obj = scenes.make_box()
+        linked = scenes.add_object("Thing.001", obj.data)
+        linked.location = (3, 0, 0)
+        bpy.context.view_layer.update()
+        self.assertEqual(
+            self.alike(),
+            (
+                False,
+                '"Thing.001" is a linked copy of "Thing". The two share one mesh, '
+                "so a change to one changes the other too",
+            ),
+        )
+        # A real copy beside the linked one is enough.
+        scenes.make_box(name="Copy", location=(6, 0, 0))
+        self.assertEqual(self.alike(), (True, ""))
+        self.assertEqual(self.alike(3)[0], False)
+        # The linked copy is still in the way of the others.
+        linked.location = (0, 0, 0)
+        bpy.context.view_layer.update()
+        self.assertEqual(self.free(), (False, '"Thing" and "Thing.001" are in the same place or overlap'))
+
+    def test_nothing_else(self):
+        scenes.make_box()
+        self.assertEqual(self.nothing_else(), (True, ""))
+        # The camera and the light of a new file are no part of the model.
+        scenes.add_object("Camera", bpy.data.cameras.new("Camera"))
+        scenes.add_object("Light", bpy.data.lights.new("Light", "POINT"))
+        self.assertEqual(self.nothing_else(), (True, ""))
+        scenes.make_box(name="Cube", size=(2, 2, 2), location=(5, 0, 0))
+        self.assertEqual(self.nothing_else(), (False, '"Cube" does not belong here'))
+        scenes.make_cylinder(name="Barrel", location=(0, 5, 0))
+        self.assertEqual(self.nothing_else(), (False, '2 objects do not belong here: "Cube" and "Barrel"'))
+        self.assertEqual(self.nothing_else(names=("Thing", "Barrel")), (False, '"Cube" does not belong here'))
+        self.assertEqual(self.nothing_else(names=("Thing", "Barrel", "Cube")), (True, ""))
+
+    def test_nothing_else_counts_what_is_not_a_mesh_and_what_is_hidden(self):
+        scenes.make_box()
+        scenes.add_object("Empty")
+        self.assertEqual(self.nothing_else(), (False, '"Empty" does not belong here'))
+        scenes.make_box(name="Cube", location=(5, 0, 0)).hide_set(True)
+        self.assertEqual(
+            self.nothing_else(), (False, '2 objects do not belong here: "Empty" and "Cube" (hidden)')
+        )
+        for number in range(3):
+            scenes.add_object(f"More {number}")
+        self.assertEqual(
+            self.nothing_else(),
+            (False, '5 objects do not belong here: "Empty", "Cube" (hidden), "More 0" and 2 more'),
+        )
+
+    def test_nothing_else_allows_copies_by_their_shape(self):
+        scenes.make_box()
+        scenes.make_box(name="Any name", location=(3, 0, 0))
+        self.assertEqual(self.nothing_else(), (False, '"Any name" does not belong here'))
+        self.assertEqual(self.nothing_else(copies={"Thing": 1}), (True, ""))
+        scenes.make_box(name="Third", location=(6, 0, 0))
+        self.assertEqual(self.nothing_else(copies={"Thing": 1}), (False, '"Third" does not belong here'))
+        self.assertEqual(self.nothing_else(copies={"Thing": 2}), (True, ""))
+        # Another size is no copy.
+        scenes.make_box(name="Big", size=(2, 2, 2), location=(9, 0, 0))
+        self.assertEqual(self.nothing_else(copies={"Thing": 5}), (False, '"Big" does not belong here'))
+
+    def test_nothing_else_waits_for_the_names(self):
+        scenes.make_box(name="Cube")
+        missing = (False, 'No object named "Thing" in this scene')
+        self.assertEqual(self.nothing_else(), missing)
+        self.assertEqual(self.nothing_else(names=("Cube", "Thing")), missing)
+        scenes.add_object("Thing")
+        self.assertEqual(self.nothing_else(), (False, '"Thing" is not a mesh (type: EMPTY)'))
+
+    def test_object_exists_names_a_near_miss(self):
+        missing = 'No object named "Thing" in this scene'
+        exactly = "The name must be the same letter for letter, with the same capital letters and spaces"
+        for name in ("thing", "Thing ", "T hing", "THING"):
+            with self.subTest(name=name):
+                scenes.reset()
+                scenes.make_box(name=name)
+                self.assertEqual(
+                    rules.object_exists(bpy.context, "Thing"),
+                    (False, f'{missing}. There is one named "{name}". {exactly}'),
+                )
+                # The rules that measure it stay short.
+                self.assertEqual(self.box(), (False, missing))
+        for name in ("Thing.001", "Things", "Cube"):
+            with self.subTest(name=name):
+                scenes.reset()
+                scenes.make_box(name=name)
+                self.assertEqual(rules.object_exists(bpy.context, "Thing"), (False, missing))
+
+    def test_object_exists_names_a_mesh_that_got_the_name(self):
+        obj = scenes.make_box(name="Cube")
+        obj.data.name = "Thing"
+        self.assertEqual(
+            rules.object_exists(bpy.context, "Thing"),
+            (
+                False,
+                'No object named "Thing" in this scene. The mesh inside "Cube" has that name, '
+                "but the object itself does not",
+            ),
+        )
+
+    def test_object_exists_can_ask_for_a_mesh(self):
+        scenes.make_box()
+        self.assertEqual(rules.object_exists(bpy.context, "Thing", mesh=True), (True, ""))
+        scenes.reset()
+        scenes.add_object("Thing")
+        self.assertEqual(rules.object_exists(bpy.context, "Thing"), (True, ""))
+        self.assertEqual(
+            rules.object_exists(bpy.context, "Thing", mesh=True), (False, '"Thing" is an empty, not a mesh')
+        )
+        scenes.reset()
+        scenes.add_object("Thing", bpy.data.curves.new("Thing", "SURFACE"))
+        self.assertEqual(
+            rules.object_exists(bpy.context, "Thing", mesh=True), (False, '"Thing" is a surface, not a mesh')
+        )
+        scenes.reset()
+        scenes.add_object("Thing", bpy.data.speakers.new("Thing"))
+        self.assertEqual(
+            rules.object_exists(bpy.context, "Thing", mesh=True),
+            (False, '"Thing" is another kind of object, not a mesh'),
+        )
 
     def test_edit_mode_reads_live_mesh_and_changes_nothing(self):
         obj = scenes.make_box()
@@ -1997,7 +2110,7 @@ class SimpleShapeTests(unittest.TestCase):
             vert.co *= 2
         before = [tuple(vert.co) for vert in bm.verts], len(bpy.data.meshes)
         self.assertEqual(self.box((2, 2, 2)), (True, ""))
-        self.assertFalse(self.no_box()[0])
+        self.assertEqual(self.nothing_else(), (True, ""))
         self.assertFalse(self.alike()[0])
         self.assertEqual(self.free(), (True, ""))
         bm = bmesh.from_edit_mesh(obj.data)

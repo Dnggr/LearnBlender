@@ -12,6 +12,7 @@ again with the new number. `adjust` does the same.
 Run it with `node scripts/run-blender.mjs solutions/1-03-add-objects.py`, then `node scripts/sync-lessons.mjs`.
 """
 
+import importlib.util
 import json
 import sys
 import tempfile
@@ -47,9 +48,9 @@ CRATE_SHAPE = "The crate is a cube of 1 m"
 TWO_CRATES = "There are two crates of the same size"
 CRATE_FREE = "No crate is inside another object"
 BARREL_FREE = "The barrel is not inside another object"
-NO_CUBE = "The grey cube of the new file is gone"
+NOTHING_ELSE = "Nothing else is in the scene"
 NO_COPY = '1 object has the shape and size of "Crate", needs 2'
-CUBE_LEFT = '"{}" is a box of 2.00 by 2.00 by 2.00 m that does not belong here'
+EXTRA = "{} does not belong here"
 
 
 def expect(what, found, wanted):
@@ -84,6 +85,14 @@ def picked():
     return sorted(obj.name for obj in bpy.context.selected_objects), active and active.name
 
 
+def in_viewport():
+    """Some operators need a 3D viewport to run in, also without a window."""
+    window = bpy.context.window_manager.windows[0]
+    area = next(area for area in window.screen.areas if area.type == "VIEW_3D")
+    region = next(region for region in area.regions if region.type == "WINDOW")
+    return bpy.context.temp_override(window=window, area=area, region=region)
+
+
 def click(name):
     """A click on an object, or on its name in the Outliner."""
     bpy.ops.object.select_all(action="DESELECT")
@@ -115,11 +124,13 @@ def rename(name):
     return bpy.context.object
 
 
-def copy(x=0.0):
-    """Shift + D, X, a number and Enter. Without a number, Esc: the move stops and the copy stays."""
-    bpy.ops.object.duplicate_move(
-        TRANSFORM_OT_translate={"value": (x, 0, 0), "constraint_axis": (True, False, False)}
-    )
+def copy(x=0.0, linked=False):
+    """Shift + D, X, a number and Enter. Without a number, Esc: the move stops and the copy stays.
+
+    `linked` is Alt + D, which makes an object that shares the mesh of the first one.
+    """
+    duplicate = bpy.ops.object.duplicate_move_linked if linked else bpy.ops.object.duplicate_move
+    duplicate(TRANSFORM_OT_translate={"value": (x, 0, 0), "constraint_axis": (True, False, False)})
     update()
     return bpy.context.object
 
@@ -147,35 +158,59 @@ def follow(last):
         expect(f"mesh objects after step {step}", names(), objects)
         expect(f"selected after step {step}", picked(), ([selected] if selected else [], selected))
 
+    def place(step, name, wanted):
+        found = tuple(round(value, 4) + 0.0 for value in bpy.context.scene.objects[name].location)
+        expect(f"place of {name} after step {step}", found, wanted)
+
+    # Step 1 is the new file, in which the cube is selected. Step 2 only opens the Add menu.
     new_file()
-    click("Cube")
     check(1, ["Cube"], "Cube")
-    if last >= 2:
+    if last >= 3:
         cylinder = add("cylinder")
-        check(2, ["Cube", "Cylinder"], "Cylinder")
-        expect("place of the new cylinder", tuple(cylinder.location), (0, 0, 0))
+        check(3, ["Cube", "Cylinder"], "Cylinder")
+        place(3, "Cylinder", (0, 0, 0))
         expect("size of the new cylinder", tuple(round(size, 3) for size in cylinder.dimensions), (2, 2, 2))
         expect("faces of the new cylinder", len(cylinder.data.polygons), ROUND + 2)
-    for step, setting in ((3, "location"), (4, "vertices"), (5, "radius")):
+    # Step 4 only finds the panel.
+    for step, setting in ((5, "location"), (6, "vertices"), (7, "radius")):
         if last >= step:
             given = {key: POST[key] for key in list(POST)[: list(POST).index(setting) + 1]}
             adjust("cylinder", **given)
             check(step, ["Cube", "Cylinder"], "Cylinder")
-    if last >= 6:
-        rename("Post")
-        check(6, ["Cube", "Post"], "Post")
-    if last >= 7:
-        copy(-6)
-        check(7, ["Cube", "Post", "Post.001"], "Post.001")
+            place(step, "Cylinder", (3, 0, 0))
     if last >= 8:
-        rename("Post 2")
-        check(8, ["Cube", "Post", "Post 2"], "Post 2")
+        rename("Post")
+        check(8, ["Cube", "Post"], "Post")
     if last >= 9:
-        click("Cube")
-        check(9, ["Cube", "Post", "Post 2"], "Cube")
+        # While the copy follows the mouse it has not moved yet.
+        copy()
+        check(9, ["Cube", "Post", "Post.001"], "Post.001")
+        place(9, "Post.001", (3, 0, 0))
     if last >= 10:
+        move(-6)
+        check(10, ["Cube", "Post", "Post.001"], "Post.001")
+        place(10, "Post.001", (-3, 0, 0))
+        place(10, "Post", (3, 0, 0))
+    if last >= 11:
+        rename("Post 2")
+        check(11, ["Cube", "Post", "Post 2"], "Post 2")
+    if last >= 12:
+        click("Cube")
+        check(12, ["Cube", "Post", "Post 2"], "Cube")
+    if last >= 13:
         delete()
-        check(10, ["Post", "Post 2"], None)
+        check(13, ["Post", "Post 2"], None)
+    cursor = bpy.context.scene.cursor
+    if last >= 14:
+        # Shift + Right Click: the 3D cursor goes where the click was, and turns to face the view.
+        cursor.location = (2, -3, 0)
+        cursor.rotation_euler = (0.5, 0.2, 0.1)
+    if last >= 15:
+        with in_viewport():
+            bpy.ops.view3d.view_all(center=True)
+        found = [round(value, 4) + 0.0 for value in (*cursor.location, *cursor.rotation_euler)]
+        expect("the 3D cursor after Shift + C", found, [0] * 6)
+        check(15, ["Post", "Post 2"], None)
 
 
 def goods(barrel=None, crate=None, second=1.5, keep_cube=False):
@@ -193,22 +228,16 @@ def goods(barrel=None, crate=None, second=1.5, keep_cube=False):
             copy(second)
 
 
-def doubled():
-    """The moment after Shift + D, before the copy moves."""
-    follow(6)
-    copy()
-
-
 # The lesson's shapes, as Blender builds them. The export and the hotspots are checked against these.
 MODELS = {
     "cube": lambda: follow(1),
-    "inside": lambda: follow(2),
-    "beside": lambda: follow(3),
-    "eight": lambda: follow(4),
-    "post": lambda: follow(6),
-    "doubled": doubled,
-    "pair": lambda: follow(9),
-    "gate": lambda: follow(10),
+    "inside": lambda: follow(3),
+    "beside": lambda: follow(5),
+    "eight": lambda: follow(6),
+    "post": lambda: follow(8),
+    "doubled": lambda: follow(9),
+    "pair": lambda: follow(12),
+    "gate": lambda: follow(13),
     "goods": goods,
 }
 
@@ -340,6 +369,110 @@ def export_shapes(path):
     return [*proofs, f"two exports of {path.name} are the same {len(written)} bytes"]
 
 
+# The keys the lesson names: the keymap, the key with what is held, and what it must start.
+KEYS = (
+    ("Object Mode", "Shift A", "wm.call_menu", {"name": "VIEW3D_MT_add"}),
+    ("Object Mode", "Shift D", "object.duplicate_move", {}),
+    ("Object Mode", "X", "object.delete", {"use_global": False}),
+    ("Object Mode", "DEL", "object.delete", {"use_global": False, "confirm": False}),
+    ("Object Mode", "G", "transform.translate", {}),
+    ("Object Non-modal", "TAB", "object.mode_set", {"mode": "EDIT", "toggle": True}),
+    ("Window", "F2", "wm.call_panel", {"name": "TOPBAR_PT_name", "keep_open": False}),
+    ("Screen", "F9", "screen.redo_last", {}),
+    ("Screen", "Ctrl Z", "ed.undo", {}),
+    ("3D View", "Shift RIGHTMOUSE", "view3d.cursor3d", {}),
+    ("3D View", "Shift C", "view3d.view_all", {"center": True}),
+    ("3D View Generic", "N", "wm.context_toggle", {"data_path": "space_data.show_region_ui"}),
+    ("Outliner", "LEFTMOUSE DOUBLE_CLICK", "outliner.item_rename", {}),
+    ("Outliner", "DEL", "outliner.delete", {}),
+)
+# What the lesson calls the menus and panels, as Blender's own interface code names them.
+LABELS = (
+    ("VIEW3D_MT_add", "Add"),
+    ("VIEW3D_MT_mesh_add", "Mesh"),
+    ("VIEW3D_MT_object", "Object"),
+    ("VIEW3D_MT_view", "View"),
+    ("VIEW3D_MT_view_align", "Align View"),
+    ("TOPBAR_MT_file", "File"),
+    ("TOPBAR_MT_edit", "Edit"),
+    ("TOPBAR_PT_name", "Rename Active Item"),
+)
+# A menu, and a piece of its code that makes the entry the lesson names.
+ENTRIES = (
+    ("VIEW3D_MT_mesh_add", 'operator("mesh.primitive_cylinder_add", text="Cylinder"'),
+    ("VIEW3D_MT_mesh_add", 'operator("mesh.primitive_cube_add", text="Cube"'),
+    ("VIEW3D_MT_object", 'operator("object.duplicate_move")'),
+    ("VIEW3D_MT_object", 'operator("object.delete", text="Delete")'),
+    ("VIEW3D_MT_view_align", 'operator("view3d.view_all", text="Center Cursor and Frame All").center = True'),
+    ("TOPBAR_MT_file", 'menu("TOPBAR_MT_file_new", text="New"'),
+    ("TOPBAR_MT_file_new", 'operator("wm.read_homefile", text="General"'),
+    ("TOPBAR_MT_edit", 'operator("wm.call_panel", text="Rename Active Item...")'),
+    ("TOPBAR_PT_name", "row.activate_init = True"),
+    ("TOPBAR_PT_name", 'layout.label(text="Object Name")'),
+)
+# Words of boxes that Blender draws itself, so they are only in the program.
+WORDS = (b"Delete selected objects?", b"Don't Save")
+
+
+def default_keys():
+    """The keys of a new Blender, as {(keymap, key): [(operator, settings)]}.
+
+    Without a window Blender loads no keymap, so this reads the file it would load them
+    from, with the mouse button a new Blender selects with.
+    """
+    path = Path(bpy.utils.system_resource("SCRIPTS")) / "presets" / "keyconfig" / "keymap_data" / "blender_default.py"
+    spec = importlib.util.spec_from_file_location("blender_default", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    found = {}
+    for name, _where, content in module.generate_keymaps(module.Params(select_mouse="LEFTMOUSE")):
+        for operator, event, extra in content["items"]:
+            held = [key.capitalize() for key in ("ctrl", "shift", "alt") if event.get(key)]
+            value = [] if event["value"] in {"PRESS", "CLICK"} else [event["value"]]
+            key = " ".join([*held, event["type"], *value])
+            settings = dict((extra or {}).get("properties", []))
+            found.setdefault((name, key), []).append((operator, settings))
+    return found
+
+
+def prove_keys():
+    """The keys, menus and panels the lesson names are the ones this Blender has. Returns summary lines."""
+    import bl_ui  # noqa: F401, Blender's interface, which is only there inside Blender
+    import inspect
+
+    keys = default_keys()
+    for keymap, key, operator, settings in KEYS:
+        # Another editor may use the key too, so it is enough that this is among them.
+        if (operator, settings) not in keys.get((keymap, key), []):
+            common.fail(f"{key} in {keymap} starts {keys.get((keymap, key))}, expected {operator} {settings}")
+    for name, label in LABELS:
+        expect(f"the name of {name}", getattr(bpy.types, name).bl_label, label)
+    for name, code in ENTRIES:
+        if code not in inspect.getsource(getattr(bpy.types, name)):
+            common.fail(f"{name} has no {code}")
+    names_of = {
+        "Add Cylinder": ADD["cylinder"],
+        "Add Cube": ADD["cube"],
+        "Duplicate Objects": bpy.ops.object.duplicate_move,
+        "Delete": bpy.ops.object.delete,
+    }
+    for name, operator in names_of.items():
+        expect("the name of an operator", operator.get_rna_type().name, name)
+    asks = bpy.ops.object.delete.get_rna_type().properties["confirm"].default
+    expect("X asks before it deletes", asks, True)
+    hud = bpy.types.SpaceView3D.bl_rna.properties["show_region_hud"]
+    expect("the name of the panel in the corner", hud.name, "Adjust Last Operation")
+    program = Path(bpy.app.binary_path).read_bytes()
+    for words in WORDS:
+        if words not in program:
+            common.fail(f"this Blender never says {words.decode()}")
+    return [
+        f"{len(KEYS)} keys start what the lesson says",
+        f"{len(LABELS) + len(ENTRIES) + len(names_of) + 1} names of menus, entries and panels are Blender's",
+        "Blender has the words " + " and ".join(f'"{words.decode()}"' for words in WORDS),
+    ]
+
+
 def prove_facts():
     """What the lesson says about Blender, tried in this Blender. Returns summary lines."""
 
@@ -357,6 +490,7 @@ def prove_facts():
     new_file()
     facts = [
         expect("objects in a new file", sorted(obj.name for obj in bpy.data.objects), ["Camera", "Cube", "Light"]),
+        expect("selected in a new file", picked(), (["Cube"], "Cube")),
         expect("the cube of a new file measures", tuple(bpy.data.objects["Cube"].dimensions), (2, 2, 2)),
         expect("the 3D cursor of a new file is at", tuple(bpy.context.scene.cursor.location), (0, 0, 0)),
         expect(f"panel {titles(ADD['cylinder'])}", panel(ADD["cylinder"]), {"Vertices": 32, "Radius": 1, "Depth": 2}),
@@ -366,7 +500,13 @@ def prove_facts():
     bpy.context.scene.cursor.location = (2, -3, 0)
     facts.append(expect("with the 3D cursor moved, a new cube is at", tuple(add("cube").location), (2, -3, 0)))
 
-    follow(6)
+    add("cylinder")
+    expect("a new object leaves selected", picked(), (["Cylinder"], "Cylinder"))
+    bpy.context.scene.cursor.rotation_euler = (0.5, 0.2, 0.1)
+    turned = tuple(add("cube").rotation_euler)
+    facts.append(expect("with the 3D cursor turned, a new cube is turned by", turned, (0, 0, 0)))
+
+    follow(8)
     obj = copy()
     facts.append(expect("Shift + D and Esc leaves", names(), ["Cube", "Post", "Post.001"]))
     facts.append(expect("  with the copy at", tuple(obj.location), (3, 0, 0)))
@@ -374,12 +514,19 @@ def prove_facts():
     delete()
     facts.append(expect("  and after Delete there are", names(), ["Cube", "Post"]))
 
-    follow(6)
+    follow(8)
     bpy.ops.ed.undo_push(message="Before")
     copy(-6)
     bpy.ops.ed.undo_push(message="Duplicate Objects")
     bpy.ops.ed.undo()
     facts.append(expect("Shift + D, -6, Enter and one Ctrl + Z leaves", names(), ["Cube", "Post"]))
+
+    follow(8)
+    linked = copy(-6, linked=True)
+    facts.append(expect("Alt + D names its copy", linked.name, "Post.001"))
+    facts.append(expect("  and both then use the mesh", linked.data.name, bpy.context.scene.objects["Post"].data.name))
+    linked.name = "Post"
+    facts.append(expect("a name that is taken becomes", linked.name, "Post.001"))
 
     new_file()
     click("Cube")
@@ -452,11 +599,6 @@ def prove_checks(lesson):
     passes("  and with the scale applied")
 
     goods()
-    add("sphere", location=(0, 5, 0))
-    bpy.ops.mesh.primitive_plane_add(size=20)
-    update()
-    passes("beside a ball and through a ground plane")
-    goods()
     click("Crate")
     bpy.ops.object.mode_set(mode="EDIT")
     passes("with a crate still in Edit Mode")
@@ -466,9 +608,6 @@ def prove_checks(lesson):
     goods(second=None)
     add("cube", size=1, location=(3, 0, 0))
     passes("second crate added with Shift + A and not copied")
-    goods()
-    copy(1.5)
-    passes("a third crate")
     goods(crate={"location": (0.9, 0, 0)}, second=1.0)
     passes("all three touching")
     goods(second=None)
@@ -494,10 +633,9 @@ def prove_checks(lesson):
     passes("a cylinder deleted and added again, its mesh still named Cylinder.001")
 
     # What a beginner gets wrong, and the hint's way out of it.
-    follow(12)
-    results = common.run_checks(bpy.context, lesson)
-    expect("checks the two posts of the steps pass", [r["label"] for r in results if r["ok"]], [NO_CUBE])
-    proofs.append("the finished steps: only the check for the grey cube passes")
+    follow(15)
+    expect("checks the two posts of the steps pass", sum(r["ok"] for r in common.run_checks(bpy.context, lesson)), 0)
+    proofs.append("the finished steps: no check passes")
     click("Post")
     rename("Barrel")
     click("Post 2")
@@ -515,8 +653,8 @@ def prove_checks(lesson):
     proofs.append("a new file: no check passes")
 
     for name, labels in (
-        ("Barrel", [BARREL_SHAPE, BARREL_FREE]),
-        ("Crate", [CRATE_SHAPE, TWO_CRATES, CRATE_FREE]),
+        ("Barrel", [BARREL_SHAPE, BARREL_FREE, NOTHING_ELSE]),
+        ("Crate", [CRATE_SHAPE, TWO_CRATES, CRATE_FREE, NOTHING_ELSE]),
     ):
         goods(second=1.5)
         click(name)
@@ -527,17 +665,101 @@ def prove_checks(lesson):
         text = f'No object named "{name}" in this scene'
         fails(f"{name} not named", {label: text for label in [f"An object named {name} exists", *labels]})
 
+    # A name that is nearly right, and a name that went to the wrong thing.
+    exactly = "The name must be the same letter for letter, with the same capital letters and spaces"
+    for wrong in ("barrel", "Barrel "):
+        goods()
+        click("Barrel")
+        rename(wrong)
+        text = 'No object named "Barrel" in this scene'
+        fails(
+            f'the barrel named "{wrong}"',
+            {
+                "An object named Barrel exists": f'{text}. There is one named "{wrong}". {exactly}',
+                **{label: text for label in (BARREL_SHAPE, BARREL_FREE, NOTHING_ELSE)},
+            },
+        )
+        rename("Barrel")
+        passes("  then named again")
+    goods()
+    click("Barrel")
+    rename("Cylinder")
+    bpy.context.object.data.name = "Barrel"
+    text = 'No object named "Barrel" in this scene'
+    fails(
+        "the name Barrel given to the mesh inside the object",
+        {
+            "An object named Barrel exists": f'{text}. The mesh inside "Cylinder" has that name, but the object itself does not',
+            **{label: text for label in (BARREL_SHAPE, BARREL_FREE, NOTHING_ELSE)},
+        },
+    )
+
+    # A shape from another part of the Add menu.
+    goods(barrel=False)
+    bpy.ops.surface.primitive_nurbs_surface_cylinder_add(location=(-3, 0, 0))
+    rename("Barrel")
+    text = '"Barrel" is not a mesh (type: SURFACE)'
+    fails(
+        "a cylinder from Add > Surface named Barrel",
+        {
+            "An object named Barrel exists": '"Barrel" is a surface, not a mesh',
+            **{label: text for label in (BARREL_SHAPE, BARREL_FREE, NOTHING_ELSE)},
+        },
+    )
+    hints = {r["label"]: r["hint"] for r in common.run_checks(bpy.context, lesson) if not r["ok"]}
+    expect("checks with a hint for it", [label for label, hint in hints.items() if hint], ["An object named Barrel exists"])
+    delete("Barrel")
+    add("cylinder", **BARREL)
+    rename("Barrel")
+    passes("  then deleted and added from Mesh, as the hint says")
+
+    # A linked copy is not a copy.
+    goods(second=None)
+    copy(1.5, linked=True)
+    linked = '"Crate.001" is a linked copy of "Crate". The two share one mesh, so a change to one changes the other too'
+    fails("the crate copied with Alt + D", {TWO_CRATES: linked})
+    delete()
+    click("Crate")
+    copy(1.5)
+    passes("  then deleted and copied with Shift + D, as the hint says")
+
+    # What is left over.
+    goods()
+    add("cylinder", location=(0, 4, 0))
+    fails("a first try at the barrel left beside it", {NOTHING_ELSE: EXTRA.format('"Cylinder"')})
+    delete()
+    passes("  then deleted")
+    goods()
+    copy(1.5)
+    fails("a third crate", {NOTHING_ELSE: EXTRA.format('"Crate.002"')})
+    goods()
+    add("sphere", location=(0, 5, 0))
+    bpy.ops.mesh.primitive_plane_add(size=20)
+    bpy.ops.object.empty_add(location=(0, -5, 0))
+    update()
+    fails(
+        "a ball, a ground plane and an empty as well",
+        {NOTHING_ELSE: '3 objects do not belong here: "Sphere", "Plane" and "Empty"'},
+    )
+    goods(keep_cube=True)
+    click("Cube").hide_set(True)
+    fails("the grey cube hidden with H", {NOTHING_ELSE: EXTRA.format('"Cube" (hidden)')})
+    goods(keep_cube=True)
+    click("Cube").scale = (1.2, 1.2, 1.2)
+    move(-4)
+    fails("the grey cube moved aside and made larger", {NOTHING_ELSE: EXTRA.format('"Cube"')})
+
     goods(keep_cube=True)
     fails(
         "the grey cube still there, round the barrel",
-        {BARREL_FREE: '"Barrel" and "Cube" are in the same place or overlap', NO_CUBE: CUBE_LEFT.format("Cube")},
+        {BARREL_FREE: '"Barrel" and "Cube" are in the same place or overlap', NOTHING_ELSE: EXTRA.format('"Cube"')},
     )
     delete("Cube")
     passes("  then clicked and deleted")
     goods(keep_cube=True)
     click("Cube")
     move(-4)
-    fails("the grey cube moved aside", {NO_CUBE: CUBE_LEFT.format("Cube")})
+    fails("the grey cube moved aside", {NOTHING_ELSE: EXTRA.format('"Cube"')})
 
     for what, settings, detail in (
         ("barrel with 32 sides", {"vertices": 32}, '"Barrel" has 32 sides round it, needs 12'),
@@ -585,14 +807,14 @@ def prove_checks(lesson):
     goods(second=None)
     copy(2).scale = (0.5, 0.5, 0.5)
     update()
-    fails("the second crate made smaller", {TWO_CRATES: NO_COPY})
+    fails("the second crate made smaller", {TWO_CRATES: NO_COPY, NOTHING_ELSE: EXTRA.format('"Crate.001"')})
     delete("Crate.001")
     click("Crate")
     copy(1.5)
     passes("  then deleted and copied again")
     goods(second=None)
     add("cube", location=(5, 0, 0))
-    fails("one crate and a cube with Size left at 2", {TWO_CRATES: NO_COPY, NO_CUBE: CUBE_LEFT.format("Cube")})
+    fails("one crate and a cube with Size left at 2", {TWO_CRATES: NO_COPY, NOTHING_ELSE: EXTRA.format('"Cube"')})
 
     together = '"Crate" and "Crate.001" are in the same place or overlap'
     goods(second=0)
@@ -633,24 +855,34 @@ def prove_checks(lesson):
             CRATE_SHAPE: text,
             TWO_CRATES: text,
             CRATE_FREE: text,
+            NOTHING_ELSE: text,
         },
     )
     return proofs
 
 
+# The checks may use this much processor time on a mesh that is far finer than a learner's.
+MAX_SECONDS = 10
+
+
 def time_checks(lesson):
-    """How long the checks take with a fine mesh round everything, so it has to be read. Returns a summary line."""
+    """How long the checks take with a fine mesh round everything, so it has to be read. Returns a summary line.
+
+    It is the time this process worked, not the time on the clock: on a computer that is
+    busy with other programs the clock said 3 to 20 seconds for the same work.
+    """
     goods()
     ball = add("sphere", segments=512, ring_count=256, radius=3)
-    start = time.perf_counter()
+    start, clock = time.process_time(), time.perf_counter()
     results = common.run_checks(bpy.context, lesson)
-    seconds = time.perf_counter() - start
+    seconds, waited = time.process_time() - start, time.perf_counter() - clock
     failed = [result["label"] for result in results if not result["ok"]]
-    expect("checks that fail inside a ball", failed, [CRATE_FREE, BARREL_FREE])
-    if seconds > 3:
-        common.fail(f"the checks took {seconds:.2f} s")
-    print(f"timing: {seconds:.2f} s inside a ball of {len(ball.data.polygons)} faces")
-    return "the checks inside a ball of 131072 faces take less than 3 seconds"
+    expect("checks that fail inside a ball", failed, [CRATE_FREE, BARREL_FREE, NOTHING_ELSE])
+    if seconds > MAX_SECONDS:
+        common.fail(f"the checks took {seconds:.2f} s of processor time, the limit is {MAX_SECONDS}")
+    faces = len(ball.data.polygons)
+    print(f"timing: {seconds:.2f} s of processor time, {waited:.2f} s on the clock, inside a ball of {faces} faces")
+    return f"the checks inside a ball of {faces} faces take less than {MAX_SECONDS} seconds of processor time"
 
 
 def check_hotspots(lesson):
@@ -674,7 +906,13 @@ def main():
     for old in ASSETS.glob("*"):
         old.unlink()
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_facts(), *prove_checks(lesson), time_checks(lesson)]
+    proofs = [
+        *export_shapes(build_file),
+        *prove_keys(),
+        *prove_facts(),
+        *prove_checks(lesson),
+        time_checks(lesson),
+    ]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")
