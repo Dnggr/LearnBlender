@@ -396,6 +396,12 @@ export function validateBuild(build) {
       problems.push(`${where} needs other groups in byModifier.${shape}, for what the modifier makes of the cage`);
     }
   }
+  if (build.clayGroups !== undefined) {
+    const named = build.clayGroups;
+    if (!Array.isArray(named) || named.length === 0 || !named.every((name) => isText(name) && isObject(build.groups) && Object.hasOwn(build.groups, name))) {
+      problems.push("clayGroups must be a non-empty list of groups of faces that build.json has");
+    }
+  }
   for (const list of ["smooth", "clay"].filter((list) => build[list] !== undefined)) {
     const named = build[list];
     if (!Array.isArray(named) || named.length === 0 || !named.every(isText) || new Set(named).size !== named.length) {

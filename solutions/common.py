@@ -63,6 +63,7 @@ def export_build(
     cage: dict | None = None,
     smooth: list | None = None,
     clay: list | None = None,
+    clay_groups: list | None = None,
     seams: dict | None = None,
     between: dict | None = None,
     images: dict | None = None,
@@ -98,7 +99,8 @@ def export_build(
     cage as lines and points over it in Edit Mode. Prove each shape with assert_cage_faces.
 
     `smooth` lists the shapes that are shaded smooth, as after Shade Smooth. `clay` lists those with a mesh so dense
-    that its lines would hide the form.
+    that its lines would hide the form. `clay_groups` names groups of faces that are so in every shape, such as a
+    sculpt under a light mesh.
     `seams` maps the name of a shape to the edge groups that are marked as a seam in it. The
     site draws them in red in Edit Mode. Prove each shape with `assert_seams`.
 
@@ -171,6 +173,10 @@ def export_build(
                 "that is exported and that has other groups in by_modifier"
             )
         build.setdefault("cage", {})[shape] = sorted(names)
+    if clay_groups:
+        if any(name not in groups for name in clay_groups):
+            fail(f"clay_groups is {list(clay_groups)}, expected groups of faces")
+        build["clayGroups"] = sorted(clay_groups)
     for key, listed in (("smooth", smooth), ("clay", clay)):
         if listed:
             if any(shape not in shapes for shape in listed) or len(set(listed)) != len(listed):

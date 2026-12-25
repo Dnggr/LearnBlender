@@ -35,6 +35,8 @@ export interface Build {
   smooth?: string[];
   /** The shapes with a dense mesh, as a sculpt has. They have lines only in Edit Mode, and no dashes or arrows lead to them. */
   clay?: string[];
+  /** Groups of faces that are clay in every shape, under a light mesh that has its lines. */
+  clayGroups?: string[];
   /**
    * What the faces look like, by the name of each shape that is not all grey, then by group of faces. `*` is
    * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
@@ -154,6 +156,11 @@ export function parseBuild(value: unknown): Build {
         if (surface.length === 0 || list.some((name) => surface.includes(name))) return fail(`cage of "${shape}" needs other groups in byModifier, for what the modifier makes of it`);
       }
     }
+  }
+  const { clayGroups } = value;
+  if (clayGroups !== undefined) {
+    if (!Array.isArray(clayGroups) || clayGroups.length === 0) return fail("its clayGroups is not a list of groups");
+    for (const name of clayGroups) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`clayGroups names ${JSON.stringify(name)}, which is not a group of faces`);
   }
   for (const list of ["smooth", "clay"] as const) {
     const named = value[list];
@@ -353,10 +360,14 @@ export function cageFaces(build: Build, shape: string): Set<number> {
 }
 
 const everyFace = new WeakMap<Build, Set<number>>();
+const someFaces = new WeakMap<Build, Set<number>>();
 
-/** All faces of a shape that is clay, else none. */
+/** All faces of a shape that is clay, else those of the groups that are. */
 export function clayFaces(build: Build, shape: string): Set<number> {
-  if (!build.clay?.includes(shape)) return NO_FACES;
+  if (!build.clay?.includes(shape)) {
+    if (!build.clayGroups) return NO_FACES;
+    return someFaces.get(build) ?? someFaces.set(build, groupFaces(build, build.clayGroups)).get(build)!;
+  }
   return everyFace.get(build) ?? everyFace.set(build, new Set(build.faces.keys())).get(build)!;
 }
 

@@ -116,6 +116,8 @@ describe("parseBuild", () => {
     ["no smooth shapes in the list", { ...small(), smooth: [] }, /smooth/],
     ["a smooth shape twice", { ...small(), smooth: ["open", "open"] }, /smooth/],
     ["a smooth shape it does not have", { ...small(), smooth: ["shut"] }, /smooth.*"shut"/],
+    ["a group of clay it does not have", { ...small(), clayGroups: ["shut"] }, /clayGroups.*"shut"/],
+    ["no groups of clay in the list", { ...small(), clayGroups: [] }, /clayGroups/],
     ["no clay shapes in the list", { ...small(), clay: [] }, /clay/],
     ["a clay shape it does not have", { ...small(), clay: ["shut"] }, /clay.*"shut"/],
     ["a smooth shape every object has", { ...small(), smooth: ["constructor"] }, /smooth.*"constructor"/],

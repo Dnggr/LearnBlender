@@ -5703,3 +5703,107 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
 
 
 RULES |= {"parts_at": parts_at}
+
+
+def only_quads(context, name: str) -> Result:
+    """Every face must have four corners, as a mesh that bends needs it."""
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        wrong = [len(face.verts) for face in bm.faces if len(face.verts) != 4]
+    if not wrong:
+        return OK
+    three = wrong.count(3)
+    if three == len(wrong):
+        return False, f"{three} face{'' if three == 1 else 's'} {'is a triangle' if three == 1 else 'are triangles'}, needs only faces with 4 corners"
+    return False, f"{len(wrong)} face{' does' if len(wrong) == 1 else 's do'} not have 4 corners"
+
+
+def hugs(context, name: str, target: str, within: float, covers: float) -> Result:
+    """A light mesh must lie on a sculpt, and go round most of it.
+
+    Each of its points may be `within` meters off the surface of `target`. At least the share `covers` of the points of
+    `target` must have the light mesh within twice that.
+    """
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        with _open_shown(context, target) as (under, sculpt, problem):
+            if problem:
+                return problem
+            sculpt.verts.index_update()
+            bm.verts.index_update()
+            skin, _low, _high = _world_tree(under, sculpt)
+            light, _low, _high = _world_tree(obj, bm)
+            points = [obj.matrix_world @ vert.co for vert in bm.verts]
+            clay = [under.matrix_world @ vert.co for vert in sculpt.verts]
+    far = max(skin.find_nearest(point)[3] for point in points)
+    if far > within + 1e-5:
+        return False, f'A point is {far:.3f} m away from the surface of "{target}", needs at most {within:g} m'
+    # Enough of them to know, and not all of a sculpt with a million.
+    some = clay[:: max(1, len(clay) // 2000)]
+    near = sum(1 for point in some if light.find_nearest(point)[3] <= 2 * within) / len(some)
+    if near < covers:
+        return False, f'It covers {100 * near:.0f}% of "{target}", needs {100 * covers:.0f}%'
+    return OK
+
+
+def faces_off(context, name: str, target: str) -> Result:
+    """The faces of a light mesh must look the same way as the sculpt under them.
+
+    A tube that is open at both ends has no inside of its own, so `faces_outward` can't judge it. The sculpt can.
+    """
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        with _open_shown(context, target) as (under, sculpt, problem):
+            if problem:
+                return problem
+            if not bm.faces:
+                return False, f'"{name}" has no faces'
+            skin, _low, _high = _world_tree(under, sculpt)
+            turn = obj.matrix_world.inverted_safe().transposed().to_3x3()
+            sign = -1 if obj.matrix_world.determinant() < 0 else 1
+            wrong = total = 0
+            for face in bm.faces:
+                normal = skin.find_nearest(obj.matrix_world @ face.calc_center_median())[1]
+                total += 1
+                wrong += sign * (turn @ face.normal).dot(normal) < 0
+    if wrong == 0:
+        return OK
+    if wrong == total:
+        return False, f'All faces look into "{target}", so the mesh is inside out'
+    return False, f'{wrong} face{"" if wrong == 1 else "s"} look{"s" if wrong == 1 else ""} into "{target}", with the back to the outside'
+
+
+def rings_between(context, name: str, low: float, high: float, count: int) -> Result:
+    """Between two heights, as shares of its own height, an upright tube must have at least `count` rings of points."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        levels = {vert: (obj.matrix_world @ vert.co).z for vert in bm.verts if vert.link_faces}
+        lowest, highest = min(levels.values()), max(levels.values())
+        height = highest - lowest
+        start, middle, end = (lowest + share * height for share in (low, (low + high) / 2 + 1e-5, high))
+        sides = sum(1 for face in bm.faces if any(levels[vert] > middle for vert in face.verts) and any(levels[vert] <= middle for vert in face.verts))
+        found = sum(1 for level in levels.values() if start <= level <= end)
+    if sides == 0:
+        return False, f'"{name}" is flat'
+    rings = round(found / sides)
+    if rings >= count:
+        return OK
+    return False, f"There {'is' if rings == 1 else 'are'} {rings} ring{'' if rings == 1 else 's'} between {100 * low:.0f}% and {100 * high:.0f}% of its height, needs {count}"
+
+
+def faces_between(context, name: str, at_least: int, at_most: int) -> Result:
+    """The mesh must have a number of faces within these limits: a light mesh, and not a box."""
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        found = len(bm.faces)
+    if at_least <= found <= at_most:
+        return OK
+    return False, f"It has {found} face{'' if found == 1 else 's'}, needs {at_least} to {at_most}"
+
+
+RULES |= {"faces_between": faces_between, "only_quads": only_quads, "faces_off": faces_off, "hugs": hugs, "rings_between": rings_between}

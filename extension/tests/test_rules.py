@@ -210,6 +210,11 @@ class RuleTests(unittest.TestCase):
                 "proportion": rules.proportion,
                 "even_faces": rules.even_faces,
                 "parts_at": rules.parts_at,
+                "only_quads": rules.only_quads,
+                "faces_between": rules.faces_between,
+                "hugs": rules.hugs,
+                "faces_off": rules.faces_off,
+                "rings_between": rules.rings_between,
             },
         )
 

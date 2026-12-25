@@ -353,6 +353,24 @@ describe("createModel", () => {
     });
   });
 
+  it("has lines on a light mesh only, where some groups are clay", () => {
+    const build = parseBuild({
+      v: 1,
+      faces: [[0, 1, 2, 3], [4, 5, 6, 7]],
+      groups: { sculpt: [0], light: [1] },
+      shapes: { both: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0, 0, 0, 1, 4, 0, 1, 4, 4, 1, 0, 4, 1] },
+      clayGroups: ["sculpt"],
+    });
+    for (const mode of ["object", "edit"] as const) {
+      const model = modelOf(build);
+      model.show(lookOf({ model: "both", mode, select: [], view: "above" }));
+      const [faces, points, edges] = drawn(model);
+      expect(faces![4]).toHaveLength(4 * 9);
+      expect(edges![0]).toBe(4);
+      if (mode === "edit") expect(points![4]).toHaveLength(4 * 3);
+    }
+  });
+
   describe("with a cage under the surface that a modifier makes of it", () => {
     // A square that is the learner's mesh, and a roof of two faces inside it that a modifier makes of it once it is `soft`.
     const cageBuild = parseBuild({

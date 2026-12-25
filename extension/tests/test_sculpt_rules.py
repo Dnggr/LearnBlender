@@ -36,6 +36,29 @@ def nose(by):
     return lambda x, y, z: (x, y - by * hill(x, z), z) if y < 0 else (x, y, z)
 
 
+def tube(name="Tube", radius=0.5, sides=8, levels=3, high=1.0, cut=0):
+    """An upright tube that is open at both ends. `cut` of its faces are cut into triangles."""
+    points = [
+        (radius * math.cos(math.tau * side / sides), radius * math.sin(math.tau * side / sides), high * level / (levels - 1))
+        for level in range(levels)
+        for side in range(sides)
+    ]
+    faces = []
+    for level in range(levels - 1):
+        for side in range(sides):
+            a, b = level * sides + side, level * sides + (side + 1) % sides
+            faces.append((a, b, b + sides, a + sides))
+    for face in faces[:cut]:
+        faces.remove(face)
+        faces += [face[:3], (face[0], face[2], face[3])]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(points, [], faces)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.context.view_layer.update()
+    return obj
+
+
 def trousers(gap=0.2, sides=(-1, 1)):
     """2 high: a box 1 wide on top of legs with a gap between them."""
     bm = bmesh.new()
@@ -160,6 +183,50 @@ class SculptRules(unittest.TestCase):
         bpy.context.view_layer.update()
         self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
         self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.25, 2), rules.OK)
+
+    def test_only_quads_counts_the_other_faces(self):
+        tube()
+        self.assertEqual(rules.only_quads(bpy.context, "Tube"), rules.OK)
+        tube(name="Fan", cut=1)
+        self.assertEqual(rules.only_quads(bpy.context, "Fan"), (False, "2 faces are triangles, needs only faces with 4 corners"))
+        bpy.ops.mesh.primitive_circle_add(vertices=6, fill_type="NGON")
+        self.assertEqual(rules.only_quads(bpy.context, "Circle"), (False, "1 face does not have 4 corners"))
+
+    def test_faces_between_has_two_limits(self):
+        tube()
+        self.assertEqual(rules.faces_between(bpy.context, "Tube", 16, 16), rules.OK)
+        self.assertEqual(rules.faces_between(bpy.context, "Tube", 17, 30), (False, "It has 16 faces, needs 17 to 30"))
+        self.assertEqual(rules.faces_between(bpy.context, "Tube", 1, 15), (False, "It has 16 faces, needs 1 to 15"))
+
+    def test_hugs_wants_the_points_near_and_the_sculpt_covered(self):
+        tube(name=CLAY, sides=32, levels=9)
+        tube(radius=0.51)
+        self.assertEqual(rules.hugs(bpy.context, "Tube", CLAY, 0.03, 0.9), rules.OK)
+        tube(name="Wide", radius=0.6)
+        self.assertEqual(rules.hugs(bpy.context, "Wide", CLAY, 0.03, 0.9), (False, 'A point is 0.100 m away from the surface of "Clay", needs at most 0.03 m'))
+        tube(name="Short", radius=0.51, high=0.5)
+        self.assertEqual(rules.hugs(bpy.context, "Short", CLAY, 0.03, 0.9), (False, 'It covers 56% of "Clay", needs 90%'))
+        self.assertEqual(rules.hugs(bpy.context, "Tube", "Gone", 0.03, 0.9)[0], False)
+
+    def test_faces_off_takes_the_outside_from_the_sculpt(self):
+        tube(name=CLAY, sides=32, levels=9)
+        obj = tube(radius=0.51)
+        self.assertEqual(rules.faces_off(bpy.context, "Tube", CLAY), rules.OK)
+        obj.data.polygons[0].flip()
+        self.assertEqual(rules.faces_off(bpy.context, "Tube", CLAY), (False, '1 face looks into "Clay", with the back to the outside'))
+        obj.data.polygons[0].flip()
+        obj.data.flip_normals()
+        self.assertEqual(rules.faces_off(bpy.context, "Tube", CLAY), (False, 'All faces look into "Clay", so the mesh is inside out'))
+        obj.scale.x = -1
+        bpy.context.view_layer.update()
+        self.assertEqual(rules.faces_off(bpy.context, "Tube", CLAY), rules.OK)
+
+    def test_rings_between_counts_rings(self):
+        tube(levels=5)
+        self.assertEqual(rules.rings_between(bpy.context, "Tube", 0.2, 0.8, 3), rules.OK)
+        self.assertEqual(rules.rings_between(bpy.context, "Tube", 0.4, 0.6, 2), (False, "There is 1 ring between 40% and 60% of its height, needs 2"))
+        tube(name="Ten", sides=10, levels=5)
+        self.assertEqual(rules.rings_between(bpy.context, "Ten", 0.2, 0.8, 3), rules.OK)
 
     def test_all_of_them_work_in_sculpt_mode_and_edit_mode(self):
         obj = clay(nose(0.5))

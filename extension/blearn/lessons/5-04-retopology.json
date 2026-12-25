@@ -1,0 +1,293 @@
+{
+  "id": "5-04-retopology",
+  "level": 5,
+  "order": 4,
+  "title": "Retopology: a light mesh over a sculpt",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/deform/shrinkwrap.html",
+  "why": "A sculpt has a million faces, a game character has a few thousand. This step makes one out of the other. Studios pay people for this alone, because a good mesh bends well and a bad one tears at every joint.",
+  "goal": {
+    "model": "arm",
+    "caption": "56 faces that fit a sculpted arm, with three rings at the elbow."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "clay",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. Open the panel Add Circle at the bottom left. Set Vertices to 8, Radius to 0.11 and Location Z to 0.7. Press F2 and name it Arm. Eight points are enough for an arm in a game.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Circle",
+      "model": "circle",
+      "mode": "object",
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s3",
+      "text": "Click the wrench in the Properties editor, then Add Modifier, Deform and Shrinkwrap. Click the field Target and choose ArmSculpt. Set Snap Mode to Above Surface and Offset to 0.012 m. The circle jumps onto the arm and stays just above it. From now on, each new point does the same by itself.",
+      "menu": "Add Modifier > Deform > Shrinkwrap",
+      "model": "snug",
+      "mode": "object",
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s4",
+      "text": "Press Tab for Edit Mode and A to select the circle. In the top row of the Shrinkwrap panel, click the On Cage button, a triangle with three points. Now you see and click the points where they really lie. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. Each has four corners.",
+      "key": "E",
+      "menu": "Mesh > Extrude > Extrude Edges",
+      "model": "two",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s5",
+      "text": "Press E, then Z, type -0.13 and press Enter. The arm is thinner here, so press S and type 0.8. The modifier does the exact fit. You only have to be near. Where nothing bends, long faces are fine.",
+      "key": "E, S",
+      "menu": "Mesh > Extrude > Extrude Edges",
+      "model": "three",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["upper"],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s6",
+      "text": "Now the elbow. Here the arm bends, so it needs three rings close together: one above, one on it and one below. Press E, then Z, type -0.05, and press Enter. Do E, Z and -0.03 two times more. With only one ring, the elbow would get flat like a bent straw.",
+      "key": "E",
+      "menu": "Mesh > Extrude > Extrude Edges",
+      "model": "elbow",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["above", "elbow_a", "elbow_b"],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s7",
+      "text": "Go on to the hand. Press E, then Z, type -0.1 for the thick part of the lower arm. Press E, then Z, type -0.14 for the wrist, and scale it with S. The arm is ready: 56 faces in place of more than a thousand.",
+      "key": "E",
+      "menu": "Mesh > Extrude > Extrude Edges",
+      "model": "arm",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["lower", "wrist"],
+      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+    },
+    {
+      "id": "s8",
+      "text": "Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm, because only the points must fit. If a point sits wrong, press G twice and slide it along its edge. The faces must point outward: press A, then Shift + N.",
+      "key": "G, G, Shift + N",
+      "menu": "Mesh > Normals > Recalculate Outside",
+      "model": "arm",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": [],
+      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+    },
+    {
+      "id": "s9",
+      "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it needs the sculpt no more. Click ArmSculpt and press H to hide it.",
+      "key": "Tab, H",
+      "menu": "Shrinkwrap panel > Apply",
+      "model": "alone",
+      "mode": "object",
+      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "sculpt",
+      "label": "The sculpt",
+      "at": [0.5, -0.1143, 0.66],
+      "models": ["clay", "circle", "snug", "two", "three", "elbow", "arm", "alone"],
+      "faces": ["leg_clay"],
+      "how": "The sculpt stays under the light mesh as a model to copy from. In a studio it also gives the small details: they are baked into a picture, as you did in lesson 3-06."
+    },
+    {
+      "id": "band",
+      "label": "Band",
+      "at": [0.0, -0.0938, 0.6408],
+      "models": ["two", "three", "elbow", "arm", "alone"],
+      "faces": ["top"],
+      "make": [
+        {
+          "text": "Add a circle of 8 points.",
+          "keys": ["Shift", "A"],
+          "model": "circle",
+          "mode": "object",
+          "closeup": ["arm_clay"]
+        },
+        {
+          "text": "Shrinkwrap pulls it onto the sculpt.",
+          "model": "snug",
+          "mode": "object",
+          "closeup": ["arm_clay"]
+        },
+        {
+          "text": "Extrude it down.",
+          "keys": ["E"],
+          "model": "two",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["top"],
+          "closeup": ["arm_clay"],
+          "main": true
+        }
+      ],
+      "how": "Shrinkwrap moves each point to the nearest place on the sculpt. So you think only about where the rings go, and never about how thick the arm is.",
+      "key": "E",
+      "step": "s4"
+    },
+    {
+      "id": "elbow",
+      "label": "Elbow",
+      "at": [0.0, -0.0566, 0.3861],
+      "models": ["elbow", "arm", "alone"],
+      "faces": ["elbow_a", "elbow_b"],
+      "make": [
+        {
+          "text": "Stop just above the elbow.",
+          "keys": ["E"],
+          "model": "three",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["upper"],
+          "closeup": ["arm_clay"]
+        },
+        {
+          "text": "Add three rings close together.",
+          "keys": ["E"],
+          "model": "elbow",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["above", "elbow_a", "elbow_b"],
+          "closeup": ["arm_clay"],
+          "main": true
+        }
+      ],
+      "how": "When the arm bends, the outer side gets longer and the inner side gets shorter. Three rings share that work, so the elbow stays round. Knees, fingers and shoulders need the same.",
+      "key": "E",
+      "step": "s6"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The circle does not move when you set the target.",
+      "fix": "The modifier must be on the circle, not on the sculpt. Look at the name at the top of the tab. Delete it there with the X and add it to Arm."
+    },
+    {
+      "problem": "Parts of the light mesh are hidden inside the sculpt.",
+      "fix": "Set Snap Mode to Above Surface and make Offset a little larger. In the middle of a large face it can still go in. Add a ring there, or leave it: only the points must fit."
+    },
+    {
+      "problem": "In Edit Mode, the points float beside the faces.",
+      "fix": "Click On Cage in the top row of the Shrinkwrap panel. It shows the points at the place where the modifier puts them."
+    },
+    {
+      "problem": "A ring jumps to a wrong place, or it is twisted.",
+      "fix": "Shrinkwrap takes the nearest surface. Bring the ring closer first: select it with Alt + Click, then use G, S and R until it is round the right place."
+    },
+    {
+      "problem": "E pulls the ring in a strange direction.",
+      "fix": "Press E, then Z, then the number. If you already pressed something else, press Ctrl + Z twice, because Esc leaves double points behind."
+    },
+    {
+      "problem": "Some faces look dark.",
+      "fix": "They point inward. In Edit Mode, press A and then Shift + N."
+    },
+    {
+      "problem": "You want to save time and use the Decimate modifier.",
+      "fix": "It makes triangles that run in all directions. That is fine for a stone, but an arm tears when it bends."
+    }
+  ],
+  "exercise": "Now do the leg. It stands beside the arm in the same file and is called LegSculpt. Make a new mesh with the name Leg that lies on it, from the hip down to the ankle. It has 40 to 120 faces, and each has four corners. Three rings lie close together at the knee, which is about 0.45 m above the ground. All faces point outward. Both ends can stay open, because the foot and the body come there later. Leave the modifier on or apply it, as you like. If the file is gone, load the starter file in a new file.",
+  "exerciseModel": "leg",
+  "starter": "starter.blend",
+  "exerciseContinues": true,
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Leg exists",
+      "name": "Leg",
+      "mesh": true,
+      "shown": true,
+      "hint": "In Object Mode, click your light mesh, press F2, type Leg and press Enter. The sculpt keeps the name LegSculpt."
+    },
+    {
+      "rule": "faces_between",
+      "label": "It has 40 to 120 faces",
+      "name": "Leg",
+      "at_least": 40,
+      "at_most": 120,
+      "hint": "Eight points round and eight rings give 56 faces. If you have many more, start again with a circle of 8 points. If you check the sculpt by mistake, give the name Leg to your own mesh."
+    },
+    {
+      "rule": "only_quads",
+      "label": "Every face has four corners",
+      "name": "Leg",
+      "hint": "For triangles, press A in Edit Mode and then Alt + J: it joins each two of them into one face with four corners. If a face is left over, delete it and extrude again from the ring before it."
+    },
+    {
+      "rule": "faces_off",
+      "label": "The faces point outward",
+      "name": "Leg",
+      "target": "LegSculpt",
+      "hint": "In Edit Mode, press A and then Shift + N."
+    },
+    {
+      "rule": "hugs",
+      "label": "It lies on the sculpt, from the hip to the ankle",
+      "name": "Leg",
+      "target": "LegSculpt",
+      "within": 0.02,
+      "covers": 0.75,
+      "hint": "Give Leg a Shrinkwrap modifier with LegSculpt as Target and an Offset of 0.012 m. If the message says that it covers too little, extrude further, up to the hip and down to the ankle."
+    },
+    {
+      "rule": "rings_between",
+      "label": "Three rings lie close together at the knee",
+      "name": "Leg",
+      "low": 0.4,
+      "high": 0.65,
+      "count": 3,
+      "hint": "The knee is about 0.45 m above the ground. Put one ring at 0.49, one at 0.455 and one at 0.42. For one more ring, press Ctrl + R over the faces there."
+    }
+  ],
+  "hints": [
+    "It is the same work as on the arm, only at another place. The leg is half a meter to the right, and it begins at a height of 0.86 m.",
+    "Add the circle with Location X 0.5 and Location Z 0.84, 8 vertices and a radius of 0.13. Give it the Shrinkwrap modifier with LegSculpt as Target. Then extrude down with E and Z, and think about where the knee is.",
+    "Circle: Vertices 8, Radius 0.13, Location X 0.5, Location Z 0.84. Name it Leg. Shrinkwrap: Target LegSculpt, Snap Mode Above Surface, Offset 0.012 m. Tab, A, and then these, each with E and Z: -0.16, -0.14, -0.05, -0.035, -0.035, -0.12, -0.18. After the first two, press S and type 0.8. After the last one, press S and type 0.6. Then press A and Shift + N."
+  ],
+  "cards": [
+    {
+      "q": "What is retopology?",
+      "a": "Building a new, light mesh on the surface of a sculpt"
+    },
+    {
+      "q": "Which modifier pulls your points onto another object?",
+      "a": "Shrinkwrap, in the group Deform"
+    },
+    {
+      "q": "Which field of Shrinkwrap says what to stick to?",
+      "a": "Target"
+    },
+    {
+      "q": "How many rings does an elbow or a knee need?",
+      "a": "Three, close together"
+    },
+    {
+      "q": "Why do game meshes have faces with four corners?",
+      "a": "They bend cleanly, and you can add rings with Ctrl + R"
+    },
+    {
+      "q": "Why is Decimate a bad choice for an arm?",
+      "a": "It makes triangles in all directions, and they tear when the arm bends"
+    }
+  ]
+}

@@ -404,6 +404,7 @@ test("validateBuild accepts a cage under what a modifier makes, and smooth shape
     ["no smooth shapes", (build) => { build.smooth = []; }, /^smooth must be a non-empty list/],
     ["a smooth shape twice", (build) => { build.smooth = ["open", "open"]; }, /^smooth must be a non-empty list of different/],
     ["a smooth shape the build does not have", (build) => { build.smooth = ["shut"]; }, /^smooth names "shut"/],
+    ["a group of clay the build does not have", (build) => { build.clayGroups = ["shut"]; }, /^clayGroups must be a non-empty list/],
     ["no clay shapes", (build) => { build.clay = []; }, /^clay must be a non-empty list/],
     ["a clay shape the build does not have", (build) => { build.clay = ["shut"]; }, /^clay names "shut"/],
     ["a smooth shape every object has", (build) => { build.smooth = ["constructor"]; }, /^smooth names "constructor"/],

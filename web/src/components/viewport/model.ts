@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { marksParts, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
@@ -237,7 +237,10 @@ export function createModel(pixelRatio: number) {
     const hollow = cages[0].size + cages[1].size > 0 ? new Set([...cages[0], ...cages[1]]) : NO_FACES;
     // The other modes have no lines on a cage, nor on the surface a modifier makes of it, nor on clay.
     const [plainFrom, plainTo] = ends.map((style, end) => {
-      if (style.mode === "edit") return modifierFaces(build!, style.model);
+      if (style.mode === "edit") {
+        const made = modifierFaces(build!, style.model);
+        return build!.clayGroups ? new Set([...made, ...groupFaces(build!, build!.clayGroups)]) : made;
+      }
       return cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : clayFaces(build!, style.model);
     });
     // Points and a selection are only in Edit Mode, so a look in Object Mode has no say in where they are.
