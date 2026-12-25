@@ -563,4 +563,6 @@ Tested:
 - Lesson 6-04, constraints: a head that looks at a small bone, knees that can't break, and a back that bends with one bone. Four rules: `free_controls`, `bone_looks_at`, `bone_copies`, `bone_limited`.
 - Lesson 6-05, Inverse Kinematics: handles for the feet and poles for the knees. Two rules: `bone_has_ik`, `bone_moved`.
 - Lesson 6-06, Rigify: a plan of bones, one button and a rig with over 200 bones. The viewer shows its controls as lines. One rule: `joints_at`.
+- Lesson 6-07, the project of level 6: the learner rigs the fighter from lesson 5-07. Two rules that fit a body of any size: `below_follows`, `only_modifiers`. Level 6 is complete.
+- Viewer: dashes for bones only where the body stands in the same pose as in the goal. In Weight Paint, sword and shield keep their own color.
 - Lesson 6-03: the mirror button is now named as Blender draws it, the X beside the butterfly.

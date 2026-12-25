@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (41 in all now; levels 1 to 5 are complete, level 6 is begun):
+Lessons (42 in all now; levels 1 to 5 are complete, level 6 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -92,6 +92,7 @@ Lessons (41 in all now; levels 1 to 5 are complete, level 6 is begun):
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 11 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 10 steps, 6 checks
 - [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
+- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
 
 Viewer:
 
@@ -427,5 +428,11 @@ Lesson 6-06, Rigify:
 - [ ] With the X beside the butterfly on, the right bones of the meta-rig follow the left ones
 - [ ] The rig looks like the picture of step 7 with (FK) and (Tweak) off
 - [ ] A pose made by hand passes 7 of 7
+
+Lesson 6-07, a rigged fire fighter:
+
+- [ ] A click on Lower Leg.L, then A and Symmetrize, gives the right leg its rules
+- [ ] The starter file in a file that has a Fighter adds Fighter.001
+- [ ] A fighter of your own from lesson 5-07 passes 23 of 23
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

@@ -1,0 +1,551 @@
+{
+  "id": "6-07-rigged-fighter",
+  "level": 6,
+  "order": 7,
+  "title": "Project: a rigged fire fighter",
+  "manual": "https://docs.blender.org/manual/en/5.2/animation/armatures/index.html",
+  "why": "This rig is what you animate in level 7 and bring into Unity in level 8. Every mistake that stays in it now comes back in each animation. A clean rig is also a strong piece for a portfolio, because few beginners can show one.",
+  "goal": {
+    "model": "stance",
+    "caption": "20 bones, 5 handles and two weapons. The feet hold the floor, and the face looks at the enemy."
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
+      "model": "body",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s2",
+      "text": "Press Shift + A and choose Armature > Single Bone. Name it Rig and turn on In Front. In Edit Mode, make the middle from below: Hips from 0.95 to 1.08 m, then Spine to 1.24, Chest to 1.44, Neck to 1.54 and Head to 1.75. One more bone, Flame, goes into the flame. Stuck? Lesson 6-01.",
+      "key": "E, Z",
+      "menu": "Armature > Extrude",
+      "model": "spine",
+      "mode": "edit",
+      "select": [
+        "hips",
+        "hips_tip",
+        "spine",
+        "spine_tip",
+        "chest",
+        "chest_tip",
+        "neck",
+        "neck_tip",
+        "head",
+        "head_tip",
+        "flame",
+        "flame_tip"
+      ],
+      "view": "right"
+    },
+    {
+      "id": "s3",
+      "text": "Now the left side only. The arm grows out of the tip of Chest: Shoulder.L, Upper Arm.L, Lower Arm.L and Hand.L. The leg: Upper Leg.L, Lower Leg.L and Foot.L. Hang Upper Leg.L on Hips with Ctrl + P and Keep Offset. Move the knee 2 cm to the front and the elbow 2 cm to the back.",
+      "key": "E, F2",
+      "menu": "Armature > Extrude",
+      "model": "left",
+      "mode": "edit",
+      "select": [
+        "shoulder_l",
+        "shoulder_l_tip",
+        "upper_arm_l",
+        "upper_arm_l_tip",
+        "lower_arm_l",
+        "lower_arm_l_tip",
+        "hand_l",
+        "hand_l_tip",
+        "upper_leg_l",
+        "upper_leg_l_tip",
+        "lower_leg_l",
+        "lower_leg_l_tip",
+        "foot_l",
+        "foot_l_tip"
+      ],
+      "view": "front"
+    },
+    {
+      "id": "s4",
+      "text": "Three handles. Copy Foot.L with Shift + D and name it Foot IK.L, with a Length of 0.35. Extrude the knee to the front for Knee Pole.L and the tip of Head for Look. Then pull both away from the body: 0.5 m for the knee, 0.7 m for the head. Each of the three needs Alt + P, Clear Parent, and Deform off. Stuck? Lessons 6-04 and 6-05.",
+      "key": "Shift + D, E",
+      "menu": "Armature > Duplicate",
+      "model": "handles",
+      "mode": "edit",
+      "select": ["foot_ik_l", "foot_ik_l_tip", "knee_pole_l", "knee_pole_l_tip", "look", "look_tip"]
+    },
+    {
+      "id": "s5",
+      "text": "Give the left leg its rules in Pose Mode, before the right leg exists. Lower Leg.L gets Inverse Kinematics to Foot IK.L: Chain Length 2, Pole Target Rig with the bone Knee Pole.L, Pole Angle -90. Foot.L gets Copy Rotation from Foot IK.L. Test it: move Foot IK.L with G, then press Alt + G.",
+      "key": "Shift + Ctrl + C",
+      "menu": "Pose > Constraints > Add (with Targets)...",
+      "model": "handles",
+      "mode": "pose",
+      "select": ["foot_ik_l", "foot_ik_l_tip", "lower_leg_l", "lower_leg_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s6",
+      "text": "Here is the prize for the good order. Press Tab for Edit Mode. Click Lower Leg.L, then press A. Choose Armature > Symmetrize. The right side gets its bones, its handles and its rules at once. Now there are 25 bones: 20 for the body and 5 handles.",
+      "menu": "Armature > Symmetrize",
+      "model": "both",
+      "mode": "edit",
+      "select": [],
+      "view": "front"
+    },
+    {
+      "id": "s7",
+      "text": "Bind the body. In Object Mode, click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. The handles get no weights, because their Deform is off. Stuck? Lesson 6-02.",
+      "key": "Ctrl + P",
+      "menu": "Object > Parent > With Automatic Weights",
+      "model": "both",
+      "mode": "object",
+      "select": ["fighter", "rig"],
+      "active": "rig"
+    },
+    {
+      "id": "s8",
+      "text": "Clean the weights in Weight Paint, with Auto Normalize and the X beside the butterfly on. Paint both boots red for Foot.L, and the whole face red for Head. At the end, choose Weights > Limit Total with 4, then Normalize All without Lock Active. Stuck? Lesson 6-03.",
+      "key": "Ctrl + Tab",
+      "menu": "Weights > Limit Total",
+      "model": "red",
+      "mode": "weight",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s9",
+      "text": "Click Look in Pose Mode, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z. Move Look to the side: the face follows it. Later, in an animation, you move one bone and the fighter looks at its enemy.",
+      "key": "Shift + Ctrl + C",
+      "menu": "Pose > Constraints > Add (with Targets)...",
+      "model": "look",
+      "mode": "pose",
+      "select": ["look", "look_tip"]
+    },
+    {
+      "id": "s10",
+      "text": "Press Alt + G to put Look back. The weapons must come last, in the rest pose. Lift the sword by 1 m, so that its grip is in the right glove. Turn the shield and put it at the outside of the left lower arm. Hang the sword on Hand.R and the shield on Lower Arm.L with Ctrl + P and Bone.",
+      "key": "Ctrl + P",
+      "menu": "Pose > Parent > Bone",
+      "model": "armed",
+      "mode": "pose",
+      "select": ["hand_r", "hand_r_tip", "lower_arm_l", "lower_arm_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s11",
+      "text": "Test everything before you go on. Move Hips down and one foot up. The knees bend to the front, the soles stay level, the weapons go with the hands, and no part of the body stays behind. If something is wrong, repair it now. In an animation, it costs ten times as much.",
+      "key": "G",
+      "menu": "Pose > Transform > Move",
+      "model": "crouch",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "foot_ik_l", "foot_ik_l_tip"]
+    },
+    {
+      "id": "s12",
+      "text": "Press A, Alt + G and Alt + R. Then make a guard: lower Hips, put Foot IK.L to the front and Foot IK.R to the back, and pull both poles a little to the outside. Turn Spine and Chest, lift the sword over the shoulder and hold the shield before the body. Save the file.",
+      "key": "G, R",
+      "menu": "Pose > Transform > Rotate",
+      "model": "stance",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "body",
+      "label": "Order of work",
+      "at": [0.0475, -0.115, 1.2575],
+      "models": ["body", "spine", "left", "handles", "both", "red", "look", "armed"],
+      "faces": ["shirt"],
+      "make": [
+        {
+          "text": "Bones of the middle and the left side.",
+          "keys": ["E"],
+          "model": "left",
+          "mode": "edit",
+          "select": [
+            "shoulder_l",
+            "shoulder_l_tip",
+            "upper_arm_l",
+            "upper_arm_l_tip",
+            "lower_arm_l",
+            "lower_arm_l_tip",
+            "hand_l",
+            "hand_l_tip",
+            "upper_leg_l",
+            "upper_leg_l_tip",
+            "lower_leg_l",
+            "lower_leg_l_tip",
+            "foot_l",
+            "foot_l_tip"
+          ]
+        },
+        {
+          "text": "Handles and rules for the left leg.",
+          "keys": ["Shift", "Ctrl", "C"],
+          "model": "handles",
+          "mode": "edit",
+          "select": ["foot_ik_l", "foot_ik_l_tip", "knee_pole_l", "knee_pole_l_tip", "look", "look_tip"]
+        },
+        {
+          "text": "Symmetrize gives you the other side.",
+          "model": "both",
+          "mode": "edit",
+          "select": [],
+          "main": true
+        },
+        {
+          "text": "Weapons in the rest pose.",
+          "keys": ["Ctrl", "P"],
+          "model": "armed",
+          "mode": "pose",
+          "select": ["hand_r", "hand_r_tip", "lower_arm_l", "lower_arm_l_tip"]
+        },
+        {
+          "text": "Then the first pose.",
+          "keys": ["G"],
+          "model": "stance",
+          "mode": "pose",
+          "select": ["hips", "hips_tip"]
+        }
+      ],
+      "how": "Bones, handles, rules, mirror, weights, weapons, pose. If you keep this order, you do nothing twice.",
+      "step": "s6"
+    },
+    {
+      "id": "boot",
+      "label": "Boot",
+      "at": [0.0846, -0.2086, 0.097],
+      "models": ["both", "red", "look", "armed"],
+      "faces": ["leather"],
+      "how": "The most common mistake in student rigs is at the feet: the sole bends when the ankle turns. Test each boot with R, X, 30 before you say that the weights are ready.",
+      "step": "s8"
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "at": [0.0475, -0.1361, 1.235],
+      "models": ["crouch"],
+      "faces": ["shirt"],
+      "how": "Is there a dent at the armpit or the hip when you bend it far? In Weight Paint, hold Shift and paint over it to make the change softer. Small dents are normal for a mesh of this size.",
+      "step": "s8"
+    },
+    {
+      "id": "guard",
+      "label": "Turned body",
+      "at": [0.0357, -0.0931, 0.9728],
+      "models": ["stance"],
+      "faces": ["shirt"],
+      "how": "A stance lives from turns against each other. The hips look to one side, the chest to the other, and the face to the enemy. A body that looks straight ahead with all its parts looks like a doll.",
+      "step": "s12"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "After Symmetrize, the right leg has bones but no rules.",
+      "fix": "None of the left bones was the active one. Press Ctrl + Z, click Lower Leg.L first, then press A and choose Symmetrize again."
+    },
+    {
+      "problem": "The names of the right side end with .001 and not with .R.",
+      "fix": "The left bone had no .L at the end of its name. Press Ctrl + Z, correct the name with F2 and choose Symmetrize again."
+    },
+    {
+      "problem": "The body bends in a wrong place, as if it had bones in the air.",
+      "fix": "Deform is still on for a handle. Turn it off in the Bone tab, delete the Armature modifier and all vertex groups, and bind the body again."
+    },
+    {
+      "problem": "The sword jumps away when you hang it on the hand.",
+      "fix": "The rig was not in the rest pose, or the sword hung on something before. Press Alt + P and choose Clear and Keep Transformation, press A, Alt + G and Alt + R in Pose Mode, and hang it again."
+    },
+    {
+      "problem": "Only half of your own fighter follows the bones.",
+      "fix": "The Mirror modifier is still on it. Press Ctrl + Z to a time before you bound it. In Object Mode, open the menu of the modifier and choose Apply."
+    }
+  ],
+  "exercise": "Now rig your own fighter from lesson 5-07. Open your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter, which is named Fighter.001 now. The joints are in other places than in the steps, so look for each one. These things must be true: all names are as in the steps, but without a flame you need no bone Flame. Both legs have IK, the face looks at Look, the boots are stiff and the weights are clean. The sword hangs on Hand.R and the shield on Lower Arm.L. At the end, make a stance of your own. If you have no fighter, use the one from the steps. When you are done, press Check my work, and then Send to site. Keep the file for level 7.",
+  "exerciseModel": "own",
+  "checks": [
+    {
+      "rule": "scale_applied",
+      "label": "The scale of the body is applied",
+      "name": "Fighter",
+      "hint": "In Object Mode, click the body, press Ctrl + A and choose Scale. If it is already bound, undo that first."
+    },
+    {
+      "rule": "only_modifiers",
+      "label": "The body is whole: its only modifier is Armature",
+      "name": "Fighter",
+      "types": ["ARMATURE"],
+      "hint": "In Object Mode, open the tab with the blue wrench. Open the menu of the Mirror modifier with the small arrow and choose Apply. Do it before you bind the body."
+    },
+    {
+      "rule": "armature_exists",
+      "label": "An armature named Rig exists",
+      "rig": "Rig",
+      "hint": "In Object Mode, click a bone, press F2, type Rig and press Enter."
+    },
+    {
+      "rule": "bones_exist",
+      "label": "All 19 bones are there with their names",
+      "rig": "Rig",
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Shoulder.L",
+        "Upper Arm.L",
+        "Lower Arm.L",
+        "Hand.L",
+        "Upper Leg.L",
+        "Lower Leg.L",
+        "Foot.L",
+        "Shoulder.R",
+        "Upper Arm.R",
+        "Lower Arm.R",
+        "Hand.R",
+        "Upper Leg.R",
+        "Lower Leg.R",
+        "Foot.R"
+      ],
+      "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 4 and 8. If the right side is missing, press A and choose Symmetrize in the Armature menu."
+    },
+    {
+      "rule": "bone_parents",
+      "label": "The bones hang on each other as in a body",
+      "rig": "Rig",
+      "parents": {
+        "Spine": "Hips",
+        "Chest": "Spine",
+        "Neck": "Chest",
+        "Head": "Neck",
+        "Shoulder.L": "Chest",
+        "Upper Arm.L": "Shoulder.L",
+        "Lower Arm.L": "Upper Arm.L",
+        "Hand.L": "Lower Arm.L",
+        "Upper Leg.L": "Hips",
+        "Lower Leg.L": "Upper Leg.L",
+        "Foot.L": "Lower Leg.L",
+        "Shoulder.R": "Chest",
+        "Upper Arm.R": "Shoulder.R",
+        "Lower Arm.R": "Upper Arm.R",
+        "Hand.R": "Lower Arm.R",
+        "Upper Leg.R": "Hips",
+        "Lower Leg.R": "Upper Leg.R",
+        "Foot.R": "Lower Leg.R"
+      },
+      "hint": "In Edit Mode, click the bone, hold Shift and click its parent. Press Ctrl + P and choose Keep Offset."
+    },
+    {
+      "rule": "bones_mirrored",
+      "label": "Both sides are mirror images",
+      "rig": "Rig",
+      "hint": "Delete the bones of the right side. Press A and choose Symmetrize in the Armature menu. The armature must be in the middle: in Object Mode, press Alt + G and Alt + R."
+    },
+    {
+      "rule": "bones_inside",
+      "label": "Every bone of the body is inside it",
+      "rig": "Rig",
+      "name": "Fighter",
+      "within": 0.015,
+      "hint": "Look from the front with Numpad 1 and from the side with Numpad 3. In Edit Mode, click the ball that sticks out, press G and move it into the body."
+    },
+    {
+      "rule": "bone_ends",
+      "label": "Knees, ankles and elbows are at the right height",
+      "rig": "Rig",
+      "name": "Fighter",
+      "ends": {
+        "Upper Leg.L": [0.17, 0.38],
+        "Lower Leg.L": [0.03, 0.14],
+        "Upper Arm.L": [0.48, 0.74],
+        "Upper Leg.R": [0.17, 0.38],
+        "Lower Leg.R": [0.03, 0.14],
+        "Upper Arm.R": [0.48, 0.74]
+      },
+      "hint": "The balls belong in the middle of the three rings of the knee and of the elbow, and the ankle just above the boot. In Edit Mode, click the ball, press G and move it."
+    },
+    {
+      "rule": "follows_rig",
+      "label": "The body follows the bones, with every point",
+      "rig": "Rig",
+      "name": "Fighter",
+      "hint": "In Object Mode, click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. If there is an Armature modifier from an earlier try, delete it first."
+    },
+    {
+      "rule": "below_follows",
+      "label": "The left boot is stiff",
+      "rig": "Rig",
+      "name": "Fighter",
+      "bone": "Foot.L",
+      "least": 0.9,
+      "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below."
+    },
+    {
+      "rule": "below_follows",
+      "label": "The right boot is stiff",
+      "rig": "Rig",
+      "name": "Fighter",
+      "bone": "Foot.R",
+      "least": 0.9,
+      "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
+    },
+    {
+      "rule": "bones_per_point",
+      "label": "No point follows more than four bones",
+      "rig": "Rig",
+      "name": "Fighter",
+      "most": 4,
+      "hint": "In Weight Paint, choose Weights > Limit Total. In the panel at the lower left, set Limit to 4 and Subset to All Groups."
+    },
+    {
+      "rule": "weights_add_up",
+      "label": "The weights of each point add up to 1",
+      "rig": "Rig",
+      "name": "Fighter",
+      "hint": "In Weight Paint, choose Weights > Normalize All. In the panel at the lower left, set Subset to All Groups and turn off Lock Active."
+    },
+    {
+      "rule": "hangs_on_bone",
+      "label": "The sword hangs on Hand.R",
+      "rig": "Rig",
+      "name": "Sword",
+      "bone": "Hand.R",
+      "within": 0.1,
+      "hint": "In Object Mode, click the sword, hold Shift and click a bone. Go to Pose Mode, click Hand.R, press Ctrl + P and choose Bone. The grip must be in the glove before you do it."
+    },
+    {
+      "rule": "hangs_on_bone",
+      "label": "The shield hangs on Lower Arm.L",
+      "rig": "Rig",
+      "name": "Shield",
+      "bone": "Lower Arm.L",
+      "within": 0.2,
+      "hint": "Put the shield at the outside of the left lower arm first. Then hang it on Lower Arm.L in the same way as the sword on Hand.R."
+    },
+    {
+      "rule": "free_controls",
+      "label": "The five handles have no parent and no Deform",
+      "rig": "Rig",
+      "bones": ["Foot IK.L", "Knee Pole.L", "Foot IK.R", "Knee Pole.R", "Look"],
+      "hint": "In Edit Mode, click the handle, press Alt + P and choose Clear Parent. In the Bone tab, turn off Deform. The names must be exactly as in the lesson."
+    },
+    {
+      "rule": "bone_has_ik",
+      "label": "The left leg reaches for its handle, and the knee points to the pole",
+      "rig": "Rig",
+      "bone": "Lower Leg.L",
+      "target": "Foot IK.L",
+      "pole": "Knee Pole.L",
+      "chain": 2,
+      "hint": "Lower Leg.L needs Inverse Kinematics with Foot IK.L as its target and Chain Length 2. Set Pole Target to Rig, Bone to Knee Pole.L, and Pole Angle to -90."
+    },
+    {
+      "rule": "bone_copies",
+      "label": "The left foot turns with its handle",
+      "rig": "Rig",
+      "bone": "Foot.L",
+      "source": "Foot IK.L",
+      "space": "WORLD",
+      "hint": "Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Leave Target and Owner in World Space."
+    },
+    {
+      "rule": "bone_has_ik",
+      "label": "The right leg reaches for its handle, and the knee points to the pole",
+      "rig": "Rig",
+      "bone": "Lower Leg.R",
+      "target": "Foot IK.R",
+      "pole": "Knee Pole.R",
+      "chain": 2,
+      "hint": "Lower Leg.R needs Inverse Kinematics with Foot IK.R as its target and Chain Length 2. Set Pole Target to Rig, Bone to Knee Pole.R, and Pole Angle to -90."
+    },
+    {
+      "rule": "bone_copies",
+      "label": "The right foot turns with its handle",
+      "rig": "Rig",
+      "bone": "Foot.R",
+      "source": "Foot IK.R",
+      "space": "WORLD",
+      "hint": "Click Foot IK.R, hold Shift and click Foot.R. Press Shift + Ctrl + C and choose Copy Rotation. Leave Target and Owner in World Space."
+    },
+    {
+      "rule": "bone_looks_at",
+      "label": "The face looks at the handle Look",
+      "rig": "Rig",
+      "bone": "Head",
+      "target": "Look",
+      "front": [0, -1, 0],
+      "degrees": 5,
+      "hint": "Head needs a Damped Track with the bone Look as its target. If the top of the head points at it, change Track Axis to -Z in the Bone Constraints tab."
+    },
+    {
+      "rule": "bone_moved",
+      "label": "The hips are at least 0.05 m lower than at the start",
+      "rig": "Rig",
+      "bone": "Hips",
+      "direction": [0, 0, -1],
+      "least": 0.05,
+      "hint": "In Pose Mode, click Hips, press G, then Z, -0.12 and Enter. Both feet should stay on the floor."
+    },
+    {
+      "rule": "bones_posed",
+      "label": "At least five bones are turned for the stance",
+      "rig": "Rig",
+      "count": 5,
+      "degrees": 10,
+      "hint": "In Pose Mode, turn bones with R: Spine, Chest and both arms. If the fighter stands in the rest pose, click Pose Position in the green Data tab."
+    }
+  ],
+  "selfCheck": [
+    {
+      "ask": "Make the picture as small as your thumb. Do you still see what the fighter is about to do?",
+      "fix": "Move the weapon away from the body, so that there is empty space around it. Then turn the chest more than you think is right."
+    },
+    {
+      "ask": "Would the fighter keep its balance?",
+      "fix": "The hips must be between the two feet. Move Hips with G, then Y, until it looks heavy and safe."
+    },
+    {
+      "ask": "Do the knees point in the same direction as the toes?",
+      "fix": "Move the poles. Each pole belongs in front of its own toes."
+    },
+    {
+      "ask": "Do elbows and shoulders keep their thickness when they bend?",
+      "fix": "Look at their weights in Weight Paint. Hold Shift and paint over the joint to make the change softer, then normalize again."
+    },
+    {
+      "ask": "Is the stance your own, and not the one from the picture?",
+      "fix": "Take a photo of yourself in a fighting stance and copy it. Ten seconds before a mirror help more than an hour of guessing."
+    }
+  ],
+  "hints": [
+    "Look at your fighter with X-ray first. Each ball goes into the middle ring of a joint. With Numpad 1 you see the height, with Numpad 3 whether it is in the middle of the leg.",
+    "Do the work in the order of the steps: left side, handles, rules, and only then Symmetrize. Bind the body when all 25 bones are there. Then paint the boots, limit to 4 and normalize.",
+    "For the broad one in the picture: Hips from 0.81 to 0.94 m, Spine to 1.1, Chest to 1.3, knee at 0.48, ankle at 0.14. The lunge: Hips G, Z, -0.14. Foot IK.L G, Y, -0.3. Foot IK.R G, Y, 0.22. Spine and Chest R, Z, 14 each. Upper Arm.R R, Z, 70 and Hand.R R, X, 65."
+  ],
+  "cards": [
+    {
+      "q": "Why do you give the left leg its rules before you use Symmetrize?",
+      "a": "Symmetrize copies the rules too, so you do it only once"
+    },
+    {
+      "q": "What do you apply to a mesh before you rig it?",
+      "a": "The Mirror modifier and the scale"
+    },
+    {
+      "q": "When do you hang weapons on the bones?",
+      "a": "At the end, in the rest pose"
+    },
+    {
+      "q": "How do you test a rig?",
+      "a": "Move the hips down and a foot up, turn each joint, and look for parts that stay behind"
+    },
+    {
+      "q": "What makes a stance alive?",
+      "a": "Parts that turn against each other: hips, chest and face"
+    }
+  ]
+}

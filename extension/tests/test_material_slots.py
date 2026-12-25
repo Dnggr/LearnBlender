@@ -79,6 +79,15 @@ class MaterialSlotTests(unittest.TestCase):
     def test_good(self):
         self.assert_good()
 
+    def test_at_least(self):
+        def slots(count):
+            return rules.material_slots(bpy.context, TOOL, count=count, or_more=True)
+
+        self.assertEqual([slots(1), slots(2)], [OK, OK])
+        self.assertEqual(slots(3), (False, f'"{TOOL}" has 2 material slots, needs at least 3'))
+        self.obj.data.materials.append(None)
+        self.assertEqual(slots(2), (False, "Slot 3 from the top is empty"))
+
     def test_order_and_names_do_not_matter(self):
         self.iron.name, self.wood.name = "Material.001", "Iron"
         self.use([self.iron, self.wood], head=0, handle=1, ring=0)

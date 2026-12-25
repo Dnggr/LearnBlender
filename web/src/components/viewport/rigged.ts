@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Build } from "../../lib/build";
+import { shapePositions, type Build } from "../../lib/build";
 import { splitLook, splitRig } from "../../lib/rig";
 import { createModel, type Look } from "./model";
 
@@ -9,6 +9,16 @@ export function createRigged(pixelRatio: number) {
   const group = new THREE.Group();
   group.add(body.group, bones.group);
   let parts: ReturnType<typeof splitRig> = null;
+  let ghost: string | null = null;
+  let now: string | null = null;
+  /** Dashes of bones for a body that stands in another pose would hang in the air, so they show only in the same pose. */
+  const updateGhost = () => {
+    if (!parts) return;
+    const [from, goal] = [now, ghost].map((shape) => shape !== null && shapePositions(parts!.body, shape));
+    const own = parts.body.groups[parts.body.objects!.at(-1)!].flatMap((face) => parts!.body.faces[face]);
+    const same = from && goal && own.every((vertex) => [0, 1, 2].every((axis) => Math.abs(from[vertex * 3 + axis] - goal[vertex * 3 + axis]) < 0.002));
+    bones.setGhost(same ? ghost : null);
+  };
   const hitOn = ({ group, faces }: typeof body, ray: THREE.Raycaster) => (group.visible ? ray.intersectObject(faces, false)[0] : undefined);
   return {
     group,
@@ -17,6 +27,7 @@ export function createRigged(pixelRatio: number) {
     hasRig: () => parts !== null,
     setBuild(build: Build | null) {
       parts = build && splitRig(build);
+      ghost = now = null;
       body.setBuild(parts ? parts.body : build);
       bones.setBuild(parts ? parts.bones : null);
     },
@@ -26,10 +37,17 @@ export function createRigged(pixelRatio: number) {
       const [from, into] = [splitLook(parts, look), to && splitLook(parts, to)];
       body.show(from.body, into?.body, mix);
       bones.show(from.bones, into?.bones, mix);
+      const shape = to && mix >= 1 ? to.model : look.model;
+      if (shape !== now) {
+        now = shape;
+        updateGhost();
+      }
     },
     setGhost(shape: string | null) {
       body.setGhost(parts ? null : shape); // the body is all there from the start
-      bones.setGhost(parts && shape);
+      ghost = shape;
+      if (parts) updateGhost();
+      else bones.setGhost(null);
     },
     updateOutline(camera: THREE.Camera) {
       body.updateOutline(camera);

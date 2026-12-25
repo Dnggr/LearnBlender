@@ -225,6 +225,25 @@ class RigRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("region_follows", "1 of 1 points", rig=RIG, name="Body", bone="Hips", **small)
 
+    def test_below_follows(self):
+        _obj, body = self.bound()
+        low = {"rig": RIG, "name": "Body", "bone": "Leg.L"}
+        lower = [vert.index for vert in body.data.vertices if vert.co.z < 0]
+        for vert in lower:
+            for group in body.vertex_groups:
+                group.remove([vert])
+            body.vertex_groups["Leg.L"].add([vert], 1, "REPLACE")
+        self.check("below_follows", **low)
+        for vert in lower:
+            body.vertex_groups["Hips"].add([vert], 1, "REPLACE")
+        self.check("below_follows", '2 of 2 points there follow "Leg.L" too little', **low)
+
+    def test_only_modifiers(self):
+        _obj, body = self.bound()
+        self.check("only_modifiers", name="Body", types=["ARMATURE"])
+        body.modifiers.new("Mirror", "MIRROR")
+        self.check("only_modifiers", '"Body" still has "Mirror"', name="Body", types=["ARMATURE"])
+
     def test_bones_per_point_and_sums(self):
         _obj, body = self.bound()
         for vert in body.data.vertices:

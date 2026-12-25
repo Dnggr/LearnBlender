@@ -64,9 +64,12 @@ export function splitRig(build: Build): { body: Build; bones: Build } | null {
   const bones = partOf(build, own);
   const body = partOf(build, new Set(build.faces.keys().filter((face) => !own.has(face))));
   const others = new Set((body.objects ?? []).flatMap((name) => body.groups[name]));
+  // Weight Paint colors only the body. A sword keeps its own color, and -1 stands for that.
+  const apart = new Set([...others].flatMap((face) => body.faces[face]));
+  const weights = build.weights && Object.fromEntries(Object.entries(build.weights).map(([shape, list]) => [shape, list.map((weight, vertex) => (apart.has(vertex) ? -1 : weight))]));
   return {
     // The lines of the body would run through the bones, so it has none, as in Blender.
-    body: { ...body, clayGroups: Object.keys(body.groups), groups: { ...body.groups, [rig.body]: [...body.faces.keys()].filter((face) => !others.has(face)) }, objects: [...(body.objects ?? []), rig.body], weights: build.weights },
+    body: { ...body, clayGroups: Object.keys(body.groups), groups: { ...body.groups, [rig.body]: [...body.faces.keys()].filter((face) => !others.has(face)) }, objects: [...(body.objects ?? []), rig.body], weights },
     bones: { ...bones, groups: { ...bones.groups, [rig.object]: [...bones.faces.keys()] }, objects: [rig.object], paints: undefined, images: undefined, uvs: undefined, smooth: undefined },
   };
 }

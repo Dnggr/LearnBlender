@@ -231,8 +231,33 @@ def region_follows(context, rig: str, name: str, bone: str, low: list, high: lis
     obj, armature = context.scene.objects[name], context.scene.objects[rig]
     place = armature.matrix_world.inverted() @ obj.matrix_world
     inside = [vert.index for vert in obj.data.vertices if all(a <= value <= b for a, value, b in zip(low, place @ vert.co, high))]
+    return _all_follow(context, rig, obj, bone, inside, least)
+
+
+def below_follows(context, rig: str, name: str, bone: str, least: float = 0.9) -> Result:
+    """Every point lower than the root of a bone, on its side of the body, must follow it. For the boots of a fighter of any size."""
+    problem = _bound(context, rig, name) or _no(bones_exist(context, rig, [bone]))
+    if problem:
+        return problem
+    obj, armature = context.scene.objects[name], context.scene.objects[rig]
+    place = armature.matrix_world.inverted() @ obj.matrix_world
+    root = _bones(context, rig)[0][bone].head
+    points = [(vert.index, place @ vert.co) for vert in obj.data.vertices]
+    return _all_follow(context, rig, obj, bone, [index for index, point in points if point.z < root.z and point.x * root.x > 0], least)
+
+
+def only_modifiers(context, name: str, types: list[str]) -> Result:
+    """The mesh must have no modifiers but these. For a rig, a Mirror has to be applied first."""
+    problem = rules.not_a_mesh(context, name)
+    if problem:
+        return False, problem
+    others = [modifier.name for modifier in context.scene.objects[name].modifiers if modifier.type not in types]
+    return (False, f'"{name}" still has {_listed(others)}') if others else OK
+
+
+def _all_follow(context, rig: str, obj, bone: str, inside: list, least: float) -> Result:
     if not inside:
-        return False, f'"{name}" has no points where "{bone}" is, so it is not in its place'
+        return False, f'"{obj.name}" has no points where "{bone}" is, so it is not in its place'
     follows = _weights(context, obj, rig)
     shares = {index: follows[index].get(bone, 0) / (sum(follows[index].values()) or 1) for index in inside}
     soft = [index for index, share in shares.items() if share < least - 0.005]
@@ -487,6 +512,8 @@ RIG_RULES = {
     "hangs_on_bone": hangs_on_bone,
     "bones_posed": bones_posed,
     "region_follows": region_follows,
+    "below_follows": below_follows,
+    "only_modifiers": only_modifiers,
     "bones_per_point": bones_per_point,
     "weights_add_up": weights_add_up,
     "free_controls": free_controls,

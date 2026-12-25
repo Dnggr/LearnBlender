@@ -245,7 +245,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
           if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : grey;
           if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : grey, blend);
         #endif
-        if (weighted > 0.0) lit = mix(lit, heat(vWeight) * min(1.0, 0.72 + 0.33 * max(0.0, dot(normalize(vNormal), LIGHT))), weighted);
+        if (weighted > 0.0 && vWeight >= 0.0) lit = mix(lit, heat(vWeight) * min(1.0, 0.72 + 0.33 * max(0.0, dot(normalize(vNormal), LIGHT))), weighted);
         // With mark, the faces that stand out are lighter and not orange: see marksParts in lib/objects.ts.
         gl_FragColor = vec4(mix(lit, mix(pick, vec3(1.0), mark), mix(0.6, MARK, mark) * vSelected), opacity);
       }`,

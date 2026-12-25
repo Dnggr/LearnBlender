@@ -17,26 +17,7 @@ import rigging  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "6-04-constraints"
-LOOK = "Look"
 KNEE, ANKLE = (0, 150), (-40, 30)
-
-
-def add_look(rig, done=True):
-    """The steps with Blender's own tools: a bone out of the tip of Head, without a parent, in front of the face."""
-    with rigging.editing(rig) as bones:
-        old = {bone.name for bone in bones}
-        bpy.ops.armature.select_all(action="DESELECT")
-        bones["Head"].select_tail = True
-        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
-        next(bone for bone in bones if bone.name not in old).name = LOOK
-        if done:
-            bpy.ops.armature.select_all(action="DESELECT")
-            for part in ("select", "select_head", "select_tail"):
-                setattr(bones[LOOK], part, True)
-            bpy.ops.armature.parent_clear(type="CLEAR")
-            bpy.ops.transform.translate(value=(0, -0.6, 0))
-            bpy.ops.transform.translate(value=(0, 0, -0.1))
-            bones[LOOK].use_deform = False
 
 
 def limit(rig, bone, low, high):
@@ -46,9 +27,9 @@ def limit(rig, bone, low, high):
 def scene(look=True, track="TRACK_NEGATIVE_Z", knees=(), feet=(), back=False, aim=(0, 0, 0), turns=()):
     _body, rig = rigging.finished()
     if look:
-        add_look(rig)
+        rigging.add_look(rig)
         if track:
-            rigging.constrain(rig, "DAMPED_TRACK", "Head", LOOK, track_axis=track)
+            rigging.constrain(rig, "DAMPED_TRACK", "Head", rigging.LOOK, track_axis=track)
     for bone in knees:
         limit(rig, bone, *KNEE)
     for bone in feet:
@@ -56,7 +37,7 @@ def scene(look=True, track="TRACK_NEGATIVE_Z", knees=(), feet=(), back=False, ai
     if back:
         rigging.constrain(rig, "COPY_ROTATION", "Chest", "Spine", target_space="LOCAL", owner_space="LOCAL")
     if look and any(aim):
-        rigging.move(rig, LOOK, aim)
+        rigging.move(rig, rigging.LOOK, aim)
     bpy.context.view_layer.update()
     for turn in turns:
         rigging.turn(rig, *turn)
@@ -65,7 +46,7 @@ def scene(look=True, track="TRACK_NEGATIVE_Z", knees=(), feet=(), back=False, ai
 
 def early():
     _body, rig = rigging.finished()
-    add_look(rig, done=False)
+    rigging.add_look(rig, done=False)
     return rig
 
 
@@ -88,7 +69,7 @@ STAGES = {
 
 
 def export(path):
-    rigging.export_rig(path, STAGES, [*rigging.PARENTS, LOOK], loose=(rigging.HIPS, *rigging.LOOSE, LOOK))
+    rigging.export_rig(path, STAGES, [*rigging.PARENTS, rigging.LOOK], loose=(rigging.HIPS, *rigging.LOOSE, rigging.LOOK))
 
 
 def starter():
@@ -129,7 +110,7 @@ def prove_checks(lesson):
     bad("a foot that turns too far", "The right foot")
     exercise(lambda rig: setattr(rig.pose.bones["Chest"].constraints[0], "target_space", "WORLD"))
     bad("the chest copies in World Space", "Chest turns")
-    exercise(lambda rig: setattr(rig.data.bones[LOOK], "use_deform", True))
+    exercise(lambda rig: setattr(rig.data.bones[rigging.LOOK], "use_deform", True))
     bad("Look still deforms", "Look is")
     return proofs
 

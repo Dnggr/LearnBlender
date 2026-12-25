@@ -70,7 +70,12 @@ def add_body(plan=fighter.FIGHTER, name="Fighter"):
     """
     key = id(plan)
     if key not in _BODIES:
+        if plan is not fighter.FIGHTER and id(fighter.FIGHTER) not in _BODIES:
+            _BODIES[id(fighter.FIGHTER)] = _grown_body(fighter.FIGHTER)
+            common.reset_scene()
         _BODIES[key] = _grown_body(plan)
+        if plan is not fighter.FIGHTER:
+            _BODIES[key] = _numbered_like(_BODIES[id(fighter.FIGHTER)], _BODIES[key])
         common.reset_scene()
     points, faces, colors = _BODIES[key]
     mesh = bpy.data.meshes.new(name)
@@ -87,6 +92,49 @@ def add_body(plan=fighter.FIGHTER, name="Fighter"):
             if own == color:
                 face.material_index = number
     return obj
+
+
+def _numbered_like(first: tuple, body: tuple) -> tuple:
+    """The same body, with its points and faces in the order of another one that grew in the same steps.
+
+    One pair of corners decides all the others, because each edge leads to the next face. So every pair is tried.
+    """
+    _points, faces, colors = first
+    points, own_faces, own_colors = body
+
+    def by_edge(sides):
+        return {(side[at], side[(at + 1) % len(side)]): (number, at) for number, side in enumerate(sides) for at in range(len(side))}
+
+    edges, own_edges = by_edge(faces), by_edge(own_faces)
+
+    def walk(own, shift):
+        order, found, todo = {0: (own, shift)}, {}, [0]
+        while todo:
+            number = todo.pop()
+            own, shift = order[number]
+            side, own_side = faces[number], own_faces[own]
+            if len(side) != len(own_side) or colors[number] != own_colors[own]:
+                return None
+            for at, corner in enumerate(side):
+                here = own_side[(at + shift) % len(side)]
+                if found.setdefault(corner, here) != here:
+                    return None
+                there = own_side[(at + 1 + shift) % len(side)]
+                follow, own_follow = edges.get((side[(at + 1) % len(side)], corner)), own_edges.get((there, here))
+                if (follow is None) != (own_follow is None):
+                    return None
+                if follow and follow[0] not in order:
+                    order[follow[0]] = own_follow[0], (own_follow[1] - follow[1]) % len(side)
+                    todo.append(follow[0])
+        return found if len(order) == len(faces) else None
+
+    if len(faces) == len(own_faces) and len(first[0]) == len(points):
+        for own, side in enumerate(own_faces):
+            for shift in range(len(side)):
+                found = walk(own, shift)
+                if found:
+                    return [points[found[number]] for number in range(len(points))], faces, colors
+    common.fail("this body did not grow in the same steps as the first one")
 
 
 def _grown_body(plan) -> tuple:
@@ -249,6 +297,74 @@ def constrain(rig, kind: str, owner: str, target: str | None = None, **settings)
         setattr(made, name, value)
     bpy.ops.object.mode_set(mode="OBJECT")
     return made
+
+
+# The handles that lessons 6-04 and 6-05 add. They bend nothing themselves.
+LOOK = "Look"
+LEG_CONTROLS = ("Foot IK.L", "Knee Pole.L", "Foot IK.R", "Knee Pole.R")
+LEFT_LEG = ("Upper Leg.L", "Lower Leg.L", "Foot.L", "Foot IK.L", "Knee Pole.L")
+HANDLE = 0.35
+
+
+def add_look(rig, done=True):
+    """The steps with Blender's own tools: a bone out of the tip of Head, without a parent, in front of the face."""
+    with editing(rig) as bones:
+        old = {bone.name for bone in bones}
+        bpy.ops.armature.select_all(action="DESELECT")
+        bones["Head"].select_tail = True
+        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
+        next(bone for bone in bones if bone.name not in old).name = LOOK
+        if done:
+            bpy.ops.armature.select_all(action="DESELECT")
+            for part in ("select", "select_head", "select_tail"):
+                setattr(bones[LOOK], part, True)
+            bpy.ops.armature.parent_clear(type="CLEAR")
+            bpy.ops.transform.translate(value=(0, -0.6, 0))
+            bpy.ops.transform.translate(value=(0, 0, -0.1))
+            bones[LOOK].use_deform = False
+
+
+def clear_parent(rig, name):
+    bones = pick(rig, name)
+    bpy.ops.armature.parent_clear(type="CLEAR")
+    bones[name].use_deform = False
+
+
+def add_leg_controls(rig, pole=True):
+    """The steps with Blender's own tools: a copy of the foot, and a bone out of the knee."""
+    facts.click(rig)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones = pick(rig, "Foot.L")
+    old = {bone.name for bone in bones}
+    bpy.ops.armature.duplicate()
+    made = next(bone for bone in rig.data.edit_bones if bone.name not in old)
+    made.name = "Foot IK.L"
+    clear_parent(rig, "Foot IK.L")
+    rig.data.edit_bones["Foot IK.L"].length = HANDLE
+    if pole:
+        bones = pick(rig, "Upper Leg.L", parts=("select_tail",))
+        old = {bone.name for bone in bones}
+        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
+        next(bone for bone in rig.data.edit_bones if bone.name not in old).name = "Knee Pole.L"
+        clear_parent(rig, "Knee Pole.L")
+        pick(rig, "Knee Pole.L")
+        bpy.ops.transform.translate(value=(0, -0.4, 0))
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def symmetrize(rig):
+    """Armature > Symmetrize, after a click on each bone of the left leg."""
+    facts.click(rig)
+    bpy.ops.object.mode_set(mode="EDIT")
+    pick(rig, *LEFT_LEG)
+    bpy.ops.armature.symmetrize()
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def add_leg_rules(rig):
+    """Inverse Kinematics and Copy Rotation for the left leg, as lesson 6-05 sets them."""
+    constrain(rig, "IK", "Lower Leg.L", "Foot IK.L", chain_count=2, pole_target=rig, pole_subtarget="Knee Pole.L", pole_angle=math.radians(-90))
+    constrain(rig, "COPY_ROTATION", "Foot.L", "Foot IK.L")
 
 
 def move(rig, bone: str, by):

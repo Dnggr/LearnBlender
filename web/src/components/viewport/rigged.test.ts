@@ -55,6 +55,9 @@ describe("a build with a rig", () => {
     expect(bones.clayGroups).toEqual(["hips_tip"]);
     expect(bones.paints).toBeUndefined();
     expect(splitRig({ ...build, rig: undefined })).toBeNull();
+    // A thing that is an object of its own has no color of a weight.
+    const armed = splitRig({ ...build, objects: ["hat"] })!.body;
+    expect([armed.objects, armed.weights?.rest.slice(0, 8)]).toEqual([["hat", "fighter"], [0.5, 0.5, 0.5, 0.5, -1, -1, -1, -1]]);
   });
 
   it("gives a selection to the part that has it", () => {
@@ -109,6 +112,9 @@ describe("a build with a rig", () => {
       return [model.body, model.bones].map((part) => part.group.children[6].visible);
     };
     expect([dashes("none"), dashes("rest")]).toEqual([[false, true], [false, false]]);
+    // The same bone, but the goal shows the body in another pose.
+    folded.shapes.posed[0] += 0.1;
+    expect(dashes("none")).toEqual([false, false]);
   });
 
   it("is one model without a rig", () => {

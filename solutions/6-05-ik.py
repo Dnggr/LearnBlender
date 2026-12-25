@@ -17,52 +17,12 @@ import rigging  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "6-05-ik"
-LEFT = ("Upper Leg.L", "Lower Leg.L", "Foot.L", "Foot IK.L", "Knee Pole.L")
-CONTROLS = ("Foot IK.L", "Knee Pole.L", "Foot IK.R", "Knee Pole.R")
-LENGTH = 0.35
-
-
-def clear_parent(rig, name):
-    bones = rigging.pick(rig, name)
-    bpy.ops.armature.parent_clear(type="CLEAR")
-    bones[name].use_deform = False
-
-
-def add_controls(rig, pole=True):
-    """The steps with Blender's own tools: a copy of the foot, and a bone out of the knee."""
-    facts.click(rig)
-    bpy.ops.object.mode_set(mode="EDIT")
-    bones = rigging.pick(rig, "Foot.L")
-    old = {bone.name for bone in bones}
-    bpy.ops.armature.duplicate()
-    made = next(bone for bone in rig.data.edit_bones if bone.name not in old)
-    made.name = "Foot IK.L"
-    clear_parent(rig, "Foot IK.L")
-    rig.data.edit_bones["Foot IK.L"].length = LENGTH
-    if pole:
-        bones = rigging.pick(rig, "Upper Leg.L", parts=("select_tail",))
-        old = {bone.name for bone in bones}
-        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
-        next(bone for bone in rig.data.edit_bones if bone.name not in old).name = "Knee Pole.L"
-        clear_parent(rig, "Knee Pole.L")
-        rigging.pick(rig, "Knee Pole.L")
-        bpy.ops.transform.translate(value=(0, -0.4, 0))
-    bpy.ops.object.mode_set(mode="OBJECT")
-
-
-def symmetrize(rig):
-    """Armature > Symmetrize, after a click on each bone of the left leg."""
-    facts.click(rig)
-    bpy.ops.object.mode_set(mode="EDIT")
-    rigging.pick(rig, *LEFT)
-    bpy.ops.armature.symmetrize()
-    bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def scene(controls=2, ik=True, chain=2, angle: float | None = -90, flat=True, right=False, moves=(), turns=()):
     _body, rig = rigging.finished()
     if controls:
-        add_controls(rig, controls > 1)
+        rigging.add_leg_controls(rig, controls > 1)
     if ik and controls:
         reach = rigging.constrain(rig, "IK", "Lower Leg.L", "Foot IK.L", chain_count=chain)
         if angle is not None:
@@ -70,7 +30,7 @@ def scene(controls=2, ik=True, chain=2, angle: float | None = -90, flat=True, ri
         if flat:
             rigging.constrain(rig, "COPY_ROTATION", "Foot.L", "Foot IK.L")
         if right:
-            symmetrize(rig)
+            rigging.symmetrize(rig)
     for bone, by in moves:
         rigging.move(rig, bone, by)
     for turn in turns:
@@ -97,7 +57,7 @@ STAGES = {
 
 
 def export(path):
-    rigging.export_rig(path, STAGES, [*rigging.PARENTS, *CONTROLS], loose=(rigging.HIPS, *rigging.LOOSE, *CONTROLS))
+    rigging.export_rig(path, STAGES, [*rigging.PARENTS, *rigging.LEG_CONTROLS], loose=(rigging.HIPS, *rigging.LOOSE, *rigging.LEG_CONTROLS))
 
 
 def starter():
@@ -149,7 +109,7 @@ def prove_facts(_lesson):
         facts.expect("Shift + I in Pose Mode", keys.on("Pose", "I", shift=True), ["pose.ik_add"]),
         facts.expect("Chain Length at the start", bpy.types.KinematicConstraint.bl_rna.properties["chain_count"].name, "Chain Length"),
     ]
-    symmetrize(rig)
+    rigging.symmetrize(rig)
     for letter in "LR":
         reach = rig.pose.bones[f"Lower Leg.{letter}"].constraints[0]
         lines.append(facts.expect(f"after Symmetrize as it comes, Lower Leg.{letter}", (reach.subtarget, reach.pole_subtarget, reach.chain_count, round(math.degrees(reach.pole_angle))), (f"Foot IK.{letter}", f"Knee Pole.{letter}", 2, -90)))
