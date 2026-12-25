@@ -234,6 +234,13 @@ def build_sword():
     return sword
 
 
+def build_applied():
+    """The sword after Apply: both halves are mesh, and the modifier is gone."""
+    sword = build_sword()
+    apply_mirror(sword)
+    return sword
+
+
 def build_trident(clipping=True, mirror=True, arms=(ARM, ARM), raised=("grip", "end"), prong=PRONG):
     """The trident of the exercise: a cross bar of two pieces, and a prong on the grip and on the bar's end."""
     trident = build_half()
@@ -258,6 +265,7 @@ MODELS = {
     "guard": build_guard,
     "blade": build_blade,
     "sword": build_sword,
+    "applied": build_applied,
     "trident": build_trident,
 }
 
@@ -303,18 +311,23 @@ def place(shape, x, y, z):
             z = BAND_TOP
         else:
             z = BAND_TOP + BLADE
-            if shape == "sword" and x > HALF_WIDTH - EPS:
+            if shape in ("sword", "applied") and x > HALF_WIDTH - EPS:
                 z -= TIP
     return x, y, z
 
 
 def build_shapes():
-    """One mesh with every part of the lesson, the shapes on its vertices, and its groups.
+    """One mesh with every part of the lesson, the shapes on its vertices, its groups, and what the mirror makes.
 
     It is the trident's right half as Blender builds it, and a second copy of it that is
     the left half. The copy has its own points in the middle, so that it can be folded away
     completely: before the modifier is added it lies on the line in the middle of the open side.
+
+    The copy is the modifier's work in every shape whose object has the modifier. In `half`
+    there is none yet, and in `applied` the copy has become mesh.
     """
+    # Each model starts a new scene, so this comes before the mesh that is exported.
+    by_modifier = {name: COPY_GROUPS for name, build_model in MODELS.items() if len(build_model().modifiers) > 0}
     trident = build_trident()
     bm = bmesh.new()
     bm.from_mesh(trident.data)
@@ -367,7 +380,7 @@ def build_shapes():
     tip = [edge.index for edge in mesh.edges if sorted(edge.vertices) == tip_ends]
     if len(tip) != 1:
         common.fail(f"found {len(tip)} edges between the vertices {tip_ends}, expected 1")
-    return mesh, shapes, groups, {"tip_edge": tip}
+    return mesh, shapes, groups, {"tip_edge": tip}, None, by_modifier
 
 
 def mirrored(point):
@@ -449,15 +462,14 @@ def prove_groups(build):
         proofs.append(f"group tip_edge is the click on {shape}: {count} edge")
 
     # After Apply, A selects both halves.
-    obj = build_sword()
-    apply_mirror(obj)
+    obj = build_applied()
     with in_viewport():
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_mode(type="EDGE")
         bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.object.mode_set(mode="OBJECT")
     both = (*OWN_GROUPS, *COPY_GROUPS)
-    proofs.append(assert_faces_selected(build, both, "sword", obj.data, "A after Apply selects"))
+    proofs.append(assert_faces_selected(build, both, "applied", obj.data, "A after Apply selects"))
     return proofs
 
 
@@ -479,9 +491,14 @@ def export_shapes(path):
         f"{common.assert_shape_matches(build, name, shown_mesh(build_model()))} faces"
         for name, build_model in MODELS.items()
     ]
+    made = [
+        f"{name} {common.assert_modifier_faces(build, name, build_model())}"
+        for name, build_model in MODELS.items()
+    ]
     sizes = ", ".join(f"{name} {len(faces)}" for name, faces in build["groups"].items())
     return [
         *proofs,
+        f"faces that the modifier makes in each shape, as in Blender: {', '.join(made)}",
         *prove_groups(build),
         f"faces in each group: {sizes}",
         f"two exports of {path.name} are the same {len(written)} bytes",

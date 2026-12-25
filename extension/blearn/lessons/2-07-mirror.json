@@ -194,7 +194,7 @@
       "text": "Move the mouse back over the sword and press Tab, then A. This time both halves turn orange, because both are real mesh now. From here on, a change on one side is no longer repeated on the other.",
       "key": "A",
       "menu": "Select > All",
-      "model": "sword",
+      "model": "applied",
       "mode": "edit",
       "selectMode": "edge",
       "select": ["grip", "band", "band_end", "guard_sides", "top", "blade_sides", "side_prong", "copy_grip", "copy_guard", "copy_top", "copy_blade", "copy_prong"]
@@ -204,7 +204,7 @@
       "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go to Your turn on this page and use a mirror to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
-      "model": "sword",
+      "model": "applied",
       "mode": "object"
     }
   ],
@@ -272,7 +272,7 @@
         [0.15, -0.02, 0.43],
         [-0.15, -0.02, 0.43]
       ],
-      "models": ["guard", "blade", "sword"],
+      "models": ["guard", "blade", "sword", "applied"],
       "faces": ["band_end", "guard_sides", "copy_guard"],
       "make": [
         { "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.", "model": "mirrored" },
@@ -302,7 +302,7 @@
         [0.025, 0.02, 0.8],
         [-0.025, 0.02, 0.8]
       ],
-      "models": ["blade", "sword"],
+      "models": ["blade", "sword", "applied"],
       "faces": ["blade_sides", "copy_blade"],
       "make": [
         { "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.", "model": "mirrored" },
@@ -336,7 +336,7 @@
       "label": "Tip",
       "at": [0, -0.02, 1.3],
       "also": [[0.04, 0, 1.2], [-0.04, 0, 1.2], [0, 0.02, 1.3], [0.03, -0.02, 1.2], [-0.03, -0.02, 1.2]],
-      "models": ["sword"],
+      "models": ["sword", "applied"],
       "faces": ["top", "copy_top"],
       "make": [
         { "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.", "model": "mirrored" },

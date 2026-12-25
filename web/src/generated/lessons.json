@@ -5957,7 +5957,7 @@
         "text": "Move the mouse back over the sword and press Tab, then A. This time both halves turn orange, because both are real mesh now. From here on, a change on one side is no longer repeated on the other.",
         "key": "A",
         "menu": "Select > All",
-        "model": "sword",
+        "model": "applied",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -5980,7 +5980,7 @@
         "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go to Your turn on this page and use a mirror to build something else.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
-        "model": "sword",
+        "model": "applied",
         "mode": "object"
       }
     ],
@@ -6205,7 +6205,8 @@
         "models": [
           "guard",
           "blade",
-          "sword"
+          "sword",
+          "applied"
         ],
         "faces": [
           "band_end",
@@ -6318,7 +6319,8 @@
         ],
         "models": [
           "blade",
-          "sword"
+          "sword",
+          "applied"
         ],
         "faces": [
           "blade_sides",
@@ -6453,7 +6455,8 @@
           ]
         ],
         "models": [
-          "sword"
+          "sword",
+          "applied"
         ],
         "faces": [
           "top",
