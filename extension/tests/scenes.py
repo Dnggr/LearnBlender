@@ -279,3 +279,60 @@ def bevel(bm, edges, width, segments=1, affect="EDGES"):
             clamp_overlap=False,
         )
     bm.normal_update()
+
+
+# The heights of the lines round the post that make_post makes, from the floor up.
+POST_LOOPS = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
+
+
+def add_tube(bm, radius, heights, sides=12):
+    """A closed tube round the Z axis with a loop of `sides` edges at each height.
+
+    Each item of `heights` is a height, or a height and a radius of its own. Returns the loops.
+    """
+    loops = []
+    for level in heights:
+        z, r = level if isinstance(level, tuple) else (level, radius)
+        loop = bmesh.ops.create_circle(bm, segments=sides, radius=r)["verts"]
+        for vert in loop:
+            vert.co.z = z
+        loops.append(loop)
+    for low, high in zip(loops, loops[1:]):
+        for side in range(sides):
+            after = (side + 1) % sides
+            bm.faces.new((low[side], low[after], high[after], high[side]))
+    bm.faces.new(loops[0][::-1])
+    bm.faces.new(loops[-1])
+    return loops
+
+
+def make_post(
+    loops=None, cap=1.0, sides=12, name="Post", location=(0, 0, 0), rotation_z=0.0, scale=(1, 1, 1)
+):
+    """A round post, 0.5 m across and 1 m high, with a loose cap lying on top.
+
+    It is the 2-02 starter file at half its size.
+
+    Six lines run round the post, counted from 0 at the floor. `loops` maps a line to how
+    many times wider it is, or to that and a new height. `cap` is how many times wider the
+    cap is, or None for a post without one. The cap is a separate part of the same mesh.
+    """
+    changed = loops or {}
+    heights = []
+    for number, height in enumerate(POST_LOOPS):
+        change = changed.get(number, 1.0)
+        times, z = change if isinstance(change, tuple) else (change, height)
+        heights.append((z, 0.25 * times))
+    bm = bmesh.new()
+    add_tube(bm, 0.25, heights, sides)
+    if cap is not None:
+        add_tube(bm, 0.28 * cap, (1.0, 1.06), sides)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler.z = rotation_z
+    obj.scale = scale
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj

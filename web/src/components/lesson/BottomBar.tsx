@@ -1,0 +1,54 @@
+import Link from "next/link";
+import type { Ref } from "react";
+import { Icon } from "../ui";
+
+const FORWARD = "btn btn-primary min-h-12 flex-1";
+
+interface BottomBarProps {
+  ref: Ref<HTMLElement>;
+  /** whether the text above goes on under the edge */
+  more: boolean;
+  first: boolean;
+  last: boolean;
+  /** While a part is open: where closing it goes, such as "step 6". Then that is the only button. */
+  closesTo?: string;
+  onClose(): void;
+  onBack(): void;
+  onNext(): void;
+}
+
+/** Back and Next, always in the same place. The first screen only has Start, and the last one leads to the lessons. */
+export default function BottomBar({ ref, more, first, last, closesTo, onClose, onBack, onNext }: BottomBarProps) {
+  return (
+    <nav ref={ref} aria-label="Lesson" className="relative flex shrink-0 gap-2 border-t-2 border-gap bg-panel px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      {more && (
+        <span aria-hidden className="pointer-events-none absolute -top-4 right-1 grid size-7 place-items-center rounded-full bg-field text-fg">
+          <Icon.Next width={16} height={16} className="rotate-90" />
+        </span>
+      )}
+      {closesTo !== undefined ? (
+        <button key="close" type="button" onClick={onClose} className={FORWARD}>
+          Back to {closesTo}
+        </button>
+      ) : (
+        <>
+          {!first && (
+            <button type="button" onClick={onBack} className="btn btn-ghost min-h-12 w-1/3">
+              Back
+            </button>
+          )}
+          {last ? (
+            <Link data-forward href="/learn" className={FORWARD}>
+              All lessons
+            </Link>
+          ) : (
+            <button data-forward type="button" onClick={onNext} className={FORWARD}>
+              {first ? "Start" : "Next"}
+              <Icon.Next width={18} height={18} aria-hidden />
+            </button>
+          )}
+        </>
+      )}
+    </nav>
+  );
+}

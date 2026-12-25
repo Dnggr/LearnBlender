@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getLesson, type Hotspot } from "./lessons";
-import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, openPart, playAt, REPEATS, sampleTimeline } from "./timeline";
+import { frameForStep } from "./frames";
+import { getLesson, LESSONS, type Hotspot } from "./lessons";
+import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, playAt, REPEATS, sampleTimeline, stepChange } from "./timeline";
 
 const lesson = getLesson("2-03-extrude")!;
 const part = (id: string) => lesson.hotspots.find((h) => h.id === id)!;
@@ -148,25 +149,34 @@ describe("neighbourTime", () => {
   });
 });
 
-describe("openPart", () => {
-  it("shows a part on a step that has it", () => {
-    expect(openPart(lesson, part("leg"), "s5", null)).toMatchObject({ id: "leg", on: null, timeline: { main: 4 } });
-    expect(openPart(lesson, part("square"), "s5", null)).toMatchObject({ id: "square", on: "s5" });
-    expect(openPart(lesson, part("top"), "s5", null)).toEqual({ id: "top", on: "s5", timeline: null });
+describe("stepChange", () => {
+  const change = (id: string) => stepChange(lesson, id);
+
+  it("goes in one action from the step before to this one", () => {
+    const legs = change("s6")!;
+    expect(legs.actions).toHaveLength(1);
+    expect(legs.actions[0]).toMatchObject({ start: 0, end: legs.duration, main: true });
+    expect([legs.actions[0].from, legs.actions[0].to]).toEqual([frameForStep(lesson, "s5"), frameForStep(lesson, "s6")]);
   });
 
-  it("opening the open part again keeps the step it is shown on, and gives it a new timeline to play", () => {
-    // After the animation the part is shown on the learner's own step, which does not have the leg.
-    const watched = { ...openPart(lesson, part("leg"), "s5", null), on: "s5" };
-    const again = openPart(lesson, part("leg"), "s5", watched);
-    expect(again.on).toBe("s5");
-    expect(again.timeline).toEqual(watched.timeline);
-    expect(again.timeline).not.toBe(watched.timeline);
+  it("is there when only the mode, the selection or the view changes", () => {
+    for (const id of ["s2", "s4", "s5", "s7"]) expect(change(id), id).not.toBeNull();
   });
 
-  it("stays on the model on screen when it has the next part too", () => {
-    const leg = openPart(lesson, part("leg"), "s5", null);
-    expect(openPart(lesson, part("foot"), "s5", leg).on).toBeNull();
-    expect(openPart(lesson, part("square"), "s5", leg).on).toBe("s5");
+  it("is null for the first step, for a step that looks like the one before, and for no step", () => {
+    for (const id of ["s1", "s3", "s8", "start"]) expect(change(id), id).toBeNull();
+  });
+
+  it("is new every time, because a new timeline is what makes the player start again", () => {
+    expect(change("s6")).not.toBe(change("s6"));
+  });
+
+  it("ends on the frame of its step in every lesson", () => {
+    for (const each of LESSONS) {
+      for (const { id } of each.steps) {
+        const found = stepChange(each, id);
+        if (found) expect(found.actions[0].to).toEqual(frameForStep(each, id));
+      }
+    }
   });
 });
