@@ -592,7 +592,7 @@ def _placed(rig, bone: str) -> Matrix | None:
     return rig.matrix_world @ posed.matrix @ Matrix.Scale(posed.length, 4)
 
 
-def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: dict | None = None, body="Fighter", rig="Rig", weights: dict | None = None, props: dict | None = None, between: dict | None = None, controls: tuple | None = None, clips: dict | None = None, apart: list | None = None):
+def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: dict | None = None, body="Fighter", rig="Rig", weights: dict | None = None, props: dict | None = None, between: dict | None = None, controls: tuple | None = None, clips: dict | None = None, apart: list | None = None, true_to: float = 0.012):
     """Writes build.json: the body and the bones in every stage.
 
     `stages` maps the name of a shape to a function that builds the scene. `bones` are all bones of the lesson. One that
@@ -601,6 +601,7 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
     `controls` is the name of a second armature with wire shapes, as Rigify makes it, and those of its bones to draw.
     `clips` maps a clip to the shape it starts with, a function that builds the scene, the first and the last frame, and
     where the loop ends or None. `apart` are the shapes that have nothing to do with the others, as those of the exercise.
+    `true_to` is how far a clip may be from Blender between two shapes: a fast one needs less care than a slow one.
     """
     global BALL, BALL_FACES
     BALL, BALL_FACES = BALL or _ball()[0], BALL_FACES or _ball()[1]
@@ -666,7 +667,7 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
             frames[frame] = [value for point in read[name, frame][0] for value in point]
         keys = [frame for frame in animating.key_frames(bpy.data.objects[rig]) if first <= frame <= last]
         shown = []
-        for frame in animating.thin(frames, 0.012, keep=keys):
+        for frame in animating.thin(frames, true_to, keep=keys):
             same = next((shape for shape, other in read.items() if isinstance(shape, str) and _same(read[name, frame], other)), None)
             if frame == first and same != start:
                 common.fail(f"the clip {name} does not start with the shape {start}")

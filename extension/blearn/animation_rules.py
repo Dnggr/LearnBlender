@@ -297,7 +297,81 @@ def own_time(context, object: str, lead: str, least: int, first: int, last: int,
     return False, f'{len(free)} bones move at other frames than "{lead}", needs {least} or more. "{lead}" has keyframes at {_numbers(beat)}'
 
 
+def _place(context, object: str, animation: _Animation, bone: str, frame: int):
+    """Where the root of a bone is at a frame, as the armature sees it. Only for a bone without a parent. None when it is not there."""
+    obj = context.scene.objects[object]
+    rest = obj.data.bones.get(bone) if obj.type == "ARMATURE" else None
+    if rest is None:
+        return None
+    curves = [animation.curve("location", axis, bone) for axis in AXES]
+    moved = [curve.evaluate(frame) if curve else 0 for curve in curves]
+    # The three axes of a bone lie as its rest pose has them.
+    return [rest.head_local[row] + sum(rest.matrix_local[row][column] * moved[column] for column in range(3)) for row in range(3)]
+
+
+def rises(context, object: str, bone: str, frames: list[int], least: float, action: str | None = None) -> Result:
+    """A handle or the hips must be higher at the second frame than at the first."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    places = [_place(context, object, animation, bone, frame) for frame in frames]
+    if None in places:
+        return False, f'"{object}" has no bone named "{bone}"'
+    found = places[1][2] - places[0][2]
+    if found >= least - SAME:
+        return OK
+    return False, f'"{bone}" is {abs(found) * 100:.0f} cm {"higher" if found >= 0 else "lower"} at frame {frames[1]} than at {frames[0]}, needs {least * 100:g} cm higher or more'
+
+
+def stride(context, object: str, front: str, back: str, frame: int, least: float, action: str | None = None) -> Result:
+    """At a frame, one foot must be in front of the other, toward -Y, by at least this many meters."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    places = [_place(context, object, animation, bone, frame) for bone in (front, back)]
+    if None in places:
+        return False, f'"{object}" has no bone named "{(front, back)[places.index(None)]}"'
+    found = places[1][1] - places[0][1]
+    if found >= least - SAME:
+        return OK
+    return False, f'"{front}" is {found * 100:.0f} cm in front of "{back}" at frame {frame}, needs {least * 100:g} cm or more'
+
+
+def _pose_at(animation: _Animation, bone: str, frame: int) -> tuple[list, list]:
+    """The location and the rotation of a bone at a frame, both in its own axes."""
+    location = [curve.evaluate(frame) if (curve := animation.curve("location", axis, bone)) else 0 for axis in AXES]
+    path = f'pose.bones["{bone}"].rotation_quaternion'
+    curves = {curve.array_index: curve for curve in animation.of(bone) if curve.data_path == path}
+    turn = [curves[index].evaluate(frame) if index in curves else float(index == 0) for index in range(4)]
+    length = math.sqrt(sum(value * value for value in turn)) or 1
+    return location, [value / length for value in turn]
+
+
+def mirrored(context, object: str, frames: list[int], action: str | None = None) -> Result:
+    """The pose at the second frame must be that of the first with left and right changed, as Paste Pose Flipped makes it."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    names = {curve.data_path.split('"')[1] for curve in animation.curves if curve.data_path.startswith("pose.bones[")}
+    wrong = []
+    for name in sorted(names):
+        other = name[:-1] + {"L": "R", "R": "L"}[name[-1]] if name.endswith((".L", ".R")) else name
+        (x, y, z), (w, i, j, k) = _pose_at(animation, name, frames[0])
+        location, turn = _pose_at(animation, other, frames[1])
+        gap = math.dist((-x, y, z), location)
+        close = abs(sum(one * two for one, two in zip((w, i, -j, -k), turn)))
+        if gap > 0.03 or math.degrees(2 * math.acos(min(1, close))) > 8:
+            wrong.append(other)
+    if not wrong:
+        return OK
+    more = f" and {len(wrong) - 3} more" if len(wrong) > 3 else ""
+    return False, f"At frame {frames[1]}, {_listed(wrong[:3])}{more} {'is' if len(wrong) == 1 else 'are'} not as the other side at frame {frames[0]}"
+
+
 ANIMATION_RULES = {
+    "rises": rises,
+    "stride": stride,
+    "mirrored": mirrored,
     "action_kept": action_kept,
     "holds_still": holds_still,
     "own_time": own_time,

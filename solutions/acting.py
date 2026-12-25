@@ -79,10 +79,51 @@ def kit() -> list:
     return [bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield")]
 
 
-def export(path, stages: dict, clips: dict, apart=None, between=None):
+def export(path, stages: dict, clips: dict, apart=None, between=None, true_to: float = 0.012):
     """The build.json of a lesson with the finished fighter."""
     handles = rigging.HANDLES
     rigging.export_rig(
         path, stages, [*rigging.PARENTS, *handles],
-        loose=(rigging.HIPS, *rigging.LOOSE, *handles), props={"sword": "Sword", "shield": "Shield"}, clips=clips, apart=apart, between=between,
+        loose=(rigging.HIPS, *rigging.LOOSE, *handles), props={"sword": "Sword", "shield": "Shield"}, clips=clips, apart=apart, between=between, true_to=true_to,
     )
+
+
+def flipped(spec: dict) -> dict:
+    """The same pose for the other side, as Paste Pose Flipped makes it."""
+
+    def other(bone):
+        return f"{bone[:-2]}.{'R' if bone.endswith('.L') else 'L'}" if bone.endswith((".L", ".R")) else bone
+
+    return {
+        "moves": [(other(bone), (-x, y, z)) for bone, (x, y, z) in spec["moves"]],
+        "turns": [(other(bone), axis, angle if axis == "X" else -angle) for bone, axis, angle in spec["turns"]],
+    }
+
+
+def _swing(part: float, bend=12.0) -> list:
+    """The arms and the chest in a walk: at 1 the right arm is in front, at -1 the left one."""
+    return [
+        ("Spine", "Z", 5 * part), ("Chest", "Z", 7 * part), ("Upper Arm.L", "Y", 30), ("Upper Arm.R", "Y", -30),
+        ("Upper Arm.R", "X", -28 * part), ("Upper Arm.L", "X", 28 * part), ("Lower Arm.R", "X", -bend - 12 * part), ("Lower Arm.L", "X", -bend + 12 * part),
+    ]  # fmt: skip
+
+
+# One step of a walk, with the left foot in front. The other step is each pose flipped, 12 frames later.
+CONTACT = {"moves": [("Hips", (0, 0, -0.07)), ("Foot IK.L", (0, -0.28, 0.02)), ("Foot IK.R", (0, 0.28, 0.06))], "turns": [("Foot IK.L", "X", -20), ("Foot IK.R", "X", 35), *_swing(1)]}
+DOWN = {"moves": [("Hips", (0, 0, -0.11)), ("Foot IK.L", (0, -0.14, 0)), ("Foot IK.R", (0, 0.27, 0.12))], "turns": [("Foot IK.R", "X", 50), *_swing(0.7)]}
+PASSING = {"moves": [("Hips", (0, 0, -0.03)), ("Foot IK.R", (0, 0.04, 0.15))], "turns": [("Foot IK.R", "X", 20), *_swing(0)]}
+UP = {"moves": [("Hips", (0, 0, -0.02)), ("Foot IK.L", (0, 0.14, 0.01)), ("Foot IK.R", (0, -0.2, 0.12))], "turns": [("Foot IK.L", "X", 6), ("Foot IK.R", "X", -8), *_swing(-0.7)]}
+STEP = ((1, CONTACT), (4, DOWN), (7, PASSING), (10, UP))
+
+
+def walk(rig, step=STEP, name="Walk", half=12, both=True, close=True):
+    """A walk in place. Without `both`, only the first step has keyframes."""
+    new_action(rig, name)
+    poses = [*step, *([(frame + half, flipped(spec)) for frame, spec in step] if both else [])]
+    for frame, spec in poses:
+        pose(rig, **spec)
+        press_i(rig, frame)
+    if close:
+        copy_keys(rig, 1, 1 + 2 * half)
+    animating.set_range(1, 2 * half)
+    bpy.context.scene.frame_set(1)

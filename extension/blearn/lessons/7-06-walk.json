@@ -1,0 +1,373 @@
+{
+  "id": "7-06-walk",
+  "level": 7,
+  "order": 6,
+  "title": "Walk: two steps in a loop",
+  "manual": "https://docs.blender.org/manual/en/5.2/animation/armatures/posing/editing/copy_paste.html",
+  "why": "A walk looks hard, but it is four poses. You make them for one step, and Blender turns them around for the other one. After this lesson you can make a run, a limp and a sneak too: they are the same four poses with other numbers.",
+  "goal": {
+    "model": "contact",
+    "caption": "A walk in place, 24 frames long. The heel comes first, the knee bends, and the body goes up and down.",
+    "clip": "walk"
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Click the rig and press Ctrl + Tab for Pose Mode. Set End to 24. A walk needs a clip of its own: open the Object tab in the Properties editor, and in the panel Animation click the X beside the name Idle. The idle stays in the file, because it has Fake User. Press A, Alt + G and Alt + R for the rest pose.",
+      "key": "A, Alt + G, Alt + R",
+      "menu": "Pose > Clear Transform > All",
+      "model": "rest",
+      "mode": "pose",
+      "select": []
+    },
+    {
+      "id": "s2",
+      "text": "A walk begins with the longest step. This pose is called contact: the heel touches the floor. Go to frame 1. Move Foot IK.L with G, Y, -0.28 and turn it with R, X, -20, so that the toes point up. Move Foot IK.R with G, Y, 0.28, lift it with G, Z, 0.06 and turn it with R, X, 35. Then lower Hips with G, Z, -0.07. Without that, the legs are too short.",
+      "key": "G, Y",
+      "menu": "Pose > Transform > Move",
+      "model": "feet",
+      "mode": "pose",
+      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s3",
+      "text": "The arms go against the legs. The left foot is in front, so the right arm is in front too. Bring both arms down: Upper Arm.L with R, Y, 30 and Upper Arm.R with R, Y, -30. Then swing them: Upper Arm.R with R, X, -28 and Upper Arm.L with R, X, 28. Bend Lower Arm.R with R, X, -24. Turn Spine with R, Z, 5 and Chest with R, Z, 7. Press A, then I.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "contact",
+      "mode": "pose",
+      "select": [
+        "spine",
+        "spine_tip",
+        "chest",
+        "chest_tip",
+        "upper_arm_l",
+        "upper_arm_l_tip",
+        "upper_arm_r",
+        "upper_arm_r_tip",
+        "lower_arm_r",
+        "lower_arm_r_tip"
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "Blender has made a new action, RigAction. Name it Walk in the panel Animation and click the shield. Now go to frame 7. This pose is called passing: one leg carries the body, and the other one swings past it. Click Foot IK.L and press Alt + G and Alt + R. Click Foot IK.R, press Alt + G, then G, Z, 0.15. Its toes point down a little. Lift Hips a little, by 4 cm. Bring both arms to the middle, beside the body. Press A, then I.",
+      "key": "Alt + G, Alt + R",
+      "menu": "Pose > Clear Transform > All",
+      "model": "passing",
+      "mode": "pose",
+      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s5",
+      "text": "You have one step. The other one is the same, with left and right changed. Go to frame 1, press A and then Ctrl + C. Go to frame 13, press Shift + Ctrl + V and then I. The right foot is in front now. Do the same with the pose at frame 7: copy it, and paste it flipped at frame 19. This works only because the names of the bones end with .L and .R.",
+      "key": "Ctrl + C, Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "model": "other",
+      "mode": "pose",
+      "select": []
+    },
+    {
+      "id": "s6",
+      "text": "Close the loop. Press A over the viewport, click the diamond at frame 1, and press Shift + D, 24 and Enter over the Timeline. Play it. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
+      "key": "Shift + D",
+      "model": "contact",
+      "mode": "pose",
+      "select": [],
+      "clip": "rough"
+    },
+    {
+      "id": "s7",
+      "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg. Move Hips down by 6 cm with G, Z, -0.06, and the knee bends. The front foot lies flat: click Foot IK.L and press Alt + R. The heel of the back foot goes up more. Press A, then I. This pose is called down.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "model": "down",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "foot_ik_l", "foot_ik_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s8",
+      "text": "Go to frame 10. Now the back leg pushes the body up. Move Hips up by 3 cm. Swing Foot IK.R to the front, about 20 cm in front of the body and 12 cm high. Press A, then I. This pose is called up. Then paste both poses flipped for the other step: the one from frame 4 at frame 16, and the one from frame 10 at frame 22.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "model": "up",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "foot_ik_r", "foot_ik_r_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s9",
+      "text": "Play it. The body goes down and up two times in each loop, once for each step. That gives it weight. Look at one thing at a time: first the hips, then one foot, then the arms. Drag the playhead slowly if something jumps. Save the file.",
+      "key": "Space",
+      "model": "contact",
+      "mode": "pose",
+      "select": [],
+      "clip": "walk"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "heel",
+      "label": "Heel",
+      "at": [0.1472, -0.4724, 0.1856],
+      "models": ["feet", "contact"],
+      "faces": ["leather"],
+      "how": "The heel comes first, and the toes point up. A foot that comes down flat looks like a robot.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "step": "s2"
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "at": [-0.03, -0.1201, 1.1905],
+      "models": ["contact"],
+      "faces": ["shirt"],
+      "how": "The chest turns against the hips. The shoulder goes to the front with its arm.",
+      "step": "s3",
+      "make": [
+        {
+          "text": "Flip the pose: copy it with Ctrl + C and paste it with Shift + Ctrl + V.",
+          "keys": ["Ctrl + C", "Shift + Ctrl + V"],
+          "model": "other",
+          "mode": "pose",
+          "select": [],
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "swing",
+      "label": "Lifted foot",
+      "at": [-0.1472, -0.1367, 0.1812],
+      "models": ["passing"],
+      "faces": ["leather"],
+      "how": "The foot must clear the floor. 15 cm are enough. If you lift it too low, the player sees it scratch.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "step": "s4"
+    },
+    {
+      "id": "stand",
+      "label": "Leg that stands",
+      "at": [0.0846, -0.2086, 0.097],
+      "models": ["passing"],
+      "faces": ["leather"],
+      "how": "This foot carries everything. It lies flat, right under the body.",
+      "key": "Alt + G, Alt + R",
+      "menu": "Pose > Clear Transform > All",
+      "step": "s4"
+    },
+    {
+      "id": "front",
+      "label": "Right foot",
+      "at": [-0.1472, -0.4724, 0.1856],
+      "models": ["other"],
+      "faces": ["leather"],
+      "how": "You never posed this foot in front. Blender took the values of the left one.",
+      "key": "Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "step": "s5"
+    },
+    {
+      "id": "knee",
+      "label": "Bent knee",
+      "at": [0.1232, -0.2957, 0.4863],
+      "models": ["down"],
+      "faces": ["trousers"],
+      "how": "The lowest point of the walk. The knee works like a spring. A deep one looks heavy, and a small one looks light.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "step": "s7"
+    },
+    {
+      "id": "push",
+      "label": "Hips",
+      "at": [-0.0592, -0.3242, 0.6749],
+      "models": ["up"],
+      "faces": ["trousers"],
+      "how": "The highest point of the walk. From here the body falls to the front, onto the next foot.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "step": "s8"
+    },
+    {
+      "id": "boot",
+      "label": "Boot",
+      "at": [0.1472, -0.1964, 0.097],
+      "models": ["rest"],
+      "faces": ["leather"],
+      "how": "You will move only the handles Foot IK.L and Foot IK.R. The legs follow.",
+      "step": "s1"
+    }
+  ],
+  "exerciseModel": "own",
+  "exerciseClip": "answer",
+  "exerciseFromNothing": true,
+  "exercise": "Give your own fighter a walk. Open your file from lesson 7-05, with the Idle in it. If you have none, load the starter file again in a new file. This walk is heavy and slow: 32 frames. Contact is at frame 1 with the left foot in front, at least 30 cm in front of the right one. Passing is at 9, the other contact at 17, the other passing at 25, and frame 33 is as frame 1. The feet are lifted when they swing. Down at 5 and up at 13 make it better, but they are not checked. Name the clip Walk and turn on Fake User. The Idle must still be there. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file.",
+  "mistakes": [
+    {
+      "problem": "Your Idle has changed, and it walks now.",
+      "fix": "You did not click the X beside its name, so you wrote over it. Press Ctrl + Z until it is back. Then click the X first."
+    },
+    {
+      "problem": "Paste Pose Flipped changes nothing, or both feet go to the same side.",
+      "fix": "All bones must be selected when you copy and when you paste. Press A each time. The names must end with .L and .R."
+    },
+    {
+      "problem": "A leg is stretched, and the foot does not reach its place.",
+      "fix": "The hips are too high for the long step. Lower them until both knees bend a little."
+    },
+    {
+      "problem": "The fighter limps.",
+      "fix": "One step is not as long as the other, or it does not have the same time. Paste the poses flipped again, 12 frames later."
+    },
+    {
+      "problem": "A knee points to the side.",
+      "fix": "Its pole is too near. Move Knee Pole.L or Knee Pole.R further to the front, in all poses."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "action_kept",
+      "label": "The clip has the name Walk and Fake User",
+      "object": "Rig",
+      "action": "Walk",
+      "hint": "Properties editor > Object tab > Animation. Type Walk in the field with the name, and click the shield beside it."
+    },
+    {
+      "rule": "action_kept",
+      "label": "The clip Idle is still in the file",
+      "object": "Rig",
+      "action": "Idle",
+      "hint": "Open your file from lesson 7-05 again. Click the X beside the name Idle before you set the first keyframe."
+    },
+    {
+      "rule": "keys_at",
+      "label": "There are keyframes at 1, 9, 17, 25 and 33",
+      "object": "Rig",
+      "action": "Walk",
+      "frames": [1, 9, 17, 25, 33],
+      "bones": ["Hips", "Foot IK.L", "Foot IK.R"],
+      "hint": "Go to each of these frames, press A over the viewport and then I."
+    },
+    {
+      "rule": "stride",
+      "label": "Frame 1: the left foot is 30 cm in front",
+      "object": "Rig",
+      "action": "Walk",
+      "front": "Foot IK.L",
+      "back": "Foot IK.R",
+      "frame": 1,
+      "least": 0.3,
+      "hint": "At frame 1, move Foot IK.L to the front with G, Y, -0.28 and Foot IK.R to the back with G, Y, 0.28. Press A, then I."
+    },
+    {
+      "rule": "rises",
+      "label": "The right foot is lifted at frame 9",
+      "object": "Rig",
+      "action": "Walk",
+      "bone": "Foot IK.R",
+      "frames": [17, 9],
+      "least": 0.06,
+      "hint": "At frame 9, lift Foot IK.R with G, Z, 0.15. Press A, then I."
+    },
+    {
+      "rule": "mirrored",
+      "label": "The other step at frame 17 is frame 1, flipped",
+      "object": "Rig",
+      "action": "Walk",
+      "frames": [1, 17],
+      "hint": "Go to frame 1, press A and Ctrl + C. Go to frame 17, press Shift + Ctrl + V and then I."
+    },
+    {
+      "rule": "rises",
+      "label": "The left foot is lifted at frame 25",
+      "object": "Rig",
+      "action": "Walk",
+      "bone": "Foot IK.L",
+      "frames": [1, 25],
+      "least": 0.06,
+      "hint": "Copy the pose at frame 9 and paste it flipped at frame 25."
+    },
+    {
+      "rule": "rises",
+      "label": "The body is higher at frame 9 than at frame 1",
+      "object": "Rig",
+      "action": "Walk",
+      "bone": "Hips",
+      "frames": [1, 9],
+      "least": 0.02,
+      "hint": "At frame 9, move Hips up by 4 cm. Then flip that pose again for frame 25."
+    },
+    {
+      "rule": "loops",
+      "label": "It ends as it began",
+      "object": "Rig",
+      "action": "Walk",
+      "first": 1,
+      "last": 33,
+      "hint": "Press A over the viewport. Click the diamond at frame 1 in the Timeline, press Shift + D, type 32 and press Enter."
+    },
+    {
+      "rule": "frame_range",
+      "label": "The loop has no double picture",
+      "start": 1,
+      "end": 32,
+      "hint": "Frame 33 is the same picture as frame 1. Set Start to 1 and End to 32."
+    }
+  ],
+  "hints": [
+    "Work in this order: contact, passing, the two flipped poses, the end. Look at the loop. Only then add down and up.",
+    "For a heavy walk, put the feet a little apart, keep the hips low and lean the chest to the front.",
+    "When you change a pose later, its flipped partner does not change. Copy it and paste it flipped again."
+  ],
+  "selfCheck": [
+    {
+      "ask": "Does the foot on the floor go back evenly?",
+      "fix": "Look from the side with Numpad 3. If it stops and goes on, move it at frames 5 and 13, so that all its ways are the same length."
+    },
+    {
+      "ask": "Do you feel the weight?",
+      "fix": "Lower the hips at frame 5 and lift them at frame 13. Do the same in the other step."
+    },
+    {
+      "ask": "Does a boot go through the floor?",
+      "fix": "Go to that frame, lift the handle of the foot or turn it, and press I. Then flip the pose again."
+    },
+    {
+      "ask": "Can you tell the mood of your fighter from its walk?",
+      "fix": "Choose one: tired, proud or angry. Then change the chest and the head to fit, in all poses."
+    }
+  ],
+  "cards": [
+    {
+      "q": "What are the four poses of a step?",
+      "a": "Contact, down, passing and up"
+    },
+    {
+      "q": "Which arm is in front when the left foot is in front?",
+      "a": "The right one"
+    },
+    {
+      "q": "How do you get the other step?",
+      "a": "Copy the pose with Ctrl + C and paste it flipped with Shift + Ctrl + V"
+    },
+    {
+      "q": "When are the hips lowest in a walk?",
+      "a": "In the pose down, right after the heel touches the floor"
+    },
+    {
+      "q": "How do you start a new clip for the same rig?",
+      "a": "Click the X beside the name of the old action. It stays in the file if it has Fake User"
+    },
+    {
+      "q": "Why does the fighter walk in place?",
+      "a": "The game moves it over the floor"
+    }
+  ]
+}

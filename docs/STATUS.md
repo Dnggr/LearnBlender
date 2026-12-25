@@ -25,7 +25,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons.
 
-Lessons (47 in all now; levels 1 and 2 are complete):
+Lessons (48 in all now; levels 1 and 2 are complete):
 
 - [x] Lesson 1-01, look around the 3D viewport, 22 steps
 - [x] Lesson 1-04, collections and the Outliner, 23 steps
@@ -40,6 +40,7 @@ Lessons (47 in all now; levels 1 and 2 are complete):
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
 - [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
 - [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 7 steps, 7 checks
+- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
 
 Viewer:
 
@@ -474,5 +475,12 @@ Lesson 7-05, idle:
 - [ ] The Timeline shows only the diamonds of the selected bones
 - [ ] Only Flame gets keyframes at 13 and 37 when only Flame is selected
 - [ ] The fighter from lesson 6-07 passes 7 of 7 with an idle made by hand
+
+Lesson 7-06, walk:
+
+- [ ] The X beside the name Idle ends that clip, and Idle stays in the list
+- [ ] Shift + Ctrl + V over the viewport flips the pose, with all bones selected
+- [ ] The numbers of the steps give the poses of the pictures
+- [ ] A walk made by hand on the own fighter passes 10 of 10
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

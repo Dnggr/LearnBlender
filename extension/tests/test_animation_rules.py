@@ -4,6 +4,7 @@ import math
 import unittest
 
 import bpy
+from mathutils import Vector
 from blearn import checker
 
 import scenes
@@ -197,6 +198,40 @@ class AnimationRuleTests(unittest.TestCase):
         self.check("own_time", **apart)
         self.check("holds_still", 'Rotation of "Arm" changes from frame 4 on', **still)
         self.check("holds_still", **{**still, "bones": ["Leg"]})
+
+    def test_a_walk(self):
+        rig = scenes_rig()
+        bpy.context.view_layer.objects.active = rig
+        bpy.ops.object.mode_set(mode="EDIT")
+        # Two handles that point to the front and down, as copies of the feet do.
+        for name, x in (("Foot.L", 0.2), ("Foot.R", -0.2)):
+            bone = rig.data.edit_bones.new(name)
+            bone.head, bone.tail = (x, 0, 0.1), (x * 1.2, -0.3, 0)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        left, right = rig.pose.bones["Foot.L"], rig.pose.bones["Foot.R"]
+
+        def put(bone, frame, by):
+            matrix = bone.bone.matrix_local.copy()
+            matrix.translation += Vector(by)
+            bone.matrix = matrix
+            bpy.context.view_layer.update()
+            bone.keyframe_insert("location", frame=frame)
+
+        walk = {"object": "Rig", "front": "Foot.L", "back": "Foot.R", "frame": 1, "least": 0.3}
+        put(left, 1, (0.02, -0.2, 0))
+        put(right, 1, (0, 0.05, 0))
+        self.check("stride", '"Foot.L" is 25 cm in front of "Foot.R" at frame 1, needs 30 cm or more', **walk)
+        put(right, 1, (0, 0.2, 0.05))
+        self.check("stride", **walk)
+        self.check("stride", '"Rig" has no bone named "Toe"', **{**walk, "back": "Toe"})
+        put(left, 13, (0, 0.2, 0.05))
+        put(right, 13, (0, -0.2, 0))
+        self.check("mirrored", **{"object": "Rig", "frames": [1, 13]})
+        put(right, 13, (0, -0.1, 0))
+        self.check("mirrored", 'At frame 13, "Foot.R" is not as the other side at frame 1', **{"object": "Rig", "frames": [1, 13]})
+        self.check("rises", '"Foot.R" is 5 cm lower at frame 13 than at 1, needs 8 cm higher or more', object="Rig", bone="Foot.R", frames=[1, 13], least=0.08)
+        put(right, 13, (0, 0, 0.15))
+        self.check("rises", object="Rig", bone="Foot.R", frames=[1, 13], least=0.08)
 
 
 def curves(obj):
