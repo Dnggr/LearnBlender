@@ -5785,7 +5785,8 @@ def rings_between(context, name: str, low: float, high: float, count: int) -> Re
         lowest, highest = min(levels.values()), max(levels.values())
         height = highest - lowest
         start, middle, end = (lowest + share * height for share in (low, (low + high) / 2 + 1e-5, high))
-        sides = sum(1 for face in bm.faces if any(levels[vert] > middle for vert in face.verts) and any(levels[vert] <= middle for vert in face.verts))
+        # Two triangles are one side of the tube.
+        sides = sum((len(face.verts) - 2) / 2 for face in bm.faces if any(levels[vert] > middle for vert in face.verts) and any(levels[vert] <= middle for vert in face.verts))
         found = sum(1 for level in levels.values() if start <= level <= end)
     if sides == 0:
         return False, f'"{name}" is flat'

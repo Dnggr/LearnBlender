@@ -318,7 +318,9 @@ def saved_with_picture(size):
 
 
 def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dict, limits=(80_000, 80_000), near=0.01):
-    """The main part of a solution script of level 4: starter, shapes, proofs and renders, and the report of them.
+    """The main part of a solution script from level 4 on: starter, shapes, proofs and renders, and the report of them.
+
+    A lesson that starts from nothing has no `starter`, and then `make_starter` is not used.
 
     `export` gets the path of build.json, and `prove` the lesson and returns lines. `renders` maps a name to a function
     that builds the scene and returns the settings for `render`. `--no-renders` keeps the pictures that are there.
@@ -327,13 +329,14 @@ def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dic
     assets = common.repo_root() / "lessons" / "assets" / lesson_id
     assets.mkdir(parents=True, exist_ok=True)
     keep = "--no-renders" in sys.argv
-    start_file = assets / lesson["starter"]
-    old = start_file.read_bytes() if start_file.exists() else None
+    start_file = assets / lesson["starter"] if lesson.get("starter") else None
+    old = start_file.read_bytes() if start_file and start_file.exists() else None
     for file in assets.glob("*"):
         if not (keep and file.suffix == ".webp"):
             file.unlink()
-    common.save_starter(start_file, make_starter())
-    kept = common.keep_if_same(start_file, old)
+    if start_file:
+        common.save_starter(start_file, make_starter())
+        kept = common.keep_if_same(start_file, old)
     build_file = assets / "build.json"
     export(build_file)
     build = json.loads(build_file.read_text())
@@ -351,5 +354,6 @@ def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dic
         print(f"  {proof}")
     print(f"  numbers on each shape: {counts}")
     print(f"  renders in bytes: {sizes or 'kept'}")
-    print(f"  {'kept' if kept else 'wrote'} {start_file.name}: {start_file.stat().st_size} bytes")
+    if start_file:
+        print(f"  {'kept' if kept else 'wrote'} {start_file.name}: {start_file.stat().st_size} bytes")
     print(f"  wrote {build_file.name}: {build_file.stat().st_size} bytes")

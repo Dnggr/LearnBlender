@@ -38,6 +38,7 @@
     "lessons/5-02-remesh.json": "df796ab40f0520e4e223966632e2fa4f481ec681c228dbbc0986bd6de6067b8a",
     "lessons/5-03-blockout.json": "b5280e822b9fe982559ecb8f8b268d584dc69b49b73bd649b452fa55c74f0503",
     "lessons/5-04-retopology.json": "2ff696a972759fd32ccf26700b7e569551bebf98800e83507e89c595bc4aac7b",
+    "lessons/5-05-hands.json": "b525f5a29927f80c4fdacc6f212d0d30f91ee2f8ce2282c83f28656e94dda012",
     "lessons/assets/1-01-look-around/starter.blend": "1b5d40164d13cfd3e1f778b9499a89c7b6b7d75adb620bc68c3aca725b3577b2",
     "lessons/assets/1-02-move-rotate-scale/starter.blend": "70b354aa1324a62074bbdfdd53014b537cf442ed05969266c28a6fa395a7d3ce",
     "lessons/assets/1-04-collections/starter.blend": "478edec7fd3249b555d9633e666b94c55c04a1c132ca0b826f19f8ef43e7c363",
@@ -67,7 +68,7 @@
     "lessons/assets/5-03-blockout/starter.blend": "739511a1fe288aba26ed24277493ba1e18afda5172e946ea46b2da4af41219b8",
     "lessons/assets/5-04-retopology/starter.blend": "5b82d2bebefdf5745cbf0b810674a32a453872e0c6325856788ce684813a598f",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rules.py": "e029f29eb3038b29a15f04c8ad700bef919af2e6aae0dffac4a4f4810875ac04",
+    "rules.py": "81d30b9e2ee1c8eb08156fd5ca056291e058ea57ffc02cf1a4fbb280a47df2ac",
     "ui.py": "b4599fddbbe9e19e007c9b44a939ad5ec477570283382164d56cf0d47cf6694b"
   }
 }

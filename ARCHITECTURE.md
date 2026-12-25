@@ -290,6 +290,7 @@ Blender coordinates, in metres:
 - `relief`, `symmetric`, `proportion` and `parts_at` look at the mesh as the modifiers show it, so a Mirror modifier with Bisect counts as both sides.
 - `solutions/body.py` has the boxes of a human and a dwarf (5-03). The typed numbers of the steps are run through Blender's own Scale and Move, and must give exactly these boxes.
 - Retopology (5-04) has its own rules: `hugs` (each point is near the sculpt, and most of the sculpt is covered), `faces_off` (the faces look the way the sculpt under them does, because a tube with open ends has no outside of its own), `rings_between`, `only_quads` and `faces_between`.
+- `solutions/hands.py` grows a hand out of one cube (5-05). Each point knows the point it grew from, so one finished mesh has all the earlier steps in it: a point that is not there yet lies on its parent. The script also runs the typed numbers of the steps through Blender's own Inset, Extrude and Move, and must get the same points.
 - No rule can tell whether a face is good. The checks say only that its parts are there.
 - A sculpt has thousands of faces. The shapes are named in `clay` (see Build data), and a `build.json` of about 2000 faces and nine shapes has 420 kB, about 100 kB as it is sent.
 - `web/src/components/viewport/model.ts` works out every frame of an animation again. It fills typed arrays for that. Measured in Node on the head of 5-01: 8 ms for a frame. `movedEdges` compares each edge with each line, so it first looks at the box round the line.

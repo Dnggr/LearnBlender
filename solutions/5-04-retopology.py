@@ -162,7 +162,7 @@ def prove_checks(lesson):
     bpy.ops.object.modifier_apply(modifier="Shrinkwrap")
     obj.modifiers.new("Triangulate", "TRIANGULATE")
     bpy.ops.object.modifier_apply(modifier="Triangulate")
-    bad("triangles", "Every face has four corners", "Three rings")
+    bad("triangles", "Every face has four corners")
     obj = exercise()
     obj.data.flip_normals()
     bad("inside out", "The faces point outward")

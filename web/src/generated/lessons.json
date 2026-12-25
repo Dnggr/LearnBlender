@@ -31212,5 +31212,485 @@
         "a": "It makes triangles in all directions, and they tear when the arm bends"
       }
     ]
+  },
+  {
+    "id": "5-05-hands",
+    "level": 5,
+    "order": 5,
+    "title": "A hand from one cube",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/inset_faces.html",
+    "why": "Hands hold the sword, cast the spell and open the door. In a game with a camera behind the character, you see them all the time. The good news: a hand is only a box with five longer boxes on it.",
+    "goal": {
+      "model": "hand",
+      "caption": "A right hand from 118 faces: palm, thumb and four fingers with joints."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Hands scare beginners, so you build one from numbers. It grows out of a single cube. In a new file, click the grey cube, press F2 and name it Hand. Press Tab for Edit Mode. Press S, type 0.5 and press Enter. Press S, then Y, type 0.3 and press Enter. Press G, then Z, type 0.5 and press Enter. This is the palm. It is ten times too large, because small numbers are hard to type.",
+        "key": "Tab, S",
+        "model": "block",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "palm"
+        ]
+      },
+      {
+        "id": "s2",
+        "text": "Four fingers need four columns. Put the mouse over the long upper edge and press Ctrl + R. Turn the mouse wheel until you see three lines. Click, then right-click, so that the lines stay in even places.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "columns",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s3",
+        "text": "Put the mouse over an upright edge and press Ctrl + R again. Turn the wheel until you see two lines. Click, then right-click. The thumb needs the lowest row later.",
+        "key": "Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "cuts",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s4",
+        "text": "Press 3 for face select. Click the first of the four faces on top, and the other three with Shift. Press I, and then I once more, so that each face gets its own border. Type 0.02 and press Enter. The borders become the skin between the fingers.",
+        "key": "3, I, I",
+        "menu": "Face > Inset Faces",
+        "model": "inset",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "finger0",
+          "finger1",
+          "finger2",
+          "finger3"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "The knuckles of a hand never lie in a straight line. Click only the inner face on the left, for the little finger. Press G, then Z, type -0.12 and press Enter. Click the third one, for the middle finger. Press G, then Z, type 0.06 and press Enter.",
+        "key": "G, Z",
+        "model": "knuckles",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "finger0",
+          "finger2"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Select all four inner faces again. Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. Press E, type 0.25 and press Enter. A finger has three bones, and each is shorter than the one before. The rings between them are the joints.",
+        "key": "E",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "bone2",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "finger0",
+          "finger1",
+          "finger2",
+          "finger3"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s7",
+        "text": "Click the tip of the little finger. Press G, then Z, type -0.12 and press Enter. Move the tip of the index finger, on the right, by -0.04 in the same way. Now the middle finger is the longest. Select all four tips. Press the period key and choose Individual Origins. Press S, type 0.8 and press Enter. Each finger gets thinner at its own tip.",
+        "key": "G, Z",
+        "menu": "Transform Pivot Point > Individual Origins",
+        "model": "fingers",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "finger0",
+          "finger1",
+          "finger2",
+          "finger3"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "The thumb grows from the side, not from the top. Click the lowest face on the right side. Press I, type 0.03 and press Enter. Press E, type 0.2 and press Enter. Press Numpad 1 for the front view. Press R, hold Ctrl and turn the face until the header says 45 degrees and the face looks up to the right.",
+        "key": "I, E, R",
+        "menu": "Face > Inset Faces",
+        "model": "thumb_turned",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "thumb"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. Then press S, type 0.8 and press Enter. The new parts go where the face looks, so the thumb points up to the right by itself. A thumb has only two bones that you can see.",
+        "key": "E",
+        "menu": "Mesh > Extrude > Extrude Faces",
+        "model": "thumb",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "thumb"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s10",
+        "text": "A wrist is thinner than a palm. Look from below and select the four faces on the lower side. Press S, then X, type 0.7 and press Enter. The hand is ready: one mesh with 118 faces. Later, the arm joins on here.",
+        "key": "S, X",
+        "model": "hand",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "palm"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s11",
+        "text": "Press Tab for Object Mode. Hold Ctrl and press 2. Then right-click and choose Shade Smooth. The Subdivision Surface modifier rounds everything, and the rings that you built hold the form. For a game, press Ctrl + 0 to go back to the light mesh.",
+        "key": "Tab, Ctrl + 2",
+        "menu": "Add Modifier > Generate > Subdivision Surface",
+        "model": "smooth",
+        "mode": "object",
+        "view": "front"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "palm",
+        "label": "Palm",
+        "at": [
+          0.125,
+          -0.15,
+          0.5
+        ],
+        "models": [
+          "block",
+          "columns",
+          "cuts",
+          "inset",
+          "knuckles",
+          "bone2",
+          "fingers",
+          "thumb_turned",
+          "thumb",
+          "hand",
+          "smooth"
+        ],
+        "faces": [
+          "palm"
+        ],
+        "make": [
+          {
+            "text": "Cut the block into four columns.",
+            "keys": [
+              "Ctrl",
+              "R"
+            ],
+            "model": "columns",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [],
+            "main": true
+          },
+          {
+            "text": "Cut it into three rows.",
+            "keys": [
+              "Ctrl",
+              "R"
+            ],
+            "model": "cuts",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": []
+          }
+        ],
+        "how": "You look at the inside of a right hand. The palm is about as long as the middle finger. Measure it on your own hand: most hands that look wrong have a palm that is too small.",
+        "key": "Ctrl + R",
+        "step": "s2"
+      },
+      {
+        "id": "finger",
+        "label": "Middle finger",
+        "at": [
+          0.125,
+          -0.13,
+          1.235
+        ],
+        "models": [
+          "bone2",
+          "fingers",
+          "thumb_turned",
+          "thumb",
+          "hand"
+        ],
+        "faces": [
+          "finger2"
+        ],
+        "make": [
+          {
+            "text": "Give each of the four faces its own border.",
+            "keys": [
+              "I"
+            ],
+            "model": "inset",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "finger0",
+              "finger1",
+              "finger2",
+              "finger3"
+            ]
+          },
+          {
+            "text": "Move the knuckles into a curve.",
+            "keys": [
+              "G",
+              "Z"
+            ],
+            "model": "knuckles",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "finger0",
+              "finger2"
+            ]
+          },
+          {
+            "text": "Extrude three times.",
+            "keys": [
+              "E"
+            ],
+            "model": "bone2",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "finger0",
+              "finger1",
+              "finger2",
+              "finger3"
+            ],
+            "view": "front",
+            "main": true
+          },
+          {
+            "text": "Set the lengths and make the tips thinner.",
+            "keys": [
+              "S"
+            ],
+            "model": "fingers",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "finger0",
+              "finger1",
+              "finger2",
+              "finger3"
+            ],
+            "view": "front"
+          }
+        ],
+        "how": "Each ring is a joint, so a bone can bend the finger there. For a game with small characters, two parts for each finger are enough.",
+        "key": "E",
+        "step": "s6"
+      },
+      {
+        "id": "thumb",
+        "label": "Thumb",
+        "at": [
+          1.0535,
+          -0.108,
+          0.5202
+        ],
+        "models": [
+          "thumb",
+          "hand"
+        ],
+        "faces": [
+          "thumb"
+        ],
+        "make": [
+          {
+            "text": "Inset the lowest face at the side, extrude it and turn it.",
+            "keys": [
+              "R"
+            ],
+            "model": "thumb_turned",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "thumb"
+            ],
+            "view": "front",
+            "main": true
+          },
+          {
+            "text": "Extrude two times more.",
+            "keys": [
+              "E"
+            ],
+            "model": "thumb",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "thumb"
+            ],
+            "view": "front"
+          }
+        ],
+        "how": "The thumb starts low, near the wrist, and it stands away from the fingers. Without that, the hand looks like a fork.",
+        "key": "R",
+        "step": "s8"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The four faces on top get one border together.",
+        "fix": "Press I once more before you press Enter. If you are too late, tick Individual in the Inset Faces panel at the bottom left."
+      },
+      {
+        "problem": "The fingers grow together into one block.",
+        "fix": "You extruded the faces before the inset. Press Ctrl + Z until the top is flat, and do the inset first."
+      },
+      {
+        "problem": "All tips move to the middle when you scale them.",
+        "fix": "The pivot point is still Median Point. Press the period key and choose Individual Origins. Set it back to Median Point later."
+      },
+      {
+        "problem": "A finger has a dark line round its lower end, or it moves away from nothing.",
+        "fix": "You pressed E and then Esc. The new faces are still there, on top of the old ones. Press Ctrl + Z, or press M and choose By Distance."
+      },
+      {
+        "problem": "The thumb grows straight to the side.",
+        "fix": "Turn the end face with R first. Extrude follows the direction in which the face looks."
+      },
+      {
+        "problem": "The hand looks like a glove full of air.",
+        "fix": "That is Subdivision Surface with too few rings. Add a loop cut near each joint, or use only one level with Ctrl + 1."
+      }
+    ],
+    "exercise": "Now make a glove for the dwarf from the blockout. Start with a new file. It has only three fingers and a thumb, and all of them are thick. Many cartoon and game characters have hands like this, because they read well from far away. The glove is 1.4 to 2.2 m high, so ten times too large, as in the steps. It stands upright with the fingers up. Each finger has two joints, and one finger is the longest. The thumb stands off at the side. All of it is one closed mesh with the name Glove.",
+    "exerciseModel": "glove",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Glove exists",
+        "name": "Glove",
+        "mesh": true,
+        "shown": true,
+        "hint": "In Object Mode, click the hand, press F2, type Glove and press Enter."
+      },
+      {
+        "rule": "height_and_width",
+        "label": "It is 1.4 to 2.2 m high",
+        "name": "Glove",
+        "height": [
+          1.4,
+          2.2
+        ],
+        "width": [
+          0.1,
+          3
+        ],
+        "hint": "Build it ten times too large, as in the steps, with a palm of about 1 m. The size is in the sidebar: press N and open the tab Item."
+      },
+      {
+        "rule": "one_piece",
+        "label": "It is one piece",
+        "name": "Glove",
+        "hint": "Every finger must grow out of the palm with E. Do not add new cubes. In Edit Mode, put the mouse over the palm, press Alt + A and then L: all of the hand must light up."
+      },
+      {
+        "rule": "parts_at",
+        "label": "It has three fingers with gaps between them",
+        "name": "Glove",
+        "up": 0.72,
+        "count": 3,
+        "hint": "Use Ctrl + R with two lines for three columns. Select the three faces on top, press I two times and extrude them. A larger inset makes a larger gap."
+      },
+      {
+        "rule": "parts_at",
+        "label": "One finger is the longest",
+        "name": "Glove",
+        "up": 0.98,
+        "count": 1,
+        "hint": "Select the tip of the middle finger, press G and then Z, and move it up."
+      },
+      {
+        "rule": "parts_at",
+        "label": "A thumb stands off at the side",
+        "name": "Glove",
+        "up": 0.25,
+        "count": 2,
+        "hint": "Extrude the lowest face at one side, turn it with R and extrude it again. Seen from the front, there must be a gap between the thumb and the palm, at a quarter of the height."
+      },
+      {
+        "rule": "rings_between",
+        "label": "Each finger has two joints",
+        "name": "Glove",
+        "low": 0.66,
+        "high": 1,
+        "count": 3,
+        "hint": "Extrude each finger three times and not once. Together with the tip, that gives three rings for each finger. For a missing ring, put the mouse over the finger and press Ctrl + R."
+      },
+      {
+        "rule": "only_quads",
+        "label": "Every face has four corners",
+        "name": "Glove",
+        "hint": "In Edit Mode, press A and then Alt + J. It joins each two triangles into one face."
+      },
+      {
+        "rule": "no_holes",
+        "label": "The surface is closed",
+        "name": "Glove",
+        "hint": "In Edit Mode, press Alt + A, then use Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
+      },
+      {
+        "rule": "faces_outward",
+        "label": "The faces point outward",
+        "name": "Glove",
+        "hint": "In Edit Mode, press A and then Shift + N."
+      }
+    ],
+    "hints": [
+      "The way is the same. Only the first cut is different: how many lines give three columns?",
+      "Make the block thicker than in the steps, about half as deep as it is high. Cut it into three columns and three rows. Then inset, extrude three times, and do the thumb last. Fingers of a dwarf are short: each part is about 0.2 m long.",
+      "Cube: S 0.5, then S, X, 1.2, then S, Y, 0.5, then G, Z, 0.5. Ctrl + R with two lines for the columns, and Ctrl + R with two lines for the rows. Select the three top faces: I, I, 0.05, then E 0.25, E 0.22 and E 0.2. Move the tip in the middle up by 0.05 with G and Z. Lowest side face: I 0.03, E 0.22, R by 45 degrees, E 0.25, E 0.22. Name it Glove."
+    ],
+    "cards": [
+      {
+        "q": "How do you give each selected face its own border during an inset?",
+        "a": "Press I a second time"
+      },
+      {
+        "q": "How many bones does a finger have, and how many a thumb?",
+        "a": "Three, and two that you can see"
+      },
+      {
+        "q": "Where does the thumb grow out of the hand?",
+        "a": "Low at the side, near the wrist"
+      },
+      {
+        "q": "Which pivot point scales each selected part at its own place?",
+        "a": "Individual Origins"
+      },
+      {
+        "q": "How do you get three loop cuts at once?",
+        "a": "Ctrl + R, then turn the mouse wheel"
+      },
+      {
+        "q": "Which finger is the longest?",
+        "a": "The middle finger"
+      }
+    ]
   }
 ]

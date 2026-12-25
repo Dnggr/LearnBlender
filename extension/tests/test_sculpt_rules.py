@@ -227,6 +227,8 @@ class SculptRules(unittest.TestCase):
         self.assertEqual(rules.rings_between(bpy.context, "Tube", 0.4, 0.6, 2), (False, "There is 1 ring between 40% and 60% of its height, needs 2"))
         tube(name="Ten", sides=10, levels=5)
         self.assertEqual(rules.rings_between(bpy.context, "Ten", 0.2, 0.8, 3), rules.OK)
+        tube(name="Cut", levels=5, cut=32)
+        self.assertEqual(rules.rings_between(bpy.context, "Cut", 0.2, 0.8, 3), rules.OK)
 
     def test_all_of_them_work_in_sculpt_mode_and_edit_mode(self):
         obj = clay(nose(0.5))

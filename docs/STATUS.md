@@ -67,9 +67,9 @@ Text and checkers:
 
 ## On branch `claude/peaceful-tesla-30c405`, not on main yet
 
-Made on 2026-12-25, on top of the work above. 68 root tests, 978 web tests and 773 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
+Made on 2026-12-25, on top of the work above. 68 root tests, 995 web tests and 773 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
 
-Lessons (32 in all now; levels 1 to 4 are complete, level 5 is begun):
+Lessons (33 in all now; levels 1 to 4 are complete, level 5 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -83,6 +83,7 @@ Lessons (32 in all now; levels 1 to 4 are complete, level 5 is begun):
 - [x] Lesson 5-02, Remesh: a duck from six parts, 11 steps, 6 checks
 - [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 14 steps, 9 checks
 - [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 9 steps, 6 checks
+- [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
 
 Viewer:
 
@@ -354,5 +355,12 @@ Lesson 5-04, retopology:
 - [ ] The On Cage button is in the top row of the Shrinkwrap panel while you are in Edit Mode, and the points then sit on the sculpt
 - [ ] E, then Z, then a number pulls the ring straight down
 - [ ] A leg made by hand passes 6 of 6
+
+Lesson 5-05, a hand from one cube:
+
+- [ ] Ctrl + R over the long upper edge gives upright lines, and the wheel changes how many
+- [ ] I, I, then a number insets each face by itself
+- [ ] After the turn with R, E moves the thumb along the way its end looks
+- [ ] A glove made by hand passes 10 of 10
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.
