@@ -136,7 +136,7 @@ class ArrayRuleTests(unittest.TestCase):
         missing = (False, f'No object named "{NAME}" in this scene')
         self.assertEqual(set(results().values()), {missing})
         scenes.add_object(NAME)  # an empty
-        self.assertEqual(set(results().values()), {(False, f'"{NAME}" is not a mesh (type: EMPTY)')})
+        self.assertEqual(set(results().values()), {(False, f'"{NAME}" is an empty, not a mesh')})
 
     def test_mesh_without_faces(self):
         scenes.add_object(NAME, bpy.data.meshes.new(NAME))

@@ -915,7 +915,7 @@ def prove_checks(lesson):
     bpy.ops.surface.primitive_nurbs_surface_cylinder_add(location=(0, 0, 2))
     rename("Barrel")
     save()
-    fails("a cylinder from Add > Surface", {BARREL: '"Barrel" is a surface, not a mesh', FREE: '"Barrel" is not a mesh (type: SURFACE)'})
+    fails("a cylinder from Add > Surface", {BARREL: '"Barrel" is a surface, not a mesh', FREE: '"Barrel" is a surface, not a mesh'})
 
     # 10. The two versions in different folders.
     empty_folder()

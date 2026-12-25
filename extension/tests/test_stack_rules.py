@@ -83,11 +83,11 @@ class StackRuleTests(unittest.TestCase):
         scenes.add_object("Big")
         self.assertEqual(self.named(), (False, '"Big" is an empty, not a mesh'))
         for found in (self.own(), self.grid(), self.sorted(), self.shown()):
-            self.assertEqual(found, (False, '"Big" is not a mesh (type: EMPTY)'))
+            self.assertEqual(found, (False, '"Big" is an empty, not a mesh'))
 
     def test_each_names_the_object_and_stops_after_two(self):
         self.small.scale = (0.5, 0.5, 0.5)
-        text = '"Small": Scale is (0.500, 0.500, 0.500). Apply it with Ctrl+A > Scale'
+        text = '"Small": Scale is (0.500, 0.500, 0.500). Apply it with Ctrl + A > Scale'
         self.assertEqual(self.each("scale_applied"), (False, text))
         for name in BARRELS:
             self.get(name).scale = (0.5, 0.5, 0.5)
