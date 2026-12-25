@@ -56,6 +56,14 @@ test("validateLesson reports a hotspot whose step does not exist", () => {
   assert.ok(problems[0].includes(`"${lesson.hotspots[1].id}"`), problems[0]);
 });
 
+test("validateLesson wants 4 or 5 questions with an ask and a fix in a self-check", () => {
+  const question = { ask: "Is it good?", fix: "Make it better." };
+  const problemsOf = (selfCheck) => validateLesson({ ...realLesson(), selfCheck });
+  assert.deepEqual(problemsOf(Array(4).fill(question)), []);
+  for (const wrong of [[], Array(3).fill(question), Array(6).fill(question), "yes"]) assert.match(problemsOf(wrong)[0], /selfCheck must have 4 or 5/);
+  assert.match(problemsOf([question, question, question, { ask: "Is it?" }])[0], /selfCheck\[3\]\.fix/);
+});
+
 test("validateLesson reports hints that are not exactly 3", () => {
   for (const hints of [["one", "two"], ["1", "2", "3", "4"], undefined]) {
     const problems = validateLesson({ ...realLesson(), hints });

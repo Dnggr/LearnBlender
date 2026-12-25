@@ -537,6 +537,7 @@ Tested:
 - `solutions/sculpting.py`, brush strokes for a script.
 - The viewer has Sculpt Mode, and shows a dense mesh without its lines (`clay` in `build.json`).
 - The viewer does far less work for each frame.
+- The self-check of `PLAN.md`: the learner pastes a picture of their own work, sees it beside the model of the lesson and answers 4 or 5 yes/no questions. A No gives advice. Six lessons have it.
 
 **Tested**
 

@@ -86,6 +86,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson. A project is the exception: see The project of level 1.
 - `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then shows it in the viewer, without numbers.
 - `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
+- `selfCheck` is optional and has 4 or 5 yes/no questions about how the exercise looks, which no check can measure: `{ "ask": "…?", "fix": "what to do after a No" }`. The site shows them under the hints (`SelfCheck.tsx`). The learner pastes or picks a picture of their own work and sees it beside the model of the lesson. The picture stays in the browser, and the answers are not kept.
 - `starter` is a file name inside `lessons/assets/<id>/`.
 - `exerciseContinues: true` says that the exercise goes on in the file of the steps, on a model that came with the starter. Your turn then says not to load the starter again, because a second one gets names such as `Crate.001`, which the checks don't look at. Leave it out when the exercise starts in a new file. The extension ignores it.
 

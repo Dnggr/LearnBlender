@@ -485,6 +485,12 @@
       "hint": "In Texture Paint, click the name of the picture in the bar at the top of the right half and press Save All Images. Do this again after every new stroke."
     }
   ],
+  "selfCheck": [
+    { "ask": "Can you read the sign from the other side of the room?", "fix": "Make it larger and simpler. A sign on a banner needs one clear form and no small parts." },
+    { "ask": "Is the sign clearly lighter or darker than the cloth?", "fix": "Pick a lighter or a darker color and paint over it. Two strong colors that are equally dark run together." },
+    { "ask": "Is the edge of the sign clean where it must be?", "fix": "Go along the edge with a small brush and the color of the cloth. That is faster than painting the sign again." },
+    { "ask": "Does it look painted by hand, and not filled with one color?", "fix": "Paint a few soft, slightly darker strokes at the bottom and in the folds of the cloth." }
+  ],
   "hints": [
     "It is the same work as on the shield, only with one part instead of three. First the picture with the color of the cloth, then the sign, then save the picture. You need no mask.",
     "In Layout, click the banner and go to Texture Paint. Make a new slot for Base Color and pick the color of the cloth right there, in the window that opens. Take the Brush tool, a very different color and a large brush. With Alt + E and Line you get straight stripes. Do not forget Save All Images.",

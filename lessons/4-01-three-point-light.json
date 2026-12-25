@@ -542,6 +542,12 @@
       "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0."
     }
   ],
+  "selfCheck": [
+    { "ask": "Do you know at once that it is night?", "fix": "Make the moon bluer, and make the fire weaker. If everything is well lit, it is day." },
+    { "ask": "Can you see the whole outline of the brazier against the back?", "fix": "The rim light is too weak or stands wrong. It goes behind the brazier, high, and points at it." },
+    { "ask": "Is there a dark side that you can still see something in?", "fix": "If it is black, give the fire a little more Power. If there is no dark side, take some away." },
+    { "ask": "Do your eyes go to the brazier first?", "fix": "Something else is lighter than the brazier. Turn a lamp away from the wall, or move it closer to the brazier." }
+  ],
   "hints": [
     "You don't need new lamps. Move the three you have to the other side. Then change the two temperatures.",
     "The brazier stands in the middle, at 0. So the same place on the other side has the same numbers, but Location X changes its sign: 2 instead of -2. The turn to the other side works the same way: Rotation Z changes its sign too. For the colors: above 6500 is cold, below 6500 is warm.",

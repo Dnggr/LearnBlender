@@ -86,6 +86,12 @@ export interface Check {
   [param: string]: unknown;
 }
 
+/** A question about how the exercise looks, which no check can answer. `fix` is what to do after a No. */
+export interface SelfQuestion {
+  ask: string;
+  fix: string;
+}
+
 export interface Lesson {
   id: string;
   level: number;
@@ -105,6 +111,7 @@ export interface Lesson {
   /** the exercise goes on in the file of the steps, with a model that the starter brought, so nobody loads it twice */
   exerciseContinues?: true;
   checks: Check[];
+  selfCheck?: SelfQuestion[];
   hints: string[];
   cards: { q: string; a: string }[];
 }

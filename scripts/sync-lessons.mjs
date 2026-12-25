@@ -181,6 +181,10 @@ export function validateLesson(lesson) {
     requireText(check, `checks[${index}].`, ["rule", "label"]);
     optionalText(check, `checks[${index}].`, ["hint"]);
   });
+  if (lesson.selfCheck !== undefined) {
+    if (!Array.isArray(lesson.selfCheck) || lesson.selfCheck.length < 4 || lesson.selfCheck.length > 5) problems.push("selfCheck must have 4 or 5 questions, or be left out");
+    else lesson.selfCheck.forEach((question, index) => requireText(question, `selfCheck[${index}].`, ["ask", "fix"]));
+  }
   if (!Array.isArray(lesson.hints) || lesson.hints.length !== 3 || !lesson.hints.every(isText)) {
     problems.push("hints must have exactly 3 entries of non-empty text");
   }

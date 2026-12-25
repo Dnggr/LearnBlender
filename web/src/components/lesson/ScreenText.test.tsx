@@ -7,6 +7,7 @@ import { buildTimeline } from "@/lib/timeline";
 import type { Player, PlayerStatus } from "../viewport/usePlayer";
 import PartScreen from "./PartScreen";
 import ScreenText from "./ScreenText";
+import { pictureIn, Question } from "./SelfCheck";
 
 /** The words on a page, without the tags. */
 const words = (html: string) =>
@@ -32,7 +33,7 @@ const partHtml = (lesson: Lesson, hotspot: Hotspot, status: PlayerStatus = "play
 
 /** What this test looks for on a screen, and what is not text for the learner on this site. A new key must join one of them. */
 const SHOWN = {
-  lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "starter", "manual", "checks", "hints", "cards"],
+  lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "starter", "manual", "checks", "selfCheck", "hints", "cards"],
   goal: ["caption"],
   step: ["text", "key", "menu", "download"],
   hotspot: ["label", "how", "key", "menu", "make"],
@@ -40,6 +41,7 @@ const SHOWN = {
   mistake: ["problem", "fix"],
   check: ["label"],
   card: ["q", "a"],
+  selfQuestion: ["ask", "fix"],
 };
 // A `render` shows where the model does, and its label is the text of the picture there.
 const NOT_TEXT = {
@@ -52,6 +54,7 @@ const NOT_TEXT = {
   // `rule` and the rest are for the extension, which also shows the hint
   check: null,
   card: [],
+  selfQuestion: [],
 };
 const expectKnown = (kind: keyof typeof SHOWN, value: object) => {
   const others = NOT_TEXT[kind];
@@ -75,6 +78,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     lesson.steps.forEach((step) => expectKnown("step", step));
     lesson.mistakes.forEach((mistake) => expectKnown("mistake", mistake));
     lesson.cards.forEach((card) => expectKnown("card", card));
+    lesson.selfCheck?.forEach((question) => expectKnown("selfQuestion", question));
     lesson.hotspots.forEach((hotspot) => {
       expectKnown("hotspot", hotspot);
       hotspot.make?.forEach((action) => expectKnown("action", action));
@@ -114,6 +118,14 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     // An exercise that continues is about a model that came with the starter of the steps.
     expect(page.includes("don't load the starter again")).toBe(lesson.exerciseContinues === true);
     expect(page.includes("Get the starter")).toBe(lesson.starter !== undefined && !lesson.exerciseContinues);
+  });
+
+  it("asks what no check can see, only where the lesson has questions for it", () => {
+    const html = htmlOf(lesson, find("exercise"));
+    expect(words(html).includes("Compare it yourself")).toBe(lesson.selfCheck !== undefined);
+    shows(html, lesson.selfCheck?.map(({ ask }) => ask) ?? []);
+    // The advice is for a No, so it isn't there before.
+    for (const { fix } of lesson.selfCheck ?? []) expect(words(html)).not.toContain(squash(fix));
   });
 
   it("opens the hints one at a time", () => {
@@ -183,5 +195,21 @@ describe("a lesson without a part of the content", () => {
     const html = htmlOf(bare, { kind: "step", stepId: bare.steps[0].id, number: 1 });
     expect(words(html)).toContain(squash(bare.steps[0].text));
     expect(html).not.toContain("<kbd");
+  });
+});
+
+describe("a question of the self-check", () => {
+  const html = (answer?: "yes" | "no") => renderToStaticMarkup(<Question number={2} question={{ ask: "Is the nose long?", fix: "Pull it once more." }} answer={answer} onAnswer={() => {}} />);
+
+  it("gives its advice only after a No", () => {
+    expect(html()).not.toContain("Pull it once more.");
+    expect(html("yes")).not.toContain("Pull it once more.");
+    expect(html("no")).toContain("Pull it once more.");
+  });
+
+  it("takes a picture from a paste, and nothing else", () => {
+    const [text, picture] = [new File(["a"], "a.txt", { type: "text/plain" }), new File(["b"], "b.png", { type: "image/png" })];
+    expect(pictureIn([text, picture])).toBe(picture);
+    expect(pictureIn([text])).toBeUndefined();
   });
 });

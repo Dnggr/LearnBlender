@@ -67,7 +67,7 @@ Text and checkers:
 
 ## On branch `claude/peaceful-tesla-30c405`, not on main yet
 
-Made on 2026-12-25, on top of the work above. 66 root tests, 893 web tests and 762 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
+Made on 2026-12-25, on top of the work above. 67 root tests, 924 web tests and 762 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
 
 Lessons (29 in all now; levels 1 to 4 are complete, level 5 is begun):
 
@@ -87,6 +87,7 @@ Viewer:
 - [x] A step can offer a picture to download (`download`)
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
+- [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-07, 4-01, 4-02, 4-04 and 5-01)
 - [x] The mode "Sculpt Mode" (`mode: "sculpt"`), and dense shapes without lines (`clay`)
 - [x] An animation takes far less work for each frame: 60 ms before, 8 ms now, on a mesh with 2000 faces
 
@@ -151,7 +152,6 @@ Lessons:
 - [ ] The rest of level 5, and levels 6 to 8 (the viewer cannot show rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
 
-- [ ] A place where the learner puts their own render beside the one of the lesson (`PLAN.md` calls it a side-by-side self-check, phase 4). The render of the exercise is on the page now, without the learner's own next to it
 
 Checks nobody has done:
 

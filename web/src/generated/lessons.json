@@ -25493,6 +25493,24 @@
         "hint": "In Texture Paint, click the name of the picture in the bar at the top of the right half and press Save All Images. Do this again after every new stroke."
       }
     ],
+    "selfCheck": [
+      {
+        "ask": "Can you read the sign from the other side of the room?",
+        "fix": "Make it larger and simpler. A sign on a banner needs one clear form and no small parts."
+      },
+      {
+        "ask": "Is the sign clearly lighter or darker than the cloth?",
+        "fix": "Pick a lighter or a darker color and paint over it. Two strong colors that are equally dark run together."
+      },
+      {
+        "ask": "Is the edge of the sign clean where it must be?",
+        "fix": "Go along the edge with a small brush and the color of the cloth. That is faster than painting the sign again."
+      },
+      {
+        "ask": "Does it look painted by hand, and not filled with one color?",
+        "fix": "Paint a few soft, slightly darker strokes at the bottom and in the folds of the cloth."
+      }
+    ],
     "hints": [
       "It is the same work as on the shield, only with one part instead of three. First the picture with the color of the cloth, then the sign, then save the picture. You need no mask.",
       "In Layout, click the banner and go to Texture Paint. Make a new slot for Base Color and pick the color of the cloth right there, in the window that opens. Take the Brush tool, a very different color and a large brush. With Alt + E and Line you get straight stripes. Do not forget Save All Images.",
@@ -27002,6 +27020,24 @@
         "hint": "Go to UV Editing. Click the picture icon at the top of the left half and choose the picture of the crate. Choose Image > Save As. Do this again after every new bake."
       }
     ],
+    "selfCheck": [
+      {
+        "ask": "Can you tell metal, wood and coals apart at a glance?",
+        "fix": "Make them differ more in how light they are. Turn your picture to grey in your head: the three must still be different."
+      },
+      {
+        "ask": "Is there more wear on the edges than in the middle?",
+        "fix": "Paint light scratches along the edges and dark dirt in the corners. Things wear where hands and floors touch them."
+      },
+      {
+        "ask": "Do the brazier and the crate belong to the same world?",
+        "fix": "Give both the same kind of dirt and the same kind of colors. A clean crate beside a rusty brazier looks borrowed."
+      },
+      {
+        "ask": "Is the surface free of seams that you can see?",
+        "fix": "Turn the model until you see the cut, and paint across it. Or move the seam to the back."
+      }
+    ],
     "hints": [
       "Finish one model before you start the other one. For each, the order is the same: seams, unwrap, color, save the picture. Never unwrap again after you painted or baked.",
       "Brazier: one upright seam and a ring wherever the shape changes direction, then unwrap. Make a slot for Base Color in Texture Paint, and fill two parts with a second color. Add a second material for the inside of the bowl. Crate: seams as on a cardboard box, then unwrap. Paint it, or make wood from nodes and bake it. Save each picture with Image > Save As.",
@@ -27715,6 +27751,24 @@
         "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0."
       }
     ],
+    "selfCheck": [
+      {
+        "ask": "Do you know at once that it is night?",
+        "fix": "Make the moon bluer, and make the fire weaker. If everything is well lit, it is day."
+      },
+      {
+        "ask": "Can you see the whole outline of the brazier against the back?",
+        "fix": "The rim light is too weak or stands wrong. It goes behind the brazier, high, and points at it."
+      },
+      {
+        "ask": "Is there a dark side that you can still see something in?",
+        "fix": "If it is black, give the fire a little more Power. If there is no dark side, take some away."
+      },
+      {
+        "ask": "Do your eyes go to the brazier first?",
+        "fix": "Something else is lighter than the brazier. Turn a lamp away from the wall, or move it closer to the brazier."
+      }
+    ],
     "hints": [
       "You don't need new lamps. Move the three you have to the other side. Then change the two temperatures.",
       "The brazier stands in the middle, at 0. So the same place on the other side has the same numbers, but Location X changes its sign: 2 instead of -2. The turn to the other side works the same way: Rotation Z changes its sign too. For the colors: above 6500 is cold, below 6500 is warm.",
@@ -28201,6 +28255,24 @@
         "name": "Brazier",
         "f_stop": 2.8,
         "hint": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 1.4."
+      }
+    ],
+    "selfCheck": [
+      {
+        "ask": "Does the brazier look tall, like a tower?",
+        "fix": "Bring the camera lower and closer. A lens of 24 mm does more than one of 40."
+      },
+      {
+        "ask": "Is there more space on the side where the picture needs it, and no edge that cuts the brazier?",
+        "fix": "Move the camera a little and keep some space round the model. A foot that is cut off looks like a mistake."
+      },
+      {
+        "ask": "Is the front of the brazier sharp, and the back soft?",
+        "fix": "Check the Focus Object. Then lower F-Stop for a softer back."
+      },
+      {
+        "ask": "Would you stop at this picture on a page with twenty others?",
+        "fix": "Change one thing by a lot: the height, the distance or the lens. Small changes make no new picture."
       }
     ],
     "hints": [
@@ -29183,6 +29255,28 @@
         "hint": "First save the Blender file with Ctrl + S. Then press F12. In the window with the render, choose Image > Save As, go to the same folder and save it as a .png. Then check again."
       }
     ],
+    "selfCheck": [
+      {
+        "ask": "Can you say the mood of the picture in one word?",
+        "fix": "Choose one word first, such as cold or dangerous. Then change the color of the key light until it fits."
+      },
+      {
+        "ask": "Do your eyes go to the brazier first?",
+        "fix": "Make everything else darker or softer. The lightest place with the most contrast wins."
+      },
+      {
+        "ask": "Are light and dark both there, with nothing pure white by mistake?",
+        "fix": "Turn down the lamp that burns out the white places. Move it further to the side for more shadow."
+      },
+      {
+        "ask": "Is the picture free of noise and of black spots?",
+        "fix": "Render with more Max Samples. Black spots come from faces that point inward: select all in Edit Mode and press Shift + N."
+      },
+      {
+        "ask": "Would you show it to someone who gives you a job?",
+        "fix": "Write down the first thing you would excuse. Fix that one, render again and ask once more."
+      }
+    ],
     "hints": [
       "Say in one sentence what the picture is about. Then go in this order: camera, key, fill, rim, blur. Look at the picture after each one, and don't start the next before you like it.",
       "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a grey morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",
@@ -29697,6 +29791,28 @@
         "at_least": 1.05,
         "at_most": 2.5,
         "hint": "Pull the ears further out with Grab, or make the head less high."
+      }
+    ],
+    "selfCheck": [
+      {
+        "ask": "Is it a goblin at first sight, also when you look with half-closed eyes?",
+        "fix": "The big shape is too close to a person. Pull the nose and the ears much further than feels right. A sculpt needs more than you think."
+      },
+      {
+        "ask": "Does it look good from the side and from below, not only from the front?",
+        "fix": "Turn the view after every few strokes. Most first heads are flat, because they were made from the front only."
+      },
+      {
+        "ask": "Does each ear grow out of the head, with a thick root?",
+        "fix": "Go to the root with a large Grab brush and pull out more of the head. Then smooth the place where they meet."
+      },
+      {
+        "ask": "Can you tell its mood?",
+        "fix": "Change the brow. Pull it down near the nose for an angry face, and up for a scared one."
+      },
+      {
+        "ask": "Is the surface calm, with bumps only where you want them?",
+        "fix": "Hold Shift and go over the large areas with a large brush. Stay away from the nose, the eyes and the mouth."
       }
     ],
     "hints": [

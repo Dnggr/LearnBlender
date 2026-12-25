@@ -440,6 +440,13 @@
       "hint": "First save the Blender file with Ctrl + S. Then press F12. In the window with the render, choose Image > Save As, go to the same folder and save it as a .png. Then check again."
     }
   ],
+  "selfCheck": [
+    { "ask": "Can you say the mood of the picture in one word?", "fix": "Choose one word first, such as cold or dangerous. Then change the color of the key light until it fits." },
+    { "ask": "Do your eyes go to the brazier first?", "fix": "Make everything else darker or softer. The lightest place with the most contrast wins." },
+    { "ask": "Are light and dark both there, with nothing pure white by mistake?", "fix": "Turn down the lamp that burns out the white places. Move it further to the side for more shadow." },
+    { "ask": "Is the picture free of noise and of black spots?", "fix": "Render with more Max Samples. Black spots come from faces that point inward: select all in Edit Mode and press Shift + N." },
+    { "ask": "Would you show it to someone who gives you a job?", "fix": "Write down the first thing you would excuse. Fix that one, render again and ask once more." }
+  ],
   "hints": [
     "Say in one sentence what the picture is about. Then go in this order: camera, key, fill, rim, blur. Look at the picture after each one, and don't start the next before you like it.",
     "The mood comes from the key light most of all. A low, warm and small lamp is an evening sun. A high, cold and large lamp is a grey morning. If you move the camera to the other side, the lamps must move too, because left, right and behind are as the camera sees them.",

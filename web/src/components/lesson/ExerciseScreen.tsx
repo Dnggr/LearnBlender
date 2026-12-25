@@ -4,6 +4,7 @@ import type { Lesson } from "@/lib/lessons";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
 import { usePassed } from "../usePassed";
+import SelfCheck from "./SelfCheck";
 
 const LINK = "inline-flex min-h-11 items-center text-accent-text underline underline-offset-4";
 
@@ -29,7 +30,7 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
     asked.current = true;
     onShowHint();
   };
-  const { exercise, exerciseContinues, starter, checks, hints, manual } = lesson;
+  const { exercise, exerciseContinues, starter, checks, selfCheck, hints, manual } = lesson;
   return (
     <>
       <ScreenTitle>Your turn</ScreenTitle>
@@ -86,6 +87,7 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
           )}
         </Section>
       )}
+      {selfCheck && <SelfCheck questions={selfCheck} />}
       <Section title="Read more">
         <a href={manual} target="_blank" rel="noreferrer" className={LINK}>
           Blender Manual (new tab)

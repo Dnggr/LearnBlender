@@ -353,6 +353,13 @@
       "hint": "Pull the ears further out with Grab, or make the head less high."
     }
   ],
+  "selfCheck": [
+    { "ask": "Is it a goblin at first sight, also when you look with half-closed eyes?", "fix": "The big shape is too close to a person. Pull the nose and the ears much further than feels right. A sculpt needs more than you think." },
+    { "ask": "Does it look good from the side and from below, not only from the front?", "fix": "Turn the view after every few strokes. Most first heads are flat, because they were made from the front only." },
+    { "ask": "Does each ear grow out of the head, with a thick root?", "fix": "Go to the root with a large Grab brush and pull out more of the head. Then smooth the place where they meet." },
+    { "ask": "Can you tell its mood?", "fix": "Change the brow. Pull it down near the nose for an angry face, and up for a scared one." },
+    { "ask": "Is the surface calm, with bumps only where you want them?", "fix": "Hold Shift and go over the large areas with a large brush. Stay away from the nose, the eyes and the mouth." }
+  ],
   "hints": [
     "Start as with the head: Symmetry, then the big shape, then the eyes. Leave the nose and the ears for the end, because every large stroke moves them.",
     "Pull the nose in the side view and the ears in the front view. Pull twice each time: first with a large brush, so the root is thick, and then with a small brush, so the tip is thin. A single pull with a small brush makes a thorn.",
