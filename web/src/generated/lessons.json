@@ -6652,7 +6652,7 @@
     "why": "A model without a material is plain grey. Shader nodes decide its color, its shine and its pattern. So one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
     "goal": {
       "model": "brazier",
-      "caption": "A fire brazier of old iron with patches of rust. The pattern is a texture made of nodes, not an image. The picture on this page stays grey: it shows the shape. You see the colors in Blender."
+      "caption": "A fire brazier of old iron with patches of rust. The pattern is a texture made of nodes, not an image."
     },
     "steps": [
       {
@@ -6723,14 +6723,14 @@
       },
       {
         "id": "s10",
-        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker, cooler grey now. The picture on this page stays grey, so watch the brazier in Blender.",
+        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker grey now.",
         "key": "Enter",
         "model": "painted",
         "mode": "object"
       },
       {
         "id": "s11",
-        "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets much darker and starts to mirror what is around it. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
+        "text": "Double-click the number beside Metallic, type 1 and press Enter. Most of the brazier gets darker, and it starts to mirror what is around it: light from above and dark from below. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
         "menu": "Material tab > Surface > Metallic",
         "model": "metal",
         "mode": "object"

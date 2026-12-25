@@ -138,8 +138,8 @@ Blender coordinates, in metres:
 ## Brazier and crate for 3-01
 
 - The starter has two meshes without a material: `Brazier` at the origin, 1.1 m high, and `Crate`, 0.8 m wide, beside it at x 0.9 and y 0.9.
-- `build.json` holds one mesh with both. The shapes `bare`, `iron`, `clouds` and `brazier` are all the brazier, with the crate folded to a point. They only differ in name, so each stage of the material has its own parts. `crate` is the crate alone.
-- The picture stays grey: the viewer has no colour per part and no node diagram yet. The lesson says so.
+- `build.json` holds one mesh with both. The shapes `bare`, `painted`, `metal`, `iron`, `clouds`, `ramp`, `dark`, `patches`, `rust`, `fine` and `brazier` are all the brazier, with the crate folded to a point. They only differ in name and in their paint (see Paints): each is a stage of the material, with its own parts. `STAGES` in the solution script names the step that starts each one, and the script reads each paint from the material at that step. `crate` is the crate alone, as wood.
+- There is no node diagram yet.
 - The solution script presses New with Blender's own operator, follows the steps on the real node tree and proves the Add menu paths, the socket names and the Shading workspace against the Blender it runs in.
 
 ## Build data
@@ -164,6 +164,27 @@ Blender coordinates, in metres:
 - For a bevel, make one edge group of every edge of the finished strip's faces: the long sides, the ends and any edges between segments. In the shape before the bevel it shows as the original edge, and after it as the selected strip, without changing `select`. One long side alone stays a line, and the strip's faces show nothing before the bevel.
 - Edge and vertex groups may overlap and don't have to cover the mesh. A name is used only once among the three kinds, because a lesson names a group without saying its kind. In a shape where a part is folded, its edges and vertices are found where they lie.
 - `byModifier` is optional and maps the name of a shape to the groups of faces that a modifier makes in it: `{ "mirrored": ["copy_grip"] }`. They are faces like the others, with their own vertices, so they fold and blend the same way. In an Edit Mode step the viewer draws them as Blender does: shaded, without lines or points, and never orange. An edge they share with the learner's mesh keeps its line. In Object Mode they look like the rest. A step or an action can't `select` them in that shape. A shape that is not named has them as mesh, so the same faces become selectable in the shape after Apply. A lesson without modifiers has no such key.
+
+### Paints
+
+`paints` is optional. It says what the faces of a shape look like, so a lesson about materials shows them:
+
+```json
+"paints": {
+  "iron":    { "*": { "color": "#7A7D82", "metallic": 1, "roughness": 0.2 } },
+  "brazier": { "*": { "pattern": "noise", "scale": 3, "box": [-0.4619, -0.4619, 0, 0.9239, 0.9239, 1.1], "ramp": [[0.45, "#3C3F45"], [0.55, "#B5602D"]], "metallic": 1, "roughness": 0.2 } },
+  "crate":   { "*": { "pattern": "wave", "scale": 5, "distortion": 5, "along": "z", "box": [0.5, 0.5, 0, 0.8, 0.8, 0.8], "ramp": [[0, "#5A3417"], [1, "#A86F3C"]], "metallic": 0, "roughness": 0.8 } }
+}
+```
+
+- The first name is a shape, the second a group of faces, or `*` for every face whose group is not named. A face without a paint is the viewer's grey, and so is every face of a shape that is not named. A build without `paints` is drawn by the shader it always had.
+- A paint is Metallic and Roughness of a Principled BSDF with either `color`, its Base Color as a Hex code, or `pattern`: the texture wired to Base Color. `noise` is the Color of a Noise Texture and `wave` a Wave Texture with bands `along` an axis. `scale` and `distortion` are the node's. Everything else is as on a new node.
+- `ramp` is a Color Ramp between the texture and Base Color: exactly two stops, each its place and its colour, from left to right. Without it, noise has its many colours and a wave goes from black to white.
+- `box` is where the pattern lies: the lowest corner and the size of the object's bounding box, in the coordinates of the shapes. Blender lays a texture without a wire into Vector across that box.
+- `paint_of(material, obj)` in `solutions/common.py` reads a paint from the node tree, so nobody types these values. It ends the run on anything the viewer can't draw: another shader or texture, a wire or a setting it does not know, a third stop. `export_build` takes them as `paints`. `extension/tests/test_export_build.py` tests both.
+- `web/src/lib/paint.ts` checks a paint (`paintProblem`, with the same rules in `scripts/sync-lessons.mjs` and in `common.py`) and turns it into the numbers the shader takes. `PAINT_GLSL` in `drawing.ts` draws it. The noise and the wave are Blender's own formulas, so a patch lies where it does in Blender. Checked on 5.2.6: on a flat square they give the values of a render to within 0.001, and through the Color Ramp to within 0.01.
+- The light is the viewer's own, so a colour is not the one of Material Preview. A metal mirrors made-up surroundings, light above the horizon and dark below, and Roughness blurs them. There is no image of surroundings.
+- A step or an action names a shape, so the paint changes with `model`. Between two paints that are alike (two colours, or the same pattern in the same box) the numbers move: a stop slides, a pattern grows. Other paints fade into each other (`alike`).
 
 ### Several objects
 
@@ -210,6 +231,7 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `web/src/lib/selection.ts` works out what is selected in a look that has a select mode, as Blender does: which faces, edges and corners turn orange in vertex, edge and face mode, and what a mode switch keeps (`passed`). It uses only the shape on screen and draws nothing. A look without a select mode uses `selectionAt` in `build.ts`, which knows faces only.
 - `web/src/lib/objects.ts` says how much of each object's line shows in a build that names its objects. `objectOutline` in `drawing.ts` draws it, in the outer half of a wide line on the object's rim, as the line round the whole model is. A mask in the stencil buffer keeps the line off the object itself, so it also shows on another object behind it. Where something lies in front, the line is fainter, as in Blender.
 - `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a colour at each end, so in vertex mode it fades from a selected corner to one that is not.
+- `web/src/lib/paint.ts` is what the faces of a shape look like in a build with paints. See Paints.
 - `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the frame, the ghost, the highlight and the animation. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
 - `stepChange` in the same file makes a timeline of one action from the step before to a step. It is null when the learner would see no difference.
