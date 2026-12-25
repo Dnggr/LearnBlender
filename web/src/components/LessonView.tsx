@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
+import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
 import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
@@ -43,6 +43,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const calm = useCalm();
   const text = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
+  /** when the learner last went to a screen, as `performance.now()` */
+  const wentAt = useRef(-Infinity);
   const { end, more } = useMoreBelow();
 
   const screen = screens[at];
@@ -89,6 +91,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     // Safari gives a tapped button no focus, so then there is none to lose. The list gives its focus back by itself.
     const hadFocus = focused !== document.body && !focused.closest("dialog");
     flushSync(() => show(index));
+    wentAt.current = performance.now();
     saveStep(lesson.id, placeOf(screens[index]));
     text.current!.scrollTop = 0;
     // Back, or Next at the last screen, may be gone. What took its place gets the focus.
@@ -220,6 +223,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             onClose={closePart}
             onBack={() => goTo(at - 1)}
             onNext={() => goTo(at + 1)}
+            // On the last screen the way out takes the place of Next. The second tap of a double tap on Next is not for it.
+            onLeave={(e) => {
+              if (isSecondTap(wentAt.current, e.timeStamp)) e.preventDefault();
+            }}
           />
         </div>
       </div>
