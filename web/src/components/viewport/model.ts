@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { edgeLines, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
-import { objectOutlines, objectSides, picksObjects } from "../../lib/objects";
+import { marksParts, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
@@ -40,7 +40,10 @@ export interface Look {
   together?: true;
   /** the orange line round a selected object: round the whole model, or round each selected object of a build that names them */
   outline: boolean;
-  /** groups of faces to show in orange on the solid look, in place of `select` */
+  /**
+   * Groups of faces to show in orange on the solid look, in place of `select`. In a build that names its objects they
+   * are lighter instead, and `select` keeps its lines: there orange is for the selected objects.
+   */
   highlight?: string[];
 }
 
@@ -199,6 +202,7 @@ export function createModel(pixelRatio: number) {
       ...coat?.attributes,
     });
     faces.material.uniforms.blend.value = coat?.blend ?? 0;
+    faces.material.uniforms.mark.value = marksParts(build) && (look.highlight ?? to.highlight) ? 1 : 0;
 
     const lines = edgeLines(skin.sides, plainFrom, plainTo);
     setLines(edges, endPoints(lines.steady, positions));

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { edgeSides, parseBuild, shapePositions, silhouette } from "./build";
-import { objectOutlines, objectSides, picksObjects, type Picking } from "./objects";
+import { marksParts, objectOutlines, objectSides, picksObjects, type Picking } from "./objects";
 import { threeBoxes } from "./objects.fixture";
 
 const pick = (active: string | undefined, ...select: string[]): Picking => ({ mode: "object", select, active });
@@ -11,6 +11,14 @@ describe("picksObjects", () => {
     expect(picksObjects(build, { mode: "object" })).toBe(true);
     expect(picksObjects(build, { mode: "edit" })).toBe(false);
     expect(picksObjects({ ...build, objects: undefined }, { mode: "object" })).toBe(false);
+  });
+});
+
+describe("marksParts", () => {
+  it("is true only for a build that names its objects: there orange means that an object is selected", () => {
+    const build = threeBoxes();
+    expect(marksParts(build)).toBe(true);
+    expect(marksParts({ ...build, objects: undefined })).toBe(false);
   });
 });
 
