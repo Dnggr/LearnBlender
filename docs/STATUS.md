@@ -25,7 +25,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons.
 
-Lessons (49 in all now; levels 1 and 2 are complete):
+Lessons (20 in all at that time; levels 1 and 2 are complete):
 
 - [x] Lesson 1-01, look around the 3D viewport, 22 steps
 - [x] Lesson 1-04, collections and the Outliner, 23 steps
@@ -36,12 +36,6 @@ Lessons (49 in all now; levels 1 and 2 are complete):
 - [x] Lesson 2-11, the level 2 project: a fire brazier, 14 steps, 15 checks
 - [x] Lesson 3-02, material slots, 31 steps
 - [x] Lesson 3-03, seams and UV unwrap, 31 steps
-- [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
-- [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
-- [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
-- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 7 steps, 7 checks
-- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
-- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
 
 Viewer:
 
@@ -75,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (43 in all now; levels 1 to 6 are complete, level 7 is begun):
+Lessons (50 in all now; levels 1 to 7 are complete):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -100,6 +94,13 @@ Lessons (43 in all now; levels 1 to 6 are complete, level 7 is begun):
 - [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
 - [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 9 steps, 4 checks
+- [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
+- [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
+- [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
+- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 7 steps, 7 checks
+- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
+- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
+- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 8 steps, 12 checks
 
 Viewer:
 
@@ -169,7 +170,7 @@ Viewer:
 
 Lessons:
 
-- [ ] The rest of level 7, and level 8
+- [ ] Level 8
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
 
 
@@ -490,5 +491,11 @@ Lesson 7-07, attack:
 - [ ] The X beside the name Idle leaves the fighter in its guard
 - [ ] The sword goes no strange way between frame 9 and 12
 - [ ] A blow made by hand passes 10 of 10
+
+Lesson 7-08, project:
+
+- [ ] The icon beside the name Idle opens a list with four clips
+- [ ] Purge Unused Data removes RigAction after its shield is off
+- [ ] A file with four own clips passes 12 of 12
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

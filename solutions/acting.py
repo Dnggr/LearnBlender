@@ -196,3 +196,26 @@ LANDED = {
     ],
 }
 HEAVY_BLOW = ((1, rigging.LUNGE), (13, RAISED), (16, CHOP), (19, LANDED), (27, LANDED), (41, rigging.LUNGE))
+
+
+# An enemy hits the fighter: the chest flies back, and the head comes after it.
+THROWN = {
+    "moves": [("Hips", (0.02, 0.17, -0.16)), *GUARD["moves"][1:-1], ("Look", (0.15, 0, 0.2))],
+    "turns": [
+        ("Spine", "X", -12), ("Chest", "X", -16), ("Spine", "Z", -14), ("Chest", "Z", -16), ("Flame", "X", -30),
+        ("Upper Arm.R", "Y", 25), ("Upper Arm.R", "Z", 5), ("Lower Arm.R", "Y", 25), ("Hand.R", "Z", 40), ("Hand.R", "X", 20),
+        ("Upper Arm.L", "Y", -15), ("Upper Arm.L", "Z", -35), ("Lower Arm.L", "Z", -45),
+    ],
+}
+
+
+def stagger(stance=GUARD) -> tuple:
+    """The hit begins and ends in the stance of the fighter."""
+    look = [part for part in stance["moves"][1:] if part[0] != "Look"]
+    return (1, stance), (4, {"moves": [THROWN["moves"][0], *look, THROWN["moves"][-1]], "turns": THROWN["turns"]}), (16, stance)
+
+
+def after(first, second) -> tuple:
+    """Two clips in one, as a game plays them one after the other. They meet in the same pose."""
+    end = first[-1][0]
+    return (*first, *((frame + end - 1, spec) for frame, spec in second[1:]))

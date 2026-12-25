@@ -39547,5 +39547,368 @@
         "a": "It is no loop, so there is no double picture"
       }
     ]
+  },
+  {
+    "id": "7-08-clips-project",
+    "level": 7,
+    "order": 8,
+    "title": "Project: the clips of a fighter",
+    "manual": "https://docs.blender.org/manual/en/5.2/animation/actions.html",
+    "why": "A game does not play one long film. It has a box of short clips and takes the one that it needs. Clear names, a clean start and end, and nothing left over in the file: then level 8 is easy. This is also what a team expects from an animator.",
+    "goal": {
+      "model": "guard",
+      "caption": "Attack and Hit, one after the other. No jump between them, because both begin and end in the guard.",
+      "clip": "fight"
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab and its panel Animation. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
+        "model": "guard",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Choose Walk and play it, then Attack. Blender does not know how long a clip is, so set End yourself each time: 24 for Walk, 33 for Attack and 48 for Idle. Unity reads the length later from the first and the last keyframe.",
+        "key": "Space",
+        "model": "guard",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction. Click File > Clean Up > Purge Unused Data... and confirm. Open the list again: three clips are left.",
+        "menu": "File > Clean Up > Purge Unused Data...",
+        "model": "guard",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "One clip is missing: what happens when an enemy hits the fighter. With Idle chosen, go to frame 1. Press Ctrl + Tab for Pose Mode, and click the X beside the name Idle. Press A, then I. Name the new action Hit and click the shield. Copy the diamond at frame 1 to frame 16: click it, press Shift + D over the Timeline, type 15 and press Enter. Set End to 16.",
+        "key": "A, I",
+        "menu": "Pose > Animation > Insert Keyframe",
+        "model": "guard",
+        "mode": "pose",
+        "select": []
+      },
+      {
+        "id": "s5",
+        "text": "A hit gives no warning, so there is no wind-up. Go to frame 4. Move Hips 14 cm back with G, Y, 0.14. Bend Spine and Chest back with R, X, -12, and turn both away with R, Z, -15. The arms fly to the outside. If your fighter has a flame, it comes later than the head: turn Flame with R, X, -30. Press A, then I.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "hit",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s6",
+        "text": "Play it. Three frames to the back, twelve frames to the guard again. A hit that is slow looks as if the fighter leans back on purpose.",
+        "key": "Space",
+        "model": "guard",
+        "mode": "pose",
+        "select": [],
+        "view": "right",
+        "clip": "reaction"
+      },
+      {
+        "id": "s7",
+        "text": "A game plays one clip after another. Here is what it will look like: the attack ends, and then the enemy hits. Attack and Hit begin and end in the first pose of the Idle, so there is no jump. In level 8 you do this in Unity.",
+        "model": "guard",
+        "mode": "pose",
+        "select": [],
+        "clip": "fight"
+      },
+      {
+        "id": "s8",
+        "text": "Save the file under a new name, for example fighter_animated. Choose Idle first, so that the file opens with it.",
+        "key": "Shift + Ctrl + S",
+        "menu": "File > Save As...",
+        "model": "guard",
+        "mode": "pose",
+        "select": []
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "guard",
+        "label": "Guard",
+        "at": [
+          0.2433,
+          -0.2105,
+          1.1938
+        ],
+        "models": [
+          "guard"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "This pose is the first one of the Idle. Attack and Hit begin in it and end in it. If you change it in one clip, you must change it in all of them.",
+        "step": "s4",
+        "make": [
+          {
+            "text": "Frame 1: the guard.",
+            "model": "guard",
+            "mode": "pose",
+            "select": []
+          },
+          {
+            "text": "Frame 4: thrown back.",
+            "model": "hit",
+            "mode": "pose",
+            "select": [
+              "hips",
+              "hips_tip",
+              "spine",
+              "spine_tip",
+              "chest",
+              "chest_tip",
+              "upper_arm_r",
+              "upper_arm_r_tip",
+              "upper_arm_l",
+              "upper_arm_l_tip"
+            ],
+            "main": true
+          },
+          {
+            "text": "Frame 16: the guard again.",
+            "model": "guard",
+            "mode": "pose",
+            "select": []
+          }
+        ]
+      },
+      {
+        "id": "chest",
+        "label": "Chest",
+        "at": [
+          0.2327,
+          0.0155,
+          1.2007
+        ],
+        "models": [
+          "hit"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "The chest takes the hit. Hips, arms and head only follow it.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "step": "s5"
+      },
+      {
+        "id": "boot",
+        "label": "Boot",
+        "at": [
+          0.1546,
+          -0.4686,
+          0.097
+        ],
+        "models": [
+          "guard",
+          "hit"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "The feet hold the floor. IK keeps them there while the hips move.",
+        "step": "s5"
+      }
+    ],
+    "exerciseModel": "own",
+    "exerciseClip": "answer",
+    "exercise": "Finish the clips of your own fighter. Open your file from lesson 7-07 and save it under a new name. If you have none, load the starter file again in a new file. In the end the file has exactly four clips: Idle, Walk, Attack and Hit, each with Fake User. Each begins at frame 1. How long they are is your choice. Idle and Walk are loops. Attack and Hit begin and end in the first pose of the Idle. In Hit, the chest turns at least 15 degrees until frame 4. If you copied the clips of the lessons, change at least one so that it fits your fighter: a heavy one is slow, a small one is quick. When you are done, press Check my work, and then Send to site. Keep the file for level 8.",
+    "mistakes": [
+      {
+        "problem": "RigAction is still in the list after the cleaning.",
+        "fix": "Its shield is on, or the rig still plays it. Choose RigAction, click the shield until it is off, choose Idle, and clean up again."
+      },
+      {
+        "problem": "A clip is gone after you opened the file again.",
+        "fix": "It had no Fake User. Make it again, and click the shield as soon as you name it."
+      },
+      {
+        "problem": "You changed the wrong clip.",
+        "fix": "Press Ctrl + Z until it is as before. Read the name in the panel Animation before you press I."
+      },
+      {
+        "problem": "There is a clip with the name Walk.001.",
+        "fix": "The name Walk was taken. Play both, delete the bad one as in step 3, and then rename the good one."
+      },
+      {
+        "problem": "The fighter jumps between Attack and Idle.",
+        "fix": "The last pose of Attack is not the first pose of Idle. Copy it from Idle with Ctrl + C and paste it with Ctrl + V."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "action_kept",
+        "label": "The file has the clip Idle",
+        "object": "Rig",
+        "action": "Idle",
+        "hint": "Choose Idle in the panel Animation and click the shield beside its name. If it has another name, click the name and type Idle."
+      },
+      {
+        "rule": "action_kept",
+        "label": "The file has the clip Walk",
+        "object": "Rig",
+        "action": "Walk",
+        "hint": "Choose Walk in the panel Animation and click the shield beside its name. If it has another name, click the name and type Walk."
+      },
+      {
+        "rule": "action_kept",
+        "label": "The file has the clip Attack",
+        "object": "Rig",
+        "action": "Attack",
+        "hint": "Choose Attack in the panel Animation and click the shield beside its name. If it has another name, click the name and type Attack."
+      },
+      {
+        "rule": "action_kept",
+        "label": "The file has the clip Hit",
+        "object": "Rig",
+        "action": "Hit",
+        "hint": "Choose Idle and click the X beside its name. At frame 1, press A and then I. Name the new action Hit and click the shield."
+      },
+      {
+        "rule": "only_clips",
+        "label": "The file has these four clips and no more, each from frame 1",
+        "object": "Rig",
+        "actions": [
+          "Idle",
+          "Walk",
+          "Attack",
+          "Hit"
+        ],
+        "start": 1,
+        "hint": "Turn off the shield of a clip that you do not need, choose Idle, and click File > Clean Up > Purge Unused Data... If a clip begins later, press A over the Timeline and move its keyframes with G."
+      },
+      {
+        "rule": "loops",
+        "label": "Idle is a loop",
+        "object": "Rig",
+        "action": "Idle",
+        "hint": "Choose Idle. Copy its first diamond in the Timeline to its last frame with Shift + D."
+      },
+      {
+        "rule": "loops",
+        "label": "Walk is a loop",
+        "object": "Rig",
+        "action": "Walk",
+        "hint": "Choose Walk. Copy its first diamond in the Timeline to its last frame with Shift + D."
+      },
+      {
+        "rule": "same_pose",
+        "label": "Attack begins in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Attack",
+        "frame": 1,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Choose Idle, go to frame 1, press A and Ctrl + C. Choose Attack, go to its first keyframe, press Ctrl + V and then I."
+      },
+      {
+        "rule": "same_pose",
+        "label": "Attack ends in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Attack",
+        "frame": -1,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Choose Idle, go to frame 1, press A and Ctrl + C. Choose Attack, go to its last keyframe, press Ctrl + V and then I."
+      },
+      {
+        "rule": "turns",
+        "label": "The hit throws the chest back within 3 frames",
+        "object": "Rig",
+        "action": "Hit",
+        "bone": "Chest",
+        "frames": [
+          1,
+          4
+        ],
+        "least": 15,
+        "hint": "Choose Hit and go to frame 4. Turn Chest with R, X, -15 and R, Z, -15. Press A, then I."
+      },
+      {
+        "rule": "same_pose",
+        "label": "Hit begins in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Hit",
+        "frame": 1,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Choose Idle, go to frame 1, press A and Ctrl + C. Choose Hit, go to its first keyframe, press Ctrl + V and then I."
+      },
+      {
+        "rule": "same_pose",
+        "label": "Hit ends in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Hit",
+        "frame": -1,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Choose Idle, go to frame 1, press A and Ctrl + C. Choose Hit, go to its last keyframe, press Ctrl + V and then I."
+      }
+    ],
+    "hints": [
+      "Do one clip after the other. Choose it, set End, play it, and correct only what you see.",
+      "If all four clips fail against the Idle, then you changed the Idle later than the others. Copy its first pose into the first and the last keyframe of Attack and Hit.",
+      "To make a clip faster or slower, select its diamonds with A over the Timeline, go to frame 1 and press S. Then make sure that no diamond stands between two frames."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Play each clip with a hand over the weapon. Does the body alone tell what happens?",
+        "fix": "Turn hips and chest more. The arm only finishes what the body begins."
+      },
+      {
+        "ask": "Do all clips fit to the same fighter?",
+        "fix": "A heavy fighter does not walk with light steps and then strike slowly. Decide how heavy yours is and change the frames."
+      },
+      {
+        "ask": "Do the feet stand still in Idle and Hit?",
+        "fix": "Look at them from the side. If a foot slips, copy the pose of its handle from frame 1 to the other keyframes."
+      },
+      {
+        "ask": "Would you know who this is if there were only a black shape?",
+        "fix": "Give the first pose of the Idle more character, and then copy it to the other clips."
+      }
+    ],
+    "cards": [
+      {
+        "q": "What does the shield beside the name of an action do?",
+        "a": "It gives the action Fake User, so Blender saves it even when nothing plays it"
+      },
+      {
+        "q": "How do you get rid of an action?",
+        "a": "Turn off its shield, choose another action, then File > Clean Up > Purge Unused Data..."
+      },
+      {
+        "q": "Why does a hit reaction have no wind-up?",
+        "a": "It must surprise. Only the one who strikes gives a warning"
+      },
+      {
+        "q": "Which clips are loops, and which are not?",
+        "a": "Idle and Walk are loops. Attack and Hit play once"
+      },
+      {
+        "q": "Why must there be no action left over in the file?",
+        "a": "Unity takes all of them, and nobody knows later what they are for"
+      }
+    ]
   }
 ]

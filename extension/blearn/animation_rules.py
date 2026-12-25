@@ -144,16 +144,23 @@ def _plain(path: str) -> str:
     return f'{name} of "{bone}"' if bone else name
 
 
-def loops(context, object: str, first: int, last: int, action: str | None = None) -> Result:
-    """The animation must look the same in the first and in the last frame, so that it can start again without a jump."""
+def loops(context, object: str, first: int | None = None, last: int | None = None, action: str | None = None) -> Result:
+    """The animation must look the same in the first and in the last frame, so that it can start again without a jump.
+
+    Without frames they are those of its first and its last keyframe, so a clip may have any length.
+    """
     animation, problem = _animation(context, object, action)
     if problem:
         return problem
+    frames = _frames(animation.curves)
+    first, last = frames[0] if first is None else first, frames[-1] if last is None else last
+    if first == last:
+        return False, f"All keyframes are at frame {first:g}"
     wrong = [_plain(path) for path, curves in _groups(animation.curves).items() if _differs(path, curves, first, last)]
     if not wrong:
         return OK
     more = f" and {len(wrong) - 2} more" if len(wrong) > 2 else ""
-    return False, f"{', '.join(wrong[:2])}{more} is not the same in frame {first} and in frame {last}"
+    return False, f"{', '.join(wrong[:2])}{more} is not the same in frame {first:g} and in frame {last:g}"
 
 
 def channel_moves(context, object: str, channel: str, axis: str, frames: list[int], least: float, action: str | None = None, bone: str | None = None) -> Result:
@@ -398,13 +405,17 @@ def turns(context, object: str, bone: str, frames: list[int], least: float, acti
 
 
 def same_pose(context, object: str, action: str, frame: int, like: str, like_frame: int) -> Result:
-    """Two clips must meet in the same pose, so that a game can go from one to the other without a jump."""
+    """Two clips must meet in the same pose, so that a game can go from one to the other without a jump.
+
+    Frame -1 is the last keyframe of a clip, which can have any length.
+    """
     animation, problem = _animation(context, object, action)
     if problem:
         return problem
     second, problem = _animation(context, object, like)
     if problem:
         return problem
+    frame, like_frame = (_frames(clip.curves)[-1] if at == -1 else at for clip, at in ((animation, frame), (second, like_frame)))
     paths = [curve.data_path for curve in (*animation.curves, *second.curves) if curve.data_path.startswith("pose.bones[")]
     wrong = []
     for name in sorted({path.split('"')[1] for path in paths}):
@@ -414,10 +425,26 @@ def same_pose(context, object: str, action: str, frame: int, like: str, like_fra
     if not wrong:
         return OK
     more = f" and {len(wrong) - 3} more" if len(wrong) > 3 else ""
-    return False, f'{_listed(wrong[:3])}{more} {"is" if len(wrong) == 1 else "are"} not as in frame {like_frame} of "{like}"'
+    return False, f'{_listed(wrong[:3])}{more} {"is" if len(wrong) == 1 else "are"} at frame {frame:g} not as in frame {like_frame:g} of "{like}"'
+
+
+def only_clips(context, object: str, actions: list[str], start: int = 1) -> Result:
+    """The file holds these clips of the object and no others, and each begins at the same frame. A game gets all of them."""
+    for name in actions:
+        animation, problem = _animation(context, object, name)
+        if problem:
+            return problem
+        first = _frames(animation.curves)[0]
+        if first != start:
+            return False, f'"{name}" begins at frame {first:g}, needs {start}'
+    others = sorted(action.name for action in context.blend_data.actions if action.name not in actions)
+    if others:
+        return False, f"There {'is one more action' if len(others) == 1 else f'are {len(others)} more actions'}: {_listed(others)}"
+    return OK
 
 
 ANIMATION_RULES = {
+    "only_clips": only_clips,
     "turns": turns,
     "same_pose": same_pose,
     "rises": rises,

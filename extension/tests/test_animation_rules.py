@@ -245,8 +245,14 @@ class AnimationRuleTests(unittest.TestCase):
             rig.animation_data.action.name = name
             rig.animation_data.action.use_fake_user = True
         meet = {"object": "Rig", "action": "Attack", "frame": 1, "like": "Idle", "like_frame": 1}
-        self.check("same_pose", '"Arm" is not as in frame 1 of "Idle"', **meet)
+        self.check("same_pose", '"Arm" is at frame 1 not as in frame 1 of "Idle"', **meet)
         self.check("same_pose", **{**meet, "frame": 5, "like_frame": 5})
+        self.check("same_pose", **{**meet, "frame": -1, "like_frame": -1})
+        self.check("loops", 'Rotation of "Arm" is not the same in frame 1 and in frame 5', object="Rig", action="Idle")
+        clips = {"object": "Rig", "actions": ["Idle", "Attack"]}
+        self.check("only_clips", **clips)
+        self.check("only_clips", 'There is one more action: "Attack"', object="Rig", actions=["Idle"])
+        self.check("only_clips", '"Idle" begins at frame 1, needs 0', **clips, start=0)
         self.check("same_pose", 'There is no action named "Walk". There is "Attack", "Idle"', **{**meet, "like": "Walk"})
         self.check("turns", object="Rig", bone="Arm", frames=[1, 5], least=170, action="Idle")
         self.check("turns", '"Arm" turns by 0° from frame 5 to 9, needs 40° or more', object="Rig", bone="Arm", frames=[5, 9], least=40, action="Idle")
