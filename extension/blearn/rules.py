@@ -2011,7 +2011,12 @@ def _surface(obj, bm) -> tuple:
     areas.pop(None, None)
     if not areas:
         return None, [], f'"{obj.name}" has no material on its faces, so there is nothing to look at yet'
-    tree = max(areas, key=areas.get).node_tree
+    return _shaders_of(max(areas, key=areas.get))
+
+
+def _shaders_of(material) -> tuple:
+    """The node tree of a material and the shaders that reach its surface, or why there are none."""
+    tree = material.node_tree
     output = tree and _output_node(tree)
     if not output:
         return tree, [], "The material has no Material Output node, so nothing of it can be seen"
@@ -3293,3 +3298,140 @@ def _shown_mesh(context, name: str, weld: float | None = None):
             yield obj, bm, None
     finally:
         bm.free()
+# Several materials on one object. These rules know a part by where it is and a material by what
+# it looks like, never by the order of the slots or by a name.
+
+
+def material_slots(context, name: str, count: int) -> Result:
+    """The object must have `count` material slots with a material in each."""
+    with _open_mesh(context, name) as (obj, _bm, failure):
+        if failure:
+            return failure
+        materials = [slot.material for slot in obj.material_slots]
+        if not materials:
+            return False, f'"{name}" has no material slot yet'
+        if None in materials:
+            return False, f"Slot {materials.index(None) + 1} from the top is empty"
+        if len(materials) != count:
+            return False, f'"{name}" has {len(materials)} material slot{"" if len(materials) == 1 else "s"}, needs {count}'
+        return OK
+
+
+def material_slots_used(context, name: str) -> Result:
+    """Some face must use each slot that has a material. An empty slot is for `material_slots`."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        slots = obj.material_slots
+        if not slots:
+            return False, f'"{name}" has no material slot yet'
+        used = {min(face.material_index, len(slots) - 1) for face in bm.faces}
+        for number, slot in enumerate(slots):
+            if slot.material and number not in used:
+                return False, f'No face uses "{slot.material.name}", in slot {number + 1} from the top'
+        return OK
+
+
+def material_look(context, name: str, part: str, at: list, look: str) -> Result:
+    """Every face of one part of the object must have a material that looks like `look`: "iron" or "wood".
+
+    A part is a piece of the mesh that no edge joins to the rest, as L selects it. It is the
+    one whose middle lies at `at`, in the box round the whole mesh, from 0 to 1 along each
+    axis. So moving, turning and resizing the object change nothing, and neither do cuts.
+    `part` is what the message calls it.
+
+    Iron is a metal with some grey in its colour, so the rusty iron of 3-01 is iron too. Wood
+    is no metal, and at least half of its colours are brown.
+    """
+    metal = look == "iron"
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        faces = _faces_of_part(bm, at)
+        if not faces:
+            return False, f"The {part} is not where it was in the starter file"
+        slots = [slot.material for slot in obj.material_slots]
+        materials = {slots[min(face.material_index, len(slots) - 1)] if slots else None for face in faces}
+        some = len(materials) > 1
+        who = f"Some faces of the {part}" if some else f"The {part}"
+        if None in materials:
+            return False, f"{who} {'have' if some else 'has'} no material"
+        for material in sorted(materials, key=lambda found: found.name):
+            uses = f'{who} {"use" if some else "uses"} "{material.name}"'
+            _tree, shaders, problem = _shaders_of(material)
+            if problem:
+                return False, f"{uses}. {problem}"
+            for shader in shaders:
+                value = _FIXED_SETTINGS.get((shader.bl_idname, "Metallic"))
+                socket = shader.inputs.get("Metallic")
+                if value is None and socket is not None and _live_links(socket):
+                    return False, f"{uses}. A wire is connected to Metallic, so the number you set there is not used"
+                if value is None:
+                    value = socket.default_value if socket is not None else 0.0
+                # The slack is what the rounding in the message hides.
+                if metal and value < 0.8995:
+                    return False, f"{uses}, which is not a metal: Metallic is {_number(value)}, needs 0.9 or more"
+                if not metal and value > 0.1005:
+                    return False, f"{uses}, which is a metal: Metallic is {_number(value)}, needs 0.1 or less"
+                colors = _colors_behind(_colour_input(shader))
+                if colors is None:
+                    continue
+                if metal and not any(map(_is_grey, colors)):
+                    return False, f"{uses}, which is not grey"
+                if not metal and sum(map(_is_brown, colors)) < max(1, len(colors) / 2):
+                    return False, f"{uses}, which is not brown"
+        return OK
+
+
+RULES |= {
+    "material_slots": material_slots,
+    "material_slots_used": material_slots_used,
+    "material_look": material_look,
+}
+
+
+def _faces_of_part(bm, at: list, reach: float = 0.04) -> set:
+    """The faces of the pieces of the mesh whose middle lies at `at`. See `material_look`."""
+    low, size = _box([vert.co for vert in bm.verts if vert.link_faces])
+    faces = set()
+    for verts in _groups({vert for vert in bm.verts if vert.link_faces}):
+        start, length = _box([vert.co for vert in verts])
+        middle = start + length / 2
+        if all(abs((middle[axis] - low[axis]) - at[axis] * size[axis]) <= reach * size[axis] + 1e-6 for axis in range(3)):
+            faces.update(face for vert in verts for face in vert.link_faces)
+    return faces
+
+
+def _colors_behind(socket) -> list[tuple] | None:
+    """The colours that can reach a colour socket, as the screen shows them. None when an image has a say in them.
+
+    Those are the colour set on the socket, or what the nodes behind it hold: the strip of a
+    Color Ramp, a colour field without a wire and an RGB node. A bare Noise Texture has none.
+    """
+    if not _live_links(socket):
+        return [_seen_color(socket.default_value)]
+    colors = []
+    for node in _nodes_behind(socket):
+        if node.bl_idname in ("ShaderNodeTexImage", "ShaderNodeTexEnvironment"):
+            return None
+        if node.bl_idname == _RAMP:
+            # Textures give values round the middle, and few of them reach far to the ends.
+            colors += [_seen_color(node.color_ramp.evaluate(0.2 + 0.06 * step)) for step in range(11)]
+        elif node.bl_idname == "ShaderNodeRGB":
+            colors.append(_seen_color(node.outputs[0].default_value))
+        colors += [
+            _seen_color(field.default_value)
+            for field in node.inputs
+            if field.enabled and field.type == "RGBA" and not field.is_linked and not _factor_leaves_out(node, field)
+        ]
+    return colors
+
+
+def _is_grey(color: tuple) -> bool:
+    return max(color) - min(color) <= 0.15
+
+
+def _is_brown(color: tuple) -> bool:
+    """Red, less green and even less blue: from a reddish brown to the colour of light wood."""
+    red, green, blue = color
+    return red - blue >= 0.06 and 0.12 <= (green - blue) / (red - blue) <= 0.85 and red > green
