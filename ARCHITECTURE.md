@@ -71,19 +71,19 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - `steps[].select` is an optional list of groups from `build.json`, shown selected. Only on Edit Mode steps. An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.
 - What `select` can name depends on the select mode: in face mode groups of faces, in edge mode also groups of edges, in vertex mode groups of any kind. As in Blender, a face also turns orange when all its edges (edge mode) or corners (vertex mode) are selected.
-- `hotspots[].faces` is an optional list of face groups: the faces that are this part. They turn orange while its card is open. Leave it out for a part that is not made of faces, such as the place where two meet.
+- `hotspots[].faces` is an optional list of face groups: the faces that are this part. They turn orange while the part is open, if it has no `make`. Leave it out for a part that is not made of faces, such as the place where two meet.
 - `hotspots[].step` is optional. When present, it must equal a `steps[].id`.
 - `hotspots[].models` is an optional list of the shapes the hotspot is true for. Each one must be the goal model or a step's model. Without it, the hotspot belongs to the goal model only.
 - A step shows every hotspot that is true for its model. The ones whose `step` is that step stand out. Give every step's model at least one hotspot.
 - `hotspots[].at` is a point in Blender world coordinates (Z up, metres). It must lie on every model in `models`. The solution script checks this.
 - `hotspots[].also` is an optional list of extra pick points in the same coordinates. They get no dot. A click on the model selects the hotspot whose `at` or `also` point is nearest, up to 0.5 m away, so spread enough points that every part of the model answers a click.
-- `hotspots[].make` is an optional list of 1 to 5 short actions that make the part, complete on their own and true on every model in `models`. The part card shows their texts as a numbered list first, then `how`, which should then only give the reason in a sentence or two. The viewer plays them. Leave it out for a part the learner does not make, such as the starter slab.
+- `hotspots[].make` is an optional list of 1 to 5 short actions that make the part, complete on their own and true on every model in `models`. Tapping the part plays them: its text area shows one action at a time, with its keys. At the end it shows `how` under "Why it works", so that should only give the reason in a sentence or two. Leave it out for a part the learner does not make, such as the starter slab.
 - An action has `text`, and optionally `keys` (the labels of the key caps), `model` (a shape), `mode`, `selectMode`, `select` (groups), `together`, `view` (`"above"` or `"below"`), `seconds` (1.6 without it, 2.4 for the main one) and `main`. Exactly one action has `main: true`: the one that repeats at the end. `model`, `mode`, `selectMode`, `select` and `view` say how things are when the action ends, and what is left out stays as it was. The first action starts from the first step's shape in Object Mode, seen from above, with no select mode and nothing selected. An empty `select` clears the selection. When only `selectMode` changes, the selection keeps what the new mode can hold, as in Blender: an edge loop is gone in face mode, and stays gone when a later action goes back to edge mode. The parts that `select` adds turn orange one after another, as with Shift + Click. With `together: true` they do so all at once, as an edge loop does with Alt + Click. It needs a `selectMode` and a `select` that is not empty. What a selection kept is worked out on the shape on screen, so in an action that changes `model`, give `select` again if the selection has been through a mode switch. Give the mode key and the click an action each, because together the old and the new selection blend. Five actions then have no room for all three modes after Tab, so split such a part in two. Each starts again with Tab. Shapes may only change to one that has more parts, because the arrows and the ghost show what grows.
-- `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above. Choosing another step always goes back to that step's view, and so does the viewer's Reset tool.
+- `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above. Every step starts from its own view, and the reset button goes back to it.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
 - The hint of a failed check is left out when its object is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
 - The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson.
-- `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then has a button that shows it in the viewer, without hotspots. The button takes its wording from the `name` of the `object_exists` check, so "Bench" gives "See the bench in 3D".
+- `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then shows it in the viewer, without numbers.
 - `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
 - `starter` is a file name inside `lessons/assets/<id>/`.
 
@@ -178,19 +178,19 @@ The solution script proves that each shape draws exactly the faces Blender build
 `web/src/components/viewport/` draws `build.json` the way Blender draws a mesh:
 
 - `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
-- `Viewport.tsx` downloads the build, places the numbered dots and holds the Wire, Ghost and Compare switches. `ToolColumn.tsx` is the tools on the left edge and `HintLine.tsx` the line under the picture.
+- `Viewport.tsx` downloads the build and places the numbers. On the picture it only has the mode and, once the learner has turned the model, a button to reset the view. The padding of the scene's element is room for those two, which the model stays out of.
+- `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
 - `web/src/lib/selection.ts` works out what is selected in a look that has a select mode, as Blender does: which faces, edges and corners turn orange in vertex, edge and face mode, and what a mode switch keeps (`passed`). It uses only the shape on screen and draws nothing. A look without a select mode uses `selectionAt` in `build.ts`, which knows faces only.
 - `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a colour at each end, so in vertex mode it fades from a selected corner to one that is not.
-- `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the step, the ghost, the highlight, the step to compare with, and the animation and the faces of the open part. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
+- `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the frame, the ghost, the highlight and the animation. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
-- `usePlayer.ts` plays a timeline. `LessonView` holds the player and hands it to the viewer and the card. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`. `KeyCaps.tsx` shows the keys.
+- `stepChange` in the same file makes a timeline of one action from the step before to a step. It is null when the learner would see no difference.
+- `usePlayer.ts` plays a timeline, and starts by itself as soon as there is a picture. `LessonView` holds the player and hands it to the viewer and the open part. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`.
 - While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
-- With reduced motion an animation waits for Play, does not repeat, and the camera jumps.
-- The camera fits the largest shape of the lesson, so the picture does not jump between steps. The left padding of the scene's element (`.tools-room` in `globals.css`) is room for the tools, which the model stays out of. Change it with the number of tools.
-- `PointingCard.tsx` keeps the open part's card inside the picture, with a line to the part. While the animation is part way the card is small: the part, the action on screen and Close. `placeClear` in `web/src/lib/cardPlace.ts` picks its place for each action, off the faces, edges and vertices that are selected and the edges that move (`Stage.boxes`) and off the rest of the model. While the camera moves by itself, it counts with where the camera will stop. The card then stays put unless turning the model would make it cover a change. At the start and the end the whole card shows, and `placeCard` puts it on the side away from the part.
-- `PieMenu.tsx` is the round menu of a part, laid out by `web/src/lib/pie.ts`. `useHold.ts` opens it.
-- Compare draws the scene twice with one camera, each time on one side of a line: left the step before, right this step (`Stage.setCompare`). The stage holds two models from `createModel` for this, each with its own look, selection and buffers, so a half shows its own step's selection. They share the build, the ghost and Wire. `CompareHandle.tsx` is the line. `frameBefore` says what to compare with. It is null when both halves would look the same: when only the view changed, or edge mode became face mode or the other way round with nothing selected.
+- With reduced motion nothing glides. A part starts at once and shows each action as it is when it is done, one after another (`inSteps`), and the main action does not repeat. A step's change shows the step before, then this one. The camera jumps.
+- The dashed outline (`Stage.setGhost`) shows what is left to make. On a step it is always there. In a part's animation it shows only while the main action repeats.
+- The camera fits the largest shape of the lesson, so the picture does not jump between steps.
 - Orange `#ff9a2e` means selected and blue `#4772b3` the control that is on.
 
 ## The lesson list
@@ -203,30 +203,40 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `usePassed.ts` reads the passed lessons in the browser. Until then no row says whether it is passed.
 - The page gets `LESSON_ROWS` from `lessons.ts`, only what a row shows, so the full lessons are not sent for it.
 
+## The free resources page
+
+`/resources` lists free things on other sites. It is static: the entries are in `web/src/lib/resources.ts`, in the groups of `RESOURCE_GROUPS`, and the page only draws them.
+
+- Add an entry only after reading, on its own site, the words that make it free. `terms` says what "free" means there and no more than was read. Leave out free trials, and sites where a beginner can't tell the free part from the paid part.
+- Link to the official page, without tracking codes. A test fails on a link that is listed twice, is not https or has a query, on an empty text and on an empty group.
+- Prefer the 5.2 address of a manual page.
+- Nothing checks that the links still work. Open them now and then.
+
 ## The lesson page
 
-The page is as tall as the window and does not scroll. `LessonView.tsx` holds the state (step, open part, exercise view, tab, sheet height, player) and hands it to the pieces in `web/src/components/lesson/`.
+A lesson is a row of screens, one at a time: start, one per step, common mistakes, your turn, review. Each has the model, a text, and Back and Next. The page is as tall as the window and does not scroll; the text scrolls inside. The site's own navigation is not there.
 
-- `useArrangement.ts` picks one of three arrangements. `wide` (from 1024 px): the picture with the step timeline and the hint line under it, and a side panel of 400 px. `sheet`: the picture, and under it a sheet with three heights. `beside`: a phone on its side, less than 480 px high, with the panel beside the picture.
-- The sizes come from CSS (`lg:` and `beside:`), so the server's page already has the right frame. The controls that differ (`StepTimeline`, or the handle and `StepNav`) are added when the page is hydrated. Only one set is ever in the page, and the viewer is the same element in every arrangement, so a resize does not restart it.
-- `SidePanel.tsx` is the three tabs, in the side panel and in the sheet. All three stay in the page and only the chosen one shows. Each scrolls on its own.
-- `web/src/lib/sheet.ts` has the heights of the sheet and where it settles. They are measured against the space between the top bar and the tab bar. `web/src/lib/rove.ts` has the arrow keys of the tabs and the tree.
-- `Outliner.tsx` is the tree of parts.
-- The open part's card (`PartCard.tsx`) floats in the picture in the `wide` arrangement, and opening a part leaves the tab alone there. In the other two, and while there is no picture, it is in the Parts tab. That tab opens with the part, and also when a card moves there because the window changed.
+- `web/src/lib/flow.ts` makes the row (`screensOf`), and leaves out a screen the lesson has nothing for. It also has the name of a screen and what is saved for it. It is pure.
+- `LessonView.tsx` holds the state: the screen, the step's change, the open part, the player and the open hints. The viewer is the same element on every screen and in every window size, so it never starts again.
+- `components/lesson/ScreenText.tsx` picks the text of a screen: `StartScreen`, `StepScreen`, `MistakesScreen`, `ExerciseScreen` or `ReviewScreen`. `ScreenText.test.tsx` goes through every lesson and fails when a part of it has no place, or when a lesson gets a key that the test does not know.
+- `TopLine.tsx` is the way back to the lessons, the name of the screen and the progress line. The name opens `ScreenList.tsx`, every screen to jump to. When the text is large for the window, the way back is only its arrow.
+- `BottomBar.tsx` is Back and Next. A small arrow on it says that the text goes on below (`useMoreBelow.ts`).
+- The layout is only CSS. The picture is above the text, with the same share of the height on every screen. From 1024 px (`lg:`), and on a phone on its side (`beside:` in `globals.css`), it is beside the text.
+- Only the steps have numbers on the model. A part keeps its number through the lesson.
+- Under the picture a line says that the numbers can be tapped, until one was tapped in this browser (`web/src/lib/tapped.ts`).
 
-What each tap does:
+What a tap does:
 
 | Tap | What happens |
 | --- | --- |
-| A dot, or the model near a part | Opens the part's card and plays how it is made. Again on the open part's dot plays it from the start, or closes a part that has nothing to play |
-| A row in the Parts tab | Opens the card, shows the part in orange and waits. The row's play button plays it |
-| Press and hold, or right-click, on a dot | Opens the round menu: Watch it made, Go to its step, Look from below or above, Close. Shift + F10 and the Menu key do the same on a dot with the focus |
-| Empty space, or Esc | Closes the card. With the round menu open, Esc closes only the menu |
-| Compare | Splits the picture into before and after this step. It stays on while the steps have something to compare. Opening a part switches it off. When it can't be used, a tap says why in the hint line |
+| A number, or the model near a part | Opens the part. Its text takes the place of the step's (`PartScreen.tsx`), and how it is made plays at once |
+| The picture while a part plays | Pauses, and plays again |
+| The open part's number, after the end | Plays it from the start |
+| Close, Esc, or Back to step N in the bottom bar | Ends it and goes back to the step the learner is on |
+| Next, Back, or a screen in the list | Shows that screen. A step plays what it changes |
+| Watch again on a step | Plays that change once more |
 
-None of these moves the learner to another step, except Go to its step and the card's Go to step button.
-
-- The tab and the sheet's height are not remembered after the page closes.
+- Move the focus only when it was lost, and only when something had it. Safari gives a tapped button no focus, and focusing the text then draws a blue ring round it.
 
 ## Rules worth knowing
 
@@ -249,7 +259,8 @@ Everything is in `localStorage`. Missing, corrupt or blocked storage reads as em
 | --- | --- |
 | `blearn:progress:v1` | Passed lessons, by lesson id |
 | `blearn:srs:v1` | The review deck, by card |
-| `blearn:step:v1` | The step each lesson was left on, by lesson id. Opening the finished model or the exercise view with its button removes the entry. Looking at a part on another model does not. A step id the lesson no longer has is ignored |
+| `blearn:step:v1` | The place each lesson was left at, by lesson id: a step id, or `start`, `mistakes`, `exercise` or `review`. A place the lesson no longer has is ignored |
+| `blearn:tapped:v1` | There once a number on a model was tapped |
 
 ## Result link
 

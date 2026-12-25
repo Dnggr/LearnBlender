@@ -6,16 +6,12 @@ import type { Timeline } from "./timeline";
 /** Everything the viewer is asked to draw of a build. */
 export interface Asked {
   frame: Frame;
-  /** the shape the Ghost tool draws */
+  /** the shape of what comes next */
   ghost: string | null;
-  /** the frame to compare with */
-  before?: Frame | null;
   /** the animation of the open part */
   timeline?: Timeline | null;
   /** groups of faces shown in orange */
   highlight?: string[];
-  /** the groups that are the open part, to point at */
-  partFaces?: string[];
 }
 
 /**
@@ -23,12 +19,12 @@ export interface Asked {
  * build can come from different deployments. Drawing what is missing throws inside an effect, and that would take the
  * whole page down, so the viewer asks this first.
  */
-export function canShow(build: Build, { frame, ghost, before, timeline, highlight = [], partFaces = [] }: Asked): boolean {
-  const frames = [frame, ...(before ? [before] : []), ...(timeline?.actions.flatMap(({ from, to }) => [from, to]) ?? [])];
+export function canShow(build: Build, { frame, ghost, timeline, highlight = [] }: Asked): boolean {
+  const frames = [frame, ...(timeline?.actions.flatMap(({ from, to }) => [from, to]) ?? [])];
   const shapes = [...frames.map(({ model }) => model), ...(ghost === null ? [] : [ghost])];
   return (
     shapes.every((name) => Object.hasOwn(build.shapes, name)) &&
     frames.every((each) => canSelect(build, each)) &&
-    [...highlight, ...partFaces].every((name) => Object.hasOwn(build.groups, name))
+    highlight.every((name) => Object.hasOwn(build.groups, name))
   );
 }

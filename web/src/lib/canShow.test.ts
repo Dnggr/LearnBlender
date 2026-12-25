@@ -28,18 +28,17 @@ describe("canShow", () => {
   it("is true when the build has all of it", () => {
     expect(asks({})).toBe(true);
     const select = { text: "Click", select: ["feet"] };
-    expect(asks({ ghost: "table", before: { ...frame, select: ["feet"] }, highlight: ["feet"], partFaces: ["feet"], timeline: made(tab, select, extrude) })).toBe(true);
+    expect(asks({ ghost: "table", highlight: ["feet"], timeline: made(tab, select, extrude) })).toBe(true);
     const loop = { text: "Alt + Click", selectMode: "edge" as const, select: ["rim"] };
     expect(asks({ timeline: made(tab, loop, extrude) })).toBe(true);
   });
 
-  it("is false for a frame, a ghost, a highlight or a step before that the build can't draw", () => {
+  it("is false for a frame, a ghost or a highlight that the build can't draw", () => {
     expect(asks({ frame: { ...frame, model: "bench" } })).toBe(false);
     expect(asks({ frame: { ...frame, select: ["wheels"] } })).toBe(false);
     expect(asks({ ghost: "bench" })).toBe(false);
     expect(asks({ highlight: ["rim"] })).toBe(false);
-    expect(asks({ before: { ...frame, model: "bench" } })).toBe(false);
-    expect(asks({ before: { ...frame, select: ["rim"] } })).toBe(false);
+    expect(asks({ frame: { ...frame, select: ["rim"] } })).toBe(false);
   });
 
   it("is false for an action with a shape or a group the build does not have", () => {
@@ -56,7 +55,7 @@ describe("canShow", () => {
     expect(asks({ timeline: made(tab, { text: "Click", select: ["rim"] }, extrude) })).toBe(false);
   });
 
-  it("is false for an open part whose faces are a group of edges or of vertices, or missing", () => {
-    for (const name of ["rim", "tip", "wheels", "constructor"]) expect(asks({ partFaces: [name] }), name).toBe(false);
+  it("is false for a highlight whose faces are a group of edges or of vertices, or missing", () => {
+    for (const name of ["rim", "tip", "wheels", "constructor"]) expect(asks({ highlight: [name] }), name).toBe(false);
   });
 });

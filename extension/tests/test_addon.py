@@ -52,6 +52,8 @@ class AddonTests(unittest.TestCase):
         self.addCleanup(blearn.unregister)
         # These tests use the bench lesson, which is no longer the first in the list.
         bpy.context.window_manager.blearn_lesson = LESSON_ID
+        # The panel opens on the first lesson of the list. These tests are about this one.
+        bpy.context.window_manager.blearn_lesson = LESSON_ID
 
     def report_of(self, operator, expected="INFO"):
         """Run an operator's execute() directly and return its one message.
@@ -152,6 +154,7 @@ class AddonTests(unittest.TestCase):
         blearn.unregister()
         bpy.ops.wm.read_factory_settings(use_empty=False)  # Blender's own new file
         blearn.register()
+        bpy.context.window_manager.blearn_lesson = LESSON_ID
         bpy.context.window_manager.blearn_lesson = LESSON_ID
         cube = bpy.data.objects["Cube"]
 

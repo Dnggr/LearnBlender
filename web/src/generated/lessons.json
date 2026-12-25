@@ -2069,6 +2069,874 @@
     ]
   },
   {
+    "id": "2-02-select-loops",
+    "level": 2,
+    "order": 2,
+    "title": "Select loops and linked parts",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/loops.html",
+    "why": "A real model has hundreds of points, and half of them are on the side you can't see. Clicking them one by one is slow, and you always miss a few. A loop is a whole band round a shape, and one click selects all of it, the back included. In a game, this is how you shape pillars, barrels, bottles, arms and legs: select a ring, then scale or move it.",
+    "goal": {
+      "model": "urn",
+      "caption": "A tall urn with a lid, shaped from a plain round post by selecting loops and scaling them."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the lower half of the post. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A round post called Post appears, already selected and standing on the grid, with a flat cap lying on top of it.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "post",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the post, then press the full stop key on the numpad to fill the view with the post. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin lines, and they are much easier to hit from close by.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "post",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Keep the mouse over the post and press Tab to enter Edit Mode. Now you can see four lines that run round the post, between the bottom and the top. They were made for you, and you will cut your own in the loop cut lesson. A new file starts in vertex select, so every corner shows as a dot. No dots? Press 1 on the number row.",
+        "key": "Tab",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": []
+      },
+      {
+        "id": "s4",
+        "text": "Count the four lines from the floor up and click one dot on the second line. Only that one point is selected. It turns white, which is how Blender shows the part you clicked last. The picture here shows every selected part in orange. This line has 12 points, half of them at the back, so selecting it with plain clicks would take 12 careful ones.",
+        "key": "Left Click",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "point"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press 2 on the number row for edge select. The dots go away, and your point is no longer selected. Edge select keeps only whole edges, and one point is not an edge.",
+        "key": "2",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": []
+      },
+      {
+        "id": "s6",
+        "text": "Put the mouse on the second line from the floor, about halfway between two upright lines. Hold Alt and click. The whole line is highlighted, all the way round the post and at the back too. The edge you clicked is white, and the rest of the line has the highlight colour. This is an edge loop. Blender takes the edge nearest the mouse and follows it from edge to edge, right round the post. If a line from the floor to the top is highlighted instead, you were nearer an upright edge, so Alt-click again.",
+        "key": "Alt + Left Click",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "loop_low"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Hold Shift and Alt together and click the third line from the floor in the same way, between two upright lines. Now both loops are highlighted. Without Shift, the new loop would have replaced the first one. Don't Shift + Alt + Click a loop that is already selected, because that takes it out of the selection again.",
+        "key": "Shift + Alt + Left Click",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "loop_low",
+          "loop_high"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Keep the mouse over the viewport, a little way from the post, and press S. Move the mouse without clicking. Away from the middle of the post the loops get wider, and towards it they get narrower. Now type 1.3 and press Enter. Both loops are 1.3 times as wide, and the post has a belly. S scales in every direction from the middle of what is selected, so the two loops also moved a little apart. The rings above and below slope out to meet them.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "belly",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "loop_low",
+          "loop_high"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Press 3 on the number row for face select. Nothing is highlighted any more, because no face has all four of its edges in the two loops. The post keeps its new shape.",
+        "key": "3",
+        "model": "belly",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s10",
+        "text": "Find the top ring of the post, just under the cap. Put the mouse on one of its upright lines, about halfway up the ring, hold Alt and click. All 12 faces of the ring are highlighted. A ring of faces like this is called a face loop. In face select the loop runs across the edge you click, not along it. If a strip from the floor to the top is highlighted instead, you were nearer a flat line, so Alt-click again. If only a line is highlighted, you are still in edge select, so press 3 and Alt-click again.",
+        "key": "Alt + Left Click",
+        "model": "belly",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "neck"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.5 and press Enter. Shift + Z tells S to leave the height alone, so the ring is half as wide and still as tall as it was. This is the neck of the urn. S alone would have made the ring half as tall too.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "neck"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Press A. Everything is highlighted, the post and the cap. A selects all, which is handy when you want to change the whole mesh at once. For the next step it is too much.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "foot",
+          "low_ring",
+          "mid_ring",
+          "high_ring",
+          "neck",
+          "post_ends",
+          "cap"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Press Alt + A. Nothing is highlighted now. Make this a habit before you start a new selection, because some keys add to what is already selected. L, in the next step, is one of them.",
+        "key": "Alt + A",
+        "menu": "Select > None",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s14",
+        "text": "Put the mouse over the cap, on its thin rim or on its top, and press L. Don't click. The whole cap is highlighted, and the post is not. L selects everything that is joined to the face under the mouse. The cap only lies on the post. No edge joins the two, so they are two separate parts in one object.",
+        "key": "L",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "cap"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.6 and press Enter. The cap shrinks to a lid that fits the neck. Only the cap changed, because only the cap was selected. It still lies on the neck, because Shift + Z left its height alone.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "urn",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "cap"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Press Tab to go back to Object Mode. The highlight is gone. The urn and its lid are still one object, with one outline around both.",
+        "key": "Tab",
+        "model": "urn",
+        "mode": "object"
+      },
+      {
+        "id": "s17",
+        "text": "Keep the mouse over the viewport and press F2. Type Urn and press Enter. Your practice urn is finished. Now go to Your turn on this page and use the same keys to shape something else.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "urn",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "post",
+        "label": "Post",
+        "at": [
+          0.3416,
+          -0.3416,
+          0.2
+        ],
+        "also": [
+          [
+            0.125,
+            -0.4666,
+            0.2
+          ],
+          [
+            0.4666,
+            -0.125,
+            0.2
+          ]
+        ],
+        "models": [
+          "post"
+        ],
+        "faces": [
+          "foot",
+          "low_ring",
+          "mid_ring",
+          "high_ring",
+          "neck",
+          "post_ends"
+        ],
+        "how": "This is the starter post, 2 m tall and 1 m wide, with 12 flat sides. Four lines run round it. They were made for you, and you will cut your own in the loop cut lesson. The lines split the side into five rings of faces. Each line is an edge loop, and each ring is a face loop.",
+        "step": "s1"
+      },
+      {
+        "id": "cap",
+        "label": "Loose cap",
+        "at": [
+          0,
+          0,
+          2.12
+        ],
+        "also": [
+          [
+            0.3824,
+            -0.3824,
+            2.06
+          ],
+          [
+            0.14,
+            -0.5224,
+            2.06
+          ],
+          [
+            0.5224,
+            -0.14,
+            2.06
+          ],
+          [
+            0.2,
+            -0.2,
+            2.12
+          ]
+        ],
+        "models": [
+          "post",
+          "belly",
+          "necked"
+        ],
+        "faces": [
+          "cap"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Press Alt + A, so that nothing is selected.",
+            "keys": [
+              "Alt + A"
+            ],
+            "select": []
+          },
+          {
+            "text": "Put the mouse over the cap and press L. Don't click.",
+            "keys": [
+              "L"
+            ],
+            "select": [
+              "cap"
+            ],
+            "together": true,
+            "main": true
+          }
+        ],
+        "how": "The cap lies on the post but is not joined to it. No edge runs from one to the other, so they are two separate parts in one object. L selects everything that is joined to what is under the mouse, which here is the cap and nothing else. Ctrl + L is different. It does not look at the mouse. It grows what is already selected until the whole part is selected.",
+        "key": "L",
+        "step": "s14"
+      },
+      {
+        "id": "loop",
+        "label": "Edge loop",
+        "at": [
+          -0.125,
+          -0.4666,
+          0.8
+        ],
+        "also": [
+          [
+            0.125,
+            -0.4666,
+            0.8
+          ],
+          [
+            0.3416,
+            -0.3416,
+            0.8
+          ],
+          [
+            0.4666,
+            -0.125,
+            0.8
+          ],
+          [
+            -0.125,
+            -0.4666,
+            1.2
+          ],
+          [
+            0.125,
+            -0.4666,
+            1.2
+          ],
+          [
+            0.3416,
+            -0.3416,
+            1.2
+          ],
+          [
+            0.4666,
+            -0.125,
+            1.2
+          ]
+        ],
+        "models": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Hold Alt and click the second line from the floor, halfway between two upright lines.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "loop_low"
+            ],
+            "together": true,
+            "main": true
+          },
+          {
+            "text": "Hold Shift and Alt and click the third line to add it.",
+            "keys": [
+              "Shift + Alt + Click"
+            ],
+            "select": [
+              "loop_low",
+              "loop_high"
+            ],
+            "together": true
+          }
+        ],
+        "how": "An edge loop is a chain of edges that runs on from one edge to the next, here right round the post. Alt + Click takes the edge nearest the mouse and selects the whole chain it belongs to. So click on the line itself, halfway between two upright lines. Shift + Alt + Click adds another loop, or takes away one that is already selected.",
+        "key": "Alt + Left Click",
+        "step": "s6"
+      },
+      {
+        "id": "ring",
+        "label": "Face loop",
+        "at": [
+          0.3416,
+          -0.3416,
+          1.8
+        ],
+        "also": [
+          [
+            0.125,
+            -0.4666,
+            1.8
+          ],
+          [
+            0.4666,
+            -0.125,
+            1.8
+          ]
+        ],
+        "models": [
+          "post",
+          "belly"
+        ],
+        "faces": [
+          "neck"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Hold Alt and click an upright line of the top ring, about halfway up the ring.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "neck"
+            ],
+            "together": true,
+            "main": true
+          }
+        ],
+        "how": "In face select, Alt + Click selects a ring of faces. The ring runs across the edge nearest the mouse. So for a ring round the post you click an upright line, about halfway up the ring. Click a flat line instead and you get a strip from the floor to the top.",
+        "key": "Alt + Left Click",
+        "step": "s10"
+      },
+      {
+        "id": "belly",
+        "label": "Belly",
+        "at": [
+          0.444,
+          -0.444,
+          1
+        ],
+        "also": [
+          [
+            0.1624,
+            -0.6064,
+            1
+          ],
+          [
+            0.6064,
+            -0.1626,
+            1
+          ]
+        ],
+        "models": [
+          "belly",
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "mid_ring"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Hold Alt and click the second line from the floor, halfway between two upright lines.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "loop_low"
+            ],
+            "together": true
+          },
+          {
+            "text": "Hold Shift and Alt and click the third line to add it.",
+            "keys": [
+              "Shift + Alt + Click"
+            ],
+            "select": [
+              "loop_low",
+              "loop_high"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press S to scale, type 1.3 and press Enter.",
+            "keys": [
+              "S",
+              "1.3",
+              "Enter"
+            ],
+            "model": "belly",
+            "main": true
+          }
+        ],
+        "how": "Two edge loops were scaled to 1.3 times their size. S scales away from the middle of everything that is selected, so the loops grew wider and also moved a little apart. Typing the number is more exact than judging it with the mouse.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s8"
+      },
+      {
+        "id": "slope",
+        "label": "Sloping ring",
+        "at": [
+          0.3928,
+          -0.3928,
+          0.57
+        ],
+        "also": [
+          [
+            0.1438,
+            -0.5364,
+            0.57
+          ],
+          [
+            0.5364,
+            -0.1438,
+            0.57
+          ]
+        ],
+        "models": [
+          "belly",
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "low_ring"
+        ],
+        "how": "You never selected these faces. They share their upper points with the loop you scaled, so they stretch to follow it. That is why changing one loop reshapes the faces on both sides of it.",
+        "step": "s8"
+      },
+      {
+        "id": "shoulder",
+        "label": "Shoulder",
+        "at": [
+          0.3074,
+          -0.3074,
+          1.43
+        ],
+        "also": [
+          [
+            0.1124,
+            -0.4198,
+            1.43
+          ],
+          [
+            0.4198,
+            -0.1126,
+            1.43
+          ]
+        ],
+        "models": [
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "high_ring"
+        ],
+        "how": "These faces were not selected either. Their lower points belong to the belly and their upper points to the neck, so the ring slopes from one to the other.",
+        "step": "s11"
+      },
+      {
+        "id": "neck",
+        "label": "Neck",
+        "at": [
+          0.1708,
+          -0.1708,
+          1.8
+        ],
+        "also": [
+          [
+            0.0624,
+            -0.2332,
+            1.8
+          ],
+          [
+            0.2332,
+            -0.0626,
+            1.8
+          ]
+        ],
+        "models": [
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "neck"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Hold Alt and click an upright line of the top ring, about halfway up the ring.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "neck"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press S, then Shift + Z, type 0.5 and press Enter.",
+            "keys": [
+              "S",
+              "Shift + Z",
+              "0.5",
+              "Enter"
+            ],
+            "model": "only_neck",
+            "main": true
+          }
+        ],
+        "how": "The top ring of faces was scaled to half its width. Shift + Z after S leaves the height alone, so the neck got narrower and stayed as tall as it was.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s11"
+      },
+      {
+        "id": "lid",
+        "label": "Lid",
+        "at": [
+          0,
+          0,
+          2.12
+        ],
+        "also": [
+          [
+            0.2294,
+            -0.2294,
+            2.06
+          ],
+          [
+            0.084,
+            -0.3134,
+            2.06
+          ],
+          [
+            0.3134,
+            -0.084,
+            2.06
+          ],
+          [
+            0.12,
+            -0.12,
+            2.12
+          ]
+        ],
+        "models": [
+          "urn"
+        ],
+        "faces": [
+          "cap"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Press Alt + A, so that nothing is selected.",
+            "keys": [
+              "Alt + A"
+            ],
+            "select": []
+          },
+          {
+            "text": "Put the mouse over the cap and press L. Don't click.",
+            "keys": [
+              "L"
+            ],
+            "select": [
+              "cap"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press S, then Shift + Z, type 0.6 and press Enter.",
+            "keys": [
+              "S",
+              "Shift + Z",
+              "0.6",
+              "Enter"
+            ],
+            "model": "only_lid",
+            "main": true
+          }
+        ],
+        "how": "The lid is the loose cap, scaled to 0.6 times its width. Only the cap was selected, so nothing under it moved. Shift + Z left its height alone, so it did not lift off.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s15"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The wrong loop is highlighted: a line or a strip from the floor to the top, not one that runs round the post.",
+        "fix": "Blender goes by the edge nearest the mouse. In edge select the loop runs along that edge, so click on the flat line itself, halfway between two upright lines. In face select the ring runs across that edge, so click on an upright line, about halfway up the ring. Hold Alt and click again. The new loop replaces the wrong one."
+      },
+      {
+        "problem": "You wanted to add a second loop, but a loop that was selected went back to normal.",
+        "fix": "Shift + Alt + Click adds a loop that is not selected and takes away one that is. Shift + Alt + Click the same loop once more to get it back."
+      },
+      {
+        "problem": "Alt + Click selects nothing, and dragging with Alt held turns the view.",
+        "fix": "Emulate 3 Button Mouse is switched on, and it uses Alt + Click in place of the middle mouse button. In edge select, double-click a line to select its loop. In face select, double-click an upright line to get the ring. Hold Shift while you double-click to add another loop. If your mouse has a middle button, you can switch the option off in Edit > Preferences > Input, under Mouse."
+      },
+      {
+        "problem": "On Linux, Alt + Click moves the whole Blender window, or does nothing.",
+        "fix": "Your desktop uses Alt + Click itself. In the desktop's settings, change the key for moving windows from Alt to Super, the Windows key. Until then, use the menus. For a line, press 2, click one edge of it and choose Select > Select Loops > Edge Loops. For a ring of faces, press 2, click one upright edge of the ring, choose Select > Select Loops > Edge Rings and press Ctrl + 3."
+      },
+      {
+        "problem": "After S the selection grew huge, only got lower, or looks wrong in some other way. You may have typed 5 for 0.5, or pressed Z without Shift.",
+        "fix": "If the selection still follows the mouse, S is still running. Press Esc or right-click, and everything goes back. If you already pressed Enter or clicked, press Ctrl + Z once. Your loop is still selected, so press S and try again. A number below 1 makes things smaller."
+      },
+      {
+        "problem": "After S the rings above and below changed size too, though you selected only one ring.",
+        "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
+      },
+      {
+        "problem": "When you scale, the loop slides to one side or sinks towards the floor.",
+        "fix": "The pivot was changed. Press Esc or Ctrl + Z first. Then press the full stop key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the viewport header. S then scales from the middle of what is selected again."
+      },
+      {
+        "problem": "You pressed L and the post is highlighted too, or something you selected earlier is still highlighted.",
+        "fix": "L goes by where the mouse is, and it adds to what is already selected. Press Alt + A to select nothing. Put the mouse over the cap itself, on its rim or its top, and press L again."
+      },
+      {
+        "problem": "You clicked the faces of a ring one by one. After S the front is pushed in and the back is not, so the ring check in Your turn fails.",
+        "fix": "Press Ctrl + Z until the post is straight again. Then hold Alt and click an upright line of the ring. That selects all 12 faces, also the ones at the back that you can't click."
+      },
+      {
+        "problem": "You pressed S in Object Mode, so the whole post changed size and its scale is no longer 1. The scale check in Your turn fails.",
+        "fix": "If you only wanted to shape one ring, press Ctrl + Z, press Tab to enter Edit Mode and select the ring first. If you want to keep the new size, press Ctrl + A in Object Mode and choose Scale (Object > Apply > Scale). The model keeps its size and its scale goes back to 1."
+      },
+      {
+        "problem": "You kept an earlier pillar, so Blender named the new one Pillar.001 and the checker still looked at the old one.",
+        "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
+      }
+    ],
+    "exercise": "Now shape a pillar, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the lower half of the post. Load a fresh starter post from the Blearn tab. Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it will slope in to meet it. Leave the top and the bottom of the post as wide as they are. The narrow part needs a wider part above it and below it, so the top ring and the bottom ring don't count. Any other single ring does. Name the object Pillar. Then press Check my work, and press Send to site when every check passes.",
+    "exerciseModel": "pillar",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Pillar exists",
+        "name": "Pillar",
+        "hint": "In Object Mode, click your pillar, press F2, type Pillar with a capital P and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Scale is applied",
+        "name": "Pillar",
+        "hint": "The whole object was scaled in Object Mode. Click the pillar and choose Object > Apply > Scale (Ctrl + A, then Scale). The pillar keeps its size. To shape one ring, press S in Edit Mode with only that ring selected."
+      },
+      {
+        "rule": "narrow_rings",
+        "label": "One ring is narrower than the parts above and below it",
+        "name": "Pillar",
+        "count": 1,
+        "at_most": 0.75,
+        "hint": "If the ring is only a little narrower, select all of it again and scale it in further. If not, start the shape again. Is the selection still following the mouse? Then press Esc first. Press Ctrl + Z until the post is straight again. In Edit Mode, press 3 for face select. Pick the middle ring, not the one under the cap. Hold Alt and click one of its upright lines, about halfway up the ring. The whole ring must be highlighted, all the way round, and nothing else. Press S, then Shift + Z, type 0.5 and press Enter. A number above 1 makes the ring wider, and 0 squeezes it shut. Ctrl + Z can also take back the name, so look at it again before you check."
+      }
+    ],
+    "hints": [
+      "The middle of the post is one ring of 12 faces, and half of them are at the back. You don't have to click them one by one. One click with Alt held selects the whole ring.",
+      "Work in Edit Mode with face select on. Alt + Click selects the ring that runs across the edge nearest the mouse. For a ring round the post, that is an upright line, so click one about halfway up the middle ring. Then S changes its size, and a number below 1 makes it narrower.",
+      "Move the mouse over the post and press Tab, then 3. Hold Alt and click an upright line of the middle ring, about halfway up the ring. Press S, then Shift + Z, type 0.5 and press Enter. Press Tab, then press F2 and name it Pillar."
+    ],
+    "cards": [
+      {
+        "q": "Select a whole edge loop, or in face select a whole ring of faces",
+        "a": "Alt + Left Click"
+      },
+      {
+        "q": "Add another loop to the selection",
+        "a": "Shift + Alt + Left Click. On a loop that is already selected, it takes the loop away."
+      },
+      {
+        "q": "In face select, which line do you Alt-click to get a ring round a post?",
+        "a": "An upright one. The ring runs across the edge nearest the mouse."
+      },
+      {
+        "q": "Select everything that is joined to the part under the mouse",
+        "a": "L, without clicking"
+      },
+      {
+        "q": "What is the difference between L and Ctrl + L?",
+        "a": "L goes by the mouse. Ctrl + L grows what is already selected to the whole part."
+      },
+      {
+        "q": "Select all, and select nothing",
+        "a": "A, and Alt + A"
+      },
+      {
+        "q": "Scale what is selected",
+        "a": "S, then move the mouse or type a number, then Enter"
+      },
+      {
+        "q": "Make a ring narrower without making it shorter",
+        "a": "S, then Shift + Z, then a number below 1"
+      },
+      {
+        "q": "Alt + Click does nothing because Emulate 3 Button Mouse is on. How do you select a loop?",
+        "a": "Double-click the line. In face select, double-click an upright line to get the ring. Shift + double-click adds another loop."
+      }
+    ]
+  },
+  {
     "id": "2-03-extrude",
     "level": 2,
     "order": 3,
