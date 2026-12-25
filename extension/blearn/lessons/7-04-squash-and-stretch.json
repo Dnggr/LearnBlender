@@ -1,0 +1,341 @@
+{
+  "id": "7-04-squash-and-stretch",
+  "level": 7,
+  "order": 4,
+  "title": "Squash and stretch: things that feel alive",
+  "manual": "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/scale.html",
+  "why": "A stiff thing that goes up and down looks like a lift. A thing that crouches, gets long and lands flat looks alive. Slimes, coins, balls and buttons in games all use this, and it needs only one object and its scale.",
+  "goal": {
+    "model": "rest",
+    "caption": "A slime that hops in place, 36 frames long. It crouches, flies and lands flat.",
+    "clip": "sharp"
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click the slime and set End to 36. Its origin is at the bottom, on the floor. So when you scale it, its feet stay where they are. At frame 1, press I with the mouse over the viewport.",
+      "key": "I",
+      "menu": "Object > Animation > Insert Keyframe",
+      "model": "rest",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime"
+    },
+    {
+      "id": "s2",
+      "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Press S, then Z, 0.7 and Enter. Now the slime is smaller, and that looks wrong: a soft body keeps its size, so it gets wider when it gets flat. Press S, then Shift + Z, 1.2 and Enter. Shift + Z means all directions but Z. Press I.",
+      "key": "S, Shift + Z",
+      "menu": "Object > Transform > Scale",
+      "model": "crouch",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime"
+    },
+    {
+      "id": "s3",
+      "text": "At frame 10 it leaves the floor. It is long now, because it is fast. Go to frame 10. Press Alt + S, and it has its real size again. Press S, Z, 1.25 and Enter. Then press S, Shift + Z, 0.9 and Enter. Press I. This is called stretch, and the crouch was squash.",
+      "key": "Alt + S, S",
+      "menu": "Object > Clear > Scale",
+      "model": "stretch",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime"
+    },
+    {
+      "id": "s4",
+      "text": "At the top it is slow, so it has its normal form. Go to frame 17. Press Alt + S. Press G, Z, 1.5 and Enter. Press I. Now drag the playhead from frame 1 to 17. You see the whole jump.",
+      "key": "G, Z",
+      "menu": "Object > Transform > Move",
+      "model": "high",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime"
+    },
+    {
+      "id": "s5",
+      "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. That is the moment when the slime touches the floor.",
+      "key": "Shift + D",
+      "model": "stretch",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime"
+    },
+    {
+      "id": "s6",
+      "text": "Two frames later the floor has stopped it, and it gets really flat. Go to frame 26. Press Alt + S. Press S, Z, 0.6 and Enter. Then press S, Shift + Z, 1.3 and Enter. Press I. The harder the landing, the flatter the pose.",
+      "key": "S, Shift + Z",
+      "menu": "Object > Transform > Scale",
+      "model": "splat",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime"
+    },
+    {
+      "id": "s7",
+      "text": "Jelly swings back. Go to frame 31. Press Alt + S. Press S, Z, 1.1 and Enter. Then press S, Shift + Z, 0.95 and Enter. Press I. For the end, copy the diamond at frame 1 with Shift + D, 36 and Enter. It lands at frame 37, and the loop is closed.",
+      "key": "Alt + S, S",
+      "menu": "Object > Clear > Scale",
+      "model": "over",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime"
+    },
+    {
+      "id": "s8",
+      "text": "Play it. The slime hops, but it is slow at the floor, as if it were in water. You know why from the last lesson. Hold the mouse over the Timeline and press Ctrl + Tab. Open Object Transforms in the list with its small arrow, and click Z Location. Press Shift + H with the mouse over the curves, then Home. The curve is flat at frame 10 and at frame 24.",
+      "key": "Ctrl + Tab, Shift + H",
+      "model": "rest",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime",
+      "clip": "hop",
+      "graph": true
+    },
+    {
+      "id": "s9",
+      "text": "Click the keyframe at frame 10. Hold Shift and click the one at frame 24. Press V and choose Vector. Now the curve has two sharp corners. The slime leaves the floor at once, hangs at the top for a moment, and comes down faster and faster.",
+      "key": "V",
+      "menu": "Key > Handle Type > Vector",
+      "model": "rest",
+      "mode": "object",
+      "select": ["slime"],
+      "active": "slime",
+      "clip": "sharp",
+      "graph": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "body",
+      "label": "Body",
+      "at": [0.4894, -0.2825, 0.4],
+      "models": ["rest"],
+      "how": "One object, and only Location Z and Scale have a reason to change. Flat means wide, and long means thin. The body never gets larger or smaller.",
+      "faces": ["slime"],
+      "step": "s2",
+      "make": [
+        {
+          "text": "At frame 7, make it lower. Now it looks smaller.",
+          "keys": ["S", "Z", "0.7", "Enter"],
+          "model": "low",
+          "mode": "object",
+          "select": ["slime"],
+          "active": "slime"
+        },
+        {
+          "text": "Make it wider in the other two directions. Now it looks pressed.",
+          "keys": ["S", "Shift + Z", "1.2", "Enter"],
+          "model": "crouch",
+          "mode": "object",
+          "select": ["slime"],
+          "active": "slime",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "eyes",
+      "label": "Eyes",
+      "at": [0.15, -0.5993, 0.36],
+      "models": ["rest"],
+      "how": "The eyes are another object. It is a child of the body, so it moves and gets flat with it. You need no keyframes for it.",
+      "faces": ["eyes"],
+      "step": "s1"
+    },
+    {
+      "id": "flat",
+      "label": "Landing",
+      "at": [0.0, -0.5525, 0.366],
+      "models": ["splat"],
+      "how": "The flattest pose of all. It comes two frames after the slime touches the floor.",
+      "key": "S, Shift + Z",
+      "menu": "Object > Transform > Scale",
+      "faces": ["slime"],
+      "step": "s6"
+    },
+    {
+      "id": "crouched",
+      "label": "Crouch",
+      "at": [0.339, -0.5872, 0.28],
+      "models": ["crouch"],
+      "how": "The pose before the jump. Without it, the slime looks as if somebody pulls it up.",
+      "key": "S, Shift + Z",
+      "menu": "Object > Transform > Scale",
+      "faces": ["slime"],
+      "step": "s2"
+    },
+    {
+      "id": "long",
+      "label": "Long body",
+      "at": [0.4404, -0.2543, 0.5],
+      "models": ["stretch"],
+      "how": "Fast things look longer. Use it only while it moves fast: at frame 10 and at frame 24.",
+      "key": "S, Shift + Z",
+      "menu": "Object > Transform > Scale",
+      "faces": ["slime"],
+      "step": "s3"
+    },
+    {
+      "id": "top",
+      "label": "Top of the jump",
+      "at": [0.4894, -0.2825, 1.9],
+      "models": ["high"],
+      "how": "For a moment it stands still in the air. Its form is normal here.",
+      "key": "G, Z",
+      "menu": "Object > Transform > Move",
+      "faces": ["slime"],
+      "step": "s4"
+    },
+    {
+      "id": "swing",
+      "label": "Swing back",
+      "at": [0.4649, -0.2684, 0.44],
+      "models": ["over"],
+      "how": "A little too high, and then it is at rest. That makes it look like jelly and not like stone.",
+      "key": "S, Shift + Z",
+      "menu": "Object > Transform > Scale",
+      "faces": ["slime"],
+      "step": "s7"
+    }
+  ],
+  "exerciseModel": "pumpkin",
+  "exerciseClip": "pumpkin",
+  "exerciseFromNothing": true,
+  "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough, but its origin must be at the bottom. Give it the name Pumpkin. Use the frames of the slime: it crouches at 7, leaves the floor at 10, is at least 0.5 m high at 17, touches the floor at 24 and is flat at 26. At 37 it is as in frame 1. Between 26 and 37 you decide. It must leave the floor fast and land fast. Set End so that the loop has no double picture. When you are done, press Check my work.",
+  "mistakes": [
+    {
+      "problem": "It gets flat from both sides, and its feet leave the floor.",
+      "fix": "The origin is in the middle. Before you start, go to frame 1 and select the lowest faces in Edit Mode. Press Shift + S and choose Cursor to Selected. In Object Mode use Object > Set Origin > Origin to 3D Cursor. Then make the keyframes again."
+    },
+    {
+      "problem": "It looks as if it shrinks and grows.",
+      "fix": "You changed only Z. Each time it gets lower, make it wider with S and Shift + Z. For 0.7 use 1.2, and for 1.25 use 0.9."
+    },
+    {
+      "problem": "The pose is gone when you go to another frame.",
+      "fix": "You did not press I. Press it after each pose, before you move the playhead."
+    },
+    {
+      "problem": "The new pose is much too flat.",
+      "fix": "Scale works on what is there. Press Alt + S first, so that you start from the real size."
+    },
+    {
+      "problem": "Alt + S gives it a wrong size.",
+      "fix": "Its scale was not 1 when you began. At frame 1, delete the keyframes, set the size and press Ctrl + A > Scale. Then begin again."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "keys_at",
+      "label": "There is a keyframe at frame 1, 7, 10, 17, 24, 26 and 37",
+      "object": "Pumpkin",
+      "frames": [1, 7, 10, 17, 24, 26, 37],
+      "hint": "Go to each of these frames, make the pose and press I."
+    },
+    {
+      "rule": "squash",
+      "label": "It crouches at frame 7",
+      "object": "Pumpkin",
+      "frame": 7,
+      "at_most": 0.85,
+      "hint": "At frame 7: Scale Z 0.7, Scale X and Y 1.2. Then press I."
+    },
+    {
+      "rule": "squash",
+      "label": "It is long when it leaves the floor",
+      "object": "Pumpkin",
+      "frame": 10,
+      "at_least": 1.1,
+      "hint": "At frame 10: Scale Z 1.25, Scale X and Y 0.9. Then press I."
+    },
+    {
+      "rule": "jump",
+      "label": "It leaves the floor fast and lands fast, 0.5 m high",
+      "object": "Pumpkin",
+      "frames": [10, 17, 24],
+      "least": 0.5,
+      "hint": "Make Location Z higher at frame 17. In the Graph Editor, select the keyframes of Z Location at frame 10 and 24, press V and choose Vector."
+    },
+    {
+      "rule": "squash",
+      "label": "It is long when it lands",
+      "object": "Pumpkin",
+      "frame": 24,
+      "at_least": 1.1,
+      "hint": "Copy the keyframe at frame 10 to frame 24, with Shift + D and 14."
+    },
+    {
+      "rule": "squash",
+      "label": "It lands flat",
+      "object": "Pumpkin",
+      "frame": 26,
+      "at_most": 0.75,
+      "hint": "At frame 26: Scale Z 0.6, Scale X and Y 1.3. Then press I."
+    },
+    {
+      "rule": "loops",
+      "label": "It ends as it began",
+      "object": "Pumpkin",
+      "first": 1,
+      "last": 37,
+      "hint": "Copy the keyframe at frame 1 to frame 37, with Shift + D and 36."
+    },
+    {
+      "rule": "frame_range",
+      "label": "The loop has no double picture",
+      "start": 1,
+      "end": 36,
+      "hint": "Frame 37 is the same picture as frame 1. Set Start to 1 and End to 36."
+    }
+  ],
+  "hints": [
+    "Do it in the order of the lesson: first all poses with I, then the copies in the Timeline, and at last the two sharp corners in the Graph Editor.",
+    "For the pumpkin, add a UV sphere and press S, Z, 0.8. Put its lowest point on the floor. Set the origin there with the 3D cursor, and press Ctrl + A > Scale. Now its scale is 1.",
+    "Press N and open the Item tab. There you can type all numbers. For each pose: Scale X and Y, Scale Z, and at frame 17 Location Z. Hold the mouse over the viewport and press I."
+  ],
+  "selfCheck": [
+    {
+      "ask": "Can you see at frame 7 that it will jump?",
+      "fix": "Make the crouch deeper, or hold it longer: move the keyframe at frame 7 to frame 6 and copy it to frame 8. Bring it back to 7 for the check."
+    },
+    {
+      "ask": "Does it feel heavy or light?",
+      "fix": "For more weight, make the landing flatter. For less weight, make the jump higher."
+    },
+    {
+      "ask": "Do its feet stay on the floor when it is flat?",
+      "fix": "If not, the origin is not at the bottom. See the first of the common mistakes."
+    },
+    {
+      "ask": "Does it swing back a little after the landing?",
+      "fix": "Add a pose at frame 31 that is a little too high: Scale Z 1.1, Scale X and Y 0.95."
+    }
+  ],
+  "cards": [
+    {
+      "q": "What do you change when an object gets flatter?",
+      "a": "It must get wider too, so that it does not look smaller"
+    },
+    {
+      "q": "How do you scale in X and Y, but not in Z?",
+      "a": "Press S, then Shift + Z"
+    },
+    {
+      "q": "What does Alt + S do in Object Mode?",
+      "a": "It sets the scale back to 1"
+    },
+    {
+      "q": "When is a jumping thing long, and when is it flat?",
+      "a": "Long while it is fast, flat before the jump and after the landing"
+    },
+    {
+      "q": "Where must the origin be for squash and stretch?",
+      "a": "At the bottom, so that the feet stay on the floor"
+    },
+    {
+      "q": "What makes a jump look as if it were in water?",
+      "a": "Soft curves at the floor. The keyframes there need Vector handles"
+    }
+  ]
+}

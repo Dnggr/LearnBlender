@@ -214,7 +214,51 @@ def soft_ends(context, object: str, frames: list[int], action: str | None = None
     return OK
 
 
+def squash(context, object: str, frame: int, at_most: float | None = None, at_least: float | None = None, action: str | None = None) -> Result:
+    """How high the object is at a frame, in parts of its real height. What it loses in height it must gain in width, and the other way round."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    curves = [animation.curve("scale", axis) for axis in AXES]
+    if not any(curves):
+        return False, f'"{object}" has no Scale keyframes'
+    x, y, z = (curve.evaluate(frame) if curve else 1 for curve in curves)
+    if at_most is not None and z > at_most + SAME:
+        return False, f"Scale Z is {z:.2f} at frame {frame}, needs {at_most:g} or less"
+    if at_least is not None and z < at_least - SAME:
+        return False, f"Scale Z is {z:.2f} at frame {frame}, needs {at_least:g} or more"
+    if not 0.8 <= x * y * z <= 1.25:
+        return False, f"At frame {frame} it is {'larger' if x * y * z > 1 else 'smaller'} than before, because Scale X and Y are {x:.2f} and {y:.2f}"
+    return OK
+
+
+def jump(context, object: str, frames: list[int], least: float, action: str | None = None) -> Result:
+    """A jump from the first frame over the top to the last: high enough, fast where it leaves the floor and fast where it lands."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    first, top, last = frames
+    curve = animation.curve("location", "Z")
+    height = min(curve.evaluate(top) - curve.evaluate(first), curve.evaluate(top) - curve.evaluate(last)) if curve else 0
+    if height < least - SAME:
+        return False, f"It is {height:.2f} m above the floor at frame {top}, needs {least:g} m or more"
+    # Thrown things are slow only at the top. At the floor they are faster than on average.
+    slow = [
+        frame
+        for frame, moved, average in (
+            (first, curve.evaluate(first + 1) - curve.evaluate(first), (curve.evaluate(top) - curve.evaluate(first)) / (top - first)),
+            (last, curve.evaluate(last - 1) - curve.evaluate(last), (curve.evaluate(top) - curve.evaluate(last)) / (last - top)),
+        )
+        if moved < average * 0.9
+    ]
+    if slow:
+        return False, f"It is slow at the floor at frame {_numbers(slow)}, as if it were in water"
+    return OK
+
+
 ANIMATION_RULES = {
+    "squash": squash,
+    "jump": jump,
     "spins_evenly": spins_evenly,
     "soft_ends": soft_ends,
     "travels": travels,

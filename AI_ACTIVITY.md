@@ -575,3 +575,4 @@ Tested:
 - Lesson 7-01, keyframes: a crystal floats up and down. The exercise is a platform that travels to the other side and back.
 - Lesson 7-02, timing: a chest that bursts open, waits and slams shut. The exercise is a trap with spikes.
 - Lesson 7-03, the Graph Editor: a coin that spins evenly and hops. The page now draws the curve with its handles. Two new checks: does it spin evenly, and does it start and stop softly. The exercise is a saw trap. Blender folds the list of curves, so the steps say how to open it.
+- Lesson 7-04, squash and stretch: a slime crouches, jumps and lands flat. Two new checks: does it keep its size when it gets flat, and is the jump fast at the floor. The exercise is a pumpkin that hops.

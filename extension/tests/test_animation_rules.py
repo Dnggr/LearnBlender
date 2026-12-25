@@ -135,6 +135,37 @@ class AnimationRuleTests(unittest.TestCase):
             curve.keyframe_points[0].interpolation = "LINEAR"
         self.check("soft_ends", "It starts or stops hard at frame 1, 49", **ends)
 
+    def test_squash(self):
+        obj = platform()
+        flat = {"object": NAME, "frame": 7, "at_most": 0.8}
+        key(obj, 1, location=(0, 0, 0))
+        self.check("squash", '"Platform" has no Scale keyframes', **flat)
+        key(obj, 1, scale=(1, 1, 1))
+        self.check("squash", "Scale Z is 1.00 at frame 7, needs 0.8 or less", **flat)
+        key(obj, 7, scale=(1, 1, 0.7))
+        self.check("squash", "At frame 7 it is smaller than before, because Scale X and Y are 1.00 and 1.00", **flat)
+        key(obj, 7, scale=(1.2, 1.2, 0.7))
+        self.check("squash", **flat)
+        self.check("squash", "Scale Z is 0.70 at frame 7, needs 1.1 or more", object=NAME, frame=7, at_least=1.1)
+        key(obj, 7, scale=(1.2, 1.2, 1.2))
+        self.check("squash", "At frame 7 it is larger than before, because Scale X and Y are 1.20 and 1.20", object=NAME, frame=7, at_least=1.1)
+
+    def test_jump(self):
+        obj = platform()
+        hop = {"object": NAME, "frames": [10, 17, 24], "least": 1}
+        key(obj, 1, scale=(1, 1, 1))
+        self.check("jump", "It is 0.00 m above the floor at frame 17, needs 1 m or more", **hop)
+        for frame, height in ((1, 0), (10, 0), (17, 1.5), (24, 0), (37, 0)):
+            key(obj, frame, location=(0, 0, height))
+        self.check("jump", "It is slow at the floor at frame 10, 24, as if it were in water", **hop)
+        curve = next(curve for curve in curves(obj) if curve.data_path == "location" and curve.array_index == 2)
+        curve.keyframe_points[1].handle_right_type = "VECTOR"
+        curve.update()
+        self.check("jump", "It is slow at the floor at frame 24, as if it were in water", **hop)
+        curve.keyframe_points[3].handle_left_type = "VECTOR"
+        curve.update()
+        self.check("jump", **hop)
+
 
 def curves(obj):
     data = obj.animation_data

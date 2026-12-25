@@ -25,7 +25,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons.
 
-Lessons (45 in all now; levels 1 and 2 are complete):
+Lessons (46 in all now; levels 1 and 2 are complete):
 
 - [x] Lesson 1-01, look around the 3D viewport, 22 steps
 - [x] Lesson 1-04, collections and the Outliner, 23 steps
@@ -38,6 +38,7 @@ Lessons (45 in all now; levels 1 and 2 are complete):
 - [x] Lesson 3-03, seams and UV unwrap, 31 steps
 - [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
+- [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
 
 Viewer:
 
@@ -458,5 +459,12 @@ Lesson 7-03, Graph Editor:
 - [ ] The arrow in front of Object Transforms opens the list, and Shift + H hides the other curves
 - [ ] V > Vector at frame 1 and 49 gives the sharp corners of the picture
 - [ ] A saw made by hand passes 7 of 7
+
+Lesson 7-04, squash and stretch:
+
+- [ ] Alt + S, then S, Z and S, Shift + Z give the poses of the pictures
+- [ ] Shift + D and 14 over the Timeline copies the pose at frame 10 to frame 24
+- [ ] Vector at frame 10 and 24 makes the jump fast at the floor
+- [ ] A pumpkin made by hand passes 8 of 8
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.
