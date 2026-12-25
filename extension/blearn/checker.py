@@ -1,7 +1,6 @@
 """Runs the checks of one lesson against the current scene."""
 
-from .rules import RULES, Result, no_file_to_judge, not_a_mesh
-from .rules import RULES, Result, no_collection, not_a_mesh
+from .rules import RULES, Result, no_collection, no_file_to_judge, not_a_mesh
 
 # Every other key in a check is a keyword argument for its rule.
 NOT_ARGUMENTS = {"rule", "label", "hint"}
@@ -40,7 +39,6 @@ def _hint(context, check: dict) -> str:
     if no_file_to_judge(context, check):
         # The same for a check about a file that is not there to look at.
         return ""
-    if check["rule"] != "object_exists":
     if check["rule"] not in ABOUT_A_NAME:
         # `other` is the object that a rule compares `name` with, and `names` is a list of them.
         names = [check[key] for key in ("name", "other") if key in check]

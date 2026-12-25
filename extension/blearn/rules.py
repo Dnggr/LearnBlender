@@ -3532,37 +3532,6 @@ def collections_shown(context, collections: list[str]) -> Result:
 
 def no_parents(context, names: list[str]) -> Result:
     """None of these objects may be the child of another object, as a drop on an object in the Outliner makes it."""
-# A pile of several named objects, for the project of level 1. `each` runs a rule above on every
-# object of a list, so a pile of six needs one line in the panel and not six.
-
-
-def objects_named(context, wanted: list[str]) -> Result:
-    """Every one of these names must be on a mesh object of the scene.
-
-    It says what object_exists says about the first one that is missing, and lists the rest.
-    """
-    problems = {name: detail for name in wanted if (detail := object_exists(context, name, mesh=True)[1])}
-    if not problems:
-        return OK
-    first, *others = problems
-    return False, problems[first] + (f". Also missing: {_quoted(others)}" if others else "")
-
-
-def each(context, names: list[str], check: str, **arguments) -> Result:
-    """The rule named `check` must pass for every one of these objects. Up to two problems are named."""
-    problems = []
-    for name in names:
-        ok, detail = RULES[check](context, name=name, **arguments)
-        if not ok:
-            problems.append(detail if f'"{name}"' in detail else f'"{name}": {detail}')
-    if not problems:
-        return OK
-    more = len(problems) - 2
-    return False, ". ".join(problems[:2]) + (f". And {more} more" if more > 0 else "")
-
-
-def own_meshes(context, names: list[str]) -> Result:
-    """None of these objects may share its mesh with another object of the scene, as a copy made with Alt + D does."""
     for name in names:
         problem = not_a_mesh(context, name)
         if problem:
@@ -3659,6 +3628,43 @@ def _listed(names: list[str]) -> str:
     """Names in quotes, as "A", "B" and "C"."""
     quoted = [f'"{name}"' for name in names]
     return quoted[0] if len(quoted) == 1 else ", ".join(quoted[:-1]) + f" and {quoted[-1]}"
+
+
+# A pile of several named objects, for the project of level 1. `each` runs a rule above on every
+# object of a list, so a pile of six needs one line in the panel and not six.
+
+
+def objects_named(context, wanted: list[str]) -> Result:
+    """Every one of these names must be on a mesh object of the scene.
+
+    It says what object_exists says about the first one that is missing, and lists the rest.
+    """
+    problems = {name: detail for name in wanted if (detail := object_exists(context, name, mesh=True)[1])}
+    if not problems:
+        return OK
+    first, *others = problems
+    return False, problems[first] + (f". Also missing: {_quoted(others)}" if others else "")
+
+
+def each(context, names: list[str], check: str, **arguments) -> Result:
+    """The rule named `check` must pass for every one of these objects. Up to two problems are named."""
+    problems = []
+    for name in names:
+        ok, detail = RULES[check](context, name=name, **arguments)
+        if not ok:
+            problems.append(detail if f'"{name}"' in detail else f'"{name}": {detail}')
+    if not problems:
+        return OK
+    more = len(problems) - 2
+    return False, ". ".join(problems[:2]) + (f". And {more} more" if more > 0 else "")
+
+
+def own_meshes(context, names: list[str]) -> Result:
+    """None of these objects may share its mesh with another object of the scene, as a copy made with Alt + D does."""
+    for name in names:
+        problem = not_a_mesh(context, name)
+        if problem:
+            return False, problem
     objects = context.scene.objects
     for name in reversed(names):
         # The later one of two in the list is called the copy. Nothing in the file tells which it is.
