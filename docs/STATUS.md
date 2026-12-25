@@ -67,9 +67,9 @@ Text and checkers:
 
 ## On branch `claude/peaceful-tesla-30c405`, not on main yet
 
-Made on 2026-12-25, on top of the work above. 68 root tests, 995 web tests and 773 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
+Made on 2026-12-25, on top of the work above. 68 root tests, 1012 web tests and 781 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
 
-Lessons (33 in all now; levels 1 to 4 are complete, level 5 is begun):
+Lessons (34 in all now; levels 1 to 4 are complete, level 5 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -84,6 +84,7 @@ Lessons (33 in all now; levels 1 to 4 are complete, level 5 is begun):
 - [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 14 steps, 9 checks
 - [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 9 steps, 6 checks
 - [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
+- [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
 
 Viewer:
 
@@ -362,5 +363,12 @@ Lesson 5-05, a hand from one cube:
 - [ ] I, I, then a number insets each face by itself
 - [ ] After the turn with R, E moves the thumb along the way its end looks
 - [ ] A glove made by hand passes 10 of 10
+
+Lesson 5-06, a face that can move:
+
+- [ ] Shift + Alt + S, then 0.7, rounds the block (To Sphere)
+- [ ] With X-ray on, a box round the lowest line takes the points at the back too
+- [ ] Alt + E has Extrude Faces Along Normals, and both ears grow outward
+- [ ] An ogre made by hand passes 11 of 11
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

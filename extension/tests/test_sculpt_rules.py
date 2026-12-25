@@ -59,6 +59,29 @@ def tube(name="Tube", radius=0.5, sides=8, levels=3, high=1.0, cut=0):
     return obj
 
 
+def panel():
+    """An upright board of 5 by 5 faces, 1 m high, that looks to the front."""
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=5, y_subdivisions=5, size=1, location=(0, 0, 0.5), rotation=(math.pi / 2, 0, 0))
+    obj = bpy.context.object
+    obj.name = "Panel"
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return obj
+
+
+def inset(obj, test, times):
+    """Inset the faces whose middle passes the test, all together."""
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_mode(type="FACE")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for face in obj.data.polygons:
+        face.select = test(face.center)
+    bpy.ops.object.mode_set(mode="EDIT")
+    for _ in range(times):
+        bpy.ops.mesh.inset(thickness=0.03)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def trousers(gap=0.2, sides=(-1, 1)):
     """2 high: a box 1 wide on top of legs with a gap between them."""
     bm = bmesh.new()
@@ -229,6 +252,30 @@ class SculptRules(unittest.TestCase):
         self.assertEqual(rules.rings_between(bpy.context, "Ten", 0.2, 0.8, 3), rules.OK)
         tube(name="Cut", levels=5, cut=32)
         self.assertEqual(rules.rings_between(bpy.context, "Cut", 0.2, 0.8, 3), rules.OK)
+
+    def test_rings_round_counts_insets(self):
+        obj = panel()
+        ask = lambda count=2: rules.rings_round(bpy.context, "Panel", [-0.1, 0.1], [0.4, 0.6], count)
+        self.assertEqual(ask(), (False, "There are 0 closed rings of faces there, needs 2"))
+        inset(obj, lambda at: abs(at.x) < 0.1 and abs(at.z - 0.5) < 0.1, 1)
+        self.assertEqual(ask(), (False, "There is 1 closed ring of faces there, needs 2"))
+        inset(obj, lambda at: abs(at.x) < 0.1 and abs(at.z - 0.5) < 0.09, 1)
+        self.assertEqual(ask(), rules.OK)
+
+    def test_rings_round_a_row_of_faces(self):
+        obj = panel()
+        inset(obj, lambda at: abs(at.x) < 0.3 and abs(at.z - 0.5) < 0.1, 2)
+        self.assertEqual(rules.rings_round(bpy.context, "Panel", [-0.02, 0.02], [0.45, 0.55], 2), rules.OK)
+        self.assertFalse(rules.rings_round(bpy.context, "Panel", [-0.02, 0.02], [0.8, 0.9], 1)[0])
+
+    def test_rings_round_needs_four_corners(self):
+        obj = panel()
+        inset(obj, lambda at: abs(at.x) < 0.1 and abs(at.z - 0.5) < 0.1, 2)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.quads_convert_to_tris()
+        self.assertFalse(rules.rings_round(bpy.context, "Panel", [-0.1, 0.1], [0.4, 0.6], 1)[0])
+        bpy.ops.object.mode_set(mode="OBJECT")
 
     def test_all_of_them_work_in_sculpt_mode_and_edit_mode(self):
         obj = clay(nose(0.5))

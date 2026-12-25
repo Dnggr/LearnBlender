@@ -537,8 +537,9 @@ Tested:
 - Lesson 5-03, blockout: a person of 1.8 m from boxes. The exercise is a dwarf.
 - Lesson 5-04, retopology: 56 faces over a sculpted arm with Shrinkwrap. The exercise is the leg.
 - Lesson 5-05, a hand from one cube with typed numbers. The exercise is a glove with three fingers.
+- Lesson 5-06, a face that can move: a head of 192 faces with rings round the eyes and the mouth. The exercise is an ogre.
 - The viewer can keep lines on a light mesh while the sculpt under it has none (`clayGroups`).
-- Ten rules: `hugs`, `faces_off`, `rings_between`, `only_quads`, `faces_between` (all for 5-04), `parts_at` (legs, arms and head at a height), `even_faces` (what Remesh leaves), `relief` (a bump or a dent somewhere on the model), `symmetric` and `proportion`.
+- Eleven rules: `rings_round` (5-06), `hugs`, `faces_off`, `rings_between`, `only_quads`, `faces_between` (all for 5-04), `parts_at` (legs, arms and head at a height), `even_faces` (what Remesh leaves), `relief` (a bump or a dent somewhere on the model), `symmetric` and `proportion`.
 - `solutions/sculpting.py`, brush strokes for a script.
 - The viewer has Sculpt Mode, and shows a dense mesh without its lines (`clay` in `build.json`).
 - The viewer does far less work for each frame.

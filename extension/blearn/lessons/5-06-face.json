@@ -1,0 +1,438 @@
+{
+  "id": "5-06-face",
+  "level": 5,
+  "order": 6,
+  "title": "A face that can move",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/transform/to_sphere.html",
+  "why": "People look at the face first, in a game as in real life. A light face with the right rings can blink, talk and be angry. A face without them can only stare.",
+  "goal": {
+    "model": "head",
+    "caption": "A head from 192 faces, with rings round the eyes and the mouth."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the grey cube, press F2 and name it Head. Press Tab for Edit Mode. Press S, then X, type 0.75. Press S, then Y, type 0.95. Press S, then Z, type 1.15. Press G, then Z, type 1.15. Press Enter after each number.",
+      "key": "Tab, S",
+      "model": "block",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["rest", "chin", "eyes", "nose", "mouth", "ears"]
+    },
+    {
+      "id": "s2",
+      "text": "A face is as wide as five eyes. So it needs five columns. Put the mouse over the upper edge of the front, press Ctrl + R and turn the wheel until you see four lines. Click, then right-click.",
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "model": "columns",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": [],
+      "view": "front"
+    },
+    {
+      "id": "s3",
+      "text": "Put the mouse over an upright edge, press Ctrl + R and turn the wheel until you see six lines. Click, then right-click. Now there are seven rows, and the one in the middle is for the eyes. The eyes are at half of the height of the head. Almost all beginners put them too high.",
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "model": "rows",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["eyes"],
+      "view": "front"
+    },
+    {
+      "id": "s4",
+      "text": "Turn the view until you see a side. Put the mouse over its upper edge, press Ctrl + R and make two lines. Click, then right-click. Press A to select all. Press Shift + Alt + S, type 0.7 and press Enter. To Sphere pulls all points toward a ball. The block becomes a skull.",
+      "key": "Shift + Alt + S",
+      "menu": "Mesh > Transform > To Sphere",
+      "model": "round",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["rest", "chin", "eyes", "nose", "mouth", "ears"]
+    },
+    {
+      "id": "s5",
+      "text": "Press Numpad 1, then 1 for vertex select. Press Alt + Z to see through the head. Drag a box round the lowest line of points. Press S, then X, type 0.8 and press Enter. Press G, then Y, type -0.15 and press Enter. Drag a box round the next line of points. Press S, then X, type 0.9 and press Enter. Press Alt + Z again. The chin is narrow now, and it is in front of the neck.",
+      "key": "Alt + Z, S, X",
+      "menu": "Mesh > Transform > Scale",
+      "model": "chin",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["chin"],
+      "view": "front"
+    },
+    {
+      "id": "s6",
+      "text": "Press 3 for face select. In the middle row, click the second face from the left and, with Shift, the fourth. Press I, type 0.03 and press Enter. Press I, type 0.04 and press Enter. Now two rings go round each eye. When an eyelid closes, the rings follow it.",
+      "key": "3, I",
+      "menu": "Face > Inset Faces",
+      "model": "eye_rings",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["eyes"],
+      "view": "front"
+    },
+    {
+      "id": "s7",
+      "text": "The two small faces are still selected. Press G, then Y, type 0.08 and press Enter. The sockets lie deeper than the face now. That gives a shadow, and the shadow makes the look.",
+      "key": "G, Y",
+      "model": "eyes",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["eyes"]
+    },
+    {
+      "id": "s8",
+      "text": "Click the face between the eyes and, with Shift, the one below it. Press E, type 0.24 and press Enter. Press S, then X, type 0.7 and press Enter. This is a nose from two faces.",
+      "key": "E, S, X",
+      "menu": "Mesh > Extrude > Extrude Faces",
+      "model": "nose_block",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["nose"]
+    },
+    {
+      "id": "s9",
+      "text": "Press 2 for edge select. Click the upper edge of the nose block, between the eyes. Press G, then Y, type 0.2 and press Enter. The nose is flat between the eyes and sticks out at the tip.",
+      "key": "2, G, Y",
+      "model": "nose",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["nose"]
+    },
+    {
+      "id": "s10",
+      "text": "Press 3. In the second row from below, select the three faces in the middle. Press I, type 0.03 and press Enter. If each face gets its own border, press I once more before Enter. Press I, type 0.04 and press Enter. Press S, then X, type 0.8. Press S, then Z, type 0.4. Press G, then Y, type 0.06. Press Enter after each number. The outer ring is the lips.",
+      "key": "I, S, Z",
+      "menu": "Face > Inset Faces",
+      "model": "mouth",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["mouth"],
+      "view": "front"
+    },
+    {
+      "id": "s11",
+      "text": "Ears reach from the eyes down to the tip of the nose. On the side, click the face in the middle column of the eye row, and the one below it with Shift. Take the same two on the other side. Press Alt + E and choose Extrude Faces Along Normals. Type 0.12 and press Enter. Each ear grows out of its own side. Press G, then Y, type 0.08. Press S, then Y, type 0.6. Press Enter after each number.",
+      "key": "Alt + E",
+      "menu": "Mesh > Extrude > Extrude Faces Along Normals",
+      "model": "ears",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["ears"]
+    },
+    {
+      "id": "s12",
+      "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set Radius to 0.15 and Location to 0.345, -0.93 and 1.15. Press Shift + D, then X, type -0.69 and press Enter. Eyeballs are objects of their own, so they can turn later. With them, the thing looks back at you.",
+      "key": "Shift + A, Shift + D",
+      "menu": "Add > Mesh > UV Sphere",
+      "model": "head",
+      "mode": "object",
+      "view": "front"
+    },
+    {
+      "id": "s13",
+      "text": "Click the head. Hold Ctrl and press 2, then right-click and choose Shade Smooth. The rings hold the lips and the eyelids in form. Now play: select a ring, move it a little, and look how the mood of the face changes.",
+      "key": "Ctrl + 2",
+      "menu": "Add Modifier > Generate > Subdivision Surface",
+      "model": "smooth",
+      "mode": "object"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "skull",
+      "label": "Skull",
+      "at": [0.3041, -0.974, 1.8149],
+      "models": ["round", "chin", "eye_rings", "eyes", "nose_block", "nose", "mouth", "ears", "head"],
+      "faces": ["rest"],
+      "make": [
+        {
+          "text": "Cut the front into columns and rows.",
+          "keys": ["Ctrl", "R"],
+          "model": "rows",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": []
+        },
+        {
+          "text": "Pull all points toward a ball.",
+          "keys": ["Shift", "Alt", "S"],
+          "model": "round",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": [],
+          "main": true
+        }
+      ],
+      "how": "Half of the head lies above the eyes. It holds the brain, and later the hair or the helmet. If the forehead is too low, the character looks as if its head was cut off.",
+      "key": "Shift + Alt + S",
+      "step": "s4"
+    },
+    {
+      "id": "block",
+      "label": "Front",
+      "at": [0.0, -0.95, 1.4786],
+      "models": ["block", "columns", "rows"],
+      "how": "Everything on a face is measured in eyes. Five eyes fit into its width, one eye fits between the two eyes, and the mouth is about two eyes wide."
+    },
+    {
+      "id": "eye",
+      "label": "Ring round the eye",
+      "at": [0.3415, -1.0988, 1.325],
+      "models": ["eye_rings", "eyes", "nose_block", "nose", "mouth", "ears", "head"],
+      "faces": ["eyes"],
+      "make": [
+        {
+          "text": "Inset two times.",
+          "keys": ["I"],
+          "model": "eye_rings",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["eyes"],
+          "view": "front",
+          "main": true
+        },
+        {
+          "text": "Move the inner faces back.",
+          "keys": ["G", "Y"],
+          "model": "eyes",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["eyes"]
+        }
+      ],
+      "how": "The muscles round a real eye form a ring too. A mesh that copies the muscles folds in the same places as skin.",
+      "key": "I",
+      "step": "s6"
+    },
+    {
+      "id": "eyeball",
+      "label": "Eyeball",
+      "at": [0.2126, -1.1239, 1.1825],
+      "models": ["head", "smooth"],
+      "faces": ["eyeballs"],
+      "how": "A real eyeball is a ball that is mostly hidden. Lids and skin lie on it. If you make it a flat disc, the look dies as soon as the head turns.",
+      "key": "Shift + A",
+      "step": "s12"
+    },
+    {
+      "id": "nose",
+      "label": "Nose",
+      "at": [0.0, -1.2726, 1.124],
+      "models": ["nose", "mouth", "ears", "head"],
+      "faces": ["nose"],
+      "make": [
+        {
+          "text": "Extrude two faces.",
+          "keys": ["E"],
+          "model": "nose_block",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["nose"],
+          "main": true
+        },
+        {
+          "text": "Move the upper edge back.",
+          "keys": ["G", "Y"],
+          "model": "nose",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["nose"]
+        }
+      ],
+      "how": "From the side, the nose decides who somebody is. Try other numbers: long and thin, short and wide, or broken in the middle.",
+      "key": "E",
+      "step": "s8"
+    },
+    {
+      "id": "mouth",
+      "label": "Lips",
+      "at": [0.2587, -0.9809, 0.5486],
+      "models": ["mouth", "ears", "head"],
+      "faces": ["mouth"],
+      "make": [
+        {
+          "text": "Inset three faces together, two times, and press them flat.",
+          "keys": ["I"],
+          "model": "mouth",
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["mouth"],
+          "main": true
+        }
+      ],
+      "how": "With the rings, the mouth can open: the inner ring moves down, and the lips go with it. Without rings, the whole cheek would tear.",
+      "key": "I",
+      "step": "s10"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The new lines are not at even places.",
+      "fix": "After Ctrl + R and the first click, the lines slide with the mouse. Right-click puts them back in the middle. In the panel at the bottom left you can also set Factor to 0."
+    },
+    {
+      "problem": "The box selects only the points in front.",
+      "fix": "X-ray is off. Press Alt + Z, then drag the box again. Now it takes the points at the back too."
+    },
+    {
+      "problem": "The two ears move in the same direction, or not at all.",
+      "fix": "You pressed E. It moves all faces in one direction. Use Alt + E and Extrude Faces Along Normals, so that each face goes its own way."
+    },
+    {
+      "problem": "Only one eye changes.",
+      "fix": "Both faces must be selected. Click the first one, and hold Shift for the second one."
+    },
+    {
+      "problem": "The eyeball sticks out, or it is not there.",
+      "fix": "Click it and move it with G and then Y. About a third of the ball should be in front of the socket."
+    },
+    {
+      "problem": "The face looks strange, and you can't say why.",
+      "fix": "Check the height of the eyes first. Then turn the head and look from the side. In most cases, the face is too flat."
+    }
+  ],
+  "exercise": "Now make the head of an ogre. Start with a new file. An ogre is not only a green human: its head is broader than it is high, its jaw is wide and comes far forward, and its eyes are small. The nose sticks out. Build it ten times too large, 1.6 to 3 m high, as in the steps. Two rings go round each eye and two round the mouth. Both sides are alike. The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners. Eyeballs, tusks and horns can be objects of their own.",
+  "exerciseModel": "ogre",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Ogre exists",
+      "name": "Ogre",
+      "mesh": true,
+      "shown": true,
+      "hint": "In Object Mode, click the head, press F2, type Ogre and press Enter. The eyeballs can have any name."
+    },
+    {
+      "rule": "height_and_width",
+      "label": "It is 1.6 to 3 m high",
+      "name": "Ogre",
+      "height": [1.6, 3],
+      "width": [0.5, 5],
+      "hint": "Build it ten times too large, as in the steps. The size is in the sidebar: press N and open the tab Item."
+    },
+    {
+      "rule": "proportion",
+      "label": "Its head is broad",
+      "name": "Ogre",
+      "of": "x",
+      "to": "z",
+      "at_least": 1.05,
+      "at_most": 2.2,
+      "hint": "The head must be wider than it is high, with the ears. In Edit Mode, press A, then S and X, and make it wider."
+    },
+    {
+      "rule": "symmetric",
+      "label": "Both sides are alike",
+      "name": "Ogre",
+      "within": 0.02,
+      "share": 0.95,
+      "hint": "Do the same on both sides: select both eyes, or both ears, before you change them. If the head stands beside the middle, press Alt + G in Object Mode."
+    },
+    {
+      "rule": "rings_round",
+      "label": "Two rings go round each eye",
+      "name": "Ogre",
+      "across": [0.12, 0.25],
+      "up": [0.38, 0.6],
+      "count": 2,
+      "hint": "Select the faces for both eyes and inset them two times with I. The eyes must be at about half of the height. All faces in the rings need four corners."
+    },
+    {
+      "rule": "rings_round",
+      "label": "Two rings go round the mouth",
+      "name": "Ogre",
+      "across": [-0.03, 0.03],
+      "up": [0.12, 0.32],
+      "count": 2,
+      "hint": "Select a row of faces below the nose and inset them together two times. If each face gets its own border, press I once more during the inset."
+    },
+    {
+      "rule": "relief",
+      "label": "Its nose sticks out",
+      "name": "Ogre",
+      "kind": "bump",
+      "across": [-0.05, 0.05],
+      "up": [0.28, 0.55],
+      "by": 0.08,
+      "hint": "Select the faces between and below the eyes and extrude them with E. The nose of an ogre can be long. Look from the side with Numpad 3."
+    },
+    {
+      "rule": "only_quads",
+      "label": "Every face has four corners",
+      "name": "Ogre",
+      "hint": "In Edit Mode, press A and then Alt + J. It joins each two triangles into one face."
+    },
+    {
+      "rule": "faces_between",
+      "label": "It has 120 to 600 faces",
+      "name": "Ogre",
+      "at_least": 120,
+      "at_most": 600,
+      "hint": "The head from the steps has 192 faces. If you applied the Subdivision Surface modifier, press Ctrl + Z until it is back."
+    },
+    {
+      "rule": "no_holes",
+      "label": "The surface is closed",
+      "name": "Ogre",
+      "hint": "In Edit Mode, press Alt + A, then use Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
+    },
+    {
+      "rule": "faces_outward",
+      "label": "The faces point outward",
+      "name": "Ogre",
+      "hint": "In Edit Mode, press A and then Shift + N."
+    }
+  ],
+  "selfCheck": [
+    {
+      "ask": "Do you see an ogre, and not only a wide human?",
+      "fix": "Change more than one thing, and change it a lot. Move the chin 0.3 m forward, and make the lowest line of points wider than the line above it."
+    },
+    {
+      "ask": "Does it have a mood, for example angry, tired or curious?",
+      "fix": "Move the inner upper corners of the eye rings down for angry, or up for sad. A few centimeters are enough."
+    },
+    {
+      "ask": "Does it look good from the side too?",
+      "fix": "Press Numpad 3. The chin and the nose must be the parts that are farthest in front. Move the forehead back if it is as far in front as they are."
+    },
+    {
+      "ask": "Could the mouth open without a tear?",
+      "fix": "Select the lower half of the inner ring and move it down. If the lips do not follow, one more inset is missing. Then press Ctrl + Z."
+    }
+  ],
+  "hints": [
+    "Use the way from the steps, but choose your own numbers. Ask for each number: what would an ogre have?",
+    "Make the block wider and lower at the start, and use a smaller number for To Sphere, so that the head stays a block. Then make the lowest points wider, not narrower, and pull the chin far forward. A larger first inset gives smaller eyes.",
+    "Block: S, X, 0.95, then S, Y, 0.95, then G, Z, 1. Cuts: 4, 6 and 2 lines. To Sphere 0.5. Lowest points: S, X, 0.95 and G, Y, -0.3. Next line: S, X, 1.08. Eyes: I 0.06, I 0.05, G, Y, 0.1. Nose: E 0.32, S, X, 1.2, and the upper edge G, Y, 0.24. Mouth: I 0.04, I 0.04, S, Z, 0.4, G, Y, 0.1. Ears: Alt + E, 0.25. Name it Ogre."
+  ],
+  "cards": [
+    {
+      "q": "Where are the eyes on a head?",
+      "a": "At half of its height"
+    },
+    {
+      "q": "How many eyes fit into the width of a face?",
+      "a": "Five"
+    },
+    {
+      "q": "Why do rings go round the eyes and the mouth?",
+      "a": "So that they can close and open, and the skin follows"
+    },
+    {
+      "q": "What does Shift + Alt + S do?",
+      "a": "To Sphere: it pulls the selected points toward a ball"
+    },
+    {
+      "q": "How do you extrude faces on two sides, each in its own direction?",
+      "a": "Alt + E, then Extrude Faces Along Normals"
+    },
+    {
+      "q": "Which key lets you select through the model?",
+      "a": "Alt + Z, for X-ray"
+    }
+  ]
+}

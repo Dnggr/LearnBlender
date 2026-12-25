@@ -5807,4 +5807,73 @@ def faces_between(context, name: str, at_least: int, at_most: int) -> Result:
     return False, f"It has {found} face{'' if found == 1 else 's'}, needs {at_least} to {at_most}"
 
 
-RULES |= {"faces_between": faces_between, "only_quads": only_quads, "faces_off": faces_off, "hugs": hugs, "rings_between": rings_between}
+def rings_round(context, name: str, across: list[float], up: list[float], count: int) -> Result:
+    """Seen from the front, closed rings of faces must run round a place, as they do round an eye or a mouth.
+
+    `across` is measured from the origin of the object and `up` from its lowest point, in shares of its height. What
+    lies in the rings may be one face or a row of them. A plain grid has no such ring: there the four faces beside a
+    face do not touch each other along an edge.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        bm.verts.index_update()
+        bm.faces.ensure_lookup_table()
+        tree, low, high = _world_tree(obj, bm)
+        height = high.z - low.z
+        if height < 1e-6:
+            return False, f'"{name}" is flat'
+        middle = obj.matrix_world.translation.x
+        found = set()
+        for one in range(5):
+            for two in range(5):
+                x = middle + height * (across[0] + (across[1] - across[0]) * one / 4)
+                z = low.z + height * (up[0] + (up[1] - up[0]) * two / 4)
+                hit = tree.ray_cast(Vector((x, low.y - 1, z)), Vector((0, 1, 0)))
+                if hit[2] is not None:
+                    # A closed mouth is a thin slit, so a ray can miss it. The faces beside the one it hits count too.
+                    found |= {bm.faces[hit[2]], *(face for edge in bm.faces[hit[2]].edges for face in edge.link_faces)}
+        best = max((_rings(row) for face in found for row in _rows(face)), default=0)
+    if best >= count:
+        return OK
+    return False, f"There {'is' if best == 1 else 'are'} {best} closed ring{'' if best == 1 else 's'} of faces there, needs {count}"
+
+
+def _rows(face):
+    """The face alone, and every row of up to eight faces that it is in, both ways."""
+    yield {face}
+    if len(face.verts) != 4:
+        return
+    for start in range(2):
+        ways = []
+        for loop in (face.loops[start], face.loops[start + 2]):
+            way, at = [], loop
+            while len(way) < 7 and len(at.edge.link_loops) == 2:
+                other = at.link_loop_radial_next
+                if len(other.face.verts) != 4 or other.face is face or other.face in way:
+                    break
+                way.append(other.face)
+                at = other.link_loop_next.link_loop_next
+            ways.append(way)
+        for left in range(len(ways[0]) + 1):
+            for right in range(len(ways[1]) + 1):
+                if 0 < left + right < 8:
+                    yield {face, *ways[0][:left], *ways[1][:right]}
+
+
+def _rings(inside: set) -> int:
+    """How many closed rings of faces with four corners lie round these faces, one round the other."""
+    inside, rings = set(inside), 0
+    while rings < 10:
+        rim = [edge for face in inside for edge in face.edges if sum(other in inside for other in edge.link_faces) == 1]
+        beside = {face for edge in rim for face in edge.link_faces if face not in inside}
+        touching = {face for edge in rim for vert in edge.verts for face in vert.link_faces if face not in inside}
+        # In a ring, each face has one side on the rim, and there are as many as the rim has sides.
+        if beside != touching or len(beside) != len(set(rim)) or any(len(face.verts) != 4 for face in beside):
+            break
+        inside |= beside
+        rings += 1
+    return rings
+
+
+RULES |= {"rings_round": rings_round, "faces_between": faces_between, "only_quads": only_quads, "faces_off": faces_off, "hugs": hugs, "rings_between": rings_between}

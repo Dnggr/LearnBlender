@@ -215,6 +215,7 @@ class RuleTests(unittest.TestCase):
                 "hugs": rules.hugs,
                 "faces_off": rules.faces_off,
                 "rings_between": rules.rings_between,
+                "rings_round": rules.rings_round,
             },
         )
 

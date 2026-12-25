@@ -41,7 +41,7 @@
     },
     {
       "id": "s4",
-      "text": "Press 3 for face select. Click the first of the four faces on top, and the other three with Shift. Press I, and then I once more, so that each face gets its own border. Type 0.02 and press Enter. The borders become the skin between the fingers.",
+      "text": "Press 3 for face select. Click the first of the four faces on top, and the other three with Shift. Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter. The borders become the skin between the fingers.",
       "key": "3, I, I",
       "menu": "Face > Inset Faces",
       "model": "inset",
@@ -300,7 +300,7 @@
       "name": "Glove",
       "up": 0.72,
       "count": 3,
-      "hint": "Use Ctrl + R with two lines for three columns. Select the three faces on top, press I two times and extrude them. A larger inset makes a larger gap."
+      "hint": "Use Ctrl + R with two lines for three columns. Select the three faces on top, inset each by itself with I and I again, and extrude them. A larger inset makes a larger gap."
     },
     {
       "rule": "parts_at",
@@ -349,7 +349,7 @@
   "hints": [
     "The way is the same. Only the first cut is different: how many lines give three columns?",
     "Make the block thicker than in the steps, about half as deep as it is high. Cut it into three columns and three rows. Then inset, extrude three times, and do the thumb last. Fingers of a dwarf are short: each part is about 0.2 m long.",
-    "Cube: S 0.5, then S, X, 1.2, then S, Y, 0.5, then G, Z, 0.5. Ctrl + R with two lines for the columns, and Ctrl + R with two lines for the rows. Select the three top faces: I, I, 0.05, then E 0.25, E 0.22 and E 0.2. Move the tip in the middle up by 0.05 with G and Z. Lowest side face: I 0.03, E 0.22, R by 45 degrees, E 0.25, E 0.22. Name it Glove."
+    "Cube: S 0.5, then S, X, 1.2, then S, Y, 0.5, then G, Z, 0.5. Ctrl + R with two lines for the columns, and Ctrl + R with two lines for the rows. Select the three top faces: I by 0.05, each face by itself, then E 0.25, E 0.22 and E 0.2. Move the tip in the middle up by 0.05 with G and Z. Lowest side face: I 0.03, E 0.22, R by 45 degrees, E 0.25, E 0.22. Name it Glove."
   ],
   "cards": [
     {
