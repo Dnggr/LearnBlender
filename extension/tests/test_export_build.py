@@ -250,6 +250,86 @@ class ExportBuildTests(unittest.TestCase):
         bpy.ops.object.mode_set(mode="OBJECT")
 
 
+def make_caged(level=1, modifier=True):
+    """A cube with a Subdivision Surface modifier, and one mesh of its 6 faces and of the faces that Blender shows."""
+    common.reset_scene()
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    mesh = bpy.data.meshes.new("Cube")
+    bm.to_mesh(mesh)
+    cube = bpy.data.objects.new("Cube", mesh)
+    bpy.context.scene.collection.objects.link(cube)
+    bpy.context.view_layer.objects.active = cube
+    if modifier:
+        cube.modifiers.new("Subdivision", "SUBSURF").levels = level
+    bpy.context.view_layer.update()
+    shown = bpy.data.meshes.new_from_object(cube.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    both = bpy.data.meshes.new("Both")
+    bm.from_mesh(shown)  # added to the cube that is in it
+    bm.to_mesh(both)
+    bm.free()
+    groups = {"mesh": list(range(6)), "surface": list(range(6, len(both.polygons)))}
+    return cube, both, groups
+
+
+class CageTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "build.json"
+
+    refuses = ExportBuildTests.refuses
+
+    def export(self, both, groups, **more):
+        shapes = {"soft": [tuple(vert.co) for vert in both.vertices]}
+        common.export_build(self.path, both, shapes, groups, **more)
+        return json.loads(self.path.read_text())
+
+    def test_writes_a_cage_and_smooth_shapes_only_when_told(self):
+        _cube, both, groups = make_caged()
+        self.assertEqual(sorted(self.export(both, groups, cage={}, smooth=[])), ["faces", "groups", "shapes", "v"])
+        build = self.export(both, groups, by_modifier={"soft": ["surface"]}, cage={"soft": ["mesh"]}, smooth=["soft"])
+        self.assertEqual([build["cage"], build["smooth"]], [{"soft": ["mesh"]}, ["soft"]])
+
+    def test_refuses_a_wrong_cage_and_wrong_smooth_shapes(self):
+        _cube, both, groups = make_caged()
+        made = {"soft": ["surface"]}
+        for wrong in ({"hard": ["mesh"]}, {"soft": []}, {"soft": ["none"]}, {"soft": ["mesh", "mesh"]}, {"soft": ["surface"]}):
+            self.refuses("cage of", self.export, both, groups, by_modifier=made, cage=wrong)
+        # Without a surface from a modifier there is nothing to be the cage of.
+        self.refuses("cage of soft", self.export, both, groups, cage={"soft": ["mesh"]})
+        for wrong in (["hard"], ["soft", "soft"]):
+            self.refuses("smooth is", self.export, both, groups, smooth=wrong)
+
+    def test_proves_a_cage_and_its_surface(self):
+        cube, both, groups = make_caged()
+        build = self.export(both, groups, by_modifier={"soft": ["surface"]}, cage={"soft": ["mesh"]})
+        self.assertEqual(common.assert_cage_faces(build, "soft", cube), 6)
+        self.assertEqual(common.assert_modifier_faces(build, "soft", cube), 24)
+
+    def test_refuses_a_cage_that_is_not_the_mesh_or_that_still_shows(self):
+        cube, both, groups = make_caged()
+        made = {"by_modifier": {"soft": ["surface"]}}
+        # The build does not say that the mesh is a cage.
+        self.refuses("are a cage", common.assert_cage_faces, self.export(both, groups, **made), "soft", cube)
+        build = self.export(both, groups, cage={"soft": ["mesh"]}, **made)
+        # At level 0 the modifier shows the mesh as it is.
+        cube.modifiers[0].levels = 0
+        bpy.context.view_layer.update()
+        self.refuses("still show", common.assert_cage_faces, build, "soft", cube)
+        cube.modifiers[0].levels = 1
+        cube.data.vertices[0].co.z += 0.5
+        bpy.context.view_layer.update()
+        self.refuses("cage is not the mesh", common.assert_cage_faces, build, "soft", cube)
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.refuses("Edit Mode", common.assert_cage_faces, build, "soft", cube)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    def test_a_mesh_that_shows_needs_no_cage(self):
+        cube, both, groups = make_caged(modifier=False)
+        self.assertEqual(common.assert_cage_faces(self.export(both, groups), "soft", cube), 0)
+
+
 def add_cubes():
     """Three cubes in a row, named Red, Blue and Yellow. Nothing is selected or active."""
     common.reset_scene()

@@ -56,6 +56,8 @@ def export_build(
     by_modifier: dict | None = None,
     objects: list | None = None,
     paints: dict | None = None,
+    cage: dict | None = None,
+    smooth: list | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -80,6 +82,13 @@ def export_build(
     `paints` maps the name of a shape to what its faces look like: a paint from `paint_of`
     for a group of faces, or for `*`, which is every face whose group has none. The site
     draws a face without a paint in its plain grey.
+
+    `cage` maps the name of a shape to the groups of faces that are the mesh itself, where a
+    modifier makes a whole new surface of it, as Subdivision Surface does. `by_modifier`
+    names that surface for the same shape. The site fills only the surface, and draws the
+    cage as lines and points over it in Edit Mode. Prove each shape with assert_cage_faces.
+
+    `smooth` lists the shapes that are shaded smooth, as after Shade Smooth.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -133,6 +142,19 @@ def export_build(
         if joined:
             fail(f"objects {joined} share vertices with faces of another group")
         build["objects"] = list(objects)
+    for shape, names in (cage or {}).items():
+        made = build.get("byModifier", {}).get(shape, [])
+        unknown = sorted(set(names) - set(groups))
+        if shape not in shapes or not names or unknown or len(set(names)) != len(names) or not made or set(names) & set(made):
+            fail(
+                f"cage of {shape} is {list(names)}, expected different groups of faces, for a shape "
+                "that is exported and that has other groups in by_modifier"
+            )
+        build.setdefault("cage", {})[shape] = sorted(names)
+    if smooth:
+        if any(shape not in shapes for shape in smooth) or len(set(smooth)) != len(smooth):
+            fail(f"smooth is {list(smooth)}, expected different shapes that are exported")
+        build["smooth"] = sorted(smooth)
     for shape, coats in (paints or {}).items():
         unknown = sorted(set(coats) - set(groups) - {"*"})
         wrong = [f"{name}: {problem}" for name, paint in coats.items() if (problem := _paint_problem(paint))]
@@ -413,6 +435,40 @@ def assert_modifier_faces(build: dict, shape: str, obj) -> int:
             f"byModifier is not what the modifiers make on {shape}\n"
             f"  only in the build: {sorted(said - made)}\n"
             f"  only made in Blender: {sorted(made - said)}"
+        )
+    return len(said)
+
+
+def assert_cage_faces(build: dict, shape: str, obj) -> int:
+    """What the build says is a cage in a shape must be the mesh of `obj`, with none of its faces left showing.
+
+    `obj` has the shape. A cage is the mesh under a modifier that makes a whole new surface
+    of it: Blender shows that surface, and not one face of the mesh as it is. The faces of
+    the shape's groups in `cage` that have an area are compared by position with the faces
+    of the mesh. A shape without an entry must be one whose mesh still shows, at least in
+    part. Returns how many faces the cage has.
+    """
+    if obj.data.is_editmode:
+        fail(f"{obj.name} is in Edit Mode, so its mesh is not up to date")
+    shown = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    own, seen = (
+        {_face_corners(mesh.vertices[index].co for index in face.vertices) for face in mesh.polygons}
+        for mesh in (obj.data, shown)
+    )
+    bpy.data.meshes.remove(shown)
+    names = build.get("cage", {}).get(shape, [])
+    said = _drawn_faces(build, shape, [face for name in names for face in build["groups"][name]])
+    if not names:
+        if own and not own & seen:
+            fail(f"no face of the mesh shows on {shape}, so its faces are a cage, and the build does not say so")
+        return 0
+    if own & seen:
+        fail(f"cage of {shape}: {len(own & seen)} faces of the mesh still show, so it is no cage")
+    if said != own:
+        fail(
+            f"cage is not the mesh of {shape}\n"
+            f"  only in the build: {sorted(said - own)}\n"
+            f"  only in Blender: {sorted(own - said)}"
         )
     return len(said)
 

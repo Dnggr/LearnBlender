@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { edgeLines, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { cageFaces, edgeLines, edgeSides, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
@@ -83,6 +83,22 @@ function paintAttributes(faces: number[], vertices: number[], from: Coat, to: Co
   return { attributes, blend: same ? 0 : mix };
 }
 
+/** For each vertex of the faces, the mean of their normals, of length 1. A larger face counts for more, as its normal is longer. */
+function smoothNormals(build: Build, faces: number[], normals: Map<number, number[]>): Map<number, number[]> {
+  const sums = new Map<number, number[]>();
+  for (const face of faces) {
+    for (const vertex of build.faces[face]) {
+      const sum = sums.get(vertex) ?? sums.set(vertex, [0, 0, 0]).get(vertex)!;
+      normals.get(face)!.forEach((value, axis) => (sum[axis] += value));
+    }
+  }
+  for (const sum of sums.values()) {
+    const length = Math.hypot(...sum) || 1;
+    sum.forEach((value, axis) => (sum[axis] = value / length));
+  }
+  return sums;
+}
+
 /** The lesson's mesh in one look, or part way between two. In Blender coordinates. It does not draw itself. */
 export function createModel(pixelRatio: number) {
   /** The parts of the model. Which of them show depends on the look. */
@@ -122,6 +138,9 @@ export function createModel(pixelRatio: number) {
   let skin: Surface = { faces: [], sides: [], corners: [] };
   /** `skin` without the faces that are plain all the way: what Edit Mode has lines, points and a selection on */
   let mesh: Surface = skin;
+  /** the faces of `skin` that are filled: all but a cage, which is only lines. And their edges, for the outline */
+  let solid: number[] = [];
+  let rim: EdgeSides[] = [];
   let joints: Joints = { cornerOf: [], ends: [], around: new Map() };
   /** the shape or the blend that `skin` and `mesh` belong to: a blend draws the same faces and edges all the way */
   let skinKey = "";
@@ -148,7 +167,7 @@ export function createModel(pixelRatio: number) {
     ghostKey = key;
     if (ghostShape === null) return setLines(ghost, []);
     const goal = shapePositions(build, ghostShape);
-    setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal), goal));
+    setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal, surfaceFaces(build, ghostShape)), goal));
   };
 
   /** Works out the picture again from the state above. */
@@ -163,17 +182,25 @@ export function createModel(pixelRatio: number) {
     const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
     // What a modifier makes is plain in Edit Mode: shaded, and nothing else. At an end of the way only that look counts.
     const ends = [mix < 1 ? look : to, mix > 0 ? to : look];
-    const [plainFrom, plainTo] = ends.map((style) => (style.mode === "edit" ? modifierFaces(build!, style.model) : NO_FACES));
+    // A cage is not filled. On the way between two looks that goes for both, so that it never hides the surface inside it.
+    const cages = ends.map((style) => cageFaces(build!, style.model));
+    const hollow = cages[0].size + cages[1].size > 0 ? new Set([...cages[0], ...cages[1]]) : NO_FACES;
+    // Object Mode has no lines on a cage, nor on the surface a modifier makes of it.
+    const [plainFrom, plainTo] = ends.map((style, end) =>
+      style.mode === "edit" ? modifierFaces(build!, style.model) : cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : NO_FACES,
+    );
     // Points and a selection are only in Edit Mode, so a look in Object Mode has no say in where they are.
     const [sayFrom, sayTo] = ends.map((style) => style.mode === "edit");
     const plain = !sayFrom ? plainTo : !sayTo ? plainFrom : new Set([...plainFrom].filter((face) => plainTo.has(face)));
-    const key = `${blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model} ${[...plain]}`;
+    const key = `${blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model} ${[...plain]} ${[...hollow]}`;
     if (key !== skinKey) {
       skinKey = key;
       const at = blending ? mixPositions(start, end, 0.5, start.slice()) : positions;
       skin = surface(build, at);
       mesh = plain.size > 0 ? surface(build, at, plain) : skin;
       joints = jointsOf(build, at, mesh);
+      solid = hollow.size > 0 ? skin.faces.filter((face) => !hollow.has(face)) : skin.faces;
+      rim = hollow.size > 0 ? edgeSides(build, at, solid) : skin.sides;
       for (const ring of rings) ring.sides = objectSides(build, skin.sides, ring.name);
     }
 
@@ -187,14 +214,23 @@ export function createModel(pixelRatio: number) {
     const amountOf = (face: number) => selection.get(face) ?? 0;
     const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
 
-    const split = triangles(build, skin.faces);
-    const normals = new Map(skin.faces.map((face) => [face, faceNormal(build!.faces[face], positions)]));
+    const split = triangles(build, solid);
+    const normals = new Map(solid.map((face) => [face, faceNormal(build!.faces[face], positions)]));
     const perCorner = split.face.flatMap((face) => [face, face, face]);
+    // Shade Smooth: each corner gets the mean of the faces that meet in its vertex, so the light blends across them.
+    const smooth = THREE.MathUtils.lerp(...(ends.map((style) => (build!.smooth?.includes(style.model) ? 1 : 0)) as [number, number]), mix);
+    const rounded = smooth > 0 ? smoothNormals(build, solid, normals) : null;
+    const normalAt = (face: number, corner: number) => {
+      const flat = normals.get(face)!;
+      if (!rounded) return flat;
+      const [length, mean] = [Math.hypot(...flat) || 1, rounded.get(split.index[corner])!];
+      return flat.map((value, axis) => (value / length) * (1 - smooth) + mean[axis] * smooth);
+    };
     // Each face has the paint of both shapes. A pattern lies on a shape as that shape is, not as the blend is.
     const coat = build.paints && paintAttributes(perCorner, split.index, { paints: coatsOf(look.model), positions: start }, { paints: coatsOf(to.model), positions: end }, mix);
     setAttributes(faces, {
       position: { values: split.index.flatMap((vertex) => pointAt(positions, vertex)), size: 3 },
-      normal: { values: perCorner.flatMap((face) => normals.get(face)!), size: 3 },
+      normal: { values: perCorner.flatMap(normalAt), size: 3 },
       selected: { values: perCorner.map(amountOf), size: 1 },
       ...coat?.attributes,
     });
@@ -291,7 +327,7 @@ export function createModel(pixelRatio: number) {
         ring.behind.visible = ring.line.visible;
       }
       if (outlined === 0) return;
-      const found = silhouette(build, positions, skin.sides, [eye.x, eye.y, eye.z]);
+      const found = silhouette(build, positions, rim, [eye.x, eye.y, eye.z]);
       const key = found.join("|");
       if (key === outlineKey) return;
       outlineKey = key;

@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { movedFaces, shapePositions, type Build } from "@/lib/build";
+import { movedFaces, shapePositions, surfaceFaces, type Build } from "@/lib/build";
 import type { View } from "@/lib/frames";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
 import { arrowGroup, COLOR, floorLines } from "./drawing";
@@ -353,7 +353,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     },
     setArrows(from, to) {
       if (!build) return;
-      arrows.set(from && to ? movedFaces(build, shapePositions(build, from.model), shapePositions(build, to.model)) : []);
+      // The surface over a cage moves with every face of it, and one arrow for each small face would hide the model.
+      arrows.set(from && to ? movedFaces(build, shapePositions(build, from.model), shapePositions(build, to.model), surfaceFaces(build, to.model)) : []);
       requestDraw();
     },
     look(next, instant = false) {
