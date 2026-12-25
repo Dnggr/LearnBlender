@@ -2700,3 +2700,301 @@ def _own_size(obj, bm) -> list[float]:
 def _close(found: list[float], wanted: list[float], tolerance: float) -> bool:
     # The small extra keeps a rounding error from failing a size exactly at the limit.
     return all(abs(a - b) <= tolerance + 1e-5 for a, b in zip(found, wanted, strict=True))
+
+
+# UV maps. A UV map gives every corner of every face a place on a flat square. These rules look at the
+# map that is chosen in the list of UV maps, which is the one the UV Editor shows. A piece, or island,
+# is faces that are still joined in it: they share an edge, and both ends of it are in the same places.
+
+
+def uv_map(context, name: str) -> Result:
+    """The mesh must have a UV map."""
+    with _open_uvs(context, name) as (_obj, _bm, _uvs, failure):
+        return failure or OK
+
+
+def uv_seams(context, name: str, at_most: int) -> Result:
+    """There must be seams, the UV map must be cut along them, and into `at_most` pieces.
+
+    The pieces are counted in the UV map, because a seam alone changes nothing there. A cut
+    without a seam fails, and so do pieces that the seams part and the UV map does not. A seam
+    that ends inside a piece may stay shut: what is flat already has nothing to open.
+    """
+    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+        if failure:
+            return failure
+        if not any(edge.seam for edge in bm.edges):
+            return False, f'No edge of "{name}" is marked as a seam'
+        joined = _joined_edges(bm, uvs)
+        cut_elsewhere = any(len(edge.link_faces) == 2 and not edge.seam and edge not in joined for edge in bm.edges)
+        pieces = _uv_pieces(bm, joined)
+        by_seams = _uv_pieces(bm, {edge for edge in bm.edges if len(edge.link_faces) == 2 and not edge.seam})
+        if cut_elsewhere or len(pieces) != len(by_seams):
+            return False, (
+                "The UV map does not follow the seams. The seams changed after Unwrap, "
+                "or something else than Unwrap made the UV map"
+            )
+        if len(pieces) > at_most:
+            return False, f"The seams cut the model into {len(pieces)} pieces, needs {at_most} or fewer"
+        return OK
+
+
+def uv_area(context, name: str, at_least: float = 0.1) -> Result:
+    """Every face must have room in the UV map, and all of them together `at_least` this share of the square.
+
+    A face has no room when it is less than a twentieth as large, side by side, as the largest one
+    would make it. Blender's Unwrap makes all faces nearly the same scale and fills 0.37 or more.
+    """
+    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+        if failure:
+            return failure
+        areas = {face: abs(_uv_face_area(corners)) for face, corners in uvs.items()}
+        total = sum(areas.values())
+        if total < 1e-9:
+            return False, "All faces lie on one point or one line in the UV map"
+        empty = len(_without_room(bm, uvs))
+        if empty:
+            faces = "1 face has" if empty == 1 else f"{empty} of {len(areas)} faces have"
+            return False, f"{faces} no room in the UV map"
+        if total < at_least:
+            share = f"only {total:.0%}" if total >= 0.01 else "less than 1%"
+            return False, f"The pieces cover {share} of the square, so a picture on the model would be a blur"
+        return OK
+
+
+def uv_stretch(context, name: str, at_most: float = 1.5) -> Result:
+    """No face may be stretched or squeezed more than `at_most` times, compared with the rest of its piece.
+
+    Each face is compared with itself in the UV map: how much longer and how much shorter do lines
+    on it get? The scale of a piece as a whole does not count, nor how it is turned. A plain
+    barrel of 12 sides gets to 1.2 at most with any clean set of seams, and to 1.8 at least when a
+    seam is missing or stops short. Measured in the world, because Unwrap does
+    not look at the scale of the object. Faces without room are left to uv_area.
+    """
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
+        if failure:
+            return failure
+        stretched = _stretched_faces(bm, uvs, obj.matrix_world, at_most)
+        if not stretched:
+            return OK
+        scale = obj.matrix_world.to_scale()
+        if max(map(abs, scale)) > 1.001 * min(map(abs, scale)) and not _stretched_faces(bm, uvs, Matrix(), at_most):
+            return False, (
+                "The object was scaled in one direction and its scale is not applied, "
+                "so a picture would be stretched with it"
+            )
+        return False, f"A picture would be stretched on {len(stretched)} of {len(uvs)} faces"
+
+
+def uv_no_overlap(context, name: str, share: float = 0.02) -> Result:
+    """No two faces may share a place in the UV map. Less than `share` of the smaller one is a rounding error."""
+    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+        if failure:
+            return failure
+        triangles = []
+        for face, corners in _uv_triangles(bm, uvs):
+            area = _cross(corners[1] - corners[0], corners[2] - corners[0]) / 2
+            if abs(area) > 1e-10:
+                points = [(point.x, point.y) for point in (corners if area > 0 else corners[::-1])]
+                triangles.append((face, points, abs(area)))
+        return (False, "Some faces lie on top of each other in the UV map") if _any_overlap(triangles, share) else OK
+
+
+def uv_inside(context, name: str, tolerance: float = 0.002) -> Result:
+    """The whole UV map must lie in the square from 0 to 1, where the picture is."""
+    with _open_uvs(context, name) as (_obj, _bm, uvs, failure):
+        if failure:
+            return failure
+        low, high = -tolerance, 1 + tolerance
+        if all(low <= value <= high for corners in uvs.values() for point in corners for value in point):
+            return OK
+        return False, "A part of the UV map lies outside the square"
+
+
+RULES |= {
+    "uv_map": uv_map,
+    "uv_seams": uv_seams,
+    "uv_area": uv_area,
+    "uv_stretch": uv_stretch,
+    "uv_no_overlap": uv_no_overlap,
+    "uv_inside": uv_inside,
+}
+
+
+@contextmanager
+def _open_uvs(context, name: str):
+    """As _open_mesh, with the places of each face's corners in the UV map: (obj, bm, uvs, failure)."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        layer = None if failure else bm.loops.layers.uv.active
+        if failure or layer is None:
+            yield None, None, None, failure or (False, f'"{name}" has no UV map yet')
+        else:
+            yield obj, bm, {face: [loop[layer].uv.copy() for loop in face.loops] for face in bm.faces}, None
+
+
+def _cross(a, b) -> float:
+    return a.x * b.y - a.y * b.x
+
+
+def _uv_face_area(corners: list) -> float:
+    """The area of a face in the UV map. Below 0 when it is mirrored."""
+    return sum(_cross(a - corners[0], b - corners[0]) for a, b in zip(corners[1:], corners[2:])) / 2
+
+
+def _joined_edges(bm, uvs: dict, same: float = 2e-5) -> set:
+    """The edges between two faces that are joined in the UV map too: both ends are in the same places."""
+    at = {(face, vert): uv for face, corners in uvs.items() for vert, uv in zip(face.verts, corners)}
+    joined = set()
+    for edge in bm.edges:
+        if len(edge.link_faces) == 2:
+            one, other = edge.link_faces
+            if all((at[one, vert] - at[other, vert]).length <= same for vert in edge.verts):
+                joined.add(edge)
+    return joined
+
+
+def _uv_pieces(bm, joined: set) -> list[list]:
+    """The faces in groups that hang together through the edges in `joined`."""
+    remaining = set(bm.faces)
+    pieces = []
+    for start in bm.faces:
+        if start not in remaining:
+            continue
+        remaining.remove(start)
+        piece, stack = [], [start]
+        while stack:
+            face = stack.pop()
+            piece.append(face)
+            for edge in face.edges:
+                if edge in joined:
+                    for other in edge.link_faces:
+                        if other in remaining:
+                            remaining.remove(other)
+                            stack.append(other)
+        pieces.append(piece)
+    return pieces
+
+
+def _without_room(bm, uvs: dict) -> set:
+    """The faces that are a point, a line or far smaller than the others in the UV map. Faces without an area have no size to compare."""
+    scales = {}
+    for face, corners in uvs.items():
+        area = face.calc_area()
+        if area > 1e-12:
+            scales[face] = math.sqrt(abs(_uv_face_area(corners)) / area)
+    largest = max(scales.values(), default=0.0)
+    return {face for face, scale in scales.items() if scale <= 0.05 * largest}
+
+
+def _uv_triangles(bm, uvs: dict):
+    """Every triangle that Blender splits the faces into: its face and its three places in the UV map."""
+    at = {loop: uv for face, corners in uvs.items() for loop, uv in zip(face.loops, corners)}
+    for loops in bm.calc_loop_triangles():
+        yield loops[0].face, [at[loop] for loop in loops]
+
+
+def _stretched_faces(bm, uvs: dict, matrix, at_most: float) -> set:
+    """The faces on which a line gets more than `at_most` times longer or shorter than in the rest of the piece."""
+    empty = _without_room(bm, uvs)
+    measured, sizes = [], {}
+    for number, piece in enumerate(_uv_pieces(bm, _joined_edges(bm, uvs))):
+        size = sizes[number] = [0.0, 0.0]
+        for face in piece:
+            found = None if face in empty else _lengthening([matrix @ vert.co for vert in face.verts], uvs[face])
+            if found:
+                longest, shortest, area = found
+                measured.append((face, number, longest, shortest))
+                size[0] += area
+                size[1] += area * longest * shortest
+    scales = {number: math.sqrt(flat / area) for number, (area, flat) in sizes.items() if area}
+    return {
+        face
+        for face, number, longest, shortest in measured
+        if longest > at_most * scales[number] or shortest * at_most < scales[number]
+    }
+
+
+def _lengthening(corners: list, flat: list) -> tuple | None:
+    """How many times longer lines on a face are in the UV map, where they get longest and where shortest, and its area.
+
+    None for a face without a shape to compare. The best even stretch from the face to its corners in
+    the UV map stands for all of it, so a round end with twelve corners is not judged by its slivers.
+    """
+    normal = _area_normal(corners)
+    area = normal.length
+    longest_side = max(corners, key=lambda corner: (corner - corners[0]).length_squared) - corners[0]
+    if area <= 1e-3 * longest_side.length_squared:
+        return None
+    across = longest_side.normalized()
+    up = normal.normalized().cross(across)
+    middle, flat_middle = sum(corners, Vector((0, 0, 0))) / len(corners), sum(flat, Vector((0, 0))) / len(flat)
+    xx = xy = yy = xu = xv = yu = yv = 0.0
+    for corner, place in zip(corners, flat):
+        out, (u, v) = corner - middle, place - flat_middle
+        x, y = out.dot(across), out.dot(up)
+        xx, xy, yy = xx + x * x, xy + x * y, yy + y * y
+        xu, xv, yu, yv = xu + x * u, xv + x * v, yu + y * u, yv + y * v
+    whole = xx * yy - xy * xy
+    if whole <= 0:
+        return None
+    # Where one metre along each of the face's own two axes ends up in the UV map.
+    a, b = (xu * yy - yu * xy) / whole, (xv * yy - yv * xy) / whole
+    c, d = (yu * xx - xu * xy) / whole, (yv * xx - xv * xy) / whole
+    e, f, g = a * a + b * b, a * c + b * d, c * c + d * d
+    spread = math.hypot((e - g) / 2, f)
+    return math.sqrt((e + g) / 2 + spread), math.sqrt(max(0.0, (e + g) / 2 - spread)), area
+
+
+def _any_overlap(triangles: list, share: float) -> bool:
+    """Whether two triangles of different faces lie on each other. Each one is its face, its corners and its area.
+
+    The triangles go into the cells of a grid, so only the ones in the same cell are compared.
+    """
+    if not triangles:
+        return False
+    points = [point for _face, corners, _area in triangles for point in corners]
+    low = [min(point[axis] for point in points) for axis in (0, 1)]
+    size = max(max(point[axis] for point in points) - low[axis] for axis in (0, 1))
+    cell = max(size / max(1.0, math.sqrt(len(triangles))), 1e-9)
+    grid = {}
+    for number, (_face, corners, _area) in enumerate(triangles):
+        columns, rows = (
+            range(int((min(along) - low[axis]) / cell), int((max(along) - low[axis]) / cell) + 1)
+            for axis, along in enumerate(zip(*corners))
+        )
+        for column in columns:
+            for row in rows:
+                here = grid.setdefault((column, row), [])
+                for other in here:
+                    if _lie_on_each_other(triangles[number], triangles[other], share):
+                        return True
+                here.append(number)
+    return False
+
+
+def _lie_on_each_other(one: tuple, other: tuple, share: float) -> bool:
+    (face, corners, area), (other_face, clip, other_area) = one, other
+    if face is other_face:
+        return False
+    # Two triangles that a side of one keeps apart. Neighbours in a piece always have such a side.
+    for polygon, against in ((corners, clip), (clip, corners)):
+        for (ax, ay), (bx, by) in zip(polygon, (*polygon[1:], polygon[0])):
+            if all((bx - ax) * (y - ay) - (by - ay) * (x - ax) <= 1e-9 for x, y in against):
+                return False
+    # Cut the one with each side of the other. What is left is what they share.
+    left = corners
+    for (ax, ay), (bx, by) in zip(clip, (*clip[1:], clip[0])):
+        cut = []
+        sides = [(bx - ax) * (y - ay) - (by - ay) * (x - ax) for x, y in left]
+        for index, (x, y) in enumerate(left):
+            before = index - 1
+            if (sides[index] >= 0) != (sides[before] >= 0):
+                part = sides[before] / (sides[before] - sides[index])
+                cut.append((left[before][0] + part * (x - left[before][0]), left[before][1] + part * (y - left[before][1])))
+            if sides[index] >= 0:
+                cut.append((x, y))
+        left = cut
+        if len(left) < 3:
+            return False
+    shared = abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(left, (*left[1:], left[0])))) / 2
+    return shared > share * min(area, other_area)

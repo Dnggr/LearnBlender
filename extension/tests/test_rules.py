@@ -50,6 +50,12 @@ def mesh_rule_results():
         "no_loose_parts": rules.no_loose_parts(bpy.context, NAME),
         "corners_in_place": rules.corners_in_place(bpy.context, NAME, places=[(0, 0, 0), (1, 1, 1)]),
         "narrow_rings": rules.narrow_rings(bpy.context, NAME, count=1),
+        "uv_map": rules.uv_map(bpy.context, NAME),
+        "uv_seams": rules.uv_seams(bpy.context, NAME, at_most=6),
+        "uv_area": rules.uv_area(bpy.context, NAME),
+        "uv_stretch": rules.uv_stretch(bpy.context, NAME),
+        "uv_no_overlap": rules.uv_no_overlap(bpy.context, NAME),
+        "uv_inside": rules.uv_inside(bpy.context, NAME),
     }
 
 
@@ -124,6 +130,12 @@ class RuleTests(unittest.TestCase):
                 "no_loose_parts": rules.no_loose_parts,
                 "corners_in_place": rules.corners_in_place,
                 "narrow_rings": rules.narrow_rings,
+                "uv_map": rules.uv_map,
+                "uv_seams": rules.uv_seams,
+                "uv_area": rules.uv_area,
+                "uv_stretch": rules.uv_stretch,
+                "uv_no_overlap": rules.uv_no_overlap,
+                "uv_inside": rules.uv_inside,
             },
         )
 
