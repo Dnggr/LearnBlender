@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getLesson } from "../../lib/lessons";
-import { buildTimeline } from "../../lib/timeline";
+import { getLesson, LESSONS } from "../../lib/lessons";
+import { buildTimeline, isAtEnd } from "../../lib/timeline";
 import { createPlayer, startPlayer } from "./usePlayer";
 
 const lesson = getLesson("2-03-extrude")!;
@@ -139,6 +139,33 @@ describe("createPlayer", () => {
     // let go anywhere else, it waits there
     player.seek(2);
     expect(player.state()).toMatchObject({ status: "paused", index: 1 });
+  });
+
+  /** The times of some parts add up to 7.200000000000001. At its end the browser's slider then says 7.2. */
+  const saidBySlider = (seconds: number) => Number(seconds.toPrecision(12));
+
+  it.each(LESSONS.map((each) => [each.id, each] as const))("is done when the bar of any part is dragged to its end: %s", (_, each) => {
+    for (const hotspot of each.hotspots) {
+      const timeline = buildTimeline(each, hotspot);
+      if (!timeline) continue;
+      for (const options of [{ repeats: true, inSteps: false }, { repeats: false, inSteps: true }]) {
+        const player = createPlayer(timeline, options);
+        const listener = vi.fn();
+        player.subscribe(listener);
+        const end = saidBySlider(timeline.duration);
+        player.seek(end, true);
+        expect(player.state(), hotspot.id).toMatchObject({ status: "paused", index: timeline.actions.length - 1 });
+        expect(isAtEnd(timeline, end), hotspot.id).toBe(true);
+        player.seek(end);
+        expect(player.state(), hotspot.id).toMatchObject({ status: "done", index: timeline.actions.length - 1 });
+        expect(listener, hotspot.id).toHaveBeenLastCalledWith(timeline.duration, false);
+        // Play starts again from there, also when the learner only waited at the end.
+        player.seek(end, true);
+        player.play();
+        expect(player.state(), hotspot.id).toMatchObject({ status: "playing", index: 0 });
+        player.stop();
+      }
+    }
   });
 
   it("replay starts again from any state", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { neighbourTime, type Timeline } from "@/lib/timeline";
+import { isAtEnd, neighbourTime, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
 import type { Player } from "./usePlayer";
 
@@ -34,7 +34,7 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   // does not tell of a drag that leaves it there.
   useEffect(() => {
     const letGo = () => {
-      if (held.current && Number(slider.current!.value) >= duration) seek(duration);
+      if (held.current && isAtEnd(timeline, Number(slider.current!.value))) seek(duration);
       held.current = false;
     };
     window.addEventListener("pointerup", letGo);
@@ -43,7 +43,7 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
       window.removeEventListener("pointerup", letGo);
       window.removeEventListener("pointercancel", letGo);
     };
-  }, [seek, duration]);
+  }, [seek, timeline, duration]);
 
   // Without React, because this happens at every frame.
   useEffect(

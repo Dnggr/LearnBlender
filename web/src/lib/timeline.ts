@@ -85,6 +85,9 @@ export function playAt(timeline: Timeline, clock: number, repeats: boolean): { p
   return { phase: "repeating", seconds: Math.min(start + ((clock - duration) % pass) * REPEAT_SPEED, end - 1e-6) };
 }
 
+/** Whether a time is the end. The lengths of the actions can add up to a hair more than a slider can say. */
+export const isAtEnd = ({ duration }: Timeline, seconds: number): boolean => seconds > duration - SAME_TIME;
+
 /** Where the start of the next action is (`direction` 1), or of this or the one before (-1). The end counts as one. */
 export function neighbourTime({ actions, duration }: Timeline, seconds: number, direction: 1 | -1): number {
   const stops = [...actions.map((action) => action.start), duration];
