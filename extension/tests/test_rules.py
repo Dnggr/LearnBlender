@@ -162,6 +162,11 @@ class RuleTests(unittest.TestCase):
                 "stands_on_grid": rules.stands_on_grid,
                 "sorted_into": rules.sorted_into,
                 "all_shown": rules.all_shown,
+                "subdivision_modifier": rules.subdivision_modifier,
+                "shaded_smooth": rules.shaded_smooth,
+                "faces_at_most": rules.faces_at_most,
+                "tight_ends": rules.tight_ends,
+                "round_sides": rules.round_sides,
             },
         )
 

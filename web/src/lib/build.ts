@@ -26,6 +26,14 @@ export interface Build {
    */
   byModifier?: Record<string, string[]>;
   /**
+   * The groups of faces that are the learner's mesh under a modifier that makes a whole new surface of it, as
+   * Subdivision Surface does, by the name of each shape in which that is so. `byModifier` names the surface. The cage
+   * is never filled: Edit Mode draws its lines and points over the surface, and Object Mode draws nothing of it.
+   */
+  cage?: Record<string, string[]>;
+  /** The shapes that are shaded smooth, as after Shade Smooth: the light blends from face to face. */
+  smooth?: string[];
+  /**
    * What the faces look like, by the name of each shape that is not all grey, then by group of faces. `*` is
    * every face whose group is not named. A face without a paint is the plain grey. See paint.ts.
    */
@@ -117,16 +125,27 @@ export function parseBuild(value: unknown): Build {
     }
   }
 
-  const made = value.byModifier;
-  if (made !== undefined) {
-    if (!isObject(made)) return fail("its byModifier is not an object");
+  for (const key of ["byModifier", "cage"] as const) {
+    const made = value[key];
+    if (made === undefined) continue;
+    if (!isObject(made)) return fail(`its ${key} is not an object`);
     for (const [shape, list] of Object.entries(made)) {
-      if (!Object.hasOwn(shapes, shape)) return fail(`byModifier names the shape "${shape}", which it does not have`);
-      if (!Array.isArray(list) || list.length === 0) return fail(`byModifier of "${shape}" is not a list of groups`);
+      if (!Object.hasOwn(shapes, shape)) return fail(`${key} names the shape "${shape}", which it does not have`);
+      if (!Array.isArray(list) || list.length === 0) return fail(`${key} of "${shape}" is not a list of groups`);
       for (const name of list) {
-        if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`byModifier of "${shape}" names ${JSON.stringify(name)}, which is not a group of faces`);
+        if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`${key} of "${shape}" names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+      // A cage is the mesh under what a modifier makes, so that shape has both, and no face is both.
+      if (key === "cage") {
+        const surface = isObject(value.byModifier) && Object.hasOwn(value.byModifier, shape) ? (value.byModifier[shape] as string[]) : [];
+        if (surface.length === 0 || list.some((name) => surface.includes(name))) return fail(`cage of "${shape}" needs other groups in byModifier, for what the modifier makes of it`);
       }
     }
+  }
+  const { smooth } = value;
+  if (smooth !== undefined) {
+    if (!Array.isArray(smooth) || smooth.length === 0 || new Set(smooth).size !== smooth.length) return fail("its smooth is not a list of different shapes");
+    for (const shape of smooth) if (typeof shape !== "string" || !Object.hasOwn(shapes, shape)) return fail(`smooth names the shape ${JSON.stringify(shape)}, which it does not have`);
   }
   const { objects } = value;
   if (objects !== undefined) {
@@ -255,6 +274,15 @@ export function modifierFaces(build: Build, shape: string): Set<number> {
   return made && Object.hasOwn(made, shape) ? groupFaces(build, made[shape]) : NO_FACES;
 }
 
+/** The numbers of the faces that are a cage in a shape: the mesh under a surface that a modifier makes. */
+export function cageFaces(build: Build, shape: string): Set<number> {
+  const cage = build.cage;
+  return cage && Object.hasOwn(cage, shape) ? groupFaces(build, cage[shape]) : NO_FACES;
+}
+
+/** The surface a modifier makes of a cage in a shape. It has no lines in any mode, no dashes and no arrows. */
+export const surfaceFaces = (build: Build, shape: string): Set<number> => (cageFaces(build, shape).size > 0 ? modifierFaces(build, shape) : NO_FACES);
+
 /**
  * Which edges get a dark line on the way from one look to another. A plain face is one that Edit Mode shows
  * without lines, because a modifier makes it. An edge has a line while one of its faces is not plain:
@@ -314,11 +342,11 @@ export function groupFaces(build: Build, groups: string[]): Set<number> {
   );
 }
 
-/** The edges drawn in `to` that have an end somewhere else in `from`. */
-export function movedEdges(build: Build, from: Positions, to: Positions): Edge[] {
+/** The edges drawn in `to` that have an end somewhere else in `from`. Not those that only the faces in `without` have. */
+export function movedEdges(build: Build, from: Positions, to: Positions, without?: Set<number>): Edge[] {
   const moved = (vertex: number) =>
     Math.hypot(...[0, 1, 2].map((axis) => to[vertex * 3 + axis] - from[vertex * 3 + axis])) > MIN_MOVE;
-  return drawnEdges(build, to).filter(([a, b]) => moved(a) || moved(b));
+  return surface(build, to, without).sides.map(({ edge }) => edge).filter(([a, b]) => moved(a) || moved(b));
 }
 
 const faceCenter = (face: number[], positions: Positions): [number, number, number] => {
@@ -326,9 +354,10 @@ const faceCenter = (face: number[], positions: Positions): [number, number, numb
   return [mean(0), mean(1), mean(2)];
 };
 
-/** The faces drawn in `from` that are somewhere else in `to`, as the middle of each before and after. */
-export function movedFaces(build: Build, from: Positions, to: Positions): { from: [number, number, number]; to: [number, number, number] }[] {
+/** The faces drawn in `from` that are somewhere else in `to`, as the middle of each before and after. Not those in `without`. */
+export function movedFaces(build: Build, from: Positions, to: Positions, without?: Set<number>): { from: [number, number, number]; to: [number, number, number] }[] {
   return drawnFaces(build, from)
+    .filter((number) => !without?.has(number))
     .map((number) => ({ from: faceCenter(build.faces[number], from), to: faceCenter(build.faces[number], to) }))
     .filter((move) => Math.hypot(...move.from.map((value, axis) => move.to[axis] - value)) > MIN_MOVE);
 }

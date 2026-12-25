@@ -314,6 +314,31 @@ test("validateBuild reports one problem in what a modifier makes", () => {
   }
 });
 
+test("validateBuild accepts a cage under what a modifier makes, and smooth shapes, and reports one problem in them", () => {
+  const cagedBuild = () => ({ ...mirroredBuild(), cage: { open: ["left"] }, smooth: ["open"] });
+  assert.deepEqual(validateBuild(cagedBuild()), []);
+  const cases = [
+    ["a cage that is a list", (build) => { build.cage = []; }, /^cage must be an object/],
+    ["a cage of a shape the build does not have", (build) => { build.cage = { shut: ["left"] }; }, /^cage\.shut.*shape/],
+    ["a cage without groups", (build) => { build.cage.open = []; }, /^cage\.open must be a non-empty list/],
+    ["a cage in an unknown group", (build) => { build.cage.open = ["middle"]; }, /^cage\.open.*"middle".*not a group of faces/],
+    ["a cage where no modifier makes anything", (build) => { delete build.byModifier; }, /^cage\.open needs other groups in byModifier\.open/],
+    ["a cage that the modifier also makes", (build) => { build.cage.open = ["right"]; }, /^cage\.open needs other groups in byModifier\.open/],
+    ["smooth that is an object", (build) => { build.smooth = { open: true }; }, /^smooth must be a non-empty list/],
+    ["no smooth shapes", (build) => { build.smooth = []; }, /^smooth must be a non-empty list/],
+    ["a smooth shape twice", (build) => { build.smooth = ["open", "open"]; }, /^smooth must be a non-empty list of different/],
+    ["a smooth shape the build does not have", (build) => { build.smooth = ["shut"]; }, /^smooth names "shut"/],
+    ["a smooth shape every object has", (build) => { build.smooth = ["constructor"]; }, /^smooth names "constructor"/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = cagedBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
 test("validateLessonBuild refuses to select what a modifier makes, in the shapes where it does", () => {
   // As if a modifier made the sides of the legs of the table in 2-03, and they were real mesh in the bench.
   const build = () => ({ ...realBuild(), byModifier: { table: ["leg_sides"] } });

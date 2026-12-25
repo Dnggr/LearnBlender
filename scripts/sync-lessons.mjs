@@ -336,6 +336,34 @@ export function validateBuild(build) {
     }
   }
 
+  // The mesh under a surface that a modifier makes of it, by shape. `parseBuild` in web/src/lib/build.ts has the same rules.
+  if (build.cage !== undefined && !isObject(build.cage)) problems.push("cage must be an object of lists, by shape name");
+  for (const [shape, cage] of namedGroups("cage")) {
+    const where = `cage.${shape}`;
+    const made = isObject(build.byModifier) && Object.hasOwn(build.byModifier, shape) && Array.isArray(build.byModifier[shape]) ? build.byModifier[shape] : [];
+    if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
+      problems.push(`${where} is for a shape that build.json does not have`);
+    } else if (!Array.isArray(cage) || cage.length === 0) {
+      problems.push(`${where} must be a non-empty list of groups of faces`);
+    } else if (cage.some((name) => !isText(name) || !isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
+      for (const name of cage.filter((name) => !isText(name) || !isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
+        problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+    } else if (made.length === 0 || cage.some((name) => made.includes(name))) {
+      problems.push(`${where} needs other groups in byModifier.${shape}, for what the modifier makes of the cage`);
+    }
+  }
+  if (build.smooth !== undefined) {
+    const { smooth } = build;
+    if (!Array.isArray(smooth) || smooth.length === 0 || !smooth.every(isText) || new Set(smooth).size !== smooth.length) {
+      problems.push("smooth must be a non-empty list of different shape names");
+    } else {
+      for (const shape of smooth.filter((shape) => !isObject(build.shapes) || !Object.hasOwn(build.shapes, shape))) {
+        problems.push(`smooth names ${JSON.stringify(shape)}, which is a shape that build.json does not have`);
+      }
+    }
+  }
+
   // What the faces look like, by shape and then by group of faces. `paintProblem` in web/src/lib/paint.ts has the same rules.
   if (build.paints !== undefined && !isObject(build.paints)) problems.push("paints must be an object of paints, by shape name and group");
   for (const [shape, coats] of namedGroups("paints")) {

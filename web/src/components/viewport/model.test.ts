@@ -261,6 +261,105 @@ describe("createModel", () => {
     });
   });
 
+  describe("with a cage under the surface that a modifier makes of it", () => {
+    // A square that is the learner's mesh, and a roof of two faces inside it that a modifier makes of it once it is `soft`.
+    const cageBuild = parseBuild({
+      v: 1,
+      faces: [[0, 1, 2, 3], [4, 5, 6, 7], [5, 8, 9, 6]],
+      groups: { mesh: [0], roof: [1, 2] },
+      shapes: {
+        bare: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0, ...Array(18).fill(2)],
+        soft: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0, 1, 1, 0, 2, 1, 1, 2, 3, 1, 1, 3, 0, 3, 1, 0, 3, 3, 0],
+        softer: [0, 0, 0, 4, 0, 0, 4, 4, 0, 0, 4, 0, 1, 1, 0, 2, 1, 1, 2, 3, 1, 1, 3, 0, 3, 1, 0, 3, 3, 0],
+      },
+      byModifier: { soft: ["roof"], softer: ["roof"] },
+      cage: { soft: ["mesh"], softer: ["mesh"] },
+      smooth: ["softer"],
+    });
+    const look = (more: Partial<Frame>) => lookOf({ model: "soft", mode: "object", select: [], view: "above", ...more });
+    const show = (from: Look, to?: Look, mix?: number) => {
+      const model = modelOf(cageBuild);
+      model.setGhost("soft");
+      model.show(from, to, mix);
+      const [faces, points, edges, , , , ghost, leaving, arriving] = drawn(model);
+      return { faces, points, edges, ghost, leaving, arriving, normals: Array.from(model.faces.geometry.getAttribute("normal").array), model };
+    };
+    const count = (part: ReturnType<typeof drawn>[number]) => part && part[0];
+
+    it("shows only the surface in Object Mode, without a line", () => {
+      const { faces, points, edges, leaving, arriving } = show(look({}));
+      expect(faces![4]).toHaveLength(4 * 9); // the two faces of the roof, as two triangles each
+      expect([points, edges, leaving, arriving]).toEqual([null, null, null, null]);
+    });
+
+    it("draws the cage as lines and points over the surface in Edit Mode, and never fills it", () => {
+      for (const selectMode of ["vertex", "edge", "face"] as const) {
+        const { faces, points, edges } = show(look({ mode: "edit", selectMode, select: ["mesh"] }));
+        expect(faces![4], selectMode).toHaveLength(4 * 9);
+        expect(Math.max(...(faces![5] as number[])), selectMode).toBe(0);
+        expect(count(edges), selectMode).toBe(4);
+        if (selectMode === "vertex") expect(points![4]).toHaveLength(4 * 3);
+      }
+    });
+
+    it("is an ordinary mesh in a shape without the modifier", () => {
+      const { faces, edges } = show(look({ model: "bare" }));
+      expect(faces![4]).toHaveLength(2 * 9);
+      expect(count(edges)).toBe(4);
+    });
+
+    it("opens the cage as soon as the surface starts to grow in it, and lets its lines go", () => {
+      const { faces, edges, leaving } = show(look({ model: "bare" }), look({}), 0.5);
+      expect(faces![4]).toHaveLength(4 * 9);
+      expect(edges).toBeNull();
+      expect(leaving![1]).toBe(EDGE_WIDTH * 0.5);
+      // On the way into Edit Mode the lines of the cage come, and none on the surface.
+      const tab = show(look({}), look({ mode: "edit", selectMode: "vertex" }), 0.25);
+      expect([count(tab.edges), count(tab.arriving), tab.arriving![1]]).toEqual([null, 4, EDGE_WIDTH * 0.25]);
+    });
+
+    it("shades a smooth shape with one normal for each vertex, and blends to it", () => {
+      const direction = (normals: number[], corner: number) => {
+        const normal = normals.slice(corner * 3, corner * 3 + 3);
+        return normal.map((value) => value / Math.hypot(...normal));
+      };
+      const [flat, smooth, between] = [show(look({})), show(look({ model: "softer" })), show(look({}), look({ model: "softer" }), 0.5)];
+      // Corner 1 is vertex 5, on the ridge where both faces meet. Flat, it leans the way its own face does.
+      expect(direction(flat.normals, 1)[0]).toBeCloseTo(-Math.SQRT1_2);
+      expect(direction(smooth.normals, 1)).toEqual([0, 0, 1].map((value) => expect.closeTo(value)));
+      expect(direction(between.normals, 1)[0]).toBeLessThan(-0.1);
+      expect(direction(between.normals, 1)[0]).toBeGreaterThan(-0.6);
+      // Vertex 4 belongs to one face only, so it keeps that face's normal.
+      expect(direction(smooth.normals, 0)[0]).toBeCloseTo(-Math.SQRT1_2);
+    });
+
+    it("has dashes for what is left of the cage, never for the surface, and its outline is that of the surface", () => {
+      // From `bare` only the roof moves, and that is the modifier's.
+      expect(show(look({ model: "bare" })).ghost).toBeNull();
+      const { model } = show(look({}));
+      const camera = new THREE.PerspectiveCamera();
+      camera.position.set(-50, 2, 0.5);
+      model.updateOutline(camera);
+      // Seen from the side, the ridge of the roof is where a face that looks at the eye meets one that does not.
+      expect(drawn(model)[5]![0]).toBe(1);
+    });
+
+    it("shows the dashes of the goal only in Edit Mode, where the cage shows", () => {
+      const strength = (from: Look, to?: Look, mix?: number) => {
+        const material = (show(from, to, mix).model.group.children[6] as THREE.LineSegments).material as THREE.Material;
+        return material.opacity;
+      };
+      expect(strength(look({ model: "bare" }))).toBe(0);
+      expect(strength(look({ model: "bare", mode: "edit" }))).toBeCloseTo(0.4);
+      expect(strength(look({ model: "bare" }), look({ model: "bare", mode: "edit" }), 0.5)).toBeCloseTo(0.2);
+      // A goal without a cage keeps its dashes in every mode.
+      const model = modelOf(cageBuild);
+      model.setGhost("bare");
+      model.show(look({ model: "bare" }));
+      expect(((model.group.children[6] as THREE.LineSegments).material as THREE.Material).opacity).toBeCloseTo(0.4);
+    });
+  });
+
   describe("with a part that a modifier makes", () => {
     // Two squares side by side. In the shape `open` a modifier makes the right one.
     const plain = {

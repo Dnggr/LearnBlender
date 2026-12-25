@@ -11,8 +11,10 @@ import {
   hasGroup,
   mixPositions,
   modifierFaces,
+  cageFaces,
   movedEdges,
   movedFaces,
+  surfaceFaces,
   parseBuild,
   selectionAt,
   shapePositions,
@@ -94,6 +96,17 @@ describe("parseBuild", () => {
     ["modifier parts in an unknown group", { ...small(), byModifier: { open: ["middle"] } }, /byModifier.*"middle"/],
     ["modifier parts that are edges", { ...smallGrouped(), byModifier: { open: ["seam"] } }, /byModifier.*"seam"/],
     ["modifier parts in a group every object has", { ...small(), byModifier: { open: ["constructor"] } }, /byModifier.*"constructor"/],
+    ["a cage that is a list", { ...smallMirrored(), cage: [] }, /cage/],
+    ["a cage of a shape it does not have", { ...smallMirrored(), cage: { shut: ["left"] } }, /cage.*"shut"/],
+    ["a cage without a group", { ...smallMirrored(), cage: { open: [] } }, /cage.*"open"/],
+    ["a cage in an unknown group", { ...smallMirrored(), cage: { open: ["middle"] } }, /cage.*"middle"/],
+    ["a cage in a shape where no modifier makes anything", { ...small(), cage: { open: ["left"] } }, /cage.*"open".*byModifier/],
+    ["a cage that the modifier also makes", { ...smallMirrored(), cage: { open: ["right"] } }, /cage.*"open".*byModifier/],
+    ["smooth that is an object", { ...small(), smooth: { open: true } }, /smooth/],
+    ["no smooth shapes in the list", { ...small(), smooth: [] }, /smooth/],
+    ["a smooth shape twice", { ...small(), smooth: ["open", "open"] }, /smooth/],
+    ["a smooth shape it does not have", { ...small(), smooth: ["shut"] }, /smooth.*"shut"/],
+    ["a smooth shape every object has", { ...small(), smooth: ["constructor"] }, /smooth.*"constructor"/],
     ["objects that are not a list", { ...small(), objects: { left: 1 } }, /objects/],
     ["no objects in the list", { ...small(), objects: [] }, /objects/],
     ["an object twice", { ...small(), objects: ["left", "left"] }, /objects/],
@@ -363,5 +376,29 @@ describe("edgeLines", () => {
   it("names the lines that go and the ones that come on the way from one look to another", () => {
     expect(edgeLines(sides, none, right)).toEqual({ steady: rest, leaving: outer, arriving: [] });
     expect(edgeLines(sides, right, none)).toEqual({ steady: rest, leaving: [], arriving: outer });
+  });
+});
+
+describe("a cage", () => {
+  const caged = (): Build => ({ ...smallMirrored(), cage: { open: ["left"] }, smooth: ["open"] });
+
+  it("is read with the surface that the modifier makes of it", () => {
+    const build = parseBuild(caged());
+    expect([...cageFaces(build, "open")]).toEqual([0]);
+    expect([...surfaceFaces(build, "open")]).toEqual([1]);
+    expect(cageFaces(build, "folded").size).toBe(0);
+    expect(surfaceFaces(build, "folded").size).toBe(0);
+    // What a Mirror modifier makes lies beside the mesh, and is no surface over a cage.
+    expect(surfaceFaces(smallMirrored(), "open").size).toBe(0);
+  });
+
+  it("leaves the surface out of what moved", () => {
+    const build = caged();
+    const [folded, open] = [build.shapes.folded, build.shapes.open];
+    expect(movedEdges(build, folded, open)).toHaveLength(3);
+    expect(movedEdges(build, folded, open, surfaceFaces(build, "open"))).toEqual([]);
+    const lifted = open.map((value, i) => (i % 3 === 2 ? value + 1 : value));
+    expect(movedFaces(build, open, lifted)).toHaveLength(2);
+    expect(movedFaces(build, open, lifted, surfaceFaces(build, "open"))).toHaveLength(1);
   });
 });

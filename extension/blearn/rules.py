@@ -4068,3 +4068,181 @@ RULES |= {
     "one_piece": one_piece,
     "not_from_lesson": not_from_lesson,
 }
+
+
+# --- Subdivision Surface: lesson 2-09 --------------------------------------------------------
+
+
+def subdivision_modifier(context, name: str, min_levels: int = 2, max_levels: int = 3) -> Result:
+    """The object must have one Subdivision Surface modifier that is switched on and rounds the mesh.
+
+    Levels Viewport must lie from `min_levels` to `max_levels`: lower shows its faces, and
+    higher only costs time. Render must be at least Levels Viewport and no higher than
+    `max_levels`, so a rendered picture is not rougher than the viewport. Each message
+    names something the panel shows.
+    """
+    with _open_mesh(context, name) as (obj, _bm, failure):
+        if failure:
+            return failure
+        found = [modifier for modifier in obj.modifiers if modifier.type == "SUBSURF"]
+        if not found:
+            return False, f'"{name}" has no Subdivision Surface modifier'
+        if len(found) > 1:
+            return False, (
+                f'"{name}" has {len(found)} Subdivision Surface modifiers, needs 1. '
+                "Click the X in the top row of a panel you don't need"
+            )
+        modifier = found[0]
+        if not modifier.show_viewport:
+            return False, (
+                "The Subdivision Surface modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel"
+            )
+        # A check in Edit Mode would otherwise see another shape than one in Object Mode.
+        if not modifier.show_in_editmode:
+            return False, (
+                "The Subdivision Surface modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"
+            )
+        if modifier.subdivision_type != "CATMULL_CLARK":
+            return False, (
+                "The Subdivision Surface modifier is set to Simple, which cuts the faces but rounds nothing. "
+                "Click Catmull-Clark at the top of its panel"
+            )
+        levels, render = modifier.levels, modifier.render_levels
+        wanted = str(min_levels) if min_levels == max_levels else f"{min_levels} to {max_levels}"
+        if levels < min_levels:
+            return False, (
+                f"Levels Viewport is {levels}, needs {wanted}. "
+                f"Set it to {min_levels} in the panel of the Subdivision Surface modifier"
+            )
+        if levels > max_levels:
+            return False, (
+                f"Levels Viewport is {levels}, needs {wanted}. More only makes Blender slow. "
+                f"Set it to {min_levels} in the panel of the Subdivision Surface modifier"
+            )
+        if render < levels:
+            return False, (
+                f"Render is {render} and Levels Viewport is {levels}, so a rendered picture would be "
+                f"rougher than what you see. Set Render to {levels} in the panel of the Subdivision Surface modifier"
+            )
+        if render > max_levels:
+            return False, (
+                f"Render is {render}, needs {levels} like Levels Viewport. More only makes a render slow. "
+                f"Set Render to {levels} in the panel of the Subdivision Surface modifier"
+            )
+        return OK
+
+
+def shaded_smooth(context, name: str) -> Result:
+    """Every face of the mesh must be shaded smooth, as Shade Smooth leaves it."""
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        flat = sum(not face.smooth for face in bm.faces)
+        if flat == 0:
+            return OK
+        if flat == len(bm.faces):
+            return False, f'"{name}" is shaded flat, so each small face of its surface shows'
+        return False, f'Some faces of "{name}" are shaded flat and the others smooth'
+
+
+def faces_at_most(context, name: str, count: int) -> Result:
+    """The mesh itself, without what its modifiers make, may have `count` faces at most.
+
+    A mesh under a Subdivision Surface modifier stays simple. One with hundreds of faces
+    has had the modifier applied, and a second modifier on top of it does not undo that.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        if len(bm.faces) <= count:
+            return OK
+        return False, (
+            f'The mesh of "{name}" has more than {count} faces. '
+            "Under a Subdivision Surface modifier a mesh needs only a few"
+        )
+
+
+# What the two ends of an object are called along each of its own axes, and from where one looks along it.
+_ENDS = {"X": ("left end", "right end", "the side"), "Y": ("front", "back", "the front"), "Z": ("underside", "top", "above")}
+
+
+def tight_ends(context, name: str, axis: str = "Z", at: float = 0.1, at_least: float = 0.9) -> Result:
+    """Both ends of the shape along `axis` must end flat, with a tight edge, and not in a dome.
+
+    This measures the shape that is shown, with its modifiers. It cuts it across `axis`
+    at the share `at` of its length from each end. A shape with tight ends is nearly as
+    wide there as at its widest: the cut must cover the share `at_least` of the outline
+    seen along the axis. A rounded end is much narrower so close to its tip. How the
+    edge is held does not matter: a line close to it, a bevel or a crease all pass.
+    `axis` is one of the object's own, so turning the object in Object Mode changes nothing.
+    """
+    with _open_result(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        number = _axis_numbers(axis)[0]
+        across = [other for other in range(3) if other != number]
+        used = [vert for vert in bm.verts if vert.link_faces]
+        low = min(vert.co[number] for vert in used)
+        length = max(vert.co[number] for vert in used) - low
+        full = _flat_outline([vert.co for vert in used], across)
+        if length < 1e-6 or full is None:
+            return False, f'"{name}" is flat, so it has no ends to look at'
+        round_ends = []
+        for end, share in zip(_ENDS[axis.upper()], (at, 1 - at)):
+            level = low + share * length
+            cut = [
+                a.co.lerp(b.co, (level - a.co[number]) / (b.co[number] - a.co[number]))
+                for a, b in (edge.verts for edge in bm.edges)
+                if (a.co[number] - level) * (b.co[number] - level) < 0
+            ]
+            outline = _flat_outline(cut, across)
+            if outline is None or _outline_area(outline) < at_least * _outline_area(full):
+                round_ends.append(end)
+        if not round_ends:
+            return OK
+        if len(round_ends) == 2:
+            return False, f'The {round_ends[0]} and the {round_ends[1]} of "{name}" are still round, without a tight edge'
+        return False, f'The {round_ends[0]} of "{name}" is still round, without a tight edge'
+
+
+def round_sides(context, name: str, axis: str = "Z", at_most: float = 0.9) -> Result:
+    """Seen along `axis`, the shape must be round, without corners.
+
+    The outline of the shape that is shown, seen along the axis, is compared with the
+    smallest rectangle round it. A circle or an oval fills 79% of it and a box with tight
+    edges nearly all, so the outline may fill the share `at_most` and no more.
+    """
+    with _open_result(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        number = _axis_numbers(axis)[0]
+        across = [other for other in range(3) if other != number]
+        outline = _flat_outline([vert.co for vert in bm.verts if vert.link_faces], across)
+        if outline is None:
+            return False, f'"{name}" is flat, so it has no sides to look at'
+        turn = Matrix.Rotation(box_fit_2d(outline), 2)
+        turned = [turn @ corner for corner in outline]
+        box = math.prod(max(corner[n] for corner in turned) - min(corner[n] for corner in turned) for n in range(2))
+        if _outline_area(outline) <= at_most * box:
+            return OK
+        return False, f'Seen from {_ENDS[axis.upper()][2]}, "{name}" has corners, but it should be round all the way round'
+
+
+def _flat_outline(points: list[Vector], across: list[int]) -> list[Vector] | None:
+    """The corners of the line round the points, seen along the axis that `across` leaves out. None without an area."""
+    flat = [Vector((point[across[0]], point[across[1]])) for point in points]
+    if len(flat) < 3:
+        return None
+    outline = [flat[index] for index in convex_hull_2d(flat)]
+    return outline if len(outline) >= 3 and _outline_area(outline) > 1e-9 else None
+
+
+RULES |= {
+    "subdivision_modifier": subdivision_modifier,
+    "shaded_smooth": shaded_smooth,
+    "faces_at_most": faces_at_most,
+    "tight_ends": tight_ends,
+    "round_sides": round_sides,
+}
