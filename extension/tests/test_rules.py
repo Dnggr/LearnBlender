@@ -35,7 +35,7 @@ def mesh_rule_results():
         "faces_outward": rules.faces_outward(bpy.context, NAME),
         "no_holes": rules.no_holes(bpy.context, NAME),
         "no_loose_parts": rules.no_loose_parts(bpy.context, NAME),
-        "corners_kept": rules.corners_kept(bpy.context, NAME, at_least=8),
+        "corners_in_place": rules.corners_in_place(bpy.context, NAME, places=[(0, 0, 0), (1, 1, 1)]),
         "narrow_rings": rules.narrow_rings(bpy.context, NAME, count=1),
     }
 
@@ -92,7 +92,7 @@ class RuleTests(unittest.TestCase):
                 "faces_outward": rules.faces_outward,
                 "no_holes": rules.no_holes,
                 "no_loose_parts": rules.no_loose_parts,
-                "corners_kept": rules.corners_kept,
+                "corners_in_place": rules.corners_in_place,
                 "narrow_rings": rules.narrow_rings,
             },
         )
@@ -1431,11 +1431,11 @@ CROWDED = (
     "so a face probably lies inside the model or on top of another one"
 )
 LOOSE = "Some points or edges are loose: they belong to no face"
-FEWER = "Has fewer corners than the model should have"
+MOVED = "Some corners of the model are missing or not in their place"
 
 
 class CleanMeshTests(unittest.TestCase):
-    """no_doubled_vertices, faces_outward, no_holes, no_loose_parts and corners_kept."""
+    """no_doubled_vertices, faces_outward, no_holes, no_loose_parts and corners_in_place."""
 
     def setUp(self):
         scenes.reset()
@@ -1447,14 +1447,21 @@ class CleanMeshTests(unittest.TestCase):
         bm.to_mesh(obj.data)
         bm.free()
 
-    def failures(self, corners=8):
-        """What the five rules say about Block, without the ones that pass."""
+    def corners(self):
+        """Where the corners of the plain block are, in its mesh."""
+        x, y, z = (size / 2 for size in scenes.BLOCK_SIZE)
+        return [(sx * x, sy * y, z + sz * z) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+
+    def in_place(self, places=None):
+        return rules.corners_in_place(bpy.context, BLOCK, places=places or self.corners())
+
+    def failures(self):
+        """What the rules that need no numbers say about Block, without the ones that pass."""
         results = {
             "doubled": rules.no_doubled_vertices(bpy.context, BLOCK),
             "outward": rules.faces_outward(bpy.context, BLOCK),
             "holes": rules.no_holes(bpy.context, BLOCK),
             "loose": rules.no_loose_parts(bpy.context, BLOCK),
-            "corners": rules.corners_kept(bpy.context, BLOCK, at_least=corners),
         }
         return {rule: detail for rule, (ok, detail) in results.items() if not ok}
 
@@ -1578,7 +1585,7 @@ class CleanMeshTests(unittest.TestCase):
             self.edit(obj, keep_one)
             if turned:
                 self.edit(obj, lambda bm: bmesh.ops.reverse_faces(bm, faces=bm.faces[:]))
-            self.assertEqual(self.failures(corners=4), {"holes": HOLE})
+            self.assertEqual(self.failures(), {"holes": HOLE})
 
     def test_open_part_only_needs_faces_that_agree(self):
         for turned, expected in ((0, {}), (5, {}), (1, {"outward": SOME_INWARD}), (4, {"outward": SOME_INWARD})):
@@ -1631,25 +1638,85 @@ class CleanMeshTests(unittest.TestCase):
                 self.edit(scenes.make_block("none"), lambda bm: (bm.verts.ensure_lookup_table(), change(bm)))
                 self.assertEqual(self.failures(), {"loose": LOOSE})
 
-    def test_corners_kept(self):
+    def test_corners_in_place(self):
         scenes.make_block("none")
-        self.assertEqual(self.failures(corners=9), {"corners": FEWER})
-        scenes.reset()
+        self.assertEqual(self.in_place(), (True, ""))
+        self.assertEqual(self.in_place([*self.corners(), (0, 0, 0.1)]), (False, MOVED))
 
+    def test_corners_stay_in_place_when_the_object_or_the_whole_mesh_moves(self):
+        for rotation in TILTS:
+            for scale in ((1, 1, 1), (-1, 1, 1), (3, 3, 3), (0.2, 1.5, 4)):
+                with self.subTest(rotation=rotation, scale=scale):
+                    scenes.reset()
+                    obj = scenes.make_block("none", rotation=rotation, scale=scale, location=(50, -20, 3))
+                    self.assertEqual(self.in_place(), (True, ""))
+                    obj.select_set(True)
+                    bpy.context.view_layer.objects.active = obj
+                    # Apply > Location and Apply > Scale move and resize the mesh itself.
+                    bpy.ops.object.transform_apply(location=True, rotation=False, scale=True)
+                    self.assertEqual(self.in_place(), (True, ""))
+        scenes.reset()
+        self.edit(scenes.make_block("none"), lambda bm: bmesh.ops.translate(bm, verts=bm.verts[:], vec=(4, 0, -2)))
+        self.assertEqual(self.in_place(), (True, ""))
+
+    def test_corners_of_a_turned_mesh_are_not_in_place(self):
+        obj = scenes.make_block("none", rotation=TILTS[2])
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.transform_apply()
+        self.assertEqual(self.in_place(), (False, MOVED))
+
+    def test_corners_missing_or_moved(self):
         def merge_edge(bm):
             edge = bm.edges[:][0]
             bmesh.ops.pointmerge(bm, verts=edge.verts[:], merge_co=edge.verts[0].co)
 
-        self.edit(scenes.make_block("none"), merge_edge)
-        self.assertEqual(self.failures()["corners"], FEWER)
+        def move_one(distance):
+            return lambda bm: bmesh.ops.translate(bm, verts=bm.verts[:1], vec=(distance, 0, 0))
+
+        def delete_one(bm):
+            bmesh.ops.delete(bm, geom=bm.verts[:1], context="VERTS")
+
+        def flatten(bm):
+            for vert in bm.verts:
+                vert.co.z = 0
+
+        def add_box_beside(bm):
+            bmesh.ops.translate(bm, verts=bmesh.ops.create_cube(bm, size=0.3)["verts"], vec=(3, 0, 0))
+
+        for change in (merge_edge, move_one(0.01), move_one(-0.01), move_one(0.3), delete_one, flatten, add_box_beside):
+            with self.subTest(change.__name__):
+                scenes.reset()
+                self.edit(scenes.make_block("none"), change)
+                self.assertEqual(self.in_place(), (False, MOVED))
         scenes.reset()
-        # Doubles, loose points and cuts across a face are no corners more or less.
+        self.edit(scenes.make_block("none"), move_one(0.0005))
+        self.assertEqual(self.in_place(), (True, ""))
+
+    def test_another_model_does_not_have_the_corners(self):
+        for add in (
+            bpy.ops.mesh.primitive_uv_sphere_add,
+            bpy.ops.mesh.primitive_ico_sphere_add,
+            bpy.ops.mesh.primitive_torus_add,
+            lambda: bpy.ops.mesh.primitive_cylinder_add(vertices=20, end_fill_type="TRIFAN"),
+        ):
+            scenes.reset()
+            add()
+            bpy.context.object.name = BLOCK
+            self.assertEqual(self.in_place(), (False, MOVED))
+            self.assertEqual(self.failures(), {})
+        scenes.reset()
+        scenes.make_block()  # bevelled all round, so no corner is left where it was
+        self.assertEqual(self.in_place(), (False, MOVED))
+
+    def test_corners_in_place_allows_doubles_loose_points_and_cuts(self):
         obj = scenes.make_block("none")
         self.edit(obj, lambda bm: bmesh.ops.split_edges(bm, edges=bm.edges[:]))
         self.edit(obj, lambda bm: bm.verts.new((0, 0, 3)))
-        self.edit(obj, lambda bm: bmesh.ops.triangulate(bm, faces=bm.faces[:]))
-        self.assertEqual(rules.corners_kept(bpy.context, BLOCK, at_least=8), (True, ""))
-        self.assertEqual(rules.corners_kept(bpy.context, BLOCK, at_least=9), (False, FEWER))
+        self.edit(obj, lambda bm: bmesh.ops.triangulate(bm, faces=bm.faces[:1]))
+        self.edit(obj, lambda bm: bmesh.ops.poke(bm, faces=bm.faces[:][-1:]))
+        self.edit(obj, lambda bm: bmesh.ops.delete(bm, geom=bm.faces[:][2:3], context="FACES_ONLY"))
+        self.assertEqual(self.in_place(), (True, ""))
 
     def test_edit_mode_reads_live_mesh_and_changes_nothing(self):
         obj = scenes.make_block("none")

@@ -135,6 +135,16 @@ Blender coordinates, in metres:
 - `build.json` holds the shapes `board`, `strips`, `bookshelf` and `wall`. Its mesh has both sets of cuts. A cut that a shape does not have is folded onto the nearest end of the board, so the strip in the middle is the whole face and does not move. Use an even number of cuts for this.
 - Loop cut runs in background mode only with a 3D viewport in the context. See `in_viewport` in the solution script.
 
+## Stand and bowl geometry for 2-10
+
+Blender coordinates, in metres:
+
+- The starter holds two meshes, `Broken stand` at the origin and `Broken bowl` at (1.1, 1.2, 0). Each is rings of corners round the Z axis: the stand has 6 corners in a ring and the bowl 8.
+- Each has the same three faults: one part only lies against the rest (6 double points on the stand, 8 on the bowl), three wall faces look inwards, and one face has more than four corners (the top of the stand, the floor inside the bowl).
+- `build.json` holds the shapes `broken`, `lid` (the top lifted 0.2), `stand` and `bowl`. A shape that shows one model has the other folded to a point.
+- The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
+- The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -249,6 +259,9 @@ What a tap does:
 - `panel_depth` measures how high those walls climb, in world space. In 2-04 the limit is 0.06 with a tolerance of 0.01, so the practice door's 0.04 fails.
 - `no_crossed_faces` finds faces whose edges cross, as an inset that is too wide makes.
 - When the two panel rules can't measure a shape reliably (crossed faces, walls on top of each other, a panel through the back), they say so with advice that is safe in every case. They never give a number the learner can't see on the model.
+- `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
+- `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
+- `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

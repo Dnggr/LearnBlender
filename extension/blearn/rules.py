@@ -489,18 +489,46 @@ def no_loose_parts(context, name: str) -> Result:
         return OK
 
 
-def corners_kept(context, name: str, at_least: int) -> Result:
-    """The faces must still have corners in `at_least` separate places.
+def corners_in_place(context, name: str, places: list, tolerance: float = 0.002) -> Result:
+    """The faces must still have a corner at each of `places`: the model must still be the one handed out.
 
-    For an exercise that mends a model: merging too far or deleting parts takes corners
-    away, and joining or cutting faces does not. Moving, turning and resizing change nothing.
+    For an exercise that mends a model. `places` are the corners of that model in its mesh,
+    each as x, y, z. Merging too far, deleting a part, moving a corner or building something
+    else takes corners away from their places. Joining and cutting faces does not, and
+    corners that a cut adds are fine.
+
+    Measured in the mesh, so moving, turning and resizing the object change nothing. The
+    places are fitted to the box round the corners found, so a mesh that was moved, or
+    resized along its axes, as Apply does it, still passes. One that was turned does not.
+    A part added outside that box makes the rule fail. Vertices in one place count as one,
+    and vertices without a face are ignored. `tolerance` is in the units of `places`.
     """
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with _open_mesh(context, name) as (_obj, bm, failure):
         if failure:
             return failure
-        _points, faces = _welded(obj, bm)
-        if len({number for ring in faces.values() for number in ring}) < at_least:
-            return False, "Has fewer corners than the model should have"
+        missing = False, "Some corners of the model are missing or not in their place"
+        found = [vert.co for vert in bm.verts if vert.link_faces]
+        wanted = [Vector(place) for place in places]
+        if not found:
+            return missing
+        low, size = _box(wanted)
+        found_low, found_size = _box(found)
+        # How much the mesh was resized along each axis. A flat side has no size to compare.
+        factors = [got / had if had > 1e-9 else 1.0 for got, had in zip(found_size, size)]
+        if min(factors) < 1e-6:
+            return missing
+        tree = KDTree(len(found))
+        for number, point in enumerate(found):
+            tree.insert(point, number)
+        tree.balance()
+        reach = tolerance * max(factors)
+        for place in wanted:
+            fitted = Vector(
+                start + (value - first) * factor
+                for value, first, start, factor in zip(place, low, found_low, factors)
+            )
+            if tree.find(fitted)[2] > reach:
+                return missing
         return OK
 
 
@@ -523,7 +551,7 @@ RULES: dict[str, Callable[..., Result]] = {
     "faces_outward": faces_outward,
     "no_holes": no_holes,
     "no_loose_parts": no_loose_parts,
-    "corners_kept": corners_kept,
+    "corners_in_place": corners_in_place,
     "narrow_rings": narrow_rings,
 }
 
@@ -1077,6 +1105,13 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
         )
     finally:
         shown.to_mesh_clear()
+
+
+def _box(points: list[Vector]) -> tuple[Vector, Vector]:
+    """The lowest corner and the size of the box round some points."""
+    low = Vector(min(point[axis] for point in points) for axis in range(3))
+    high = Vector(max(point[axis] for point in points) for axis in range(3))
+    return low, high - low
 
 
 def _faces_beside(faces: dict) -> dict:

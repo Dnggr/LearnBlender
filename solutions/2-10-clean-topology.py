@@ -1,7 +1,7 @@
-"""Builds the broken stand and the broken bowl of lesson 2-10, mends them and proves the checks.
+"""Builds the broken stand and the broken bowl of lesson 2-10, repairs them and proves the checks.
 
 Both have the same three faults: a part that only lies against the rest, faces that look
-inwards and a face with more than four corners. The steps mend the stand. The exercise asks
+inwards and a face with more than four corners. The steps repair the stand. The exercise asks
 for the bowl, so the stand must fail it. Everything the lesson tells the learner to press is
 done here with the operator that the key or the menu starts.
 
@@ -68,7 +68,7 @@ ALL_INWARD = "All faces look inwards, so the model is inside out"
 HOLE = "The surface has a hole or a gap in it"
 CROWDED = "More than two faces meet at some edges, so a face probably lies inside the model or on top of another one"
 LOOSE = "Some points or edges are loose: they belong to no face"
-FEWER = "Has fewer corners than the model should have"
+MOVED = "Some corners of the model are missing or not in their place"
 NO_FACES = '"Bowl" has no faces'
 
 
@@ -327,39 +327,39 @@ def follow(last, facts=None):
         note(10, "vertices and faces still selected", selected()[::2], (30, 27))
     if last >= 11:
         select_none()
-    if last >= 12:
-        note(12, "faces that look inwards", inward(STAND), 3)
     if last >= 13:
-        select_all()
+        note(13, "faces that look inwards", inward(STAND), 3)
     if last >= 14:
+        select_all()
+    if last >= 15:
         outside()
-        note(14, "faces that look inwards", inward(STAND), 0)
-    if last >= 16:
+        note(15, "faces that look inwards", inward(STAND), 0)
+    if last >= 17:
         select_none()
-    if last == 17:
+    if last == 18:
         bpy.ops.mesh.select_face_by_sides()
-        note(17, "faces selected, all but the top", selected()[2], 26)
-    if last >= 18:
-        many_sided()
-        note(18, "vertices, edges and faces selected", selected(), (6, 6, 1))
+        note(18, "faces selected, all but the top", selected()[2], 26)
     if last >= 19:
-        press("VERT")
+        many_sided()
         note(19, "vertices, edges and faces selected", selected(), (6, 6, 1))
-    corners = ring_of(STAND, -1)
     if last >= 20:
-        click("VERT", corners[LEFT])
-        note(20, "vertices, edges and faces selected", selected(), (1, 0, 0))
+        press("VERT")
+        note(20, "vertices, edges and faces selected", selected(), (6, 6, 1))
+    corners = ring_of(STAND, -1)
     if last >= 21:
-        click("VERT", corners[RIGHT], shift=True)
-        note(21, "vertices, edges and faces selected", selected(), (2, 0, 0))
+        click("VERT", corners[LEFT])
+        note(21, "vertices, edges and faces selected", selected(), (1, 0, 0))
     if last >= 22:
-        join()
-        note(22, "vertices, edges and faces selected", selected(), (2, 1, 0))
-        note(22, "vertices and faces", size(), (30, 28))
-        note(22, "corners of the biggest face", max(len(f.verts) for f in edit_mesh().faces), 4)
+        click("VERT", corners[RIGHT], shift=True)
+        note(22, "vertices, edges and faces selected", selected(), (2, 0, 0))
     if last >= 23:
-        tab()
+        join()
+        note(23, "vertices, edges and faces selected", selected(), (2, 1, 0))
+        note(23, "vertices and faces", size(), (30, 28))
+        note(23, "corners of the biggest face", max(len(f.verts) for f in edit_mesh().faces), 4)
     if last >= 24:
+        tab()
+    if last >= 25:
         rename("Stand")
     return stand
 
@@ -405,7 +405,7 @@ def mend_bowl():
 MODELS = {
     "broken": lambda: follow(1),
     "lid": lambda: leave(follow(7)),
-    "stand": lambda: follow(24),
+    "stand": lambda: follow(25),
     "bowl": mend_bowl,
 }
 
@@ -527,9 +527,9 @@ def prove_facts():
     """What the lesson says about Blender, tried in this Blender. Returns summary lines."""
     facts = []
     follow(7, facts)
-    follow(17, facts)
+    follow(18, facts)
     facts = list(dict.fromkeys(facts))
-    follow(24, facts)
+    follow(25, facts)
     facts = list(dict.fromkeys(facts))
 
     theme = bpy.context.preferences.themes[0].view_3d
@@ -564,17 +564,17 @@ def prove_facts():
     undo(lambda: bpy.ops.mesh.merge(type="CENTER"))
     facts.append("At Center, taken back with one Ctrl + Z")
 
-    follow(13)
+    follow(14)
     bpy.ops.mesh.normals_make_consistent(inside=True)
     facts.append(expect("Shift + Ctrl + N turns this many walls inwards", inward(STAND), 24))
     outside()
     facts.append(expect("  and Shift + N leaves", inward(STAND), 0))
 
-    follow(12)
+    follow(13)
     outside()
     facts.append(expect("Shift + N with nothing selected leaves this many faces inwards", inward(STAND), 3))
 
-    follow(12)
+    follow(13)
 
     def delete_red():
         for ring, corner in STAND["inward"]:
@@ -586,14 +586,14 @@ def prove_facts():
     undo(delete_red)
     facts.append("the red faces deleted, taken back with one Ctrl + Z")
 
-    follow(19)
+    follow(20)
     corners = ring_of(STAND, -1)
     for what, one, other, wanted in (
         ("neighbours", 0, 1, [6]),
         ("with one corner between them", 0, 2, [3, 5]),
         ("opposite each other", 0, 3, [4, 4]),
     ):
-        follow(19)
+        follow(20)
         click("VERT", corners[one])
         click("VERT", corners[other], shift=True)
         if wanted != [6]:
@@ -642,7 +642,7 @@ def passes(lesson, what):
 
 
 def prove_checks(lesson, starter):
-    """The mended bowl passes and each wrong one fails. Returns one summary line for each proof."""
+    """The repaired bowl passes and each wrong one fails. Returns one summary line for each proof."""
     proofs = []
 
     def good(what):
@@ -651,8 +651,15 @@ def prove_checks(lesson, starter):
     def bad(what, details):
         proofs.append(only_failures(lesson, what, details))
 
+    _stand, bowl = new_scene()
+    places = next(check["places"] for check in lesson["checks"] if check["rule"] == "corners_in_place")
+    in_mesh = {tuple(round(value, 4) + 0.0 for value in vert.co) for vert in bowl.data.vertices}
+    if {tuple(place) for place in places} != in_mesh or len(places) != len(in_mesh):
+        common.fail("the places of the corners_in_place check are not the corners of the broken bowl")
+    proofs.append(f"the check knows the {len(places)} places of the bowl's corners")
+
     mend_bowl()
-    good("bowl, mended as the last hint says")
+    good("bowl, repaired as the last hint says")
 
     # From the starter file, in a new file that still has a camera and a light.
     bpy.ops.wm.read_factory_settings()
@@ -675,15 +682,23 @@ def prove_checks(lesson, starter):
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         bpy.context.view_layer.update()
         good(f"bowl {what} with its scale applied, turned and moved")
-        bpy.ops.object.transform_apply()
-        good("  and with everything applied")
+        bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
+        good("  and with its location applied")
+    # Apply > All Transforms on a bowl that was turned turns the mesh itself. The check can't follow that.
+    bowl = mend_bowl()
+    bpy.ops.object.transform_apply()
+    good("bowl with all transforms applied")
+    bowl.rotation_euler = (0.4, 1.9, 0.7)
+    bpy.ops.object.transform_apply()
+    bpy.context.view_layer.update()
+    bad("bowl turned in Object Mode, with all transforms applied", {"corners_in_place": MOVED})
 
     mend_bowl()
     tab()
     good("bowl that is still in Edit Mode")
 
     # Other ways to the same result.
-    def mended_floor(what, floor):
+    def repaired_floor(what, floor):
         bowl = start_bowl()
         merge_and_turn()
         select_none()
@@ -692,10 +707,10 @@ def prove_checks(lesson, starter):
         finish(bowl)
         good(what)
 
-    mended_floor("floor cut into triangles with Ctrl + T", lambda: bpy.ops.mesh.quads_convert_to_tris())
-    mended_floor("floor poked", lambda: bpy.ops.mesh.poke())
-    mended_floor("floor cut through the middle first", lambda: cut(BOWL, (0, 4), (0, 3), (4, 7)))
-    mended_floor("floor cut next to a corner first", lambda: cut(BOWL, (0, 2), (2, 5), (6, 0)))
+    repaired_floor("floor cut into triangles with Ctrl + T", lambda: bpy.ops.mesh.quads_convert_to_tris())
+    repaired_floor("floor poked", lambda: bpy.ops.mesh.poke())
+    repaired_floor("floor cut through the middle first", lambda: cut(BOWL, (0, 4), (0, 3), (4, 7)))
+    repaired_floor("floor cut next to a corner first", lambda: cut(BOWL, (0, 2), (2, 5), (6, 0)))
     bowl = start_bowl()
     cut(BOWL, *BOWL_CUTS)
     select_all()
@@ -800,8 +815,8 @@ def prove_checks(lesson, starter):
 
     # Merged too far.
     for distance, details in (
-        (0.13, {"corners_kept": FEWER, "faces_outward": None, "no_ngons": ngons(1)}),
-        (0.2, {"corners_kept": FEWER, "faces_outward": None, "no_ngons": ngons(1), "no_holes": None}),
+        (0.13, {"corners_in_place": MOVED, "faces_outward": None, "no_ngons": ngons(1)}),
+        (0.2, {"corners_in_place": MOVED, "faces_outward": None, "no_ngons": ngons(1), "no_holes": None}),
     ):
         bowl = start_bowl()
         select_all()
@@ -809,10 +824,10 @@ def prove_checks(lesson, starter):
         finish(bowl)
         results = common.run_checks(bpy.context, lesson)
         failed = {result["rule"]: result["detail"] for result in results if not result["ok"]}
-        if failed.get("corners_kept") != FEWER:
+        if failed.get("corners_in_place") != MOVED:
             common.fail(f"merged by {distance}: {failed}")
         proofs.append(f"merged by {distance}: fails {failed}")
-    mesh_rules = ("corners_kept", "no_doubled_vertices", "faces_outward", "no_ngons", "no_holes", "no_loose_parts")
+    mesh_rules = ("corners_in_place", "no_doubled_vertices", "faces_outward", "no_ngons", "no_holes", "no_loose_parts")
     for what, merge in (
         ("merged by 1", lambda: by_distance(threshold=1.0)),
         ("merged At Center", lambda: bpy.ops.mesh.merge(type="CENTER")),
@@ -855,19 +870,19 @@ def prove_checks(lesson, starter):
         click("VERT", places[pair[1]], shift=True)
         join()
     finish(bowl)
-    bad("the loose inside of the bowl lifted and left there", {"no_holes": HOLE})
+    bad("the loose inside of the bowl lifted and left there", {"corners_in_place": MOVED, "no_holes": HOLE})
 
     # Tools cancelled after they had already changed the mesh, on a bowl that was right.
     nowhere = {"value": (0, 0, 0)}
 
-    def again(what, slip, details, *mended):
-        """Slip on a mended bowl. Each of `mended` is a repair and what still fails after it."""
+    def again(what, slip, details, *repaired):
+        """Slip on a repaired bowl. Each of `repaired` is a repair and what still fails after it."""
         bowl = mend_bowl()
         tab()
         slip()
         leave(bowl)
         bad(what, details)
-        for name, repair, left in mended:
+        for name, repair, left in repaired:
             tab()
             select_all()
             repair()
@@ -929,10 +944,95 @@ def prove_checks(lesson, starter):
     bpy.context.view_layer.update()
     good("  then Object > Apply > Scale")
 
-    # Copying the steps must not be enough to pass the exercise.
-    follow(24)
+    # Something else in the bowl's place, or a bowl that lost its shape.
+    def primitive(what, add):
+        new_scene()
+        for obj in list(bpy.data.objects):
+            bpy.data.objects.remove(obj)
+        add()
+        rename("Bowl")
+        bad(what, {"corners_in_place": MOVED})
+
+    primitive("a UV sphere named Bowl", bpy.ops.mesh.primitive_uv_sphere_add)
+    primitive("an ico sphere named Bowl", bpy.ops.mesh.primitive_ico_sphere_add)
+    primitive("a torus named Bowl", bpy.ops.mesh.primitive_torus_add)
+    primitive(
+        "a cylinder with caps of triangles named Bowl",
+        lambda: bpy.ops.mesh.primitive_cylinder_add(vertices=20, end_fill_type="TRIFAN"),
+    )
+
+    bowl = start_bowl()
+    select_all()
+    bpy.ops.mesh.delete(type="VERT")
+    bpy.ops.mesh.primitive_uv_sphere_add()
+    finish(bowl)
+    bad("the bowl's mesh deleted in Edit Mode and a UV sphere added", {"corners_in_place": MOVED})
+
+    for distance in (0.01, 0.2):
+        bowl = mend_bowl()
+        tab()
+        press("VERT")
+        click("VERT", ring_of(BOWL, 2)[0])
+        bpy.ops.transform.translate(value=(distance, 0, 0))
+        leave(bowl)
+        bad(f"a corner of the rim moved by {distance}", {"corners_in_place": MOVED})
+
+    # The loose inside deleted, the hole closed with F and cut with J: closed and clean, but not the bowl.
+    bowl = start_bowl()
+    for face in edit_mesh().faces:
+        face.select_set(len(face.verts) == 8)
+    bpy.ops.mesh.select_linked()
+    bpy.ops.mesh.delete(type="VERT")
+    press("EDGE")
+    bpy.ops.mesh.select_non_manifold()
+    bpy.ops.mesh.edge_face_add()
+    press("VERT")
+    inner_rim = ring_of(BOWL, 3)
+    for one, other in BOWL_CUTS:
+        click("VERT", inner_rim[one])
+        click("VERT", inner_rim[other], shift=True)
+        join()
+    select_all()
+    outside()
+    finish(bowl)
+    bad("the loose inside deleted and the hole closed with F", {"corners_in_place": MOVED})
+
+    stand = follow(25)
+    bowl = next(obj for obj in bpy.data.objects if obj.name == BOWL["name"])
+    click_object(bowl)
+    tab()
+    merge_and_turn()
+    cut(BOWL, *BOWL_CUTS)
+    tab()
+    stand.select_set(True)
+    bpy.ops.object.join()
     rename("Bowl")
-    bad("the mended stand renamed Bowl", {"corners_kept": FEWER})
+    bad("the repaired stand joined to the repaired bowl with Ctrl + J", {"corners_in_place": MOVED})
+
+    # Ways that add corners and keep every old one.
+    bowl = start_bowl()
+    merge_and_turn()
+    select_none()
+    many_sided()
+    bpy.ops.mesh.delete(type="ONLY_FACE")
+    press("EDGE")
+    bpy.ops.mesh.select_non_manifold()
+    bpy.ops.mesh.fill_grid()
+    select_all()
+    outside()
+    finish(bowl)
+    good("floor deleted and filled with Grid Fill")
+    bowl = mend_bowl()
+    tab()
+    select_all()
+    bpy.ops.mesh.quads_convert_to_tris()
+    leave(bowl)
+    good("everything cut into triangles")
+
+    # Copying the steps must not be enough to pass the exercise.
+    follow(25)
+    rename("Bowl")
+    bad("the repaired stand renamed Bowl", {"corners_in_place": MOVED})
     return proofs
 
 
@@ -941,7 +1041,8 @@ def time_checks(lesson):
     bowl = mend_bowl()
     bm = bmesh.new()
     bm.from_mesh(bowl.data)
-    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=31, use_grid_fill=True)
+    # About 10,000 faces. The limit leaves room for a slow or busy computer.
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=15, use_grid_fill=True)
     bm.to_mesh(bowl.data)
     bm.free()
     bpy.context.view_layer.update()
