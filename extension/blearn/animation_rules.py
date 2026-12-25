@@ -65,6 +65,19 @@ def _animation(context, name: str, action: str | None = None) -> tuple[_Animatio
     return animation, None
 
 
+def nothing_to_judge(context, check: dict) -> bool:
+    """Whether the object of a check, or a clip that it names, is not there. Then its advice about frames helps nobody.
+
+    The check about the name of the clip keeps its advice.
+    """
+    if check["rule"] not in ANIMATION_RULES:
+        return False
+    if check.get("object") and context.scene.objects.get(check["object"]) is None:
+        return True
+    clips = [check[key] for key in ("action", "like") if check.get(key)]
+    return check["rule"] != "action_kept" and any(context.blend_data.actions.get(name) is None for name in clips)
+
+
 def _listed(names: list, most: int = 4) -> str:
     shown = ", ".join(f'"{name}"' for name in names[:most])
     return f"{shown} and {len(names) - most} more" if len(names) > most else shown
@@ -359,8 +372,7 @@ def mirrored(context, object: str, frames: list[int], action: str | None = None)
         (x, y, z), (w, i, j, k) = _pose_at(animation, name, frames[0])
         location, turn = _pose_at(animation, other, frames[1])
         gap = math.dist((-x, y, z), location)
-        close = abs(sum(one * two for one, two in zip((w, i, -j, -k), turn)))
-        if gap > 0.03 or math.degrees(2 * math.acos(min(1, close))) > 8:
+        if gap > 0.03 or _angle((w, i, -j, -k), turn) > 8:
             wrong.append(other)
     if not wrong:
         return OK
@@ -368,7 +380,46 @@ def mirrored(context, object: str, frames: list[int], action: str | None = None)
     return False, f"At frame {frames[1]}, {_listed(wrong[:3])}{more} {'is' if len(wrong) == 1 else 'are'} not as the other side at frame {frames[0]}"
 
 
+def _angle(one: list, other: list) -> float:
+    """How far one rotation is from another, in degrees."""
+    return math.degrees(2 * math.acos(min(1, abs(sum(a * b for a, b in zip(one, other))))))
+
+
+def turns(context, object: str, bone: str, frames: list[int], least: float, action: str | None = None) -> Result:
+    """From one frame to another a bone must turn by at least this many degrees, round any axis."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    one, other = (_pose_at(animation, bone, frame)[1] for frame in frames)
+    found = _angle(one, other)
+    if found >= least - 0.5:
+        return OK
+    return False, f'"{bone}" turns by {found:.0f}° from frame {frames[0]} to {frames[1]}, needs {least:g}° or more'
+
+
+def same_pose(context, object: str, action: str, frame: int, like: str, like_frame: int) -> Result:
+    """Two clips must meet in the same pose, so that a game can go from one to the other without a jump."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    second, problem = _animation(context, object, like)
+    if problem:
+        return problem
+    paths = [curve.data_path for curve in (*animation.curves, *second.curves) if curve.data_path.startswith("pose.bones[")]
+    wrong = []
+    for name in sorted({path.split('"')[1] for path in paths}):
+        (place, turn), (there, turned) = _pose_at(animation, name, frame), _pose_at(second, name, like_frame)
+        if math.dist(place, there) > 0.02 or _angle(turn, turned) > 5:
+            wrong.append(name)
+    if not wrong:
+        return OK
+    more = f" and {len(wrong) - 3} more" if len(wrong) > 3 else ""
+    return False, f'{_listed(wrong[:3])}{more} {"is" if len(wrong) == 1 else "are"} not as in frame {like_frame} of "{like}"'
+
+
 ANIMATION_RULES = {
+    "turns": turns,
+    "same_pose": same_pose,
     "rises": rises,
     "stride": stride,
     "mirrored": mirrored,

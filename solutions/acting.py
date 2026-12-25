@@ -127,3 +127,72 @@ def walk(rig, step=STEP, name="Walk", half=12, both=True, close=True):
         copy_keys(rig, 1, 1 + 2 * half)
     animating.set_range(1, 2 * half)
     bpy.context.scene.frame_set(1)
+
+
+GUARD = rigging.STANCE
+# The sword goes back and up, and the whole body turns with it.
+WIND_UP = {
+    "moves": [("Hips", (0, 0.08, -0.17)), ("Foot IK.L", (0.07, -0.26, 0)), ("Knee Pole.L", (0.15, -0.2, 0)), ("Foot IK.R", (-0.08, 0.22, 0)), ("Knee Pole.R", (-0.2, 0, 0)), ("Look", (0.05, 0, -0.1))],
+    "turns": [
+        ("Spine", "Z", -18), ("Chest", "Z", -20), ("Chest", "X", -6), ("Flame", "X", -6),
+        ("Upper Arm.R", "Y", 62), ("Upper Arm.R", "Z", 10), ("Lower Arm.R", "Y", 60), ("Hand.R", "Z", 60), ("Hand.R", "X", 0),
+        ("Upper Arm.L", "Y", 5), ("Upper Arm.L", "Z", -55), ("Lower Arm.L", "Z", -50),
+    ],
+}
+# The left foot steps to the front, and the sword cuts through the enemy.
+STRIKE = {
+    "moves": [("Hips", (0, -0.2, -0.2)), ("Foot IK.L", (0.08, -0.45, 0)), ("Knee Pole.L", (0.2, -0.35, 0)), ("Foot IK.R", (-0.08, 0.22, 0.03)), ("Knee Pole.R", (-0.2, 0, 0)), ("Look", (0.05, -0.2, -0.2))],
+    "turns": [
+        ("Foot IK.R", "X", 20), ("Spine", "X", 8), ("Chest", "X", 8), ("Spine", "Z", 16), ("Chest", "Z", 18), ("Flame", "X", 25),
+        ("Upper Arm.R", "Z", 75), ("Upper Arm.R", "X", -12), ("Lower Arm.R", "Z", 10), ("Hand.R", "X", 75),
+        ("Upper Arm.L", "Z", -5), ("Upper Arm.L", "Y", 20), ("Lower Arm.L", "Z", -60),
+    ],
+}
+# The sword can't stop at once. It swings on, down to the left.
+FOLLOW = {
+    "moves": [("Hips", (0, -0.2, -0.23)), *STRIKE["moves"][1:]],
+    "turns": [
+        ("Foot IK.R", "X", 20), ("Spine", "X", 12), ("Chest", "X", 12), ("Spine", "Z", 26), ("Chest", "Z", 28), ("Flame", "X", 6),
+        ("Upper Arm.R", "Z", 95), ("Upper Arm.R", "X", 14), ("Lower Arm.R", "Z", 25), ("Hand.R", "X", 100),
+        ("Upper Arm.L", "Z", 0), ("Upper Arm.L", "Y", 25), ("Lower Arm.L", "Z", -50),
+    ],
+}
+BLOW = ((1, GUARD), (9, WIND_UP), (12, STRIKE), (15, FOLLOW), (21, FOLLOW), (33, GUARD))
+
+
+def attack(rig, blow=BLOW, name="Attack"):
+    """One blow with the sword. It is no loop: it begins and ends in the guard."""
+    new_action(rig, name)
+    for frame, spec in blow:
+        pose(rig, **spec)
+        press_i(rig, frame)
+    animating.set_range(1, blow[-1][0])
+    bpy.context.scene.frame_set(1)
+
+
+# A blow from above, for the broad fighter in its own stance.
+RAISED = {
+    "moves": [("Hips", (0, 0.06, -0.06)), *rigging.LUNGE["moves"][1:]],
+    "turns": [
+        ("Spine", "X", -8), ("Chest", "X", -14), ("Flame", "X", -10),
+        ("Upper Arm.R", "Y", 105), ("Upper Arm.R", "X", -15), ("Hand.R", "Y", -105), ("Lower Arm.R", "X", -45), ("Hand.R", "X", -45),
+        ("Upper Arm.L", "Z", -45), ("Lower Arm.L", "Z", -45),
+    ],
+}
+CHOP = {
+    "moves": [("Hips", (0, -0.16, -0.2)), ("Foot IK.L", (0.08, -0.42, 0)), *rigging.LUNGE["moves"][2:]],
+    "turns": [
+        ("Spine", "X", 11), ("Chest", "X", 12), ("Flame", "X", 30),
+        ("Upper Arm.R", "Z", 78), ("Upper Arm.R", "X", -14), ("Lower Arm.R", "Z", 12), ("Hand.R", "X", 68),
+        ("Upper Arm.L", "Z", 5), ("Lower Arm.L", "Z", -40),
+    ],
+}
+LANDED = {
+    "moves": [("Hips", (0, -0.17, -0.24)), *CHOP["moves"][1:]],
+    "turns": [
+        ("Spine", "X", 16), ("Chest", "X", 18), ("Flame", "X", 5),
+        ("Upper Arm.R", "Z", 82), ("Upper Arm.R", "X", 12), ("Lower Arm.R", "Z", 12), ("Hand.R", "X", 95),
+        ("Upper Arm.L", "Z", 10), ("Lower Arm.L", "Z", -35),
+    ],
+}
+HEAVY_BLOW = ((1, rigging.LUNGE), (13, RAISED), (16, CHOP), (19, LANDED), (27, LANDED), (41, rigging.LUNGE))

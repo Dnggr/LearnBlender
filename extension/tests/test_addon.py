@@ -181,6 +181,24 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(bpy.context.mode, "OBJECT")
         self.assertEqual(bpy.context.selected_objects, [bpy.data.objects["Slab"]])
 
+    def test_a_starter_brings_all_its_clips_and_they_stay_in_the_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "starter.blend"
+            fighter = bpy.data.objects.new("Rig", None)
+            for name in ("Idle", "Walk"):
+                fighter.animation_data_create().action = None
+                fighter.keyframe_insert("location", frame=1)
+                fighter.animation_data.action.name = name
+                fighter.animation_data.action.use_fake_user = True
+            bpy.data.libraries.write(str(path), {fighter, *bpy.data.actions})
+            bpy.data.objects.remove(fighter)
+            for action in list(bpy.data.actions):
+                bpy.data.actions.remove(action)
+            with mock.patch.object(ui.lessons, "starter_path", return_value=path):
+                self.assertEqual(bpy.ops.blearn.load_starter(), {"FINISHED"})
+        self.assertEqual({action.name: action.use_fake_user for action in bpy.data.actions}, {"Idle": True, "Walk": True})
+        self.assertEqual(bpy.data.objects["Rig"].animation_data.action.name, "Walk")
+
     def test_the_camera_of_a_starter_is_the_one_that_renders(self):
         own = bpy.data.objects.new("Own", bpy.data.cameras.new("Own"))
         bpy.context.scene.collection.objects.link(own)

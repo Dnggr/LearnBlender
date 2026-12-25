@@ -25,7 +25,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons.
 
-Lessons (48 in all now; levels 1 and 2 are complete):
+Lessons (49 in all now; levels 1 and 2 are complete):
 
 - [x] Lesson 1-01, look around the 3D viewport, 22 steps
 - [x] Lesson 1-04, collections and the Outliner, 23 steps
@@ -41,6 +41,7 @@ Lessons (48 in all now; levels 1 and 2 are complete):
 - [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
 - [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 7 steps, 7 checks
 - [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
+- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
 
 Viewer:
 
@@ -482,5 +483,12 @@ Lesson 7-06, walk:
 - [ ] Shift + Ctrl + V over the viewport flips the pose, with all bones selected
 - [ ] The numbers of the steps give the poses of the pictures
 - [ ] A walk made by hand on the own fighter passes 10 of 10
+
+Lesson 7-07, attack:
+
+- [ ] After Load starter file, the list of actions has Idle and Walk
+- [ ] The X beside the name Idle leaves the fighter in its guard
+- [ ] The sword goes no strange way between frame 9 and 12
+- [ ] A blow made by hand passes 10 of 10
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

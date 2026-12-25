@@ -88,6 +88,8 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
             bpy.ops.object.mode_set(mode="OBJECT")
         with bpy.data.libraries.load(str(path), link=False) as (source, target):
             target.objects = source.objects
+            # Clips that no object plays right now. The others come with their object.
+            target.actions = source.actions
             names = list(source.objects)
 
         for obj in context.selected_objects:
@@ -96,6 +98,8 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
             context.collection.objects.link(obj)
             obj.select_set(True)
             context.view_layer.objects.active = obj
+        for action in target.actions:
+            action.use_fake_user = True  # or Blender drops it when nothing plays it
         # A camera from a file is not the one that renders until the scene says so.
         camera = next((obj for obj in target.objects if obj.type == "CAMERA"), None)
         if camera:

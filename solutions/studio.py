@@ -276,7 +276,7 @@ class Proofs(list):
         bpy.context.view_layer.update()
         self.append(facts.passes(self.lesson, what))
 
-    def bad(self, what: str, *starts: str, silent: str = "No light"):
+    def bad(self, what: str, *starts: str, silent=("No light", "No object", "There is no action")):
         """Exactly the checks whose labels start this way must fail. Each needs a hint, unless its detail starts with `silent`."""
         bpy.context.view_layer.update()
         labels = [check["label"] for check in self.lesson["checks"]]

@@ -775,7 +775,8 @@ def save_starter(path: Path, objects: list):
         if any(_selected(obj.data)):
             fail(f"{obj.name} has selected vertices, edges or faces: {_selected(obj.data)}")
     path.parent.mkdir(parents=True, exist_ok=True)
-    bpy.data.libraries.write(str(path), set(objects), compress=True)
+    # An action that nothing plays is not part of any object.
+    bpy.data.libraries.write(str(path), {*objects, *bpy.data.actions}, compress=True)
 
 
 def keep_if_same(path: Path, old: bytes | None) -> bool:
@@ -810,6 +811,7 @@ def _describe_starter(path: Path) -> list:
         target.objects = source.objects
         names_in_file = list(source.objects)
         material_names = list(source.materials)
+        action_names = list(source.actions)
 
     def rounded(values):
         # Adding 0.0 turns -0.0 into 0.0.
@@ -873,7 +875,7 @@ def _describe_starter(path: Path) -> list:
         )
         for name, obj in zip(names_in_file, target.objects, strict=True)
     ]
-    return [material_names, objects]
+    return [material_names, action_names, objects]
 
 
 def lesson_models(lesson: dict) -> set[str]:

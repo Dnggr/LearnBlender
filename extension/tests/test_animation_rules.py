@@ -233,6 +233,39 @@ class AnimationRuleTests(unittest.TestCase):
         put(right, 13, (0, 0, 0.15))
         self.check("rises", object="Rig", bone="Foot.R", frames=[1, 13], least=0.08)
 
+    def test_a_blow(self):
+        rig = scenes_rig()
+        arm = rig.pose.bones["Arm"]
+        for name, start in (("Idle", (1, 0, 0, 0)), ("Attack", (math.cos(0.2), math.sin(0.2), 0, 0))):
+            rig.animation_data_create().action = None
+            arm.rotation_quaternion = start
+            arm.keyframe_insert("rotation_quaternion", frame=1)
+            arm.rotation_quaternion = (0, 0, 1, 0)
+            arm.keyframe_insert("rotation_quaternion", frame=5)
+            rig.animation_data.action.name = name
+            rig.animation_data.action.use_fake_user = True
+        meet = {"object": "Rig", "action": "Attack", "frame": 1, "like": "Idle", "like_frame": 1}
+        self.check("same_pose", '"Arm" is not as in frame 1 of "Idle"', **meet)
+        self.check("same_pose", **{**meet, "frame": 5, "like_frame": 5})
+        self.check("same_pose", 'There is no action named "Walk". There is "Attack", "Idle"', **{**meet, "like": "Walk"})
+        self.check("turns", object="Rig", bone="Arm", frames=[1, 5], least=170, action="Idle")
+        self.check("turns", '"Arm" turns by 0° from frame 5 to 9, needs 40° or more', object="Rig", bone="Arm", frames=[5, 9], least=40, action="Idle")
+
+    def test_only_the_check_of_the_name_gives_advice_while_a_clip_is_missing(self):
+        obj = platform()
+        key(obj, 1, location=(0, 0, 0))
+        name = {"rule": "action_kept", "label": "name", "hint": "Name it.", "object": NAME, "action": "Idle"}
+        pose = {"rule": "keys_at", "label": "keys", "hint": "Press I.", "object": NAME, "action": "Idle", "frames": [9]}
+        meet = {"rule": "same_pose", "label": "meet", "hint": "Paste it.", "object": NAME, "action": "PlatformAction", "frame": 1, "like": "Idle", "like_frame": 1}
+
+        def hints(*checks):
+            return [result["hint"] for result in checker.run_checks(bpy.context, {"checks": checks})]
+
+        self.assertEqual(hints(name, pose, meet), ["Name it.", "", ""])
+        obj.animation_data.action.name = "Idle"
+        self.assertEqual(hints(name, pose), ["Name it.", "Press I."])
+        self.assertEqual(hints({**name, "object": "Horse"}, {**pose, "object": "Horse"}), ["", ""])
+
 
 def curves(obj):
     data = obj.animation_data

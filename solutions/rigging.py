@@ -67,7 +67,7 @@ _BODIES = {}
 def add_body(plan=fighter.FIGHTER, name="Fighter"):
     """The finished fighter: both halves as one mesh, with a material for each color.
 
-    Blender's tools do not number the points the same way each time, so each plan is built once and copied after that.
+    Each plan is built once and copied after that, because building it takes long.
     """
     key = id(plan)
     if key not in _BODIES:
@@ -151,7 +151,16 @@ def _grown_body(plan) -> tuple:
     for part, faces in grown.groups.items():
         for face in faces:
             colors[face] = colors[face + half] = fighter.COLORS[part]
-    return [tuple(vert.co) for vert in obj.data.vertices], [tuple(face.vertices) for face in obj.data.polygons], colors
+    # In a fixed order, so that the files of the lessons change only when the body does.
+    order = sorted(range(len(obj.data.vertices)), key=lambda vertex: tuple(round(value, 4) for value in obj.data.vertices[vertex].co))
+    place = {vertex: number for number, vertex in enumerate(order)}
+    sides = []
+    for face, color in zip(obj.data.polygons, colors):
+        side = [place[vertex] for vertex in face.vertices]
+        start = side.index(min(side))
+        sides.append((tuple(side[start:] + side[:start]), color))
+    sides.sort()
+    return [tuple(obj.data.vertices[vertex].co) for vertex in order], [side for side, _color in sides], [color for _side, color in sides]
 
 
 def color_groups(obj) -> tuple[dict, dict]:

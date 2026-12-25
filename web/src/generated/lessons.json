@@ -39091,5 +39091,461 @@
         "a": "The game moves it over the floor"
       }
     ]
+  },
+  {
+    "id": "7-07-attack",
+    "level": 7,
+    "order": 7,
+    "title": "Attack: warning, strike, recovery",
+    "manual": "https://docs.blender.org/manual/en/5.2/animation/keyframes/editing.html",
+    "why": "An attack decides how a fight feels. If the enemy gives no warning, the player calls it unfair. If the strike is slow, it has no force. If there is no recovery, nobody can strike back. All of that is not code: it is the number of frames between your poses.",
+    "goal": {
+      "model": "guard",
+      "caption": "One blow with the sword, 33 frames long. Eight frames of warning, three frames of strike.",
+      "clip": "attack"
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Go to frame 1. Click the rig and press Ctrl + Tab for Pose Mode. In the Object tab, in the panel Animation, click the X beside the name Idle. The fighter stays in its guard. Set End to 33. Press A, then I. Name the new action Attack and click the shield.",
+        "key": "A, I",
+        "menu": "Pose > Animation > Insert Keyframe",
+        "model": "guard",
+        "mode": "pose",
+        "select": []
+      },
+      {
+        "id": "s2",
+        "text": "An attack is no loop. It begins in the guard and ends in the guard, because the idle begins there too. So the game can go from one clip to the other, and nobody sees a jump. Press A over the viewport. Click the diamond at frame 1, press Shift + D over the Timeline, type 32 and press Enter.",
+        "key": "Shift + D",
+        "model": "guard",
+        "mode": "pose",
+        "select": []
+      },
+      {
+        "id": "s3",
+        "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9. Move Hips back with G, Y, 0.06. Turn Spine and Chest away from the enemy with R, Z, -10. Lift Upper Arm.R with R, Y, 15 and turn Hand.R with R, X, -45, so that the sword points to the back. Press A, then I.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "wind",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "hand_r",
+          "hand_r_tip"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Only three frames later, the sword has hit. Go to frame 12. Move Foot IK.L 20 cm and Hips 28 cm to the front with G, Y. Turn Spine and Chest with R, Z, 35. Turn Upper Arm.R and Lower Arm.R until the arm points at the enemy, and turn Hand.R until the sword points there too. Look from the right with Numpad 3 and from above with Numpad 7. Press A, then I.",
+        "key": "G, Y",
+        "menu": "Pose > Transform > Move",
+        "model": "strike",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "foot_ik_l",
+          "foot_ik_l_tip",
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "hand_r",
+          "hand_r_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s5",
+        "text": "Play it. The strike is fast, but it has no force. The sword stops in the air at the point where it hits, as if there were a wall, and then it goes home at once.",
+        "key": "Space",
+        "model": "guard",
+        "mode": "pose",
+        "select": [],
+        "clip": "stiff"
+      },
+      {
+        "id": "s6",
+        "text": "A heavy sword goes on. Go to frame 15. Turn Spine and Chest by 10 degrees more with R, Z, 10. Turn Upper Arm.R further to the left and down, and turn Hand.R until the sword points past the enemy. Move Hips down by 3 cm. Press A, then I. This is called follow-through.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "follow",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "hand_r",
+          "hand_r_tip"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Now hold this pose, so that the player can see the hit. Click the diamond at frame 15, press Shift + D over the Timeline, type 6 and press Enter. From frame 21 to 33 the fighter goes back to its guard. This time is important for the game: here the enemy can strike back. Play it and count: 8 frames of warning, 3 frames of strike, 21 frames to recover.",
+        "key": "Shift + D",
+        "model": "guard",
+        "mode": "pose",
+        "select": [],
+        "clip": "attack"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "sword",
+        "label": "Sword",
+        "at": [
+          -0.581,
+          -0.0652,
+          1.6638
+        ],
+        "models": [
+          "guard"
+        ],
+        "faces": [
+          "sword"
+        ],
+        "how": "The tip of the sword goes the longest way. Watch only the tip when you play the clip: it must draw one clean curve, without a corner.",
+        "step": "s1",
+        "make": [
+          {
+            "text": "Frame 9: back, away from the enemy.",
+            "keys": [
+              "R",
+              "Z",
+              "-10",
+              "Enter"
+            ],
+            "model": "wind",
+            "mode": "pose",
+            "select": [
+              "spine",
+              "spine_tip",
+              "chest",
+              "chest_tip",
+              "upper_arm_r",
+              "upper_arm_r_tip",
+              "hand_r",
+              "hand_r_tip"
+            ]
+          },
+          {
+            "text": "Frame 12: the hit, only three frames later.",
+            "model": "strike",
+            "mode": "pose",
+            "select": [
+              "hips",
+              "hips_tip",
+              "spine",
+              "spine_tip",
+              "chest",
+              "chest_tip",
+              "upper_arm_r",
+              "upper_arm_r_tip",
+              "hand_r",
+              "hand_r_tip"
+            ],
+            "main": true
+          },
+          {
+            "text": "Frame 15: the sword goes on.",
+            "model": "follow",
+            "mode": "pose",
+            "select": [
+              "spine",
+              "spine_tip",
+              "chest",
+              "chest_tip",
+              "upper_arm_r",
+              "upper_arm_r_tip",
+              "hand_r",
+              "hand_r_tip"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "label": "Turned chest",
+        "at": [
+          0.131,
+          -0.1817,
+          1.22
+        ],
+        "models": [
+          "wind"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "The force comes from the hips and the chest, not from the arm. Turn the body first, and then the arm.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "step": "s3"
+      },
+      {
+        "id": "foot",
+        "label": "Front foot",
+        "at": [
+          0.1646,
+          -0.6586,
+          0.097
+        ],
+        "models": [
+          "strike"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "The whole body goes into the blow. A fighter that stands still and waves an arm hurts nobody.",
+        "key": "G, Y",
+        "menu": "Pose > Transform > Move",
+        "step": "s4"
+      },
+      {
+        "id": "through",
+        "label": "Shoulder",
+        "at": [
+          0.043,
+          -0.5631,
+          1.1131
+        ],
+        "models": [
+          "follow"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "The body turns further than it wants to, because the sword pulls it.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "step": "s6"
+      },
+      {
+        "id": "stand",
+        "label": "Boot",
+        "at": [
+          0.1546,
+          -0.4686,
+          0.097
+        ],
+        "models": [
+          "guard"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "The feet stand at the end where they stood at the start. The game takes the fighter to its enemy.",
+        "step": "s2"
+      }
+    ],
+    "exerciseModel": "own",
+    "exerciseClip": "answer",
+    "exerciseFromNothing": true,
+    "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file. It begins at frame 1 in the first pose of your Idle. At 13 the arm with the weapon is far back, at 16 it hits, at 19 it goes on. From 19 to 27 the body holds, and at 41 the fighter is in the first pose of its Idle again. The arm turns by at least 40 degrees between 13 and 16, and the hips go at least 10 cm with the blow. From which side it comes is your choice. Name the clip Attack and turn on Fake User. Set Start to 1 and End to 41. When you are done, press Check my work. Keep the file for the project.",
+    "mistakes": [
+      {
+        "problem": "The arm goes through the head or the chest on its way.",
+        "fix": "Blender takes the shortest way between two poses. Go to the frame in the middle, move the arm around the body and press I with only the bones of that arm selected."
+      },
+      {
+        "problem": "The sword makes a strange turn between two poses.",
+        "fix": "One of the poses turns the hand by more than half a turn. Copy the pose before it with Ctrl + C, paste it here with Ctrl + V, and turn the hand again from there."
+      },
+      {
+        "problem": "The strike looks slow.",
+        "fix": "There are too many frames between the wind-up and the hit. Three are enough. Move the diamonds, not the pose."
+      },
+      {
+        "problem": "The fighter jumps when the idle starts after the attack.",
+        "fix": "The last pose is not the first pose of the Idle. Choose Idle in the panel Animation, go to frame 1 and copy the pose with A and Ctrl + C. Choose Attack again, go to the last frame, press Ctrl + V and then I."
+      },
+      {
+        "problem": "You wrote over the Idle.",
+        "fix": "Press Ctrl + Z until it is back. Then click the X beside its name before you set a keyframe."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "action_kept",
+        "label": "The clip has the name Attack and Fake User",
+        "object": "Rig",
+        "action": "Attack",
+        "hint": "Properties editor > Object tab > Animation. Type Attack in the field with the name, and click the shield beside it."
+      },
+      {
+        "rule": "action_kept",
+        "label": "The clips of the last lesson are there: Walk",
+        "object": "Rig",
+        "action": "Walk",
+        "hint": "Open your file from lesson 7-06 again, or load the starter file in a new file. Both have the clip Walk."
+      },
+      {
+        "rule": "keys_at",
+        "label": "There are keyframes at 1, 13, 16, 19, 27 and 41",
+        "object": "Rig",
+        "action": "Attack",
+        "frames": [
+          1,
+          13,
+          16,
+          19,
+          27,
+          41
+        ],
+        "bones": [
+          "Hips",
+          "Chest",
+          "Upper Arm.R"
+        ],
+        "hint": "Go to each of these frames, press A over the viewport and then I."
+      },
+      {
+        "rule": "same_pose",
+        "label": "It begins in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Attack",
+        "frame": 1,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Choose Idle in the panel Animation, go to frame 1, press A and Ctrl + C. Choose Attack again, go to frame 1, press Ctrl + V and then I."
+      },
+      {
+        "rule": "turns",
+        "label": "The arm goes back before the blow",
+        "object": "Rig",
+        "action": "Attack",
+        "bone": "Upper Arm.R",
+        "frames": [
+          1,
+          13
+        ],
+        "least": 15,
+        "hint": "At frame 13, turn Upper Arm.R up or back by at least 15 degrees. Press A, then I."
+      },
+      {
+        "rule": "turns",
+        "label": "The blow is fast: 40 degrees in 3 frames",
+        "object": "Rig",
+        "action": "Attack",
+        "bone": "Upper Arm.R",
+        "frames": [
+          13,
+          16
+        ],
+        "least": 40,
+        "hint": "At frame 16, turn Upper Arm.R until the arm points at the enemy. Press A, then I."
+      },
+      {
+        "rule": "travels",
+        "label": "The hips go 10 cm with the blow",
+        "object": "Rig",
+        "action": "Attack",
+        "bone": "Hips",
+        "frames": [
+          13,
+          16
+        ],
+        "least": 0.1,
+        "hint": "At frame 16, move Hips to the front with G, Y, -0.2. Press A, then I."
+      },
+      {
+        "rule": "holds_still",
+        "label": "The body holds from frame 19 to 27",
+        "object": "Rig",
+        "action": "Attack",
+        "bones": [
+          "Hips",
+          "Chest",
+          "Upper Arm.R"
+        ],
+        "first": 19,
+        "last": 27,
+        "hint": "Press A over the viewport. Click the diamond at frame 19 in the Timeline, press Shift + D, type 8 and press Enter."
+      },
+      {
+        "rule": "same_pose",
+        "label": "It ends in the first pose of the Idle",
+        "object": "Rig",
+        "action": "Attack",
+        "frame": 41,
+        "like": "Idle",
+        "like_frame": 1,
+        "hint": "Copy the diamond at frame 1 to frame 41: press Shift + D over the Timeline, type 40 and press Enter."
+      },
+      {
+        "rule": "frame_range",
+        "label": "Start and End show the whole blow",
+        "start": 1,
+        "end": 41,
+        "hint": "Set Start to 1 and End to 41. This clip is no loop, so its last frame belongs to it."
+      }
+    ],
+    "hints": [
+      "Pose the hit at frame 16 first. It is the most important pose. Then make the wind-up as its opposite, and the follow-through a little further in the same direction.",
+      "For a blow from above, turn Upper Arm.R at frame 13 until the hand is over the head. At frame 16 the arm points to the front, and at frame 19 down.",
+      "The body moves before the arm. If the hips and the chest turn far, the arm needs little."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Do you see at frame 13, in a still picture, what will happen?",
+        "fix": "Make that pose stronger: more turn in the chest, the weapon further back."
+      },
+      {
+        "ask": "Does the tip of the weapon draw one clean curve?",
+        "fix": "Go through the frames with the Right Arrow. Where the tip leaves the curve, correct the hand and press I."
+      },
+      {
+        "ask": "Do you feel the hit?",
+        "fix": "Hold the pose at frame 19 longer, or let the hips go deeper."
+      },
+      {
+        "ask": "Could the player get away in time?",
+        "fix": "The warning takes 12 frames, half a second. For a harder enemy take fewer frames. Bring it back to 13 for the check."
+      }
+    ],
+    "cards": [
+      {
+        "q": "What is anticipation?",
+        "a": "A small movement in the wrong direction before the real one. It warns the player"
+      },
+      {
+        "q": "How many frames does a fast strike need?",
+        "a": "About three"
+      },
+      {
+        "q": "What is follow-through?",
+        "a": "The weapon and the body go on after the hit, because they are heavy"
+      },
+      {
+        "q": "Why does an attack end in the first pose of the idle?",
+        "a": "So that the game can go from one clip to the other without a jump"
+      },
+      {
+        "q": "What is recovery good for in a game?",
+        "a": "The enemy gets time to strike back"
+      },
+      {
+        "q": "Why does the last frame of an attack stay in the clip?",
+        "a": "It is no loop, so there is no double picture"
+      }
+    ]
   }
 ]
