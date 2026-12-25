@@ -382,6 +382,38 @@ export function validateBuild(build) {
       }
     }
   }
+
+  // The edges that are marked as a seam in a shape, by groups of edges.
+  if (build.seams !== undefined && !isObject(build.seams)) problems.push("seams must be an object of lists, by shape name");
+  for (const [shape, names] of namedGroups("seams")) {
+    const where = `seams.${shape}`;
+    if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
+      problems.push(`${where} is for a shape that build.json does not have`);
+    } else if (!Array.isArray(names) || names.length === 0) {
+      problems.push(`${where} must be a non-empty list of groups of edges`);
+    } else {
+      for (const name of names.filter((name) => !isText(name) || !isObject(build.edgeGroups) || !Object.hasOwn(build.edgeGroups, name))) {
+        problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of edges`);
+      }
+    }
+  }
+  // The shapes that a blend passes through on the way from one shape to another.
+  if (build.between !== undefined && !isObject(build.between)) problems.push("between must be an object, by shape name");
+  for (const [from, ways] of namedGroups("between")) {
+    if (!isObject(ways)) {
+      problems.push(`between.${from} must be an object, by shape name`);
+      continue;
+    }
+    for (const [to, stops] of Object.entries(ways)) {
+      const where = `between.${from}.${to}`;
+      if (!Array.isArray(stops) || stops.length === 0) problems.push(`${where} must be a non-empty list of shapes`);
+      else {
+        for (const name of [from, to, ...stops].filter((name) => !isText(name) || !isObject(build.shapes) || !Object.hasOwn(build.shapes, name))) {
+          problems.push(`${where} names ${JSON.stringify(name)}, which build.json does not have as a shape`);
+        }
+      }
+    }
+  }
   return problems;
 }
 

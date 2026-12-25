@@ -339,6 +339,39 @@ test("validateBuild accepts a cage under what a modifier makes, and smooth shape
   }
 });
 
+/** `smallBuild` with a seam in the middle once it is open, and a shape on the way there. */
+const seamedBuild = () => {
+  const { shapes, ...rest } = smallBuild();
+  return { ...rest, shapes: { ...shapes, half: [...shapes.open] }, edgeGroups: { seam: [[1, 2]] }, seams: { open: ["seam"] }, between: { folded: { open: ["half"] } } };
+};
+
+test("validateBuild accepts seams, and shapes between two others", () => {
+  assert.deepEqual(validateBuild(seamedBuild()), []);
+});
+
+test("validateBuild reports one problem in the seams or in what is between two shapes", () => {
+  const cases = [
+    ["seams that are a list", (build) => { build.seams = []; }, /^seams must be an object/],
+    ["seams of an unknown shape", (build) => { build.seams = { shut: ["seam"] }; }, /^seams\.shut.*shape/],
+    ["seams that are text", (build) => { build.seams.open = "seam"; }, /^seams\.open must be a non-empty list/],
+    ["no seams for a shape", (build) => { build.seams.open = []; }, /^seams\.open must be a non-empty list/],
+    ["seams that are faces", (build) => { build.seams.open = ["left"]; }, /^seams\.open.*"left".*not a group of edges/],
+    ["between that is a list", (build) => { build.between = []; }, /^between must be an object/],
+    ["a way from a shape that is a list", (build) => { build.between.folded = ["half"]; }, /^between\.folded must be an object/],
+    ["no shapes on the way", (build) => { build.between.folded.open = []; }, /^between\.folded\.open must be a non-empty list/],
+    ["an unknown shape on the way", (build) => { build.between.folded.open = ["shut"]; }, /^between\.folded\.open names "shut"/],
+    ["a way to an unknown shape", (build) => { build.between.folded = { shut: ["half"] }; }, /^between\.folded\.shut names "shut"/],
+    ["a way from an unknown shape", (build) => { build.between = { shut: { open: ["half"] } }; }, /^between\.shut\.open names "shut"/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = seamedBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
 test("validateLessonBuild refuses to select what a modifier makes, in the shapes where it does", () => {
   // As if a modifier made the sides of the legs of the table in 2-03, and they were real mesh in the bench.
   const build = () => ({ ...realBuild(), byModifier: { table: ["leg_sides"] } });

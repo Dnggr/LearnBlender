@@ -642,3 +642,48 @@ class PaintTests(unittest.TestCase):
             {"box": {"*": {**rust, "pattern": "wave"}}},
         ):
             self.refuses("paints of", self.export, wrong)
+
+
+class SeamTests(unittest.TestCase):
+    """Seams, and the shapes that a blend passes through."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "build.json"
+
+    refuses = ExportBuildTests.refuses
+
+    def export(self, **options):
+        self.mesh = make_box()
+        cut = [edge.index for edge in self.mesh.edges if is_cut(self.mesh, edge)]
+        corners = [tuple(vert.co) for vert in self.mesh.vertices]
+        common.export_build(
+            self.path, self.mesh, {"box": corners, "same": corners, "way": corners},
+            {"all": [face.index for face in self.mesh.polygons]}, {"cut": cut}, **options,
+        )
+        return json.loads(self.path.read_bytes())
+
+    def test_writes_them_only_when_told(self):
+        build = self.export()
+        self.assertNotIn("seams", build)
+        self.assertNotIn("between", build)
+        build = self.export(seams={"box": ["cut"]}, between={"box": {"same": ["way"]}})
+        self.assertEqual(build["seams"], {"box": ["cut"]})
+        self.assertEqual(build["between"], {"box": {"same": ["way"]}})
+
+    def test_refuses_wrong_ones(self):
+        for wrong in ({"ball": ["cut"]}, {"box": []}, {"box": ["all"]}, {"box": ["cut", "cut"]}):
+            self.refuses("seams of", self.export, seams=wrong)
+        for wrong in ({"ball": {"same": ["way"]}}, {"box": {"ball": ["way"]}}, {"box": {"same": []}}, {"box": {"same": ["ball"]}}):
+            self.refuses("between", self.export, between=wrong)
+
+    def test_the_seams_must_be_the_ones_in_blender(self):
+        build = self.export(seams={"box": ["cut"]})
+        self.refuses("the seams of box are not", common.assert_seams, build, "box", self.mesh)
+        for edge in self.mesh.edges:
+            edge.use_seam = is_cut(self.mesh, edge)
+        self.assertEqual(common.assert_seams(build, "box", self.mesh), 4)
+        self.refuses("the seams of same are not", common.assert_seams, build, "same", self.mesh)
+        self.mesh.edges[0].use_seam = not self.mesh.edges[0].use_seam
+        self.refuses("the seams of box are not", common.assert_seams, build, "box", self.mesh)

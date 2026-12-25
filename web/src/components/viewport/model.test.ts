@@ -72,7 +72,7 @@ describe("createModel", () => {
   });
 
   it("has nothing more to draw for a build without objects", () => {
-    expect(modelOf(load(getLesson("2-03-extrude")!)).group.children).toHaveLength(9);
+    expect(modelOf(load(getLesson("2-03-extrude")!)).group.children).toHaveLength(10);
   });
 
   describe("with objects", () => {
@@ -85,7 +85,7 @@ describe("createModel", () => {
       const camera = new THREE.PerspectiveCamera();
       camera.position.set(2, -20, 20);
       model.updateOutline(camera);
-      const [faces, , , , , whole, , , , ...rest] = model.group.children as THREE.Mesh[];
+      const [faces, , , , , whole, , , , , ...rest] = model.group.children as THREE.Mesh[];
       expect(whole.visible, "the line round the whole model").toBe(false);
       expect(Array.from(faces.geometry.getAttribute("selected").array).every((amount) => amount === 0), "no face is orange").toBe(true);
       return build.objects!.map((_, i) => {
@@ -127,7 +127,7 @@ describe("createModel", () => {
     it("takes the lines away with the build", () => {
       const model = modelOf(build);
       model.setBuild(null);
-      expect(model.group.children).toHaveLength(9);
+      expect(model.group.children).toHaveLength(10);
     });
   });
 
@@ -357,6 +357,58 @@ describe("createModel", () => {
       model.setGhost("bare");
       model.show(look({ model: "bare" }));
       expect(((model.group.children[6] as THREE.LineSegments).material as THREE.Material).opacity).toBeCloseTo(0.4);
+    });
+  });
+
+  describe("with seams", () => {
+    // Two squares that are cut apart in the shape `cut`: the line between them is there twice, in one place.
+    const build = parseBuild({
+      v: 1,
+      faces: [[0, 1, 2, 3], [6, 4, 5, 7]],
+      groups: { left: [0], right: [1] },
+      edgeGroups: { middle: [[1, 2], [6, 7]] },
+      shapes: {
+        whole: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0, 1, 0, 0, 1, 1, 0],
+        cut: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0, 1, 0, 0, 1, 1, 0],
+        apart: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 4, 0, 0, 4, 1, 0, 3, 0, 0, 3, 1, 0],
+        up: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 5, 2, 1, 5, 1, 0, 5, 1, 1, 5],
+      },
+      seams: { cut: ["middle"], apart: ["middle"], up: ["middle"] },
+      between: { cut: { apart: ["up"] } },
+    });
+    const look = (more: Partial<Frame>) => lookOf({ model: "cut", mode: "edit", selectMode: "edge", select: [], view: "above", ...more });
+    const show = (from: Look, to?: Look, mix?: number) => {
+      const model = modelOf(build);
+      model.show(from, to, mix);
+      const parts = drawn(model);
+      return { edges: parts[2], picked: parts[4], seams: parts.at(-1)! };
+    };
+
+    it("draws them in Edit Mode only, and only in the shapes that have them", () => {
+      expect(show(look({})).seams).not.toBeNull();
+      expect(show(look({ selectMode: "face" })).seams).not.toBeNull();
+      expect(show(look({ model: "whole" })).seams).toBeNull();
+      expect(show(look({ mode: "object", selectMode: undefined })).seams).toBeNull();
+      expect(show({ ...look({}), highlight: ["left"] }).seams).toBeNull();
+    });
+
+    it("draws the wire of a line that is there twice only once, and selects it as one", () => {
+      const { edges, picked, seams } = show(look({ select: ["middle"] }));
+      expect(edges![0]).toBe(7);
+      expect(picked![0]).toBe(1);
+      expect(seams[1]).toBeGreaterThan(picked![1] as number); // so the red shows beside the orange
+      expect(show(look({ model: "apart", select: ["middle"] })).picked![0]).toBe(2);
+    });
+
+    it("comes half way when the edges are marked", () => {
+      expect(show(look({ model: "whole" }), look({}), 0.4).seams).toBeNull();
+      expect(show(look({ model: "whole" }), look({}), 0.6).seams).not.toBeNull();
+    });
+
+    it("moves with the pieces, through the shapes in between", () => {
+      const places = (mix: number) => show(look({}), look({ model: "apart" }), mix).seams[6] as number[];
+      expect(places(0.5).slice(6)).toEqual([1, 0, 5, 1, 1, 5]);
+      expect(places(1).slice(6)).toEqual([3, 0, 0, 3, 1, 0]);
     });
   });
 
