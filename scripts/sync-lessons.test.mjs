@@ -154,6 +154,17 @@ test("validateLesson accepts a model for the exercise, or none", () => {
   assert.deepEqual(validateLesson(lesson), []);
 });
 
+test("validateLesson accepts exerciseContinues only as true, in a lesson with a starter", () => {
+  assert.deepEqual(validateLesson({ ...realLesson(), exerciseContinues: true }), []);
+  const { starter, ...without } = realLesson();
+  assert.ok(starter);
+  for (const lesson of [{ ...realLesson(), exerciseContinues: false }, { ...without, exerciseContinues: true }]) {
+    const problems = validateLesson(lesson);
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /^exerciseContinues must be true/);
+  }
+});
+
 test("validateLesson reports an exerciseModel that is not a shape name", () => {
   for (const exerciseModel of [5, "", null, "bench.glb", "Bench", "the bench"]) {
     const problems = validateLesson({ ...realLesson(), exerciseModel });

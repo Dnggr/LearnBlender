@@ -16,7 +16,7 @@ interface ExerciseScreenProps {
 /** What to build without steps, how it is checked, and help for it. */
 export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: ExerciseScreenProps) {
   const passed = usePassed()?.has(lesson.id);
-  const { exercise, starter, checks, hints, manual } = lesson;
+  const { exercise, exerciseContinues, starter, checks, hints, manual } = lesson;
   return (
     <>
       <ScreenTitle>Your turn</ScreenTitle>
@@ -28,8 +28,12 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
       )}
       <p className="mt-3 text-lg leading-normal">{exercise}</p>
       {starter && (
-        <Section title="Get the starter">
-          <p className="mt-2 leading-relaxed text-muted">The starter comes with the Blearn extension. In Blender, open the Blearn tab, pick this lesson and press Load starter file.</p>
+        <Section title={exerciseContinues ? "Go on in the same file" : "Get the starter"}>
+          <p className="mt-2 leading-relaxed text-muted">
+            {exerciseContinues
+              ? "What you need is already in the Blender file from the steps, so don't load the starter again. Only in a new file, open the Blearn tab, pick this lesson and press Load starter file."
+              : "The starter comes with the Blearn extension. In Blender, open the Blearn tab, pick this lesson and press Load starter file."}
+          </p>
           <Link href="/extension" className={LINK}>
             Get the extension
           </Link>

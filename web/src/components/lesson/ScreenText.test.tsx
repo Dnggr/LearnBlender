@@ -42,7 +42,7 @@ const SHOWN = {
   card: ["q", "a"],
 };
 const NOT_TEXT = {
-  lesson: ["id", "level", "order", "exerciseModel"],
+  lesson: ["id", "level", "order", "exerciseModel", "exerciseContinues"],
   goal: ["model"],
   step: ["id", "model", "mode", "selectMode", "select", "active", "view"],
   hotspot: ["id", "at", "also", "models", "faces", "step"],
@@ -106,6 +106,13 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     expect(html).toContain(`href="${lesson.manual}"`);
   });
 
+  it("sends the learner back for the starter only when the exercise needs a fresh one", () => {
+    const page = words(htmlOf(lesson, find("exercise")));
+    // An exercise that continues is about a model that came with the starter of the steps.
+    expect(page.includes("don't load the starter again")).toBe(lesson.exerciseContinues === true);
+    expect(page.includes("Get the starter")).toBe(lesson.starter !== undefined && !lesson.exerciseContinues);
+  });
+
   it("opens the hints one at a time", () => {
     const page = words(htmlOf(lesson, find("exercise"), 1));
     expect(page).toContain(squash(lesson.hints[0]));
@@ -165,7 +172,7 @@ describe("a lesson without a part of the content", () => {
   it("leaves out the parts of the exercise that are not there", () => {
     const html = htmlOf({ ...lesson, starter: undefined, checks: [], hints: [], exerciseModel: undefined }, { kind: "exercise" });
     expect(words(html)).toContain(squash(lesson.exercise));
-    for (const title of ["Get the starter", "What will be checked", "Hints"]) expect(html).not.toContain(title);
+    for (const title of ["Get the starter", "Go on in the same file", "What will be checked", "Hints"]) expect(html).not.toContain(title);
   });
 
   it("shows a step without keys", () => {

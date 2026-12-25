@@ -111,6 +111,9 @@ export function validateLesson(lesson) {
   if (lesson.starter !== undefined && !isFileName(lesson.starter, ".blend")) {
     problems.push("starter must be a .blend file name");
   }
+  if (lesson.exerciseContinues !== undefined && (lesson.exerciseContinues !== true || lesson.starter === undefined)) {
+    problems.push("exerciseContinues must be true, in a lesson with a starter, or left out");
+  }
   if (lesson.exerciseModel !== undefined) requireModel(lesson.exerciseModel, "exerciseModel");
 
   const steps = requireList("steps");

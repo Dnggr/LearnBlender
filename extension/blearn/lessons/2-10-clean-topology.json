@@ -436,6 +436,7 @@
   "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. Repair all three. Don't delete or move any part of the bowl. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
   "exerciseModel": "bowl",
   "starter": "starter.blend",
+  "exerciseContinues": true,
   "checks": [
     {
       "rule": "object_exists",

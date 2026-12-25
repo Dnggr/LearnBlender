@@ -85,6 +85,8 @@ export interface Lesson {
   /** the shape of what the exercise asks for */
   exerciseModel?: string;
   starter?: string;
+  /** the exercise goes on in the file of the steps, with a model that the starter brought, so nobody loads it twice */
+  exerciseContinues?: true;
   checks: Check[];
   hints: string[];
   cards: { q: string; a: string }[];

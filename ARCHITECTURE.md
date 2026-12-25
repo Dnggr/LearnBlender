@@ -86,6 +86,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then shows it in the viewer, without numbers.
 - `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
 - `starter` is a file name inside `lessons/assets/<id>/`.
+- `exerciseContinues: true` says that the exercise goes on in the file of the steps, on a model that came with the starter. Your turn then says not to load the starter again, because a second one gets names such as `Crate.001`, which the checks don't look at. Leave it out when the exercise starts in a new file. The extension ignores it.
 
 ## Table and bench geometry for 2-03
 
