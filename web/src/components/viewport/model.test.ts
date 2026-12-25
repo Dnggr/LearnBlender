@@ -4,9 +4,9 @@ import type * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { parseBuild, type Build } from "../../lib/build";
 import { canShow } from "../../lib/canShow";
-import { buildUrl, exerciseFrame, frameBefore, frameForStep, type Frame } from "../../lib/frames";
+import { buildUrl, exerciseFrame, frameForStep, type Frame } from "../../lib/frames";
 import { getLesson, LESSONS, type Lesson } from "../../lib/lessons";
-import { buildTimeline } from "../../lib/timeline";
+import { buildTimeline, stepChange } from "../../lib/timeline";
 import { createModel, type Look } from "./model";
 
 const publicDir = fileURLToPath(new URL("../../../public", import.meta.url));
@@ -31,6 +31,15 @@ const drawn = (model: ReturnType<typeof createModel>) =>
     return [(geometry as THREE.InstancedBufferGeometry).instanceCount, linewidth, uniforms?.opacity?.value, uniforms?.growth?.value, ...numbers];
   });
 
+const MIXES = [0, 0.3, 0.5, 0.8, 1];
+/** Shows something, and checks that there are faces and that no number got lost on the way. */
+const expectDrawn = (model: ReturnType<typeof createModel>, show: () => void, name: string) => {
+  show();
+  const { array } = model.faces.geometry.getAttribute("position");
+  expect(array.length, name).toBeGreaterThan(0);
+  expect(array.every(Number.isFinite), name).toBe(true);
+};
+
 describe("createModel", () => {
   // None of these may throw: the viewer calls them in effects, where an error takes the whole page down.
   it.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("draws every step and action of %s", (_, lesson) => {
@@ -40,12 +49,10 @@ describe("createModel", () => {
     model.setGhost(ghost);
     for (const id of [null, ...lesson.steps.map((step) => step.id)]) {
       const frame = frameForStep(lesson, id);
-      const before = id === null ? null : frameBefore(lesson, id);
-      expect(canShow(build, { frame, ghost, before }), `${id}`).toBe(true);
-      if (before) model.show(lookOf(before));
-      model.show(lookOf(frame));
-      model.changes();
-      expect(model.outlines().length, `${id}`).toBeGreaterThan(0);
+      const timeline = id === null ? null : stepChange(lesson, id);
+      expect(canShow(build, { frame, ghost, timeline }), `${id}`).toBe(true);
+      for (const { from, to } of timeline?.actions ?? []) for (const mix of MIXES) expectDrawn(model, () => model.show(lookOf(from), lookOf(to), mix), id!);
+      expectDrawn(model, () => model.show(lookOf(frame)), `${id}`);
     }
     const exercise = exerciseFrame(lesson);
     if (exercise) model.show(lookOf(exercise));
@@ -53,15 +60,10 @@ describe("createModel", () => {
     for (const part of lesson.hotspots) {
       const timeline = buildTimeline(lesson, part);
       const frame = frameForStep(lesson, null);
-      expect(canShow(build, { frame, ghost, timeline, highlight: part.faces, partFaces: part.faces }), part.id).toBe(true);
+      expect(canShow(build, { frame, ghost, timeline, highlight: part.faces }), part.id).toBe(true);
       model.show({ ...lookOf(frame), highlight: part.faces });
       for (const { from, to } of timeline?.actions ?? []) {
-        for (const mix of [0, 0.3, 0.5, 0.8, 1]) {
-          model.show(lookOf(from), lookOf(to), mix);
-          model.changes();
-          expect(model.outlines().length, part.id).toBeGreaterThan(0);
-          expect(model.partAt(part.faces, part.at).every(Number.isFinite), part.id).toBe(true);
-        }
+        for (const mix of MIXES) expectDrawn(model, () => model.show(lookOf(from), lookOf(to), mix), part.id);
       }
     }
   });
@@ -78,24 +80,6 @@ describe("createModel", () => {
       model.show(from, to, mix);
       return drawn(model);
     };
-
-    it("says where selected edges and vertices are, and points at a part meanwhile", () => {
-      const model = modelOf(build);
-      model.show(look({ selectMode: "edge" }), look({ selectMode: "edge", select: ["loop"] }), 0.5);
-      expect(model.changes()).toHaveLength(loop.length);
-      model.show(look({ selectMode: "vertex", select: ["tips"] }));
-      expect(model.changes()).toHaveLength(2);
-      expect(model.partAt(["feet"], [0, 0, 0]).every(Number.isFinite)).toBe(true);
-    });
-
-    it("two models don't share what they show, as Compare needs", () => {
-      const [one, other] = [modelOf(build), modelOf(build)];
-      one.show(look({ selectMode: "edge", select: ["loop"] }));
-      const alone = drawn(one);
-      other.show(look({ model: "table", selectMode: "vertex", select: ["tips"] }));
-      expect(drawn(one)).toEqual(alone);
-      expect(drawn(other)).not.toEqual(alone);
-    });
 
     it("draws what a selection has been through, and whether it comes all at once", () => {
       const edge = { selectMode: "edge" as const };

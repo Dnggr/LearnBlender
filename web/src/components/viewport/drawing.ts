@@ -28,7 +28,6 @@ const GRID_REACH = 8;
 const GRID_STEP = 0.5;
 /** Dash and gap of the ghost, in metres. */
 export const GHOST_DASH = [0.04, 0.03];
-export const WIRE_OPACITY = 0.12;
 
 /**
  * What is drawn over what. The outline lies under the faces, which leave only the part of it outside

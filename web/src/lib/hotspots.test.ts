@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blenderToThree, hotspotsForModel, modelForStep, nearestHotspot, stepShowing, type Vec3 } from "./hotspots";
+import { blenderToThree, hotspotsForModel, modelForStep, nearestHotspot, type Vec3 } from "./hotspots";
 import { getLesson, LESSONS, type Hotspot, type Lesson } from "./lessons";
 
 const spot = (id: string, at: Vec3): Hotspot => ({ id, label: id, at, how: "" });
@@ -56,20 +56,6 @@ describe("hotspots", () => {
     it("hotspotsForModel follows `models`, and without it means only the goal model", () => {
       expect(hotspotsForModel(lesson, "slab")).toEqual([slabOnly, both, ownStep]);
       expect(hotspotsForModel(lesson, "table")).toEqual([both, goalOnly]);
-    });
-
-    it("stepShowing stays on the current step, then tries the finished model, the part's own step and any other", () => {
-      expect(stepShowing(lesson, both, "s1")).toBe("s1");
-      expect(stepShowing(lesson, goalOnly, "s1")).toBeNull();
-      expect(stepShowing(lesson, ownStep, null)).toBe("s2");
-      expect(stepShowing(lesson, slabOnly, null)).toBe("s1");
-    });
-
-    it("stepShowing keeps the model on screen during a look at another one, then tries the learner's own step", () => {
-      // on step 1, with the finished model on screen because of an open card
-      expect(stepShowing(lesson, both, "s1", null)).toBeNull();
-      expect(stepShowing(lesson, goalOnly, "s1", null)).toBeNull();
-      expect(stepShowing(lesson, slabOnly, "s1", null)).toBe("s1");
     });
   });
 

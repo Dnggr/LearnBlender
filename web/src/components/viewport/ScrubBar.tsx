@@ -8,6 +8,8 @@ import type { Player } from "./usePlayer";
 interface ScrubBarProps {
   timeline: Timeline;
   player: Player;
+  /** the player goes from action to action, and shows each at its end */
+  calm: boolean;
 }
 
 export const isRunning = ({ status }: Player) => status === "playing" || status === "repeating";
@@ -18,7 +20,7 @@ const THUMB = "8px";
 const along = (part: string | number) => `calc(${THUMB} + (100% - 2 * ${THUMB}) * ${part})`;
 
 /** Play and pause, and a track to drag through the animation, with a mark where each action starts. */
-export default function ScrubBar({ timeline, player }: ScrubBarProps) {
+export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   const track = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLInputElement>(null);
   const { duration, actions } = timeline;
@@ -36,12 +38,14 @@ export default function ScrubBar({ timeline, player }: ScrubBarProps) {
   );
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    const seconds = Number(e.currentTarget.value);
+    // With less motion the bar stands at the end of an action, so the way to the others counts from its start.
+    const from = calm ? actions[index].start : Number(e.currentTarget.value);
+    const [back, forward] = [neighbourTime(timeline, from, -1), neighbourTime(timeline, from, 1)];
     const targets: Record<string, number> = {
-      ArrowLeft: neighbourTime(timeline, seconds, -1),
-      ArrowDown: neighbourTime(timeline, seconds, -1),
-      ArrowRight: neighbourTime(timeline, seconds, 1),
-      ArrowUp: neighbourTime(timeline, seconds, 1),
+      ArrowLeft: back,
+      ArrowDown: back,
+      ArrowRight: forward,
+      ArrowUp: forward,
       Home: 0,
       End: duration,
     };
@@ -51,7 +55,7 @@ export default function ScrubBar({ timeline, player }: ScrubBarProps) {
   };
 
   return (
-    <div className="flex h-11 shrink-0 items-center gap-1 bg-panel pr-2">
+    <div className="-ml-3 flex h-11 min-w-0 flex-1 items-center gap-1">
       <button
         type="button"
         onClick={running ? player.pause : player.play}
