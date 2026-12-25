@@ -359,6 +359,89 @@ test("together is for an action that selects something in a select mode", () => 
   assert.match(validateLessonBuild(old, editBuild()).join(), /hotspot "leg": make\[3\]\.together needs a selectMode/);
 });
 
+test("validateBuild accepts the groups of faces that are objects, and reports one problem in them", () => {
+  assert.deepEqual(validateBuild({ ...groupedBuild(), objects: ["right", "left"] }), []);
+  for (const [name, objects, expected] of [
+    ["an object", { left: [0] }, /^objects must be a non-empty list of different group names/],
+    ["an empty list", [], /^objects must be a non-empty list/],
+    ["a name twice", ["left", "left"], /^objects must be a non-empty list of different/],
+    ["a number", ["left", 1], /^objects must be a non-empty list/],
+    ["a group of edges", ["left", "seam"], /^objects names "seam", which is not a group of faces/],
+    ["an unknown name", ["left", "middle"], /^objects names "middle", which is not a group of faces/],
+    ["a name every object has", ["constructor"], /^objects names "constructor"/],
+  ]) {
+    const problems = validateBuild({ ...groupedBuild(), objects });
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
+/** The real build, with its top and its feet as two objects. */
+const objectsBuild = () => ({ ...realBuild(), objects: ["top", "feet"] });
+/** The real lesson with a part whose actions stay in Object Mode. */
+const lessonOfObjects = () => {
+  const lesson = realLesson();
+  lesson.hotspots[1].make = [{ text: "Click it.", select: ["top", "feet"], active: "feet" }, { text: "Move it.", model: "table", main: true }, { text: "Click nothing.", select: [] }];
+  return lesson;
+};
+
+test("an Object Mode step and action can select the objects of a build that names them", () => {
+  const lesson = lessonOfObjects();
+  Object.assign(lesson.steps[0], { select: ["top", "feet"], active: "top" });
+  lesson.steps[6].select = ["feet"]; // selected, and none is active
+  lesson.steps[7].select = [];
+  assert.deepEqual([0, 6, 7].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
+  assert.deepEqual([...validateLesson(lesson), ...validateLessonBuild(lesson, objectsBuild())], []);
+  // Edit Mode still selects groups of faces, whether they are objects or not.
+  assert.equal(lesson.steps[4].mode, "edit");
+  assert.deepEqual(lesson.steps[4].select, ["feet"]);
+});
+
+test("validateLesson reports an active object that is not a name", () => {
+  for (const active of ["", null, 3, ["top"], "Top"]) {
+    const lesson = lessonOfObjects();
+    lesson.steps[0].active = active;
+    lesson.hotspots[1].make[0].active = active;
+    assert.deepEqual(validateLesson(lesson), [
+      "steps[0].active must be the name of an object, made of a-z, 0-9 and _",
+      `hotspot "leg": make[0].active must be the name of an object, made of a-z, 0-9 and _`,
+    ], JSON.stringify(active));
+  }
+});
+
+test("validateLessonBuild reports one problem in the objects a lesson selects", () => {
+  const cases = [
+    ["a group that is no object", (lesson) => { lesson.steps[0].select = ["under"]; }, /step "s1": select names the group "under", which is not one of the objects \(top, feet\)/],
+    ["an unknown name", (lesson) => { lesson.steps[0].select = ["hands"]; }, /step "s1": select names the group "hands", which is not one of the objects/],
+    ["a select that is not a list", (lesson) => { lesson.steps[0].select = "top"; }, /step "s1": select must be a list of objects/],
+    ["an active object that is not selected", (lesson) => { Object.assign(lesson.steps[0], { select: ["top"], active: "feet" }); }, /step "s1": active is "feet", which select does not name/],
+    ["an active object with nothing selected", (lesson) => { lesson.steps[0].active = "top"; }, /step "s1": active is "top", which select does not name/],
+    ["an active object in Edit Mode", (lesson) => { lesson.steps[4].active = "feet"; }, /step "s5": active has no meaning in Edit Mode/],
+    ["an action with a group that is no object", (lesson) => { lesson.hotspots[1].make[0] = { text: "x", select: ["under"] }; }, /hotspot "leg": make\[0\]\.select names the group "under", which is not one of the objects/],
+    ["an action with an active object that is not selected", (lesson) => { lesson.hotspots[1].make[0].active = "under"; }, /hotspot "leg": make\[0\]\.active is "under", which select does not name/],
+    ["an action with an active object and no select", (lesson) => { lesson.hotspots[1].make[1].active = "feet"; }, /hotspot "leg": make\[1\]\.active is "feet", which select does not name/],
+    ["an action that changes the mode with objects selected", (lesson) => { lesson.hotspots[1].make[1].mode = "edit"; }, /hotspot "leg": make\[1\] changes the mode, so it must give select/],
+    ["an action with an active object in Edit Mode", (lesson) => { lesson.hotspots[1].make[2] = { text: "x", mode: "edit", select: ["feet"], active: "feet" }; }, /hotspot "leg": make\[2\]\.active has no meaning in Edit Mode/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const lesson = lessonOfObjects();
+    spoil(lesson);
+    const problems = validateLessonBuild(lesson, objectsBuild());
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
+test("a build without objects has no selected objects", () => {
+  const lesson = lessonOfObjects();
+  Object.assign(lesson.steps[0], { select: ["top"], active: "top" });
+  assert.deepEqual(validateLessonBuild(lesson, realBuild()), [
+    `step "s1": active needs a build.json that names its objects`,
+    `step "s1": select has no meaning in Object Mode, because build.json names no objects`,
+    `hotspot "leg": make[0].active needs a build.json that names its objects`,
+  ]);
+});
+
 test("validateBuild reports one problem that names the cause", () => {
   const cases = [
     ["v is not 1", (build) => { build.v = 2; }, /^v must be 1/],

@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import type * as THREE from "three";
+import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { parseBuild, type Build } from "../../lib/build";
 import { canShow } from "../../lib/canShow";
 import { buildUrl, exerciseFrame, frameForStep, type Frame } from "../../lib/frames";
 import { getLesson, LESSONS, type Lesson } from "../../lib/lessons";
+import { threeBoxes } from "../../lib/objects.fixture";
 import { buildTimeline, stepChange } from "../../lib/timeline";
 import { EDGE_WIDTH } from "./drawing";
 import { createModel, type Look } from "./model";
@@ -67,6 +68,66 @@ describe("createModel", () => {
         for (const mix of MIXES) expectDrawn(model, () => model.show(lookOf(from), lookOf(to), mix), part.id);
       }
     }
+  });
+
+  it("has nothing more to draw for a build without objects", () => {
+    expect(modelOf(load(getLesson("2-03-extrude")!)).group.children).toHaveLength(9);
+  });
+
+  describe("with objects", () => {
+    const build = parseBuild(threeBoxes());
+    const look = (more: Partial<Frame> = {}) => lookOf({ model: "row", mode: "object", select: [], view: "above", ...more });
+    /** For each object: how wide its line is and its colour, or null when it has none. Seen from in front and above. */
+    const rings = (from: Look, to?: Look, mix?: number) => {
+      const model = modelOf(build);
+      model.show(from, to, mix);
+      const camera = new THREE.PerspectiveCamera();
+      camera.position.set(2, -20, 20);
+      model.updateOutline(camera);
+      const [faces, , , , , whole, , , , ...rest] = model.group.children as THREE.Mesh[];
+      expect(whole.visible, "the line round the whole model").toBe(false);
+      expect(Array.from(faces.geometry.getAttribute("selected").array).every((amount) => amount === 0), "no face is orange").toBe(true);
+      return build.objects!.map((_, i) => {
+        const [mask, line, behind] = rest.slice(i * 3, i * 3 + 3);
+        const { linewidth, color } = line.material as unknown as { linewidth: number; color: THREE.Color };
+        expect(behind.visible, "the fainter line").toBe(line.visible);
+        expect(behind.geometry, "the fainter line").toBe(line.geometry);
+        expect(mask.visible, "the mask").toBe(line.visible);
+        if (!line.visible) return null;
+        expect(mask.geometry.getAttribute("position").count, "a box is 12 triangles").toBe(36);
+        return [linewidth, "#" + color.getHexString(), (line.geometry as THREE.InstancedBufferGeometry).instanceCount];
+      });
+    };
+
+    it("draws a line round each selected object, lighter round the active one", () => {
+      // From a corner the rim of a box has six edges.
+      expect(rings(look({ select: ["red", "yellow"], active: "yellow" }))).toEqual([[5, "#ed5700", 6], null, [5, "#ff9a2e", 6]]);
+      expect(rings(look({ select: ["blue"] }))).toEqual([null, [5, "#ed5700", 6], null]);
+    });
+
+    it("draws no line with nothing selected, without the outline, and in Edit Mode", () => {
+      expect(rings(look())).toEqual([null, null, null]);
+      expect(rings({ ...look({ select: ["red"], active: "red" }), outline: false })).toEqual([null, null, null]);
+      const model = modelOf(build);
+      model.show(lookOf({ model: "row", mode: "edit", select: ["red"], view: "above" }));
+      const [faces, , , , , , , , , ...rest] = model.group.children as THREE.Mesh[];
+      expect(rest.every((part) => !part.visible)).toBe(true);
+      // There the name is a group of faces, as in every other build.
+      expect(Array.from(faces.geometry.getAttribute("selected").array).filter((amount) => amount === 1)).toHaveLength(36);
+    });
+
+    it("fades the line from one object to another while the objects move", () => {
+      const [red, blue, yellow] = rings(look({ select: ["red"], active: "red" }), look({ model: "stacked", select: ["blue"], active: "blue" }), 0.25);
+      expect(red).toEqual([3.75, "#ff9a2e", 6]);
+      expect(blue).toEqual([1.25, "#ff9a2e", 6]);
+      expect(yellow).toBeNull();
+    });
+
+    it("takes the lines away with the build", () => {
+      const model = modelOf(build);
+      model.setBuild(null);
+      expect(model.group.children).toHaveLength(9);
+    });
   });
 
   describe("with groups of edges and vertices", () => {

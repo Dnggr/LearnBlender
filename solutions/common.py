@@ -53,6 +53,7 @@ def export_build(
     edge_groups: dict | None = None,
     vertex_groups: dict | None = None,
     by_modifier: dict | None = None,
+    objects: list | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -68,6 +69,11 @@ def export_build(
     in it, such as the other half behind a Mirror modifier. The site draws them without
     lines and points in Edit Mode. Leave out a shape in which they are mesh, as after
     Apply. Prove each shape with assert_modifier_faces.
+
+    `objects` is for a model of several objects, joined into `mesh`: the names of the groups
+    that are one object each. In Object Mode the site then draws the outline round the
+    objects a step selects, and not round the whole model. An object shares no vertex with
+    faces outside it. Prove what a step selects with `assert_objects_selected`.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -108,6 +114,19 @@ def export_build(
                 "expected different groups of faces, for a shape that is exported"
             )
         build.setdefault("byModifier", {})[shape] = sorted(made)
+    if objects:
+        wrong = [name for name in objects if name not in groups]
+        if wrong or len(set(objects)) != len(objects):
+            fail(f"objects is {objects}, expected different names of groups of faces")
+        users = {}
+        for name, faces in groups.items():
+            for face in faces:
+                for vertex in mesh.polygons[face].vertices:
+                    users.setdefault(vertex, set()).add(name)
+        joined = sorted({name for names in users.values() if len(names) > 1 for name in names if name in objects})
+        if joined:
+            fail(f"objects {joined} share vertices with faces of another group")
+        build["objects"] = list(objects)
     in_faces = {key for face in mesh.polygons for key in face.edge_keys}
     for name, edges in build.get("edgeGroups", {}).items():
         loose = [edge for edge in edges if tuple(edge) not in in_faces]
@@ -238,6 +257,27 @@ def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
             f"  only selected in Blender: {sorted(selected - grouped)}"
         )
     return len(grouped)
+
+
+def assert_objects_selected(shown: dict, names: dict, what: str = "it") -> str:
+    """A step or an action must select exactly the objects that are selected in Blender now.
+
+    `shown` is the step or action of the lesson, with `select` and maybe `active`. `names`
+    maps each object of the build to the name of its Blender object. One that is not in the
+    scene, because it was deleted or not added yet, is not selected. `active` is the active
+    object only while that is selected: Blender draws the lighter outline only then.
+    Returns a summary line.
+    """
+    scene = bpy.context.view_layer.objects
+    selected = [group for group, name in names.items() if name in scene and scene[name].select_get()]
+    active = next((group for group in selected if scene[names[group]] == scene.active), None)
+    wanted = (sorted(shown.get("select", [])), shown.get("active"))
+    if wanted != (sorted(selected), active):
+        fail(
+            f"{what} selects {wanted[0]} with {wanted[1]} active, "
+            f"and in Blender {sorted(selected)} are selected with {active} active"
+        )
+    return f"{what} selects what is selected in Blender: {sorted(selected)}, active {active}"
 
 
 def _selected(mesh) -> list[int]:

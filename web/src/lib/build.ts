@@ -14,6 +14,8 @@ export interface Build {
   edgeGroups?: Record<string, Edge[]>;
   /** Vertex numbers by group name. */
   vertexGroups?: Record<string, number[]>;
+  /** The groups of faces that are an object each, when the model is several objects. See objects.ts. */
+  objects?: string[];
   /** x, y, z of every vertex in one flat list, by shape name. */
   shapes: Record<string, number[]>;
   /**
@@ -118,6 +120,11 @@ export function parseBuild(value: unknown): Build {
         if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`byModifier of "${shape}" names ${JSON.stringify(name)}, which is not a group of faces`);
       }
     }
+  }
+  const { objects } = value;
+  if (objects !== undefined) {
+    if (!Array.isArray(objects) || objects.length === 0 || new Set(objects).size !== objects.length) return fail("its objects are not a list of different names");
+    for (const name of objects) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`object ${JSON.stringify(name)} is not a group of faces`);
   }
   return value as unknown as Build;
 }

@@ -54,6 +54,7 @@ describe("parseBuild", () => {
     expect(parseBuild(small())).toEqual(small());
     expect(parseBuild(smallGrouped())).toEqual(smallGrouped());
     expect(parseBuild(smallMirrored())).toEqual(smallMirrored());
+    expect(parseBuild({ ...small(), objects: ["right", "left"] }).objects).toEqual(["right", "left"]);
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -89,6 +90,11 @@ describe("parseBuild", () => {
     ["modifier parts in an unknown group", { ...small(), byModifier: { open: ["middle"] } }, /byModifier.*"middle"/],
     ["modifier parts that are edges", { ...smallGrouped(), byModifier: { open: ["seam"] } }, /byModifier.*"seam"/],
     ["modifier parts in a group every object has", { ...small(), byModifier: { open: ["constructor"] } }, /byModifier.*"constructor"/],
+    ["objects that are not a list", { ...small(), objects: { left: 1 } }, /objects/],
+    ["no objects in the list", { ...small(), objects: [] }, /objects/],
+    ["an object twice", { ...small(), objects: ["left", "left"] }, /objects/],
+    ["an object that is no group of faces", { ...smallGrouped(), objects: ["left", "seam"] }, /"seam"/],
+    ["an object that is not a name", { ...small(), objects: [0] }, /object 0/],
   ])("throws a readable error for %s", (_name, value, message) => {
     expect(() => parseBuild(value)).toThrow(message);
   });
