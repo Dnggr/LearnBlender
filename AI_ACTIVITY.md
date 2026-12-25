@@ -414,3 +414,23 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - The page and the home page were looked at in Chrome at 360 x 740, 768 x 1024 and 1280 x 800. The four navigation items fit at 360 px.
 - The terms of 7 entries were read on their own sites. The 9 on blender.org and kenney.nl refuse automated reading, so theirs were read in search results of those sites.
 - Not tested: opening those 9 links, a production build, a real phone, Safari, Firefox and a screen reader.
+
+## 2026-12-25: Five more lessons, colours and outlines in the viewer, and the lesson screen bugs
+
+Ten agents worked in parallel, each on its own branch. All of it is merged on `blender-look` and not pushed. `docs/STATUS.md` has the full list of what is left.
+
+**Built**
+
+- Lessons 1-02 (move, rotate and scale), 1-03 (add objects), 2-10 (clean topology) and 3-01 (shader nodes) were each reviewed against Blender 5.2.6 in background mode and fixed. Steps with several actions were split. Keys, menu names and counts are now proven by each solution script.
+- Lesson 2-07 (mirror) is in. The viewer draws what a modifier makes as a copy, without edit lines.
+- In Object Mode the viewer draws the outline round the selected objects, lighter round the active one. Lessons 1-02 and 1-03 use it, and their scripts prove each step's selection against Blender.
+- The viewer shows a stage's material: a colour, a Noise or Wave Texture, a Color Ramp with two stops, and metal against dull. The shader nodes lesson is no longer grey.
+- Lesson screen: five of the seven known bugs are fixed. The number marks on a phone are smaller, and the action text fits more often with large text; both are only partly fixed.
+- Checkers: each review found wrong results that passed. Among them a ring scaled by a negative number (2-02), a sphere named Bowl (2-10), a wire from Alpha (3-01), a linked copy and leftover objects (1-03), and a crate that touches with one corner (1-02). They fail now.
+
+**Tested**
+
+- On the merged branch: 54 root tests, 469 web tests and 371 extension tests on Blender 5.2.6 pass. Every solution script passes. Lint, the type check and `npm run sync:check` are clean.
+- Each agent opened every screen of its lesson and tapped every number in headless Chrome at 360x640 and 1280x800. After the merges nobody looked at the lessons in a browser again.
+- Not tested: a production build, Blender 5.3 after the merges, a real Blender window, a real phone, Safari, Firefox and a screen reader. The whole-project review was not run.
+
