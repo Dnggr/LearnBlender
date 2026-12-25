@@ -1,0 +1,775 @@
+{
+  "id": "2-11-fire-brazier",
+  "level": 2,
+  "order": 11,
+  "title": "Project: a fire brazier",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/index.html",
+  "why": "This is a project. It teaches no new tools, but uses the ones of this level together on one bigger model. In a game, a brazier lights up an arena or a dungeon, and yours gets its materials in level 3.",
+  "goal": {
+    "model": "brazier",
+    "caption": "A brazier for the arena, a bowl for fire on a stem and a foot. It all grew out of one cylinder with eight sides."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. Start with the foot. In a new file, delete the grey cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. This disc is the foot, and it stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Cylinder",
+      "model": "disc",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Mark out the stem on top of the foot. Go to Edit Mode, turn on face select and click the top face. Inset it by 0.2. The small face in the middle is where the stem will grow. Stuck? Lesson 2-04, inset.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "model": "ring",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["floor"]
+    },
+    {
+      "id": "s3",
+      "text": "Raise the stem. The small face is still selected, so extrude it up by 0.6. From here to the end of the bowl, the same face stays selected and does all the work. Stuck? Lesson 2-03, extrude.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "model": "stem",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["floor"]
+    },
+    {
+      "id": "s4",
+      "text": "Open the bowl. Extrude the top face up by 0.25, then scale it by 3.6. Only the top gets wider, so the sides slope outwards. Stuck? Lesson 2-03 for the extrude, and lesson 2-02 for S.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "model": "cone",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["floor"]
+    },
+    {
+      "id": "s5",
+      "text": "Give the bowl an upright wall. Extrude the top face up by 0.15. The bowl has its full height now, 1.08 m, but it is still solid. Stuck? Lesson 2-03, extrude.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "model": "cup",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["floor"]
+    },
+    {
+      "id": "s6",
+      "text": "Mark out the rim. Inset the top face by 0.08. The border is the rim, and the face inside it will become the floor of the bowl. Stuck? Lesson 2-04, inset.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "model": "rim",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["floor"]
+    },
+    {
+      "id": "s7",
+      "text": "Make the bowl hollow. Extrude the inner face by -0.25, so that it goes down, and then scale it by 0.6. Without the scale, the floor would come out through the sloping side of the bowl. Stuck? Lesson 2-04 pushes a face in.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "model": "hollow",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["floor"]
+    },
+    {
+      "id": "s8",
+      "text": "Cut the stem into three parts. Put the mouse over an upright edge of the stem and make a loop cut with 2 cuts. End it with a right click, so that the cuts stay even. Stuck? Lesson 2-05, loop cut.",
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "model": "cuts",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["cut_lines"]
+    },
+    {
+      "id": "s9",
+      "text": "Give the stem a thicker part to hold it by. Go back to face select and select the middle ring of the stem. Scale it by 1.4, with Shift + Z so that its height stays the same. Stuck? Lesson 2-02, select loops.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "model": "knot",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["stem_mid"]
+    },
+    {
+      "id": "s10",
+      "text": "Soften the two edges that people see most. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
+      "key": "Ctrl + B",
+      "menu": "Edge > Bevel Edges",
+      "model": "bevelled",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["hard_edges"]
+    },
+    {
+      "id": "s11",
+      "text": "Two faces still have eight corners. The first is the floor of the bowl. In vertex select, look down into the bowl and cut the floor into three faces with J. For each cut, pick two corners that have two other corners between them. Drag the picture here to see them from above. Stuck? Lesson 2-10, the same cut as in Your turn there.",
+      "key": "J",
+      "menu": "Vertex > Connect Vertex Path",
+      "model": "floor",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["floor_c", "floor_d"]
+    },
+    {
+      "id": "s12",
+      "text": "The second one is the underside of the foot, where you would not look. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
+      "key": "J",
+      "menu": "Vertex > Connect Vertex Path",
+      "model": "brazier",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["under_c", "under_d"],
+      "view": "below"
+    },
+    {
+      "id": "s13",
+      "text": "Check the mesh as you did in the last lesson. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
+      "key": "Shift + N",
+      "menu": "Mesh > Normals > Recalculate Outside",
+      "model": "brazier",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["under", "foot_side", "foot_bevel", "foot_top", "stem_low", "stem_mid", "stem_high", "cone", "wall", "rim_bevel", "rim", "inside", "floor"]
+    },
+    {
+      "id": "s14",
+      "text": "Go back to Object Mode and name the object Brazier. If you scaled it in Object Mode at any time, apply the scale too. The first version is finished. In level 3 you will give it rusty iron. Now go to Your turn, which says what a brazier must have and what you may change.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "brazier",
+      "mode": "object"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "foot",
+      "label": "Foot",
+      "at": [0.1237, -0.2987, 0.03],
+      "also": [
+        [0.2987, -0.1237, 0.03],
+        [-0.1237, -0.2987, 0.03],
+        [-0.2987, -0.1237, 0.03],
+        [0.2987, 0.1237, 0.03],
+        [0.1237, 0.2987, 0.03]
+      ],
+      "models": ["disc", "ring", "stem"],
+      "faces": ["foot_side", "foot_bevel", "foot_top"],
+      "how": "The foot is the cylinder you added. It is wide and flat, so the brazier can't fall over. Eight sides are enough here. A cylinder starts with 32, and every one of them would run up the whole brazier.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Cylinder",
+      "step": "s1"
+    },
+    {
+      "id": "mark",
+      "label": "Where the stem starts",
+      "at": [0, 0, 0.08],
+      "also": [
+        [0.07, 0, 0.08],
+        [-0.07, 0, 0.08],
+        [0, 0.07, 0.08],
+        [0, -0.07, 0.08]
+      ],
+      "models": ["ring"],
+      "faces": ["floor"],
+      "make": [
+        {
+          "text": "Press Tab, then 3 for face select. Click the top of the foot.",
+          "keys": ["Tab", "3", "Click"],
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["floor"]
+        },
+        {
+          "text": "Press I, type 0.2 and press Enter.",
+          "keys": ["I", "0.2", "Enter"],
+          "model": "ring",
+          "main": true
+        }
+      ],
+      "how": "The inset decides how thick the stem will be. A wider border leaves a smaller face, and so a thinner stem.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "step": "s2"
+    },
+    {
+      "id": "stem",
+      "label": "Stem",
+      "at": [0.0472, -0.1139, 0.12],
+      "also": [
+        [0.1139, -0.0472, 0.12],
+        [-0.0472, -0.1139, 0.12],
+        [-0.1139, -0.0472, 0.12],
+        [0.1139, 0.0472, 0.12],
+        [0.0472, 0.1139, 0.12]
+      ],
+      "models": ["stem", "cone"],
+      "faces": ["stem_low", "stem_mid", "stem_high"],
+      "make": [
+        {
+          "text": "Press Tab, then 3 for face select. Click the top of the foot.",
+          "keys": ["Tab", "3", "Click"],
+          "mode": "edit",
+          "selectMode": "face",
+          "select": ["floor"]
+        },
+        {
+          "text": "Press I, type 0.2 and press Enter.",
+          "keys": ["I", "0.2", "Enter"],
+          "model": "ring"
+        },
+        {
+          "text": "Press E, type 0.6 and press Enter.",
+          "keys": ["E", "0.6", "Enter"],
+          "model": "stem",
+          "main": true
+        }
+      ],
+      "how": "The stem lifts the fire up to where people see it. It must be clearly narrower than the foot and the bowl, or the brazier looks like a barrel.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "step": "s3"
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "at": [0.1086, -0.2621, 0.805],
+      "also": [
+        [0.2621, -0.1086, 0.805],
+        [-0.1086, -0.2621, 0.805],
+        [-0.2621, -0.1086, 0.805],
+        [0.2621, 0.1086, 0.805],
+        [0.1086, 0.2621, 0.805]
+      ],
+      "models": ["cone", "cup", "brazier"],
+      "faces": ["cone", "wall", "rim_bevel"],
+      "make": [
+        {
+          "text": "Make the stem. Its top face stays selected.",
+          "mode": "edit",
+          "selectMode": "face",
+          "model": "stem",
+          "select": ["floor"]
+        },
+        {
+          "text": "Press E, type 0.25 and press Enter.",
+          "keys": ["E", "0.25", "Enter"],
+          "model": "tube"
+        },
+        {
+          "text": "Press S, type 3.6 and press Enter.",
+          "keys": ["S", "3.6", "Enter"],
+          "model": "cone",
+          "main": true
+        }
+      ],
+      "how": "An extrude and a scale together make a slope. The top face gets wider, and the ring at its lower end stays as wide as the stem.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "step": "s4"
+    },
+    {
+      "id": "wall",
+      "label": "Upright wall",
+      "at": [0.17, -0.4103, 1.0],
+      "also": [
+        [0.4103, -0.17, 1.0],
+        [-0.17, -0.4103, 1.0],
+        [-0.4103, -0.17, 1.0],
+        [0.4103, 0.17, 1.0],
+        [0.17, 0.4103, 1.0]
+      ],
+      "models": ["cup", "rim"],
+      "faces": ["wall", "rim_bevel"],
+      "make": [
+        {
+          "text": "Make the sloping part of the bowl. Its top face stays selected.",
+          "mode": "edit",
+          "selectMode": "face",
+          "model": "cone",
+          "select": ["floor"]
+        },
+        {
+          "text": "Press E, type 0.15 and press Enter.",
+          "keys": ["E", "0.15", "Enter"],
+          "model": "cup",
+          "main": true
+        }
+      ],
+      "how": "The upright wall makes the bowl look heavy and gives the rim a clear edge that you can bevel later.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "step": "s5"
+    },
+    {
+      "id": "rim",
+      "label": "Rim",
+      "at": [0.1508, -0.364, 1.08],
+      "also": [
+        [0.364, -0.1508, 1.08],
+        [-0.1508, -0.364, 1.08],
+        [-0.364, -0.1508, 1.08],
+        [0.364, 0.1508, 1.08],
+        [0.1508, 0.364, 1.08]
+      ],
+      "models": ["rim", "hollow", "bevelled", "brazier"],
+      "faces": ["rim"],
+      "make": [
+        {
+          "text": "Build the bowl up to its full height. Its top face stays selected.",
+          "mode": "edit",
+          "selectMode": "face",
+          "model": "cup",
+          "select": ["floor"]
+        },
+        {
+          "text": "Press I, type 0.08 and press Enter.",
+          "keys": ["I", "0.08", "Enter"],
+          "model": "rim",
+          "main": true
+        }
+      ],
+      "how": "The width of the inset is the thickness of the bowl. Real iron is thinner, but a thin rim can hardly be seen from far away in a game.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "step": "s6"
+    },
+    {
+      "id": "inside",
+      "label": "Inside of the bowl",
+      "at": [0, 0, 0.83],
+      "also": [
+        [0.1, 0, 0.83],
+        [-0.1, 0, 0.83],
+        [0, -0.1, 0.83],
+        [0.1115, 0.2691, 0.955],
+        [-0.1115, 0.2691, 0.955],
+        [-0.2691, 0.1115, 0.955]
+      ],
+      "models": ["hollow", "cuts", "knot"],
+      "faces": ["inside", "floor"],
+      "make": [
+        {
+          "text": "Make the rim. The face inside it stays selected.",
+          "mode": "edit",
+          "selectMode": "face",
+          "model": "rim",
+          "select": ["floor"]
+        },
+        {
+          "text": "Press E, type -0.25 and press Enter.",
+          "keys": ["E", "-0.25", "Enter"],
+          "model": "pit"
+        },
+        {
+          "text": "Press S, type 0.6 and press Enter.",
+          "keys": ["S", "0.6", "Enter"],
+          "model": "hollow",
+          "main": true
+        }
+      ],
+      "how": "The minus sign sends the face down into the bowl. The scale keeps the floor away from the sloping outside, so that the bowl has a wall of about the same thickness everywhere.",
+      "key": "E",
+      "menu": "Face > Extrude Faces",
+      "step": "s7"
+    },
+    {
+      "id": "lines",
+      "label": "Two cuts",
+      "at": [0.0472, -0.1139, 0.28],
+      "also": [
+        [0.1139, -0.0472, 0.28],
+        [-0.0472, -0.1139, 0.28],
+        [-0.1139, -0.0472, 0.28],
+        [0.1139, 0.0472, 0.28],
+        [0.0472, 0.1139, 0.28],
+        [0.0472, -0.1139, 0.48],
+        [0.1139, -0.0472, 0.48],
+        [-0.0472, -0.1139, 0.48],
+        [-0.1139, -0.0472, 0.48],
+        [0.1139, 0.0472, 0.48],
+        [0.0472, 0.1139, 0.48]
+      ],
+      "models": ["cuts"],
+      "make": [
+        {
+          "text": "Make the bowl hollow, then put the mouse over an upright edge of the stem.",
+          "mode": "edit",
+          "selectMode": "face",
+          "model": "hollow",
+          "select": ["floor"]
+        },
+        {
+          "text": "Press Ctrl + R and type 2. Click, then right-click.",
+          "keys": ["Ctrl + R", "2", "Click", "Right Click"],
+          "model": "cuts",
+          "selectMode": "edge",
+          "select": ["cut_lines"],
+          "main": true
+        }
+      ],
+      "how": "Two cuts make three parts, and the one in the middle can now change without the others. A loop cut runs across the edge under the mouse, so an upright edge gives lines that go round.",
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "step": "s8"
+    },
+    {
+      "id": "knot",
+      "label": "Thicker part",
+      "at": [0.0661, -0.1596, 0.38],
+      "also": [
+        [0.1596, -0.0661, 0.38],
+        [-0.0661, -0.1596, 0.38],
+        [-0.1596, -0.0661, 0.38],
+        [0.1596, 0.0661, 0.38],
+        [0.0661, 0.1596, 0.38]
+      ],
+      "models": ["knot", "bevelled", "brazier"],
+      "faces": ["stem_mid"],
+      "make": [
+        {
+          "text": "Make two cuts in the stem.",
+          "mode": "edit",
+          "selectMode": "edge",
+          "model": "cuts",
+          "select": ["cut_lines"]
+        },
+        {
+          "text": "Press 3 for face select.",
+          "keys": ["3"],
+          "selectMode": "face",
+          "select": []
+        },
+        {
+          "text": "Hold Alt and click an upright edge in the middle part.",
+          "keys": ["Alt + Click"],
+          "select": ["stem_mid"],
+          "together": true
+        },
+        {
+          "text": "Press S, then Shift + Z, type 1.4 and press Enter.",
+          "keys": ["S", "Shift + Z", "1.4", "Enter"],
+          "model": "knot",
+          "main": true
+        }
+      ],
+      "how": "A stem of one width looks like a pipe. This part is only decoration, so shape it as you like. Keep the stem slim: the checker wants a part of it that is at most 0.6 times as wide as the bowl.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "step": "s9"
+    },
+    {
+      "id": "soft",
+      "label": "Bevelled edge",
+      "at": [0.1199, -0.2896, 0.07],
+      "also": [
+        [0.2896, -0.1199, 0.07],
+        [-0.1199, -0.2896, 0.07],
+        [-0.2896, -0.1199, 0.07],
+        [0.2896, 0.1199, 0.07],
+        [0.1199, 0.2896, 0.07],
+        [0.1661, -0.401, 1.07],
+        [0.401, -0.1661, 1.07],
+        [-0.1661, -0.401, 1.07],
+        [-0.401, -0.1661, 1.07],
+        [0.401, 0.1661, 1.07],
+        [0.1661, 0.401, 1.07]
+      ],
+      "models": ["bevelled", "floor"],
+      "faces": ["foot_bevel", "rim_bevel"],
+      "make": [
+        {
+          "text": "Go on until the stem is finished. Then press 2 for edge select.",
+          "keys": ["2"],
+          "mode": "edit",
+          "selectMode": "edge",
+          "model": "knot"
+        },
+        {
+          "text": "Hold Alt and click the outer edge on top of the foot. Hold Shift + Alt and click the outer edge of the rim.",
+          "keys": ["Alt + Click", "Shift + Alt + Click"],
+          "select": ["hard_edges"]
+        },
+        {
+          "text": "Press Ctrl + B, type 0.02 and press Enter.",
+          "keys": ["Ctrl + B", "0.02", "Enter"],
+          "model": "bevelled",
+          "main": true
+        }
+      ],
+      "how": "A narrow bevel catches the light, so the edge looks like heavy iron and not like paper. Both loops run all the way round, so the bevel leaves no face with five corners.",
+      "key": "Ctrl + B",
+      "menu": "Edge > Bevel Edges",
+      "step": "s10"
+    },
+    {
+      "id": "cut",
+      "label": "Cut across the floor",
+      "at": [0.0346, 0.0836, 0.83],
+      "also": [
+        [0, 0, 0.83],
+        [-0.0346, -0.0836, 0.83],
+        [0.1115, 0.2691, 0.955],
+        [-0.1115, 0.2691, 0.955]
+      ],
+      "models": ["floor"],
+      "faces": ["floor"],
+      "make": [
+        {
+          "text": "Go on until the edges are bevelled. Then press 1 for vertex select.",
+          "keys": ["1"],
+          "mode": "edit",
+          "selectMode": "vertex",
+          "model": "bevelled"
+        },
+        {
+          "text": "Click a corner of the floor.",
+          "keys": ["Click"],
+          "select": ["floor_a"]
+        },
+        {
+          "text": "Hold Shift and click the third corner after it.",
+          "keys": ["Shift + Click"],
+          "select": ["floor_a", "floor_b"]
+        },
+        {
+          "text": "Press J. Then make the same cut on the other side.",
+          "keys": ["J"],
+          "model": "floor",
+          "select": ["floor_c", "floor_d"],
+          "main": true
+        }
+      ],
+      "how": "Eight corners need two cuts. Each one cuts off a face with four corners, and what is left in the middle has four corners too.",
+      "key": "J",
+      "menu": "Vertex > Connect Vertex Path",
+      "step": "s11"
+    },
+    {
+      "id": "under",
+      "label": "Underside",
+      "at": [0, 0, 0],
+      "also": [
+        [0.2, 0.05, 0],
+        [-0.2, 0.05, 0],
+        [0.05, 0.2, 0],
+        [0.05, -0.2, 0]
+      ],
+      "models": ["brazier"],
+      "faces": ["under"],
+      "how": "Nobody sees the underside in a game, but a face with many corners there still counts. Some game engines cut such a face into triangles in their own way. The two cuts are the same as on the floor of the bowl.",
+      "key": "J",
+      "menu": "Vertex > Connect Vertex Path",
+      "step": "s12"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The disc is half under the grid.",
+      "fix": "A new cylinder has its middle on the grid. In the Add Cylinder panel, set Location Z to half of Depth, so 0.04 for a depth of 0.08. If the panel is gone, press G in Object Mode, then Z, type the number and press Enter."
+    },
+    {
+      "problem": "You extruded or inset, but the wrong part changed.",
+      "fix": "Another face was selected. Press Ctrl + Z until the change is gone. Press 3, click the face you want and look at what is orange before you press E or I."
+    },
+    {
+      "problem": "You pressed E and cancelled with a right click. The model looks the same.",
+      "fix": "The new faces are still there, squashed flat. Press Ctrl + Z until they are gone. Not sure? Press A, then M, and choose By Distance."
+    },
+    {
+      "problem": "The floor of the bowl comes out through the outside.",
+      "fix": "The floor is too low or too wide. Press 3, click the floor, and scale it with S or move it up with G, then Z."
+    },
+    {
+      "problem": "The loop cut runs up and down the stem, not round it.",
+      "fix": "The mouse was over an edge that lies flat. Press Esc before you click. Then put the mouse over an upright edge of the stem and press Ctrl + R again."
+    },
+    {
+      "problem": "The bevel changed only one short edge.",
+      "fix": "You clicked without Alt, so only one edge was selected. Press Ctrl + Z until the bevel is gone. Hold Alt and click the edge, so that the whole loop round the brazier is selected."
+    },
+    {
+      "problem": "The brazier looks round and smooth now, but the checker counts far too many faces.",
+      "fix": "A Subdivision Surface modifier makes four faces out of each one, again and again for every level. This brazier is meant to have flat sides. Put the mouse over the modifier's panel and press X."
+    },
+    {
+      "problem": "You wonder where the mirror is.",
+      "fix": "You don't need one here, because a cylinder is already the same on all sides. If you want to add something to one side and have it on the other too, you can use a Mirror modifier as in lesson 2-07. You may leave it on or apply it."
+    }
+  ],
+  "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way. These things must be true. It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide. It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep. It is one piece with 500 faces or fewer, so that a game can show many of them. The mesh is clean, as in lesson 2-10. The rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim. A Mirror modifier may stay on. Name the object Brazier. Then move the mouse over the viewport, press N, open the Blearn tab, pick this lesson and press Check my work. Keep the file, because you can use this brazier again in level 3.",
+  "exerciseModel": "brazier",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Brazier exists, and it is a mesh",
+      "name": "Brazier",
+      "mesh": true,
+      "hint": "In Object Mode, click your brazier, press F2, type Brazier with a capital B and press Enter."
+    },
+    {
+      "rule": "not_from_lesson",
+      "label": "You built it yourself",
+      "name": "Brazier",
+      "lesson": "3-01",
+      "places": [
+        [0.3141, 0.1301, 0.0],
+        [-0.3141, 0.1301, 0.08],
+        [0.0497, -0.1201, 0.18],
+        [0.0344, 0.0831, 0.62],
+        [-0.2033, -0.0842, 0.7],
+        [0.425, -0.176, 0.96],
+        [0.4619, 0.1913, 1.1],
+        [0.1913, 0.4619, 1.1],
+        [-0.1913, 0.4619, 1.1],
+        [-0.4619, 0.1913, 1.1],
+        [-0.4619, -0.1913, 1.1],
+        [-0.1913, -0.4619, 1.1],
+        [0.1913, -0.4619, 1.1],
+        [0.4619, -0.1913, 1.1],
+        [-0.1607, -0.388, 1.1],
+        [0.2217, 0.0918, 0.84]
+      ],
+      "hint": "Lesson 3-01 hands out a finished brazier to practise materials on. In Object Mode, click that one and press Delete. Then click the brazier you built, press F2, type Brazier and press Enter."
+    },
+    {
+      "rule": "scale_applied",
+      "label": "Scale is applied",
+      "name": "Brazier",
+      "hint": "In Object Mode, click the brazier and choose Object > Apply > Scale (Ctrl + A, then Scale). The brazier keeps its size."
+    },
+    {
+      "rule": "height_and_width",
+      "label": "0.8 to 1.5 m high and 0.6 to 1.2 m wide",
+      "name": "Brazier",
+      "height": [0.8, 1.5],
+      "width": [0.6, 1.2],
+      "hint": "In Object Mode, click the brazier, press S, type a number and press Enter. A number above 1 makes it larger and one below 1 smaller. To change only the height, press Z after S. To change only the width, press Shift + Z after S. Then choose Object > Apply > Scale, and check that the brazier still stands on the grid."
+    },
+    {
+      "rule": "stands_on_ground",
+      "label": "Stands on the grid on its foot",
+      "name": "Brazier",
+      "hint": "If the line above gives a height, click the brazier in Object Mode, press G, then Z, type that number and press Enter. Type a minus sign first if the brazier is above the grid. If it would fall over, press Alt + R in Object Mode, which takes back every turn. If it still lies on its side, press R, then X, type 90 and press Enter. Then check again, because the height may have changed. A foot that ends in a point needs a flat face underneath."
+    },
+    {
+      "rule": "slim_stem",
+      "label": "A slim stem between a wider foot and a wider bowl",
+      "name": "Brazier",
+      "hint": "For at least 0.1 m of its height, the stem may be at most 0.6 times as wide as the bowl and 0.8 times as wide as the foot. Is there no narrow part? In Edit Mode, make a loop cut with 2 cuts between the foot and the bowl. Press 3, hold Alt and click an upright edge between the two cuts, so that the whole ring is selected. Press S, then Shift + Z, type 0.3 and press Enter. Is there no foot? Press 3 and click the lowest face, underneath. Press E, type 0.08 and press Enter. Press S, type 3 and press Enter. Then lift the brazier back onto the grid in Object Mode."
+    },
+    {
+      "rule": "hollow_bowl",
+      "label": "A bowl that is open at the top and at least 0.1 m deep",
+      "name": "Brazier",
+      "depth": 0.1,
+      "hint": "Is the top closed or solid? In Edit Mode, press 3 and click the top face. Press I, type 0.08 and press Enter. Press E, type -0.25 and press Enter. Press S, type 0.6 and press Enter. Is the hollow not deep enough? Select the floor of the bowl, press G, then Z, type -0.1 and press Enter. Is the brazier upside down or on its side? Turn it upright first."
+    },
+    {
+      "rule": "face_budget",
+      "label": "500 faces or fewer, counted with its modifiers",
+      "name": "Brazier",
+      "at_most": 500,
+      "hint": "Do you have a Subdivision Surface modifier? Put the mouse over its panel in the Modifiers tab and press X. Did you cut too many lines? In Edit Mode press 2, hold Alt and click a line you don't need, then press X and choose Edge Loops. If the cylinder had too many sides from the start, begin again with 8."
+    },
+    {
+      "rule": "no_ngons",
+      "label": "No faces with more than 4 sides",
+      "name": "Brazier",
+      "modifiers": true,
+      "hint": "Look at the floor of the bowl and at the underside of the foot first. To find the faces, press Tab for Edit Mode, then 3, then Alt + A. Choose Select > Select All by Trait > Faces by Sides, and set Type to Greater Than in the panel at the bottom left. Then press 1 and click one corner of such a face. Hold Shift, click a corner with two corners between them and press J. Do this again until no face has more than four corners."
+    },
+    {
+      "rule": "no_doubled_vertices",
+      "label": "No double points",
+      "name": "Brazier",
+      "distance": 0.0001,
+      "modifiers": true,
+      "hint": "Click the brazier and press Tab for Edit Mode. Press A to select everything, press M and choose By Distance. Then press Shift + N. If the brazier has a Mirror modifier, make sure that Merge is ticked in its panel, too."
+    },
+    {
+      "rule": "one_piece",
+      "label": "One piece, with all parts joined",
+      "name": "Brazier",
+      "hint": "Every part must grow out of the others with E, not only touch them. For a piece you don't need, press Tab for Edit Mode, press Alt + A, put the mouse over the piece and press L. Then press X and choose Vertices. If the foot, the stem or the bowl is a piece of its own, delete that piece in the same way and extrude it again from the part that is left."
+    },
+    {
+      "rule": "no_intersecting_faces",
+      "label": "No faces that pass through each other",
+      "name": "Brazier",
+      "modifiers": true,
+      "hint": "Most often the floor of the bowl comes out through the outside. In Edit Mode, press 3 and click the floor. If it is as wide as the rim, press S, type 0.6 and press Enter. Then press G, then Z, type 0.05 and press Enter, and check again. Do this until the check passes. If you just made a bevel, it may be too wide: press Ctrl + Z until it is gone and type a smaller number."
+    },
+    {
+      "rule": "no_holes",
+      "label": "The surface is closed, without holes or hidden faces",
+      "name": "Brazier",
+      "modifiers": true,
+      "hint": "If there are double points too, merge them first and check again. To see the place, press 2 in Edit Mode, then Alt + A, and choose Select > Select All by Trait > Non Manifold. If a face is missing there, hold Alt and click the edge of the hole, press F, and cut the new face with J if it has more than four corners. If there is a face inside the model or on top of another, click it, press X and choose Faces. If you modelled only one half, add a Mirror modifier, and press Check my work in Object Mode."
+    },
+    {
+      "rule": "no_loose_parts",
+      "label": "No loose points or edges",
+      "name": "Brazier",
+      "modifiers": true,
+      "hint": "Click the brazier, press Tab for Edit Mode, press A to select everything and choose Mesh > Clean Up > Delete Loose."
+    },
+    {
+      "rule": "faces_outward",
+      "label": "Every face looks outwards",
+      "name": "Brazier",
+      "modifiers": true,
+      "hint": "If there are double points or holes too, repair them first. Then click the brazier and press Tab for Edit Mode. Press A to select everything and press Shift + N."
+    }
+  ],
+  "hints": [
+    "Work from the ground up and keep one face selected. The top face of the foot becomes the top of the stem, then the top of the bowl, and in the end the floor inside the bowl. Add details such as rings and bevels only when the whole shape is there.",
+    "Start with a cylinder with few sides. For the stem, inset its top face and extrude it up. For the bowl, extrude, scale the face out, and extrude again. For the hollow, inset, extrude with a minus sign and scale the floor in. Then clean up: cut the floor and the underside with J, merge By Distance, and turn the faces outwards.",
+    "Add a cylinder with Vertices 8, Radius 0.35, Depth 0.08 and Location Z 0.04. Press Tab, then 3, and click the top face. Now press these one after another, each number followed by Enter: I 0.2, E 0.6, E 0.25, S 3.6, E 0.15, I 0.08, E -0.25, S 0.6. Press 1. On the floor of the bowl, click a corner, hold Shift, click the third corner after it and press J. Do the same with the four corners that are left. Cut the underside of the foot in the same way. Press A, press M and choose By Distance, then press Shift + N. Press Tab, press F2 and name it Brazier."
+  ],
+  "cards": [
+    {
+      "q": "Extrude, inset, bevel, loop cut: which keys?",
+      "a": "E, I, Ctrl + B and Ctrl + R"
+    },
+    {
+      "q": "Which two keys make a slope out of a flat face?",
+      "a": "E to extrude it, then S to scale it"
+    },
+    {
+      "q": "How do you make a solid bowl hollow?",
+      "a": "Inset the top face, then extrude it with a minus sign"
+    },
+    {
+      "q": "What does a cylinder have at its two ends?",
+      "a": "One face each, with as many corners as the cylinder has sides"
+    },
+    {
+      "q": "How many cuts with J does a face with eight corners need?",
+      "a": "Two. Each cut leaves a face with four corners behind."
+    },
+    {
+      "q": "Which order makes a prop easier to build?",
+      "a": "First the whole shape, then details such as rings and bevels, then the clean-up"
+    },
+    {
+      "q": "Why does a game prop have few faces?",
+      "a": "A game draws many props at once, and every face costs time"
+    },
+    {
+      "q": "Clean up a finished mesh: which three things?",
+      "a": "Merge By Distance, Shift + N, and no face with more than four corners"
+    },
+    {
+      "q": "Select a whole edge loop, then add another one",
+      "a": "Alt + Click, then Shift + Alt + Click"
+    }
+  ]
+}

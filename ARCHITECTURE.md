@@ -162,6 +162,16 @@ Blender coordinates, in metres:
 - The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
 - The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
 
+## The brazier of the level 2 project, 2-11
+
+A project teaches nothing new. Its steps are a plan: each is one stage, with its size, its tool and the lesson to go back to. Your turn asks for the same model, so unlike in a lesson the finished follow-along model passes. The solution script proves that every stage before it fails, and that braziers of other shapes pass.
+
+- There is no starter. The brazier grows out of a cylinder with 8 sides, radius 0.35 and depth 0.08. It ends 0.96 m wide and 1.08 m high, with 94 faces.
+- `build.json` has a shape for each stage: `disc`, `ring`, `stem`, `cone`, `cup`, `rim`, `hollow`, `cuts`, `knot`, `bevelled`, `floor` and `brazier`. `tube` and `pit` are halfway stages that only the parts show.
+- An end with eight corners is three faces in the mesh. Before the cuts the middle one is all of it, and the other two are folded on its sides.
+- The checks measure the shape and not how it was made: a foot, a slim stem and a hollow bowl, each in a range. They read the model as its modifiers show it (`modifiers: true` for the mesh rules), so half a brazier with a Mirror modifier passes like a whole one.
+- `not_from_lesson` lists 16 corners of the brazier that lesson 3-01 hands out. The solution script proves that this one fails.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -335,6 +345,8 @@ What a tap does:
 - `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
+- `slim_stem`, `hollow_bowl`, `stands_on_ground`, `height_and_width`, `face_budget` and `one_piece` are for a prop that the learner shapes freely. `slim_stem` compares the area inside the outline at 60 heights, so legs, squares and circles are measured alike. `hollow_bowl` looks from above and asks whether the model is all the way round a place 0.1 m above the floor it sees there.
+- `no_ngons`, `no_doubled_vertices`, `no_intersecting_faces`, `no_holes`, `faces_outward` and `no_loose_parts` read the learner's mesh. With `modifiers` they read what the modifiers make of it.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers
