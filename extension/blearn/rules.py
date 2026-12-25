@@ -3045,3 +3045,251 @@ RULES |= {
     "view_from": view_from,
     "selection_fills_view": selection_fills_view,
 }
+# The rules of lesson 2-08, the Array modifier.
+
+_ARRAY_GROUP = "Array"
+
+
+def array_modifier(context, name: str, count: int) -> Result:
+    """The object must have one Array modifier that is switched on and makes `count` copies in a line.
+
+    Blender 5.2 has two: Array, which is a node group that Blender brings along, and
+    Array (Legacy). Both pass. The other array rules measure what the modifier makes, so the
+    settings that turn or resize each copy, or scatter them, must be as Blender sets them.
+    Each message names something the panel shows. Where the copies stand and whether they are
+    joined is left to array_in_a_row and array_one_piece.
+    """
+    with _open_mesh(context, name) as (obj, _bm, failure):
+        if failure:
+            return failure
+        arrays = _arrays(obj)
+        if not arrays:
+            return False, f'"{name}" has no Array modifier'
+        if len(arrays) > 1:
+            return False, (
+                f'"{name}" has {len(arrays)} Array modifiers, needs 1. '
+                "Click the X in the top row of a panel you don't need"
+            )
+        array = arrays[0]
+        if not array.show_viewport:
+            return False, (
+                "The Array modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel"
+            )
+        # A check in Edit Mode would otherwise see another mesh than one in Object Mode.
+        if not array.show_in_editmode:
+            return False, (
+                "The Array modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"
+            )
+        problem = _legacy_array_problem(array) if array.type == "ARRAY" else _node_array_problem(array)
+        if problem:
+            return False, problem
+        found = _array_count(array)
+        if found != count:
+            return False, f"Count is {found} in the Array modifier, needs {count}"
+        return OK
+
+
+def array_in_a_row(context, name: str, axis: str = "Z", tolerance: float = 0.002) -> Result:
+    """Each copy must begin exactly where the one before it ends, along `axis` and along no other axis.
+
+    `axis` is X, Y or Z of the object itself, so a model that was moved, turned or resized
+    as a whole still passes. Measured on what the modifier makes: from the first copy to
+    the last, the model must be as long as all copies together, and no wider than one. That
+    holds for every way of setting the distance. `tolerance` is a share of the length of
+    one copy. The distances in the messages are in the world's metres.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        arrays = _arrays(obj)
+        if len(arrays) != 1:
+            return False, (
+                f'"{name}" has no Array modifier, so there are no copies to measure'
+                if not arrays
+                else f'"{name}" has {len(arrays)} Array modifiers, so the copies can\'t be measured'
+            )
+        count = _array_count(arrays[0])
+        if count is None or count < 2:
+            return False, "The Array modifier makes no copies yet, so there is nothing to measure"
+        _low, one = _box([vert.co for vert in bm.verts if vert.link_faces])
+    with _shown_mesh(context, name) as (obj, shown, failure):
+        if failure:
+            return failure
+        _low, whole = _box([vert.co for vert in shown.verts if vert.link_faces])
+        along = _axis_numbers(axis)[0]
+        steps = [(whole[number] - one[number]) / (count - 1) for number in range(3)]
+        slack = [max(tolerance * one[number], 1e-6) for number in range(3)]
+        moving = [number for number in range(3) if abs(steps[number]) > slack[number]]
+        if not moving:
+            return False, f'All copies of "{name}" lie in the same place'
+        if moving != [along]:
+            found = " and ".join("XYZ"[number] for number in moving)
+            return False, f'The copies of "{name}" follow each other along {found}, needs {"XYZ"[along]} only'
+        gap = steps[along] - one[along]
+        metres = abs(gap) * obj.matrix_world.to_3x3().col[along].length
+        if gap > slack[along]:
+            return False, f'There are gaps of {_length(metres)} between the copies of "{name}"'
+        if gap < -slack[along]:
+            return False, f'Each copy of "{name}" overlaps the one before it by {_length(metres)}'
+        return OK
+
+
+def array_one_piece(context, name: str) -> Result:
+    """What the modifiers make of the object must be one piece: every face is joined to the others.
+
+    Copies that only touch are separate pieces, because each has its own points. Merge in
+    the Array modifier joins the points that lie in one place. Points are not joined here,
+    so this sees whether Blender joined them.
+    """
+    with _shown_mesh(context, name) as (_obj, shown, failure):
+        if failure:
+            return failure
+        pieces = _count_groups({vert for vert in shown.verts if vert.link_faces})
+        if pieces == 1:
+            return OK
+        return False, f'"{name}" is {pieces} separate pieces, needs 1'
+
+
+def array_no_inner_faces(context, name: str, distance: float = 0.0001) -> Result:
+    """No face may be hidden inside the model, where one copy meets the next.
+
+    A piece that is closed where the next copy joins on leaves its end faces inside the
+    row. Once the points in one place count as one, such a face has more than two faces at
+    every one of its edges, whether Merge is on or not. Copies that only touch along one
+    edge hide nothing. Faces without area are ignored.
+    """
+    with _shown_mesh(context, name, weld=distance) as (_obj, shown, failure):
+        if failure:
+            return failure
+
+        def crowded(edge):
+            return sum(face.calc_area() > 1e-8 for face in edge.link_faces) > 2
+
+        for face in shown.faces:
+            if face.calc_area() > 1e-8 and all(crowded(edge) for edge in face.edges):
+                return False, f'Faces of "{name}" are hidden inside it, where one copy meets the next'
+        return OK
+
+
+RULES.update(
+    {
+        "array_modifier": array_modifier,
+        "array_in_a_row": array_in_a_row,
+        "array_one_piece": array_one_piece,
+        "array_no_inner_faces": array_no_inner_faces,
+    }
+)
+
+
+def _length(metres: float) -> str:
+    """A length as the user would say it: 0.25 m, and millimetres below a centimetre."""
+    if metres >= 0.01:
+        return f"{metres:.2f} m"
+    return f"{metres * 1000:.0f} mm" if metres >= 0.001 else "less than 1 mm"
+
+
+def _arrays(obj) -> list:
+    """The Array modifiers of an object: the node group that Blender brings along, and Array (Legacy)."""
+    return [modifier for modifier in obj.modifiers if modifier.type == "ARRAY" or _is_node_array(modifier)]
+
+
+def _is_node_array(modifier) -> bool:
+    """Whether a Geometry Nodes modifier runs Blender's own Array. A second one in a file is called Array.001."""
+    if modifier.type != "NODES" or modifier.node_group is None:
+        return False
+    return modifier.node_group.name.split(".")[0] == _ARRAY_GROUP and _array_value(modifier, "Count") is not None
+
+
+def _array_value(modifier, label: str):
+    """The value of the field called `label` in the panel of a node Array, or None when there is none."""
+    for item in modifier.node_group.interface.items_tree:
+        if item.item_type == "SOCKET" and item.in_out == "INPUT" and item.name == label:
+            try:
+                value = getattr(modifier.properties.inputs, item.identifier).value
+            except AttributeError:
+                # Before Blender 5.2 a modifier kept these values as custom properties.
+                try:
+                    value = modifier[item.identifier]
+                except (KeyError, TypeError):
+                    return None
+            return value if isinstance(value, (bool, int, float, str)) else tuple(value)
+    return None
+
+
+def _array_count(array) -> int | None:
+    return array.count if array.type == "ARRAY" else _array_value(array, "Count")
+
+
+def _node_array_problem(array) -> str:
+    """What is set in the panel of a node Array so that the copies are not plain copies in a line, or ""."""
+    shape = _array_value(array, "Shape")
+    if shape != "Line":
+        return (
+            f"The first field of the Array panel says {shape}, needs Line. "
+            "Click that field and choose Line, so the copies stand in a straight line"
+        )
+    if _array_value(array, "Realize Instances") is False:
+        return (
+            "Realize Instances is off in the Array modifier, so the copies are not mesh. "
+            "Tick Realize Instances in its panel"
+        )
+    turned = any(abs(value) > 1e-4 for value in _array_value(array, "Rotation") or ())
+    resized = any(abs(value - 1) > 1e-4 for value in _array_value(array, "Scale") or ())
+    if turned or resized:
+        what = "Rotation" if turned else "Scale"
+        return (
+            f"{what} is changed in the Array modifier, so every copy is {'turned' if turned else 'resized'}. "
+            "In its panel, set the three numbers of Rotation to 0 and those of Scale to 1"
+        )
+    if _array_value(array, "Randomize"):
+        return "Randomize is ticked in the Array modifier, so the copies are scattered. Untick Randomize in its panel"
+    distance = _array_value(array, "Merge Distance")
+    if _array_value(array, "Merge") and distance is not None and distance > 0.0101:
+        return (
+            f"The Distance under Merge in the Array panel is {distance:.3g} m. "
+            "Set it to 0.001 m, so only the points that touch are joined"
+        )
+    return ""
+
+
+def _legacy_array_problem(array) -> str:
+    """The same for Array (Legacy)."""
+    if array.fit_type != "FIXED_COUNT":
+        return "Fit Type is not Fixed Count in the Array modifier. Choose Fixed Count, so that Count says how many copies there are"
+    if array.use_object_offset:
+        return "Object Offset is ticked in the Array modifier, so another object moves the copies. Untick it"
+    if array.use_merge_vertices and array.merge_threshold > 0.0101:
+        return (
+            f"The Distance under Merge in the Array panel is {array.merge_threshold:.3g} m. "
+            "Set it to 0.001 m, so only the points that touch are joined"
+        )
+    return ""
+
+
+@contextmanager
+def _shown_mesh(context, name: str, weld: float | None = None):
+    """Yield (obj, bm, None) for the mesh as the object's modifiers make it, else (None, None, failure).
+
+    Unlike _open_result, points in one place stay separate unless `weld` gives a distance:
+    whether a modifier joined them is what array_one_piece asks.
+    """
+    problem = not_a_mesh(context, name)
+    if problem:
+        yield None, None, (False, problem)
+        return
+    obj = context.scene.objects[name]
+    shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(shown.to_mesh())
+        shown.to_mesh_clear()
+        if weld is not None:
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=weld)
+        if len(bm.faces) == 0:
+            yield None, None, (False, f'"{name}" has no faces')
+        else:
+            yield obj, bm, None
+    finally:
+        bm.free()

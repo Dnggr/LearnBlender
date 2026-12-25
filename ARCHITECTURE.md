@@ -182,6 +182,17 @@ Blender coordinates, in metres:
 - The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
 - The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
 
+## Section, fence, drum and column for 2-08
+
+Blender coordinates, in metres:
+
+- The starter holds two meshes. `Section` is one section of a fence: a box from x 0 to 0.5, y -0.1 to 0.1 and z 0 to 0.2, cut across at x = 0.15 and 0.35, without faces on its two ends. `Drum` stands behind where the fence grows, at x = 1.25 and y = 0.8: rings of six corners, 0.5 high, open at the top and the bottom.
+- The steps delete the drum and build the fence from the section. The exercise deletes the section and stacks 4 drums into a column. The pictures of the steps never show the drum, and the first step says so.
+- Blender 5.2 has two Array modifiers. Add Modifier > Generate > Array adds the node group `Array` from `datafiles/assets/nodes/geometry_nodes_essentials.blend`, a Geometry Nodes modifier. Array (Legacy) is the older kind. The lesson teaches the first, and the rules accept both.
+- Without a window Blender does not load its asset library, so the menu's operator can't find the group by its path there. The solution script and the tests link the group from the same file and give it to the same operator, `object.modifier_add_node_group`.
+- A field of that modifier is read with `modifier.properties.inputs.<identifier>.value`. The identifier comes from the node group's interface, looked up by the name the panel shows (`_array_value` in `rules.py`).
+- `build.json` holds the shapes `section`, `three`, `apart`, `metres`, `five`, `posts`, `applied`, `fence` and `column`. Every copy has its own vertices. A copy that a shape lacks is folded onto the middle line of the end it grows out of, and the fence or the column that a shape does not show onto one point.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -363,6 +374,8 @@ What a tap does:
 - `only_selected`, `objects_in_place`, `view_from` and `selection_fills_view` are for lesson 1-01. The first never names the wanted object in a message, because finding it can be the exercise.
 - The last two read the view of the 3D viewport whose Blearn tab started the check (`context.space_data`). A view is not part of the scene. Without a viewport, in the camera view and in Quad View they fail and say so. `side_seen`, `view_problem` and `view_fill` do the work on plain values, so the tests also give them made-up views.
 - `view_from` allows 10 degrees. `selection_fills_view` wants the point the view turns round inside the ball round the selection, and that ball at least a quarter of the view's longer side. Frame Selected leaves it at three quarters.
+- The `array_` rules are for one piece that an Array modifier repeats. `array_modifier` wants one Array, switched on, with `count` copies in a line, and no setting that turns, resizes or scatters them. `array_in_a_row` measures what the modifier makes: from the first copy to the last the model must be as long as all copies together along `axis`, and no wider than one copy. So every way of setting the distance passes, and so does a model that is moved, turned or resized as a whole. `array_one_piece` counts the pieces without joining points itself, which is how it sees Merge. `array_no_inner_faces` finds a face that has more than two faces at every edge, as a closed end leaves in every joint. Copies that touch along one edge hide nothing.
+- These four don't notice a model that was applied and given a new array. In 2-08 `corners_in_place` stops that: the mesh must still be the one drum.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

@@ -133,6 +133,10 @@ class RuleTests(unittest.TestCase):
                 "objects_in_place": rules.objects_in_place,
                 "view_from": rules.view_from,
                 "selection_fills_view": rules.selection_fills_view,
+                "array_modifier": rules.array_modifier,
+                "array_in_a_row": rules.array_in_a_row,
+                "array_one_piece": rules.array_one_piece,
+                "array_no_inner_faces": rules.array_no_inner_faces,
             },
         )
 
