@@ -432,5 +432,6 @@ Ten agents worked in parallel, each on its own branch. All of it is merged on `b
 
 - On the merged branch: 54 root tests, 469 web tests and 371 extension tests on Blender 5.2.6 pass. Every solution script passes. Lint, the type check and `npm run sync:check` are clean.
 - Each agent opened every screen of its lesson and tapped every number in headless Chrome at 360x640 and 1280x800. After the merges nobody looked at the lessons in a browser again.
-- Not tested: a production build, Blender 5.3 after the merges, a real Blender window, a real phone, Safari, Firefox and a screen reader. The whole-project review was not run.
+- The production build of the site passes, with all eleven lessons.
+- Not tested: Blender 5.3 after the merges, a real Blender window, a real phone, Safari, Firefox and a screen reader. The whole-project review was not run.
 

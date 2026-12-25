@@ -19,7 +19,7 @@ What is done and what is left. Updated 2026-12-25.
 
 ## On branch `blender-look`, not on main yet
 
-Merged and tested together on 2026-12-25: 54 root tests, 469 web tests and 371 extension tests on Blender 5.2.6 pass, and every solution script passes. Not pushed.
+Merged and tested together on 2026-12-25: 54 root tests, 469 web tests and 371 extension tests on Blender 5.2.6 pass, and every solution script passes, and the production build passes. Not pushed.
 
 - [x] Lesson 1-02, move, rotate and scale: reviewed against Blender and fixed, 20 steps
 - [x] Lesson 1-03, add, copy, delete and name objects: reviewed against Blender and fixed, 15 steps
@@ -90,7 +90,6 @@ Checks nobody has done:
 
 - [ ] A person follows each lesson by hand in a real Blender window. The new lessons each have a short list of what only a person can see; see "Check by hand" below
 - [ ] A real phone, Safari, Firefox and a screen reader
-- [ ] A production build of `blender-look`
 - [ ] One whole-project review of the redesign, the minimal lesson screen and the new lessons
 
 For the owner to decide:
