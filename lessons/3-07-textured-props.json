@@ -1,0 +1,573 @@
+{
+  "id": "3-07-textured-props",
+  "level": 3,
+  "order": 7,
+  "title": "Project: a textured brazier and crate",
+  "manual": "https://docs.blender.org/manual/en/5.2/editors/uv/introduction.html",
+  "why": "This project ends level 3. You use all of its lessons on two props, and you learn no new tools. A model with one clean UV map and one picture is what a game engine wants, so both can go into your game as they are.",
+  "goal": {
+    "model": "finished",
+    "caption": "The brazier is painted by hand and has embers in its bowl. The wood of the crate is baked."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, delete the grey cube and load the starter file. You get a brazier and a crate. Both are grey: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Cut the brazier open. Click it, go to UV Editing and press 2 for edge select. Alt-click one upright line. It runs from the foot over the rim into the bowl. Then add four rings with Shift + Alt + Click: the line where the foot ends and the stem starts, the line where the stem ends and the bowl starts, the outer edge of the rim and its inner edge. Mark them as seams. Stuck? Lesson 3-03, UV unwrap.",
+      "key": "Ctrl + E",
+      "menu": "Edge > Mark Seam",
+      "model": "cut",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["upright", "rings"]
+    },
+    {
+      "id": "s3",
+      "text": "Two rings are left: round the floor of the bowl and round the underside. Alt + Click does not go round them, because three faces meet in their corners. So press 3 and click the three faces of the floor, with Shift held. Then choose Select > Select Loops > Boundary of Selected at the top of the viewport. Only the edges round them stay selected. Mark them as a seam. Turn the view and do the same with the three faces of the underside.",
+      "menu": "Select > Select Loops > Boundary of Selected",
+      "model": "marked",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["ends"]
+    },
+    {
+      "id": "s4",
+      "text": "Lay it flat. Select everything and unwrap. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Turn on UV Stretch and look for blue. Is a piece green or red? Then a ring is missing. Stuck? Lesson 3-03, UV unwrap.",
+      "key": "U",
+      "menu": "UV > Unwrap Angle Based",
+      "model": "marked",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["upright", "rings", "ends"]
+    },
+    {
+      "id": "s5",
+      "text": "Give the brazier a picture to paint on. Go to Texture Paint and make a slot for Base Color, called Brazier paint, with the color 70757D. Then open the Material tab, name the material Iron and set Metallic to 1. Stuck? Lesson 3-05, texture painting.",
+      "menu": "Texture Slots > + > Base Color",
+      "model": "iron",
+      "mode": "paint"
+    },
+    {
+      "id": "s6",
+      "text": "Paint the foot and the rim in another metal. Switch the paint mask on with 1 and press Alt + A. Put the mouse on the foot and press L, then do the same on the rim. L stops at your seams, so you get only these two parts. Color them with the Fill tool and A8703A, a dull bronze. Add scratches or a sign with the Brush, if you like. Then switch the mask off. Stuck? Lesson 3-05, texture painting.",
+      "key": "1",
+      "menu": "Tools at the left edge > Fill",
+      "model": "painted",
+      "mode": "paint"
+    },
+    {
+      "id": "s7",
+      "text": "Put embers in the bowl. Go to Layout. Add a second material slot, press New, name it Embers and give it the color D9481C. In Edit Mode, select the three faces of the floor inside the bowl. Press Ctrl + Numpad + once, and the wall inside the bowl is selected too. Click the row Embers and press Assign. In level 4 you will make them glow. Stuck? Lesson 3-02, material slots.",
+      "menu": "Material tab > Assign",
+      "model": "embers",
+      "mode": "object"
+    },
+    {
+      "id": "s8",
+      "text": "Now the crate. Click it, go to UV Editing and cut it as you did in lesson 3-03: the four upright edges at its corners, and three edges of the underside. Then select everything and unwrap. You get one piece in the shape of a cross. The sunken panels stay on it, because they are not deep. Stuck? Lesson 3-03, UV unwrap.",
+      "key": "Ctrl + E",
+      "menu": "Edge > Mark Seam",
+      "model": "crate_marked",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["crate_seams"]
+    },
+    {
+      "id": "s9",
+      "text": "Make the wood from nodes. Go to Shading. Give the crate a new material called Wood with Roughness 0.8. Put a Wave Texture and a Color Ramp in front of Base Color. Choose Z on the Wave Texture and set Distortion to 5. Use 5A3417 and A86F3C on the Color Ramp. Stuck? Lesson 3-01, shader nodes.",
+      "key": "Shift + A",
+      "menu": "Add > Texture > Wave Texture",
+      "model": "wood",
+      "mode": "object"
+    },
+    {
+      "id": "s10",
+      "text": "Bake the wood into a picture. Add an Image Texture, press New and call the picture Crate baked. Leave it unconnected and click its title. In the Render tab, choose Cycles, set Max Samples to 16, choose Diffuse under Bake and tick only Color. Press Bake. After that, connect the picture to Base Color. Stuck? Lesson 3-06, baking.",
+      "menu": "Render tab > Bake > Bake",
+      "model": "baked",
+      "mode": "object"
+    },
+    {
+      "id": "s11",
+      "text": "Save both pictures. In UV Editing, choose Brazier paint in the left half, then Image > Save As. Do the same with Crate baked. Then save the Blender file. The first version is finished. Now go to Your turn, which says what must be true and what you may change. Stuck? Lesson 3-06, baking.",
+      "key": "Shift + Alt + S",
+      "menu": "Image > Save As",
+      "model": "finished",
+      "mode": "object"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "cut",
+      "label": "Upright cut",
+      "at": [0.0, -0.3141, 0.04],
+      "also": [
+        [0.2221, -0.2221, 0.04],
+        [-0.2221, -0.2221, 0.04],
+        [0.3141, 0.0, 0.04],
+        [-0.3141, 0.0, 0.04],
+        [0.2221, 0.2221, 0.04],
+        [-0.2221, 0.2221, 0.04],
+        [0.0, 0.3141, 0.04]
+      ],
+      "models": ["cut", "marked"],
+      "make": [
+        {
+          "text": "Click the brazier and go to UV Editing. Press 2 for edge select.",
+          "keys": ["Click", "2"],
+          "model": "grey",
+          "mode": "edit",
+          "selectMode": "edge",
+          "select": []
+        },
+        {
+          "text": "Hold Alt and click an upright edge.",
+          "keys": ["Alt + Click"],
+          "select": ["upright"]
+        },
+        {
+          "text": "Hold Shift and Alt and click one edge of each of the four rings.",
+          "keys": ["Shift + Alt + Click"],
+          "select": ["upright", "rings"]
+        },
+        {
+          "text": "Press Ctrl + E and choose Mark Seam.",
+          "keys": ["Ctrl + E"],
+          "main": true,
+          "model": "cut"
+        }
+      ],
+      "how": "The rings cut the brazier into bands. The upright line lets every band open, like the label of a tin can. Cut wherever the surface changes direction sharply. There, nobody notices a seam.",
+      "step": "s2"
+    },
+    {
+      "id": "flat",
+      "label": "Rim",
+      "at": [0.0, -0.425, 1.1],
+      "also": [
+        [0.3005, -0.3005, 1.1],
+        [-0.3005, -0.3005, 1.1],
+        [0.425, 0.0, 1.1],
+        [-0.425, 0.0, 1.1],
+        [0.3005, 0.3005, 1.1],
+        [-0.3005, 0.3005, 1.1],
+        [0.0, 0.425, 1.1]
+      ],
+      "faces": ["rim"],
+      "models": ["marked"],
+      "how": "The rim is flat, so it needs no stretching at all. As a piece of its own it is also easy to paint: with the paint mask on, one press of L selects it.",
+      "step": "s4"
+    },
+    {
+      "id": "iron",
+      "label": "Iron",
+      "at": [0.0, -0.1016, 0.4],
+      "also": [
+        [0.0719, -0.0719, 0.4],
+        [-0.0719, -0.0719, 0.4],
+        [0.1016, 0.0, 0.4],
+        [-0.1016, 0.0, 0.4],
+        [0.0719, 0.0719, 0.4],
+        [-0.0719, 0.0719, 0.4],
+        [0.0, 0.1016, 0.4]
+      ],
+      "models": ["iron", "painted", "embers", "finished"],
+      "make": [
+        {
+          "text": "Click the brazier and go to Texture Paint.",
+          "keys": ["Click"],
+          "model": "marked",
+          "mode": "paint"
+        },
+        {
+          "text": "Click Texture Slots, press + and choose Base Color.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Type a name and the color 70757D, and press OK.",
+          "keys": ["70757D", "Enter"],
+          "model": "iron",
+          "main": true
+        },
+        {
+          "text": "In the Material tab, set Metallic to 1.",
+          "keys": ["1", "Enter"]
+        }
+      ],
+      "how": "The picture holds only the color. That the surface is metal comes from Metallic, which is a number for the whole material. So everything painted in this picture is metal, the bronze too.",
+      "step": "s5"
+    },
+    {
+      "id": "bronze",
+      "label": "Bronze foot",
+      "at": [0.0, -0.3141, 0.04],
+      "also": [
+        [0.2221, -0.2221, 0.04],
+        [-0.2221, -0.2221, 0.04],
+        [0.3141, 0.0, 0.04],
+        [-0.3141, 0.0, 0.04],
+        [0.2221, 0.2221, 0.04],
+        [-0.2221, 0.2221, 0.04],
+        [0.0, 0.3141, 0.04]
+      ],
+      "models": ["painted", "embers", "finished"],
+      "make": [
+        {
+          "text": "Start in Texture Paint. Press 1 for the paint mask, then Alt + A.",
+          "keys": ["1", "Alt + A"],
+          "model": "iron",
+          "mode": "paint"
+        },
+        {
+          "text": "Put the mouse on the foot and press L. Do the same on the rim.",
+          "keys": ["L", "L"]
+        },
+        {
+          "text": "Click Fill, pick A8703A in the left color field and click the foot.",
+          "keys": ["Click"],
+          "model": "painted",
+          "main": true
+        }
+      ],
+      "how": "Your seams help twice. They cut the map open, and they tell L where a part ends. Two metals make the shape easy to read from far away, and they still need only one picture.",
+      "step": "s6"
+    },
+    {
+      "id": "embers",
+      "label": "Embers",
+      "at": [-0.3049, 0.0, 0.97],
+      "also": [
+        [0.0, -0.3049, 0.97],
+        [0.2156, -0.2156, 0.97],
+        [-0.2156, -0.2156, 0.97],
+        [0.3049, 0.0, 0.97],
+        [0.2156, 0.2156, 0.97],
+        [-0.2156, 0.2156, 0.97],
+        [0.0, 0.3049, 0.97],
+        [0, 0, 0.84]
+      ],
+      "models": ["embers", "finished"],
+      "make": [
+        {
+          "text": "In Layout, click the brazier. In the Material tab, press the plus button beside the list, then New.",
+          "keys": ["Click"],
+          "model": "painted",
+          "mode": "object"
+        },
+        {
+          "text": "Name the new material Embers and give it the color D9481C.",
+          "keys": ["D9481C", "Enter"]
+        },
+        {
+          "text": "Press Tab, then 3. Click the three faces of the floor in the bowl with Shift held. Press Ctrl + Numpad +.",
+          "keys": ["Tab", "3", "Shift + Click", "Ctrl + Numpad +"]
+        },
+        {
+          "text": "Click the row Embers and press Assign. Press Tab.",
+          "keys": ["Click", "Tab"],
+          "model": "embers",
+          "main": true
+        }
+      ],
+      "how": "Embers are not metal, and later they will glow. Both are settings of a material, not colors in a picture. That is when a second slot is worth it. Every slot costs the game some speed, so use no more than you need.",
+      "step": "s7"
+    },
+    {
+      "id": "box",
+      "label": "Crate, cut like a box",
+      "at": [0.9, 0.54, 0.4],
+      "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
+      "models": ["crate_marked"],
+      "how": "The cuts are those of a cardboard box. Alt + Click follows an edge as far as it goes, but here you want single edges, so use Shift + Click.",
+      "step": "s8"
+    },
+    {
+      "id": "wood",
+      "label": "Wood from nodes",
+      "at": [0.9, 0.54, 0.4],
+      "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
+      "models": ["wood"],
+      "make": [
+        {
+          "text": "Click the crate, go to Shading and press New.",
+          "keys": ["Click"],
+          "model": "crate_marked",
+          "mode": "object"
+        },
+        {
+          "text": "Add a Wave Texture and connect its Color to Base Color.",
+          "keys": ["Shift + A", "Drag"]
+        },
+        {
+          "text": "Add a Color Ramp and drop it on the wire.",
+          "keys": ["Shift + A", "Click"]
+        },
+        {
+          "text": "Choose Z and set Distortion to 5. Give the two stops the colors 5A3417 and A86F3C.",
+          "keys": ["5A3417", "A86F3C"],
+          "model": "wood",
+          "main": true
+        }
+      ],
+      "how": "Nodes are good for trying things out. Change the numbers until you like the wood, and bake only then.",
+      "step": "s9"
+    },
+    {
+      "id": "baked",
+      "label": "Baked wood",
+      "at": [0.9, 0.54, 0.4],
+      "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
+      "models": ["baked"],
+      "make": [
+        {
+          "text": "In Shading, add an Image Texture and press New. Leave it unconnected and click its title.",
+          "keys": ["Shift + A", "Click"],
+          "model": "wood",
+          "mode": "object"
+        },
+        {
+          "text": "In the Render tab, choose Cycles and set Max Samples to 16.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Under Bake, choose Diffuse and tick only Color. Press Bake.",
+          "keys": ["Click"],
+          "main": true
+        },
+        {
+          "text": "Drag from Color on the Image Texture to Base Color.",
+          "keys": ["Drag"],
+          "model": "baked"
+        }
+      ],
+      "how": "Now the crate is ready for a game: one model, one material and one picture. The nodes stay in the file, so you can change the wood and bake it again.",
+      "step": "s10"
+    },
+    {
+      "id": "ready",
+      "label": "Finished crate",
+      "at": [0.9, 0.54, 0.4],
+      "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
+      "models": ["finished"],
+      "how": "Two props with one picture each. For a game you export the model and give it the picture as its color. You do that in level 8.",
+      "step": "s11"
+    },
+    {
+      "id": "grey",
+      "label": "Grey brazier",
+      "at": [0.0, -0.1016, 0.4],
+      "also": [
+        [0.0719, -0.0719, 0.4],
+        [-0.0719, -0.0719, 0.4],
+        [0.1016, 0.0, 0.4],
+        [-0.1016, 0.0, 0.4],
+        [0.0719, 0.0719, 0.4],
+        [-0.0719, 0.0719, 0.4],
+        [0.0, 0.1016, 0.4]
+      ],
+      "models": ["start"],
+      "how": "Eight sides and 70 faces. The shape is simple, so the picture has to do the work. That is how most props in games are made."
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "Alt + Click selects a ring, and you wanted the upright line.",
+      "fix": "The mouse was nearer to an edge that goes round. Alt-click the middle of an upright edge, for example on the stem. For a ring, click the middle of an edge that goes round."
+    },
+    {
+      "problem": "Alt + Click on the edge of the floor selects only two or three edges.",
+      "fix": "An edge loop stops where the faces are not laid out as a grid. Press 3, select the three faces of the floor with Shift held, and choose Select > Select Loops > Boundary of Selected."
+    },
+    {
+      "problem": "After Unwrap, a piece of the brazier is green or red.",
+      "fix": "A ring or the upright line is missing. In edge select, look which bands hang together, and mark the line between them. The one between the stem and the bowl is easy to forget. Then press A and unwrap again."
+    },
+    {
+      "problem": "L selects the whole brazier in Texture Paint.",
+      "fix": "L stops at seams. If it goes on, a ring is not marked. Go back to UV Editing, mark it and unwrap again. Do that before you paint, because a new map moves the paint to other places."
+    },
+    {
+      "problem": "You unwrapped again, and now the paint is in the wrong places.",
+      "fix": "The picture still fits the old map. Press Ctrl + Z until the old map is back. If that is too far, color the parts again with Fill."
+    },
+    {
+      "problem": "The crate now has the colors of the brazier.",
+      "fix": "Both use the same material. Click the crate and press the X beside the name of the material. Then press New."
+    },
+    {
+      "problem": "Baking changed the picture of the brazier.",
+      "fix": "The brazier was selected, not the crate. Press Ctrl + Z. Click the crate, click the title of its own Image Texture node, and bake again."
+    },
+    {
+      "problem": "The Texture Slots of the brazier are empty after you added the embers.",
+      "fix": "The panel shows the pictures of the chosen material. In the Material tab, click the row Iron."
+    },
+    {
+      "problem": "You opened the file the next day and a picture is gone.",
+      "fix": "A Blender file does not save new pictures by itself. Paint or bake it again. Then choose Image > Save As for each picture, before you save the Blender file."
+    }
+  ],
+  "exercise": "Now make these two props your own. You can keep what you made with the plan and change it. These things must be true. The brazier and the crate each have a UV map that is cut along seams, inside the square, without faces on top of each other. Nothing on the brazier is stretched. Each of the two gets its color from a picture of its own, and that picture shows at least two colors. The brazier has two materials, one for the metal and one for what burns in it. Both pictures are saved. The rest is up to you: the colors, rust, scratches, a sign on the crate, painted or baked. Do you want to use the brazier you built in lesson 2-11? Then open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and work on your own. It has more bends than this one, so it needs more rings: one wherever its shape changes direction. When you are done, click Layout, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes.",
+  "exerciseModel": "finished",
+  "starter": "starter.blend",
+  "exerciseContinues": true,
+  "checks": [
+    {
+      "rule": "objects_named",
+      "label": "Both models are there, each with its name",
+      "wanted": ["Brazier", "Crate"],
+      "hint": "In Object Mode, click the model, press F2, type Brazier or Crate and press Enter. If one is gone, load the starter file again."
+    },
+    {
+      "rule": "uv_seams",
+      "label": "The brazier is cut open along seams",
+      "name": "Brazier",
+      "at_most": 20,
+      "hint": "Click it, go to UV Editing and press 2 with the mouse over the right half. Alt-click one upright line, then the rings with Shift + Alt + Click. For the floor of the bowl and the underside, select the three faces and choose Select > Select Loops > Boundary of Selected. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based. A seam does nothing until you unwrap again. Too many pieces? Clear some seams with Ctrl + E, and unwrap."
+    },
+    {
+      "rule": "uv_stretch",
+      "label": "Nothing on the brazier is stretched",
+      "name": "Brazier",
+      "hint": "A cut is missing. There must be a seam where the foot ends, where the stem ends, at both edges of the rim and round the floor of the bowl, and one upright line through all of them. Was the brazier scaled? In Object Mode, press Ctrl + A and choose Scale. Then select everything in Edit Mode and unwrap again."
+    },
+    {
+      "rule": "uv_no_overlap",
+      "label": "No faces of the brazier share a place on the map",
+      "name": "Brazier",
+      "hint": "Unwrap everything at the same time, so that Blender puts the pieces side by side. In UV Editing, with the mouse over the right half, press A, then U, and choose Unwrap Angle Based."
+    },
+    {
+      "rule": "uv_inside",
+      "label": "The map of the brazier lies inside the square",
+      "name": "Brazier",
+      "hint": "A piece was moved out of the square. In UV Editing, with the mouse over the right half, press A, then U, and choose Unwrap Angle Based."
+    },
+    {
+      "rule": "image_on_color",
+      "label": "A picture gives the brazier its color",
+      "name": "Brazier",
+      "hint": "Click the brazier and go to Texture Paint. Click Texture Slots, press + and choose Base Color. Then paint on it."
+    },
+    {
+      "rule": "painted_colors",
+      "label": "Two colors can be seen on the brazier",
+      "name": "Brazier",
+      "colors": 2,
+      "at_least": 0.08,
+      "hint": "Paint a large part in a second color that is very different, for example the foot and the rim. In Texture Paint, press 1 for the paint mask, select the part with L and click it with the Fill tool."
+    },
+    {
+      "rule": "image_own",
+      "label": "The brazier has a picture of its own",
+      "name": "Brazier",
+      "hint": "The brazier and the other model use the same material or picture. Click the brazier. In the Material tab, press the X beside the name of the material. Then make a new slot for Base Color in Texture Paint."
+    },
+    {
+      "rule": "material_slots",
+      "label": "The brazier has two materials",
+      "name": "Brazier",
+      "count": 2,
+      "hint": "The list at the top of the Material tab must have two rows, each with a name: one for the metal and one for the embers. Press the plus button for a new row, then New. Press the minus button for a row you don't need."
+    },
+    {
+      "rule": "material_slots_used",
+      "label": "Both materials are used",
+      "name": "Brazier",
+      "hint": "In Edit Mode, press 3 and select the floor inside the bowl, and its wall too if you like. In the Material tab, click the row of the embers and press Assign."
+    },
+    {
+      "rule": "image_kept",
+      "label": "The picture of the brazier is saved",
+      "name": "Brazier",
+      "hint": "Go to UV Editing. Click the picture icon at the top of the left half and choose the picture of the brazier. Choose Image > Save As. Do this again after every new stroke."
+    },
+    {
+      "rule": "uv_seams",
+      "label": "The crate is cut open along seams",
+      "name": "Crate",
+      "at_most": 14,
+      "hint": "Click it, go to UV Editing and press 2 with the mouse over the right half. Click the four upright edges at the corners and three edges of the underside with Shift held. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
+    },
+    {
+      "rule": "uv_no_overlap",
+      "label": "No faces of the crate share a place on the map",
+      "name": "Crate",
+      "hint": "In UV Editing, with the mouse over the right half, press A, then U, and choose Unwrap Angle Based. If that does not help, a seam is missing. Reset and Cube Projection put the sides on top of each other, so they don't count here."
+    },
+    {
+      "rule": "uv_inside",
+      "label": "The map of the crate lies inside the square",
+      "name": "Crate",
+      "hint": "In UV Editing, with the mouse over the right half, press A, then U, and choose Unwrap Angle Based."
+    },
+    {
+      "rule": "image_on_color",
+      "label": "A picture gives the crate its color",
+      "name": "Crate",
+      "hint": "If the wood still comes from nodes, bake it first. Then drag from Color on the Image Texture to Base Color. You can also paint the crate in Texture Paint."
+    },
+    {
+      "rule": "painted_colors",
+      "label": "Light and dark wood can be seen on the crate",
+      "name": "Crate",
+      "colors": 2,
+      "at_least": 0.05,
+      "hint": "A picture of one color only is not enough. Is it all black? Then it was connected while you baked. Connect the Color Ramp to Base Color again, click the title of the Image Texture node, bake, and connect the picture after that."
+    },
+    {
+      "rule": "image_own",
+      "label": "The crate has a picture of its own",
+      "name": "Crate",
+      "hint": "The crate and the other model use the same material or picture. Click the crate. In the Material tab, press the X beside the name of the material, press New and make a picture for the crate."
+    },
+    {
+      "rule": "image_kept",
+      "label": "The picture of the crate is saved",
+      "name": "Crate",
+      "hint": "Go to UV Editing. Click the picture icon at the top of the left half and choose the picture of the crate. Choose Image > Save As. Do this again after every new bake."
+    }
+  ],
+  "hints": [
+    "Finish one model before you start the other one. For each, the order is the same: seams, unwrap, color, save the picture. Never unwrap again after you painted or baked.",
+    "Brazier: one upright seam and a ring wherever the shape changes direction, then unwrap. Make a slot for Base Color in Texture Paint, and fill two parts with a second color. Add a second material for the inside of the bowl. Crate: seams as on a cardboard box, then unwrap. Paint it, or make wood from nodes and bake it. Save each picture with Image > Save As.",
+    "Go through the plan again, stage by stage, with the numbers it gives. The list after Check my work says which model still needs something, and the line below it says what to press."
+  ],
+  "cards": [
+    {
+      "q": "In which order do you texture a model?",
+      "a": "Seams, unwrap, color, save the picture"
+    },
+    {
+      "q": "Where do you put seams on a round prop such as a brazier?",
+      "a": "A ring wherever the shape changes direction, and one upright line through all of them"
+    },
+    {
+      "q": "Alt + Click does not go round a surface. How do you select its edge?",
+      "a": "Select its faces, then Select > Select Loops > Boundary of Selected"
+    },
+    {
+      "q": "With the paint mask on, where does L stop?",
+      "a": "At the seams"
+    },
+    {
+      "q": "Why should you not unwrap again after painting?",
+      "a": "The picture fits the old map, so the paint would land in other places"
+    },
+    {
+      "q": "When is a second material worth it?",
+      "a": "When a part needs other settings, such as Metallic or a glow, and not only another color"
+    },
+    {
+      "q": "What does a prop need before it goes into a game?",
+      "a": "A clean UV map and a picture for its color, saved as a file"
+    }
+  ]
+}
