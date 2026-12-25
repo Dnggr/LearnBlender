@@ -48,12 +48,20 @@ export default function PartScreen({ hotspot, number, timeline, player, calm, st
           {number}
         </span>
         <h1 className="mt-2 min-w-0 flex-1 text-lg leading-snug font-bold">{hotspot.label}</h1>
-        <button type="button" onClick={onClose} aria-label="Close" className="-mr-3 grid size-11 shrink-0 place-items-center rounded-sm text-muted hover:text-fg focus-visible:-outline-offset-2">
+        <button type="button" onClick={onClose} aria-label="Close" className="-mr-3 grid size-[44px] shrink-0 place-items-center rounded-sm text-muted hover:text-fg focus-visible:-outline-offset-2">
           <Icon.Close aria-hidden />
         </button>
       </div>
-      <div ref={controls} className="mt-1 flex flex-wrap gap-2 empty:hidden">
-        {timeline && !ended && <ScrubBar timeline={timeline} player={player} calm={calm} />}
+      <div ref={controls} className="flex flex-wrap items-center gap-2 empty:hidden">
+        {timeline && !ended && (
+          <>
+            <ScrubBar timeline={timeline} player={player} calm={calm} />
+            {/* On the bar's row, so the action under it is on screen while it plays, also on a small phone with large text. */}
+            <p className="shrink-0 text-sm text-muted tabular-nums">
+              {player.index + 1} of {timeline.actions.length}
+            </p>
+          </>
+        )}
         {timeline && ended && (
           <button type="button" onClick={player.replay} className="btn btn-ghost min-h-11 px-4">
             <Icon.Rotate width={18} height={18} aria-hidden />
@@ -67,11 +75,8 @@ export default function PartScreen({ hotspot, number, timeline, player, calm, st
         )}
       </div>
       {action && (
-        <div className="mt-2">
-          <p className="text-sm text-muted tabular-nums">
-            {player.index + 1} of {timeline.actions.length}
-          </p>
-          <p className="mt-0.5 text-lg leading-normal">{action.text}</p>
+        <div className={ended ? "mt-3" : "mt-1"}>
+          <p className="text-lg leading-snug">{action.text}</p>
           <Keys keys={action.keys} />
         </div>
       )}

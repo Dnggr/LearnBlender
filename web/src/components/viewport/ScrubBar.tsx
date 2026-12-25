@@ -72,17 +72,18 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
     seek(targets[e.key]);
   };
 
+  // 44 px high at every text size, like the numbers: with large text on a small phone the room is for the words.
   return (
-    <div className="-ml-3 flex h-11 min-w-0 flex-1 items-center gap-1">
+    <div className="-ml-3 flex h-[44px] min-w-0 flex-1 items-center gap-1">
       <button
         type="button"
         onClick={running ? player.pause : player.play}
         aria-label={running ? "Pause" : "Play"}
-        className="grid size-11 shrink-0 place-items-center text-fg hover:bg-field focus-visible:-outline-offset-2"
+        className="grid size-[44px] shrink-0 place-items-center text-fg hover:bg-field focus-visible:-outline-offset-2"
       >
         {running ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
       </button>
-      <div ref={track} className="relative h-11 min-w-0 flex-1 rounded-sm has-focus-visible:shadow-[0_0_0_2px_var(--gap)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent-text">
+      <div ref={track} className="relative h-[44px] min-w-0 flex-1 rounded-sm has-focus-visible:shadow-[0_0_0_2px_var(--gap)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent-text">
         <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-gap" style={{ left: THUMB, right: THUMB }} />
         <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-accent" style={{ left: THUMB, width: `calc((100% - 2 * ${THUMB}) * var(--at, 0))` }} />
         {actions.map(({ start }) => (
