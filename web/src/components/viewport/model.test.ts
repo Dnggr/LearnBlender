@@ -343,6 +343,21 @@ describe("createModel", () => {
       // Seen from the side, the ridge of the roof is where a face that looks at the eye meets one that does not.
       expect(drawn(model)[5]![0]).toBe(1);
     });
+
+    it("shows the dashes of the goal only in Edit Mode, where the cage shows", () => {
+      const strength = (from: Look, to?: Look, mix?: number) => {
+        const material = (show(from, to, mix).model.group.children[6] as THREE.LineSegments).material as THREE.Material;
+        return material.opacity;
+      };
+      expect(strength(look({ model: "bare" }))).toBe(0);
+      expect(strength(look({ model: "bare", mode: "edit" }))).toBeCloseTo(0.4);
+      expect(strength(look({ model: "bare" }), look({ model: "bare", mode: "edit" }), 0.5)).toBeCloseTo(0.2);
+      // A goal without a cage keeps its dashes in every mode.
+      const model = modelOf(cageBuild);
+      model.setGhost("bare");
+      model.show(look({ model: "bare" }));
+      expect(((model.group.children[6] as THREE.LineSegments).material as THREE.Material).opacity).toBeCloseTo(0.4);
+    });
   });
 
   describe("with a part that a modifier makes", () => {

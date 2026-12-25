@@ -99,6 +99,9 @@ function smoothNormals(build: Build, faces: number[], normals: Map<number, numbe
   return sums;
 }
 
+/** How strong the dashes of the goal are. */
+const GHOST_OPACITY = 0.4;
+
 /** The lesson's mesh in one look, or part way between two. In Blender coordinates. It does not draw itself. */
 export function createModel(pixelRatio: number) {
   /** The parts of the model. Which of them show depends on the look. */
@@ -117,7 +120,7 @@ export function createModel(pixelRatio: number) {
   const outline = lineSegments(COLOR.select, OUTLINE_WIDTH * 2, ORDER.outline, { depthTest: false, depthWrite: false });
   const ghost = lineSegments(COLOR.ghost, 1, ORDER.ghost, {
     transparent: true,
-    opacity: 0.4,
+    opacity: GHOST_OPACITY,
     depthWrite: false,
     dashed: true,
     dashSize: GHOST_DASH[0],
@@ -170,10 +173,20 @@ export function createModel(pixelRatio: number) {
     setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal, surfaceFaces(build, ghostShape)), goal));
   };
 
+  /** A cage shows only in Edit Mode, so the dashes of a goal that has one do too. */
+  const fadeGhost = () => {
+    if (!build || !shown) return;
+    const { look, to = look, mix } = shown;
+    const caged = ghostShape !== null && cageFaces(build, ghostShape).size > 0;
+    const inEdit = THREE.MathUtils.lerp(look.mode === "edit" ? 1 : 0, to.mode === "edit" ? 1 : 0, mix);
+    ghost.material.opacity = GHOST_OPACITY * (caged ? inEdit : 1);
+  };
+
   /** Works out the picture again from the state above. */
   const rebuild = () => {
     group.visible = build !== null && shown !== null;
     if (!build || !shown) return;
+    fadeGhost();
     const { look, to = look, mix } = shown;
     const [start, end] = [shapePositions(build, look.model), shapePositions(build, to.model)];
     positions = mixPositions(start, end, mix, start.slice());
@@ -312,6 +325,7 @@ export function createModel(pixelRatio: number) {
     setGhost(shape: string | null) {
       ghostShape = shape;
       updateGhost();
+      fadeGhost();
     },
     /** The outline depends on where the camera is, so it is found again before each drawing. */
     updateOutline(camera: THREE.Camera) {
