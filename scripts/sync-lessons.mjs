@@ -109,6 +109,13 @@ export function validateLesson(lesson) {
   }
   requireModel(lesson.goal?.model, "goal.model");
   requireText(lesson.goal, "goal.", ["caption"]);
+  const optionalRender = (render, where) => {
+    if (render === undefined) return;
+    if (!isFileName(render?.file, ".webp")) problems.push(`${where}.file must be a .webp file name`);
+    requireText(render, `${where}.`, ["label"]);
+  };
+  optionalRender(lesson.goal?.render, "goal.render");
+  optionalRender(lesson.exerciseRender, "exerciseRender");
   if (lesson.starter !== undefined && !isFileName(lesson.starter, ".blend")) {
     problems.push("starter must be a .blend file name");
   }
@@ -128,6 +135,7 @@ export function validateLesson(lesson) {
     }
     if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
     if (step?.download !== undefined && !isFileName(step.download, ".png")) problems.push(`${where}download must be a .png file name`);
+    optionalRender(step?.render, `${where}render`);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
     }
@@ -597,11 +605,24 @@ function listFiles(root, dir) {
   });
 }
 
-/** The files that a valid lesson lets the learner download and that are not there. */
-function downloadProblems(root, lesson) {
-  return lesson.steps
-    .filter((step) => step.download !== undefined && !fs.existsSync(path.join(root, "lessons/assets", lesson.id, step.download)))
-    .map((step) => `lessons/${lesson.id}.json: step "${step.id}": download names ${step.download}, which is not in lessons/assets/${lesson.id}/`);
+/** The pictures that a valid lesson names, each with the place that names it. */
+function picturesOf(lesson) {
+  const { goal, steps, exerciseRender } = lesson;
+  return [
+    ["goal: render", goal.render?.file],
+    ...steps.flatMap((step) => [
+      [`step "${step.id}": download`, step.download],
+      [`step "${step.id}": render`, step.render?.file],
+    ]),
+    ["exerciseRender", exerciseRender?.file],
+  ].filter(([, file]) => file !== undefined);
+}
+
+/** The pictures that a valid lesson names and that are not there. */
+function pictureProblems(root, lesson) {
+  return picturesOf(lesson)
+    .filter(([, file]) => !fs.existsSync(path.join(root, "lessons/assets", lesson.id, file)))
+    .map(([where, file]) => `lessons/${lesson.id}.json: ${where} names ${file}, which is not in lessons/assets/${lesson.id}/`);
 }
 
 /** The problems in a valid lesson's build.json and in how the lesson uses it, each with the path of the file to change. */
@@ -640,7 +661,7 @@ function readLessons(root) {
       found.push(`id "${lesson.id}" does not match the file name`);
     }
     problems.push(...found.map((problem) => `lessons/${name}: ${problem}`));
-    if (found.length === 0) problems.push(...buildProblems(root, lesson), ...downloadProblems(root, lesson));
+    if (found.length === 0) problems.push(...buildProblems(root, lesson), ...pictureProblems(root, lesson));
     lessons.push({ lesson, source });
   }
   if (problems.length > 0) throw new Error(`Invalid lessons:\n${problems.join("\n")}`);
@@ -669,7 +690,7 @@ function expectedOutputs(root) {
     if (!fs.existsSync(assets)) continue;
     for (const name of fs.readdirSync(assets)) {
       const read = () => fs.readFileSync(path.join(assets, name));
-      if (name === "build.json" || lesson.steps.some((step) => step.download === name)) {
+      if (name === "build.json" || picturesOf(lesson).some(([, file]) => file === name)) {
         outputs.set(`${SITE_ASSETS}/${lesson.id}/${name}`, read());
       }
       if (name.endsWith(".blend")) {

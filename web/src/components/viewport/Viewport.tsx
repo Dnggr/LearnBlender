@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { parseBuild, type Build } from "@/lib/build";
 import { canShow } from "@/lib/canShow";
 import type { Frame, Mode } from "@/lib/frames";
@@ -53,6 +53,8 @@ interface ViewportProps {
   numbers?: Record<string, number>;
   /** sets the size */
   className?: string;
+  /** lies over the model */
+  children?: ReactNode;
 }
 
 /** How wide the round tap area of a number is, in pixels. They are moved apart until none lie over each other. */
@@ -94,6 +96,7 @@ export default function Viewport({
   label,
   numbers,
   className = "",
+  children,
 }: ViewportProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
@@ -320,6 +323,7 @@ export default function Viewport({
           )}
         </div>
       )}
+      {children}
     </div>
   );
 }

@@ -786,6 +786,27 @@ test("syncLessons copies a picture that a step lets the learner download, and sa
   assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png file name/);
 });
 
+test("syncLessons copies the renders that a lesson shows, and says when one is not there", (t) => {
+  const root = tempRoot(t);
+  const { goal, steps } = realLesson();
+  const [first, ...rest] = steps;
+  const render = (file) => ({ file, label: "A table in the light of a lamp" });
+  const all = { goal: { ...goal, render: render("goal.webp") }, steps: [{ ...first, render: render("key.webp") }, ...rest], exerciseRender: render("bench.webp") };
+  writeLesson(root, all);
+  assert.throws(
+    () => syncLessons({ root }),
+    ({ message }) => /goal: render names goal\.webp/.test(message) && /step ".*": render names key\.webp/.test(message) && /exerciseRender names bench\.webp/.test(message),
+  );
+  for (const name of ["goal", "key", "bench", "unused"]) write(root, `lessons/assets/${LESSON_ID}/${name}.webp`, name);
+  syncLessons({ root });
+  assert.deepEqual(fs.readdirSync(path.join(root, "web/public/lessons", LESSON_ID)).sort(), ["bench.webp", "build.json", "goal.webp", "key.webp"]);
+  writeLesson(root, { ...all, exerciseRender: { file: "bench.png" } });
+  assert.throws(
+    () => syncLessons({ root }),
+    ({ message }) => /exerciseRender\.file must be a \.webp file name/.test(message) && /exerciseRender\.label must be non-empty text/.test(message),
+  );
+});
+
 test("syncLessons names the lesson whose build.json is invalid and writes nothing", (t) => {
   const root = tempRoot(t);
   writeLesson(root);

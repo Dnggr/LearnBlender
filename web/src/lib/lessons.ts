@@ -1,6 +1,14 @@
 import generated from "../generated/lessons.json";
 import type { Mode, SelectMode, View } from "./frames";
 
+/** A picture that Blender rendered, for what the viewer can't draw, such as light. */
+export interface Render {
+  /** a .webp beside the lesson's build.json */
+  file: string;
+  /** what is on it, for someone who can't see it */
+  label: string;
+}
+
 export interface Step {
   id: string;
   text: string;
@@ -22,6 +30,8 @@ export interface Step {
   closeup?: string[];
   /** a picture that the step needs in Blender: the name of a file beside the lesson's build.json */
   download?: string;
+  /** shown in place of the model, until the learner chooses that */
+  render?: Render;
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */
@@ -83,13 +93,14 @@ export interface Lesson {
   title: string;
   manual: string;
   why: string;
-  goal: { model: string; caption: string };
+  goal: { model: string; caption: string; render?: Render };
   steps: Step[];
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];
   exercise: string;
   /** the shape of what the exercise asks for */
   exerciseModel?: string;
+  exerciseRender?: Render;
   starter?: string;
   /** the exercise goes on in the file of the steps, with a model that the starter brought, so nobody loads it twice */
   exerciseContinues?: true;

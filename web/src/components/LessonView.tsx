@@ -8,6 +8,7 @@ import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { hasTapped, saveTapped } from "@/lib/tapped";
+import { renderOf, renderUrl } from "@/lib/renders";
 import { buildTimeline, restFrame, stepChange, type Timeline } from "@/lib/timeline";
 import BottomBar from "./lesson/BottomBar";
 import PartScreen from "./lesson/PartScreen";
@@ -16,6 +17,7 @@ import ScreenText from "./lesson/ScreenText";
 import TopLine from "./lesson/TopLine";
 import { useCalm } from "./lesson/useCalm";
 import { useMoreBelow } from "./lesson/useMoreBelow";
+import RenderView from "./viewport/RenderView";
 import { isRunning } from "./viewport/ScrubBar";
 import { usePlayer } from "./viewport/usePlayer";
 import Viewport, { dotId } from "./viewport/Viewport";
@@ -40,6 +42,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const [hintsShown, setHintsShown] = useState(0);
   /** whether the viewer has a picture; an animation waits for it */
   const [ready, setReady] = useState(false);
+  /** on a screen with a render: whether the learner chose the 3D model in its place */
+  const [modelChosen, setModelChosen] = useState(false);
   const calm = useCalm();
   const text = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
@@ -61,6 +65,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const part = open?.part;
+  // A part is on the model, so its animation is too.
+  const render = part ? undefined : renderOf(lesson, screen);
+  const renderShown = render !== undefined && !modelChosen;
 
   const timeline = open ? open.timeline : change;
   const player = usePlayer(timeline, {
@@ -78,8 +85,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     const next = screens[index];
     setAt(index);
     setOpen(null);
-    // The camera starts from the view of the picture on show.
-    setChange(next.kind === "step" ? stepChange(lesson, next.stepId, frame) : null);
+    setModelChosen(false);
+    // The camera starts from the view of the picture on show. Behind a render nothing plays.
+    setChange(next.kind === "step" && !renderOf(lesson, next) ? stepChange(lesson, next.stepId, frame) : null);
   };
 
   // Come back to the screen from last time.
@@ -168,10 +176,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             outline={step !== undefined && frame.mode === "object"}
             ghost={ghostForStep(lesson, stepId)}
             highlight={timeline ? undefined : part?.faces}
-            hotspots={spots}
+            hotspots={renderShown ? NO_SPOTS : spots}
             selectedId={part?.id ?? null}
             place={place}
-            showMode={stepId !== null}
+            showMode={stepId !== null && !renderShown}
             spin={screen.kind === "start" && !calm}
             calm={calm}
             onSelect={openPart}
@@ -190,9 +198,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             }
             // The same share on every screen, so the model keeps its size and place.
             className="min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-1 lg:flex-1"
-          />
+          >
+            {render && <RenderView src={renderShown ? renderUrl(lesson, render) : null} label={render.label} onChange={(shown) => setModelChosen(!shown)} />}
+          </Viewport>
           {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
-          {cue && spots.length > 0 && (
+          {cue && spots.length > 0 && !renderShown && (
             <p className="shrink-0 bg-head px-4 py-2 text-sm">
               <span className={numbersShown ? "" : "invisible"}>Tap a number to see how that part is made.</span>
             </p>
@@ -223,7 +233,14 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
                   screen={screen}
                   hintsShown={hintsShown}
                   onShowHint={showHint}
-                  onWatchAgain={ready && stepId && stepChange(lesson, stepId) ? () => setChange(stepChange(lesson, stepId)) : undefined}
+                  onWatchAgain={
+                    ready && stepId && stepChange(lesson, stepId)
+                      ? () => {
+                          setModelChosen(true);
+                          setChange(stepChange(lesson, stepId));
+                        }
+                      : undefined
+                  }
                 />
               )}
               <div ref={end} className="h-px" />
