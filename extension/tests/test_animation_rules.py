@@ -1,0 +1,120 @@
+"""Tests for the rules of level 7: keyframes, the range of the Timeline and loops."""
+
+import math
+import unittest
+
+import bpy
+from blearn import checker
+
+import scenes
+
+NAME = "Platform"
+
+
+def platform(name=NAME):
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    bpy.context.object.name = name
+    return bpy.context.object
+
+
+def key(obj, frame, **values):
+    """Sets values and gives each a keyframe."""
+    for channel, value in values.items():
+        setattr(obj, channel, value)
+        obj.keyframe_insert(channel, frame=frame)
+
+
+class AnimationRuleTests(unittest.TestCase):
+    def setUp(self):
+        scenes.reset()
+
+    def check(self, rule, wanted=None, **options):
+        """The detail must be `wanted`, or the check must pass without it. The frame of the scene must stay."""
+        frame = bpy.context.scene.frame_current
+        [result] = checker.run_checks(bpy.context, {"checks": [{"rule": rule, "label": "", **options}]})
+        self.assertEqual((result["ok"], result["detail"]), (wanted is None, wanted or ""))
+        self.assertEqual(bpy.context.scene.frame_current, frame)
+
+    def test_frame_range(self):
+        self.check("frame_range", "Start is 1 and End is 250, needs 1 and 48", start=1, end=48)
+        bpy.context.scene.frame_end = 48
+        self.check("frame_range", start=1, end=48)
+
+    def test_keys_at(self):
+        self.check("keys_at", 'No object named "Platform" in this scene', object=NAME, frames=[1])
+        obj = platform()
+        self.check("keys_at", '"Platform" has no keyframes yet', object=NAME, frames=[1])
+        key(obj, 1, location=(0, 0, 0))
+        key(obj, 24, location=(3, 0, 0))
+        self.check("keys_at", '"Platform" has no keyframe at frame 25. It has them at 1, 24', object=NAME, frames=[1, 25])
+        self.check("keys_at", '"Platform" has no Rotation keyframe at frame 1', object=NAME, frames=[1], channel="rotation_euler")
+        key(obj, 25, rotation_euler=(0, 0, 1))
+        self.check("keys_at", object=NAME, frames=[1, 25])
+        self.check("keys_at", object=NAME, frames=[1, 24], channel="location")
+
+    def test_keys_by_action_and_bone(self):
+        obj = scenes_rig()
+        obj.pose.bones["Arm"].keyframe_insert("location", frame=1)
+        obj.animation_data.action.name = "Idle"
+        # Another action plays now, so Idle is only stored.
+        obj.animation_data.action = None
+        obj.pose.bones["Leg"].keyframe_insert("location", frame=5)
+        obj.animation_data.action.name = "Walk"
+        self.check("keys_at", object="Rig", action="Idle", bones=["Arm"], frames=[1])
+        self.check("keys_at", '"Leg" has no keyframe at frame 1', object="Rig", action="Idle", bones=["Arm", "Leg"], frames=[1])
+        self.check("keys_at", object="Rig", bones=["Leg"], frames=[5])
+        self.check("keys_at", 'There is no action named "Attack". There is "Idle", "Walk"', object="Rig", action="Attack", frames=[1])
+        platform()
+        bpy.data.actions.new("Empty")
+        self.check("keys_at", '"Empty" has no keyframes of "Platform"', object=NAME, action="Empty", frames=[1])
+
+    def test_loops(self):
+        obj = platform()
+        for frame, place, turn in ((1, 0, 0), (25, 2, math.pi), (49, 0, 2 * math.pi)):
+            key(obj, frame, location=(place, 0, 0), rotation_euler=(0, 0, turn))
+        self.check("loops", object=NAME, first=1, last=49)  # a full turn ends as it began
+        self.check("loops", "Location, Rotation is not the same in frame 1 and in frame 25", object=NAME, first=1, last=25)
+        key(obj, 49, location=(0.1, 0, 0))
+        self.check("loops", "Location is not the same in frame 1 and in frame 49", object=NAME, first=1, last=49)
+
+    def test_loops_with_quaternions(self):
+        bone = scenes_rig().pose.bones["Arm"]
+        for frame, turn in ((1, (1, 0, 0, 0)), (12, (0.7, 0.7, 0, 0)), (24, (-1, 0, 0, 0))):
+            bone.rotation_quaternion = turn
+            bone.keyframe_insert("rotation_quaternion", frame=frame)
+        self.check("loops", object="Rig", first=1, last=24)  # the same turn with the other sign
+        self.check("loops", 'Rotation of "Arm" is not the same in frame 1 and in frame 12', object="Rig", first=1, last=12)
+
+    def test_channel_moves(self):
+        obj = platform()
+        key(obj, 1, location=(-1, 0, 0), rotation_euler=(0, 0, 0))
+        key(obj, 49, location=(2, 0, 0), rotation_euler=(0, 0, math.pi / 2))
+        move = {"object": NAME, "channel": "location", "axis": "X", "frames": [1, 49]}
+        self.check("channel_moves", **move, least=3)
+        self.check("channel_moves", "Location X changes by 3 m from frame 1 to 49, needs 4 m or more", **move, least=4)
+        self.check("channel_moves", "Location X changes by 3 m from frame 1 to 49, needs -1 m or lower", **move, least=-1)
+        self.check("channel_moves", **{**move, "frames": [49, 1]}, least=-3)
+        self.check("channel_moves", "Location Z changes by 0 m from frame 1 to 49, needs 1 m or more", **{**move, "axis": "Z"}, least=1)
+        self.check("channel_moves", **{**move, "channel": "rotation_euler", "axis": "Z"}, least=90)
+
+    def test_travels(self):
+        obj = platform()
+        key(obj, 1, scale=(1, 1, 1))
+        self.check("travels", '"Platform" is moved by 0.00 m from frame 1 to 9, needs 5 m or more', object=NAME, frames=[1, 9], least=5)
+        key(obj, 1, location=(0, 0, 0))
+        key(obj, 9, location=(-3, 4, 0))
+        self.check("travels", object=NAME, frames=[1, 9], least=5)
+        self.check("travels", '"Platform" is moved by 5.00 m from frame 1 to 9, needs 6 m or more', object=NAME, frames=[1, 9], least=6)
+
+
+def scenes_rig():
+    """An armature with two bones."""
+    obj = bpy.data.objects.new("Rig", bpy.data.armatures.new("Rig"))
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    for x, name in enumerate(("Arm", "Leg")):
+        bone = obj.data.edit_bones.new(name)
+        bone.head, bone.tail = (x, 0, 0), (x, 0, 1)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return obj

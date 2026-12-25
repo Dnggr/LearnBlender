@@ -71,6 +71,9 @@ describe("parseBuild", () => {
     expect(parseBuild({ ...small(), paints: { open: { "*": iron, right: iron } } }).paints).toEqual({ open: { "*": iron, right: iron } });
     const pictured = { ...small(), images: { dots }, uvs: { flat: flat() }, paints: { open: { "*": dotted } } };
     expect(parseBuild(pictured)).toEqual(pictured);
+    const [one, other] = Object.keys(small().shapes);
+    const moving = { ...small(), clips: { hop: { frames: [[1, one], [9, other]], keys: [1, 9] } }, apart: [other] };
+    expect(parseBuild(moving)).toEqual(moving);
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -83,6 +86,10 @@ describe("parseBuild", () => {
     ["a shape cut short", { ...small(), shapes: { a: Array(17).fill(0) } }, /"a"/],
     ["a shape with a missing number", { ...small(), shapes: { a: Array(18).fill(null) } }, /"a"/],
     ["no faces", { ...small(), faces: [] }, /faces/],
+    ["clips that are a list", { ...small(), clips: [] }, /clips/],
+    ["a clip without frames", { ...small(), clips: { hop: {} } }, /"hop" needs frames/],
+    ["a second scene with a shape that is not there", { ...small(), apart: ["nothing"] }, /apart/],
+    ["a second scene with every shape", { ...small(), apart: Object.keys(small().shapes) }, /apart/],
     ["a face with 2 vertices", { ...small(), faces: [[0, 1]] }, /face 0/],
     ["a face past the last vertex", { ...small(), faces: [[0, 1, 2], [0, 1, 6]] }, /face 1/],
     ["no groups", { ...small(), groups: undefined }, /groups/],
@@ -209,6 +216,10 @@ describe("boxRound", () => {
   });
 
   it("is null for groups without faces", () => {
+    // A shape of another scene has a box of its own.
+    const two = { ...real, shapes: { ...real.shapes, far: Array.from(real.shapes.table, (value) => value * 10) }, apart: ["far"] };
+    expect(rounded(boxRound(two))).toEqual([[-1, -0.6, 0], [1, 0.6, 1.4]]);
+    expect(rounded(boxRound(two, undefined, true))?.[1]).toEqual([10, 6, 8]);
     expect(boxRound({ ...real, groups: { ...real.groups, none: [] } }, { shape: "slab", groups: ["none"] })).toBeNull();
   });
 });

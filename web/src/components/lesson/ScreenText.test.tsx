@@ -45,9 +45,9 @@ const SHOWN = {
 };
 // A `render` shows where the model does, and its label is the text of the picture there.
 const NOT_TEXT = {
-  lesson: ["id", "level", "order", "exerciseModel", "exerciseRender", "exerciseContinues", "exerciseFromNothing"],
-  goal: ["model", "render"],
-  step: ["render", "id", "model", "mode", "selectMode", "select", "active", "view", "closeup"],
+  lesson: ["id", "level", "order", "exerciseModel", "exerciseClip", "exerciseRender", "exerciseContinues", "exerciseFromNothing"],
+  goal: ["model", "render", "clip", "graph"],
+  step: ["render", "clip", "graph", "id", "model", "mode", "selectMode", "select", "active", "view", "closeup"],
   hotspot: ["id", "at", "also", "models", "faces", "step"],
   action: ["model", "mode", "selectMode", "select", "active", "together", "view", "closeup", "seconds", "main"],
   mistake: [],

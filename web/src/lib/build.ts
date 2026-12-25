@@ -1,4 +1,5 @@
 import { EVERY_FACE, imageProblem, paintProblem, type Paint, type Picture } from "./paint";
+import { clipProblem, type Clip } from "./clip";
 import type { Rig } from "./rig";
 
 /**
@@ -58,6 +59,10 @@ export interface Build {
    * back passes through them too. Each corner goes straight from one shape to the next, so a part that turns needs some.
    */
   between?: Record<string, Record<string, string[]>>;
+  /** The animations by name. See clip.ts. */
+  clips?: Record<string, Clip>;
+  /** Shapes of another scene than the rest, such as what the exercise asks for. The camera gives each of the two scenes its own room. */
+  apart?: string[];
 }
 
 export type Edge = [number, number];
@@ -245,6 +250,18 @@ export function parseBuild(value: unknown): Build {
       }
     }
   }
+  if (value.apart !== undefined) {
+    const { apart } = value;
+    if (!Array.isArray(apart) || new Set(apart).size !== apart.length || !apart.every((name) => typeof name === "string" && Object.hasOwn(shapes, name))) return fail("apart is not a list of different shapes");
+    if (apart.length === 0 || apart.length === Object.keys(shapes).length) return fail("apart leaves one of the two scenes without a shape");
+  }
+  if (value.clips !== undefined) {
+    if (!isObject(value.clips)) return fail("its clips are not an object");
+    for (const [name, clip] of Object.entries(value.clips)) {
+      const problem = clipProblem(clip, shapes);
+      if (problem) return fail(`the clip "${name}" ${problem}`);
+    }
+  }
   return value as unknown as Build;
 }
 
@@ -258,8 +275,8 @@ export function shapePositions(build: Build, shape: string): Float32Array {
   return new Float32Array(build.shapes[shape]);
 }
 
-/** The corners of the box round some groups of faces in a shape, or without those round every shape. */
-export function boxRound(build: Build, near?: { shape: string; groups: string[] }): { min: [number, number, number]; max: [number, number, number] } | null {
+/** The corners of the box round some groups of faces in a shape, or without those round every shape of the same scene (`apart`). */
+export function boxRound(build: Build, near?: { shape: string; groups: string[] }, apart = false): { min: [number, number, number]; max: [number, number, number] } | null {
   const [min, max]: [number, number, number][] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
   const include = (positions: Positions, vertex: number) => {
     for (const axis of [0, 1, 2]) {
@@ -272,7 +289,7 @@ export function boxRound(build: Build, near?: { shape: string; groups: string[] 
     const positions = shapePositions(build, near.shape);
     for (const face of groupFaces(build, near.groups)) for (const vertex of build.faces[face]) include(positions, vertex);
   } else {
-    for (const name of Object.keys(build.shapes)) {
+    for (const name of Object.keys(build.shapes).filter((name) => (build.apart?.includes(name) ?? false) === apart)) {
       const positions = shapePositions(build, name);
       for (let vertex = 0; vertex < positions.length / 3; vertex++) include(positions, vertex);
     }

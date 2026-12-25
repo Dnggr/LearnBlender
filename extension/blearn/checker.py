@@ -1,5 +1,6 @@
 """Runs the checks of one lesson against the current scene."""
 
+from . import animation_rules  # noqa: F401 (adds its rules)
 from .rig_rules import no_armature
 from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not_a_mesh
 

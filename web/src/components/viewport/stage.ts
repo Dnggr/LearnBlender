@@ -116,8 +116,11 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   /* the camera ----------------------------------------------------------- */
   let shot: Shot = { model: "", view: "above" };
-  /** around every shape of the lesson, so the picture does not jump between steps */
+  /** around every shape of the scene of `shot`, so the picture does not jump between steps */
   const bounds = new THREE.Box3();
+  /** the same for the scene of most shapes and for that of the shapes in `apart` */
+  const scenes = { main: new THREE.Box3(), apart: new THREE.Box3() };
+  const sceneOf = (model: string) => (build?.apart?.includes(model) ? scenes.apart : scenes.main);
   let fit = 1;
   /** the furthest the learner can zoom out, with the ordinary lens */
   let widest = 1;
@@ -145,7 +148,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   /** What a shot fits in the picture: the whole lesson, or the groups of its closeup. */
   const boxOf = ({ model, closeup }: Shot): THREE.Box3 => {
     const near = build && closeup?.length ? boxRound(build, { shape: model, groups: closeup }) : null;
-    return near ? inThree(near) : bounds;
+    return near ? inThree(near) : sceneOf(model);
   };
 
   /** The distance at which that fits, with the ordinary lens. */
@@ -212,6 +215,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   /** Makes a shot the current one, without moving the camera there. */
   const setShot = (next: Shot) => {
     shot = next;
+    bounds.copy(sceneOf(shot.model));
     setFit();
     bounds.getCenter(controls.cursor);
     controls.maxTargetRadius = bounds.getSize(new THREE.Vector3()).length() / 2; // so panning can't lose the model
@@ -399,9 +403,12 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       model.setBuild(next);
       ride = null;
       arrows.set([]);
-      bounds.makeEmpty();
-      const all = next && boxRound(next);
-      if (all) bounds.copy(inThree(all));
+      for (const [name, scene] of Object.entries(scenes)) {
+        const all = next && boxRound(next, undefined, name === "apart");
+        if (all) scene.copy(inThree(all));
+        else scene.makeEmpty();
+      }
+      bounds.copy(sceneOf(shot.model));
       goHome(true);
       requestDraw();
     },

@@ -1,0 +1,185 @@
+"""The rules of level 7: actions, the keyframes in them and what they do over the frames.
+
+Everything is read from the curves of an action. The scene stays on the frame where the learner left it.
+"""
+
+import math
+
+from . import rules
+from .rules import OK, Result
+
+AXES = {"X": 0, "Y": 1, "Z": 2}
+CHANNELS = {"location": "Location", "rotation_euler": "Rotation", "scale": "Scale"}
+# How far a keyframe may be from its frame. One that was dragged can lie between two.
+FRAME_SLACK = 0.01
+# How far the first and the last frame of a loop may differ: meters, and radians.
+SAME = 0.005
+FULL_TURN = 2 * math.pi
+
+
+class _Animation:
+    """An action as one object plays it."""
+
+    def __init__(self, action, slot):
+        self.name = action.name
+        bags = (strip.channelbag(slot) for layer in action.layers for strip in layer.strips if strip.type == "KEYFRAME")
+        self.curves = [curve for bag in bags if bag for curve in bag.fcurves if len(curve.keyframe_points)]
+
+    def of(self, bone: str | None) -> list:
+        """The curves of one bone, or all of them."""
+        return self.curves if bone is None else [curve for curve in self.curves if curve.data_path.startswith(f'pose.bones["{bone}"].')]
+
+    def curve(self, channel: str, axis: str, bone: str | None = None):
+        path = channel if bone is None else f'pose.bones["{bone}"].{channel}'
+        return next((curve for curve in self.curves if curve.data_path == path and curve.array_index == AXES[axis]), None)
+
+
+def _slot_for(action, obj):
+    """The part of an action that is for this object: what it plays now, or what has its name, or the first for an object."""
+    data = obj.animation_data
+    if data and data.action == action and data.action_slot:
+        return data.action_slot
+    slots = [slot for slot in action.slots if slot.target_id_type in ("OBJECT", "UNSPECIFIED")]
+    return next((slot for slot in slots if slot.name_display == obj.name), slots[0] if slots else None)
+
+
+def _animation(context, name: str, action: str | None = None) -> tuple[_Animation | None, Result | None]:
+    """An action by its name, or the one the object plays now, and why there is none."""
+    obj = context.scene.objects.get(name)
+    if obj is None:
+        return None, rules.object_exists(context, name)
+    if action is None:
+        found = obj.animation_data.action if obj.animation_data else None
+        if found is None:
+            return None, (False, f'"{name}" has no keyframes yet')
+    else:
+        found = context.blend_data.actions.get(action)
+        if found is None:
+            others = [other.name for other in context.blend_data.actions]
+            has = f". There is {_listed(others)}" if others else ""
+            return None, (False, f'There is no action named "{action}"{has}')
+    slot = _slot_for(found, obj)
+    animation = _Animation(found, slot) if slot else None
+    if animation is None or not animation.curves:
+        return None, (False, f'"{name}" has no keyframes yet' if action is None else f'"{action}" has no keyframes of "{name}"')
+    return animation, None
+
+
+def _listed(names: list, most: int = 4) -> str:
+    shown = ", ".join(f'"{name}"' for name in names[:most])
+    return f"{shown} and {len(names) - most} more" if len(names) > most else shown
+
+
+def _frames(curves) -> list[float]:
+    """The frames with a keyframe on one of these curves."""
+    return sorted({round(key.co.x, 2) for curve in curves for key in curve.keyframe_points})
+
+
+def _numbers(frames: list, most: int = 6) -> str:
+    return ", ".join(f"{frame:g}" for frame in frames[:most]) + (" ..." if len(frames) > most else "")
+
+
+def frame_range(context, start: int, end: int) -> Result:
+    """Start and End of the Timeline: the part of the time that plays."""
+    scene = context.scene
+    if (scene.frame_start, scene.frame_end) == (start, end):
+        return OK
+    return False, f"Start is {scene.frame_start} and End is {scene.frame_end}, needs {start} and {end}"
+
+
+def keys_at(context, object: str, frames: list[int], action: str | None = None, bones: list[str] | None = None, channel: str | None = None) -> Result:
+    """There must be a keyframe at each of these frames, on some channel. There may be more. With `bones`, each of them needs those."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    for bone in bones or [None]:
+        curves = [curve for curve in animation.of(bone) if channel is None or curve.data_path.endswith(channel)]
+        found = _frames(curves)
+        missing = [frame for frame in frames if not any(abs(frame - other) <= FRAME_SLACK for other in found)]
+        if missing:
+            who = f'"{bone or object}"' + (f" has no {CHANNELS.get(channel, channel)} keyframe" if channel else " has no keyframe")
+            has = f". It has them at {_numbers(found)}" if found else ""
+            return False, f"{who} at frame {_numbers(missing)}{has}"
+    return OK
+
+
+def _groups(curves) -> dict:
+    """The curves by channel: the four of a quaternion are one rotation."""
+    groups = {}
+    for curve in curves:
+        groups.setdefault(curve.data_path, {})[curve.array_index] = curve
+    return groups
+
+
+def _differs(path: str, curves: dict, first: int, last: int) -> bool:
+    one, other = ({index: curve.evaluate(frame) for index, curve in curves.items()} for frame in (first, last))
+    if path.endswith("rotation_quaternion") and len(curves) == 4:
+        lengths = [math.sqrt(sum(value * value for value in turn.values())) for turn in (one, other)]
+        # A turn and the same turn with the other sign look the same.
+        return min(lengths) == 0 or abs(sum(one[i] * other[i] for i in one)) / (lengths[0] * lengths[1]) < math.cos(SAME)
+    gaps = [other[index] - one[index] for index in curves]
+    if path.endswith("rotation_euler"):
+        gaps = [math.remainder(gap, FULL_TURN) for gap in gaps]
+    return any(abs(gap) > SAME for gap in gaps)
+
+
+def _plain(path: str) -> str:
+    """The name of a channel as the learner knows it."""
+    bone = path.split('"')[1] if path.startswith("pose.bones[") else None
+    channel = path.rsplit(".", 1)[-1]
+    name = "Rotation" if channel.startswith("rotation") else CHANNELS.get(channel, channel)
+    return f'{name} of "{bone}"' if bone else name
+
+
+def loops(context, object: str, first: int, last: int, action: str | None = None) -> Result:
+    """The animation must look the same in the first and in the last frame, so that it can start again without a jump."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    wrong = [_plain(path) for path, curves in _groups(animation.curves).items() if _differs(path, curves, first, last)]
+    if not wrong:
+        return OK
+    more = f" and {len(wrong) - 2} more" if len(wrong) > 2 else ""
+    return False, f"{', '.join(wrong[:2])}{more} is not the same in frame {first} and in frame {last}"
+
+
+def channel_moves(context, object: str, channel: str, axis: str, frames: list[int], least: float, action: str | None = None, bone: str | None = None) -> Result:
+    """From one frame to another a channel must change by at least this much: meters, degrees or a factor of the size.
+
+    A `least` below 0 asks for a change downward.
+    """
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    curve = animation.curve(channel, axis, bone)
+    found = curve.evaluate(frames[1]) - curve.evaluate(frames[0]) if curve else 0
+    unit = {"location": " m", "rotation_euler": "°"}.get(channel, "")
+    if channel == "rotation_euler":
+        found = math.degrees(found)
+    slack = 0.5 if channel == "rotation_euler" else SAME
+    if (found if least >= 0 else -found) >= abs(least) - slack:
+        return OK
+    who = f'"{bone}": ' if bone else ""
+    return False, f"{who}{CHANNELS[channel]} {axis} changes by {round(found, 2) + 0:g}{unit} from frame {frames[0]} to {frames[1]}, needs {least:g}{unit} or {'more' if least >= 0 else 'lower'}"
+
+
+def travels(context, object: str, frames: list[int], least: float, action: str | None = None, bone: str | None = None) -> Result:
+    """From one frame to another the location must change by at least this many meters, in any direction."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    curves = [curve for axis in AXES if (curve := animation.curve("location", axis, bone))]
+    found = math.hypot(*(curve.evaluate(frames[1]) - curve.evaluate(frames[0]) for curve in curves))
+    if found >= least - SAME:
+        return OK
+    return False, f'"{bone or object}" is moved by {found:.2f} m from frame {frames[0]} to {frames[1]}, needs {least:g} m or more'
+
+
+ANIMATION_RULES = {
+    "travels": travels,
+    "frame_range": frame_range,
+    "keys_at": keys_at,
+    "loops": loops,
+    "channel_moves": channel_moves,
+}
+rules.RULES |= ANIMATION_RULES

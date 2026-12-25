@@ -976,3 +976,45 @@ test("validateLessonBuild reports what is wrong with a rig", () => {
     assert.match([...validateBuild(build), ...validateLessonBuild(lesson, build)].join(" / "), expected, name);
   }
 });
+
+/** The real lesson and build, with a clip in the first step. */
+const moving = () => {
+  const [lesson, build] = [lessonWithoutModes(), realBuild()];
+  const [first, second] = [lesson.steps[0].model, Object.keys(build.shapes).find((name) => name !== lesson.steps[0].model)];
+  build.clips = { hop: { frames: [[1, first], [12, second], [24, first]], keys: [1, 12, 24], curves: [{ label: "Z Location", axis: "z", points: [[1, 0], [24, 1]], keys: [{ at: [1, 0], right: [4, 0] }] }] } };
+  Object.assign(lesson.steps[0], { clip: "hop", graph: true });
+  return [lesson, build, second];
+};
+const movingProblems = (lesson, build) => [...validateLesson(lesson), ...validateBuild(build), ...validateLessonBuild(lesson, build)];
+
+test("a lesson can show a clip, with its curves", () => {
+  const [lesson, build] = moving();
+  assert.deepEqual(movingProblems(lesson, build), []);
+  build.clips.hop.end = 23;
+  build.apart = [Object.keys(build.shapes)[1]];
+  assert.deepEqual(movingProblems(lesson, build), []);
+});
+
+test("what is wrong with a clip is reported", () => {
+  for (const [name, spoil, expected] of [
+    ["a name of nothing", (lesson) => { lesson.steps[0].clip = "jump"; }, /names the clip "jump"/],
+    ["a name that is no name", (lesson) => { lesson.steps[0].clip = "Hop!"; }, /clip must be the name of a clip/],
+    ["a graph without a clip", (lesson) => { delete lesson.steps[0].clip; }, /graph must be true, together with a clip/],
+    ["a graph without curves", (_lesson, build) => { delete build.clips.hop.curves; }, /has no curves for a graph/],
+    ["another first shape", (lesson, _build, other) => { lesson.steps[0].model = other; }, /starts with the shape/],
+    ["a clip of the exercise without its shape", (lesson) => { delete lesson.exerciseModel; lesson.exerciseClip = "hop"; }, /exerciseClip needs an exerciseModel/],
+    ["one frame", (_lesson, build) => { build.clips.hop.frames.length = 1; }, /clips\.hop needs frames/],
+    ["frames that go back", (_lesson, build) => { build.clips.hop.frames[2][0] = 5; }, /whole frames in order/],
+    ["a shape that is not there", (_lesson, build) => { build.clips.hop.frames[1][1] = "toString"; }, /which is not a shape/],
+    ["an end after the last frame", (_lesson, build) => { build.clips.hop.end = 24; }, /needs an end before/],
+    ["a scene of its own with every shape", (_lesson, build) => { build.apart = Object.keys(build.shapes); }, /apart must be/],
+    ["a scene of its own with a shape that is not there", (_lesson, build) => { build.apart = ["nothing"]; }, /apart must be/],
+    ["a key outside", (_lesson, build) => { build.clips.hop.keys = [99]; }, /needs keys/],
+    ["a curve without points", (_lesson, build) => { build.clips.hop.curves[0].points = []; }, /without points/],
+    ["a curve without an axis", (_lesson, build) => { delete build.clips.hop.curves[0].axis; }, /without a label or an axis/],
+  ]) {
+    const [lesson, build, other] = moving();
+    spoil(lesson, build, other);
+    assert.match(movingProblems(lesson, build).join(" / "), expected, name);
+  }
+});

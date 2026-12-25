@@ -308,6 +308,15 @@ Blender coordinates, in metres:
 - The rules are in `extension/blearn/rig_rules.py`, because `rules.py` is long. The checker loads both. A rule for bones gets the armature as `rig` and the mesh as `name`. Bones are read from `edit_bones` in Edit Mode, and always in the rest pose.
 - Blender does not number the points of the fighter the same way each time it is built. So `rigging.add_body` builds it once and copies it.
 
+## Animation: level 7
+
+- A clip is an animation that the viewer plays over and over. `clips` in build.json maps a name to `frames` (each a frame number and a shape), `keys` (the frames with a diamond), and optionally `end` and `curves`. The viewer blends between two shapes in a straight line. `solutions/animating.py` plays the scene in Blender, and keeps as many frames as it takes to stay within 6 mm.
+- A loop has the same picture in its first and in its last frame. So the learner sets End one frame before the last keyframe, and `end` says the same to the viewer.
+- `steps[].clip`, `goal.clip` and `exerciseClip` name a clip. It must start with the shape in `model`, because the numbers on the model are placed for that shape. While the clip plays, `anchor.ts` moves each number with the face it lies on. With `graph: true` the curves show too, as in the Graph Editor.
+- `useClip.ts` plays a clip and `ClipBar.tsx` draws the Timeline under the model, with a pause button. For a learner who asked for less motion it starts paused. While a part or the change of a step plays, the clip waits.
+- `apart` in build.json lists the shapes of a second scene, such as the exercise. The camera gives each of the two scenes its own room, so a wide exercise does not make the lesson small.
+- The rules are in `extension/blearn/animation_rules.py`. They read the curves of an action and never change the frame of the scene. Blender 5 keeps the curves in a slot of a layer (`strip.channelbag(slot)`), and `Action.fcurves` is gone.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

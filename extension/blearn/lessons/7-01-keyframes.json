@@ -1,0 +1,265 @@
+{
+  "id": "7-01-keyframes",
+  "level": 7,
+  "order": 1,
+  "title": "Keyframes: your first movement",
+  "manual": "https://docs.blender.org/manual/en/5.2/animation/keyframes/introduction.html",
+  "why": "Everything that moves in a game is made of keyframes: a floating pickup, a door, a sword strike. You save a few important moments, and Blender makes all the pictures between them.",
+  "goal": {
+    "model": "rest",
+    "caption": "Three keyframes make the crystal float for ever. Drag the bar under the picture to look at each frame.",
+    "clip": "float_high"
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In this lesson, a fire crystal learns to float. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the crystal and its pedestal. Now look at the strip at the bottom of the window. That is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
+      "model": "rest",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s2",
+      "text": "First, say how long the animation is. In the Timeline, at the right, there are two fields: Start 1 and End 250. Double-click End, type 48 and press Enter. Now two seconds play, and then they start again. A game loves such a short loop.",
+      "model": "rest",
+      "mode": "object",
+      "select": []
+    },
+    {
+      "id": "s3",
+      "text": "Click the crystal. Hold the mouse over the viewport and press Shift + Left Arrow. The playhead jumps to frame 1. It is the line with the number in the Timeline. Now press I. A small diamond appears at frame 1. This is a keyframe. It says: at this time, the crystal is here.",
+      "key": "I",
+      "menu": "Object > Animation > Insert Keyframe",
+      "model": "rest",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal"
+    },
+    {
+      "id": "s4",
+      "text": "One second later is frame 25. Drag the playhead there. You can also double-click the number field to the left of Start and type 25. Now lift the crystal: press G, then Z, 0.5 and Enter. It is up, but Blender does not remember that yet. Press I to save it.",
+      "key": "G, Z, I",
+      "menu": "Object > Transform > Move",
+      "model": "up",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal"
+    },
+    {
+      "id": "s5",
+      "text": "Drag the playhead slowly from 1 to 25 and back. The crystal goes along. You made only two keyframes, and Blender filled in the 23 frames between them. It even starts slowly and stops slowly. After frame 25 the crystal would jump down, because there is no way back yet.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal",
+      "clip": "rise"
+    },
+    {
+      "id": "s6",
+      "text": "Make the way back. Drag the playhead to frame 49. Press G, then Z, -0.5 and Enter. Press I. Frame 49 is now the same as frame 1. End is 48, one frame earlier, because the same picture must not show twice. That is the whole secret of a clean loop.",
+      "key": "G, Z, I",
+      "menu": "Object > Transform > Move",
+      "model": "rest",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal",
+      "clip": "float"
+    },
+    {
+      "id": "s7",
+      "text": "Hold the mouse over the viewport and press Space. The crystal floats, again and again. Press Space once more to stop. Watch the turn at the bottom: there must be no jump and no stop.",
+      "key": "Space",
+      "model": "rest",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal",
+      "clip": "float"
+    },
+    {
+      "id": "s8",
+      "text": "A keyframe can be changed. Press Shift + Left Arrow, then Down Arrow. The playhead jumps from keyframe to keyframe, and now it stands on frame 25. Press G, then Z, 0.3 and Enter. Then press I again. The new place replaces the old one, and there is still only one diamond.",
+      "key": "Down Arrow",
+      "model": "higher",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal"
+    },
+    {
+      "id": "s9",
+      "text": "Press N and open the Item tab. The fields have a color now. Yellow means: there is a keyframe on this frame. Green means: this moves, but the keyframes are on other frames. Orange means: you changed it and did not save it with I. Press Space and watch your work.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "rest",
+      "mode": "object",
+      "select": ["crystal"],
+      "active": "crystal",
+      "clip": "float_high"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "crystal",
+      "label": "Crystal",
+      "at": [0.0, -0.2078, 1.21],
+      "models": ["rest"],
+      "how": "The part that moves. It has a keyframe where it lies, one at the top, and one where it lies again.",
+      "key": "I",
+      "faces": ["crystal"],
+      "step": "s3",
+      "make": [
+        {
+          "text": "Put the playhead on frame 1 and press I.",
+          "keys": ["Shift + Left Arrow", "I"],
+          "model": "rest",
+          "mode": "object",
+          "select": ["crystal"],
+          "active": "crystal"
+        },
+        {
+          "text": "Go to frame 25 and lift the crystal.",
+          "keys": ["G", "Z", "0.5", "Enter"],
+          "model": "up",
+          "mode": "object",
+          "select": ["crystal"],
+          "active": "crystal",
+          "main": true
+        },
+        {
+          "text": "Press I, or Blender forgets the new place.",
+          "keys": ["I"],
+          "model": "up",
+          "mode": "object",
+          "select": ["crystal"],
+          "active": "crystal"
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "label": "The second keyframe",
+      "at": [0.0, -0.2078, 1.71],
+      "models": ["up"],
+      "how": "You set only the ends of the way. Blender fills in all frames between them, with a soft start and a soft end.",
+      "faces": ["crystal"],
+      "step": "s4"
+    },
+    {
+      "id": "pedestal",
+      "label": "Pedestal",
+      "at": [0.0, -0.2772, 0.33],
+      "models": ["rest", "up", "higher"],
+      "how": "It has no keyframes, so it stands still. Only what is selected gets a keyframe when you press I.",
+      "faces": ["pedestal"],
+      "step": "s1"
+    }
+  ],
+  "exerciseModel": "platform",
+  "exerciseClip": "ride",
+  "exerciseFromNothing": true,
+  "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file. Make a flat cube with the name Platform. At frame 1 it is on one side. At frame 49, two seconds later, it is at least 3 m further, on the other side. At frame 97 it is back where it began. Set End so that the loop has no double picture. The two blocks beside it are only for the look. When you are done, press Check my work.",
+  "mistakes": [
+    {
+      "problem": "You moved the object, and after a change of the frame it is back at its old place.",
+      "fix": "You did not press I after the move. Blender shows only what is saved in keyframes. Go to the frame, move the object again and press I."
+    },
+    {
+      "problem": "You press I and no diamond appears.",
+      "fix": "The mouse must be over the viewport, and the object must be selected. The Timeline shows only the keyframes of what is selected."
+    },
+    {
+      "problem": "The diamond is on the wrong frame.",
+      "fix": "Click the diamond in the Timeline, so that only this one is selected. Hold the mouse there, press G, move it to the right frame and click."
+    },
+    {
+      "problem": "There is a keyframe too many.",
+      "fix": "Click its diamond in the Timeline. Hold the mouse there, press X and choose Delete Keyframes."
+    },
+    {
+      "problem": "The object jumps when the loop starts again.",
+      "fix": "The last keyframe is not the same as the first. Go to the last frame and give it the same numbers as in frame 1. You find them in the sidebar with N."
+    }
+  ],
+  "checks": [
+    {
+      "rule": "keys_at",
+      "label": "There is a keyframe at frame 1, 49 and 97",
+      "object": "Platform",
+      "frames": [1, 49, 97],
+      "channel": "location",
+      "hint": "Drag the playhead to the frame, move the platform there, and press I over the viewport. Two seconds are 48 frames, so the first frame after them is 49."
+    },
+    {
+      "rule": "travels",
+      "label": "It travels at least 3 m to the other side",
+      "object": "Platform",
+      "frames": [1, 49],
+      "least": 3,
+      "hint": "At frame 49, press G, then X, 3 and Enter. Then press I."
+    },
+    {
+      "rule": "loops",
+      "label": "It ends where it began",
+      "object": "Platform",
+      "first": 1,
+      "last": 97,
+      "hint": "At frame 97 the platform needs the same place, turn and size as at frame 1. Go to frame 97, press G, then X, -3 and Enter, and press I."
+    },
+    {
+      "rule": "frame_range",
+      "label": "2 seconds there and 2 seconds back, without a double picture",
+      "start": 1,
+      "end": 96,
+      "hint": "In the Timeline, set Start to 1 and End to 96. Frame 97 is the same picture as frame 1, so it must not play."
+    }
+  ],
+  "hints": [
+    "Go to a frame first, then move the platform, then press I. Always in this order.",
+    "To make the platform, add a cube and press S, then Z, 0.1 and Enter. Press F2 for the name. It is in the right size before the first keyframe, so the size does not change on the way.",
+    "Frame 1: press G, X, -1.5, Enter, then I. Frame 49: press G, X, 3, Enter, then I. Frame 97: press G, X, -3, Enter, then I. Set End to 96 and press Space."
+  ],
+  "selfCheck": [
+    {
+      "ask": "Does the platform stop softly on both sides?",
+      "fix": "It does that by itself. If it does not, you have a keyframe too many near the end. Click its diamond, press X and choose Delete Keyframes."
+    },
+    {
+      "ask": "Does the loop start again without a jump?",
+      "fix": "Compare frame 97 with frame 1 in the sidebar. Every number must be the same."
+    },
+    {
+      "ask": "Could a player jump onto it in time?",
+      "fix": "If it is too fast for you, it is too fast for a player. Bring the two sides nearer to each other, but not less than 3 m."
+    },
+    {
+      "ask": "Is only the platform moving?",
+      "fix": "Click each other object. If the Timeline shows diamonds for it, press A over the Timeline, then X, and choose Delete Keyframes."
+    }
+  ],
+  "cards": [
+    {
+      "q": "What is a keyframe?",
+      "a": "A value that is saved for one frame, such as the place of an object"
+    },
+    {
+      "q": "Which key makes a keyframe?",
+      "a": "I, with the mouse over the viewport"
+    },
+    {
+      "q": "How many frames does a second have in a new file?",
+      "a": "24"
+    },
+    {
+      "q": "How do you play and stop the animation?",
+      "a": "With Space"
+    },
+    {
+      "q": "The last keyframe is at frame 49 and is the same as frame 1. What is End?",
+      "a": "48, so that the same picture does not show twice"
+    },
+    {
+      "q": "What does an orange field mean?",
+      "a": "You changed the value on this frame and did not save it with I"
+    }
+  ]
+}

@@ -110,6 +110,7 @@ describe("frames", () => {
     expect(yard.steps.some(({ model }) => model !== yard.goal.model)).toBe(true);
     for (const { id } of yard.steps) expect(ghostForStep(yard, id)).toBe(yard.goal.model);
     expect(ghostForStep(lesson, null)).toBeNull();
+    expect(ghostForStep({ ...lesson, goal: { ...lesson.goal, clip: "hop" } }, lesson.steps[0].id)).toBeNull();
   });
 
   it("exerciseFrame shows what the exercise asks for, or is null when the lesson has no model of it", () => {
@@ -119,5 +120,17 @@ describe("frames", () => {
 
   it("buildUrl points at the lesson's build.json", () => {
     expect(buildUrl(lesson)).toBe("/lessons/2-03-extrude/build.json");
+  });
+});
+
+describe("a frame with a clip", () => {
+  const moving: Lesson = { ...lesson, goal: { ...lesson.goal, clip: "hop", graph: true }, exerciseModel: "table", exerciseClip: "ride", steps: lesson.steps.map((step, i) => (i === 1 ? { ...step, clip: "hop" } : step)) };
+
+  it("names the clip of the goal, of a step and of the exercise", () => {
+    expect(frameForStep(moving, null)).toMatchObject({ clip: "hop", graph: true });
+    expect(frameForStep(moving, moving.steps[1].id)).toMatchObject({ clip: "hop" });
+    expect(frameForStep(moving, moving.steps[1].id)).not.toHaveProperty("graph");
+    expect(frameForStep(moving, moving.steps[0].id)).not.toHaveProperty("clip");
+    expect(exerciseFrame(moving)).toMatchObject({ clip: "ride" });
   });
 });

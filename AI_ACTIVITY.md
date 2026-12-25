@@ -566,3 +566,10 @@ Tested:
 - Lesson 6-07, the project of level 6: the learner rigs the fighter from lesson 5-07. Two rules that fit a body of any size: `below_follows`, `only_modifiers`. Level 6 is complete.
 - Viewer: dashes for bones only where the body stands in the same pose as in the goal. In Weight Paint, sword and shield keep their own color.
 - Lesson 6-03: the mirror button is now named as Blender draws it, the X beside the butterfly.
+
+## 2026-12-25: Level 7 begun: animation
+
+- The viewer can play an animation in a loop, with a Timeline under the model: play and pause, a playhead to drag, and a diamond for each keyframe. It can also draw the curves of the Graph Editor.
+- The numbers on a model move with the part they are about.
+- The checker has a third file of rules, `animation_rules.py`: `frame_range`, `keys_at`, `loops`, `channel_moves`, `travels`.
+- Lesson 7-01, keyframes: a crystal floats up and down. The exercise is a platform that travels to the other side and back.

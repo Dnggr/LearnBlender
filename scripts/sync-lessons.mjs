@@ -130,6 +130,13 @@ export function validateLesson(lesson) {
     problems.push("exerciseFromNothing must be true, in a lesson with a starter and without exerciseContinues, or left out");
   }
   if (lesson.exerciseModel !== undefined) requireModel(lesson.exerciseModel, "exerciseModel");
+  const optionalClip = (shown, where, key = "clip") => {
+    if (shown?.[key] !== undefined && !isShapeName(shown[key])) problems.push(`${where}${key} must be the name of a clip, made of a-z, 0-9 and _`);
+    if (key === "clip" && shown?.graph !== undefined && (shown.graph !== true || shown.clip === undefined)) problems.push(`${where}graph must be true, together with a clip, or left out`);
+  };
+  optionalClip(lesson.goal, "goal.");
+  optionalClip(lesson, "", "exerciseClip");
+  if (lesson.exerciseClip !== undefined && lesson.exerciseModel === undefined) problems.push("exerciseClip needs an exerciseModel");
 
   const steps = requireList("steps");
   steps.forEach((step, index) => {
@@ -143,6 +150,7 @@ export function validateLesson(lesson) {
     if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
     if (step?.download !== undefined && !isFileName(step.download, ".png")) problems.push(`${where}download must be a .png file name`);
     optionalRender(step?.render, `${where}render`);
+    optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
     }
@@ -221,6 +229,30 @@ function imageProblem(image) {
   // Buffer skips what is no base64, so it has to give the same text back.
   if (bytes === null || bytes.toString("base64") !== pixels || bytes.length !== size ** 2 || bytes.some((color) => color >= colors.length)) {
     return "needs pixels: a byte in base64 for each one, with the number of its color";
+  }
+  return null;
+}
+
+/** Why a value is no clip the viewer can play, or null. `clipProblem` in web/src/lib/clip.ts has the same rules. */
+function clipProblem(clip, shapes) {
+  const { frames, end, keys, curves } = clip ?? {};
+  if (!Array.isArray(frames) || frames.length < 2) return "needs frames, with 2 shapes or more";
+  let before = -Infinity;
+  for (const entry of frames) {
+    if (!Array.isArray(entry) || entry.length !== 2 || !Number.isInteger(entry[0]) || entry[0] <= before) return "needs whole frames in order, each with a shape";
+    if (typeof entry[1] !== "string" || !Object.hasOwn(shapes, entry[1])) return `names ${JSON.stringify(entry[1])}, which is not a shape`;
+    before = entry[0];
+  }
+  if (end !== undefined && !(Number.isInteger(end) && end > frames[0][0] && end < before)) return "needs an end before its last frame, or none";
+  if (!Array.isArray(keys) || keys.length === 0 || !keys.every((frame) => Number.isFinite(frame) && frame >= frames[0][0] && frame <= before)) return "needs keys, each a frame of the clip";
+  if (curves === undefined) return null;
+  const isPlace = (value) => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite);
+  if (!Array.isArray(curves) || curves.length === 0) return "has curves that are not a list";
+  for (const curve of curves) {
+    const { label, axis, points, keys: marks } = curve ?? {};
+    if (!isText(label) || !["x", "y", "z"].includes(axis)) return "has a curve without a label or an axis";
+    if (!Array.isArray(points) || points.length < 2 || !points.every(isPlace)) return `has the curve "${label}" without points`;
+    if (!Array.isArray(marks) || !marks.every((mark) => [mark?.at, mark?.left ?? [0, 0], mark?.right ?? [0, 0]].every(isPlace))) return `has the curve "${label}" with a keyframe that has no place`;
   }
   return null;
 }
@@ -487,6 +519,17 @@ export function validateBuild(build) {
       }
     }
   }
+  // The shapes of a second scene, which the camera gives room of its own.
+  if (build.apart !== undefined && isObject(build.shapes)) {
+    const all = Object.keys(build.shapes).length;
+    const known = Array.isArray(build.apart) ? new Set(build.apart.filter((name) => isText(name) && Object.hasOwn(build.shapes, name))) : new Set();
+    if (known.size === 0 || known.size !== build.apart.length || known.size === all) problems.push("apart must be a list of different shapes, and not all of them");
+  }
+  if (build.clips !== undefined && !isObject(build.clips)) problems.push("clips must be an object, by name");
+  for (const [name, clip] of namedGroups("clips")) {
+    const problem = clipProblem(clip, isObject(build.shapes) ? build.shapes : {});
+    if (problem) problems.push(`clips.${name} ${problem}`);
+  }
   // The shapes that a blend passes through on the way from one shape to another.
   if (build.between !== undefined && !isObject(build.between)) problems.push("between must be an object, by shape name");
   for (const [from, ways] of namedGroups("between")) {
@@ -575,11 +618,23 @@ export function validateLessonBuild(lesson, build) {
   const usesSelectModes = [...lesson.steps, ...actions].some((shown) => shown.selectMode !== undefined);
   const missing = "selectMode is missing, and this lesson uses select modes";
 
+  /** A clip starts with the shape that shows while it does not play, so that the numbers on the model are true for it. */
+  const requireClip = (name, model, where, graph) => {
+    if (name === undefined) return;
+    const clip = Object.hasOwn(build.clips ?? {}, name) ? build.clips[name] : null;
+    if (!clip) problems.push(`${where} names the clip ${JSON.stringify(name)}, which build.json does not have`);
+    else if (clip.frames[0][1] !== model) problems.push(`${where} is ${JSON.stringify(name)}, which starts with the shape ${JSON.stringify(clip.frames[0][1])} and not with ${JSON.stringify(model)}`);
+    else if (graph && !clip.curves) problems.push(`${where} is ${JSON.stringify(name)}, which has no curves for a graph`);
+  };
+
   requireShape(lesson.goal.model, "goal.model");
+  requireClip(lesson.goal.clip, lesson.goal.model, "goal.clip", lesson.goal.graph);
+  requireClip(lesson.exerciseClip, lesson.exerciseModel, "exerciseClip");
   if (lesson.exerciseModel !== undefined) requireShape(lesson.exerciseModel, "exerciseModel");
   for (const step of lesson.steps) {
     const where = `step "${step.id}": `;
     requireShape(step.model, `${where}model`);
+    requireClip(step.clip, step.model, `${where}clip`, step.graph);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
     if (step.selectMode !== undefined && ["object", ...BRUSH_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);

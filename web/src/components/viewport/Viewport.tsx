@@ -1,18 +1,22 @@
 "use client";
 
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { parseBuild, type Build } from "@/lib/build";
+import { parseBuild, shapePositions, type Build } from "@/lib/build";
 import { canShow } from "@/lib/canShow";
+import { shapesAt } from "@/lib/clip";
 import type { Frame, Mode } from "@/lib/frames";
-import { nearestHotspot } from "@/lib/hotspots";
+import { nearestHotspot, type Vec3 } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
 import { spread } from "@/lib/spread";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
+import { anchorOf, placeOfAnchor } from "./anchor";
+import ClipBar from "./ClipBar";
 import { markLook } from "./markLook";
 import ModeLabel from "./ModeLabel";
 import type { Look } from "./model";
 import { createStage, type Stage } from "./stage";
+import { useClip } from "./useClip";
 import type { Player } from "./usePlayer";
 
 interface ViewportProps {
@@ -74,6 +78,10 @@ const PROBLEM_TEXT: Record<Problem, string> = {
 /** The button on a part. */
 export const dotId = (hotspotId: string) => `dot-${hotspotId}`;
 
+/** Hotspots as they are on the picture: with a clip, where the model has moved them to. */
+type Placed = (hotspot: Hotspot) => Vec3;
+const atRest: Placed = ({ at }) => at;
+
 const lookOf = (frame: Frame): Look => ({ ...frame, outline: frame.mode === "object" });
 
 /** A lesson's model drawn the way Blender does, to orbit and click, with a numbered button on each hotspot. */
@@ -102,6 +110,7 @@ export default function Viewport({
   const stage = useRef<Stage | null>(null);
   const dots = useRef(new Map<string, HTMLButtonElement>());
   const latest = useRef({ hotspots, onSelect, onTap, ready: false });
+  const placed = useRef(atRest);
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
   const [noWebGL, setNoWebGL] = useState(false);
@@ -128,15 +137,21 @@ export default function Viewport({
   /** the main action, while it repeats */
   const repeated = timeline && seen.repeating ? timeline.actions[timeline.main] : null;
 
+  /** the clip of the frame, which waits while an animation is on the picture */
+  const clip = (build && frame.clip && build.clips?.[frame.clip]) || null;
+  const clipPlayer = useClip(timeline ? null : clip, calm);
+  const subscribeClip = clipPlayer?.subscribe;
+
   // A part shows where its main action goes while that repeats. A step shows what comes next all the time.
-  const ghostShape = timeline && playback!.of === "part" ? (repeated?.to.model ?? null) : ghost;
+  // While the model moves, the dashes of another pose would only be in the way.
+  const ghostShape = clip && !timeline ? null : timeline && playback!.of === "part" ? (repeated?.to.model ?? null) : ghost;
 
   const placeDots = () => {
     const now = stage.current;
     const host = hostRef.current;
     if (!now || !host) return;
     const shown = latest.current.hotspots.filter(({ id }) => dots.current.has(id));
-    const places = shown.map(({ at }) => now.project(at));
+    const places = shown.map((hotspot) => now.project(placed.current(hotspot)));
     const apart = spread(places, DOT_SIZE, { width: host.clientWidth, height: host.clientHeight });
     for (const [i, { id }] of shown.entries()) {
       const dot = dots.current.get(id)!;
@@ -160,7 +175,7 @@ export default function Viewport({
           const now = latest.current;
           if (!now.ready) return;
           if (now.onTap) return now.onTap();
-          const hit = point && nearestHotspot(point, now.hotspots, PICK_DISTANCE);
+          const hit = point && nearestHotspot(point, now.hotspots.map((hotspot) => ({ ...hotspot, at: placed.current(hotspot) })), PICK_DISTANCE);
           if (hit) now.onSelect(hit.id);
         },
         onFrame: placeDots,
@@ -219,8 +234,28 @@ export default function Viewport({
   useEffect(() => stage.current?.setSpin(spin), [spin, attempt]);
   useEffect(() => stage.current?.setBuild(build), [build, attempt]);
   useEffect(() => {
-    if (build && !animated) stage.current?.show({ ...frame, outline, highlight });
-  }, [build, animated, frame, outline, highlight, attempt]);
+    if (build && !animated && !clip) stage.current?.show({ ...frame, outline, highlight });
+  }, [build, animated, clip, frame, outline, highlight, attempt]);
+  useEffect(() => {
+    const now = stage.current;
+    if (!build || !now || !clip || !subscribeClip) return;
+    // Each number stays on the part that it is about.
+    const anchors = new Map(hotspots.map((hotspot) => [hotspot.id, anchorOf(build, frame.model, hotspot.at)]));
+    const leave = subscribeClip((at) => {
+      const { from, to, mix } = shapesAt(clip, at);
+      const look = { ...frame, outline, highlight };
+      now.show({ ...look, model: from }, { ...look, model: to }, mix);
+      const [start, end] = [shapePositions(build, from), shapePositions(build, to)];
+      placed.current = (hotspot) => {
+        const anchor = anchors.get(hotspot.id);
+        return anchor ? placeOfAnchor(anchor, start, end, mix) : hotspot.at;
+      };
+    });
+    return () => {
+      leave();
+      placed.current = atRest;
+    };
+  }, [build, clip, subscribeClip, frame, outline, highlight, hotspots, attempt]);
   useEffect(() => {
     if (build) stage.current?.setGhost(ghostShape);
   }, [build, ghostShape, attempt]);
@@ -258,72 +293,76 @@ export default function Viewport({
   };
 
   return (
-    <div className={`relative overflow-clip bg-viewport ${className}`}>
-      {/* The padding is room for the mode and the reset button, which the model stays out of. */}
-      <div
-        ref={hostRef}
-        role="img"
-        aria-label={label}
-        tabIndex={-1}
-        hidden={status === "failed"}
-        className="absolute inset-0 cursor-grab pt-2 pb-10 active:cursor-grabbing"
-      />
-      {ready &&
-        hotspots.map((h, i) => {
-          const selected = h.id === selectedId;
-          return (
-            <button
-              key={h.id}
-              ref={(el) => {
-                if (el) dots.current.set(h.id, el);
-                else dots.current.delete(h.id);
-              }}
-              id={dotId(h.id)}
-              type="button"
-              aria-label={h.label}
-              aria-pressed={selected}
-              onClick={() => onSelect(h.id)}
-              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
-            >
-              <span className={`grid place-items-center rounded-full leading-none font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${markLook(selected, h.step === place)}`}>
-                {numbers?.[h.id] ?? i + 1}
-              </span>
-            </button>
-          );
-        })}
-      {ready && showMode && (
-        <p className="pointer-events-none absolute bottom-2 left-4 text-sm text-fg">
-          <ModeLabel mode={mode} />
-        </p>
-      )}
-      {ready && turned && (
-        <button type="button" onClick={resetView} aria-label="Reset the view" className="absolute right-1 bottom-0 z-20 grid size-11 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
-          <Icon.Rotate aria-hidden />
-        </button>
-      )}
-      {status === "loading" && (
-        <p role="status" className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-fg">
-          Loading the 3D model
-        </p>
-      )}
-      {problem && (
-        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm text-fg">
-          <p>{PROBLEM_TEXT[problem]}</p>
-          {problem === "download" && (
-            <button
-              type="button"
-              onClick={() => {
-                setLoaded(null);
-                setRetry(retry + 1);
-              }}
-              className="min-h-11 underline underline-offset-4"
-            >
-              Try again
-            </button>
-          )}
-        </div>
-      )}
-      {children}
+    <div className={`flex flex-col overflow-clip bg-viewport ${className}`}>
+      <div className="relative min-h-0 flex-1 overflow-clip">
+        {/* The padding is room for the mode and the reset button, which the model stays out of. */}
+        <div
+          ref={hostRef}
+          role="img"
+          aria-label={label}
+          tabIndex={-1}
+          hidden={status === "failed"}
+          className="absolute inset-0 cursor-grab pt-2 pb-10 active:cursor-grabbing"
+        />
+        {ready &&
+          hotspots.map((h, i) => {
+            const selected = h.id === selectedId;
+            return (
+              <button
+                key={h.id}
+                ref={(el) => {
+                  if (el) dots.current.set(h.id, el);
+                  else dots.current.delete(h.id);
+                }}
+                id={dotId(h.id)}
+                type="button"
+                aria-label={h.label}
+                aria-pressed={selected}
+                onClick={() => onSelect(h.id)}
+                className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
+              >
+                <span className={`grid place-items-center rounded-full leading-none font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${markLook(selected, h.step === place)}`}>
+                  {numbers?.[h.id] ?? i + 1}
+                </span>
+              </button>
+            );
+          })}
+        {ready && showMode && (
+          <p className="pointer-events-none absolute bottom-2 left-4 text-sm text-fg">
+            <ModeLabel mode={mode} />
+          </p>
+        )}
+        {ready && turned && (
+          <button type="button" onClick={resetView} aria-label="Reset the view" className="absolute right-1 bottom-0 z-20 grid size-11 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
+            <Icon.Rotate aria-hidden />
+          </button>
+        )}
+        {status === "loading" && (
+          <p role="status" className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-fg">
+            Loading the 3D model
+          </p>
+        )}
+        {problem && (
+          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm text-fg">
+            <p>{PROBLEM_TEXT[problem]}</p>
+            {problem === "download" && (
+              <button
+                type="button"
+                onClick={() => {
+                  setLoaded(null);
+                  setRetry(retry + 1);
+                }}
+                className="min-h-11 underline underline-offset-4"
+              >
+                Try again
+              </button>
+            )}
+          </div>
+        )}
+        {children}
+      </div>
+      {/* While another animation plays the bar keeps its room, so the model keeps its size. */}
+      {clip && (clipPlayer ? <ClipBar key={place} clip={clip} player={clipPlayer} graph={frame.graph === true} /> : <div className={frame.graph ? "h-[calc(7rem+49px)] shrink-0 bg-head lg:h-[calc(9rem+49px)]" : "h-[49px] shrink-0 bg-head"} />)}
     </div>
   );
 }

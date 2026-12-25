@@ -32,6 +32,10 @@ export interface Step {
   download?: string;
   /** shown in place of the model, until the learner chooses that */
   render?: Render;
+  /** an animation in the lesson's build.json that plays over and over; it starts with the shape `model` */
+  clip?: string;
+  /** shows the curves of the clip too, as the Graph Editor does */
+  graph?: true;
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */
@@ -99,13 +103,15 @@ export interface Lesson {
   title: string;
   manual: string;
   why: string;
-  goal: { model: string; caption: string; render?: Render };
+  goal: { model: string; caption: string; render?: Render; clip?: string; graph?: true };
   steps: Step[];
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];
   exercise: string;
   /** the shape of what the exercise asks for */
   exerciseModel?: string;
+  /** the animation of what the exercise asks for */
+  exerciseClip?: string;
   exerciseRender?: Render;
   starter?: string;
   /** the exercise goes on in the file of the steps, with a model that the starter brought, so nobody loads it twice */

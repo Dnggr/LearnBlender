@@ -37,6 +37,9 @@ describe("canShow", () => {
     expect(asks({ frame: { ...frame, model: "bench" } })).toBe(false);
     expect(asks({ frame: { ...frame, select: ["wheels"] } })).toBe(false);
     expect(asks({ ghost: "bench" })).toBe(false);
+    expect(asks({ frame: { ...frame, clip: "hop" } })).toBe(false);
+    const moving = { ...build, clips: { hop: { frames: [[1, "slab"], [9, "table"]] as [number, string][], keys: [1] } } };
+    expect(canShow(moving, { frame: { ...frame, clip: "hop" }, ghost: null })).toBe(true);
     expect(asks({ highlight: ["rim"] })).toBe(false);
     expect(asks({ frame: { ...frame, select: ["rim"] } })).toBe(false);
   });

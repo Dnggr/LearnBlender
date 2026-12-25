@@ -70,6 +70,8 @@ def export_build(
     uvs: dict | None = None,
     rig: dict | None = None,
     weights: dict | None = None,
+    clips: dict | None = None,
+    apart: list | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -117,6 +119,10 @@ def export_build(
     `rig` is for a model with bones: `object` and `body` are the names of the armature and of the mesh in Object Mode,
     and `bones` lists the groups of faces that are bones. The site draws them in front of all other faces. `weights`
     maps the name of a shape to how much each vertex follows the selected bone, which Weight Paint shows.
+
+    `clips` maps a name to an animation, as `animating.clip_of` gives it: `frames` with a shape for each, `keys`, and
+    `curves` for the lessons that show the Graph Editor. `apart` lists the shapes of a second scene, such as the exercise,
+    which the camera gives room of its own.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -237,6 +243,16 @@ def export_build(
             if not stops or set((start, end, *stops)) - set(shapes):
                 fail(f"between {start} and {end} is {list(stops)}, expected shapes that are exported")
             build.setdefault("between", {}).setdefault(start, {})[end] = list(stops)
+    if apart:
+        if not set(apart) < set(shapes) or len(set(apart)) != len(apart):
+            fail(f"apart is {apart}, expected some of the shapes that are exported")
+        build["apart"] = sorted(apart)
+    for name, clip in (clips or {}).items():
+        numbers = [frame for frame, _shape in clip["frames"]]
+        lost = [shape for _frame, shape in clip["frames"] if shape not in shapes]
+        if len(numbers) < 2 or numbers != sorted(set(numbers)) or lost or not clip["keys"]:
+            fail(f"clip {name} has the frames {numbers}, the keys {clip['keys']} and lacks the shapes {lost}")
+        build.setdefault("clips", {})[name] = clip
     in_faces = {key for face in mesh.polygons for key in face.edge_keys}
     for name, edges in build.get("edgeGroups", {}).items():
         loose = [edge for edge in edges if tuple(edge) not in in_faces]

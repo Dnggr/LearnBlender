@@ -25,6 +25,10 @@ export interface Frame {
   view: View;
   /** groups of faces the camera is close to; without them the whole lesson fits in the picture */
   closeup?: string[];
+  /** the animation in the build that plays over and over; `model` is the shape it starts with */
+  clip?: string;
+  /** whether the curves of the clip show too */
+  graph?: true;
 }
 
 /** What of a frame says where the camera is. */
@@ -37,6 +41,7 @@ export const sameShot = (a: Shot, b: Shot): boolean =>
 /** What the viewer shows for a step. A null step is the finished model. */
 export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
   const step = lesson.steps.find((s) => s.id === stepId);
+  const { clip, graph } = stepId === null ? lesson.goal : (step ?? {});
   return {
     model: modelForStep(lesson, stepId),
     mode: step?.mode ?? "object",
@@ -45,6 +50,8 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     ...(step?.active && { active: step.active }),
     view: step?.view ?? "above",
     ...(step?.closeup && { closeup: step.closeup }),
+    ...(clip && { clip }),
+    ...(clip && graph && { graph }),
   };
 }
 
@@ -61,16 +68,17 @@ export const looksSame = (a: Frame, b: Frame): boolean =>
 
 /**
  * The shape that a step shows in dashes over its own: the goal, as what is left to make. Once the last step with the goal
- * is over the learner has made it, and what comes after has nothing left. Null for that and for no step.
+ * is over the learner has made it, and what comes after has nothing left. Null for that and for no step. A goal that
+ * moves has none either: the shape it starts with is not what is left to make.
  */
 export function ghostForStep(lesson: Lesson, stepId: string | null): string | null {
   const index = lesson.steps.findIndex((step) => step.id === stepId);
   const made = lesson.steps.findLastIndex((step) => step.model === lesson.goal.model);
-  return index < 0 || (made >= 0 && index > made) ? null : lesson.goal.model;
+  return index < 0 || lesson.goal.clip || (made >= 0 && index > made) ? null : lesson.goal.model;
 }
 
 /** What the exercise asks for, or null when the lesson has no model of it. */
 export const exerciseFrame = (lesson: Lesson): Frame | null =>
-  lesson.exerciseModel ? { model: lesson.exerciseModel, mode: "object", select: [], view: "above" } : null;
+  lesson.exerciseModel ? { model: lesson.exerciseModel, mode: "object", select: [], view: "above", ...(lesson.exerciseClip && { clip: lesson.exerciseClip }) } : null;
 
 export const buildUrl = (lesson: Lesson): string => `/lessons/${lesson.id}/build.json`;
