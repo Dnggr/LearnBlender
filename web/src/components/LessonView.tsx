@@ -98,24 +98,30 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     if (hadFocus && document.activeElement === document.body) (fromBar ? bar.current!.querySelector<HTMLElement>("[data-forward]") : text.current)!.focus();
   };
 
-  /** Opens a part, which plays at once. The part that is open starts again. */
+  /**
+   * Opens a part, which plays at once. The part that is open starts again. The numbers are hidden while it plays, so
+   * when one of them had the focus, the part's text gets it. A part that is not made keeps its number on the model.
+   */
   const openPart = (id: string) => {
     const hotspot = lesson.hotspots.find((h) => h.id === id)!;
+    const fromNumber = lesson.hotspots.some((h) => document.activeElement?.id === dotId(h.id));
+    const made = buildTimeline(lesson, hotspot);
     flushSync(() => {
-      setOpen({ part: hotspot, timeline: buildTimeline(lesson, hotspot) });
+      setOpen({ part: hotspot, timeline: made });
       setChange(null);
       setCue(false);
     });
     saveTapped();
     text.current!.scrollTop = 0;
+    if (fromNumber && made) text.current!.focus({ preventScroll: true });
   };
 
-  /** Goes back to the step. The button that had the focus goes, and then the part's number gets it. */
+  /** Goes back to the step. The button that had the focus goes, and then the part's number gets it, as it does from the part's text. */
   const closePart = () => {
     const hadFocus = document.activeElement !== document.body;
     flushSync(() => setOpen(null));
     text.current!.scrollTop = 0;
-    if (!hadFocus || document.activeElement !== document.body) return;
+    if (!hadFocus || (document.activeElement !== document.body && document.activeElement !== text.current)) return;
     ((part && document.getElementById(dotId(part.id))) ?? text.current!).focus({ preventScroll: true });
   };
 

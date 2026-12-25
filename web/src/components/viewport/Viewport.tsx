@@ -41,7 +41,7 @@ interface ViewportProps {
   onTap?(): void;
   /**
    * The animation on screen: how the open part is made, or what the step changes. Until it is done it is shown in
-   * place of `frame`, and the dots are hidden.
+   * place of `frame`, and the dots are hidden: not seen, not tapped and not reached with Tab.
    */
   playback?: { timeline: Timeline; player: Player; of: "part" | "step" } | null;
   /** says whether there is a picture; must be constant */
@@ -284,7 +284,7 @@ export default function Viewport({
               aria-label={h.label}
               aria-pressed={selected}
               onClick={() => onSelect(h.id)}
-              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "pointer-events-none opacity-0 focus-visible:opacity-100" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
+              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
             >
               <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
                 {numbers?.[h.id] ?? i + 1}
