@@ -26,6 +26,24 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   const { duration, actions } = timeline;
   const { subscribe, seek, index } = player;
   const running = isRunning(player);
+  /** whether the learner holds the bar */
+  const held = useRef(false);
+
+  // Let go with the bar at the end, the animation is done. Until then the bar stays, because it is what the finger holds.
+  // The bar itself says where it is: with less motion it stands at the end all through the last action, and React
+  // does not tell of a drag that leaves it there.
+  useEffect(() => {
+    const letGo = () => {
+      if (held.current && Number(slider.current!.value) >= duration) seek(duration);
+      held.current = false;
+    };
+    window.addEventListener("pointerup", letGo);
+    window.addEventListener("pointercancel", letGo);
+    return () => {
+      window.removeEventListener("pointerup", letGo);
+      window.removeEventListener("pointercancel", letGo);
+    };
+  }, [seek, duration]);
 
   // Without React, because this happens at every frame.
   useEffect(
@@ -54,17 +72,18 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
     seek(targets[e.key]);
   };
 
+  // 44 px high at every text size, like the numbers: with large text on a small phone the room is for the words.
   return (
-    <div className="-ml-3 flex h-11 min-w-0 flex-1 items-center gap-1">
+    <div className="-ml-3 flex h-[44px] min-w-0 flex-1 items-center gap-1">
       <button
         type="button"
         onClick={running ? player.pause : player.play}
         aria-label={running ? "Pause" : "Play"}
-        className="grid size-11 shrink-0 place-items-center text-fg hover:bg-field focus-visible:-outline-offset-2"
+        className="grid size-[44px] shrink-0 place-items-center text-fg hover:bg-field focus-visible:-outline-offset-2"
       >
         {running ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
       </button>
-      <div ref={track} className="relative h-11 min-w-0 flex-1 rounded-sm has-focus-visible:shadow-[0_0_0_2px_var(--gap)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent-text">
+      <div ref={track} className="relative h-[44px] min-w-0 flex-1 rounded-sm has-focus-visible:shadow-[0_0_0_2px_var(--gap)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent-text">
         <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-gap" style={{ left: THUMB, right: THUMB }} />
         <div className="absolute inset-y-0 my-auto h-1.5 rounded-full bg-accent" style={{ left: THUMB, width: `calc((100% - 2 * ${THUMB}) * var(--at, 0))` }} />
         {actions.map(({ start }) => (
@@ -81,7 +100,10 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
           defaultValue={0}
           aria-label="How it is made"
           aria-valuetext={`Action ${index + 1} of ${actions.length}: ${actions[index].text}`}
-          onChange={(e) => seek(Number(e.currentTarget.value))}
+          onPointerDown={() => {
+            held.current = true;
+          }}
+          onChange={(e) => seek(Number(e.currentTarget.value), held.current)}
           onKeyDown={onKeyDown}
           className="absolute inset-0 m-0 size-full cursor-ew-resize opacity-0 [touch-action:pan-y]"
         />
