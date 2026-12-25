@@ -67,9 +67,9 @@ Text and checkers:
 
 ## On branch `claude/peaceful-tesla-30c405`, not on main yet
 
-Made on 2026-12-25, on top of the work above. 68 root tests, 1012 web tests and 781 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
+Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (34 in all now; levels 1 to 4 are complete, level 5 is begun):
+Lessons (35 in all now; levels 1 to 5 are complete):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -85,6 +85,7 @@ Lessons (34 in all now; levels 1 to 4 are complete, level 5 is begun):
 - [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 9 steps, 6 checks
 - [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
+- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
 
 Viewer:
 
@@ -154,7 +155,7 @@ Viewer:
 
 Lessons:
 
-- [ ] The rest of level 5, and levels 6 to 8 (the viewer cannot show rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
+- [ ] Levels 6 to 8 (the viewer cannot show rigs or animation yet; 2-09 and 3-03 show it can be extended one lesson at a time)
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
 
 
@@ -370,5 +371,13 @@ Lesson 5-06, a face that can move:
 - [ ] With X-ray on, a box round the lowest line takes the points at the back too
 - [ ] Alt + E has Extrude Faces Along Normals, and both ears grow outward
 - [ ] An ogre made by hand passes 11 of 11
+
+Lesson 5-07, project fire fighter:
+
+- [ ] With Clipping on, E makes no wall in the middle, and the scaled neck and head stay closed there
+- [ ] Boundary is in the Inset Faces panel, and without it there is no border along the middle
+- [ ] R with Ctrl held shows 40 degrees in the header
+- [ ] Statistics in the Overlays menu shows 696 triangles for the fighter of the steps
+- [ ] A fighter made by hand passes 15 of 15
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

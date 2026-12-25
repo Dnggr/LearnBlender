@@ -210,7 +210,7 @@
     {
       "id": "eyeball",
       "label": "Eyeball",
-      "at": [0.2126, -1.1239, 1.1825],
+      "at": [0.345, -1.075, 1.15],
       "models": ["head", "smooth"],
       "faces": ["eyeballs"],
       "how": "A real eyeball is a ball that is mostly hidden. Lids and skin lie on it. If you make it a flat disc, the look dies as soon as the head turns.",

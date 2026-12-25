@@ -277,6 +277,14 @@ class SculptRules(unittest.TestCase):
         self.assertFalse(rules.rings_round(bpy.context, "Panel", [-0.1, 0.1], [0.4, 0.6], 1)[0])
         bpy.ops.object.mode_set(mode="OBJECT")
 
+    def test_triangles_at_most_counts_with_modifiers(self):
+        obj = tube()
+        self.assertEqual(rules.triangles_at_most(bpy.context, "Tube", 32), rules.OK)
+        self.assertEqual(rules.triangles_at_most(bpy.context, "Tube", 31), (False, "It has 32 triangles, needs at most 31"))
+        obj.modifiers.new("Array", "ARRAY").count = 2
+        bpy.context.view_layer.update()
+        self.assertEqual(rules.triangles_at_most(bpy.context, "Tube", 63), (False, "It has 64 triangles, needs at most 63"))
+
     def test_all_of_them_work_in_sculpt_mode_and_edit_mode(self):
         obj = clay(nose(0.5))
         bpy.context.view_layer.objects.active = obj

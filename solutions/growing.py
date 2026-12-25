@@ -5,6 +5,8 @@ Scale in Edit Mode, and after each of them gives every new point a number and th
 An earlier step is then the finished mesh with the later points still in the place of their parents.
 """
 
+import math
+
 import bmesh
 import bpy
 from mathutils import Vector
@@ -14,8 +16,12 @@ import facts
 
 
 class Grown:
-    def __init__(self, name: str, low, high, cuts):
-        """A block between two corners. `cuts` is how many lines go across it on X, Y and Z."""
+    def __init__(self, name: str, low, high, cuts, half=False):
+        """A block between two corners. `cuts` is how many lines go across it on X, Y and Z.
+
+        `half` is for a model with a Mirror modifier: the block begins at X 0 and is open there. The modifier has
+        Clipping on, and then Blender's own Extrude makes no wall in the middle.
+        """
         self.name, self.parents, self.stages = name, [], {}
         self.places = []
         counts = [number + 1 for number in cuts]
@@ -29,6 +35,8 @@ class Grown:
         for axis in range(3):
             one, two = (axis + 1) % 3, (axis + 2) % 3
             for end in (0, counts[axis]):
+                if half and axis == 0 and end == 0:
+                    continue
                 for a in range(counts[one]):
                     for b in range(counts[two]):
                         ring = []
@@ -60,6 +68,9 @@ class Grown:
         mesh.attributes.new("part", "INT", "FACE")
         self.parts = ["rest"]
         facts.click(self.obj)
+        if half:
+            modifier = self.obj.modifiers.new("Mirror", "MIRROR")
+            modifier.use_clip = True
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_mode(type="FACE")
         self.sides = sides
@@ -126,16 +137,31 @@ class Grown:
             common.fail(f"{self.name}: {len(bm.verts)} points have {len(self.placed)} numbers")
         bmesh.update_edit_mesh(self.obj.data)
 
-    def inset(self, by, each=False):
-        bpy.ops.mesh.inset(thickness=by, use_individual=each)
+    def inset(self, by, each=False, boundary=True):
+        """`boundary` off is B during the inset: no border along the open side, where the mirror is."""
+        bpy.ops.mesh.inset(thickness=by, use_individual=each, use_boundary=boundary)
         self._follow(grew=True)
 
-    def extrude(self, by):
-        """Along the normal of what is selected, as E does it."""
+    def paint(self, part, since):
+        """All faces with a point that is newer than `since` belong to this part."""
+        bm = self.edit()
+        numbers, parts = bm.verts.layers.int["number"], bm.faces.layers.int["part"]
+        if part not in self.parts:
+            self.parts.append(part)
+        for face in bm.faces:
+            if any(vert[numbers] >= since for vert in face.verts):
+                face[parts] = self.parts.index(part)
+        bmesh.update_edit_mesh(self.obj.data)
+
+    def extrude(self, by, part=None):
+        """Along the normal of what is selected, as E does it. With `part`, all new faces belong to it."""
+        since = len(self.parents)
         bm = self.edit()
         way = sum((face.normal * face.calc_area() for face in bm.faces if face.select), Vector()).normalized() * by
         bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": way})
         self._follow(grew=True)
+        if part:
+            self.paint(part, since)
 
     def extrude_each(self, by):
         """Extrude Faces Along Normals, from the menu of Alt + E."""
@@ -152,6 +178,11 @@ class Grown:
 
     def to_sphere(self, by):
         bpy.ops.transform.tosphere(value=by)
+        self._follow()
+
+    def turn(self, degrees, axis="Y"):
+        """Counted so that a positive angle turns the end of an arm on the right down, in the front view."""
+        bpy.ops.transform.rotate(value=math.radians(degrees), orient_axis=axis)
         self._follow()
 
     def keep(self, stage: str):

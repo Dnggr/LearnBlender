@@ -293,6 +293,8 @@ Blender coordinates, in metres:
 - `solutions/hands.py` grows a hand out of one cube (5-05). Each point knows the point it grew from, so one finished mesh has all the earlier steps in it: a point that is not there yet lies on its parent. The script also runs the typed numbers of the steps through Blender's own Inset, Extrude and Move, and must get the same points.
 - `solutions/growing.py` does the same with Blender's real tools in Edit Mode, and `solutions/heads.py` makes the heads of 5-06 with it. After each tool it finds the point that a new point grew from by the edge between them. Do not trust a number that is stored on the points: Inset copies it from the wrong neighbor.
 - `rings_round` counts the closed rings of faces round an eye or a mouth. In a plain grid there is none, so it finds out whether somebody made an inset there.
+- `solutions/fighter.py` has the body of the project (5-07) as a list of numbers, and level 6 can put bones into it. It is half a body: `growing.Grown(half=True)` gives the block an open side at X 0 and a Mirror modifier with Clipping, and then Blender's own Extrude makes no wall in the middle.
+- `triangles_at_most` counts what a graphics card draws, with modifiers.
 - No rule can tell whether a face is good. The checks say only that its parts are there.
 - A sculpt has thousands of faces. The shapes are named in `clay` (see Build data), and a `build.json` of about 2000 faces and nine shapes has 420 kB, about 100 kB as it is sent.
 - `web/src/components/viewport/model.ts` works out every frame of an animation again. It fills typed arrays for that. Measured in Node on the head of 5-01: 8 ms for a frame. `movedEdges` compares each edge with each line, so it first looks at the box round the line.

@@ -3477,8 +3477,8 @@ def _shown_mesh(context, name: str, weld: float | None = None):
 # it looks like, never by the order of the slots or by a name.
 
 
-def material_slots(context, name: str, count: int) -> Result:
-    """The object must have `count` material slots with a material in each."""
+def material_slots(context, name: str, count: int, or_more: bool = False) -> Result:
+    """The object must have `count` material slots with a material in each, or at least that many with `or_more`."""
     with _open_mesh(context, name) as (obj, _bm, failure):
         if failure:
             return failure
@@ -3487,8 +3487,8 @@ def material_slots(context, name: str, count: int) -> Result:
             return False, f'"{name}" has no material slot yet'
         if None in materials:
             return False, f"Slot {materials.index(None) + 1} from the top is empty"
-        if len(materials) != count:
-            return False, f'"{name}" has {len(materials)} material slot{"" if len(materials) == 1 else "s"}, needs {count}'
+        if len(materials) < count or (len(materials) > count and not or_more):
+            return False, f'"{name}" has {len(materials)} material slot{"" if len(materials) == 1 else "s"}, needs {"at least " if or_more else ""}{count}'
         return OK
 
 
@@ -5876,4 +5876,15 @@ def _rings(inside: set) -> int:
     return rings
 
 
-RULES |= {"rings_round": rings_round, "faces_between": faces_between, "only_quads": only_quads, "faces_off": faces_off, "hugs": hugs, "rings_between": rings_between}
+def triangles_at_most(context, name: str, count: int) -> Result:
+    """A graphics card draws triangles, so a budget counts them: a face with 4 corners is two. Modifiers count too."""
+    with _open_shown(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        found = sum(len(face.verts) - 2 for face in bm.faces)
+    if found <= count:
+        return OK
+    return False, f"It has {found} triangles, needs at most {count}"
+
+
+RULES |= {"triangles_at_most": triangles_at_most, "rings_round": rings_round, "faces_between": faces_between, "only_quads": only_quads, "faces_off": faces_off, "hugs": hugs, "rings_between": rings_between}
