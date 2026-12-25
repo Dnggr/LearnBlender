@@ -118,7 +118,8 @@
       "model": "small",
       "mode": "object",
       "select": ["yellow"],
-      "active": "yellow"
+      "active": "yellow",
+      "closeup": ["blue", "yellow"]
     },
     {
       "id": "s13",
@@ -127,7 +128,8 @@
       "model": "small",
       "mode": "object",
       "select": ["yellow"],
-      "active": "yellow"
+      "active": "yellow",
+      "closeup": ["blue", "yellow"]
     },
     {
       "id": "s14",
@@ -137,7 +139,8 @@
       "model": "small",
       "mode": "object",
       "select": ["yellow"],
-      "active": "yellow"
+      "active": "yellow",
+      "closeup": ["blue", "yellow"]
     },
     {
       "id": "s15",
@@ -146,7 +149,8 @@
       "model": "small",
       "mode": "object",
       "select": ["red"],
-      "active": "red"
+      "active": "red",
+      "closeup": ["blue", "red", "yellow"]
     },
     {
       "id": "s16",
@@ -156,7 +160,8 @@
       "model": "small",
       "mode": "object",
       "select": ["red"],
-      "active": "red"
+      "active": "red",
+      "closeup": ["blue", "red", "yellow"]
     },
     {
       "id": "s17",
@@ -165,7 +170,8 @@
       "model": "dragged",
       "mode": "object",
       "select": ["red"],
-      "active": "red"
+      "active": "red",
+      "closeup": ["blue", "red", "yellow"]
     },
     {
       "id": "s18",
@@ -175,7 +181,8 @@
       "model": "stack",
       "mode": "object",
       "select": ["red"],
-      "active": "red"
+      "active": "red",
+      "closeup": ["blue", "red", "yellow"]
     },
     {
       "id": "s19",
@@ -185,7 +192,8 @@
       "model": "stack",
       "mode": "object",
       "select": ["red"],
-      "active": "red"
+      "active": "red",
+      "closeup": ["blue", "red", "yellow"]
     },
     {
       "id": "s20",
@@ -194,7 +202,8 @@
       "model": "stack",
       "mode": "object",
       "select": ["red"],
-      "active": "red"
+      "active": "red",
+      "closeup": ["blue", "red", "yellow"]
     }
   ],
   "hotspots": [

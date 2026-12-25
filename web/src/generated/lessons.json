@@ -141,7 +141,11 @@
         "select": [
           "yellow"
         ],
-        "active": "yellow"
+        "active": "yellow",
+        "closeup": [
+          "blue",
+          "yellow"
+        ]
       },
       {
         "id": "s13",
@@ -152,7 +156,11 @@
         "select": [
           "yellow"
         ],
-        "active": "yellow"
+        "active": "yellow",
+        "closeup": [
+          "blue",
+          "yellow"
+        ]
       },
       {
         "id": "s14",
@@ -164,7 +172,11 @@
         "select": [
           "yellow"
         ],
-        "active": "yellow"
+        "active": "yellow",
+        "closeup": [
+          "blue",
+          "yellow"
+        ]
       },
       {
         "id": "s15",
@@ -175,7 +187,12 @@
         "select": [
           "red"
         ],
-        "active": "red"
+        "active": "red",
+        "closeup": [
+          "blue",
+          "red",
+          "yellow"
+        ]
       },
       {
         "id": "s16",
@@ -187,7 +204,12 @@
         "select": [
           "red"
         ],
-        "active": "red"
+        "active": "red",
+        "closeup": [
+          "blue",
+          "red",
+          "yellow"
+        ]
       },
       {
         "id": "s17",
@@ -198,7 +220,12 @@
         "select": [
           "red"
         ],
-        "active": "red"
+        "active": "red",
+        "closeup": [
+          "blue",
+          "red",
+          "yellow"
+        ]
       },
       {
         "id": "s18",
@@ -210,7 +237,12 @@
         "select": [
           "red"
         ],
-        "active": "red"
+        "active": "red",
+        "closeup": [
+          "blue",
+          "red",
+          "yellow"
+        ]
       },
       {
         "id": "s19",
@@ -222,7 +254,12 @@
         "select": [
           "red"
         ],
-        "active": "red"
+        "active": "red",
+        "closeup": [
+          "blue",
+          "red",
+          "yellow"
+        ]
       },
       {
         "id": "s20",
@@ -233,7 +270,12 @@
         "select": [
           "red"
         ],
-        "active": "red"
+        "active": "red",
+        "closeup": [
+          "blue",
+          "red",
+          "yellow"
+        ]
       }
     ],
     "hotspots": [
@@ -8225,7 +8267,15 @@
         "key": "N",
         "menu": "View > Sidebar",
         "model": "half",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s2",
@@ -8233,35 +8283,75 @@
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "half",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s3",
         "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
         "key": "Left Click",
         "model": "half",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s4",
         "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Mirror. The left half of the grip appears. Blender made it by mirroring your half, and from now on it repeats there everything you do on the right.",
         "menu": "Add Modifier > Generate > Mirror",
         "model": "mirrored",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s5",
         "text": "The Properties editor now has a panel called Mirror. In its row called Axis, X is highlighted. X runs from left to right, so the mirror stands in the middle between left and right. It goes through the object's origin, the small orange dot at the bottom of the block. The open side of your half lies exactly there, so the two halves touch. You only have to look here, not change anything.",
         "menu": "Mirror panel > Axis",
         "model": "mirrored",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s6",
         "text": "In the same panel, tick Clipping. With Clipping on, points in the middle stay in the middle, so the two halves can't come apart. Leave Merge ticked, and leave Bisect and Flip alone.",
         "menu": "Mirror panel > Clipping",
         "model": "mirrored",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s7",
@@ -8269,7 +8359,15 @@
         "key": "Tab",
         "model": "mirrored",
         "mode": "edit",
-        "selectMode": "face"
+        "selectMode": "face",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s8",
@@ -8287,6 +8385,14 @@
           "top",
           "blade_sides",
           "side_prong"
+        ],
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
         ]
       },
       {
@@ -8295,7 +8401,15 @@
         "key": "Left Click",
         "model": "mirrored",
         "mode": "edit",
-        "selectMode": "face"
+        "selectMode": "face",
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
       },
       {
         "id": "s10",
@@ -8306,6 +8420,14 @@
         "selectMode": "face",
         "select": [
           "band_end"
+        ],
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
         ]
       },
       {
@@ -8609,7 +8731,15 @@
         ],
         "make": [
           {
-            "text": "Click the wrench in the Properties editor to open the Modifiers tab."
+            "text": "Click the wrench in the Properties editor to open the Modifiers tab.",
+            "closeup": [
+              "grip",
+              "band",
+              "band_end",
+              "top",
+              "copy_grip",
+              "copy_top"
+            ]
           },
           {
             "text": "Click Add Modifier, move to Generate and click Mirror.",
@@ -8690,7 +8820,15 @@
         "make": [
           {
             "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
-            "model": "mirrored"
+            "model": "mirrored",
+            "closeup": [
+              "grip",
+              "band",
+              "band_end",
+              "top",
+              "copy_grip",
+              "copy_top"
+            ]
           },
           {
             "text": "With the mouse over the model, press Tab, then 3 for face select.",
@@ -8718,6 +8856,13 @@
               "Enter"
             ],
             "model": "guard",
+            "closeup": [
+              "grip",
+              "band_end",
+              "guard_sides",
+              "copy_grip",
+              "copy_guard"
+            ],
             "main": true
           }
         ],
@@ -8803,7 +8948,15 @@
         "make": [
           {
             "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
-            "model": "mirrored"
+            "model": "mirrored",
+            "closeup": [
+              "grip",
+              "band",
+              "band_end",
+              "top",
+              "copy_grip",
+              "copy_top"
+            ]
           },
           {
             "text": "With the mouse over the model, press Tab, then 3 for face select.",
@@ -8841,6 +8994,7 @@
               "Enter"
             ],
             "model": "blade",
+            "closeup": [],
             "main": true
           }
         ],

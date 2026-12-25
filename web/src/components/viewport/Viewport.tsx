@@ -211,8 +211,8 @@ export default function Viewport({
   useEffect(() => {
     if (animatedOf) animatedStep.current = animatedOf === "step" ? place : null;
     // The learner turned the model while the step's change played: that angle stays when it ends.
-    else if (animatedStep.current !== place || !stage.current?.isTurned()) stage.current?.look(frame.view);
-  }, [animatedOf, frame.view, frame.model, place, attempt]);
+    else if (animatedStep.current !== place || !stage.current?.isTurned()) stage.current?.look({ model: frame.model, view: frame.view, closeup: frame.closeup });
+  }, [animatedOf, frame.view, frame.model, frame.closeup, place, attempt]);
   useEffect(() => stage.current?.setSpin(spin), [spin, attempt]);
   useEffect(() => stage.current?.setBuild(build), [build, attempt]);
   useEffect(() => {
@@ -230,7 +230,7 @@ export default function Viewport({
       const progress = calm ? Math.round(sample.progress) : sample.progress;
       const { from, to } = timeline.actions[index];
       now.show(lookOf(from), lookOf(to), progress);
-      now.turn(from.view, to.view, progress);
+      now.turn(from, to, progress);
       const shown = progress > 0 ? to.mode : from.mode;
       setSeen((last) => (last.mode === shown && last.repeating === repeating ? last : { mode: shown, repeating }));
     });
@@ -250,7 +250,7 @@ export default function Viewport({
   useEffect(() => onReady?.(ready), [onReady, ready]);
 
   const resetView = () => {
-    stage.current?.look(frame.view);
+    stage.current?.look(frame);
     hostRef.current?.focus({ preventScroll: true }); // the button goes away
   };
 

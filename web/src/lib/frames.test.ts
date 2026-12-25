@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildUrl, exerciseFrame, frameForStep, looksSame, type SelectMode } from "./frames";
-import { getLesson } from "./lessons";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { boxRound, parseBuild } from "./build";
+import { buildUrl, exerciseFrame, frameForStep, looksSame, sameShot, type SelectMode } from "./frames";
+import { hotspotsForModel } from "./hotspots";
+import { getLesson, LESSONS } from "./lessons";
 
 const lesson = getLesson("2-03-extrude")!;
 
@@ -52,6 +56,35 @@ describe("frames", () => {
     expect(frameForStep({ ...lesson, steps }, "s5").selectMode).toBe("face");
     expect(frameForStep({ ...lesson, steps }, "s6").selectMode).toBeUndefined();
     expect(frameForStep(lesson, null).selectMode).toBeUndefined();
+  });
+
+  it("frameForStep gives the closeup of a step that has one, and sameShot says whether the camera is in the same place", () => {
+    const steps = lesson.steps.map((step) => (step.id === "s5" ? { ...step, closeup: ["feet"] } : step));
+    const close = frameForStep({ ...lesson, steps }, "s5");
+    expect(close.closeup).toEqual(["feet"]);
+    const whole = frameForStep(lesson, "s5");
+    expect(Object.hasOwn(whole, "closeup")).toBe(false);
+    expect(sameShot(close, whole)).toBe(false);
+    expect(sameShot(close, { ...close, closeup: ["feet"] })).toBe(true);
+    expect(sameShot(whole, { ...whole, closeup: [] })).toBe(true);
+    expect(sameShot(whole, { ...whole, view: "above" })).toBe(false);
+    // The whole lesson is the same for every shape, and the faces of a closeup can lie elsewhere in another one.
+    expect(sameShot(whole, { ...whole, model: "table" })).toBe(true);
+    expect(sameShot(close, { ...close, model: "table" })).toBe(false);
+  });
+
+  it("the closeup of a step has the numbers that belong to the step in it", () => {
+    for (const each of LESSONS) {
+      if (!each.steps.some(({ closeup }) => closeup)) continue;
+      const build = parseBuild(JSON.parse(readFileSync(fileURLToPath(new URL("../../public", import.meta.url)) + buildUrl(each), "utf8")));
+      for (const { id, model, closeup } of each.steps) {
+        if (!closeup) continue;
+        const { min, max } = boxRound(build, { shape: model, groups: closeup })!;
+        for (const hotspot of hotspotsForModel(each, model).filter(({ step }) => step === id)) {
+          expect(hotspot.at.every((value, axis) => value >= min[axis] - 0.01 && value <= max[axis] + 0.01), `${each.id} ${id} ${hotspot.id}`).toBe(true);
+        }
+      }
+    }
   });
 
   it("exerciseFrame shows what the exercise asks for, or is null when the lesson has no model of it", () => {

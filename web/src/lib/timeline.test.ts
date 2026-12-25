@@ -91,6 +91,18 @@ describe("buildTimeline", () => {
   });
 });
 
+describe("the closeup of an action", () => {
+  it("stays for the actions after it, until an empty one goes back to the whole lesson", () => {
+    const text = "Look.";
+    const steps = lesson.steps.map((step, i) => (i === 0 ? { ...step, closeup: ["top"] } : step));
+    const make = [{ text }, { text, closeup: ["feet"] }, { text }, { text, closeup: [], main: true as const }];
+    const { actions } = buildTimeline({ ...lesson, steps }, { ...part("leg"), make })!;
+    // A part starts with the whole lesson, also when the first step is close to something.
+    expect(actions.map(({ from }) => from.closeup)).toEqual([undefined, undefined, ["feet"], ["feet"]]);
+    expect(actions.map(({ to }) => to.closeup)).toEqual([undefined, ["feet"], ["feet"], []]);
+  });
+});
+
 describe("sampleTimeline", () => {
   it("is clamped at both ends", () => {
     expect(sampleTimeline(leg, 0)).toEqual({ index: 0, progress: 0 });

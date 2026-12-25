@@ -571,6 +571,28 @@ test("validateLessonBuild reports one problem that names the step, hotspot or fi
   }
 });
 
+test("validateLessonBuild accepts a closeup of groups of faces, and an action that goes back to the whole lesson", () => {
+  const [lesson, build] = [realLesson(), realBuild()];
+  lesson.steps[2].closeup = ["feet"];
+  lesson.hotspots.find((h) => h.make).make[0].closeup = ["feet", "leg_sides"];
+  lesson.hotspots.find((h) => h.make).make[1].closeup = [];
+  assert.deepEqual(validateLessonBuild(lesson, build), []);
+});
+
+test("validateLessonBuild reports a closeup that is not a list of groups of faces", () => {
+  for (const [closeup, expected] of [[[], /non-empty list/], ["feet", /non-empty list/], [["wheels"], /"wheels", which build.json does not have/]]) {
+    const [lesson, build] = [realLesson(), realBuild()];
+    lesson.steps[2].closeup = closeup;
+    const problems = validateLessonBuild(lesson, build);
+    assert.equal(problems.length, 1, JSON.stringify(closeup));
+    assert.match(problems[0], /step "s3": closeup/);
+    assert.match(problems[0], expected);
+  }
+  const [lesson, build] = [realLesson(), realBuild()];
+  lesson.hotspots.find((h) => h.make).make[0].closeup = ["wheels"];
+  assert.match(validateLessonBuild(lesson, build).join(), /make\[0\]\.closeup names the group "wheels"/);
+});
+
 test("syncLessons reports a lesson without a build.json, and one that names a shape it does not have", (t) => {
   const root = tempRoot(t);
   const lesson = writeLesson(root);

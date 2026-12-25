@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   type Build,
+  boxRound,
   drawnEdges,
   drawnFaces,
   edgeLines,
@@ -117,6 +118,20 @@ describe("shapePositions", () => {
     expect([...shapePositions(small(), "open")]).toEqual(small().shapes.open);
     expect(() => shapePositions(real, "chair")).toThrow(/"chair"/);
     expect(() => shapePositions(real, "constructor")).toThrow(/"constructor"/);
+  });
+});
+
+describe("boxRound", () => {
+  const rounded = (box: ReturnType<typeof boxRound>) => box && [box.min, box.max].map((corner) => corner.map((value) => Math.round(value * 1000) / 1000));
+
+  it("goes round every shape, or round groups of faces as they are in one", () => {
+    expect(rounded(boxRound(real))).toEqual([[-1, -0.6, 0], [1, 0.6, 1.4]]);
+    expect(rounded(boxRound(real, { shape: "slab", groups: ["feet"] }))).toEqual([[-1, -0.6, 0.7], [1, 0.6, 0.7]]);
+    expect(rounded(boxRound(real, { shape: "table", groups: ["feet", "slab_sides"] }))).toEqual([[-1, -0.6, 0], [1, 0.6, 0.8]]);
+  });
+
+  it("is null for groups without faces", () => {
+    expect(boxRound({ ...real, groups: { ...real.groups, none: [] } }, { shape: "slab", groups: ["none"] })).toBeNull();
   });
 });
 
