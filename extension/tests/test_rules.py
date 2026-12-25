@@ -124,6 +124,11 @@ class RuleTests(unittest.TestCase):
                 "no_loose_parts": rules.no_loose_parts,
                 "corners_in_place": rules.corners_in_place,
                 "narrow_rings": rules.narrow_rings,
+                "file_saved": rules.file_saved,
+                "file_unchanged": rules.file_unchanged,
+                "file_later_version": rules.file_later_version,
+                "file_beside": rules.file_beside,
+                "file_objects": rules.file_objects,
             },
         )
 

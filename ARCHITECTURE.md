@@ -152,6 +152,16 @@ Blender coordinates, in metres:
 - There is no node diagram yet.
 - The solution script presses New with Blender's own operator, follows the steps on the real node tree and proves the Add menu paths, the socket names and the Shading workspace against the Blender it runs in.
 
+## Files and pictures for 1-05
+
+Saving changes nothing in the model, so lesson 1-05 changes a small pile between its saves:
+
+- The steps use Blender's own new file. The cube is the first crate, a copy stands on it (`Cube.001`), a cylinder is the barrel at x 3, and a third crate (`Cube.002`) is the work that is not saved when Blender closes.
+- `build.json` holds the shapes `one`, `two`, `three`, `broken` (the upper crate deleted), `tall` and `tower` (the exercise). Each picture is the scene in the file that its step talks about. Step 9 shows what is in `crates.blend1` and step 19 what is in `crates2.blend`, and their texts say so.
+- What the Blender File View window and the title bar show is only said in words. There are no pictures of Blender's interface.
+- The solution script saves and opens real files in a new folder inside the temporary folder, and checks after each step which files are there and which objects each holds. It removes the folder at the end. It never calls File > Recover.
+- Blender clears "has unsaved changes" (`bpy.data.is_dirty`) when a window handles the news of a save or of an opened file. Without a window every file with a name says it has changes. So the solution script and `extension/tests/test_file_rules.py` run the checks with a context that carries that one flag, and no script can prove that Ctrl + S clears it. A person has to.
+
 ## Stand and bowl geometry for 2-10
 
 Blender coordinates, in metres:
@@ -335,6 +345,11 @@ What a tap does:
 - `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
+- `file_saved`, `file_later_version`, `file_beside`, `file_objects` and `file_unchanged` are about the saved file, for lesson 1-05. They read the path of the open file, the names of the files in its folder, and the names of the objects in one of those files. They never save, write, rename or delete, and they bring nothing into the open file: Blender lists the names of another file's objects without loading one, and that leaves no library behind and does not count as a change.
+- A folder can't be asked for on someone else's computer, so the exercise asks for names. The first version must be `first` (`stack.blend`). The open file must have another name that starts the same way and ends in .blend, in the same folder. That takes what Save Incremental makes (`stack1.blend`) and what a learner types in Save As (`stack 2.blend`). Capital letters don't matter, because they don't on Windows.
+- `file_objects` is what catches a first version that was saved again after the change. The file that is open can't be looked at this way, so with the first version open it says to open the second.
+- `file_unchanged` reads `is_dirty`. Blender sets it when an action goes into the steps for Ctrl + Z. A click on an object does, so the exercise says to check right after saving. Check my work does not, and neither does N or picking the lesson, which is kept on the window manager.
+- The hint of a check about a file is left out when there was no file to look at: all of them but `file_saved` while the scene has no file, and `file_objects` while its file is missing or is the open one (`no_file_to_judge`).
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers
