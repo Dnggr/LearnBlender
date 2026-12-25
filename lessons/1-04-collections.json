@@ -90,7 +90,6 @@
       "id": "s10",
       "text": "Click New Collection. A small box opens and asks for a name. Click the Name field. Press Ctrl + A, so that the whole old name is marked. Type Crates and press Enter. Then click Create, the button under the field. Blender makes the collection and moves the three crates into it.",
       "key": "Left Click",
-      "menu": "Move to Collection > New Collection",
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "blue_crate", "yellow_crate"],
@@ -108,7 +107,6 @@
       "id": "s12",
       "text": "The barrels get a collection too. This time, make it in the Outliner. Right-click the first line of the Outliner, the one that says Scene Collection. A menu opens. Click New Collection. A new line appears, named Collection 3. It is empty.",
       "key": "Right Click",
-      "menu": "New Collection",
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "blue_crate", "yellow_crate"],
@@ -154,7 +152,7 @@
       "id": "s17",
       "text": "Keep the mouse over the 3D viewport and press M. This time, click Barrels in the menu. Both barrels move to that collection. Now the Outliner is easy to read: Crates holds the three crates, Barrels holds the three barrels, and Collection holds only the camera and the light.",
       "key": "M",
-      "menu": "Move to Collection > Barrels",
+      "menu": "Object > Collection > Move to Collection",
       "model": "yard",
       "mode": "object",
       "select": ["blue_barrel", "yellow_barrel"],
@@ -207,7 +205,6 @@
       "id": "s23",
       "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once, without a click on each one. What you do next happens to all of them. Your scene is sorted. Now go to Your turn and sort it another way.",
       "key": "Right Click",
-      "menu": "Select Objects",
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "blue_crate", "yellow_crate"]
@@ -279,7 +276,7 @@
       ],
       "how": "A collection that you make in the Outliner is empty. You fill it with M, or you drag names onto it in the Outliner. Both ways do the same.",
       "key": "M",
-      "menu": "Move to Collection > Barrels",
+      "menu": "Object > Collection > Move to Collection",
       "step": "s17"
     },
     {
@@ -298,7 +295,7 @@
         }
       ],
       "how": "A collection knows its objects. So one click selects them all, even when they stand far apart or behind other objects.",
-      "menu": "Select Objects",
+      "key": "Right Click",
       "step": "s23"
     },
     {
