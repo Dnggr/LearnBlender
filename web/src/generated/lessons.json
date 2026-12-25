@@ -2474,6 +2474,1264 @@
     ]
   },
   {
+    "id": "1-05-saving",
+    "level": 1,
+    "order": 5,
+    "title": "Save your work and get it back",
+    "manual": "https://docs.blender.org/manual/en/5.2/files/blend/open_save.html",
+    "why": "A model that is not saved is gone when Blender closes or the computer stops. A prop for your game takes hours, so you save often, you keep older versions, and you know where Blender keeps a copy when something goes wrong.",
+    "goal": {
+      "model": "three",
+      "caption": "Two crates and a barrel. What matters here is that this small pile is safe in files that you can find and open again."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The grey cube in the middle is your first crate. Right now this scene is only in the memory of the computer. If Blender closes, the scene is gone.",
+        "menu": "File > New > General",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s2",
+        "text": "Look at the title bar. That is the line at the very top of the Blender window. It starts with (Unsaved). This means that the scene is not in a file yet.",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s3",
+        "text": "Move the mouse over the 3D viewport and press Ctrl + S. That is the key for saving. The first time, the scene has no file yet. So Blender opens a window named Blender File View. In it you choose a folder and a name.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s4",
+        "text": "On the left of this window is a list of places on your computer. Click a place that you will find again, for example Documents. The middle of the window shows what is in that folder. The line at the top shows where the folder is. Read that line once, so that you know where your file will be.",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s5",
+        "text": "The field at the bottom is for the name of the file. It shows a name such as untitled.blend. Click the field and press Ctrl + A, so that the whole old name is selected. Type crates.blend and press Enter. The ending .blend says that this is a Blender file.",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s6",
+        "text": "Click the blue button Save Blender File at the bottom right. The window closes. Your scene is now in the file crates.blend. Look at the title bar: it shows the name of the file where it said (Unsaved) before. A .blend file holds the whole scene: every object with its name and its place, the camera, the light, and also how the Blender window is arranged.",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s7",
+        "text": "Now change the scene. Move the mouse over the 3D viewport. Press Shift + D, then Z, type 2 and press Enter. A second crate stands on the first. Look at the title bar again: a small star, *, is now in front of the name. The star means that the scene has changes which are not in the file yet.",
+        "key": "Shift + D",
+        "model": "two",
+        "mode": "object",
+        "select": [
+          "top"
+        ],
+        "active": "top"
+      },
+      {
+        "id": "s8",
+        "text": "Press Ctrl + S again. This time Blender asks nothing. The file has a name, so Blender writes the scene into crates.blend at once. The star is gone. At the bottom edge of the window a short message says: Saved \"crates.blend\". Make this a habit: press Ctrl + S after every piece of work that you want to keep.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "two",
+        "mode": "object",
+        "select": [
+          "top"
+        ],
+        "active": "top"
+      },
+      {
+        "id": "s9",
+        "text": "Blender did one more thing. Before it wrote the new file, it kept the old file and named it crates.blend1. Open your folder in the file manager of your computer, outside Blender, and look: both files are there. Windows may show the first one as crates, without the ending. The file crates.blend1 is your file as it was before the last save. The picture here shows what is in it: one crate.",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s10",
+        "text": "Go back to Blender and add a barrel. Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel in the bottom left corner, set Location X to 3 m. The star is back in the title bar.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "model": "three",
+        "mode": "object",
+        "select": [
+          "barrel"
+        ],
+        "active": "barrel"
+      },
+      {
+        "id": "s11",
+        "text": "This is a good moment to keep the old state and go on in a new file. Click File, then Save Incremental. Blender saves the scene under the same name with the next number: crates1.blend. The title bar shows the new name. From now on Ctrl + S saves into crates1.blend. The file crates.blend stays as it is, with two crates and no barrel.",
+        "key": "Ctrl + Alt + S",
+        "menu": "File > Save Incremental",
+        "model": "three",
+        "mode": "object",
+        "select": [
+          "barrel"
+        ],
+        "active": "barrel"
+      },
+      {
+        "id": "s12",
+        "text": "Now make a mistake on purpose. Click the upper crate and press Delete. The crate is gone. Nothing is selected now.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "broken",
+        "mode": "object"
+      },
+      {
+        "id": "s13",
+        "text": "Press Ctrl + S. Now the mistake is in crates1.blend. Today Ctrl + Z could still bring the crate back. But Blender forgets the steps for Ctrl + Z when it closes, because they are not saved in the file. Imagine that you find the mistake tomorrow. You have two ways back.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "broken",
+        "mode": "object"
+      },
+      {
+        "id": "s14",
+        "text": "The first way is the older version. Click File, then Open Recent, then crates.blend. The upper crate is back, because this file was saved before the mistake. But the barrel is missing: this file was also saved before you added the barrel. An older version costs you everything that you did after it.",
+        "key": "Shift + Ctrl + O",
+        "menu": "File > Open Recent",
+        "model": "two",
+        "mode": "object",
+        "select": [
+          "top"
+        ],
+        "active": "top"
+      },
+      {
+        "id": "s15",
+        "text": "The second way is the backup file. Click File, then Open. The Blender File View window shows your folder with crates.blend and crates1.blend. Backup files are hidden. At the top right of this window is a small funnel. Click the small arrow right beside the funnel. In the list that opens, tick Backup .blend Files. Now crates.blend1 and crates1.blend1 show too.",
+        "key": "Ctrl + O",
+        "menu": "File > Open",
+        "model": "two",
+        "mode": "object",
+        "select": [
+          "top"
+        ],
+        "active": "top"
+      },
+      {
+        "id": "s16",
+        "text": "Double-click crates1.blend1. Blender opens it. This is crates1.blend as it was before your last save: both crates and the barrel are there. A backup file takes you back by one save, and only by one.",
+        "key": "Double Click",
+        "model": "three",
+        "mode": "object",
+        "select": [
+          "barrel"
+        ],
+        "active": "barrel"
+      },
+      {
+        "id": "s17",
+        "text": "The title bar now shows crates1.blend1. Don't press Ctrl + S here: it would save under that odd name. Press Shift + Ctrl + S. That is Save As, and it opens the Blender File View window again. Click the name field, press Ctrl + A, type crates2.blend and press Enter. Then click the blue button Save As. You now work in crates2.blend.",
+        "key": "Shift + Ctrl + S",
+        "menu": "File > Save As",
+        "model": "three",
+        "mode": "object",
+        "select": [
+          "barrel"
+        ],
+        "active": "barrel"
+      },
+      {
+        "id": "s18",
+        "text": "One more rescue is for work that you did not save at all. Click the upper crate. With the mouse over the 3D viewport, press Shift + D, then Z, type 2 and press Enter. A third crate stands on top, and the star is in the title bar. Don't save now.",
+        "key": "Shift + D",
+        "model": "tall",
+        "mode": "object",
+        "select": [
+          "third"
+        ],
+        "active": "third"
+      },
+      {
+        "id": "s19",
+        "text": "Close Blender: click File, then Quit. Blender sees the changes and asks: Save changes before closing? Save would keep them. Cancel would take you back to your scene. This time click Don't Save, on purpose. Blender closes. The picture here shows what is in crates2.blend: there is no third crate in it.",
+        "key": "Ctrl + Q",
+        "menu": "File > Quit",
+        "model": "three",
+        "mode": "object",
+        "select": [
+          "barrel"
+        ],
+        "active": "barrel"
+      },
+      {
+        "id": "s20",
+        "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Every time Blender closes, it writes the scene of that moment into a file of its own, also when you click Don't Save. Last Session opens that file. There is only one such file, and Blender replaces it the next time it closes. So use this rescue before you do anything else.",
+        "menu": "File > Recover > Last Session",
+        "model": "tall",
+        "mode": "object",
+        "select": [
+          "third"
+        ],
+        "active": "third"
+      },
+      {
+        "id": "s21",
+        "text": "Press Ctrl + S, so that the third crate is in a file of yours. Then look at the title bar: it shows crates2.blend and no star. If the Blender File View window opens, type crates2.blend as the name and save there.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "tall",
+        "mode": "object",
+        "select": [
+          "third"
+        ],
+        "active": "third"
+      },
+      {
+        "id": "s22",
+        "text": "The last rescue is for a crash: Blender or the computer stops without a warning. Then there is no Last Session. But while you work, Blender saves a copy of your scene every 2 minutes, in a folder for temporary files. After a crash, click File, then Recover, then Auto Save. A list of these copies opens. Open the newest one. You can still lose up to 2 minutes of work, so Ctrl + S stays your real protection. Now go to Your turn.",
+        "menu": "File > Recover > Auto Save",
+        "model": "tall",
+        "mode": "object",
+        "select": [
+          "third"
+        ],
+        "active": "third"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "crate",
+        "label": "First crate",
+        "at": [
+          -0.7,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            -0.7,
+            -1,
+            -0.7
+          ],
+          [
+            1,
+            -0.7,
+            -0.7
+          ],
+          [
+            -1,
+            -0.7,
+            -0.7
+          ],
+          [
+            -0.7,
+            1,
+            -0.7
+          ],
+          [
+            0,
+            -1,
+            -0.7
+          ],
+          [
+            1,
+            0,
+            -0.7
+          ],
+          [
+            -1,
+            0,
+            -0.7
+          ],
+          [
+            0,
+            1,
+            -0.7
+          ],
+          [
+            0.7,
+            -1,
+            -0.7
+          ],
+          [
+            1,
+            0.7,
+            -0.7
+          ],
+          [
+            -1,
+            0.7,
+            -0.7
+          ],
+          [
+            0.7,
+            1,
+            -0.7
+          ],
+          [
+            1,
+            -0.7,
+            0
+          ],
+          [
+            -1,
+            -0.7,
+            0
+          ],
+          [
+            -0.7,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0.7,
+            -1,
+            0
+          ],
+          [
+            1,
+            0.7,
+            0
+          ],
+          [
+            -1,
+            0.7,
+            0
+          ],
+          [
+            0.7,
+            1,
+            0
+          ],
+          [
+            -0.7,
+            -1,
+            0.7
+          ],
+          [
+            1,
+            -0.7,
+            0.7
+          ],
+          [
+            -1,
+            -0.7,
+            0.7
+          ],
+          [
+            -0.7,
+            1,
+            0.7
+          ],
+          [
+            0,
+            -1,
+            0.7
+          ],
+          [
+            1,
+            0,
+            0.7
+          ],
+          [
+            -1,
+            0,
+            0.7
+          ],
+          [
+            0,
+            1,
+            0.7
+          ],
+          [
+            0.7,
+            -1,
+            0.7
+          ],
+          [
+            1,
+            0.7,
+            0.7
+          ],
+          [
+            -1,
+            0.7,
+            0.7
+          ],
+          [
+            0.7,
+            1,
+            0.7
+          ]
+        ],
+        "models": [
+          "one",
+          "two",
+          "three",
+          "broken",
+          "tall"
+        ],
+        "faces": [
+          "crate"
+        ],
+        "how": "This cube is in every new Blender file. It was there at your first save. So it is in every file of this lesson: crates.blend, crates1.blend, crates2.blend and both backup files.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "step": "s1"
+      },
+      {
+        "id": "top",
+        "label": "Second crate",
+        "at": [
+          -0.7,
+          -1,
+          2
+        ],
+        "also": [
+          [
+            -0.7,
+            -1,
+            1.3
+          ],
+          [
+            1,
+            -0.7,
+            1.3
+          ],
+          [
+            -1,
+            -0.7,
+            1.3
+          ],
+          [
+            -0.7,
+            1,
+            1.3
+          ],
+          [
+            0,
+            -1,
+            1.3
+          ],
+          [
+            1,
+            0,
+            1.3
+          ],
+          [
+            -1,
+            0,
+            1.3
+          ],
+          [
+            0,
+            1,
+            1.3
+          ],
+          [
+            0.7,
+            -1,
+            1.3
+          ],
+          [
+            1,
+            0.7,
+            1.3
+          ],
+          [
+            -1,
+            0.7,
+            1.3
+          ],
+          [
+            0.7,
+            1,
+            1.3
+          ],
+          [
+            1,
+            -0.7,
+            2
+          ],
+          [
+            -1,
+            -0.7,
+            2
+          ],
+          [
+            -0.7,
+            1,
+            2
+          ],
+          [
+            0,
+            -1,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            -1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0.7,
+            -1,
+            2
+          ],
+          [
+            1,
+            0.7,
+            2
+          ],
+          [
+            -1,
+            0.7,
+            2
+          ],
+          [
+            0.7,
+            1,
+            2
+          ],
+          [
+            -0.7,
+            -1,
+            2.7
+          ],
+          [
+            1,
+            -0.7,
+            2.7
+          ],
+          [
+            -1,
+            -0.7,
+            2.7
+          ],
+          [
+            -0.7,
+            1,
+            2.7
+          ],
+          [
+            0,
+            -1,
+            2.7
+          ],
+          [
+            1,
+            0,
+            2.7
+          ],
+          [
+            -1,
+            0,
+            2.7
+          ],
+          [
+            0,
+            1,
+            2.7
+          ],
+          [
+            0.7,
+            -1,
+            2.7
+          ],
+          [
+            1,
+            0.7,
+            2.7
+          ],
+          [
+            -1,
+            0.7,
+            2.7
+          ],
+          [
+            0.7,
+            1,
+            2.7
+          ]
+        ],
+        "models": [
+          "two",
+          "three",
+          "tall"
+        ],
+        "faces": [
+          "top"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport. Press Shift + D, then Z, type 2 and press Enter. The copy stands on the first crate.",
+            "keys": [
+              "Shift + D",
+              "Z",
+              "2",
+              "Enter"
+            ],
+            "model": "two",
+            "select": [
+              "top"
+            ],
+            "active": "top",
+            "main": true
+          }
+        ],
+        "how": "You made this copy after the first save, and it went into crates.blend with the second save. The backup crates.blend1 is the file before that save, so the copy is not in it.",
+        "key": "Shift + D",
+        "menu": "Object > Duplicate Objects",
+        "step": "s7"
+      },
+      {
+        "id": "barrel",
+        "label": "Barrel",
+        "at": [
+          3,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            3,
+            -1,
+            -0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            -0.75
+          ],
+          [
+            4,
+            0,
+            -0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            -0.75
+          ],
+          [
+            3,
+            1,
+            -0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            -0.75
+          ],
+          [
+            2,
+            0,
+            -0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            -0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0
+          ],
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            3.7071,
+            0.7071,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            2.2929,
+            0.7071,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0
+          ],
+          [
+            3,
+            -1,
+            0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            0.75
+          ],
+          [
+            3,
+            1,
+            0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            0.75
+          ],
+          [
+            2,
+            0,
+            0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0.75
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3.5,
+            0,
+            1
+          ],
+          [
+            2.5,
+            0,
+            1
+          ],
+          [
+            3,
+            0.5,
+            1
+          ],
+          [
+            3,
+            -0.5,
+            1
+          ]
+        ],
+        "models": [
+          "three",
+          "broken",
+          "tall"
+        ],
+        "faces": [
+          "barrel"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport. Press Shift + D, then Z, type 2 and press Enter. The copy stands on the first crate.",
+            "keys": [
+              "Shift + D",
+              "Z",
+              "2",
+              "Enter"
+            ],
+            "model": "two",
+            "select": [
+              "top"
+            ],
+            "active": "top"
+          },
+          {
+            "text": "Press Shift + A, go to Mesh and click Cylinder. In the panel in the bottom left corner, set Location X to 3 m.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "three",
+            "select": [
+              "barrel"
+            ],
+            "active": "barrel",
+            "main": true
+          }
+        ],
+        "how": "You added the barrel after the last save of crates.blend, and then used Save Incremental. So the barrel is in crates1.blend and in the files after it, and not in crates.blend.",
+        "key": "Ctrl + Alt + S",
+        "menu": "File > Save Incremental",
+        "step": "s11"
+      },
+      {
+        "id": "third",
+        "label": "Third crate",
+        "at": [
+          -0.7,
+          -1,
+          4
+        ],
+        "also": [
+          [
+            -0.7,
+            -1,
+            3.3
+          ],
+          [
+            1,
+            -0.7,
+            3.3
+          ],
+          [
+            -1,
+            -0.7,
+            3.3
+          ],
+          [
+            -0.7,
+            1,
+            3.3
+          ],
+          [
+            0,
+            -1,
+            3.3
+          ],
+          [
+            1,
+            0,
+            3.3
+          ],
+          [
+            -1,
+            0,
+            3.3
+          ],
+          [
+            0,
+            1,
+            3.3
+          ],
+          [
+            0.7,
+            -1,
+            3.3
+          ],
+          [
+            1,
+            0.7,
+            3.3
+          ],
+          [
+            -1,
+            0.7,
+            3.3
+          ],
+          [
+            0.7,
+            1,
+            3.3
+          ],
+          [
+            1,
+            -0.7,
+            4
+          ],
+          [
+            -1,
+            -0.7,
+            4
+          ],
+          [
+            -0.7,
+            1,
+            4
+          ],
+          [
+            0,
+            -1,
+            4
+          ],
+          [
+            1,
+            0,
+            4
+          ],
+          [
+            -1,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0.7,
+            -1,
+            4
+          ],
+          [
+            1,
+            0.7,
+            4
+          ],
+          [
+            -1,
+            0.7,
+            4
+          ],
+          [
+            0.7,
+            1,
+            4
+          ],
+          [
+            -0.7,
+            -1,
+            4.7
+          ],
+          [
+            1,
+            -0.7,
+            4.7
+          ],
+          [
+            -1,
+            -0.7,
+            4.7
+          ],
+          [
+            -0.7,
+            1,
+            4.7
+          ],
+          [
+            0,
+            -1,
+            4.7
+          ],
+          [
+            1,
+            0,
+            4.7
+          ],
+          [
+            -1,
+            0,
+            4.7
+          ],
+          [
+            0,
+            1,
+            4.7
+          ],
+          [
+            0.7,
+            -1,
+            4.7
+          ],
+          [
+            1,
+            0.7,
+            4.7
+          ],
+          [
+            -1,
+            0.7,
+            4.7
+          ],
+          [
+            0.7,
+            1,
+            4.7
+          ]
+        ],
+        "models": [
+          "tall"
+        ],
+        "faces": [
+          "third"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport. Press Shift + D, then Z, type 2 and press Enter. The copy stands on the first crate.",
+            "keys": [
+              "Shift + D",
+              "Z",
+              "2",
+              "Enter"
+            ],
+            "model": "two",
+            "select": [
+              "top"
+            ],
+            "active": "top"
+          },
+          {
+            "text": "Press Shift + A, go to Mesh and click Cylinder. In the panel in the bottom left corner, set Location X to 3 m.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "three",
+            "select": [
+              "barrel"
+            ],
+            "active": "barrel"
+          },
+          {
+            "text": "Click the upper crate. Press Shift + D, then Z, type 2 and press Enter. Don't save.",
+            "keys": [
+              "Shift + D",
+              "Z",
+              "2",
+              "Enter"
+            ],
+            "model": "tall",
+            "select": [
+              "third"
+            ],
+            "active": "third",
+            "main": true
+          }
+        ],
+        "how": "You did not save this crate before Blender closed. No file of yours had it. Only File > Recover > Last Session could bring it back.",
+        "menu": "File > Recover > Last Session",
+        "step": "s18"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You saved the file and can't find it again.",
+        "fix": "In Blender, click File, then Open Recent. The list shows the files you saved or opened last. Click your file. The title bar then shows the folder it is in. Next time, read the line at the top of the Blender File View window before you save."
+      },
+      {
+        "problem": "The file was saved as untitled.blend and not with your name.",
+        "fix": "The name you typed was not taken over. That happens when you press Esc in the name field, or when you don't press Enter. Press Shift + Ctrl + S. Click the name field, press Ctrl + A, type the name and press Enter. Check that the field shows your name. Then click Save As. You can delete untitled.blend later in the file manager of your computer."
+      },
+      {
+        "problem": "The name field in the Blender File View window turns red.",
+        "fix": "The folder already has a file with that name. If you save now, the new file takes the place of the old one. If you want to keep the old file, type another name, for example with a number at the end."
+      },
+      {
+        "problem": "Save Incremental in the File menu is grey.",
+        "fix": "The scene was never saved, so there is no name that Blender could count up. Press Ctrl + S first and give the file a name."
+      },
+      {
+        "problem": "After Save As or Save Incremental you went on working, and the changes are not in the file you meant.",
+        "fix": "Both make a new file and you go on working in the new one. The old file does not change any more. Look at the title bar before you press Ctrl + S: it shows the file that Ctrl + S saves into. To work in the old file, open it with File, then Open Recent."
+      },
+      {
+        "problem": "You clicked Don't Save, and you needed those changes.",
+        "fix": "Start Blender again and click File, then Recover, then Last Session. Do it before anything else. Blender keeps only the last session, and the next closing replaces it."
+      },
+      {
+        "problem": "You opened a backup file and pressed Ctrl + S. Now there is a file with an ending like .blend11.",
+        "fix": "Ctrl + S saves under the name in the title bar, and that was the name of the backup file. Press Shift + Ctrl + S and type a name that ends in .blend. You can delete the file with the odd ending later in the file manager of your computer."
+      },
+      {
+        "problem": "Another program, such as a game engine, can't open your .blend file.",
+        "fix": "Saving is not exporting. A .blend file is made for Blender. File, then Export writes a copy in a format for other programs, and that copy holds less than the .blend file. You learn it in a later level. Always keep the .blend file: it is the one you go on working in."
+      }
+    ],
+    "exercise": "Now save two versions of a small scene, without step-by-step help. Start a new file with File > New > General. Name the grey cube Crate. Save the file with the name stack.blend, in a folder that you will find again. Then add a cylinder and set its Location Z to 2 m, so that it stands on the crate. Name it Barrel. Save this as a second version with File > Save Incremental. Blender names it stack1.blend. In the end your folder has stack.blend with the crate alone, and stack1.blend with the crate and the barrel. Keep stack1.blend open. Move the mouse over the 3D viewport and press N to open the sidebar. Click the Blearn tab, pick this lesson and press Check my work. Do this right after saving: a click on an object counts as a change that is not saved. The check reads the names of your two files and the names of the objects in stack.blend. It changes no file. Press Send to site when every check passes. This lesson has no starter file.",
+    "exerciseModel": "tower",
+    "checks": [
+      {
+        "rule": "file_saved",
+        "label": "The scene is saved in a file",
+        "hint": "Move the mouse over the 3D viewport and press Ctrl + S. In the Blender File View window, click a folder that you will find again. Click the name field at the bottom, press Ctrl + A, type stack1.blend and press Enter. Then click Save Blender File. Press Check my work again: the lines below then say what is still missing."
+      },
+      {
+        "rule": "file_later_version",
+        "label": "The open file is your second version",
+        "first": "stack.blend",
+        "hint": "If you saved a second version already, open it: click File, then Open Recent, then its name. If not, make it now. Press Shift + Ctrl + S. Click the name field at the bottom, press Ctrl + A, type stack1.blend and press Enter. If the field turns red, a file with that name is there already. Then type stack2.blend. Click Save As. Press Check my work again."
+      },
+      {
+        "rule": "file_beside",
+        "label": "stack.blend is in the same folder",
+        "file": "stack.blend",
+        "hint": "The first version must have the name stack.blend and be in the same folder as the open file. Make it from the scene you have now. If the barrel is there already, click it and press Delete. Press Shift + Ctrl + S, type stack.blend as the name, press Enter and click Save As. Then move the mouse over the 3D viewport and press Ctrl + Z once, so that the barrel is back. Click File, then Save Incremental. Press Check my work again."
+      },
+      {
+        "rule": "file_objects",
+        "label": "stack.blend has the crate and not the barrel",
+        "file": "stack.blend",
+        "has": [
+          "Crate"
+        ],
+        "lacks": [
+          "Barrel"
+        ],
+        "hint": "Open the first version: click File, then Open Recent, then stack.blend. If a barrel is in it, click the barrel and press Delete. If the cube has another name than Crate, click the cube, press F2, type Crate and press Enter. Press Ctrl + S. Then click File, then Open Recent, and open your second version again. Press Check my work."
+      },
+      {
+        "rule": "object_exists",
+        "label": "An object named Crate exists",
+        "name": "Crate",
+        "mesh": true,
+        "hint": "Click the cube, move the mouse over the 3D viewport and press F2. Type Crate with a capital C and press Enter. Then press Ctrl + S and Check my work again."
+      },
+      {
+        "rule": "object_exists",
+        "label": "An object named Barrel exists",
+        "name": "Barrel",
+        "mesh": true,
+        "hint": "If there is no cylinder yet, press Shift + A, go to Mesh and click Cylinder, and set Location Z to 2 m in the panel in the bottom left corner. Then press F2 with the mouse over the 3D viewport, type Barrel with a capital B and press Enter. Press Ctrl + S and Check my work again."
+      },
+      {
+        "rule": "stands_free",
+        "label": "The barrel is not inside another object",
+        "name": "Barrel",
+        "hint": "Click the barrel. Move the mouse over the 3D viewport and press G, then Z. Type 5 and press Enter. That lifts it out of the other object. Then press Ctrl + S and Check my work again."
+      },
+      {
+        "rule": "file_unchanged",
+        "label": "Every change is saved",
+        "hint": "Move the mouse over the 3D viewport and press Ctrl + S. Then press Check my work again, and click nothing in the 3D viewport in between. A click on an object is a change too, because the file also remembers what is selected."
+      }
+    ],
+    "hints": [
+      "You need two files in one folder. The first holds the scene before the barrel, the second holds the scene with it. So the order matters: save, then change the scene, then save under a new name. Think about which of the three ways of saving makes a new file and which one writes into the old file.",
+      "Name the cube and save with Ctrl + S as stack.blend before you add anything. Then add the cylinder and name it. Don't press Ctrl + S now, because that would put the barrel into stack.blend. Use File > Save Incremental. It leaves stack.blend alone and makes stack1.blend. Check right after that.",
+      "File > New > General. Click the cube, press F2, type Crate, press Enter. Press Ctrl + S, click a folder, type stack.blend as the name, press Enter and click Save Blender File. Press Shift + A, choose Mesh, then Cylinder, and set Location Z to 2 m. Press F2, type Barrel, press Enter. Click File, then Save Incremental. Press N, click the Blearn tab and press Check my work."
+    ],
+    "cards": [
+      {
+        "q": "Save the file",
+        "a": "Ctrl + S. The first time, Blender asks for a folder and a name."
+      },
+      {
+        "q": "What does (Unsaved) in the title bar mean?",
+        "a": "The scene was never saved. It is not in a file yet."
+      },
+      {
+        "q": "What does a star, *, in front of the file name in the title bar mean?",
+        "a": "The scene has changes that are not saved yet."
+      },
+      {
+        "q": "What is in a .blend file?",
+        "a": "The whole scene: every object, the camera, the light, and how the window is arranged"
+      },
+      {
+        "q": "Save under a new name and go on working in the new file",
+        "a": "Shift + Ctrl + S, Save As"
+      },
+      {
+        "q": "What does File > Save Incremental do?",
+        "a": "It saves under the same name with the next number, such as crates1.blend. The old file stays as it is."
+      },
+      {
+        "q": "Key for Save Incremental",
+        "a": "Ctrl + Alt + S"
+      },
+      {
+        "q": "After Save As or Save Incremental, which file does Ctrl + S save into?",
+        "a": "The new one. The title bar shows its name."
+      },
+      {
+        "q": "What is the file crates.blend1?",
+        "a": "A backup that Blender makes: crates.blend as it was before the last save"
+      },
+      {
+        "q": "How do you see backup files in the Blender File View window?",
+        "a": "Click the arrow beside the funnel at the top right and tick Backup .blend Files."
+      },
+      {
+        "q": "Open a file that you used a short time ago",
+        "a": "File > Open Recent"
+      },
+      {
+        "q": "You closed Blender with Don't Save. How do you get the scene back?",
+        "a": "File > Recover > Last Session, before Blender closes again"
+      },
+      {
+        "q": "Blender crashed. Where is a copy of your work?",
+        "a": "File > Recover > Auto Save. Blender saves a copy every 2 minutes."
+      },
+      {
+        "q": "Is saving the same as exporting?",
+        "a": "No. Saving writes a .blend file for Blender. Export writes a copy for other programs."
+      }
+    ]
+  },
+  {
     "id": "2-01-edit-mode",
     "level": 2,
     "order": 1,
