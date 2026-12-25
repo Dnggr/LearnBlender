@@ -152,6 +152,13 @@ Blender coordinates, in metres:
 - There is no node diagram yet.
 - The solution script presses New with Blender's own operator, follows the steps on the real node tree and proves the Add menu paths, the socket names and the Shading workspace against the Blender it runs in.
 
+## Crate, box and hammer for 3-02
+
+- The starter has `Crate` at the origin, 0.8 m wide with two raised bands, `Box`, 0.45 m wide, at x 0.8, and `Hammer`, 0.96 m high, at x -1. The crate and the box share the material `Wood`. The box has a second slot, `Old paint`, that no face uses. The hammer has no material.
+- The hammer is three parts that no edge joins: the head, the handle and a ring round the foot of the handle. So L selects one part.
+- `build.json` holds one mesh with all three. The shapes `wooden`, `banded`, `dark` and `finished` are the crate and the box, and only differ in their paints, which are given for each group of faces. `hammer` is the hammer alone. The coordinates are those of the world, except that the hammer stands at the origin.
+- `objects` names only the box. An object must be one group of faces, and the crate needs four, for its paints and its selections. So the crate has no outline in Object Mode, and step 3 says so. The box has one whenever it is selected.
+
 ## Stand and bowl geometry for 2-10
 
 Blender coordinates, in metres:
@@ -332,6 +339,8 @@ What a tap does:
 - `material_texture` wants a texture behind the colour of the surface shader. `material_ramp` wants a Color Ramp between the two, with `colors` stops that are not black, white or grey, that differ, and that both show in the middle of the range. A wire that starts at Alpha on a Color Ramp with solid stops carries one number, so it counts as no texture and no ramp.
 - `material_setting` reads a number such as Metallic on that shader, and fails when a wire replaces it. The colour and numbers under Viewport Display are not looked at.
 - A Diffuse BSDF passes all of them: it counts as Metallic 0 and Roughness 1. Whether it should is an open question for the owner.
+- `material_slots` wants a number of slots with a material in each, and `material_slots_used` a face on every slot that has one. An empty slot fails only the first.
+- `material_look` judges one part of an object, a piece of the mesh that no edge joins to the rest. `at` is where its middle lies in the box round the mesh, from 0 to 1 along each axis. The part must look like `"iron"` (Metallic 0.9 or more, and some grey) or `"wood"` (Metallic 0.1 or less, and at least half brown). It knows neither the names of materials nor the order of slots. A mesh that was turned and then applied has its parts elsewhere and fails, as with `corners_in_place`. A colour from an image is not judged.
 - `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.

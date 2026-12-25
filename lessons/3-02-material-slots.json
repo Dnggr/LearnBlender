@@ -1,0 +1,618 @@
+{
+  "id": "3-02-material-slots",
+  "level": 3,
+  "order": 2,
+  "title": "Material slots: wood and iron on one crate",
+  "manual": "https://docs.blender.org/manual/en/5.2/render/materials/assignment.html",
+  "why": "Most things are made of more than one material. A crate has iron bands, a sword has a leather grip. Material slots put several materials on one object, so your game can keep it as one model instead of many loose pieces.",
+  "goal": {
+    "model": "finished",
+    "caption": "A crate of dark wood with two iron bands, and a small box with green paint. The crate is one object with two materials."
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "key": "Delete",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A crate, a smaller box and a hammer appear. This page shows only the crate and the box. The hammer is for Your turn.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "All three models are selected now. Move the mouse back over the models and click the large crate, so that only the crate is selected. In Blender, an orange line shows that. The picture on this page has no line round the crate.",
+      "key": "Left Click",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s5",
+      "text": "Press Z and click Material Preview. The crate and the box are brown now. Solid view, where you were before, does not show what a material really looks like.",
+      "key": "Z",
+      "menu": "The third of the four round buttons at the top right of the viewport",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s6",
+      "text": "In the Properties editor on the right, click the Material icon. The list at the top has one row, called Wood. A row in this list is a material slot. The crate has two raised bands round it, but they are brown too, because every face uses this one slot.",
+      "menu": "Properties editor > Material tab",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s7",
+      "text": "Press the plus button beside the list. The list gets a second row. The new row is empty and it is already chosen. The crate looks the same, because no face uses the new slot yet.",
+      "menu": "Material tab > the plus button beside the list",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s8",
+      "text": "Press New, just below the list. The second row now has a material, with a name like Material.001.",
+      "menu": "Material tab > New",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s9",
+      "text": "Double-click that name in the list, type Iron and press Enter.",
+      "key": "Double Click",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s10",
+      "text": "The row Iron is chosen, so everything below the list belongs to Iron. Click the wide light grey field beside Base Color. The color picker opens.",
+      "menu": "Material tab > Surface > Base Color",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s11",
+      "text": "Click the field beside Hex, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The crate is still all brown. You made the iron, but no face uses it.",
+      "key": "Enter",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s12",
+      "text": "Double-click the number beside Metallic, type 1 and press Enter. The iron is ready.",
+      "key": "Double Click",
+      "menu": "Material tab > Surface > Metallic",
+      "model": "wooden",
+      "mode": "object"
+    },
+    {
+      "id": "s13",
+      "text": "Now choose the faces. Move the mouse over the viewport and press Tab. You are in Edit Mode. Look at the Material tab: below the list are three new buttons, Assign, Select and Deselect. They are only there in Edit Mode.",
+      "key": "Tab",
+      "model": "wooden",
+      "mode": "edit",
+      "selectMode": "vertex"
+    },
+    {
+      "id": "s14",
+      "text": "Press 3 on the number row for face select. A material belongs to whole faces, so faces are what you need to pick.",
+      "key": "3",
+      "model": "wooden",
+      "mode": "edit",
+      "selectMode": "face"
+    },
+    {
+      "id": "s15",
+      "text": "Find the lower band. At a corner of the crate, a short upright line crosses the band. Hold Alt and click the middle of that line. The four wide faces of the band are highlighted, all the way round the crate.",
+      "key": "Alt + Click",
+      "model": "wooden",
+      "mode": "edit",
+      "select": ["lower_band"],
+      "selectMode": "face"
+    },
+    {
+      "id": "s16",
+      "text": "Hold Shift and Alt together and click the short upright line on the upper band in the same way. Now both bands are highlighted.",
+      "key": "Shift + Alt + Click",
+      "model": "wooden",
+      "mode": "edit",
+      "select": ["lower_band", "upper_band"],
+      "selectMode": "face"
+    },
+    {
+      "id": "s17",
+      "text": "The thin faces above and below each band are not highlighted yet. Hold Ctrl and press the plus key on the numpad, once. The selection grows by one row of faces, so now it has every face of the bands. No numpad? Choose Select > More/Less > More at the top of the viewport.",
+      "key": "Ctrl + Numpad +",
+      "menu": "Select > More/Less > More",
+      "model": "wooden",
+      "mode": "edit",
+      "select": ["lower_band", "upper_band", "band_edges"],
+      "selectMode": "face"
+    },
+    {
+      "id": "s18",
+      "text": "In the Material tab, click the row Iron, so that it is the chosen one. Always do this after you pick the faces. A click on a face can change which row is chosen.",
+      "key": "Left Click",
+      "model": "wooden",
+      "mode": "edit",
+      "select": ["lower_band", "upper_band", "band_edges"],
+      "selectMode": "face"
+    },
+    {
+      "id": "s19",
+      "text": "Press Assign. The highlighted faces now use the slot Iron. It is hard to see, because the highlight covers them.",
+      "menu": "Material tab > Assign",
+      "model": "banded",
+      "mode": "edit",
+      "select": ["lower_band", "upper_band", "band_edges"],
+      "selectMode": "face"
+    },
+    {
+      "id": "s20",
+      "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands round a wooden crate.",
+      "key": "Alt + A",
+      "model": "banded",
+      "mode": "edit",
+      "selectMode": "face"
+    },
+    {
+      "id": "s21",
+      "text": "The row Iron is still chosen. Press Select in the Material tab. Blender highlights every face that uses Iron. Deselect does the opposite. This is a quick way to check which faces a slot has.",
+      "menu": "Material tab > Select",
+      "model": "banded",
+      "mode": "edit",
+      "select": ["lower_band", "upper_band", "band_edges"],
+      "selectMode": "face"
+    },
+    {
+      "id": "s22",
+      "text": "Move the mouse over the viewport and press Tab. You are back in Object Mode.",
+      "key": "Tab",
+      "model": "banded",
+      "mode": "object"
+    },
+    {
+      "id": "s23",
+      "text": "Click the small box. The Material tab now shows the slots of the box. The first row is Wood, the same material as on the crate. Below the list, beside the name Wood, is the number 2. Two objects use this material.",
+      "key": "Left Click",
+      "model": "banded",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s24",
+      "text": "You want darker wood. Click the brown field beside Base Color. The color picker opens.",
+      "menu": "Material tab > Surface > Base Color",
+      "model": "banded",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s25",
+      "text": "Click the field beside Hex, type 5A3417 and press Enter. Then move the mouse away. The box gets darker, and the crate does too. You changed one material, so it changes on every object that uses it.",
+      "key": "Enter",
+      "model": "dark",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s26",
+      "text": "Now the box should get a color of its own. Click the number 2 beside the name Wood. The number goes away, and the name changes to Wood.001. The box now has its own copy of the material. It still looks the same.",
+      "menu": "Material tab > the number beside the name",
+      "model": "dark",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s27",
+      "text": "In the list, double-click the name Wood.001, type Green paint and press Enter.",
+      "key": "Double Click",
+      "model": "dark",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s28",
+      "text": "Click the dark brown field beside Base Color. The color picker opens.",
+      "menu": "Material tab > Surface > Base Color",
+      "model": "dark",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s29",
+      "text": "Click the field beside Hex, type 3F6B4F and press Enter. Then move the mouse away. Only the box turns green. The crate keeps its dark wood.",
+      "key": "Enter",
+      "model": "finished",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s30",
+      "text": "The box has a second row, called Old paint. No face uses it, so it only makes the list confusing. Click that row.",
+      "key": "Left Click",
+      "model": "finished",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    },
+    {
+      "id": "s31",
+      "text": "Press the minus button beside the list. The slot is gone, and the box looks the same. Now go on to Your turn and give the hammer its materials.",
+      "menu": "Material tab > the minus button beside the list",
+      "model": "finished",
+      "mode": "object",
+      "select": ["box"],
+      "active": "box"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "one",
+      "label": "One slot",
+      "at": [0.0, -0.4, 0.4],
+      "also": [
+        [0.4, 0.0, 0.4], [0.0, 0.4, 0.4], [-0.4, 0.0, 0.4], [0.0, -0.4, 0.74], [0.4, 0.0, 0.74], [0.0, 0.4, 0.74], [-0.4, 0.0, 0.74],
+        [0.0, -0.4, 0.06], [0.4, 0.0, 0.06], [0.0, 0.4, 0.06], [-0.4, 0.0, 0.06], [0.35, 0.0, 0.8], [-0.35, 0.0, 0.8], [0.0, 0.35, 0.8],
+        [0.0, 0.0, 0.76], [0.0, -0.43, 0.17], [0.43, 0.0, 0.17], [0.0, 0.43, 0.17], [-0.43, 0.0, 0.17], [0.0, -0.43, 0.63], [0.43, 0.0, 0.63],
+        [0.0, 0.43, 0.63], [-0.43, 0.0, 0.63], [-0.3, -0.4, 0.4], [0.3, -0.4, 0.4], [0.4, -0.3, 0.4], [0.4, 0.3, 0.4], [-0.3, 0.4, 0.4],
+        [0.3, 0.4, 0.4], [-0.4, -0.3, 0.4], [-0.4, 0.3, 0.4], [0.8, -0.145, 0.225], [0.995, 0.05, 0.225], [0.8, 0.245, 0.225], [0.605, 0.05, 0.225],
+        [0.8, 0.05, 0.42], [1.0, -0.175, 0.02], [0.6, -0.175, 0.43], [1.025, 0.25, 0.43]
+      ],
+      "models": ["wooden"],
+      "how": "A face does not hold a material. It only remembers the number of a slot, and the slot holds the material. A new model has every face on the first slot, so with one slot the whole model has one material. More slots let one model be made of several things, such as wood and iron.",
+      "step": "s6"
+    },
+    {
+      "id": "bands",
+      "label": "Iron bands",
+      "at": [-0.2, -0.43, 0.17],
+      "also": [
+        [0.0, -0.43, 0.17], [0.43, 0.0, 0.17], [0.0, 0.43, 0.17], [-0.43, 0.0, 0.17], [-0.3, -0.43, 0.17], [0.3, -0.43, 0.17], [0.43, -0.3, 0.17],
+        [0.43, 0.3, 0.17], [-0.3, 0.43, 0.17], [0.3, 0.43, 0.17], [-0.43, -0.3, 0.17], [-0.43, 0.3, 0.17]
+      ],
+      "models": ["banded", "dark", "finished"],
+      "make": [
+        {
+          "text": "Click the crate and press Tab for Edit Mode. Iron is ready in the second slot.",
+          "keys": ["Tab"],
+          "model": "wooden",
+          "mode": "edit",
+          "selectMode": "vertex"
+        },
+        {
+          "text": "Press 3 on the number row for face select.",
+          "keys": ["3"],
+          "selectMode": "face"
+        },
+        {
+          "text": "Alt + Click a short upright line on the lower band. Then Shift + Alt + Click one on the upper band.",
+          "keys": ["Alt + Click", "Shift + Alt + Click"],
+          "select": ["lower_band", "upper_band"]
+        },
+        {
+          "text": "Press Ctrl and the plus key on the numpad to add the thin faces.",
+          "keys": ["Ctrl + Numpad +"],
+          "select": ["lower_band", "upper_band", "band_edges"]
+        },
+        {
+          "text": "In the Material tab, click the row Iron and press Assign.",
+          "keys": ["Click"],
+          "model": "banded",
+          "select": ["lower_band", "upper_band", "band_edges"],
+          "main": true
+        }
+      ],
+      "how": "Making a material and using it are two separate things. New only puts a material in the slot. Assign tells the highlighted faces to use the slot. Every face that you leave out keeps the slot it had.",
+      "menu": "Material tab > Assign",
+      "step": "s19"
+    },
+    {
+      "id": "find",
+      "label": "Find the faces of a slot",
+      "at": [0.2, -0.43, 0.63],
+      "also": [
+        [0.0, -0.43, 0.63], [0.43, 0.0, 0.63], [0.0, 0.43, 0.63], [-0.43, 0.0, 0.63], [-0.3, -0.43, 0.63], [0.3, -0.43, 0.63], [0.43, -0.3, 0.63],
+        [0.43, 0.3, 0.63], [-0.3, 0.43, 0.63], [0.3, 0.43, 0.63], [-0.43, -0.3, 0.63], [-0.43, 0.3, 0.63]
+      ],
+      "models": ["banded", "dark", "finished"],
+      "make": [
+        {
+          "text": "Click the crate and press Tab for Edit Mode.",
+          "keys": ["Tab"],
+          "model": "banded",
+          "mode": "edit",
+          "selectMode": "vertex"
+        },
+        {
+          "text": "Press 3 on the number row for face select.",
+          "keys": ["3"],
+          "selectMode": "face"
+        },
+        {
+          "text": "Press Alt + A, so that nothing is highlighted.",
+          "keys": ["Alt + A"],
+          "select": []
+        },
+        {
+          "text": "In the Material tab, click the row Iron.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Press Select.",
+          "keys": ["Click"],
+          "select": ["lower_band", "upper_band", "band_edges"],
+          "together": true,
+          "main": true
+        }
+      ],
+      "how": "Select works from the slot to its faces, so you see at once whether you forgot one. It adds to what is highlighted already. That is why Alt + A comes first. If nothing gets highlighted, no face uses the slot, and you can take it away.",
+      "menu": "Material tab > Select",
+      "step": "s21"
+    },
+    {
+      "id": "wood",
+      "label": "The first slot",
+      "at": [0.0, -0.35, 0.8],
+      "also": [
+        [0.0, -0.4, 0.4], [0.4, 0.0, 0.4], [0.0, 0.4, 0.4], [-0.4, 0.0, 0.4], [0.0, -0.4, 0.74], [0.4, 0.0, 0.74], [0.0, 0.4, 0.74],
+        [-0.4, 0.0, 0.74], [0.0, -0.4, 0.06], [0.4, 0.0, 0.06], [0.0, 0.4, 0.06], [-0.4, 0.0, 0.06], [0.35, 0.0, 0.8], [-0.35, 0.0, 0.8],
+        [0.0, 0.35, 0.8], [0.0, 0.0, 0.76], [-0.3, -0.4, 0.4], [0.3, -0.4, 0.4], [0.4, -0.3, 0.4], [0.4, 0.3, 0.4], [-0.3, 0.4, 0.4],
+        [0.3, 0.4, 0.4], [-0.4, -0.3, 0.4], [-0.4, 0.3, 0.4]
+      ],
+      "models": ["banded", "dark", "finished"],
+      "how": "You never assigned these faces. A face that was never assigned uses the first slot, and that is Wood. So put the material of the largest part in the first slot. Then you only have to assign the small parts.",
+      "step": "s20"
+    },
+    {
+      "id": "share",
+      "label": "One material, two objects",
+      "at": [0.8, -0.145, 0.225],
+      "also": [
+        [0.995, 0.05, 0.225], [0.8, 0.245, 0.225], [0.605, 0.05, 0.225], [0.8, 0.05, 0.42], [1.0, -0.175, 0.02], [0.6, -0.175, 0.43], [1.025, 0.25, 0.43]
+      ],
+      "models": ["banded", "dark"],
+      "make": [
+        {
+          "text": "Click the box. In the Material tab, the number 2 is beside the name Wood.",
+          "keys": ["Click"],
+          "model": "banded",
+          "select": ["box"],
+          "active": "box"
+        },
+        {
+          "text": "Click the brown field beside Base Color.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Beside Hex, type 5A3417 and press Enter. The box and the crate both change.",
+          "keys": ["5A3417", "Enter"],
+          "model": "dark",
+          "main": true
+        }
+      ],
+      "how": "The object does not hold the material. It only points to it, and many objects can point to the same one. In a game, a hundred crates can share one wood. Change it once and all of them change. The number beside the name warns you: it says how many use the material.",
+      "step": "s25"
+    },
+    {
+      "id": "copy",
+      "label": "A copy of its own",
+      "at": [0.8, -0.145, 0.225],
+      "also": [
+        [0.995, 0.05, 0.225], [0.8, 0.245, 0.225], [0.605, 0.05, 0.225], [0.8, 0.05, 0.42], [1.0, -0.175, 0.02], [0.6, -0.175, 0.43], [1.025, 0.25, 0.43]
+      ],
+      "models": ["finished"],
+      "make": [
+        {
+          "text": "Click the box. In the Material tab, the number 2 is beside the name Wood.",
+          "keys": ["Click"],
+          "model": "dark",
+          "select": ["box"],
+          "active": "box"
+        },
+        {
+          "text": "Click the number 2. The box gets a copy of its own.",
+          "keys": ["Click"]
+        },
+        {
+          "text": "Click the field beside Base Color. Beside Hex, type 3F6B4F and press Enter.",
+          "keys": ["Click", "3F6B4F", "Enter"],
+          "model": "finished",
+          "main": true
+        }
+      ],
+      "how": "The number is also a button. It makes a copy that only this object uses. So look at the number before you change a color. Is there a number, and should the other objects stay as they are? Then click it first.",
+      "menu": "Material tab > the number beside the name",
+      "step": "s29"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "There is no Assign button in the Material tab.",
+      "fix": "You are in Object Mode. The three buttons are only there in Edit Mode. Move the mouse over the viewport and press Tab."
+    },
+    {
+      "problem": "You pressed Assign and nothing changed.",
+      "fix": "No faces were highlighted, or the wrong row was chosen. A click on a face can change the chosen row. Pick the faces first. Then click the row you want, and press Assign last."
+    },
+    {
+      "problem": "The whole crate turned to iron, not only the bands.",
+      "fix": "You changed the material in the first row, which every face uses. Click the first row. Name it Wood again, set Base Color to 8A5A2B and Metallic to 0. Then press the plus button, press New and make the iron in the new row."
+    },
+    {
+      "problem": "All faces turned to iron when you pressed Assign.",
+      "fix": "Every face was highlighted. In Edit Mode, press A, click the row Wood and press Assign. Now all faces are wood again. Press Alt + A, pick only the bands, click the row Iron and press Assign."
+    },
+    {
+      "problem": "Part of the wood beside the bands turned to iron too.",
+      "fix": "The selection grew twice. Press Alt + A. Pick the wide faces of both bands again. Press Ctrl and the plus key on the numpad once, and look. Then press Ctrl + I to turn the selection round, click the row Wood and press Assign."
+    },
+    {
+      "problem": "The thin edges of the bands are still wood.",
+      "fix": "The selection did not grow. Alt + Click takes only the wide faces of a band. Click one of them, press Ctrl and the plus key on the numpad until the whole band is highlighted but no wood, click the row Iron and press Assign."
+    },
+    {
+      "problem": "Some faces are plain light grey.",
+      "fix": "They use a slot that is empty. In the Material tab, click the row without a name. Press New to make a material there, or click the ball icon left of New and pick one that you already have."
+    },
+    {
+      "problem": "You cannot press the minus button.",
+      "fix": "A slot can only be taken away in Object Mode. Move the mouse over the viewport and press Tab. Then click the row and press the minus button."
+    },
+    {
+      "problem": "You took a slot away, and now some faces have the wrong material.",
+      "fix": "The faces of that slot moved to the slot above it. Nothing is lost. In Edit Mode, pick those faces again, click the right row and press Assign."
+    },
+    {
+      "problem": "You changed the color of one object, and another object changed too.",
+      "fix": "Both use the same material. Set the old color again. Then click the object that should be different and click the number beside the name of its material. Now it has a copy of its own."
+    },
+    {
+      "problem": "You assigned the iron and the bands do not look like metal.",
+      "fix": "You are in Solid view. It does not show a material as it really is. Move the mouse over the viewport, press Z and click Material Preview. If you are there already, click the row Iron and check that Metallic is 1."
+    }
+  ],
+  "exercise": "Now give the hammer its materials, without step-by-step help. It is the hammer that came with the crate, and it has no material yet. The head is iron. The small ring at the lower end of the handle is iron too. The handle is wood. So the hammer needs two material slots. Iron is a grey metal, with Metallic at 1. Wood is brown, with Metallic at 0. The crate already has both materials, and one material can be used by many objects. So you can pick them from the list behind the ball icon left of New. You can also make new ones. The head, the handle and the ring are three separate parts in one mesh, so there is a quick way to pick each. Leave no slot empty, and no slot that no face uses. If the hammer is gone, start a new Blender file, delete the grey cube and load the starter file again. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exerciseModel": "hammer",
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Hammer exists",
+      "name": "Hammer",
+      "hint": "In Object Mode, click your hammer, press F2, type Hammer with a capital H and press Enter."
+    },
+    {
+      "rule": "corners_in_place",
+      "label": "It is the hammer from the starter file",
+      "name": "Hammer",
+      "places": [
+        [-0.2, -0.07, 0.72], [-0.2, -0.07, 0.88], [-0.2, 0.07, 0.72], [-0.2, 0.07, 0.88], [-0.16, -0.09, 0.7], [-0.16, -0.09, 0.9], [-0.16, 0.09, 0.7],
+        [-0.16, 0.09, 0.9], [0.16, -0.09, 0.7], [0.16, -0.09, 0.9], [0.16, 0.09, 0.7], [0.16, 0.09, 0.9], [0.2, -0.07, 0.72], [0.2, -0.07, 0.88],
+        [0.2, 0.07, 0.72], [0.2, 0.07, 0.88], [0.0277, 0.0115, 0.96], [0.0115, 0.0277, 0.96], [-0.0115, 0.0277, 0.96], [-0.0277, 0.0115, 0.96], [-0.0277, -0.0115, 0.96],
+        [-0.0115, -0.0277, 0.96], [0.0115, -0.0277, 0.96], [0.0277, -0.0115, 0.96], [0.0462, 0.0191, 0], [0.0191, 0.0462, 0], [-0.0191, 0.0462, 0], [-0.0462, 0.0191, 0],
+        [-0.0462, -0.0191, 0], [-0.0191, -0.0462, 0], [0.0191, -0.0462, 0], [0.0462, -0.0191, 0]
+      ],
+      "hint": "This is another object, or its shape was changed. In Object Mode, click it, press F2, type Old and press Enter. If another object is called Hammer.001, give that one a new name too. Then press Load starter file. A new hammer appears. Move it away from the old one with G, and give it its materials."
+    },
+    {
+      "rule": "material_slots",
+      "label": "Two slots, with a material in each",
+      "name": "Hammer",
+      "count": 2,
+      "hint": "Press Tab until you are in Object Mode, and click the hammer. The list at the top of the Material tab must have two rows, each with a name. Too few rows? Press the plus button. A row without a name is empty: click it and press New, or press the minus button if you don't need it. Too many rows? Click one you don't need and press the minus button. Its faces move to another row, so look at the other checks again after that."
+    },
+    {
+      "rule": "material_slots_used",
+      "label": "Every slot is used by some faces",
+      "name": "Hammer",
+      "hint": "Click the hammer and press Tab for Edit Mode. If this slot should be on a part of the hammer, press 3, then Alt + A. Put the mouse over that part and press L, click the row of the slot and press Assign. If you don't need the slot, press Tab for Object Mode, click its row and press the minus button."
+    },
+    {
+      "rule": "material_look",
+      "label": "The head is iron",
+      "name": "Hammer",
+      "part": "head",
+      "at": [0.5, 0.5, 0.8333],
+      "look": "iron",
+      "hint": "Click the hammer and press Tab for Edit Mode. Press 3, then Alt + A. Put the mouse over the head and press L, without a click. In the Material tab, click the row with the iron and press Assign. If no row has iron, or this message is still here after that, press Tab for Object Mode, press the plus button and New, set Base Color to 7A7D82 and Metallic to 1. Then pick the head again and assign it to that row."
+    },
+    {
+      "rule": "material_look",
+      "label": "The ring at the lower end is iron",
+      "name": "Hammer",
+      "part": "ring",
+      "at": [0.5, 0.5, 0.0417],
+      "look": "iron",
+      "hint": "Click the hammer and press Tab for Edit Mode. Press 3, then Alt + A. Put the mouse over the ring at the lower end of the handle and press L, without a click. In the Material tab, click the row with the iron and press Assign. If no row has iron, or this message is still here after that, press Tab for Object Mode, press the plus button and New, set Base Color to 7A7D82 and Metallic to 1. Then pick the ring again and assign it to that row."
+    },
+    {
+      "rule": "material_look",
+      "label": "The handle is wood",
+      "name": "Hammer",
+      "part": "handle",
+      "at": [0.5, 0.5, 0.5208],
+      "look": "wood",
+      "hint": "Click the hammer and press Tab for Edit Mode. Press 3, then Alt + A. Put the mouse over the long handle and press L, without a click. In the Material tab, click the row with the wood and press Assign. If no row has wood, or this message is still here after that, press Tab for Object Mode, press the plus button and New, set Base Color to 8A5A2B and leave Metallic at 0. Then pick the handle again and assign it to that row."
+    }
+  ],
+  "hints": [
+    "One object can be made of two things when it has two material slots. You did this with the crate: first the slots and their materials, then the faces. Which part of the hammer is the largest? Its material can go in the first slot.",
+    "Work in Object Mode first. Give the hammer two slots, one with wood and one with iron. Then go to Edit Mode. The parts of the hammer are not joined to each other, so L picks the whole part under the mouse. Pick the head and the ring, choose the row of the iron and press Assign.",
+    "Click the hammer and open the Material tab. Press New, name the material Handle wood and set Base Color to 8A5A2B. Press the plus button, press New, name it Hammer iron, set Base Color to 7A7D82 and Metallic to 1. Move the mouse over the viewport and press Tab, then 3, then Alt + A. Put the mouse over the head and press L. Put the mouse over the ring at the lower end of the handle and press L again. Click the row Hammer iron and press Assign."
+  ],
+  "cards": [
+    {
+      "q": "What is a material slot?",
+      "a": "A row in the list of the Material tab. It holds one material for some faces of the object."
+    },
+    {
+      "q": "How do you give one object a second material?",
+      "a": "Press the plus button beside the list, then New. Then assign faces to the new slot in Edit Mode."
+    },
+    {
+      "q": "You made a new material in a second slot and nothing changed. Why?",
+      "a": "No face uses the slot yet. Pick faces and press Assign."
+    },
+    {
+      "q": "Where are Assign, Select and Deselect?",
+      "a": "In the Material tab, below the list, but only in Edit Mode"
+    },
+    {
+      "q": "What is the order: faces, row, Assign?",
+      "a": "Pick the faces, click the row, press Assign. A click on a face can change the chosen row."
+    },
+    {
+      "q": "Which slot do faces use that you never assigned?",
+      "a": "The first one"
+    },
+    {
+      "q": "How do you see which faces use a slot?",
+      "a": "In Edit Mode, press Alt + A, click the row and press Select"
+    },
+    {
+      "q": "How do you make a selection grow by one row of faces?",
+      "a": "Ctrl + Numpad +, or Select > More/Less > More"
+    },
+    {
+      "q": "What does the number beside the name of a material mean?",
+      "a": "How many objects use this material. Change it, and all of them change."
+    },
+    {
+      "q": "How do you give one object its own copy of a shared material?",
+      "a": "Click the number beside the name of the material"
+    },
+    {
+      "q": "How do you take a slot away?",
+      "a": "In Object Mode, click its row and press the minus button"
+    },
+    {
+      "q": "What happens to the faces of a slot that you take away?",
+      "a": "They move to the slot above it"
+    },
+    {
+      "q": "How do you use a material again that another object already has?",
+      "a": "Click the ball icon beside New and pick it from the list"
+    }
+  ]
+}
