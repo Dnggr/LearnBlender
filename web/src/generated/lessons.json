@@ -2474,6 +2474,1442 @@
     ]
   },
   {
+    "id": "1-06-crate-barrel-stack",
+    "level": 1,
+    "order": 6,
+    "title": "Project: a stack of crates and barrels",
+    "manual": "https://docs.blender.org/manual/en/5.2/scene_layout/object/index.html",
+    "why": "This project ends level 1. You use everything from the first five lessons on one bigger piece, and you learn no new keys. A stack like this gives a game level its cover: a player can hide behind it, climb it or roll a barrel from it.",
+    "goal": {
+      "model": "pile",
+      "caption": "The finished stack: three crates and three barrels. Every one has its own size, its own place and its own name."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "These steps are a plan. They say what to build and how to measure it, and not every key. When you want to see how a part is made, tap its number on the picture. The dashed lines show the finished stack. Start with a new file: File, New, General. The grey cube in it is 2 m wide. Don't delete it this time, because it becomes your first crate. If the 3D viewport itself is still strange to you, go back to lesson 1-01.",
+        "menu": "File > New > General",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "big"
+        ],
+        "active": "big"
+      },
+      {
+        "id": "s2",
+        "text": "Build from the bottom up. The Big Crate comes first, because everything else stands on it or against it. Make the grey cube 1.5 m wide, deep and high. Its middle is at the height 0, so half of it is under the grid. Lift it by half its height: 0.75 m. Apply the scale and name it Big Crate. Do this with every object: size, place, scale, name. Then you forget nothing. Stuck? Lesson 1-02 shows how to move and scale.",
+        "model": "big",
+        "mode": "object",
+        "select": [
+          "big"
+        ],
+        "active": "big"
+      },
+      {
+        "id": "s3",
+        "text": "Next is the Crate, a new cube of 1 m. It stands on the grid, flat against one side of the Big Crate. To find its place, add the two halves: 0.75 m of the Big Crate and 0.5 m of the Crate. So the two middles are 1.25 m apart. The height of its middle is half its own height, 0.5 m. Stuck? Lesson 1-03 shows how to add an object and set its numbers.",
+        "model": "crate",
+        "mode": "object",
+        "select": [
+          "crate"
+        ],
+        "active": "crate"
+      },
+      {
+        "id": "s4",
+        "text": "The Small Crate is a copy of the Crate, at half the size: 0.5 m. It stands on the middle of the Crate and is turned 30 degrees, so that the stack looks less stiff. The top of the Crate is at 1 m. Add half the height of the Small Crate, 0.25 m, and its middle belongs at 1.25 m. You resized it, so apply its scale. Stuck? Lesson 1-02 shows how to turn and apply, and lesson 1-03 how to copy.",
+        "model": "small",
+        "mode": "object",
+        "select": [
+          "small"
+        ],
+        "active": "small"
+      },
+      {
+        "id": "s5",
+        "text": "Now two barrels on the grid. A barrel is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Make one, name it Barrel 1 and copy it for Barrel 2. Both touch a side of the Big Crate: 0.75 m and the radius 0.4 m make 1.15 m from middle to middle. Side by side, the two barrels are 0.8 m apart, twice the radius. Stuck? Lesson 1-03 shows the settings of a cylinder.",
+        "model": "barrels",
+        "mode": "object",
+        "select": [
+          "barrel_2"
+        ],
+        "active": "barrel_2"
+      },
+      {
+        "id": "s6",
+        "text": "The third barrel, the Top Barrel, stands on the middle of the Big Crate. Copy one of the others, and you don't have to set its size again. The top of the Big Crate is at 1.5 m. Half a barrel is 0.5 m. So its middle belongs at 2 m. Name it Top Barrel. Now walk round the stack with your view and look for gaps. Stuck? Lesson 1-03 shows how to copy.",
+        "model": "pile",
+        "mode": "object",
+        "select": [
+          "top_barrel"
+        ],
+        "active": "top_barrel"
+      },
+      {
+        "id": "s7",
+        "text": "Go through the stack before you call it finished. Click one object after another and look at the Item tab of the sidebar. Scale must say 1.000 three times. If it does not, apply it. Look at the names in the Outliner too. A copy that you forgot still ends in .001. Look at the Small Crate with care, because you resized it. Stuck? Lesson 1-02 shows the Item tab, and lesson 1-03 how to rename.",
+        "model": "pile",
+        "mode": "object",
+        "select": [
+          "small"
+        ],
+        "active": "small"
+      },
+      {
+        "id": "s8",
+        "text": "Last, sort and save. Put the three crates in a collection named Crates, and the three barrels in one named Barrels. The picture shows the barrels selected, ready to move together. The camera and the light stay in Collection. Then save your file under a name you will know again, because this stack is the first piece of your game. Stuck? Lesson 1-04 shows collections, and lesson 1-05 saving. Now go to Your turn.",
+        "model": "pile",
+        "mode": "object",
+        "select": [
+          "barrel_1",
+          "barrel_2",
+          "top_barrel"
+        ],
+        "active": "top_barrel"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "cube",
+        "label": "Grey cube",
+        "at": [
+          -0.5,
+          -1,
+          0.3
+        ],
+        "also": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.9
+          ],
+          [
+            1,
+            0,
+            -0.9
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0.9
+          ],
+          [
+            -1,
+            0,
+            -0.9
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0.9
+          ],
+          [
+            0,
+            1,
+            -0.9
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0.9
+          ],
+          [
+            0,
+            -1,
+            -0.9
+          ],
+          [
+            0.9,
+            0.9,
+            1
+          ],
+          [
+            0.9,
+            -0.9,
+            1
+          ],
+          [
+            -0.9,
+            0.9,
+            1
+          ],
+          [
+            -0.9,
+            -0.9,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "cube"
+        ],
+        "faces": [
+          "big"
+        ],
+        "how": "The cube of a new file is 2 m wide. Three quarters of that is 1.5 m, the size of the Big Crate. So scale it by 0.75, and you need no new cube.",
+        "step": "s1"
+      },
+      {
+        "id": "big",
+        "label": "Big Crate",
+        "at": [
+          -0.45,
+          -0.75,
+          1.25
+        ],
+        "also": [
+          [
+            0.75,
+            0,
+            0.75
+          ],
+          [
+            0.75,
+            0,
+            1.425
+          ],
+          [
+            0.75,
+            0,
+            0.075
+          ],
+          [
+            -0.75,
+            0,
+            0.75
+          ],
+          [
+            -0.75,
+            0,
+            1.425
+          ],
+          [
+            -0.75,
+            0,
+            0.075
+          ],
+          [
+            0,
+            0.75,
+            0.75
+          ],
+          [
+            0,
+            0.75,
+            1.425
+          ],
+          [
+            0,
+            0.75,
+            0.075
+          ],
+          [
+            0,
+            -0.75,
+            0.75
+          ],
+          [
+            0,
+            -0.75,
+            1.425
+          ],
+          [
+            0,
+            -0.75,
+            0.075
+          ],
+          [
+            0.675,
+            0.675,
+            1.5
+          ],
+          [
+            0.675,
+            -0.675,
+            1.5
+          ],
+          [
+            -0.675,
+            0.675,
+            1.5
+          ],
+          [
+            -0.675,
+            -0.675,
+            1.5
+          ],
+          [
+            0,
+            0,
+            1.5
+          ]
+        ],
+        "models": [
+          "big",
+          "crate",
+          "small",
+          "barrels",
+          "pile"
+        ],
+        "faces": [
+          "big"
+        ],
+        "make": [
+          {
+            "text": "Click the grey cube of the new file. Press S, type 0.75 and press Enter. Now it is 1.5 m wide.",
+            "keys": [
+              "S",
+              "0.75",
+              "Enter"
+            ],
+            "model": "shrunk",
+            "select": [
+              "big"
+            ],
+            "active": "big"
+          },
+          {
+            "text": "Press G, then Z, type 0.75 and press Enter. The crate stands on the grid.",
+            "keys": [
+              "G",
+              "Z",
+              "0.75",
+              "Enter"
+            ],
+            "model": "big",
+            "main": true
+          },
+          {
+            "text": "Press Ctrl + A and choose Scale. The crate looks the same.",
+            "keys": [
+              "Ctrl + A",
+              "Scale"
+            ]
+          },
+          {
+            "text": "Press F2, type Big Crate and press Enter.",
+            "keys": [
+              "F2",
+              "Big Crate",
+              "Enter"
+            ]
+          }
+        ],
+        "how": "The middle of a cube is at its Location. So a crate stands on the grid when its Location at Z is half its height.",
+        "step": "s2"
+      },
+      {
+        "id": "crate",
+        "label": "Crate",
+        "at": [
+          1.25,
+          -0.5,
+          0.45
+        ],
+        "also": [
+          [
+            1.75,
+            0,
+            0.5
+          ],
+          [
+            1.75,
+            0,
+            0.95
+          ],
+          [
+            1.75,
+            0,
+            0.05
+          ],
+          [
+            0.75,
+            0,
+            0.5
+          ],
+          [
+            0.75,
+            0,
+            0.95
+          ],
+          [
+            0.75,
+            0,
+            0.05
+          ],
+          [
+            1.25,
+            0.5,
+            0.5
+          ],
+          [
+            1.25,
+            0.5,
+            0.95
+          ],
+          [
+            1.25,
+            0.5,
+            0.05
+          ],
+          [
+            1.25,
+            -0.5,
+            0.5
+          ],
+          [
+            1.25,
+            -0.5,
+            0.95
+          ],
+          [
+            1.25,
+            -0.5,
+            0.05
+          ],
+          [
+            1.7,
+            0.45,
+            1
+          ],
+          [
+            1.7,
+            -0.45,
+            1
+          ],
+          [
+            0.8,
+            0.45,
+            1
+          ],
+          [
+            0.8,
+            -0.45,
+            1
+          ],
+          [
+            1.25,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "crate",
+          "small",
+          "barrels",
+          "pile"
+        ],
+        "faces": [
+          "crate"
+        ],
+        "make": [
+          {
+            "text": "First make the Big Crate. Its own number on the picture shows how.",
+            "model": "big",
+            "select": [
+              "big"
+            ],
+            "active": "big"
+          },
+          {
+            "text": "Press Shift + A, go to Mesh and click Cube. In the Add Cube panel in the bottom left corner, set Size to 1 m, Location X to 1.25 m and Location Z to 0.5 m.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cube"
+            ],
+            "model": "crate",
+            "select": [
+              "crate"
+            ],
+            "active": "crate",
+            "main": true
+          },
+          {
+            "text": "Move the mouse back over the 3D viewport. Press F2, type Crate and press Enter.",
+            "keys": [
+              "F2",
+              "Crate",
+              "Enter"
+            ]
+          }
+        ],
+        "how": "Half of the Big Crate and half of the Crate make 1.25 m. With that number the two sides touch, without a gap and without going into each other.",
+        "step": "s3"
+      },
+      {
+        "id": "small",
+        "label": "Small Crate",
+        "at": [
+          1.25,
+          0,
+          1.5
+        ],
+        "also": [
+          [
+            1.4665,
+            0.125,
+            1.25
+          ],
+          [
+            1.4665,
+            0.125,
+            1.475
+          ],
+          [
+            1.4665,
+            0.125,
+            1.025
+          ],
+          [
+            1.0335,
+            -0.125,
+            1.25
+          ],
+          [
+            1.0335,
+            -0.125,
+            1.475
+          ],
+          [
+            1.0335,
+            -0.125,
+            1.025
+          ],
+          [
+            1.125,
+            0.2165,
+            1.25
+          ],
+          [
+            1.125,
+            0.2165,
+            1.475
+          ],
+          [
+            1.125,
+            0.2165,
+            1.025
+          ],
+          [
+            1.375,
+            -0.2165,
+            1.25
+          ],
+          [
+            1.375,
+            -0.2165,
+            1.475
+          ],
+          [
+            1.375,
+            -0.2165,
+            1.025
+          ],
+          [
+            1.3324,
+            0.3074,
+            1.5
+          ],
+          [
+            1.5574,
+            -0.0824,
+            1.5
+          ],
+          [
+            0.9426,
+            0.0824,
+            1.5
+          ],
+          [
+            1.1676,
+            -0.3074,
+            1.5
+          ],
+          [
+            1.25,
+            0,
+            1.5
+          ]
+        ],
+        "models": [
+          "small",
+          "barrels",
+          "pile"
+        ],
+        "faces": [
+          "small"
+        ],
+        "make": [
+          {
+            "text": "First make the Big Crate and the Crate. Their own numbers on the picture show how.",
+            "model": "crate",
+            "select": [
+              "crate"
+            ],
+            "active": "crate"
+          },
+          {
+            "text": "Press Shift + D, then Z, type 0.75 and press Enter. A copy of the Crate hangs half in the Crate.",
+            "keys": [
+              "Shift + D",
+              "Z",
+              "0.75",
+              "Enter"
+            ],
+            "model": "small_up",
+            "select": [
+              "small"
+            ],
+            "active": "small"
+          },
+          {
+            "text": "Press S, type 0.5 and press Enter. The copy shrinks to its middle, and now it stands on the Crate.",
+            "keys": [
+              "S",
+              "0.5",
+              "Enter"
+            ],
+            "model": "small_half",
+            "main": true
+          },
+          {
+            "text": "Press R, then Z, type 30 and press Enter.",
+            "keys": [
+              "R",
+              "Z",
+              "30",
+              "Enter"
+            ],
+            "model": "small"
+          },
+          {
+            "text": "Press Ctrl + A and choose Scale. Then press F2, type Small Crate and press Enter.",
+            "keys": [
+              "Ctrl + A",
+              "Scale",
+              "F2",
+              "Small Crate",
+              "Enter"
+            ]
+          }
+        ],
+        "how": "The middle of the Crate is at 0.5 m and that of the Small Crate at 1.25 m. So the copy goes up by 0.75 m. It stands flat on the Crate only after you make it smaller.",
+        "step": "s4"
+      },
+      {
+        "id": "barrel_1",
+        "label": "Barrel 1",
+        "at": [
+          -0.4,
+          -1.55,
+          0.45
+        ],
+        "also": [
+          [
+            -0.4,
+            -0.75,
+            0.5
+          ],
+          [
+            -0.0536,
+            -0.95,
+            0.5
+          ],
+          [
+            -0.0536,
+            -1.35,
+            0.5
+          ],
+          [
+            -0.4,
+            -1.55,
+            0.5
+          ],
+          [
+            -0.7464,
+            -1.35,
+            0.5
+          ],
+          [
+            -0.7464,
+            -0.95,
+            0.5
+          ],
+          [
+            -0.4,
+            -0.75,
+            0.9
+          ],
+          [
+            -0.0536,
+            -0.95,
+            0.9
+          ],
+          [
+            -0.0536,
+            -1.35,
+            0.9
+          ],
+          [
+            -0.4,
+            -1.55,
+            0.9
+          ],
+          [
+            -0.7464,
+            -1.35,
+            0.9
+          ],
+          [
+            -0.7464,
+            -0.95,
+            0.9
+          ],
+          [
+            -0.4,
+            -0.75,
+            0.1
+          ],
+          [
+            -0.0536,
+            -0.95,
+            0.1
+          ],
+          [
+            -0.0536,
+            -1.35,
+            0.1
+          ],
+          [
+            -0.4,
+            -1.55,
+            0.1
+          ],
+          [
+            -0.7464,
+            -1.35,
+            0.1
+          ],
+          [
+            -0.7464,
+            -0.95,
+            0.1
+          ],
+          [
+            -0.4,
+            -1.15,
+            1
+          ],
+          [
+            -0.1,
+            -1.15,
+            1
+          ],
+          [
+            -0.7,
+            -1.15,
+            1
+          ]
+        ],
+        "models": [
+          "barrels",
+          "pile"
+        ],
+        "faces": [
+          "barrel_1"
+        ],
+        "make": [
+          {
+            "text": "First make the Big Crate, the Crate and the Small Crate. Their own numbers on the picture show how.",
+            "model": "small",
+            "select": [
+              "small"
+            ],
+            "active": "small"
+          },
+          {
+            "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "barrel_new",
+            "select": [
+              "barrel_1"
+            ],
+            "active": "barrel_1"
+          },
+          {
+            "text": "In the same panel, set Location X to -0.4 m, Y to -1.15 m and Z to 0.5 m.",
+            "keys": [
+              "-0.4",
+              "-1.15",
+              "0.5"
+            ],
+            "model": "one_barrel",
+            "main": true
+          },
+          {
+            "text": "Move the mouse back over the 3D viewport. Press F2, type Barrel 1 and press Enter.",
+            "keys": [
+              "F2",
+              "Barrel 1",
+              "Enter"
+            ]
+          }
+        ],
+        "how": "The radius goes from the middle to a corner. One of the 12 corners points at the crate, so 0.75 m and 0.4 m make the barrel touch it. At X, 0.4 m to the side leaves room for the second barrel.",
+        "step": "s5"
+      },
+      {
+        "id": "barrel_2",
+        "label": "Barrel 2",
+        "at": [
+          0.4,
+          -1.55,
+          0.45
+        ],
+        "also": [
+          [
+            0.4,
+            -0.75,
+            0.5
+          ],
+          [
+            0.7464,
+            -0.95,
+            0.5
+          ],
+          [
+            0.7464,
+            -1.35,
+            0.5
+          ],
+          [
+            0.4,
+            -1.55,
+            0.5
+          ],
+          [
+            0.0536,
+            -1.35,
+            0.5
+          ],
+          [
+            0.0536,
+            -0.95,
+            0.5
+          ],
+          [
+            0.4,
+            -0.75,
+            0.9
+          ],
+          [
+            0.7464,
+            -0.95,
+            0.9
+          ],
+          [
+            0.7464,
+            -1.35,
+            0.9
+          ],
+          [
+            0.4,
+            -1.55,
+            0.9
+          ],
+          [
+            0.0536,
+            -1.35,
+            0.9
+          ],
+          [
+            0.0536,
+            -0.95,
+            0.9
+          ],
+          [
+            0.4,
+            -0.75,
+            0.1
+          ],
+          [
+            0.7464,
+            -0.95,
+            0.1
+          ],
+          [
+            0.7464,
+            -1.35,
+            0.1
+          ],
+          [
+            0.4,
+            -1.55,
+            0.1
+          ],
+          [
+            0.0536,
+            -1.35,
+            0.1
+          ],
+          [
+            0.0536,
+            -0.95,
+            0.1
+          ],
+          [
+            0.4,
+            -1.15,
+            1
+          ],
+          [
+            0.7,
+            -1.15,
+            1
+          ],
+          [
+            0.1,
+            -1.15,
+            1
+          ]
+        ],
+        "models": [
+          "barrels",
+          "pile"
+        ],
+        "faces": [
+          "barrel_2"
+        ],
+        "make": [
+          {
+            "text": "First make the Big Crate, the Crate and the Small Crate. Their own numbers on the picture show how.",
+            "model": "small",
+            "select": [
+              "small"
+            ],
+            "active": "small"
+          },
+          {
+            "text": "Make Barrel 1: a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Its own number shows how.",
+            "model": "one_barrel",
+            "select": [
+              "barrel_1"
+            ],
+            "active": "barrel_1"
+          },
+          {
+            "text": "Press Shift + D, then X, type 0.8 and press Enter.",
+            "keys": [
+              "Shift + D",
+              "X",
+              "0.8",
+              "Enter"
+            ],
+            "model": "barrels",
+            "select": [
+              "barrel_2"
+            ],
+            "active": "barrel_2",
+            "main": true
+          },
+          {
+            "text": "Press F2, type Barrel 2 and press Enter.",
+            "keys": [
+              "F2",
+              "Barrel 2",
+              "Enter"
+            ]
+          }
+        ],
+        "how": "A copy has the same shape and size, so it needs only a new place and a new name. Two times the radius is 0.8 m. With that, the two barrels touch.",
+        "step": "s5"
+      },
+      {
+        "id": "top_barrel",
+        "label": "Top Barrel",
+        "at": [
+          0,
+          -0.4,
+          2
+        ],
+        "also": [
+          [
+            0,
+            0.4,
+            2
+          ],
+          [
+            0.3464,
+            0.2,
+            2
+          ],
+          [
+            0.3464,
+            -0.2,
+            2
+          ],
+          [
+            0,
+            -0.4,
+            2
+          ],
+          [
+            -0.3464,
+            -0.2,
+            2
+          ],
+          [
+            -0.3464,
+            0.2,
+            2
+          ],
+          [
+            0,
+            0.4,
+            2.4
+          ],
+          [
+            0.3464,
+            0.2,
+            2.4
+          ],
+          [
+            0.3464,
+            -0.2,
+            2.4
+          ],
+          [
+            0,
+            -0.4,
+            2.4
+          ],
+          [
+            -0.3464,
+            -0.2,
+            2.4
+          ],
+          [
+            -0.3464,
+            0.2,
+            2.4
+          ],
+          [
+            0,
+            0.4,
+            1.6
+          ],
+          [
+            0.3464,
+            0.2,
+            1.6
+          ],
+          [
+            0.3464,
+            -0.2,
+            1.6
+          ],
+          [
+            0,
+            -0.4,
+            1.6
+          ],
+          [
+            -0.3464,
+            -0.2,
+            1.6
+          ],
+          [
+            -0.3464,
+            0.2,
+            1.6
+          ],
+          [
+            0,
+            0,
+            2.5
+          ],
+          [
+            0.3,
+            0,
+            2.5
+          ],
+          [
+            -0.3,
+            0,
+            2.5
+          ]
+        ],
+        "models": [
+          "pile"
+        ],
+        "faces": [
+          "top_barrel"
+        ],
+        "make": [
+          {
+            "text": "First make the Big Crate, the Crate and the Small Crate. Their own numbers on the picture show how.",
+            "model": "small",
+            "select": [
+              "small"
+            ],
+            "active": "small"
+          },
+          {
+            "text": "Make Barrel 1 and Barrel 2. Their own numbers show how.",
+            "model": "barrels",
+            "select": [
+              "barrel_2"
+            ],
+            "active": "barrel_2"
+          },
+          {
+            "text": "Press Shift + D and then Enter. The copy is in the same place as Barrel 2, so you see only one.",
+            "keys": [
+              "Shift + D",
+              "Enter"
+            ],
+            "model": "top_copy",
+            "select": [
+              "top_barrel"
+            ],
+            "active": "top_barrel"
+          },
+          {
+            "text": "In the Item tab of the sidebar, set Location to 0 at X, 0 at Y and 2 m at Z.",
+            "keys": [
+              "0",
+              "0",
+              "2"
+            ],
+            "model": "pile",
+            "main": true
+          },
+          {
+            "text": "Move the mouse back over the 3D viewport. Press F2, type Top Barrel and press Enter.",
+            "keys": [
+              "F2",
+              "Top Barrel",
+              "Enter"
+            ]
+          }
+        ],
+        "how": "The Big Crate stands at 0 for X and Y, so the same numbers put the barrel over its middle. For Z, add the height of the Big Crate and half a barrel: 1.5 m and 0.5 m.",
+        "step": "s6"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "A crate or a barrel is half under the grid.",
+        "fix": "A new object has its middle at the height 0. Click it, open the Item tab of the sidebar and set Location Z to half its height. If it stands on something, add the height of what is under it."
+      },
+      {
+        "problem": "Two objects almost touch, but there is a small gap when you look closely.",
+        "fix": "You placed one of them with the mouse. Click it and type the number under Location in the Item tab. Add half of each object, and you have the distance between the two middles."
+      },
+      {
+        "problem": "You resized the Crate, and now the Small Crate or something else is wrong too.",
+        "fix": "You made the copy with Alt + D, or more than one object was selected. A copy made with Alt + D shares its shape with the first object. Delete that copy and make a new one with Shift + D. Before each change, look which object has the orange outline."
+      },
+      {
+        "problem": "The Item tab shows a Scale that is not 1.000.",
+        "fix": "You resized the object with S or with Dimensions, and did not apply it. Click the object, move the mouse over the 3D viewport, press Ctrl + A and choose Scale."
+      },
+      {
+        "problem": "After Ctrl + A, Location says 0 three times.",
+        "fix": "You chose Location or All Transforms in the menu, and not Scale. The object still looks right, but its Location no longer tells you where it is. Choose Object > Set Origin > Origin to Geometry, and Location is right again."
+      },
+      {
+        "problem": "The small crate is not where you put it after you scaled it.",
+        "fix": "You placed it first with the numbers of a crate of 1 m and then made it smaller. It shrinks to its middle, so its underside goes up. Set Location Z of the Small Crate to 1.25 m."
+      },
+      {
+        "problem": "A barrel fell over and lies on its side.",
+        "fix": "You turned it with R without Z. Click it and type 0 for X and for Y under Rotation in the Item tab."
+      },
+      {
+        "problem": "A new object went into the wrong collection.",
+        "fix": "It goes into the collection that you clicked last in the Outliner. Click the object, move the mouse over the 3D viewport, press M and click the right collection."
+      }
+    ],
+    "exercise": "Build the stack in your own file. If you built along with the plan, compare your stack with this list. Big Crate: a cube of 1.5 m, on the grid. Crate: a cube of 1 m, on the grid, flat against any side of the Big Crate. Small Crate: a cube of 0.5 m, on the middle of the Crate and turned 30 degrees. Barrel 1, Barrel 2 and Top Barrel: cylinders with 12 sides, a radius of 0.4 m and a depth of 1 m. Barrel 1 and Barrel 2 stand on the grid, and each touches a side of the Big Crate. The Top Barrel stands on the middle of the Big Crate. Use exactly these names, apply every scale, and make copies with Shift + D. Put the crates in a collection named Crates and the barrels in one named Barrels. The stack may stand anywhere on the grid. Nothing else may be in the scene, except the camera and the light. Then move the mouse over the 3D viewport, press N, click the Blearn tab, pick this lesson and press Check my work. If something is wrong, repair the first line that is not right and check again. Press Send to site when every check passes. This project has no starter file.",
+    "exerciseModel": "pile",
+    "checks": [
+      {
+        "rule": "objects_named",
+        "label": "The six objects are there, each with its name",
+        "wanted": [
+          "Big Crate",
+          "Crate",
+          "Small Crate",
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "hint": "The line above says which name is missing. If you made that object, click it, move the mouse over the 3D viewport and press F2. Type the name with its capital letters and its space, and press Enter. If you did not make it yet, make it now. If the line above says that it is not a mesh, click it, press Delete and make it again from Shift + A, Mesh."
+      },
+      {
+        "rule": "own_meshes",
+        "label": "No object is a linked copy",
+        "names": [
+          "Big Crate",
+          "Crate",
+          "Small Crate",
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "hint": "A linked copy is made with Alt + D. Click the object that the line above names first and press Delete. Click the other one. Press Shift + D and then Enter. The new copy is in the same place. Press F2 and give it the name of the object you deleted. The lines below then tell you its size and its place."
+      },
+      {
+        "rule": "box_shape",
+        "label": "The Big Crate is a cube of 1.5 m",
+        "name": "Big Crate",
+        "size": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "hint": "Click the Big Crate and open the Item tab in the sidebar. Type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1.5 m in the panel in the bottom left corner, and name the cube Big Crate with F2. The lines below then tell you where it belongs."
+      },
+      {
+        "rule": "box_shape",
+        "label": "The Crate is a cube of 1 m",
+        "name": "Crate",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "hint": "Click the Crate and open the Item tab in the sidebar. Type 1 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1 m in the panel in the bottom left corner, and name the cube Crate with F2. The lines below then tell you where it belongs."
+      },
+      {
+        "rule": "box_shape",
+        "label": "The Small Crate is a cube of 0.5 m",
+        "name": "Small Crate",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "hint": "Click the Small Crate and open the Item tab in the sidebar. Type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 0.5 m in the panel in the bottom left corner, and name the cube Small Crate with F2. The lines below then tell you where it belongs."
+      },
+      {
+        "rule": "each",
+        "label": "Each barrel has 12 sides, a radius of 0.4 m and a depth of 1 m",
+        "names": [
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "check": "round_shape",
+        "sides": 12,
+        "radius": 0.4,
+        "depth": 1,
+        "hint": "The safe way is to make the barrel again. Click the barrel that the line above names and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, set Vertices to 12, Radius to 0.4 m and Depth to 1 m in the panel in the bottom left corner. Then press F2 over the 3D viewport and give it the same name. The lines below tell you where it belongs."
+      },
+      {
+        "rule": "each",
+        "label": "The scale of every object is applied",
+        "names": [
+          "Big Crate",
+          "Crate",
+          "Small Crate",
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "check": "scale_applied",
+        "hint": "Click the object that the line above names. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale (Object > Apply > Scale). The object keeps its size. Do this for each object that is named, and check again."
+      },
+      {
+        "rule": "stands_on_grid",
+        "label": "The Big Crate stands on the grid",
+        "name": "Big Crate",
+        "hint": "Click each object and set its height under Location Z in the Item tab. Big Crate: 0.75. Crate, Barrel 1 and Barrel 2: 0.5. Small Crate: 1.25. Top Barrel: 2. If the line above says that the crate is tilted, type 0 for X and for Y under Rotation too. If it still does not fit, Location no longer says where an object is, because it was applied. Click each crate and each barrel in turn and choose Object > Set Origin > Origin to Geometry. Then type the numbers again. If that does not help either, delete the Big Crate and make it again."
+      },
+      {
+        "rule": "stands_beside",
+        "label": "The Crate stands flat against a side of the Big Crate",
+        "name": "Crate",
+        "other": "Big Crate",
+        "hint": "Click the Big Crate and type 0 for X, for Y and for Z under Rotation in the Item tab. Read its Location. Then click the Crate and type 0 three times under Rotation. Under its Location, type a number for X that is 1.25 higher than that of the Big Crate, the same Y, and 0.5 for Z. If it still does not fit, Location no longer says where an object is, because it was applied. Click each crate and each barrel in turn and choose Object > Set Origin > Origin to Geometry. Then type the numbers again. If that does not help either, delete the two objects and make them again."
+      },
+      {
+        "rule": "stands_on",
+        "label": "The Small Crate stands on the middle of the Crate",
+        "name": "Small Crate",
+        "other": "Crate",
+        "hint": "Click the Crate and read its Location in the Item tab. Then click the Small Crate. Under Rotation, type 0 for X and for Y. Under Location, type the same X and Y as the Crate has, and 1.25 for Z. If it still does not fit, Location no longer says where an object is, because it was applied. Click each crate and each barrel in turn and choose Object > Set Origin > Origin to Geometry. Then type the numbers again. If that does not help either, delete the two objects and make them again."
+      },
+      {
+        "rule": "turned_from",
+        "label": "The Small Crate is turned 30 degrees from the Crate",
+        "name": "Small Crate",
+        "other": "Crate",
+        "degrees": 30,
+        "hint": "Click the Crate and read the number for Z under Rotation in the Item tab. Then click the Small Crate. Under Rotation, type 0 for X and for Y, and for Z a number that is 30 higher than that of the Crate. If it still does not fit, delete the two crates and make them again."
+      },
+      {
+        "rule": "stands_on",
+        "label": "The Top Barrel stands on the middle of the Big Crate",
+        "name": "Top Barrel",
+        "other": "Big Crate",
+        "hint": "Click the Big Crate and read its Location in the Item tab. Then click the Top Barrel. Under Rotation, type 0 for X and for Y. Under Location, type the same X and Y as the Big Crate has, and 2 for Z. If it still does not fit, Location no longer says where an object is, because it was applied. Click each crate and each barrel in turn and choose Object > Set Origin > Origin to Geometry. Then type the numbers again. If that does not help either, delete the two objects and make them again."
+      },
+      {
+        "rule": "each",
+        "label": "Barrel 1 and Barrel 2 each stand against a side of the Big Crate",
+        "names": [
+          "Barrel 1",
+          "Barrel 2"
+        ],
+        "check": "stands_beside",
+        "other": "Big Crate",
+        "max_turn": 45,
+        "hint": "Click the Big Crate and type 0 for X, for Y and for Z under Rotation in the Item tab. Read its Location. Then click Barrel 1 and type 0 three times under Rotation. Under its Location, type a number for X that is 0.4 lower than that of the Big Crate, a number for Y that is 1.15 lower, and 0.5 for Z. Do the same with Barrel 2, but with an X that is 0.4 higher. If it still does not fit, Location no longer says where an object is, because it was applied. Click each crate and each barrel in turn and choose Object > Set Origin > Origin to Geometry. Then type the numbers again. If that does not help either, delete the two objects and make them again."
+      },
+      {
+        "rule": "stands_free",
+        "label": "No barrel goes into another object",
+        "name": "Barrel 1",
+        "hint": "If one of the two is not a part of the stack, click its name in the Outliner and press Delete. If both belong to it, give them these places in the Item tab. Click the Big Crate, type 0 three times under Rotation and read its Location. Barrel 1: X 0.4 lower and Y 1.15 lower. Barrel 2: X 0.4 higher and Y 1.15 lower. Crate: X 1.25 higher, the same Y, and 0 three times under Rotation. If you moved the Crate, bring the Small Crate back onto it: the same X and Y as the Crate."
+      },
+      {
+        "rule": "sorted_into",
+        "label": "The collection Crates holds the three crates, and nothing else",
+        "names": [
+          "Big Crate",
+          "Crate",
+          "Small Crate"
+        ],
+        "into": "Crates",
+        "hint": "Do this for Big Crate, Crate and Small Crate, one after another. Click the name in the Outliner, move the mouse over the 3D viewport and press M. If the menu has Crates, click it. If not, click New Collection, click the Name field, press Ctrl + A, type Crates, press Enter and click Create. If the line above says that something does not belong there, click that object, press M over the 3D viewport and click Scene Collection."
+      },
+      {
+        "rule": "sorted_into",
+        "label": "The collection Barrels holds the three barrels, and nothing else",
+        "names": [
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "into": "Barrels",
+        "hint": "Do this for Barrel 1, Barrel 2 and Top Barrel, one after another. Click the name in the Outliner, move the mouse over the 3D viewport and press M. If the menu has Barrels, click it. If not, click New Collection, click the Name field, press Ctrl + A, type Barrels, press Enter and click Create. If the line above says that something does not belong there, click that object, press M over the 3D viewport and click Scene Collection."
+      },
+      {
+        "rule": "all_shown",
+        "label": "Nothing in the stack is hidden",
+        "names": [
+          "Big Crate",
+          "Crate",
+          "Small Crate",
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "hint": "Find the object that the line above names in the Outliner. At the right end of its line is an eye. If the eye is closed, click it. Look at the line of its collection too. If the box there has no tick, click the box. If the eye there is closed, click the eye."
+      },
+      {
+        "rule": "nothing_else",
+        "label": "Nothing else is in the scene",
+        "names": [
+          "Big Crate",
+          "Crate",
+          "Small Crate",
+          "Barrel 1",
+          "Barrel 2",
+          "Top Barrel"
+        ],
+        "hint": "Only the six objects of the stack belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. A hidden object is still in the file, so delete it too. The camera and the light can stay."
+      }
+    ],
+    "hints": [
+      "Build from the bottom up, and finish one object before you start the next: size, place, scale, name. An object of the Add menu has its middle at its Location. So every distance is made of two halves: half of one object and half of the other.",
+      "Put the middle of the Big Crate at 0 for X and Y, and every other number is easy. An object on the grid has half its height at Z. The Crate is 1.25 m from the middle of the Big Crate, and each barrel 1.15 m. An object that stands on another one has the height of what is below it and half its own height at Z. Make one barrel with the right numbers and copy it two times with Shift + D.",
+      "Set these numbers under Location in the Item tab, for X, Y and Z. Big Crate, a cube of 1.5 m: 0, 0, 0.75. Crate, 1 m: 1.25, 0, 0.5. Small Crate, 0.5 m: 1.25, 0, 1.25, and 30 for Z under Rotation. Barrel 1: -0.4, -1.15, 0.5. Barrel 2: 0.4, -1.15, 0.5. Top Barrel: 0, 0, 2. Then click each object, press Ctrl + A over the 3D viewport and choose Scale. Name each one with F2. Select the crates, press M, click New Collection and name it Crates. Do the same with the barrels and the name Barrels."
+    ],
+    "cards": [
+      {
+        "q": "Add a new object",
+        "a": "Shift + A, with the mouse over the 3D viewport"
+      },
+      {
+        "q": "Move, rotate and scale: which keys?",
+        "a": "G, R and S"
+      },
+      {
+        "q": "Make an object three quarters of its size",
+        "a": "S, type 0.75 and press Enter"
+      },
+      {
+        "q": "Turn an object 30 degrees and keep it standing",
+        "a": "R, then Z, type 30 and press Enter"
+      },
+      {
+        "q": "Make a copy with a shape of its own",
+        "a": "Shift + D. A copy made with Alt + D shares its shape with the first object."
+      },
+      {
+        "q": "Make the size you see the real size, with Scale 1",
+        "a": "Ctrl + A, then Scale"
+      },
+      {
+        "q": "Rename the selected object",
+        "a": "F2, with the mouse over the 3D viewport"
+      },
+      {
+        "q": "Move the selected objects to a collection",
+        "a": "M, with the mouse over the 3D viewport"
+      },
+      {
+        "q": "Save the file",
+        "a": "Ctrl + S"
+      },
+      {
+        "q": "A cube of 1.5 m stands on the grid. What is its Location at Z?",
+        "a": "0.75 m, half its height, because the middle of the cube is at its Location"
+      },
+      {
+        "q": "Two crates of 1.5 m and 1 m stand flat side by side. How far apart are their middles?",
+        "a": "1.25 m: 0.75 m and 0.5 m, half of each"
+      },
+      {
+        "q": "Where do you read the exact place, turn, scale and size of an object?",
+        "a": "In the Item tab of the sidebar, which N opens"
+      }
+    ]
+  },
+  {
     "id": "2-01-edit-mode",
     "level": 2,
     "order": 1,

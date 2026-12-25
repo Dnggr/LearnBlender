@@ -82,7 +82,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above. Every step starts from its own view, and the reset button goes back to it.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
 - The hint of a failed check is left out when its object (`name`, or one of `names`) is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
-- The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson.
+- The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson. A project is the exception: see The project of level 1.
 - `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then shows it in the viewer, without numbers.
 - `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
 - `starter` is a file name inside `lessons/assets/<id>/`.
@@ -134,6 +134,14 @@ Blender coordinates, in metres:
 - Each side has a board that lies 0.04 deep in a frame of 0.1. The top and the underside are flat.
 - `build.json` has one group of faces for each crate (`blue`, `red`, `yellow`), and every shape has all three crates. The three groups are its `objects`, so a step outlines only the crates that are selected then. After Load starter file all three are, and the blue one is the active one. `loose` is the yellow crate while it follows the mouse, and `red_dragged` and `red_placed` are the red crate moved alone, for the part that shows it.
 - The steps end with `stack`, and the exercise asks for `pile`.
+
+## The project of level 1, 1-06
+
+- A project teaches nothing new. Its steps are the plan of the exercise itself, one screen for each stage, with what to measure and the lesson to go back to, and not every key. The keys are in the parts: a tap on a number plays how that object is made. So the finished steps pass the checks, and the solution script proves that no earlier step does.
+- There is no starter file. The grey cube of a new file, 2 m wide, becomes the `Big Crate`.
+- The Big Crate is 1.5 m, with its middle at (0, 0, 0.75). The `Crate` is 1 m, at (1.25, 0, 0.5). The `Small Crate` is 0.5 m, at (1.25, 0, 1.25) and turned 30 degrees. `Barrel 1` and `Barrel 2`, the barrel of 1-03, are at (-0.4, -1.15, 0.5) and (0.4, -1.15, 0.5), and the `Top Barrel` is at (0, 0, 2).
+- `build.json` has one group of faces for each object, all six as its `objects`. An object that is not made yet is folded to a point at the object it is copied from, or where it will stand. The objects are grey, because no lesson before this one gives an object a material.
+- For each wrong stack the solution script does what the hint of the first failed check says, and checks again, until all pass. A change to a hint needs the same change in `follow_hint`.
 
 ## Board, bookshelf and wall geometry for 2-05
 
@@ -335,6 +343,11 @@ What a tap does:
 - `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
 - `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
 - `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
+- `each` runs the rule in `check` on every object in `names`, with the other keys as its arguments, and names up to two problems. It keeps the list of checks short in a lesson with many objects.
+- `objects_named` is `object_exists` for several meshes at once. Its list is `wanted` and not `names`, because the hint of a check with `names` is left out while one of them is missing.
+- `own_meshes` fails for a linked copy, and calls the later one in the list the copy. `stands_on_grid` wants the underside at the height 0 of the world, unlike the rules above that compare two objects.
+- `sorted_into` wants exactly the named objects directly in the collection `into`, and each in no other collection. `all_shown` fails for an object that is hidden by its own eye or by its collection.
+- A barrel can stand against a crate: `stands_beside` with `max_turn` 45 leaves out how its sides run.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers
