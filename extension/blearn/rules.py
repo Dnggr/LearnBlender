@@ -1,10 +1,13 @@
 """Check rules. Each one looks at the scene and says whether the exercise is right.
 
 Rules only read. They never call an operator, switch mode or write to an object.
+The rules about the saved file, at the end, also read the folder of the open file. They
+never write there.
 """
 
 import itertools
 import math
+import os
 from collections.abc import Callable
 from contextlib import contextmanager
 from typing import NamedTuple
@@ -2700,3 +2703,163 @@ def _own_size(obj, bm) -> list[float]:
 def _close(found: list[float], wanted: list[float], tolerance: float) -> bool:
     # The small extra keeps a rounding error from failing a size exactly at the limit.
     return all(abs(a - b) <= tolerance + 1e-5 for a, b in zip(found, wanted, strict=True))
+
+
+# The rules about the saved file, for lesson 1-05.
+#
+# They read the name and folder of the open file, the names of the files beside it, and the
+# names of the objects in one of those files. They never save, write, rename or delete a
+# file, and they bring nothing from another file into this one.
+
+_NEVER_SAVED = "This file was never saved, so it has no name yet"
+
+
+def file_saved(context) -> Result:
+    """The open file must have been saved at least once, so that it has a name and a folder."""
+    return OK if context.blend_data.filepath else (False, _NEVER_SAVED)
+
+
+def file_unchanged(context) -> Result:
+    """The open file may have no changes that are not saved. A click on an object is a change too."""
+    path = context.blend_data.filepath
+    if not path:
+        return False, _NEVER_SAVED
+    if context.blend_data.is_dirty:
+        return False, f'"{_file_name(path)}" has changes that are not saved yet'
+    return OK
+
+
+def file_later_version(context, first: str) -> Result:
+    """The open file must be a later version of the file named `first`.
+
+    That is a file with another name that starts the same way and ends in .blend, as Save
+    Incremental makes it: "stack1.blend" for "stack.blend". Capital letters don't matter,
+    because they don't on every computer.
+    """
+    path = context.blend_data.filepath
+    if not path:
+        return False, _NEVER_SAVED
+    name = _file_name(path)
+    plain, start = name.casefold(), _without_ending(first)
+    if plain == first.casefold():
+        return False, f'The open file is "{name}". That is the first version, not the second'
+    if _is_backup(plain):
+        return False, f'The open file is "{name}". That is a backup file of Blender, not a version you saved yourself'
+    if plain.startswith(start.casefold()) and plain.endswith(".blend"):
+        return OK
+    return False, (
+        f'The open file is "{name}". The name of the second version must start with "{start}" '
+        f'and end in .blend, like "{start}1.blend"'
+    )
+
+
+def file_beside(context, file: str) -> Result:
+    """A file with this name must be in the folder of the open file. It may be the open file itself."""
+    path = context.blend_data.filepath
+    if not path:
+        return False, _NEVER_SAVED
+    return OK if _beside(path, file) else (False, _no_file_beside(path, file))
+
+
+def file_objects(context, file: str, has: list[str] | None = None, lacks: list[str] | None = None) -> Result:
+    """The file with this name, beside the open file, must hold the objects in `has` and none of those in `lacks`.
+
+    Only the names of its objects are read. The open file itself can't be looked at this
+    way, and what is on the screen may differ from what is on the disk.
+    """
+    path = context.blend_data.filepath
+    if not path:
+        return False, _NEVER_SAVED
+    found = _beside(path, file)
+    if not found:
+        return False, _no_file_beside(path, file)
+    name = _file_name(found)
+    if _same_file(found, path):
+        return False, f'"{name}" is the open file. Open your second version to have this checked'
+    objects = _objects_in(context, found)
+    if objects is None:
+        return False, f'"{name}" could not be read as a Blender file'
+    for wanted in has or []:
+        if wanted not in objects:
+            return False, f'"{name}" has no object named "{wanted}"'
+    for unwanted in lacks or []:
+        if unwanted in objects:
+            return False, f'"{name}" already has an object named "{unwanted}"'
+    return OK
+
+
+_FILE_RULES = {
+    "file_saved": file_saved,
+    "file_unchanged": file_unchanged,
+    "file_later_version": file_later_version,
+    "file_beside": file_beside,
+    "file_objects": file_objects,
+}
+RULES |= _FILE_RULES
+
+
+def no_file_to_judge(context, check: dict) -> bool:
+    """Whether a check about the file could not look at anything, so that its hint would be wrong advice.
+
+    That is every such check but file_saved while the file has no name, and file_objects
+    while its file is missing or is the open one.
+    """
+    rule = check["rule"]
+    if rule not in _FILE_RULES or rule == "file_saved":
+        return False
+    path = context.blend_data.filepath
+    if not path:
+        return True
+    if rule != "file_objects":
+        return False
+    found = _beside(path, check["file"])
+    return not found or _same_file(found, path)
+
+
+def _file_name(path: str) -> str:
+    return os.path.basename(path)
+
+
+def _same_file(one: str, other: str) -> bool:
+    return os.path.normcase(os.path.abspath(one)) == os.path.normcase(os.path.abspath(other))
+
+
+def _without_ending(name: str) -> str:
+    return name[: -len(".blend")] if name.casefold().endswith(".blend") else name
+
+
+def _is_backup(name: str) -> bool:
+    """Blender names the file before the last save "name.blend1"."""
+    start, dot, ending = name.rpartition(".")
+    return bool(dot) and ending.startswith("blend") and ending[len("blend") :].isdigit()
+
+
+def _beside(path: str, file: str) -> str:
+    """The path of the file with this name in the folder of `path`, or "". Capital letters don't matter."""
+    folder = os.path.dirname(path)
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return ""
+    for name in sorted(names):
+        if name.casefold() == file.casefold() and os.path.isfile(os.path.join(folder, name)):
+            return os.path.join(folder, name)
+    return ""
+
+
+def _no_file_beside(path: str, file: str) -> str:
+    folder = os.path.dirname(path)
+    return f'No file named "{file}" in the folder "{os.path.basename(folder) or folder}", where the open file is'
+
+
+def _objects_in(context, path: str) -> set[str] | None:
+    """The names of the objects in a Blender file, or None when it can't be read.
+
+    Blender lists the names without loading anything: nothing is asked for, so no object and
+    no library comes into the open file, and it does not count as a change.
+    """
+    try:
+        with context.blend_data.libraries.load(path) as (source, _target):
+            return set(source.objects)
+    except (OSError, ValueError, RuntimeError):
+        return None
