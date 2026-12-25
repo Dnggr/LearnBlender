@@ -72,8 +72,8 @@
     },
     {
       "id": "s9",
-      "text": "Look at the Properties editor at the right edge of the window. Click the Render icon near the top of its column. It looks like the back of a camera. Click the field beside Engine and choose Cycles. Blender has more than one way to make pictures, and only Cycles can bake.",
-      "menu": "Properties editor > Render tab > Engine > Cycles",
+      "text": "Look at the Properties editor at the right edge of the window. Click the Render icon near the top of its column. It looks like the back of a camera. Click the field beside Render Engine and choose Cycles. Blender has more than one way to make pictures, and only Cycles can bake.",
+      "menu": "Properties editor > Render tab > Render Engine > Cycles",
       "model": "nodes",
       "mode": "object"
     },
@@ -209,7 +209,7 @@
           "mode": "object"
         },
         {
-          "text": "In the Render tab, choose Cycles as the Engine.",
+          "text": "In the Render tab, choose Cycles as the Render Engine.",
           "keys": ["Click"]
         },
         {
@@ -243,7 +243,7 @@
   "mistakes": [
     {
       "problem": "There is no Bake part in the Render tab.",
-      "fix": "The Engine is still EEVEE. Only Cycles can bake. Click the field beside Engine at the top of the Render tab and choose Cycles."
+      "fix": "The Render Engine is still EEVEE. Only Cycles can bake. Click the field beside Render Engine at the top of the Render tab and choose Cycles."
     },
     {
       "problem": "Blender says: No active and selected image texture node found in material.",
@@ -346,8 +346,8 @@
   ],
   "hints": [
     "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
-    "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
-    "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press OK. Click the title of the node. In the Render tab, choose Cycles beside Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+    "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Render Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
+    "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press OK. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
   ],
   "cards": [
     {

@@ -1,0 +1,344 @@
+{
+  "id": "4-03-eevee-cycles",
+  "level": 4,
+  "order": 3,
+  "title": "EEVEE and Cycles: fast or true",
+  "manual": "https://docs.blender.org/manual/en/5.2/render/cycles/introduction.html",
+  "why": "Blender has two engines that make pictures. One is fast like a game, and the other is slow and true like a film. If you know what each does, you don't wait an hour for a test, and your best picture is not spoiled by a wrong shortcut.",
+  "goal": {
+    "model": "start",
+    "caption": "The same brazier in two engines. Only Cycles lets the embers light the bowl.",
+    "render": {
+      "file": "cycles.webp",
+      "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The lamps are weak here, so you can see the glow.",
+      "key": "N",
+      "menu": "World tab > Surface > Strength",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "In the Output tab, the printer, set Resolution X and Y to 1080. That makes a square picture.",
+      "menu": "Output tab > Format > Resolution",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Press Numpad 0 to look through the camera. Then press Z and choose Rendered. Look into the bowl. The embers are bright, but the iron right beside them is dark. A real fire would light it.",
+      "key": "Numpad 0, Z",
+      "menu": "Z > Rendered",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "eevee.webp",
+        "label": "The embers glow, but the inside of the bowl around them is dark"
+      }
+    },
+    {
+      "id": "s4",
+      "text": "Why? Open the Render tab in the Properties editor. Its icon looks like the back of a camera. The field Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: it is very fast, but it takes short cuts. One of them: a glowing surface gives no light to the things around it.",
+      "menu": "Render tab > Render Engine",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "eevee.webp",
+        "label": "The embers glow, but the inside of the bowl around them is dark"
+      }
+    },
+    {
+      "id": "s5",
+      "text": "Click the field beside Render Engine and choose Cycles. Cycles follows rays of light as they go from surface to surface, as in the real world. Now the embers light the bowl. The picture starts with a lot of grain. It gets cleaner while you wait.",
+      "menu": "Render tab > Render Engine > Cycles",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "noise.webp",
+        "label": "The inside of the bowl is orange now, but grain covers the whole picture"
+      }
+    },
+    {
+      "id": "s6",
+      "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096 samples, and that can take very long. In the Render tab, open Sampling and then Render. Set Max Samples to 128.",
+      "menu": "Render tab > Sampling > Render > Max Samples",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "samples.webp",
+        "label": "Much less grain. Only the dark parts still have some"
+      }
+    },
+    {
+      "id": "s7",
+      "text": "Look at Denoise, in the same place. It has a tick. Denoise finds the last grain and takes it out after the render. That is why 128 samples are enough for most pictures. Leave the tick on.",
+      "menu": "Render tab > Sampling > Render > Denoise",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "cycles.webp",
+        "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Render the picture. Cycles needs some seconds or minutes. The top of the window shows how many samples are done. Press Esc if you want to stop.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "cycles.webp",
+        "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Is it slow? Your graphics card is many times faster than your processor. Choose Edit > Preferences and click System. At the top, under Cycles Render Devices, click the kind that you have: OptiX for NVIDIA, HIP for AMD, oneAPI for Intel. Tick your card and close the window. Then choose GPU Compute beside Device in the Render tab. If your card is not in the list, stay with CPU. It gives the same picture.",
+      "menu": "Edit > Preferences > System",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "cycles.webp",
+        "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      }
+    },
+    {
+      "id": "s10",
+      "text": "EEVEE can do more, too. Set Render Engine back to EEVEE. In the Render tab, tick Raytracing. Now the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
+      "menu": "Render tab > Raytracing",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "raytracing.webp",
+        "label": "EEVEE with raytracing: a weak orange light around the embers"
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Use both. EEVEE is for work: placing lamps, testing, and long animations. Cycles is for the last picture, above all with glass, metal and glowing things. Set Render Engine back to Cycles.",
+      "menu": "Render tab > Render Engine > Cycles",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "cycles.webp",
+        "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      }
+    },
+    {
+      "id": "s12",
+      "text": "A shop wants its props without a background. Click Backdrop in the Outliner. Click the Object tab, the orange square, and open Visibility. Beside Show In, take the tick away from Renders. The backdrop stays in the viewport, but a render leaves it out.",
+      "menu": "Object tab > Visibility > Renders",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s13",
+      "text": "Now the background is black. In the Render tab, open Film and tick Transparent. Press F12. Small grey squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
+      "key": "F12",
+      "menu": "Render tab > Film > Transparent",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "transparent.webp",
+        "label": "The brazier alone, without floor and wall. The rest of the picture is empty"
+      }
+    },
+    {
+      "id": "s14",
+      "text": "A render is not saved by itself. The next one takes its place. In the window with the render, choose Image > Save As. Pick a folder, type a name and click Save As Image. The file is a .png. That kind keeps the empty parts empty. A .jpg makes them black.",
+      "key": "Shift + Alt + S",
+      "menu": "Image > Save As",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "transparent.webp",
+        "label": "The brazier alone, without floor and wall"
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "embers",
+      "label": "Embers",
+      "at": [0, 0.05, 0.84],
+      "models": ["start"],
+      "faces": ["embers"],
+      "how": "Their material glows: under Emission, Strength is above 0. In EEVEE a glowing surface is only bright itself. In Cycles it is a lamp, and it lights everything around it.",
+      "menu": "Material tab > Emission > Strength",
+      "step": "s3"
+    },
+    {
+      "id": "bowl",
+      "label": "Inside of the bowl",
+      "at": [0, 0.3049, 0.97],
+      "models": ["start"],
+      "faces": ["brazier"],
+      "how": "This is the place to compare the engines. It faces the embers and not the lamps, so nearly all its light comes from the glow. Cycles lights it, and EEVEE leaves it dark.",
+      "menu": "Render tab > Render Engine",
+      "step": "s5"
+    },
+    {
+      "id": "camera",
+      "label": "Camera",
+      "at": [2.126, -3.8272, 3.15],
+      "models": ["start"],
+      "faces": ["camera"],
+      "how": "It looks down into the bowl. Both engines use the same camera, the same lamps and the same materials. You can change the engine at any time.",
+      "key": "Numpad 0",
+      "menu": "View > Cameras > Active Camera",
+      "step": "s3"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The render takes forever.",
+      "fix": "Press Esc. Look at Max Samples in the Render tab, under Sampling > Render. It is 4096 in a new file. Set it to 128. If it is still slow, use your graphics card: see step 9."
+    },
+    {
+      "problem": "The picture has grain or blurry spots.",
+      "fix": "Grain: tick Denoise. Blurry spots: Denoise had too little to work with. Set Max Samples to 256 or 512."
+    },
+    {
+      "problem": "You changed Max Samples, but the viewport looks the same.",
+      "fix": "There are two parts under Sampling. Viewport is for the 3D view, and Render is for F12. For the picture you save, only Render counts."
+    },
+    {
+      "problem": "Device is grey, so you can't choose GPU Compute.",
+      "fix": "First choose your card in Edit > Preferences > System, under Cycles Render Devices. If it is not in the list, update the driver of the card. Or stay with CPU."
+    },
+    {
+      "problem": "The saved picture has a black background.",
+      "fix": "Transparent was off, or the file is a .jpg. Tick Transparent under Film, press F12 again and save it as a .png."
+    }
+  ],
+  "exercise": "A shop wants to sell your brazier. Make the picture for its page. Start with a new file: delete everything, load the starter file and set the Strength of the world to 0. The picture is 1200 x 1200, has no background and is made with Cycles, with 64 to 512 samples and Denoise. The lamps are too weak for a shop, so make the key light stronger. Save the Blender file. Then render, and save the picture as a .png in the same folder.",
+  "exerciseModel": "start",
+  "exerciseRender": {
+    "file": "shop.webp",
+    "label": "The brazier in bright light, without a background"
+  },
+  "starter": "starter.blend",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Brazier exists",
+      "name": "Brazier",
+      "mesh": true,
+      "shown": true,
+      "hint": "The brazier came with the starter file. If it is hidden, press Alt + H. If you renamed it, click it, press F2 and type Brazier. If it is gone, load the starter file again."
+    },
+    {
+      "rule": "camera_frames",
+      "label": "The whole brazier is on the picture and fills at least half of it",
+      "name": "Brazier",
+      "fills": [0.5, 0.95],
+      "hint": "Look through the camera with Numpad 0. The camera of the starter file stands right for a square picture. If you moved it, set its Location to 2, -3.6 and 3 and its Rotation to 60, 0 and 29. Focal Length is 85 mm."
+    },
+    {
+      "rule": "render_engine",
+      "label": "The render engine is Cycles",
+      "engine": "CYCLES",
+      "hint": "In the Render tab, click the field beside Render Engine and choose Cycles."
+    },
+    {
+      "rule": "render_samples",
+      "label": "Max Samples is 64 to 512",
+      "at_least": 64,
+      "at_most": 512,
+      "hint": "In the Render tab, open Sampling and then Render. Set Max Samples to 128. The part named Viewport is not the one for the picture."
+    },
+    {
+      "rule": "render_denoised",
+      "label": "Denoise is on",
+      "hint": "In the Render tab, open Sampling and then Render, and tick Denoise. You only see it when Render Engine is Cycles."
+    },
+    {
+      "rule": "light_bright",
+      "label": "The key light is strong enough for a shop picture",
+      "light": "Key",
+      "on": "Brazier",
+      "at_least": 0.5,
+      "at_most": 4,
+      "hint": "Click Key in the Outliner. In the Data tab, the green lamp, set Power to 150 W."
+    },
+    {
+      "rule": "hidden_in_render",
+      "label": "The backdrop is not in the render",
+      "name": "Backdrop",
+      "hint": "Click Backdrop in the Outliner. In the Object tab, the orange square, open Visibility and take the tick away from Renders. If you deleted it, load the starter file in a new file."
+    },
+    {
+      "rule": "render_transparent",
+      "label": "The background of the render is transparent",
+      "hint": "In the Render tab, open Film and tick Transparent."
+    },
+    {
+      "rule": "render_size",
+      "label": "The picture is 1200 x 1200",
+      "width": 1200,
+      "height": 1200,
+      "hint": "In the Output tab, the printer, set Resolution X and Y to 1200 and the percentage under them to 100."
+    },
+    {
+      "rule": "picture_saved",
+      "label": "The picture is saved beside the Blender file",
+      "width": 1200,
+      "height": 1200,
+      "transparent": true,
+      "hint": "First save the Blender file with Ctrl + S. Then press F12. In the window with the render, choose Image > Save As, go to the same folder and save it as a .png. Color must be RGBA, which it is in a new file. Then check again."
+    }
+  ],
+  "hints": [
+    "Every setting is in one of three tabs of the Properties editor: Render, Output or Object. Go through the steps again and stop at each one that the shop needs.",
+    "Render tab: the engine, the samples, Denoise and Transparent. Output tab: the size. Object tab: click Backdrop first, then look under Visibility. The light: click Key and look in the Data tab. Save the Blender file before the picture, so you know which folder to use.",
+    "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Under Film, tick Transparent. In the Output tab, set Resolution X and Y to 1200. Click Backdrop, and in the Object tab under Visibility take the tick away from Renders. Click Key, and in the Data tab set the Power of Key to 150 W. Press Ctrl + S and save the file. Press F12 and wait. In the window with the render, press Shift + Alt + S, go to the same folder and click Save As Image."
+  ],
+  "cards": [
+    {
+      "q": "Which engine is fast and works like a game engine?",
+      "a": "EEVEE"
+    },
+    {
+      "q": "Which engine follows the light as in the real world?",
+      "a": "Cycles"
+    },
+    {
+      "q": "Where do you choose the engine?",
+      "a": "Render tab, in the field Render Engine"
+    },
+    {
+      "q": "What do more samples do in Cycles?",
+      "a": "Less grain, but the render takes longer"
+    },
+    {
+      "q": "What does Denoise do?",
+      "a": "It takes the last grain out of the finished picture"
+    },
+    {
+      "q": "How does EEVEE get light from glowing things?",
+      "a": "Tick Raytracing in the Render tab"
+    },
+    {
+      "q": "How do you render without a background?",
+      "a": "Tick Transparent under Film, and leave the floor and the wall out of the render"
+    },
+    {
+      "q": "How do you leave one object out of the render only?",
+      "a": "Object tab > Visibility: take the tick away from Renders"
+    },
+    {
+      "q": "How do you save a render?",
+      "a": "Image > Save As in the window with the render"
+    },
+    {
+      "q": "Why a .png and not a .jpg?",
+      "a": "A .jpg can't keep empty parts, so they turn black"
+    }
+  ]
+}

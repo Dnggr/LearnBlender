@@ -407,7 +407,6 @@ def prove_facts():
     panel = inspect.getsource(cycles_ui.CYCLES_RENDER_PT_sampling_render)
     scene = bpy.context.scene.cycles.bl_rna.properties
     baking = bpy.types.BakeSettings.bl_rna.properties
-    engine = bpy.types.RenderSettings.bl_rna.properties["engine"]
     proofs = [
         expect("the panel", (cycles_ui.CYCLES_RENDER_PT_bake.bl_label, cycles_ui.CYCLES_RENDER_PT_bake.bl_context), ("Bake", "render")),
         expect("it is closed at first", "DEFAULT_CLOSED" in cycles_ui.CYCLES_RENDER_PT_bake.bl_options, True),
@@ -418,7 +417,8 @@ def prove_facts():
         # With Noise Threshold on, as it is in a new file, the panel calls the samples Max Samples.
         expect("the samples of a new file", (scene["samples"].default, scene["use_adaptive_sampling"].default), (4096, True)),
         expect("their label", 'col.prop(cscene, "samples", text="Max Samples")' in panel, True),
-        expect("the engine", engine.name, "Engine"),
+        # The panel gives the field another name than the setting has.
+        expect("the engine", 'text="Render Engine"' in inspect.getsource(bpy.types.RENDER_PT_context), True),
         expect("Save As", bpy.ops.image.save_as.get_rna_type().name, "Save As Image"),
     ]
     stool, _stone = build_starter()

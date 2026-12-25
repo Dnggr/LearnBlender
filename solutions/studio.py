@@ -195,12 +195,13 @@ def camera_shape(bm, matrix, lens: float = 50.0):
     _solid(bm, [*front, (0, 0, 0.02)], [(3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], matrix)
 
 
-def export_studio(path: Path, stages: dict, lamps: dict, paints: dict, extra: dict | None = None, camera: str | None = "camera"):
+def export_studio(path: Path, stages: dict, lamps: dict, paints: dict, extra: dict | None = None, camera: str | None = "camera", slots: dict | None = None):
     """Writes build.json: the brazier, the lamps and the camera, each an object, in every stage.
 
     `stages` maps the name of a shape to a function that builds the scene. `lamps` maps a group to the name of its
     light. A light or camera that is not in the scene yet is folded to a point at its middle. `paints` maps a group to
-    its color. `extra` maps a group to the name of one more mesh.
+    its color. `extra` maps a group to the name of one more mesh. `slots` maps a group to a material slot of the
+    brazier: those faces are a part of their own.
     """
     parts = {"brazier": "Brazier", **(extra or {}), **lamps, **({camera: "Camera"} if camera else {})}
     placed, build = {}, None
@@ -226,7 +227,12 @@ def export_studio(path: Path, stages: dict, lamps: dict, paints: dict, extra: di
                     lamp_shape(bm, matrix, obj.data.size if obj else 1.0)
             bm.verts.ensure_lookup_table()
             bm.faces.ensure_lookup_table()
+            bm.faces.index_update()
             groups[group] = list(range(first_face, len(bm.faces)))
+            if group == "brazier":
+                for name, slot in (slots or {}).items():
+                    groups[name] = [face.index for face in bm.faces if face.material_index == slot]
+                    groups[group] = [number for number in groups[group] if number not in groups[name]]
             fold = None if obj else Vector((0, 0, 0))
             points += [tuple(fold if fold is not None else vert.co) for vert in bm.verts[first_point:]]
         mesh = bpy.data.meshes.new("Studio")
@@ -240,7 +246,7 @@ def export_studio(path: Path, stages: dict, lamps: dict, paints: dict, extra: di
             common.fail(f"{shape} has other faces than the first shape")
         last = mesh
     colors = {group: {"color": color, "metallic": 0, "roughness": 0.6} for group, color in paints.items()}
-    common.export_build(path, last, placed, build[0], objects=list(parts), paints={shape: colors for shape in placed})
+    common.export_build(path, last, placed, build[0], objects=[group for group in parts if not slots or group != "brazier"], paints={shape: colors for shape in placed})
     return parts
 
 
