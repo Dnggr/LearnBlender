@@ -217,6 +217,15 @@ Blender coordinates, in metres:
 - Without a window Blender does not load its asset library, so the menu's operator can't find the group by its path there. The solution script and the tests link the group from the same file and give it to the same operator, `object.modifier_add_node_group`.
 - A field of that modifier is read with `modifier.properties.inputs.<identifier>.value`. The identifier comes from the node group's interface, looked up by the name the panel shows (`_array_value` in `rules.py`).
 - `build.json` holds the shapes `section`, `three`, `apart`, `metres`, `five`, `posts`, `applied`, `fence` and `column`. Every copy has its own vertices. A copy that a shape lacks is folded onto the middle line of the end it grows out of, and the fence or the column that a shape does not show onto one point.
+## The brazier of the level 2 project, 2-11
+
+A project teaches nothing new. Its steps are a plan: each is one stage, with its size, its tool and the lesson to go back to. Your turn asks for the same model, so unlike in a lesson the finished follow-along model passes. The solution script proves that every stage before it fails, and that braziers of other shapes pass.
+
+- There is no starter. The brazier grows out of a cylinder with 8 sides, radius 0.35 and depth 0.08. It ends 0.96 m wide and 1.08 m high, with 94 faces.
+- `build.json` has a shape for each stage: `disc`, `ring`, `stem`, `cone`, `cup`, `rim`, `hollow`, `cuts`, `knot`, `bevelled`, `floor` and `brazier`. `tube` and `pit` are halfway stages that only the parts show.
+- An end with eight corners is three faces in the mesh. Before the cuts the middle one is all of it, and the other two are folded on its sides.
+- The checks measure the shape and not how it was made: a foot, a slim stem and a hollow bowl, each in a range. They read the model as its modifiers show it (`modifiers: true` for the mesh rules), so half a brazier with a Mirror modifier passes like a whole one.
+- `not_from_lesson` lists 16 corners of the brazier that lesson 3-01 hands out. The solution script proves that this one fails.
 
 ## Build data
 
@@ -413,6 +422,8 @@ What a tap does:
 - `own_meshes` fails for a linked copy, and calls the later one in the list the copy. `stands_on_grid` wants the underside at the height 0 of the world, unlike the rules above that compare two objects.
 - `sorted_into` wants exactly the named objects directly in the collection `into`, and each in no other collection. `all_shown` fails for an object that is hidden by its own eye or by its collection.
 - A barrel can stand against a crate: `stands_beside` with `max_turn` 45 leaves out how its sides run.
+- `slim_stem`, `hollow_bowl`, `stands_on_ground`, `height_and_width`, `face_budget` and `one_piece` are for a prop that the learner shapes freely. `slim_stem` compares the area inside the outline at 60 heights, so legs, squares and circles are measured alike. `hollow_bowl` looks from above and asks whether the model is all the way round a place 0.1 m above the floor it sees there.
+- `no_ngons`, `no_doubled_vertices`, `no_intersecting_faces`, `no_holes`, `faces_outward` and `no_loose_parts` read the learner's mesh. With `modifiers` they read what the modifiers make of it.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers
