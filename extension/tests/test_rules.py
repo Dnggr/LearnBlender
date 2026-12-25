@@ -1425,16 +1425,26 @@ AT_AN_END = (
 )
 ONE_LINE = (
     "Only one line round the model is narrower than the parts above and below it. "
-    "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+    "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
+    "then scale one whole ring of faces"
 )
 LINES_APART = (
     "Some narrow lines have a wider line between them, so they don't make one ring. "
-    "Press Ctrl + Z, then scale one whole ring of faces"
+    "Press Ctrl + Z until those lines are as wide as before, then scale one whole ring of faces"
 )
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
     "Some points are not level with the points next to them, so the rings can't be measured. "
     "Press Ctrl + Z until the lines round the model are level again"
+)
+TURNED = (
+    "A ring is turned inside out. Its points went through the middle to the other side, so the "
+    "model is pinched above and below the ring. A minus sign before the number does that, as in "
+    "-0.5. Press Ctrl + Z until the pinch is gone, then scale the ring with a number between 0 and 1"
+)
+FLAT = (
+    "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+    "Press Ctrl + Z until it is round again"
 )
 WAIST = {2: 0.5, 3: 0.5}
 
@@ -1801,4 +1811,98 @@ class NarrowRingTests(unittest.TestCase):
             scenes.make_post(WAIST),
             lambda bm: bmesh.ops.duplicate(bm, geom=[*bm.verts, *bm.edges, *bm.faces]),
         )
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_ring_scaled_with_a_negative_number_is_turned_inside_out(self):
+        # S with -0.5: every point of the ring lands on the other side of the middle, so the
+        # faces above and below the ring cross there. The ring itself is as wide as with 0.5.
+        for times in (-0.25, -0.5, -0.75, -1, -2):
+            for what, loops in (
+                ("with Shift + Z", {2: times, 3: times}),
+                # Without it the two lines also change places in height.
+                ("with S alone", {2: (times, 0.5 - 0.1 * times), 3: (times, 0.5 + 0.1 * times)}),
+                ("another ring", {1: times, 2: times}),
+            ):
+                with self.subTest(times=times, what=what):
+                    scenes.reset()
+                    scenes.make_post(loops)
+                    self.assertEqual(self.rings(), (False, TURNED))
+                    self.assertEqual(self.rings(at_most=0.75), (False, TURNED))
+
+    def test_turned_inside_out_on_any_post(self):
+        for sides, cap in ((4, 1.0), (12, None), (32, None)):
+            with self.subTest(sides=sides, cap=cap):
+                scenes.reset()
+                scenes.make_post({2: -0.5, 3: -0.5}, cap=cap, sides=sides)
+                self.assertEqual(self.rings(), (False, TURNED))
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                post = scenes.make_post(
+                    {2: -0.5, 3: -0.5}, location=(4, -3, 2), rotation_z=turn, scale=(-2, 1.5, 1.2)
+                )
+                post.rotation_euler.x = math.radians(30)
+                bpy.context.view_layer.update()
+                self.assertEqual(self.rings(), (False, TURNED))
+
+    def test_one_line_turned_inside_out(self):
+        scenes.make_post({2: -0.5})
+        self.assertEqual(self.rings(), (False, TURNED))
+
+    def turn_the_ring(self, post, change):
+        def turn(bm):
+            for vert in bm.verts:
+                if 0.3 < vert.co.z < 0.7:
+                    vert.co.xy = change(vert.co.xy)
+
+        self.edit(post, turn)
+
+    def test_ring_turned_half_way_round_is_turned_inside_out(self):
+        # R, Z and 180 put every point where S with -1 puts it.
+        for degrees in (150, 180, 210):
+            with self.subTest(degrees):
+                scenes.reset()
+                turn = Matrix.Rotation(math.radians(degrees), 2)
+                self.turn_the_ring(scenes.make_post(WAIST), lambda place: turn @ place)
+                self.assertEqual(self.rings(), (False, TURNED))
+
+    def test_ring_mirrored_from_side_to_side_is_turned_inside_out(self):
+        # S, X and -1: the points at the two sides change places, and the faces there cross.
+        self.turn_the_ring(scenes.make_post(WAIST), lambda place: (-place.x, place.y))
+        self.assertEqual(self.rings(), (False, TURNED))
+
+    def test_ring_turned_a_little_ok(self):
+        for degrees in (10, 30, -30):
+            with self.subTest(degrees):
+                scenes.reset()
+                turn = Matrix.Rotation(math.radians(degrees), 2)
+                self.turn_the_ring(scenes.make_post(WAIST), lambda place: turn @ place)
+                self.assertEqual(self.rings(), (True, ""))
+
+    def test_post_cut_into_triangles_ok(self):
+        # The new edges run to the next upright line, a quarter of the way round a square post.
+        for sides in (4, 12):
+            with self.subTest(sides=sides):
+                scenes.reset()
+                post = scenes.make_post(WAIST, sides=sides)
+                self.edit(post, lambda bm: bmesh.ops.triangulate(bm, faces=bm.faces[:]))
+                self.assertEqual(self.rings(), (True, ""))
+
+    def test_ring_squeezed_flat_from_two_sides(self):
+        # S with 0.5, then S, X and 0: the ring is a sheet, as wide as before from the front.
+        for times in (0.0, 0.02, 0.05):
+            for turn in TURNS:
+                with self.subTest(times=times, turn=turn):
+                    scenes.reset()
+                    post = scenes.make_post(WAIST, rotation_z=turn, scale=(-2, 1.5, 1.2))
+                    self.turn_the_ring(post, lambda place: (place.x * times, place.y))
+                    self.assertEqual(self.rings(), (False, FLAT))
+
+    def test_oval_ring_ok(self):
+        self.turn_the_ring(scenes.make_post(WAIST), lambda place: (place.x * 0.5, place.y))
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_a_thin_post_is_not_squeezed_flat(self):
+        # A plank with a waist: every line round it is thin, so the ring is no thinner than the rest.
+        scenes.make_post(WAIST, scale=(1, 0.02, 1))
         self.assertEqual(self.rings(), (True, ""))
