@@ -9,6 +9,7 @@ import type { Hotspot } from "@/lib/lessons";
 import { spread } from "@/lib/spread";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
+import { markLook } from "./markLook";
 import ModeLabel from "./ModeLabel";
 import type { Look } from "./model";
 import { createStage, type Stage } from "./stage";
@@ -267,11 +268,6 @@ export default function Viewport({
       {ready &&
         hotspots.map((h, i) => {
           const selected = h.id === selectedId;
-          const look = selected
-            ? "size-[36px] bg-select text-base ring-2 ring-white"
-            : h.step === place
-              ? "size-[32px] bg-white text-sm ring-4 ring-white/40 group-hover:size-[36px]"
-              : "size-[24px] bg-fg text-xs ring-2 ring-black/50 group-hover:size-[28px]";
           return (
             <button
               key={h.id}
@@ -286,7 +282,7 @@ export default function Viewport({
               onClick={() => onSelect(h.id)}
               className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
             >
-              <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
+              <span className={`grid place-items-center rounded-full leading-none font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${markLook(selected, h.step === place)}`}>
                 {numbers?.[h.id] ?? i + 1}
               </span>
             </button>
