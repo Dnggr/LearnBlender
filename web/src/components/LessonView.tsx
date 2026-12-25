@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
+import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
 import { buildUrl, exerciseFrame, frameForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
@@ -43,6 +43,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const calm = useCalm();
   const text = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
+  /** when the learner last went to a screen, as `performance.now()` */
+  const wentAt = useRef(-Infinity);
   const { end, more } = useMoreBelow();
 
   const screen = screens[at];
@@ -67,6 +69,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   });
   /** whether an animation of the open part is on the picture; then a tap on that plays and pauses */
   const playing = open !== null && timeline !== null && player.status !== "done";
+  /** whether the numbers are on the model: there is a picture, and nothing plays on it */
+  const numbersShown = ready && (timeline === null || player.status === "done");
 
   const show = (index: number) => {
     const next = screens[index];
@@ -89,30 +93,37 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     // Safari gives a tapped button no focus, so then there is none to lose. The list gives its focus back by itself.
     const hadFocus = focused !== document.body && !focused.closest("dialog");
     flushSync(() => show(index));
+    wentAt.current = performance.now();
     saveStep(lesson.id, placeOf(screens[index]));
     text.current!.scrollTop = 0;
     // Back, or Next at the last screen, may be gone. What took its place gets the focus.
     if (hadFocus && document.activeElement === document.body) (fromBar ? bar.current!.querySelector<HTMLElement>("[data-forward]") : text.current)!.focus();
   };
 
-  /** Opens a part, which plays at once. The part that is open starts again. */
+  /**
+   * Opens a part, which plays at once. The part that is open starts again. The numbers are hidden while it plays, so
+   * when one of them had the focus, the part's text gets it. A part that is not made keeps its number on the model.
+   */
   const openPart = (id: string) => {
     const hotspot = lesson.hotspots.find((h) => h.id === id)!;
+    const fromNumber = lesson.hotspots.some((h) => document.activeElement?.id === dotId(h.id));
+    const made = buildTimeline(lesson, hotspot);
     flushSync(() => {
-      setOpen({ part: hotspot, timeline: buildTimeline(lesson, hotspot) });
+      setOpen({ part: hotspot, timeline: made });
       setChange(null);
       setCue(false);
     });
     saveTapped();
     text.current!.scrollTop = 0;
+    if (fromNumber && made) text.current!.focus({ preventScroll: true });
   };
 
-  /** Goes back to the step. The button that had the focus goes, and then the part's number gets it. */
+  /** Goes back to the step. The button that had the focus goes, and then the part's number gets it, as it does from the part's text. */
   const closePart = () => {
     const hadFocus = document.activeElement !== document.body;
     flushSync(() => setOpen(null));
     text.current!.scrollTop = 0;
-    if (!hadFocus || document.activeElement !== document.body) return;
+    if (!hadFocus || (document.activeElement !== document.body && document.activeElement !== text.current)) return;
     ((part && document.getElementById(dotId(part.id))) ?? text.current!).focus({ preventScroll: true });
   };
 
@@ -177,7 +188,12 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             // The same share on every screen, so the model keeps its size and place.
             className="min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-1 lg:flex-1"
           />
-          {cue && ready && spots.length > 0 && <p className="shrink-0 bg-head px-4 py-2 text-sm">Tap a number to see how that part is made.</p>}
+          {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
+          {cue && spots.length > 0 && (
+            <p className="shrink-0 bg-head px-4 py-2 text-sm">
+              <span className={numbersShown ? "" : "invisible"}>Tap a number to see how that part is made.</span>
+            </p>
+          )}
         </div>
         <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-panel beside:flex-[0_0_50%] lg:flex-[0_0_26rem]">
           {/* Said once for each screen and each action. */}
@@ -220,6 +236,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             onClose={closePart}
             onBack={() => goTo(at - 1)}
             onNext={() => goTo(at + 1)}
+            // On the last screen the way out takes the place of Next. The second tap of a double tap on Next is not for it.
+            onLeave={(e) => {
+              if (isSecondTap(wentAt.current, e.timeStamp)) e.preventDefault();
+            }}
           />
         </div>
       </div>

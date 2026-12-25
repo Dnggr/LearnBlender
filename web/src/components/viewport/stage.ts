@@ -21,7 +21,8 @@ export interface Stage {
   look(view: View, instant?: boolean): void;
   /**
    * Puts the camera part way (`mix`) between two views, for an animation. When the learner turns the model, their
-   * angle stays until the views are two different ones again. With reduced motion it jumps. Null ends the animation.
+   * angle stays until the views are two different ones again, and then the camera goes on from that angle. It does the
+   * same when they had turned it before the animation. With reduced motion it jumps. Null ends the animation.
    */
   turn(from: View | null, to?: View, mix?: number): void;
   /** Turns the camera slowly round the model, until the learner turns it. */
@@ -64,7 +65,7 @@ const VIEW_DIRS: Record<View, THREE.Vector3> = {
 
 /** The three.js side of the viewer. The padding of `host` is room the model stays out of. Throws if WebGL is unavailable. */
 export function createStage(host: HTMLElement, events: StageEvents): Stage {
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true }); // the stencil is for `objectOutline`
   const canvas = renderer.domElement;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(COLOR.background);
@@ -216,8 +217,9 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
           goHome(calm);
         }
       } else {
-        // Go on from the learner's angle instead of jumping.
-        if (!calm && before?.taken) ride[mix < 0.5 ? "from" : "to"] = currentPose();
+        // Go on from the learner's angle instead of jumping: they turned the model in the action before, or before the
+        // animation started.
+        if (!calm && (before ? before.taken : turned)) ride[mix < 0.5 ? "from" : "to"] = currentPose();
         glide = null;
         setTurned(false);
         setView(to);

@@ -71,7 +71,7 @@ class ExportBuildTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "build.json"
 
-    def export(self, shuffle=None, edges=None, verts=None):
+    def export(self, shuffle=None, edges=None, verts=None, by_modifier=None):
         """The bytes of a build with the groups `end`, `rest`, `cut` and `tip`."""
         mesh = make_box(shuffle)
         end = [face.index for face in mesh.polygons if near(face.center.x, 1)]
@@ -81,7 +81,7 @@ class ExportBuildTests(unittest.TestCase):
         if verts is None:
             verts = {"tip": [vert.index for vert in mesh.vertices if is_tip(vert)]}
         shapes = {"box": [tuple(vert.co) for vert in mesh.vertices]}
-        common.export_build(self.path, mesh, shapes, groups, edges, verts)
+        common.export_build(self.path, mesh, shapes, groups, edges, verts, by_modifier)
         return self.path.read_bytes()
 
     def refuses(self, message, action, *args, **kwargs):
@@ -104,6 +104,16 @@ class ExportBuildTests(unittest.TestCase):
     def test_no_new_keys_without_edge_and_vertex_groups(self):
         build = json.loads(self.export(edges={}, verts={}))
         self.assertEqual(sorted(build), ["faces", "groups", "shapes", "v"])
+
+    def test_writes_what_a_modifier_makes_only_when_told(self):
+        self.assertEqual(self.export(by_modifier={}), self.export())
+        self.assertNotIn("byModifier", json.loads(self.export()))
+        build = json.loads(self.export(by_modifier={"box": ["rest", "end"]}))
+        self.assertEqual(build["byModifier"], {"box": ["end", "rest"]})
+
+    def test_refuses_wrong_modifier_parts(self):
+        for wrong in ({"ball": ["end"]}, {"box": []}, {"box": ["cut"]}, {"box": ["end", "end"]}):
+            self.refuses("by_modifier of", self.export, by_modifier=wrong)
 
     def test_refuses_wrong_groups(self):
         self.refuses("edge group none is", self.export, edges={"none": []})
@@ -190,6 +200,138 @@ class ExportBuildTests(unittest.TestCase):
         self.refuses("group cut is not what", common.assert_group_selected, build, "cut", "box", mesh)
         self.refuses("no group nope", common.assert_group_selected, build, "nope", "box", mesh)
 
+    def halves(self, by_modifier=True):
+        """A build of the box with the groups `left` and `right`, where a modifier may make the left one."""
+        mesh = make_box()
+        groups = {
+            "left": [face.index for face in mesh.polygons if face.center.x < 0],
+            "right": [face.index for face in mesh.polygons if face.center.x > 0],
+        }
+        shapes = {"box": [tuple(vert.co) for vert in mesh.vertices]}
+        made = {"box": ["left"]} if by_modifier else None
+        common.export_build(self.path, mesh, shapes, groups, by_modifier=made)
+        return json.loads(self.path.read_text())
+
+    def right_half(self, mirror=True):
+        """The right half of the box, open towards the middle, as the active object."""
+        mesh = make_box()
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        left = [face for face in bm.faces if face.calc_center_median().x < 0]
+        bmesh.ops.delete(bm, geom=left, context="FACES")
+        bm.to_mesh(mesh)
+        bm.free()
+        half = bpy.context.view_layer.objects.active
+        if mirror:
+            half.modifiers.new("Mirror", "MIRROR")
+        bpy.context.view_layer.update()
+        return half
+
+    def test_proves_what_a_mirror_makes(self):
+        build = self.halves()
+        self.assertEqual(common.assert_modifier_faces(build, "box", self.right_half()), 5)
+
+    def test_refuses_modifier_parts_that_blender_does_not_make(self):
+        build = self.halves()
+        self.refuses("only in the build", common.assert_modifier_faces, build, "box", self.right_half(mirror=False))
+        # After Apply the other half is mesh.
+        half = self.right_half()
+        bpy.ops.object.modifier_apply(modifier="Mirror")
+        self.refuses("only in the build", common.assert_modifier_faces, build, "box", half)
+
+    def test_refuses_a_build_that_leaves_out_what_a_modifier_makes(self):
+        build = self.halves(by_modifier=False)
+        self.refuses("only made in Blender", common.assert_modifier_faces, build, "box", self.right_half())
+        half = self.right_half()
+        bpy.ops.object.modifier_apply(modifier="Mirror")
+        self.assertEqual(common.assert_modifier_faces(build, "box", half), 0)
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.refuses("Edit Mode", common.assert_modifier_faces, build, "box", half)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def add_cubes():
+    """Three cubes in a row, named Red, Blue and Yellow. Nothing is selected or active."""
+    common.reset_scene()
+    for number, name in enumerate(["Red", "Blue", "Yellow"]):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(2 * number, 0, 0.5))
+        bpy.context.object.name = name
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = None
+    return {"red": "Red", "blue": "Blue", "yellow": "Yellow"}
+
+
+def click(*names):
+    """Select these objects only. The last one is the active object, as with Shift + Click."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for name in names:
+        bpy.data.objects[name].select_set(True)
+        bpy.context.view_layer.objects.active = bpy.data.objects[name]
+
+
+class ObjectsTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "build.json"
+
+    refuses = ExportBuildTests.refuses
+
+    def export(self, objects, groups=None):
+        """Two boxes side by side as one mesh, with a group for each."""
+        common.reset_scene()
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        made = bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.translate(bm, verts=made["verts"], vec=(2, 0, 0))
+        bm.faces.sort(key=lambda face: face.calc_center_median().x > 1)
+        mesh = bpy.data.meshes.new("Boxes")
+        bm.to_mesh(mesh)
+        bm.free()
+        shapes = {"row": [tuple(vert.co) for vert in mesh.vertices]}
+        groups = groups or {"left": [0, 1, 2, 3, 4, 5], "right": [6, 7, 8, 9, 10, 11]}
+        common.export_build(self.path, mesh, shapes, groups, objects=objects)
+        return json.loads(self.path.read_bytes())
+
+    def test_writes_the_objects_in_the_order_given(self):
+        self.assertEqual(self.export(["right", "left"])["objects"], ["right", "left"])
+        self.assertEqual(self.export(["left"])["objects"], ["left"])
+
+    def test_no_new_key_without_objects(self):
+        for objects in (None, []):
+            self.assertEqual(sorted(self.export(objects)), ["faces", "groups", "shapes", "v"])
+
+    def test_refuses_objects_that_are_not_groups_of_their_own(self):
+        self.refuses("expected different names", self.export, ["left", "middle"])
+        self.refuses("expected different names", self.export, ["left", "left"])
+        halves = {"left": [0, 1, 2], "rest": [3, 4, 5], "right": [6, 7, 8, 9, 10, 11]}
+        self.assertEqual(self.export(["right"], halves)["objects"], ["right"])
+        self.refuses(r"objects \['left'\] share vertices", self.export, ["left", "right"], halves)
+
+    def test_proves_what_a_step_selects(self):
+        names = add_cubes()
+        self.assertIn("[]", common.assert_objects_selected({"id": "s1"}, names))
+        self.assertIn("[]", common.assert_objects_selected({"select": []}, names))
+        click("Red", "Yellow")
+        line = common.assert_objects_selected({"select": ["yellow", "red"], "active": "yellow"}, names, "step s2")
+        self.assertEqual(line, "step s2 selects what is selected in Blender: ['red', 'yellow'], active yellow")
+        self.refuses("step s2 selects .*'blue'", common.assert_objects_selected, {"select": ["blue"]}, names, "step s2")
+        self.refuses("with red active", common.assert_objects_selected, {"select": ["red", "yellow"], "active": "red"}, names)
+        self.refuses("with None active", common.assert_objects_selected, {"select": ["red", "yellow"]}, names)
+
+    def test_an_active_object_that_is_not_selected_has_no_lighter_outline(self):
+        names = add_cubes()
+        click("Red", "Blue")
+        bpy.data.objects["Blue"].select_set(False)
+        common.assert_objects_selected({"select": ["red"]}, names)
+        self.refuses("active", common.assert_objects_selected, {"select": ["red"], "active": "blue"}, names)
+
+    def test_a_deleted_object_is_not_selected(self):
+        names = add_cubes()
+        click("Blue")
+        bpy.ops.object.delete()
+        common.assert_objects_selected({"select": []}, names)
+        self.refuses("'blue'", common.assert_objects_selected, {"select": ["blue"], "active": "blue"}, names)
 
 if __name__ == "__main__":
     unittest.main()

@@ -52,6 +52,8 @@ def export_build(
     groups: dict,
     edge_groups: dict | None = None,
     vertex_groups: dict | None = None,
+    by_modifier: dict | None = None,
+    objects: list | None = None,
 ):
     """Write the build.json that the site draws: the faces of `mesh`, and named shapes and groups.
 
@@ -62,6 +64,16 @@ def export_build(
     `mesh`. They may overlap and leave parts out. A name can be used only once among all
     the groups. An edge is written as its two vertices, so the order in which Blender
     keeps the edges doesn't matter. Sort the vertices first, as for the faces.
+
+    `by_modifier` maps the name of a shape to the groups of faces that a modifier makes
+    in it, such as the other half behind a Mirror modifier. The site draws them without
+    lines and points in Edit Mode. Leave out a shape in which they are mesh, as after
+    Apply. Prove each shape with assert_modifier_faces.
+
+    `objects` is for a model of several objects, joined into `mesh`: the names of the groups
+    that are one object each. In Object Mode the site then draws the outline round the
+    objects a step selects, and not round the whole model. An object shares no vertex with
+    faces outside it. Prove what a step selects with `assert_objects_selected`.
     """
     edge_groups, vertex_groups = edge_groups or {}, vertex_groups or {}
     names = [*groups, *edge_groups, *vertex_groups]
@@ -94,6 +106,27 @@ def export_build(
     if vertex_groups:
         numbers = _grouped("vertex", vertex_groups, range(len(mesh.vertices)))
         build["vertexGroups"] = {name: sorted(verts) for name, verts in numbers.items()}
+    for shape, made in (by_modifier or {}).items():
+        unknown = sorted(set(made) - set(groups))
+        if shape not in shapes or not made or unknown or len(set(made)) != len(made):
+            fail(
+                f"by_modifier of {shape} is {list(made)}, "
+                "expected different groups of faces, for a shape that is exported"
+            )
+        build.setdefault("byModifier", {})[shape] = sorted(made)
+    if objects:
+        wrong = [name for name in objects if name not in groups]
+        if wrong or len(set(objects)) != len(objects):
+            fail(f"objects is {objects}, expected different names of groups of faces")
+        users = {}
+        for name, faces in groups.items():
+            for face in faces:
+                for vertex in mesh.polygons[face].vertices:
+                    users.setdefault(vertex, set()).add(name)
+        joined = sorted({name for names in users.values() if len(names) > 1 for name in names if name in objects})
+        if joined:
+            fail(f"objects {joined} share vertices with faces of another group")
+        build["objects"] = list(objects)
     in_faces = {key for face in mesh.polygons for key in face.edge_keys}
     for name, edges in build.get("edgeGroups", {}).items():
         loose = [edge for edge in edges if tuple(edge) not in in_faces]
@@ -134,6 +167,47 @@ def assert_shape_matches(build: dict, shape: str, mesh) -> int:
             f"  only in the shape: {sorted(extra)}\n  only in Blender: {sorted(missing)}"
         )
     return len(drawn)
+
+
+def _drawn_faces(build: dict, shape: str, numbers) -> set:
+    """The corners of each of these faces that has an area in the shape."""
+    flat = build["shapes"][shape]
+    points = [Vector(flat[start : start + 3]) for start in range(0, len(flat), 3)]
+    found = set()
+    for number in numbers:
+        first, *rest = (points[index] for index in build["faces"][number])
+        normal = sum(((a - first).cross(b - first) for a, b in zip(rest, rest[1:])), Vector((0, 0, 0)))
+        if normal.length / 2 > 1e-8:
+            found.add(_face_corners(points[index] for index in build["faces"][number]))
+    return found
+
+
+def assert_modifier_faces(build: dict, shape: str, obj) -> int:
+    """What the build says a modifier makes in a shape must be what `obj`'s modifiers add. Returns how many faces.
+
+    `obj` has the shape. The faces that Blender shows of it and that are not in its
+    own mesh are the ones its modifiers make. They are compared by position, with the
+    faces of the shape's groups in `byModifier` that have an area. A shape without an
+    entry must show the mesh as it is, as an object without modifiers does.
+    """
+    if obj.data.is_editmode:
+        fail(f"{obj.name} is in Edit Mode, so its mesh is not up to date")
+    shown = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    own, made = (
+        {_face_corners(mesh.vertices[index].co for index in face.vertices) for face in mesh.polygons}
+        for mesh in (obj.data, shown)
+    )
+    bpy.data.meshes.remove(shown)
+    made -= own
+    names = build.get("byModifier", {}).get(shape, [])
+    said = _drawn_faces(build, shape, [face for name in names for face in build["groups"][name]])
+    if said != made:
+        fail(
+            f"byModifier is not what the modifiers make on {shape}\n"
+            f"  only in the build: {sorted(said - made)}\n"
+            f"  only made in Blender: {sorted(made - said)}"
+        )
+    return len(said)
 
 
 def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
@@ -183,6 +257,27 @@ def assert_group_selected(build: dict, name: str, shape: str, mesh) -> int:
             f"  only selected in Blender: {sorted(selected - grouped)}"
         )
     return len(grouped)
+
+
+def assert_objects_selected(shown: dict, names: dict, what: str = "it") -> str:
+    """A step or an action must select exactly the objects that are selected in Blender now.
+
+    `shown` is the step or action of the lesson, with `select` and maybe `active`. `names`
+    maps each object of the build to the name of its Blender object. One that is not in the
+    scene, because it was deleted or not added yet, is not selected. `active` is the active
+    object only while that is selected: Blender draws the lighter outline only then.
+    Returns a summary line.
+    """
+    scene = bpy.context.view_layer.objects
+    selected = [group for group, name in names.items() if name in scene and scene[name].select_get()]
+    active = next((group for group in selected if scene[names[group]] == scene.active), None)
+    wanted = (sorted(shown.get("select", [])), shown.get("active"))
+    if wanted != (sorted(selected), active):
+        fail(
+            f"{what} selects {wanted[0]} with {wanted[1]} active, "
+            f"and in Blender {sorted(selected)} are selected with {active} active"
+        )
+    return f"{what} selects what is selected in Blender: {sorted(selected)}, active {active}"
 
 
 def _selected(mesh) -> list[int]:

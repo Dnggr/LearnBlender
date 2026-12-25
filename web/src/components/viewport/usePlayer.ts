@@ -16,8 +16,11 @@ export interface Player extends PlayerState {
   play(): void;
   /** Keeps the picture as it is. */
   pause(): void;
-  /** Goes to a time on the timeline and stays there. */
-  seek(seconds: number): void;
+  /**
+   * Goes to a time on the timeline and stays there. At the end it is done, as if it had played to there. While the
+   * learner holds the bar (`held`) it only waits there, so the bar is not taken from under the finger.
+   */
+  seek(seconds: number, held?: boolean): void;
   /** Plays from the start. */
   replay(): void;
   /** Calls the listener now and at every change of time, until the returned function is called. */
@@ -108,10 +111,10 @@ export function createPlayer(timeline: Timeline, { repeats, inSteps }: PlayerOpt
       stop();
       update("paused");
     },
-    seek(seconds: number) {
+    seek(seconds: number, held = false) {
       stop();
       clock = Math.min(timeline.duration, Math.max(0, seconds));
-      update("paused");
+      update(clock === timeline.duration && !held ? "done" : "paused");
     },
     replay: () => start(0),
     /** Asks for no more frames. */

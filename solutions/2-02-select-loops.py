@@ -58,11 +58,21 @@ AT_AN_END = (
 )
 ONE_LINE = (
     "Only one line round the model is narrower than the parts above and below it. "
-    "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+    "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
+    "then scale one whole ring of faces"
 )
 LINES_APART = (
     "Some narrow lines have a wider line between them, so they don't make one ring. "
-    "Press Ctrl + Z, then scale one whole ring of faces"
+    "Press Ctrl + Z until those lines are as wide as before, then scale one whole ring of faces"
+)
+TURNED = (
+    "A ring is turned inside out. Its points went through the middle to the other side, so the "
+    "model is pinched above and below the ring. A minus sign before the number does that, as in "
+    "-0.5. Press Ctrl + Z until the pinch is gone, then scale the ring with a number between 0 and 1"
+)
+FLAT = (
+    "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+    "Press Ctrl + Z until it is round again"
 )
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
@@ -900,8 +910,16 @@ def undo_all():
     def is_straight(obj):
         lines = rings_of(obj)
         cap = [vert.co.to_2d().length for vert in obj.data.vertices[cap_vert(0, 0) :]]
-        return lines == [([height], [radius]) for height, radius in straight] and all(
-            abs(found - wanted) < 1e-4 for found, wanted in zip(cap, caps, strict=True)
+        # The radius alone can't tell: S with -1 leaves every point as far out, on the other side.
+        on_its_side = all(
+            abs(obj.data.vertices[post_vert(loop, side)].co.x - RADIUS * math.cos(2 * math.pi * side / SIDES)) < 1e-4
+            for loop in range(len(LOOPS))
+            for side in range(SIDES)
+        )
+        return (
+            on_its_side
+            and lines == [([height], [radius]) for height, radius in straight]
+            and all(abs(found - wanted) < 1e-4 for found, wanted in zip(cap, caps, strict=True))
         )
 
     obj, times = bpy.context.view_layer.objects.active, 0
@@ -989,6 +1007,12 @@ def wrong_nothing_selected(obj):
     scale(WAIST)
 
 
+def wrong_flat(obj):
+    """The ring scaled as asked, then S, X and 0, which squeezes it to a sheet."""
+    make_waist(obj)
+    scale(0, "X")
+
+
 def waist(times=WAIST, lock="Shift + Z", ring=MIDDLE_RING):
     return lambda obj: make_waist(obj, times, lock, ring)
 
@@ -1015,6 +1039,11 @@ WRONG = {
     "ring scaled with 0.04": (waist(0.04), SHUT),
     "ring scaled with 0": (waist(0, None), SHUT),
     "ring scaled with 0 and Shift + Z": (waist(0), SHUT),
+    "ring scaled with -0.5": (waist(-0.5), TURNED),
+    "ring scaled with -0.5, without Shift + Z": (waist(-0.5, None), TURNED),
+    "ring scaled with -1": (waist(-1), TURNED),
+    "ring scaled with -0.04": (waist(-0.04), TURNED),
+    "ring scaled with 0.5, then with X and 0": (wrong_flat, FLAT),
     "ring scaled with Z instead of Shift + Z": (waist(WAIST, "Z"), NO_RING),
     "ring scaled with X instead of Shift + Z": (waist(WAIST, "X"), LOPSIDED),
     "top ring scaled": (waist(ring=TOP_RING), AT_AN_END),

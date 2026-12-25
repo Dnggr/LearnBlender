@@ -27,6 +27,11 @@ def mesh_rule_results():
         "sunken_panels": rules.sunken_panels(bpy.context, NAME, count=3),
         "panel_depth": rules.panel_depth(bpy.context, NAME, depth=0.06),
         "no_crossed_faces": rules.no_crossed_faces(bpy.context, NAME),
+        "top_parts with modifiers": rules.top_parts(bpy.context, NAME, count=4, modifiers=True),
+        "mirror_modifier": rules.mirror_modifier(bpy.context, NAME),
+        "mirror_one_side": rules.mirror_one_side(bpy.context, NAME),
+        "mirror_joined": rules.mirror_joined(bpy.context, NAME),
+        "mirror_no_inner_faces": rules.mirror_no_inner_faces(bpy.context, NAME),
         "face_count": rules.face_count(bpy.context, NAME, count=6),
         "top_slope": rules.top_slope(bpy.context, NAME, drop=0.8, low=0.2),
         "no_intersecting_faces": rules.no_intersecting_faces(bpy.context, NAME),
@@ -35,6 +40,10 @@ def mesh_rule_results():
         "box_shape": rules.box_shape(bpy.context, NAME, size=[1, 1, 1]),
         "alike_objects": rules.alike_objects(bpy.context, NAME, count=2),
         "stands_free": rules.stands_free(bpy.context, NAME),
+        "material_on_faces": rules.material_on_faces(bpy.context, NAME),
+        "material_texture": rules.material_texture(bpy.context, NAME),
+        "material_ramp": rules.material_ramp(bpy.context, NAME),
+        "material_setting": rules.material_setting(bpy.context, NAME, setting="Metallic", at_most=0.1),
         "narrow_rings": rules.narrow_rings(bpy.context, NAME, count=1),
     }
 
@@ -83,6 +92,10 @@ class RuleTests(unittest.TestCase):
                 "sunken_panels": rules.sunken_panels,
                 "panel_depth": rules.panel_depth,
                 "no_crossed_faces": rules.no_crossed_faces,
+                "mirror_modifier": rules.mirror_modifier,
+                "mirror_one_side": rules.mirror_one_side,
+                "mirror_joined": rules.mirror_joined,
+                "mirror_no_inner_faces": rules.mirror_no_inner_faces,
                 "face_count": rules.face_count,
                 "top_slope": rules.top_slope,
                 "no_intersecting_faces": rules.no_intersecting_faces,
@@ -92,6 +105,10 @@ class RuleTests(unittest.TestCase):
                 "alike_objects": rules.alike_objects,
                 "stands_free": rules.stands_free,
                 "nothing_else": rules.nothing_else,
+                "material_on_faces": rules.material_on_faces,
+                "material_texture": rules.material_texture,
+                "material_ramp": rules.material_ramp,
+                "material_setting": rules.material_setting,
                 "narrow_rings": rules.narrow_rings,
             },
         )
@@ -477,6 +494,49 @@ class RuleTests(unittest.TestCase):
                 scenes.make_battlements(WALL_CUTS, raised, heights=dict.fromkeys(raised, height))
                 self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.1), expected)
                 self.assertEqual(rules.top_parts(bpy.context, "Wall", 4), (True, ""))
+
+    def test_top_parts_min_height_ignores_slanted_tips(self):
+        """A tip that slopes belongs to its own part. It is not the next level down."""
+        high = (False, "The parts at the top rise only 0.20 m, needs at least 0.3 m")
+        for drop in (0.02, 0.05, 0.1, 0.19):
+            for lines in (0, 3):  # lines across a slanted top make faces that don't touch the highest edge
+                for turn in TURNS:
+                    with self.subTest((drop, lines, turn)):
+                        scenes.reset()
+                        wall = scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6), rotation_z=turn)
+                        bm = bmesh.new()
+                        bm.from_mesh(wall.data)
+                        for vert in bm.verts:
+                            if vert.co.z > 1 and any(abs(vert.co.x - x) < 1e-4 for x in WALL_CUTS[1::2]):
+                                vert.co.z -= drop
+                        across = [
+                            edge
+                            for edge in bm.edges
+                            if all(vert.co.z > 0.905 for vert in edge.verts)
+                            and abs(edge.verts[0].co.x - edge.verts[1].co.x) > 0.1
+                        ]
+                        self.assertEqual(len(across), 8)
+                        if lines:
+                            bmesh.ops.subdivide_edges(bm, edges=across, cuts=lines)
+                        bm.to_mesh(wall.data)
+                        bm.free()
+                        self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.2), (True, ""))
+                        self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.3), high)
+
+    def test_top_parts_min_height_measures_a_zigzag(self):
+        """Ridges with only slopes between them rise as far as the valleys are deep."""
+        for depth, expected in (
+            (0.05, (False, "The parts at the top rise only 0.05 m, needs at least 0.1 m")),
+            (0.2, (True, "")),
+        ):
+            with self.subTest(depth):
+                scenes.reset()
+                wall = scenes.make_battlements(WALL_CUTS, ())
+                for vert in wall.data.vertices:
+                    if vert.co.z > 0.5 and any(abs(vert.co.x - x) < 1e-4 for x in WALL_CUTS[1::2]):
+                        vert.co.z -= depth
+                wall.data.update()
+                self.assertEqual(rules.top_parts(bpy.context, "Wall", 4, min_height=0.1), expected)
 
     def test_top_parts_ignore_loose_vertices(self):
         mesh = scenes.make_battlements(WALL_CUTS, (0, 2, 4, 6)).data
@@ -871,6 +931,424 @@ class SunkenPanelTests(unittest.TestCase):
         scenes.reset()
         scenes.make_board(depth=0)  # its walls have no area
         self.assertEqual(rules.no_crossed_faces(bpy.context, "Board"), (True, ""))
+
+
+HALF = "Half"
+NO_MIRROR = '"Half" has no Mirror modifier'
+BOTH_SIDES = 'Parts of "Half" lie on both sides of the middle, but only one half should be modelled'
+CLOSED = '"Half" is closed all round, but a half needs an open side in the middle'
+CLOSED_IN_MIDDLE = '"Half" is closed in the middle, but a half needs its open side there'
+GAP = 'The open side of "Half" does not reach the middle, so there is a gap between the two halves'
+OVERLAP = 'The open side of "Half" lies past the middle, so the two halves overlap'
+PARTLY = (
+    'The open side of "Half" has points that are not in the middle, '
+    "or a face next to it is missing"
+)
+INNER = 'At least one face of "Half" lies flat in the middle, hidden between the two halves'
+
+
+class MirrorTests(unittest.TestCase):
+    """A half with a Mirror modifier, as lesson 2-07 asks for."""
+
+    def setUp(self):
+        scenes.reset()
+
+    def results(self, **options):
+        axis = {key: value for key, value in options.items() if key == "axis"}
+        return {
+            "modifier": rules.mirror_modifier(bpy.context, HALF, **axis),
+            "one_side": rules.mirror_one_side(bpy.context, HALF, **options),
+            "joined": rules.mirror_joined(bpy.context, HALF, **options),
+            "inner": rules.mirror_no_inner_faces(bpy.context, HALF, **options),
+        }
+
+    def failures(self, **options):
+        return {rule: detail for rule, (passed, detail) in self.results(**options).items() if not passed}
+
+    def parts(self, count, **options):
+        return rules.top_parts(bpy.context, HALF, count=count, modifiers=True, **options)
+
+    def move(self, obj, pick, offset):
+        for vert in obj.data.vertices:
+            if pick(vert.co):
+                vert.co.x += offset
+        obj.data.update()
+        bpy.context.view_layer.update()
+
+    def test_half_ok(self):
+        for side in (1, -1):
+            for raised in ((), (0,), (2,), (0, 2)):
+                with self.subTest(side=side, raised=raised):
+                    scenes.reset()
+                    scenes.make_half(raised, side=side)
+                    self.assertEqual(self.failures(), {})
+
+    def test_half_ok_wherever_it_stands(self):
+        for scale in ((1, 1, 1), (3, 0.5, 2), (-1, 1, 1), (0.01, 0.01, 0.01)):
+            for turn in TURNS:
+                with self.subTest(scale=scale, turn=turn):
+                    scenes.reset()
+                    obj = scenes.make_half((0, 2), location=(3, -2, 1.5), rotation_z=turn)
+                    obj.rotation_euler.x = turn / 2
+                    obj.scale = scale
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.failures(), {})
+
+    def test_other_axes(self):
+        obj = scenes.make_half(axis="Y")
+        obj.data.transform(Matrix.Rotation(1.5707963267948966, 4, "Z"))  # the open side now faces y
+        self.assertEqual(self.failures(axis="Y"), {})
+        self.assertEqual(
+            self.failures(axis="X"),
+            {
+                "modifier": "The Mirror modifier mirrors along Y, needs X only. "
+                "In its row called Axis, click the letters until only X is highlighted",
+                "one_side": BOTH_SIDES,
+                "joined": OVERLAP,
+            },
+        )
+        self.assertEqual(self.failures(axis="y"), {})
+        obj.modifiers[0].use_axis = (True, True, False)
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF, axis="XY"), (True, ""))
+        self.assertEqual(
+            rules.mirror_modifier(bpy.context, HALF, axis="Y"),
+            (False, "The Mirror modifier mirrors along X and Y, needs Y only. "
+                "In its row called Axis, click the letters until only Y is highlighted"),
+        )
+        self.assertEqual(
+            rules.mirror_modifier(bpy.context, HALF, axis="XZ"),
+            (False, "The Mirror modifier mirrors along X and Y, needs X and Z only. "
+                "In its row called Axis, click the letters until only X and Z are highlighted"),
+        )
+
+    def test_mirror_modifier_missing_or_doubled(self):
+        obj = scenes.make_half(axis=None)
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (False, NO_MIRROR))
+        obj.modifiers.new("Bevel", "BEVEL")
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (False, NO_MIRROR))
+        obj.modifiers.new("Mirror", "MIRROR")
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (True, ""))
+        obj.modifiers.new("Mirror", "MIRROR")
+        self.assertEqual(
+            rules.mirror_modifier(bpy.context, HALF),
+            (
+                False,
+                '"Half" has 2 Mirror modifiers, needs 1. '
+                "Click the X in the top row of a panel you don't need",
+            ),
+        )
+
+    def test_mirror_modifier_axis(self):
+        obj = scenes.make_half()
+        for axes, found in (
+            ((False, True, False), "Y"),
+            ((False, False, True), "Z"),
+            ((True, True, False), "X and Y"),
+            ((True, True, True), "X and Y and Z"),
+            ((False, False, False), "no axis"),
+        ):
+            with self.subTest(found):
+                obj.modifiers[0].use_axis = axes
+                self.assertEqual(
+                    rules.mirror_modifier(bpy.context, HALF),
+                    (False, f"The Mirror modifier mirrors along {found}, needs X only. "
+                "In its row called Axis, click the letters until only X is highlighted"),
+                )
+
+    def test_mirror_modifier_settings(self):
+        target = scenes.add_object("Empty")
+        for setting, value, detail in (
+            ("show_viewport", False, "The Mirror modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel"),
+            ("show_in_editmode", False, "The Mirror modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"),
+            (
+                "mirror_object",
+                target,
+                'The Mirror modifier has a Mirror Object, "Empty". '
+                'Clear that field, so the middle is at the origin of "Half"',
+            ),
+            (
+                "use_bisect_axis",
+                (True, False, False),
+                "Bisect is on in the Mirror modifier. Switch it off, so nothing is cut away",
+            ),
+            (
+                "use_mirror_merge",
+                False,
+                "Merge is off in the Mirror modifier, so the two halves touch but are not joined. "
+                "Tick Merge in its panel",
+            ),
+            (
+                "merge_threshold",
+                0.5,
+                "The number beside Merge in the Mirror panel is 0.5 m. "
+                "Set it to 0.001 m, so only the points in the middle are joined",
+            ),
+        ):
+            with self.subTest(setting):
+                obj = scenes.make_half(name=HALF)
+                setattr(obj.modifiers[0], setting, value)
+                self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (False, detail))
+                bpy.data.objects.remove(obj)
+
+    def test_mirror_modifier_allows_what_changes_nothing(self):
+        mirror = scenes.make_half().modifiers[0]
+        mirror.use_clip = True
+        mirror.show_render = False
+        mirror.show_on_cage = True
+        mirror.use_bisect_axis = (False, True, True)  # only cuts along an axis that is mirrored
+        mirror.use_bisect_flip_axis = (True, False, False)
+        mirror.merge_threshold = 0.01
+        self.assertEqual(rules.mirror_modifier(bpy.context, HALF), (True, ""))
+
+    def test_one_side(self):
+        obj = scenes.make_half()
+        self.move(obj, lambda co: co.x > 0.5 and co.z > 0.5, -0.7)
+        self.assertEqual(rules.mirror_one_side(bpy.context, HALF), (False, BOTH_SIDES))
+        self.assertEqual(rules.mirror_one_side(bpy.context, HALF, axis="Y"), (False, BOTH_SIDES))
+        self.assertEqual(rules.mirror_one_side(bpy.context, HALF, axis="Z"), (True, ""))
+
+    def test_one_side_tolerance_and_loose_points(self):
+        obj = scenes.make_half()
+        self.move(obj, lambda co: co.x < 0.001, -0.0004)
+        self.assertEqual(self.failures(), {})
+        self.move(obj, lambda co: co.x < 0.001, -0.0002)
+        self.assertEqual(self.failures(), {"one_side": BOTH_SIDES, "joined": OVERLAP})
+        self.assertEqual(self.failures(tolerance=0.002), {})
+        scenes.reset()
+        mesh = scenes.make_half().data
+        mesh.vertices.add(1)
+        mesh.vertices[-1].co = (-2, 0, 0)
+        self.assertEqual(self.failures(), {})
+
+    def test_whole_model_is_not_a_half(self):
+        scenes.make_table(name=HALF)
+        self.assertEqual(
+            self.failures(), {"modifier": NO_MIRROR, "one_side": BOTH_SIDES, "joined": CLOSED}
+        )
+        scenes.reset()
+        obj = scenes.make_half((0, 2))
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier="Mirror")
+        self.assertEqual(
+            self.failures(), {"modifier": NO_MIRROR, "one_side": BOTH_SIDES, "joined": CLOSED}
+        )
+        # A new mirror on a whole model doubles it, and nothing shows that.
+        obj.modifiers.new("Mirror", "MIRROR")
+        self.assertEqual(self.failures(), {"one_side": BOTH_SIDES, "joined": CLOSED})
+
+    def test_gap_and_overlap(self):
+        for side in (1, -1):
+            for start, expected in (
+                (0.03, {"joined": GAP}),
+                (0.0006, {"joined": GAP}),
+                (-0.03, {"one_side": BOTH_SIDES, "joined": OVERLAP}),
+            ):
+                with self.subTest(side=side, start=start):
+                    scenes.reset()
+                    scenes.make_half((0, 2), start=start, side=side)
+                    self.assertEqual(self.failures(), expected)
+
+    def test_open_side_partly_in_the_middle(self):
+        for side in (1, -1):
+            for offset, expected in (
+                (0.02, {"joined": PARTLY}),
+                (-0.02, {"one_side": BOTH_SIDES, "joined": PARTLY}),
+            ):
+                with self.subTest(side=side, offset=offset):
+                    scenes.reset()
+                    obj = scenes.make_half(side=side)
+                    self.move(obj, lambda co: abs(co.x) < 0.001 and co.z > 0.5, offset * side)
+                    self.assertEqual(self.failures(), expected)
+
+    def test_passes_only_when_merge_joins_the_halves(self):
+        """Merge joins points up to 1 mm apart, and a point and its copy are twice as far apart as the point is out."""
+        for offset in (0.0, 0.0002, 0.0004, 0.0006, 0.0009, 0.002):
+            for side in (1, -1):
+                with self.subTest(offset=offset, side=side):
+                    scenes.reset()
+                    obj = scenes.make_half(side=side)
+                    self.move(obj, lambda co: abs(co.x) < 0.001 and co.z < 0.5, offset * side)
+                    shown = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+                    bm = bmesh.new()
+                    bm.from_mesh(shown.to_mesh())
+                    closed = all(len(edge.link_faces) == 2 for edge in bm.edges)
+                    bm.free()
+                    self.assertEqual(closed, offset < 0.0005)
+                    self.assertEqual(rules.mirror_joined(bpy.context, HALF), (True, "") if closed else (False, PARTLY))
+
+    def test_missing_face_next_to_the_open_side(self):
+        """The hole and the open side are then one loop, and the halves do meet."""
+        obj = scenes.make_half()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        under = [face for face in bm.faces if all(vert.co.z < 0.001 and vert.co.x < 0.3 for vert in face.verts)]
+        self.assertEqual(len(under), 1)
+        bmesh.ops.delete(bm, geom=under, context="FACES")
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {"joined": PARTLY})
+
+    def test_other_holes_are_not_judged(self):
+        obj = scenes.make_half()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        end = [face for face in bm.faces if all(vert.co.x > 0.5 for vert in face.verts)]
+        bmesh.ops.delete(bm, geom=end, context="FACES")
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {})
+
+    def test_wall_in_the_middle(self):
+        scenes.make_half((0,), clip=False)
+        self.assertEqual(self.failures(), {"inner": INNER})
+        self.assertEqual(rules.mirror_no_inner_faces(bpy.context, HALF, axis="Y"), (True, ""))
+        scenes.reset()
+        scenes.make_half((2,), clip=False)
+        self.assertEqual(self.failures(), {})
+        # A closed half has a wall over the whole middle.
+        scenes.reset()
+        obj = scenes.make_half()
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bm.faces.new([vert for vert in bm.verts if vert.co.x < 0.001])
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {"joined": CLOSED, "inner": INNER})
+        # With a hole somewhere else it is still closed in the middle.
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        end = [face for face in bm.faces if all(vert.co.x > 0.5 for vert in face.verts)]
+        bmesh.ops.delete(bm, geom=end, context="FACES")
+        bm.to_mesh(obj.data)
+        bm.free()
+        self.assertEqual(self.failures(), {"joined": CLOSED_IN_MIDDLE, "inner": INNER})
+
+    def test_face_without_area_in_the_middle_is_ignored(self):
+        # A cancelled extrude with Clipping on leaves the new points where the old ones are.
+        obj = scenes.make_half((0,), clip=False)
+        for vert in obj.data.vertices:
+            vert.co.z = min(vert.co.z, 0.9)
+        obj.data.update()
+        self.assertEqual(self.failures(), {})
+
+    def test_top_parts_with_modifiers(self):
+        for raised, alone, mirrored in (((2,), 1, 2), ((0,), 1, 1), ((0, 2), 2, 3), ((1,), 1, 2)):
+            for side in (1, -1):
+                with self.subTest(raised=raised, side=side):
+                    scenes.reset()
+                    scenes.make_half(raised, side=side)
+                    self.assertEqual(rules.top_parts(bpy.context, HALF, count=alone), (True, ""))
+                    self.assertEqual(self.parts(mirrored), (True, ""))
+                    self.assertEqual(self.parts(mirrored, min_height=0.2), (True, ""))
+                    self.assertEqual(
+                        self.parts(mirrored, min_height=0.3),
+                        (False, "The parts at the top rise only 0.20 m, needs at least 0.3 m"),
+                    )
+
+    def test_sharpened_prongs_keep_their_height(self):
+        """A trident with 0.5 m prongs, each sharpened by lowering its outer top edge."""
+        for width, drop in ((0.1, 0.1), (0.1, 0.15), (0.1, 0.2), (0.15, 0.2), (0.2, 0.2)):
+            for side in (1, -1):
+                with self.subTest(width=width, drop=drop, side=side):
+                    scenes.reset()
+                    obj = scenes.make_half((0, 2), side=side)
+                    for vert in obj.data.vertices:
+                        x, top = abs(vert.co.x), vert.co.z > 1
+                        if x > 0.5:
+                            vert.co.x = (0.4 + width) * side
+                        if top:
+                            vert.co.z = 1.4 - (drop if abs(x - 0.2) < 1e-4 or x > 0.5 else 0)
+                    obj.data.update()
+                    bpy.context.view_layer.update()
+                    self.assertEqual(self.parts(3, min_height=0.2), (True, ""))
+                    self.assertEqual(
+                        self.parts(3, min_height=0.6),
+                        (False, "The parts at the top rise only 0.50 m, needs at least 0.6 m"),
+                    )
+
+    def test_top_parts_with_modifiers_counts_what_is_shown(self):
+        obj = scenes.make_half((0, 2))
+        mirror = obj.modifiers[0]
+        self.assertEqual(self.parts(3), (True, ""))
+        # Points in the same place count as one, joined or not.
+        mirror.use_mirror_merge = False
+        self.assertEqual(self.parts(3), (True, ""))
+        mirror.use_mirror_merge = True
+        mirror.show_viewport = False
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        mirror.show_viewport = True
+        mirror.use_axis = (False, True, False)
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        obj.modifiers.remove(mirror)
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        self.assertEqual(self.parts(2), (True, ""))
+
+    def test_gap_splits_the_part_in_the_middle(self):
+        scenes.make_half((0, 2), start=0.03)
+        self.assertEqual(
+            self.parts(3), (False, "4 separate parts reach the full height, needs 3")
+        )
+
+    def test_edit_mode_reads_live_mesh_and_modifier(self):
+        obj = scenes.make_half((0, 2))
+        enter_edit_mode(obj)
+        self.assertEqual(self.failures(), {})
+        self.assertEqual(self.parts(3), (True, ""))
+        bm = bmesh.from_edit_mesh(obj.data)
+        for vert in bm.verts:
+            if vert.co.x > 0.3 and vert.co.z > 1:
+                vert.co.z = 0.9
+        bmesh.update_edit_mesh(obj.data)
+        self.assertEqual(
+            self.parts(3), (False, "1 part reaches the full height, needs 3")
+        )
+        for vert in bm.verts:
+            if vert.co.x < 0.001:
+                vert.co.x = 0.03
+        bmesh.update_edit_mesh(obj.data)
+        self.assertEqual(self.failures(), {"joined": GAP})
+        self.assertEqual(
+            self.parts(3), (False, "2 separate parts reach the full height, needs 3")
+        )
+        self.assertEqual(obj.mode, "EDIT")
+
+    def test_checks_do_not_change_scene(self):
+        for mode in ("OBJECT", "EDIT"):
+            with self.subTest(mode):
+                scenes.reset()
+                obj = scenes.make_half((0, 2))
+                bpy.context.view_layer.objects.active = obj
+                obj.select_set(True)
+                if mode == "EDIT":
+                    enter_edit_mode(obj)
+                before = self.snapshot(obj)
+                self.results()
+                self.parts(3)
+                self.assertEqual(self.snapshot(obj), before)
+
+    def snapshot(self, obj):
+        if obj.mode == "EDIT":
+            coords = [tuple(vert.co) for vert in bmesh.from_edit_mesh(obj.data).verts]
+        else:
+            coords = [tuple(vert.co) for vert in obj.data.vertices]
+        mirror = obj.modifiers[0]
+        return {
+            "mode": obj.mode,
+            "coords": coords,
+            "meshes": sorted(mesh.name for mesh in bpy.data.meshes),
+            "objects": sorted(item.name for item in bpy.data.objects),
+            "modifiers": [(item.name, item.type) for item in obj.modifiers],
+            "settings": (tuple(mirror.use_axis), mirror.use_clip, mirror.use_mirror_merge, mirror.show_viewport),
+            "matrix": [tuple(row) for row in obj.matrix_world],
+        }
 
 
 LEVEL_TOP = "The top is level, so it does not slope yet"
@@ -1434,16 +1912,26 @@ AT_AN_END = (
 )
 ONE_LINE = (
     "Only one line round the model is narrower than the parts above and below it. "
-    "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+    "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
+    "then scale one whole ring of faces"
 )
 LINES_APART = (
     "Some narrow lines have a wider line between them, so they don't make one ring. "
-    "Press Ctrl + Z, then scale one whole ring of faces"
+    "Press Ctrl + Z until those lines are as wide as before, then scale one whole ring of faces"
 )
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
     "Some points are not level with the points next to them, so the rings can't be measured. "
     "Press Ctrl + Z until the lines round the model are level again"
+)
+TURNED = (
+    "A ring is turned inside out. Its points went through the middle to the other side, so the "
+    "model is pinched above and below the ring. A minus sign before the number does that, as in "
+    "-0.5. Press Ctrl + Z until the pinch is gone, then scale the ring with a number between 0 and 1"
+)
+FLAT = (
+    "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+    "Press Ctrl + Z until it is round again"
 )
 WAIST = {2: 0.5, 3: 0.5}
 
@@ -1811,6 +2299,428 @@ class NarrowRingTests(unittest.TestCase):
             lambda bm: bmesh.ops.duplicate(bm, geom=[*bm.verts, *bm.edges, *bm.faces]),
         )
         self.assertEqual(self.rings(), (True, ""))
+
+    def test_ring_scaled_with_a_negative_number_is_turned_inside_out(self):
+        # S with -0.5: every point of the ring lands on the other side of the middle, so the
+        # faces above and below the ring cross there. The ring itself is as wide as with 0.5.
+        for times in (-0.25, -0.5, -0.75, -1, -2):
+            for what, loops in (
+                ("with Shift + Z", {2: times, 3: times}),
+                # Without it the two lines also change places in height.
+                ("with S alone", {2: (times, 0.5 - 0.1 * times), 3: (times, 0.5 + 0.1 * times)}),
+                ("another ring", {1: times, 2: times}),
+            ):
+                with self.subTest(times=times, what=what):
+                    scenes.reset()
+                    scenes.make_post(loops)
+                    self.assertEqual(self.rings(), (False, TURNED))
+                    self.assertEqual(self.rings(at_most=0.75), (False, TURNED))
+
+    def test_turned_inside_out_on_any_post(self):
+        for sides, cap in ((4, 1.0), (12, None), (32, None)):
+            with self.subTest(sides=sides, cap=cap):
+                scenes.reset()
+                scenes.make_post({2: -0.5, 3: -0.5}, cap=cap, sides=sides)
+                self.assertEqual(self.rings(), (False, TURNED))
+        for turn in TURNS:
+            with self.subTest(turn):
+                scenes.reset()
+                post = scenes.make_post(
+                    {2: -0.5, 3: -0.5}, location=(4, -3, 2), rotation_z=turn, scale=(-2, 1.5, 1.2)
+                )
+                post.rotation_euler.x = math.radians(30)
+                bpy.context.view_layer.update()
+                self.assertEqual(self.rings(), (False, TURNED))
+
+    def test_one_line_turned_inside_out(self):
+        scenes.make_post({2: -0.5})
+        self.assertEqual(self.rings(), (False, TURNED))
+
+    def turn_the_ring(self, post, change):
+        def turn(bm):
+            for vert in bm.verts:
+                if 0.3 < vert.co.z < 0.7:
+                    vert.co.xy = change(vert.co.xy)
+
+        self.edit(post, turn)
+
+    def test_ring_turned_half_way_round_is_turned_inside_out(self):
+        # R, Z and 180 put every point where S with -1 puts it.
+        for degrees in (150, 180, 210):
+            with self.subTest(degrees):
+                scenes.reset()
+                turn = Matrix.Rotation(math.radians(degrees), 2)
+                self.turn_the_ring(scenes.make_post(WAIST), lambda place: turn @ place)
+                self.assertEqual(self.rings(), (False, TURNED))
+
+    def test_ring_mirrored_from_side_to_side_is_turned_inside_out(self):
+        # S, X and -1: the points at the two sides change places, and the faces there cross.
+        self.turn_the_ring(scenes.make_post(WAIST), lambda place: (-place.x, place.y))
+        self.assertEqual(self.rings(), (False, TURNED))
+
+    def test_ring_turned_a_little_ok(self):
+        for degrees in (10, 30, -30):
+            with self.subTest(degrees):
+                scenes.reset()
+                turn = Matrix.Rotation(math.radians(degrees), 2)
+                self.turn_the_ring(scenes.make_post(WAIST), lambda place: turn @ place)
+                self.assertEqual(self.rings(), (True, ""))
+
+    def test_post_cut_into_triangles_ok(self):
+        # The new edges run to the next upright line, a quarter of the way round a square post.
+        for sides in (4, 12):
+            with self.subTest(sides=sides):
+                scenes.reset()
+                post = scenes.make_post(WAIST, sides=sides)
+                self.edit(post, lambda bm: bmesh.ops.triangulate(bm, faces=bm.faces[:]))
+                self.assertEqual(self.rings(), (True, ""))
+
+    def test_ring_squeezed_flat_from_two_sides(self):
+        # S with 0.5, then S, X and 0: the ring is a sheet, as wide as before from the front.
+        for times in (0.0, 0.02, 0.05):
+            for turn in TURNS:
+                with self.subTest(times=times, turn=turn):
+                    scenes.reset()
+                    post = scenes.make_post(WAIST, rotation_z=turn, scale=(-2, 1.5, 1.2))
+                    self.turn_the_ring(post, lambda place: (place.x * times, place.y))
+                    self.assertEqual(self.rings(), (False, FLAT))
+
+    def test_oval_ring_ok(self):
+        self.turn_the_ring(scenes.make_post(WAIST), lambda place: (place.x * 0.5, place.y))
+        self.assertEqual(self.rings(), (True, ""))
+
+    def test_a_thin_post_is_not_squeezed_flat(self):
+        # A plank with a waist: every line round it is thin, so the ring is no thinner than the rest.
+        scenes.make_post(WAIST, scale=(1, 0.02, 1))
+        self.assertEqual(self.rings(), (True, ""))
+
+
+BROWNS = ((0.10, 0.03, 0.01, 1), (0.39, 0.16, 0.05, 1))
+
+
+class MaterialTests(unittest.TestCase):
+    """The material_ rules, on a block with a wave texture, a ramp and a shader in a row."""
+
+    def setUp(self):
+        scenes.reset()
+        self.obj = scenes.make_block("none")
+        self.material = bpy.data.materials.new("Wood")
+        self.obj.data.materials.append(self.material)
+        self.nodes, self.links = self.material.node_tree.nodes, self.material.node_tree.links
+        self.shader = self.nodes["Principled BSDF"]
+        self.output = self.nodes["Material Output"]
+        self.wave = self.nodes.new("ShaderNodeTexWave")
+        self.ramp = self.nodes.new("ShaderNodeValToRGB")
+        for stop, color in zip(self.ramp.color_ramp.elements, BROWNS):
+            stop.color = color
+        self.links.new(self.wave.outputs["Color"], self.ramp.inputs[0])
+        self.links.new(self.ramp.outputs["Color"], self.shader.inputs["Base Color"])
+
+    def on_faces(self):
+        return rules.material_on_faces(bpy.context, BLOCK)
+
+    def texture(self):
+        return rules.material_texture(bpy.context, BLOCK)
+
+    def colors(self, colors=2):
+        return rules.material_ramp(bpy.context, BLOCK, colors=colors)
+
+    def setting(self, name="Roughness", **limits):
+        return rules.material_setting(bpy.context, BLOCK, setting=name, **limits)
+
+    def assert_good(self):
+        self.assertEqual((self.on_faces(), self.texture(), self.colors()), ((True, ""),) * 3)
+
+    def test_good_material(self):
+        self.assert_good()
+        self.assertEqual(self.setting(at_least=0.5, at_most=0.5), (True, ""))
+
+    def test_no_material(self):
+        self.obj.data.materials.clear()
+        self.assertEqual(self.on_faces(), (False, f'"{BLOCK}" has no material yet'))
+        self.obj.data.materials.append(None)
+        self.assertEqual(self.on_faces(), (False, f'"{BLOCK}" has no material yet'))
+        nothing = (False, f'"{BLOCK}" has no material on its faces, so there is nothing to look at yet')
+        self.assertEqual((self.texture(), self.colors(), self.setting()), (nothing,) * 3)
+
+    def test_material_on_the_object_instead_of_the_mesh(self):
+        self.obj.data.materials[0] = None
+        self.obj.material_slots[0].link = "OBJECT"
+        self.obj.material_slots[0].material = self.material
+        self.assert_good()
+
+    def test_faces_on_an_empty_slot(self):
+        self.obj.data.materials.append(None)
+        self.assert_good()
+        self.obj.data.polygons[0].material_index = 1
+        empty = f'faces of "{BLOCK}" use a material slot that is empty'
+        self.assertEqual(self.on_faces(), (False, f"Some of the {empty}"))
+        for face in self.obj.data.polygons:
+            face.material_index = 1
+        self.assertEqual(self.on_faces(), (False, f"The {empty}"))
+
+    def test_slot_number_past_the_last_slot_shows_the_last(self):
+        for face in self.obj.data.polygons:
+            face.material_index = 7
+        self.assert_good()
+
+    def test_the_material_on_most_of_the_object_is_judged(self):
+        self.obj.data.materials.append(bpy.data.materials.new("Plain"))
+        self.obj.data.polygons[0].material_index = 1
+        self.assertEqual(self.texture(), (True, ""))
+        for face in self.obj.data.polygons:
+            face.material_index = 1
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+
+    def test_edit_mode_reads_the_live_faces(self):
+        self.obj.data.materials.append(None)
+        enter_edit_mode(self.obj)
+        bmesh.from_edit_mesh(self.obj.data).faces.ensure_lookup_table()
+        bmesh.from_edit_mesh(self.obj.data).faces[0].material_index = 1
+        self.assertFalse(self.on_faces()[0])
+        self.assertEqual(self.texture(), (True, ""))
+        self.assertEqual(self.obj.mode, "EDIT")
+
+    def test_texture_without_a_wire(self):
+        self.links.remove(self.ramp.inputs[0].links[0])
+        self.assertEqual(
+            self.texture(), (False, '"Wave Texture" is in the material, but no wire leads from it to Base Color')
+        )
+        self.assertEqual(self.colors(), (False, "Nothing is wired to Factor on the Color Ramp, so it gives one flat color"))
+        self.nodes.remove(self.wave)
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+
+    def test_texture_coordinate_is_no_texture(self):
+        place = self.nodes.new("ShaderNodeTexCoord")
+        self.nodes.remove(self.wave)
+        self.links.new(place.outputs["Object"], self.ramp.inputs[0])
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+        self.assertEqual(self.colors(), (False, "No texture reaches Factor on the Color Ramp"))
+
+    def test_texture_on_another_input(self):
+        for socket in ("Roughness", "Metallic"):
+            with self.subTest(socket):
+                self.links.clear()
+                self.links.new(self.shader.outputs[0], self.output.inputs["Surface"])
+                self.links.new(self.wave.outputs["Color"], self.shader.inputs[socket])
+                self.assertEqual(self.texture(), (False, f'"Wave Texture" is wired to {socket}, not to Base Color'))
+                self.assertEqual(
+                    self.setting(socket, at_most=1),
+                    (False, f"A wire is connected to {socket}, so the number you set there is not used"),
+                )
+
+    def test_straight_to_the_output(self):
+        self.links.new(self.wave.outputs["Color"], self.output.inputs["Surface"])
+        message = (
+            '"Wave Texture" is wired straight to the Material Output, so light and shadow don\'t work on it. '
+            "A Principled BSDF belongs between them"
+        )
+        self.assertEqual((self.texture(), self.colors(), self.setting()), ((False, message),) * 3)
+
+    def test_nothing_reaches_the_output(self):
+        self.nodes.remove(self.shader)
+        self.assertEqual(
+            self.texture(), (False, "No wire reaches Surface on the Material Output node, so the material is not used")
+        )
+        self.nodes.remove(self.output)
+        self.assertEqual(
+            self.texture(), (False, "The material has no Material Output node, so nothing of it can be seen")
+        )
+
+    def test_the_active_output_counts(self):
+        other = self.nodes.new("ShaderNodeOutputMaterial")
+        for output in (self.output, other):
+            output.is_active_output = output == other
+        self.assertFalse(self.texture()[0])
+        self.output.is_active_output = True
+        self.assertEqual(self.texture(), (True, ""))
+
+    def test_output_for_cycles_only(self):
+        self.output.target = "CYCLES"
+        self.assert_good()
+
+    def test_other_shaders(self):
+        for kind, title, metallic in (
+            ("ShaderNodeBsdfDiffuse", "Diffuse BSDF", (True, "")),
+            (
+                "ShaderNodeBsdfAnisotropic",
+                "Glossy BSDF",
+                (False, 'The material uses "Glossy BSDF", which makes it a metal. Principled BSDF lets you choose'),
+            ),
+        ):
+            with self.subTest(title):
+                shader = self.nodes.new(kind)
+                self.links.new(self.ramp.outputs["Color"], shader.inputs["Color"])
+                self.links.new(shader.outputs[0], self.output.inputs["Surface"])
+                self.assert_good()
+                self.assertEqual(self.setting("Metallic", at_most=0.1), metallic)
+        glow = self.nodes.new("ShaderNodeEmission")
+        self.links.new(self.ramp.outputs["Color"], glow.inputs["Color"])
+        self.links.new(glow.outputs[0], self.output.inputs["Surface"])
+        self.assertEqual(self.texture(), (False, 'The material uses "Emission" instead of Principled BSDF'))
+
+    def test_shader_without_the_setting(self):
+        toon = self.nodes.new("ShaderNodeBsdfToon")
+        self.links.new(toon.outputs[0], self.output.inputs["Surface"])
+        self.assertEqual(
+            self.setting("Metallic", at_most=0.1),
+            (False, 'The material uses "Toon BSDF", which has no Metallic. Principled BSDF has it'),
+        )
+
+    def test_mix_shader_is_followed_and_its_factor_counts(self):
+        mix, plain = self.nodes.new("ShaderNodeMixShader"), self.nodes.new("ShaderNodeBsdfPrincipled")
+        self.links.new(plain.outputs[0], mix.inputs[1])
+        self.links.new(self.shader.outputs[0], mix.inputs[2])
+        self.links.new(mix.outputs[0], self.output.inputs["Surface"])
+        self.assertEqual(self.texture(), (True, ""))
+        mix.inputs[0].default_value = 0
+        self.assertFalse(self.texture()[0])
+        mix.inputs[0].default_value = 1
+        self.assertEqual(self.texture(), (True, ""))
+
+    def test_node_group_and_reroute(self):
+        group = bpy.data.node_groups.new("Pattern", "ShaderNodeTree")
+        group.interface.new_socket("Value", in_out="INPUT", socket_type="NodeSocketFloat")
+        group.interface.new_socket("Color", in_out="OUTPUT", socket_type="NodeSocketColor")
+        inner_ramp = group.nodes.new("ShaderNodeValToRGB")
+        for stop, color in zip(inner_ramp.color_ramp.elements, BROWNS):
+            stop.color = color
+        group.links.new(group.nodes.new("NodeGroupInput").outputs[0], inner_ramp.inputs[0])
+        group.links.new(inner_ramp.outputs[0], group.nodes.new("NodeGroupOutput").inputs[0])
+        node, knot = self.nodes.new("ShaderNodeGroup"), self.nodes.new("NodeReroute")
+        node.node_tree = group
+        self.nodes.remove(self.ramp)
+        self.links.new(self.wave.outputs["Color"], knot.inputs[0])
+        self.links.new(knot.outputs[0], node.inputs[0])
+        self.links.new(node.outputs[0], self.shader.inputs["Base Color"])
+        self.assertEqual(self.texture(), (True, ""))
+        # The ramp in a group is found. What reaches it comes from outside the group.
+        self.assertEqual(self.colors(), (True, ""))
+
+    def test_a_ring_of_wires_ends(self):
+        self.links.new(self.ramp.outputs["Color"], self.wave.inputs["Scale"])
+        self.texture(), self.colors()
+
+    def test_muted(self):
+        self.wave.mute = True
+        self.assertIn("switched off (muted)", self.texture()[1])
+        self.wave.mute, self.ramp.mute = False, True
+        self.assertEqual(self.texture(), (True, ""))
+        self.assertIn("switched off (muted)", self.colors()[1])
+        self.ramp.mute = False
+        self.shader.inputs["Base Color"].links[0].is_muted = True
+        self.assertIn("switched off (muted)", self.texture()[1])
+
+    def test_mix_color_with_a_factor_that_leaves_the_texture_out(self):
+        mix = self.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        inputs = {socket.name: socket for socket in mix.inputs if socket.enabled}
+        self.links.new(self.ramp.outputs["Color"], inputs["B"])
+        self.links.new(next(s for s in mix.outputs if s.enabled), self.shader.inputs["Base Color"])
+        for factor, good in ((0.5, True), (0, False), (1, True)):
+            with self.subTest(factor=factor):
+                inputs["Factor"].default_value = factor
+                self.assertEqual(self.texture()[0], good)
+
+    def test_textures_that_show_nothing(self):
+        self.wave.inputs["Scale"].default_value = 0
+        self.assertEqual(
+            self.texture(), (False, 'Scale on "Wave Texture" is 0, so the texture is one flat color. Set it to 5')
+        )
+        picture = self.nodes.new("ShaderNodeTexImage")
+        self.links.new(picture.outputs["Color"], self.ramp.inputs[0])
+        self.assertIn("has no image in it", self.texture()[1])
+        picture.image = bpy.data.images.new("Planks", 4, 4)
+        while self.obj.data.uv_layers:
+            self.obj.data.uv_layers.remove(self.obj.data.uv_layers[0])
+        self.assertIn("needs a UV map", self.texture()[1])
+        self.obj.data.uv_layers.new()
+        self.assertEqual(self.texture(), (True, ""))
+
+    def test_ramp_colors(self):
+        def stops(*colors):
+            for stop, color in zip(self.ramp.color_ramp.elements, colors):
+                stop.color = (*color, 1)
+            return self.colors()
+
+        black, white, dark, light = (0, 0, 0), (1, 1, 1), BROWNS[0][:3], BROWNS[1][:3]
+        self.assertEqual(stops(black, white), (False, "The Color Ramp has only black, white or grey in it"))
+        self.assertIn("a stop is still black, white or grey", stops(dark, white)[1])
+        self.assertIn("almost the same color", stops(dark, dark)[1])
+        self.assertEqual(stops(dark, light), (True, ""))
+        self.ramp.color_ramp.elements.new(0.5).color = (0, 0, 0, 1)
+        self.assertEqual(self.colors(), (True, ""))
+        self.assertFalse(self.colors(colors=3)[0])
+
+    def test_ramp_stops_at_one_end(self):
+        self.ramp.color_ramp.elements[1].position = 0.05
+        self.assertIn("only one color shows", self.colors()[1])
+
+    def test_ramp_that_is_not_in_between(self):
+        self.links.new(self.wave.outputs["Color"], self.shader.inputs["Base Color"])
+        self.assertEqual(
+            self.colors(),
+            (False, "There is a Color Ramp in the material, but it is not between the texture and Base Color"),
+        )
+        self.nodes.remove(self.ramp)
+        self.assertEqual(self.colors(), (False, "There is no Color Ramp between the texture and Base Color"))
+
+    def test_setting_limits(self):
+        self.assertEqual(self.setting(at_least=0.7), (False, "Roughness is 0.5, needs 0.7 or more"))
+        self.assertEqual(self.setting(at_most=0.2), (False, "Roughness is 0.5, needs 0.2 or less"))
+        # Blender keeps 0.7 as 0.69999999.
+        self.shader.inputs["Roughness"].default_value = 0.7
+        self.assertEqual(self.setting(at_least=0.7), (True, ""))
+
+    def test_wire_from_alpha_on_the_ramp_shows_no_colors(self):
+        # Alpha is the dot under Color. With solid stops it is 1 everywhere, so the surface is white.
+        self.links.new(self.ramp.outputs["Alpha"], self.shader.inputs["Base Color"])
+        alpha = (
+            False,
+            "The wire to Base Color starts at Alpha on the Color Ramp, which is one number and has no colors. "
+            "It must start at Color, the dot above it",
+        )
+        self.assertEqual((self.texture(), self.colors()), (alpha, alpha))
+        # Stops that are not equally solid do make a pattern of it.
+        self.ramp.color_ramp.elements[0].alpha = 0
+        self.assert_good()
+
+    def test_alpha_beside_color_changes_nothing(self):
+        self.links.new(self.ramp.outputs["Alpha"], self.shader.inputs["Alpha"])
+        self.assert_good()
+
+    def test_ramp_with_one_stop(self):
+        stops = self.ramp.color_ramp.elements
+        stops.remove(stops[1])
+        self.assertEqual(
+            self.colors(),
+            (
+                False,
+                "The Color Ramp has only 1 stop, so it gives one flat color. "
+                "Press the + button on the Color Ramp node to add a stop",
+            ),
+        )
+
+    def test_nodes_on_a_shader_that_is_not_in_use(self):
+        # A second Principled BSDF took the place of the first one on Surface.
+        other = self.nodes.new("ShaderNodeBsdfPrincipled")
+        self.links.new(other.outputs["BSDF"], self.output.inputs["Surface"])
+        unused = (
+            False,
+            "Your nodes are wired to a Principled BSDF node that the material does not use. "
+            "Drag from BSDF on that node to Surface on the Material Output",
+        )
+        self.assertEqual((self.texture(), self.colors()), (unused, unused))
+        self.links.new(self.shader.outputs["BSDF"], self.output.inputs["Surface"])
+        self.assert_good()
+
+    def test_viewport_display_color_is_not_the_material(self):
+        # The color and the numbers under Viewport Display only show in Solid view.
+        for node in (self.wave, self.ramp):
+            self.nodes.remove(node)
+        self.material.diffuse_color, self.material.roughness = BROWNS[1], 0.9
+        self.assertEqual(self.texture(), (False, "There is no texture node in the material yet"))
+        self.assertEqual(self.setting(at_least=0.7), (False, "Roughness is 0.5, needs 0.7 or more"))
 
 
 CYLINDER = '"Thing" is not an even cylinder with two flat ends'

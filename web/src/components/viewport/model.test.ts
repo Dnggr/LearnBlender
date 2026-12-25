@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import type * as THREE from "three";
+import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { parseBuild, type Build } from "../../lib/build";
 import { canShow } from "../../lib/canShow";
 import { buildUrl, exerciseFrame, frameForStep, type Frame } from "../../lib/frames";
 import { getLesson, LESSONS, type Lesson } from "../../lib/lessons";
+import { threeBoxes } from "../../lib/objects.fixture";
 import { buildTimeline, stepChange } from "../../lib/timeline";
+import { EDGE_WIDTH } from "./drawing";
 import { createModel, type Look } from "./model";
 
 const publicDir = fileURLToPath(new URL("../../../public", import.meta.url));
@@ -68,6 +70,66 @@ describe("createModel", () => {
     }
   });
 
+  it("has nothing more to draw for a build without objects", () => {
+    expect(modelOf(load(getLesson("2-03-extrude")!)).group.children).toHaveLength(9);
+  });
+
+  describe("with objects", () => {
+    const build = parseBuild(threeBoxes());
+    const look = (more: Partial<Frame> = {}) => lookOf({ model: "row", mode: "object", select: [], view: "above", ...more });
+    /** For each object: how wide its line is and its colour, or null when it has none. Seen from in front and above. */
+    const rings = (from: Look, to?: Look, mix?: number) => {
+      const model = modelOf(build);
+      model.show(from, to, mix);
+      const camera = new THREE.PerspectiveCamera();
+      camera.position.set(2, -20, 20);
+      model.updateOutline(camera);
+      const [faces, , , , , whole, , , , ...rest] = model.group.children as THREE.Mesh[];
+      expect(whole.visible, "the line round the whole model").toBe(false);
+      expect(Array.from(faces.geometry.getAttribute("selected").array).every((amount) => amount === 0), "no face is orange").toBe(true);
+      return build.objects!.map((_, i) => {
+        const [mask, line, behind] = rest.slice(i * 3, i * 3 + 3);
+        const { linewidth, color } = line.material as unknown as { linewidth: number; color: THREE.Color };
+        expect(behind.visible, "the fainter line").toBe(line.visible);
+        expect(behind.geometry, "the fainter line").toBe(line.geometry);
+        expect(mask.visible, "the mask").toBe(line.visible);
+        if (!line.visible) return null;
+        expect(mask.geometry.getAttribute("position").count, "a box is 12 triangles").toBe(36);
+        return [linewidth, "#" + color.getHexString(), (line.geometry as THREE.InstancedBufferGeometry).instanceCount];
+      });
+    };
+
+    it("draws a line round each selected object, lighter round the active one", () => {
+      // From a corner the rim of a box has six edges.
+      expect(rings(look({ select: ["red", "yellow"], active: "yellow" }))).toEqual([[5, "#ed5700", 6], null, [5, "#ff9a2e", 6]]);
+      expect(rings(look({ select: ["blue"] }))).toEqual([null, [5, "#ed5700", 6], null]);
+    });
+
+    it("draws no line with nothing selected, without the outline, and in Edit Mode", () => {
+      expect(rings(look())).toEqual([null, null, null]);
+      expect(rings({ ...look({ select: ["red"], active: "red" }), outline: false })).toEqual([null, null, null]);
+      const model = modelOf(build);
+      model.show(lookOf({ model: "row", mode: "edit", select: ["red"], view: "above" }));
+      const [faces, , , , , , , , , ...rest] = model.group.children as THREE.Mesh[];
+      expect(rest.every((part) => !part.visible)).toBe(true);
+      // There the name is a group of faces, as in every other build.
+      expect(Array.from(faces.geometry.getAttribute("selected").array).filter((amount) => amount === 1)).toHaveLength(36);
+    });
+
+    it("fades the line from one object to another while the objects move", () => {
+      const [red, blue, yellow] = rings(look({ select: ["red"], active: "red" }), look({ model: "stacked", select: ["blue"], active: "blue" }), 0.25);
+      expect(red).toEqual([3.75, "#ff9a2e", 6]);
+      expect(blue).toEqual([1.25, "#ff9a2e", 6]);
+      expect(yellow).toBeNull();
+    });
+
+    it("takes the lines away with the build", () => {
+      const model = modelOf(build);
+      model.setBuild(null);
+      expect(model.group.children).toHaveLength(9);
+    });
+  });
+
   describe("with groups of edges and vertices", () => {
     // 2-03 with the edges round one foot, one of them, and two of its corners.
     const plain = load(getLesson("2-03-extrude")!);
@@ -94,6 +156,105 @@ describe("createModel", () => {
       expect(show(look({ selectMode: "edge" }))).toEqual(show(look({ selectMode: "face" })));
       expect(show(look({ selectMode: "edge", select: ["feet"] }))).not.toEqual(show(look({ selectMode: "face", select: ["feet"] })));
       expect(show(look({ selectMode: "vertex" }))).not.toEqual(show(look({ selectMode: "edge" })));
+    });
+  });
+
+  describe("with a part that a modifier makes", () => {
+    // Two squares side by side. In the shape `open` a modifier makes the right one.
+    const plain = {
+      v: 1,
+      faces: [[0, 1, 2, 3], [1, 4, 5, 2]],
+      groups: { left: [0], right: [1] },
+      shapes: {
+        folded: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0],
+        open: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0],
+        real: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0],
+      },
+    };
+    const build = parseBuild({ ...plain, byModifier: { open: ["right"] } });
+    const look = (more: Partial<Frame>) => lookOf({ model: "open", mode: "edit", select: [], view: "above", ...more });
+    const show = (from: Look, to?: Look, mix?: number, of = build) => {
+      const model = modelOf(of);
+      model.show(from, to, mix);
+      const [faces, points, edges, , , , , leaving, arriving] = drawn(model);
+      return { faces, points, edges, leaving, arriving, all: drawn(model) };
+    };
+    /** how many lines, and how wide they are */
+    const lines = (part: ReturnType<typeof drawn>[number]) => part && [part[0], part[1]];
+    /** how selected the corners of the left and of the right square are */
+    const orange = (faces: ReturnType<typeof drawn>[number]) => {
+      const selected = faces![5] as number[];
+      return [selected.slice(0, 6), selected.slice(6)].map((corners) => Math.max(...corners));
+    };
+
+    it("is shaded in Edit Mode, without lines, dots or orange of its own", () => {
+      for (const selectMode of [undefined, "vertex", "edge", "face"] as const) {
+        const { faces, points, edges, leaving, arriving } = show(look({ selectMode, select: ["left"] }));
+        // Both squares are there, as two triangles each.
+        expect(faces![4], selectMode).toHaveLength(36);
+        expect(orange(faces), selectMode).toEqual([1, 0]);
+        // The line where the two meet is an edge of the left square too.
+        expect(lines(edges), selectMode).toEqual([4, EDGE_WIDTH]);
+        expect([leaving, arriving], selectMode).toEqual([null, null]);
+        if (selectMode === undefined || selectMode === "vertex") expect(points![4], selectMode).toHaveLength(4 * 3);
+        else expect(points, selectMode).toBeNull();
+      }
+    });
+
+    it("stays without lines in Edit Mode while a part is shown in orange, and can be that part", () => {
+      const own = show({ ...look({ selectMode: "face" }), highlight: ["left"] });
+      expect(lines(own.edges)).toEqual([4, EDGE_WIDTH]);
+      expect(orange(own.faces)).toEqual([1, 0]);
+      const copy = show({ ...look({ selectMode: "face" }), highlight: ["right"] });
+      expect(lines(copy.edges)).toEqual([4, EDGE_WIDTH]);
+      expect(orange(copy.faces)).toEqual([0, 1]);
+      expect(lines(show({ ...look({ mode: "object" }), highlight: ["right"] }).edges)).toEqual([7, EDGE_WIDTH]);
+    });
+
+    it("has its lines in Object Mode, where Blender shows one object", () => {
+      const { faces, edges, leaving, arriving } = show(look({ mode: "object" }));
+      expect(faces![4]).toHaveLength(36);
+      expect(lines(edges)).toEqual([7, EDGE_WIDTH]);
+      expect([leaving, arriving]).toEqual([null, null]);
+    });
+
+    it("loses its lines on the way into Edit Mode, and gets them back on the way out", () => {
+      const [object, edit] = [look({ mode: "object" }), look({ selectMode: "face" })];
+      const into = show(object, edit, 0.25);
+      expect(lines(into.edges)).toEqual([4, EDGE_WIDTH]);
+      expect(lines(into.leaving)).toEqual([3, EDGE_WIDTH * 0.75]);
+      expect(into.arriving).toBeNull();
+      const out = show(edit, object, 0.25);
+      expect(lines(out.edges)).toEqual([4, EDGE_WIDTH]);
+      expect(lines(out.arriving)).toEqual([3, EDGE_WIDTH * 0.25]);
+      expect(out.leaving).toBeNull();
+      // The points come and go on the learner's own half only.
+      for (const [from, to] of [[object, look({ selectMode: "vertex" })], [look({ selectMode: "vertex" }), object]]) {
+        expect(show(from, to, 0.25).points![4]).toHaveLength(4 * 3);
+      }
+      // At both ends nothing is on its way.
+      expect(show(object, edit, 1).all).toEqual(show(edit).all);
+      expect(show(object, edit, 0).all).toEqual(show(object).all);
+    });
+
+    it("is real mesh in a shape where the build does not say that a modifier makes it", () => {
+      const real = look({ model: "real", select: ["left", "right"], selectMode: "face" });
+      const { faces, edges } = show(real);
+      expect(orange(faces)).toEqual([1, 1]);
+      expect(lines(edges)).toEqual([7, EDGE_WIDTH]);
+      // Once the modifier is applied, the lines of the copy come while the shape stays as it is.
+      const applying = show(look({ selectMode: "face" }), real, 0.5);
+      expect(lines(applying.edges)).toEqual([4, EDGE_WIDTH]);
+      expect(lines(applying.arriving)).toEqual([3, EDGE_WIDTH * 0.5]);
+    });
+
+    it("changes nothing in a build that says nothing about modifiers", () => {
+      const before = parseBuild(plain);
+      for (const from of [look({}), look({ mode: "object" }), look({ selectMode: "edge", select: ["right"] })]) {
+        const real = { ...from, model: "real" };
+        expect(show(from, undefined, 0, before).all).toEqual(show(real).all);
+        expect(show(look({ model: "folded", mode: "object" }), from, 0.5, before).all).toEqual(show(look({ model: "folded", mode: "object" }), real, 0.5).all);
+      }
     });
   });
 });

@@ -24,6 +24,16 @@ describe("frames", () => {
     expect(same("s3", "s4")).toBe(true);
   });
 
+  it("frameForStep gives the active object of a step that names one, and looksSame tells it apart", () => {
+    const steps = lesson.steps.map((step) => (step.id === "s1" ? { ...step, select: ["top", "feet"], active: "feet" } : step));
+    const picked = frameForStep({ ...lesson, steps }, "s1");
+    expect(picked).toEqual({ model: "slab", mode: "object", select: ["top", "feet"], active: "feet", view: "above" });
+    expect(Object.hasOwn(frameForStep(lesson, "s1"), "active")).toBe(false);
+    expect(looksSame(picked, { ...picked, active: "top" })).toBe(false);
+    expect(looksSame(picked, { ...picked, active: undefined })).toBe(false);
+    expect(looksSame(picked, { ...picked, view: "below" })).toBe(true);
+  });
+
   it("looksSame counts edge and face mode as the same while nothing is selected", () => {
     const same = (a: SelectMode, b: SelectMode, select: string[] = []) => {
       const [before, now] = [a, b].map((selectMode) => ({ ...frameForStep(lesson, "s2"), selectMode, select }));

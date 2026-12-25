@@ -158,7 +158,12 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
 
 
 def top_parts(
-    context, name: str, count: int, min_height: float = 0.0, tolerance: float = 0.01
+    context,
+    name: str,
+    count: int,
+    min_height: float = 0.0,
+    tolerance: float = 0.01,
+    modifiers: bool = False,
 ) -> Result:
     """Count the separate parts that reach the object's highest level.
 
@@ -166,9 +171,13 @@ def top_parts(
     lower than the highest one does not count. The opposite of ground_contacts.
 
     With `min_height` the parts must also rise that many metres above the next
-    level that faces up. Lines cut round a part add no such level.
+    level that faces up. Lines cut round a part add no such level, and neither
+    does a slanted tip. See _top_rise.
+
+    With `modifiers` the parts are counted on the mesh as the object's modifiers
+    make it, so a half with a Mirror modifier counts on both sides. See _open_result.
     """
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with (_open_result if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
         found = len(_top_parts(obj, bm, tolerance))
@@ -280,6 +289,150 @@ def no_crossed_faces(context, name: str) -> Result:
             return OK
         faces = "1 face is" if crossed == 1 else f"{crossed} faces are"
         return False, f"{faces} folded over, with edges that cross"
+
+
+def mirror_modifier(context, name: str, axis: str = "X") -> Result:
+    """The object must have one Mirror modifier that is switched on and mirrors along `axis` only.
+
+    `axis` is one or more of X, Y and Z. The other mirror rules measure the mesh
+    against a plane through the object's origin, so the settings that move or
+    cut that plane must be as Blender sets them: no Mirror Object, no Bisect,
+    and Merge on at a small distance. Each message names something the panel shows.
+    """
+    with _open_mesh(context, name) as (obj, _bm, failure):
+        if failure:
+            return failure
+        mirrors = [modifier for modifier in obj.modifiers if modifier.type == "MIRROR"]
+        if not mirrors:
+            return False, f'"{name}" has no Mirror modifier'
+        if len(mirrors) > 1:
+            return False, (
+                f'"{name}" has {len(mirrors)} Mirror modifiers, needs 1. '
+                "Click the X in the top row of a panel you don't need"
+            )
+        mirror = mirrors[0]
+        if not mirror.show_viewport:
+            return False, (
+                "The Mirror modifier is switched off in the viewport. "
+                "Click the icon called Realtime in the top row of its panel"
+            )
+        # A check in Edit Mode would otherwise see another mesh than one in Object Mode.
+        if not mirror.show_in_editmode:
+            return False, (
+                "The Mirror modifier is switched off in Edit Mode. "
+                "Click the icon called Edit Mode in the top row of its panel"
+            )
+        wanted = "".join(letter for letter in "XYZ" if letter in axis.upper())
+        found = "".join(letter for letter, on in zip("XYZ", mirror.use_axis) if on)
+        if found != wanted:
+            along = " and ".join(found) or "no axis"
+            needed = " and ".join(wanted)
+            return False, (
+                f"The Mirror modifier mirrors along {along}, needs {needed} only. In its row called Axis, "
+                f"click the letters until only {needed} {'is' if len(wanted) == 1 else 'are'} highlighted"
+            )
+        if mirror.mirror_object is not None:
+            return False, (
+                f'The Mirror modifier has a Mirror Object, "{mirror.mirror_object.name}". '
+                f'Clear that field, so the middle is at the origin of "{name}"'
+            )
+        if any(mirror.use_bisect_axis[number] for number in _axis_numbers(axis)):
+            return False, "Bisect is on in the Mirror modifier. Switch it off, so nothing is cut away"
+        if not mirror.use_mirror_merge:
+            return False, (
+                "Merge is off in the Mirror modifier, so the two halves touch but are not joined. "
+                "Tick Merge in its panel"
+            )
+        if mirror.merge_threshold > 0.0101:
+            return False, (
+                f"The number beside Merge in the Mirror panel is {mirror.merge_threshold:.3g} m. "
+                "Set it to 0.001 m, so only the points in the middle are joined"
+            )
+        return OK
+
+
+def mirror_one_side(context, name: str, axis: str = "X", tolerance: float = 0.0005) -> Result:
+    """Only one half may be modelled: the mesh must stay on one side of the mirror plane.
+
+    The plane goes through the object's origin, square to `axis`, as the plane
+    of a Mirror modifier does. Points within `tolerance` of it count as on it,
+    in the object's own units. It is half of what Merge joins unless that is
+    changed, because a point and its copy are twice as far apart. This looks at
+    the mesh itself and not at the copy a modifier makes, and it ignores
+    vertices that belong to no face.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        for number in _axis_numbers(axis):
+            along = [vert.co[number] for vert in bm.verts if vert.link_faces]
+            if min(along) < -tolerance and max(along) > tolerance:
+                return False, (
+                    f'Parts of "{name}" lie on both sides of the middle, '
+                    "but only one half should be modelled"
+                )
+        return OK
+
+
+def mirror_joined(context, name: str, axis: str = "X", tolerance: float = 0.0005) -> Result:
+    """The open side of the half must lie in the mirror plane, where the mirror closes it.
+
+    An open side is a loop of edges with a face on one side only. A loop that
+    touches the plane must lie in it all the way round, and at least one must
+    touch it. A hole next to the open side is part of the same loop. Other holes in the mesh are not judged. See mirror_one_side for
+    the plane and `tolerance`.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        numbers = _axis_numbers(axis)
+
+        def in_middle(vert):
+            return any(abs(vert.co[number]) <= tolerance for number in numbers)
+
+        loops = _open_loops(bm)
+        if not loops:
+            return False, f'"{name}" is closed all round, but a half needs an open side in the middle'
+        touching = [loop for loop in loops if any(in_middle(vert) for vert in loop)]
+        if not touching:
+            along = [vert.co[numbers[0]] for vert in bm.verts if vert.link_faces]
+            if min(along) < -tolerance and max(along) > tolerance:
+                return False, f'The open side of "{name}" lies past the middle, so the two halves overlap'
+            if min(abs(value) for value in along) > tolerance:
+                return False, (
+                    f'The open side of "{name}" does not reach the middle, '
+                    "so there is a gap between the two halves"
+                )
+            return False, f'"{name}" is closed in the middle, but a half needs its open side there'
+        if not all(in_middle(vert) for loop in touching for vert in loop):
+            return False, (
+                f'The open side of "{name}" has points that are not in the middle, '
+                "or a face next to it is missing"
+            )
+        return OK
+
+
+def mirror_no_inner_faces(
+    context, name: str, axis: str = "X", tolerance: float = 0.001
+) -> Result:
+    """No face may lie flat in the mirror plane, where it ends up inside the mirrored model.
+
+    Extruding a face that touches the middle makes one, unless Clipping is on.
+    Faces without area, which a cancelled extrude leaves behind, can't be seen
+    and are ignored. See mirror_one_side for the plane and `tolerance`.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        for number in _axis_numbers(axis):
+            for face in bm.faces:
+                flat = all(abs(vert.co[number]) <= tolerance for vert in face.verts)
+                if flat and face.calc_area() > 1e-8:
+                    return False, (
+                        f'At least one face of "{name}" lies flat in the middle, '
+                        "hidden between the two halves"
+                    )
+        return OK
 
 
 def face_count(context, name: str, count: int) -> Result:
@@ -412,26 +565,40 @@ def narrow_rings(
     the neck under it into a ring.
 
     A single narrow level is a line and not a ring, and a ring that is squeezed to
-    almost nothing is no ring either.
+    almost nothing is no ring either, from all sides or from two.
+
+    Widths can't tell a ring that was scaled with -0.5 from one scaled with 0.5: its
+    points are as far from the middle, on the other side. The faces above and below
+    it then cross in the middle. So an edge that crosses over fails the whole model.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        profiles = _profiles(obj, bm, tolerance)
+        profiles, crossed = _profiles(obj, bm, tolerance)
         if profiles is None:
             return False, (
                 "Some points are not level with the points next to them, so the rings can't "
                 "be measured. Press Ctrl + Z until the lines round the model are level again"
             )
+        if crossed:
+            return False, (
+                "A ring is turned inside out. Its points went through the middle to the other "
+                "side, so the model is pinched above and below the ring. A minus sign before "
+                "the number does that, as in -0.5. Press Ctrl + Z until the pinch is gone, "
+                "then scale the ring with a number between 0 and 1"
+            )
         found = lines = 0
-        shut = False
+        shut = flat = False
         for levels in profiles:
             widths = _widths(levels)
+            widest = _thickness(levels[widths.index(max(widths))][0])
             for ring in _narrow_runs(widths, at_most):
                 if min(widths[number] for number in ring) <= SHUT_WIDTH * max(widths):
                     shut = True
                 elif len(ring) == 1:
                     lines += 1
+                elif min(_thickness(levels[number][0]) for number in ring) < SHUT_WIDTH * widest:
+                    flat = True
                 else:
                     found += 1
         if found == count:
@@ -443,15 +610,22 @@ def narrow_rings(
             return False, (
                 "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
             )
+        if flat:
+            return False, (
+                "A ring is squeezed flat from two sides, so it is almost as thin as a sheet. "
+                "Press Ctrl + Z until it is round again"
+            )
         if lines > 1:
             return False, (
                 "Some narrow lines have a wider line between them, so they don't make one ring. "
-                "Press Ctrl + Z, then scale one whole ring of faces"
+                "Press Ctrl + Z until those lines are as wide as before, "
+                "then scale one whole ring of faces"
             )
         if lines:
             return False, (
                 "Only one line round the model is narrower than the parts above and below it. "
-                "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+                "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
+                "then scale one whole ring of faces"
             )
         return False, _why_no_ring(profiles)
 
@@ -594,6 +768,10 @@ RULES: dict[str, Callable[..., Result]] = {
     "sunken_panels": sunken_panels,
     "panel_depth": panel_depth,
     "no_crossed_faces": no_crossed_faces,
+    "mirror_modifier": mirror_modifier,
+    "mirror_one_side": mirror_one_side,
+    "mirror_joined": mirror_joined,
+    "mirror_no_inner_faces": mirror_no_inner_faces,
     "face_count": face_count,
     "top_slope": top_slope,
     "no_intersecting_faces": no_intersecting_faces,
@@ -690,18 +868,78 @@ def _top_parts(obj, bm, tolerance: float) -> list[list[Vector]]:
 
 
 def _top_rise(obj, bm, tolerance: float) -> float | None:
-    """How far the highest level is above the next one that faces up, or None without one."""
+    """How far the highest level is above the next one, or None when nothing else faces up.
+
+    The next one is the highest level that faces up, or the height at which two
+    parts at the top join, whichever is higher. A slanted tip belongs to its own
+    part, so the slopes that lead down from the top are not a level. That goes on
+    until a slope ends at a wall or at a level face.
+    """
     matrix = obj.matrix_world
     mirrored = matrix.determinant() < 0  # this turns the corner order round
-    levels = []
+    corners = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
+    highest = max(corner.z for corner in corners.values())
+    top = {vert for vert, corner in corners.items() if highest - corner.z <= tolerance}
+
+    levels, slopes = {}, set()
     for face in bm.faces:
-        corners = [matrix @ vert.co for vert in face.verts]
-        normal = _area_normal(corners)
-        if (-normal.z if mirrored else normal.z) > 0.5 * normal.length:
-            levels.append(sum(corner.z for corner in corners) / len(corners))
-    highest = max((matrix @ vert.co).z for vert in bm.verts if vert.link_faces)
-    lower = [level for level in levels if highest - level > tolerance]
+        points = [corners[vert] for vert in face.verts]
+        normal = _area_normal(points)
+        up = -normal.z if mirrored else normal.z
+        if up > 0.5 * normal.length:
+            levels[face] = sum(point.z for point in points) / len(points)
+        if 0.1 * normal.length < up < 0.999 * normal.length:
+            slopes.add(face)
+
+    own = {face for vert in top for face in vert.link_faces}
+    stack = [face for face in own if face in slopes]
+    while stack:
+        for edge in stack.pop().edges:
+            for face in edge.link_faces:
+                if face in slopes and face not in own:
+                    own.add(face)
+                    stack.append(face)
+
+    lower = [level for face, level in levels.items() if face not in own and highest - level > tolerance]
+    joined = _height_where_joined(corners, _groups(top))
+    if joined is not None:
+        lower.append(joined)
     return highest - max(lower) if lower else None
+
+
+def _height_where_joined(corners: dict, parts: list[list]) -> float | None:
+    """The height of the highest way along edges from one of `parts` to another, at its lowest point.
+
+    Between two battlements that is the height of the gap. `corners` gives the
+    place of each vertex. None when there is no way, or only one part.
+    """
+    parent = {vert: vert for vert in corners}
+
+    def find(vert):
+        while parent[vert] != vert:
+            parent[vert] = parent[parent[vert]]
+            vert = parent[vert]
+        return vert
+
+    for part in parts:
+        for vert in part:
+            parent[vert] = part[0]
+    ends = {part[0] for part in parts}
+    if len(ends) < 2:
+        return None
+    edges = {edge for vert in corners for edge in vert.link_edges if edge.link_faces}
+    lowest = lambda edge: min(corners[vert].z for vert in edge.verts)  # noqa: E731
+    for edge in sorted(edges, key=lowest, reverse=True):
+        first, second = (find(vert) for vert in edge.verts)
+        if first == second:
+            continue
+        if first in ends and second in ends:
+            return lowest(edge)
+        # A joined group keeps the end of its part, so it is still known as one.
+        if first in ends:
+            first, second = second, first
+        parent[first] = second
+    return None
 
 
 def _sunken_panels(obj, bm, parallel: float = 0.999) -> tuple[list[float], str]:
@@ -921,6 +1159,60 @@ def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
             ):
                 return True
     return False
+
+
+@contextmanager
+def _open_result(context, name: str):
+    """Like _open_mesh, but for the mesh as the object's modifiers make it, the way it is shown.
+
+    The mesh is a copy, so nothing of the user's is touched. Points in the same
+    place are joined in it, because nobody can see that they are separate. In
+    Edit Mode it holds the modifiers that are shown there.
+    """
+    problem = not_a_mesh(context, name)
+    if problem:
+        yield None, None, (False, problem)
+        return
+    obj = context.scene.objects[name]
+    shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(shown.to_mesh())
+        shown.to_mesh_clear()
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        if len(bm.faces) == 0:
+            yield None, None, (False, f'"{name}" has no faces')
+        else:
+            yield obj, bm, None
+    finally:
+        bm.free()
+
+
+def _axis_numbers(axis: str) -> list[int]:
+    """0, 1 and 2 for the letters X, Y and Z in `axis`."""
+    return [number for number, letter in enumerate("XYZ") if letter in axis.upper()]
+
+
+def _open_loops(bm) -> list[set]:
+    """The vertices of each open loop: edges with a face on one side only, joined end to end."""
+    ends = {}
+    for edge in bm.edges:
+        if len(edge.link_faces) == 1:
+            for vert in edge.verts:
+                ends.setdefault(vert, []).append(edge.other_vert(vert))
+    remaining = set(ends)
+    loops = []
+    while remaining:
+        loops.append(set())
+        stack = [remaining.pop()]
+        while stack:
+            vert = stack.pop()
+            loops[-1].add(vert)
+            for other in ends[vert]:
+                if other in remaining:
+                    remaining.remove(other)
+                    stack.append(other)
+    return loops
 
 
 _NO_TOP = "No face points up, so there is no top to measure"
@@ -1155,14 +1447,21 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
         )
     finally:
         shown.to_mesh_clear()
+
+
 # A level with at most this share of the widest one's width counts as squeezed shut.
 SHUT_WIDTH = 0.05
 # A level with more than this share of another one's width looks as wide as that one.
 SAME_WIDTH = 0.99
+# An edge crosses over when it ends more than a third of a turn round its level from where
+# it starts on its own. The diagonal of a square post's side goes a quarter of a turn.
+CROSSED_OVER = -0.5
 
 
-def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]] | None:
-    """The levels of each separate part of the mesh, from the lowest up.
+def _profiles(
+    obj, bm, tolerance: float
+) -> tuple[list[list[tuple[list[Vector], int]]] | None, bool]:
+    """The levels of each separate part of the mesh, from the lowest up, and whether an edge crosses over.
 
     A level is the vertices of a part that are at one height along the object's own
     Z axis, within `tolerance`, or within 1% of the part's size when the part is so
@@ -1178,16 +1477,22 @@ def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]]
     ends, then the line where the part above starts. So a spool has a narrow ring
     between its two ends, and so has a post whose narrow ring stands on a step.
 
-    Returns None when a level is not whole: one of its vertices has fewer than two
+    The levels are None when one is not whole: one of its vertices has fewer than two
     neighbours at its own height. That is what moving one side of a ring leaves
     behind, and such a shape has no width that means anything. A single vertex,
     such as the tip of a roof, is a level of its own. This is made for shapes that
     are stacked from lines round them, such as a post, a vase or a tower.
+
+    An edge crosses over when it goes up from one side of its level to the other side
+    of a higher one, each seen from the middle of the level's own vertices. Scaling a
+    ring with a negative number does that to every edge above and below the ring, and
+    so does turning the ring half way round.
     """
     matrix = _without_rotation(obj)
     at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
     seen = set()
     profiles = []
+    crossed = False
     for part in _groups(set(at)):
         places = frozenset(tuple(at[vert]) for vert in part)
         if places in seen:
@@ -1221,7 +1526,7 @@ def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]]
                     else:
                         beside += 1
                 if beside < 2 and len(level) > 1:
-                    return None
+                    return None, False
                 if not above:
                     ends.append(vert)
                 if not below:
@@ -1234,18 +1539,24 @@ def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]]
         levels = stacked
         level_of = {vert: number for number, level in enumerate(levels) for vert in level}
         reach = [[at[vert] for vert in level] for level in levels]
+        middles = [sum(points, Vector()).to_2d() / len(points) for points in reach]
         for number, level in enumerate(levels):
             for vert in level:
                 for other in higher[vert]:
                     # Each edge once, from its lower end. It passes the levels in between.
                     low, high = at[vert], at[other]
+                    out = low.to_2d() - middles[number]
+                    to = high.to_2d() - middles[level_of[other]]
+                    # A point in the middle of its level, such as a tip, is on no side.
+                    if min(out.length, to.length) > 1e-6 * size:
+                        crossed = crossed or out.dot(to) < CROSSED_OVER * out.length * to.length
                     for passed in range(number + 1, level_of[other]):
                         height = reach[passed][0].z
                         reach[passed].append(low.lerp(high, (height - low.z) / (high.z - low.z)))
         profiles.append(
             [([p.to_2d() for p in points], len(level)) for level, points in zip(levels, reach)]
         )
-    return profiles
+    return profiles, crossed
 
 
 def _without_rotation(obj) -> Matrix:
@@ -1267,6 +1578,19 @@ def _widths(levels: list[tuple[list[Vector], int]]) -> list[float]:
         middle = sum(points[:own], Vector((0.0, 0.0))) / own
         widths.append(max((point - middle).length for point in points))
     return widths
+
+
+def _thickness(points: list[Vector]) -> float:
+    """How far a level reaches from side to side where it is thinnest, as half of that."""
+    middle = sum(points, Vector((0.0, 0.0))) / len(points)
+    spread = [point - middle for point in points]
+    xx = sum(point.x * point.x for point in spread)
+    yy = sum(point.y * point.y for point in spread)
+    xy = sum(point.x * point.y for point in spread)
+    # The direction in which the points lie closest together.
+    turn = 0.5 * math.atan2(2 * xy, xx - yy) + math.pi / 2
+    across = [point.dot(Vector((math.cos(turn), math.sin(turn)))) for point in spread]
+    return (max(across) - min(across)) / 2
 
 
 def _why_no_ring(profiles: list[list[tuple[list[Vector], int]]]) -> str:
@@ -1340,6 +1664,389 @@ def _narrow_runs(widths: list[float], at_most: float) -> list[list[int]]:
     if run:
         runs.append(run)
     return runs
+
+
+# Materials. These rules read the node tree by following the wires back from the Material
+# Output, never by the names of nodes: a learner's nodes are called "Noise Texture.001".
+
+
+def material_on_faces(context, name: str) -> Result:
+    """Every face of the object must have a material: the slot that it uses is not empty."""
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        areas = _material_areas(obj, bm)
+        if None not in areas:
+            return OK
+        if not any(slot.material for slot in obj.material_slots):
+            return False, f'"{name}" has no material yet'
+        return False, (
+            f'{"Some of the" if len(areas) > 1 else "The"} faces of "{name}" use a material slot that is empty'
+        )
+
+
+def material_texture(context, name: str) -> Result:
+    """A texture must reach the colour of the surface, with or without other nodes on the way.
+
+    With several materials, the one on the largest part of the object is judged.
+    The colour is Base Color on a Principled BSDF and Color on a simpler shader such as
+    Diffuse BSDF, which is a sensible material too.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        tree, shaders, problem = _surface(obj, bm)
+        if problem:
+            return False, problem
+        reached = [node for shader in shaders for node in _nodes_behind(_colour_input(shader)) if _is_texture(node)]
+        problems = [_texture_problem(obj, texture) for texture in reached]
+        if "" in problems:
+            return OK
+        if problems:
+            return False, problems[0]
+        return False, _where_the_texture_goes(tree, shaders)
+
+
+def material_ramp(context, name: str, colors: int = 2) -> Result:
+    """A Color Ramp between the texture and the surface must give it `colors` different colours.
+
+    Black, white and grey don't count, because that is what a new Color Ramp has. More stops
+    than `colors` may have them, for example a black one for the gaps between planks.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        tree, shaders, problem = _surface(obj, bm)
+        if problem:
+            return False, problem
+        trails = [step for shader in shaders for step in _trail_behind(_colour_input(shader))]
+        found = [(node, groups, output) for node, groups, output in trails if node.bl_idname == _RAMP]
+        ramps = [(node, groups) for node, groups, output in found if not _one_value(node, output)]
+        if found and not ramps:
+            return False, _alpha_problem(_colour_input(shaders[0]))
+        if not ramps:
+            place = f"between the texture and {_colour_input(shaders[0]).name}"
+            unused = _unused_shader(tree, shaders, lambda node: node.bl_idname == _RAMP)
+            if unused:
+                return False, unused
+            wired = [node for shader in shaders for node in _nodes_behind(_colour_input(shader), switched_off=True)]
+            if any(node.bl_idname == _RAMP for node in wired):
+                return False, f"There is a Color Ramp {place}, but it is switched off (muted) or left out by a mix node"
+            if any(node.bl_idname == _RAMP for node in tree.nodes):
+                return False, f"There is a Color Ramp in the material, but it is not {place}"
+            return False, f"There is no Color Ramp {place}"
+        problems = [_ramp_problem(ramp, groups, colors) for ramp, groups in ramps]
+        return OK if "" in problems else (False, problems[0])
+
+
+def material_setting(
+    context, name: str, setting: str, at_least: float | None = None, at_most: float | None = None
+) -> Result:
+    """A number on the surface's shader, such as Metallic or Roughness, must lie within limits.
+
+    A Diffuse BSDF is never metal and always matt, so it counts as Metallic 0 and Roughness 1.
+    A Glossy or Metallic BSDF counts as Metallic 1.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        _tree, shaders, problem = _surface(obj, bm)
+        if problem:
+            return False, problem
+        for shader in shaders:
+            fixed = _FIXED_SETTINGS.get((shader.bl_idname, setting))
+            socket = shader.inputs.get(setting)
+            if fixed is None and socket is None:
+                return False, f"The material uses {_title(shader)}, which has no {setting}. Principled BSDF has it"
+            if fixed is None and _live_links(socket):
+                return False, f"A wire is connected to {setting}, so the number you set there is not used"
+            value = socket.default_value if fixed is None else fixed
+            # The slack is what the rounding in the message hides.
+            low = at_least is not None and value < at_least - 0.0005
+            high = at_most is not None and value > at_most + 0.0005
+            if not low and not high:
+                continue
+            if fixed is not None:
+                return False, f"The material uses {_title(shader)}, which makes it a metal. Principled BSDF lets you choose"
+            limit = f"{_number(at_least)} or more" if low else f"{_number(at_most)} or less"
+            return False, f"{setting} is {_number(value)}, needs {limit}"
+        return OK
+
+
+RULES.update(
+    {
+        "material_on_faces": material_on_faces,
+        "material_texture": material_texture,
+        "material_ramp": material_ramp,
+        "material_setting": material_setting,
+    }
+)
+
+_RAMP = "ShaderNodeValToRGB"
+# Shaders of a solid surface that light falls on. One that glows or lets light through is no surface to colour.
+_SURFACE_SHADERS = {
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeBsdfDiffuse",
+    "ShaderNodeBsdfAnisotropic",
+    "ShaderNodeBsdfMetallic",
+    "ShaderNodeBsdfSheen",
+    "ShaderNodeBsdfToon",
+    "ShaderNodeSubsurfaceScattering",
+}
+_FIXED_SETTINGS = {
+    ("ShaderNodeBsdfDiffuse", "Metallic"): 0.0,
+    ("ShaderNodeBsdfDiffuse", "Roughness"): 1.0,
+    ("ShaderNodeBsdfAnisotropic", "Metallic"): 1.0,
+    ("ShaderNodeBsdfMetallic", "Metallic"): 1.0,
+}
+
+
+def _material_areas(obj, bm) -> dict:
+    """The area that each material covers, in the object's own space. None stands for no material."""
+    slots = [slot.material for slot in obj.material_slots]
+    areas = {}
+    for face in bm.faces:
+        # A number past the last slot shows the last one.
+        material = slots[min(face.material_index, len(slots) - 1)] if slots else None
+        areas[material] = areas.get(material, 0.0) + face.calc_area()
+    return areas
+
+
+def _surface(obj, bm) -> tuple:
+    """The node tree of the object's main material and the shaders that reach its surface, or why there are none."""
+    areas = _material_areas(obj, bm)
+    areas.pop(None, None)
+    if not areas:
+        return None, [], f'"{obj.name}" has no material on its faces, so there is nothing to look at yet'
+    tree = max(areas, key=areas.get).node_tree
+    output = tree and _output_node(tree)
+    if not output:
+        return tree, [], "The material has no Material Output node, so nothing of it can be seen"
+    behind = list(_nodes_behind(output.inputs["Surface"], through_shaders=True))
+    if not behind:
+        return tree, [], "No wire reaches Surface on the Material Output node, so the material is not used"
+    shaders = [node for node in behind if node.bl_idname in _SURFACE_SHADERS]
+    if shaders:
+        return tree, shaders, ""
+    first = behind[0]
+    if any(socket.type == "SHADER" for socket in first.outputs):
+        others = [node for node in behind if not any(socket.type == "SHADER" for socket in node.inputs)]
+        return tree, [], f"The material uses {_title((others or behind)[0])} instead of Principled BSDF"
+    return tree, [], (
+        f"{_title(first)} is wired straight to the Material Output, so light and shadow don't work on it. "
+        "A Principled BSDF belongs between them"
+    )
+
+
+def _output_node(tree):
+    """The Material Output that is in use. A material can have one for each render engine."""
+    return tree.get_output_node("EEVEE") or tree.get_output_node("CYCLES")
+
+
+def _colour_input(shader):
+    return shader.inputs.get("Base Color") or shader.inputs["Color"]
+
+
+def _is_texture(node) -> bool:
+    return node.bl_idname.startswith("ShaderNodeTex") and node.bl_idname != "ShaderNodeTexCoord"
+
+
+def _number(value: float) -> str:
+    """A number as short as it can be: 0.8, not 0.800."""
+    return f"{round(value, 3) + 0.0:g}"
+
+
+def _title(node) -> str:
+    """What the node's title bar says."""
+    return f'"{node.label or node.bl_label}"'
+
+
+def _live_links(socket) -> list:
+    return [link for link in socket.links if link.is_valid and not link.is_muted]
+
+
+def _nodes_behind(socket, **options):
+    """Every node whose result reaches an input socket, nearest first."""
+    return (node for node, _groups, _output in _trail_behind(socket, **options))
+
+
+def _trail_behind(socket, groups: tuple = (), through_shaders: bool = False, switched_off: bool = False):
+    """Follow the wires back from an input socket.
+
+    Yields each node with the group nodes it is inside of and the output that the wire starts at.
+    Leaves out what a muted node or wire cuts off, the side of a mix node that its Factor
+    leaves out, and what lies behind an output that gives one value everywhere. With
+    `switched_off` those count too. With `through_shaders` it only follows shaders, so the
+    nodes behind the colour of a shader are not part of it.
+    """
+    todo = [(socket, groups)]
+    seen = set()
+    while todo:
+        socket, groups = todo.pop(0)
+        for link in socket.links if switched_off else _live_links(socket):
+            node, output = link.from_node, link.from_socket
+            key = (node.as_pointer(), output.identifier, tuple(group.as_pointer() for group in groups))
+            if key in seen:
+                continue
+            seen.add(key)
+            if node.bl_idname == "NodeGroupInput":
+                if groups:
+                    todo += [(outer, groups[:-1]) for outer in groups[-1].inputs if outer.identifier == output.identifier]
+                continue
+            if node.mute and not switched_off:
+                todo += [(inside.from_socket, groups) for inside in node.internal_links if inside.to_socket == output]
+                continue
+            if node.bl_idname == "ShaderNodeGroup":
+                inside = node.node_tree.nodes if node.node_tree else ()
+                ends = [end for end in inside if end.bl_idname == "NodeGroupOutput" and end.is_active_output]
+                inputs = [inner for end in ends for inner in end.inputs if inner.identifier == output.identifier]
+                todo += [(inner, (*groups, node)) for inner in inputs]
+                continue
+            if node.bl_idname != "NodeReroute":
+                yield node, groups, output
+            if _one_value(node, output) and not switched_off:
+                continue
+            inputs = [
+                inner
+                for inner in node.inputs
+                if inner.enabled and (switched_off or not _factor_leaves_out(node, inner))
+            ]
+            if through_shaders:
+                inputs = [inner for inner in inputs if inner.type == "SHADER"]
+            todo += [(inner, groups) for inner in inputs]
+
+
+def _one_value(node, output) -> bool:
+    """Whether an output gives the same value everywhere, whatever comes in: Alpha on a Color Ramp whose stops are all as solid."""
+    if node.bl_idname != _RAMP or output != node.outputs["Alpha"]:
+        return False
+    alphas = [stop.alpha for stop in node.color_ramp.elements]
+    return max(alphas) - min(alphas) < 0.01
+
+
+def _alpha_problem(colour) -> str:
+    return (
+        f"The wire to {colour.name} starts at Alpha on the Color Ramp, which is one number and has no colors. "
+        "It must start at Color, the dot above it"
+    )
+
+
+def _unused_shader(tree, shaders: list, wanted) -> str:
+    """Say so when a node that is looked for sits behind the colour of a shader that is not in use."""
+    for node in tree.nodes:
+        if node.bl_idname not in _SURFACE_SHADERS or node in shaders:
+            continue
+        if any(wanted(found) for found in _nodes_behind(_colour_input(node))):
+            return (
+                f"Your nodes are wired to a {node.label or node.bl_label} node that the material does not use. "
+                f"Drag from {node.outputs[0].name} on that node to Surface on the Material Output"
+            )
+    return ""
+
+
+def _factor_leaves_out(node, socket) -> bool:
+    """Whether a mix node with a Factor of 0 or 1 shows nothing of this input."""
+    if node.bl_idname == "ShaderNodeMix":
+        plain = node.data_type != "RGBA" or node.blend_type == "MIX"
+        is_first, is_second = socket.name == "A", socket.name == "B"
+    elif node.bl_idname == "ShaderNodeMixShader":
+        plain = True
+        is_first, is_second = socket == node.inputs[1], socket == node.inputs[2]
+    else:
+        return False
+    factor = next((inner for inner in node.inputs if inner.enabled and inner.name == "Factor"), None)
+    if factor is None or factor.type != "VALUE" or factor.is_linked:
+        return False
+    return (is_second and factor.default_value <= 0) or (is_first and plain and factor.default_value >= 1)
+
+
+def _texture_problem(obj, texture) -> str:
+    """Why a texture that reaches the colour gives only one flat colour, or ""."""
+    instead = "Use a texture that needs none, such as Noise Texture or Wave Texture"
+    if texture.bl_idname in ("ShaderNodeTexImage", "ShaderNodeTexEnvironment") and texture.image is None:
+        return f"{_title(texture)} has no image in it. {instead}"
+    if texture.bl_idname == "ShaderNodeTexImage":
+        if not texture.inputs["Vector"].is_linked and not obj.data.uv_layers:
+            return (
+                f'{_title(texture)} needs a UV map, and "{obj.name}" has none. {instead}'
+            )
+    scale = texture.inputs.get("Scale")
+    if scale is not None and not scale.is_linked and scale.default_value == 0:
+        return f"Scale on {_title(texture)} is 0, so the texture is one flat color. Set it to 5"
+    return ""
+
+
+def _where_the_texture_goes(tree, shaders: list) -> str:
+    """Say what is wrong when no texture reaches the colour of the surface."""
+    for shader in shaders:
+        colour = _colour_input(shader)
+        if any(_one_value(node, output) for node, _groups, output in _trail_behind(colour)):
+            return _alpha_problem(colour)
+        if any(_is_texture(node) for node in _nodes_behind(colour, switched_off=True)):
+            return (
+                f"A texture is wired to {colour.name}, but something on the way is switched off (muted), "
+                "or a mix node has a Factor that leaves the texture out"
+            )
+    ends = [(shader, socket) for shader in shaders for socket in shader.inputs]
+    output = _output_node(tree)
+    ends += [(output, socket) for socket in output.inputs if socket.name != "Surface"]
+    for node, socket in ends:
+        texture = next((found for found in _nodes_behind(socket) if _is_texture(found)), None)
+        if texture:
+            return f"{_title(texture)} is wired to {socket.name}, not to {_colour_input(shaders[0]).name}"
+    unused = _unused_shader(tree, shaders, _is_texture)
+    if unused:
+        return unused
+    texture = next((node for node in tree.nodes if _is_texture(node)), None)
+    if texture:
+        return f"{_title(texture)} is in the material, but no wire leads from it to {_colour_input(shaders[0]).name}"
+    return "There is no texture node in the material yet"
+
+
+def _ramp_problem(ramp, groups: tuple, colors: int) -> str:
+    """Why a Color Ramp doesn't show enough colours of its own, or ""."""
+    factor = ramp.inputs[0]
+    if not any(_is_texture(node) for node in _nodes_behind(factor, groups=groups)):
+        if _live_links(factor):
+            return "No texture reaches Factor on the Color Ramp"
+        return "Nothing is wired to Factor on the Color Ramp, so it gives one flat color"
+    stops = [_seen_color(stop.color) for stop in ramp.color_ramp.elements]
+    if len(stops) < colors:
+        return (
+            f"The Color Ramp has only {len(stops)} stop, so it gives one flat color. "
+            "Press the + button on the Color Ramp node to add a stop"
+        )
+    own = [stop for stop in stops if max(stop) - min(stop) > 0.05]
+    different = []
+    for stop in own:
+        if all(_color_distance(stop, other) > 0.1 for other in different):
+            different.append(stop)
+    if not own:
+        return "The Color Ramp has only black, white or grey in it"
+    if len(different) < colors:
+        if len(own) < len(stops):
+            return "The Color Ramp needs more colors of its own: a stop is still black, white or grey"
+        return "The stops of the Color Ramp have almost the same color, so the texture hardly shows"
+    # Textures give values round the middle, and few of them reach far to the ends.
+    shown = [_seen_color(ramp.color_ramp.evaluate(0.2 + 0.03 * step)) for step in range(21)]
+    if all(_color_distance(shown[0], color) < 0.05 for color in shown):
+        return "The stops of the Color Ramp are so far to one side that only one color shows"
+    return ""
+
+
+def _seen_color(color) -> tuple:
+    """A colour as the screen shows it, from 0 to 1.
+
+    Blender keeps the amount of light instead, and there the dark colours lie close together.
+    """
+    return tuple(
+        12.92 * value if value <= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055
+        for value in (min(1.0, max(0.0, channel)) for channel in color[:3])
+    )
+
+
+def _color_distance(one: tuple, other: tuple) -> float:
+    return max(abs(a - b) for a, b in zip(one, other))
 
 
 def _by(lengths) -> str:
