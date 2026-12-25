@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (53 in all now; levels 1 to 7 are complete, level 8 is begun):
+Lessons (54 in all now; all 8 levels of PLAN.md are complete):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -104,6 +104,7 @@ Lessons (53 in all now; levels 1 to 7 are complete, level 8 is begun):
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, 9 steps, 6 checks, 4 ticks for Unity
 - [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 9 steps, 9 checks, 4 ticks for Unity
 - [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 9 steps, 6 checks, 5 ticks for Unity
+- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 10 steps, 4 checks, 7 ticks for Unity
 
 Viewer:
 
@@ -173,13 +174,14 @@ Viewer:
 
 Lessons:
 
-- [ ] Level 8
+- [ ] Nothing of the plan is left. New lessons are the owner's choice
 - [ ] After 2-08 and 2-09: the brazier project could offer bars made with an Array, and point its face limit to the Subdivision lesson
 
 
 Checks nobody has done:
 
 - [ ] A person follows each lesson by hand in a real Blender window; see "Check by hand" below
+- [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons come from search excerpts of Unity's manual, and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari, Firefox and a screen reader
 - [ ] A second review, of the nine new lessons and of how the merged viewer features work together in a browser. Each lesson was walked in a browser on its own branch only
 
@@ -522,5 +524,13 @@ Lesson 8-03, Animation clips:
 - [ ] Loop Time makes Idle and Walk go on
 - [ ] No arm or leg is twisted in Unity
 - [ ] Your own fighter passes 6 of 6
+
+Lesson 8-04, project: the fighter in Unity:
+
+- [ ] Create > Animator Controller is where step 1 says
+- [ ] The four clips become states, and their names can be changed
+- [ ] FighterMove.cs has no error in Unity 6
+- [ ] W, A, S, D, Space and H do what the lesson says
+- [ ] The feet do not slide at Speed 1.2
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

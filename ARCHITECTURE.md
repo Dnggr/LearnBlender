@@ -325,6 +325,7 @@ Blender coordinates, in metres:
 - What Blender writes with its first settings: each object has the scale 100 and is turned by -90 degrees round X. "FBX All" removes the first, "Apply Transform" the second. "Apply Transform" is not for a rig: Blender says so in its own text.
 - `solutions/shipping.py` has the export settings of the lessons (`PROP`, `RIGGED`), a folder for real exports in the proofs, and `export` for the shapes of a scene with several objects. An object that is missing in a shape is folded to a point.
 - A step in Unity has `mode: "unity"`. The site then shows the word Unity in place of the mode, and hides bones. Such a step has no `select`.
+- `lessons/assets/8-04-fighter-in-unity/FighterMove.cs` is written by hand, so `write_lesson_files` never deletes a `.cs`. `solutions/unity/FighterMoveTest.cs` runs it with Mono and stand-ins for Unity's classes; the command is at its top. The solution script measures the walk and compares it with the speed in the script.
 - Unity itself was never run for these lessons. The names in its windows come from Unity's manual.
 
 ## Renders

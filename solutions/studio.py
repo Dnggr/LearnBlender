@@ -332,7 +332,8 @@ def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dic
     start_file = assets / lesson["starter"] if lesson.get("starter") else None
     old = start_file.read_bytes() if start_file and start_file.exists() else None
     for file in assets.glob("*"):
-        if not (keep and file.suffix == ".webp"):
+        # A script for Unity is written by hand, so it stays.
+        if file.suffix != ".cs" and not (keep and file.suffix == ".webp"):
             file.unlink()
     if start_file:
         common.save_starter(start_file, make_starter())

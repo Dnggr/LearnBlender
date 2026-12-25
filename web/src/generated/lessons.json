@@ -40845,5 +40845,280 @@
         "a": "Generic"
       }
     ]
+  },
+  {
+    "id": "8-04-fighter-in-unity",
+    "level": 8,
+    "order": 4,
+    "title": "Project: your fighter walks in Unity",
+    "manual": "https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html",
+    "why": "You began with one grey cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this last lesson you press W, and your fighter walks.",
+    "goal": {
+      "model": "stride",
+      "caption": "Idle, Walk, Attack and Hit. The keys decide which clip plays.",
+      "clip": "walk"
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips. In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s2",
+        "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window, then Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state. Idle has another color, because the game begins with it. Click each box and give it a short name in the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s3",
+        "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Bool stays on until somebody turns it off. A Trigger goes off by itself as soon as it was used.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s4",
+        "text": "Right-click Idle, choose Make Transition and click Walk. Now an arrow goes from Idle to Walk. Click the arrow. In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+        "model": "stride",
+        "mode": "unity",
+        "view": "right",
+        "clip": "walk"
+      },
+      {
+        "id": "s5",
+        "text": "Make the arrow back, from Walk to Idle: Has Exit Time off, Transition Duration 0.1, and the condition Walking is false. Without this arrow, your fighter would never stop.",
+        "model": "stride",
+        "mode": "unity",
+        "view": "right",
+        "clip": "walk"
+      },
+      {
+        "id": "s6",
+        "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Its condition is Attack. Make another arrow from Any State to Hit, with the condition Hit. Set Transition Duration to 0.1 for both.",
+        "model": "guard",
+        "mode": "unity",
+        "clip": "fight"
+      },
+      {
+        "id": "s7",
+        "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. That works without a jump, because your clips end in the first pose of the Idle.",
+        "model": "guard",
+        "mode": "unity",
+        "clip": "fight"
+      },
+      {
+        "id": "s8",
+        "text": "Drag fighter.fbx into the scene, if it is not there yet, and click it in the Hierarchy window. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s9",
+        "text": "Download the script with the button below and drag it into the folder Assets. Wait until Unity has read it. Then drag it from the Project window onto your fighter in the Hierarchy window. It appears in the Inspector with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+        "model": "guard",
+        "mode": "unity",
+        "download": "FighterMove.cs"
+      },
+      {
+        "id": "s10",
+        "text": "Press the play button at the top of Unity and click into the picture of the game. Walk with W, A, S and D. Attack with Space, and test the hit with H. What you change while the game runs is lost when you stop it. So stop first, then change.",
+        "model": "stride",
+        "mode": "unity",
+        "clip": "walk"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "guard",
+        "label": "Idle",
+        "at": [
+          0.2433,
+          -0.2105,
+          1.1938
+        ],
+        "models": [
+          "guard"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "This pose is the middle of everything. Attack and Hit begin and end in it, so every arrow in the Animator works without a jump.",
+        "step": "s7"
+      },
+      {
+        "id": "sword",
+        "label": "Sword",
+        "at": [
+          -0.6058,
+          -0.1559,
+          1.5356
+        ],
+        "models": [
+          "guard"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "The sword hangs on the bone of this hand. In Unity you find it under that bone in the Hierarchy window. That is where you put a new weapon.",
+        "step": "s8"
+      },
+      {
+        "id": "boot",
+        "label": "Boot",
+        "at": [
+          0.0275,
+          -0.3348,
+          0.1162
+        ],
+        "models": [
+          "stride"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "Look at this foot when you test Speed. While it stands, it must stay on one spot of the floor. If it slides back, Speed is too low. If it slides to the front, Speed is too high.",
+        "step": "s9"
+      }
+    ],
+    "exerciseModel": "own",
+    "exerciseClip": "answer",
+    "exercise": "Build a small arena in Unity with your own work. Make a floor with GameObject > 3D Object > Plane. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
+    "mistakes": [
+      {
+        "problem": "Unity shows a red error about InputSystem.",
+        "fix": "The package Input System is missing in your project. Open the Package Manager in the menu Window, look for Input System in the Unity Registry and click Install. Say yes when Unity wants to restart."
+      },
+      {
+        "problem": "The keys do nothing.",
+        "fix": "Click into the picture of the game first. Then look at Edit > Project Settings > Player > Other Settings: Active Input Handling must be Input System Package or Both."
+      },
+      {
+        "problem": "The fighter slides over the floor and does not move its legs.",
+        "fix": "The field Controller of the Animator is empty, or the parameter is not named Walking. Large and small letters count."
+      },
+      {
+        "problem": "The fighter walks one second late.",
+        "fix": "Has Exit Time is still on for the arrow from Idle to Walk. Click the arrow and turn it off."
+      },
+      {
+        "problem": "The fighter walks backwards or to the side.",
+        "fix": "Its front is wrong. In Blender, you must see its face with Numpad 1. Turn it there, apply the rotation and export again."
+      },
+      {
+        "problem": "After the attack the fighter stands still for ever.",
+        "fix": "The arrow from Attack to Idle is missing. Make it without a condition and with Has Exit Time on."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "file_beside",
+        "label": "fighter.fbx is in the folder of your .blend",
+        "file": "fighter.fbx",
+        "hint": "Open and save the .blend of your fighter. Choose File > Export > FBX (.fbx), go to the same folder, type fighter.fbx and click Export FBX."
+      },
+      {
+        "rule": "fbx_scale",
+        "label": "Its size and scale are right for Unity",
+        "file": "fighter.fbx",
+        "hint": "In the panel Transform of the export window, set Apply Scalings to FBX All and leave Scale at 1."
+      },
+      {
+        "rule": "fbx_bones",
+        "label": "Only the bones that move the body are in it",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "hint": "In the panel Armature of the export window, tick Only Deform Bones and turn Add Leaf Bones off."
+      },
+      {
+        "rule": "fbx_clips",
+        "label": "It holds Idle, Walk, Attack and Hit, as they are now",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "actions": [
+          "Idle",
+          "Walk",
+          "Attack",
+          "Hit"
+        ],
+        "hint": "In the panel Animation of the export window, tick All Actions. If you changed a clip after the export, export again with the same name."
+      }
+    ],
+    "tickList": [
+      {
+        "see": "With no key, the fighter breathes in the Idle and goes on without a jump.",
+        "fix": "Tick Loop Time for Rig|Idle in the tab Animation of fighter.fbx, and click Apply. In the Animator, Idle must be the state that the game begins with: right-click it and set it as the default."
+      },
+      {
+        "see": "W, A, S and D make it walk, and it looks where it goes.",
+        "fix": "Look at the names Walking, Attack and Hit in Parameters. If there is a red error at the bottom of Unity, read it: a click on it shows the place."
+      },
+      {
+        "see": "The feet do not slide over the floor.",
+        "fix": "Click the fighter and change Speed in steps of 0.1. A fighter with long legs needs more."
+      },
+      {
+        "see": "Space makes one attack, and then it stands or walks again.",
+        "fix": "The arrow from Attack to Idle has no condition, and Has Exit Time is on."
+      },
+      {
+        "see": "H throws it back, even in the middle of an attack.",
+        "fix": "The arrow to Hit must begin at Any State, with the condition Hit."
+      },
+      {
+        "see": "There is no jump between the clips.",
+        "fix": "Set Transition Duration to 0.1 on every arrow. If you still see a jump, copy the first pose of the Idle into the first and last keyframe of that clip in Blender."
+      },
+      {
+        "see": "Your own props stand in the arena, on the floor and with the right size.",
+        "fix": "Go back to lesson 8-02 and export them with the preset Unity Prop."
+      }
+    ],
+    "hints": [
+      "Do one arrow after the other and press play after each. So you know at once which one is wrong.",
+      "Keep the Animator window open while the game runs, with the fighter chosen. You see which state plays and what the parameters are.",
+      "If you want to begin again with the Animator, delete the Animator Controller and make a new one. Your clips and your fighter stay as they are."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Does the fighter feel quick when you press a key?",
+        "fix": "Turn Has Exit Time off on the arrows between Idle and Walk. Make the wind-up of the attack a few frames shorter in Blender."
+      },
+      {
+        "ask": "Do fighter, brazier and signpost look as if they were from the same world?",
+        "fix": "Use the same few colors and the same amount of detail for all. Change the biggest difference first."
+      },
+      {
+        "ask": "Can you see the fighter clearly against the floor?",
+        "fix": "Make the floor darker or lighter than the fighter. Click it and give it a new material."
+      },
+      {
+        "ask": "Would you show this to a friend?",
+        "fix": "Write down the one thing that disturbs you most. Repair only that, export again, and look once more."
+      }
+    ],
+    "cards": [
+      {
+        "q": "What does an Animator Controller do?",
+        "a": "It decides which clip plays, and when it goes to another one"
+      },
+      {
+        "q": "What is the difference between a Bool and a Trigger?",
+        "a": "A Bool stays on until you turn it off. A Trigger goes off as soon as it was used"
+      },
+      {
+        "q": "When do you leave Has Exit Time on?",
+        "a": "When the clip must play to its end, as after an attack"
+      },
+      {
+        "q": "Why can an attack begin at Any State?",
+        "a": "So it works from Idle and from Walk with only one arrow"
+      },
+      {
+        "q": "The feet slide over the floor in Unity. What do you change?",
+        "a": "Speed in the script, until it fits to the steps of the walk clip"
+      }
+    ]
   }
 ]
