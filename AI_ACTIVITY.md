@@ -459,3 +459,17 @@ Tested:
 - Each agent opened every screen of its lesson and tapped every number in headless Chrome at 360x640 and 1280x800, on its own branch.
 - Not tested: the lessons in a browser after the merges, so nobody has seen the merged viewer features together on a page. Blender 5.3, a real Blender window, a real phone, Safari, Firefox and a screen reader. The check "Every change is saved" of lesson 1-05 can only be confirmed in a real Blender window.
 
+## 2026-12-25: A walk through the merged site, and its fixes
+
+Built:
+
+- An agent on Claude Opus 5.6 walked all twenty lessons of the merged site in headless Chrome, read-only. No console errors, overflow or stuck animations. It found eleven places where the picture was wrong or misleading.
+- A second agent on Claude Opus 5.6 fixed all eleven: creases on the smooth shape of 2-09, Back cutting to a third view in 1-01, no outline on the open side of a mesh, the small model of 2-08, vertex dots after face select in 2-03 to 2-05, flat views drawn in perspective in 1-01, the grey block of 2-01, three missing close-ups, and the wood pattern of 3-01 sampled in the wrong place.
+- The owner decided that the site is for PC only. Phone sizes are no longer tested or listed.
+
+Tested:
+
+- On the merged branch: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass. Every solution script passes. Lint and the type check are clean, and the production build passes.
+- The fixes were looked at in headless Chrome at 1280x800 on the agent's branch. Not looked at again after the merge, which changed only the status file.
+- Not tested: a real Blender window, a PC with a graphics card, Safari, Firefox and a screen reader.
+

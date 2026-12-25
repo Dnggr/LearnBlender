@@ -207,7 +207,6 @@ export function shapePositions(build: Build, shape: string): Float32Array {
   return new Float32Array(build.shapes[shape]);
 }
 
-/** Writes the blend from `a` (t = 0) to `b` (t = 1) into `out` and returns it. */
 /** The corners of the box round some groups of faces in a shape, or without those round every shape. */
 export function boxRound(build: Build, near?: { shape: string; groups: string[] }): { min: [number, number, number]; max: [number, number, number] } | null {
   const [min, max]: [number, number, number][] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
@@ -230,6 +229,7 @@ export function boxRound(build: Build, near?: { shape: string; groups: string[] 
   return min[0] <= max[0] ? { min, max } : null;
 }
 
+/** Writes the blend from `a` (t = 0) to `b` (t = 1) into `out` and returns it. */
 export function mixPositions(a: Positions, b: Positions, t: number, out: Float32Array): Float32Array {
   for (let i = 0; i < out.length; i++) out[i] = a[i] * (1 - t) + b[i] * t;
   return out;
@@ -348,7 +348,11 @@ export function edgeLines(sides: EdgeSides[], plainFrom: Set<number>, plainTo: S
 /** The edges of the drawn faces, each once, as pairs of vertex numbers. */
 export const drawnEdges = (build: Build, positions: Positions): Edge[] => edgeSides(build, positions).map(({ edge }) => edge);
 
-/** The edges between a face that faces the eye and one that does not. `eye` is in Blender coordinates. */
+/**
+ * The edges between a face that faces the eye and one that does not, and the edges round an opening, which have one
+ * face. An edge that is not on the rim of the model in the picture has the model on both sides, and the viewer draws the
+ * outline only outside the model. `eye` is in Blender coordinates.
+ */
 export function silhouette(build: Build, positions: Positions, sides: EdgeSides[], eye: [number, number, number]): Edge[] {
   const faces = new Map<number, boolean>();
   const facesEye = (number: number): boolean => {
@@ -361,7 +365,7 @@ export function silhouette(build: Build, positions: Positions, sides: EdgeSides[
     }
     return facing;
   };
-  return sides.filter((side) => side.faces.some(facesEye) && !side.faces.every(facesEye)).map(({ edge }) => edge);
+  return sides.filter((side) => side.faces.length === 1 || (side.faces.some(facesEye) && !side.faces.every(facesEye))).map(({ edge }) => edge);
 }
 
 /** Splits faces into triangles. `face` holds, for each triangle, the number of the face it came from. */
@@ -388,11 +392,25 @@ export function groupFaces(build: Build, groups: string[]): Set<number> {
   );
 }
 
-/** The edges drawn in `to` that have an end somewhere else in `from`. Not those that only the faces in `without` have. */
-export function movedEdges(build: Build, from: Positions, to: Positions, without?: Set<number>): Edge[] {
+/** How far a vertex of one shape is from the line between two vertices of another. */
+function distanceToEdge(at: Positions, vertex: number, positions: Positions, [a, b]: Edge): number {
+  const point = [0, 1, 2].map((axis) => at[vertex * 3 + axis] - positions[a * 3 + axis]);
+  const along = difference(positions, a, b);
+  const dot = (one: number[], other: number[]) => one.reduce((sum, value, axis) => sum + value * other[axis], 0);
+  const share = Math.min(1, Math.max(0, dot(point, along) / dot(along, along)));
+  return Math.hypot(...point.map((value, axis) => value - along[axis] * share));
+}
+
+/**
+ * The edges drawn in `to` that have an end somewhere else in `from`. Not those that only the faces in `without` have, and
+ * not those that lie on a line of `from`: dashes there would only cover that line. The faces in `lineless` have none.
+ */
+export function movedEdges(build: Build, from: Positions, to: Positions, without?: Set<number>, lineless?: Set<number>): Edge[] {
   const moved = (vertex: number) =>
     Math.hypot(...[0, 1, 2].map((axis) => to[vertex * 3 + axis] - from[vertex * 3 + axis])) > MIN_MOVE;
-  return surface(build, to, without).sides.map(({ edge }) => edge).filter(([a, b]) => moved(a) || moved(b));
+  const lines = surface(build, from, lineless).sides.map(({ edge }) => edge);
+  const covered = (edge: Edge) => lines.some((line) => edge.every((vertex) => distanceToEdge(to, vertex, from, line) < MIN_MOVE));
+  return surface(build, to, without).sides.map(({ edge }) => edge).filter((edge) => edge.some(moved) && !covered(edge));
 }
 
 const faceCenter = (face: number[], positions: Positions): [number, number, number] => {

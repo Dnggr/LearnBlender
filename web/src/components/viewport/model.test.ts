@@ -353,6 +353,25 @@ describe("createModel", () => {
       expect(direction(smooth.normals, 0)[0]).toBeCloseTo(-Math.SQRT1_2);
     });
 
+    it("has one normal at each place of a smooth shape, also where a folded strip has points of its own", () => {
+      const lesson = getLesson("2-09-subdivision")!;
+      const log = load(lesson);
+      const model = modelOf(log);
+      for (const shape of log.smooth!) {
+        model.show(lookOf({ model: shape, mode: "object", select: [], view: "above" }));
+        const [places, normals] = ["position", "normal"].map((name) => Array.from(model.faces.geometry.getAttribute(name).array));
+        const at = (list: number[], corner: number) => list.slice(corner * 3, corner * 3 + 3);
+        const seen = new Map<string, number[]>();
+        for (let corner = 0; corner < places.length / 3; corner++) {
+          const place = at(places, corner).map((value) => value.toFixed(4)).join();
+          const normal = at(normals, corner);
+          expect(Math.hypot(...normal), `${shape} at ${place}`).toBeCloseTo(1);
+          const known = seen.get(place) ?? seen.set(place, normal).get(place)!;
+          expect(Math.hypot(...known.map((value, axis) => value - normal[axis])), `${shape} at ${place}`).toBeLessThan(0.001);
+        }
+      }
+    });
+
     it("has dashes for what is left of the cage, never for the surface, and its outline is that of the surface", () => {
       // From `bare` only the roof moves, and that is the modifier's.
       expect(show(look({ model: "bare" })).ghost).toBeNull();
@@ -360,8 +379,9 @@ describe("createModel", () => {
       const camera = new THREE.PerspectiveCamera();
       camera.position.set(-50, 2, 0.5);
       model.updateOutline(camera);
-      // Seen from the side, the ridge of the roof is where a face that looks at the eye meets one that does not.
-      expect(drawn(model)[5]![0]).toBe(1);
+      // Seen from the side: the ridge of the roof, where a face that looks at the eye meets one that does not, and the
+      // six edges round the roof, which is open below.
+      expect(drawn(model)[5]![0]).toBe(7);
     });
 
     it("shows the dashes of the goal only in Edit Mode, where the cage shows", () => {

@@ -23,14 +23,16 @@
       "text": "Click the slab, so that it is the active object. That is the object you clicked last, and the one that Tab opens. Then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector. It is the box at the left end of the viewport header, the row of menus along the top of the viewport.",
       "key": "Tab",
       "model": "slab",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "vertex"
     },
     {
       "id": "s3",
       "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces. The three small buttons beside the mode selector do the same job: vertex, edge, face.",
       "key": "3",
       "model": "slab",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "face"
     },
     {
       "id": "s4",
@@ -39,7 +41,8 @@
       "menu": "View > Viewpoint > Bottom",
       "view": "below",
       "model": "slab",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "face"
     },
     {
       "id": "s5",
@@ -48,6 +51,7 @@
       "view": "below",
       "model": "slab",
       "mode": "edit",
+      "selectMode": "face",
       "select": ["feet"]
     },
     {
@@ -57,6 +61,7 @@
       "menu": "Face > Extrude Faces",
       "model": "table",
       "mode": "edit",
+      "selectMode": "face",
       "select": ["feet"]
     },
     {
@@ -114,8 +119,8 @@
       ],
       "faces": ["leg_sides", "feet"],
       "make": [
-        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.", "keys": ["Ctrl", "Numpad 7"], "view": "below" },
         { "text": "Click one small corner square under the slab, then Shift-click the other three.", "keys": ["Click", "Shift + Click"], "select": ["feet"] },
         { "text": "Press E to extrude, type 0.7 and press Enter.", "keys": ["E", "0.7", "Enter"], "model": "table", "main": true }
@@ -135,8 +140,8 @@
       ],
       "faces": ["feet"],
       "make": [
-        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.", "keys": ["Ctrl", "Numpad 7"], "view": "below" },
         { "text": "Click one small corner square under the slab, then Shift-click the other three.", "keys": ["Click", "Shift + Click"], "select": ["feet"] },
         { "text": "Press E to extrude, type exactly 0.7 and press Enter.", "keys": ["E", "0.7", "Enter"], "model": "table", "main": true }
@@ -159,8 +164,8 @@
         [1, -0.45, 0.7], [1, 0.45, 0.7]
       ],
       "make": [
-        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.", "keys": ["Ctrl", "Numpad 7"], "view": "below" },
         { "text": "Click one small corner square, then Shift-click the other three. Select nothing else.", "keys": ["Click", "Shift + Click"], "select": ["feet"] },
         { "text": "Press E to extrude, type 0.7 and press Enter.", "keys": ["E", "0.7", "Enter"], "model": "table", "main": true }
@@ -187,8 +192,8 @@
       "models": ["slab"],
       "faces": ["feet"],
       "make": [
-        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.", "keys": ["Ctrl", "Numpad 7"], "view": "below" },
         { "text": "Click one small corner square, then Shift-click the other three.", "keys": ["Click", "Shift + Click"], "select": ["feet"], "main": true },
         { "text": "Check that all four are highlighted, and nothing else." }

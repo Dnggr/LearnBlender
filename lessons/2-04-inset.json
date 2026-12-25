@@ -23,14 +23,16 @@
       "text": "Move the mouse back over the model, because the next keys do nothing over the sidebar. Click the board, so that it is the active object, the one that the next keys work on. Then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
       "key": "Tab",
       "model": "board",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "vertex"
     },
     {
       "id": "s3",
       "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces.",
       "key": "3",
       "model": "board",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "face"
     },
     {
       "id": "s4",
@@ -38,6 +40,7 @@
       "key": "Shift + Left Click",
       "model": "board",
       "mode": "edit",
+      "selectMode": "face",
       "select": ["panels"]
     },
     {
@@ -47,6 +50,7 @@
       "menu": "Face > Inset Faces",
       "model": "inset",
       "mode": "edit",
+      "selectMode": "face",
       "select": ["panels"]
     },
     {
@@ -56,6 +60,7 @@
       "menu": "Face > Extrude Faces",
       "model": "door",
       "mode": "edit",
+      "selectMode": "face",
       "select": ["panels"]
     },
     {
@@ -84,8 +89,8 @@
       ],
       "faces": ["panels"],
       "make": [
-        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"] },
         { "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset" },
         { "text": "Press E, type -0.04 with the minus sign and press Enter.", "keys": ["E", "-0.04", "Enter"], "model": "door", "main": true }
@@ -104,8 +109,8 @@
       ],
       "faces": ["walls"],
       "make": [
-        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"] },
         { "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset" },
         { "text": "Press E, type -0.04 with the minus sign and press Enter.", "keys": ["E", "-0.04", "Enter"], "model": "door", "main": true }
@@ -125,8 +130,8 @@
       "models": ["inset", "door"],
       "faces": ["frame", "rail"],
       "make": [
-        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"] },
         { "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset", "main": true }
       ],
@@ -145,8 +150,8 @@
       "models": ["inset", "door"],
       "faces": ["rail"],
       "make": [
-        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"] },
         { "text": "Put the mouse near the outer edge of the board and press I. Move it towards the middle of the selected faces until a border appears. If nothing separates the two faces, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset", "main": true }
       ],
@@ -165,8 +170,8 @@
       "models": ["board"],
       "faces": ["panels"],
       "make": [
-        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"], "main": true },
         { "text": "Check that these two faces are highlighted, and nothing else." }
       ],

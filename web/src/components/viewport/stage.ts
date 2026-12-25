@@ -4,6 +4,7 @@ import { boxRound, movedFaces, shapePositions, surfaceFaces, type Build } from "
 import { sameShot, type Shot, type View } from "@/lib/frames";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
 import { arrowGroup, COLOR, floorLines } from "./drawing";
+import { FLAT, LENS, lensAt } from "./lens";
 import { createModel, type Look } from "./model";
 
 export interface Stage {
@@ -22,9 +23,10 @@ export interface Stage {
   /**
    * Puts the camera part way (`mix`) between two shots, for an animation. When the learner turns the model, their
    * angle stays until the shots are two different ones again, and then the camera goes on from that angle. It does the
-   * same when they had turned it before the animation. With reduced motion it jumps. Null ends the animation.
+   * same when they had turned it before the animation. With `fromHere` it goes on from where it is in any case. With
+   * reduced motion it jumps. Null ends the animation.
    */
-  turn(from: Shot | null, to?: Shot, mix?: number): void;
+  turn(from: Shot | null, to?: Shot, mix?: number, fromHere?: boolean): void;
   /** Turns the camera slowly round the model, until the learner turns it. */
   setSpin(on: boolean): void;
   /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
@@ -46,14 +48,22 @@ export interface StageEvents {
 /** A press that moves further than this is a drag, in pixels. */
 const DRAG_SLOP = 6;
 const GLIDE_MS = 600;
+/** How long the camera takes from a flat view to the ordinary lens, once the learner turns it out of that view. */
+const UNFLATTEN_MS = 300;
+/** Turned less than this, a flat view is still straight at its side: the cosine of 1 degree. */
+const STRAIGHT = Math.cos(Math.PI / 180);
+/** How much nearer and further than what it looks at the camera sees, in metres. */
+const DEPTH = 60;
 /** Of a spin, in the unit of the controls: 2 is a turn in 30 seconds. */
 const SPIN_SPEED = 1.5;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Where the camera is: an angle and a distance around the point it looks at. */
+/** Where the camera is: an angle and a distance around the point it looks at, and how flat its lens draws. */
 interface Pose {
+  /** the distance is that of the ordinary lens. `lensAt` says how much further away a flatter one stands */
   at: THREE.Spherical;
   target: THREE.Vector3;
+  flat: number;
 }
 
 /** In front, to the right and above, as Blender's default view is. */
@@ -94,7 +104,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   world.add(floor, model.group, arrows.group);
   world.updateMatrixWorld(true);
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+  const camera = new THREE.PerspectiveCamera(LENS, 1, 0.05, 100);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.1;
@@ -108,6 +118,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   /** around every shape of the lesson, so the picture does not jump between steps */
   const bounds = new THREE.Box3();
   let fit = 1;
+  /** the furthest the learner can zoom out, with the ordinary lens */
+  let widest = 1;
   /** the part of the host that is not padding, in pixels */
   let free = { width: 1, height: 1 };
   /** a camera movement in progress */
@@ -118,6 +130,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
    */
   let ride: { shots: [Shot, Shot]; from: Pose; to: Pose; taken: boolean } | null = null;
 
+  /** how flat the lens is now, from 0 to 1. See lens.ts */
+  let flat = 0;
   let spin = false;
   /** whether the angle is the learner's own */
   let turned = false;
@@ -133,20 +147,21 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     return near ? inThree(near) : bounds;
   };
 
-  /** The distance at which that fits. */
+  /** The distance at which that fits, with the ordinary lens. */
   const fitDistance = (from: Shot = shot): number => {
     const dir = VIEW_DIRS[from.view];
     const box = boxOf(from);
     const center = box.getCenter(new THREE.Vector3());
     const right = new THREE.Vector3().crossVectors(camera.up, dir).normalize();
     const up = new THREE.Vector3().crossVectors(dir, right);
-    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / (host.clientHeight || 1);
+    const tan = Math.tan(THREE.MathUtils.degToRad(LENS) / 2) / (host.clientHeight || 1);
+    const { away } = lensAt(FLAT[from.view]);
     let distance = 0;
     for (let i = 0; i < 8; i++) {
       const { min, max } = box;
       const corner = new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).sub(center);
       const across = Math.max(Math.abs(corner.dot(right)) / free.width, Math.abs(corner.dot(up)) / free.height) / tan;
-      distance = Math.max(distance, across * 1.2 + corner.dot(dir));
+      distance = Math.max(distance, across * 1.2 + corner.dot(dir) / away); // from far away, a near corner looks no larger
     }
     return distance || 1;
   };
@@ -154,33 +169,49 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const homePose = (from: Shot): Pose => {
     const at = new THREE.Spherical().setFromVector3(VIEW_DIRS[from.view]);
     at.radius = fitDistance(from);
-    return { at, target: boxOf(from).getCenter(new THREE.Vector3()) };
+    return { at, target: boxOf(from).getCenter(new THREE.Vector3()), flat: FLAT[from.view] };
   };
 
-  const currentPose = (): Pose => ({
-    at: new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)),
-    target: controls.target.clone(),
-  });
+  const currentPose = (): Pose => {
+    const at = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    at.radius /= lensAt(flat).away;
+    return { at, target: controls.target.clone(), flat };
+  };
+
+  /** Changes the lens, and nothing else: the camera has to be moved to where that lens stands. */
+  const setLens = (next: number) => {
+    flat = next;
+    camera.fov = lensAt(flat).fov;
+  };
 
   /** Puts the camera part way between two poses, the short way round. */
   const setPose = (from: Pose, to: Pose, mix: number) => {
     const { lerp, euclideanModulo } = THREE.MathUtils;
     const turn = euclideanModulo(to.at.theta - from.at.theta + Math.PI, 2 * Math.PI) - Math.PI;
     const at = new THREE.Spherical(lerp(from.at.radius, to.at.radius, mix), lerp(from.at.phi, to.at.phi, mix), from.at.theta + turn * mix);
+    setLens(lerp(from.flat, to.flat, mix));
+    at.radius *= lensAt(flat).away;
     controls.target.lerpVectors(from.target, to.target, mix);
     camera.position.setFromSpherical(at).add(controls.target);
   };
 
+  /** How near and how far the learner can zoom. A movement of the camera itself goes where it goes. */
   const setLimits = () => {
-    controls.minDistance = fit * 0.35;
-    controls.maxDistance = Math.max(fit, fitDistance({ ...shot, closeup: undefined })) * 2; // far enough to see all
+    const { away } = lensAt(flat);
+    const moving = glide !== null || (ride !== null && !ride.taken && !sameShot(...ride.shots));
+    controls.minDistance = moving ? 0 : fit * 0.35 * away;
+    controls.maxDistance = moving ? Infinity : widest * away;
+  };
+
+  const setFit = () => {
+    fit = fitDistance();
+    widest = Math.max(fit, fitDistance({ ...shot, closeup: undefined })) * 2; // far enough to see all
   };
 
   /** Makes a shot the current one, without moving the camera there. */
   const setShot = (next: Shot) => {
     shot = next;
-    fit = fitDistance();
-    setLimits();
+    setFit();
     bounds.getCenter(controls.cursor);
     controls.maxTargetRadius = bounds.getSize(new THREE.Vector3()).length() / 2; // so panning can't lose the model
     stopTurning();
@@ -217,7 +248,19 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     else requestDraw();
   };
 
-  const turn = (from: Shot, to: Shot, mix: number) => {
+  /** Once the learner turns a flat view, it is no longer straight at a side, and the ordinary lens comes back, as in Blender. */
+  const unflatten = (seconds: number) => {
+    if (!flat || !turned || glide) return;
+    const dir = camera.position.clone().sub(controls.target);
+    const straight = Object.entries(FLAT).some(([view, of]) => of && VIEW_DIRS[view as View].dot(dir) > dir.length() * STRAIGHT);
+    if (straight && flat === 1) return;
+    const before = lensAt(flat).away;
+    setLens(Math.max(0, flat - (seconds * 1000) / UNFLATTEN_MS));
+    camera.position.copy(controls.target).addScaledVector(dir, lensAt(flat).away / before);
+    requestDraw();
+  };
+
+  const turn = (from: Shot, to: Shot, mix: number, fromHere: boolean) => {
     if (bounds.isEmpty()) return;
     const [before, calm] = [ride, reducedMotion()];
     if (calm) mix = mix > 0 ? 1 : 0;
@@ -233,8 +276,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
         }
       } else {
         // Go on from the learner's angle instead of jumping: they turned the model in the action before, or before the
-        // animation started.
-        if (!calm && (before ? before.taken : turned)) ride[mix < 0.5 ? "from" : "to"] = currentPose();
+        // animation started. When it plays again from its start (`before`), it starts from the first shot.
+        if (before ? !calm && before.taken : fromHere || (!calm && turned)) ride[mix < 0.5 ? "from" : "to"] = currentPose();
         glide = null;
         setTurned(false);
         setShot(to);
@@ -259,10 +302,17 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     raf = 0;
     moveGlide();
     const now = performance.now();
-    controls.autoRotate = spin && !turned && !glide;
-    // While the view is still turning this fires "change", which asks for the next frame.
-    controls.update(Math.min(0.1, (now - drawnAt) / 1000));
+    const passed = Math.min(0.1, (now - drawnAt) / 1000);
     drawnAt = now;
+    controls.autoRotate = spin && !turned && !glide;
+    unflatten(passed);
+    setLimits();
+    // While the view is still turning this fires "change", which asks for the next frame.
+    controls.update(passed);
+    const distance = camera.position.distanceTo(controls.target);
+    camera.near = Math.max(0.05, distance - DEPTH);
+    camera.far = distance + DEPTH + 40;
+    camera.updateProjectionMatrix();
     if (controls.autoRotate) requestDraw(); // a press holds the spin without a "change"
     floor.visible = camera.position.y > 0; // from below, the floor would lie over the model
     model.updateOutline(camera);
@@ -287,8 +337,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     if (!bounds.isEmpty()) {
       // keep the angle and zoom, also of a movement in progress
       const before = fit;
-      fit = fitDistance();
-      setLimits();
+      setFit();
       const scale = fit / before;
       camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);
       for (const pose of [glide?.from, glide?.to, ride?.from, ride?.to]) if (pose) pose.at.radius *= scale;
@@ -375,9 +424,9 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       shot = next;
       goHome(instant || reducedMotion());
     },
-    turn(from, to = from ?? undefined, mix = 0) {
+    turn(from, to = from ?? undefined, mix = 0, fromHere = false) {
       if (from === null || to === undefined) ride = null;
-      else turn(from, to, mix);
+      else turn(from, to, mix, fromHere);
     },
     setSpin(on) {
       spin = on;

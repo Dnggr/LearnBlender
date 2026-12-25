@@ -1,4 +1,4 @@
-import { frameForStep, looksSame, type Frame, type View } from "./frames";
+import { frameForStep, looksSame, type Frame } from "./frames";
 import type { Hotspot, Lesson } from "./lessons";
 
 /** How long an action plays when the lesson does not say. */
@@ -20,6 +20,8 @@ export interface Action {
   start: number;
   end: number;
   main: boolean;
+  /** the camera starts from where it is, and not from the view of `from` */
+  fromHere?: true;
 }
 
 /** How a part is made, as an animation. */
@@ -33,7 +35,7 @@ export interface Timeline {
 /** Null for a part without `make`. Every call gives a new timeline, and a new one is what makes the player start. */
 export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null {
   if (!hotspot.make) return null;
-  let from: Frame = { ...frameForStep(lesson, lesson.steps[0].id), mode: "object", selectMode: undefined, select: [], view: "above", closeup: undefined };
+  let from: Frame = { ...frameForStep(lesson, lesson.steps[0].id), mode: "object", selectMode: undefined, select: [], view: "above", closeup: hotspot.make[0].closeup };
   let start = 0;
   const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, together, view, closeup, seconds, main = false, active }): Action => {
     // In a new mode the selection keeps only what that mode can hold, and does not get the rest back later.
@@ -53,15 +55,17 @@ export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null
  * What a step changes, as an animation of one action from the step before to this one. Every call gives a new timeline,
  * so the player starts again. Null for the first step, and when the learner would see no difference.
  *
- * `cameraAt` is the view the camera is in when the learner arrives. A step that only changes the view has nothing to
- * play when the camera is there already, as after Back from the next step: it would cut to the old view and come back.
+ * `arriving` is the picture on show when the learner comes to the step. The camera then starts from there: a cut to the
+ * view of the step before would be a third view on the way Back. A step that only changes the view has nothing to play
+ * unless the camera is in the view of the step before. Null brings it to the step's view, which the viewer glides to.
+ * Without `arriving`, as for Watch again, the camera starts from the view of the step before.
  */
-export function stepChange(lesson: Lesson, stepId: string, cameraAt?: View): Timeline | null {
+export function stepChange(lesson: Lesson, stepId: string, arriving?: Frame): Timeline | null {
   const index = lesson.steps.findIndex((s) => s.id === stepId);
   if (index < 1) return null;
   const [from, to] = [index - 1, index].map((i) => frameForStep(lesson, lesson.steps[i].id));
-  if (looksSame(from, to) && (from.view === to.view || cameraAt === to.view)) return null;
-  const action: Action = { text: lesson.steps[index].text, keys: [], from, to, start: 0, end: ACTION_SECONDS, main: true };
+  if (looksSame(from, to) && (from.view === to.view || (arriving && arriving.view !== from.view))) return null;
+  const action: Action = { text: lesson.steps[index].text, keys: [], from, to, start: 0, end: ACTION_SECONDS, main: true, ...(arriving && { fromHere: true }) };
   return { actions: [action], duration: ACTION_SECONDS, main: 0 };
 }
 

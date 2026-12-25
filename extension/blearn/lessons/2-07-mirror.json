@@ -136,6 +136,7 @@
       "model": "blade",
       "mode": "edit",
       "selectMode": "face",
+      "closeup": ["top", "copy_top"],
       "select": ["top"]
     },
     {
@@ -145,6 +146,7 @@
       "model": "blade",
       "mode": "edit",
       "selectMode": "edge",
+      "closeup": ["top", "copy_top"],
       "select": ["top"]
     },
     {
@@ -154,6 +156,7 @@
       "model": "blade",
       "mode": "edit",
       "selectMode": "edge",
+      "closeup": ["top", "copy_top"],
       "select": ["tip_edge"]
     },
     {
@@ -164,6 +167,7 @@
       "model": "sword",
       "mode": "edit",
       "selectMode": "edge",
+      "closeup": ["top", "copy_top"],
       "select": ["tip_edge"]
     },
     {
@@ -173,6 +177,7 @@
       "model": "sword",
       "mode": "edit",
       "selectMode": "edge",
+      "closeup": ["top", "copy_top"],
       "select": ["tip_edge"]
     },
     {
@@ -182,6 +187,7 @@
       "model": "sword",
       "mode": "edit",
       "selectMode": "edge",
+      "closeup": ["top", "copy_top"],
       "select": ["tip_edge"]
     },
     {
@@ -351,7 +357,7 @@
       "make": [
         { "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.", "model": "mirrored" },
         { "text": "Press Tab, then 3, and make the guard and the blade with two extrudes.", "keys": ["Tab", "3", "E"], "mode": "edit", "selectMode": "face", "model": "blade" },
-        { "text": "Press 2 for edge select.", "keys": ["2"], "selectMode": "edge" },
+        { "text": "Press 2 for edge select.", "keys": ["2"], "selectMode": "edge", "closeup": ["top", "copy_top"] },
         { "text": "Click the top edge that is furthest from the middle.", "keys": ["Click"], "select": ["tip_edge"], "main": true },
         { "text": "Press G, then Z, type -0.2 and press Enter.", "keys": ["G", "Z", "-0.2", "Enter"], "model": "sword" }
       ],

@@ -1225,7 +1225,8 @@
           ]
         ],
         "models": [
-          "start"
+          "start",
+          "red_placed"
         ],
         "faces": [
           "blue"
@@ -1344,7 +1345,8 @@
           ]
         ],
         "models": [
-          "start"
+          "start",
+          "red_placed"
         ],
         "faces": [
           "yellow"
@@ -1731,7 +1733,11 @@
             "select": [
               "yellow"
             ],
-            "active": "yellow"
+            "active": "yellow",
+            "closeup": [
+              "blue",
+              "yellow"
+            ]
           },
           {
             "text": "Press G, then Z, type 1 and press Enter. Press G, then Y, type -2 and press Enter.",
@@ -1832,7 +1838,8 @@
         ],
         "models": [
           "dragged",
-          "stack"
+          "stack",
+          "red_placed"
         ],
         "faces": [
           "red"
@@ -1846,7 +1853,11 @@
             "select": [
               "red"
             ],
-            "active": "red"
+            "active": "red",
+            "closeup": [
+              "blue",
+              "red"
+            ]
           },
           {
             "text": "Choose Move in the toolbar. Pull the green arrow a little towards the blue crate and let go.",
@@ -6306,6 +6317,7 @@
           "crate",
           "small",
           "barrels",
+          "one_barrel",
           "pile"
         ],
         "faces": [
@@ -6454,6 +6466,7 @@
           "crate",
           "small",
           "barrels",
+          "one_barrel",
           "pile"
         ],
         "faces": [
@@ -6592,6 +6605,7 @@
         "models": [
           "small",
           "barrels",
+          "one_barrel",
           "pile"
         ],
         "faces": [
@@ -6771,6 +6785,7 @@
         ],
         "models": [
           "barrels",
+          "one_barrel",
           "pile"
         ],
         "faces": [
@@ -9159,7 +9174,8 @@
         ],
         "models": [
           "necked",
-          "urn"
+          "urn",
+          "only_neck"
         ],
         "faces": [
           "neck"
@@ -9238,7 +9254,8 @@
           ]
         ],
         "models": [
-          "urn"
+          "urn",
+          "only_lid"
         ],
         "faces": [
           "cap"
@@ -9434,14 +9451,16 @@
         "text": "Click the slab, so that it is the active object. That is the object you clicked last, and the one that Tab opens. Then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector. It is the box at the left end of the viewport header, the row of menus along the top of the viewport.",
         "key": "Tab",
         "model": "slab",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "vertex"
       },
       {
         "id": "s3",
         "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces. The three small buttons beside the mode selector do the same job: vertex, edge, face.",
         "key": "3",
         "model": "slab",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "face"
       },
       {
         "id": "s4",
@@ -9450,7 +9469,8 @@
         "menu": "View > Viewpoint > Bottom",
         "view": "below",
         "model": "slab",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "face"
       },
       {
         "id": "s5",
@@ -9459,6 +9479,7 @@
         "view": "below",
         "model": "slab",
         "mode": "edit",
+        "selectMode": "face",
         "select": [
           "feet"
         ]
@@ -9470,6 +9491,7 @@
         "menu": "Face > Extrude Faces",
         "model": "table",
         "mode": "edit",
+        "selectMode": "face",
         "select": [
           "feet"
         ]
@@ -9722,13 +9744,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
@@ -9798,13 +9822,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
@@ -9911,13 +9937,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
@@ -10050,13 +10078,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Press Ctrl + Numpad 7, or choose View > Viewpoint > Bottom, to look from below.",
@@ -10210,14 +10240,16 @@
         "text": "Move the mouse back over the model, because the next keys do nothing over the sidebar. Click the board, so that it is the active object, the one that the next keys work on. Then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
         "key": "Tab",
         "model": "board",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "vertex"
       },
       {
         "id": "s3",
         "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces.",
         "key": "3",
         "model": "board",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "face"
       },
       {
         "id": "s4",
@@ -10225,6 +10257,7 @@
         "key": "Shift + Left Click",
         "model": "board",
         "mode": "edit",
+        "selectMode": "face",
         "select": [
           "panels"
         ]
@@ -10236,6 +10269,7 @@
         "menu": "Face > Inset Faces",
         "model": "inset",
         "mode": "edit",
+        "selectMode": "face",
         "select": [
           "panels"
         ]
@@ -10247,6 +10281,7 @@
         "menu": "Face > Extrude Faces",
         "model": "door",
         "mode": "edit",
+        "selectMode": "face",
         "select": [
           "panels"
         ]
@@ -10377,13 +10412,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Click the large top face on the front, then Shift-click the face below it.",
@@ -10560,13 +10597,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Click the large top face on the front, then Shift-click the face below it.",
@@ -10738,13 +10777,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Click the large top face on the front, then Shift-click the face below it.",
@@ -10846,13 +10887,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Click the large top face on the front, then Shift-click the face below it.",
@@ -10993,13 +11036,15 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Click the large top face on the front, then Shift-click the face below it.",
@@ -11327,7 +11372,8 @@
         "text": "Keep the mouse over the board and press Tab to enter Edit Mode. A dot appears on every corner. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
         "key": "Tab",
         "model": "board",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "vertex"
       },
       {
         "id": "s4",
@@ -11335,35 +11381,40 @@
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "board",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "vertex"
       },
       {
         "id": "s5",
         "text": "Keep the mouse where it is and type 8. The one yellow line turns into eight, all evenly spaced. Turning the mouse wheel changes the number too, and so do Page Up and Page Down, but typing works on every laptop. The top of the viewport shows the number of cuts.",
         "key": "8",
         "model": "board",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "vertex"
       },
       {
         "id": "s6",
         "text": "Click once with the left button to make the cuts. The front is now nine strips. In your Blender the new lines are highlighted and follow the mouse, because Blender lets you slide them. Don't click left again and don't press any other key yet.",
         "key": "Left Click",
         "model": "strips",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "vertex"
       },
       {
         "id": "s7",
         "text": "Click the right button to end the slide. The cuts stay, and the lines go back to where they were, evenly spaced. Each strip is now 0.1 m high.",
         "key": "Right Click",
         "model": "strips",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "vertex"
       },
       {
         "id": "s8",
-        "text": "Press 3 on the number row for face select. After these cuts, Blender is in edge select, so without this you would click lines instead of strips. The highlight on the new lines goes away. Are many strips highlighted instead? That is fine, because your next click replaces them.",
+        "text": "Press 3 on the number row for face select. The dots go away, and a click now picks a whole strip. Without this you would click points instead of strips. In Blender many strips are highlighted now, because all their corners were selected. That is fine, because your next click replaces them.",
         "key": "3",
         "model": "strips",
-        "mode": "edit"
+        "mode": "edit",
+        "selectMode": "face"
       },
       {
         "id": "s9",
@@ -11371,6 +11422,7 @@
         "key": "Shift + Left Click",
         "model": "strips",
         "mode": "edit",
+        "selectMode": "face",
         "select": [
           "shelf_fronts"
         ]
@@ -11382,6 +11434,7 @@
         "menu": "Face > Extrude Faces",
         "model": "bookshelf",
         "mode": "edit",
+        "selectMode": "face",
         "select": [
           "shelf_fronts"
         ]
@@ -11536,7 +11589,8 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Put the mouse over an upright edge and press Ctrl + R. A yellow line lies flat across the board.",
@@ -11665,7 +11719,8 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "Put the mouse over an upright edge and press Ctrl + R.",
@@ -11762,7 +11817,8 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "With the mouse over an upright edge, press Ctrl + R and type 8.",
@@ -11784,7 +11840,8 @@
             "text": "Press 3 on the number row for face select.",
             "keys": [
               "3"
-            ]
+            ],
+            "selectMode": "face"
           },
           {
             "text": "Click the lowest strip, then Shift-click the middle one and the highest one.",
@@ -11927,7 +11984,8 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "With the mouse over an upright edge, press Ctrl + R and type 8.",
@@ -11952,6 +12010,7 @@
               "Click",
               "Shift + Click"
             ],
+            "selectMode": "face",
             "select": [
               "shelf_fronts"
             ]
@@ -12064,7 +12123,8 @@
             "keys": [
               "Tab"
             ],
-            "mode": "edit"
+            "mode": "edit",
+            "selectMode": "vertex"
           },
           {
             "text": "With the mouse over an upright edge, press Ctrl + R and type 8.",
@@ -12089,6 +12149,7 @@
               "Click",
               "Shift + Click"
             ],
+            "selectMode": "face",
             "select": [
               "shelf_fronts"
             ]
@@ -13392,6 +13453,10 @@
         "model": "blade",
         "mode": "edit",
         "selectMode": "face",
+        "closeup": [
+          "top",
+          "copy_top"
+        ],
         "select": [
           "top"
         ]
@@ -13403,6 +13468,10 @@
         "model": "blade",
         "mode": "edit",
         "selectMode": "edge",
+        "closeup": [
+          "top",
+          "copy_top"
+        ],
         "select": [
           "top"
         ]
@@ -13414,6 +13483,10 @@
         "model": "blade",
         "mode": "edit",
         "selectMode": "edge",
+        "closeup": [
+          "top",
+          "copy_top"
+        ],
         "select": [
           "tip_edge"
         ]
@@ -13426,6 +13499,10 @@
         "model": "sword",
         "mode": "edit",
         "selectMode": "edge",
+        "closeup": [
+          "top",
+          "copy_top"
+        ],
         "select": [
           "tip_edge"
         ]
@@ -13437,6 +13514,10 @@
         "model": "sword",
         "mode": "edit",
         "selectMode": "edge",
+        "closeup": [
+          "top",
+          "copy_top"
+        ],
         "select": [
           "tip_edge"
         ]
@@ -13448,6 +13529,10 @@
         "model": "sword",
         "mode": "edit",
         "selectMode": "edge",
+        "closeup": [
+          "top",
+          "copy_top"
+        ],
         "select": [
           "tip_edge"
         ]
@@ -14030,7 +14115,11 @@
             "keys": [
               "2"
             ],
-            "selectMode": "edge"
+            "selectMode": "edge",
+            "closeup": [
+              "top",
+              "copy_top"
+            ]
           },
           {
             "text": "Click the top edge that is furthest from the middle.",
@@ -14208,7 +14297,10 @@
         "key": "N",
         "menu": "View > Sidebar",
         "model": "section",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body"
+        ]
       },
       {
         "id": "s2",
@@ -14216,14 +14308,20 @@
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "section",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body"
+        ]
       },
       {
         "id": "s3",
         "text": "Click the section. It gets an orange outline, so it is selected. Its two short ends are open. There is no face on them, because the next section will join on there.",
         "key": "Left Click",
         "model": "section",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body"
+        ]
       },
       {
         "id": "s4",
@@ -14231,42 +14329,64 @@
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "section",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body"
+        ]
       },
       {
         "id": "s5",
         "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
         "key": "Left Click",
         "model": "section",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body"
+        ]
       },
       {
         "id": "s6",
         "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Array, the first entry. Don't take Array (Legacy) below it, which is the older kind. Three sections now stand in a row. Only the first one is your mesh. The Array modifier makes the two others as copies. If they don't fit in the view, move the mouse over the viewport and press Home.",
         "menu": "Add Modifier > Generate > Array",
         "model": "three",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "copies"
+        ]
       },
       {
         "id": "s7",
         "text": "The Properties editor now has a panel called Array. Find the word Offset in it, with three numbers: X, Y and Z. X is 1. That means each copy moves along X by 1 time the length of your section, so the sections touch. Double-click the number of X, type 1.5 and press Enter. Now each copy moves one and a half lengths, and gaps open between the sections.",
         "menu": "Array panel > Offset",
         "model": "apart",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "copies"
+        ]
       },
       {
         "id": "s8",
         "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in metres. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
         "menu": "Array panel > Offset",
         "model": "metres",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "copies"
+        ]
       },
       {
         "id": "s9",
         "text": "Double-click the number of X under Translation, type 0.5 and press Enter. Each copy now starts 0.5 m after the one before it. That is exactly the length of a section, so the sections touch again.",
         "menu": "Array panel > Translation",
         "model": "three",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "copies"
+        ]
       },
       {
         "id": "s10",
@@ -14274,7 +14394,13 @@
         "key": "Home",
         "menu": "Array panel > Count",
         "model": "five",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ]
       },
       {
         "id": "s11",
@@ -14282,6 +14408,12 @@
         "key": "Tab",
         "model": "five",
         "mode": "edit",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ],
         "selectMode": "face"
       },
       {
@@ -14290,6 +14422,12 @@
         "key": "Left Click",
         "model": "five",
         "mode": "edit",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ],
         "selectMode": "face",
         "select": [
           "post_top"
@@ -14302,6 +14440,12 @@
         "menu": "Face > Extrude Faces",
         "model": "posts",
         "mode": "edit",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ],
         "selectMode": "face",
         "select": [
           "post_top"
@@ -14312,14 +14456,26 @@
         "text": "Press Tab to go back to Object Mode. The fence looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
         "key": "Tab",
         "model": "posts",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ]
       },
       {
         "id": "s15",
         "text": "Look near the bottom of the Array panel for the word Merge, with a small box in front of it. Tick the box. Blender now turns points that lie in the same place into one point, so the five sections become one piece. You see no change in the viewport.",
         "menu": "Array panel > Merge",
         "model": "posts",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ]
       },
       {
         "id": "s16",
@@ -14327,7 +14483,13 @@
         "key": "Ctrl + A",
         "menu": "Array panel > Apply",
         "model": "posts",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ]
       },
       {
         "id": "s17",
@@ -14336,6 +14498,12 @@
         "menu": "Select > All",
         "model": "applied",
         "mode": "edit",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ],
         "selectMode": "face",
         "select": [
           "body",
@@ -14350,6 +14518,12 @@
         "menu": "Mesh > Clean Up > Fill Holes",
         "model": "fence",
         "mode": "edit",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ],
         "selectMode": "face",
         "select": [
           "body",
@@ -14365,7 +14539,13 @@
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "fence",
-        "mode": "object"
+        "mode": "object",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ]
       }
     ],
     "hotspots": [
@@ -14462,7 +14642,11 @@
         ],
         "make": [
           {
-            "text": "Click the wrench in the Properties editor to open the Modifiers tab."
+            "text": "Click the wrench in the Properties editor to open the Modifiers tab.",
+            "closeup": [
+              "body",
+              "copies"
+            ]
           },
           {
             "text": "Click Add Modifier, move to Generate and click Array.",
@@ -14501,7 +14685,11 @@
         "make": [
           {
             "text": "In the Modifiers tab, choose Add Modifier > Generate > Array.",
-            "model": "three"
+            "model": "three",
+            "closeup": [
+              "body",
+              "copies"
+            ]
           },
           {
             "text": "Under Offset, double-click the number of X, type 1.5 and press Enter.",
@@ -14613,7 +14801,13 @@
         "make": [
           {
             "text": "Add the Array modifier and set Count to 5.",
-            "model": "five"
+            "model": "five",
+            "closeup": [
+              "body",
+              "post_sides",
+              "post_top",
+              "copies"
+            ]
           },
           {
             "text": "With the mouse over the model, press Tab, then 3 for face select.",
@@ -14695,7 +14889,13 @@
         "make": [
           {
             "text": "Add the Array modifier, set Count to 5 and extrude the post.",
-            "model": "posts"
+            "model": "posts",
+            "closeup": [
+              "body",
+              "post_sides",
+              "post_top",
+              "copies"
+            ]
           },
           {
             "text": "Tick the box in front of Merge, near the bottom of the Array panel."
@@ -14753,7 +14953,13 @@
               "Ctrl",
               "A"
             ],
-            "model": "applied"
+            "model": "applied",
+            "closeup": [
+              "body",
+              "post_sides",
+              "post_top",
+              "copies"
+            ]
           },
           {
             "text": "With the mouse over the model, press Tab, then A to select everything.",
@@ -22457,11 +22663,12 @@
         ],
         "make": [
           {
-            "text": "Click the crate and press Tab for Edit Mode.",
+            "text": "Start with the four upright seams on the crate. Click it and press Tab for Edit Mode.",
             "keys": [
               "Click",
               "Tab"
             ],
+            "model": "sides_marked",
             "mode": "edit",
             "selectMode": "vertex"
           },
@@ -22495,7 +22702,7 @@
             "keys": [
               "Ctrl + E"
             ],
-            "model": "bottom_marked",
+            "model": "marked",
             "main": true
           }
         ],

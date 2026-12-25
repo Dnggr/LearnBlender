@@ -27,11 +27,11 @@ describe("buildTimeline", () => {
 
   it("starts from the starter shape in Object Mode, and carries over what an action leaves out", () => {
     expect(leg.actions[0].from).toEqual({ model: "slab", mode: "object", select: [], view: "above" });
-    expect(leg.actions[0].to).toEqual({ model: "slab", mode: "edit", select: [], view: "above" });
+    expect(leg.actions[0].to).toEqual({ model: "slab", mode: "edit", selectMode: "vertex", select: [], view: "above" });
     expect(leg.actions[2].to.view).toBe("below");
     expect(leg.actions[3].to.select).toEqual(["feet"]);
     expect(leg.actions[4].from.model).toBe("slab");
-    expect(leg.actions[4].to).toEqual({ model: "table", mode: "edit", select: ["feet"], view: "below" });
+    expect(leg.actions[4].to).toEqual({ model: "table", mode: "edit", selectMode: "face", select: ["feet"], view: "below" });
     for (let i = 1; i < 5; i++) expect(leg.actions[i].from).toEqual(leg.actions[i - 1].to);
   });
 
@@ -56,9 +56,10 @@ describe("buildTimeline", () => {
     const steps = lesson.steps.map((step, i) => (i === 0 ? { ...step, mode: "edit" as const, selectMode: "vertex" as const } : step));
     const { actions } = buildTimeline({ ...lesson, steps }, { ...part("leg"), make })!;
     expect(actions[0].from.selectMode).toBeUndefined();
-    expect(actions.map((action) => action.to.selectMode)).toEqual([undefined, "edge", "edge", "face", "face"]);
+    expect(actions.map((action) => action.to.selectMode)).toEqual(["vertex", "edge", "edge", "face", "face"]);
     expect(actions[3].from.selectMode).toBe("edge");
-    for (const action of leg.actions) expect(action.to.selectMode).toBeUndefined();
+    const without = make.map((action) => ({ ...action, selectMode: undefined }));
+    for (const action of buildTimeline(lesson, { ...part("leg"), make: without })!.actions) expect(action.to.selectMode).toBeUndefined();
   });
 
   it("remembers the select modes a selection has been through, until something else is clicked", () => {
@@ -103,9 +104,12 @@ describe("the closeup of an action", () => {
     const steps = lesson.steps.map((step, i) => (i === 0 ? { ...step, closeup: ["top"] } : step));
     const make = [{ text }, { text, closeup: ["feet"] }, { text }, { text, closeup: [], main: true as const }];
     const { actions } = buildTimeline({ ...lesson, steps }, { ...part("leg"), make })!;
-    // A part starts with the whole lesson, also when the first step is close to something.
+    // A part starts with the whole lesson, also when the first step is close to something,
     expect(actions.map(({ from }) => from.closeup)).toEqual([undefined, undefined, ["feet"], ["feet"]]);
     expect(actions.map(({ to }) => to.closeup)).toEqual([undefined, ["feet"], ["feet"], []]);
+    // unless its first action has a closeup. Then it does not start far away only to come close.
+    const near = buildTimeline(lesson, { ...part("leg"), make: [{ text, closeup: ["feet"] }, { text, main: true }] })!;
+    expect(near.actions[0].from.closeup).toEqual(["feet"]);
   });
 });
 
@@ -191,22 +195,37 @@ describe("stepChange", () => {
     expect([legs.actions[0].from, legs.actions[0].to]).toEqual([frameForStep(lesson, "s5"), frameForStep(lesson, "s6")]);
   });
 
-  it("is there when only the mode, the selection or the view changes", () => {
-    for (const id of ["s2", "s4", "s5", "s7"]) expect(change(id), id).not.toBeNull();
+  it("is there when only the mode, the select mode, the selection or the view changes", () => {
+    for (const id of ["s2", "s3", "s4", "s5", "s7"]) expect(change(id), id).not.toBeNull();
   });
 
   it("is null for the first step, for a step that looks like the one before, and for no step", () => {
-    for (const id of ["s1", "s3", "s8", "start"]) expect(change(id), id).toBeNull();
+    for (const id of ["s1", "s8", "start"]) expect(change(id), id).toBeNull();
   });
 
   it("is null for a step that only changes the view when the camera is there already, as after Back from the next step", () => {
     // Step 4 looks at the slab from below, and so does step 5. Playing it would cut to the view from above first.
-    expect(stepChange(lesson, "s4", "below")).toBeNull();
-    expect(stepChange(lesson, "s4", "above")).not.toBeNull();
+    expect(stepChange(lesson, "s4", frameForStep(lesson, "s5"))).toBeNull();
+    expect(stepChange(lesson, "s4", frameForStep(lesson, "s3"))).not.toBeNull();
     expect(stepChange(lesson, "s4")).not.toBeNull();
     // A step that changes more than the view plays from wherever the camera is.
-    expect(stepChange(lesson, "s5", "below")).not.toBeNull();
-    expect(stepChange(lesson, "s6", "above")).not.toBeNull();
+    expect(stepChange(lesson, "s5", frameForStep(lesson, "s6"))).not.toBeNull();
+    expect(stepChange(lesson, "s6", frameForStep(lesson, "s7"))).not.toBeNull();
+  });
+
+  it("is null for a step that only changes the view when the camera is in a third one, which it would leave with a cut", () => {
+    const yard = getLesson("1-01-look-around")!;
+    // Back to a step from another view than the one before it. Step 17 is in the view of step 15, so 16 plays from there.
+    for (const [to, from] of [["s14", "s15"], ["s15", "s16"], ["s17", "s18"]]) {
+      expect(stepChange(yard, to, frameForStep(yard, from)), `${from} to ${to}`).toBeNull();
+      const before = yard.steps[yard.steps.findIndex(({ id }) => id === to) - 1].id;
+      expect(stepChange(yard, to, frameForStep(yard, before)), `Next to ${to}`).not.toBeNull();
+    }
+  });
+
+  it("starts from where the camera is when the learner arrives, and from the view of the step before with Watch again", () => {
+    expect(stepChange(lesson, "s6", frameForStep(lesson, "s7"))!.actions[0].fromHere).toBe(true);
+    expect(stepChange(lesson, "s6")!.actions[0].fromHere).toBeUndefined();
   });
 
   it("is new every time, because a new timeline is what makes the player start again", () => {

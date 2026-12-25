@@ -23,7 +23,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 ## On branch `blender-look`, not on main yet
 
-Merged and tested together on 2026-12-25: 61 root tests, 699 web tests and 655 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons. Not pushed.
+Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons. Not pushed.
 
 Lessons (20 in all now; levels 1 and 2 are complete):
 
@@ -69,13 +69,11 @@ Text and checkers:
 
 Lesson screen and viewer:
 
-- [ ] A part whose animation ends in a shape of its own shows no numbers at the end (for example "Crate pulled closer" in 1-02)
 - [ ] A tapped red crate looks pink while its part is open
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
-- [ ] Lesson 3-01, not confirmed: the wood pattern is probably sampled from the wrong place, because the paint's box is in world coordinates and the shape in local ones
 - [ ] In a model of several objects, Edit Mode draws points and lines on every object; Blender draws them only on the edited one
 - [ ] An object can be only one group of faces, so the crate of 3-02 (four groups) has no outline in Object Mode, and 2-08 leaves the drum out of its pictures
-- [ ] The viewer cannot zoom, pan or show an orthographic view, so 1-01 teaches those in text only; it has no picture of the Outliner (1-04) or of the test image on a UV map (3-03)
+- [ ] The viewer cannot zoom or pan for a step, so 1-01 teaches those in text only; it has no picture of the Outliner (1-04) or of the test image on a UV map (3-03)
 - [ ] 2-08: ticking Merge and applying the modifier show no change in the picture; 2-11 step 11: the rim hides the bowl floor (a top view would fix it, and the viewer has one now)
 - [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
 - [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone

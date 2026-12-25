@@ -8,6 +8,7 @@ import {
   drawnFaces,
   edgeLines,
   edgeSides,
+  faceNormal,
   groupFaces,
   hasGroup,
   mixPositions,
@@ -266,6 +267,15 @@ describe("silhouette", () => {
     expect(edges).toHaveLength(14); // 6 on top, 6 underneath and the 2 corners that join them
     expect(heights(edges)).toEqual(new Set(["0.7", "0.8"]));
   });
+
+  it("has every edge with one face, because a mesh with an open side ends there", () => {
+    // The slab without its top: 12 edges round the hole, wherever the eye is.
+    const open = drawnFaces(real, slab).filter((face) => faceNormal(real.faces[face], slab)[2] <= 0);
+    const sides = edgeSides(real, slab, open);
+    const rim = sides.filter(({ faces }) => faces.length === 1).map(({ edge }) => edge);
+    expect(rim).toHaveLength(12);
+    for (const eye of [[5, -5, 5], [0, 0, 5], [0, 0, -5]] as [number, number, number][]) expect(silhouette(real, slab, sides, eye)).toEqual(expect.arrayContaining(rim));
+  });
 });
 
 describe("triangles", () => {
@@ -317,6 +327,20 @@ describe("movedEdges", () => {
 
   it("finds nothing when the shapes are the same", () => {
     expect(movedEdges(real, table, table)).toEqual([]);
+  });
+
+  it("leaves out an edge that lies on a line of the shape it starts from, where dashes would only cover that line", () => {
+    // A square, and the same square cut in two: the cut is folded onto the left side at first.
+    const build = parseBuild({
+      v: 1,
+      faces: [[0, 1, 2, 3], [1, 4, 5, 2]],
+      groups: { all: [0, 1] },
+      shapes: {
+        whole: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0],
+        cut: [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0],
+      },
+    });
+    expect(movedEdges(build, shapePositions(build, "whole"), shapePositions(build, "cut"))).toEqual([[1, 2]]);
   });
 });
 

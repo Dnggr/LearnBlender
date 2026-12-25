@@ -533,6 +533,10 @@ class PaintTests(unittest.TestCase):
         bpy.context.view_layer.update()
         paint = common.paint_of(material, box)
         self.assertEqual(paint["box"], [0.0, 1.0, 2.5, 2.0, 2.0, 1.0])
+        # A shape in the object's own coordinates needs the box in those, also when the object is turned.
+        box.rotation_euler.z = 0.5
+        bpy.context.view_layer.update()
+        self.assertEqual(common.paint_of(material, box, local=True)["box"], [-1.0, -1.0, -1.0, 2.0, 2.0, 2.0])
         self.assertEqual({key: paint[key] for key in ("pattern", "scale", "distortion", "along")}, {"pattern": "wave", "scale": 5.0, "distortion": 5.0, "along": "z"})
         # Both outputs of a wave carry the same values.
         material, box, pattern = self.textured("ShaderNodeTexWave", output="Factor")
@@ -619,6 +623,16 @@ class PaintTests(unittest.TestCase):
         material, box, _pattern = self.textured()
         rust = common.paint_of(material, box)
         self.assertEqual(self.export({"same": {"end": rust}})["paints"], {"same": {"end": rust}})
+
+    def test_refuses_a_pattern_whose_box_is_not_round_its_faces(self):
+        material, box, _pattern = self.textured()
+        box.location.x = 1.5
+        bpy.context.view_layer.update()
+        elsewhere = common.paint_of(material, box)
+        self.refuses("same coordinates", self.export, {"same": {"*": elsewhere}})
+        # Only the faces that wear it count, and the box reaches the end of the shape.
+        self.export({"same": {"end": elsewhere}})
+        self.export({"same": {"*": elsewhere, "rest": {"color": "#FF0000", "metallic": 0.0, "roughness": 0.5}}})
 
     def test_refuses_wrong_paints(self):
         iron = {"color": "#7A7D82", "metallic": 1.0, "roughness": 0.2}

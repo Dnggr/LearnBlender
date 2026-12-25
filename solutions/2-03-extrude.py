@@ -281,7 +281,7 @@ def main():
     common.save_starter(starter, [build_slab()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson)]
+    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_checks(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

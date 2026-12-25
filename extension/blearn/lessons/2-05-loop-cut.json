@@ -31,7 +31,8 @@
       "text": "Keep the mouse over the board and press Tab to enter Edit Mode. A dot appears on every corner. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
       "key": "Tab",
       "model": "board",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "vertex"
     },
     {
       "id": "s4",
@@ -39,35 +40,40 @@
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "board",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "vertex"
     },
     {
       "id": "s5",
       "text": "Keep the mouse where it is and type 8. The one yellow line turns into eight, all evenly spaced. Turning the mouse wheel changes the number too, and so do Page Up and Page Down, but typing works on every laptop. The top of the viewport shows the number of cuts.",
       "key": "8",
       "model": "board",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "vertex"
     },
     {
       "id": "s6",
       "text": "Click once with the left button to make the cuts. The front is now nine strips. In your Blender the new lines are highlighted and follow the mouse, because Blender lets you slide them. Don't click left again and don't press any other key yet.",
       "key": "Left Click",
       "model": "strips",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "vertex"
     },
     {
       "id": "s7",
       "text": "Click the right button to end the slide. The cuts stay, and the lines go back to where they were, evenly spaced. Each strip is now 0.1 m high.",
       "key": "Right Click",
       "model": "strips",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "vertex"
     },
     {
       "id": "s8",
-      "text": "Press 3 on the number row for face select. After these cuts, Blender is in edge select, so without this you would click lines instead of strips. The highlight on the new lines goes away. Are many strips highlighted instead? That is fine, because your next click replaces them.",
+      "text": "Press 3 on the number row for face select. The dots go away, and a click now picks a whole strip. Without this you would click points instead of strips. In Blender many strips are highlighted now, because all their corners were selected. That is fine, because your next click replaces them.",
       "key": "3",
       "model": "strips",
-      "mode": "edit"
+      "mode": "edit",
+      "selectMode": "face"
     },
     {
       "id": "s9",
@@ -75,6 +81,7 @@
       "key": "Shift + Left Click",
       "model": "strips",
       "mode": "edit",
+      "selectMode": "face",
       "select": ["shelf_fronts"]
     },
     {
@@ -84,6 +91,7 @@
       "menu": "Face > Extrude Faces",
       "model": "bookshelf",
       "mode": "edit",
+      "selectMode": "face",
       "select": ["shelf_fronts"]
     },
     {
@@ -128,7 +136,7 @@
       ],
       "models": ["board"],
       "make": [
-        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
+        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "Put the mouse over an upright edge and press Ctrl + R. A yellow line lies flat across the board.", "keys": ["Ctrl", "R"] },
         { "text": "Type 8. Now there are eight yellow lines.", "keys": ["8"] },
         { "text": "Left-click to make the cuts.", "keys": ["Left Click"], "model": "strips", "main": true },
@@ -151,7 +159,7 @@
       ],
       "models": ["strips"],
       "make": [
-        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
+        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "Put the mouse over an upright edge and press Ctrl + R.", "keys": ["Ctrl", "R"] },
         { "text": "Type 8.", "keys": ["8"] },
         { "text": "Left-click to make the cuts.", "keys": ["Left Click"], "model": "strips", "main": true },
@@ -174,10 +182,10 @@
       "models": ["strips"],
       "faces": ["shelf_fronts"],
       "make": [
-        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
+        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "With the mouse over an upright edge, press Ctrl + R and type 8.", "keys": ["Ctrl", "R", "8"] },
         { "text": "Left-click to cut, then right-click so the lines stay evenly spaced.", "keys": ["Left Click", "Right Click"], "model": "strips" },
-        { "text": "Press 3 on the number row for face select.", "keys": ["3"] },
+        { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the lowest strip, then Shift-click the middle one and the highest one.", "keys": ["Click", "Shift + Click"], "select": ["shelf_fronts"], "main": true }
       ],
       "how": "These three strips become the shelves. There are three plain strips between each pair, so the shelves end up evenly spaced without any measuring.",
@@ -200,10 +208,10 @@
       ],
       "faces": ["shelf_fronts", "shelf_sides"],
       "make": [
-        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
+        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "With the mouse over an upright edge, press Ctrl + R and type 8.", "keys": ["Ctrl", "R", "8"] },
         { "text": "Left-click to cut, then right-click so the lines stay evenly spaced.", "keys": ["Left Click", "Right Click"], "model": "strips" },
-        { "text": "Press 3, click the lowest strip, then Shift-click the middle one and the highest one.", "keys": ["3", "Click", "Shift + Click"], "select": ["shelf_fronts"] },
+        { "text": "Press 3, click the lowest strip, then Shift-click the middle one and the highest one.", "keys": ["3", "Click", "Shift + Click"], "selectMode": "face", "select": ["shelf_fronts"] },
         { "text": "Press E to extrude, type 0.3 and press Enter.", "keys": ["E", "0.3", "Enter"], "model": "bookshelf", "main": true }
       ],
       "how": "The strips come from one loop cut, so every shelf is 0.1 m thick. One extrude on all three makes them equally deep.",
@@ -225,10 +233,10 @@
       "models": ["bookshelf"],
       "faces": ["gap_fronts"],
       "make": [
-        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit" },
+        { "text": "Put the mouse over the board. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "With the mouse over an upright edge, press Ctrl + R and type 8.", "keys": ["Ctrl", "R", "8"] },
         { "text": "Left-click to cut, then right-click so the lines stay evenly spaced.", "keys": ["Left Click", "Right Click"], "model": "strips" },
-        { "text": "Press 3 and select the lowest, the middle and the highest strip. Leave three strips between them.", "keys": ["3", "Click", "Shift + Click"], "select": ["shelf_fronts"] },
+        { "text": "Press 3 and select the lowest, the middle and the highest strip. Leave three strips between them.", "keys": ["3", "Click", "Shift + Click"], "selectMode": "face", "select": ["shelf_fronts"] },
         { "text": "Press E, type 0.3 and press Enter. The strips you left out stay behind.", "keys": ["E", "0.3", "Enter"], "model": "bookshelf", "main": true }
       ],
       "how": "Three strips of 0.1 m make each space 0.3 m high. Both spaces are equal, because the right-click kept the cuts even and you left out the same number of strips each time.",

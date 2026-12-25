@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blenderToThree, hotspotsForModel, modelForStep, nearestHotspot, type Vec3 } from "./hotspots";
 import { getLesson, LESSONS, type Hotspot, type Lesson } from "./lessons";
+import { buildTimeline } from "./timeline";
 
 const spot = (id: string, at: Vec3): Hotspot => ({ id, label: id, at, how: "" });
 
@@ -57,6 +58,15 @@ describe("hotspots", () => {
       expect(hotspotsForModel(lesson, "slab")).toEqual([slabOnly, both, ownStep]);
       expect(hotspotsForModel(lesson, "table")).toEqual([both, goalOnly]);
     });
+  });
+
+  it("the picture that a part's animation ends with has at least one number, so the learner can go on from it", () => {
+    for (const lesson of LESSONS) {
+      for (const part of lesson.hotspots) {
+        const made = buildTimeline(lesson, part);
+        if (made) expect(hotspotsForModel(lesson, made.actions.at(-1)!.to.model), `${lesson.id} ${part.id}`).not.toEqual([]);
+      }
+    }
   });
 
   it("every step of every lesson has at least one part to tap", () => {

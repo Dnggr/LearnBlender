@@ -362,11 +362,12 @@ def stage_paints() -> dict:
     paints = {}
     shape_of = dict(STAGES)
     brazier, _crate = build_starter()
-    make_iron(brazier, lambda step, material: paints.update({shape_of[step]: {"*": common.paint_of(material, brazier)}}))
+    make_iron(brazier, lambda step, material: paints.update({shape_of[step]: {"*": common.paint_of(material, brazier, local=True)}}))
     if sorted(paints) != sorted(PAINTED):
         common.fail(f"the steps paint {sorted(paints)}, expected {sorted(PAINTED)}")
     crate, wood = wooden_crate()
-    paints["crate"] = {"*": common.paint_of(wood, crate)}
+    # The crate stands beside the brazier, and `build_shapes` takes both in their own coordinates.
+    paints["crate"] = {"*": common.paint_of(wood, crate, local=True)}
     return paints
 
 

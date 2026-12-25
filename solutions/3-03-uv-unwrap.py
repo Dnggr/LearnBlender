@@ -324,7 +324,7 @@ def build_shapes():
         return found
 
     closed = [crate.data.vertices[vertex].co.copy() for vertex in vertex_of]
-    shapes = dict.fromkeys(("crate", "sides_marked", "bottom_marked", "marked", "closed"), closed)
+    shapes = dict.fromkeys(("crate", "sides_marked", "marked", "closed"), closed)
     for step, name in enumerate(OPENING, start=1):
         shapes[name] = by_corner(opened(crate.data.polygons, one_piece, step / (len(OPENING) + 1)))
     flat = by_corner([[on_floor(uv) for uv in face] for face in one_piece])
@@ -362,7 +362,6 @@ def build_shapes():
     eight = [*seven, "front_low"]
     seams = {
         "sides_marked": ["uprights"],
-        "bottom_marked": ["bottom_three"],
         **dict.fromkeys(("marked", *OPENING, "flat"), seven),
         **dict.fromkeys(("flat_marked", "apart", "closed"), eight),
     }
@@ -444,12 +443,6 @@ def export_shapes(path, lesson):
             common.fail(f"step {step['id']} shows {step['model']}")
     crate, barrel = build_starter()
     common.assert_shape_matches(build, "closed", crate.data)
-    edit(crate, "EDGE")
-    select_three(crate)
-    mark_seam()
-    leave()
-    common.assert_seams(build, "bottom_marked", crate.data)
-    common.assert_shape_matches(build, "bottom_marked", crate.data)
     proofs.append(f"shape barrel equals Blender's: {common.assert_shape_matches(build, 'barrel', barrel.data)} faces")
     proofs.append(f"shape, seams, select mode and selection are Blender's after steps {', '.join(checked)}")
     proofs.append("flat, flat_marked and apart are the UV maps that Unwrap made")

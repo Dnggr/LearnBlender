@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 EXTENSION = Path(__file__).resolve().parent.parent / "extension"
 if str(EXTENSION) not in sys.path:
@@ -172,6 +172,7 @@ def export_build(
                 f"or *, for a shape that is exported{'. ' + '; '.join(wrong) if wrong else ''}"
             )
         build.setdefault("paints", {})[shape] = {name: dict(paint) for name, paint in coats.items()}
+        _check_paint_boxes(build, shape)
     for shape, names in (seams or {}).items():
         unknown = sorted(set(names) - set(edge_groups))
         if shape not in shapes or not names or unknown or len(set(names)) != len(names):
@@ -252,6 +253,25 @@ def _paint_problem(paint) -> str | None:
     return None
 
 
+def _check_paint_boxes(build: dict, shape: str):
+    """The box of every pattern must go round the faces that wear it, or the pattern is taken from a wrong place."""
+    flat, coats = build["shapes"][shape], build["paints"][shape]
+    for name, paint in coats.items():
+        if "box" not in paint:
+            continue
+        low, size = paint["box"][:3], paint["box"][3:]
+        for group, faces in build["groups"].items():
+            if name != group and (name != "*" or group in coats):
+                continue
+            for vertex in {vertex for face in faces for vertex in build["faces"][face]}:
+                at = flat[3 * vertex : 3 * vertex + 3]
+                if any(not start - 1e-3 <= value <= start + length + 1e-3 for value, start, length in zip(at, low, size)):
+                    fail(
+                        f"the paint of {name} in {shape} has the box {paint['box']}, and {group} has a corner outside it "
+                        f"at {at}. The box and the shape have to be in the same coordinates: see `local` of paint_of"
+                    )
+
+
 def _settings(node) -> dict:
     """Every value of a node that changes what it does: its inputs without a wire, and its own menus and switches."""
     every_node = {prop.identifier for prop in bpy.types.ShaderNode.bl_rna.properties}
@@ -289,13 +309,14 @@ def _wire_into(socket, what: str):
     return wires[0].from_node, wires[0].from_socket.name
 
 
-def _texture_box(obj, what: str) -> list:
+def _texture_box(obj, what: str, local: bool) -> list:
     """Where a texture without a wire into Vector lies on an object: the lowest corner of its box and its size.
 
     Blender lays such a texture across the box round the mesh, from 0 to 1 on each side.
-    The shapes of a build are in world coordinates, so the box is too.
+    The box has to be in the coordinates of the shapes that wear the paint. Most are in those of
+    the world. `local` is for a shape in the object's own.
     """
-    matrix = obj.matrix_world
+    matrix = Matrix.Identity(4) if local else obj.matrix_world
     askew = [matrix[row][column] for row in range(3) for column in range(3) if row != column]
     if any(abs(value) > 1e-6 for value in askew) or min(matrix[axis][axis] for axis in range(3)) <= 0:
         fail(f"{obj.name} is turned or mirrored, so the site can't say where a texture of {what} lies on it")
@@ -309,13 +330,14 @@ def _texture_box(obj, what: str) -> list:
     return [round(value, 4) + 0.0 for value in (*low, *size)]
 
 
-def paint_of(material, obj=None) -> dict:
+def paint_of(material, obj=None, local: bool = False) -> dict:
     """What a material looks like, in the form the site can draw.
 
     That is Metallic and Roughness of its Principled BSDF with either Base Color, or the
     texture that is wired to Base Color: a Noise Texture from its Color, or a Wave Texture
     with bands, each straight or through a Color Ramp with two stops. A texture needs `obj`,
-    the object that has the material, because the pattern lies across that object.
+    the object that has the material, because the pattern lies across that object. With `local`
+    it lies there in the object's own coordinates, for a shape that is exported in those.
 
     Read from the node tree, so the picture on the site is the material that the steps make. It
     ends the run when the material has anything the site would not show: another node, a wire
@@ -380,7 +402,7 @@ def paint_of(material, obj=None) -> dict:
         fail(f"{what} gets its color from {node.bl_label}, which the site can't draw")
     if obj is None:
         fail(f"{what} has a texture, so paint_of needs the object it is on")
-    return {**paint, "box": _texture_box(obj, what), **finish}
+    return {**paint, "box": _texture_box(obj, what, local), **finish}
 
 
 def _face_corners(positions) -> tuple:
@@ -666,8 +688,45 @@ def _describe_starter(path: Path) -> list:
 
 
 def lesson_models(lesson: dict) -> set[str]:
-    """Every shape the steps and the goal show. These are the ones with hotspots."""
-    return {lesson["goal"]["model"], *(step["model"] for step in lesson["steps"])}
+    """Every shape with hotspots: those of the steps and the goal, and those a hotspot says it is on."""
+    named = {model for hotspot in lesson["hotspots"] for model in hotspot.get("models", [])}
+    return {lesson["goal"]["model"], *(step["model"] for step in lesson["steps"]), *named}
+
+
+def assert_select_modes(lesson: dict) -> str:
+    """Every step and action in Edit Mode must show the select mode that Blender is in there. Returns a summary line.
+
+    Starts as a new file does and presses 1, 2 and 3 where the lesson says so. A step's `key` or an
+    action's `keys` name them. For a lesson in which nothing else changes the select mode.
+    """
+    numbers = {"1": "VERT", "2": "EDGE", "3": "FACE"}
+    modes = {"vertex": (True, False, False), "edge": (False, True, False), "face": (False, False, True)}
+
+    def follow(what, moments):
+        reset_scene()
+        mesh = bpy.data.meshes.new("Modes")
+        mesh.from_pydata([(0, 0, 0), (1, 0, 0), (0, 1, 0)], [], [(0, 1, 2)])
+        obj = bpy.data.objects.new("Modes", mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        seen, mode, select_mode = 0, "object", None
+        for where, keys, shown in moments:
+            for key in keys:
+                if key in numbers:
+                    bpy.ops.mesh.select_mode(type=numbers[key])
+            mode, select_mode = shown.get("mode", mode), shown.get("selectMode", select_mode)
+            found = tuple(bpy.context.tool_settings.mesh_select_mode)
+            if mode == "edit" and modes.get(select_mode) != found:
+                fail(f"{what} {where} shows {select_mode} select, and Blender is in {found}")
+            seen += mode == "edit"
+        bpy.ops.object.mode_set(mode="OBJECT")
+        return seen
+
+    seen = follow("step", [(step["id"], re.split(r", ", step.get("key", "")), step) for step in lesson["steps"]])
+    for hotspot in lesson["hotspots"]:
+        seen += follow(hotspot["id"], [(f"action {i}", action.get("keys", []), action) for i, action in enumerate(hotspot.get("make", []), 1)])
+    return f"the select mode is Blender's in {seen} steps and actions"
 
 
 def assert_checks(lesson: dict, expect_failed: list[str]) -> list[dict]:
