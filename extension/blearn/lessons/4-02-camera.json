@@ -1,0 +1,394 @@
+{
+  "id": "4-02-camera",
+  "level": 4,
+  "order": 2,
+  "title": "The camera: a picture of your prop",
+  "manual": "https://docs.blender.org/manual/en/5.2/render/cameras.html",
+  "why": "People see your work as a picture, not as a Blender file. The camera decides what they look at first, how large the prop seems and whether it looks like a toy or a monument. The same settings are on the camera of every game engine.",
+  "goal": {
+    "model": "portrait",
+    "caption": "A camera with a long lens, aimed at the brazier.",
+    "render": {
+      "file": "blur.webp",
+      "label": "A tall picture of the brazier. It is sharp, and the crates behind it are blurry"
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier, two crates behind it and the three lamps.",
+      "key": "N",
+      "menu": "World tab > Surface > Strength",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Add a camera. It appears in the middle of the floor and looks straight down. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
+      "key": "Shift + A",
+      "menu": "Add > Camera",
+      "model": "new",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera"
+    },
+    {
+      "id": "s3",
+      "text": "Look through it. This also makes it the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
+      "key": "Numpad 0",
+      "menu": "View > Cameras > Active Camera",
+      "model": "new",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera"
+    },
+    {
+      "id": "s4",
+      "text": "The camera is still selected. In the Item tab, set Location X to 2, Y to -3.6 and Z to 1.8. Now it stands in front of the brazier, a bit to the right and higher.",
+      "key": "N",
+      "menu": "View > Sidebar > Item",
+      "model": "placed",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera"
+    },
+    {
+      "id": "s5",
+      "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. A camera at 0, 0, 0 looks down. X tips it up, and Z turns it to the side.",
+      "menu": "View > Sidebar > Item",
+      "model": "aimed",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera"
+    },
+    {
+      "id": "s6",
+      "text": "Press Numpad 0 to look through the camera. Then press Z and choose Rendered. From a corner you see two sides of a model and the top. That says more about its shape than a view from straight in front.",
+      "key": "Numpad 0, Z",
+      "menu": "Z > Rendered",
+      "model": "aimed",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "aimed.webp",
+        "label": "The brazier in the middle of a wide picture, seen from a corner, with the crates behind it"
+      }
+    },
+    {
+      "id": "s7",
+      "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you. Then take the tick away, or you will move it by mistake. Type the numbers of steps 4 and 5 again, so your picture is the same as here.",
+      "key": "N",
+      "menu": "View > Sidebar > View > Lock",
+      "model": "aimed",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera"
+    },
+    {
+      "id": "s8",
+      "text": "Now the lens. In the Properties editor, click the Data tab, the green camera. Set Focal Length to 20 mm. That is a wide lens: it sees much of the room, and the brazier gets small.",
+      "menu": "Data tab > Lens > Focal Length",
+      "model": "short_lens",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "short_lens.webp",
+        "label": "The brazier is small in a wide room, and the edge of the lit floor is visible"
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Set Focal Length to 85 mm. That is a long lens. It sees little of the room, so the brazier gets large, and straight lines stay calm. Photographers use it for people and products. Now the brazier does not fit any more: it is cut off at the top and at the bottom.",
+      "menu": "Data tab > Lens > Focal Length",
+      "model": "long_lens",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "long_lens.webp",
+        "label": "The brazier is so large that the rim and the foot are cut off"
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Don't change the lens. Change the picture: a tall model needs a tall picture. In the Properties editor, click the Output tab, the printer. Set Resolution X to 1080 and Y to 1350. Now it fits, with some air around it.",
+      "menu": "Output tab > Format > Resolution",
+      "model": "portrait",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "portrait.webp",
+        "label": "A tall picture. The whole brazier fits, and a crate looks out from behind it"
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Turn on lines that help you place things. Click the camera, and in its Data tab open Viewport Display and then Composition Guides. Tick Thirds. The lines split the picture into nine parts. Important things look good on a line, or right in the middle. The lines are never in the render.",
+      "menu": "Data tab > Viewport Display > Composition Guides",
+      "model": "portrait",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "portrait.webp",
+        "label": "The same tall picture of the brazier"
+      }
+    },
+    {
+      "id": "s12",
+      "text": "Everything is sharp now, also the crates. A real camera is sharp at one distance only. In the Data tab, tick Depth of Field and open it. Click the field Focus on Object and choose Brazier. The brazier stays sharp, also when you move the camera.",
+      "menu": "Data tab > Depth of Field",
+      "model": "portrait",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "portrait.webp",
+        "label": "The brazier and the crates are still almost equally sharp"
+      }
+    },
+    {
+      "id": "s13",
+      "text": "Under Aperture, set F-Stop to 0.8. A lower number makes a softer background. The crates get blurry, and your eye goes to the brazier at once.",
+      "menu": "Data tab > Depth of Field > Aperture > F-Stop",
+      "model": "portrait",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "render": {
+        "file": "blur.webp",
+        "label": "The brazier is sharp and the crates behind it are blurry"
+      }
+    },
+    {
+      "id": "s14",
+      "text": "Render the picture and look at it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "portrait",
+      "mode": "object",
+      "render": {
+        "file": "blur.webp",
+        "label": "The finished picture: a sharp brazier in front of blurry crates"
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "camera",
+      "label": "Camera",
+      "at": [2.1398, -3.8522, 1.8827],
+      "models": ["aimed", "short_lens", "long_lens", "portrait"],
+      "faces": ["camera"],
+      "make": [
+        {
+          "text": "Add a camera. It looks straight down.",
+          "keys": ["Shift", "A"],
+          "model": "new",
+          "mode": "object",
+          "select": ["camera"],
+          "active": "camera"
+        },
+        {
+          "text": "Move it in front of the brazier and up.",
+          "model": "placed",
+          "mode": "object",
+          "select": ["camera"],
+          "active": "camera"
+        },
+        {
+          "text": "Turn it to the brazier.",
+          "model": "aimed",
+          "mode": "object",
+          "select": ["camera"],
+          "active": "camera",
+          "main": true
+        }
+      ],
+      "how": "The pyramid shows what the camera sees. A lens with a higher Focal Length has a narrower pyramid, so the model gets larger in the picture.",
+      "key": "Shift + A",
+      "menu": "Add > Camera",
+      "step": "s2"
+    },
+    {
+      "id": "lens",
+      "label": "Focal Length",
+      "at": [1.8136, -3.2637, 1.6897],
+      "models": ["aimed", "short_lens", "long_lens", "portrait"],
+      "faces": ["camera"],
+      "make": [
+        {
+          "text": "A short lens of 20 mm sees much, so everything gets small.",
+          "model": "short_lens",
+          "mode": "object",
+          "select": ["camera"],
+          "active": "camera"
+        },
+        {
+          "text": "A long lens of 85 mm sees little, so the brazier gets large.",
+          "model": "long_lens",
+          "mode": "object",
+          "select": ["camera"],
+          "active": "camera",
+          "main": true
+        }
+      ],
+      "how": "A short lens close to a model makes the near parts look too large, like a face in a selfie. A long lens from further away keeps the true shape. That is why props and people are often shown with 70 to 100 mm.",
+      "menu": "Data tab > Lens > Focal Length",
+      "step": "s8"
+    },
+    {
+      "id": "brazier",
+      "label": "Brazier",
+      "at": [0, -0.4435, 1.03],
+      "models": ["start", "new", "placed", "aimed", "short_lens", "long_lens", "portrait"],
+      "faces": ["brazier"],
+      "how": "It is what the picture is about, so the camera is sharp at it. In a good picture the model fills more than half of the height, and nothing cuts it off."
+    },
+    {
+      "id": "crate",
+      "label": "Crate",
+      "at": [-1.5632, 1.2241, 0.4],
+      "models": ["start", "new", "placed", "aimed", "short_lens", "long_lens", "portrait"],
+      "faces": ["crate"],
+      "how": "The crates give the picture depth: you see what is near and what is far. They stay blurry and partly hidden, so they don't take attention away from the brazier."
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "Ctrl + Alt + Numpad 0 does nothing.",
+      "fix": "This key moves the active camera to where you look from. It needs a camera that is active. Click your camera and press Ctrl + Numpad 0 first."
+    },
+    {
+      "problem": "You orbit, and the picture of the camera is gone.",
+      "fix": "That only takes you out of the camera. It did not move. Press Numpad 0 to go back into it."
+    },
+    {
+      "problem": "The camera moves each time you look around.",
+      "fix": "Camera to View is still on. In the sidebar, click the View tab and take the tick away. Press Ctrl + Z to bring the camera back."
+    },
+    {
+      "problem": "You have two cameras, and F12 renders the wrong one.",
+      "fix": "Click the camera you want and press Ctrl + Numpad 0. Now it is the active one."
+    },
+    {
+      "problem": "The brazier is blurry and the crates are sharp.",
+      "fix": "The camera is sharp at the wrong distance. In the Data tab, open Depth of Field and choose Brazier under Focus on Object."
+    },
+    {
+      "problem": "Nothing gets blurry, whatever F-Stop you set.",
+      "fix": "Check that Depth of Field has its tick. You also see the blur only while you look through the camera, not from outside."
+    }
+  ],
+  "exercise": "Now take a hero shot of the same brazier: a picture that makes it look tall and strong. Go on in the same file. The camera is just above the floor and looks up. Use a lens of 24 to 40 mm and go close. The picture stays 1080 x 1350. The whole brazier is on it and fills at least half of the height. It is sharp, and the crates are blurry. If the file is gone, load the starter file in a new file and add a camera.",
+  "exerciseModel": "hero",
+  "exerciseRender": {
+    "file": "hero.webp",
+    "label": "The brazier from just above the floor. It stands tall against a dark wall"
+  },
+  "starter": "starter.blend",
+  "exerciseContinues": true,
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Brazier exists",
+      "name": "Brazier",
+      "mesh": true,
+      "shown": true,
+      "hint": "The brazier came with the starter file. If it is hidden, press Alt + H. If you renamed it, click it, press F2 and type Brazier. If it is gone, load the starter file again."
+    },
+    {
+      "rule": "camera_active",
+      "label": "The scene has an active camera",
+      "hint": "Press Shift + A and choose Camera. Then press Ctrl + Numpad 0 with the mouse over the model. That makes it the camera that renders."
+    },
+    {
+      "rule": "camera_raised",
+      "label": "The camera looks up at the brazier",
+      "name": "Brazier",
+      "at_least": -35,
+      "at_most": -4,
+      "hint": "Click the camera. In the Item tab, set Location Z to 0.2. That is just above the floor. If it points at the floor now, set Rotation X to 100."
+    },
+    {
+      "rule": "camera_lens",
+      "label": "The lens is 24 to 40 mm",
+      "at_least": 24,
+      "at_most": 40,
+      "hint": "Click the camera. In the Data tab, the green camera, set Focal Length to 35 mm. Go closer with the camera instead of using a longer lens."
+    },
+    {
+      "rule": "render_size",
+      "label": "The picture is 1080 x 1350",
+      "width": 1080,
+      "height": 1350,
+      "hint": "In the Output tab, the printer, set Resolution X to 1080, Y to 1350 and the percentage under them to 100."
+    },
+    {
+      "rule": "camera_frames",
+      "label": "The whole brazier is on the picture and fills at least half of it",
+      "name": "Brazier",
+      "fills": [0.5, 0.92],
+      "hint": "Look through the camera with Numpad 0. To go closer or further away, change Location Y. If the brazier is too high or too low in the picture, change Rotation X by a few degrees. If it is too far to one side, change Rotation Z."
+    },
+    {
+      "rule": "camera_clear",
+      "label": "Nothing stands between the camera and the brazier",
+      "name": "Brazier",
+      "hint": "Press Numpad 0 to look through the camera. If the floor is in the way, the camera is under it: set Location Z to 0.2. If a crate is in the way, move the camera to the side."
+    },
+    {
+      "rule": "camera_focus",
+      "label": "The brazier is sharp and the background is blurry",
+      "name": "Brazier",
+      "f_stop": 2.8,
+      "hint": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 1.4."
+    }
+  ],
+  "hints": [
+    "Put the camera down first, then go closer, and turn it at the end. After each change, look through it with Numpad 0.",
+    "In the Item tab, a Location Z of about 0.2 is just above the floor. A lens of 35 mm sees more than one of 85 mm, so the camera must be about 2 m away and not 4 m. To look up, Rotation X must be more than 90.",
+    "Click the camera. In the Item tab, set Location X to 1.1, Y to -2 and Z to 0.2. Set Rotation X to 100, Y to 0 and Z to 29. In the Data tab, set Focal Length to 35 mm. Tick Depth of Field, choose Brazier under Focus on Object and set F-Stop to 1.4. In the Output tab, Resolution is X 1080 and Y 1350. Press Numpad 0 to look at it."
+  ],
+  "cards": [
+    {
+      "q": "Which key looks through the camera?",
+      "a": "Numpad 0"
+    },
+    {
+      "q": "Which key makes the selected camera the active one?",
+      "a": "Ctrl + Numpad 0"
+    },
+    {
+      "q": "Which key moves the active camera to where you look from?",
+      "a": "Ctrl + Alt + Numpad 0"
+    },
+    {
+      "q": "What does Camera to View do?",
+      "a": "The camera moves with you when you orbit and zoom. Turn it off again afterwards"
+    },
+    {
+      "q": "What does a higher Focal Length do?",
+      "a": "The camera sees less, so the model gets larger in the picture"
+    },
+    {
+      "q": "Which lens is good for props and people?",
+      "a": "A long one, about 70 to 100 mm, from further away"
+    },
+    {
+      "q": "Where do you set the size of the picture?",
+      "a": "Output tab, under Resolution"
+    },
+    {
+      "q": "How do you make the background blurry?",
+      "a": "Tick Depth of Field, focus on the model and set a low F-Stop"
+    },
+    {
+      "q": "What does a camera near the floor do to a model?",
+      "a": "The model looks tall and strong"
+    }
+  ]
+}

@@ -729,7 +729,7 @@ def save_starter(path: Path, objects: list):
     no scene, so the extension appends the objects from it. Writing it as a library
     also leaves no .blend1 backup behind.
     """
-    for obj in objects:
+    for obj in (obj for obj in objects if obj.type == "MESH"):
         for items in (obj.data.vertices, obj.data.edges, obj.data.polygons):
             items.foreach_set("select", [False] * len(items))
         if any(_selected(obj.data)):
@@ -787,8 +787,17 @@ def _describe_starter(path: Path) -> list:
             rounded([inputs["Roughness"].default_value]),
         )
 
+    def described_other(obj):
+        """A light or a camera."""
+        data = obj.data
+        if obj.type == "CAMERA":
+            return [rounded([data.lens, data.sensor_width, data.clip_end, data.dof.aperture_fstop]), data.type, data.dof.use_dof]
+        return [data.type, rounded([data.energy, getattr(data, "size", 0), data.temperature]), rounded(data.color), data.use_temperature]
+
     objects = [
-        (
+        (name, [rounded(row) for row in obj.matrix_basis], described_other(obj))
+        if obj.type != "MESH"
+        else (
             name,
             [rounded(row) for row in obj.matrix_basis],
             sorted(rounded(vert.co) for vert in obj.data.vertices),

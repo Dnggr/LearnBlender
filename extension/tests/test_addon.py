@@ -52,8 +52,6 @@ class AddonTests(unittest.TestCase):
         self.addCleanup(blearn.unregister)
         # These tests use the bench lesson, which is no longer the first in the list.
         bpy.context.window_manager.blearn_lesson = LESSON_ID
-        # The panel opens on the first lesson of the list. These tests are about this one.
-        bpy.context.window_manager.blearn_lesson = LESSON_ID
 
     def report_of(self, operator, expected="INFO"):
         """Run an operator's execute() directly and return its one message.
@@ -182,6 +180,16 @@ class AddonTests(unittest.TestCase):
         bpy.ops.blearn.load_starter()
         self.assertEqual(bpy.context.mode, "OBJECT")
         self.assertEqual(bpy.context.selected_objects, [bpy.data.objects["Slab"]])
+
+    def test_the_camera_of_a_starter_is_the_one_that_renders(self):
+        own = bpy.data.objects.new("Own", bpy.data.cameras.new("Own"))
+        bpy.context.scene.collection.objects.link(own)
+        bpy.context.scene.camera = own
+        bpy.ops.blearn.load_starter()  # this one has no camera
+        self.assertEqual(bpy.context.scene.camera, own)
+        bpy.context.window_manager.blearn_lesson = "4-01-three-point-light"
+        bpy.ops.blearn.load_starter()
+        self.assertEqual(bpy.context.scene.camera, bpy.data.objects["Camera"])
 
     def test_send_url_for_last_results(self):
         scenes.make_bench(legs=3)

@@ -4983,3 +4983,551 @@ def _color_shares(colors, alike: float = 0.15) -> list[float]:
         shares.append(float(near.sum()) / len(colors))
         left = left[~near]
     return sorted(shares, reverse=True)
+
+
+# Rules for level 4: lights, the camera and the render. "left" and "right" are as the camera sees them.
+
+_LIGHTS = {"AREA": "area light", "POINT": "point light", "SPOT": "spot light", "SUN": "sun"}
+_NO_CAMERA = "The scene has no active camera"
+
+
+def no_light(context, light: str) -> str:
+    """Say why there is no light with this name that shines, or "" when there is one."""
+    obj = context.scene.objects.get(light)
+    if obj is None:
+        near = _near_name(context, light)
+        return f'No light named "{light}" in this scene' + (f". {near}" if near else "")
+    if obj.type != "LIGHT":
+        return f'"{light}" is {_KINDS.get(obj.type, "a mesh" if obj.type == "MESH" else "another kind of object")}, not a light'
+    if not _shines(context, obj):
+        return f'"{light}" is hidden, so it gives no light'
+    return ""
+
+
+def _shines(context, obj) -> bool:
+    return not obj.hide_render and obj.visible_get(view_layer=context.view_layer)
+
+
+def light_exists(context, light: str, kinds: list[str] | None = None) -> Result:
+    """A light with exactly this name must be there and not be hidden. `kinds` are the types it may have, as "AREA"."""
+    problem = no_light(context, light)
+    if problem:
+        return False, problem
+    kind = context.scene.objects[light].data.type
+    if kinds and kind not in kinds:
+        return False, f'"{light}" is {_a(_LIGHTS[kind])}, needs {" or ".join(_a(_LIGHTS[wanted]) for wanted in kinds)}'
+    return OK
+
+
+def _a(word: str) -> str:
+    return f"{'an' if word[0] in 'aeiou' else 'a'} {word}"
+
+
+def _lit(context, light: str, on: str) -> tuple:
+    """The light, the middle of what it is for and how far that reaches, or why they can't be compared."""
+    problem = no_light(context, light) or not_a_mesh(context, on)
+    if problem:
+        return None, None, 0.0, problem
+    middle, reach = _middle_of(context.scene.objects[on])
+    return context.scene.objects[light], middle, reach, ""
+
+
+def _middle_of(obj) -> tuple[Vector, float]:
+    """The middle of the box round an object in the world, and how far its corners are from there."""
+    corners = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+    low, size = _box(corners)
+    middle = low + size / 2
+    return middle, max((corner - middle).length for corner in corners)
+
+
+def _shines_to(obj) -> Vector:
+    """The direction in which a light points: down along its own Z axis."""
+    return -obj.matrix_world.to_3x3().col[2].normalized()
+
+
+def _way_to(obj, middle: Vector) -> Vector:
+    """The direction from the model to where its light comes from. The place of a sun makes no difference."""
+    if obj.data.type == "SUN":
+        return -_shines_to(obj)
+    return (obj.matrix_world.translation - middle).normalized()
+
+
+def light_aimed(context, light: str, on: str) -> Result:
+    """The light must point at the object: the line out of it must pass through the ball round the object.
+
+    A point light shines all round, so it always does. A sun only has to shine down.
+    """
+    obj, middle, reach, problem = _lit(context, light, on)
+    if problem:
+        return False, problem
+    if obj.data.type == "POINT":
+        return OK
+    if obj.data.type == "SUN":
+        return OK if _shines_to(obj).z < -0.05 else (False, f'"{light}" does not shine down')
+    way = middle - obj.matrix_world.translation
+    if way.length < 1e-4:
+        return False, f'"{light}" is inside "{on}"'
+    off = _shines_to(obj).angle(way)
+    # The corners of the box are further out than the model itself.
+    if off <= max(math.atan2(0.7 * reach, way.length), math.radians(3)):
+        return OK
+    return False, f'"{light}" points {math.degrees(off):.0f} degrees past the middle of "{on}"'
+
+
+def _from_camera(context, middle: Vector, way: Vector) -> float | None:
+    """How far round the model a direction is, in degrees: 0 at the camera, 90 to its right, -90 to its left, 180 behind."""
+    camera = context.scene.camera
+    if camera is None:
+        return None
+    front = camera.matrix_world.translation - middle
+    front.z = 0
+    if front.length < 1e-4:
+        return None
+    front.normalize()
+    right = Vector((-front.y, front.x))
+    return math.degrees(math.atan2(way.x * right.x + way.y * right.y, way.x * front.x + way.y * front.y))
+
+
+def light_from(
+    context, light: str, on: str, side: str, around: list[float], raised: list[float] | None = None
+) -> Result:
+    """The light must come from one side of the object as the camera sees it.
+
+    `side` is "left", "right" or "either". `around` is how far round the object it may be, in degrees from the
+    camera: 45 is half way to the side and 180 is straight behind. `raised` is how high, as an angle over the
+    middle of the object.
+    """
+    obj, middle, _reach, problem = _lit(context, light, on)
+    if problem:
+        return False, problem
+    way = _way_to(obj, middle)
+    turn = _from_camera(context, middle, way)
+    if turn is None:
+        return False, f"{_NO_CAMERA}, so there is no left or right to compare with"
+    where = "behind the model" if abs(turn) > 110 else "beside the model" if abs(turn) > 70 else "in front of the model"
+    hand = "right" if turn > 0 else "left"
+    low, high = around
+    if side != "either" and side != hand and 5 < abs(turn) < 175:
+        return False, f'"{light}" is on the {hand} as the camera sees it, needs the {side}'
+    if not low - 0.5 <= abs(turn) <= high + 0.5:
+        wanted = "behind the model" if low >= 100 else f"about {(low + high) / 2:.0f} degrees round it, seen from the camera"
+        return False, f'"{light}" is {where}, {abs(turn):.0f} degrees round it, needs a place {wanted}'
+    height = math.degrees(math.asin(max(-1.0, min(1.0, way.z))))
+    if raised and not raised[0] - 0.5 <= height <= raised[1] + 0.5:
+        return False, f'"{light}" is too {"low" if height < raised[0] else "high"}: it shines from {_height_words(height)}'
+    return OK
+
+
+def _height_words(height: float) -> str:
+    if abs(height) < 1:
+        return "level with the model"
+    return f"{abs(height):.0f} degrees {'above' if height > 0 else 'below'} the middle of the model"
+
+
+def _light_reaching(obj, middle: Vector) -> float:
+    """How bright a white wall at `middle` would be that faces the light, where 1 is as white as it can get.
+
+    Measured in renders of 5.2: a point light and a spot light of P watts give P / (4 * pi^2 * d^2) at d metres, an area
+    light four times that straight ahead and less to the side, and a sun its strength / pi. All are linear.
+    """
+    data = obj.data
+    color = Vector(data.color)
+    if data.use_temperature:
+        color = Vector(one * other for one, other in zip(color, data.temperature_color))
+    power = data.energy * 2**data.exposure * color.dot(Vector((0.2126, 0.7152, 0.0722)))
+    if data.type == "SUN":
+        return power / math.pi
+    way = middle - obj.matrix_world.translation
+    if way.length < 1e-4:
+        return 0.0
+    if data.type == "AREA":
+        ahead = max(0.0, _shines_to(obj).dot(way.normalized()))
+        if not data.normalize:
+            across = data.size_y if data.shape in ("RECTANGLE", "ELLIPSE") else data.size
+            power *= data.size * across * (math.pi / 4 if data.shape in ("DISK", "ELLIPSE") else 1)
+        return power * ahead / (math.pi**2 * way.length_squared)
+    if data.type == "SPOT" and _shines_to(obj).angle(way) > data.spot_size / 2:
+        return 0.0
+    return power / (4 * math.pi**2 * way.length_squared)
+
+
+def light_bright(context, light: str, on: str, at_least: float, at_most: float) -> Result:
+    """What reaches the object from the light must be neither too little nor too much. See `_light_reaching`."""
+    obj, middle, _reach, problem = _lit(context, light, on)
+    if problem:
+        return False, problem
+    found = _light_reaching(obj, middle)
+    if at_least * 0.99 <= found <= at_most * 1.01:
+        return OK
+    if found <= 0:
+        return False, f'No light of "{light}" reaches "{on}"'
+    unit = "Strength" if obj.data.type == "SUN" else "Power"
+    better = _round_number(obj.data.energy * math.sqrt(at_least * at_most) / found)
+    return False, f'"{light}" is too {"weak" if found < at_least else "strong"}. At this distance, {unit} should be about {better}'
+
+
+def _round_number(value: float) -> str:
+    """A number with one or two digits that count: 137 becomes 140."""
+    if value <= 0:
+        return "0"
+    step = 10 ** (math.floor(math.log10(value)) - 1)
+    return _number(round(value / step) * step)
+
+
+def light_weaker(context, light: str, than: str, on: str, at_least: float, at_most: float) -> Result:
+    """The light that reaches the object from `light` must be a share of what reaches it from `than`."""
+    obj, middle, _reach, problem = _lit(context, light, on)
+    problem = problem or no_light(context, than)
+    if problem:
+        return False, problem
+    main = _light_reaching(context.scene.objects[than], middle)
+    if main <= 0:
+        return False, f'No light of "{than}" reaches "{on}", so there is nothing to compare with'
+    share = _light_reaching(obj, middle) / main
+    if at_least * 0.99 <= share <= at_most * 1.01:
+        return OK
+    percent = f"{share * 100:.0f}%" if share < 10 else "more than ten times"
+    limit = f"{at_most * 100:.0f}% or less" if share > at_most else f"{at_least * 100:.0f}% or more"
+    return False, f'"{light}" gives "{on}" {percent} of the light of "{than}", needs {limit}'
+
+
+def light_tone(context, light: str, tone: str) -> Result:
+    """The color of the light must be "warm", so more red than blue, or "cold". Its Temperature counts too."""
+    problem = no_light(context, light)
+    if problem:
+        return False, problem
+    data = context.scene.objects[light].data
+    color = Vector(data.color)
+    if data.use_temperature:
+        color = Vector(one * other for one, other in zip(color, data.temperature_color))
+    red, _green, blue = color
+    found = "warm" if red > 1.25 * blue else "cold" if blue > 1.15 * red else "white"
+    if found == tone:
+        return OK
+    return False, f'"{light}" is {"almost white" if found == "white" else found}, needs a {tone} color'
+
+
+def only_lights(context, lights: list[str], world: float = 0.02) -> Result:
+    """No other light may shine, and the world may be at most this bright."""
+    others = sorted(obj.name for obj in context.scene.objects if obj.type == "LIGHT" and obj.name not in lights and _shines(context, obj))
+    if others:
+        return False, f"{_quoted(others[:3])} {'shines' if len(others) == 1 else 'shine'} too. Delete {'it' if len(others) == 1 else 'them'}"
+    found = _world_brightness(context.scene.world)
+    if found is None:
+        return False, "The world has more than a plain color, so its light can't be measured"
+    if found > world:
+        return False, "The world gives light of its own, so the shadows are grey and not dark"
+    return OK
+
+
+def _world_brightness(world) -> float | None:
+    """How much light the world gives, from 0. None when something is wired to its color or strength."""
+    if world is None:
+        return 0.0
+    tree = world.node_tree
+    output = tree and (tree.get_output_node("EEVEE") or tree.get_output_node("CYCLES"))
+    if not output or not output.inputs["Surface"].is_linked:
+        return 0.0
+    node = output.inputs["Surface"].links[0].from_node
+    if node.bl_idname != "ShaderNodeBackground" or any(socket.is_linked for socket in node.inputs if socket.name in ("Color", "Strength")):
+        return None
+    return node.inputs["Strength"].default_value * max(node.inputs["Color"].default_value[:3])
+
+
+# The camera.
+
+
+def camera_active(context, camera: str | None = None) -> Result:
+    """The scene must have an active camera, the one that renders. With `camera`, it must be the one with this name."""
+    active = context.scene.camera
+    if active is None:
+        return False, _NO_CAMERA
+    if active.type != "CAMERA":
+        return False, f'The scene renders through "{active.name}", which is not a camera'
+    if camera and active.name != camera:
+        return False, f'The active camera is "{active.name}", not "{camera}"'
+    return OK
+
+
+def _active_camera(context) -> tuple:
+    ok, detail = camera_active(context)
+    return (context.scene.camera, "") if ok else (None, detail)
+
+
+def camera_lens(context, at_least: float, at_most: float) -> Result:
+    """The active camera must be a perspective one, with a Focal Length in millimeters within these limits."""
+    camera, problem = _active_camera(context)
+    if problem:
+        return False, problem
+    data = camera.data
+    if data.type != "PERSP":
+        return False, f"The Type of the lens is {data.bl_rna.properties['type'].enum_items[data.type].name}, needs Perspective"
+    # A lens draws the same picture on a sensor half as wide as one twice as long does.
+    lens = data.lens * 36 / (data.sensor_height if data.sensor_fit == "VERTICAL" else data.sensor_width)
+    if at_least - 0.05 <= lens <= at_most + 0.05:
+        return OK
+    return False, f"Focal Length is {_number(data.lens)} mm, needs {_number(at_least)} to {_number(at_most)} mm"
+
+
+def _on_picture(context, camera, obj) -> tuple[Vector, Vector] | None:
+    """The lowest corner and the size of an object on the picture, where 0 to 1 is the picture. None when part of it is behind the camera."""
+    scene = context.scene
+    # The corners of the picture, one unit in front of a lens or on the plane of an orthographic camera.
+    corners = camera.data.view_frame(scene=scene)
+    left, right = min(corner.x for corner in corners), max(corner.x for corner in corners)
+    low, top = min(corner.y for corner in corners), max(corner.y for corner in corners)
+    depth = -corners[0].z
+    to_camera = camera.matrix_world.normalized().inverted() @ obj.matrix_world
+    points = []
+    for vert in obj.data.vertices if obj.type == "MESH" and obj.mode != "EDIT" else [_Corner(Vector(co)) for co in obj.bound_box]:
+        place = to_camera @ vert.co
+        if place.z >= -1e-4:
+            return None
+        scale = depth / -place.z if camera.data.type == "PERSP" else 1.0
+        points.append(Vector(((place.x * scale - left) / (right - left), (place.y * scale - low) / (top - low))))
+    if not points:
+        return None
+    first = Vector(min(point[axis] for point in points) for axis in range(2))
+    last = Vector(max(point[axis] for point in points) for axis in range(2))
+    return first, last - first
+
+
+class _Corner(NamedTuple):
+    co: Vector
+
+
+def camera_frames(context, name: str, fills: list[float], off_center: float = 0.15) -> Result:
+    """The whole object must be on the picture of the active camera, large enough and near the middle.
+
+    `fills` is the least and the most of the height or the width that the object may take up, whichever is more.
+    `off_center` is how far its middle may be from the middle of the picture, as a share of that.
+    """
+    camera, problem = _active_camera(context)
+    problem = problem or not_a_mesh(context, name)
+    if problem:
+        return False, problem
+    found = _on_picture(context, camera, context.scene.objects[name])
+    if found is None:
+        return False, f'The camera does not look at "{name}": it is behind the camera or around it'
+    low, size = found
+    high = low + size
+    if min(high) < 0 or max(low) > 1:
+        return False, f'"{name}" is not on the picture'
+    if min(low) < -0.002 or max(high) > 1.002:
+        return False, f'"{name}" is cut off at the edge of the picture'
+    share = max(size)
+    if not fills[0] - 0.005 <= share <= fills[1] + 0.005:
+        return False, (
+            f'"{name}" fills {share * 100:.0f}% of the picture, needs {fills[0] * 100:.0f}% to {fills[1] * 100:.0f}%. '
+            f"Move the camera {'closer' if share < fills[0] else 'back'}"
+        )
+    off = low + size / 2 - Vector((0.5, 0.5))
+    if max(abs(off.x), abs(off.y)) > off_center + 0.005:
+        side = ("right" if off.x > 0 else "left") if abs(off.x) >= abs(off.y) else ("top" if off.y > 0 else "bottom")
+        return False, f'"{name}" is too far to the {side} of the picture'
+    return OK
+
+
+def camera_raised(context, name: str, at_least: float, at_most: float) -> Result:
+    """The camera must look at the object from this high, as an angle in degrees over its middle. Below 0 is from below."""
+    camera, problem = _active_camera(context)
+    problem = problem or not_a_mesh(context, name)
+    if problem:
+        return False, problem
+    middle, _reach = _middle_of(context.scene.objects[name])
+    way = camera.matrix_world.translation - middle
+    if way.length < 1e-4:
+        return False, f'The camera is inside "{name}"'
+    height = math.degrees(math.asin(max(-1.0, min(1.0, way.z / way.length))))
+    if at_least - 0.5 <= height <= at_most + 0.5:
+        return OK
+    return False, f"The camera is too {'low' if height < at_least else 'high'}: it looks from {_height_words(height)}"
+
+
+def camera_focus(context, name: str, f_stop: float) -> Result:
+    """Depth of Field must be on and sharp at the object, with an F-Stop of at most `f_stop`."""
+    camera, problem = _active_camera(context)
+    problem = problem or not_a_mesh(context, name)
+    if problem:
+        return False, problem
+    focus = camera.data.dof
+    if not focus.use_dof:
+        return False, "Depth of Field is off, so everything is sharp"
+    middle, reach = _middle_of(context.scene.objects[name])
+    if focus.focus_object is not None:
+        if focus.focus_object != context.scene.objects[name]:
+            return False, f'The camera focuses on "{focus.focus_object.name}", not on "{name}"'
+    else:
+        ahead = (camera.matrix_world.normalized().inverted() @ middle).z * -1
+        if abs(focus.focus_distance - ahead) > reach:
+            return False, f'The camera is sharp at {_number(focus.focus_distance)} m, and "{name}" is {ahead:.1f} m away'
+    if focus.aperture_fstop > f_stop + 0.005:
+        return False, f"F-Stop is {_number(focus.aperture_fstop)}, needs {_number(f_stop)} or less for a soft background"
+    return OK
+
+
+# The render.
+
+_ENGINES = {"BLENDER_EEVEE": "EEVEE", "CYCLES": "Cycles", "BLENDER_WORKBENCH": "Workbench"}
+
+
+def render_engine(context, engine: str) -> Result:
+    """The scene must render with this engine: "CYCLES" or "BLENDER_EEVEE"."""
+    found = context.scene.render.engine
+    if found == engine:
+        return OK
+    return False, f"Render Engine is {_ENGINES.get(found, found)}, needs {_ENGINES[engine]}"
+
+
+def render_samples(context, at_least: int, at_most: int) -> Result:
+    """The samples for the render, of the engine that is chosen, must be within these limits. Not those of the viewport."""
+    scene = context.scene
+    if scene.render.engine == "CYCLES":
+        found, what = scene.cycles.samples, "Max Samples"
+    elif scene.render.engine == "BLENDER_EEVEE":
+        found, what = scene.eevee.taa_render_samples, "Samples"
+    else:
+        return False, f"{_ENGINES.get(scene.render.engine, scene.render.engine)} has no samples to set. Choose EEVEE or Cycles"
+    if at_least <= found <= at_most:
+        return OK
+    return False, f"{what} under Render is {found}, needs {at_least} to {at_most}"
+
+
+def render_denoised(context) -> Result:
+    """Cycles must take the noise out of the render."""
+    if context.scene.render.engine != "CYCLES":
+        return False, "Only Cycles has this setting, and the render engine is another one"
+    return OK if context.scene.cycles.use_denoising else (False, "Denoise under Render is off, so grains stay in the picture")
+
+
+def render_size(context, width: int, height: int) -> Result:
+    """The render must have this size in pixels, with the percentage counted in."""
+    render = context.scene.render
+    if (render.resolution_x, render.resolution_y) != (width, height):
+        return False, f"Resolution is {render.resolution_x} x {render.resolution_y}, needs {width} x {height}"
+    if render.resolution_percentage != 100:
+        return False, f"The percentage under Resolution is {render.resolution_percentage}%, so the picture is smaller. Set it to 100%"
+    return OK
+
+
+def render_transparent(context, on: bool = True) -> Result:
+    """Transparent, under Film, must be on, or off."""
+    if context.scene.render.film_transparent == on:
+        return OK
+    return False, f"Transparent under Film is {'off' if on else 'on'}, needs {'on' if on else 'off'}"
+
+
+def picture_saved(context, width: int, height: int, transparent: bool = False) -> Result:
+    """A .png of this size must be in the folder of the open file. Its name does not matter.
+
+    Only the first bytes of each file are read, which hold the size. With `transparent` the file must be able to
+    hold see-through points.
+    """
+    path = context.blend_data.filepath
+    if not path:
+        return False, _NEVER_SAVED
+    folder = os.path.dirname(path)
+    others = []
+    for file in sorted(os.listdir(folder)):
+        size = _png_size(os.path.join(folder, file)) if file.casefold().endswith(".png") else None
+        if size is None:
+            continue
+        if size[:2] != (width, height):
+            others.append(f'"{file}" is {size[0]} x {size[1]}, needs {width} x {height}')
+        elif transparent and not size[2]:
+            others.append(f'"{file}" has no transparency. Save it with Color set to RGBA')
+        else:
+            return OK
+    if others:
+        return False, others[0]
+    return False, f'There is no .png in the folder "{os.path.basename(folder) or folder}", where the open file is'
+
+
+def _png_size(path: str) -> tuple[int, int, bool] | None:
+    """The width and the height of a .png and whether it has an alpha channel, or None when it is no .png."""
+    try:
+        with open(path, "rb") as file:
+            start = file.read(26)
+    except OSError:
+        return None
+    if len(start) < 26 or start[:8] != b"\x89PNG\r\n\x1a\n" or start[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(start[16:20]), int.from_bytes(start[20:24]), start[25] in (4, 6)
+
+
+RULES |= {
+    "light_exists": light_exists,
+    "light_aimed": light_aimed,
+    "light_from": light_from,
+    "light_bright": light_bright,
+    "light_weaker": light_weaker,
+    "light_tone": light_tone,
+    "only_lights": only_lights,
+    "camera_active": camera_active,
+    "camera_lens": camera_lens,
+    "camera_frames": camera_frames,
+    "camera_raised": camera_raised,
+    "camera_focus": camera_focus,
+    "render_engine": render_engine,
+    "render_samples": render_samples,
+    "render_denoised": render_denoised,
+    "render_size": render_size,
+    "render_transparent": render_transparent,
+    "picture_saved": picture_saved,
+}
+
+
+def camera_clear(context, name: str) -> Result:
+    """Nothing may stand between the active camera and the object, as a crate or the floor would.
+
+    A line goes from the camera to the middle of each face that is turned to it. Parts of the object that hide
+    others don't count, and a few faces may be covered.
+    """
+    camera, problem = _active_camera(context)
+    if problem:
+        return False, problem
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        eye = camera.matrix_world.translation
+        normals = obj.matrix_world.to_3x3().inverted_safe().transposed()
+        flip = -1 if obj.matrix_world.determinant() < 0 else 1
+        places = [obj.matrix_world @ face.calc_center_median() for face in bm.faces if flip * (normals @ face.normal).dot(eye - obj.matrix_world @ face.calc_center_median()) > 0]
+    if not places:
+        return False, f'The camera does not see "{name}"'
+    depsgraph = context.evaluated_depsgraph_get()
+    hidden, covered = 0, {}
+    for place in places:
+        way = place - eye
+        hit, _place, _normal, _index, other, _matrix = context.scene.ray_cast(depsgraph, eye, way.normalized(), distance=way.length - 1e-3)
+        if hit and other.name != name:
+            hidden += 1
+            covered[other.name] = covered.get(other.name, 0) + 1
+    if hidden <= 0.25 * len(places):
+        return OK
+    return False, f'"{max(covered, key=covered.get)}" is in front of "{name}" as the camera sees it'
+
+
+def hidden_in_render(context, name: str) -> Result:
+    """The object must be there, and must not come out in a render."""
+    problem = not_a_mesh(context, name)
+    if problem:
+        return False, problem
+    obj = context.scene.objects[name]
+    if obj.hide_render or any(line.collection.hide_render for line in _lines_of(context, obj)):
+        return OK
+    return False, f'"{name}" comes out in the render'
+
+
+def _lines_of(context, obj) -> list:
+    """The lines in the Outliner of the collections that hold an object."""
+    found, left = [], [context.view_layer.layer_collection]
+    while left:
+        line = left.pop()
+        left += line.children
+        if obj.name in line.collection.objects:
+            found.append(line)
+    return found
+
+
+RULES |= {"camera_clear": camera_clear, "hidden_in_render": hidden_in_render}

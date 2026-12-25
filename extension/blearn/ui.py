@@ -96,6 +96,10 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
             context.collection.objects.link(obj)
             obj.select_set(True)
             context.view_layer.objects.active = obj
+        # A camera from a file is not the one that renders until the scene says so.
+        camera = next((obj for obj in target.objects if obj.type == "CAMERA"), None)
+        if camera:
+            context.scene.camera = camera
 
         context.view_layer.update()  # so the new objects have their world matrix
         added = _added_message(names, target.objects)

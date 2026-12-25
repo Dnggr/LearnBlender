@@ -1,0 +1,592 @@
+{
+  "id": "4-01-three-point-light",
+  "level": 4,
+  "order": 1,
+  "title": "Three-point lighting: a small studio",
+  "manual": "https://docs.blender.org/manual/en/5.2/render/lights/light_object.html",
+  "why": "Good light can save a simple model, and bad light can hide a great one. Photographers, film makers and game artists all start with the same three lamps: key, fill and rim. When you know these three, you can read the light in any picture and build it yourself.",
+  "goal": {
+    "model": "lit",
+    "caption": "A brazier in a dark studio, lit by three lamps.",
+    "render": {
+      "file": "final.webp",
+      "label": "A brazier in a studio: warm light on the left, cold light on the right and a bright edge"
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In this lesson you build a small photo studio. Make a new file. You need nothing that is in it, not even its light and its camera. Press A to select everything, then press Delete.",
+      "key": "A, Delete",
+      "menu": "File > New > General",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of grey paper that curves up behind it, and a camera. The camera stands in front of them.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s3",
+      "text": "Look through the camera. What you see inside the frame is what a render shows. Press the same key again to go back out.",
+      "key": "Numpad 0",
+      "menu": "View > Cameras > Active Camera",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s4",
+      "text": "Go into the camera again. Press Z and choose Rendered. Now Blender shows real light. There is no lamp yet, but you still see something: the world around the scene gives a weak grey light from all sides.",
+      "key": "Z",
+      "menu": "Z > Rendered",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "world.webp",
+        "label": "The brazier in flat, weak grey light without shadows"
+      }
+    },
+    {
+      "id": "s5",
+      "text": "Switch the world off, so that all light comes from your lamps. In the Properties editor, click the World tab, the red globe. Under Surface, set Strength to 0. The picture is black. That is a good start: from now on, you choose every light.",
+      "menu": "World tab > Surface > Strength",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "dark.webp",
+        "label": "A black picture"
+      }
+    },
+    {
+      "id": "s6",
+      "text": "Press Numpad 0 to leave the camera. Then add your first lamp. An area light is a flat, square lamp, like a window. It appears in the middle of the floor, inside the brazier. Press F2, type Key and press Enter.",
+      "key": "Shift + A",
+      "menu": "Add > Light > Area",
+      "model": "key_new",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key"
+    },
+    {
+      "id": "s7",
+      "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. In the Item tab, set Location X to -2, Y to -2 and Z to 2.5. The lamp points straight down, and it is still very weak.",
+      "key": "N",
+      "menu": "View > Sidebar > Item",
+      "model": "key_placed",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key"
+    },
+    {
+      "id": "s8",
+      "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150 W. Look through the camera: the lamp lights the floor under it, and the brazier stays dark.",
+      "key": "Numpad 0",
+      "menu": "Data tab > Light > Power",
+      "model": "key_placed",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key",
+      "render": {
+        "file": "key_down.webp",
+        "label": "A pool of light on the floor at the left. The brazier is almost black"
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Turn the lamp to the brazier. In the Item tab, set Rotation X to 55, Y to 0 and Z to -45. The line that comes out of the lamp shows where it points. Look at the brazier: one side is light and one side is black. That difference shows its shape.",
+      "menu": "View > Sidebar > Item",
+      "model": "key",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key",
+      "render": {
+        "file": "key.webp",
+        "label": "The left side of the brazier is bright, the right side is black, with a soft shadow on the floor"
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Look at the shadow on the floor while you change the size of the lamp. Set Size to 0.1 m. A small lamp makes a shadow with a sharp edge, like the sun on a clear day.",
+      "menu": "Data tab > Light > Size",
+      "model": "key_small",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key",
+      "render": {
+        "file": "key_small.webp",
+        "label": "The same light, but the shadow on the floor has a sharp edge"
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Set Size back to 1 m. The edge gets soft again, like the light of a window. The lamp is as bright as before: Size changes only how soft the light is.",
+      "menu": "Data tab > Light > Size",
+      "model": "key",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key",
+      "render": {
+        "file": "key.webp",
+        "label": "The shadow on the floor has a soft edge again"
+      }
+    },
+    {
+      "id": "s12",
+      "text": "The dark side is too black. A second lamp fills it with a little light, so it is called the fill light. Add another area light, press F2 and name it Fill.",
+      "key": "Shift + A",
+      "menu": "Add > Light > Area",
+      "model": "fill_new",
+      "mode": "object",
+      "select": ["fill"],
+      "active": "fill"
+    },
+    {
+      "id": "s13",
+      "text": "The fill light stands on the other side of the camera. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50.",
+      "menu": "View > Sidebar > Item",
+      "model": "fill_aimed",
+      "mode": "object",
+      "select": ["fill"],
+      "active": "fill"
+    },
+    {
+      "id": "s14",
+      "text": "In the Data tab, set Power to 40 W and Size to 2 m. The fill is much weaker than the key. If both were as bright, the brazier would look flat again. It is large, so it adds no hard shadow of its own.",
+      "menu": "Data tab > Light",
+      "model": "fill",
+      "mode": "object",
+      "select": ["fill"],
+      "active": "fill",
+      "render": {
+        "file": "fill.webp",
+        "label": "The right side of the brazier is still darker, but you can see its faces"
+      }
+    },
+    {
+      "id": "s15",
+      "text": "The last lamp draws a bright edge around the model, so it comes away from the background. It is called the rim light. Add a third area light and name it Rim.",
+      "key": "Shift + A",
+      "menu": "Add > Light > Area",
+      "model": "rim_new",
+      "mode": "object",
+      "select": ["rim"],
+      "active": "rim"
+    },
+    {
+      "id": "s16",
+      "text": "The rim light stands behind the model and shines towards the camera. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145.",
+      "menu": "View > Sidebar > Item",
+      "model": "rim_aimed",
+      "mode": "object",
+      "select": ["rim"],
+      "active": "rim"
+    },
+    {
+      "id": "s17",
+      "text": "In the Data tab, set Power to 100 W and Size to 0.5 m. Look at the rim of the bowl and at the foot: they have a bright edge now. This is three-point lighting: key, fill and rim.",
+      "menu": "Data tab > Light",
+      "model": "lit",
+      "mode": "object",
+      "select": ["rim"],
+      "active": "rim",
+      "render": {
+        "file": "rim.webp",
+        "label": "The brazier with light from three sides. The top of the rim and the foot have bright edges"
+      }
+    },
+    {
+      "id": "s18",
+      "text": "Now add some color. Click Key in the Outliner. In the Data tab, tick Temperature and set it to 4000. That is a warm light, like a lamp in a room. A lower number is more orange.",
+      "menu": "Data tab > Light > Temperature",
+      "model": "lit",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key",
+      "render": {
+        "file": "key_warm.webp",
+        "label": "The left side of the brazier and the floor have a warm, yellow light"
+      }
+    },
+    {
+      "id": "s19",
+      "text": "Click Fill in the Outliner. Tick Temperature and set it to 9000. That is a cold, blue light, like the sky. Warm light with cold shadows looks good on almost everything.",
+      "menu": "Data tab > Light > Temperature",
+      "model": "lit",
+      "mode": "object",
+      "select": ["fill"],
+      "active": "fill",
+      "render": {
+        "file": "final.webp",
+        "label": "The left side of the brazier is warm and the right side is cold and blue"
+      }
+    },
+    {
+      "id": "s20",
+      "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window. Try one more thing: click the eye beside a lamp in the Outliner to see what the picture is without it. Click it again to bring it back.",
+      "key": "F12",
+      "menu": "Render > Render Image",
+      "model": "lit",
+      "mode": "object",
+      "render": {
+        "file": "final.webp",
+        "label": "The finished render: warm light on the left, cold on the right, and a bright edge"
+      }
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "key",
+      "label": "Key light",
+      "at": [-2.0145, -2.0145, 2.5143],
+      "models": ["key", "key_small", "fill_new", "fill_aimed", "fill", "rim_new", "rim_aimed", "lit"],
+      "faces": ["key"],
+      "make": [
+        {
+          "text": "Add an area light and name it Key.",
+          "keys": ["Shift", "A"],
+          "model": "key_new",
+          "mode": "object",
+          "select": ["key"],
+          "active": "key"
+        },
+        {
+          "text": "Move it to the left of the camera and up.",
+          "model": "key_placed",
+          "mode": "object",
+          "select": ["key"],
+          "active": "key"
+        },
+        {
+          "text": "Turn it to the brazier.",
+          "model": "key",
+          "mode": "object",
+          "select": ["key"],
+          "active": "key",
+          "main": true
+        }
+      ],
+      "how": "The key light is the strongest one, and it makes the shadows. In front, to one side and above is where the sun or a lamp usually is, so it looks normal to us. Straight in front, there would be no shadows and the model would look flat.",
+      "key": "Shift + A",
+      "menu": "Add > Light > Area",
+      "step": "s6"
+    },
+    {
+      "id": "fill",
+      "label": "Fill light",
+      "at": [2.5185, -2.0155, 1.5065],
+      "models": ["fill_aimed", "fill", "rim_new", "rim_aimed", "lit"],
+      "faces": ["fill"],
+      "make": [
+        {
+          "text": "Add a second area light and name it Fill.",
+          "keys": ["Shift", "A"],
+          "model": "fill_new",
+          "mode": "object",
+          "select": ["fill"],
+          "active": "fill"
+        },
+        {
+          "text": "Move it to the other side of the camera and turn it to the brazier.",
+          "model": "fill",
+          "mode": "object",
+          "select": ["fill"],
+          "active": "fill",
+          "main": true
+        }
+      ],
+      "how": "The fill light makes the shadows less black. It gives about a quarter of the light of the key. A very weak fill looks dark and exciting. A strong fill looks friendly and flat.",
+      "key": "Shift + A",
+      "menu": "Add > Light > Area",
+      "step": "s12"
+    },
+    {
+      "id": "rim",
+      "label": "Rim light",
+      "at": [1.5117, 2.0168, 2.5143],
+      "models": ["rim_aimed", "lit"],
+      "faces": ["rim"],
+      "make": [
+        {
+          "text": "Add a third area light and name it Rim.",
+          "keys": ["Shift", "A"],
+          "model": "rim_new",
+          "mode": "object",
+          "select": ["rim"],
+          "active": "rim"
+        },
+        {
+          "text": "Move it behind the brazier and turn it back to the camera.",
+          "model": "lit",
+          "mode": "object",
+          "select": ["rim"],
+          "active": "rim",
+          "main": true
+        }
+      ],
+      "how": "The rim light stands behind the model, out of the picture. It only touches the edges. Without it, a dark model disappears in a dark background.",
+      "key": "Shift + A",
+      "menu": "Add > Light > Area",
+      "step": "s15"
+    },
+    {
+      "id": "camera",
+      "label": "Camera",
+      "at": [0, -4.4853, 2.0927],
+      "models": [
+        "start",
+        "key_new",
+        "key_placed",
+        "key",
+        "key_small",
+        "fill_new",
+        "fill_aimed",
+        "fill",
+        "rim_new",
+        "rim_aimed",
+        "lit"
+      ],
+      "faces": ["camera"],
+      "how": "It came with the starter file. Left, right and behind always mean: as the camera sees it. When you move the camera, the lamps must move too.",
+      "key": "Numpad 0",
+      "menu": "View > Cameras > Active Camera",
+      "step": "s3"
+    },
+    {
+      "id": "brazier",
+      "label": "Brazier",
+      "at": [0, -0.4435, 1.03],
+      "models": [
+        "start",
+        "key_new",
+        "key_placed",
+        "key",
+        "key_small",
+        "fill_new",
+        "fill_aimed",
+        "fill",
+        "rim_new",
+        "rim_aimed",
+        "lit"
+      ],
+      "faces": ["brazier"],
+      "how": "Every lamp points at the middle of the model. Its flat faces show well what each lamp does: every face that turns to a lamp gets lighter."
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The picture stays black after you added a lamp.",
+      "fix": "Look at its Power first: a new area light has 10 W, which is too weak from 3 m away. Then look at where it points: a new lamp points straight down. Set the Rotation from the step."
+    },
+    {
+      "problem": "You see no light at all, only grey models.",
+      "fix": "The viewport is in Solid mode, which never shows your lamps. Press Z and choose Rendered."
+    },
+    {
+      "problem": "The numbers of the lamp are right, but the light comes from another place.",
+      "fix": "Another object was selected when you typed the numbers. Click the lamp in the Outliner and look at its Location again. Press Ctrl + Z to take back what you typed for the wrong object."
+    },
+    {
+      "problem": "You can't find the green lamp tab in the Properties editor.",
+      "fix": "It is only there while a lamp is selected. Click the lamp in the Outliner. The tab is called Data."
+    },
+    {
+      "problem": "F12 shows a black picture, but the viewport is fine.",
+      "fix": "A lamp can be off for renders only. In the Outliner, look for a small camera icon with a cross on the line of the lamp and click it. If there are no camera icons, open the funnel at the top right of the Outliner and click the camera there."
+    }
+  ],
+  "exercise": "Now make it night. Go on in the same file. The moon is the key light now: it stands on the right side of the camera and it is cold and blue. A fire is the fill light: it stands on the left, it is warm, and it is much weaker than the moon. The rim light stays behind the brazier. Use the same three lamps, with the names Key, Fill and Rim. If the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0.",
+  "exerciseModel": "night",
+  "exerciseRender": {
+    "file": "night.webp",
+    "label": "The brazier at night: cold blue light from the right and a weak orange light from the left"
+  },
+  "starter": "starter.blend",
+  "exerciseContinues": true,
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "An object named Brazier exists",
+      "name": "Brazier",
+      "mesh": true,
+      "shown": true,
+      "hint": "The brazier came with the starter file. If it is hidden, press Alt + H. If you renamed it, click it, press F2 and type Brazier. If it is gone, load the starter file again."
+    },
+    {
+      "rule": "camera_active",
+      "label": "The camera of the starter file is still there",
+      "camera": "Camera",
+      "hint": "Click the camera in the Outliner. Its name must be Camera. With the mouse over the model, press Ctrl + Numpad 0 to make it the camera that renders. If it is gone, start a new file and load the starter file again."
+    },
+    {
+      "rule": "light_exists",
+      "label": "There is a light named Key",
+      "light": "Key",
+      "kinds": ["AREA", "SPOT", "POINT"],
+      "hint": "Press Shift + A, choose Light > Area, press F2, type Key and press Enter. If it is hidden, click the eye on its line in the Outliner."
+    },
+    {
+      "rule": "light_from",
+      "label": "The key light stands on the right, in front and above",
+      "light": "Key",
+      "on": "Brazier",
+      "side": "right",
+      "around": [20, 75],
+      "raised": [15, 65],
+      "hint": "Click Key in the Outliner. In the Item tab, set Location X to 2, Y to -2 and Z to 2.5."
+    },
+    {
+      "rule": "light_aimed",
+      "label": "The key light points at the brazier",
+      "light": "Key",
+      "on": "Brazier",
+      "hint": "Click Key in the Outliner. In the Item tab, set Rotation X to 55, Y to 0 and Z to 45. Or press Shift + T with the mouse over the brazier and click it."
+    },
+    {
+      "rule": "light_bright",
+      "label": "The key light is strong enough",
+      "light": "Key",
+      "on": "Brazier",
+      "at_least": 0.5,
+      "at_most": 4,
+      "hint": "Click Key in the Outliner. In the Data tab, the green lamp, set Power. For a lamp 3 m away, 150 W is good."
+    },
+    {
+      "rule": "light_tone",
+      "label": "The key light is cold, like the moon",
+      "light": "Key",
+      "tone": "cold",
+      "hint": "Click Key in the Outliner. In the Data tab, tick Temperature and set it to 9000. A higher number is more blue. If Tint has a color, make it white."
+    },
+    {
+      "rule": "light_exists",
+      "label": "There is a light named Fill",
+      "light": "Fill",
+      "kinds": ["AREA", "SPOT", "POINT"],
+      "hint": "Press Shift + A, choose Light > Area, press F2, type Fill and press Enter. If it is hidden, click the eye on its line in the Outliner."
+    },
+    {
+      "rule": "light_from",
+      "label": "The fill light stands on the left",
+      "light": "Fill",
+      "on": "Brazier",
+      "side": "left",
+      "around": [20, 100],
+      "raised": [-10, 50],
+      "hint": "Click Fill in the Outliner. In the Item tab, set Location X to -2.5, Y to -2 and Z to 1.5."
+    },
+    {
+      "rule": "light_aimed",
+      "label": "The fill light points at the brazier",
+      "light": "Fill",
+      "on": "Brazier",
+      "hint": "Click Fill in the Outliner. In the Item tab, set Rotation X to 75, Y to 0 and Z to -50. Or press Shift + T with the mouse over the brazier and click it."
+    },
+    {
+      "rule": "light_weaker",
+      "label": "The fill light is much weaker than the key light",
+      "light": "Fill",
+      "than": "Key",
+      "on": "Brazier",
+      "at_least": 0.05,
+      "at_most": 0.5,
+      "hint": "Click Fill in the Outliner and set Power in the Data tab. If both lamps are as far away, a quarter of the Power of the key is good. A lamp that is closer needs less."
+    },
+    {
+      "rule": "light_tone",
+      "label": "The fill light is warm, like a fire",
+      "light": "Fill",
+      "tone": "warm",
+      "hint": "Click Fill in the Outliner. In the Data tab, tick Temperature and set it to 3000. A lower number is more orange. If Tint has a color, make it white."
+    },
+    {
+      "rule": "light_exists",
+      "label": "There is a light named Rim",
+      "light": "Rim",
+      "kinds": ["AREA", "SPOT", "POINT"],
+      "hint": "Press Shift + A, choose Light > Area, press F2, type Rim and press Enter. If it is hidden, click the eye on its line in the Outliner."
+    },
+    {
+      "rule": "light_from",
+      "label": "The rim light stands behind the brazier and above it",
+      "light": "Rim",
+      "on": "Brazier",
+      "side": "either",
+      "around": [120, 180],
+      "raised": [10, 75],
+      "hint": "Click Rim in the Outliner. In the Item tab, set Location X to -1.5, Y to 2 and Z to 2.5."
+    },
+    {
+      "rule": "light_aimed",
+      "label": "The rim light points at the brazier",
+      "light": "Rim",
+      "on": "Brazier",
+      "hint": "Click Rim in the Outliner. In the Item tab, set Rotation X to 55, Y to 0 and Z to -145."
+    },
+    {
+      "rule": "light_bright",
+      "label": "The rim light is strong enough",
+      "light": "Rim",
+      "on": "Brazier",
+      "at_least": 0.3,
+      "at_most": 6,
+      "hint": "Click Rim in the Outliner. In the Data tab, set Power. For a lamp 3 m away, 100 W is good."
+    },
+    {
+      "rule": "only_lights",
+      "label": "No other light shines, and the world is dark",
+      "lights": ["Key", "Fill", "Rim"],
+      "hint": "Click other lamps in the Outliner and press Delete. In the World tab, the red globe, set Strength under Surface to 0."
+    }
+  ],
+  "hints": [
+    "You don't need new lamps. Move the three you have to the other side. Then change the two temperatures.",
+    "The brazier stands in the middle, at 0. So the same place on the other side has the same numbers, but Location X changes its sign: 2 instead of -2. The turn to the other side works the same way: Rotation Z changes its sign too. For the colors: above 6500 is cold, below 6500 is warm.",
+    "Click a lamp in the Outliner, then type its numbers in the Item tab. Key: Location X 2, Rotation Z 45. Fill: Location X -2.5, Rotation Z -50. Rim: Location X -1.5, Rotation Z -145. Leave all other numbers of Location and Rotation as they are. In the Data tab, set Temperature of Key to 9000 and Temperature of Fill to 3000. Power stays at 150 W, 40 W and 100 W."
+  ],
+  "cards": [
+    {
+      "q": "What are the three lamps of three-point lighting?",
+      "a": "Key, fill and rim"
+    },
+    {
+      "q": "Where does the key light stand?",
+      "a": "In front of the model, to one side and above it"
+    },
+    {
+      "q": "What is the fill light for?",
+      "a": "It makes the shadows of the key less black. It is much weaker than the key"
+    },
+    {
+      "q": "What does the rim light do?",
+      "a": "It stands behind the model and draws a bright edge, so the model comes away from the background"
+    },
+    {
+      "q": "Which setting makes the shadow of an area light softer?",
+      "a": "Size: a larger lamp makes a softer shadow"
+    },
+    {
+      "q": "Is a light of 3000 K warm or cold?",
+      "a": "Warm, so orange. Above 6500 K it gets cold and blue"
+    },
+    {
+      "q": "Which key looks through the camera?",
+      "a": "Numpad 0"
+    },
+    {
+      "q": "How do you see your lamps at work in the viewport?",
+      "a": "Press Z and choose Rendered"
+    },
+    {
+      "q": "A lamp is twice as far away. How much of its light still arrives?",
+      "a": "A quarter"
+    },
+    {
+      "q": "Which key renders the picture?",
+      "a": "F12"
+    }
+  ]
+}
