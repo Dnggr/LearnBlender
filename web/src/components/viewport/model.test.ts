@@ -8,6 +8,7 @@ import { buildUrl, exerciseFrame, frameForStep, type Frame } from "../../lib/fra
 import { getLesson, LESSONS, type Lesson } from "../../lib/lessons";
 import { threeBoxes } from "../../lib/objects.fixture";
 import { buildTimeline, stepChange } from "../../lib/timeline";
+import { KIND } from "../../lib/paint";
 import { EDGE_WIDTH } from "./drawing";
 import { createModel, type Look } from "./model";
 
@@ -156,6 +157,107 @@ describe("createModel", () => {
       expect(show(look({ selectMode: "edge" }))).toEqual(show(look({ selectMode: "face" })));
       expect(show(look({ selectMode: "edge", select: ["feet"] }))).not.toEqual(show(look({ selectMode: "face", select: ["feet"] })));
       expect(show(look({ selectMode: "vertex" }))).not.toEqual(show(look({ selectMode: "edge" })));
+    });
+  });
+
+  describe("with paints", () => {
+    const iron = { color: "#FF0000", metallic: 1, roughness: 0.2 };
+    const wood = { color: "#0000FF", metallic: 0, roughness: 0.8 };
+    // Two squares side by side, in shapes that only differ in their paints.
+    const corners = [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0];
+    const plain = { v: 1, faces: [[0, 1, 2, 3], [1, 4, 5, 2]], groups: { left: [0], right: [1] }, shapes: { bare: corners, iron: corners, both: corners } };
+    const noise = { pattern: "noise", scale: 5, box: [-1, -1, -1, 4, 2, 2], metallic: 1, roughness: 0.2 };
+    const build = parseBuild({
+      ...plain,
+      shapes: { ...plain.shapes, fine: corners, coarse: corners },
+      paints: {
+        iron: { "*": iron },
+        both: { left: iron, right: wood },
+        fine: { "*": { ...noise, ramp: [[0, "#000000"], [1, "#FFFFFF"]] } },
+        coarse: { "*": { ...noise, scale: 3, ramp: [[0.45, "#000000"], [0.55, "#FFFFFF"]] } },
+      },
+    });
+    const look = (model: string): Look => lookOf({ model, mode: "object", select: [], view: "above" });
+    /** The numbers of an attribute at the first corner of the left and of the right square. */
+    const corner = (model: ReturnType<typeof createModel>, name: string) => {
+      const attribute = model.faces.geometry.getAttribute(name);
+      return [0, 6].map((at) => Array.from(attribute.array.slice(at * attribute.itemSize, (at + 1) * attribute.itemSize)).map((value) => +value.toFixed(3)));
+    };
+    const material = (model: ReturnType<typeof createModel>) => model.faces.material as THREE.ShaderMaterial;
+
+    it("gives each corner the paint of its face, or none", () => {
+      const model = modelOf(build);
+      model.show(look("both"));
+      expect(corner(model, "firstA")).toEqual([[1, 0, 0, 1], [0, 0, 1, 0]]);
+      expect(corner(model, "secondA")).toEqual([[1, 0, 0, 0.2], [0, 0, 1, 0.8]]);
+      expect(corner(model, "patternA")).toEqual([[KIND.color, 0, 0, 1], [KIND.color, 0, 0, 1]]);
+      expect(model.faces.geometry.getAttribute("firstA").count).toBe(12);
+      model.show(look("bare"));
+      expect(corner(model, "patternA")).toEqual([[KIND.grey, 0, 0, 0], [KIND.grey, 0, 0, 0]]);
+    });
+
+    it("fades from the grey to a paint, and from a color to a pattern", () => {
+      const model = modelOf(build);
+      model.show(look("bare"), look("iron"), 0.25);
+      expect(corner(model, "patternA")).toEqual([[KIND.grey, 0, 0, 0], [KIND.grey, 0, 0, 0]]);
+      expect(corner(model, "firstB")).toEqual([[1, 0, 0, 1], [1, 0, 0, 1]]);
+      expect(material(model).uniforms.blend.value).toBe(0.25);
+      model.show(look("iron"), look("fine"), 0.5);
+      expect(corner(model, "patternA")[0][0]).toBe(KIND.color);
+      expect(corner(model, "patternB")[0]).toEqual([KIND.noiseRamp, 5, 0, 1]);
+      expect(material(model).uniforms.blend.value).toBe(0.5);
+      // At rest both are the shape that is shown, and the shader has nothing to blend.
+      model.show(look("iron"));
+      expect(corner(model, "firstA")).toEqual(corner(model, "firstB"));
+      expect(material(model).uniforms.blend.value).toBe(0);
+      model.show(look("bare"), look("iron"), 1);
+      expect(material(model).uniforms.blend.value).toBe(1);
+    });
+
+    it("moves the numbers of a paint to those of one that is alike, without fading", () => {
+      const model = modelOf(build);
+      // From a color to another: both squares of `both` are a color, as those of `iron` are.
+      model.show(look("iron"), look("both"), 0.5);
+      expect(corner(model, "firstA")).toEqual([[1, 0, 0, 1], [0.5, 0, 0.5, 0.5]]);
+      expect(corner(model, "firstB")).toEqual(corner(model, "firstA"));
+      expect(corner(model, "secondA")[1][3]).toBe(0.5);
+      expect(material(model).uniforms.blend.value).toBe(0);
+      // A pattern that gets larger while its stops move together.
+      model.show(look("fine"), look("coarse"), 0.5);
+      expect(corner(model, "patternA")[0]).toEqual([KIND.noiseRamp, 4, 0.225, 0.775]);
+      expect(corner(model, "patternB")).toEqual(corner(model, "patternA"));
+      expect(material(model).uniforms.blend.value).toBe(0);
+      model.show(look("fine"), look("coarse"), 1);
+      expect(corner(model, "patternA")[0]).toEqual([KIND.noiseRamp, 3, 0.45, 0.55]);
+    });
+
+    it("lays a pattern on the model by the box of its paint", () => {
+      const model = modelOf(build);
+      model.show(look("fine"));
+      // The first corner of the left square is at 0, 0, 0 and that of the right square at 1, 0, 0. The box starts at -1.
+      expect(corner(model, "placeA")).toEqual([[0.25, 0.5, 0.5], [0.5, 0.5, 0.5]]);
+      expect(corner(model, "placeB")).toEqual(corner(model, "placeA"));
+      model.show(look("iron"));
+      expect(corner(model, "placeA")).toEqual([[0, 0, 0], [0, 0, 0]]);
+    });
+
+    it("keeps the selection in orange over a paint", () => {
+      const model = modelOf(build);
+      model.show({ ...look("both"), highlight: ["right"] });
+      expect(corner(model, "selected")).toEqual([[0], [1]]);
+    });
+
+    it("leaves a build without paints as it was: the old shader, and no numbers for paints", () => {
+      const before = modelOf(parseBuild(plain));
+      before.show(look("iron"));
+      expect(material(before).defines).toEqual({});
+      expect(Object.keys(before.faces.geometry.attributes).sort()).toEqual(["normal", "position", "selected"]);
+      expect(material(modelOf(build)).defines).toHaveProperty("PAINTED");
+      // The viewer keeps one model for every lesson it shows.
+      before.setBuild(build);
+      expect(material(before).defines).toHaveProperty("PAINTED");
+      before.setBuild(parseBuild(plain));
+      expect(material(before).defines).toEqual({});
     });
   });
 

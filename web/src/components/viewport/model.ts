@@ -1,6 +1,7 @@
 import * as THREE from "three";
-import { edgeLines, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Surface } from "../../lib/build";
+import { edgeLines, faceNormal, mixPositions, modifierFaces, movedEdges, selectionAt, shapePositions, silhouette, surface, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { objectOutlines, objectSides, picksObjects } from "../../lib/objects";
+import { alike, facePaints, mixNumbers, paintNumbers, placeIn, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { jointsOf, selectedParts, type Joints } from "../../lib/selection";
 import {
@@ -13,6 +14,7 @@ import {
   objectOutline,
   ORDER,
   OUTLINE_WIDTH,
+  PAINT_PARTS,
   pointAt,
   pointMaterial,
   SELECTED_EDGE_WIDTH,
@@ -43,6 +45,43 @@ export interface Look {
 }
 
 const NO_FACES: Set<number> = new Set();
+
+/** A shape's paints and where its vertices are, which is where a pattern lies on it. */
+interface Coat {
+  paints: (Paint | null)[];
+  positions: Positions;
+}
+
+/**
+ * The paints of two shapes for each corner of the drawn faces, as the shader of `faceMaterial` takes them, and how far
+ * the shader has to go from the first to the second. `faces` and `vertices` say which face and vertex a corner is of.
+ *
+ * Where the two paints of a face are alike, both sides get the paint part way between them. Then a stop moves and
+ * a pattern grows, as in Blender, and nothing fades. When that is so for every face, the shader has nothing to blend.
+ */
+function paintAttributes(faces: number[], vertices: number[], from: Coat, to: Coat, mix: number) {
+  const sides = [from, to].map(({ paints }) => paints.map(paintNumbers));
+  const glides = from.paints.map((paint, face) => alike(paint, to.paints[face]));
+  const attributes: Record<string, { values: number[]; size: number }> = {};
+  let same = true;
+  const filled = sides.map((numbers, side) => {
+    const { paints, positions } = side === 0 ? from : to;
+    return faces.map((face, corner) => [...numbers[face], ...placeIn(paints[face], ...(pointAt(positions, vertices[corner]) as [number, number, number]))]);
+  });
+  faces.forEach((face, corner) => {
+    if (glides[face]) filled[0][corner] = filled[1][corner] = mixNumbers(filled[0][corner], filled[1][corner], mix);
+    else same = false;
+  });
+  filled.forEach((corners, side) => {
+    let at = 0;
+    for (const [name, size] of PAINT_PARTS) {
+      const start = at;
+      attributes[name + "AB"[side]] = { values: corners.flatMap((numbers) => numbers.slice(start, start + size)), size };
+      at += size;
+    }
+  });
+  return { attributes, blend: same ? 0 : mix };
+}
 
 /** The lesson's mesh in one look, or part way between two. In Blender coordinates. It does not draw itself. */
 export function createModel(pixelRatio: number) {
@@ -95,6 +134,9 @@ export function createModel(pixelRatio: number) {
   /** The outline of each object, in a build that names its objects. `amount`, `sides` and `key` are as above, for one object. */
   let rings: (ReturnType<typeof objectOutline> & { name: string; sides: EdgeSides[]; amount: number; key: string })[] = [];
   const [activeColor, selectedColor] = [new THREE.Color(COLOR.select), new THREE.Color(COLOR.selectedObject)];
+  /** the paint of every face, by shape, in a build that has paints */
+  const coats = new Map<string, (Paint | null)[]>();
+  const coatsOf = (shape: string) => coats.get(shape) ?? coats.set(shape, facePaints(build!, shape)).get(shape)!;
 
   /** The dashes only depend on the shape a blend starts from, so they stay the same while it plays. */
   const updateGhost = () => {
@@ -148,11 +190,15 @@ export function createModel(pixelRatio: number) {
     const split = triangles(build, skin.faces);
     const normals = new Map(skin.faces.map((face) => [face, faceNormal(build!.faces[face], positions)]));
     const perCorner = split.face.flatMap((face) => [face, face, face]);
+    // Each face has the paint of both shapes. A pattern lies on a shape as that shape is, not as the blend is.
+    const coat = build.paints && paintAttributes(perCorner, split.index, { paints: coatsOf(look.model), positions: start }, { paints: coatsOf(to.model), positions: end }, mix);
     setAttributes(faces, {
       position: { values: split.index.flatMap((vertex) => pointAt(positions, vertex)), size: 3 },
       normal: { values: perCorner.flatMap((face) => normals.get(face)!), size: 3 },
       selected: { values: perCorner.map(amountOf), size: 1 },
+      ...coat?.attributes,
     });
+    faces.material.uniforms.blend.value = coat?.blend ?? 0;
 
     const lines = edgeLines(skin.sides, plainFrom, plainTo);
     setLines(edges, endPoints(lines.steady, positions));
@@ -202,6 +248,12 @@ export function createModel(pixelRatio: number) {
     /** the solid faces, to find what is under the pointer */
     faces,
     setBuild(next: Build | null) {
+      const painted = Boolean(next?.paints);
+      if (painted !== "PAINTED" in faces.material.defines) {
+        faces.material.dispose();
+        faces.material = faceMaterial(painted);
+      }
+      coats.clear();
       build = next;
       for (const { mask, line, behind } of rings) {
         group.remove(mask, line, behind);

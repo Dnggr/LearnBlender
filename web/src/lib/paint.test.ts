@@ -1,0 +1,144 @@
+import { describe, expect, it } from "vitest";
+import { parseBuild, type Build } from "./build";
+import { alike, facePaints, KIND, linearOf, mixNumbers, paintNumbers, paintProblem, placeIn, type Paint } from "./paint";
+
+const iron: Paint = { color: "#7A7D82", metallic: 1, roughness: 0.2 };
+const red: Paint = { color: "#FF0000", metallic: 0, roughness: 0.5 };
+const box = [-0.5, -0.5, 0, 1, 1, 2];
+const clouds: Paint = { pattern: "noise", scale: 5, box, metallic: 1, roughness: 0.2 };
+const rust: Paint = { ...clouds, scale: 3, ramp: [[0.45, "#000000"], [0.55, "#FF0000"]] };
+const wood: Paint = { pattern: "wave", scale: 5, box, distortion: 5, along: "z", ramp: [[0, "#FF0000"], [1, "#FFFFFF"]], metallic: 0, roughness: 0.8 };
+
+/** Two squares side by side, in three shapes that only differ in their paints. */
+const squares = (paints?: Build["paints"]): Build =>
+  parseBuild({
+    v: 1,
+    faces: [[0, 1, 2, 3], [1, 4, 5, 2]],
+    groups: { left: [0], right: [1] },
+    shapes: Object.fromEntries(["bare", "one", "two"].map((name) => [name, [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0]])),
+    ...(paints && { paints }),
+  });
+
+describe("paintProblem", () => {
+  it("accepts a color with Metallic and Roughness", () => {
+    expect(paintProblem(iron)).toBeNull();
+    expect(paintProblem({ color: "#000000", metallic: 0, roughness: 1 })).toBeNull();
+  });
+
+  it("accepts a pattern, with a Color Ramp or without", () => {
+    for (const paint of [clouds, rust, wood, { ...wood, ramp: undefined }, { ...rust, ramp: [[0.5, "#000000"], [0.5, "#FFFFFF"]] }]) {
+      expect(paintProblem(JSON.parse(JSON.stringify(paint)))).toBeNull();
+    }
+  });
+
+  it.each<[string, unknown, RegExp]>([
+    ["text", "#7A7D82", /not a paint/],
+    ["a list", [iron], /not a paint/],
+    ["no color", { metallic: 1, roughness: 0.2 }, /color/],
+    ["a color name", { ...iron, color: "grey" }, /color/],
+    ["a short Hex code", { ...iron, color: "#777" }, /color/],
+    ["small letters", { ...iron, color: "#7a7d82" }, /color/],
+    ["no Metallic", { color: "#7A7D82", roughness: 0.2 }, /metallic/],
+    ["Metallic above 1", { ...iron, metallic: 1.5 }, /metallic/],
+    ["Roughness as text", { ...iron, roughness: "0.2" }, /roughness/],
+    ["Roughness that is no number", { ...iron, roughness: NaN }, /roughness/],
+    ["something the viewer does not know", { ...iron, glow: 1 }, /glow/],
+    ["an unknown pattern", { ...clouds, pattern: "voronoi" }, /voronoi/],
+    ["a pattern and a color", { ...clouds, color: "#7A7D82" }, /color/],
+    ["a pattern without a scale", { ...clouds, scale: undefined }, /scale/],
+    ["a pattern without a box", { pattern: "noise", scale: 5, metallic: 1, roughness: 0.2 }, /box/],
+    ["a box with 5 numbers", { ...clouds, box: [0, 0, 0, 1, 1] }, /box/],
+    ["a box without a size", { ...clouds, box: [0, 0, 0, 1, 0, 1] }, /box/],
+    ["a pattern without Roughness", { pattern: "noise", scale: 5, box, metallic: 1 }, /roughness/],
+    ["a ramp with one stop", { ...rust, ramp: [[0.45, "#000000"]] }, /ramp/],
+    ["a ramp with three stops", { ...rust, ramp: [[0, "#000000"], [0.5, "#000000"], [1, "#FFFFFF"]] }, /ramp/],
+    ["a ramp from right to left", { ...rust, ramp: [[0.55, "#000000"], [0.45, "#FF0000"]] }, /ramp/],
+    ["a stop past the end", { ...rust, ramp: [[0, "#000000"], [1.5, "#FF0000"]] }, /ramp/],
+    ["a stop with a color name", { ...rust, ramp: [[0, "black"], [1, "#FF0000"]] }, /ramp/],
+    ["a stop that is a number", { ...rust, ramp: [0.45, 0.55] }, /ramp/],
+    ["noise with a distortion", { ...clouds, distortion: 5 }, /distortion/],
+    ["a wave without a distortion", { ...wood, distortion: undefined }, /distortion/],
+    ["a wave across", { ...wood, along: "diagonal" }, /along/],
+  ])("says what is wrong with %s", (_name, value, message) => {
+    expect(paintProblem(value)).toMatch(message);
+  });
+});
+
+describe("linearOf", () => {
+  it("gives the amounts of light that Blender keeps for a Hex code", () => {
+    expect(linearOf("#000000")).toEqual([0, 0, 0]);
+    expect(linearOf("#FFFFFF")).toEqual([1, 1, 1]);
+    // Blender's own default Base Color, 0.8, shows as E7E7E7.
+    expect(linearOf("#E7E7E7")[0]).toBeCloseTo(0.8, 2);
+    const [r, g, b] = linearOf("#B5602D");
+    expect([r, g, b].map((value) => +value.toFixed(3))).toEqual([0.462, 0.117, 0.026]);
+  });
+});
+
+describe("facePaints", () => {
+  it("is the plain grey everywhere in a build without paints, and in a shape that has none", () => {
+    expect(facePaints(squares(), "one")).toEqual([null, null]);
+    expect(facePaints(squares({ one: { "*": iron } }), "bare")).toEqual([null, null]);
+    // A shape may have the name of something every object has.
+    expect(facePaints(squares({ one: { "*": iron } }), "constructor")).toEqual([null, null]);
+  });
+
+  it("gives every face the paint of *, and a group its own", () => {
+    expect(facePaints(squares({ one: { "*": iron } }), "one")).toEqual([iron, iron]);
+    expect(facePaints(squares({ two: { "*": iron, right: red } }), "two")).toEqual([iron, red]);
+    expect(facePaints(squares({ two: { right: red } }), "two")).toEqual([null, red]);
+  });
+});
+
+describe("paintNumbers", () => {
+  it("is nothing but zeros for the plain grey", () => {
+    expect(paintNumbers(null)).toEqual(Array(14).fill(0));
+  });
+
+  it("has one color twice, with Metallic and Roughness", () => {
+    expect(paintNumbers(red)).toEqual([1, 0, 0, 0, 1, 0, 0, 0.5, KIND.color, 0, 0, 1, 0, 0]);
+    expect([3, 7].map((at) => paintNumbers(iron)[at])).toEqual([1, 0.2]);
+  });
+
+  it("has the pattern with its scale, and the stops of its ramp", () => {
+    expect(paintNumbers(clouds).slice(8)).toEqual([KIND.noise, 5, 0, 1, 0, 0]);
+    expect(paintNumbers(rust)).toEqual([0, 0, 0, 1, 1, 0, 0, 0.2, KIND.noiseRamp, 3, 0.45, 0.55, 0, 0]);
+    expect(paintNumbers(wood)).toEqual([1, 0, 0, 0, 1, 1, 1, 0.8, KIND.waveRamp, 5, 0, 1, 5, 2]);
+    // A wave without a ramp shows its values from black to white.
+    expect(paintNumbers({ ...wood, ramp: undefined })).toEqual([0, 0, 0, 0, 1, 1, 1, 0.8, KIND.waveRamp, 5, 0, 1, 5, 2]);
+  });
+});
+
+describe("alike", () => {
+  it("is true for paints that turn into each other by their numbers", () => {
+    expect(alike(iron, red)).toBe(true);
+    expect(alike(rust, { ...rust, scale: 5, ramp: [[0, "#000000"], [1, "#FFFFFF"]] })).toBe(true);
+    expect(alike(wood, { ...wood, distortion: 0 })).toBe(true);
+    expect(alike(null, null)).toBe(true);
+  });
+
+  it("is false for paints that can only fade into each other", () => {
+    expect(alike(null, iron)).toBe(false);
+    expect(alike(iron, clouds)).toBe(false);
+    expect(alike(clouds, rust)).toBe(false);
+    expect(alike(rust, wood)).toBe(false);
+    expect(alike(wood, { ...wood, along: "x" })).toBe(false);
+    expect(alike(rust, { ...rust, box: [0, 0, 0, 1, 1, 1] })).toBe(false);
+  });
+});
+
+describe("mixNumbers", () => {
+  it("goes from one list to the other", () => {
+    expect(mixNumbers([0, 10, 1], [1, 20, 1], 0.25)).toEqual([0.25, 12.5, 1]);
+    expect(mixNumbers(paintNumbers(rust), paintNumbers(rust), 0.3)).toEqual(paintNumbers(rust));
+  });
+});
+
+describe("placeIn", () => {
+  it("is 0 to 1 across the box of a pattern, and nothing without one", () => {
+    expect(placeIn(rust, -0.5, -0.5, 0)).toEqual([0, 0, 0]);
+    expect(placeIn(rust, 0.5, 0, 1.5)).toEqual([1, 0.5, 0.75]);
+    expect(placeIn(iron, 3, 4, 5)).toEqual([0, 0, 0]);
+    expect(placeIn(null, 3, 4, 5)).toEqual([0, 0, 0]);
+  });
+});

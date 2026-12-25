@@ -44,10 +44,134 @@ const SHARED_GLSL = /* glsl */ `
   const vec3 SELECT = vec3(255.0, 154.0, 46.0) / 255.0;
 `;
 
-/** Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera. */
-export const faceMaterial = () =>
+/**
+ * Blender's Noise Texture and Wave Texture, as its own shaders work them out (`gpu_shader_common_hash.glsl`,
+ * `gpu_shader_material_noise.glsl` and `gpu_shader_material_tex_wave.glsl`), with the settings of a new node:
+ * 3D, fBM, Detail 2, Roughness 0.5, Lacunarity 2. So a patch is in the same place as in Blender: on a flat square,
+ * these formulas gave the values of a render in 5.2.6 to within 0.001.
+ */
+const PATTERN_GLSL = /* glsl */ `
+  uint turned(uint x, int k) {
+    return (x << k) | (x >> (32 - k));
+  }
+
+  uint hashOf(ivec3 cell) {
+    uint a = 0xdeadbeefu + 12u + 13u;
+    uint b = a + uint(cell.y);
+    uint c = a + uint(cell.z);
+    a += uint(cell.x);
+    c ^= b; c -= turned(b, 14);
+    a ^= c; a -= turned(c, 11);
+    b ^= a; b -= turned(a, 25);
+    c ^= b; c -= turned(b, 16);
+    a ^= c; a -= turned(c, 4);
+    b ^= a; b -= turned(a, 14);
+    c ^= b; c -= turned(b, 24);
+    return c;
+  }
+
+  float slope(ivec3 cell, vec3 f) {
+    uint h = hashOf(cell) & 15u;
+    float u = h < 8u ? f.x : f.y;
+    float v = h < 4u ? f.y : (h == 12u || h == 14u) ? f.x : f.z;
+    return ((h & 1u) != 0u ? -u : u) + ((h & 2u) != 0u ? -v : v);
+  }
+
+  /* Perlin noise, from -1 to 1. */
+  float perlin(vec3 p) {
+    vec3 low = floor(p);
+    ivec3 cell = ivec3(low);
+    vec3 f = p - low;
+    vec3 t = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    float bottom = mix(
+      mix(slope(cell, f), slope(cell + ivec3(1, 0, 0), f - vec3(1.0, 0.0, 0.0)), t.x),
+      mix(slope(cell + ivec3(0, 1, 0), f - vec3(0.0, 1.0, 0.0)), slope(cell + ivec3(1, 1, 0), f - vec3(1.0, 1.0, 0.0)), t.x),
+      t.y);
+    float top = mix(
+      mix(slope(cell + ivec3(0, 0, 1), f - vec3(0.0, 0.0, 1.0)), slope(cell + ivec3(1, 0, 1), f - vec3(1.0, 0.0, 1.0)), t.x),
+      mix(slope(cell + ivec3(0, 1, 1), f - vec3(0.0, 1.0, 1.0)), slope(cell + ivec3(1, 1, 1), f - vec3(1.0, 1.0, 1.0)), t.x),
+      t.y);
+    return 0.982 * mix(bottom, top, t.z);
+  }
+
+  /* Three layers of it, each twice as fine and half as strong, from 0 to 1. */
+  float clouds(vec3 p) {
+    return 0.5 * (perlin(p) + 0.5 * perlin(2.0 * p) + 0.25 * perlin(4.0 * p)) / 1.75 + 0.5;
+  }
+
+  /* The Color of a Noise Texture: its clouds three times, from different places. */
+  vec3 noiseColor(vec3 p) {
+    return vec3(clouds(p), clouds(p + vec3(165.445278, 162.768214, 193.408404)), clouds(p + vec3(155.580915, 177.154631, 138.140035)));
+  }
+
+  /* A Wave Texture with bands of the Sine profile along an axis. */
+  float wave(vec3 p, float distortion, float axis) {
+    p = (p + 0.000001) * 0.999999;
+    float n = 20.0 * (axis < 0.5 ? p.x : axis < 1.5 ? p.y : p.z);
+    if (distortion != 0.0) n += distortion * (clouds(p) * 2.0 - 1.0);
+    return 0.5 + 0.5 * sin(n - 1.5707963);
+  }
+`;
+
+/**
+ * What a painted face adds to the shader. A paint is given for each corner twice, `A` and `B`, and `blend` goes from
+ * one to the other: that is how the look changes between two shapes. `paintNumbers` in lib/paint.ts says what the
+ * numbers of a paint are.
+ *
+ * The color is the paint's own in the same light as the grey, so a paint looks as flat as the rest of the model.
+ * Two things are added, because they are what Metallic and Roughness teach. A metal shows a mirror image and no
+ * color of its own, so it gets made-up surroundings to mirror: light above the horizon and dark below it. And
+ * Roughness blurs what is mirrored: that horizon, and the spot of the light.
+ */
+const PAINT_GLSL = /* glsl */ `
+  ${PATTERN_GLSL}
+
+  /* Blender keeps a color as amounts of light. This is what the screen needs. */
+  vec3 onScreen(vec3 light) {
+    return mix(12.92 * light, 1.055 * pow(max(light, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, light));
+  }
+
+  /* Base Color at a place on the face. A Color Ramp takes the brightness of a color that is wired to its Factor. */
+  vec3 baseColor(vec4 first, vec4 second, vec4 pattern, vec2 bands, vec3 place) {
+    float kind = pattern.x;
+    if (kind < 1.5) return first.rgb;
+    vec3 p = place * pattern.y;
+    if (kind < 2.5) return noiseColor(p);
+    float value = kind < 3.5 ? dot(noiseColor(p), vec3(0.2126, 0.7152, 0.0722)) : wave(p, bands.x, bands.y);
+    return mix(first.rgb, second.rgb, clamp((value - pattern.z) / max(pattern.w - pattern.z, 0.00001), 0.0, 1.0));
+  }
+
+  vec3 painted(vec4 first, vec4 second, vec4 pattern, vec2 bands, vec3 place, vec3 normal, vec3 toEye, float lit) {
+    vec3 color = onScreen(baseColor(first, second, pattern, bands, place));
+    float metallic = first.a;
+    float roughness = second.a;
+    vec3 mirrored = reflect(-toEye, normal);
+    // How far above the horizon the mirrored direction points. The world's up is Y.
+    float up = (vec4(mirrored, 0.0) * viewMatrix).y;
+    float blur = 0.03 + 1.6 * roughness * roughness;
+    float sky = smoothstep(-blur, blur, up);
+    float spot = pow(max(0.0, dot(mirrored, LIGHT)), mix(60.0, 2.0, sqrt(roughness))) * (1.0 - 0.75 * roughness);
+    vec3 plain = color * lit + vec3(0.22 * spot);
+    vec3 metal = color * (0.4 + 0.1 * up + 0.5 * sky + 0.8 * spot);
+    return mix(plain, metal, metallic);
+  }
+`;
+
+/** The names of what `PAINT_GLSL` takes for each corner, and how many numbers each has. `A` or `B` follows the name. */
+export const PAINT_PARTS = [["first", 4], ["second", 4], ["pattern", 4], ["bands", 2], ["place", 3]] as const;
+const eachPart = (write: (name: string, type: string) => string) =>
+  ["A", "B"].flatMap((side) => PAINT_PARTS.map(([name, size]) => write(name + side, `vec${size}`))).join("\n        ");
+const capital = (name: string) => name[0].toUpperCase() + name.slice(1);
+const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${capital(name)}${side}`).join(", ")}, normalize(vNormal), normalize(vToEye), light)`;
+
+/**
+ * Flat faces: #9ea0ac facing the light, #62636b facing away from it. The light sits up and to the left of the camera.
+ * `painted` is for a build with paints: its faces have the look of their paint, or the same grey without one.
+ */
+export const faceMaterial = (painted = false) =>
   new THREE.ShaderMaterial({
-    uniforms: { opacity: { value: 1 } },
+    uniforms: { opacity: { value: 1 }, blend: { value: 0 } },
+    defines: painted ? { PAINTED: "" } : {},
     // Moved back a little, so the edges on them stay clean.
     polygonOffset: true,
     polygonOffsetFactor: 1,
@@ -56,9 +180,18 @@ export const faceMaterial = () =>
       attribute float selected;
       varying vec3 vNormal;
       varying float vSelected;
+      #ifdef PAINTED
+        ${eachPart((name, type) => `attribute ${type} ${name};`)}
+        ${eachPart((name, type) => `varying ${type} v${capital(name)};`)}
+        varying vec3 vToEye;
+      #endif
       void main() {
         vNormal = normalMatrix * normal;
         vSelected = selected;
+        #ifdef PAINTED
+        ${eachPart((name) => `v${capital(name)} = ${name};`)}
+          vToEye = -(modelViewMatrix * vec4(position, 1.0)).xyz;
+        #endif
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: /* glsl */ `
@@ -68,8 +201,21 @@ export const faceMaterial = () =>
       uniform float opacity;
       varying vec3 vNormal;
       varying float vSelected;
+      #ifdef PAINTED
+        uniform float blend;
+        ${eachPart((name, type) => `varying ${type} v${capital(name)};`)}
+        varying vec3 vToEye;
+        ${PAINT_GLSL}
+      #endif
       void main() {
         vec3 lit = GREY * min(1.0, 0.62 + 0.43 * max(0.0, dot(normalize(vNormal), LIGHT)));
+        #ifdef PAINTED
+          float light = min(1.0, 0.62 + 0.43 * max(0.0, dot(normalize(vNormal), LIGHT)));
+          vec3 grey = lit;
+          // A pattern is some work, so the side that does not show is left out.
+          if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : grey;
+          if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : grey, blend);
+        #endif
         gl_FragColor = vec4(mix(lit, SELECT, 0.6 * vSelected), opacity);
       }`,
   });

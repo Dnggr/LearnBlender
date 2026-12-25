@@ -214,6 +214,59 @@ test("validateBuild reports one problem in a group of edges or vertices", () => 
   }
 });
 
+const IRON = { color: "#7A7D82", metallic: 1, roughness: 0.2 };
+/** `smallBuild` whose open shape is iron, with a right square of its own. */
+const paintedBuild = () => ({ ...smallBuild(), paints: { open: { "*": { ...IRON }, right: { ...IRON, metallic: 0 } } } });
+
+const RUST = { pattern: "noise", scale: 3, box: [-0.5, -0.5, 0, 1, 1, 1.1], ramp: [[0.45, "#3C3F45"], [0.55, "#B5602D"]], metallic: 1, roughness: 0.2 };
+const WOOD = { pattern: "wave", scale: 5, box: [0.5, 0.5, 0, 0.8, 0.8, 0.8], distortion: 5, along: "z", ramp: [[0, "#5A3417"], [1, "#A86F3C"]], metallic: 0, roughness: 0.8 };
+
+test("validateBuild accepts paints for the faces of a shape", () => {
+  assert.deepEqual(validateBuild(paintedBuild()), []);
+  const { ramp: _ramp, ...clouds } = RUST;
+  for (const paint of [RUST, WOOD, clouds, { ...RUST, ramp: [[0.5, "#000000"], [0.5, "#FFFFFF"]] }]) {
+    assert.deepEqual(validateBuild({ ...smallBuild(), paints: { open: { "*": paint } } }), [], JSON.stringify(paint));
+  }
+  assert.deepEqual(validateBuild({ ...smallBuild(), paints: { folded: { left: IRON } } }), []);
+});
+
+test("validateBuild reports one problem in the paints", () => {
+  const cases = [
+    ["a list", (build) => { build.paints = []; }, /^paints must be an object/],
+    ["a shape the build does not have", (build) => { build.paints = { shut: { "*": IRON } }; }, /^paints\.shut.*shape/],
+    ["a name every object has", (build) => { build.paints = { constructor: { "*": IRON } }; }, /^paints\.constructor.*shape/],
+    ["no paint for a shape", (build) => { build.paints.open = {}; }, /^paints\.open must be an object with a paint/],
+    ["a paint in place of the groups", (build) => { build.paints.open = "#7A7D82"; }, /^paints\.open must be an object with a paint/],
+    ["an unknown group", (build) => { build.paints.open = { middle: IRON }; }, /^paints\.open.*"middle".*not a group of faces/],
+    ["a group of edges", (build) => { build.edgeGroups = { seam: [[1, 2]] }; build.paints.open = { seam: IRON }; }, /^paints\.open.*"seam".*not a group of faces/],
+    ["a paint that is text", (build) => { build.paints.open.right = "red"; }, /^paints\.open\.right is not a paint/],
+    ["a color name", (build) => { build.paints.open["*"].color = "grey"; }, /^paints\.open\.\* needs a color/],
+    ["a Hex code in small letters", (build) => { build.paints.open["*"].color = "#7a7d82"; }, /^paints\.open\.\* needs a color/],
+    ["no Metallic", (build) => { delete build.paints.open.right.metallic; }, /^paints\.open\.right needs metallic/],
+    ["a Roughness above 1", (build) => { build.paints.open.right.roughness = 1.2; }, /^paints\.open\.right needs roughness/],
+    ["a Roughness that is text", (build) => { build.paints.open.right.roughness = "0.2"; }, /^paints\.open\.right needs roughness/],
+    ["something the viewer does not know", (build) => { build.paints.open.right.glow = 1; }, /^paints\.open\.right has glow/],
+    ["an unknown pattern", (build) => { build.paints.open.right = { ...RUST, pattern: "voronoi" }; }, /^paints\.open\.right has the pattern "voronoi"/],
+    ["a pattern and a color", (build) => { build.paints.open.right = { ...RUST, color: "#7A7D82" }; }, /^paints\.open\.right has color/],
+    ["a pattern without a scale", (build) => { build.paints.open.right = { ...RUST, scale: "5" }; }, /^paints\.open\.right needs a scale/],
+    ["a pattern without a box", (build) => { const { box: _box, ...rest } = RUST; build.paints.open.right = rest; }, /^paints\.open\.right needs a box/],
+    ["a box without a size", (build) => { build.paints.open.right = { ...RUST, box: [0, 0, 0, 1, 1, 0] }; }, /^paints\.open\.right needs a box/],
+    ["a ramp with three stops", (build) => { build.paints.open.right = { ...RUST, ramp: [...RUST.ramp, [1, "#FFFFFF"]] }; }, /^paints\.open\.right needs a ramp of 2 stops/],
+    ["a ramp from right to left", (build) => { build.paints.open.right = { ...RUST, ramp: [RUST.ramp[1], RUST.ramp[0]] }; }, /^paints\.open\.right needs a ramp of 2 stops/],
+    ["a stop with a color name", (build) => { build.paints.open.right = { ...RUST, ramp: [[0, "black"], [1, "#FFFFFF"]] }; }, /^paints\.open\.right needs a ramp of 2 stops/],
+    ["noise with a distortion", (build) => { build.paints.open.right = { ...RUST, distortion: 5 }; }, /^paints\.open\.right has distortion.*for noise/],
+    ["a wave without a distortion", (build) => { const { distortion: _distortion, ...rest } = WOOD; build.paints.open.right = rest; }, /^paints\.open\.right needs a distortion/],
+    ["a wave across", (build) => { build.paints.open.right = { ...WOOD, along: "diagonal" }; }, /^paints\.open\.right needs along/],
+  ];
+  for (const [name, spoil, expected] of cases) {
+    const build = paintedBuild();
+    spoil(build);
+    const problems = validateBuild(build);
+    assert.equal(problems.length, 1, `${name}: ${problems.join(" / ")}`);
+    assert.match(problems[0], expected, name);
+  }
+});
+
 /** `smallBuild` whose right square is made by a modifier once it is open. */
 const mirroredBuild = () => ({ ...smallBuild(), byModifier: { open: ["right"] } });
 
