@@ -142,6 +142,16 @@ Blender coordinates, in metres:
 - The picture stays grey: the viewer has no colour per part and no node diagram yet. The lesson says so.
 - The solution script presses New with Blender's own operator, follows the steps on the real node tree and proves the Add menu paths, the socket names and the Shading workspace against the Blender it runs in.
 
+## Stand and bowl geometry for 2-10
+
+Blender coordinates, in metres:
+
+- The starter holds two meshes, `Broken stand` at the origin and `Broken bowl` at (1.1, 1.2, 0). Each is rings of corners round the Z axis: the stand has 6 corners in a ring and the bowl 8.
+- Each has the same three faults: one part only lies against the rest (6 double points on the stand, 8 on the bowl), three wall faces look inwards, and one face has more than four corners (the top of the stand, the floor inside the bowl).
+- `build.json` holds the shapes `broken`, `lid` (the top lifted 0.2), `stand` and `bowl`. A shape that shows one model has the other folded to a point.
+- The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
+- The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -281,6 +291,9 @@ What a tap does:
 - `material_texture` wants a texture behind the colour of the surface shader. `material_ramp` wants a Color Ramp between the two, with `colors` stops that are not black, white or grey, that differ, and that both show in the middle of the range. A wire that starts at Alpha on a Color Ramp with solid stops carries one number, so it counts as no texture and no ramp.
 - `material_setting` reads a number such as Metallic on that shader, and fails when a wire replaces it. The colour and numbers under Viewport Display are not looked at.
 - A Diffuse BSDF passes all of them: it counts as Metallic 0 and Roughness 1. Whether it should is an open question for the owner.
+- `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
+- `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
+- `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

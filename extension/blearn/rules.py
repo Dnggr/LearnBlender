@@ -585,6 +585,127 @@ def narrow_rings(
         return False, _why_no_ring(profiles)
 
 
+def no_doubled_vertices(context, name: str, distance: float = 0.0001) -> Result:
+    """No two vertices may be closer together than `distance`, as those of parts that are not joined are.
+
+    The distance is measured in the mesh, as Merge by Distance does, and starts at that
+    tool's own default. A vertex exactly that far away does not count, so a mesh that was
+    just merged always passes. Vertices that belong to no face count too.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        tree = KDTree(len(bm.verts))
+        for number, vert in enumerate(bm.verts):
+            tree.insert(vert.co, number)
+        tree.balance()
+        limit = distance * 0.99
+        for vert in bm.verts:
+            nearest = tree.find_n(vert.co, 2)
+            if len(nearest) == 2 and nearest[1][2] < limit:
+                return False, "Some points lie on top of each other, so there are more than you see"
+        return OK
+
+
+def faces_outward(context, name: str) -> Result:
+    """Every face must show its front to the outside, as Recalculate Outside leaves it.
+
+    Judged for each separate part of the model by itself. Vertices in one place count as
+    one, so a part that lies against the rest without being joined to it is judged with it.
+    A part that is open encloses nothing, so its outside is a matter of opinion: there the
+    rule only finds faces that disagree with most of the others. Use `no_holes` with it.
+    A mirrored object is judged as Blender shows it.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        points, faces = _welded(obj, bm)
+        if obj.matrix_world.determinant() < 0:
+            faces = {face: ring[::-1] for face, ring in faces.items()}
+        wrong = _faces_inward(points, faces)
+        if wrong == 0:
+            return OK
+        if wrong == len(faces):
+            return False, "All faces look inwards, so the model is inside out"
+        return False, "Some faces look inwards, with their back to the outside"
+
+
+def no_holes(context, name: str) -> Result:
+    """The surface must be closed: exactly two faces meet at every edge.
+
+    Vertices in one place count as one, so parts that touch without being joined leave no
+    hole here. That is what `no_doubled_vertices` is for.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        _points, faces = _welded(obj, bm)
+        meeting = [len(beside) for beside in _faces_beside(faces).values()]
+        if 1 in meeting:
+            return False, "The surface has a hole or a gap in it"
+        if any(count > 2 for count in meeting):
+            return False, (
+                "More than two faces meet at some edges, "
+                "so a face probably lies inside the model or on top of another one"
+            )
+        return OK
+
+
+def no_loose_parts(context, name: str) -> Result:
+    """No vertex and no edge may be left without a face."""
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        if any(not vert.link_faces for vert in bm.verts) or any(
+            not edge.link_faces for edge in bm.edges
+        ):
+            return False, "Some points or edges are loose: they belong to no face"
+        return OK
+
+
+def corners_in_place(context, name: str, places: list, tolerance: float = 0.002) -> Result:
+    """The faces must still have a corner at each of `places`: the model must still be the one handed out.
+
+    For an exercise that mends a model. `places` are the corners of that model in its mesh,
+    each as x, y, z. Merging too far, deleting a part, moving a corner or building something
+    else takes corners away from their places. Joining and cutting faces does not, and
+    corners that a cut adds are fine.
+
+    Measured in the mesh, so moving, turning and resizing the object change nothing. The
+    places are fitted to the box round the corners found, so a mesh that was moved, or
+    resized along its axes, as Apply does it, still passes. One that was turned does not.
+    A part added outside that box makes the rule fail. Vertices in one place count as one,
+    and vertices without a face are ignored. `tolerance` is in the units of `places`.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        missing = False, "Some corners of the model are missing or not in their place"
+        found = [vert.co for vert in bm.verts if vert.link_faces]
+        wanted = [Vector(place) for place in places]
+        if not found:
+            return missing
+        low, size = _box(wanted)
+        found_low, found_size = _box(found)
+        # How much the mesh was resized along each axis. A flat side has no size to compare.
+        factors = [got / had if had > 1e-9 else 1.0 for got, had in zip(found_size, size)]
+        if min(factors) < 1e-6:
+            return missing
+        tree = KDTree(len(found))
+        for number, point in enumerate(found):
+            tree.insert(point, number)
+        tree.balance()
+        reach = tolerance * max(factors)
+        for place in wanted:
+            fitted = Vector(
+                start + (value - first) * factor
+                for value, first, start, factor in zip(place, low, found_low, factors)
+            )
+            if tree.find(fitted)[2] > reach:
+                return missing
+        return OK
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
@@ -604,6 +725,11 @@ RULES: dict[str, Callable[..., Result]] = {
     "top_slope": top_slope,
     "no_intersecting_faces": no_intersecting_faces,
     "no_sharp_edges": no_sharp_edges,
+    "no_doubled_vertices": no_doubled_vertices,
+    "faces_outward": faces_outward,
+    "no_holes": no_holes,
+    "no_loose_parts": no_loose_parts,
+    "corners_in_place": corners_in_place,
     "narrow_rings": narrow_rings,
 }
 
@@ -1271,6 +1397,69 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
         )
     finally:
         shown.to_mesh_clear()
+
+
+def _box(points: list[Vector]) -> tuple[Vector, Vector]:
+    """The lowest corner and the size of the box round some points."""
+    low = Vector(min(point[axis] for point in points) for axis in range(3))
+    high = Vector(max(point[axis] for point in points) for axis in range(3))
+    return low, high - low
+
+
+def _faces_beside(faces: dict) -> dict:
+    """At each edge of the faces of `_welded`: the faces there, and whether each runs along it upwards."""
+    beside = {}
+    for face, ring in faces.items():
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            beside.setdefault((min(a, b), max(a, b)), []).append((face, a < b))
+    return beside
+
+
+def _faces_inward(points: list[Vector], faces: dict) -> int:
+    """How many faces of `_welded` have their front on the inside.
+
+    Two faces that agree on what is outside run along their shared edge in opposite
+    directions. That sorts each part into two sides, and its volume tells which one is
+    right. A part that is open or flat has no inside, so there the larger side is right.
+    Where more than two faces meet, the parts are judged apart, as open ones.
+    """
+    neighbours = {face: [] for face in faces}
+    open_faces = set()
+    for beside in _faces_beside(faces).values():
+        if len(beside) != 2:
+            open_faces.update(face for face, _up in beside)
+        if len(beside) == 2:
+            (one, up), (other, other_up) = beside
+            neighbours[one].append((other, up == other_up))
+            neighbours[other].append((one, up == other_up))
+
+    wrong = 0
+    turned = {}
+    for start in faces:
+        if start in turned:
+            continue
+        turned[start] = False
+        part = [start]
+        for face in part:  # grows while it is read
+            for other, disagrees in neighbours[face]:
+                if other not in turned:
+                    turned[other] = turned[face] != disagrees
+                    part.append(other)
+        reversed_faces = sum(turned[face] for face in part)
+        volume = area = 0.0
+        if open_faces.isdisjoint(part):
+            corners = [[points[number] for number in faces[face]] for face in part]
+            normals = [
+                -normal if turned[face] else normal
+                for face, normal in zip(part, map(_area_normal, corners))
+            ]
+            volume = _volume(corners, normals)
+            area = sum(normal.length for normal in normals)
+        if abs(volume) <= 1e-4 * area**1.5:
+            wrong += min(reversed_faces, len(part) - reversed_faces)
+        else:
+            wrong += reversed_faces if volume > 0 else len(part) - reversed_faces
+    return wrong
 
 
 # A level with at most this share of the widest one's width counts as squeezed shut.
