@@ -179,6 +179,8 @@ class RuleTests(unittest.TestCase):
                 "uv_stretch": rules.uv_stretch,
                 "uv_no_overlap": rules.uv_no_overlap,
                 "uv_inside": rules.uv_inside,
+                "image_on_color": rules.image_on_color,
+                "uv_whole_picture": rules.uv_whole_picture,
             },
         )
 

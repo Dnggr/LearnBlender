@@ -23264,5 +23264,984 @@
         "a": "For a stone, or something small and far away. It chooses the cuts itself."
       }
     ]
+  },
+  {
+    "id": "3-04-image-textures",
+    "level": 3,
+    "order": 4,
+    "title": "Image textures: bricks on a wall",
+    "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/textures/image.html",
+    "why": "A wall with a thousand modelled bricks would slow a game down. A flat box with a picture of bricks looks nearly the same and costs almost nothing. Most walls, floors and crates in games are made this way. The picture must only be laid on the model in the right size.",
+    "goal": {
+      "model": "done",
+      "caption": "A plain box with a picture of bricks. The bricks have the same size on every side."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "This lesson needs two pictures from this page. The first one shows bricks. Press the button below. Your browser saves bricks.png, most likely in the folder Downloads.",
+        "model": "picture",
+        "mode": "object",
+        "download": "bricks.png"
+      },
+      {
+        "id": "s2",
+        "text": "Save the second picture in the same way. It is called crate.png and shows one whole side of a wooden crate. You need it later, in Your turn.",
+        "model": "planks",
+        "mode": "object",
+        "download": "crate.png"
+      },
+      {
+        "id": "s3",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "key": "Delete",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A wall and a crate appear. This page shows only the wall. The crate is for Your turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s5",
+        "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline round the crate goes away. The next steps must change only the wall.",
+        "key": "Left Click",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s6",
+        "text": "Look at the Properties editor at the right edge of the window. Click the Material icon, the small ball, and press New. The wall has a material now. It still looks grey.",
+        "menu": "Properties editor > Material tab > New",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s7",
+        "text": "Find Base Color under Surface. Click the small dot between its name and its color field. A long list opens. Choose Image Texture. An image texture is a picture that gives a model its color.",
+        "menu": "Material tab > Surface > Base Color > Image Texture",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s8",
+        "text": "Below Base Color there are two buttons now, New and Open. Press Open. A window with your folders appears.",
+        "menu": "Material tab > Surface > Base Color > Open",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s9",
+        "text": "Click Downloads in the list on the left side of that window. Click bricks.png, then press Open Image at the bottom right. The window closes. The wall is still grey, because you are in Solid view, and that view leaves pictures out.",
+        "menu": "Open Image, in the file window",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s10",
+        "text": "Move the mouse over the viewport, press Z and click Material Preview. The wall has one dull color, and there are no bricks. The picture is there. But this wall has no UV map, so Blender does not know which part of the picture goes where. It uses one single point of the picture for the whole wall.",
+        "key": "Z",
+        "menu": "The third of the four round buttons at the top right of the viewport",
+        "model": "plain",
+        "mode": "object"
+      },
+      {
+        "id": "s11",
+        "text": "Keep the mouse over the wall and press Tab for Edit Mode. A UV map is made from faces, and you work with faces in Edit Mode.",
+        "key": "Tab",
+        "model": "plain",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": []
+      },
+      {
+        "id": "s12",
+        "text": "Press A to select the whole wall. Blender makes a UV map only for what is selected.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "plain",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "wall"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Press U and choose Reset, near the bottom of the menu. Reset puts the whole picture on every face. You see bricks, but they are wrong. The front is twice as wide as it is high, so its bricks are far too long. On the narrow end they are squeezed.",
+        "key": "U",
+        "menu": "UV > Reset",
+        "model": "fitted",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "wall"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Press U again and choose Cube Projection. It looks at the wall from every side and lays the picture on it in the same size everywhere. Now all bricks have the right shape, on the front and on the end. But they are too large: one brick is half a meter long.",
+        "key": "U",
+        "menu": "UV > Cube Projection",
+        "model": "large",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "wall"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Look at the bottom left corner of the viewport. A small panel is called Cube Projection. Click the small arrow beside its name if it is closed. Double-click the number beside Cube Size, type 1 and press Enter. The number says how many meters of the wall one picture covers. Blender took 2, because the wall is 2 meters long. This picture shows 1 meter of a real wall, so 1 is right.",
+        "key": "Double Click",
+        "menu": "Cube Projection > Cube Size",
+        "model": "bricks",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "wall"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Press Tab to leave Edit Mode. Hold the middle mouse button and move the mouse to look at the wall from all sides. A brick has the same size everywhere. That is what you want in a game: no side looks sharper or larger than the one next to it.",
+        "key": "Tab",
+        "model": "bricks",
+        "mode": "object"
+      },
+      {
+        "id": "s17",
+        "text": "In the Material tab, double-click the number beside Roughness, type 0.9 and press Enter. The wall shines less. Bricks are dull.",
+        "menu": "Material tab > Surface > Roughness",
+        "model": "done",
+        "mode": "object"
+      },
+      {
+        "id": "s18",
+        "text": "Click UV Editing in the row at the top of the window. Move the mouse over the left half and press Home. You see the UV map of the wall. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square. No bricks behind the map? Click the picture icon at the top of the left half and choose bricks.png.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "done",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "wall"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Click Layout in the row at the top of the window. You are back in the view you know, in Object Mode.",
+        "menu": "Layout, in the row at the top of the window",
+        "model": "done",
+        "mode": "object"
+      },
+      {
+        "id": "s20",
+        "text": "Your Blender file does not hold the picture. It only knows in which folder the picture is. If you clean up Downloads, the wall loses its bricks and turns pink. Choose File > External Data > Pack Resources. Now the picture is inside the Blender file. Save the file, and go on to Your turn.",
+        "menu": "File > External Data > Pack Resources",
+        "model": "done",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "seamless",
+        "label": "Right edge",
+        "at": [
+          0.5,
+          0,
+          0.5
+        ],
+        "also": [
+          [
+            0.5,
+            0,
+            0.15
+          ],
+          [
+            0.5,
+            0,
+            0.85
+          ]
+        ],
+        "models": [
+          "picture"
+        ],
+        "how": "Look at a brick that is cut off here. It goes on at the left edge, in the same row. The upper and the lower edge fit together too. You can lay many of these pictures side by side, and nobody sees where one ends. Such a picture is called seamless. Large walls and floors need one.",
+        "step": "s1"
+      },
+      {
+        "id": "meter",
+        "label": "One brick",
+        "at": [
+          -0.12,
+          0,
+          0.44
+        ],
+        "also": [
+          [
+            -0.3,
+            0,
+            0.8
+          ],
+          [
+            0.1,
+            0,
+            0.75
+          ],
+          [
+            -0.3,
+            0,
+            0.15
+          ],
+          [
+            0.1,
+            0,
+            0.15
+          ]
+        ],
+        "models": [
+          "picture"
+        ],
+        "how": "There are four bricks side by side in this picture. A real brick is about 25 centimeters long. So the picture shows 1 meter of a wall. Remember that number. You need it in step 15."
+      },
+      {
+        "id": "frame",
+        "label": "Frame",
+        "at": [
+          0.43,
+          0,
+          0.5
+        ],
+        "also": [
+          [
+            -0.43,
+            0,
+            0.5
+          ],
+          [
+            0,
+            0,
+            0.93
+          ],
+          [
+            0,
+            0,
+            0.07
+          ],
+          [
+            0,
+            0,
+            0.5
+          ]
+        ],
+        "models": [
+          "planks"
+        ],
+        "how": "The frame runs along all four edges, and it is there only once. So this picture is not seamless. It fits one whole side of a crate, from edge to edge. Many wooden crates in games are plain boxes with a picture like this one.",
+        "step": "s2"
+      },
+      {
+        "id": "grey",
+        "label": "No material yet",
+        "at": [
+          0,
+          -0.1,
+          0.5
+        ],
+        "also": [
+          [
+            -0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            1,
+            0,
+            0.5
+          ],
+          [
+            1,
+            0,
+            0.15
+          ],
+          [
+            1,
+            0,
+            0.85
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -0.6,
+            0,
+            1
+          ],
+          [
+            0.6,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "bare"
+        ],
+        "how": "The wall is a plain box: 2 meters long, 1 meter high and 20 centimeters thick. The bricks in this lesson are only a picture. The shape stays this simple, and so it costs a game almost nothing."
+      },
+      {
+        "id": "one_color",
+        "label": "One color",
+        "at": [
+          0,
+          -0.1,
+          0.5
+        ],
+        "also": [
+          [
+            -0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            1,
+            0,
+            0.5
+          ],
+          [
+            1,
+            0,
+            0.15
+          ],
+          [
+            1,
+            0,
+            0.85
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -0.6,
+            0,
+            1
+          ],
+          [
+            0.6,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "plain"
+        ],
+        "make": [
+          {
+            "text": "Click the wall. Press New in the Material tab.",
+            "keys": [
+              "Click"
+            ],
+            "model": "bare",
+            "mode": "object"
+          },
+          {
+            "text": "Click the dot beside Base Color and choose Image Texture.",
+            "keys": [
+              "Click"
+            ]
+          },
+          {
+            "text": "Press Open, choose bricks.png and press Open Image.",
+            "keys": [
+              "Click"
+            ]
+          },
+          {
+            "text": "Press Z over the viewport and click Material Preview.",
+            "keys": [
+              "Z"
+            ],
+            "model": "plain",
+            "main": true
+          }
+        ],
+        "how": "Without a UV map, every point of the wall reads the same point of the picture, its lower left corner. There is mortar in that corner, so the whole wall has the color of mortar. One flat color where a picture should be nearly always means: no UV map.",
+        "step": "s10"
+      },
+      {
+        "id": "too_long",
+        "label": "Bricks too long",
+        "at": [
+          0,
+          -0.1,
+          0.5
+        ],
+        "also": [
+          [
+            -0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            0.35,
+            -0.1,
+            0.8
+          ]
+        ],
+        "models": [
+          "fitted"
+        ],
+        "make": [
+          {
+            "text": "Click the wall and press Tab for Edit Mode.",
+            "keys": [
+              "Click",
+              "Tab"
+            ],
+            "model": "plain",
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press A to select all of it.",
+            "keys": [
+              "A"
+            ],
+            "select": [
+              "wall"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press U and choose Reset.",
+            "keys": [
+              "U"
+            ],
+            "model": "fitted",
+            "main": true
+          }
+        ],
+        "how": "The picture is square, and the front is twice as wide as it is high. Reset fits the picture in anyway, so everything in it is pulled to twice its width.",
+        "key": "U",
+        "menu": "UV > Reset",
+        "step": "s13"
+      },
+      {
+        "id": "squeezed",
+        "label": "Bricks squeezed",
+        "at": [
+          1,
+          0,
+          0.5
+        ],
+        "also": [
+          [
+            1,
+            0,
+            0.15
+          ],
+          [
+            1,
+            0,
+            0.85
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -0.6,
+            0,
+            1
+          ],
+          [
+            0.6,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "fitted"
+        ],
+        "how": "This end is only 20 centimeters wide, and the whole picture is on it: four bricks side by side, each 5 centimeters wide. Reset fits only where a face has the same shape as the picture."
+      },
+      {
+        "id": "too_large",
+        "label": "Bricks too large",
+        "at": [
+          0,
+          -0.1,
+          0.5
+        ],
+        "also": [
+          [
+            -0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            1,
+            0,
+            0.5
+          ],
+          [
+            1,
+            0,
+            0.15
+          ],
+          [
+            1,
+            0,
+            0.85
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -0.6,
+            0,
+            1
+          ],
+          [
+            0.6,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "large"
+        ],
+        "make": [
+          {
+            "text": "Click the wall and press Tab for Edit Mode.",
+            "keys": [
+              "Click",
+              "Tab"
+            ],
+            "model": "plain",
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press A to select all of it.",
+            "keys": [
+              "A"
+            ],
+            "select": [
+              "wall"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press U and choose Cube Projection.",
+            "keys": [
+              "U"
+            ],
+            "model": "large",
+            "main": true
+          }
+        ],
+        "how": "The shape of the bricks is right now, because the picture is no longer pulled. Only the size is wrong. Blender made the picture as large as the longest side of the wall, 2 meters.",
+        "key": "U",
+        "menu": "UV > Cube Projection",
+        "step": "s14"
+      },
+      {
+        "id": "even",
+        "label": "Front",
+        "at": [
+          0,
+          -0.1,
+          0.5
+        ],
+        "also": [
+          [
+            -0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            0.7,
+            -0.1,
+            0.5
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            0.35,
+            -0.1,
+            0.2
+          ],
+          [
+            -0.35,
+            -0.1,
+            0.8
+          ],
+          [
+            0.35,
+            -0.1,
+            0.8
+          ]
+        ],
+        "models": [
+          "bricks",
+          "done"
+        ],
+        "make": [
+          {
+            "text": "Click the wall and press Tab for Edit Mode.",
+            "keys": [
+              "Click",
+              "Tab"
+            ],
+            "model": "plain",
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press A to select all of it.",
+            "keys": [
+              "A"
+            ],
+            "select": [
+              "wall"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press U and choose Cube Projection.",
+            "keys": [
+              "U"
+            ],
+            "model": "large"
+          },
+          {
+            "text": "Type 1 beside Cube Size in the panel at the bottom left.",
+            "keys": [
+              "1",
+              "Enter"
+            ],
+            "model": "bricks",
+            "main": true
+          }
+        ],
+        "how": "One picture covers 1 meter now, so it is on the front twice, side by side. The brick rows run on from one picture to the next. Type 0.5, and the bricks would be half as large.",
+        "key": "U",
+        "menu": "UV > Cube Projection",
+        "step": "s15"
+      },
+      {
+        "id": "end",
+        "label": "End of the wall",
+        "at": [
+          1,
+          0,
+          0.5
+        ],
+        "also": [
+          [
+            1,
+            0,
+            0.15
+          ],
+          [
+            1,
+            0,
+            0.85
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -0.6,
+            0,
+            1
+          ],
+          [
+            0.6,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "bricks",
+          "done"
+        ],
+        "how": "The bricks have the same size here as on the front. Only a narrow strip of the picture is on this side. How many pixels of a picture lie on one meter of a model is called texel density. Keep it the same on everything that stands close together in a game."
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You can't find bricks.png in the window with your folders.",
+        "fix": "Your browser may have saved it in another folder. In the browser, open the list of downloads and look where the file is. Then go to that folder in Blender's window. You can also save the picture again with the button in step 1."
+      },
+      {
+        "problem": "The wall stays grey after you opened the picture.",
+        "fix": "You are still in Solid view. Move the mouse over the viewport, press Z and click Material Preview. The first time, Blender may need a few seconds."
+      },
+      {
+        "problem": "The model is bright pink.",
+        "fix": "Blender can't find the file of the picture. It was moved, renamed or deleted after you opened it. In the Material tab, click the folder icon in the row with the name of the picture, and choose the file again. Then use File > External Data > Pack Resources, so that it can't happen again."
+      },
+      {
+        "problem": "You press U and no menu opens.",
+        "fix": "In Object Mode, U does nothing. Move the mouse over the viewport, press Tab and try again."
+      },
+      {
+        "problem": "You choose Reset or Cube Projection and nothing happens.",
+        "fix": "No face is selected. Press A first, then U."
+      },
+      {
+        "problem": "The panel at the bottom left is gone.",
+        "fix": "It goes away as soon as you do something else. Press A, then U, and choose Cube Projection again. The panel comes back."
+      },
+      {
+        "problem": "You chose Cube Projection for another model, and the picture on it is too large or too small.",
+        "fix": "Blender remembers the last Cube Size you typed. Look at the number in the panel at the bottom left and type the one that fits this model."
+      },
+      {
+        "problem": "The new material ended up on the wrong model, or both models changed.",
+        "fix": "A new material goes on the model you clicked last. Do both models use the same material? Click the one you want to change. The Material tab shows the number 2 beside the name of the material. Click that number, and this model gets a copy of its own."
+      },
+      {
+        "problem": "You wired the picture to Base Color in the Shader Editor and now a second Image Texture node is there.",
+        "fix": "One is enough. Click the node that has no wire to Base Color and press X."
+      },
+      {
+        "problem": "You loaded the starter file twice, and the check looks at the wrong crate.",
+        "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
+      }
+    ],
+    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own and put the picture crate.png on it. This picture is not like the bricks. It shows one whole side of a crate, with its frame. So every side of the crate must show the whole picture, once and from edge to edge. You know two rows of the U menu now. Which one does that? Wood is dull, so set Roughness to 0.7 or more. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exerciseModel": "crate",
+    "starter": "starter.blend",
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Crate exists",
+        "name": "Crate",
+        "mesh": true,
+        "hint": "In Object Mode, click your crate, press F2, type Crate with a capital C and press Enter. If the crate is gone, load the starter file again."
+      },
+      {
+        "rule": "box_shape",
+        "label": "It is still the crate from the starter file",
+        "name": "Crate",
+        "size": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "hint": "The picture fits only when every side of the crate is a square of 80 centimeters. Did you change the size of the crate in Object Mode? Click it and press Alt + S. If that does not help, name this object Old crate. Then load the starter file again and work on the new crate."
+      },
+      {
+        "rule": "face_count",
+        "label": "The crate has its six sides and no more",
+        "name": "Crate",
+        "count": 6,
+        "hint": "The sides were cut into smaller faces, and then every small face gets a picture. Press Ctrl + Z until the cuts are gone. If that does not help, name this object Old crate and load the starter file again."
+      },
+      {
+        "rule": "image_on_color",
+        "label": "The picture crate.png gives the crate its color",
+        "name": "Crate",
+        "picture": [
+          "#916338",
+          "#825831",
+          "#7F5630",
+          "#8C5F36",
+          "#835831",
+          "#7F552F",
+          "#664325",
+          "#815630",
+          "#825731",
+          "#6A4627",
+          "#7E552F",
+          "#815731",
+          "#8B5F36",
+          "#815731",
+          "#835932",
+          "#926439"
+        ],
+        "hint": "Click the crate and open the Material tab. No material yet? Press New. Click the dot beside Base Color and choose Image Texture. Press Open and choose crate.png. Step 2 of this lesson has a button to save it again. If another picture is there, click the folder icon in the row with its name and choose crate.png. Then the crate needs a UV map: press Tab, A and U."
+      },
+      {
+        "rule": "uv_whole_picture",
+        "label": "Every side shows the whole picture once",
+        "name": "Crate",
+        "hint": "With the mouse over the viewport, press Tab for Edit Mode and A to select all. Press U and choose the row that puts the whole picture on every face. It is called Reset, near the bottom of the menu."
+      },
+      {
+        "rule": "material_setting",
+        "label": "The wood is dull, not shiny",
+        "name": "Crate",
+        "setting": "Roughness",
+        "at_least": 0.7,
+        "hint": "Click the crate and open the Material tab. Double-click the number beside Roughness, type 0.8 and press Enter. No material yet? Then press New first."
+      }
+    ],
+    "hints": [
+      "The wall needed bricks of the right size, no matter where the picture starts and ends. The crate needs the opposite. The frame in the picture must end exactly where the side ends. All six sides are squares, and so is the picture.",
+      "Make the material as you did for the wall: New, the dot beside Base Color, Image Texture, Open. This time choose crate.png. Then go into Edit Mode, select everything and open the U menu. One row there gives every face the whole picture. On the wall that was wrong, because the wall has no square sides.",
+      "Click the crate. In the Material tab, press New. Click the dot beside Base Color and choose Image Texture. Press Open, choose crate.png and press Open Image. Double-click the number beside Roughness, type 0.8 and press Enter. Move the mouse over the viewport and press Tab. Press A, then U, and choose Reset. Press Tab again."
+    ],
+    "cards": [
+      {
+        "q": "What is an image texture?",
+        "a": "A picture that gives a model its color"
+      },
+      {
+        "q": "How do you put a picture on a material?",
+        "a": "Material tab: the dot beside Base Color > Image Texture > Open"
+      },
+      {
+        "q": "The picture is in the material, but the model has one flat color. Why?",
+        "a": "The model has no UV map"
+      },
+      {
+        "q": "What does U > Reset do?",
+        "a": "It puts the whole picture on every selected face"
+      },
+      {
+        "q": "What does U > Cube Projection do?",
+        "a": "It lays the picture on every side in the same size, without pulling it"
+      },
+      {
+        "q": "What does Cube Size say?",
+        "a": "How many meters of the model one picture covers"
+      },
+      {
+        "q": "What is a seamless picture?",
+        "a": "One whose opposite edges fit together, so you can lay many side by side"
+      },
+      {
+        "q": "What is texel density?",
+        "a": "How many pixels of a picture lie on one meter of a model. Keep it even."
+      },
+      {
+        "q": "A model is bright pink. What is wrong?",
+        "a": "Blender can't find the file of its picture"
+      },
+      {
+        "q": "How do you put the pictures inside the Blender file?",
+        "a": "File > External Data > Pack Resources"
+      },
+      {
+        "q": "Which view shows pictures on a model?",
+        "a": "Material Preview: Z, then Material Preview"
+      }
+    ]
   }
 ]

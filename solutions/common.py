@@ -281,6 +281,12 @@ def picture_of(pixels: np.ndarray, size: int = 64) -> dict:
     }
 
 
+def colors_of(pixels: np.ndarray) -> list[str]:
+    """What the rule image_on_color knows a picture by: the mean colors of its 4 by 4 parts."""
+    parts = pixels.reshape(4, len(pixels) // 4, 4, len(pixels) // 4, 3).mean(axis=(1, 3)).reshape(-1, 3)
+    return ["#" + "".join(f"{round(value):02X}" for value in color) for color in parts]
+
+
 def write_png(path: Path, pixels: np.ndarray) -> bool:
     """Write a picture as a PNG file, unless the file there has the same pixels already. Returns whether it wrote it.
 

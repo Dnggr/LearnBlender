@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from typing import NamedTuple
 
 import bmesh
+import numpy
 from mathutils import Matrix, Vector
 from mathutils.geometry import box_fit_2d, convex_hull_2d, intersect_line_line, intersect_ray_tri
 from mathutils.kdtree import KDTree
@@ -4544,3 +4545,131 @@ def _lie_on_each_other(one: tuple, other: tuple, share: float) -> bool:
             return False
     shared = abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(left, (*left[1:], left[0])))) / 2
     return shared > share * min(area, other_area)
+
+
+# Pictures on a model, for lesson 3-04 and those after it. A picture is known by what it shows and
+# never by the name of its file, which a browser changes when the file is saved twice.
+
+
+def image_on_color(context, name: str, picture: list[str] | None = None) -> Result:
+    """An Image Texture with a picture in it must reach the colour of the surface, laid by the UV map.
+
+    `picture` says which picture: 16 colours as Hex codes, each the mean of one part of it, in rows
+    of 4 from the lower left corner. `colors_of(pixels)` in solutions/common.py gives them.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        tree, shaders, problem = _surface(obj, bm)
+        if problem:
+            return False, problem
+        reached = [node for shader in shaders for node in _nodes_behind(_colour_input(shader))]
+        images = [node for node in reached if node.bl_idname == "ShaderNodeTexImage"]
+        if not images:
+            other = next((node for node in reached if _is_texture(node)), None)
+            if other:
+                return False, f"The color comes from {_title(other)}, not from an Image Texture"
+            return False, _where_the_texture_goes(tree, shaders)
+        problems = [_image_problem(obj, node, picture) for node in images]
+        return OK if "" in problems else (False, problems[0])
+
+
+def uv_whole_picture(context, name: str, tolerance: float = 0.01) -> Result:
+    """Every face must show the whole picture, once. It may be turned or mirrored on a face.
+
+    The picture goes on outside the square, so a face may lie on any whole square beside it.
+    """
+    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+        if failure:
+            return failure
+        wrong = [corners for corners in uvs.values() if not _is_whole_square(corners, tolerance)]
+        if not wrong:
+            return OK
+        where = f"{len(wrong)} of {len(uvs)} sides"
+        areas = [abs(_uv_face_area(corners)) for corners in wrong]
+        if all(area < 1e-6 for area in areas):
+            return False, f"{where} show only one color of the picture"
+        if all(area < 1 - tolerance for area in areas):
+            return False, f"{where} show only a part of the picture"
+        if all(area > 1 + tolerance for area in areas):
+            return False, f"{where} show more than one copy of the picture"
+        return False, f"{where} do not show the whole picture once"
+
+
+RULES |= {
+    "image_on_color": image_on_color,
+    "uv_whole_picture": uv_whole_picture,
+}
+
+# The largest picture whose pixels a check reads. A larger one takes seconds.
+_MAX_PIXELS = 2048 * 2048
+
+
+def _image_problem(obj, node, picture: list[str] | None = None) -> str:
+    """Why an Image Texture does not put the wanted picture on the object, or ""."""
+    image = node.image
+    if image is None:
+        return "The Image Texture has no picture in it yet"
+    if image.source == "GENERATED" and not image.is_dirty and not image.packed_file:
+        return f'"{image.name}" is a new picture that Blender made, not one from a file'
+    if not all(image.size):
+        return f'Blender can\'t find the file of the picture "{image.name}"'
+    if picture is not None and not _shows(image, picture):
+        return f'"{image.name}" is not the picture for this exercise'
+    if not _lies_on_uvs(node.inputs["Vector"]):
+        return "A wire into Vector on the Image Texture moves the picture away from the UV map"
+    if node.projection != "FLAT":
+        return "The Image Texture is not set to Flat, so it does not follow the UV map"
+    if not obj.data.uv_layers:
+        return f'"{obj.name}" has no UV map yet, so the picture is only one color on it'
+    return ""
+
+
+def _shows(image, picture: list[str], tolerance: float = 0.05) -> bool:
+    """Whether an image has these mean colours in its 4 by 4 parts. See `image_on_color`."""
+    width, height = image.size
+    if width * height > _MAX_PIXELS or min(width, height) < 4 or image.channels < 3:
+        return False
+    parts = _mean_colors(image, 4)
+    wanted = [[int(code[start : start + 2], 16) / 255 for start in (1, 3, 5)] for code in picture]
+    return all(abs(a - b) <= tolerance for part, want in zip(parts, wanted, strict=True) for a, b in zip(part, want))
+
+
+def _mean_colors(image, parts: int) -> list:
+    """The mean colour of each of `parts` by `parts` parts of an image, in rows from the lower left corner."""
+    width, height = image.size
+    values = numpy.empty(width * height * image.channels, dtype=numpy.float32)
+    image.pixels.foreach_get(values)
+    values = values.reshape(height, width, image.channels)[:, :, :3]
+    rows, columns = numpy.array_split(values, parts), range(parts)
+    return [numpy.array_split(row, parts, axis=1)[column].mean(axis=(0, 1)).tolist() for row in rows for column in columns]
+
+
+def _lies_on_uvs(vector) -> bool:
+    """Whether the Vector of an Image Texture is the UV map: no wire at all, or one that starts at it."""
+    links = _live_links(vector)
+    if not links:
+        return True
+    node, output = links[0].from_node, links[0].from_socket
+    if node.bl_idname == "ShaderNodeMapping":
+        still = all(
+            not node.inputs[name].is_linked and all(abs(value - plain) < 1e-4 for value in node.inputs[name].default_value)
+            for name, plain in (("Location", 0), ("Rotation", 0), ("Scale", 1))
+            if name in node.inputs and node.inputs[name].enabled
+        )
+        return still and bool(_live_links(node.inputs["Vector"])) and _lies_on_uvs(node.inputs["Vector"])
+    if node.bl_idname == "NodeReroute":
+        return _lies_on_uvs(node.inputs[0])
+    return node.bl_idname == "ShaderNodeUVMap" or (node.bl_idname == "ShaderNodeTexCoord" and output.name == "UV")
+
+
+def _is_whole_square(corners: list, tolerance: float) -> bool:
+    """Whether the four corners of a face lie on the four corners of one square of the picture, one after the other."""
+    if len(corners) != 4:
+        return False
+    if any(abs(value - round(value)) > tolerance for corner in corners for value in corner):
+        return False
+    places = [(round(corner.x), round(corner.y)) for corner in corners]
+    return all(
+        abs(ax - bx) + abs(ay - by) == 1 for (ax, ay), (bx, by) in zip(places, (*places[1:], places[0]))
+    ) and len(set(places)) == 4
