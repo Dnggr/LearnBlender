@@ -259,6 +259,7 @@ export default function Viewport({
   useEffect(() => {
     if (build) stage.current?.setGhost(ghostShape);
   }, [build, ghostShape, attempt]);
+  useEffect(() => stage.current?.showBones(!frame.noBones), [frame.noBones, attempt]);
   useEffect(() => {
     const now = stage.current;
     if (!build || !now || !timeline || !subscribe) return;

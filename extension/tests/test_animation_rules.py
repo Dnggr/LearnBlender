@@ -166,6 +166,38 @@ class AnimationRuleTests(unittest.TestCase):
         curve.update()
         self.check("jump", **hop)
 
+    def test_action_kept(self):
+        obj = platform()
+        self.check("action_kept", 'There is no action named "Idle"', object=NAME, action="Idle")
+        key(obj, 1, location=(0, 0, 0))
+        self.check("action_kept", 'There is no action named "Idle". There is "PlatformAction"', object=NAME, action="Idle")
+        obj.animation_data.action.name = "Idle"
+        self.check("action_kept", '"Idle" has no Fake User, so Blender throws it away when nothing plays it', object=NAME, action="Idle")
+        obj.animation_data.action.use_fake_user = True
+        self.check("action_kept", object=NAME, action="Idle")
+        obj.animation_data.action = None
+        self.check("action_kept", object=NAME, action="Idle")
+
+    def test_bones_that_hold_still_or_have_their_own_time(self):
+        rig = scenes_rig()
+        arm, leg = rig.pose.bones["Arm"], rig.pose.bones["Leg"]
+        for bone in (arm, leg):
+            for frame in (1, 49):
+                bone.keyframe_insert("location", frame=frame)
+                bone.keyframe_insert("rotation_quaternion", frame=frame)
+        still = {"object": "Rig", "bones": ["Arm", "Leg"], "first": 1, "last": 49}
+        apart = {"object": "Rig", "lead": "Leg", "least": 1, "first": 1, "last": 49}
+        self.check("holds_still", **still)
+        self.check("own_time", '0 bones move at other frames than "Leg", needs 1 or more. "Leg" has keyframes at 1, 49', **apart)
+        # A keyframe that changes nothing is no movement.
+        arm.keyframe_insert("rotation_quaternion", frame=20)
+        self.check("own_time", '0 bones move at other frames than "Leg", needs 1 or more. "Leg" has keyframes at 1, 49', **apart)
+        arm.rotation_quaternion = (0.9, 0.1, 0, 0)
+        arm.keyframe_insert("rotation_quaternion", frame=20)
+        self.check("own_time", **apart)
+        self.check("holds_still", 'Rotation of "Arm" changes from frame 4 on', **still)
+        self.check("holds_still", **{**still, "bones": ["Leg"]})
+
 
 def curves(obj):
     data = obj.animation_data

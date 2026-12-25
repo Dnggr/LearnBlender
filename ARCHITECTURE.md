@@ -315,6 +315,7 @@ Blender coordinates, in metres:
 - `steps[].clip`, `goal.clip` and `exerciseClip` name a clip. It must start with the shape in `model`, because the numbers on the model are placed for that shape. While the clip plays, `anchor.ts` moves each number with the face it lies on. With `graph: true` the curves show too, as in the Graph Editor.
 - `useClip.ts` plays a clip and `ClipBar.tsx` draws the Timeline under the model, with a pause button. For a learner who asked for less motion it starts paused. While a part or the change of a step plays, the clip waits.
 - `apart` in build.json lists the shapes of a second scene, such as the exercise. The camera gives each of the two scenes its own room, so a wide exercise does not make the lesson small.
+- The clips of the fighter come from `solutions/acting.py`: poses at frames, as the learner sets them. `rigging.export_rig` plays them and keeps the shapes that the viewer needs. In the goal and in the exercise, a clip shows without bones (`noBones` in `web/src/lib/frames.ts`).
 - The rules are in `extension/blearn/animation_rules.py`. They read the curves of an action and never change the frame of the scene. Blender 5 keeps the curves in a slot of a layer (`strip.channelbag(slot)`), and `Action.fcurves` is gone.
 
 ## Renders

@@ -29,6 +29,8 @@ export interface Frame {
   clip?: string;
   /** whether the curves of the clip show too */
   graph?: true;
+  /** the bones of a rig are hidden: the goal and the exercise show a clip as a player sees it */
+  noBones?: true;
 }
 
 /** What of a frame says where the camera is. */
@@ -52,6 +54,7 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     ...(step?.closeup && { closeup: step.closeup }),
     ...(clip && { clip }),
     ...(clip && graph && { graph }),
+    ...(clip && stepId === null && { noBones: true as const }),
   };
 }
 
@@ -79,6 +82,6 @@ export function ghostForStep(lesson: Lesson, stepId: string | null): string | nu
 
 /** What the exercise asks for, or null when the lesson has no model of it. */
 export const exerciseFrame = (lesson: Lesson): Frame | null =>
-  lesson.exerciseModel ? { model: lesson.exerciseModel, mode: "object", select: [], view: "above", ...(lesson.exerciseClip && { clip: lesson.exerciseClip }) } : null;
+  lesson.exerciseModel ? { model: lesson.exerciseModel, mode: "object", select: [], view: "above", ...(lesson.exerciseClip && { clip: lesson.exerciseClip, noBones: true as const }) } : null;
 
 export const buildUrl = (lesson: Lesson): string => `/lessons/${lesson.id}/build.json`;

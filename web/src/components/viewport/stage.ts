@@ -17,6 +17,8 @@ export interface Stage {
   show(look: Look, to?: Look, mix?: number): void;
   /** The shape drawn over the model in dashes, only where the two differ. */
   setGhost(shape: string | null): void;
+  /** Whether the bones of a rig are drawn. Without them the body looks as it does in a game. */
+  showBones(on: boolean): void;
   /** Arrows from the middle of each face that moves between two looks to where it goes. Null takes them away. */
   setArrows(from: Look | null, to?: Look): void;
   /** Glides there in 0.6 s. `instant`, or reduced motion, jumps. */
@@ -418,6 +420,10 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     },
     setGhost(shape) {
       model.setGhost(shape);
+      requestDraw();
+    },
+    showBones(on) {
+      model.showBones(on);
       requestDraw();
     },
     setArrows(from, to) {

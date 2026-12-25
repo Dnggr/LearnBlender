@@ -11,6 +11,7 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+import animating
 import common
 import facts
 import fighter
@@ -421,6 +422,92 @@ def turn(rig, bone: str, axis: str, degrees: float):
     bpy.context.view_layer.update()
 
 
+HANDLES = (*LEG_CONTROLS, LOOK)
+LEFT_AND_MIDDLE = [name for name in PARENTS if not name.endswith(".R")]
+LYING = {
+    "Sword": Matrix.Translation((-0.7, 0, 0.022)) @ Matrix.Rotation(math.radians(90), 4, "X"),
+    "Shield": Matrix.Translation((0.75, 0.1, -0.02)),
+}
+
+
+def in_hand(plan) -> dict:
+    """The sword with its grip in the right glove, and the shield at the outside of the left lower arm."""
+    ends = skeleton(plan)
+    grip = ends["Hand.R"][0].lerp(ends["Hand.R"][1], 0.65)
+    middle = ends["Lower Arm.L"][0].lerp(ends["Lower Arm.L"][1], 0.5)
+    turn = math.radians(90 - plan["arm_turn"])
+    away = Vector((math.sin(turn), 0, math.cos(turn))) * 0.035 * plan["arm_thick"]
+    return {"Sword": Matrix.Translation(grip), "Shield": Matrix.Translation(middle + away) @ Matrix.Rotation(turn, 4, "Y")}
+
+
+def symmetrize_all(rig):
+    """A click on a left bone, then A and Armature > Symmetrize."""
+    facts.click(rig)
+    bpy.ops.object.mode_set(mode="EDIT")
+    pick(rig, "Lower Leg.L")
+    bpy.ops.armature.select_all(action="SELECT")
+    bpy.ops.armature.symmetrize()
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def complete(bones=LEFT_AND_MIDDLE, handles=True, both=True, bound=True, stiff=True, clean=True, look=True, armed=True, moves=(), turns=(), plan=fighter.FIGHTER):
+    """The fighter of lesson 6-07 after a number of steps, or its finished rig. Everything is built in the order of that lesson."""
+    body = add_body(plan)
+    held = in_hand(plan)
+    things = [add_sword(), add_shield()]
+    for thing in things:
+        thing.matrix_world = (held if armed else LYING)[thing.name]
+    if not bones:
+        return None
+    ends = skeleton(plan)
+    rig = add_rig({name: ends[name] for name in bones})
+    if handles:
+        add_leg_controls(rig)
+        add_look(rig)
+        add_leg_rules(rig)
+    if both:
+        symmetrize_all(rig)
+    if bound:
+        bind(body, rig)
+        if stiff:
+            for side, letter in ((1, "L"), (-1, "R")):
+                top = ends[f"Foot.{letter}"][0].z + 0.035
+                paint(body, f"Foot.{letter}", (-1, -1, -1), (1, 1, top), side)
+            paint(body, "Head", (-1, -1, ends["Head"][0].z + 0.02), (1, 1, ends["Head"][1].z - 0.05))
+        if clean:
+            clean_weights(body, rig)
+    if look:
+        constrain(rig, "DAMPED_TRACK", "Head", LOOK, track_axis="TRACK_NEGATIVE_Z")
+    if armed:
+        bpy.context.view_layer.update()
+        hang(things[0], rig, "Hand.R")
+        hang(things[1], rig, "Lower Arm.L")
+    for bone, by in moves:
+        move(rig, bone, by)
+    for by in turns:
+        turn(rig, *by)
+    bpy.context.view_layer.update()
+    return rig
+
+
+STANCE = {
+    "moves": [("Hips", (0, 0.02, -0.15)), ("Foot IK.L", (0.07, -0.26, 0)), ("Knee Pole.L", (0.15, -0.2, 0)), ("Foot IK.R", (-0.08, 0.22, 0)), ("Knee Pole.R", (-0.2, 0, 0)), ("Look", (0.05, 0, -0.1))],
+    "turns": [
+        ("Spine", "Z", -10), ("Chest", "Z", -10), ("Chest", "X", 6), ("Flame", "X", 14),
+        ("Upper Arm.R", "Y", 45), ("Upper Arm.R", "Z", 25), ("Lower Arm.R", "Y", 55), ("Hand.R", "Z", 60), ("Hand.R", "X", 45),
+        ("Upper Arm.L", "Y", 5), ("Upper Arm.L", "Z", -45), ("Lower Arm.L", "Z", -65),
+    ],
+}
+LUNGE = {
+    "moves": [("Hips", (0, -0.06, -0.14)), ("Foot IK.L", (0.08, -0.3, 0)), ("Knee Pole.L", (0.2, -0.2, 0)), ("Foot IK.R", (-0.1, 0.22, 0)), ("Knee Pole.R", (-0.25, 0, 0)), ("Look", (0, 0, -0.15))],
+    "turns": [
+        ("Spine", "X", 10), ("Spine", "Z", 14), ("Chest", "Z", 14), ("Flame", "X", 18),
+        ("Upper Arm.R", "Z", 70), ("Upper Arm.R", "X", -10), ("Lower Arm.R", "Z", 15), ("Hand.R", "X", 65),
+        ("Upper Arm.L", "Z", -30), ("Lower Arm.L", "Z", -75),
+    ],
+}
+
+
 # The bones as the site draws them.
 
 
@@ -505,13 +592,15 @@ def _placed(rig, bone: str) -> Matrix | None:
     return rig.matrix_world @ posed.matrix @ Matrix.Scale(posed.length, 4)
 
 
-def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: dict | None = None, body="Fighter", rig="Rig", weights: dict | None = None, props: dict | None = None, between: dict | None = None, controls: tuple | None = None):
+def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: dict | None = None, body="Fighter", rig="Rig", weights: dict | None = None, props: dict | None = None, between: dict | None = None, controls: tuple | None = None, clips: dict | None = None, apart: list | None = None):
     """Writes build.json: the body and the bones in every stage.
 
     `stages` maps the name of a shape to a function that builds the scene. `bones` are all bones of the lesson. One that
     a stage does not have yet is folded to a point at the tip of its parent, or where it will start. `weights` maps a
     shape to the bone whose weights it shows. `props` maps a group to the name of one more mesh that every stage has.
     `controls` is the name of a second armature with wire shapes, as Rigify makes it, and those of its bones to draw.
+    `clips` maps a clip to the shape it starts with, a function that builds the scene, the first and the last frame, and
+    where the loop ends or None. `apart` are the shapes that have nothing to do with the others, as those of the exercise.
     """
     global BALL, BALL_FACES
     BALL, BALL_FACES = BALL or _ball()[0], BALL_FACES or _ball()[1]
@@ -519,9 +608,10 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
     pieces = _pieces(bones, [bone for bone in bones if bone in loose])
     faces, groups, colors, seen, starts = [], {}, {}, {}, {}
     read, lines = {}, {}
-    for shape, make in stages.items():
-        common.reset_scene()
-        make()
+
+    def look(shape):
+        """Takes the picture of the scene as it is now."""
+        nonlocal faces, groups, colors, seen
         bpy.context.view_layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
         points, meshes = [], []
@@ -560,6 +650,35 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
             seen = {"points": first, "faces": len(faces)}
         elif len(points) != seen["points"]:
             common.fail(f"{shape} has {len(points)} points, and the first shape {seen['points']}")
+
+    for shape, make in stages.items():
+        common.reset_scene()
+        make()
+        look(shape)
+    played, far = {}, list(apart or [])
+    for name, (start, make, first, last, end) in (clips or {}).items():
+        common.reset_scene()
+        make()
+        frames = {}
+        for frame in range(first, last + 1):
+            bpy.context.scene.frame_set(frame)
+            look((name, frame))
+            frames[frame] = [value for point in read[name, frame][0] for value in point]
+        keys = [frame for frame in animating.key_frames(bpy.data.objects[rig]) if first <= frame <= last]
+        shown = []
+        for frame in animating.thin(frames, 0.012, keep=keys):
+            same = next((shape for shape, other in read.items() if isinstance(shape, str) and _same(read[name, frame], other)), None)
+            if frame == first and same != start:
+                common.fail(f"the clip {name} does not start with the shape {start}")
+            if same is None:
+                same = f"{name}_{frame:03}"
+                read[same] = read[name, frame]
+                if start in far:
+                    far.append(same)
+            shown.append([frame, same])
+        played[name] = {"frames": shown, "keys": keys, **({"end": end} if end else {})}
+        for frame in frames:
+            del read[name, frame]
     for name, kind, _bone in pieces:
         start = seen["points"] + sum(len(_PYRAMID) if other == "bone" else len(BALL) for _name, other, _ in pieces[: [piece[0] for piece in pieces].index(name)])
         own = len(faces)
@@ -607,8 +726,18 @@ def export_rig(path, stages: dict, bones: list, loose=(HIPS, *LOOSE), parents: d
         rig={"object": "rig", "body": "fighter", "bones": names},
         weights=heat or None,
         between=between,
+        clips=played or None,
+        apart=sorted(far) or None,
     )
     return names
+
+
+def _same(one: tuple, other: tuple) -> bool:
+    """Whether two pictures show the same: the body and the bones."""
+    if any((one[1][bone] is None) != (other[1][bone] is None) for bone in one[1]):
+        return False
+    bones = all((a.translation - b.translation).length < 5e-4 for bone, a in one[1].items() if a is not None for b in [other[1][bone]])
+    return bones and all(abs(a - b) < 5e-4 for point, there in zip(one[0], other[0]) for a, b in zip(point, there))
 
 
 def _weights(obj, bone: str) -> dict:

@@ -38234,5 +38234,375 @@
         "a": "Soft curves at the floor. The keyframes there need Vector handles"
       }
     ]
+  },
+  {
+    "id": "7-05-idle",
+    "level": 7,
+    "order": 5,
+    "title": "Idle: a fighter that waits",
+    "manual": "https://docs.blender.org/manual/en/5.2/animation/actions.html",
+    "why": "The idle is the clip that players see most. It plays each time they do nothing. A fighter that stands like a statue looks broken, and one that moves too much looks nervous. Here you make your first clip for a game: with a name, a clean loop and feet that stay where they are.",
+    "goal": {
+      "model": "stance",
+      "caption": "A loop of two seconds. The body breathes, and the fire and the sword follow in their own time.",
+      "clip": "idle"
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Here is the fighter from the last lesson, in its guard. Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. That is a loop of two seconds.",
+        "key": "Ctrl + Tab",
+        "model": "stance",
+        "mode": "pose",
+        "select": []
+      },
+      {
+        "id": "s2",
+        "text": "Go to frame 1. With the mouse over the viewport, press A to select all bones. Then press I. Now each bone has a keyframe, also those that you never moved. That is the rule for clips in games: the first pose holds the whole body.",
+        "key": "A, I",
+        "menu": "Pose > Animation > Insert Keyframe",
+        "model": "stance",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip",
+          "head",
+          "head_tip"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "All these keyframes together are an action. That is one clip for the game. Blender named it RigAction. In the Properties editor, open the Object tab with the orange square. In the panel Animation, double-click the name and type Idle. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
+        "model": "stance",
+        "mode": "pose",
+        "select": []
+      },
+      {
+        "id": "s4",
+        "text": "Go to frame 25, in the middle. The fighter breathes out. Click Hips and press G, Z, -0.04 and Enter. The feet stay, because their handles hold them. Click Chest and press R, X, 5 and Enter. Turn Upper Arm.L with R, Y, 4 and Upper Arm.R with R, Y, -4. Press A, then I.",
+        "key": "G, Z",
+        "menu": "Pose > Transform > Move",
+        "model": "low",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "chest",
+          "chest_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Close the loop. Press A over the viewport first, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse there and press Shift + D. Type 48 and press Enter. Play it. The fighter breathes, but all parts turn back at the same time. It looks like a machine.",
+        "key": "Shift + D",
+        "model": "stance",
+        "mode": "pose",
+        "select": [],
+        "clip": "breath"
+      },
+      {
+        "id": "s6",
+        "text": "Small parts need their own time. Go to frame 13 and click Flame. Press R, Y, 14 and Enter, then I. Go to frame 37 and press R, Y, -14 and Enter, then I. Only Flame gets these keyframes, because only Flame is selected. The body needs two seconds, and the fire goes left and right in between.",
+        "key": "R, Y",
+        "menu": "Pose > Transform > Rotate",
+        "model": "stance",
+        "mode": "pose",
+        "select": [
+          "flame",
+          "flame_tip"
+        ],
+        "clip": "fire"
+      },
+      {
+        "id": "s7",
+        "text": "The sword is heavy, so it comes last. Go to frame 31, a little after the middle. Click Hand.R and press R, X, 10 and Enter, then I. Play it and look at one part after the other: hips, fire, sword. Nothing is large, and still the fighter is alive. Save the file.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "stance",
+        "mode": "pose",
+        "select": [
+          "hand_r",
+          "hand_r_tip"
+        ],
+        "clip": "idle"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "chest",
+        "label": "Chest",
+        "at": [
+          0.0096,
+          -0.1174,
+          1.302
+        ],
+        "models": [
+          "stance"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "The chest carries the breath. It leans a little to the front when the hips go down. A few degrees are enough: an idle runs for minutes, and large movements get on the nerves of the player.",
+        "step": "s4",
+        "make": [
+          {
+            "text": "At frame 25, lower the hips and lean the chest to the front. Then press A and I.",
+            "keys": [
+              "G",
+              "Z",
+              "-0.04",
+              "Enter"
+            ],
+            "model": "low",
+            "mode": "pose",
+            "select": [
+              "hips",
+              "hips_tip",
+              "chest",
+              "chest_tip"
+            ],
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "boot",
+        "label": "Boot",
+        "at": [
+          0.1546,
+          -0.4686,
+          0.097
+        ],
+        "models": [
+          "stance",
+          "low"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "The feet do not move at all. Their handles have the same values in all keyframes. A foot that slides over the floor is the first thing that players see.",
+        "step": "s4"
+      },
+      {
+        "id": "fire",
+        "label": "Fire",
+        "at": [
+          0.0673,
+          -0.0424,
+          1.6976
+        ],
+        "models": [
+          "stance"
+        ],
+        "faces": [
+          "fire"
+        ],
+        "how": "It leans left at frame 13 and right at frame 37. The body has no keyframes there. This is called overlap.",
+        "key": "R, Y",
+        "menu": "Pose > Transform > Rotate",
+        "step": "s6"
+      },
+      {
+        "id": "sword",
+        "label": "Sword",
+        "at": [
+          -0.581,
+          -0.0652,
+          1.6638
+        ],
+        "models": [
+          "stance"
+        ],
+        "faces": [
+          "sword"
+        ],
+        "how": "A long weapon shows each small turn of the hand. At frame 31 the hand turns by 10 degrees, when the body is on its way up again.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "step": "s7"
+      },
+      {
+        "id": "hips",
+        "label": "Hips",
+        "at": [
+          0.0954,
+          -0.1866,
+          0.6771
+        ],
+        "models": [
+          "low"
+        ],
+        "faces": [
+          "trousers"
+        ],
+        "how": "Go 4 cm down with the hips, and the knees bend on their own. That is why you made the handles of the legs.",
+        "key": "G, Z",
+        "menu": "Pose > Transform > Move",
+        "step": "s4"
+      }
+    ],
+    "exerciseModel": "own",
+    "exerciseClip": "answer",
+    "exerciseFromNothing": true,
+    "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 1 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
+    "mistakes": [
+      {
+        "problem": "You press I, and one arm jumps to another place in the loop.",
+        "fix": "That arm has no keyframe at frame 1 or at frame 25. Go to each frame with a full pose, press A and then I."
+      },
+      {
+        "problem": "There are fewer diamonds in the Timeline than you made.",
+        "fix": "It shows only the keyframes of selected bones. Press A over the viewport."
+      },
+      {
+        "problem": "The feet slide when the body goes down.",
+        "fix": "You selected all bones and moved them. Move only Hips. Foot IK.L and Foot IK.R must keep their place."
+      },
+      {
+        "problem": "The pose at frame 25 is gone.",
+        "fix": "You went to another frame before you pressed I. Make the pose again. With A and I you save it."
+      },
+      {
+        "problem": "At the end of the loop, the fighter jerks.",
+        "fix": "Frame 49 is not as frame 1, or End is wrong. Copy the diamond at frame 1 again, and set End to 48. If only the fire jerks, it has no keyframe at the end."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "action_kept",
+        "label": "The clip has the name Idle and Fake User",
+        "object": "Rig",
+        "action": "Idle",
+        "hint": "Properties editor > Object tab > Animation. Type Idle in the field with the name, and click the shield beside it."
+      },
+      {
+        "rule": "keys_at",
+        "label": "Hips and both feet have keyframes at 1, 31 and 61",
+        "object": "Rig",
+        "action": "Idle",
+        "frames": [
+          1,
+          31,
+          61
+        ],
+        "bones": [
+          "Hips",
+          "Foot IK.L",
+          "Foot IK.R"
+        ],
+        "hint": "Go to each of the three frames, press A over the viewport and then I."
+      },
+      {
+        "rule": "travels",
+        "label": "The hips move by at least 1 cm",
+        "object": "Rig",
+        "action": "Idle",
+        "bone": "Hips",
+        "frames": [
+          1,
+          31
+        ],
+        "least": 0.015,
+        "hint": "At frame 31, click Hips and press G, Z, -0.04 and Enter. Then press I."
+      },
+      {
+        "rule": "holds_still",
+        "label": "Both feet stay where they are",
+        "object": "Rig",
+        "action": "Idle",
+        "bones": [
+          "Foot IK.L",
+          "Foot IK.R"
+        ],
+        "first": 1,
+        "last": 61,
+        "hint": "Copy the keyframes of Foot IK.L and Foot IK.R from frame 1 to frame 31: select both, click the diamond at 1, press Shift + D and type 30. Delete the old ones first."
+      },
+      {
+        "rule": "own_time",
+        "label": "At least one part moves in its own time",
+        "object": "Rig",
+        "action": "Idle",
+        "lead": "Hips",
+        "least": 1,
+        "first": 1,
+        "last": 61,
+        "hint": "Go to a frame between 1 and 31, such as 16. Click only one bone, for example Flame or Hand.R. Turn it and press I."
+      },
+      {
+        "rule": "loops",
+        "label": "It ends as it began",
+        "object": "Rig",
+        "action": "Idle",
+        "first": 1,
+        "last": 61,
+        "hint": "Press A over the viewport. Click the diamond at frame 1 in the Timeline, press Shift + D, type 60 and press Enter."
+      },
+      {
+        "rule": "frame_range",
+        "label": "The loop has no double picture",
+        "start": 1,
+        "end": 60,
+        "hint": "Frame 61 is the same picture as frame 1. Set Start to 1 and End to 60."
+      }
+    ],
+    "hints": [
+      "Make the three full poses first: 1, 31 and 61. Only when that loop is good, add the small parts.",
+      "Frame 61 is a copy. Press A over the viewport, click the diamond at frame 1, press Shift + D, type 60 and press Enter.",
+      "For the part with its own time, take Head, a hand or the flame. Turn it by 5 to 15 degrees at frame 16, and by the same number with a minus at frame 46. Press I each time, with only that bone selected."
+    ],
+    "selfCheck": [
+      {
+        "ask": "Can you watch the loop for one minute?",
+        "fix": "If something gets on your nerves, make that movement smaller. Half of it is often enough."
+      },
+      {
+        "ask": "Do you see where the loop begins?",
+        "fix": "Look at one part at a time. The one that jerks has another pose at the end, or no keyframe there."
+      },
+      {
+        "ask": "Is the fighter ready to strike?",
+        "fix": "Bend the knees more and bring the weapon up. An idle is the start of all other clips."
+      },
+      {
+        "ask": "Do parts of the body go through each other at frame 31?",
+        "fix": "Go to that frame, turn the arm a little to the outside and press I."
+      }
+    ],
+    "cards": [
+      {
+        "q": "What is an action in Blender?",
+        "a": "All keyframes of one clip, such as Idle or Walk"
+      },
+      {
+        "q": "What does the shield beside the name of an action do?",
+        "a": "It turns on Fake User. Then Blender keeps the clip when nothing plays it"
+      },
+      {
+        "q": "Why do you press A before I in Pose Mode?",
+        "a": "So that all bones get a keyframe and the pose holds the whole body"
+      },
+      {
+        "q": "Which keyframes does the Timeline show in Pose Mode?",
+        "a": "Those of the selected bones"
+      },
+      {
+        "q": "What is overlap?",
+        "a": "Small parts move a little later than the body, in their own time"
+      },
+      {
+        "q": "What must the feet do in an idle?",
+        "a": "Nothing. They stay where they are"
+      }
+    ]
   }
 ]

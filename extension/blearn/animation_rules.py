@@ -256,7 +256,51 @@ def jump(context, object: str, frames: list[int], least: float, action: str | No
     return OK
 
 
+def action_kept(context, object: str, action: str) -> Result:
+    """The clip has this name, holds keyframes of the object, and stays in the file when nothing plays it."""
+    _found, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    if not context.blend_data.actions[action].use_fake_user:
+        return False, f'"{action}" has no Fake User, so Blender throws it away when nothing plays it'
+    return OK
+
+
+def holds_still(context, object: str, bones: list[str], first: int, last: int, action: str | None = None) -> Result:
+    """These bones must not move and not turn between two frames, as feet that carry the weight."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    for bone in bones:
+        for path, curves in _groups(animation.of(bone)).items():
+            moved = [frame for frame in range(first, last + 1) if _differs(path, curves, first, frame)]
+            if moved:
+                return False, f"{_plain(path)} changes from frame {moved[0]} on"
+    return OK
+
+
+def own_time(context, object: str, lead: str, least: int, first: int, last: int, action: str | None = None) -> Result:
+    """At least this many bones move at frames where the lead bone has no keyframe, so that not all parts turn back at once."""
+    animation, problem = _animation(context, object, action)
+    if problem:
+        return problem
+    beat = _frames(animation.of(lead))
+    names = sorted({curve.data_path.split('"')[1] for curve in animation.curves if curve.data_path.startswith("pose.bones[")} - {lead})
+    free = []
+    for name in names:
+        groups = _groups(animation.of(name))
+        frames = [round(frame) for frame in _frames(animation.of(name)) if first < frame < last and all(abs(frame - other) > 1 for other in beat)]
+        if any(_differs(path, curves, first, frame) for path, curves in groups.items() for frame in frames):
+            free.append(name)
+    if len(free) >= least:
+        return OK
+    return False, f'{len(free)} bones move at other frames than "{lead}", needs {least} or more. "{lead}" has keyframes at {_numbers(beat)}'
+
+
 ANIMATION_RULES = {
+    "action_kept": action_kept,
+    "holds_still": holds_still,
+    "own_time": own_time,
     "squash": squash,
     "jump": jump,
     "spins_evenly": spins_evenly,

@@ -102,6 +102,16 @@ describe("a build with a rig", () => {
     expect(model.cover(ray(), 10)?.distance).toBeCloseTo(10);
   });
 
+  it("meets only the body while the bones are hidden", () => {
+    const model = rigged(look("object"));
+    model.group.updateMatrixWorld(true);
+    model.showBones(false);
+    expect(model.bones.group.parent!.visible).toBe(false);
+    expect([model.hit(ray())?.distance, model.cover(ray(), 10)?.distance].map(Math.round as (value?: number) => number)).toEqual([9, 9]);
+    model.showBones(true);
+    expect(model.hit(ray())?.distance).toBeCloseTo(10);
+  });
+
   it("has dashes for a bone that is not there yet, and not for one that is turned", () => {
     const folded = parseBuild({ ...raw(), shapes: { ...raw().shapes, none: [...raw().shapes.rest.slice(0, 24), ...Array(8).fill([0.5, 0, 0.5]).flat()] } });
     const dashes = (shape: string) => {

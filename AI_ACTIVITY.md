@@ -576,3 +576,4 @@ Tested:
 - Lesson 7-02, timing: a chest that bursts open, waits and slams shut. The exercise is a trap with spikes.
 - Lesson 7-03, the Graph Editor: a coin that spins evenly and hops. The page now draws the curve with its handles. Two new checks: does it spin evenly, and does it start and stop softly. The exercise is a saw trap. Blender folds the list of curves, so the steps say how to open it.
 - Lesson 7-04, squash and stretch: a slime crouches, jumps and lands flat. Two new checks: does it keep its size when it gets flat, and is the jump fast at the floor. The exercise is a pumpkin that hops.
+- Lesson 7-05, idle: the rigged fighter breathes in a loop of two seconds. The page hides the bones in the goal and in the exercise when they play a clip, so you see it as in a game. Three new checks: the clip has its name and Fake User, the feet hold still, and at least one part has its own time.

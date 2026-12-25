@@ -7,7 +7,10 @@ import { createModel, type Look } from "./model";
 export function createRigged(pixelRatio: number) {
   const [body, bones] = [createModel(pixelRatio), createModel(pixelRatio, true)];
   const group = new THREE.Group();
-  group.add(body.group, bones.group);
+  // `createModel` hides and shows its own group, so the switch for the bones is one around it.
+  const front = new THREE.Group();
+  front.add(bones.group);
+  group.add(body.group, front);
   let parts: ReturnType<typeof splitRig> = null;
   let ghost: string | null = null;
   let now: string | null = null;
@@ -25,6 +28,9 @@ export function createRigged(pixelRatio: number) {
     body,
     bones,
     hasRig: () => parts !== null,
+    showBones(on: boolean) {
+      front.visible = on;
+    },
     setBuild(build: Build | null) {
       parts = build && splitRig(build);
       ghost = now = null;
@@ -54,10 +60,10 @@ export function createRigged(pixelRatio: number) {
       bones.updateOutline(camera);
     },
     /** What a ray meets first. Bones are drawn over the body, so that is one even where the body is nearer. */
-    hit: (ray: THREE.Raycaster) => hitOn(bones, ray) ?? hitOn(body, ray),
+    hit: (ray: THREE.Raycaster) => (front.visible ? hitOn(bones, ray) : undefined) ?? hitOn(body, ray),
     /** What lies over a point at this distance on the ray. A point on a bone inside the body shows, and so does one on the body with a bone behind it. */
     cover(ray: THREE.Raycaster, distance: number) {
-      const bone = hitOn(bones, ray);
+      const bone = front.visible ? hitOn(bones, ray) : undefined;
       return bone && bone.distance < distance + 0.02 ? bone : hitOn(body, ray);
     },
   };

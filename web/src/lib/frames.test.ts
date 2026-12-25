@@ -127,10 +127,11 @@ describe("a frame with a clip", () => {
   const moving: Lesson = { ...lesson, goal: { ...lesson.goal, clip: "hop", graph: true }, exerciseModel: "table", exerciseClip: "ride", steps: lesson.steps.map((step, i) => (i === 1 ? { ...step, clip: "hop" } : step)) };
 
   it("names the clip of the goal, of a step and of the exercise", () => {
-    expect(frameForStep(moving, null)).toMatchObject({ clip: "hop", graph: true });
+    expect(frameForStep(moving, null)).toMatchObject({ clip: "hop", graph: true, noBones: true });
     expect(frameForStep(moving, moving.steps[1].id)).toMatchObject({ clip: "hop" });
     expect(frameForStep(moving, moving.steps[1].id)).not.toHaveProperty("graph");
+    expect(frameForStep(moving, moving.steps[1].id)).not.toHaveProperty("noBones");
     expect(frameForStep(moving, moving.steps[0].id)).not.toHaveProperty("clip");
-    expect(exerciseFrame(moving)).toMatchObject({ clip: "ride" });
+    expect(exerciseFrame(moving)).toMatchObject({ clip: "ride", noBones: true });
   });
 });
