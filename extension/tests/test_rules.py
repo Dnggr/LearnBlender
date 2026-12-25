@@ -124,6 +124,10 @@ class RuleTests(unittest.TestCase):
                 "no_loose_parts": rules.no_loose_parts,
                 "corners_in_place": rules.corners_in_place,
                 "narrow_rings": rules.narrow_rings,
+                "array_modifier": rules.array_modifier,
+                "array_in_a_row": rules.array_in_a_row,
+                "array_one_piece": rules.array_one_piece,
+                "array_no_inner_faces": rules.array_no_inner_faces,
             },
         )
 
