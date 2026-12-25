@@ -435,3 +435,27 @@ Ten agents worked in parallel, each on its own branch. All of it is merged on `b
 - The production build of the site passes, with all eleven lessons.
 - Not tested: Blender 5.3 after the merges, a real Blender window, a real phone, Safari, Firefox and a screen reader. The whole-project review was not run.
 
+## 2026-12-25: Nine more lessons, both level projects, and the fixes from the review
+
+Built:
+
+- Eleven agents worked in separate git worktrees and were merged into `blender-look` one by one. Six ran on Claude Fable 5.2 and five on Claude Opus 5.6. A usage limit stopped them twice; each went on from where it stopped.
+- Lessons 1-01 (look around), 1-04 (collections), 1-05 (saving), 2-08 (array), 2-09 (subdivision), 3-02 (material slots) and 3-03 (UV unwrap), and the projects of level 1 (1-06, a stack of crates and barrels) and level 2 (2-11, a fire brazier). Levels 1 and 2 are complete.
+- The viewer learned a front, right and top view, a close-up, the learner's mesh as lines over a smooth surface, smooth shading, red seams and a model that folds open into its UV map.
+- A read-only review of the whole project found eight groups of problems. All are fixed except the slow pattern shader of lesson 3-01, which needs a real device to judge.
+- Seven small bugs of the lesson screen from the status file: six fixed, and the one about reduced motion could not be reproduced.
+- `npm run solutions` now runs every solution script it finds.
+
+What went wrong in the merges:
+
+- Most lessons add their rules at the end of `extension/blearn/rules.py`. Keeping both sides of a conflict line by line mixed up two functions and left `checker.py` with a syntax error. A script that compares every function with the branch it came from found it, and the file was rebuilt from whole blocks. Later merges appended each branch's block whole.
+- The review fixes reworded two checker messages, and three tests and one solution script from other branches still expected the old words.
+- Lessons 2-09 and 3-03 both changed the viewer's model code. Both features are kept, and the tests of both pass.
+- The new test of every step found that step 16 of lesson 2-08 played an animation with nothing to see. It now keeps the picture of step 15.
+
+Tested:
+
+- On the merged branch: 61 root tests, 699 web tests and 655 extension tests on Blender 5.2.6 pass. Every solution script passes. Lint, the type check and `npm run sync:check` are clean. The production build passes with all twenty lessons.
+- Each agent opened every screen of its lesson and tapped every number in headless Chrome at 360x640 and 1280x800, on its own branch.
+- Not tested: the lessons in a browser after the merges, so nobody has seen the merged viewer features together on a page. Blender 5.3, a real Blender window, a real phone, Safari, Firefox and a screen reader. The check "Every change is saved" of lesson 1-05 can only be confirmed in a real Blender window.
+
