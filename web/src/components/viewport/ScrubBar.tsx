@@ -26,6 +26,24 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
   const { duration, actions } = timeline;
   const { subscribe, seek, index } = player;
   const running = isRunning(player);
+  /** whether the learner holds the bar */
+  const held = useRef(false);
+
+  // Let go with the bar at the end, the animation is done. Until then the bar stays, because it is what the finger holds.
+  // The bar itself says where it is: with less motion it stands at the end all through the last action, and React
+  // does not tell of a drag that leaves it there.
+  useEffect(() => {
+    const letGo = () => {
+      if (held.current && Number(slider.current!.value) >= duration) seek(duration);
+      held.current = false;
+    };
+    window.addEventListener("pointerup", letGo);
+    window.addEventListener("pointercancel", letGo);
+    return () => {
+      window.removeEventListener("pointerup", letGo);
+      window.removeEventListener("pointercancel", letGo);
+    };
+  }, [seek, duration]);
 
   // Without React, because this happens at every frame.
   useEffect(
@@ -81,7 +99,10 @@ export default function ScrubBar({ timeline, player, calm }: ScrubBarProps) {
           defaultValue={0}
           aria-label="How it is made"
           aria-valuetext={`Action ${index + 1} of ${actions.length}: ${actions[index].text}`}
-          onChange={(e) => seek(Number(e.currentTarget.value))}
+          onPointerDown={() => {
+            held.current = true;
+          }}
+          onChange={(e) => seek(Number(e.currentTarget.value), held.current)}
           onKeyDown={onKeyDown}
           className="absolute inset-0 m-0 size-full cursor-ew-resize opacity-0 [touch-action:pan-y]"
         />

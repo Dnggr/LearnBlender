@@ -98,7 +98,7 @@ describe("createPlayer", () => {
     expect(frames.size).toBe(0);
     player.seek(-3);
     expect(seen.at(-1)).toEqual([0, false]);
-    player.seek(99);
+    player.seek(99, true);
     expect(seen.at(-1)).toEqual([leg.duration, false]);
     expect(player.state()).toMatchObject({ status: "paused", index: 4 });
     // from the end, play starts again
@@ -106,6 +106,37 @@ describe("createPlayer", () => {
     expect(player.state()).toMatchObject({ status: "playing", index: 0 });
     run(60);
     expect(player.state().status).toBe("done");
+    player.seek(2);
+    expect(player.state()).toMatchObject({ status: "paused", index: 1 });
+  });
+
+  it("is done when it is taken to the end, without the repeats", () => {
+    const { player, states, seen } = watch();
+    player.play();
+    run(1);
+    player.seek(leg.duration);
+    expect(player.state()).toMatchObject({ status: "done", index: 4 });
+    expect(seen.at(-1)).toEqual([leg.duration, false]);
+    expect(frames.size).toBe(0);
+    expect(states.join()).not.toContain("repeating");
+    // a little before the end is not the end
+    player.seek(leg.duration - 0.01);
+    expect(player.state()).toMatchObject({ status: "paused", index: 4 });
+  });
+
+  it("waits at the end while the bar is held there, and is done when it is let go", () => {
+    const { player } = watch();
+    player.play();
+    player.seek(leg.duration, true);
+    expect(player.state()).toMatchObject({ status: "paused", index: 4 });
+    // dragged back, and to the end again
+    player.seek(2, true);
+    expect(player.state()).toMatchObject({ status: "paused", index: 1 });
+    player.seek(99, true);
+    expect(player.state().status).toBe("paused");
+    player.seek(99);
+    expect(player.state()).toMatchObject({ status: "done", index: 4 });
+    // let go anywhere else, it waits there
     player.seek(2);
     expect(player.state()).toMatchObject({ status: "paused", index: 1 });
   });
@@ -166,6 +197,14 @@ describe("with less motion", () => {
     expect(player.state().index).toBe(0);
     run(0.2);
     expect(player.state().index).toBe(1);
+  });
+
+  it("is done at the end, but not in the last action before that", () => {
+    const { player } = calm();
+    player.seek(leg.actions[4].start);
+    expect(player.state()).toMatchObject({ status: "paused", index: 4 });
+    player.seek(leg.duration);
+    expect(player.state()).toMatchObject({ status: "done", index: 4 });
   });
 
   it("shows the end of the action that the bar is dragged to", () => {
