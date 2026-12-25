@@ -8,7 +8,7 @@ import { hotspotsForModel } from "@/lib/hotspots";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { hasTapped, saveTapped } from "@/lib/tapped";
-import { buildTimeline, stepChange, type Timeline } from "@/lib/timeline";
+import { buildTimeline, restFrame, stepChange, type Timeline } from "@/lib/timeline";
 import BottomBar from "./lesson/BottomBar";
 import PartScreen from "./lesson/PartScreen";
 import ScreenList from "./lesson/ScreenList";
@@ -54,8 +54,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   /** null when the picture is the finished model, or that of the exercise */
   const step = lesson.steps.find((s) => s.id === stepId);
   const exercise = useMemo(() => (screen.kind === "exercise" ? exerciseFrame(lesson) : null), [lesson, screen]);
-  const frame = useMemo(() => exercise ?? frameForStep(lesson, stepId), [lesson, exercise, stepId]);
-  // Only a step has numbers. The other screens have nothing to do on the model.
+  const stepFrame = useMemo(() => exercise ?? frameForStep(lesson, stepId), [lesson, exercise, stepId]);
+  /** With an open part that was played, the picture its animation ends with: it stays until the part is closed. */
+  const frame = restFrame(open?.timeline ?? null, stepFrame);
+  // Only a step has numbers. The other screens have nothing to do on the model. The numbers are those of the picture on show.
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const part = open?.part;
@@ -76,7 +78,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
     const next = screens[index];
     setAt(index);
     setOpen(null);
-    setChange(next.kind === "step" ? stepChange(lesson, next.stepId) : null);
+    // The camera is in the view of the picture on show.
+    setChange(next.kind === "step" ? stepChange(lesson, next.stepId, frame.view) : null);
   };
 
   // Come back to the screen from last time.
@@ -162,7 +165,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           <Viewport
             buildUrl={buildUrl(lesson)}
             frame={frame}
-            outline={step?.mode === "object"}
+            outline={step !== undefined && frame.mode === "object"}
             ghost={step ? lesson.goal.model : null}
             highlight={timeline ? undefined : part?.faces}
             hotspots={spots}
@@ -234,9 +237,14 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             last={at === screens.length - 1}
             closesTo={part && (screen.kind === "step" ? `step ${screen.number}` : "the lesson")}
             onClose={closePart}
-            onBack={() => goTo(at - 1)}
-            onNext={() => goTo(at + 1)}
-            // On the last screen the way out takes the place of Next. The second tap of a double tap on Next is not for it.
+            // The second tap of a double tap is not for the screen that the first one brought.
+            onBack={(e) => {
+              if (!isSecondTap(wentAt.current, e.timeStamp)) goTo(at - 1);
+            }}
+            onNext={(e) => {
+              if (!isSecondTap(wentAt.current, e.timeStamp)) goTo(at + 1);
+            }}
+            // On the last screen the way out takes the place of Next, and the same goes for it.
             onLeave={(e) => {
               if (isSecondTap(wentAt.current, e.timeStamp)) e.preventDefault();
             }}

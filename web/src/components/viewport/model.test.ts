@@ -124,11 +124,31 @@ describe("createModel", () => {
       expect(yellow).toBeNull();
     });
 
+    it("makes an open part lighter, because orange is for the selected objects", () => {
+      const model = modelOf(build);
+      const [faces] = model.group.children as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[];
+      model.show({ ...look({ select: ["red"], active: "red" }), highlight: ["blue"] });
+      expect(faces.material.uniforms.mark.value).toBe(1);
+      // The part is filled, and the line stays round the selected object.
+      expect(Array.from(faces.geometry.getAttribute("selected").array).filter((amount) => amount === 1)).toHaveLength(36);
+      model.show(look({ select: ["red"], active: "red" }));
+      expect(faces.material.uniforms.mark.value).toBe(0);
+    });
+
     it("takes the lines away with the build", () => {
       const model = modelOf(build);
       model.setBuild(null);
       expect(model.group.children).toHaveLength(10);
     });
+  });
+
+  it("keeps an open part orange in a build without objects, where that is how Edit Mode shows faces", () => {
+    const lesson = getLesson("2-03-extrude")!;
+    const model = modelOf(load(lesson));
+    model.show({ ...lookOf(frameForStep(lesson, lesson.steps[0].id)), highlight: ["feet"] });
+    const [faces] = model.group.children as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[];
+    expect(faces.material.uniforms.mark.value).toBe(0);
+    expect(Array.from(faces.geometry.getAttribute("selected").array).some((amount) => amount === 1)).toBe(true);
   });
 
   describe("with groups of edges and vertices", () => {

@@ -1,4 +1,4 @@
-import { frameForStep, looksSame, type Frame } from "./frames";
+import { frameForStep, looksSame, type Frame, type View } from "./frames";
 import type { Hotspot, Lesson } from "./lessons";
 
 /** How long an action plays when the lesson does not say. */
@@ -52,15 +52,24 @@ export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null
 /**
  * What a step changes, as an animation of one action from the step before to this one. Every call gives a new timeline,
  * so the player starts again. Null for the first step, and when the learner would see no difference.
+ *
+ * `cameraAt` is the view the camera is in when the learner arrives. A step that only changes the view has nothing to
+ * play when the camera is there already, as after Back from the next step: it would cut to the old view and come back.
  */
-export function stepChange(lesson: Lesson, stepId: string): Timeline | null {
+export function stepChange(lesson: Lesson, stepId: string, cameraAt?: View): Timeline | null {
   const index = lesson.steps.findIndex((s) => s.id === stepId);
   if (index < 1) return null;
   const [from, to] = [index - 1, index].map((i) => frameForStep(lesson, lesson.steps[i].id));
-  if (looksSame(from, to) && from.view === to.view) return null;
+  if (looksSame(from, to) && (from.view === to.view || cameraAt === to.view)) return null;
   const action: Action = { text: lesson.steps[index].text, keys: [], from, to, start: 0, end: ACTION_SECONDS, main: true };
   return { actions: [action], duration: ACTION_SECONDS, main: 0 };
 }
+
+/**
+ * What the picture shows at rest: the step's frame, or with a part's animation what that ends with. The end stays until
+ * the part is closed, because its text is about that picture and the step may have another object selected.
+ */
+export const restFrame = (part: Timeline | null, step: Frame): Frame => (part ? part.actions[part.actions.length - 1].to : step);
 
 /** The action that plays at a time, and how far it is, from 0 to 1. It starts and ends slowly. */
 export function sampleTimeline({ actions }: Timeline, seconds: number): { index: number; progress: number } {

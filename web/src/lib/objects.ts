@@ -18,6 +18,12 @@ export interface Picking {
 /** Whether a frame's `select` names objects here, not parts of a mesh. */
 export const picksObjects = (build: Build, { mode }: Pick<Picking, "mode">): boolean => mode === "object" && build.objects !== undefined;
 
+/**
+ * Whether the faces of an open part (`highlight`) are made lighter, not orange. Where a build names its objects,
+ * orange says which of them are selected, and a part that is only looked at is not.
+ */
+export const marksParts = (build: Build): boolean => build.objects !== undefined;
+
 export interface ObjectOutline {
   name: string;
   /** how much of its outline shows, 0 to 1 */

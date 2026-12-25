@@ -134,7 +134,7 @@
       "text": "So far only the first section is real mesh. To change one single section, or the two far ends of the fence, you have to make the copies real. Put the mouse over the Array panel and press Ctrl + A. You can also click the small arrow that points down in the panel's top row and choose Apply. The panel disappears. All five sections are mesh now, and the modifier is gone. Applying only works in Object Mode.",
       "key": "Ctrl + A",
       "menu": "Array panel > Apply",
-      "model": "applied",
+      "model": "posts",
       "mode": "object"
     },
     {

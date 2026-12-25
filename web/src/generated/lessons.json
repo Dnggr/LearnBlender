@@ -93,7 +93,7 @@
       },
       {
         "id": "s10",
-        "text": "Look at the top right corner of the 3D viewport. A small circle with coloured balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are.",
+        "text": "Look at the top right corner of the 3D viewport. A small circle with colored balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are.",
         "key": "Drag",
         "model": "yard",
         "mode": "object",
@@ -205,7 +205,7 @@
       },
       {
         "id": "s17",
-        "text": "The 3D world has three directions. They are called axes, and each has a letter and a colour: X is red, Y is green and Z is blue. Z points up. The gizmo shows them as balls. Click the red ball with the letter X. The view jumps to the right side again, as with Numpad 3. Each ball takes you to one side.",
+        "text": "The 3D world has three directions. They are called axes, and each has a letter and a color: X is red, Y is green and Z is blue. Z points up. The gizmo shows them as balls. Click the red ball with the letter X. The view jumps to the right side again, as with Numpad 3. Each ball takes you to one side.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -866,7 +866,7 @@
         "a": "Click the object. Click an empty place to select nothing."
       },
       {
-        "q": "Which colours and letters do the three axes have?",
+        "q": "Which colors and letters do the three axes have?",
         "a": "X is red, Y is green and Z is blue. Z points up."
       },
       {
@@ -893,7 +893,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open Blender. A welcome picture may cover the middle of the window. Click beside it, and it goes away. The large area with the grid is the 3D viewport. There you see and change your models. The picture on this page already shows the three crates of this lesson, in grey. They have no orange line yet. You load them in step 4.",
+        "text": "Open Blender. A welcome picture may cover the middle of the window. Click beside it, and it goes away. The large area with the grid is the 3D viewport. There you see and change your models. The picture on this page already shows the three crates of this lesson: a red, a blue and a yellow one. They have no orange line yet. You load them in step 4.",
         "key": "Left Click",
         "model": "start",
         "mode": "object"
@@ -916,7 +916,7 @@
       },
       {
         "id": "s4",
-        "text": "Click the Blearn tab on the edge of the sidebar. Pick this lesson from the list. Then press Load starter file. A red, a blue and a yellow crate appear in a row on the grid. Each has an orange line around it, because all three are selected. The line around the blue crate is lighter than the other two. That makes no difference here. The picture on this page shows them in grey: the red crate on the left, the blue one in the middle and the yellow one on the right.",
+        "text": "Click the Blearn tab on the edge of the sidebar. Pick this lesson from the list. Then press Load starter file. A red, a blue and a yellow crate appear in a row on the grid. Each has an orange line around it, because all three are selected. The line around the blue crate is lighter than the other two. That makes no difference here. The red crate is on the left, the blue one in the middle and the yellow one on the right, as in the picture on this page.",
         "key": "Left Click",
         "model": "start",
         "mode": "object",
@@ -1351,7 +1351,7 @@
         ],
         "make": [
           {
-            "text": "Click the yellow crate, the one on the right. Now only this one is selected.",
+            "text": "Click the yellow crate. Now only this one is selected.",
             "keys": [
               "Click"
             ],
@@ -1419,7 +1419,7 @@
         ],
         "make": [
           {
-            "text": "Click the yellow crate, the one on the right. Now only this one is selected.",
+            "text": "Click the yellow crate. Now only this one is selected.",
             "keys": [
               "Click"
             ],
@@ -1500,7 +1500,7 @@
         ],
         "make": [
           {
-            "text": "Click the yellow crate, the one on the right.",
+            "text": "Click the yellow crate.",
             "keys": [
               "Click"
             ],
@@ -1564,7 +1564,7 @@
         ],
         "make": [
           {
-            "text": "Click the yellow crate, the one on the right.",
+            "text": "Click the yellow crate.",
             "keys": [
               "Click"
             ],
@@ -1638,7 +1638,7 @@
         ],
         "make": [
           {
-            "text": "Click the yellow crate, the one on the right.",
+            "text": "Click the yellow crate.",
             "keys": [
               "Click"
             ],
@@ -1724,7 +1724,7 @@
         ],
         "make": [
           {
-            "text": "Click the yellow crate, the one on the right.",
+            "text": "Click the yellow crate.",
             "keys": [
               "Click"
             ],
@@ -1839,7 +1839,7 @@
         ],
         "make": [
           {
-            "text": "Click the red crate, the one on the left.",
+            "text": "Click the red crate.",
             "keys": [
               "Click"
             ],
@@ -4592,7 +4592,7 @@
         "fix": "Another collection already has that name. Give the other one a new name first: double-click its name in the Outliner and type another one. Then double-click the name with .001 and type the name you want."
       }
     ],
-    "exercise": "Now sort the same objects another way, without step-by-step help: by colour. Choose File > New > General. If Blender asks about saving, choose Don't Save. Click the grey cube and press Delete. Then press N, pick this lesson in the Blearn tab and load a fresh starter. Make three collections named Red, Blue and Yellow. Red holds the red crate and the red barrel. Blue holds the blue crate and the blue barrel. Yellow holds the yellow crate and the yellow barrel. Each object is in one collection only, and none of the three collections is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are. Then press Check my work in the Blearn tab, and press Send to site when every check passes.",
+    "exercise": "Now sort the same objects another way, without step-by-step help: by color. Choose File > New > General. If Blender asks about saving, choose Don't Save. Click the grey cube and press Delete. Then press N, pick this lesson in the Blearn tab and load a fresh starter. Make three collections named Red, Blue and Yellow. Red holds the red crate and the red barrel. Blue holds the blue crate and the blue barrel. Yellow holds the yellow crate and the yellow barrel. Each object is in one collection only, and none of the three collections is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are. Then press Check my work in the Blearn tab, and press Send to site when every check passes.",
     "exerciseModel": "yard",
     "starter": "starter.blend",
     "checks": [
@@ -4692,8 +4692,8 @@
       }
     ],
     "hints": [
-      "The crates and the barrels stay where they are. You only change the list in the Outliner. You need three new collections, and each one gets two objects: the crate and the barrel of one colour.",
-      "Select the two objects of one colour: click one, then hold Shift and click the other. Press M over the 3D viewport and click New Collection. Give the collection the name of the colour. Do the same for the other two colours, and look at the Outliner after each one.",
+      "The crates and the barrels stay where they are. You only change the list in the Outliner. You need three new collections, and each one gets two objects: the crate and the barrel of one color.",
+      "Select the two objects of one color: click one, then hold Shift and click the other. Press M over the 3D viewport and click New Collection. Give the collection the name of the color. Do the same for the other two colors, and look at the Outliner after each one.",
       "Click the red crate, hold Shift and click the red barrel. Press M and click New Collection. Click the Name field, press Ctrl + A, type Red, press Enter and click Create. Do the same with the blue crate and the blue barrel and the name Blue, and then with the yellow two and the name Yellow. Keep the mouse over the 3D viewport every time you press M. In the Outliner, the lines Red, Blue and Yellow must be straight under Scene Collection, each with its tick and an open eye."
     ],
     "cards": [
@@ -14326,7 +14326,7 @@
         "text": "So far only the first section is real mesh. To change one single section, or the two far ends of the fence, you have to make the copies real. Put the mouse over the Array panel and press Ctrl + A. You can also click the small arrow that points down in the panel's top row and choose Apply. The panel disappears. All five sections are mesh now, and the modifier is gone. Applying only works in Object Mode.",
         "key": "Ctrl + A",
         "menu": "Array panel > Apply",
-        "model": "applied",
+        "model": "posts",
         "mode": "object"
       },
       {

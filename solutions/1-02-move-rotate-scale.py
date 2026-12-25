@@ -328,13 +328,23 @@ def build_shapes():
     return mesh, shapes, groups
 
 
+def crate_paints():
+    """The paint of each crate in every shape, read from the materials of the starter file."""
+    build_starter()
+    paint = {group: common.paint_of(get(crate).active_material) for group, crate in GROUPS.items()}
+    return {shape: dict(paint) for shape in MODELS}
+
+
 def export_shapes(path):
     """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
-    common.export_build(path, *build_shapes(), objects=list(GROUPS))
+    # Reading the paints starts a new scene, so they come before the mesh.
+    paints = crate_paints()
+    common.export_build(path, *build_shapes(), objects=list(GROUPS), paints=paints)
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shapes(), objects=list(GROUPS))
+        paints_again = crate_paints()
+        common.export_build(again, *build_shapes(), objects=list(GROUPS), paints=paints_again)
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:
@@ -357,6 +367,7 @@ def export_shapes(path):
     return [
         *proofs,
         "each group is one crate: " + ", ".join(f"{name} {len(faces)}" for name, faces in build["groups"].items()),
+        "the picture has the colours of the starter's materials: " + ", ".join(f"{group} {paint['color']}" for group, paint in paints["start"].items()),
         f"two exports of {path.name} are the same {len(written)} bytes",
     ]
 
@@ -594,11 +605,42 @@ def new_file_with(starter):
     load_starter(starter)
 
 
+def prove_colours():
+    """The crates of the loaded starter file are blue, red and yellow in a new file's 3D viewport. Returns summary lines.
+
+    A new file shows Solid shading with the colour of the material, which is Viewport Display > Color, and Material
+    Preview shows Base Color. Both must be the crate's colour. Background mode has no picture to look at.
+    """
+    # Layout is the workspace a new file opens in.
+    areas = [area for area in bpy.data.screens["Layout"].areas if area.type == "VIEW_3D"]
+    if not areas:
+        common.fail("a new file has no 3D viewport to read the shading from")
+    shading = areas[0].spaces[0].shading
+    proofs = [expect("a new file's 3D viewport shows", (shading.type, shading.color_type), ("SOLID", "MATERIAL"))]
+    seen = {}
+    for name in CRATES:
+        slots = get(name).material_slots
+        if len(slots) != 1 or slots[0].material is None:
+            common.fail(f"the {name} of the starter file needs exactly one material")
+        material = slots[0].material
+        if {face.material_index for face in get(name).data.polygons} != {0}:
+            common.fail(f"not every face of the {name} has its material")
+        solid = rounded(material.diffuse_color, 4)
+        base = rounded(material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value, 4)
+        if solid != rounded(COLORS[name], 4) or base != solid:
+            common.fail(f"the {name} is {solid} in Solid view and {base} in Material Preview, expected {COLORS[name]} in both")
+        seen[name] = common.hex_of(material.diffuse_color)
+    if len(set(seen.values())) != len(CRATES):
+        common.fail(f"the crates need three different colours, found {seen}")
+    return [*proofs, "in Solid view and in Material Preview: " + ", ".join(f"{name} {color}" for name, color in seen.items())]
+
+
 def prove_starter(starter):
     """What steps 1 to 4 say about the starter file, in Blender's own new file. Returns summary lines."""
     new_file_with(starter)
     one = (1.0,) * 3
     return [
+        *prove_colours(),
         expect("selected after Load starter file", sorted(obj.name for obj in bpy.context.selected_objects), sorted(CRATES)),
         expect("  and the active one, with the lighter line", bpy.context.view_layer.objects.active.name, BLUE),
         *(

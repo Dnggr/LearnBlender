@@ -116,7 +116,7 @@ export default function Viewport({
   const status = problem ? "failed" : build ? "ready" : "loading";
 
   const player = playback?.player;
-  /** the animation on screen; when it is done the frame is back */
+  /** the animation on screen; when it is done the frame shows, which for a part is what its animation ends with */
   const timeline = playback && player!.status !== "done" ? playback.timeline : null;
   const subscribe = player?.subscribe;
   /** what the subscription to the animation saw last */

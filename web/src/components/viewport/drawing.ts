@@ -174,7 +174,7 @@ const paintOf = (side: string) => `painted(${PAINT_PARTS.map(([name]) => `v${cap
  */
 export const faceMaterial = (painted = false) =>
   new THREE.ShaderMaterial({
-    uniforms: { opacity: { value: 1 }, blend: { value: 0 } },
+    uniforms: { opacity: { value: 1 }, blend: { value: 0 }, mark: { value: 0 } },
     defines: painted ? { PAINTED: "" } : {},
     // Moved back a little, so the edges on them stay clean.
     polygonOffset: true,
@@ -202,7 +202,9 @@ export const faceMaterial = (painted = false) =>
       ${SHARED_GLSL}
       const vec3 LIGHT = vec3(-0.447, 0.745, 0.496);
       const vec3 GREY = vec3(158.0, 160.0, 172.0) / 255.0;
+      const float MARK = 0.45;
       uniform float opacity;
+      uniform float mark;
       varying vec3 vNormal;
       varying float vSelected;
       #ifdef PAINTED
@@ -220,7 +222,8 @@ export const faceMaterial = (painted = false) =>
           if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : grey;
           if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : grey, blend);
         #endif
-        gl_FragColor = vec4(mix(lit, SELECT, 0.6 * vSelected), opacity);
+        // With mark, the faces that stand out are lighter and not orange: see marksParts in lib/objects.ts.
+        gl_FragColor = vec4(mix(lit, mix(SELECT, vec3(1.0), mark), mix(0.6, MARK, mark) * vSelected), opacity);
       }`,
   });
 

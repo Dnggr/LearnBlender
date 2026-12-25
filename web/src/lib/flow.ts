@@ -35,6 +35,12 @@ const DOUBLE_TAP_MS = 500;
 
 /**
  * Whether a tap at `now` is the second of a double tap on the button that brought the screen at `shownAt`. It was not
- * aimed at what is under the finger now. Both are times of `performance.now()`.
+ * aimed at what is under the finger now, also when that is Next or Back again. Both are times of `performance.now()`.
  */
 export const isSecondTap = (shownAt: number, now: number): boolean => now - shownAt < DOUBLE_TAP_MS;
+
+/**
+ * Whether a keydown is Enter being held: the keyboard repeats it, and each repeat would press the button that has the
+ * focus. Next keeps the focus from screen to screen, so a held Enter would run through the lesson.
+ */
+export const isHeldKey = ({ key, repeat }: { key: string; repeat: boolean }): boolean => repeat && key === "Enter";

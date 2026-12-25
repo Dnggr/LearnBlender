@@ -43,7 +43,7 @@ describe("frames", () => {
     expect(looksSame(picked, { ...picked, view: "below" })).toBe(true);
   });
 
-  it("looksSame counts edge and face mode as the same while nothing is selected", () => {
+  it("looksSame counts edge and face mode as the same while the same faces are selected, or nothing", () => {
     const same = (a: SelectMode, b: SelectMode, select: string[] = []) => {
       const [before, now] = [a, b].map((selectMode) => ({ ...frameForStep(lesson, "s2"), selectMode, select }));
       return looksSame(before, now);
@@ -51,8 +51,9 @@ describe("frames", () => {
     expect(same("edge", "face")).toBe(true);
     expect(same("face", "edge")).toBe(true);
     expect(same("vertex", "vertex")).toBe(true);
-    // Selected edges are thicker in edge mode, and vertex mode has dots.
-    expect(same("edge", "face", ["feet"])).toBe(false);
+    // The edges of a selected face are orange in both, only a little wider in edge mode. Vertex mode has dots.
+    expect(same("edge", "face", ["feet"])).toBe(true);
+    expect(same("vertex", "face", ["feet"])).toBe(false);
     expect(same("vertex", "face")).toBe(false);
   });
 

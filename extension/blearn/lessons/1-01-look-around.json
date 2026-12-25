@@ -80,7 +80,7 @@
     },
     {
       "id": "s10",
-      "text": "Look at the top right corner of the 3D viewport. A small circle with coloured balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are.",
+      "text": "Look at the top right corner of the 3D viewport. A small circle with colored balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are.",
       "key": "Drag",
       "model": "yard",
       "mode": "object",
@@ -150,7 +150,7 @@
     },
     {
       "id": "s17",
-      "text": "The 3D world has three directions. They are called axes, and each has a letter and a colour: X is red, Y is green and Z is blue. Z points up. The gizmo shows them as balls. Click the red ball with the letter X. The view jumps to the right side again, as with Numpad 3. Each ball takes you to one side.",
+      "text": "The 3D world has three directions. They are called axes, and each has a letter and a color: X is red, Y is green and Z is blue. Z points up. The gizmo shows them as balls. Click the red ball with the letter X. The view jumps to the right side again, as with Numpad 3. Each ball takes you to one side.",
       "key": "Left Click",
       "model": "yard",
       "mode": "object",
@@ -383,7 +383,7 @@
     { "q": "You are lost in the viewport. What brings everything back into view?", "a": "Home (View > Frame All)" },
     { "q": "What does the orange line round an object mean?", "a": "The object is selected. What you do next happens to it." },
     { "q": "Select one object, and select nothing", "a": "Click the object. Click an empty place to select nothing." },
-    { "q": "Which colours and letters do the three axes have?", "a": "X is red, Y is green and Z is blue. Z points up." },
+    { "q": "Which colors and letters do the three axes have?", "a": "X is red, Y is green and Z is blue. Z points up." },
     { "q": "Perspective and orthographic: what is the difference?", "a": "In perspective, far things are drawn smaller. In orthographic they are not. Numpad 5 switches." },
     { "q": "Zooming stops before you are close enough. What helps?", "a": "Select the object and press Numpad . (View > Frame Selected)" }
   ]
