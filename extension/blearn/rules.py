@@ -5560,7 +5560,7 @@ def relief(context, name: str, kind: str, across: list[float], up: list[float], 
     its left and right. A dent lies under the places `reach` above and below it, so a ball has no dent anywhere.
     `by` is how far, as a share of the height too.
     """
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
         bm.verts.index_update()
@@ -5608,7 +5608,7 @@ def symmetric(context, name: str, within: float = 0.01, share: float = 0.98) -> 
 
     `within` is how far apart the two sides may be, as a share of the largest size. `share` of the points must fit.
     """
-    with _open_mesh(context, name) as (_obj, bm, failure):
+    with _open_shown(context, name) as (_obj, bm, failure):
         if failure:
             return failure
         tree = BVHTree.FromBMesh(bm)
@@ -5622,7 +5622,7 @@ def symmetric(context, name: str, within: float = 0.01, share: float = 0.98) -> 
 
 def proportion(context, name: str, of: str, to: str, at_least: float, at_most: float) -> Result:
     """One size of the object divided by another must be within these limits. `of` and `to` are "x", "y" or "z"."""
-    with _open_mesh(context, name) as (obj, bm, failure):
+    with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
         _tree, low, high = _world_tree(obj, bm)
@@ -5662,3 +5662,44 @@ def even_faces(context, name: str, size: float) -> Result:
 
 
 RULES |= {"even_faces": even_faces}
+
+
+def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, at_most: float = 10.0) -> Result:
+    """Cut level at `up`, a share of its height, the object must be `count` parts side by side, seen from the front.
+
+    So a body is two parts at its shins and three at its waist, where an arm hangs on each side. The widest part must
+    be `at_least` to `at_most` wide, as shares of the height. A gap of less than half a percent of the height is none.
+    """
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        points = {vert: obj.matrix_world @ vert.co for vert in bm.verts}
+        spans = []
+        lowest, highest = (pick(point.z for point in points.values()) for pick in (min, max))
+        height = highest - lowest
+        if height < 1e-6:
+            return False, f'"{name}" is flat'
+        # A little off a round share, so that the cut goes through no level row of points.
+        level = lowest + (up + 1e-5) * height
+        for face in bm.faces:
+            corners = [points[vert] for vert in face.verts]
+            cuts = [a.x + (b.x - a.x) * (level - a.z) / (b.z - a.z) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)]
+            if cuts:
+                spans.append((min(cuts), max(cuts)))
+    parts = []
+    for start, end in sorted(spans):
+        if parts and start <= parts[-1][1] + 0.005 * height:
+            parts[-1][1] = max(parts[-1][1], end)
+        else:
+            parts.append([start, end])
+    where = f"At {100 * up:.0f}% of its height"
+    if len(parts) != count:
+        return False, f"{where} it has {len(parts)} part{'' if len(parts) == 1 else 's'} side by side, needs {count}"
+    widest = max(end - start for start, end in parts) / height
+    if at_least - 0.002 <= widest <= at_most + 0.002:
+        return OK
+    needed = f"at least {_percent(at_least)}" if widest < at_least else f"at most {_percent(at_most)}"
+    return False, f"{where} the widest part is {_percent(widest)} of the height, needs {needed}"
+
+
+RULES |= {"parts_at": parts_at}

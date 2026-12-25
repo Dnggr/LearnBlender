@@ -36,6 +36,22 @@ def nose(by):
     return lambda x, y, z: (x, y - by * hill(x, z), z) if y < 0 else (x, y, z)
 
 
+def trousers(gap=0.2, sides=(-1, 1)):
+    """2 high: a box 1 wide on top of legs with a gap between them."""
+    bm = bmesh.new()
+    boxes = [((0, 0, 1.5), (1, 0.4, 1))] + [((side * (gap / 2 + 0.2), 0, 0.5), (0.4, 0.4, 1)) for side in sides]
+    for middle, size in boxes:
+        for vert in bmesh.ops.create_cube(bm, size=1)["verts"]:
+            vert.co = [vert.co[axis] * size[axis] + middle[axis] for axis in range(3)]
+    mesh = bpy.data.meshes.new(CLAY)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(CLAY, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.context.view_layer.update()
+    return obj
+
+
 class SculptRules(unittest.TestCase):
     def setUp(self):
         scenes.reset()
@@ -119,6 +135,31 @@ class SculptRules(unittest.TestCase):
     def test_even_faces_sees_a_part_that_was_pulled(self):
         clay(lambda x, y, z: (x * 4 if x > 0.3 else x, y, z))
         self.assertEqual(rules.even_faces(bpy.context, CLAY, 0.5), (False, "Some faces are much larger than the others"))
+
+    def test_parts_at_counts_what_stands_side_by_side(self):
+        trousers()
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.25, 2), rules.OK)
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.75, 1), rules.OK)
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.25, 3), (False, "At 25% of its height it has 2 parts side by side, needs 3"))
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.75, 2), (False, "At 75% of its height it has 1 part side by side, needs 2"))
+
+    def test_parts_at_measures_the_widest_part(self):
+        trousers()
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.75, 1, 0.45, 0.55), rules.OK)
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.75, 1, 0.6), (False, "At 75% of its height the widest part is 50% of the height, needs at least 60%"))
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.75, 1, 0, 0.4), (False, "At 75% of its height the widest part is 50% of the height, needs at most 40%"))
+
+    def test_parts_at_sees_one_part_where_boxes_touch(self):
+        trousers(gap=0.0)
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.25, 1), rules.OK)
+
+    def test_symmetry_and_parts_count_what_a_mirror_modifier_makes(self):
+        obj = trousers(sides=(1,))
+        self.assertFalse(rules.symmetric(bpy.context, CLAY)[0])
+        obj.modifiers.new("Mirror", "MIRROR").use_bisect_axis[0] = True
+        bpy.context.view_layer.update()
+        self.assertEqual(rules.symmetric(bpy.context, CLAY), rules.OK)
+        self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.25, 2), rules.OK)
 
     def test_all_of_them_work_in_sculpt_mode_and_edit_mode(self):
         obj = clay(nose(0.5))

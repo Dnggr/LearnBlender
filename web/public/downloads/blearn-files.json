@@ -36,6 +36,7 @@
     "lessons/4-04-portfolio.json": "956d6e17825e1b51ae80fb69af192a8c41a3d0c52745fe8d1441862aa2c30419",
     "lessons/5-01-sculpt-brushes.json": "f778d409aa0a17d1c7ee2f26c9ee95e3f86cfb4f08115ab191e9307af243af99",
     "lessons/5-02-remesh.json": "df796ab40f0520e4e223966632e2fa4f481ec681c228dbbc0986bd6de6067b8a",
+    "lessons/5-03-blockout.json": "b5280e822b9fe982559ecb8f8b268d584dc69b49b73bd649b452fa55c74f0503",
     "lessons/assets/1-01-look-around/starter.blend": "1b5d40164d13cfd3e1f778b9499a89c7b6b7d75adb620bc68c3aca725b3577b2",
     "lessons/assets/1-02-move-rotate-scale/starter.blend": "70b354aa1324a62074bbdfdd53014b537cf442ed05969266c28a6fa395a7d3ce",
     "lessons/assets/1-04-collections/starter.blend": "478edec7fd3249b555d9633e666b94c55c04a1c132ca0b826f19f8ef43e7c363",
@@ -62,8 +63,9 @@
     "lessons/assets/4-04-portfolio/starter.blend": "b31043b706b83c7ace341c56a9a8f39a57b9254c40c9aa6ff4436f80712ece25",
     "lessons/assets/5-01-sculpt-brushes/starter.blend": "98199cb88c85fcb05667d7add32969250c5b752cab382c119259fdc1f891823e",
     "lessons/assets/5-02-remesh/starter.blend": "551a319613a76729804576e2c46d6fdca65c7a040944cde40d779760ee446671",
+    "lessons/assets/5-03-blockout/starter.blend": "739511a1fe288aba26ed24277493ba1e18afda5172e946ea46b2da4af41219b8",
     "result_link.py": "a5e468079c5a0ec06b83ab6f5419b9972bff3b5e977e757c20e70149176ff3dc",
-    "rules.py": "060b6071691de3bf77717055a268702c8615d1da06f95e6cb4c517f9fe8c630d",
+    "rules.py": "20d280f8df56779829b51253007c68b262ba4be8e6eed8a65e0abbcd603955cd",
     "ui.py": "b4599fddbbe9e19e007c9b44a939ad5ec477570283382164d56cf0d47cf6694b"
   }
 }

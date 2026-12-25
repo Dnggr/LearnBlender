@@ -286,6 +286,9 @@ Blender coordinates, in metres:
 - `even_faces` measures the edges: the middle one of the sorted list must be short, and nine in ten at most twice as long. That is what Remesh leaves. `no_intersecting_faces` is not used for a remeshed skin. Seen in 5.2.6: Remesh itself leaves a few crossings of some millimeters where a crease is tight.
 - Blender 5.2.6 without a window crashes on Remesh in Sculpt Mode, so `even_skin` runs the same operator in Object Mode.
 - `Layers` in `sculpting.py` puts meshes with nothing in common in one build, such as the parts before Remesh and the skin after it. A shape folds the layers it doesn't have into one point. `between` has a stop where both are full size and one is just inside the other, so one grows and the other shrinks where nobody sees it.
+- `parts_at` cuts the model level at a share of its height and counts what lies side by side, seen from the front: two legs, three with the arms, one head. It also measures the widest of them. So a check can ask for the form of a body without asking how it is built.
+- `relief`, `symmetric`, `proportion` and `parts_at` look at the mesh as the modifiers show it, so a Mirror modifier with Bisect counts as both sides.
+- `solutions/body.py` has the boxes of a human and a dwarf (5-03). The typed numbers of the steps are run through Blender's own Scale and Move, and must give exactly these boxes.
 - No rule can tell whether a face is good. The checks say only that its parts are there.
 - A sculpt has thousands of faces. The shapes are named in `clay` (see Build data), and a `build.json` of about 2000 faces and nine shapes has 420 kB, about 100 kB as it is sent.
 - `web/src/components/viewport/model.ts` works out every frame of an animation again. It fills typed arrays for that. Measured in Node on the head of 5-01: 8 ms for a frame. `movedEdges` compares each edge with each line, so it first looks at the box round the line.

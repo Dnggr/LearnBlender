@@ -149,10 +149,11 @@ class Layers:
     """
 
     def __init__(self, core=(0.0, 0.0, 0.5)):
-        self.core, self.sizes, self.places, self.faces, self.groups = np.array(core), {}, {}, [], {}
+        self.core, self.cores, self.sizes, self.places, self.faces, self.groups = np.array(core), {}, {}, {}, [], {}
 
-    def add(self, layer: str, obj, groups: dict | None = None):
-        """`groups` names faces of the mesh. Without it all of them are the group `layer`."""
+    def add(self, layer: str, obj, groups: dict | None = None, core=None):
+        """`groups` names faces of the mesh. Without it all of them are the group `layer`. `core` is for this one only."""
+        self.cores[layer] = self.core if core is None else np.array(core)
         first, faces = sum(self.sizes.values()), len(self.faces)
         points = np.array([tuple(obj.matrix_world @ vert.co) for vert in obj.data.vertices])
         self.sizes[layer], self.places[layer] = len(points), points
@@ -167,7 +168,7 @@ class Layers:
         for layer, size in self.sizes.items():
             points = layers.pop(layer, None)
             points = self.places[layer] if points is True else points
-            rows.append(np.tile(self.core, (size, 1)) if points is None else np.array(points))
+            rows.append(np.tile(self.cores[layer], (size, 1)) if points is None else np.array(points))
         if layers:
             raise ValueError(f"no layer {', '.join(layers)}")
         return [tuple(float(value) for value in point) for point in np.concatenate(rows)]

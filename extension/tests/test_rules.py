@@ -209,6 +209,7 @@ class RuleTests(unittest.TestCase):
                 "symmetric": rules.symmetric,
                 "proportion": rules.proportion,
                 "even_faces": rules.even_faces,
+                "parts_at": rules.parts_at,
             },
         )
 

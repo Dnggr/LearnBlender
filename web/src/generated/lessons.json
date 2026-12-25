@@ -30206,5 +30206,608 @@
         "a": "Each time a long pull made the faces long and thin"
       }
     ]
+  },
+  {
+    "id": "5-03-blockout",
+    "level": 5,
+    "order": 3,
+    "title": "Blockout: a body from boxes",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/mirror.html",
+    "why": "In a game you see a character from far away, and there only its outline counts. Tall and thin, small and broad: that is decided by a few boxes in ten minutes. If the boxes are wrong, no detail can save it.",
+    "goal": {
+      "model": "body",
+      "caption": "A person of 1.8 m, from ten boxes and a Mirror modifier."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Every character starts with boxes. A blockout answers the big questions first: how high, how wide, how long are the legs? In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a ladder of 1.8 m. From one rung to the next is one head. A grown person is seven and a half heads high.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "guide",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "In Object Mode, press Shift + A, then choose Mesh and Cube. Press F2 and name it Body. Press Tab for Edit Mode. Press S, type 0.12 and press Enter. Press S, then X, type 0.8 and press Enter. Press G, then Z, type 1.68 and press Enter. That is the head. Its origin is still on the ground, between the feet, because you moved it in Edit Mode.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cube",
+        "model": "cube",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "head"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Press 3 for face select and click the lower face of the head. Look from below for that. Press S, type 0.8 and press Enter. A head is narrower at the jaw. One such change already turns a box into a body part.",
+        "key": "3, S",
+        "model": "head",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "head"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "Next, the chest. Stay in Edit Mode and press Shift + A, then Cube. The new cube is part of the same object. Press S, type 0.2 and press Enter. Press S, then Y, type 0.6 and press Enter. Press S, then Z, type 1.05 and press Enter. Press G, then Z, type 1.25 and press Enter.",
+        "key": "Shift + A",
+        "menu": "Add > Cube",
+        "model": "torso_plain",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "torso"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s5",
+        "text": "Click the lower face of the chest. Press S, type 0.75 and press Enter. The shoulders are wide and the waist is thin. This one line tells more about a character than the whole face. Turn it around, and the hero becomes a baker.",
+        "key": "S",
+        "model": "torso",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "torso"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s6",
+        "text": "Now the hips: Shift + A, Cube. Press S, type 0.16 and press Enter. Press S, then Y, type 0.7. Press S, then Z, type 0.55. Press G, then Z, type 0.94. Then the neck: Shift + A, Cube. Press S, type 0.05. Press G, then Z, type 1.51. Press Enter after each number.",
+        "key": "Shift + A",
+        "menu": "Add > Cube",
+        "model": "middle",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "pelvis",
+          "neck"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s7",
+        "text": "The right leg. Press Shift + A, then Cube. Press S, type 0.08. Press S, then Z, type 2.5. Press G, then X, type 0.1. Press G, then Z, type 0.65. Click its lower face, press S and type 0.8. Now the hips are at half of the height. Beginners make legs too short, almost always.",
+        "key": "Shift + A",
+        "menu": "Add > Cube",
+        "model": "thigh",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "thigh"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "The lower leg is a copy. Hold the mouse over the upper leg and press L. L selects one whole part. Press Shift + D, then Z, type -0.385 and press Enter. Press S, type 0.9 and press Enter.",
+        "key": "L, Shift + D",
+        "menu": "Mesh > Duplicate",
+        "model": "shin",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "shin"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "The foot: Shift + A, Cube. Press S, type 0.055. Press S, then Y, type 2.5. Press G, then X, type 0.1. Press G, then Y, type -0.05. Press G, then Z, type 0.055. The foot is longer in front of the leg than behind it. It is about as long as the head is high.",
+        "key": "Shift + A",
+        "menu": "Add > Cube",
+        "model": "leg",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "foot"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Now the left leg, for nothing. Click the wrench in the Properties editor, then Add Modifier, Generate and Mirror. In the row Bisect, click X. Bisect cuts away the left half first. Without it, the head and the chest would be there twice, one in the other. Tick Clipping too.",
+        "menu": "Add Modifier > Generate > Mirror",
+        "model": "legs",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s11",
+        "text": "The upper arm: Shift + A, Cube. Press S, type 0.05. Press S, then Z, type 3. Press G, then X, type 0.32. Press G, then Z, type 1.31. Press Numpad 1. Press R, hold Ctrl and turn it until the header says 40 degrees and the lower end is away from the body. The left arm follows.",
+        "key": "Shift + A, R",
+        "menu": "Add > Cube",
+        "model": "upper",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "upper_arm"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s12",
+        "text": "Press L over the upper arm, then Shift + D, and put the copy at its end. Press S and type 0.9. Add a flat box for the hand in the same way. The finger tips reach to the middle of the upper leg when the arm hangs down.",
+        "key": "L, Shift + D",
+        "menu": "Mesh > Duplicate",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "forearm",
+          "hand"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "Look from the side with Numpad 3. Nothing stands behind the heels, and the head is over the feet. Then move, turn and stretch the parts until you like the person. L, then G, R or S: each try takes two seconds. That is why nobody starts with the details.",
+        "key": "Numpad 3",
+        "menu": "View > Viewpoint > Right",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [],
+        "view": "right"
+      },
+      {
+        "id": "s14",
+        "text": "Press Tab for Object Mode. Zoom out until the body is as small as your thumb. Do you still see a person? Then the blockout is good. The arms stand away from the body on purpose. Later you put bones in, and there the hands need room.",
+        "key": "Tab",
+        "menu": "Mode menu > Object Mode",
+        "model": "body",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "ladder",
+        "label": "Rung",
+        "at": [
+          0.75,
+          0.39,
+          1.32
+        ],
+        "models": [
+          "guide",
+          "cube",
+          "head",
+          "torso_plain",
+          "torso",
+          "middle",
+          "thigh",
+          "shin",
+          "leg",
+          "legs",
+          "upper",
+          "body"
+        ],
+        "faces": [
+          "guide"
+        ],
+        "how": "A character artist measures in heads. A grown person has seven and a half, a hero in a comic has eight or nine, and a child of five has five and a half. A dwarf has three or four. Change this number and you change the character."
+      },
+      {
+        "id": "head",
+        "label": "Head",
+        "at": [
+          0,
+          -0.12,
+          1.74
+        ],
+        "models": [
+          "head",
+          "torso_plain",
+          "torso",
+          "middle",
+          "thigh",
+          "shin",
+          "leg",
+          "legs",
+          "upper",
+          "body"
+        ],
+        "faces": [
+          "head"
+        ],
+        "make": [
+          {
+            "text": "Scale a cube to one head and move it up.",
+            "keys": [
+              "S"
+            ],
+            "model": "cube",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "head"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Make the lower face smaller.",
+            "keys": [
+              "S"
+            ],
+            "model": "head",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "head"
+            ],
+            "view": "front",
+            "main": true
+          }
+        ],
+        "how": "The head comes first, because all other sizes are counted in heads.",
+        "key": "S",
+        "step": "s3"
+      },
+      {
+        "id": "chest",
+        "label": "Chest",
+        "at": [
+          0.05,
+          -0.115,
+          1.38
+        ],
+        "models": [
+          "torso",
+          "middle",
+          "thigh",
+          "shin",
+          "leg",
+          "legs",
+          "upper",
+          "body"
+        ],
+        "faces": [
+          "torso"
+        ],
+        "make": [
+          {
+            "text": "Add a cube and make it wide and flat.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "torso_plain",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "torso"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Make the waist smaller.",
+            "keys": [
+              "S"
+            ],
+            "model": "torso",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "torso"
+            ],
+            "view": "front",
+            "main": true
+          }
+        ],
+        "how": "The chest and the hips are two parts, with a soft place between them. A real body bends there. If you make one long box, your character looks as if it wears a barrel.",
+        "key": "Shift + A",
+        "step": "s4"
+      },
+      {
+        "id": "leg",
+        "label": "Leg",
+        "at": [
+          0.1,
+          -0.075,
+          0.65
+        ],
+        "models": [
+          "thigh",
+          "shin",
+          "leg",
+          "legs",
+          "upper",
+          "body"
+        ],
+        "faces": [
+          "thigh"
+        ],
+        "make": [
+          {
+            "text": "Add the upper leg.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "thigh",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "thigh"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Copy it for the lower leg.",
+            "keys": [
+              "Shift",
+              "D"
+            ],
+            "model": "shin",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "shin"
+            ],
+            "view": "front",
+            "main": true
+          },
+          {
+            "text": "Add the foot.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "leg",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "foot"
+            ]
+          },
+          {
+            "text": "Mirror it with Bisect on.",
+            "model": "legs",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": []
+          }
+        ],
+        "how": "Each part ends where a joint is: the hip, the knee and the ankle. Later, one bone goes into each part.",
+        "key": "Shift + D",
+        "step": "s8"
+      },
+      {
+        "id": "arm",
+        "label": "Arm",
+        "at": [
+          0.345,
+          -0.05,
+          1.28
+        ],
+        "models": [
+          "upper",
+          "body"
+        ],
+        "faces": [
+          "upper_arm"
+        ],
+        "make": [
+          {
+            "text": "Add the upper arm and turn it by 40 degrees.",
+            "keys": [
+              "R"
+            ],
+            "model": "upper",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "upper_arm"
+            ],
+            "view": "front",
+            "main": true
+          },
+          {
+            "text": "Copy it for the lower arm, and add a hand.",
+            "keys": [
+              "Shift",
+              "D"
+            ],
+            "model": "body",
+            "mode": "edit",
+            "selectMode": "face",
+            "select": [
+              "forearm",
+              "hand"
+            ],
+            "view": "front"
+          }
+        ],
+        "how": "Arms at 40 to 45 degrees are called an A-pose. The shoulder is relaxed there, so it bends well up and down.",
+        "key": "R",
+        "step": "s11"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The new cube is an object of its own.",
+        "fix": "You were in Object Mode. Press Ctrl + Z, press Tab for Edit Mode and add it again. Or select both objects later and press Ctrl + J."
+      },
+      {
+        "problem": "The new cube appears somewhere in the air.",
+        "fix": "New things appear at the 3D cursor. Press Shift + C to put it back in the middle, delete the cube and add it again."
+      },
+      {
+        "problem": "The mirrored leg sticks in the first one, or it is on the wrong side.",
+        "fix": "The origin is not in the middle. You moved the object in Object Mode. Press Tab, then Alt + G, and move the parts in Edit Mode."
+      },
+      {
+        "problem": "The left half of the body is gone, or only the left half is there.",
+        "fix": "Bisect keeps one side. If you built the leg on the left, click X in the row Flip as well."
+      },
+      {
+        "problem": "The numbers do nothing.",
+        "fix": "The mouse must be over the viewport. Press S or G first, then the axis, then the number, then Enter."
+      },
+      {
+        "problem": "It looks like a robot, not like a person.",
+        "fix": "Good. It is a blockout. Check only three things: the hips are at half of the height, the hands reach to the middle of the upper leg, and the feet point forward."
+      }
+    ],
+    "exercise": "Now block out a dwarf who fights with a hammer. Start with a new file and delete the cube. It is 1.2 to 1.4 m high and only about four heads. So the head is large, the legs are short, and the chest and the arms are thick. From hand to hand it is nearly as wide as it is high. It stands with both feet on the ground, with a gap between its legs and between its arms and its body. Both sides are alike. All parts are one object with the name Dwarf. The rest is up to you: a belly, a beard, a helmet, all from boxes.",
+    "exerciseModel": "dwarf",
+    "exerciseFromNothing": true,
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Dwarf exists",
+        "name": "Dwarf",
+        "mesh": true,
+        "shown": true,
+        "hint": "In Object Mode, click the body, press F2, type Dwarf and press Enter. All parts must be in this one object. If they are not, select them and press Ctrl + J."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "The scale is applied",
+        "name": "Dwarf",
+        "hint": "In Object Mode, press Ctrl + A and choose Scale."
+      },
+      {
+        "rule": "height_and_width",
+        "label": "It is 1.2 to 1.4 m high",
+        "name": "Dwarf",
+        "height": [
+          1.2,
+          1.4
+        ],
+        "width": [
+          0.1,
+          3
+        ],
+        "hint": "The number is in the sidebar: press N, open the tab Item and look at Dimensions, Z. In Edit Mode, press A, then S, and scale it."
+      },
+      {
+        "rule": "stands_on_ground",
+        "label": "It stands on the ground on both feet",
+        "name": "Dwarf",
+        "hint": "In Edit Mode, press Numpad 1 and move everything until the lower side of the feet is on the red line. The feet must be under the body."
+      },
+      {
+        "rule": "symmetric",
+        "label": "Both sides are alike",
+        "name": "Dwarf",
+        "hint": "Add a Mirror modifier with X on in the row Bisect. The origin must be in the middle. If you moved the object, press Alt + G in Object Mode."
+      },
+      {
+        "rule": "parts_at",
+        "label": "It has two legs with a gap between them",
+        "name": "Dwarf",
+        "up": 0.15,
+        "count": 2,
+        "hint": "Move the lower leg and the foot a little to the outside. From the front you must see light between them."
+      },
+      {
+        "rule": "parts_at",
+        "label": "An arm hangs on each side, away from the body",
+        "name": "Dwarf",
+        "up": 0.5,
+        "count": 3,
+        "hint": "Look from the front. At half of the height there must be an arm, the body and an arm, with a gap between them. Turn the arms by 35 to 45 degrees, and make them long enough to reach down to the hips."
+      },
+      {
+        "rule": "parts_at",
+        "label": "Its head is large",
+        "name": "Dwarf",
+        "up": 0.88,
+        "count": 1,
+        "at_least": 0.17,
+        "at_most": 0.45,
+        "hint": "The head of a dwarf is a quarter of its height. Make it wider, and make it higher too. No arm may reach up to it."
+      },
+      {
+        "rule": "proportion",
+        "label": "Its shoulders and arms make it broad",
+        "name": "Dwarf",
+        "of": "x",
+        "to": "z",
+        "at_least": 0.85,
+        "at_most": 1.4,
+        "hint": "From hand to hand it must be nearly as wide as it is high. Make the chest wider, move the arms to the outside and make them thicker."
+      }
+    ],
+    "selfCheck": [
+      {
+        "ask": "Do you see a dwarf, and not a child?",
+        "fix": "A child has a thin body and thin arms. Make the chest as wide as two heads, and the lower arms thicker than the upper arms."
+      },
+      {
+        "ask": "Does it still read when it is as small as your thumb?",
+        "fix": "Make the large parts differ more. One part should be clearly the largest: the chest, the head or the hands."
+      },
+      {
+        "ask": "Does it stand firmly, seen from the side?",
+        "fix": "The middle of the body must be over the feet. Move the chest back or forward, and make the feet longer."
+      },
+      {
+        "ask": "Is each part a box that you can still move alone?",
+        "fix": "Do not join the boxes into one skin yet. Press L over a part. If more is selected than you want, the parts share points."
+      }
+    ],
+    "hints": [
+      "Start with the head again, and count in heads: a dwarf of 1.3 m has a head of about 0.33 m. The hips are lower than half of the height.",
+      "Add a cube for each part in Edit Mode, as in the steps. Build the head, the chest and the hips in the middle, and the leg and the arm only on the right. Then add the Mirror modifier with X on in the row Bisect.",
+      "Half sizes to start with: the head S 0.16 at a height of 1.13, the chest S 0.25 with S, Y, 0.7 and S, Z, 0.8 at 0.77, the hips S 0.21 with S, Z, 0.45 at 0.49. The upper leg S 0.09 at 0.31 and 0.12 to the right, the lower leg below it at 0.15, and the foot S 0.08 with S, Y, 1.8 on the ground. The upper arm S 0.08 with S, Z, 1.6 at 0.82 and 0.36 to the right, turned by 35 degrees, then a copy below it and a hand. Mirror with Bisect on X, and name it Dwarf."
+    ],
+    "cards": [
+      {
+        "q": "How many heads high is a grown person?",
+        "a": "Seven and a half"
+      },
+      {
+        "q": "Where are the hips on a person?",
+        "a": "At half of the height"
+      },
+      {
+        "q": "What is a blockout for?",
+        "a": "To get the height, the widths and the outline right before any detail"
+      },
+      {
+        "q": "How do you add a cube to the object you are working on?",
+        "a": "Go to Edit Mode first, then Shift + A"
+      },
+      {
+        "q": "Which key selects one whole part under the mouse in Edit Mode?",
+        "a": "L"
+      },
+      {
+        "q": "What does Bisect do in the Mirror modifier?",
+        "a": "It cuts away one half first, so parts in the middle are not there twice"
+      },
+      {
+        "q": "Why do the arms stand away from the body?",
+        "a": "So that bones and bends work later. It is called an A-pose"
+      }
+    ]
   }
 ]
