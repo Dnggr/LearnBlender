@@ -179,15 +179,15 @@ The solution script proves that each shape draws exactly the faces Blender build
 
 - `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
 - `Viewport.tsx` downloads the build and places the numbers. On the picture it only has the mode and, once the learner has turned the model, a button to reset the view. The padding of the scene's element is room for those two, which the model stays out of.
-- `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed.
+- `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed. `markLook.ts` is how the round mark inside that area is drawn: small on a phone, where the model is small, and larger from the `md` width on.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
 - `web/src/lib/selection.ts` works out what is selected in a look that has a select mode, as Blender does: which faces, edges and corners turn orange in vertex, edge and face mode, and what a mode switch keeps (`passed`). It uses only the shape on screen and draws nothing. A look without a select mode uses `selectionAt` in `build.ts`, which knows faces only.
 - `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a colour at each end, so in vertex mode it fades from a selected corner to one that is not.
 - `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the frame, the ghost, the highlight and the animation. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
 - `stepChange` in the same file makes a timeline of one action from the step before to a step. It is null when the learner would see no difference.
-- `usePlayer.ts` plays a timeline, and starts by itself as soon as there is a picture. `LessonView` holds the player and hands it to the viewer and the open part. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`.
-- While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
+- `usePlayer.ts` plays a timeline, and starts by itself as soon as there is a picture. `LessonView` holds the player and hands it to the viewer and the open part. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`. Taken to the end with the bar or the End key, the player is done, as if it had played to there. While the learner holds the bar it only waits at the end (`held` of `seek`), so the bar stays under the finger until they let go.
+- While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view, and that one starts from their angle. The same goes for a model they turned before the animation.
 - With reduced motion nothing glides. A part starts at once and shows each action as it is when it is done, one after another (`inSteps`), and the main action does not repeat. A step's change shows the step before, then this one. The camera jumps.
 - The dashed outline (`Stage.setGhost`) shows what is left to make. On a step it is always there. In a part's animation it shows only while the main action repeats.
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps.
@@ -222,8 +222,9 @@ A lesson is a row of screens, one at a time: start, one per step, common mistake
 - `TopLine.tsx` is the way back to the lessons, the name of the screen and the progress line. The name opens `ScreenList.tsx`, every screen to jump to. When the text is large for the window, the way back is only its arrow.
 - `BottomBar.tsx` is Back and Next. A small arrow on it says that the text goes on below (`useMoreBelow.ts`).
 - The layout is only CSS. The picture is above the text, with the same share of the height on every screen. From 1024 px (`lg:`), and on a phone on its side (`beside:` in `globals.css`), it is beside the text.
-- Only the steps have numbers on the model. A part keeps its number through the lesson.
-- Under the picture a line says that the numbers can be tapped, until one was tapped in this browser (`web/src/lib/tapped.ts`).
+- Only the steps have numbers on the model. A part keeps its number through the lesson. While an animation plays the numbers are hidden: not drawn, not tapped and not reached with Tab. A part opened from its number gives the focus to its text, and closing it gives the focus back to the number.
+- On the last screen the way out, All lessons, takes the place of Next. It ignores the second tap of a double tap on Next (`isSecondTap` in `flow.ts`).
+- Under the picture a line says that the numbers can be tapped, until one was tapped in this browser (`web/src/lib/tapped.ts`). The line has its room on a step from the start, and its words come with the numbers, so the text under it does not move.
 
 What a tap does:
 
