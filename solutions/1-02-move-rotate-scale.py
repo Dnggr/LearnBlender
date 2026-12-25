@@ -12,7 +12,7 @@ import json
 import sys
 import tempfile
 import time
-from math import degrees, radians
+from math import cos, degrees, radians, sin
 from pathlib import Path
 
 import bmesh
@@ -41,6 +41,7 @@ ROUND = ((-1, -1), (1, -1), (1, 1), (-1, 1))  # the corners of a crate, counterc
 FIRST_VIEW = Matrix.Rotation(1.1549, 3, "Z") @ Matrix.Rotation(1.1088, 3, "X")
 # Where the mouse may take a crate that follows it, and where a pull on the green arrow may end.
 LOOSE, PULLED = (0.4, 0.9, 0.35), 0.4
+LAST_STEP = 20
 
 
 def expect(what, found, wanted):
@@ -204,30 +205,31 @@ def take_back(slip):
 def follow(last):
     """The lesson's steps 1 to `last`, from the crates of the starter file."""
     crates = build_starter()
-    if last >= 4:
-        click(YELLOW)
     if last >= 6:
-        press_g(1, "Z")
-    if last >= 7:
-        press_g(-2, "Y")
-    if last >= 8:
-        press_r(30, "Z")
+        click(YELLOW)
+    # Steps 7 and 8 start a move and cancel it, which changes nothing.
     if last >= 9:
-        press_s(0.5)
+        press_g(1, "Z")
+    if last >= 10:
+        press_g(-2, "Y")
     if last >= 11:
-        apply(scale=True)
+        press_r(30, "Z")
     if last >= 12:
-        click(RED)
+        press_s(0.5)
     if last >= 14:
-        press_g(PULLED, "Y")
+        apply(scale=True)
     if last >= 15:
+        click(RED)
+    if last >= 17:
+        press_g(PULLED, "Y")
+    if last >= 18:
         item_tab(RED, location=(None, -1.5, None))
     return crates
 
 
 def loose():
-    """The yellow crate while it follows the mouse, in step 5."""
-    crates = follow(4)
+    """The yellow crate while it follows the mouse, in step 7."""
+    crates = follow(6)
     bpy.ops.transform.translate(value=LOOSE, orient_type="GLOBAL")
     return crates
 
@@ -267,6 +269,13 @@ def do_yellow(*moves):
         press_g(amount, axis)
 
 
+def corner_touches(angle):
+    """The yellow crate, turned, with one corner against the side of the red one."""
+    reach = 0.25 * (sin(radians(angle)) + cos(radians(angle)))
+    do_yellow((-4, "Y"), (0.75 + reach, "X"))
+    press_r(angle, "Z")
+
+
 def build_pile(red=do_red, blue=do_blue, yellow=do_yellow):
     """The exercise, made as the last hint says. Another function, or None, replaces the work on a crate."""
     crates = build_starter()
@@ -279,14 +288,14 @@ def build_pile(red=do_red, blue=do_blue, yellow=do_yellow):
 
 # The lesson's shapes, as Blender builds them.
 MODELS = {
-    "start": lambda: follow(2),
+    "start": lambda: follow(4),
     "loose": loose,
-    "lifted": lambda: follow(6),
-    "over": lambda: follow(7),
-    "turned": lambda: follow(8),
-    "small": lambda: follow(11),
-    "dragged": lambda: follow(14),
-    "stack": lambda: follow(16),
+    "lifted": lambda: follow(9),
+    "over": lambda: follow(10),
+    "turned": lambda: follow(11),
+    "small": lambda: follow(14),
+    "dragged": lambda: follow(17),
+    "stack": lambda: follow(LAST_STEP),
     "red_dragged": lambda: red_alone(placed=False),
     "red_placed": lambda: red_alone(placed=True),
     "pile": build_pile,
@@ -381,29 +390,29 @@ def prove_facts():
     one, half = (1.0,) * 3, (0.5,) * 3
     level = (0.0, 0.0, 30.0)
 
-    follow(4)
-    facts.append(expect("selected after step 4", [obj.name for obj in bpy.context.selected_objects], [YELLOW]))
     follow(6)
-    facts.append(expect("the yellow crate after step 6 reaches", reach(YELLOW), [(-0.5, 0.5), (1.5, 2.5), (1, 2)]))
-    follow(7)
-    facts.append(expect("the yellow crate after step 7 reaches", reach(YELLOW), [(-0.5, 0.5), (-0.5, 0.5), (1, 2)]))
-    follow(8)
-    facts.append(expect("the yellow crate is flat after step 8", is_flat(YELLOW), True))
+    facts.append(expect("selected after step 6", [obj.name for obj in bpy.context.selected_objects], [YELLOW]))
     follow(9)
-    facts.append(expect("Item tab after step 9", shown(YELLOW), ((0, 0, 1), level, half, half)))
+    facts.append(expect("the yellow crate after step 9 reaches", reach(YELLOW), [(-0.5, 0.5), (1.5, 2.5), (1, 2)]))
+    follow(10)
+    facts.append(expect("the yellow crate after step 10 reaches", reach(YELLOW), [(-0.5, 0.5), (-0.5, 0.5), (1, 2)]))
+    follow(11)
+    facts.append(expect("the yellow crate is flat after step 11", is_flat(YELLOW), True))
+    follow(12)
+    facts.append(expect("Item tab after step 12", shown(YELLOW), ((0, 0, 1), level, half, half)))
     facts.append(expect("  and the crate stands at", reach(YELLOW)[2], (1, 1.5)))
     before = [rounded(get(YELLOW).matrix_world @ vert.co) for vert in get(YELLOW).data.vertices]
     apply(scale=True)
-    facts.append(expect("Item tab after step 11", shown(YELLOW), ((0, 0, 1), level, one, half)))
+    facts.append(expect("Item tab after step 14", shown(YELLOW), ((0, 0, 1), level, one, half)))
     after = [rounded(get(YELLOW).matrix_world @ vert.co) for vert in get(YELLOW).data.vertices]
     facts.append(expect("  and the crate looks the same", after == before, True))
-    follow(14)
-    facts.append(expect("the red crate after step 14 stands at", rounded(get(RED).location), (0, -1.6, 0)))
-    follow(16)
-    facts.append(expect("the red crate after step 15 ends at Y", reach(RED)[1][1], -1))
+    follow(17)
+    facts.append(expect("the red crate after step 17 stands at", rounded(get(RED).location), (0, -1.6, 0)))
+    follow(LAST_STEP)
+    facts.append(expect("the red crate after step 18 ends at Y", reach(RED)[1][1], -1))
     facts.append(expect("  and the blue crate starts at Y", reach(BLUE)[1][0], -0.5))
 
-    # Step 11: how much is cut off an edge by a bevel of 0.02 m, with and without the scale applied.
+    # Step 14: how much is cut off an edge by a bevel of 0.02 m, with and without the scale applied.
     for applied, wanted in ((False, 0.01), (True, 0.02)):
         build_starter()
         click(YELLOW)
@@ -438,17 +447,133 @@ def prove_facts():
     press_s(0.5)
     facts.append(expect("S, 0.5 twice makes it", rounded(get(YELLOW).dimensions), (0.25,) * 3))
     for what, options in (("Location", {"location": True}), ("All Transforms", dict.fromkeys(("location", "rotation", "scale"), True))):
-        follow(9)
+        follow(12)
         apply(**options)
         facts.append(expect(f"the origin after Ctrl + A > {what}", rounded(get(YELLOW).location), (0, 0, 0)))
     for what, options in (("Scale", {"scale": True}), ("Rotation", {"rotation": True}), ("Rotation & Scale", {"rotation": True, "scale": True})):
-        follow(9)
+        follow(12)
         apply(**options)
         facts.append(expect(f"the origin after Ctrl + A > {what}", rounded(get(YELLOW).location), (0, 0, 1)))
     build_starter()
     bpy.ops.object.select_all(action="DESELECT")
     facts.append(expect("G with nothing selected can start", bpy.ops.transform.translate.poll() and press_g(1), {"CANCELLED"}))
     return facts
+
+
+def prove_keys():
+    """The keys the lesson names, read from the keymap that this Blender builds. Returns summary lines."""
+    path = Path(bpy.utils.resource_path("LOCAL")) / "scripts/presets/keyconfig/keymap_data/blender_default.py"
+    keymap = bpy.utils.execfile(str(path))
+    # Blender's own defaults, which select with the left button.
+    found = {name: data["items"] for name, _where, data in keymap.generate_keymaps(keymap.Params(select_mouse="LEFT"))}
+
+    def bound(where, operator, key, value="PRESS", properties=(), **held):
+        event = {"type": key, "value": value, **held}
+        for name, pressed, options, *_rest in found[where]:
+            pressed = {k: v for k, v in pressed.items() if k not in ("repeat", "any")}
+            if (name, pressed, dict((options or {}).get("properties", ()))) == (operator, event, dict(properties)):
+                return True
+        return False
+
+    object_mode, modal, view = "Object Mode", "Transform Modal Map", "3D View"
+    wanted = [
+        ("Delete deletes without asking", object_mode, "object.delete", "DEL", "PRESS", (("use_global", False), ("confirm", False)), {}),
+        ("N opens and closes the sidebar", "3D View Generic", "wm.context_toggle", "N", "PRESS", (("data_path", "space_data.show_region_ui"),), {}),
+        ("T opens and closes the toolbar", "3D View Generic", "wm.context_toggle", "T", "PRESS", (("data_path", "space_data.show_region_toolbar"),), {}),
+        ("Numpad . frames the selection", view, "view3d.view_selected", "NUMPAD_PERIOD", "PRESS", (), {}),
+        ("the middle mouse button turns the view", view, "view3d.rotate", "MIDDLEMOUSE", "PRESS", (), {}),
+        ("G moves", object_mode, "transform.translate", "G", "PRESS", (), {}),
+        ("R rotates", object_mode, "transform.rotate", "R", "PRESS", (), {}),
+        ("S scales", object_mode, "transform.resize", "S", "PRESS", (), {}),
+        ("X keeps a move to X", modal, "AXIS_X", "X", "PRESS", (), {}),
+        ("Y keeps a move to Y", modal, "AXIS_Y", "Y", "PRESS", (), {}),
+        ("Z keeps a move to Z", modal, "AXIS_Z", "Z", "PRESS", (), {}),
+        ("Enter keeps a move", modal, "CONFIRM", "RET", "PRESS", (), {}),
+        ("a left click keeps a move", modal, "CONFIRM", "LEFTMOUSE", "PRESS", (), {}),
+        ("Esc cancels a move", modal, "CANCEL", "ESC", "PRESS", (), {}),
+        ("a right click cancels a move", modal, "CANCEL", "RIGHTMOUSE", "PRESS", (), {}),
+        ("Ctrl + A opens the Apply menu", object_mode, "wm.call_menu", "A", "PRESS", (("name", "VIEW3D_MT_object_apply"),), {"ctrl": True}),
+        ("Ctrl + Z takes back", "Screen", "ed.undo", "Z", "PRESS", (), {"ctrl": True}),
+        ("with the Move tool, a pull beside the arrows moves freely", "3D View Tool: Move", "transform.translate", "LEFTMOUSE", "CLICK_DRAG", (("release_confirm", True),), {}),
+    ]
+    for what, where, operator, key, value, properties, held in wanted:
+        if not bound(where, operator, key, value, properties, **held):
+            common.fail(f"the keymap does not have: {what}")
+    if any(name == "transform.translate" for name, *_rest in found["3D View Tool: Select Box"]):
+        common.fail("with Select Box, a pull should select and not move")
+    return [f"keymap of this Blender: {len(wanted)} keys of the lesson are in it"]
+
+
+def prove_screen():
+    """The names, the menus, the toolbar and the first view that the lesson describes. Returns summary lines."""
+    import inspect
+
+    from bl_ui import space_topbar, space_view3d
+    from bl_ui.space_toolsystem_toolbar import VIEW3D_PT_tools_active
+
+    bpy.ops.wm.read_factory_settings()
+
+    def source(menu):
+        return inspect.getsource(menu)
+
+    def after(text, *parts):
+        """The parts must come in this order."""
+        place = -1
+        for part in parts:
+            place = text.find(part, place + 1)
+            if place < 0:
+                common.fail(f"the menu does not have {part} in the order {parts}")
+
+    proofs = []
+    names = {
+        "transform.translate": "Move",
+        "transform.rotate": "Rotate",
+        "view3d.view_all": "Frame All",
+        "ed.undo": "Undo",
+    }
+    for operator, name in names.items():
+        module, function = operator.split(".")
+        expect(f"the name of {operator}", getattr(getattr(bpy.ops, module), function).get_rna_type().name, name)
+    transform = source(space_view3d.VIEW3D_MT_transform_base)
+    after(transform, '"transform.translate"', '"transform.rotate"', '"transform.resize", text="Scale"')
+    whole = source(space_view3d.VIEW3D_MT_object)
+    after(whole, '"VIEW3D_MT_transform_object"', '"VIEW3D_MT_object_apply"', '"object.delete", text="Delete"')
+    expect("the name of the Transform menu", space_view3d.VIEW3D_MT_transform_base.bl_label, "Transform")
+    expect("the name of the Apply menu", space_view3d.VIEW3D_MT_object_apply.bl_label, "Apply")
+    apply_menu = source(space_view3d.VIEW3D_MT_object_apply)
+    after(apply_menu, 'text="Location"', 'text="Rotation"', 'text="Scale"', 'text="All Transforms"', 'text="Rotation & Scale"')
+    view_menu = source(space_view3d.VIEW3D_MT_view)
+    after(view_menu, '"show_region_toolbar"', '"show_region_ui"', 'text="Frame Selected"', '"view3d.view_all"')
+    space = bpy.types.SpaceView3D.bl_rna.properties
+    expect("the name of show_region_ui", space["show_region_ui"].name, "Sidebar")
+    after(source(space_topbar.TOPBAR_MT_file_new), '"wm.read_homefile", text="General"')
+    proofs.append("menus: Object > Delete, Transform > Move, Rotate and Scale, Apply > Scale, View > Sidebar, Frame Selected and Frame All, File > New > General")
+    proofs.append(expect("the names in the Item tab", [bpy.types.Object.bl_rna.properties[key].name for key in ("location", "scale", "dimensions")], ["Location", "Scale", "Dimensions"]))
+
+    def label(item):
+        # One tool has a label. A button that holds several is a tuple of them.
+        return item.label if hasattr(item, "label") else [tool.label for tool in item]
+
+    tools = [label(item) for item in VIEW3D_PT_tools_active.tools_from_context(bpy.context, mode="OBJECT") if item is not None]
+    proofs.append(expect("the first buttons of the toolbar", [tool if isinstance(tool, str) else tool[:2] for tool in tools[:5]], [["Tweak", "Select Box"], "Cursor", "Move", "Rotate", ["Scale", "Scale Cage"]]))
+
+    units = bpy.context.scene.unit_settings
+    proofs.append(expect("a new file measures in", (units.system, units.length_unit, units.system_rotation), ("METRIC", "METERS", "DEGREES")))
+    theme = bpy.context.preferences.themes[0].view_3d
+    lighter = sum(theme.object_active) > sum(theme.object_selected)
+    proofs.append(expect("the line round the crate that was added last is lighter", lighter, True))
+
+    area = next(area for area in bpy.data.screens["Layout"].areas if area.type == "VIEW_3D")
+    view = area.spaces.active
+    proofs.append(expect("a new file shows the toolbar, and the sidebar", (view.show_region_toolbar, view.show_region_ui), (True, False)))
+    overlay = view.overlay
+    proofs.append(expect("it shows the red and the green line, and the origins", (overlay.show_axis_x, overlay.show_axis_y, overlay.show_object_origins), (True, True, True)))
+    # Where the crates are in Blender's first view: to the right is positive, and further away is larger.
+    seen = {name: view.region_3d.view_matrix @ Vector((*START[name][:2], 0.5)) for name in CRATES}
+    order = sorted(CRATES, key=lambda name: seen[name].x)
+    proofs.append(expect("the crates in the first view, from left to right", order, [RED, BLUE, YELLOW]))
+    proofs.append(expect("  and from near to far", sorted(CRATES, key=lambda name: -seen[name].z), [RED, BLUE, YELLOW]))
+    return proofs
 
 
 def load_starter(path):
@@ -542,6 +667,15 @@ def turn_of(angle):
 
 
 STRAIGHT = {("turned_from", BLUE): f'The sides of "{BLUE}" run the same way as those of "{RED}", needs a turn of 45 degrees'}
+
+
+def not_flat(angle):
+    return {
+        ("stands_beside", YELLOW): f'The sides of "{YELLOW}" are turned {angle} degrees from those of "{RED}", '
+        "so it can't stand flat against one of them"
+    }
+
+
 CORNER = {("stands_beside", YELLOW): f'"{YELLOW}" stands past a corner of "{RED}" and not in front of one of its sides'}
 
 
@@ -711,7 +845,16 @@ def wrong_piles():
         (
             "wrong crate turned",
             {"blue": lambda: do_blue(0), "yellow": lambda: (do_yellow(), press_r(45, "Z"))},
-            {**STRAIGHT, **into(0.1036)},
+            {**STRAIGHT, **not_flat(45)},
+        ),
+        # Only a corner of the yellow crate touches the red one.
+        ("yellow crate turned 45 degrees, a corner against the red one", {"yellow": lambda: corner_touches(45)}, not_flat(45)),
+        ("yellow crate turned 20 degrees, a corner against the red one", {"yellow": lambda: corner_touches(20)}, not_flat(20)),
+        ("yellow crate turned 5 degrees by accident", {"yellow": lambda: corner_touches(5)}, not_flat(5)),
+        (
+            "red crate turned and not the blue one",
+            {"red": lambda: do_red(45), "blue": lambda: do_blue(0)},
+            not_flat(45),
         ),
     ]
 
@@ -819,7 +962,7 @@ def prove_checks(lesson, starter):
     proofs.append(expect("red crate deleted fails (rule, message, has a hint)", found, wanted))
 
     # Copying the steps must not be enough to pass the exercise.
-    follow(16)
+    follow(LAST_STEP)
     proofs.append(
         only_failures(
             lesson,
@@ -947,6 +1090,8 @@ def main():
     build_file = ASSETS / "build.json"
     proofs = [
         *export_shapes(build_file),
+        *prove_keys(),
+        *prove_screen(),
         *prove_facts(),
         *prove_starter(starter),
         *prove_checks(lesson, starter),

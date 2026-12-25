@@ -1222,12 +1222,14 @@ def stands_on(
 
 
 def stands_beside(
-    context, name: str, other: str, max_gap: float = 0.02, tolerance: float = 0.01
+    context, name: str, other: str, max_gap: float = 0.02, tolerance: float = 0.01, max_turn: float = 2.0
 ) -> Result:
     """The object must stand on the same level as `other` and against one of its sides.
 
     Any side will do. At least half of the object must be in front of that side,
-    so touching no more than a corner is not enough.
+    so touching no more than a corner is not enough. Its sides must run the same
+    way as those of `other`, within `max_turn` degrees. Otherwise only one of its
+    corners would touch the side.
     """
     box, beside, failure = _two_boxes(context, name, other)
     if failure:
@@ -1236,6 +1238,12 @@ def stands_beside(
     if abs(rise) > tolerance:
         level = "higher" if rise > 0 else "lower"
         return False, f'The underside of "{name}" is {abs(rise):.2f} m {level} than that of "{other}"'
+    turn = _turn_between(box, beside)
+    if turn > max_turn + 0.01:
+        return False, (
+            f'The sides of "{name}" are turned {turn:.0f} degrees from those of "{other}", '
+            "so it can't stand flat against one of them"
+        )
     # How far apart the two are along each side of `other`. Below zero they overlap.
     gaps, widths = [], []
     for axis, side in zip(beside.axes, beside.sides):
@@ -1263,11 +1271,7 @@ def turned_from(context, name: str, other: str, degrees: float, tolerance: float
     if failure:
         return failure
 
-    def between_sides(angle):
-        return min(angle % 90, -angle % 90)
-
-    first, second = (math.degrees(math.atan2(found.axes[0].y, found.axes[0].x)) for found in (box, still))
-    found, wanted = between_sides(first - second), between_sides(degrees)
+    found, wanted = _turn_between(box, still), _between_sides(degrees)
     if abs(found - wanted) <= tolerance + 0.01:
         return OK
     if found < 0.5:
@@ -1314,6 +1318,17 @@ def _standing_box(obj, bm, flat: float = 0.01) -> _StandingBox:
         sides.append(max(along) - min(along))
     tilted = _outline_area(underside) < _outline_area(outline) / 2
     return _StandingBox(tilted, low, high, middle, axes, (sides[0], sides[1]), outline)
+
+
+def _between_sides(angle: float) -> float:
+    """A turn in degrees as a box shows it: 0 to 45, because every quarter turn looks the same."""
+    return min(angle % 90, -angle % 90)
+
+
+def _turn_between(box: _StandingBox, other: _StandingBox) -> float:
+    """How many degrees the sides of two standing boxes are turned from each other, seen from above."""
+    first, second = (math.degrees(math.atan2(found.axes[0].y, found.axes[0].x)) for found in (box, other))
+    return _between_sides(first - second)
 
 
 def _two_boxes(context, name: str, other: str) -> tuple:

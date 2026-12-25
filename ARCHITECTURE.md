@@ -125,6 +125,16 @@ Blender coordinates, in metres:
 | `back` | 3 |
 | `sides` | 8 |
 
+## Crate geometry for 1-02
+
+Blender coordinates, in metres:
+
+- The starter has three meshes of 1 m each way: `Blue Crate` at the middle of the grid, `Red Crate` at y = -2 and `Yellow Crate` at y = 2. In Blender's first view the red one is on the left and nearest, and the yellow one on the right.
+- The origin of a crate is in the middle of its underside, so it stays standing when it is resized.
+- Each side has a board that lies 0.04 deep in a frame of 0.1. The top and the underside are flat.
+- `build.json` has one group of faces for each crate (`blue`, `red`, `yellow`), and every shape has all three crates. `loose` is the yellow crate while it follows the mouse, and `red_dragged` and `red_placed` are the red crate moved alone, for the part that shows it.
+- The steps end with `stack`, and the exercise asks for `pile`.
+
 ## Board, bookshelf and wall geometry for 2-05
 
 Blender coordinates, in metres:
@@ -249,6 +259,10 @@ What a tap does:
 - `panel_depth` measures how high those walls climb, in world space. In 2-04 the limit is 0.06 with a tolerance of 0.01, so the practice door's 0.04 fails.
 - `no_crossed_faces` finds faces whose edges cross, as an inset that is too wide makes.
 - When the two panel rules can't measure a shape reliably (crossed faces, walls on top of each other, a panel through the back), they say so with advice that is safe in every case. They never give a number the learner can't see on the model.
+- `box_size`, `stands_on`, `stands_beside` and `turned_from` compare whole objects, for lesson 1-02. They measure where the faces are in the world and never read the location, rotation or scale. So an applied transform, or work done in Edit Mode, changes nothing. In a check, `other` is the object that `name` is compared with.
+- They are relative: a pile that was moved, turned or lifted as a whole still passes. A box looks the same after every quarter turn, so `turned_from` knows 0 to 45 degrees only.
+- `stands_beside` needs the two on one level, their sides running the same way within `max_turn` degrees, and at least half of the object in front of one side. Without the second, a turned crate passes with one corner against the side.
+- An object that rests on an edge or a corner is called tilted, and the three rules that need it flat say which object it is.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

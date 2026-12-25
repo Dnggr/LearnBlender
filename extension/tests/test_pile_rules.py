@@ -2,7 +2,7 @@
 
 import time
 import unittest
-from math import radians
+from math import cos, radians, sin
 
 import bmesh
 import bpy
@@ -188,6 +188,45 @@ class PileRuleTests(unittest.TestCase):
             with self.subTest(location):
                 self.move(self.small, location)
                 self.assertEqual(self.beside(), (False, detail))
+
+    def test_stands_beside_needs_a_side_against_the_side(self):
+        # A turned crate touches with one corner. Its middle is then further away than 1 m.
+        for turn, shown in ((45, 45), (20, 20), (-20, 20), (5, 5), (110, 20)):
+            with self.subTest(turn):
+                reach = 0.25 * (abs(sin(radians(turn))) + abs(cos(radians(turn))))
+                self.move(self.small, (0.75 + reach, 0, 0))
+                self.turn(self.small, z=turn)
+                self.assertEqual(
+                    self.beside(),
+                    (
+                        False,
+                        f'The sides of "Small" are turned {shown} degrees from those of "Base", '
+                        "so it can't stand flat against one of them",
+                    ),
+                )
+
+    def test_stands_beside_allows_a_small_turn_and_quarter_turns(self):
+        for turn in (0, 1.9, -1.9, 90, 180, 270, 91.5):
+            with self.subTest(turn):
+                self.turn(self.small, z=turn)
+                self.assertEqual(self.beside(), OK)
+        self.turn(self.small, z=2.5)
+        self.assertFalse(self.beside()[0])
+        self.assertEqual(rules.stands_beside(bpy.context, "Small", "Base", max_turn=3), OK)
+
+    def test_stands_beside_follows_a_base_that_is_turned(self):
+        # Both turned the same way, and the small one moved along the base's own side.
+        for obj in (self.base, self.small):
+            self.turn(obj, z=30)
+        self.move(self.small, (cos(radians(30)), sin(radians(30)), 0))
+        self.assertEqual(self.beside(), OK)
+        self.turn(self.small, z=0)
+        self.assertIn("turned 30 degrees", self.beside()[1])
+
+    def test_stands_beside_names_the_level_before_the_turn(self):
+        self.turn(self.small, z=45)
+        self.move(self.small, (1.2, 0, 0.5))
+        self.assertEqual(self.beside(), (False, 'The underside of "Small" is 0.50 m higher than that of "Base"'))
 
     def test_turned_looks_at_the_sides_only(self):
         for turn in (45, -45, 135, 225, 315, 765, 43.5, 46.5):
