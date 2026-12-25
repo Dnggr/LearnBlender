@@ -4,10 +4,12 @@ import {
   type Build,
   drawnEdges,
   drawnFaces,
+  edgeLines,
   edgeSides,
   groupFaces,
   hasGroup,
   mixPositions,
+  modifierFaces,
   movedEdges,
   movedFaces,
   parseBuild,
@@ -27,6 +29,9 @@ const bench = shapePositions(real, "bench");
 
 /** `small` with a group of each kind. */
 const smallGrouped = (): Build => ({ ...small(), edgeGroups: { seam: [[1, 2]], rim: [[0, 1], [4, 1]] }, vertexGroups: { tips: [4, 5] } });
+
+/** `small` whose right square is made by a modifier once it is open. */
+const smallMirrored = (): Build => ({ ...small(), byModifier: { open: ["right"] } });
 
 /** A square and a second one that grows out of its right side. Folded, it lies on that side. */
 const small = (): Build => ({
@@ -48,6 +53,7 @@ describe("parseBuild", () => {
     expect(Object.keys(real.shapes).sort()).toEqual(["bench", "slab", "table"]);
     expect(parseBuild(small())).toEqual(small());
     expect(parseBuild(smallGrouped())).toEqual(smallGrouped());
+    expect(parseBuild(smallMirrored())).toEqual(smallMirrored());
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -76,6 +82,13 @@ describe("parseBuild", () => {
     ["a vertex group past the last vertex", { ...small(), vertexGroups: { tips: [6] } }, /"tips"/],
     ["a name for faces and edges", { ...small(), edgeGroups: { left: [[1, 2]] } }, /"left".*more than one/],
     ["a name for edges and vertices", { ...small(), edgeGroups: { a: [[1, 2]] }, vertexGroups: { a: [1] } }, /"a".*more than one/],
+    ["modifier parts that are a list", { ...small(), byModifier: [] }, /byModifier/],
+    ["modifier parts of a shape it does not have", { ...small(), byModifier: { shut: ["right"] } }, /byModifier.*"shut"/],
+    ["modifier parts that are not a list", { ...small(), byModifier: { open: "right" } }, /byModifier.*"open"/],
+    ["modifier parts without a group", { ...small(), byModifier: { open: [] } }, /byModifier.*"open"/],
+    ["modifier parts in an unknown group", { ...small(), byModifier: { open: ["middle"] } }, /byModifier.*"middle"/],
+    ["modifier parts that are edges", { ...smallGrouped(), byModifier: { open: ["seam"] } }, /byModifier.*"seam"/],
+    ["modifier parts in a group every object has", { ...small(), byModifier: { open: ["constructor"] } }, /byModifier.*"constructor"/],
   ])("throws a readable error for %s", (_name, value, message) => {
     expect(() => parseBuild(value)).toThrow(message);
   });
@@ -265,5 +278,57 @@ describe("surface", () => {
       expect(new Set(found.map(({ vertex }) => place(positions, vertex))).size).toBe(corners);
       expect(found.flatMap((corner) => corner.faces)).toHaveLength(faces.length * 4);
     }
+  });
+});
+
+describe("modifierFaces", () => {
+  it("gives the faces a modifier makes in a shape, and none where the build says nothing", () => {
+    expect(modifierFaces(smallMirrored(), "open")).toEqual(new Set([1]));
+    expect(modifierFaces(smallMirrored(), "folded")).toEqual(new Set());
+    expect(modifierFaces(small(), "open")).toEqual(new Set());
+    expect(modifierFaces(small(), "constructor")).toEqual(new Set());
+  });
+});
+
+describe("surface without some faces", () => {
+  const build = small();
+  const { open } = build.shapes;
+
+  it("leaves out their edges and corners, but not the ones they share with other faces", () => {
+    const { faces, sides, corners } = surface(build, open, new Set([1]));
+    expect(faces).toEqual([0]);
+    expect(sides.map(({ edge }) => edge)).toEqual([[0, 1], [1, 2], [2, 3], [3, 0]]);
+    expect(sides.every((side) => side.faces.join() === "0")).toBe(true);
+    expect(corners.map(({ vertex }) => vertex)).toEqual([0, 1, 2, 3]);
+    expect(corners.every((corner) => corner.faces.join() === "0")).toBe(true);
+  });
+
+  it("is the whole surface when nothing is left out", () => {
+    expect(surface(build, open, new Set())).toEqual(surface(build, open));
+  });
+});
+
+describe("edgeLines", () => {
+  const build = small();
+  const sides = edgeSides(build, build.shapes.open);
+  const none = new Set<number>();
+  const right = new Set([1]);
+  /** the edges that only the right square has */
+  const outer = [[1, 4], [4, 5], [5, 2]];
+  const all = sides.map(({ edge }) => edge);
+  const rest = all.filter(([a, b]) => !outer.some(([c, d]) => a === c && b === d));
+
+  it("draws every edge when no face is plain", () => {
+    expect(edgeLines(sides, none, none)).toEqual({ steady: all, leaving: [], arriving: [] });
+  });
+
+  it("draws no line that only plain faces have, and keeps the one where they meet another face", () => {
+    expect(rest).toHaveLength(4);
+    expect(edgeLines(sides, right, right)).toEqual({ steady: rest, leaving: [], arriving: [] });
+  });
+
+  it("names the lines that go and the ones that come on the way from one look to another", () => {
+    expect(edgeLines(sides, none, right)).toEqual({ steady: rest, leaving: outer, arriving: [] });
+    expect(edgeLines(sides, right, none)).toEqual({ steady: rest, leaving: [], arriving: outer });
   });
 });

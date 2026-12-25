@@ -156,6 +156,7 @@ Blender coordinates, in metres:
 - `vertexGroups` is optional and maps a name to vertex numbers: `{ "tip": [12] }`.
 - For a bevel, make one edge group of every edge of the finished strip's faces: the long sides, the ends and any edges between segments. In the shape before the bevel it shows as the original edge, and after it as the selected strip, without changing `select`. One long side alone stays a line, and the strip's faces show nothing before the bevel.
 - Edge and vertex groups may overlap and don't have to cover the mesh. A name is used only once among the three kinds, because a lesson names a group without saying its kind. In a shape where a part is folded, its edges and vertices are found where they lie.
+- `byModifier` is optional and maps the name of a shape to the groups of faces that a modifier makes in it: `{ "mirrored": ["copy_grip"] }`. They are faces like the others, with their own vertices, so they fold and blend the same way. In an Edit Mode step the viewer draws them as Blender does: shaded, without lines or points, and never orange. An edge they share with the learner's mesh keeps its line. In Object Mode they look like the rest. A step or an action can't `select` them in that shape. A shape that is not named has them as mesh, so the same faces become selectable in the shape after Apply. A lesson without modifiers has no such key.
 
 The groups of 2-03, all named from the finished bench:
 
@@ -171,13 +172,13 @@ The groups of 2-03, all named from the finished bench:
 
 The solution script proves that each shape draws exactly the faces Blender builds for it (30, 46 and 54), that every face is in one group, and that two exports give the same bytes. `npm run sync` runs `validateBuild` on the file, and the site reads it with `web/src/lib/build.ts`, whose `parseBuild` checks the same rules in the browser. Change both together. `validateLessonBuild` checks that the shapes and groups a lesson names are there and that the select mode can hold them.
 
-`export_build` in `solutions/common.py` takes the edge and vertex groups as numbers of the mesh it exports, and sorts them. The solution script proves each one with `assert_group_selected`: it selects the parts on Blender's own model of a shape, the way the lesson says, and the group must be exactly that selection. Prove a group on a shape where its parts are unfolded, and a group that is selected before a bevel on the folded shape too, because only that one has the edge the learner clicks. `extension/tests/test_export_build.py` tests both functions.
+`export_build` in `solutions/common.py` takes the edge and vertex groups as numbers of the mesh it exports, and sorts them. The solution script proves each one with `assert_group_selected`: it selects the parts on Blender's own model of a shape, the way the lesson says, and the group must be exactly that selection. Prove a group on a shape where its parts are unfolded, and a group that is selected before a bevel on the folded shape too, because only that one has the edge the learner clicks. `by_modifier` takes shape names and group names, and `assert_modifier_faces` proves each shape: the faces Blender shows of the object and that are not in its mesh must be exactly the ones the build names. `extension/tests/test_export_build.py` tests all three functions.
 
 ## The viewer
 
 `web/src/components/viewport/` draws `build.json` the way Blender draws a mesh:
 
-- `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
+- `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The model keeps two surfaces: everything that is drawn, and that without what a modifier makes, which is what Edit Mode puts lines, points and a selection on. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
 - `Viewport.tsx` downloads the build and places the numbers. On the picture it only has the mode and, once the learner has turned the model, a button to reset the view. The padding of the scene's element is room for those two, which the model stays out of.
 - `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.

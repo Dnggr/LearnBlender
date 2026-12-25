@@ -268,6 +268,20 @@ export function validateBuild(build) {
   for (const [name, keys] of kinds) {
     if (keys.length > 1) problems.push(`the name "${name}" is in ${keys.join(" and ")}, but a name can be used only once`);
   }
+
+  if (build.byModifier !== undefined && !isObject(build.byModifier)) problems.push("byModifier must be an object of lists, by shape name");
+  for (const [shape, made] of namedGroups("byModifier")) {
+    const where = `byModifier.${shape}`;
+    if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
+      problems.push(`${where} is for a shape that build.json does not have`);
+    } else if (!Array.isArray(made) || made.length === 0) {
+      problems.push(`${where} must be a non-empty list of groups of faces`);
+    } else {
+      for (const name of made.filter((name) => !isText(name) || !isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
+        problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+    }
+  }
   return problems;
 }
 
@@ -298,6 +312,13 @@ export function validateLessonBuild(lesson, build) {
     requireGroups(names, where, (kind) =>
       kind !== "groups" && !GROUP_MODES[kind].includes(selectMode) && `needs selectMode ${GROUP_MODES[kind].join(" or ")}`);
   };
+  /** What a modifier makes is shown, but it is no mesh that a click could select. */
+  const refuseMade = (names, where, model) => {
+    const made = Object.hasOwn(build.byModifier ?? {}, model) ? build.byModifier[model] : [];
+    for (const name of (Array.isArray(names) ? names : []).filter((name) => made.includes(name))) {
+      problems.push(`${where} names the group ${JSON.stringify(name)}, which a modifier makes in the shape ${JSON.stringify(model)}, so it can't be selected`);
+    }
+  };
   // Without one a step looks like vertex mode, so a lesson that uses select modes gives one everywhere.
   const actions = lesson.hotspots.flatMap((hotspot) => hotspot.make ?? []);
   const usesSelectModes = [...lesson.steps, ...actions].some((shown) => shown.selectMode !== undefined);
@@ -313,7 +334,10 @@ export function validateLessonBuild(lesson, build) {
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
     if (step.select === undefined) continue;
     if (step.mode === "object") problems.push(`${where}select has no meaning in Object Mode`);
-    else requireSelection(step.select, `${where}select`, step.selectMode);
+    else {
+      requireSelection(step.select, `${where}select`, step.selectMode);
+      refuseMade(step.select, `${where}select`, step.model);
+    }
   }
   for (const hotspot of lesson.hotspots) {
     const where = `hotspot "${hotspot.id}": `;
@@ -322,10 +346,16 @@ export function validateLessonBuild(lesson, build) {
     // As in `buildTimeline`: what an action leaves out carries over.
     let mode = "object";
     let selectMode;
+    let model = lesson.steps[0].model;
+    let select = [];
     let toldMissing = false;
     (hotspot.make ?? []).forEach((action, index) => {
       mode = action.mode ?? mode;
       selectMode = action.selectMode ?? selectMode;
+      model = action.model ?? model;
+      select = action.select ?? select;
+      // A selection that is kept may not turn into a modifier's part in another shape either.
+      if (action.model !== undefined || action.select !== undefined) refuseMade(select, `${where}make[${index}].select`, model);
       if (action.selectMode !== undefined && mode === "object") problems.push(`${where}make[${index}].selectMode has no meaning in Object Mode`);
       if (usesSelectModes && selectMode === undefined && mode === "edit" && !toldMissing) {
         problems.push(`${where}make[${index}].${missing}`);
