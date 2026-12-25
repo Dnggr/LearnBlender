@@ -847,6 +847,8 @@ KEYS = (
     ("Mesh", "TWO", "mesh.select_mode", {"type": "EDGE"}),
     ("Mesh", "Ctrl R", "mesh.loopcut_slide", {"TRANSFORM_OT_edge_slide": [("release_confirm", False)]}),
     ("Mesh", "X", "wm.call_menu", {"name": "VIEW3D_MT_edit_mesh_delete"}),
+    ("Mesh", "Alt LEFTMOUSE", "mesh.loop_select", {}),
+    ("3D View", "MIDDLEMOUSE", "view3d.rotate", {}),
     ("3D View", "Ctrl NUMPAD_1", "view3d.view_axis", {"type": "BACK"}),
     ("3D View", "NUMPAD_PERIOD", "view3d.view_selected", {}),
     ("3D View Generic", "N", "wm.context_toggle", {"data_path": "space_data.show_region_ui"}),
@@ -930,6 +932,13 @@ def prove_keys():
         expect(f"the name of {operator}", getattr(getattr(bpy.ops, module), function).get_rna_type().name, name)
     kinds = {item.identifier: item.name for item in bpy.types.Modifier.bl_rna.properties["type"].enum_items}
     expect("the name of the modifier in the Add Modifier menu", kinds["SUBSURF"], "Subdivision Surface")
+    # The icons in the top row of a modifier's panel, which the checker's messages name, and the tab of the wrench.
+    switches = bpy.types.Modifier.bl_rna.properties
+    expect("the names of the switches of a modifier", [switches[key].name for key in ("show_viewport", "show_in_editmode")], ["Realtime", "Edit Mode"])
+    kinds = {item.identifier: item.name for item in bpy.types.SubsurfModifier.bl_rna.properties["subdivision_type"].enum_items}
+    expect("the two kinds of subdivision", kinds, {"CATMULL_CLARK": "Catmull-Clark", "SIMPLE": "Simple"})
+    tabs = {item.identifier: item.name for item in bpy.types.SpaceProperties.bl_rna.properties["context"].enum_items}
+    expect("the name of the tab with the modifiers", tabs["MODIFIER"], "Modifiers")
     # The list of texts that Blender gives its translators has every word of its interface.
     texts = Path(bpy.utils.system_resource("DATAFILES")) / "locale" / "es" / "LC_MESSAGES" / "blender.mo"
     listed = texts.read_bytes()

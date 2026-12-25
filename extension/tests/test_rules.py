@@ -124,6 +124,11 @@ class RuleTests(unittest.TestCase):
                 "no_loose_parts": rules.no_loose_parts,
                 "corners_in_place": rules.corners_in_place,
                 "narrow_rings": rules.narrow_rings,
+                "subdivision_modifier": rules.subdivision_modifier,
+                "shaded_smooth": rules.shaded_smooth,
+                "faces_at_most": rules.faces_at_most,
+                "tight_ends": rules.tight_ends,
+                "round_sides": rules.round_sides,
             },
         )
 
