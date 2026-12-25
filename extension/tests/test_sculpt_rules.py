@@ -105,6 +105,21 @@ class SculptRules(unittest.TestCase):
         bpy.context.view_layer.update()
         self.assertEqual(rules.proportion(bpy.context, CLAY, "x", "z", 1.2, 2), rules.OK)
 
+    def test_even_faces_wants_what_remesh_makes(self):
+        obj = clay()
+        # A UV Sphere has thin faces at its poles, and that is not one edge in ten that is too long.
+        bpy.context.view_layer.objects.active = obj
+        obj.data.remesh_voxel_size = 0.1
+        bpy.ops.object.voxel_remesh()
+        self.assertEqual(rules.even_faces(bpy.context, CLAY, 0.05), rules.OK)
+        ok, detail = rules.even_faces(bpy.context, CLAY, 0.02)
+        self.assertFalse(ok)
+        self.assertRegex(detail, r"^An edge is \d\.\d% of the whole length, needs at most 2\.0%$")
+
+    def test_even_faces_sees_a_part_that_was_pulled(self):
+        clay(lambda x, y, z: (x * 4 if x > 0.3 else x, y, z))
+        self.assertEqual(rules.even_faces(bpy.context, CLAY, 0.5), (False, "Some faces are much larger than the others"))
+
     def test_all_of_them_work_in_sculpt_mode_and_edit_mode(self):
         obj = clay(nose(0.5))
         bpy.context.view_layer.objects.active = obj

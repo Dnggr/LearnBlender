@@ -208,6 +208,7 @@ class RuleTests(unittest.TestCase):
                 "relief": rules.relief,
                 "symmetric": rules.symmetric,
                 "proportion": rules.proportion,
+                "even_faces": rules.even_faces,
             },
         )
 

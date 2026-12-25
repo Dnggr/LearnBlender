@@ -124,6 +124,9 @@ export function validateLesson(lesson) {
   if (lesson.exerciseContinues !== undefined && (lesson.exerciseContinues !== true || lesson.starter === undefined)) {
     problems.push("exerciseContinues must be true, in a lesson with a starter, or left out");
   }
+  if (lesson.exerciseFromNothing !== undefined && (lesson.exerciseFromNothing !== true || lesson.starter === undefined || lesson.exerciseContinues !== undefined)) {
+    problems.push("exerciseFromNothing must be true, in a lesson with a starter and without exerciseContinues, or left out");
+  }
   if (lesson.exerciseModel !== undefined) requireModel(lesson.exerciseModel, "exerciseModel");
 
   const steps = requireList("steps");

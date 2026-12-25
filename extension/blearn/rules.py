@@ -5637,3 +5637,28 @@ def proportion(context, name: str, of: str, to: str, at_least: float, at_most: f
 
 
 RULES |= {"relief": relief, "symmetric": symmetric, "proportion": proportion}
+
+
+def even_faces(context, name: str, size: float) -> Result:
+    """The faces must be small and all of about one size, as Remesh leaves them.
+
+    `size` is how long an edge in the middle of the list may be, as a share of the largest size of the object. One edge
+    in ten may be longer than twice that middle one.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        lengths = sorted((obj.matrix_world.to_3x3() @ (edge.verts[1].co - edge.verts[0].co)).length for edge in bm.edges)
+        _tree, low, high = _world_tree(obj, bm)
+    middle, long = lengths[len(lengths) // 2], lengths[len(lengths) * 9 // 10]
+    largest = max(high - low)
+    if largest < 1e-6 or middle < 1e-9:
+        return False, f'"{name}" has faces without a size'
+    if middle > size * largest * 1.02:
+        return False, f"An edge is {_percent(middle / largest)} of the whole length, needs at most {_percent(size)}"
+    if long > 2 * middle:
+        return False, "Some faces are much larger than the others"
+    return OK
+
+
+RULES |= {"even_faces": even_faces}

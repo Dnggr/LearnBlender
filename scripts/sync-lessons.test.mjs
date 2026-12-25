@@ -189,6 +189,15 @@ test("validateLesson accepts a model for the exercise, or none", () => {
   assert.deepEqual(validateLesson(lesson), []);
 });
 
+test("validateLesson accepts exerciseFromNothing only as true, in a lesson with a starter that the exercise leaves out", () => {
+  assert.deepEqual(validateLesson({ ...realLesson(), exerciseFromNothing: true }), []);
+  const without = realLesson();
+  delete without.starter;
+  for (const lesson of [{ ...realLesson(), exerciseFromNothing: false }, { ...without, exerciseFromNothing: true }, { ...realLesson(), exerciseContinues: true, exerciseFromNothing: true }]) {
+    assert.match(validateLesson(lesson)[0], /^exerciseFromNothing must be true/);
+  }
+});
+
 test("validateLesson accepts exerciseContinues only as true, in a lesson with a starter", () => {
   assert.deepEqual(validateLesson({ ...realLesson(), exerciseContinues: true }), []);
   const { starter, ...without } = realLesson();

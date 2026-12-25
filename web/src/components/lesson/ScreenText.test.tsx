@@ -45,7 +45,7 @@ const SHOWN = {
 };
 // A `render` shows where the model does, and its label is the text of the picture there.
 const NOT_TEXT = {
-  lesson: ["id", "level", "order", "exerciseModel", "exerciseRender", "exerciseContinues"],
+  lesson: ["id", "level", "order", "exerciseModel", "exerciseRender", "exerciseContinues", "exerciseFromNothing"],
   goal: ["model", "render"],
   step: ["render", "id", "model", "mode", "selectMode", "select", "active", "view", "closeup"],
   hotspot: ["id", "at", "also", "models", "faces", "step"],
@@ -107,7 +107,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     const html = htmlOf(lesson, find("exercise"));
     shows(html, [lesson.exercise, ...lesson.checks.map(({ label }) => label), ...lesson.hints, "Check my work", "Send to site"]);
     // A lesson that starts from Blender's own new file has no starter to load.
-    if (lesson.starter) shows(html, ["Load starter file"]);
+    if (lesson.starter && !lesson.exerciseFromNothing) shows(html, ["Load starter file"]);
     else expect(words(html)).not.toContain("Load starter file");
     expect(html).toContain('href="/extension"');
     expect(html).toContain(`href="${lesson.manual}"`);
@@ -117,7 +117,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     const page = words(htmlOf(lesson, find("exercise")));
     // An exercise that continues is about a model that came with the starter of the steps.
     expect(page.includes("don't load the starter again")).toBe(lesson.exerciseContinues === true);
-    expect(page.includes("Get the starter")).toBe(lesson.starter !== undefined && !lesson.exerciseContinues);
+    expect(page.includes("Get the starter")).toBe(lesson.starter !== undefined && !lesson.exerciseContinues && !lesson.exerciseFromNothing);
   });
 
   it("asks what no check can see, only where the lesson has questions for it", () => {

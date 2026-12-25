@@ -89,6 +89,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - `selfCheck` is optional and has 4 or 5 yes/no questions about how the exercise looks, which no check can measure: `{ "ask": "…?", "fix": "what to do after a No" }`. The site shows them under the hints (`SelfCheck.tsx`). The learner pastes or picks a picture of their own work and sees it beside the model of the lesson. The picture stays in the browser, and the answers are not kept.
 - `starter` is a file name inside `lessons/assets/<id>/`.
 - `exerciseContinues: true` says that the exercise goes on in the file of the steps, on a model that came with the starter. Your turn then says not to load the starter again, because a second one gets names such as `Crate.001`, which the checks don't look at. Leave it out when the exercise starts in a new file. The extension ignores it.
+- `exerciseFromNothing: true` says that the exercise starts from an empty file, in a lesson whose steps have a starter. Your turn then doesn't mention the starter.
 
 ## Table and bench geometry for 2-03
 
@@ -282,6 +283,9 @@ Blender coordinates, in metres:
 - `add_ball` makes the clay of the starter: a ball of even squares, with no poles where the faces get thin.
 - `relief` looks for a bump or a dent. It sends lines at a place on the model from the front, the back or a side, and compares how far the surface lies there with the places round it. All its sizes are shares of the height of the model, and it measures from the origin, which is where Symmetry has its mirror. A plain ball has a small bump everywhere and no dent anywhere.
 - `symmetric` looks for the nearest surface at the mirrored place of each point, so the two sides need no equal faces. `proportion` compares two sizes of the object.
+- `even_faces` measures the edges: the middle one of the sorted list must be short, and nine in ten at most twice as long. That is what Remesh leaves. `no_intersecting_faces` is not used for a remeshed skin. Seen in 5.2.6: Remesh itself leaves a few crossings of some millimeters where a crease is tight.
+- Blender 5.2.6 without a window crashes on Remesh in Sculpt Mode, so `even_skin` runs the same operator in Object Mode.
+- `Layers` in `sculpting.py` puts meshes with nothing in common in one build, such as the parts before Remesh and the skin after it. A shape folds the layers it doesn't have into one point. `between` has a stop where both are full size and one is just inside the other, so one grows and the other shrinks where nobody sees it.
 - No rule can tell whether a face is good. The checks say only that its parts are there.
 - A sculpt has thousands of faces. The shapes are named in `clay` (see Build data), and a `build.json` of about 2000 faces and nine shapes has 420 kB, about 100 kB as it is sent.
 - `web/src/components/viewport/model.ts` works out every frame of an animation again. It fills typed arrays for that. Measured in Node on the head of 5-01: 8 ms for a frame. `movedEdges` compares each edge with each line, so it first looks at the box round the line.

@@ -110,6 +110,8 @@ export interface Lesson {
   starter?: string;
   /** the exercise goes on in the file of the steps, with a model that the starter brought, so nobody loads it twice */
   exerciseContinues?: true;
+  /** the exercise is built from an empty file, so the starter is only for the steps */
+  exerciseFromNothing?: true;
   checks: Check[];
   selfCheck?: SelfQuestion[];
   hints: string[];

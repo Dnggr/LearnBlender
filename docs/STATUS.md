@@ -67,9 +67,9 @@ Text and checkers:
 
 ## On branch `claude/peaceful-tesla-30c405`, not on main yet
 
-Made on 2026-12-25, on top of the work above. 67 root tests, 924 web tests and 762 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
+Made on 2026-12-25, on top of the work above. 68 root tests, 941 web tests and 764 extension tests on Blender 5.2.6 pass, and lint and the type check are clean.
 
-Lessons (29 in all now; levels 1 to 4 are complete, level 5 is begun):
+Lessons (30 in all now; levels 1 to 4 are complete, level 5 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -80,6 +80,7 @@ Lessons (29 in all now; levels 1 to 4 are complete, level 5 is begun):
 - [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
 - [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 11 steps, 22 checks
 - [x] Lesson 5-01, sculpt brushes: a head from clay, 13 steps, 9 checks
+- [x] Lesson 5-02, Remesh: a duck from six parts, 11 steps, 6 checks
 
 Viewer:
 
@@ -332,5 +333,12 @@ Lesson 5-01, sculpt brushes. No stroke could be tried, because Blender needs a w
 - [ ] The X beside the butterfly is at the top right of the viewport in Sculpt Mode, and Symmetrize is behind the small arrow next to it
 - [ ] The ball has enough faces for the mouth. If not, `CUTS` in the solution script must go up
 - [ ] A goblin sculpted by hand passes 9 of 9. If a check is too strict, change its `by` in the lesson
+
+Lesson 5-02, Remesh:
+
+- [ ] Remesh is at the top right of the viewport in Sculpt Mode, and its panel has Voxel Size and the Remesh button
+- [ ] Ctrl + R in Sculpt Mode remeshes at once, and Ctrl + Z takes it back
+- [ ] Tab in Sculpt Mode opens Edit Mode, and Tab again goes back to Sculpt Mode and not to Object Mode
+- [ ] A cactus made by hand from UV Spheres passes 6 of 6
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

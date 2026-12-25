@@ -30,7 +30,8 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
     asked.current = true;
     onShowHint();
   };
-  const { exercise, exerciseContinues, starter, checks, selfCheck, hints, manual } = lesson;
+  const { exercise, exerciseContinues, exerciseFromNothing, checks, selfCheck, hints, manual } = lesson;
+  const starter = exerciseFromNothing ? undefined : lesson.starter;
   return (
     <>
       <ScreenTitle>Your turn</ScreenTitle>

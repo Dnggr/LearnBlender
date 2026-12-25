@@ -533,7 +533,8 @@ Tested:
 **Built**
 
 - Lesson 5-01, sculpt brushes: a head from a ball of clay. The exercise is a goblin.
-- Three rules: `relief` (a bump or a dent somewhere on the model), `symmetric` and `proportion`.
+- Lesson 5-02, Remesh: a duck from six parts. The exercise is a cactus, from an empty file.
+- Four rules: `even_faces` (what Remesh leaves), `relief` (a bump or a dent somewhere on the model), `symmetric` and `proportion`.
 - `solutions/sculpting.py`, brush strokes for a script.
 - The viewer has Sculpt Mode, and shows a dense mesh without its lines (`clay` in `build.json`).
 - The viewer does far less work for each frame.

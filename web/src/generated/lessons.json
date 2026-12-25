@@ -29858,5 +29858,353 @@
         "a": "At half of its height"
       }
     ]
+  },
+  {
+    "id": "5-02-remesh",
+    "level": 5,
+    "order": 2,
+    "title": "Remesh: many parts, one skin",
+    "manual": "https://docs.blender.org/manual/en/5.2/sculpt_paint/sculpting/tool_settings/remesh.html",
+    "why": "This is how most characters begin: balls for the head, the body and the arms, pushed into each other and melted together. You get the big shape in five minutes, and then you sculpt on one clean skin.",
+    "goal": {
+      "model": "soft",
+      "caption": "A duck from six parts, melted into one skin."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "A ball can only become so many things. Pull a long neck out of it and its faces get long and thin. So sculptors build from parts and melt them into one. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "parts",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Click the body, then the head. They are two objects that run through each other. Where they meet, there is no neck, only a hard line. A brush can't make it smooth, because the two surfaces don't know about each other.",
+        "model": "parts",
+        "mode": "object",
+        "active": "head",
+        "select": [
+          "head"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Press A to select all parts. Then hold Shift and click the body once more. The body is now the active object, with the lighter line. Press Ctrl + J. The six parts are one object, but it still has six skins inside each other.",
+        "key": "Ctrl + J",
+        "menu": "Object > Join",
+        "model": "parts",
+        "mode": "object",
+        "active": "body",
+        "select": [
+          "body",
+          "head",
+          "beak",
+          "tail",
+          "wing_l",
+          "wing_r"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Press F2, type Duck and press Enter. Then press Ctrl + Tab and choose Sculpt Mode.",
+        "key": "F2, Ctrl + Tab",
+        "menu": "Mode menu > Sculpt Mode",
+        "model": "parts",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s5",
+        "text": "Click Remesh at the top right of the viewport. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be. Press the Remesh button below it. Or press Ctrl + R, which does the same.",
+        "key": "Ctrl + R",
+        "menu": "Remesh > Remesh",
+        "model": "coarse",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s6",
+        "text": "Now it is one skin, and what was inside is gone. But the beak is a lump. Each face is 10 cm wide, so nothing smaller than that can stay. Press Ctrl + Z to go back. A coarse mesh can't get its details back by itself.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "coarse",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s7",
+        "text": "Set Voxel Size to 0.05 and press Ctrl + R again. Now the beak keeps its form. Half the size gives four times as many faces. So never type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+        "key": "Ctrl + R",
+        "menu": "Remesh > Remesh",
+        "model": "skin",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s8",
+        "text": "Look at the new mesh. Press Tab for Edit Mode. All faces are squares of about the same size, on the whole duck. That is what clay needs. Press Tab again to go back to Sculpt Mode.",
+        "key": "Tab",
+        "menu": "Mode menu > Edit Mode",
+        "model": "skin",
+        "mode": "edit",
+        "selectMode": "edge"
+      },
+      {
+        "id": "s9",
+        "text": "Now a brush can go over the neck. Hold Shift and draw where the head meets the body, until the hard line is a soft bend. Do the same at the wings and at the tail.",
+        "key": "Shift",
+        "model": "soft",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s10",
+        "text": "From now on, use Ctrl + R again and again while you sculpt. Pull a long tail with the Grab brush, and its faces get long. Press Ctrl + R, and they are even again. Start with a large Voxel Size, and make it smaller only when you need finer parts.",
+        "key": "Ctrl + R",
+        "menu": "Remesh > Remesh",
+        "model": "soft",
+        "mode": "sculpt"
+      },
+      {
+        "id": "s11",
+        "text": "Press Ctrl + Tab and choose Object Mode. The duck is one closed skin. It is good clay, but it has far too many faces for a game. That is what lesson 5-04 is for.",
+        "key": "Ctrl + Tab",
+        "menu": "Mode menu > Object Mode",
+        "model": "soft",
+        "mode": "object",
+        "active": "skin",
+        "select": [
+          "skin"
+        ]
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "neck",
+        "label": "Neck",
+        "at": [
+          0.176,
+          -0.4039,
+          0.7985
+        ],
+        "models": [
+          "parts",
+          "coarse",
+          "skin",
+          "soft"
+        ],
+        "faces": [
+          "skin"
+        ],
+        "make": [
+          {
+            "text": "Join all parts.",
+            "keys": [
+              "Ctrl",
+              "J"
+            ],
+            "model": "parts",
+            "mode": "object",
+            "select": [
+              "body",
+              "head",
+              "beak",
+              "tail",
+              "wing_l",
+              "wing_r"
+            ],
+            "active": "body"
+          },
+          {
+            "text": "Remesh with a Voxel Size of 0.05.",
+            "keys": [
+              "Ctrl",
+              "R"
+            ],
+            "model": "skin",
+            "mode": "sculpt",
+            "select": [],
+            "main": true
+          },
+          {
+            "text": "Hold Shift and draw over the hard line.",
+            "keys": [
+              "Shift"
+            ],
+            "model": "soft",
+            "mode": "sculpt"
+          }
+        ],
+        "how": "Remesh fills the model with small cubes, as if you built it from blocks, and lays a new skin over them. It keeps only the outside. So two parts that touch become one, and what was inside is gone.",
+        "key": "Ctrl + R",
+        "step": "s7"
+      },
+      {
+        "id": "beak",
+        "label": "Beak",
+        "at": [
+          0,
+          -0.6965,
+          0.9456
+        ],
+        "models": [
+          "parts",
+          "skin",
+          "soft"
+        ],
+        "faces": [
+          "skin"
+        ],
+        "make": [
+          {
+            "text": "Voxel Size 0.1: the beak is a lump.",
+            "keys": [
+              "Ctrl",
+              "R"
+            ],
+            "model": "coarse",
+            "mode": "sculpt"
+          },
+          {
+            "text": "Go back, then Voxel Size 0.05: the beak stays.",
+            "keys": [
+              "Ctrl",
+              "R"
+            ],
+            "model": "skin",
+            "mode": "sculpt",
+            "main": true
+          }
+        ],
+        "how": "A part must be at least two or three voxels thick, or it breaks. If the thinnest part of your model is 10 cm, use a Voxel Size of 3 to 5 cm.",
+        "step": "s7"
+      },
+      {
+        "id": "wing",
+        "label": "Wing",
+        "at": [
+          0.4368,
+          0.1493,
+          0.5
+        ],
+        "models": [
+          "parts",
+          "coarse",
+          "skin",
+          "soft"
+        ],
+        "faces": [
+          "skin"
+        ],
+        "how": "Push each part a little into the other before you remesh. If they only touch, or if there is a gap, they stay two pieces, also after Remesh."
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Remesh does nothing, or a message says that it can't run.",
+        "fix": "Remesh works on one object. Join the parts first with Ctrl + J. It also refuses an object with a Multiresolution modifier."
+      },
+      {
+        "problem": "Thin parts are gone or full of holes.",
+        "fix": "They are thinner than the voxels. Press Ctrl + Z, make Voxel Size smaller, or make the part thicker before you remesh."
+      },
+      {
+        "problem": "Blender stops and does not answer.",
+        "fix": "Voxel Size is too small for the size of the model. Wait, then press Ctrl + Z. If it doesn't come back, close Blender. Save before you try small numbers."
+      },
+      {
+        "problem": "Ctrl + J changed nothing.",
+        "fix": "It needs two or more selected objects, and one of them must be the active one. Press A, then hold Shift and click the body."
+      },
+      {
+        "problem": "The new faces are much too large or too small, although Voxel Size looks right.",
+        "fix": "The object has a scale of its own, and Voxel Size counts before that scale. In Object Mode, press Ctrl + A and choose Scale. Then remesh again."
+      },
+      {
+        "problem": "The colors or the UV map are gone after Remesh.",
+        "fix": "The skin is new, so the UV map is gone for good. Sculpt first, and make UVs and textures at the end."
+      }
+    ],
+    "exercise": "Now make a cactus for a desert level. Start with a new file and delete the cube. Build it from at least five parts: a trunk, and for each of the two arms one part that goes out and one that goes up. Press Shift + A, choose Mesh and take a UV Sphere for each part. Stretch each one with S and an axis, and push it into its neighbor. One arm goes to the left and one to the right, as you see them with Numpad 1. Then make one object of it, named Cactus, with one closed skin and small, even faces. Its scale is applied. How high it is and how the arms bend is up to you.",
+    "exerciseFromNothing": true,
+    "exerciseModel": "cactus",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Cactus exists",
+        "name": "Cactus",
+        "mesh": true,
+        "shown": true,
+        "hint": "Go to Object Mode, click the cactus and press F2. Type Cactus and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "The scale is applied",
+        "name": "Cactus",
+        "hint": "In Object Mode, press Ctrl + A and choose Scale. Then remesh once more, because Voxel Size counts without the scale."
+      },
+      {
+        "rule": "one_piece",
+        "label": "The cactus is one skin",
+        "name": "Cactus",
+        "hint": "Select all parts, press Ctrl + J, go to Sculpt Mode and press Ctrl + R. If a part is still loose, it does not touch the others. Press Ctrl + Z until the parts are single again, and push it further in."
+      },
+      {
+        "rule": "no_holes",
+        "label": "The skin is closed",
+        "name": "Cactus",
+        "hint": "Remesh closes the skin by itself. If there is a hole, a part was thinner than the voxels. Make Voxel Size smaller and remesh again."
+      },
+      {
+        "rule": "even_faces",
+        "label": "The faces are small and even",
+        "name": "Cactus",
+        "size": 0.04,
+        "hint": "Make Voxel Size smaller and press Ctrl + R. For a cactus of 1.6 m, 0.06 is good. If you pulled a part after the last Remesh, press Ctrl + R once more."
+      },
+      {
+        "rule": "proportion",
+        "label": "It has an arm on both sides, so it is wider than it is deep",
+        "name": "Cactus",
+        "of": "x",
+        "to": "y",
+        "at_least": 1.6,
+        "at_most": 6,
+        "hint": "Put one arm on the left and one on the right, as you see them with Numpad 1. Each arm must stick out clearly."
+      }
+    ],
+    "hints": [
+      "Do it in this order: all parts, then Ctrl + J, then the scale, then Remesh. After Remesh you can't move a single part any more, so look at the shape from all sides before.",
+      "For a part, press Shift + A, then Mesh, then UV Sphere. Press S, then Z, to make it long, and S, then Shift + Z, to make it thin. An arm is one ball that lies and one that stands, and their ends must run into each other. Shift + D makes a copy for the other side.",
+      "Make the trunk 1.6 m high. Add both arms, each from two balls. Press A, then hold Shift and click the trunk, and press Ctrl + J. Press Ctrl + A and choose Scale. Press F2 and type Cactus. Press Ctrl + Tab and choose Sculpt Mode. Click Remesh at the top right, set Voxel Size to 0.06 and press the Remesh button. Hold Shift and smooth the places where the arms begin. Go back to Object Mode and check."
+    ],
+    "cards": [
+      {
+        "q": "Which keys join all selected objects into one?",
+        "a": "Ctrl + J"
+      },
+      {
+        "q": "What does Remesh do with parts that run through each other?",
+        "a": "It lays one new skin over all of them and throws away the inside"
+      },
+      {
+        "q": "Which keys remesh in Sculpt Mode?",
+        "a": "Ctrl + R"
+      },
+      {
+        "q": "What does Voxel Size set?",
+        "a": "How large each new face is. Smaller gives more detail and more faces"
+      },
+      {
+        "q": "What happens to the number of faces when you halve Voxel Size?",
+        "a": "There are about four times as many"
+      },
+      {
+        "q": "What do you do before Remesh when an object was scaled in Object Mode?",
+        "a": "Ctrl + A, then Scale"
+      },
+      {
+        "q": "When do you remesh again?",
+        "a": "Each time a long pull made the faces long and thin"
+      }
+    ]
   }
 ]

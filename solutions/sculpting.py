@@ -124,3 +124,55 @@ def add_ball(name: str, cuts: int, radius: float = 0.5, middle=(0, 0, 0.6)):
     bpy.context.scene.collection.objects.link(obj)
     bpy.context.view_layer.update()
     return obj
+
+
+def even_skin(obj, voxel: float):
+    """Remesh with this Voxel Size, as Ctrl + R does it in Sculpt Mode.
+
+    It runs in Object Mode, because Blender 5.2.6 crashes on it in Sculpt Mode when it has no window. The operator is
+    the same one.
+    """
+    for other in bpy.context.scene.objects:
+        other.select_set(other is obj)
+    bpy.context.view_layer.objects.active = obj
+    obj.data.remesh_voxel_size = voxel
+    if bpy.ops.object.voxel_remesh() != {"FINISHED"}:
+        raise RuntimeError("Remesh did not run")
+    return obj
+
+
+class Layers:
+    """Meshes with nothing in common in one build, such as the parts before Remesh and the skin after it.
+
+    The site needs the same faces in every shape. So each mesh is a layer, and a shape folds the layers it doesn't have
+    into one point, `core`, where they have no area.
+    """
+
+    def __init__(self, core=(0.0, 0.0, 0.5)):
+        self.core, self.sizes, self.places, self.faces, self.groups = np.array(core), {}, {}, [], {}
+
+    def add(self, layer: str, obj, groups: dict | None = None):
+        """`groups` names faces of the mesh. Without it all of them are the group `layer`."""
+        first, faces = sum(self.sizes.values()), len(self.faces)
+        points = np.array([tuple(obj.matrix_world @ vert.co) for vert in obj.data.vertices])
+        self.sizes[layer], self.places[layer] = len(points), points
+        self.faces += [[first + vert for vert in face.vertices] for face in obj.data.polygons]
+        for name, numbers in (groups or {layer: range(len(obj.data.polygons))}).items():
+            self.groups[name] = [faces + number for number in numbers]
+        return points
+
+    def shape(self, **layers):
+        """The layers of a shape: `True` for the points as they were added, or other points for it."""
+        rows = []
+        for layer, size in self.sizes.items():
+            points = layers.pop(layer, None)
+            points = self.places[layer] if points is True else points
+            rows.append(np.tile(self.core, (size, 1)) if points is None else np.array(points))
+        if layers:
+            raise ValueError(f"no layer {', '.join(layers)}")
+        return [tuple(float(value) for value in point) for point in np.concatenate(rows)]
+
+    def mesh(self):
+        mesh = bpy.data.meshes.new("Layers")
+        mesh.from_pydata(self.shape(**{layer: True for layer in self.sizes}), [], self.faces)
+        return mesh
