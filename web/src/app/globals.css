@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* A phone on its side: too low for a sheet, so the lesson's panel goes beside the picture. The same as in useArrangement.ts. */
+/* A phone on its side: too low for text under the picture, so it goes beside it. */
 @custom-variant beside (@media (width >= 35rem) and (width < 64rem) and (height < 30rem));
 
 /*
@@ -81,9 +81,7 @@ body {
   button,
   label,
   input,
-  [role="button"],
-  [role="tab"],
-  [role="radio"] {
+  [role="button"] {
     touch-action: manipulation;
   }
 }
@@ -149,16 +147,19 @@ button,
   background: var(--accent);
   color: #fff;
 }
-/* darker, because white on a lighter blue is hard to read */
-.btn-primary:hover:not(:disabled, [aria-disabled="true"]) {
-  background: color-mix(in srgb, var(--accent), black 14%);
-}
 .btn-ghost {
   background: var(--field);
   color: var(--fg);
 }
-.btn-ghost:hover:not(:disabled, [aria-disabled="true"]) {
-  background: color-mix(in srgb, var(--field), white 10%);
+/* Only for a mouse: on a phone the last button that was tapped would stay in this colour, and that is mostly Next. */
+@media (hover: hover) {
+  /* darker, because white on a lighter blue is hard to read */
+  .btn-primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--accent), black 14%);
+  }
+  .btn-ghost:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--field), white 10%);
+  }
 }
 
 /* a key of the keyboard */
@@ -175,50 +176,6 @@ button,
     font-family: var(--font-sans);
     font-weight: 600;
     text-align: center;
-  }
-}
-
-/*
- * The space the 3D viewer's tools take on its left edge. A button is 2.75rem with 0.125rem between them, and
- * there is 0.25rem around them, so n rows need 2.875n + 0.375 rem. There are 4 buttons, and 7 from 64rem wide.
- * All of it is in rem, as the buttons are, so it still fits when the browser's text size is changed.
- */
-.viewport-picture {
-  container: viewport / size;
-}
-.tools-room {
-  padding-left: 3.25rem;
-}
-@container viewport (height < 11.875rem) {
-  .tools-room {
-    padding-left: 6.125rem;
-  }
-}
-@container viewport (height < 6.125rem) {
-  .tools-room {
-    padding-left: 11.875rem;
-  }
-}
-@media (width >= 64rem) {
-  @container viewport (height < 20.5rem) {
-    .tools-room {
-      padding-left: 6.125rem;
-    }
-  }
-  @container viewport (height < 11.875rem) {
-    .tools-room {
-      padding-left: 9rem;
-    }
-  }
-  @container viewport (height < 9rem) {
-    .tools-room {
-      padding-left: 11.875rem;
-    }
-  }
-  @container viewport (height < 6.125rem) {
-    .tools-room {
-      padding-left: 20.5rem;
-    }
   }
 }
 

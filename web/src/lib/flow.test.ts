@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { labelOf, placeOf, screenAt, screensOf } from "./flow";
+import { LESSONS, type Lesson } from "./lessons";
+import { loadStep, STEP_STORE } from "./lessonStep";
+import { fakeStorage } from "./testStorage";
+
+const extrude = LESSONS.find((l) => l.id === "2-03-extrude")!;
+const kinds = (lesson: Lesson) => screensOf(lesson).map(({ kind }) => kind);
+
+describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the flow of %s", (_, lesson) => {
+  const screens = screensOf(lesson);
+
+  it("goes from start, through every step once and in order, to mistakes, exercise and review", () => {
+    expect(screens).toEqual([
+      { kind: "start" },
+      ...lesson.steps.map(({ id }, i) => ({ kind: "step", stepId: id, number: i + 1 })),
+      { kind: "mistakes" },
+      { kind: "exercise" },
+      { kind: "review" },
+    ]);
+  });
+
+  it("finds every screen again from its saved place", () => {
+    expect(screens.map((screen) => screenAt(screens, placeOf(screen)))).toEqual(screens.map((_, i) => i));
+  });
+
+  it("opens on the step that the screen before this one saved", () => {
+    lesson.steps.forEach(({ id }, i) => {
+      const storage = fakeStorage({ [STEP_STORE]: JSON.stringify({ [lesson.id]: id }) });
+      expect(screenAt(screens, loadStep(lesson.id, screens.map(placeOf), storage))).toBe(i + 1);
+    });
+  });
+});
+
+describe("screensOf", () => {
+  it("leaves out the screens a lesson has nothing for", () => {
+    expect(kinds({ ...extrude, mistakes: [], cards: [] })).toEqual(["start", ...extrude.steps.map(() => "step"), "exercise"]);
+    expect(kinds({ ...extrude, exercise: "", exerciseModel: undefined, checks: [], hints: [] })).not.toContain("exercise");
+  });
+
+  it("keeps the exercise when it has no model", () => {
+    expect(kinds({ ...extrude, exerciseModel: undefined })).toContain("exercise");
+  });
+});
+
+describe("screenAt", () => {
+  it("starts at the beginning without a saved place, or with one the lesson does not have", () => {
+    const screens = screensOf(extrude);
+    expect(screenAt(screens, null)).toBe(0);
+    expect(screenAt(screens, "s99")).toBe(0);
+    expect(screenAt(screensOf({ ...extrude, mistakes: [] }), "mistakes")).toBe(0);
+  });
+});
+
+describe("labelOf", () => {
+  it("names each screen", () => {
+    const screens = screensOf(extrude);
+    expect(labelOf(screens[5], screens)).toBe("Step 5 of 8");
+    expect([0, 9, 10, 11].map((i) => labelOf(screens[i], screens))).toEqual(["Start", "Common mistakes", "Your turn", "Review"]);
+  });
+});

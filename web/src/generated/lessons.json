@@ -1,5 +1,1973 @@
 [
   {
+    "id": "2-01-edit-mode",
+    "level": 2,
+    "order": 1,
+    "title": "Edit Mode: points, edges, faces",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/introduction.html",
+    "why": "Every model in Blender is made of points, the lines between them and the surfaces between those lines. In Edit Mode you move them one at a time, which is how a plain cube becomes a rock, a crystal or a ramp in your game.",
+    "goal": {
+      "model": "crystal",
+      "caption": "A crystal made from one cube: one corner pulled up into a tip, one edge pushed down and the whole top lifted."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because the block would be hidden inside it. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A smaller, blue cube called Block appears, already selected and standing on the grid.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "block",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block and press Tab. You are now in Edit Mode, where you change the parts of a mesh instead of the whole object. The box at the top left of the viewport now says Edit Mode, and a dot sits on every corner of the block. If you see no dots, press 1 on the number row.",
+        "key": "Tab",
+        "model": "block",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": []
+      },
+      {
+        "id": "s3",
+        "text": "Each dot is a vertex, a single point of the mesh. The lines between the dots are edges, and the flat sides between the edges are faces. A new file starts in vertex select, so a click picks a vertex. Don't turn the view yet. Click the dot on the top corner at the far right. It turns white, which is how Blender shows the part you clicked last. The picture here shows every selected part in orange.",
+        "key": "Left Click",
+        "model": "block",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "tip"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Keep the mouse over the viewport. Press G to move the vertex, then Z so that it can only go straight up or down. Type 0.5 and press Enter. The corner is now 0.5 m higher and is the tip of the crystal. The three faces that touch it stretched along with it. The top is no longer flat: it folds along a line from the tip to the opposite corner. In Blender you see only the front half of it now, because the other half lies behind the fold.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "pointed",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "tip"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Hold Shift and click the top corner nearest to you, where the two sides you see meet. Shift adds to the selection, so both corners are selected now. The edge between them lights up from end to end, because an edge counts as selected when both of its ends are. Without Shift, a click selects only what you click and drops the rest.",
+        "key": "Shift + Left Click",
+        "model": "pointed",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "tip",
+          "near"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press 2 on the number row, not the numpad, to switch to edge select. The dots disappear, because a click now picks a whole edge. The edge between your two corners is still highlighted: Blender keeps every part that is complete in the new mode. A single corner would not have stayed selected.",
+        "key": "2",
+        "model": "pointed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "right_edge"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "The block shows you two of its sides, one on the left and one on the right. Click the top edge of the side on the left. This click has no Shift, so the edge you had before is no longer selected.",
+        "key": "Left Click",
+        "model": "pointed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_edge"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Press G, then Z, type -0.5 and press Enter. The minus sign means down, so the edge drops 0.5 m and the top becomes a slope. Both ends of the edge moved together, and the faces that touch the edge changed shape with it.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "slanted",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_edge"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Press 3 on the number row to switch to face select. Nothing is highlighted any more. One edge is not a complete face, so it did not stay selected.",
+        "key": "3",
+        "model": "slanted",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s10",
+        "text": "Click the sloping top of the block. The whole top is highlighted. It is one face, and its four edges and four corners are selected with it.",
+        "key": "Left Click",
+        "model": "slanted",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Press G, then Z, type 1.5 and press Enter. The top rises 1.5 m and takes its four corners with it, so the tip and the slope keep their shape. The four sides grow taller, because they share those corners with the top.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "crystal",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Press Tab again to go back to Object Mode. The highlight is gone, and the crystal is one object with an outline around it.",
+        "key": "Tab",
+        "model": "crystal",
+        "mode": "object"
+      },
+      {
+        "id": "s13",
+        "text": "With the mouse over the viewport, press F2, type Crystal and press Enter. Your practice crystal is finished. Now go to Your turn on this page and move a part on your own.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "crystal",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "vertex",
+        "label": "Vertex",
+        "at": [
+          -0.5,
+          -0.5,
+          1
+        ],
+        "also": [
+          [
+            0.5,
+            -0.5,
+            1
+          ],
+          [
+            -0.5,
+            0.5,
+            1
+          ],
+          [
+            0.5,
+            0.5,
+            1
+          ],
+          [
+            -0.5,
+            -0.5,
+            0
+          ],
+          [
+            0.5,
+            -0.5,
+            0
+          ],
+          [
+            -0.5,
+            0.5,
+            0
+          ],
+          [
+            0.5,
+            0.5,
+            0
+          ]
+        ],
+        "models": [
+          "block"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode. A new file starts in vertex select, with a dot on every corner.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Click the dot on a corner. That vertex is now selected.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "tip"
+            ],
+            "main": true
+          }
+        ],
+        "how": "A vertex is a single point. It has a place and no size. The block has eight of them, one on each corner, and everything else in the mesh hangs between them. Press 1 on the number row to click vertices.",
+        "key": "1",
+        "step": "s3"
+      },
+      {
+        "id": "edge",
+        "label": "Edge",
+        "at": [
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "also": [
+          [
+            0,
+            -0.5,
+            1
+          ],
+          [
+            0.5,
+            0,
+            1
+          ],
+          [
+            0,
+            0.5,
+            1
+          ],
+          [
+            -0.5,
+            0,
+            1
+          ],
+          [
+            -0.5,
+            -0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            -0.5,
+            0.5,
+            0.5
+          ],
+          [
+            0,
+            -0.5,
+            0
+          ],
+          [
+            0.5,
+            0,
+            0
+          ],
+          [
+            0,
+            0.5,
+            0
+          ],
+          [
+            -0.5,
+            0,
+            0
+          ]
+        ],
+        "models": [
+          "block"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select. The dots disappear.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click a line between two corners. That edge is now selected, and so are its two ends.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "front_edge"
+            ],
+            "main": true
+          }
+        ],
+        "how": "An edge is the straight line between two vertices. The block has twelve. An edge has no place of its own: it lies wherever its two ends are, so moving an edge really moves two vertices at once.",
+        "key": "2",
+        "step": "s3"
+      },
+      {
+        "id": "face",
+        "label": "Face",
+        "at": [
+          0,
+          0,
+          1
+        ],
+        "also": [
+          [
+            0,
+            -0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0,
+            0.5
+          ],
+          [
+            0,
+            0.5,
+            0.5
+          ],
+          [
+            -0.5,
+            0,
+            0.5
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "models": [
+          "block"
+        ],
+        "faces": [
+          "top"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Click the middle of a side. That face is now selected, with its four edges and four corners.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "top"
+            ],
+            "main": true
+          }
+        ],
+        "how": "A face is the surface between edges, and it is the only part you see in a game. The block has six, each with four edges and four corners. A face lies wherever its corners are, so moving a face moves four vertices at once.",
+        "key": "3",
+        "step": "s3"
+      },
+      {
+        "id": "tip",
+        "label": "Tip",
+        "at": [
+          0.5,
+          0.5,
+          1.2
+        ],
+        "also": [
+          [
+            0.5,
+            0.5,
+            1.5
+          ],
+          [
+            0.5,
+            0.5,
+            0.9
+          ]
+        ],
+        "models": [
+          "pointed",
+          "slanted"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode. You start in vertex select.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Click the dot on the top corner at the far right.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "tip"
+            ]
+          },
+          {
+            "text": "Press G, then Z, type 0.5 and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "0.5",
+              "Enter"
+            ],
+            "model": "pointed",
+            "main": true
+          }
+        ],
+        "how": "G moves what is selected, Z keeps the move straight up and down, and the number says how far in metres. Typing the number is more exact than moving the mouse.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s4"
+      },
+      {
+        "id": "around",
+        "label": "Faces around the tip",
+        "at": [
+          0,
+          0,
+          1.25
+        ],
+        "also": [
+          [
+            -0.1667,
+            0.1667,
+            1.1667
+          ],
+          [
+            0.1667,
+            -0.1667,
+            1.1667
+          ],
+          [
+            0.5,
+            0,
+            0.8
+          ],
+          [
+            0.5,
+            0.25,
+            1.1
+          ],
+          [
+            0,
+            0.5,
+            0.8
+          ],
+          [
+            0.25,
+            0.5,
+            1.1
+          ]
+        ],
+        "models": [
+          "pointed"
+        ],
+        "faces": [
+          "top",
+          "right",
+          "back"
+        ],
+        "how": "You moved one vertex, and three faces changed. A face has no shape of its own. It is stretched between its corners, so it follows when one of them moves. The top has four corners that no longer lie flat, so Blender folds it along a line from the tip to the opposite corner. There is no edge on that fold.",
+        "step": "s4"
+      },
+      {
+        "id": "low_edge",
+        "label": "Lowered edge",
+        "at": [
+          0,
+          -0.5,
+          0.5
+        ],
+        "also": [
+          [
+            -0.35,
+            -0.5,
+            0.5
+          ],
+          [
+            0.35,
+            -0.5,
+            0.5
+          ],
+          [
+            0.1667,
+            -0.1667,
+            0.8333
+          ],
+          [
+            -0.1667,
+            0.1667,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "models": [
+          "slanted"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. In Object Mode, press Tab first. Make the tip: click the top corner at the far right, then press G, Z, 0.5 and Enter.",
+            "keys": [
+              "Tab",
+              "Click",
+              "G",
+              "Z",
+              "0.5",
+              "Enter"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex",
+            "select": [
+              "tip"
+            ],
+            "model": "pointed"
+          },
+          {
+            "text": "Press 2 on the number row for edge select. The tip is no longer highlighted.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click the top edge of the side on the left.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "front_edge"
+            ]
+          },
+          {
+            "text": "Press G, then Z, type -0.5 with the minus sign and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "-0.5",
+              "Enter"
+            ],
+            "model": "slanted",
+            "main": true
+          }
+        ],
+        "how": "An edge is its two ends, so both corners drop by the same amount and the edge stays level. The top slopes down to it. A number with a minus sign goes down, and one without goes up.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s8"
+      },
+      {
+        "id": "point",
+        "label": "Tip of the crystal",
+        "at": [
+          0.5,
+          0.5,
+          3
+        ],
+        "also": [
+          [
+            0.5,
+            0.5,
+            2.7
+          ],
+          [
+            0.5,
+            0.5,
+            2.4
+          ]
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. If you are in Object Mode, press Tab to enter Edit Mode. You start in vertex select.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Click the dot on the top corner at the far right.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "tip"
+            ]
+          },
+          {
+            "text": "Press G, then Z, type 0.5 and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "0.5",
+              "Enter"
+            ],
+            "model": "pointed",
+            "main": true
+          }
+        ],
+        "how": "The tip is one vertex that you moved 0.5 m up before anything else. It stayed 0.5 m above its neighbour through the later steps, because those moved whole edges and faces by the same amount at each corner.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s4"
+      },
+      {
+        "id": "slope",
+        "label": "Low front edge",
+        "at": [
+          0,
+          -0.5,
+          2
+        ],
+        "also": [
+          [
+            -0.35,
+            -0.5,
+            2
+          ],
+          [
+            0.35,
+            -0.5,
+            2
+          ]
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. In Object Mode, press Tab first. Make the tip: click the top corner at the far right, then press G, Z, 0.5 and Enter.",
+            "keys": [
+              "Tab",
+              "Click",
+              "G",
+              "Z",
+              "0.5",
+              "Enter"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex",
+            "select": [
+              "tip"
+            ],
+            "model": "pointed"
+          },
+          {
+            "text": "Press 2 on the number row for edge select. The tip is no longer highlighted.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click the top edge of the side on the left.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "front_edge"
+            ]
+          },
+          {
+            "text": "Press G, then Z, type -0.5 with the minus sign and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "-0.5",
+              "Enter"
+            ],
+            "model": "slanted",
+            "main": true
+          }
+        ],
+        "how": "This edge went 0.5 m down while the block was still low. That gave the top its slope. Lifting the top later raised this edge with the rest, so the slope stayed the same.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s8"
+      },
+      {
+        "id": "top",
+        "label": "Top face",
+        "at": [
+          0,
+          0,
+          2.5
+        ],
+        "also": [
+          [
+            -0.1667,
+            0.1667,
+            2.5
+          ],
+          [
+            0.1667,
+            -0.1667,
+            2.3333
+          ],
+          [
+            -0.3,
+            0.3,
+            2.5
+          ],
+          [
+            0.3,
+            -0.3,
+            2.2
+          ]
+        ],
+        "faces": [
+          "top"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the block. In Object Mode, press Tab first. Make the tip: click the top corner at the far right, then press G, Z, 0.5 and Enter.",
+            "keys": [
+              "Tab",
+              "Click",
+              "G",
+              "Z",
+              "0.5",
+              "Enter"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex",
+            "select": [
+              "tip"
+            ],
+            "model": "pointed"
+          },
+          {
+            "text": "Press 2 and click the top edge of the side on the left. Then press G, Z, -0.5 and Enter.",
+            "keys": [
+              "2",
+              "Click",
+              "G",
+              "Z",
+              "-0.5",
+              "Enter"
+            ],
+            "selectMode": "edge",
+            "select": [
+              "front_edge"
+            ],
+            "model": "slanted"
+          },
+          {
+            "text": "Press 3 on the number row for face select. The edge is no longer highlighted.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Click the sloping top.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "top"
+            ]
+          },
+          {
+            "text": "Press G, then Z, type 1.5 and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "1.5",
+              "Enter"
+            ],
+            "model": "crystal",
+            "main": true
+          }
+        ],
+        "how": "Moving a face moves its four corners by the same amount, so the face keeps its shape and only changes place. That is why the tip and the slope are still there, 1.5 m higher.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s11"
+      },
+      {
+        "id": "walls",
+        "label": "Sides that grew",
+        "at": [
+          0,
+          -0.5,
+          1.2
+        ],
+        "also": [
+          [
+            0,
+            -0.5,
+            1.7
+          ],
+          [
+            -0.3,
+            -0.5,
+            0.8
+          ],
+          [
+            0.3,
+            -0.5,
+            0.8
+          ],
+          [
+            0.5,
+            0,
+            1.2
+          ],
+          [
+            0.5,
+            0,
+            2
+          ],
+          [
+            0.5,
+            -0.3,
+            0.8
+          ],
+          [
+            0.5,
+            0.3,
+            0.8
+          ],
+          [
+            -0.5,
+            0,
+            1.2
+          ],
+          [
+            -0.5,
+            0,
+            1.9
+          ],
+          [
+            0,
+            0.5,
+            1.2
+          ],
+          [
+            0,
+            0.5,
+            2.2
+          ]
+        ],
+        "faces": [
+          "front",
+          "right",
+          "back",
+          "left"
+        ],
+        "how": "You never selected a side, and still all four grew taller. Each top corner belongs to the top face and to two sides at once. When the corner moves, every face that uses it follows, so no gap can open between them.",
+        "step": "s11"
+      },
+      {
+        "id": "foot",
+        "label": "Bottom corners",
+        "at": [
+          0.5,
+          -0.5,
+          0
+        ],
+        "also": [
+          [
+            -0.5,
+            -0.5,
+            0
+          ],
+          [
+            -0.5,
+            0.5,
+            0
+          ],
+          [
+            0.5,
+            0.5,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -0.5,
+            0.15
+          ],
+          [
+            0.5,
+            0,
+            0.15
+          ],
+          [
+            -0.5,
+            0,
+            0.15
+          ],
+          [
+            0,
+            0.5,
+            0.15
+          ],
+          [
+            0,
+            -0.5,
+            0.45
+          ],
+          [
+            0.5,
+            0,
+            0.45
+          ],
+          [
+            -0.5,
+            0,
+            0.45
+          ],
+          [
+            0,
+            0.5,
+            0.45
+          ]
+        ],
+        "models": [
+          "pointed",
+          "slanted",
+          "crystal"
+        ],
+        "how": "In Edit Mode only the highlighted parts move. You never selected these four corners, so they are where they started and the model still stands on the same square of the grid.",
+        "step": "s4"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You press 1, 2 or 3 and the select mode does not change.",
+        "fix": "These keys only switch the select mode in Edit Mode, with the mouse over the 3D viewport. If the box at the top left of the viewport says Object Mode, press Tab first. Use the number row above the letters. On the numpad, 1 and 3 show the model from the front and from the right instead. If that happened, drag with the middle mouse button to turn the view back."
+      },
+      {
+        "problem": "The whole block moved, not only the part you wanted.",
+        "fix": "Either you were in Object Mode, where G moves the whole object, or everything was selected. If the move is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Check that the box at the top left says Edit Mode, and press Tab if it does not. Press Alt + A to select nothing (Select > None), click only the part you want and move it again."
+      },
+      {
+        "problem": "The part moved sideways instead of up or down.",
+        "fix": "You typed the number without pressing Z first, or you pressed X or Y. Without an axis key, a typed number moves the part along X, the red line. If the move is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press G, then Z, and only then type the number."
+      },
+      {
+        "problem": "The part went up when it should go down.",
+        "fix": "The minus sign was missing. If the move is still running, press the minus key now: it flips the number you typed. If you already pressed Enter, press Ctrl + Z once and move the part again with the minus sign."
+      },
+      {
+        "problem": "A part follows your mouse and other keys don't do what you expect.",
+        "fix": "A move is still running, and Blender waits for you to end it. Press Esc or click the right button to cancel. The part jumps back and nothing is left behind. Press Enter or click the left button to keep the move instead."
+      },
+      {
+        "problem": "Other corners moved a little too, though you selected only one part.",
+        "fix": "Proportional Editing is on, a tool that drags the neighbours along. If the move is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and move the part again."
+      },
+      {
+        "problem": "After you press 2 or 3, your selection is gone.",
+        "fix": "That is how Blender works. Going from vertices to edges to faces, a part only stays selected when it is complete: an edge needs both its ends, and a face needs all its edges. Click what you want in the new mode."
+      },
+      {
+        "problem": "You pressed Delete or X in Edit Mode and a menu opened.",
+        "fix": "Press Esc to close the menu without deleting anything. In Edit Mode, deleting takes parts out of the mesh and leaves a hole. If you already chose something from the menu, press Ctrl + Z."
+      },
+      {
+        "problem": "You resized your model in Object Mode, so its scale is no longer 1 and the scale check in Your turn fails.",
+        "fix": "In Object Mode, click the model, press Ctrl + A and choose Scale (Object > Apply > Scale). The model keeps its size and its scale goes back to 1."
+      },
+      {
+        "problem": "You kept an earlier ramp, so Blender named the new one Ramp.001 and the checker still looked at the old one.",
+        "fix": "In Object Mode, click the old ramp and press Delete. Then click the new one, press F2 and name it Ramp."
+      }
+    ],
+    "exercise": "Now make a ramp, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because the block would be hidden inside it. Load a fresh starter block from the Blearn tab, then move the mouse back over the model. Turn the block into a ramp by moving one edge of its top. The top must become one flat slope. Its high side stays where it is, 1 m above the grid, and its low side ends 0.2 m above the grid. Name the object Ramp. Then press Check my work, and press Send to site when every check passes.",
+    "exerciseModel": "ramp",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Ramp exists",
+        "name": "Ramp",
+        "hint": "In Object Mode, click your ramp, press F2, type Ramp with a capital R and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Scale is applied",
+        "name": "Ramp",
+        "hint": "In Object Mode, click the ramp and choose Object > Apply > Scale (Ctrl + A, then Scale). The ramp keeps its size."
+      },
+      {
+        "rule": "face_count",
+        "label": "Still has the 6 faces of the block",
+        "name": "Ramp",
+        "count": 6,
+        "hint": "A ramp is the block with one edge moved, so it has the same six faces. Something was added or deleted here, and you may not be able to see what. Cutting, subdividing or extruding the block adds faces, even when you cancel the extrude. If you just did that, press Ctrl + Z until it is undone. If you are not sure, start again. In Object Mode, click this ramp and press Delete. Load a fresh starter block from the Blearn tab and make the ramp again, moving one edge and nothing else."
+      },
+      {
+        "rule": "no_ngons",
+        "label": "No faces with more than 4 sides",
+        "name": "Ramp",
+        "hint": "Press Ctrl + Z until the face with extra sides is gone, or delete the ramp and load a fresh starter block."
+      },
+      {
+        "rule": "top_slope",
+        "label": "The top is one flat slope from 1 m down to 0.2 m",
+        "name": "Ramp",
+        "drop": 0.8,
+        "low": 0.2,
+        "hint": "A level top means no edge of the top went down: the whole block or the whole top moved, the edge went sideways because Z was not pressed, an edge of the bottom moved instead, or nothing was selected. A bent top usually means that a single corner or an upright edge moved instead of one edge of the top. A low side that is too high above the lowest point means that the edge went up, because the minus sign was missing, or that a whole side moved and took the bottom with it. The safe way is to start again: in Object Mode, click this ramp and press Delete, then load a fresh starter block. With the mouse over the block, press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left, press G, then Z, type -0.8 and press Enter. Press Tab and name the object Ramp."
+      }
+    ],
+    "hints": [
+      "A ramp is a block whose top slopes. You don't need any new faces for that. One edge of the top has to end up lower than the edge across from it.",
+      "Work in Edit Mode with edge select on. Select one edge of the top and move it straight down along Z. The top is 1 m high now and its low side must end at 0.2 m, so work out how far the edge has to travel. Going down takes a minus sign. The slope is easiest to see when you lower an edge on the near side of the block.",
+      "Move the mouse over the block and press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left. Press G, then Z, type -0.8 and press Enter. Press Tab, then press F2 and name it Ramp."
+    ],
+    "cards": [
+      {
+        "q": "What is a vertex?",
+        "a": "A single point of a mesh. Every corner of a cube is one."
+      },
+      {
+        "q": "What is an edge?",
+        "a": "The straight line between two vertices."
+      },
+      {
+        "q": "What is a face?",
+        "a": "The surface between edges. A cube has six, each with four corners."
+      },
+      {
+        "q": "Vertex, edge and face select: which keys?",
+        "a": "1, 2 and 3 on the number row, in Edit Mode"
+      },
+      {
+        "q": "Which select mode does a new Blender file start in?",
+        "a": "Vertex select"
+      },
+      {
+        "q": "Move the selection straight up by an exact amount",
+        "a": "G, then Z, type the number and press Enter. A minus sign means down."
+      },
+      {
+        "q": "You press G and type a number without an axis key. Which way does the part move?",
+        "a": "Along X, the red line"
+      },
+      {
+        "q": "What is the difference between a click and a Shift-click on a part?",
+        "a": "A click selects only that part. A Shift-click adds it to what is already selected."
+      },
+      {
+        "q": "One vertex is selected and you press 2. What is selected now?",
+        "a": "Nothing. A part only stays selected when it is complete in the new mode, and an edge needs both its ends."
+      },
+      {
+        "q": "1, 2 and 3 do nothing. What is wrong?",
+        "a": "You are in Object Mode, or the mouse is not over the viewport. Press Tab first."
+      },
+      {
+        "q": "Cancel a move that is still running",
+        "a": "Esc or right-click. The part jumps back."
+      }
+    ]
+  },
+  {
+    "id": "2-02-select-loops",
+    "level": 2,
+    "order": 2,
+    "title": "Select loops and linked parts",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/loops.html",
+    "why": "A real model has hundreds of points, and half of them are on the side you can't see. Clicking them one by one is slow, and you always miss a few. A loop is a whole band round a shape, and one click selects all of it, the back included. In a game, this is how you shape pillars, barrels, bottles, arms and legs: select a ring, then scale or move it.",
+    "goal": {
+      "model": "urn",
+      "caption": "A tall urn with a lid, shaped from a plain round post by selecting loops and scaling them."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the lower half of the post. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A round post called Post appears, already selected and standing on the grid, with a flat cap lying on top of it.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "post",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the post, then press the full stop key on the numpad to fill the view with the post. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin lines, and they are much easier to hit from close by.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "post",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Keep the mouse over the post and press Tab to enter Edit Mode. Now you can see four lines that run round the post, between the bottom and the top. They were made for you, and you will cut your own in the loop cut lesson. A new file starts in vertex select, so every corner shows as a dot. No dots? Press 1 on the number row.",
+        "key": "Tab",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": []
+      },
+      {
+        "id": "s4",
+        "text": "Count the four lines from the floor up and click one dot on the second line. Only that one point is selected. It turns white, which is how Blender shows the part you clicked last. The picture here shows every selected part in orange. This line has 12 points, half of them at the back, so selecting it with plain clicks would take 12 careful ones.",
+        "key": "Left Click",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "point"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press 2 on the number row for edge select. The dots go away, and your point is no longer selected. Edge select keeps only whole edges, and one point is not an edge.",
+        "key": "2",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": []
+      },
+      {
+        "id": "s6",
+        "text": "Put the mouse on the second line from the floor, about halfway between two upright lines. Hold Alt and click. The whole line is highlighted, all the way round the post and at the back too. The edge you clicked is white, and the rest of the line has the highlight colour. This is an edge loop. Blender takes the edge nearest the mouse and follows it from edge to edge, right round the post. If a line from the floor to the top is highlighted instead, you were nearer an upright edge, so Alt-click again.",
+        "key": "Alt + Left Click",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "loop_low"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Hold Shift and Alt together and click the third line from the floor in the same way, between two upright lines. Now both loops are highlighted. Without Shift, the new loop would have replaced the first one. Don't Shift + Alt + Click a loop that is already selected, because that takes it out of the selection again.",
+        "key": "Shift + Alt + Left Click",
+        "model": "post",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "loop_low",
+          "loop_high"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Keep the mouse over the viewport, a little way from the post, and press S. Move the mouse without clicking. Away from the middle of the post the loops get wider, and towards it they get narrower. Now type 1.3 and press Enter. Both loops are 1.3 times as wide, and the post has a belly. S scales in every direction from the middle of what is selected, so the two loops also moved a little apart. The rings above and below slope out to meet them.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "belly",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "loop_low",
+          "loop_high"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Press 3 on the number row for face select. Nothing is highlighted any more, because no face has all four of its edges in the two loops. The post keeps its new shape.",
+        "key": "3",
+        "model": "belly",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s10",
+        "text": "Find the top ring of the post, just under the cap. Put the mouse on one of its upright lines, about halfway up the ring, hold Alt and click. All 12 faces of the ring are highlighted. A ring of faces like this is called a face loop. In face select the loop runs across the edge you click, not along it. If a strip from the floor to the top is highlighted instead, you were nearer a flat line, so Alt-click again. If only a line is highlighted, you are still in edge select, so press 3 and Alt-click again.",
+        "key": "Alt + Left Click",
+        "model": "belly",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "neck"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.5 and press Enter. Shift + Z tells S to leave the height alone, so the ring is half as wide and still as tall as it was. This is the neck of the urn. S alone would have made the ring half as tall too.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "neck"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Press A. Everything is highlighted, the post and the cap. A selects all, which is handy when you want to change the whole mesh at once. For the next step it is too much.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "foot",
+          "low_ring",
+          "mid_ring",
+          "high_ring",
+          "neck",
+          "post_ends",
+          "cap"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Press Alt + A. Nothing is highlighted now. Make this a habit before you start a new selection, because some keys add to what is already selected. L, in the next step, is one of them.",
+        "key": "Alt + A",
+        "menu": "Select > None",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s14",
+        "text": "Put the mouse over the cap, on its thin rim or on its top, and press L. Don't click. The whole cap is highlighted, and the post is not. L selects everything that is joined to the face under the mouse. The cap only lies on the post. No edge joins the two, so they are two separate parts in one object.",
+        "key": "L",
+        "model": "necked",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "cap"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.6 and press Enter. The cap shrinks to a lid that fits the neck. Only the cap changed, because only the cap was selected. It still lies on the neck, because Shift + Z left its height alone.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "urn",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "cap"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Press Tab to go back to Object Mode. The highlight is gone. The urn and its lid are still one object, with one outline around both.",
+        "key": "Tab",
+        "model": "urn",
+        "mode": "object"
+      },
+      {
+        "id": "s17",
+        "text": "Keep the mouse over the viewport and press F2. Type Urn and press Enter. Your practice urn is finished. Now go to Your turn on this page and use the same keys to shape something else.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "urn",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "post",
+        "label": "Post",
+        "at": [
+          0.3416,
+          -0.3416,
+          0.2
+        ],
+        "also": [
+          [
+            0.125,
+            -0.4666,
+            0.2
+          ],
+          [
+            0.4666,
+            -0.125,
+            0.2
+          ]
+        ],
+        "models": [
+          "post"
+        ],
+        "faces": [
+          "foot",
+          "low_ring",
+          "mid_ring",
+          "high_ring",
+          "neck",
+          "post_ends"
+        ],
+        "how": "This is the starter post, 2 m tall and 1 m wide, with 12 flat sides. Four lines run round it. They were made for you, and you will cut your own in the loop cut lesson. The lines split the side into five rings of faces. Each line is an edge loop, and each ring is a face loop.",
+        "step": "s1"
+      },
+      {
+        "id": "cap",
+        "label": "Loose cap",
+        "at": [
+          0,
+          0,
+          2.12
+        ],
+        "also": [
+          [
+            0.3824,
+            -0.3824,
+            2.06
+          ],
+          [
+            0.14,
+            -0.5224,
+            2.06
+          ],
+          [
+            0.5224,
+            -0.14,
+            2.06
+          ],
+          [
+            0.2,
+            -0.2,
+            2.12
+          ]
+        ],
+        "models": [
+          "post",
+          "belly",
+          "necked"
+        ],
+        "faces": [
+          "cap"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Press Alt + A, so that nothing is selected.",
+            "keys": [
+              "Alt + A"
+            ],
+            "select": []
+          },
+          {
+            "text": "Put the mouse over the cap and press L. Don't click.",
+            "keys": [
+              "L"
+            ],
+            "select": [
+              "cap"
+            ],
+            "together": true,
+            "main": true
+          }
+        ],
+        "how": "The cap lies on the post but is not joined to it. No edge runs from one to the other, so they are two separate parts in one object. L selects everything that is joined to what is under the mouse, which here is the cap and nothing else. Ctrl + L is different. It does not look at the mouse. It grows what is already selected until the whole part is selected.",
+        "key": "L",
+        "step": "s14"
+      },
+      {
+        "id": "loop",
+        "label": "Edge loop",
+        "at": [
+          -0.125,
+          -0.4666,
+          0.8
+        ],
+        "also": [
+          [
+            0.125,
+            -0.4666,
+            0.8
+          ],
+          [
+            0.3416,
+            -0.3416,
+            0.8
+          ],
+          [
+            0.4666,
+            -0.125,
+            0.8
+          ],
+          [
+            -0.125,
+            -0.4666,
+            1.2
+          ],
+          [
+            0.125,
+            -0.4666,
+            1.2
+          ],
+          [
+            0.3416,
+            -0.3416,
+            1.2
+          ],
+          [
+            0.4666,
+            -0.125,
+            1.2
+          ]
+        ],
+        "models": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Hold Alt and click the second line from the floor, halfway between two upright lines.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "loop_low"
+            ],
+            "together": true,
+            "main": true
+          },
+          {
+            "text": "Hold Shift and Alt and click the third line to add it.",
+            "keys": [
+              "Shift + Alt + Click"
+            ],
+            "select": [
+              "loop_low",
+              "loop_high"
+            ],
+            "together": true
+          }
+        ],
+        "how": "An edge loop is a chain of edges that runs on from one edge to the next, here right round the post. Alt + Click takes the edge nearest the mouse and selects the whole chain it belongs to. So click on the line itself, halfway between two upright lines. Shift + Alt + Click adds another loop, or takes away one that is already selected.",
+        "key": "Alt + Left Click",
+        "step": "s6"
+      },
+      {
+        "id": "ring",
+        "label": "Face loop",
+        "at": [
+          0.3416,
+          -0.3416,
+          1.8
+        ],
+        "also": [
+          [
+            0.125,
+            -0.4666,
+            1.8
+          ],
+          [
+            0.4666,
+            -0.125,
+            1.8
+          ]
+        ],
+        "models": [
+          "post",
+          "belly"
+        ],
+        "faces": [
+          "neck"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Hold Alt and click an upright line of the top ring, about halfway up the ring.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "neck"
+            ],
+            "together": true,
+            "main": true
+          }
+        ],
+        "how": "In face select, Alt + Click selects a ring of faces. The ring runs across the edge nearest the mouse. So for a ring round the post you click an upright line, about halfway up the ring. Click a flat line instead and you get a strip from the floor to the top.",
+        "key": "Alt + Left Click",
+        "step": "s10"
+      },
+      {
+        "id": "belly",
+        "label": "Belly",
+        "at": [
+          0.444,
+          -0.444,
+          1
+        ],
+        "also": [
+          [
+            0.1624,
+            -0.6064,
+            1
+          ],
+          [
+            0.6064,
+            -0.1626,
+            1
+          ]
+        ],
+        "models": [
+          "belly",
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "mid_ring"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Hold Alt and click the second line from the floor, halfway between two upright lines.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "loop_low"
+            ],
+            "together": true
+          },
+          {
+            "text": "Hold Shift and Alt and click the third line to add it.",
+            "keys": [
+              "Shift + Alt + Click"
+            ],
+            "select": [
+              "loop_low",
+              "loop_high"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press S to scale, type 1.3 and press Enter.",
+            "keys": [
+              "S",
+              "1.3",
+              "Enter"
+            ],
+            "model": "belly",
+            "main": true
+          }
+        ],
+        "how": "Two edge loops were scaled to 1.3 times their size. S scales away from the middle of everything that is selected, so the loops grew wider and also moved a little apart. Typing the number is more exact than judging it with the mouse.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s8"
+      },
+      {
+        "id": "slope",
+        "label": "Sloping ring",
+        "at": [
+          0.3928,
+          -0.3928,
+          0.57
+        ],
+        "also": [
+          [
+            0.1438,
+            -0.5364,
+            0.57
+          ],
+          [
+            0.5364,
+            -0.1438,
+            0.57
+          ]
+        ],
+        "models": [
+          "belly",
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "low_ring"
+        ],
+        "how": "You never selected these faces. They share their upper points with the loop you scaled, so they stretch to follow it. That is why changing one loop reshapes the faces on both sides of it.",
+        "step": "s8"
+      },
+      {
+        "id": "shoulder",
+        "label": "Shoulder",
+        "at": [
+          0.3074,
+          -0.3074,
+          1.43
+        ],
+        "also": [
+          [
+            0.1124,
+            -0.4198,
+            1.43
+          ],
+          [
+            0.4198,
+            -0.1126,
+            1.43
+          ]
+        ],
+        "models": [
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "high_ring"
+        ],
+        "how": "These faces were not selected either. Their lower points belong to the belly and their upper points to the neck, so the ring slopes from one to the other.",
+        "step": "s11"
+      },
+      {
+        "id": "neck",
+        "label": "Neck",
+        "at": [
+          0.1708,
+          -0.1708,
+          1.8
+        ],
+        "also": [
+          [
+            0.0624,
+            -0.2332,
+            1.8
+          ],
+          [
+            0.2332,
+            -0.0626,
+            1.8
+          ]
+        ],
+        "models": [
+          "necked",
+          "urn"
+        ],
+        "faces": [
+          "neck"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Hold Alt and click an upright line of the top ring, about halfway up the ring.",
+            "keys": [
+              "Alt + Click"
+            ],
+            "select": [
+              "neck"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press S, then Shift + Z, type 0.5 and press Enter.",
+            "keys": [
+              "S",
+              "Shift + Z",
+              "0.5",
+              "Enter"
+            ],
+            "model": "only_neck",
+            "main": true
+          }
+        ],
+        "how": "The top ring of faces was scaled to half its width. Shift + Z after S leaves the height alone, so the neck got narrower and stayed as tall as it was.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s11"
+      },
+      {
+        "id": "lid",
+        "label": "Lid",
+        "at": [
+          0,
+          0,
+          2.12
+        ],
+        "also": [
+          [
+            0.2294,
+            -0.2294,
+            2.06
+          ],
+          [
+            0.084,
+            -0.3134,
+            2.06
+          ],
+          [
+            0.3134,
+            -0.084,
+            2.06
+          ],
+          [
+            0.12,
+            -0.12,
+            2.12
+          ]
+        ],
+        "models": [
+          "urn"
+        ],
+        "faces": [
+          "cap"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the post. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Press Alt + A, so that nothing is selected.",
+            "keys": [
+              "Alt + A"
+            ],
+            "select": []
+          },
+          {
+            "text": "Put the mouse over the cap and press L. Don't click.",
+            "keys": [
+              "L"
+            ],
+            "select": [
+              "cap"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press S, then Shift + Z, type 0.6 and press Enter.",
+            "keys": [
+              "S",
+              "Shift + Z",
+              "0.6",
+              "Enter"
+            ],
+            "model": "only_lid",
+            "main": true
+          }
+        ],
+        "how": "The lid is the loose cap, scaled to 0.6 times its width. Only the cap was selected, so nothing under it moved. Shift + Z left its height alone, so it did not lift off.",
+        "key": "S",
+        "menu": "Mesh > Transform > Scale",
+        "step": "s15"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The wrong loop is highlighted: a line or a strip from the floor to the top, not one that runs round the post.",
+        "fix": "Blender goes by the edge nearest the mouse. In edge select the loop runs along that edge, so click on the flat line itself, halfway between two upright lines. In face select the ring runs across that edge, so click on an upright line, about halfway up the ring. Hold Alt and click again. The new loop replaces the wrong one."
+      },
+      {
+        "problem": "You wanted to add a second loop, but a loop that was selected went back to normal.",
+        "fix": "Shift + Alt + Click adds a loop that is not selected and takes away one that is. Shift + Alt + Click the same loop once more to get it back."
+      },
+      {
+        "problem": "Alt + Click selects nothing, and dragging with Alt held turns the view.",
+        "fix": "Emulate 3 Button Mouse is switched on, and it uses Alt + Click in place of the middle mouse button. In edge select, double-click a line to select its loop. In face select, double-click an upright line to get the ring. Hold Shift while you double-click to add another loop. If your mouse has a middle button, you can switch the option off in Edit > Preferences > Input, under Mouse."
+      },
+      {
+        "problem": "On Linux, Alt + Click moves the whole Blender window, or does nothing.",
+        "fix": "Your desktop uses Alt + Click itself. In the desktop's settings, change the key for moving windows from Alt to Super, the Windows key. Until then, use the menus. For a line, press 2, click one edge of it and choose Select > Select Loops > Edge Loops. For a ring of faces, press 2, click one upright edge of the ring, choose Select > Select Loops > Edge Rings and press Ctrl + 3."
+      },
+      {
+        "problem": "After S the selection grew huge, only got lower, or looks wrong in some other way. You may have typed 5 for 0.5, or pressed Z without Shift.",
+        "fix": "If the selection still follows the mouse, S is still running. Press Esc or right-click, and everything goes back. If you already pressed Enter or clicked, press Ctrl + Z once. Your loop is still selected, so press S and try again. A number below 1 makes things smaller."
+      },
+      {
+        "problem": "After S the rings above and below changed size too, though you selected only one ring.",
+        "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
+      },
+      {
+        "problem": "When you scale, the loop slides to one side or sinks towards the floor.",
+        "fix": "The pivot was changed. Press Esc or Ctrl + Z first. Then press the full stop key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the viewport header. S then scales from the middle of what is selected again."
+      },
+      {
+        "problem": "You pressed L and the post is highlighted too, or something you selected earlier is still highlighted.",
+        "fix": "L goes by where the mouse is, and it adds to what is already selected. Press Alt + A to select nothing. Put the mouse over the cap itself, on its rim or its top, and press L again."
+      },
+      {
+        "problem": "You clicked the faces of a ring one by one. After S the front is pushed in and the back is not, so the ring check in Your turn fails.",
+        "fix": "Press Ctrl + Z until the post is straight again. Then hold Alt and click an upright line of the ring. That selects all 12 faces, also the ones at the back that you can't click."
+      },
+      {
+        "problem": "You pressed S in Object Mode, so the whole post changed size and its scale is no longer 1. The scale check in Your turn fails.",
+        "fix": "If you only wanted to shape one ring, press Ctrl + Z, press Tab to enter Edit Mode and select the ring first. If you want to keep the new size, press Ctrl + A in Object Mode and choose Scale (Object > Apply > Scale). The model keeps its size and its scale goes back to 1."
+      },
+      {
+        "problem": "You kept an earlier pillar, so Blender named the new one Pillar.001 and the checker still looked at the old one.",
+        "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
+      }
+    ],
+    "exercise": "Now shape a pillar, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the lower half of the post. Load a fresh starter post from the Blearn tab. Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it will slope in to meet it. Leave the top and the bottom of the post as wide as they are. The narrow part needs a wider part above it and below it, so the top ring and the bottom ring don't count. Any other single ring does. Name the object Pillar. Then press Check my work, and press Send to site when every check passes.",
+    "exerciseModel": "pillar",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Pillar exists",
+        "name": "Pillar",
+        "hint": "In Object Mode, click your pillar, press F2, type Pillar with a capital P and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Scale is applied",
+        "name": "Pillar",
+        "hint": "The whole object was scaled in Object Mode. Click the pillar and choose Object > Apply > Scale (Ctrl + A, then Scale). The pillar keeps its size. To shape one ring, press S in Edit Mode with only that ring selected."
+      },
+      {
+        "rule": "narrow_rings",
+        "label": "One ring is narrower than the parts above and below it",
+        "name": "Pillar",
+        "count": 1,
+        "at_most": 0.75,
+        "hint": "If the ring is only a little narrower, select all of it again and scale it in further. If not, start the shape again. Is the selection still following the mouse? Then press Esc first. Press Ctrl + Z until the post is straight again. In Edit Mode, press 3 for face select. Pick the middle ring, not the one under the cap. Hold Alt and click one of its upright lines, about halfway up the ring. The whole ring must be highlighted, all the way round, and nothing else. Press S, then Shift + Z, type 0.5 and press Enter. A number above 1 makes the ring wider, and 0 squeezes it shut. Ctrl + Z can also take back the name, so look at it again before you check."
+      }
+    ],
+    "hints": [
+      "The middle of the post is one ring of 12 faces, and half of them are at the back. You don't have to click them one by one. One click with Alt held selects the whole ring.",
+      "Work in Edit Mode with face select on. Alt + Click selects the ring that runs across the edge nearest the mouse. For a ring round the post, that is an upright line, so click one about halfway up the middle ring. Then S changes its size, and a number below 1 makes it narrower.",
+      "Move the mouse over the post and press Tab, then 3. Hold Alt and click an upright line of the middle ring, about halfway up the ring. Press S, then Shift + Z, type 0.5 and press Enter. Press Tab, then press F2 and name it Pillar."
+    ],
+    "cards": [
+      {
+        "q": "Select a whole edge loop, or in face select a whole ring of faces",
+        "a": "Alt + Left Click"
+      },
+      {
+        "q": "Add another loop to the selection",
+        "a": "Shift + Alt + Left Click. On a loop that is already selected, it takes the loop away."
+      },
+      {
+        "q": "In face select, which line do you Alt-click to get a ring round a post?",
+        "a": "An upright one. The ring runs across the edge nearest the mouse."
+      },
+      {
+        "q": "Select everything that is joined to the part under the mouse",
+        "a": "L, without clicking"
+      },
+      {
+        "q": "What is the difference between L and Ctrl + L?",
+        "a": "L goes by the mouse. Ctrl + L grows what is already selected to the whole part."
+      },
+      {
+        "q": "Select all, and select nothing",
+        "a": "A, and Alt + A"
+      },
+      {
+        "q": "Scale what is selected",
+        "a": "S, then move the mouse or type a number, then Enter"
+      },
+      {
+        "q": "Make a ring narrower without making it shorter",
+        "a": "S, then Shift + Z, then a number below 1"
+      },
+      {
+        "q": "Alt + Click does nothing because Emulate 3 Button Mouse is on. How do you select a loop?",
+        "a": "Double-click the line. In face select, double-click an upright line to get the ring. Shift + double-click adds another loop."
+      }
+    ]
+  },
+  {
     "id": "2-03-extrude",
     "level": 2,
     "order": 3,
@@ -2895,6 +4863,873 @@
       {
         "q": "Fill the view with the selected object",
         "a": "Numpad . or View > Frame Selected"
+      }
+    ]
+  },
+  {
+    "id": "2-06-bevel",
+    "level": 2,
+    "order": 6,
+    "title": "Bevel: a stone block",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/bevel.html",
+    "why": "A bevel cuts a sharp edge away and puts a narrow face or a rounding in its place. No real object has perfectly sharp edges, so a bevelled edge catches the light the way a real one does, while a sharp edge makes a game model look fake.",
+    "goal": {
+      "model": "seat",
+      "caption": "A stone seat with a round edge all the way round its top, bevelled out of a plain block."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the stone. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A grey block called Stone appears, already selected and lying on the grid. All of its edges are perfectly sharp.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "stone",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the stone, then press the full stop key on the numpad to fill the view with the stone. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin edges, and they are much easier to hit from close by.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "stone",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Keep the mouse over the stone and press Tab to enter Edit Mode. Every corner of the stone gets a dot, because a new Blender file starts in vertex select.",
+        "key": "Tab",
+        "model": "stone",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": []
+      },
+      {
+        "id": "s4",
+        "text": "Press 2 on the number row for edge select. The dots go away, and a click now picks a whole edge. A bevel works on edges, so this is the mode to be in.",
+        "key": "2",
+        "model": "stone",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": []
+      },
+      {
+        "id": "s5",
+        "text": "Find the corner at the top of the stone that is nearest to you. Two edges of the top start there, one to the left and one to the right. Click the one to the left. It is highlighted now, and it is the first edge you will bevel. It is one of the two long edges, but in Blender you see it at a slant, so it may look short.",
+        "key": "Left Click",
+        "model": "stone",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_edge"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Press Ctrl + B and move the mouse slowly away from the edge. The edge splits into two lines with a flat strip between them. A dashed line runs to your mouse, and the further away the mouse is, the wider the strip gets. Now type 0.1 and press Enter. Each of the two lines lies exactly 0.1 m from where the edge was. Now look at the end of the stone, to the right of the strip: the bevel cut a corner off it. It did the same at the far end, which you can't see from here.",
+        "key": "Ctrl + B",
+        "menu": "Edge > Bevel Edges",
+        "model": "one",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_edge"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Each end of the stone now has five corners. A bevel that stops at a corner always leaves a face like that, and Blender's tools work best with four. So this bevel was only a try. Press Ctrl + Z to take it back. The edge is sharp again and still selected.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "stone",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_edge"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Hold Shift and click the other three edges round the top, one after another. All four top edges are selected now. The top face is highlighted along with them, because a face counts as selected when all its edges are. If you clicked a wrong edge, press Ctrl + Z and go on.",
+        "key": "Shift + Left Click",
+        "model": "stone",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ring"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips at once, and the strips join in a clean line at each corner. This time no face has five corners, because the bevel runs all the way round the top.",
+        "key": "Ctrl + B",
+        "menu": "Edge > Bevel Edges",
+        "model": "chamfer",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ring"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "The bevel is still running, so you can still change it. Turn the mouse wheel away from you, one notch at a time, until the text at the top of the viewport says Segments: 3. Each strip is now three narrow faces that bend round the edge. No wheel? Press S and type 3. Then press Enter to keep the bevel.",
+        "key": "Mouse Wheel",
+        "model": "rounded",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ring"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Look at the bottom left of the viewport for a small panel called Bevel. If you only see its name, click the arrow beside it to open it. Double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel. The panel changes the last thing you did, for as long as you do nothing else. Now move the mouse back over the stone.",
+        "key": "F9",
+        "menu": "Edit > Adjust Last Operation",
+        "model": "seat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ring"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Press Tab to go back to Object Mode. Look at the round edge: its narrow faces catch the light, each a little differently, so the edge reads as soft and solid. The edges at the bottom are still sharp, because you did not select them.",
+        "key": "Tab",
+        "model": "seat",
+        "mode": "object"
+      },
+      {
+        "id": "s13",
+        "text": "With the mouse over the viewport, press F2, type Seat and press Enter. Your practice seat is finished. Now go to Your turn on this page and bevel a whole stone.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "seat",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "stone",
+        "label": "Stone",
+        "at": [
+          0.25,
+          0.1,
+          0.4
+        ],
+        "also": [
+          [
+            -0.3,
+            0.15,
+            0.4
+          ],
+          [
+            -0.3,
+            -0.15,
+            0.4
+          ],
+          [
+            0.25,
+            -0.2,
+            0.4
+          ],
+          [
+            -0.35,
+            -0.4,
+            0.15
+          ],
+          [
+            0,
+            -0.4,
+            0.15
+          ],
+          [
+            0.35,
+            -0.4,
+            0.15
+          ],
+          [
+            0.6,
+            -0.15,
+            0.15
+          ],
+          [
+            0.6,
+            0.2,
+            0.15
+          ]
+        ],
+        "models": [
+          "stone"
+        ],
+        "faces": [
+          "top",
+          "front",
+          "back",
+          "ends",
+          "under"
+        ],
+        "how": "This is the starter stone, 1.2 m long, 0.8 m wide and 0.4 m high. It has six faces and twelve edges. At every edge two faces meet in a line with no width at all. Nothing in the real world is that sharp, and that is why the stone looks like a computer model.",
+        "step": "s1"
+      },
+      {
+        "id": "edge",
+        "label": "Sharp edge",
+        "at": [
+          0,
+          -0.4,
+          0.4
+        ],
+        "also": [
+          [
+            -0.45,
+            -0.4,
+            0.4
+          ],
+          [
+            -0.25,
+            -0.4,
+            0.4
+          ],
+          [
+            0.25,
+            -0.4,
+            0.4
+          ],
+          [
+            0.45,
+            -0.4,
+            0.4
+          ]
+        ],
+        "models": [
+          "stone"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stone. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "At the top corner nearest to you, click the edge that runs to the left.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "front_edge"
+            ],
+            "together": true,
+            "main": true
+          }
+        ],
+        "how": "A bevel starts from the edges you select. In edge select, one click picks the whole edge between two corners. Light falls on the two faces beside this edge, but the edge itself has no surface that could light up, so it only shows as a hard line.",
+        "key": "Left Click",
+        "step": "s5"
+      },
+      {
+        "id": "strip",
+        "label": "Bevel",
+        "at": [
+          0,
+          -0.35,
+          0.35
+        ],
+        "also": [
+          [
+            -0.45,
+            -0.35,
+            0.35
+          ],
+          [
+            -0.25,
+            -0.35,
+            0.35
+          ],
+          [
+            0.25,
+            -0.35,
+            0.35
+          ],
+          [
+            0.45,
+            -0.35,
+            0.35
+          ]
+        ],
+        "models": [
+          "one"
+        ],
+        "faces": [
+          "front_strip"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stone. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "At the top corner nearest to you, click the edge that runs to the left.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "front_edge"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press Ctrl + B, type 0.1 and press Enter.",
+            "keys": [
+              "Ctrl + B",
+              "0.1",
+              "Enter"
+            ],
+            "model": "one",
+            "main": true
+          }
+        ],
+        "how": "Ctrl + B took the sharp edge away and put this flat face in its place. You typed 0.1, so each long side of the face lies 0.1 m from where the edge was. The face itself is a little wider, about 0.14 m, because it runs at a slant from the top to the side.",
+        "key": "Ctrl + B",
+        "menu": "Edge > Bevel Edges",
+        "step": "s6"
+      },
+      {
+        "id": "end",
+        "label": "End with five corners",
+        "at": [
+          0.6,
+          -0.2,
+          0.25
+        ],
+        "also": [
+          [
+            0.6,
+            -0.3,
+            0.3
+          ],
+          [
+            0.6,
+            0,
+            0.2
+          ],
+          [
+            0.6,
+            0.2,
+            0.2
+          ],
+          [
+            0.6,
+            -0.15,
+            0.1
+          ]
+        ],
+        "models": [
+          "one"
+        ],
+        "faces": [
+          "ends"
+        ],
+        "how": "Before the bevel this end had four corners. The bevel cut one off, so now it has five. Many tools stop at a face with more than four sides, as the loop cut does. A bevel that stops at a corner of the model always leaves one. A bevel that runs all the way round, like the one you make next, does not.",
+        "step": "s6"
+      },
+      {
+        "id": "corner",
+        "label": "Corner",
+        "at": [
+          0.575,
+          -0.375,
+          0.375
+        ],
+        "also": [
+          [
+            -0.575,
+            -0.375,
+            0.375
+          ],
+          [
+            0.575,
+            0.375,
+            0.375
+          ],
+          [
+            -0.575,
+            0.375,
+            0.375
+          ]
+        ],
+        "models": [
+          "chamfer"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stone. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 2 on the number row for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click one edge at the top, then Shift-click the other three.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "ring"
+            ]
+          },
+          {
+            "text": "Press Ctrl + B and type 0.05. All four edges are bevelled at once.",
+            "keys": [
+              "Ctrl + B",
+              "0.05"
+            ],
+            "model": "chamfer",
+            "main": true
+          }
+        ],
+        "how": "Two strips meet here in one clean line. That works because all four top edges were selected and bevelled in one go, so Blender could fit the strips to each other. Every face still has four corners.",
+        "key": "Ctrl + B",
+        "menu": "Edge > Bevel Edges",
+        "step": "s9"
+      },
+      {
+        "id": "round",
+        "label": "Round edge",
+        "at": [
+          0,
+          -0.384,
+          0.384
+        ],
+        "also": [
+          [
+            -0.45,
+            -0.384,
+            0.384
+          ],
+          [
+            -0.25,
+            -0.384,
+            0.384
+          ],
+          [
+            0.25,
+            -0.384,
+            0.384
+          ],
+          [
+            0.45,
+            -0.384,
+            0.384
+          ],
+          [
+            0.584,
+            -0.2,
+            0.384
+          ],
+          [
+            0.584,
+            0,
+            0.384
+          ],
+          [
+            0.584,
+            0.2,
+            0.384
+          ]
+        ],
+        "models": [
+          "rounded"
+        ],
+        "faces": [
+          "front_strip",
+          "ring_strips"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stone. Press Tab for Edit Mode, then 2 for edge select.",
+            "keys": [
+              "Tab",
+              "2"
+            ],
+            "mode": "edit",
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click one edge at the top, then Shift-click the other three.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "ring"
+            ]
+          },
+          {
+            "text": "Press Ctrl + B and type 0.05.",
+            "keys": [
+              "Ctrl + B",
+              "0.05"
+            ],
+            "model": "chamfer"
+          },
+          {
+            "text": "Turn the mouse wheel away from you until the top of the viewport says Segments: 3.",
+            "keys": [
+              "Mouse Wheel"
+            ],
+            "model": "rounded",
+            "main": true
+          },
+          {
+            "text": "Press Enter to keep the bevel.",
+            "keys": [
+              "Enter"
+            ]
+          }
+        ],
+        "how": "The mouse wheel split each flat strip into three narrow faces that bend round the edge. More segments make the edge rounder, but every segment adds faces all the way round the model. Use as few as look round enough from where the player stands.",
+        "key": "Mouse Wheel",
+        "step": "s10"
+      },
+      {
+        "id": "wide",
+        "label": "Wide round edge",
+        "at": [
+          0,
+          -0.368,
+          0.368
+        ],
+        "also": [
+          [
+            -0.4,
+            -0.368,
+            0.368
+          ],
+          [
+            -0.2,
+            -0.368,
+            0.368
+          ],
+          [
+            0.2,
+            -0.368,
+            0.368
+          ],
+          [
+            0.4,
+            -0.368,
+            0.368
+          ],
+          [
+            0.568,
+            -0.2,
+            0.368
+          ],
+          [
+            0.568,
+            0,
+            0.368
+          ],
+          [
+            0.568,
+            0.2,
+            0.368
+          ]
+        ],
+        "faces": [
+          "front_strip",
+          "ring_strips"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stone. Press Tab for Edit Mode, then 2 for edge select.",
+            "keys": [
+              "Tab",
+              "2"
+            ],
+            "mode": "edit",
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click one edge at the top, then Shift-click the other three.",
+            "keys": [
+              "Click",
+              "Shift + Click"
+            ],
+            "select": [
+              "ring"
+            ]
+          },
+          {
+            "text": "Press Ctrl + B, type 0.05, turn the mouse wheel to 3 segments and press Enter.",
+            "keys": [
+              "Ctrl + B",
+              "0.05",
+              "Mouse Wheel",
+              "Enter"
+            ],
+            "model": "rounded"
+          },
+          {
+            "text": "In the Bevel panel at the bottom left of the viewport, set Width to 0.1.",
+            "model": "seat",
+            "main": true
+          }
+        ],
+        "how": "This is the same bevel, made wider afterwards in the Bevel panel. The rounding now starts 0.1 m in from where the edge was and ends 0.1 m down the side. A wide, soft edge like this shows as a band of light, and that makes the seat look like worn stone and not like a box.",
+        "key": "F9",
+        "menu": "Edit > Adjust Last Operation",
+        "step": "s11"
+      },
+      {
+        "id": "top",
+        "label": "Top",
+        "at": [
+          0.2,
+          0.05,
+          0.4
+        ],
+        "also": [
+          [
+            -0.3,
+            0.15,
+            0.4
+          ],
+          [
+            -0.3,
+            -0.15,
+            0.4
+          ],
+          [
+            0.2,
+            -0.2,
+            0.4
+          ],
+          [
+            0,
+            0.2,
+            0.4
+          ],
+          [
+            -0.05,
+            -0.05,
+            0.4
+          ]
+        ],
+        "faces": [
+          "top"
+        ],
+        "how": "The top is still the face it was, only smaller. The bevel took 0.1 m off each of its sides, so it is now 1.0 m long and 0.6 m wide. A bevel always takes its room from the faces beside the edge, so a bevel that is wider than those faces makes a mess of the model.",
+        "step": "s11"
+      },
+      {
+        "id": "bottom",
+        "label": "Sharp bottom edge",
+        "at": [
+          0,
+          -0.4,
+          0
+        ],
+        "also": [
+          [
+            -0.45,
+            -0.4,
+            0
+          ],
+          [
+            -0.25,
+            -0.4,
+            0
+          ],
+          [
+            0.25,
+            -0.4,
+            0
+          ],
+          [
+            0.45,
+            -0.4,
+            0
+          ],
+          [
+            0.6,
+            -0.2,
+            0
+          ],
+          [
+            0.6,
+            0,
+            0
+          ],
+          [
+            0.6,
+            0.2,
+            0
+          ]
+        ],
+        "how": "You did not select the four edges at the bottom, so the bevel left them alone. For a seat that stands on the ground that is fine, because nobody sees them. The four upright edges are still sharp too. In Your turn you bevel all twelve.",
+        "step": "s12"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You pressed Ctrl + B and two long lines that cross at the mouse appeared, but no bevel started.",
+        "fix": "You are in Object Mode, where Ctrl + B starts a tool for choosing a part of the view to render. Press Esc to end it. If you already dragged a box, press Ctrl + Alt + B to clear it. Then move the mouse over the stone, press Tab to enter Edit Mode and press Ctrl + B again."
+      },
+      {
+        "problem": "You pressed Ctrl + B in Edit Mode and the stone does not change, whatever you do.",
+        "fix": "No edge is selected, or only one corner is. If a dashed line follows the mouse, press Esc to end the bevel. Press 2 for edge select, then click the edge you want, or press A to select everything. Then press Ctrl + B again."
+      },
+      {
+        "problem": "You pressed Ctrl + B and then Enter or a click straight away, and the edge looks the same as before.",
+        "fix": "The bevel was made with a width of 0 or almost 0, too narrow to see. Press Ctrl + Z first, because a second bevel on top of it would make a mess. Then press Ctrl + B again, and this time type the width before you press Enter."
+      },
+      {
+        "problem": "You pressed Esc or the right mouse button, and the bevel disappeared.",
+        "fix": "Those two cancel a running bevel and leave the model as it was. Press Ctrl + B again and end with Enter or a left click to keep it."
+      },
+      {
+        "problem": "The corners of the stone are cut off and the edges between them are still sharp.",
+        "fix": "You bevelled the vertices instead of the edges, with Ctrl + Shift + B or by pressing V while the bevel was running. Press Ctrl + Z until the stone is plain again. Then press Ctrl + B without Shift, type the width and press Enter."
+      },
+      {
+        "problem": "After you typed the width, the stone turned into a tangle of faces that is larger than the stone was.",
+        "fix": "The width is too large, for example 1 instead of 0.1. Blender does not stop a bevel at the size of the faces unless you tick Clamp Overlap. If you have done nothing else yet, set Width to 0.1 in the Bevel panel at the bottom left of the viewport. Otherwise press Ctrl + Z until the stone is plain again and make the bevel once more."
+      },
+      {
+        "problem": "Your bevel comes out round, or flat, when you wanted the other.",
+        "fix": "Until you start a new file, Blender remembers the number of segments from your last bevel. While the bevel is running, turn the mouse wheel towards you for fewer segments and away from you for more. The text at the top of the viewport shows the number. After the bevel, you can change Segments in the Bevel panel at the bottom left."
+      },
+      {
+        "problem": "You pressed Ctrl + Z while the bevel was still running, and since then your round bevels come out flat.",
+        "fix": "A running bevel has its own keys, and there Z switches Profile Type to Custom, with or without Ctrl. Blender remembers that for your next bevels, until you start a new file. Make a bevel and keep it with Enter. Open the Bevel panel at the bottom left of the viewport, scroll to its end and click Superellipse. Next time, first end the running tool with Esc or Enter, and only then press Ctrl + Z."
+      },
+      {
+        "problem": "The bevel is wider on one side of the edge than on the other.",
+        "fix": "The stone was resized in Object Mode and its scale was not applied. Press Ctrl + Z until the bevel is gone, press Tab to go to Object Mode, then press Ctrl + A and choose Scale (Object > Apply > Scale). Press Tab again and make the bevel once more."
+      },
+      {
+        "problem": "You added a modifier, such as Bevel or Subdivision Surface, the block looks right, and the check still says its edges are sharp.",
+        "fix": "A modifier only changes what you see, and the check reads the mesh itself. In the Modifiers tab of the Properties editor, click the X at the top right of the modifier to remove it. Then bevel the mesh in Edit Mode with Ctrl + B."
+      },
+      {
+        "problem": "You kept an earlier block, so Blender named the new one Block.001 and the checker still looked at the old one.",
+        "fix": "In Object Mode, click the old block and press Delete. Then click the new one, press F2 and name it Block."
+      }
+    ],
+    "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine, but no face may end up with more than four corners. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
+    "exerciseModel": "block",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Block exists",
+        "name": "Block",
+        "hint": "In Object Mode, click your block, press F2, type Block with a capital B and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Scale is applied",
+        "name": "Block",
+        "hint": "In Object Mode, click the block and choose Object > Apply > Scale (Ctrl + A, then Scale). The block keeps its size."
+      },
+      {
+        "rule": "no_ngons",
+        "label": "No faces with more than 4 sides",
+        "name": "Block",
+        "hint": "A face gets extra sides when a bevel stops at a corner, or when you bevel the corners instead of the edges. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything, then press Ctrl + B without Shift, type 0.1 and press Enter. Name the stone Block when you are done."
+      },
+      {
+        "rule": "no_intersecting_faces",
+        "label": "No faces pass through each other",
+        "name": "Block",
+        "hint": "The bevel is wider than the stone has room for, or the stone was bevelled twice. Press Ctrl + Z until the stone is plain again, or delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A to select everything and bevel it once. Type 0.1 for the width, with the full stop in it, and press Enter. Name the stone Block when you are done."
+      },
+      {
+        "rule": "no_sharp_edges",
+        "label": "Every edge has a bevel that is wide enough to see",
+        "name": "Block",
+        "min_width": 0.03,
+        "hint": "A bevel can be there and still be too narrow to see, so start again from a plain stone: delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A so that all twelve edges are selected, then press Ctrl + B, type 0.1 and press Enter. Name the stone Block when you are done. A width of 0.2 or more leaves nothing of the sides of the stone. A modifier does not count, so bevel the mesh itself."
+      }
+    ],
+    "hints": [
+      "Twelve edges are a lot of clicking, and a bevel that stops at a corner leaves faces with five corners. A bevel works on everything that is selected, and there is a key that selects everything at once.",
+      "In Edit Mode, press A to select the whole stone. One Ctrl + B then bevels all twelve edges together, and Blender fits the strips to each other at every corner. A width of 0.1 suits this stone. It is 0.4 m high, so two bevels of 0.2 would already meet in the middle of its sides.",
+      "Move the mouse over the stone and press Tab. Press A to select everything. Press Ctrl + B, type 0.1 and press Enter. Press Tab, then press F2 and name it Block."
+    ],
+    "cards": [
+      {
+        "q": "Bevel hotkey",
+        "a": "Ctrl + B in Edit Mode, with the edges selected"
+      },
+      {
+        "q": "How do you set the width of a bevel?",
+        "a": "Move the mouse away from the edge, or type a number, then press Enter"
+      },
+      {
+        "q": "How do you make a running bevel rounder?",
+        "a": "Turn the mouse wheel for more segments, or press S and type the number"
+      },
+      {
+        "q": "You typed 0.1 for a bevel. What is 0.1 m long?",
+        "a": "The distance from the old edge to each new edge"
+      },
+      {
+        "q": "Where can you change a bevel just after you made it?",
+        "a": "In the Bevel panel at the bottom left of the viewport, or with F9"
+      },
+      {
+        "q": "Why do you bevel the edges of a model?",
+        "a": "Real edges are never perfectly sharp. A bevel catches the light, and a sharp edge looks fake."
+      },
+      {
+        "q": "What does a bevel leave when it stops at a corner?",
+        "a": "A face with five corners. Bevel edges that go all the way round, or all edges at once."
+      },
+      {
+        "q": "Which key selects everything in Edit Mode?",
+        "a": "A"
+      },
+      {
+        "q": "What does Ctrl + Shift + B bevel?",
+        "a": "The vertices. It cuts off the corners and leaves the edges sharp."
+      },
+      {
+        "q": "Which keys cancel a running bevel?",
+        "a": "Esc or the right mouse button"
       }
     ]
   },

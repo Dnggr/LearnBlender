@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { parseBuild, type Build } from "@/lib/build";
+import { canShow } from "@/lib/canShow";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot } from "@/lib/hotspots";
 import type { Hotspot } from "@/lib/lessons";
-import { canSelect } from "@/lib/selection";
+import { spread } from "@/lib/spread";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
-import HintLine from "./HintLine";
-import KeyCaps from "./KeyCaps";
-import ScrubBar, { isRunning } from "./ScrubBar";
-import { createStage, type Look, type Stage } from "./stage";
-import ToolColumn from "./ToolColumn";
+import { Icon } from "../ui";
+import ModeLabel from "./ModeLabel";
+import type { Look } from "./model";
+import { createStage, type Stage } from "./stage";
 import type { Player } from "./usePlayer";
 
 interface ViewportProps {
@@ -20,25 +20,30 @@ interface ViewportProps {
   frame: Frame;
   /** the orange line round a selected object */
   outline: boolean;
-  /** the shape the Ghost tool draws over the frame's; null when there is none */
+  /** the shape of what comes next, drawn in dashes where it differs from the frame; null when there is none */
   ghost: string | null;
   /** groups of faces to show in orange, in place of the frame's selection; must be constant like `frame` */
   highlight?: string[];
   /** must be memoised or constant: the dots are placed again when it changes */
   hotspots: Hotspot[];
   selectedId: string | null;
-  /** hotspots of this step stand out */
-  stepId?: string;
-  onSelect(id: string | null): void;
+  /** The screen of the lesson. A new one brings the camera to its view, and when it is a step its hotspots stand out. */
+  place: string;
+  /** whether the picture says which mode Blender is in */
+  showMode: boolean;
+  /** turns the model slowly, until the learner turns it */
+  spin: boolean;
+  /** for less motion: an animation shows how each action starts, then how it ends, and nothing between */
+  calm: boolean;
+  /** a number was pressed, or the model near a part */
+  onSelect(id: string): void;
+  /** A tap on the picture, in place of `onSelect` for the model. Leave it out to let the model select. */
+  onTap?(): void;
   /**
-   * The animation of the open part. Until it is done it is shown in place of `frame`, and the dots are hidden.
-   * While it is `resting` the frame stays too: the part was chosen to look at, and Play or the bar starts it.
+   * The animation on screen: how the open part is made, or what the step changes. Until it is done it is shown in
+   * place of `frame`, and the dots are hidden.
    */
-  playback?: { timeline: Timeline; player: Player; resting: boolean } | null;
-  /** the parts a tap on the model can open while an animation shows another shape than `frame` */
-  playbackHotspots?: Hotspot[];
-  /** opens the part the Play tool is for when none with an animation is open; leave it out when there is none */
-  onPlay?(): void;
+  playback?: { timeline: Timeline; player: Player; of: "part" | "step" } | null;
   /** says whether there is a picture; must be constant */
   onReady?(ready: boolean): void;
   /** describes the picture for screen readers */
@@ -47,16 +52,10 @@ interface ViewportProps {
   numbers?: Record<string, number>;
   /** sets the size */
   className?: string;
-  /** replaces the resting text of the hint line */
-  hint?: string;
-  /** offered in the hint line when there are no parts to tap */
-  onShowFinished?(): void;
-  /** drawn over the picture */
-  children?: ReactNode;
-  /** goes between the picture and the hint line */
-  below?: ReactNode;
 }
 
+/** How wide the round tap area of a number is, in pixels. They are moved apart until none lie over each other. */
+const DOT_SIZE = 44;
 /** How far from a pick point a click on the model still counts, in metres. */
 const PICK_DISTANCE = 0.5;
 /** How often the viewer starts again after the browser takes its WebGL context away. */
@@ -69,11 +68,10 @@ const PROBLEM_TEXT: Record<Problem, string> = {
   unsupported: "This device can't show the 3D model.",
 };
 
-const lookOf = (frame: Frame): Look => ({ ...frame, outline: frame.mode === "object" });
+/** The button on a part. */
+export const dotId = (hotspotId: string) => `dot-${hotspotId}`;
 
-/** Whether the build has everything the picture names. */
-const hasAll = (build: Build, shapes: string[], groups: string[]) =>
-  shapes.every((name) => Object.hasOwn(build.shapes, name)) && groups.every((name) => Object.hasOwn(build.groups, name));
+const lookOf = (frame: Frame): Look => ({ ...frame, outline: frame.mode === "object" });
 
 /** A lesson's model drawn the way Blender does, to orbit and click, with a numbered button on each hotspot. */
 export default function Viewport({
@@ -84,42 +82,41 @@ export default function Viewport({
   highlight,
   hotspots,
   selectedId,
-  stepId,
+  place,
+  showMode,
+  spin,
+  calm,
   onSelect,
+  onTap,
   playback = null,
-  playbackHotspots,
-  onPlay,
   onReady,
   label,
   numbers,
   className = "",
-  hint,
-  onShowFinished,
-  children,
-  below,
 }: ViewportProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const dots = useRef(new Map<string, HTMLButtonElement>());
-  const latest = useRef({ picks: hotspots, hotspots, onSelect, ready: false });
+  const latest = useRef({ hotspots, onSelect, onTap, ready: false });
   /** goes up when the browser takes the WebGL context away, to build a new scene */
   const [attempt, setAttempt] = useState(0);
   const [noWebGL, setNoWebGL] = useState(false);
   /** goes up when the learner asks to load the model again */
   const [retry, setRetry] = useState(0);
   const [loaded, setLoaded] = useState<{ url: string; build?: Build; problem?: Problem } | null>(null);
-  const [wire, setWire] = useState(false);
-  const [ghostOn, setGhostOn] = useState(true);
+  const [turned, setTurned] = useState(false);
+  /** the step whose change was animated last, to leave the camera alone when that ends */
+  const animatedStep = useRef<string | null>(null);
 
   const current = loaded?.url === buildUrl ? loaded : null;
-  const usable = current?.build && hasAll(current.build, [frame.model, ghost ?? frame.model], highlight ?? []) && canSelect(current.build, frame);
-  const build = usable ? current.build! : null;
+  const asked = { frame, ghost, timeline: playback?.timeline, highlight };
+  const build = current?.build && canShow(current.build, asked) ? current.build : null;
   const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";
 
   const player = playback?.player;
   /** the animation on screen; when it is done the frame is back */
-  const timeline = playback && !playback.resting && player!.status !== "done" ? playback.timeline : null;
+  const timeline = playback && player!.status !== "done" ? playback.timeline : null;
   const subscribe = player?.subscribe;
   /** what the subscription to the animation saw last */
   const [seen, setSeen] = useState<{ mode: Mode; repeating: boolean }>({ mode: "object", repeating: false });
@@ -127,29 +124,27 @@ export default function Viewport({
   /** the main action, while it repeats */
   const repeated = timeline && seen.repeating ? timeline.actions[timeline.main] : null;
 
-  const goal = timeline ? (repeated?.to.model ?? null) : ghost;
-  const hasGhost = goal !== null && goal !== (repeated?.from.model ?? frame.model);
-  const ghostShape = hasGhost && ghostOn ? goal : null;
-  // After watching, the learner sees what is left to make, also when they had switched the ghost off.
-  const done = player?.status === "done";
-  const [wasDone, setWasDone] = useState(done);
-  if (done !== wasDone) {
-    setWasDone(done);
-    if (done) setGhostOn(true);
-  }
+  // A part shows where its main action goes while that repeats. A step shows what comes next all the time.
+  const ghostShape = timeline && playback!.of === "part" ? (repeated?.to.model ?? null) : ghost;
 
   const placeDots = () => {
-    for (const h of latest.current.hotspots) {
-      const dot = dots.current.get(h.id);
-      if (!dot || !stage.current) continue;
-      const { x, y, hidden } = stage.current.project(h.at);
+    const now = stage.current;
+    const host = hostRef.current;
+    if (!now || !host) return;
+    const shown = latest.current.hotspots.filter(({ id }) => dots.current.has(id));
+    const places = shown.map(({ at }) => now.project(at));
+    const apart = spread(places, DOT_SIZE, { width: host.clientWidth, height: host.clientHeight });
+    for (const [i, { id }] of shown.entries()) {
+      const dot = dots.current.get(id)!;
+      const { x, y } = apart[i];
+      const { hidden } = places[i];
       dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       dot.toggleAttribute("data-behind", hidden);
     }
   };
 
   useLayoutEffect(() => {
-    latest.current = { picks: (timeline && playbackHotspots) || hotspots, hotspots, onSelect, ready: status === "ready" };
+    latest.current = { hotspots, onSelect, onTap, ready: status === "ready" };
     placeDots();
   });
 
@@ -160,12 +155,16 @@ export default function Viewport({
         onPick: (point) => {
           const now = latest.current;
           if (!now.ready) return;
-          if (!point) return now.onSelect(null);
-          const hit = nearestHotspot(point, now.picks, PICK_DISTANCE);
+          if (now.onTap) return now.onTap();
+          const hit = point && nearestHotspot(point, now.hotspots, PICK_DISTANCE);
           if (hit) now.onSelect(hit.id);
         },
         onFrame: placeDots,
-        onContextLost: () => setAttempt((n) => n + 1),
+        onTurned: setTurned,
+        onContextLost: () => {
+          setAttempt((n) => n + 1);
+          setTurned(false); // the new scene starts from the view
+        },
       });
     } catch (error) {
       console.error("Could not start the 3D viewer", error);
@@ -205,11 +204,15 @@ export default function Viewport({
 
   // The effects from here on bring the stage in line with the props, also after a restart (`attempt`).
 
-  // Every step starts from its own view, also when it shows the same shape as the one before.
+  // Every screen starts from its own view, also when it shows the same shape as the one before.
   const animated = timeline !== null;
+  const animatedOf = timeline && playback!.of;
   useEffect(() => {
-    if (!animated) stage.current?.look(frame.view);
-  }, [animated, frame.view, frame.model, stepId, attempt]);
+    if (animatedOf) animatedStep.current = animatedOf === "step" ? place : null;
+    // The learner turned the model while the step's change played: that angle stays when it ends.
+    else if (animatedStep.current !== place || !stage.current?.isTurned()) stage.current?.look(frame.view);
+  }, [animatedOf, frame.view, frame.model, place, attempt]);
+  useEffect(() => stage.current?.setSpin(spin), [spin, attempt]);
   useEffect(() => stage.current?.setBuild(build), [build, attempt]);
   useEffect(() => {
     if (build && !animated) stage.current?.show({ ...frame, outline, highlight });
@@ -221,7 +224,9 @@ export default function Viewport({
     const now = stage.current;
     if (!build || !now || !timeline || !subscribe) return;
     const leave = subscribe((seconds, repeating) => {
-      const { index, progress } = sampleTimeline(timeline, seconds);
+      const sample = sampleTimeline(timeline, seconds);
+      const { index } = sample;
+      const progress = calm ? Math.round(sample.progress) : sample.progress;
       const { from, to } = timeline.actions[index];
       now.show(lookOf(from), lookOf(to), progress);
       now.turn(from.view, to.view, progress);
@@ -232,97 +237,93 @@ export default function Viewport({
       leave();
       now.turn(null);
     };
-  }, [build, timeline, subscribe, attempt]);
+  }, [build, timeline, subscribe, calm, attempt]);
   useEffect(() => {
     if (!build || !repeated) return;
     const now = stage.current;
     now?.setArrows(lookOf(repeated.from), lookOf(repeated.to));
     return () => now?.setArrows(null);
   }, [build, repeated, attempt]);
-  useEffect(() => stage.current?.setWire(wire), [wire, attempt]);
 
   const ready = status === "ready";
   useEffect(() => onReady?.(ready), [onReady, ready]);
 
-  const running = player !== undefined && isRunning(player);
-  const togglePlay = player && (running ? player.pause : player.play);
+  const resetView = () => {
+    stage.current?.look(frame.view);
+    hostRef.current?.focus({ preventScroll: true }); // the button goes away
+  };
 
   return (
-    <div className={`flex flex-col ${className}`}>
-      <div className="relative min-h-0 flex-1 viewport-picture overflow-clip bg-viewport">
-        <div
-          ref={hostRef}
-          role="img"
-          aria-label={label}
-          hidden={status === "failed"}
-          className="absolute inset-0 cursor-grab active:cursor-grabbing tools-room"
-        />
-        {status === "ready" &&
-          hotspots.map((h, i) => {
-            const selected = h.id === selectedId;
-            const look = selected
-              ? "size-9 bg-select text-base ring-2 ring-white"
-              : stepId !== undefined && h.step === stepId
-                ? "size-8 bg-white text-sm ring-4 ring-white/40 group-hover:size-9"
-                : "size-6 bg-fg text-xs ring-2 ring-black/50 group-hover:size-7";
-            return (
-              <button
-                key={h.id}
-                ref={(el) => {
-                  if (el) dots.current.set(h.id, el);
-                  else dots.current.delete(h.id);
-                }}
-                type="button"
-                aria-label={h.label}
-                aria-pressed={selected}
-                onClick={() => onSelect(selected ? null : h.id)}
-                className={`group absolute top-0 left-0 grid size-11 place-items-center rounded-full ${animated ? "pointer-events-none opacity-0 focus-visible:opacity-100" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
-              >
-                <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
-                  {numbers?.[h.id] ?? i + 1}
-                </span>
-              </button>
-            );
-          })}
-        {status !== "failed" && (
-          <>
-            <ToolColumn
-              playing={running}
-              onPlay={ready ? (togglePlay ?? onPlay) : undefined}
-              wire={wire}
-              onWire={setWire}
-              ghost={ghostShape !== null}
-              onGhost={hasGhost ? setGhostOn : undefined}
-              onView={(view) => stage.current?.look(view === "home" ? frame.view : view)}
-            />
-            <div className="tools-room pointer-events-none absolute top-1 left-0">
-              <p className="flex h-8 items-center rounded-sm bg-head px-2.5 text-xs text-fg">{mode === "edit" ? "Edit Mode" : "Object Mode"}</p>
-            </div>
-            {timeline && player!.status !== "idle" && <KeyCaps timeline={timeline} index={player!.index} />}
-          </>
-        )}
-        {problem && (
-          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-9 text-center text-sm text-fg">
-            <p>{PROBLEM_TEXT[problem]}</p>
-            {problem === "download" && (
-              <button
-                type="button"
-                onClick={() => {
-                  setLoaded(null);
-                  setRetry(retry + 1);
-                }}
-                className="min-h-11 underline underline-offset-4"
-              >
-                Try again
-              </button>
-            )}
-          </div>
-        )}
-        {children}
-      </div>
-      {ready && playback && <ScrubBar timeline={playback.timeline} player={playback.player} />}
-      {below}
-      {status !== "failed" && <HintLine hint={hint} loading={status === "loading"} hasParts={hotspots.length > 0} onShowFinished={onShowFinished} />}
+    <div className={`relative overflow-clip bg-viewport ${className}`}>
+      {/* The padding is room for the mode and the reset button, which the model stays out of. */}
+      <div
+        ref={hostRef}
+        role="img"
+        aria-label={label}
+        tabIndex={-1}
+        hidden={status === "failed"}
+        className="absolute inset-0 cursor-grab pt-2 pb-10 active:cursor-grabbing"
+      />
+      {ready &&
+        hotspots.map((h, i) => {
+          const selected = h.id === selectedId;
+          const look = selected
+            ? "size-[36px] bg-select text-base ring-2 ring-white"
+            : h.step === place
+              ? "size-[32px] bg-white text-sm ring-4 ring-white/40 group-hover:size-[36px]"
+              : "size-[24px] bg-fg text-xs ring-2 ring-black/50 group-hover:size-[28px]";
+          return (
+            <button
+              key={h.id}
+              ref={(el) => {
+                if (el) dots.current.set(h.id, el);
+                else dots.current.delete(h.id);
+              }}
+              id={dotId(h.id)}
+              type="button"
+              aria-label={h.label}
+              aria-pressed={selected}
+              onClick={() => onSelect(h.id)}
+              className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "pointer-events-none opacity-0 focus-visible:opacity-100" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
+            >
+              <span className={`grid place-items-center rounded-full font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${look}`}>
+                {numbers?.[h.id] ?? i + 1}
+              </span>
+            </button>
+          );
+        })}
+      {ready && showMode && (
+        <p className="pointer-events-none absolute bottom-2 left-4 text-sm text-fg">
+          <ModeLabel mode={mode} />
+        </p>
+      )}
+      {ready && turned && (
+        <button type="button" onClick={resetView} aria-label="Reset the view" className="absolute right-1 bottom-0 z-20 grid size-11 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
+          <Icon.Rotate aria-hidden />
+        </button>
+      )}
+      {status === "loading" && (
+        <p role="status" className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-fg">
+          Loading the 3D model
+        </p>
+      )}
+      {problem && (
+        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm text-fg">
+          <p>{PROBLEM_TEXT[problem]}</p>
+          {problem === "download" && (
+            <button
+              type="button"
+              onClick={() => {
+                setLoaded(null);
+                setRetry(retry + 1);
+              }}
+              className="min-h-11 underline underline-offset-4"
+            >
+              Try again
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,57 +1,10 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import {
-  faceNormal,
-  mixPositions,
-  movedEdges,
-  movedFaces,
-  selectionAt,
-  shapePositions,
-  silhouette,
-  surface,
-  triangles,
-  type Build,
-  type Surface,
-} from "@/lib/build";
-import type { Mode, SelectMode } from "@/lib/frames";
+import { movedFaces, shapePositions, type Build } from "@/lib/build";
+import type { View } from "@/lib/frames";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
-import { jointsOf, selectedParts, type Joints } from "@/lib/selection";
-import {
-  arrowGroup,
-  COLOR,
-  EDGE_WIDTH,
-  endPoints,
-  faceMaterial,
-  floorLines,
-  GHOST_DASH,
-  lineSegments,
-  ORDER,
-  OUTLINE_WIDTH,
-  pointAt,
-  pointMaterial,
-  SELECTED_EDGE_WIDTH,
-  SELECTED_POINT_GROWTH,
-  setAttributes,
-  setLines,
-  WIRE_OPACITY,
-} from "./drawing";
-import { pickedEdgeLines, pickedWidth, setPickedEdges } from "./pickedEdges";
-
-export type ViewName = "above" | "below" | "top" | "front";
-
-export interface Look {
-  /** a shape of the build */
-  model: string;
-  mode: Mode;
-  /** what a click selects in Edit Mode; without one there are dots and selected faces */
-  selectMode?: SelectMode;
-  /** groups that are selected */
-  select: string[];
-  /** the orange line round a selected object */
-  outline: boolean;
-  /** groups of faces to show in orange on the solid look, in place of `select` */
-  highlight?: string[];
-}
+import { arrowGroup, COLOR, floorLines } from "./drawing";
+import { createModel, type Look } from "./model";
 
 export interface Stage {
   setBuild(build: Build | null): void;
@@ -64,15 +17,17 @@ export interface Stage {
   setGhost(shape: string | null): void;
   /** Arrows from the middle of each face that moves between two looks to where it goes. Null takes them away. */
   setArrows(from: Look | null, to?: Look): void;
-  /** Sees through the faces, so every edge shows. */
-  setWire(on: boolean): void;
   /** Glides there in 0.6 s. `instant`, or reduced motion, jumps. */
-  look(view: ViewName, instant?: boolean): void;
+  look(view: View, instant?: boolean): void;
   /**
    * Puts the camera part way (`mix`) between two views, for an animation. When the learner turns the model, their
    * angle stays until the views are two different ones again. With reduced motion it jumps. Null ends the animation.
    */
-  turn(from: ViewName | null, to?: ViewName, mix?: number): void;
+  turn(from: View | null, to?: View, mix?: number): void;
+  /** Turns the camera slowly round the model, until the learner turns it. */
+  setSpin(on: boolean): void;
+  /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
+  isTurned(): boolean;
   /** Where a point is on screen, and whether the model is in front of it. */
   project(at: Vec3): { x: number; y: number; hidden: boolean };
   dispose(): void;
@@ -82,12 +37,16 @@ export interface StageEvents {
   /** a click on the model (a point in three.js space) or on empty space (null) */
   onPick(point: Vec3 | null): void;
   onFrame(): void;
+  /** the learner turned the model (true), or the camera is back at a view (false) */
+  onTurned(turned: boolean): void;
   onContextLost(): void;
 }
 
 /** A press that moves further than this is a drag, in pixels. */
 const DRAG_SLOP = 6;
 const GLIDE_MS = 600;
+/** Of a spin, in the unit of the controls: 2 is a turn in 30 seconds. */
+const SPIN_SPEED = 1.5;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Where the camera is: an angle and a distance around the point it looks at. */
@@ -98,12 +57,9 @@ interface Pose {
 
 /** In front, to the right and above, as Blender's default view is. */
 const ABOVE = new THREE.Vector3(0.5, 0.5, 1).normalize();
-/** Straight down is a hair off, because the camera needs to know which way is up. */
-const VIEW_DIRS: Record<ViewName, THREE.Vector3> = {
+const VIEW_DIRS: Record<View, THREE.Vector3> = {
   above: ABOVE,
   below: new THREE.Vector3(ABOVE.x, -ABOVE.y, ABOVE.z),
-  top: new THREE.Vector3(0, 1, 0.001).normalize(),
-  front: new THREE.Vector3(0, 0, 1),
 };
 
 /** The three.js side of the viewer. The padding of `host` is room the model stays out of. Throws if WebGL is unavailable. */
@@ -123,33 +79,9 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   const floor = new THREE.Group();
   floor.add(...floorLines());
-  /** The parts of the model. Which of them show depends on the look. */
-  const faces = new THREE.Mesh(new THREE.BufferGeometry(), faceMaterial());
-  faces.renderOrder = ORDER.faces;
-  const points = new THREE.Points(new THREE.BufferGeometry(), pointMaterial(renderer.getPixelRatio()));
-  points.renderOrder = ORDER.points;
-  const edges = lineSegments(COLOR.edge, EDGE_WIDTH, ORDER.edges);
-  // The dark edges are in the same place, so these are moved forward a little.
-  const selectedEdges = lineSegments(COLOR.select, SELECTED_EDGE_WIDTH, ORDER.selectedEdges, {
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-    polygonOffsetUnits: -2,
-  });
-  const pickedEdges = pickedEdgeLines();
-  const outline = lineSegments(COLOR.select, OUTLINE_WIDTH * 2, ORDER.outline, { depthTest: false, depthWrite: false });
-  const ghost = lineSegments(COLOR.ghost, 1, ORDER.ghost, {
-    transparent: true,
-    opacity: 0.4,
-    depthWrite: false,
-    dashed: true,
-    dashSize: GHOST_DASH[0],
-    gapSize: GHOST_DASH[1],
-  });
-  const model = new THREE.Group();
-  model.visible = false;
+  const model = createModel(renderer.getPixelRatio());
   const arrows = arrowGroup();
-  model.add(faces, points, edges, selectedEdges, pickedEdges, outline, ghost, arrows.group);
-  world.add(floor, model);
+  world.add(floor, model.group, arrows.group);
   world.updateMatrixWorld(true);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
@@ -157,114 +89,12 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   controls.enableDamping = true;
   controls.dampingFactor = 0.1;
   controls.rotateSpeed = 0.8;
+  controls.autoRotateSpeed = SPIN_SPEED;
 
-  /* what is shown ------------------------------------------------------- */
   let build: Build | null = null;
-  let shown: { look: Look; to?: Look; mix: number } | null = null;
-  let ghostShape: string | null = null;
-  let wire = false;
-  /** the shown positions, and what is drawn of them */
-  let positions: Float32Array = new Float32Array();
-  let skin: Surface = { faces: [], sides: [], corners: [] };
-  let joints: Joints = { cornerOf: [], ends: [], around: new Map() };
-  /** the shape or the blend that `skin` belongs to: a blend draws the same faces and edges all the way */
-  let skinKey = "";
-  /** the shape and the ghost that the dashes belong to */
-  let ghostKey = "";
-  /** how much of the outline shows, 0 to 1 */
-  let outlined = 0;
-  /** the edges in the outline now, to notice when it changes */
-  let outlineKey = "";
-
-  const setOutlineWidth = () => {
-    // Without solid faces over it, the outline shows at its whole width.
-    outline.material.linewidth = OUTLINE_WIDTH * (wire ? 1 : 2) * outlined;
-  };
-
-  /** The dashes only depend on the shape a blend starts from, so they stay the same while it plays. */
-  const updateGhost = () => {
-    if (!build || !shown) return;
-    const { look, to, mix } = shown;
-    const from = to && mix >= 1 ? to.model : look.model;
-    const key = `${from}>${ghostShape}`;
-    if (key === ghostKey) return;
-    ghostKey = key;
-    if (ghostShape === null) return setLines(ghost, []);
-    const goal = shapePositions(build, ghostShape);
-    setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal), goal));
-  };
-
-  /** Works out the picture again from the state above. */
-  const rebuild = () => {
-    model.visible = build !== null && shown !== null;
-    if (!build || !shown) return;
-    const { look, to = look, mix } = shown;
-    const [start, end] = [shapePositions(build, look.model), shapePositions(build, to.model)];
-    positions = mixPositions(start, end, mix, start.slice());
-    const blending = look.model !== to.model && mix > 0 && mix < 1;
-    const key = blending ? `${look.model}>${to.model}` : mix < 1 ? look.model : to.model;
-    if (key !== skinKey) {
-      skinKey = key;
-      const at = blending ? mixPositions(start, end, 0.5, start.slice()) : positions;
-      skin = surface(build, at);
-      joints = jointsOf(build, at, skin);
-    }
-
-    const isEditing = (style: Look) => (style.mode === "edit" && !style.highlight ? 1 : 0);
-    const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
-    const hasSelectMode = !look.highlight && !to.highlight && (look.selectMode ?? to.selectMode) !== undefined;
-    const parts = hasSelectMode ? selectedParts(build, skin, joints, look, to, mix) : null;
-    const selection = parts
-      ? new Map(skin.faces.map((face, i) => [face, parts.faces[i]]))
-      : selectionAt(build, look.highlight ?? look.select, to.highlight ?? to.select, mix);
-    const amountOf = (face: number) => selection.get(face) ?? 0;
-    const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
-
-    const split = triangles(build, skin.faces);
-    const normals = new Map(skin.faces.map((face) => [face, faceNormal(build!.faces[face], positions)]));
-    const perCorner = split.face.flatMap((face) => [face, face, face]);
-    setAttributes(faces, {
-      position: { values: split.index.flatMap((vertex) => pointAt(positions, vertex)), size: 3 },
-      normal: { values: perCorner.flatMap((face) => normals.get(face)!), size: 3 },
-      selected: { values: perCorner.map(amountOf), size: 1 },
-    });
-
-    setLines(edges, endPoints(skin.sides.map(({ edge }) => edge), positions));
-    const selectedSides = skin.sides.filter((side) => !parts && editing > 0 && mostOf(side.faces) >= 0.5);
-    setLines(selectedEdges, endPoints(selectedSides.map(({ edge }) => edge), positions));
-    const pickedAt = THREE.MathUtils.lerp(pickedWidth(look.selectMode), pickedWidth(to.selectMode), mix);
-    setPickedEdges(pickedEdges, skin.sides, parts?.ends ?? skin.sides.map(() => [0, 0]), positions, pickedAt);
-
-    const dots = parts ? parts.dots : editing;
-    points.visible = dots > 0;
-    points.material.uniforms.opacity.value = dots;
-    points.material.uniforms.growth.value = parts ? SELECTED_POINT_GROWTH : 0;
-    setAttributes(points, {
-      position: { values: skin.corners.flatMap(({ vertex }) => pointAt(positions, vertex)), size: 3 },
-      selected: { values: parts ? parts.corners : skin.corners.map((corner) => mostOf(corner.faces)), size: 1 },
-    });
-
-    outlined = THREE.MathUtils.lerp(look.outline ? 1 : 0, to.outline ? 1 : 0, mix);
-    setOutlineWidth();
-    outline.visible = false;
-    outlineKey = "";
-    updateGhost();
-    requestDraw();
-  };
-
-  /** The outline depends on where the camera is, so it is found again before each drawing. */
-  const updateOutline = () => {
-    if (!build || outlined === 0) return;
-    const eye = world.worldToLocal(camera.position.clone());
-    const found = silhouette(build, positions, skin.sides, [eye.x, eye.y, eye.z]);
-    const key = found.join("|");
-    if (key === outlineKey) return;
-    outlineKey = key;
-    setLines(outline, endPoints(found, positions));
-  };
 
   /* the camera ----------------------------------------------------------- */
-  let view: ViewName = "above";
+  let view: View = "above";
   /** around every shape of the lesson, so the picture does not jump between steps */
   const bounds = new THREE.Box3();
   let fit = 1;
@@ -276,10 +106,19 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
    * The two views an animation is between. `taken` is whether the learner has turned the model since:
    * then the camera is theirs.
    */
-  let ride: { views: [ViewName, ViewName]; from: Pose; to: Pose; taken: boolean } | null = null;
+  let ride: { views: [View, View]; from: Pose; to: Pose; taken: boolean } | null = null;
+
+  let spin = false;
+  /** whether the angle is the learner's own */
+  let turned = false;
+  const setTurned = (next: boolean) => {
+    if (next === turned) return;
+    turned = next;
+    events.onTurned(turned);
+  };
 
   /** The distance at which the whole lesson fits when seen from a view. */
-  const fitDistance = (from: ViewName = view): number => {
+  const fitDistance = (from: View = view): number => {
     const dir = VIEW_DIRS[from];
     const center = bounds.getCenter(new THREE.Vector3());
     const right = new THREE.Vector3().crossVectors(camera.up, dir).normalize();
@@ -297,7 +136,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   const home = () => bounds.getCenter(new THREE.Vector3());
 
-  const homePose = (from: ViewName): Pose => {
+  const homePose = (from: View): Pose => {
     const at = new THREE.Spherical().setFromVector3(VIEW_DIRS[from]);
     at.radius = fitDistance(from);
     return { at, target: home() };
@@ -323,7 +162,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   };
 
   /** Makes a view the current one, without moving the camera there. */
-  const setView = (next: ViewName) => {
+  const setView = (next: View) => {
     view = next;
     fit = fitDistance();
     setLimits();
@@ -347,6 +186,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const goHome = (instant: boolean) => {
     glide = null;
     if (bounds.isEmpty()) return;
+    setTurned(false);
     setView(view);
     const [from, to] = [currentPose(), homePose(view)];
     if (instant) setPose(from, to, 1);
@@ -362,7 +202,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     else requestDraw();
   };
 
-  const turn = (from: ViewName, to: ViewName, mix: number) => {
+  const turn = (from: View, to: View, mix: number) => {
     if (bounds.isEmpty()) return;
     const [before, calm] = [ride, reducedMotion()];
     if (calm) mix = mix > 0 ? 1 : 0;
@@ -379,6 +219,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
         // Go on from the learner's angle instead of jumping.
         if (!calm && before?.taken) ride[mix < 0.5 ? "from" : "to"] = currentPose();
         glide = null;
+        setTurned(false);
         setView(to);
       }
     }
@@ -391,16 +232,23 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const takeOver = () => {
     glide = null;
     if (ride) ride.taken = true;
+    setTurned(true);
   };
 
   /* drawing: only when something changed --------------------------------- */
   let raf = 0;
+  let drawnAt = 0;
   const draw = () => {
     raf = 0;
     moveGlide();
-    controls.update(); // while the view is still turning this fires "change", which asks for the next frame
+    const now = performance.now();
+    controls.autoRotate = spin && !turned && !glide;
+    // While the view is still turning this fires "change", which asks for the next frame.
+    controls.update(Math.min(0.1, (now - drawnAt) / 1000));
+    drawnAt = now;
+    if (controls.autoRotate) requestDraw(); // a press holds the spin without a "change"
     floor.visible = camera.position.y > 0; // from below, the floor would lie over the model
-    updateOutline();
+    model.updateOutline(camera);
     renderer.render(scene, camera);
     events.onFrame();
   };
@@ -437,7 +285,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   /* clicking the model ---------------------------------------------------- */
   const raycaster = new THREE.Raycaster();
-  const firstHit = () => (model.visible ? raycaster.intersectObject(faces, false)[0] : undefined);
+  const firstHit = () => (model.group.visible ? raycaster.intersectObject(model.faces, false)[0] : undefined);
   /** `tap` turns false when it can't be a tap any more, `moved` true when it turns or moves the model */
   let press: { id: number; x: number; y: number; tap: boolean; moved: boolean } | null = null;
   const onDown = (e: PointerEvent) => {
@@ -482,10 +330,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   return {
     setBuild(next) {
       build = next;
-      shown = null; // it may name shapes the new build does not have
-      ghostShape = null;
-      skinKey = "";
-      ghostKey = "";
+      model.setBuild(next);
       ride = null;
       arrows.set([]);
       bounds.makeEmpty();
@@ -494,29 +339,19 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
         for (let i = 0; i < at.length; i += 3) bounds.expandByPoint(new THREE.Vector3(...blenderToThree([at[i], at[i + 1], at[i + 2]])));
       }
       goHome(true);
-      rebuild();
       requestDraw();
     },
     show(look, to, mix = 0) {
-      shown = { look, to, mix };
-      rebuild();
+      model.show(look, to, mix);
+      requestDraw();
     },
     setGhost(shape) {
-      ghostShape = shape;
-      updateGhost();
+      model.setGhost(shape);
       requestDraw();
     },
     setArrows(from, to) {
       if (!build) return;
       arrows.set(from && to ? movedFaces(build, shapePositions(build, from.model), shapePositions(build, to.model)) : []);
-      requestDraw();
-    },
-    setWire(on) {
-      wire = on;
-      faces.material.uniforms.opacity.value = wire ? WIRE_OPACITY : 1;
-      faces.material.transparent = wire;
-      faces.material.depthWrite = !wire;
-      setOutlineWidth();
       requestDraw();
     },
     look(next, instant = false) {
@@ -528,16 +363,21 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       if (from === null || to === undefined) ride = null;
       else turn(from, to, mix);
     },
+    setSpin(on) {
+      spin = on;
+      requestDraw();
+    },
+    isTurned: () => turned,
     project(at) {
       const point = new THREE.Vector3(...blenderToThree(at));
+      const onScreen = point.clone().project(camera);
       const toPoint = point.clone().sub(camera.position);
       const distance = toPoint.length();
       raycaster.set(camera.position, toPoint.normalize());
-      const hit = wire ? undefined : firstHit();
-      const p = point.project(camera);
+      const hit = firstHit();
       return {
-        x: ((p.x + 1) / 2) * host.clientWidth,
-        y: ((1 - p.y) / 2) * host.clientHeight,
+        x: ((onScreen.x + 1) / 2) * host.clientWidth,
+        y: ((1 - onScreen.y) / 2) * host.clientHeight,
         hidden: hit !== undefined && hit.distance < distance - 0.02,
       };
     },

@@ -286,3 +286,131 @@ Four independent agents checked commit `fe3f15a`. Their reports are in `docs/rep
 - One pass on the PC layout with only the keyboard. Tab was also pressed through the whole page with a part open, before and after its animation, at 1280 x 800 and 360 x 740: every stop has a focus ring, also the bar, its play button and the card's buttons.
 - The checks of the animation from task 3 were run again on the new layout and pass.
 - Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: Blender look, task 6, the card at the part, the round menu and compare
+
+**Built**
+
+- From 1024 px wide, the card of the open part floats inside the picture with a line to the part. While the animation plays, the card is small and keeps off the faces and legs that are being made. At the start and the end it shows everything. The tab beside it no longer changes. On phones the card is where it was.
+- In that whole card the reason is folded under "Why it works", so the card hides less of the model.
+- Press and hold, right-click, Shift + F10 or the Menu key on a dot opens a round menu: Watch it made, Go to its step, Look from below or above, Close.
+- A Compare tool shows the step before on the left of a line and this step on the right. On a step that looks the same as the one before, pressing it says so in the hint line.
+- Tapping the dot of an open part plays it again instead of closing it. When a button in the card goes away while it has the keyboard focus, the focus goes to the card's Close button.
+- The mesh drawing moved from `stage.ts` to `model.ts`, because Compare needs two of them.
+
+**Tested**
+
+- 36 root tests and 182 web tests pass. Lint and `npm run sync:check` are clean. No lesson or Python file changed, so the extension tests were not run.
+- The production build was driven in Chrome at 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, 360 x 740, 360 x 640 and 740 x 360. For every part with an animation, screenshots with and without the small card were compared at nine places in the select and extrude actions, at the three largest sizes and at 1024 x 500: it covered none of the model. The menu was opened by a held mouse, a simulated finger, right-click and keys, at dots in the middle and near the edges. The line was dragged to both ends.
+- For the build, this working copy needed a temporary setting that is not committed, because its `node_modules` is a link.
+- The checks of tasks 3 and 5 were run again. Those about the card were changed to its new place.
+- Not tested: a real phone, Safari, Firefox and a screen reader.
+
+## 2026-12-24: Lesson 2-04, Inset: a panelled door
+
+**Built**
+
+- Lesson 2-04, Inset: a panelled door, with its solution script, starter and shapes.
+- The check rules `sunken_panels`, `panel_depth` and `no_crossed_faces`.
+
+**Tested**
+
+- Proved in Blender 5.2.6 LTS and 5.3.1.
+- Not yet tried by hand in a Blender window.
+
+## 2026-12-24: Lesson 2-05, Loop cut: a bookshelf
+
+**Built**
+
+- Lesson 2-05, Loop cut: a bookshelf, with a castle wall as the exercise, and its solution script.
+- The check rules `top_parts` and `top_parts_even`.
+
+**Tested**
+
+- Tested in Blender 5.2.6 LTS and 5.3.1.
+- The keys and mouse steps were checked in Blender's keymap, source and manual, not by hand.
+
+## 2026-12-24: Selected edges and vertices, and the select mode
+
+**Built**
+
+- A step or an action can name its select mode (`selectMode`: vertex, edge or face), and `build.json` can hold groups of edges and vertices (`edgeGroups`, `vertexGroups`). Before, a lesson could only select faces.
+- The viewer draws each mode as Blender does. Vertex mode has dots, and an edge fades from its selected end. Edge mode has thick orange edges and no dots. A face turns orange when all its edges or corners are selected.
+- When only the mode changes, the selection keeps what the new mode can hold. What is dropped does not come back.
+- `together` selects new parts all at once, as Alt + Click does with an edge loop.
+- `export_build` in `solutions/common.py` writes the new groups, and `assert_group_selected` proves each one against a selection made in Blender.
+- `npm run sync` refuses a selection that its mode can't hold, and a lesson that names the mode in some Edit Mode steps but not in others.
+- Fixed after review: face mode also coloured a face that nobody clicked when all its neighbours were selected. Two of the proofs refused correct bevels.
+
+**Tested**
+
+- 44 root tests and 187 web tests pass. 83 extension tests and `npm run solutions` pass in Blender 5.3.1 and 5.2.6 LTS, both in background mode. Lint and `npm run sync:check` are clean.
+- What a mode switch keeps was read from both Blender versions. Blender's own drawing of the three modes was looked at in 5.2.6.
+- 122 pictures of lesson 2-03, from before and after, are the same in every pixel.
+- The new selections were seen in Chrome at 1280 x 800 and 360 x 740 with a throwaway lesson. No real lesson uses them yet.
+- The production build was made in a copy of the site, because `node_modules` is a link in this working copy.
+- Not tested: a real phone, Safari and Firefox.
+
+## 2026-12-24: The lesson list page
+
+**Built**
+
+- `/learn` lists the eight levels of the course with their lessons. Each row says whether the lesson is passed, and the next one is blue with "Do next". Nothing is locked. Levels without lessons say so.
+- Lessons in the navigation and the shortcut of the installed app go to this page. Both went to lesson 2-03 before.
+- Continue on the home page opens the first lesson that is not passed, and the count of passed lessons links to the list.
+
+**Tested**
+
+- 36 root tests and 163 web tests pass. Lint and `npm run sync:check` are clean. The production build passes with a temporary setting that is not committed, because `node_modules` is a link in this working copy.
+- The list, the home page and the lesson were opened in Chrome at 1280 x 800 and 360 x 740, with nothing passed and with 2-03 passed. The list was also tried with thirty made-up lessons and with the keyboard.
+- Not tested: a screen reader, a real phone, Safari and Firefox. The home page was not seen with more than one lesson.
+
+## 2026-12-25: Select modes joined with the card, the round menu and compare
+
+**Built**
+
+- The drawing of selected edges and vertices moved into `model.ts`, so each half of Compare shows its own step's selection.
+- Compare also works between two steps that differ only in select mode.
+- Fixed: the lesson page crashed. When a part's action selected a group of edges or vertices while the small card was open, the whole page was replaced by "This page couldn't load". The message of commit `f65fac7` only says that the card was not placed. No published lesson has such an action. The card now also keeps off selected edges and vertices.
+- The architecture notes describe the models and rules of lessons 2-04 and 2-05.
+
+**Tested**
+
+- 44 root tests and 229 web tests pass. Lint and `npm run sync:check` are clean. The production build passes with the same temporary setting. No Python changed, so the extension tests were not run.
+- 122 pictures of lesson 2-03, from before and after, are the same in every pixel.
+- The browser checks of task 6 were run again and pass. A throwaway lesson with all three select modes was tried in Chrome at 1280 x 800 and 360 x 740: each step, Compare, and each part's animation. The crash was seen there on a build without the fix.
+- Lessons 2-04 and 2-05 were walked through at both sizes, with Compare and every animation, without errors.
+- Not tested: a real phone, Safari, Firefox and a screen reader.
+
+## 2026-12-25: A minimal lesson screen
+
+**Built**
+
+- A lesson is now one screen at a time: start, one per step, common mistakes, your turn and review. Each has the model, what to do now, Back and Next. A list of all screens opens from the name of the screen.
+- Arriving on a step plays what it changes. Tapping a number plays how that part is made at once. The text area then shows one action at a time with its keys, and nothing lies over the model.
+- Numbers that would overlap on a phone move apart. A line under the picture says they can be tapped, until the learner does so.
+- With reduced motion a part also starts at once, and goes from action to action in steps.
+
+**Removed**
+
+- The tool column (Wire, Ghost, Compare and the views), the round menu, the step timeline, the three tabs and the side panel, the list of parts, the phone's sheet, the card over the picture, the hint line, and the keys on the picture. The owner found the controls too complicated, so they are gone instead of moved.
+
+**Tested**
+
+- Every number of the five lessons was tapped in Chrome at five window sizes from 360x640 to 1280x800, and every screen was opened. Reduced motion was tried at 360x740 and 1280x800. The whole flow was also done with only the keyboard.
+- 33 pictures of the model in lesson 2-03, one per step and part action, are the same as before to the last byte.
+- Not tested: a real phone, Safari, Firefox and a screen reader.
+## 2026-12-25: The free resources page
+
+**Built**
+
+- `/resources` lists 16 free things in four groups: Blender and its manual, models and textures, help, and other tools. Each says what it is good for and what "free" means there. The licences CC0, CC BY and CC BY-SA are explained at the end.
+- Resources is the fourth item in the navigation, and the home page has a line that goes there.
+- Blender Stack Exchange is not listed, because its terms could not be read by the agent.
+
+**Tested**
+
+- 296 web tests pass. Lint and the type check are clean.
+- The page and the home page were looked at in Chrome at 360 x 740, 768 x 1024 and 1280 x 800. The four navigation items fit at 360 px.
+- The terms of 7 entries were read on their own sites. The 9 on blender.org and kenney.nl refuse automated reading, so theirs were read in search results of those sites.
+- Not tested: opening those 9 links, a production build, a real phone, Safari, Firefox and a screen reader.

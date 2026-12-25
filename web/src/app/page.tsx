@@ -24,6 +24,9 @@ export default function Home() {
           </Link>{" "}
           first. Blearn is free, needs no account and saves your progress in this browser.
         </p>
+        <Link href="/resources" className="mt-1 inline-flex min-h-11 items-center text-sm text-accent-text underline underline-offset-4">
+          Free models, textures and places to get help
+        </Link>
       </main>
     </>
   );

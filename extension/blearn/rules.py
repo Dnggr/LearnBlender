@@ -9,9 +9,10 @@ from collections.abc import Callable
 from contextlib import contextmanager
 
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.geometry import intersect_line_line, intersect_ray_tri
 from mathutils.kdtree import KDTree
+from mathutils.bvhtree import BVHTree
 
 # (ok, detail). detail is "" when ok, else one sentence for the user.
 Result = tuple[bool, str]
@@ -389,6 +390,180 @@ def mirror_no_inner_faces(
         return OK
 
 
+def face_count(context, name: str, count: int) -> Result:
+    """The mesh must have exactly `count` faces, as a shape has that is only moved and not cut.
+
+    The message never says how many there are. Faces that a cancelled tool left
+    behind have no size or lie on top of others, so nobody can count them on the model.
+    """
+    with _open_mesh(context, name) as (_obj, bm, failure):
+        if failure:
+            return failure
+        found = len(bm.faces)
+        if found == count:
+            return OK
+        if found > count:
+            return False, (
+                f"Has more than {count} faces, and some of them may lie hidden on top of others"
+            )
+        return False, f"Has fewer than {count} faces"
+
+
+def top_slope(
+    context, name: str, drop: float, low: float | None = None, tolerance: float = 0.02
+) -> Result:
+    """The top of the object must be one flat slope that goes down `drop` metres.
+
+    The top is every face that points up, see _top_faces. Its corners must lie in
+    one plane, and the highest must be `drop` metres above the lowest. With `low`
+    the lowest must also be that many metres above the object's own lowest point,
+    which tells a ramp from a block whose edge went up instead of down.
+
+    Heights are measured in the world, so the object can stand anywhere and be
+    turned round the Z axis. Faces without area are ignored.
+
+    Which way the faces point is not what this rule is about, so a mesh that is
+    inside out is read the other way round: then its bottom is what points up.
+    A top that was pushed down through the bottom also holds less than no
+    space, so the first reading stands when it found a slope to talk about.
+
+    Two faces with the same corners are what a cancelled extrude leaves. Nobody
+    sees them, and one can point down where the other points up, so the top is
+    then not called bent.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        turned = obj.matrix_world.to_3x3()
+        mirrored = -1.0 if turned.determinant() < 0 else 1.0  # this turns the corner order round
+        corners, normals = [], []
+        for face in bm.faces:
+            points = [turned @ vert.co for vert in face.verts]
+            normal = _area_normal(points) * mirrored
+            if normal.length > 1e-8:
+                corners.append(points)
+                normals.append(normal)
+        result = _slope_of(corners, normals, drop, low, tolerance)
+        if not result[0] and _volume(corners, normals) < 0:
+            other = _slope_of(corners, [-normal for normal in normals], drop, low, tolerance)
+            if other[0] or result[1] in (_NO_TOP, _LEVEL_TOP):
+                result = other
+        if result[1] == _BENT_TOP:
+            places = {frozenset(tuple(point) for point in points) for points in corners}
+            if len(places) < len(corners):
+                return False, "Some faces lie on top of each other, so the top can't be measured"
+        return result
+
+
+def no_intersecting_faces(context, name: str) -> Result:
+    """No face may pass through another one, as the faces of a bevel that is too wide do.
+
+    Faces that only touch, or that share an edge or a corner, are fine.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        if _faces_intersect(*_welded(obj, bm)):
+            return False, "Some faces pass through each other"
+        return OK
+
+
+def no_sharp_edges(
+    context, name: str, max_angle: float = 80.0, min_width: float = 0.0
+) -> Result:
+    """No edge may be sharp: where two faces meet, the surface turns `max_angle` degrees at most.
+
+    A box turns 90 degrees at each of its 12 edges. A bevel leaves turns of 45
+    degrees, or 60 where two bevels meet at a corner. Angles are measured in the
+    world, and an edge that points inwards counts like one that points outwards.
+
+    With `min_width`, in metres, the surface may not turn that much within that
+    distance either. A bevel that is too narrow to see then leaves its edge
+    sharp, and so does a bevel so wide that only a sliver of a face is left.
+
+    The rule reads the mesh. A modifier that is not applied changes what is shown
+    and not the mesh, and the message says so. Edges where more than two faces meet
+    are skipped, and so are edges with a face on one side only: a model that misses
+    a face can pass.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        points, faces = _welded(obj, bm)
+        if _faces_intersect(points, faces):
+            return False, "Some faces pass through each other, so the edges can't be judged"
+        normals = _face_normals(obj, faces)
+        if _has_sharp_edge(faces, normals, max_angle):
+            if _modifiers_change_shape(context, obj, bm):
+                return False, (
+                    "Some edges are still sharp in the mesh itself. "
+                    "A modifier that is not applied only changes what you see"
+                )
+            return False, "Some edges are still sharp"
+        if min_width > 0 and _turns_within(points, faces, normals, max_angle, min_width):
+            return False, (
+                "Some edges still look sharp, because the bevel is too narrow to see "
+                "or leaves only a thin strip of a side"
+            )
+        return OK
+def narrow_rings(
+    context, name: str, count: int, at_most: float = 0.9, tolerance: float = 0.01
+) -> Result:
+    """Count the rings round the object that are narrower than what is above and below them.
+
+    A post with a waist has 1. A bottle has none, because nothing above its neck is
+    wider. A ring is two or more levels next to each other that each reach at most
+    `at_most` times as far from their middle as the widest level below them and the
+    widest level above them. See _profiles for what a level is. Above and below are
+    along the object's own Z axis, so the object may lean or lie on its side.
+    Each separate part of the mesh is measured on its own, so a lid does not turn
+    the neck under it into a ring.
+
+    A single narrow level is a line and not a ring, and a ring that is squeezed to
+    almost nothing is no ring either.
+    """
+    with _open_mesh(context, name) as (obj, bm, failure):
+        if failure:
+            return failure
+        profiles = _profiles(obj, bm, tolerance)
+        if profiles is None:
+            return False, (
+                "Some points are not level with the points next to them, so the rings can't "
+                "be measured. Press Ctrl + Z until the lines round the model are level again"
+            )
+        found = lines = 0
+        shut = False
+        for levels in profiles:
+            widths = _widths(levels)
+            for ring in _narrow_runs(widths, at_most):
+                if min(widths[number] for number in ring) <= SHUT_WIDTH * max(widths):
+                    shut = True
+                elif len(ring) == 1:
+                    lines += 1
+                else:
+                    found += 1
+        if found == count:
+            return OK
+        if found:
+            rings = "1 narrow ring" if found == 1 else f"{found} narrow rings"
+            return False, f"Has {rings}, needs {count}"
+        if shut:
+            return False, (
+                "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
+            )
+        if lines > 1:
+            return False, (
+                "Some narrow lines have a wider line between them, so they don't make one ring. "
+                "Press Ctrl + Z, then scale one whole ring of faces"
+            )
+        if lines:
+            return False, (
+                "Only one line round the model is narrower than the parts above and below it. "
+                "A ring of faces has two. Press Ctrl + Z, then scale one whole ring of faces"
+            )
+        return False, _why_no_ring(profiles)
+
+
 RULES: dict[str, Callable[..., Result]] = {
     "object_exists": object_exists,
     "scale_applied": scale_applied,
@@ -404,6 +579,11 @@ RULES: dict[str, Callable[..., Result]] = {
     "mirror_one_side": mirror_one_side,
     "mirror_joined": mirror_joined,
     "mirror_no_inner_faces": mirror_no_inner_faces,
+    "face_count": face_count,
+    "top_slope": top_slope,
+    "no_intersecting_faces": no_intersecting_faces,
+    "no_sharp_edges": no_sharp_edges,
+    "narrow_rings": narrow_rings,
 }
 
 
@@ -836,3 +1016,422 @@ def _open_loops(bm) -> list[set]:
                     remaining.remove(other)
                     stack.append(other)
     return loops
+
+
+_NO_TOP = "No face points up, so there is no top to measure"
+_LEVEL_TOP = "The top is level, so it does not slope yet"
+_BENT_TOP = "The top is bent, so its corners do not lie on one flat slope"
+
+
+def _slope_of(
+    corners: list, normals: list, drop: float, low: float | None, tolerance: float
+) -> Result:
+    """Judge the top for top_slope. `normals` point out of each face and are as long as its area."""
+    top = _top_faces(corners, normals, tolerance)
+    if not top:
+        return False, _NO_TOP
+    across = sum((normals[face] for face in top), Vector((0.0, 0.0, 0.0))).normalized()
+    points = [point for face in top for point in corners[face]]
+    levels = [point.dot(across) for point in points]
+    if max(levels) - min(levels) > tolerance:
+        return False, _BENT_TOP
+
+    digits = 2 if tolerance >= 0.01 else 3
+    heights = [point.z for point in points]
+    found = max(heights) - min(heights)
+    if found <= tolerance:
+        return False, _LEVEL_TOP
+    # The small extra keeps a rounding error from failing a slope exactly at the limit.
+    if abs(found - drop) > tolerance + 1e-5:
+        return False, (
+            f"The top goes down {found:.{digits}f} m from its high side to its low side, "
+            f"needs {drop:.{digits}f} m"
+        )
+    if low is not None:
+        floor = min(point.z for face_points in corners for point in face_points)
+        above = min(heights) - floor
+        if abs(above - low) > tolerance + 1e-5:
+            return False, (
+                f"The low side of the top is {above:.{digits}f} m above the lowest point of the object, "
+                f"needs {low:.{digits}f} m"
+            )
+    return OK
+
+
+def _top_faces(corners: list, normals: list, tolerance: float) -> list[int]:
+    """The numbers of the faces that point up, given the direction out of each face.
+
+    A face counts when it points up more than sideways, so a side that leans
+    back is not part of the top. When those faces don't reach the highest point,
+    the top itself is steeper than that. Then every face that points up at all
+    counts. Walls that stand upright never do.
+    """
+    top = [face for face, normal in enumerate(normals) if normal.z > 0.7 * normal.length]
+    if top:
+        highest = max(point.z for points in corners for point in points)
+        if max(point.z for face in top for point in corners[face]) >= highest - tolerance:
+            return top
+    return [face for face, normal in enumerate(normals) if normal.z > 0.05 * normal.length]
+
+
+def _volume(corners: list, normals: list) -> float:
+    """The space inside the faces, in cubic metres. Below zero means the mesh is inside out.
+
+    Measured from the middle of all corners, so an open mesh gives a fair answer too.
+    """
+    points = [point for face_points in corners for point in face_points]
+    if not points:
+        return 0.0
+    middle = sum(points, Vector((0.0, 0.0, 0.0))) / len(points)
+    return sum((face[0] - middle).dot(normal) for face, normal in zip(corners, normals)) / 3
+
+
+# Points closer together than this are in the same place.
+_SAME_PLACE = 1e-5
+
+
+def _welded(obj, bm) -> tuple[list[Vector], dict]:
+    """The faces of a mesh, with the vertices that lie in one place counted as one point.
+
+    Returns the points, and for each face the numbers of its points in order. A
+    face without area, or with fewer than three points, is left out. Everything
+    has the size and direction it has in the world, measured from the object's
+    origin. Vertices without a face are ignored.
+    """
+    verts = [vert for vert in bm.verts if vert.link_faces]
+    turned = obj.matrix_world.to_3x3()
+    points = [turned @ vert.co for vert in verts]
+    tree = KDTree(len(verts))
+    for number, point in enumerate(points):
+        tree.insert(point, number)
+    tree.balance()
+    place = {}
+    for number, vert in enumerate(verts):
+        if vert not in place:
+            for _co, near, _distance in tree.find_range(points[number], _SAME_PLACE):
+                place.setdefault(verts[near], number)
+
+    faces = {}
+    for face in bm.faces:
+        numbers = [place[vert] for vert in face.verts]
+        ring = [number for i, number in enumerate(numbers) if number != numbers[i - 1]]
+        if len(set(ring)) >= 3 and _area_normal([points[number] for number in ring]).length > 1e-8:
+            faces[face] = ring
+    return points, faces
+
+
+def _face_normals(obj, faces: dict) -> dict:
+    """The direction each face of `_welded` points in, in the world. Mirroring turns all of them."""
+    turned = obj.matrix_world.to_3x3()
+    return {
+        face: _area_normal([turned @ vert.co for vert in face.verts]).normalized() for face in faces
+    }
+
+
+def _faces_intersect(points: list[Vector], faces: dict) -> bool:
+    """Whether a face passes through another one. Faces that share an edge or a corner do not."""
+    if not faces:
+        return False
+    tree = BVHTree.FromPolygons(points, list(faces.values()), epsilon=_SAME_PLACE)
+    return bool(tree.overlap(tree))
+
+
+def _has_sharp_edge(faces: dict, normals: dict, max_angle: float) -> bool:
+    """Whether the surface turns more than `max_angle` degrees at an edge between two faces."""
+    # At each edge, the normal of every face there. It is reversed for a face that goes
+    # round the other way, so two faces that agree on what is outside give opposite ones.
+    # That makes the turn the same when one of the two faces is inside out.
+    beside = {}
+    for face, ring in faces.items():
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            normal = normals[face] if a < b else -normals[face]
+            beside.setdefault((min(a, b), max(a, b)), []).append(normal)
+    limit = math.radians(max_angle) + 1e-4
+    return any(
+        len(found) == 2 and math.pi - found[0].angle(found[1]) > limit for found in beside.values()
+    )
+
+
+def _turns_within(
+    points: list[Vector], faces: dict, normals: dict, max_angle: float, width: float
+) -> bool:
+    """Whether the surface turns more than `max_angle` degrees somewhere within `width` metres.
+
+    Looks at the faces that come within half of `width` of the middle of a narrow
+    face, or of the end of a short edge. So a face narrower than `width` doesn't
+    hide that the faces on its two sides meet sharply. Which way a face points out
+    is not used, only how far two faces are from lying flat together.
+
+    Only narrow faces and short edges can hide such a turn, so a model without them
+    takes no time. A turn between two faces that share an edge is `_has_sharp_edge`.
+    """
+    rings = list(faces.values())
+    # Faces that point the same way are of one kind: a cut-up flat face is hundreds of them.
+    kinds = {}
+    kind = [
+        kinds.setdefault(tuple(round(value, 3) for value in normal), len(kinds))
+        for normal in normals.values()
+    ]
+    directions = [Vector(rounded) for rounded in kinds]
+    # The surface turns at the points where faces of two kinds meet. Only the faces
+    # there are looked at, which leaves out the inside of every flat part.
+    first_kind = {}
+    turning = set()
+    for ring, its_kind in zip(rings, kind):
+        for number in ring:
+            if first_kind.setdefault(number, its_kind) != its_kind:
+                turning.add(number)
+    at_a_turn = [index for index, ring in enumerate(rings) if not turning.isdisjoint(ring)]
+
+    middles = []
+    short = set()
+    for ring in rings:
+        corners = [points[number] for number in ring]
+        lengths = [(b - a).length for a, b in zip(corners, corners[1:] + corners[:1])]
+        for number, length in zip(ring, lengths):
+            if length < width:
+                short.add(number)
+        # The area of a strip is its length times its width.
+        if _area_normal(corners).length < width * max(lengths):
+            middles.append(sum(corners, Vector()) / len(corners))
+    middles += [points[number] for number in short]
+    if not middles or not at_a_turn:
+        return False
+
+    tree = BVHTree.FromPolygons(points, [rings[index] for index in at_a_turn])
+    limit = math.cos(math.radians(max_angle) + 1e-4)
+    # When every face is within half the angle of the first one, no two are further apart.
+    close = math.cos(math.radians(max_angle) / 2)
+
+    def sharp_turn(found, reach):
+        near = {kind[at_a_turn[index]] for _at, _normal, index, distance in found if distance <= reach}
+        return any(
+            abs(directions[one].dot(directions[other])) < limit
+            for one, other in itertools.combinations(near, 2)
+        )
+
+    # A fine mesh has many middles close together. When nothing turns sharply within
+    # a wider reach of one of them, the middles that the extra reach covers are done.
+    beside = KDTree(len(middles))
+    for number, middle in enumerate(middles):
+        beside.insert(middle, number)
+    beside.balance()
+    done = [False] * len(middles)
+    for number, middle in enumerate(middles):
+        if done[number]:
+            continue
+        found = tree.find_nearest_range(middle, width)
+        first, *others = {kind[at_a_turn[index]] for _at, _normal, index, _distance in found} or [0]
+        if all(abs(directions[first].dot(directions[other])) >= close for other in others):
+            covered = width / 2
+        elif not sharp_turn(found, width * 3 / 4):
+            covered = width / 4
+        elif sharp_turn(found, width / 2):
+            return True
+        else:
+            continue
+        for _co, other, _distance in beside.find_range(middle, covered):
+            done[other] = True
+    return False
+
+
+def _modifiers_change_shape(context, obj, bm) -> bool:
+    """Whether the object is shown in another shape than its mesh has, because of its modifiers.
+
+    One that is switched off, or that only changes the shading, does not count.
+    """
+    if not obj.modifiers:
+        return False
+    shown = obj.evaluated_get(context.evaluated_depsgraph_get())
+    mesh = shown.to_mesh()
+    try:
+        return len(mesh.vertices) != len(bm.verts) or any(
+            (seen.co - vert.co).length > _SAME_PLACE for seen, vert in zip(mesh.vertices, bm.verts)
+        )
+    finally:
+        shown.to_mesh_clear()
+# A level with at most this share of the widest one's width counts as squeezed shut.
+SHUT_WIDTH = 0.05
+# A level with more than this share of another one's width looks as wide as that one.
+SAME_WIDTH = 0.99
+
+
+def _profiles(obj, bm, tolerance: float) -> list[list[tuple[list[Vector], int]]] | None:
+    """The levels of each separate part of the mesh, from the lowest up.
+
+    A level is the vertices of a part that are at one height along the object's own
+    Z axis, within `tolerance`, or within 1% of the part's size when the part is so
+    small that this is less. It is given as points seen along that axis, with the
+    object's scale but without its rotation. First come the vertices, and the number
+    says how many there are. After them come the places where an edge passes that
+    height on its way between two other levels. So a level that is only squeezed from
+    two sides is as wide as before, and a panel in a board is as wide as the board.
+    Vertices without a face are ignored, and so is a part that lies exactly on
+    another one, as a cancelled extrude leaves behind.
+
+    A flat step is two levels at one height: first the line where the part below
+    ends, then the line where the part above starts. So a spool has a narrow ring
+    between its two ends, and so has a post whose narrow ring stands on a step.
+
+    Returns None when a level is not whole: one of its vertices has fewer than two
+    neighbours at its own height. That is what moving one side of a ring leaves
+    behind, and such a shape has no width that means anything. A single vertex,
+    such as the tip of a roof, is a level of its own. This is made for shapes that
+    are stacked from lines round them, such as a post, a vase or a tower.
+    """
+    matrix = _without_rotation(obj)
+    at = {vert: matrix @ vert.co for vert in bm.verts if vert.link_faces}
+    seen = set()
+    profiles = []
+    for part in _groups(set(at)):
+        places = frozenset(tuple(at[vert]) for vert in part)
+        if places in seen:
+            continue
+        seen.add(places)
+        size = max(max(axis) - min(axis) for axis in zip(*places))
+        level_height = min(tolerance, 0.01 * size)
+        part.sort(key=lambda vert: at[vert].z)
+        levels = []
+        for vert in part:
+            if levels and at[vert].z - at[levels[-1][0]].z <= level_height:
+                levels[-1].append(vert)
+            else:
+                levels.append([vert])
+        height_of = {vert: number for number, level in enumerate(levels) for vert in level}
+        higher = {}
+        stacked = []
+        for number, level in enumerate(levels):
+            ends, starts = [], []
+            for vert in level:
+                below = beside = 0
+                above = higher[vert] = []
+                for edge in vert.link_edges:
+                    other = height_of.get(edge.other_vert(vert))
+                    if other is None:
+                        continue
+                    if other > number:
+                        above.append(edge.other_vert(vert))
+                    elif other < number:
+                        below += 1
+                    else:
+                        beside += 1
+                if beside < 2 and len(level) > 1:
+                    return None
+                if not above:
+                    ends.append(vert)
+                if not below:
+                    starts.append(vert)
+            # A flat step: every vertex either ends the part below or starts the part above.
+            if ends and starts and len(ends) + len(starts) == len(level):
+                stacked += [ends, starts]
+            else:
+                stacked.append(level)
+        levels = stacked
+        level_of = {vert: number for number, level in enumerate(levels) for vert in level}
+        reach = [[at[vert] for vert in level] for level in levels]
+        for number, level in enumerate(levels):
+            for vert in level:
+                for other in higher[vert]:
+                    # Each edge once, from its lower end. It passes the levels in between.
+                    low, high = at[vert], at[other]
+                    for passed in range(number + 1, level_of[other]):
+                        height = reach[passed][0].z
+                        reach[passed].append(low.lerp(high, (height - low.z) / (high.z - low.z)))
+        profiles.append(
+            [([p.to_2d() for p in points], len(level)) for level, points in zip(levels, reach)]
+        )
+    return profiles
+
+
+def _without_rotation(obj) -> Matrix:
+    """Turns a place in the object into one with the object's scale, but standing upright.
+
+    Up is square to the object's own X and Y axes. So what is level in the object is
+    level here, also when a stretched parent has slanted the object.
+    """
+    matrix = obj.matrix_world.to_3x3()
+    across = matrix.col[0].normalized()
+    up = matrix.col[0].cross(matrix.col[1]).normalized()
+    return Matrix((across, up.cross(across), up)) @ matrix
+
+
+def _widths(levels: list[tuple[list[Vector], int]]) -> list[float]:
+    """How far each level reaches from the middle of its own vertices."""
+    widths = []
+    for points, own in levels:
+        middle = sum(points[:own], Vector((0.0, 0.0))) / own
+        widths.append(max((point - middle).length for point in points))
+    return widths
+
+
+def _why_no_ring(profiles: list[list[tuple[list[Vector], int]]]) -> str:
+    """What a model without a narrow ring has instead, in one sentence for the user."""
+    wider = hardly = lopsided = at_an_end = False
+    for levels in profiles:
+        widths = _widths(levels)
+        wider = wider or bool(_narrow_runs([-width for width in widths], 1 / SAME_WIDTH))
+        at_an_end = at_an_end or min(widths[0], widths[-1]) < SAME_WIDTH * max(widths)
+        # Look from the middle of the widest level to 24 sides. How far does each level reach
+        # there, compared with what is above and below it? A level is only listed for the
+        # sides where it is part of a narrow ring.
+        points, own = levels[widths.index(max(widths))]
+        middle = sum(points[:own], Vector((0.0, 0.0))) / own
+        shares: dict[int, list[float]] = {}
+        for turn in range(24):
+            side = Vector((math.cos(math.pi * turn / 12), math.sin(math.pi * turn / 12)))
+            reach = [max((point - middle).dot(side) for point in points) for points, _own in levels]
+            for run in _narrow_runs(reach, SAME_WIDTH):
+                for number in run if len(run) > 1 else ():
+                    limit = min(max(reach[:number]), max(reach[number + 1 :]))
+                    shares.setdefault(number, []).append(reach[number] / limit if limit > 0 else 1.0)
+        for found in shares.values():
+            if len(found) == 24 and max(found) - min(found) <= 0.1:
+                hardly = True
+            else:
+                lopsided = True
+    if wider:
+        return "A ring is wider than the parts above and below it, but it should be narrower"
+    if lopsided:
+        return (
+            "A ring goes in further on some sides than on others. "
+            "It must be narrower all the way round"
+        )
+    if hardly:
+        return (
+            "A ring is only a little narrower than the parts above and below it. "
+            "Select all of it and scale it in further"
+        )
+    if at_an_end:
+        return (
+            "The narrow part reaches the very top or the very bottom. It needs a wider part above "
+            "it and below it, in one piece with it"
+        )
+    return "No whole ring of faces is narrower than the parts above and below it"
+
+
+def _narrow_runs(widths: list[float], at_most: float) -> list[list[int]]:
+    """The runs of levels next to each other that are narrow, each as its numbers.
+
+    A level is narrow when its width is at most `at_most` times the largest width
+    below it and the largest width above it. The first and the last level never
+    are. The small extra keeps a rounding error from deciding a level exactly at
+    the limit. With the widths negated and 1 / `at_most`, the runs are the wide ones.
+    """
+    below, above = [], []
+    for collected, order in ((below, widths), (above, widths[::-1])):
+        largest = -math.inf
+        for width in order:
+            collected.append(largest)
+            largest = max(largest, width)
+    above.reverse()
+    runs, run = [], []
+    for number in range(1, len(widths) - 1):
+        limit = at_most * min(below[number], above[number])
+        if widths[number] <= limit + 1e-5 * abs(limit):
+            run.append(number)
+        elif run:
+            runs.append(run)
+            run = []
+    if run:
+        runs.append(run)
+    return runs

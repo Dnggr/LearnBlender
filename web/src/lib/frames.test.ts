@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildUrl, exerciseFrame, frameForStep } from "./frames";
+import { buildUrl, exerciseFrame, frameForStep, looksSame, type SelectMode } from "./frames";
 import { getLesson } from "./lessons";
 
 const lesson = getLesson("2-03-extrude")!;
@@ -15,6 +15,26 @@ describe("frames", () => {
     const finished = { model: "table", mode: "object", select: [], view: "above" };
     expect(frameForStep(lesson, null)).toEqual(finished);
     expect(frameForStep(lesson, "s99")).toEqual(finished);
+  });
+
+  it("looksSame compares the shape, the mode and the selection of two frames, not the view", () => {
+    const same = (a: string, b: string) => looksSame(frameForStep(lesson, a), frameForStep(lesson, b));
+    for (const [a, b] of [["s1", "s2"], ["s4", "s5"], ["s5", "s6"]]) expect(same(a, b), b).toBe(false);
+    expect(same("s2", "s3")).toBe(true);
+    expect(same("s3", "s4")).toBe(true);
+  });
+
+  it("looksSame counts edge and face mode as the same while nothing is selected", () => {
+    const same = (a: SelectMode, b: SelectMode, select: string[] = []) => {
+      const [before, now] = [a, b].map((selectMode) => ({ ...frameForStep(lesson, "s2"), selectMode, select }));
+      return looksSame(before, now);
+    };
+    expect(same("edge", "face")).toBe(true);
+    expect(same("face", "edge")).toBe(true);
+    expect(same("vertex", "vertex")).toBe(true);
+    // Selected edges are thicker in edge mode, and vertex mode has dots.
+    expect(same("edge", "face", ["feet"])).toBe(false);
+    expect(same("vertex", "face")).toBe(false);
   });
 
   it("frameForStep gives the select mode of a step that has one, and no other key for one that has not", () => {

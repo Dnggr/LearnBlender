@@ -44,8 +44,10 @@ describe("lessons", () => {
         ...exercise,
       ];
       for (const model of models) expect(Object.keys(build.shapes), lesson.id).toContain(model);
-      const groups = [...[...lesson.steps, ...actions].flatMap((s) => s.select ?? []), ...lesson.hotspots.flatMap((h) => h.faces ?? [])];
-      for (const group of groups) expect(hasGroup(build, group), `${lesson.id} ${group}`).toBe(true);
+      const selected = [...lesson.steps, ...actions].flatMap((s) => s.select ?? []);
+      for (const group of selected) expect(hasGroup(build, group), `${lesson.id} ${group}`).toBe(true);
+      // A part is made of faces, so a group of edges or vertices won't do.
+      for (const h of lesson.hotspots) for (const group of h.faces ?? []) expect(Object.keys(build.groups), `${lesson.id} ${h.id}`).toContain(group);
     }
   });
 

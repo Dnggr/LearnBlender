@@ -246,3 +246,144 @@ def make_half(
     obj.rotation_euler.z = rotation_z
     bpy.context.view_layer.update()  # refreshes matrix_world
     return obj
+
+
+# The corners of the 2-01 starter block seen from above: front left, front right, back right, back left.
+RAMP_CORNERS = ((-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5))
+
+
+def make_ramp(moved=(-0.8, -0.8, 0.0, 0.0), name="Ramp", location=(0, 0, 0), rotation_z=0.0):
+    """A block of 1 m that stands on the ground, with its top corners moved up or down.
+
+    `moved` is how far each top corner goes, in the order of RAMP_CORNERS.
+    """
+    bm = bmesh.new()
+    bottom = [bm.verts.new((x, y, 0)) for x, y in RAMP_CORNERS]
+    top = [bm.verts.new((x, y, 1 + up)) for (x, y), up in zip(RAMP_CORNERS, moved, strict=True)]
+    bm.faces.new(bottom[::-1])
+    bm.faces.new(top)
+    for i in range(4):
+        j = (i + 1) % 4
+        bm.faces.new((bottom[i], bottom[j], top[j], top[i]))
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler.z = rotation_z
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+# The stone of the 2-06 starter file: 1.2 by 0.8 and 0.4 high, standing on the floor.
+BLOCK_SIZE = (1.2, 0.8, 0.4)
+# Which edges of the stone to bevel, by the two ends of an edge.
+BLOCK_EDGES = {
+    "all": lambda a, b: True,
+    "none": lambda a, b: False,
+    "top": lambda a, b: a.z > 0.39 and b.z > 0.39,
+    "front top": lambda a, b: a.z > 0.39 and b.z > 0.39 and a.y < 0 and b.y < 0,
+    "upright": lambda a, b: abs(a.z - b.z) > 0.1,
+}
+
+
+def make_block(
+    edges="all",
+    width=0.1,
+    segments=1,
+    affect="EDGES",
+    name="Block",
+    location=(0, 0, 0),
+    rotation=(0, 0, 0),
+    scale=(1, 1, 1),
+):
+    """A stone block with some of its edges bevelled as Ctrl + B does. `edges` is a key of BLOCK_EDGES."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for vert in bm.verts:
+        x, y, z = vert.co
+        vert.co = (x * BLOCK_SIZE[0], y * BLOCK_SIZE[1], (z + 0.5) * BLOCK_SIZE[2])
+    bevel(bm, [edge for edge in bm.edges if BLOCK_EDGES[edges](*(v.co for v in edge.verts))], width, segments, affect)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler = rotation
+    obj.scale = scale
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+def bevel(bm, edges, width, segments=1, affect="EDGES"):
+    """Bevel edges, or with `affect` "VERTICES" their ends, with the settings the tool starts with."""
+    geometry = {vert for edge in edges for vert in edge.verts} if affect == "VERTICES" else edges
+    if geometry:
+        bmesh.ops.bevel(
+            bm,
+            geom=list(geometry),
+            offset=width,
+            offset_type="OFFSET",
+            segments=segments,
+            profile=0.5,
+            affect=affect,
+            clamp_overlap=False,
+        )
+    bm.normal_update()
+
+
+# The heights of the lines round the post that make_post makes, from the floor up.
+POST_LOOPS = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
+
+
+def add_tube(bm, radius, heights, sides=12):
+    """A closed tube round the Z axis with a loop of `sides` edges at each height.
+
+    Each item of `heights` is a height, or a height and a radius of its own. Returns the loops.
+    """
+    loops = []
+    for level in heights:
+        z, r = level if isinstance(level, tuple) else (level, radius)
+        loop = bmesh.ops.create_circle(bm, segments=sides, radius=r)["verts"]
+        for vert in loop:
+            vert.co.z = z
+        loops.append(loop)
+    for low, high in zip(loops, loops[1:]):
+        for side in range(sides):
+            after = (side + 1) % sides
+            bm.faces.new((low[side], low[after], high[after], high[side]))
+    bm.faces.new(loops[0][::-1])
+    bm.faces.new(loops[-1])
+    return loops
+
+
+def make_post(
+    loops=None, cap=1.0, sides=12, name="Post", location=(0, 0, 0), rotation_z=0.0, scale=(1, 1, 1)
+):
+    """A round post, 0.5 m across and 1 m high, with a loose cap lying on top.
+
+    It is the 2-02 starter file at half its size.
+
+    Six lines run round the post, counted from 0 at the floor. `loops` maps a line to how
+    many times wider it is, or to that and a new height. `cap` is how many times wider the
+    cap is, or None for a post without one. The cap is a separate part of the same mesh.
+    """
+    changed = loops or {}
+    heights = []
+    for number, height in enumerate(POST_LOOPS):
+        change = changed.get(number, 1.0)
+        times, z = change if isinstance(change, tuple) else (change, height)
+        heights.append((z, 0.25 * times))
+    bm = bmesh.new()
+    add_tube(bm, 0.25, heights, sides)
+    if cap is not None:
+        add_tube(bm, 0.28 * cap, (1.0, 1.06), sides)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    obj.rotation_euler.z = rotation_z
+    obj.scale = scale
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj

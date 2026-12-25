@@ -34,6 +34,13 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
   };
 }
 
+/** The select mode a frame looks like: edge and face mode only differ in what is selected. */
+const shownSelectMode = ({ selectMode, select }: Frame) => (selectMode === "edge" && select.length === 0 ? "face" : selectMode);
+
+/** Whether two frames give the same picture of the model. The view does not count: that is only the camera. */
+export const looksSame = (a: Frame, b: Frame): boolean =>
+  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join();
+
 /** What the exercise asks for, or null when the lesson has no model of it. */
 export const exerciseFrame = (lesson: Lesson): Frame | null =>
   lesson.exerciseModel ? { model: lesson.exerciseModel, mode: "object", select: [], view: "above" } : null;
