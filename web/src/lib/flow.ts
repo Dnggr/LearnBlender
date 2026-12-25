@@ -29,3 +29,12 @@ const NAMES = { start: "Start", mistakes: "Common mistakes", exercise: "Your tur
 
 export const labelOf = (screen: Screen, screens: Screen[]): string =>
   screen.kind === "step" ? `Step ${screen.number} of ${screens.filter(({ kind }) => kind === "step").length}` : NAMES[screen.kind];
+
+/** How long after a screen comes a tap is still the second of a double tap, in ms. */
+const DOUBLE_TAP_MS = 500;
+
+/**
+ * Whether a tap at `now` is the second of a double tap on the button that brought the screen at `shownAt`. It was not
+ * aimed at what is under the finger now. Both are times of `performance.now()`.
+ */
+export const isSecondTap = (shownAt: number, now: number): boolean => now - shownAt < DOUBLE_TAP_MS;

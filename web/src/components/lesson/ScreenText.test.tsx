@@ -44,9 +44,9 @@ const SHOWN = {
 const NOT_TEXT = {
   lesson: ["id", "level", "order", "exerciseModel"],
   goal: ["model"],
-  step: ["id", "model", "mode", "selectMode", "select", "view"],
+  step: ["id", "model", "mode", "selectMode", "select", "active", "view"],
   hotspot: ["id", "at", "also", "models", "faces", "step"],
-  action: ["model", "mode", "selectMode", "select", "together", "view", "seconds", "main"],
+  action: ["model", "mode", "selectMode", "select", "active", "together", "view", "seconds", "main"],
   mistake: [],
   // `rule` and the rest are for the extension, which also shows the hint
   check: null,
@@ -98,7 +98,10 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
 
   it("shows the exercise with the way to its starter, the manual, the checks and the hints", () => {
     const html = htmlOf(lesson, find("exercise"));
-    shows(html, [lesson.exercise, ...lesson.checks.map(({ label }) => label), ...lesson.hints, "Load starter file", "Check my work", "Send to site"]);
+    shows(html, [lesson.exercise, ...lesson.checks.map(({ label }) => label), ...lesson.hints, "Check my work", "Send to site"]);
+    // A lesson that starts from Blender's own new file has no starter to load.
+    if (lesson.starter) shows(html, ["Load starter file"]);
+    else expect(words(html)).not.toContain("Load starter file");
     expect(html).toContain('href="/extension"');
     expect(html).toContain(`href="${lesson.manual}"`);
   });

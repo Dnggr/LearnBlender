@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { labelOf, placeOf, screenAt, screensOf } from "./flow";
+import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "./flow";
 import { LESSONS, type Lesson } from "./lessons";
 import { loadStep, STEP_STORE } from "./lessonStep";
 import { fakeStorage } from "./testStorage";
@@ -57,5 +57,21 @@ describe("labelOf", () => {
     const screens = screensOf(extrude);
     expect(labelOf(screens[5], screens)).toBe("Step 5 of 8");
     expect([0, 9, 10, 11].map((i) => labelOf(screens[i], screens))).toEqual(["Start", "Common mistakes", "Your turn", "Review"]);
+  });
+});
+
+describe("isSecondTap", () => {
+  it("is the tap that comes right after the screen did: the second of a double tap on Next", () => {
+    expect(isSecondTap(1000, 1120)).toBe(true);
+    expect(isSecondTap(1000, 1300)).toBe(true);
+    // the tap was made before the screen was there
+    expect(isSecondTap(1000, 990)).toBe(true);
+  });
+
+  it("is not a tap the learner had time to aim", () => {
+    expect(isSecondTap(1000, 1500)).toBe(false);
+    expect(isSecondTap(1000, 9000)).toBe(false);
+    // no screen was gone to yet
+    expect(isSecondTap(-Infinity, 5)).toBe(false);
   });
 });

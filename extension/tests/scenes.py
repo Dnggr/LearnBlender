@@ -197,6 +197,57 @@ def push_in(bm, faces, depth):
     bm.normal_update()
 
 
+def make_half(
+    raised=(), name="Half", axis="X", start=0.0, side=1, clip=True, location=(0, 0, 0), rotation_z=0.0
+):
+    """Half a wall for a Mirror modifier: three strips from x = `start` to 0.6, open towards the middle.
+
+    It is 0.2 deep and 0.9 high. The strips in `raised` are pulled up 0.2 m, counted
+    from the middle. Without `clip`, raising the first strip leaves a wall in
+    the middle, as an extrude does without Clipping. `axis` holds the axes of
+    the modifier, and None leaves the modifier out. `side` -1 builds the half
+    on the other side of the middle.
+    """
+    bm = bmesh.new()
+    rows = [
+        [bm.verts.new((x, y, z)) for y, z in ((-0.1, 0), (0.1, 0), (0.1, 0.9), (-0.1, 0.9))]
+        for x in (start, 0.2, 0.4, 0.6)
+    ]
+    tops = []
+    for a, b in zip(rows, rows[1:]):
+        for i in range(4):
+            j = (i + 1) % 4
+            face = bm.faces.new((a[i], b[i], b[j], a[j]))
+            if i == 2:
+                tops.append(face)
+    bm.faces.new(rows[-1])
+    strips = [tops[index] for index in raised]
+    edges = {edge for face in strips for edge in face.edges}
+    lifted = bmesh.ops.extrude_face_region(bm, geom=[*strips, *edges])["geom"]
+    for vert in (item for item in lifted if isinstance(item, bmesh.types.BMVert)):
+        vert.co.z += 0.2
+    if clip:
+        walls = [face for face in bm.faces if all(abs(vert.co.x - start) < 1e-6 for vert in face.verts)]
+        bmesh.ops.delete(bm, geom=walls, context="FACES")
+    for vert in bm.verts:
+        vert.co.x *= side
+    # An open mesh has no inside, so the faces are turned by hand: the highest one must face up.
+    bm.normal_update()
+    if max(bm.faces, key=lambda face: face.calc_center_median().z).normal.z < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    if axis is not None:
+        mirror = obj.modifiers.new("Mirror", "MIRROR")
+        mirror.use_axis = [letter in axis for letter in "XYZ"]
+    obj.location = location
+    obj.rotation_euler.z = rotation_z
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
 # The corners of the 2-01 starter block seen from above: front left, front right, back right, back left.
 RAMP_CORNERS = ((-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5))
 
@@ -336,3 +387,60 @@ def make_post(
     obj.scale = scale
     bpy.context.view_layer.update()  # refreshes matrix_world
     return obj
+
+
+def make_box(size=(1, 1, 1), name="Thing", location=(0, 0, 0)):
+    """A plain box with its middle at `location`, as Shift + A adds it."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for vert in bm.verts:
+        vert.co = [value * length for value, length in zip(vert.co, size)]
+    return _placed(bm, name, location)
+
+
+def make_cylinder(sides=12, radius=0.4, depth=1.0, top=None, name="Thing", location=(0, 0, 0)):
+    """An upright cylinder, or a cut-off cone with another radius at the `top`."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(
+        bm,
+        cap_ends=True,
+        segments=sides,
+        radius1=radius,
+        radius2=radius if top is None else top,
+        depth=depth,
+    )
+    return _placed(bm, name, location)
+
+
+def _placed(bm, name, location):
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = add_object(name, mesh)
+    obj.location = location
+    bpy.context.view_layer.update()  # refreshes matrix_world
+    return obj
+
+
+def bake(obj, matrix):
+    """Move the points of the mesh itself, as applying the location, rotation and scale does."""
+    obj.data.transform(matrix)
+    obj.data.update()
+
+
+def cut(obj, at, normal):
+    """Cut a line round the object."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=at, plane_no=normal)
+    bm.to_mesh(obj.data)
+    bm.free()
+
+
+def delete_faces(obj, unwanted):
+    """Delete the faces for which `unwanted` is true."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.delete(bm, geom=[face for face in bm.faces if unwanted(face)], context="FACES_ONLY")
+    bm.to_mesh(obj.data)
+    bm.free()

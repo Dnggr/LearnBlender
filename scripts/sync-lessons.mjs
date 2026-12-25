@@ -31,6 +31,7 @@ const GROUP_MODES = { groups: SELECT_MODES, edgeGroups: ["edge", "vertex"], vert
 const STEP_VIEWS = ["below"];
 /** Camera positions an action can ask for. It names both, because what it leaves out carries over. */
 const ACTION_VIEWS = ["above", "below"];
+const OBJECT_NAME = "the name of an object, made of a-z, 0-9 and _";
 const isPoint = (value) =>
   Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
@@ -51,6 +52,7 @@ function makeProblems(make) {
         problems.push(`${where}${key} must be one of: ${allowed.join(", ")}`);
       }
     }
+    if (action?.active !== undefined && !isShapeName(action.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
     if (action?.together !== undefined && action.together !== true) problems.push(`${where}together must be true or left out`);
     if (action?.seconds !== undefined && !(Number.isFinite(action.seconds) && action.seconds > 0)) {
       problems.push(`${where}seconds must be a number above 0`);
@@ -120,6 +122,7 @@ export function validateLesson(lesson) {
     if (step?.view !== undefined && !STEP_VIEWS.includes(step.view)) {
       problems.push(`${where}view must be one of: ${STEP_VIEWS.join(", ")}`);
     }
+    if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
     }
@@ -260,6 +263,17 @@ export function validateBuild(build) {
       problems.push(`vertexGroups.${name} uses vertex ${wrong.join(", ")}, which does not exist${among}`);
     }
   }
+  // The groups of faces that are an object each. A lesson selects them in Object Mode.
+  if (build.objects !== undefined) {
+    const { objects } = build;
+    if (!Array.isArray(objects) || objects.length === 0 || !objects.every(isText) || new Set(objects).size !== objects.length) {
+      problems.push("objects must be a non-empty list of different group names");
+    } else {
+      for (const name of objects.filter((name) => !Object.hasOwn(isObject(build.groups) ? build.groups : {}, name))) {
+        problems.push(`objects names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+    }
+  }
   // A lesson names a group without saying its kind.
   const kinds = new Map();
   for (const key of Object.keys(GROUP_MODES)) {
@@ -267,6 +281,20 @@ export function validateBuild(build) {
   }
   for (const [name, keys] of kinds) {
     if (keys.length > 1) problems.push(`the name "${name}" is in ${keys.join(" and ")}, but a name can be used only once`);
+  }
+
+  if (build.byModifier !== undefined && !isObject(build.byModifier)) problems.push("byModifier must be an object of lists, by shape name");
+  for (const [shape, made] of namedGroups("byModifier")) {
+    const where = `byModifier.${shape}`;
+    if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
+      problems.push(`${where} is for a shape that build.json does not have`);
+    } else if (!Array.isArray(made) || made.length === 0) {
+      problems.push(`${where} must be a non-empty list of groups of faces`);
+    } else {
+      for (const name of made.filter((name) => !isText(name) || !isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
+        problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+    }
   }
   return problems;
 }
@@ -298,6 +326,28 @@ export function validateLessonBuild(lesson, build) {
     requireGroups(names, where, (kind) =>
       kind !== "groups" && !GROUP_MODES[kind].includes(selectMode) && `needs selectMode ${GROUP_MODES[kind].join(" or ")}`);
   };
+  /** What a modifier makes is shown, but it is no mesh that a click could select. */
+  const refuseMade = (names, where, model) => {
+    const made = Object.hasOwn(build.byModifier ?? {}, model) ? build.byModifier[model] : [];
+    for (const name of (Array.isArray(names) ? names : []).filter((name) => made.includes(name))) {
+      problems.push(`${where} names the group ${JSON.stringify(name)}, which a modifier makes in the shape ${JSON.stringify(model)}, so it can't be selected`);
+    }
+  };
+  /** In Object Mode `select` names objects, and `active` one of them. Only a build that names its objects has any. */
+  const requireObjects = (shown, where, dot) => {
+    const { select, active } = shown;
+    if (!build.objects) {
+      if (active !== undefined) problems.push(`${where}${dot}active needs a build.json that names its objects`);
+      return;
+    }
+    if (select !== undefined && !Array.isArray(select)) problems.push(`${where}${dot}select must be a list of objects`);
+    for (const name of Array.isArray(select) ? select.filter((name) => !build.objects.includes(name)) : []) {
+      problems.push(`${where}${dot}select names the group ${JSON.stringify(name)}, which is not one of the objects (${build.objects.join(", ")})`);
+    }
+    if (active !== undefined && !(Array.isArray(select) && select.includes(active))) {
+      problems.push(`${where}${dot}active is ${JSON.stringify(active)}, which select does not name`);
+    }
+  };
   // Without one a step looks like vertex mode, so a lesson that uses select modes gives one everywhere.
   const actions = lesson.hotspots.flatMap((hotspot) => hotspot.make ?? []);
   const usesSelectModes = [...lesson.steps, ...actions].some((shown) => shown.selectMode !== undefined);
@@ -311,9 +361,15 @@ export function validateLessonBuild(lesson, build) {
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     if (step.selectMode !== undefined && step.mode === "object") problems.push(`${where}selectMode has no meaning in Object Mode`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
+    if (step.mode === "edit" && step.active !== undefined) problems.push(`${where}active has no meaning in Edit Mode`);
+    if (step.mode === "object") requireObjects(step, where, "");
     if (step.select === undefined) continue;
-    if (step.mode === "object") problems.push(`${where}select has no meaning in Object Mode`);
-    else requireSelection(step.select, `${where}select`, step.selectMode);
+    if (step.mode === "object") {
+      if (!build.objects) problems.push(`${where}select has no meaning in Object Mode, because build.json names no objects`);
+    } else {
+      requireSelection(step.select, `${where}select`, step.selectMode);
+      refuseMade(step.select, `${where}select`, step.model);
+    }
   }
   for (const hotspot of lesson.hotspots) {
     const where = `hotspot "${hotspot.id}": `;
@@ -322,10 +378,22 @@ export function validateLessonBuild(lesson, build) {
     // As in `buildTimeline`: what an action leaves out carries over.
     let mode = "object";
     let selectMode;
+    let model = lesson.steps[0].model;
+    let select = [];
     let toldMissing = false;
+    let selected = false;
     (hotspot.make ?? []).forEach((action, index) => {
+      // The names of objects would carry over as groups of faces, or the other way round.
+      if (build.objects && selected && (action.mode ?? mode) !== mode && action.select === undefined) {
+        problems.push(`${where}make[${index}] changes the mode, so it must give select: what is selected in the new mode`);
+      }
+      selected = action.select === undefined ? selected : action.select.length > 0;
       mode = action.mode ?? mode;
       selectMode = action.selectMode ?? selectMode;
+      model = action.model ?? model;
+      select = action.select ?? select;
+      // A selection that is kept may not turn into a modifier's part in another shape either.
+      if (action.model !== undefined || action.select !== undefined) refuseMade(select, `${where}make[${index}].select`, model);
       if (action.selectMode !== undefined && mode === "object") problems.push(`${where}make[${index}].selectMode has no meaning in Object Mode`);
       if (usesSelectModes && selectMode === undefined && mode === "edit" && !toldMissing) {
         problems.push(`${where}make[${index}].${missing}`);
@@ -336,7 +404,9 @@ export function validateLessonBuild(lesson, build) {
         if (lacks) problems.push(`${where}make[${index}].together needs ${lacks}`);
       }
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
-      if (action.select !== undefined) requireSelection(action.select, `${where}make[${index}].select`, selectMode);
+      if (mode === "edit" && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in Edit Mode`);
+      if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");
+      if (action.select !== undefined && !(mode === "object" && build.objects)) requireSelection(action.select, `${where}make[${index}].select`, selectMode);
     });
   }
   return problems;

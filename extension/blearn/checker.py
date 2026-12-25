@@ -35,8 +35,9 @@ def _hint(context, check: dict) -> str:
     detail already says so. object_exists is the check that is about that.
     """
     if check["rule"] != "object_exists":
-        # `other` is the object that a rule compares `name` with.
-        if any(key in check and not_a_mesh(context, check[key]) for key in ("name", "other")):
+        # `other` is the object that a rule compares `name` with, and `names` is a list of them.
+        names = [check[key] for key in ("name", "other") if key in check]
+        if any(not_a_mesh(context, name) for name in [*names, *check.get("names", [])]):
             return ""
     return check.get("hint", "")
 

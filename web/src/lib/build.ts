@@ -14,8 +14,15 @@ export interface Build {
   edgeGroups?: Record<string, Edge[]>;
   /** Vertex numbers by group name. */
   vertexGroups?: Record<string, number[]>;
+  /** The groups of faces that are an object each, when the model is several objects. See objects.ts. */
+  objects?: string[];
   /** x, y, z of every vertex in one flat list, by shape name. */
   shapes: Record<string, number[]>;
+  /**
+   * The groups of faces that a modifier makes, by the name of each shape in which one does. They are no mesh of
+   * the learner's: Edit Mode shows them shaded, without lines or points, and nothing of them can be selected.
+   */
+  byModifier?: Record<string, string[]>;
 }
 
 export type Edge = [number, number];
@@ -102,6 +109,23 @@ export function parseBuild(value: unknown): Build {
       names.add(name);
     }
   }
+
+  const made = value.byModifier;
+  if (made !== undefined) {
+    if (!isObject(made)) return fail("its byModifier is not an object");
+    for (const [shape, list] of Object.entries(made)) {
+      if (!Object.hasOwn(shapes, shape)) return fail(`byModifier names the shape "${shape}", which it does not have`);
+      if (!Array.isArray(list) || list.length === 0) return fail(`byModifier of "${shape}" is not a list of groups`);
+      for (const name of list) {
+        if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`byModifier of "${shape}" names ${JSON.stringify(name)}, which is not a group of faces`);
+      }
+    }
+  }
+  const { objects } = value;
+  if (objects !== undefined) {
+    if (!Array.isArray(objects) || objects.length === 0 || new Set(objects).size !== objects.length) return fail("its objects are not a list of different names");
+    for (const name of objects) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`object ${JSON.stringify(name)} is not a group of faces`);
+  }
   return value as unknown as Build;
 }
 
@@ -148,10 +172,10 @@ export function drawnFaces(build: Build, positions: Positions): number[] {
 export const placeOf = (positions: Positions, vertex: number) =>
   [0, 1, 2].map((axis) => Math.round(positions[vertex * 3 + axis] / MIN_EDGE_LENGTH)).join();
 
-/** The edges of the drawn faces, each once, with the faces on its sides. */
-export function edgeSides(build: Build, positions: Positions): EdgeSides[] {
+/** The edges of the drawn faces, each once, with the faces on its sides. `faces` are the drawn ones to look at. */
+export function edgeSides(build: Build, positions: Positions, faces = drawnFaces(build, positions)): EdgeSides[] {
   const found = new Map<string, EdgeSides>();
-  for (const number of drawnFaces(build, positions)) {
+  for (const number of faces) {
     const face = build.faces[number];
     face.forEach((a, i) => {
       const b = face[(i + 1) % face.length];
@@ -165,9 +189,10 @@ export function edgeSides(build: Build, positions: Positions): EdgeSides[] {
   return [...found.values()];
 }
 
-/** The drawn faces with their edges and corners, each once. */
-export function surface(build: Build, positions: Positions): Surface {
-  const faces = drawnFaces(build, positions);
+/** The drawn faces with their edges and corners, each once. As if the faces in `without` were not there. */
+export function surface(build: Build, positions: Positions, without?: Set<number>): Surface {
+  const drawn = drawnFaces(build, positions);
+  const faces = without?.size ? drawn.filter((face) => !without.has(face)) : drawn;
   const corners = new Map<string, Corner>();
   for (const number of faces) {
     for (const vertex of build.faces[number]) {
@@ -177,7 +202,31 @@ export function surface(build: Build, positions: Positions): Surface {
       else if (!known.faces.includes(number)) known.faces.push(number);
     }
   }
-  return { faces, sides: edgeSides(build, positions), corners: [...corners.values()] };
+  return { faces, sides: edgeSides(build, positions, faces), corners: [...corners.values()] };
+}
+
+const NO_FACES: Set<number> = new Set();
+
+/** The numbers of the faces that a modifier makes in a shape. */
+export function modifierFaces(build: Build, shape: string): Set<number> {
+  const made = build.byModifier;
+  return made && Object.hasOwn(made, shape) ? groupFaces(build, made[shape]) : NO_FACES;
+}
+
+/**
+ * Which edges get a dark line on the way from one look to another. A plain face is one that Edit Mode shows
+ * without lines, because a modifier makes it. An edge has a line while one of its faces is not plain:
+ * `steady` in both looks, `leaving` only in the first and `arriving` only in the second.
+ */
+export function edgeLines(sides: EdgeSides[], plainFrom: Set<number>, plainTo: Set<number>): { steady: Edge[]; leaving: Edge[]; arriving: Edge[] } {
+  const lines = { steady: [] as Edge[], leaving: [] as Edge[], arriving: [] as Edge[] };
+  for (const { edge, faces } of sides) {
+    const [before, after] = [plainFrom, plainTo].map((plain) => faces.some((face) => !plain.has(face)));
+    if (before && after) lines.steady.push(edge);
+    else if (before) lines.leaving.push(edge);
+    else if (after) lines.arriving.push(edge);
+  }
+  return lines;
 }
 
 /** The edges of the drawn faces, each once, as pairs of vertex numbers. */

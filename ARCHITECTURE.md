@@ -68,7 +68,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - Every `model`, `models` and `exerciseModel` value is the name of a shape in the lesson's `build.json`, made of a-z, 0-9 and _.
 - `key` and `menu` are optional on steps and hotspots.
 - `steps[].mode` is required: `"object"` or `"edit"`, the mode Blender is in when the step is done. The viewer draws an Object Mode step with the orange outline of a selected object, and an Edit Mode step with points on the corners.
-- `steps[].select` is an optional list of groups from `build.json`, shown selected. Only on Edit Mode steps. An empty list is the same as none.
+- `steps[].select` is an optional list of groups from `build.json`, shown selected. On Edit Mode steps, and on Object Mode steps of a build that names its objects (see Several objects). An empty list is the same as none.
 - `steps[].selectMode` is optional: `"vertex"`, `"edge"` or `"face"`, what a click selects at the end of the step. Only on Edit Mode steps. If one step or action of a lesson has it, every Edit Mode step must have it, and in every part the first action in Edit Mode. Vertex mode shows the points on the corners, and edge and face mode don't. Without it the step has the points and can only select groups of faces.
 - What `select` can name depends on the select mode: in face mode groups of faces, in edge mode also groups of edges, in vertex mode groups of any kind. As in Blender, a face also turns orange when all its edges (edge mode) or corners (vertex mode) are selected.
 - `hotspots[].faces` is an optional list of face groups: the faces that are this part. They turn orange while the part is open, if it has no `make`. Leave it out for a part that is not made of faces, such as the place where two meet.
@@ -81,7 +81,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - An action has `text`, and optionally `keys` (the labels of the key caps), `model` (a shape), `mode`, `selectMode`, `select` (groups), `together`, `view` (`"above"` or `"below"`), `seconds` (1.6 without it, 2.4 for the main one) and `main`. Exactly one action has `main: true`: the one that repeats at the end. `model`, `mode`, `selectMode`, `select` and `view` say how things are when the action ends, and what is left out stays as it was. The first action starts from the first step's shape in Object Mode, seen from above, with no select mode and nothing selected. An empty `select` clears the selection. When only `selectMode` changes, the selection keeps what the new mode can hold, as in Blender: an edge loop is gone in face mode, and stays gone when a later action goes back to edge mode. The parts that `select` adds turn orange one after another, as with Shift + Click. With `together: true` they do so all at once, as an edge loop does with Alt + Click. It needs a `selectMode` and a `select` that is not empty. What a selection kept is worked out on the shape on screen, so in an action that changes `model`, give `select` again if the selection has been through a mode switch. Give the mode key and the click an action each, because together the old and the new selection blend. Five actions then have no room for all three modes after Tab, so split such a part in two. Each starts again with Tab. Shapes may only change to one that has more parts, because the arrows and the ghost show what grows.
 - `steps[].view` is optional. `"below"` starts the camera under the model. Without it the camera starts above. Every step starts from its own view, and the reset button goes back to it.
 - In a check, every key other than `rule`, `label` and `hint` is passed to the rule as a keyword argument. `label` is required and `hint` is optional, but give every check one: the result page has nothing else to show.
-- The hint of a failed check is left out when its object is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
+- The hint of a failed check is left out when its object (`name`, or one of `names`) is missing or not a mesh, except for `object_exists`. The rule could not look at anything, so its advice would be wrong.
 - The exercise asks for a different model from the one the steps build, and the finished follow-along model must fail its checks. Otherwise copying the steps would pass. The solution script asserts this for every lesson.
 - `exerciseModel` is optional: the shape of what the exercise asks for. Your turn then shows it in the viewer, without numbers.
 - `hints` has exactly 3 entries, for the exercise: the idea, the method, then nearly the answer.
@@ -145,6 +145,23 @@ Blender coordinates, in metres:
 - `build.json` holds the shapes `board`, `strips`, `bookshelf` and `wall`. Its mesh has both sets of cuts. A cut that a shape does not have is folded onto the nearest end of the board, so the strip in the middle is the whole face and does not move. Use an even number of cuts for this.
 - Loop cut runs in background mode only with a 3D viewport in the context. See `in_viewport` in the solution script.
 
+## Brazier and crate for 3-01
+
+- The starter has two meshes without a material: `Brazier` at the origin, 1.1 m high, and `Crate`, 0.8 m wide, beside it at x 0.9 and y 0.9.
+- `build.json` holds one mesh with both. The shapes `bare`, `iron`, `clouds` and `brazier` are all the brazier, with the crate folded to a point. They only differ in name, so each stage of the material has its own parts. `crate` is the crate alone.
+- The picture stays grey: the viewer has no colour per part and no node diagram yet. The lesson says so.
+- The solution script presses New with Blender's own operator, follows the steps on the real node tree and proves the Add menu paths, the socket names and the Shading workspace against the Blender it runs in.
+
+## Stand and bowl geometry for 2-10
+
+Blender coordinates, in metres:
+
+- The starter holds two meshes, `Broken stand` at the origin and `Broken bowl` at (1.1, 1.2, 0). Each is rings of corners round the Z axis: the stand has 6 corners in a ring and the bowl 8.
+- Each has the same three faults: one part only lies against the rest (6 double points on the stand, 8 on the bowl), three wall faces look inwards, and one face has more than four corners (the top of the stand, the floor inside the bowl).
+- `build.json` holds the shapes `broken`, `lid` (the top lifted 0.2), `stand` and `bowl`. A shape that shows one model has the other folded to a point.
+- The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
+- The viewer can't draw the faces that look inwards in red. The part "Faces that look inwards" shows them in orange when it is tapped.
+
 ## Build data
 
 `build.json` holds a lesson's mesh in a form the site can blend from one shape to another. The solution script writes it from real Blender geometry. It is the only model file the site loads.
@@ -166,6 +183,25 @@ Blender coordinates, in metres:
 - `vertexGroups` is optional and maps a name to vertex numbers: `{ "tip": [12] }`.
 - For a bevel, make one edge group of every edge of the finished strip's faces: the long sides, the ends and any edges between segments. In the shape before the bevel it shows as the original edge, and after it as the selected strip, without changing `select`. One long side alone stays a line, and the strip's faces show nothing before the bevel.
 - Edge and vertex groups may overlap and don't have to cover the mesh. A name is used only once among the three kinds, because a lesson names a group without saying its kind. In a shape where a part is folded, its edges and vertices are found where they lie.
+- `byModifier` is optional and maps the name of a shape to the groups of faces that a modifier makes in it: `{ "mirrored": ["copy_grip"] }`. They are faces like the others, with their own vertices, so they fold and blend the same way. In an Edit Mode step the viewer draws them as Blender does: shaded, without lines or points, and never orange. An edge they share with the learner's mesh keeps its line. In Object Mode they look like the rest. A step or an action can't `select` them in that shape. A shape that is not named has them as mesh, so the same faces become selectable in the shape after Apply. A lesson without modifiers has no such key.
+
+### Several objects
+
+A lesson about several objects joins them into the one mesh of `build.json`, each as its own group of faces, and names those groups in `objects`:
+
+```json
+{ "v": 1, "faces": [], "groups": { "red": [0, 1], "blue": [2, 3], "floor": [4] }, "objects": ["red", "blue"], "shapes": {} }
+```
+
+- `objects` is optional: a list of different names of groups of faces. A build without it is one object, and its Object Mode steps have the line round the whole model, as before.
+- With `objects`, an Object Mode step or action says which objects are selected with `select`, and which of those is the active one with `active`: `{ "mode": "object", "select": ["red", "blue"], "active": "blue" }`. The viewer draws a line round each selected object and none round the others. Without `select` nothing is selected.
+- The line of the active object is the orange of the site, `#ff9a2e`. The other selected objects have Blender's darker `object_selected`, `#ed5700`. Blender's own `object_active` is `#ffa028`. Both were read from the theme of 5.2.6.
+- `active` is optional and must be in `select`. Without it no object is active, as after a box select. After a click, name the clicked object in both.
+- In an action, `active` belongs to its `select`: an action that gives `select` without `active` leaves no object active, and one that gives neither keeps both. An action that changes the mode while objects or faces are selected must give `select`, because the names mean something else in the other mode.
+- In Edit Mode `select` names groups of faces, edges or vertices as in every build, and `active` is not allowed.
+- An object that a shape does not have yet, or no longer has, is folded like any other part. It then has no line.
+- An object moves, turns or changes size between two shapes as every part does: each vertex goes straight to its new place. A turn of 30 degrees looks right. One of 90 degrees or more would shrink the object on the way.
+- `export_build` takes `objects` and refuses an object that shares a vertex with other faces. `assert_objects_selected` in `solutions/common.py` proves that a step or action selects exactly what is selected in Blender at that point, and that its `active` is Blender's active object.
 
 The groups of 2-03, all named from the finished bench:
 
@@ -181,23 +217,24 @@ The groups of 2-03, all named from the finished bench:
 
 The solution script proves that each shape draws exactly the faces Blender builds for it (30, 46 and 54), that every face is in one group, and that two exports give the same bytes. `npm run sync` runs `validateBuild` on the file, and the site reads it with `web/src/lib/build.ts`, whose `parseBuild` checks the same rules in the browser. Change both together. `validateLessonBuild` checks that the shapes and groups a lesson names are there and that the select mode can hold them.
 
-`export_build` in `solutions/common.py` takes the edge and vertex groups as numbers of the mesh it exports, and sorts them. The solution script proves each one with `assert_group_selected`: it selects the parts on Blender's own model of a shape, the way the lesson says, and the group must be exactly that selection. Prove a group on a shape where its parts are unfolded, and a group that is selected before a bevel on the folded shape too, because only that one has the edge the learner clicks. `extension/tests/test_export_build.py` tests both functions.
+`export_build` in `solutions/common.py` takes the edge and vertex groups as numbers of the mesh it exports, and sorts them. The solution script proves each one with `assert_group_selected`: it selects the parts on Blender's own model of a shape, the way the lesson says, and the group must be exactly that selection. Prove a group on a shape where its parts are unfolded, and a group that is selected before a bevel on the folded shape too, because only that one has the edge the learner clicks. `by_modifier` takes shape names and group names, and `assert_modifier_faces` proves each shape: the faces Blender shows of the object and that are not in its mesh must be exactly the ones the build names. `extension/tests/test_export_build.py` tests all three functions.
 
 ## The viewer
 
 `web/src/components/viewport/` draws `build.json` the way Blender draws a mesh:
 
-- `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
+- `stage.ts` holds the three.js scene, the camera and the clicks, and no React. `model.ts` is the mesh in one look, or part way between two, and `drawing.ts` its colours, line widths and materials. The model keeps two surfaces: everything that is drawn, and that without what a modifier makes, which is what Edit Mode puts lines, points and a selection on. The scene is in Blender coordinates inside one turned group. It draws only when something changed.
 - `Viewport.tsx` downloads the build and places the numbers. On the picture it only has the mode and, once the learner has turned the model, a button to reset the view. The padding of the scene's element is room for those two, which the model stays out of.
-- `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed.
+- `web/src/lib/spread.ts` moves numbers apart that are too close. Each has a round tap area of 44 px, in pixels at every text size, and none lies over another. It runs at each drawing, so it moves them only as far as needed. `markLook.ts` is how the round mark inside that area is drawn: small on a phone, where the model is small, and larger from the `md` width on.
 - `web/src/lib/frames.ts` turns a step into what the viewer shows: a shape, a mode, a selection and a view.
 - `web/src/lib/selection.ts` works out what is selected in a look that has a select mode, as Blender does: which faces, edges and corners turn orange in vertex, edge and face mode, and what a mode switch keeps (`passed`). It uses only the shape on screen and draws nothing. A look without a select mode uses `selectionAt` in `build.ts`, which knows faces only.
+- `web/src/lib/objects.ts` says how much of each object's line shows in a build that names its objects. `objectOutline` in `drawing.ts` draws it, in the outer half of a wide line on the object's rim, as the line round the whole model is. A mask in the stencil buffer keeps the line off the object itself, so it also shows on another object behind it. Where something lies in front, the line is fainter, as in Blender.
 - `pickedEdges.ts` draws the selected edges of a look with a select mode. Each edge has a colour at each end, so in vertex mode it fades from a selected corner to one that is not.
 - `web/src/lib/canShow.ts` says whether the build has every shape and group the picture names: the frame, the ghost, the highlight and the animation. If not, the viewer says that the model could not be shown. Drawing a missing name throws inside an effect, which takes the whole page down, so check anything new that the viewer draws from a lesson there too.
 - `web/src/lib/timeline.ts` turns a part's `make` into a timeline of actions, each with the frame it starts and ends with. It also says which action a time falls in and how the main action repeats. All of it is pure.
 - `stepChange` in the same file makes a timeline of one action from the step before to a step. It is null when the learner would see no difference.
-- `usePlayer.ts` plays a timeline, and starts by itself as soon as there is a picture. `LessonView` holds the player and hands it to the viewer and the open part. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`.
-- While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view.
+- `usePlayer.ts` plays a timeline, and starts by itself as soon as there is a picture. `LessonView` holds the player and hands it to the viewer and the open part. React renders again only when the status or the action changes. The picture and the bar (`ScrubBar.tsx`) follow the time through `subscribe`. Taken to the end with the bar or the End key, the player is done, as if it had played to there. While the learner holds the bar it only waits at the end (`held` of `seek`), so the bar stays under the finger until they let go.
+- While an animation plays, the camera follows it through `Stage.turn`, so dragging the bar back turns the camera back. If the learner turns the model, their angle stays until the next action that changes the view, and that one starts from their angle. The same goes for a model they turned before the animation.
 - With reduced motion nothing glides. A part starts at once and shows each action as it is when it is done, one after another (`inSteps`), and the main action does not repeat. A step's change shows the step before, then this one. The camera jumps.
 - The dashed outline (`Stage.setGhost`) shows what is left to make. On a step it is always there. In a part's animation it shows only while the main action repeats.
 - The camera fits the largest shape of the lesson, so the picture does not jump between steps.
@@ -232,8 +269,9 @@ A lesson is a row of screens, one at a time: start, one per step, common mistake
 - `TopLine.tsx` is the way back to the lessons, the name of the screen and the progress line. The name opens `ScreenList.tsx`, every screen to jump to. When the text is large for the window, the way back is only its arrow.
 - `BottomBar.tsx` is Back and Next. A small arrow on it says that the text goes on below (`useMoreBelow.ts`).
 - The layout is only CSS. The picture is above the text, with the same share of the height on every screen. From 1024 px (`lg:`), and on a phone on its side (`beside:` in `globals.css`), it is beside the text.
-- Only the steps have numbers on the model. A part keeps its number through the lesson.
-- Under the picture a line says that the numbers can be tapped, until one was tapped in this browser (`web/src/lib/tapped.ts`).
+- Only the steps have numbers on the model. A part keeps its number through the lesson. While an animation plays the numbers are hidden: not drawn, not tapped and not reached with Tab. A part opened from its number gives the focus to its text, and closing it gives the focus back to the number.
+- On the last screen the way out, All lessons, takes the place of Next. It ignores the second tap of a double tap on Next (`isSecondTap` in `flow.ts`).
+- Under the picture a line says that the numbers can be tapped, until one was tapped in this browser (`web/src/lib/tapped.ts`). The line has its room on a step from the start, and its words come with the numbers, so the text under it does not move.
 
 What a tap does:
 
@@ -263,6 +301,18 @@ What a tap does:
 - They are relative: a pile that was moved, turned or lifted as a whole still passes. A box looks the same after every quarter turn, so `turned_from` knows 0 to 45 degrees only.
 - `stands_beside` needs the two on one level, their sides running the same way within `max_turn` degrees, and at least half of the object in front of one side. Without the second, a turned crate passes with one corner against the side.
 - An object that rests on an edge or a corner is called tilted, and the three rules that need it flat say which object it is.
+- `object_exists` passes for any kind of object. With `mesh: true` it also fails for a curve, a surface or an empty, and its hint is shown then. When the name is missing, its message names an object whose name differs only in capitals or spaces, or whose mesh got the name.
+- `round_shape` and `box_shape` measure a plain cylinder or box in the world, however it was made, turned or scaled.
+- `alike_objects` counts the visible objects with the shape and size of the named one, itself included. A linked copy (Alt + D) does not count, because it shares its mesh.
+- `stands_free` fails when the named object, or one that is alike, overlaps another visible mesh. Objects that only touch pass.
+- `nothing_else` fails for every object in the scene that is not in `names`, not one of the allowed `copies` (`{"Crate": 1}`), and not a camera or light. Hidden objects count. While a name is missing it says only that, so nobody is told to delete an object that just needs its name.
+- The `material_` rules judge the material on the largest part of the object. They follow the wires back from the Material Output that is in use, never the names of nodes, and go through reroutes, node groups and mix nodes. A muted node or wire and the side of a mix that its Factor leaves out don't count.
+- `material_texture` wants a texture behind the colour of the surface shader. `material_ramp` wants a Color Ramp between the two, with `colors` stops that are not black, white or grey, that differ, and that both show in the middle of the range. A wire that starts at Alpha on a Color Ramp with solid stops carries one number, so it counts as no texture and no ramp.
+- `material_setting` reads a number such as Metallic on that shader, and fails when a wire replaces it. The colour and numbers under Viewport Display are not looked at.
+- A Diffuse BSDF passes all of them: it counts as Metallic 0 and Roughness 1. Whether it should is an open question for the owner.
+- `no_doubled_vertices` fails when two vertices are closer than Merge by Distance's own default, so a mesh that was just merged passes. `no_holes` wants exactly two faces at every edge. Vertices in one place count as one there, so doubles alone leave no hole. More than two faces at an edge means a face inside the model or on top of another.
+- `faces_outward` judges each joined piece by its volume, as Recalculate Outside does. An open piece has no inside, so there only faces that disagree with most of the others fail.
+- `corners_in_place` asks that the mesh still has a corner at each listed place. It is what stops a sphere named Bowl from passing an exercise that repairs a model. The places are fitted to the box round the mesh, so Apply > Location and Apply > Scale are fine and extra corners inside the box are too. A mesh that was turned and then applied fails, and so does anything added outside the box.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 
 ## What the browser remembers

@@ -1048,6 +1048,1332 @@
     ]
   },
   {
+    "id": "1-03-add-objects",
+    "level": 1,
+    "order": 3,
+    "title": "Add, copy, delete and name objects",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/primitives.html",
+    "why": "Almost every model starts as a simple shape that you add to the scene: a cube, a cylinder, a ball. The barrels, crates and fence posts in your game begin like that, and one good post becomes a whole fence when you copy it.",
+    "goal": {
+      "model": "gate",
+      "caption": "The two posts of a gate: one cylinder with eight sides, and its copy."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The large area with the grid is the 3D viewport. The grey cube in the middle has an orange outline. The outline means that the cube is selected.",
+        "menu": "File > New > General",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
+      },
+      {
+        "id": "s2",
+        "text": "Move the mouse over the 3D viewport and press Shift + A. The Add menu opens at the mouse. A key works in the area that the mouse is over. So keep the mouse over the 3D viewport every time you press a key in this lesson.",
+        "key": "Shift + A",
+        "menu": "Add",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
+      },
+      {
+        "id": "s3",
+        "text": "In the menu, go to Mesh and click Cylinder. A new object always appears at the 3D cursor. That is the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside the cube and you see little of it. Nothing is wrong. The cylinder is selected now, and the cube is not. The picture here shows the outline of the cylinder as a thin line through the cube.",
+        "menu": "Add > Mesh > Cylinder",
+        "model": "inside",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s4",
+        "text": "Look at the bottom left corner of the 3D viewport. A small panel named Add Cylinder is there. If you see only its name, click the name to open the panel. It shows the settings of the object you just added.",
+        "model": "inside",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s5",
+        "text": "In the panel, double-click the number next to Location X. Type 3 and press Enter. The cylinder moves 3 m along the red line and comes out of the cube.",
+        "model": "beside",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s6",
+        "text": "In the same panel, Vertices is the number of sides. Double-click its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
+        "model": "eight",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s7",
+        "text": "Double-click the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m. Set these numbers right after you add an object. The panel always shows the last thing you did. After your next action, the settings of the cylinder are gone from it.",
+        "model": "post",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s8",
+        "text": "Move the mouse to the middle of the 3D viewport and press F2. A small box opens with the name Cylinder. Type Post and press Enter. The new name replaces the old one. The list at the top right of the window now says Post too. That list is the Outliner. It shows every object in your scene.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "post",
+        "mode": "object",
+        "select": [
+          "post"
+        ],
+        "active": "post"
+      },
+      {
+        "id": "s9",
+        "text": "Keep the mouse over the 3D viewport and press Shift + D. Blender makes a copy of the post. The copy follows the mouse at once. Don't click, and go on with the next step. In the picture here, the copy is still exactly on the post, so you see only one.",
+        "key": "Shift + D",
+        "menu": "Object > Duplicate Objects",
+        "model": "doubled",
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
+      },
+      {
+        "id": "s10",
+        "text": "Press X. Now the copy can only move along the red line. Type -6, with the minus sign, and press Enter. The copy now stands on the other side of the cube. In Blender, a part of it may be hidden behind the cube. The copy is selected now, and the first post is not.",
+        "key": "X",
+        "model": "pair",
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
+      },
+      {
+        "id": "s11",
+        "text": "Two objects can't have the same name, so Blender named the copy Post.001. Find that name in the Outliner at the top right and double-click it. Type Post 2 and press Enter. This does the same as F2.",
+        "key": "Double Click",
+        "model": "pair",
+        "mode": "object",
+        "select": [
+          "post_copy"
+        ],
+        "active": "post_copy"
+      },
+      {
+        "id": "s12",
+        "text": "You don't need the cube any more. Move the mouse back to the 3D viewport and click the cube. The orange outline is round the cube now, and no longer round the copy. Always look where the outline is before you delete. Deleting removes everything that is selected.",
+        "key": "Left Click",
+        "model": "pair",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
+      },
+      {
+        "id": "s13",
+        "text": "Keep the mouse over the 3D viewport and press X. A small box asks: Delete selected objects? Click Delete. The cube is gone, and the two posts are left. Nothing is selected now, so nothing has an outline. The Delete key does the same without asking.",
+        "key": "X",
+        "menu": "Object > Delete",
+        "model": "gate",
+        "mode": "object"
+      },
+      {
+        "id": "s14",
+        "text": "New objects appear at the 3D cursor, and you can move it by accident. Try it once. Hold Shift and click an empty place in the 3D viewport with the right mouse button. The red and white ring jumps there. An object that you add now would appear there.",
+        "key": "Shift + Right Click",
+        "model": "gate",
+        "mode": "object"
+      },
+      {
+        "id": "s15",
+        "text": "Press Shift + C. The 3D cursor goes back to the middle of the world, where the red line and the green line cross. The view changes too, so that you see everything in the scene. Your two posts are finished. Now go to Your turn and add some objects on your own.",
+        "key": "Shift + C",
+        "menu": "View > Align View > Center Cursor and Frame All",
+        "model": "gate",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "cube",
+        "label": "Grey cube",
+        "at": [
+          -0.7,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            -0.7,
+            -1,
+            -0.7
+          ],
+          [
+            -0.7,
+            -1,
+            0.7
+          ],
+          [
+            0,
+            -1,
+            -0.7
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0.7
+          ],
+          [
+            0.7,
+            -1,
+            -0.7
+          ],
+          [
+            0.7,
+            -1,
+            0
+          ],
+          [
+            0.7,
+            -1,
+            0.7
+          ],
+          [
+            1,
+            -0.7,
+            -0.7
+          ],
+          [
+            1,
+            -0.7,
+            0
+          ],
+          [
+            1,
+            -0.7,
+            0.7
+          ],
+          [
+            1,
+            0,
+            -0.7
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.7
+          ],
+          [
+            1,
+            0.7,
+            -0.7
+          ],
+          [
+            1,
+            0.7,
+            0
+          ],
+          [
+            1,
+            0.7,
+            0.7
+          ],
+          [
+            -1,
+            -0.5,
+            -0.5
+          ],
+          [
+            -1,
+            -0.5,
+            0.5
+          ],
+          [
+            -1,
+            0.5,
+            -0.5
+          ],
+          [
+            -1,
+            0.5,
+            0.5
+          ],
+          [
+            -0.5,
+            1,
+            -0.5
+          ],
+          [
+            -0.5,
+            1,
+            0.5
+          ],
+          [
+            0.5,
+            1,
+            -0.5
+          ],
+          [
+            0.5,
+            1,
+            0.5
+          ],
+          [
+            0.85,
+            -0.85,
+            1
+          ],
+          [
+            -0.85,
+            -0.85,
+            1
+          ],
+          [
+            0.85,
+            0.85,
+            1
+          ],
+          [
+            -0.85,
+            0.85,
+            1
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "cube",
+          "inside",
+          "beside",
+          "eight",
+          "post",
+          "doubled",
+          "pair"
+        ],
+        "faces": [
+          "cube"
+        ],
+        "how": "Every new Blender file starts with this cube, a camera and a light. The cube is 2 m wide and stands in the middle of the world, with half of it below the grid. When you don't need it, click it and press Delete.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "step": "s1"
+      },
+      {
+        "id": "new",
+        "label": "New cylinder",
+        "at": [
+          0,
+          0,
+          1
+        ],
+        "also": [
+          [
+            0.4,
+            0,
+            1
+          ],
+          [
+            -0.4,
+            0,
+            1
+          ],
+          [
+            0,
+            0.4,
+            1
+          ],
+          [
+            0,
+            -0.4,
+            1
+          ]
+        ],
+        "models": [
+          "inside"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post",
+            "main": true
+          }
+        ],
+        "how": "A new object has its middle at the 3D cursor. If another object is there already, one is inside the other. Nothing is broken. Move the new one away.",
+        "key": "Shift + A",
+        "menu": "Add > Mesh > Cylinder",
+        "step": "s3"
+      },
+      {
+        "id": "moved",
+        "label": "Moved cylinder",
+        "at": [
+          3,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            3,
+            -1,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0.75
+          ],
+          [
+            2,
+            0,
+            0.75
+          ],
+          [
+            3,
+            1,
+            0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0
+          ],
+          [
+            3.7071,
+            0.7071,
+            0
+          ],
+          [
+            2.2929,
+            0.7071,
+            0
+          ],
+          [
+            3,
+            -1,
+            -0.75
+          ],
+          [
+            4,
+            0,
+            -0.75
+          ],
+          [
+            2,
+            0,
+            -0.75
+          ],
+          [
+            3,
+            1,
+            -0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            -0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            -0.75
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3.5,
+            0,
+            1
+          ],
+          [
+            2.5,
+            0,
+            1
+          ],
+          [
+            3,
+            0.5,
+            1
+          ],
+          [
+            3,
+            -0.5,
+            1
+          ],
+          [
+            3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "beside"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "keys": [
+              "Location X",
+              "3",
+              "Enter"
+            ],
+            "model": "beside",
+            "main": true
+          }
+        ],
+        "how": "X is the red line on the grid, Y is the green line, and Z is up. The panel puts the object at the exact place you type.",
+        "step": "s5"
+      },
+      {
+        "id": "sides",
+        "label": "Eight sides",
+        "at": [
+          3,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            3,
+            -1,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0.75
+          ],
+          [
+            2,
+            0,
+            0.75
+          ],
+          [
+            3,
+            1,
+            0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            0.75
+          ],
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            3.7071,
+            -0.7071,
+            0
+          ],
+          [
+            2.2929,
+            -0.7071,
+            0
+          ],
+          [
+            3.7071,
+            0.7071,
+            0
+          ],
+          [
+            2.2929,
+            0.7071,
+            0
+          ],
+          [
+            3,
+            -1,
+            -0.75
+          ],
+          [
+            4,
+            0,
+            -0.75
+          ],
+          [
+            2,
+            0,
+            -0.75
+          ],
+          [
+            3,
+            1,
+            -0.75
+          ],
+          [
+            3.7071,
+            -0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            -0.7071,
+            -0.75
+          ],
+          [
+            3.7071,
+            0.7071,
+            -0.75
+          ],
+          [
+            2.2929,
+            0.7071,
+            -0.75
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3.5,
+            0,
+            1
+          ],
+          [
+            2.5,
+            0,
+            1
+          ],
+          [
+            3,
+            0.5,
+            1
+          ],
+          [
+            3,
+            -0.5,
+            1
+          ],
+          [
+            3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "eight"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "keys": [
+              "Location X",
+              "3",
+              "Enter"
+            ],
+            "model": "beside"
+          },
+          {
+            "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+            "keys": [
+              "Vertices",
+              "8",
+              "Enter"
+            ],
+            "model": "eight",
+            "main": true
+          }
+        ],
+        "how": "Blender starts with 32 sides, which looks round. Games often use fewer, because every side is work for the computer. With eight sides you can see each one.",
+        "step": "s6"
+      },
+      {
+        "id": "post",
+        "label": "Post",
+        "at": [
+          3,
+          -0.5,
+          0
+        ],
+        "also": [
+          [
+            3,
+            -0.5,
+            0.75
+          ],
+          [
+            3.5,
+            0,
+            0.75
+          ],
+          [
+            2.5,
+            0,
+            0.75
+          ],
+          [
+            3,
+            0.5,
+            0.75
+          ],
+          [
+            3.3536,
+            -0.3536,
+            0.75
+          ],
+          [
+            2.6464,
+            -0.3536,
+            0.75
+          ],
+          [
+            3.3536,
+            0.3536,
+            0.75
+          ],
+          [
+            2.6464,
+            0.3536,
+            0.75
+          ],
+          [
+            3,
+            -0.5,
+            -0.75
+          ],
+          [
+            3.5,
+            0,
+            -0.75
+          ],
+          [
+            2.5,
+            0,
+            -0.75
+          ],
+          [
+            3,
+            0.5,
+            -0.75
+          ],
+          [
+            3.3536,
+            -0.3536,
+            -0.75
+          ],
+          [
+            2.6464,
+            -0.3536,
+            -0.75
+          ],
+          [
+            3.3536,
+            0.3536,
+            -0.75
+          ],
+          [
+            2.6464,
+            0.3536,
+            -0.75
+          ],
+          [
+            3.5,
+            0,
+            0
+          ],
+          [
+            2.5,
+            0,
+            0
+          ],
+          [
+            3,
+            0.5,
+            0
+          ],
+          [
+            3.3536,
+            -0.3536,
+            0
+          ],
+          [
+            2.6464,
+            -0.3536,
+            0
+          ],
+          [
+            3.3536,
+            0.3536,
+            0
+          ],
+          [
+            2.6464,
+            0.3536,
+            0
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "post",
+          "doubled",
+          "pair",
+          "gate"
+        ],
+        "faces": [
+          "post"
+        ],
+        "make": [
+          {
+            "text": "Move the mouse over the 3D viewport and press Shift + A. Go to Mesh and click Cylinder. The cylinder appears at the 3D cursor, inside the cube.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "inside",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "keys": [
+              "Location X",
+              "3",
+              "Enter"
+            ],
+            "model": "beside"
+          },
+          {
+            "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+            "keys": [
+              "Vertices",
+              "8",
+              "Enter"
+            ],
+            "model": "eight"
+          },
+          {
+            "text": "Double-click the number next to Radius, type 0.5 and press Enter.",
+            "keys": [
+              "Radius",
+              "0.5",
+              "Enter"
+            ],
+            "model": "post",
+            "main": true
+          }
+        ],
+        "how": "The panel shows the last thing you did. As long as you do nothing else, you can change every number in it as often as you like.",
+        "step": "s7"
+      },
+      {
+        "id": "copy",
+        "label": "Copy of the post",
+        "at": [
+          -3,
+          -0.5,
+          0
+        ],
+        "also": [
+          [
+            -3,
+            -0.5,
+            0.75
+          ],
+          [
+            -2.5,
+            0,
+            0.75
+          ],
+          [
+            -3.5,
+            0,
+            0.75
+          ],
+          [
+            -3,
+            0.5,
+            0.75
+          ],
+          [
+            -2.6464,
+            -0.3536,
+            0.75
+          ],
+          [
+            -3.3536,
+            -0.3536,
+            0.75
+          ],
+          [
+            -2.6464,
+            0.3536,
+            0.75
+          ],
+          [
+            -3.3536,
+            0.3536,
+            0.75
+          ],
+          [
+            -3,
+            -0.5,
+            -0.75
+          ],
+          [
+            -2.5,
+            0,
+            -0.75
+          ],
+          [
+            -3.5,
+            0,
+            -0.75
+          ],
+          [
+            -3,
+            0.5,
+            -0.75
+          ],
+          [
+            -2.6464,
+            -0.3536,
+            -0.75
+          ],
+          [
+            -3.3536,
+            -0.3536,
+            -0.75
+          ],
+          [
+            -2.6464,
+            0.3536,
+            -0.75
+          ],
+          [
+            -3.3536,
+            0.3536,
+            -0.75
+          ],
+          [
+            -2.5,
+            0,
+            0
+          ],
+          [
+            -3.5,
+            0,
+            0
+          ],
+          [
+            -3,
+            0.5,
+            0
+          ],
+          [
+            -2.6464,
+            -0.3536,
+            0
+          ],
+          [
+            -3.3536,
+            -0.3536,
+            0
+          ],
+          [
+            -2.6464,
+            0.3536,
+            0
+          ],
+          [
+            -3.3536,
+            0.3536,
+            0
+          ],
+          [
+            -3,
+            0,
+            1
+          ],
+          [
+            -3,
+            0,
+            -1
+          ]
+        ],
+        "models": [
+          "pair",
+          "gate"
+        ],
+        "faces": [
+          "post_copy"
+        ],
+        "make": [
+          {
+            "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Location X to 3, Vertices to 8 and Radius to 0.5.",
+            "keys": [
+              "Shift + A",
+              "Mesh",
+              "Cylinder"
+            ],
+            "model": "post",
+            "select": [
+              "post"
+            ],
+            "active": "post"
+          },
+          {
+            "text": "Move the mouse back over the 3D viewport and press Shift + D. The copy is in the same place as the post, and it follows the mouse. Don't click.",
+            "keys": [
+              "Shift + D"
+            ],
+            "model": "doubled",
+            "select": [
+              "post_copy"
+            ],
+            "active": "post_copy"
+          },
+          {
+            "text": "Press X, type -6 with the minus sign and press Enter.",
+            "keys": [
+              "X",
+              "-6",
+              "Enter"
+            ],
+            "model": "pair",
+            "main": true
+          }
+        ],
+        "how": "A copy has the same sides and the same size as the first object, so you set the numbers only once. After that the two are separate objects, each with its own name.",
+        "key": "Shift + D",
+        "menu": "Object > Duplicate Objects",
+        "step": "s10"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You press a key and nothing happens.",
+        "fix": "The mouse is probably over another part of the window. Move it over the 3D viewport, the large area with the grid, and press the key again."
+      },
+      {
+        "problem": "There is no panel in the bottom left corner, or it shows something else.",
+        "fix": "If you just added the object and did nothing after it, press F9 with the mouse over the 3D viewport. The same settings open at the mouse. If you did something else after it, the settings can't be changed this way any more. Click the object, press Delete and add it again."
+      },
+      {
+        "problem": "The new object is not in the middle, or you can't find it.",
+        "fix": "The 3D cursor was somewhere else. Press Delete right after you added the object, while it is still selected. Then press Shift + C and add the object again."
+      },
+      {
+        "problem": "You add an object and see almost nothing of it.",
+        "fix": "The new object is inside another one, because both are at the 3D cursor. Set Location X in the panel in the bottom left corner. If the panel shows something else, press G, then X, type 3 and press Enter."
+      },
+      {
+        "problem": "You pressed Shift + D and then Esc, and it looks as if there is no copy.",
+        "fix": "Esc only stops the move. The copy is there, exactly in the same place as the first object, and it is selected. Press Delete to remove it. Or press G, then X, type a number and press Enter to move it away."
+      },
+      {
+        "problem": "After Shift + D you clicked, and the copy is in the wrong place.",
+        "fix": "A click ends the move. Press Ctrl + Z once. The copy is gone, and you can press Shift + D again. If you pressed X after the click, Blender asks: Delete selected objects? Press Esc to close that box."
+      },
+      {
+        "problem": "You deleted the wrong object.",
+        "fix": "Press Ctrl + Z with the mouse over the 3D viewport until the object is back. Then click the object that you want to delete, and check that the orange outline is round it."
+      },
+      {
+        "problem": "Blender put .001 behind the name you typed.",
+        "fix": "Another object already has that name. Look for both names in the Outliner. If you don't need the other object, click its name and press Delete. If you do need it, double-click its name and type another one. Then double-click the name with .001 and type the name you want."
+      },
+      {
+        "problem": "The new shape has no name of its own in the Outliner. It is part of an older object.",
+        "fix": "You were in Edit Mode. There, a new shape becomes a part of the object you are editing. The box at the top left of the 3D viewport then says Edit Mode. Press Ctrl + Z until the shape is gone. If the box still says Edit Mode, press Tab. Then add the object again."
+      }
+    ],
+    "exercise": "Now make a barrel and two crates, without step-by-step help. Start a new file with File > New > General. If Blender asks about saving the posts, click Don't Save. The barrel is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Name it Barrel. The crate is a cube with a size of 1 m. Name it Crate. Then copy the crate with Shift + D. The copy can keep the name that Blender gives it. The three objects stand next to each other, and none is inside another. Nothing else may be left in the scene, so delete the grey cube of the new file. The camera and the light can stay. When you are done, move the mouse over the 3D viewport and press N to open the sidebar. Click the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes. This lesson has no starter file.",
+    "exerciseModel": "goods",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Barrel exists",
+        "name": "Barrel",
+        "mesh": true,
+        "hint": "Click your barrel, move the mouse over the 3D viewport and press F2. Type Barrel with a capital B and press Enter. If the line above says that it is not a mesh, it came from another part of the Add menu. Click it, press Delete and add it again from Shift + A, Mesh."
+      },
+      {
+        "rule": "object_exists",
+        "label": "An object named Crate exists",
+        "name": "Crate",
+        "mesh": true,
+        "hint": "Click your crate, move the mouse over the 3D viewport and press F2. Type Crate with a capital C and press Enter. If the line above says that it is not a mesh, it came from another part of the Add menu. Click it, press Delete and add it again from Shift + A, Mesh."
+      },
+      {
+        "rule": "round_shape",
+        "label": "The barrel has 12 sides, a radius of 0.4 m and a depth of 1 m",
+        "name": "Barrel",
+        "sides": 12,
+        "radius": 0.4,
+        "depth": 1,
+        "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, look at the panel in the bottom left corner. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
+      },
+      {
+        "rule": "box_shape",
+        "label": "The crate is a cube of 1 m",
+        "name": "Crate",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, look at the panel in the bottom left corner. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
+      },
+      {
+        "rule": "alike_objects",
+        "label": "There are two crates of the same size",
+        "name": "Crate",
+        "count": 2,
+        "hint": "Click the crate and press Shift + D. Press X, type 1.5 and press Enter. If you already have a second crate, it has another size, or it is a linked copy made with Alt + D. Click it, press Delete and make a new copy with Shift + D."
+      },
+      {
+        "rule": "stands_free",
+        "label": "No crate is inside another object",
+        "name": "Crate",
+        "hint": "If one of the two is a copy that you did not move, click its name in the Outliner. Move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others. If one of the two is the grey cube of the new file, click its name and press Delete."
+      },
+      {
+        "rule": "stands_free",
+        "label": "The barrel is not inside another object",
+        "name": "Barrel",
+        "hint": "Click the name of one of the two in the Outliner. If you don't need that object, press Delete. If you do need it, move the mouse over the 3D viewport and press G, then X. Type 5 and press Enter. That moves it past the others."
+      },
+      {
+        "rule": "nothing_else",
+        "label": "Nothing else is in the scene",
+        "names": [
+          "Barrel",
+          "Crate"
+        ],
+        "copies": {
+          "Crate": 1
+        },
+        "hint": "Only the barrel, the crate and one copy of the crate belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. The grey cube of a new file is such an object. A hidden object is still in the file, so delete it too. The camera and the light can stay."
+      }
+    ],
+    "hints": [
+      "You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.",
+      "Delete the grey cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.",
+      "Click the grey cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."
+    ],
+    "cards": [
+      {
+        "q": "Open the menu that adds an object",
+        "a": "Shift + A, with the mouse over the 3D viewport"
+      },
+      {
+        "q": "Where does a new object appear?",
+        "a": "At the 3D cursor, the small red and white ring"
+      },
+      {
+        "q": "Put the 3D cursor back in the middle of the world",
+        "a": "Shift + C. The view also changes to show everything."
+      },
+      {
+        "q": "What does Shift + Right Click do in the 3D viewport?",
+        "a": "It moves the 3D cursor to that place."
+      },
+      {
+        "q": "Where do you change the size or the number of sides of an object you just added?",
+        "a": "In the panel in the bottom left corner of the 3D viewport"
+      },
+      {
+        "q": "How long can you use that panel for the new object?",
+        "a": "Until your next action. The panel always shows the last thing you did."
+      },
+      {
+        "q": "Which setting gives a cylinder its number of sides?",
+        "a": "Vertices"
+      },
+      {
+        "q": "Copy the selected object",
+        "a": "Shift + D. The copy follows the mouse until you press Enter or click."
+      },
+      {
+        "q": "You press Esc after Shift + D. Is the copy gone?",
+        "a": "No. It is in the same place as the first object."
+      },
+      {
+        "q": "Delete the selected object: which two keys?",
+        "a": "X asks first. Delete does it at once."
+      },
+      {
+        "q": "Two ways to rename an object",
+        "a": "F2 with the object selected, or a double click on its name in the Outliner"
+      },
+      {
+        "q": "What is the Outliner?",
+        "a": "The list at the top right that shows every object in the scene"
+      }
+    ]
+  },
+  {
     "id": "2-01-edit-mode",
     "level": 2,
     "order": 1,
@@ -6778,6 +8104,4253 @@
       {
         "q": "Which keys cancel a running bevel?",
         "a": "Esc or the right mouse button"
+      }
+    ]
+  },
+  {
+    "id": "2-07-mirror",
+    "level": 2,
+    "order": 7,
+    "title": "Mirror modifier: a sword",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/mirror.html",
+    "why": "A Mirror modifier builds one half of a model for you, so you model only the other half and both sides always match. In a game, swords, shields, vehicles and nearly every character are made this way.",
+    "goal": {
+      "model": "sword",
+      "caption": "A sword modelled on its right half only. A Mirror modifier made the left half."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A small block called Half appears, already selected and standing on the grid. It is the right half of a sword's grip. Its left side, which you can't see from here, is open. There is no face on it, because the other half will join on there.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "half",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block, then press the full stop key on the numpad to fill the view with it. No numpad? Choose View > Frame Selected at the top of the viewport. The block is small, and you are about to click small faces on it.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "half",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
+        "key": "Left Click",
+        "model": "half",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Mirror. The left half of the grip appears. Blender made it by mirroring your half, and from now on it repeats there everything you do on the right.",
+        "menu": "Add Modifier > Generate > Mirror",
+        "model": "mirrored",
+        "mode": "object"
+      },
+      {
+        "id": "s5",
+        "text": "The Properties editor now has a panel called Mirror. In its row called Axis, X is highlighted. X runs from left to right, so the mirror stands in the middle between left and right. It goes through the object's origin, the small orange dot at the bottom of the block. The open side of your half lies exactly there, so the two halves touch. You only have to look here, not change anything.",
+        "menu": "Mirror panel > Axis",
+        "model": "mirrored",
+        "mode": "object"
+      },
+      {
+        "id": "s6",
+        "text": "In the same panel, tick Clipping. With Clipping on, points in the middle stay in the middle, so the two halves can't come apart. Leave Merge ticked, and leave Bisect and Flip alone.",
+        "menu": "Mirror panel > Clipping",
+        "model": "mirrored",
+        "mode": "object"
+      },
+      {
+        "id": "s7",
+        "text": "Move the mouse back over the model and press Tab to enter Edit Mode. Then press 3 on the number row, not the numpad, for face select. Thin black lines appear on the right half only. That half is the mesh you model. The left half stays plain, because it is not real mesh. Blender only shows it.",
+        "key": "Tab",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face"
+      },
+      {
+        "id": "s8",
+        "text": "Press A to select everything. Only the right half turns orange, because it is all the mesh there is.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "blade_sides",
+          "side_prong"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Now click the left half, close to its left edge. Nothing on the left turns orange, because there is nothing you can select. The right half may lose its orange. That is fine, because the next step selects what you need.",
+        "key": "Left Click",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face"
+      },
+      {
+        "id": "s10",
+        "text": "Near the top of your half, a line runs round it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle. Only that face is highlighted now.",
+        "key": "Left Click",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "band_end"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Press E, type 0.2, then press Enter. The face moves 0.2 m to the right, and Blender builds the sides behind it. On the left, the same piece grows by itself. This is the guard, the cross piece that protects the hand.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "model": "guard",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "band_end"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Look at the top of your half. Click the small face just right of the middle line, not the long one, which is the guard. The small one is the top of your half of the grip, and only that face is highlighted now.",
+        "key": "Left Click",
+        "model": "guard",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Press E, type 0.9, then press Enter. The blade grows 0.9 m straight up, on both sides at once, and its top leaves the view. Clipping helped here, although you can't see it. This face touches the middle, and without Clipping Blender would build a wall there, hidden between the two halves of the blade.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "The top face of the blade is still selected, so you can bring it into view. Press the full stop key on the numpad, or choose View > Frame Selected. You now look at the top of the blade from close by. The highlighted face is yours, and the plain one next to it is the mirrored half.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Press 2 on the number row for edge select. All four edges round the top face are highlighted now. In the next step you pick just one of them.",
+        "key": "2",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Click the edge where the top meets the right side of the blade. Of the four edges, it is the one furthest from the mirrored half. Only that edge is highlighted now.",
+        "key": "Left Click",
+        "model": "blade",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press G to move the edge, then Z so that it only moves up and down. Type -0.2 and press Enter. The edge drops 0.2 m, out of the bottom of the view, and so does its copy on the left.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "sword",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "Zoom out with the mouse wheel until you see the highlighted edge again. The middle of the blade stayed up, and the outer edge went down on both sides. Seen from the front, the blade now ends in a point.",
+        "key": "Mouse Wheel",
+        "model": "sword",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Now try what Clipping does. Press G, then X, and move the mouse to the left, past the middle. The edge follows until it reaches the middle and stops there, because nothing can cross to the other side. Don't click the left button. Click the right mouse button to cancel, and the edge goes back to where it was. If you clicked left by mistake, press Ctrl + Z once.",
+        "key": "G",
+        "model": "sword",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "tip_edge"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "Press Tab to go back to Object Mode. Then press the full stop key on the numpad, or choose View > Frame Selected, to see the whole sword. It is still half a mesh with a Mirror modifier on it. You can keep working like that for as long as you want, and Your turn asks you to.",
+        "key": "Tab",
+        "model": "sword",
+        "mode": "object"
+      },
+      {
+        "id": "s21",
+        "text": "Here, make the left half real, to see what that changes. Put the mouse over the Mirror panel in the Properties editor and press Ctrl + A. You can also click the small arrow that points down in the panel's top row, next to the X, and choose Apply. The panel disappears. Blender has built the left half into the mesh, and the modifier is gone. Applying only works in Object Mode.",
+        "key": "Ctrl + A",
+        "menu": "Mirror panel > Apply",
+        "model": "sword",
+        "mode": "object"
+      },
+      {
+        "id": "s22",
+        "text": "Move the mouse back over the sword and press Tab, then A. This time both halves turn orange, because both are real mesh now. From here on, a change on one side is no longer repeated on the other.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "applied",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "blade_sides",
+          "side_prong",
+          "copy_grip",
+          "copy_guard",
+          "copy_top",
+          "copy_blade",
+          "copy_prong"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go to Your turn on this page and use a mirror to build something else.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "applied",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "own",
+        "label": "Your half",
+        "at": [
+          0.025,
+          -0.02,
+          0.04
+        ],
+        "also": [
+          [
+            0.025,
+            -0.02,
+            0.2
+          ],
+          [
+            0.025,
+            -0.02,
+            0.33
+          ],
+          [
+            0.05,
+            0,
+            0.1
+          ],
+          [
+            0.05,
+            0,
+            0.25
+          ],
+          [
+            0.025,
+            0.02,
+            0.1
+          ],
+          [
+            0.025,
+            0.02,
+            0.3
+          ]
+        ],
+        "models": [
+          "half",
+          "mirrored",
+          "guard",
+          "blade",
+          "sword"
+        ],
+        "faces": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "blade_sides",
+          "side_prong"
+        ],
+        "how": "This is the half you model. It is real mesh, with points, edges and faces that you can select and move. The starter gives you the right half of a grip, because cutting a mesh in half needs tools from later lessons. Everything on the right of the middle line stays yours for the whole lesson.",
+        "step": "s1"
+      },
+      {
+        "id": "open",
+        "label": "Open side",
+        "at": [
+          0,
+          -0.02,
+          0.25
+        ],
+        "also": [
+          [
+            0,
+            -0.02,
+            0.1
+          ],
+          [
+            0,
+            -0.02,
+            0.4
+          ],
+          [
+            0,
+            0,
+            0.46
+          ],
+          [
+            0,
+            0.02,
+            0.25
+          ]
+        ],
+        "models": [
+          "half"
+        ],
+        "how": "The left side of the starter has no face on it, so the block is open there. The mirror will stand on this side and the other half will join on. A face here would end up hidden inside the sword. In Blender this side looks away from you at first. To see it, turn the view with the middle mouse button.",
+        "step": "s1"
+      },
+      {
+        "id": "copy",
+        "label": "Mirrored half",
+        "at": [
+          -0.025,
+          -0.02,
+          0.36
+        ],
+        "also": [
+          [
+            -0.025,
+            -0.02,
+            0.07
+          ],
+          [
+            -0.025,
+            -0.02,
+            0.17
+          ],
+          [
+            -0.05,
+            0,
+            0.1
+          ],
+          [
+            -0.05,
+            0,
+            0.25
+          ],
+          [
+            -0.025,
+            0.02,
+            0.1
+          ],
+          [
+            -0.025,
+            0.02,
+            0.3
+          ]
+        ],
+        "models": [
+          "mirrored",
+          "guard",
+          "blade",
+          "sword"
+        ],
+        "faces": [
+          "copy_grip",
+          "copy_guard",
+          "copy_top",
+          "copy_blade",
+          "copy_prong"
+        ],
+        "make": [
+          {
+            "text": "Click the wrench in the Properties editor to open the Modifiers tab."
+          },
+          {
+            "text": "Click Add Modifier, move to Generate and click Mirror.",
+            "model": "mirrored",
+            "main": true
+          }
+        ],
+        "how": "The modifier makes this half from yours, again and again, every time you change something. It is not real mesh, so in Edit Mode it has no points and you can't select it. In Blender the copy appears at once. The animation lets it grow out of the middle only to show where it comes from.",
+        "menu": "Add Modifier > Generate > Mirror",
+        "step": "s4"
+      },
+      {
+        "id": "guard",
+        "label": "Guard",
+        "at": [
+          0.2,
+          -0.02,
+          0.43
+        ],
+        "also": [
+          [
+            -0.2,
+            -0.02,
+            0.43
+          ],
+          [
+            0.25,
+            0,
+            0.43
+          ],
+          [
+            -0.25,
+            0,
+            0.43
+          ],
+          [
+            0.15,
+            0,
+            0.46
+          ],
+          [
+            -0.15,
+            0,
+            0.46
+          ],
+          [
+            0.1,
+            -0.02,
+            0.43
+          ],
+          [
+            -0.1,
+            -0.02,
+            0.43
+          ],
+          [
+            0.15,
+            -0.02,
+            0.43
+          ],
+          [
+            -0.15,
+            -0.02,
+            0.43
+          ]
+        ],
+        "models": [
+          "guard",
+          "blade",
+          "sword",
+          "applied"
+        ],
+        "faces": [
+          "band_end",
+          "guard_sides",
+          "copy_guard"
+        ],
+        "make": [
+          {
+            "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
+            "model": "mirrored"
+          },
+          {
+            "text": "With the mouse over the model, press Tab, then 3 for face select.",
+            "keys": [
+              "Tab",
+              "3"
+            ],
+            "mode": "edit",
+            "selectMode": "face"
+          },
+          {
+            "text": "Click the small face on the right end of the band.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "band_end"
+            ]
+          },
+          {
+            "text": "Press E to extrude, type 0.2 and press Enter.",
+            "keys": [
+              "E",
+              "0.2",
+              "Enter"
+            ],
+            "model": "guard",
+            "main": true
+          }
+        ],
+        "how": "You extrude only the right end of the band, and the mirror makes the left end. Both ends are always equally long, without any measuring.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "step": "s11"
+      },
+      {
+        "id": "blade",
+        "label": "Blade",
+        "at": [
+          0.025,
+          -0.02,
+          0.7
+        ],
+        "also": [
+          [
+            -0.025,
+            -0.02,
+            0.7
+          ],
+          [
+            0.025,
+            -0.02,
+            0.55
+          ],
+          [
+            -0.025,
+            -0.02,
+            0.55
+          ],
+          [
+            0.025,
+            -0.02,
+            0.9
+          ],
+          [
+            -0.025,
+            -0.02,
+            0.9
+          ],
+          [
+            0.05,
+            0,
+            0.7
+          ],
+          [
+            0.05,
+            0,
+            0.95
+          ],
+          [
+            -0.05,
+            0,
+            0.7
+          ],
+          [
+            -0.05,
+            0,
+            0.95
+          ],
+          [
+            0.025,
+            0.02,
+            0.8
+          ],
+          [
+            -0.025,
+            0.02,
+            0.8
+          ]
+        ],
+        "models": [
+          "blade",
+          "sword",
+          "applied"
+        ],
+        "faces": [
+          "blade_sides",
+          "copy_blade"
+        ],
+        "make": [
+          {
+            "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
+            "model": "mirrored"
+          },
+          {
+            "text": "With the mouse over the model, press Tab, then 3 for face select.",
+            "keys": [
+              "Tab",
+              "3"
+            ],
+            "mode": "edit",
+            "selectMode": "face"
+          },
+          {
+            "text": "Make the guard: click the right end of the band, press E, type 0.2 and press Enter.",
+            "keys": [
+              "Click",
+              "E",
+              "0.2",
+              "Enter"
+            ],
+            "model": "guard"
+          },
+          {
+            "text": "Click the top face of your half of the grip.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "top"
+            ]
+          },
+          {
+            "text": "Press E, type 0.9 and press Enter.",
+            "keys": [
+              "E",
+              "0.9",
+              "Enter"
+            ],
+            "model": "blade",
+            "main": true
+          }
+        ],
+        "how": "The face you extrude touches the middle. With Clipping on, Blender builds no wall on that side, so the two halves of the blade stay open towards each other and join into one piece. Without Clipping there would be a wall in the middle, hidden inside the blade.",
+        "key": "E",
+        "menu": "Face > Extrude Faces",
+        "step": "s13"
+      },
+      {
+        "id": "middle",
+        "label": "Middle line",
+        "at": [
+          0,
+          -0.02,
+          0.2
+        ],
+        "also": [
+          [
+            0,
+            -0.02,
+            0.07
+          ],
+          [
+            0,
+            -0.02,
+            0.32
+          ],
+          [
+            0,
+            -0.02,
+            0.43
+          ],
+          [
+            0,
+            0.02,
+            0.1
+          ],
+          [
+            0,
+            0.02,
+            0.3
+          ]
+        ],
+        "models": [
+          "mirrored",
+          "guard",
+          "blade",
+          "sword"
+        ],
+        "how": "The mirror stands here, at the object's origin, and the two halves meet on this line. The origin is the small orange dot at the bottom, and the starter has it on the open side of your half. With the origin somewhere else, the mirror would stand there too, and the halves would overlap or leave a gap. Merge joins the points of both halves that lie on this line, so the sword is one piece. Clipping keeps those points on the line while you work, and stops anything you move at the line. In Object Mode you can move or turn the whole sword freely, because the mirror moves with its origin.",
+        "step": "s5"
+      },
+      {
+        "id": "tip",
+        "label": "Tip",
+        "at": [
+          0,
+          -0.02,
+          1.3
+        ],
+        "also": [
+          [
+            0.04,
+            0,
+            1.2
+          ],
+          [
+            -0.04,
+            0,
+            1.2
+          ],
+          [
+            0,
+            0.02,
+            1.3
+          ],
+          [
+            0.03,
+            -0.02,
+            1.2
+          ],
+          [
+            -0.03,
+            -0.02,
+            1.2
+          ]
+        ],
+        "models": [
+          "sword",
+          "applied"
+        ],
+        "faces": [
+          "top",
+          "copy_top"
+        ],
+        "make": [
+          {
+            "text": "In the Modifiers tab, choose Add Modifier > Generate > Mirror and tick Clipping.",
+            "model": "mirrored"
+          },
+          {
+            "text": "Press Tab, then 3, and make the guard and the blade with two extrudes.",
+            "keys": [
+              "Tab",
+              "3",
+              "E"
+            ],
+            "mode": "edit",
+            "selectMode": "face",
+            "model": "blade"
+          },
+          {
+            "text": "Press 2 for edge select.",
+            "keys": [
+              "2"
+            ],
+            "selectMode": "edge"
+          },
+          {
+            "text": "Click the top edge that is furthest from the middle.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "tip_edge"
+            ],
+            "main": true
+          },
+          {
+            "text": "Press G, then Z, type -0.2 and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "-0.2",
+              "Enter"
+            ],
+            "model": "sword"
+          }
+        ],
+        "how": "The edge you pick decides the shape. You move the outer edge down, and the mirror moves its copy on the other side. The edges in the middle stay where they are, so the top becomes a point that sits exactly in the middle.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s17"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "In Edit Mode you click the left half, and nothing is selected.",
+        "fix": "The left half is the copy that the modifier makes, and it has nothing you can select. Click the same place on the right half. Whatever you do there happens on the left too."
+      },
+      {
+        "problem": "You chose Mirror twice, so there are two Mirror panels. The model looks the same, but everything is now built twice in the same place.",
+        "fix": "Put the mouse over one of the two panels and press X, or click the X in its top row. One Mirror modifier is enough."
+      },
+      {
+        "problem": "The copy is not on the left. It sits in the same place as your half, or under the grid.",
+        "fix": "The mirror uses the wrong axis. In the Mirror panel, in the row called Axis, click X so that it is highlighted, and click Y and Z so that they are not."
+      },
+      {
+        "problem": "Clipping was off, and you moved points in the middle sideways. Now there is a gap between the halves, or they push through each other.",
+        "fix": "Press Ctrl + Z until the halves touch again, then tick Clipping in the Mirror panel. If that is too far back, delete the object, load a fresh starter half, and add the modifier and tick Clipping before you model anything."
+      },
+      {
+        "problem": "You extruded a face that touches the middle while Clipping was off. The model looks right, but a wall is hidden inside it, between the two halves.",
+        "fix": "Press Ctrl + Z until that extrude is gone. Tick Clipping in the Mirror panel, then extrude again."
+      },
+      {
+        "problem": "You pressed Ctrl + A and a menu called Apply opened, with Location, Rotation and Scale in it.",
+        "fix": "The mouse was over the 3D viewport. Press Esc to close the menu. Move the mouse over the Mirror panel in the Properties editor, then press Ctrl + A again."
+      },
+      {
+        "problem": "Ctrl + A over the Mirror panel does nothing, and Apply in the panel's menu is grey.",
+        "fix": "You are in Edit Mode, and a modifier can only be applied in Object Mode. Move the mouse over the viewport, press Tab, then try again."
+      },
+      {
+        "problem": "You applied the modifier in Your turn, so the Mirror check fails and both halves are real mesh.",
+        "fix": "Press Ctrl + Z until the Mirror panel is back. If that is too far back, delete the object, load a fresh starter half and build it again. In Your turn, leave the modifier on."
+      },
+      {
+        "problem": "With Clipping on, you moved a point all the way to the middle, and now it won't come back.",
+        "fix": "Press Ctrl + Z to undo the move. A point that reaches the middle stays there for as long as Clipping is on."
+      },
+      {
+        "problem": "You kept an earlier trident, so Blender named the new one Trident.001 and the checker still looked at the old one.",
+        "fix": "In Object Mode, click the old trident and press Delete. Then click the new one, press F2 and name it Trident."
+      }
+    ],
+    "exercise": "Now build a trident, a spear with three prongs, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the starter. Load a fresh starter half from the Blearn tab. Move the mouse back over it and press the full stop key on the numpad to see it from close by. Add a Mirror modifier and tick Clipping before you model anything. The grip is the trident's handle. Give it a cross bar that sticks out on both sides, and three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between the prongs. All three are equally high and at least 0.2 m tall. Model only the right half and let the mirror make the left. Leave the Mirror modifier on and don't apply it, because the checker looks at it. Name the object Trident. Then press Check my work, and press Send to site when every check passes.",
+    "exerciseModel": "trident",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Trident exists",
+        "name": "Trident",
+        "hint": "In Object Mode, click your trident, press F2, type Trident with a capital T and press Enter."
+      },
+      {
+        "rule": "mirror_modifier",
+        "label": "Has one Mirror modifier, switched on, that mirrors along X",
+        "name": "Trident",
+        "axis": "X",
+        "hint": "If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, load a fresh starter half and build the trident again without applying. If you never added one, click the wrench in the Properties editor and choose Add Modifier > Generate > Mirror. For anything else, do what the line above says."
+      },
+      {
+        "rule": "mirror_one_side",
+        "label": "Only one half is modelled",
+        "name": "Trident",
+        "hint": "Everything you model has to stay on one side of the middle line. If you applied the modifier, both halves are real mesh, and a new Mirror modifier does not change that. Press Ctrl + Z until the first Mirror panel is back. If some points went past the middle, press Ctrl + Z until they are back on your side, then make sure that Clipping is ticked. If that is too far back, load a fresh starter half and start again."
+      },
+      {
+        "rule": "mirror_joined",
+        "label": "The two halves meet in the middle",
+        "name": "Trident",
+        "hint": "The open side of your half has to lie exactly in the middle, where the mirror stands. Press Ctrl + Z until the halves touch again and no face is missing or added, then make sure that Clipping is ticked in the Mirror panel. If you applied the modifier, press Ctrl + Z until its panel is back. If that is too far back, load a fresh starter half, add the Mirror modifier and tick Clipping before you model anything."
+      },
+      {
+        "rule": "mirror_no_inner_faces",
+        "label": "No faces hidden between the two halves",
+        "name": "Trident",
+        "hint": "You extruded a face that touches the middle while Clipping was off, or before the Mirror modifier was there. Press Ctrl + Z until that extrude is gone. Tick Clipping in the Mirror panel, then extrude again. If that is too far back, load a fresh starter half, add the Mirror modifier and tick Clipping before you model anything."
+      },
+      {
+        "rule": "top_parts",
+        "label": "3 prongs, equally high and at least 0.2 m tall",
+        "name": "Trident",
+        "count": 3,
+        "min_height": 0.2,
+        "modifiers": true,
+        "hint": "If a check above this one fails, fix that first, because a missing mirror, a gap or an overlap changes what is counted here. If the prongs are too low, press Ctrl + Z until the top is flat again and type 0.5 when you extrude. 1 part means that one prong is higher than the others, that only one was raised or none at all, or that the raised faces touch each other. 2 parts mean that the middle prong is missing or lower than the others. The fix is the same each time. Press Ctrl + Z until the top is flat again. If the top of the cross bar is one long face, go on until the bar is gone, and extrude the end of the band twice, so that the bar has two pieces. Then click the top of the handle, hold Shift and click the top at the bar's far end, and extrude both faces in one go."
+      }
+    ],
+    "hints": [
+      "A trident is the same on both sides, so you only build its right half: half of the middle prong and one side prong. The mirror makes the rest, and Clipping keeps the middle prong in one piece.",
+      "Add the Mirror modifier and tick Clipping first. Then work in Edit Mode with face select on. Extrude the right end of the band twice, so that the cross bar has two pieces with a line between them. The top of the bar then has two faces. The one next to the handle stays down and is the gap. The one at the far end becomes a prong. Extrude it together with the top of the handle, so that the prongs get the same height.",
+      "Click the wrench in the Properties editor, choose Add Modifier > Generate > Mirror and tick Clipping. Move the mouse over the model and press Tab, then 3. Click the small face on the right end of the band. Press E, type 0.1 and press Enter, then press E, type 0.1 and press Enter once more. Click the top face of your half of the handle, hold Shift and click the top face at the far end of the bar. Press E, type 0.5 and press Enter. The prongs grow out of the view. Press Tab, then the full stop key on the numpad to see the whole trident. Press F2, type Trident and press Enter. Don't apply the modifier."
+    ],
+    "cards": [
+      {
+        "q": "What does a Mirror modifier do?",
+        "a": "It makes the other half of a mesh, so you model one half and both sides match"
+      },
+      {
+        "q": "Where do you add a modifier?",
+        "a": "Properties editor, the wrench tab (Modifiers), Add Modifier. Mirror is under Generate."
+      },
+      {
+        "q": "Shortcut for the Add Modifier menu",
+        "a": "Shift + A with the mouse over the Modifiers tab"
+      },
+      {
+        "q": "Where does the mirror of a Mirror modifier stand?",
+        "a": "At the object's origin, across the axis that is highlighted in the panel. X is left to right."
+      },
+      {
+        "q": "What does Clipping do in the Mirror modifier?",
+        "a": "Points in the middle stay there, and nothing you move can cross to the other side"
+      },
+      {
+        "q": "Why can't you select the mirrored half in Edit Mode?",
+        "a": "It is not real mesh. Blender only shows it until you apply the modifier."
+      },
+      {
+        "q": "Apply a modifier",
+        "a": "Ctrl + A with the mouse over its panel, in Object Mode. Or the down arrow in the panel's top row, then Apply."
+      },
+      {
+        "q": "Remove a modifier",
+        "a": "X with the mouse over its panel"
+      },
+      {
+        "q": "Move along one axis only",
+        "a": "G, then X, Y or Z"
+      }
+    ]
+  },
+  {
+    "id": "2-10-clean-topology",
+    "level": 2,
+    "order": 10,
+    "title": "Clean topology: repair a brazier",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/merge.html",
+    "why": "A model can look right and still be broken. Some parts only touch and are not joined. Some faces look the wrong way. Some faces have too many corners. In a game such a model shows gaps and holes that you can see through, and Blender's own tools stop halfway across it.",
+    "goal": {
+      "model": "stand",
+      "caption": "The stone stand of a brazier, repaired. It is one piece, every face looks outwards, and every face has four corners."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the models. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two things appear: a stone stand and, to the right of it, an iron bowl. Together they are a brazier, a fire bowl that lights an arena. Both look fine, and both are broken. The picture here shows only the stand.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "broken",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Both models are selected now, but you repair one at a time. Click the stand, the taller one on the left. Now only the stand has an outline. The bowl is for later.",
+        "key": "Left Click",
+        "model": "broken",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Keep the mouse over the stand and press the full stop key on the numpad. The stand fills the view. No numpad? Choose View > Frame Selected at the top of the viewport. Don't turn the view in this lesson. Then left and right are the same for you as in the steps.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "broken",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "Press Tab to enter Edit Mode. Every corner of the stand gets a dot, because a new Blender file starts in vertex select. The bowl gets no dots, because it is not selected.",
+        "key": "Tab",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": []
+      },
+      {
+        "id": "s5",
+        "text": "Press 3 on the number row for face select. The dots go away, and a click now picks a whole face.",
+        "key": "3",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s6",
+        "text": "Click the flat top of the stand. The whole top is highlighted, because it is one face.",
+        "key": "Left Click",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Now test the top. Press G, then Z, type 0.2 and press Enter. The top comes off like a lid. That is the first fault. On a sound model the sides would stretch up with the top, because they would share its corners. Here the top has six points of its own. They only lie in the same place as the six points of the rim. Such points are called doubles.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "model": "lid",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Press Ctrl + Z once to put the top back. The stand looks whole again, but the points are still double.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Press A to select everything. The next tool only works on what is selected.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Press M. A menu called Merge opens. Choose By Distance, the last entry in it. Blender turns points that lie in the same place into one point. You see no change on the stand. But for a few seconds, a message at the bottom of the Blender window says Removed 6 vertices. Those were the doubles. The top and the rim share their points now, so the stand is one piece.",
+        "key": "M",
+        "menu": "Mesh > Merge > By Distance",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Press Alt + A to select nothing. The highlight goes away, so you can see the colours of the next steps.",
+        "key": "Alt + A",
+        "menu": "Select > None",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s12",
+        "text": "Every face has a front and a back, and the front should look outwards. Blender can colour the faces that look the wrong way. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow directly to the right of it. A panel opens with the words Viewport Overlays at the top.",
+        "menu": "Viewport Overlays",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s13",
+        "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The good faces keep their colour. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. The picture here can't show red. Tap number 2 on it to see the three faces in orange. Drag the picture to turn it and see the one on the far side.",
+        "menu": "Viewport Overlays > Face Orientation",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s14",
+        "text": "Press A to select everything again.",
+        "key": "A",
+        "menu": "Select > All",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Press Shift + N. Blender works out which side is the outside. Then it turns every selected face that looks inwards. No face is red any more, also not on the far side.",
+        "key": "Shift + N",
+        "menu": "Mesh > Normals > Recalculate Outside",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Open the same panel again with the small arrow at the top right of the viewport. Click Face Orientation to switch it off. Then move the mouse back over the stand.",
+        "menu": "Viewport Overlays > Face Orientation",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press Alt + A to select nothing. The next tool adds to what is selected, so start from nothing.",
+        "key": "Alt + A",
+        "menu": "Select > None",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s18",
+        "text": "Now look for faces with too many corners. At the top of the viewport, open the Select menu. Go to Select All by Trait and choose Faces by Sides. Blender selects every face with exactly four corners. Those are the good ones: all of the stand except its top.",
+        "menu": "Select > Select All by Trait > Faces by Sides",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Look at the bottom left of the viewport for a small panel called Select Faces by Sides. If you only see its name, click the arrow beside it to open it. Change Type from Equal To to Greater Than. Now only the top is selected, because it has six corners. That is the third fault. A face with more than four corners is called an n-gon, and tools such as the loop cut stop at it. Now move the mouse back over the stand.",
+        "key": "F9",
+        "menu": "Edit > Adjust Last Operation",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "You will cut the top into two faces with four corners each. A cut runs from one point to another, so press 1 on the number row for vertex select. The dots are back, and the six corners of the top are still selected.",
+        "key": "1",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "top"
+        ]
+      },
+      {
+        "id": "s21",
+        "text": "Click the corner of the top that is furthest to the left. It turns white, and the other corners are no longer selected. The picture here shows it in orange, and from a slightly different side than Blender does.",
+        "key": "Left Click",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "left_corner"
+        ]
+      },
+      {
+        "id": "s22",
+        "text": "Hold Shift and click the corner of the top that is furthest to the right. Now two corners are selected. They lie opposite each other, with two corners between them on either side. In the picture here they are the two orange corners.",
+        "key": "Shift + Left Click",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "left_corner",
+          "right_corner"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Press J to join the two corners. A new edge runs straight across the top and cuts it into two faces. Each has four corners, so the last fault is gone.",
+        "key": "J",
+        "menu": "Vertex > Connect Vertex Path",
+        "model": "stand",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "left_corner",
+          "right_corner"
+        ]
+      },
+      {
+        "id": "s24",
+        "text": "Press Tab to go back to Object Mode. The stand looks just as it did when you loaded it. But now you can build on it, and it will not show gaps or holes in a game.",
+        "key": "Tab",
+        "model": "stand",
+        "mode": "object"
+      },
+      {
+        "id": "s25",
+        "text": "With the mouse over the viewport, press F2, type Stand and press Enter. The stand is repaired. Now go to Your turn on this page and repair the bowl on your own.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "stand",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "rim",
+        "label": "Double points",
+        "at": [
+          0.375,
+          -0.217,
+          0.75
+        ],
+        "also": [
+          [
+            0,
+            -0.433,
+            0.75
+          ],
+          [
+            0.375,
+            0.217,
+            0.75
+          ],
+          [
+            0,
+            0.433,
+            0.75
+          ],
+          [
+            -0.375,
+            0.217,
+            0.75
+          ],
+          [
+            -0.375,
+            -0.217,
+            0.75
+          ]
+        ],
+        "models": [
+          "broken"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press A to select everything.",
+            "keys": [
+              "A"
+            ],
+            "select": [
+              "top",
+              "inside_out",
+              "sides",
+              "under"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press M and choose By Distance. A message at the bottom of the Blender window says how many points went away.",
+            "keys": [
+              "M",
+              "By Distance"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Along this edge the top only lies on the rim. Each corner has two points in one place, one for the top and one for the sides. You can't see that by looking. By Distance makes one point out of points that lie closer together than its Merge Distance. That distance starts at a tenth of a millimetre.",
+        "key": "M",
+        "menu": "Mesh > Merge > By Distance",
+        "step": "s10"
+      },
+      {
+        "id": "red",
+        "label": "Faces that look inwards",
+        "at": [
+          0.24,
+          -0.1386,
+          0.5
+        ],
+        "also": [
+          [
+            -0.307,
+            0.178,
+            0.56
+          ],
+          [
+            0.24,
+            -0.1386,
+            0.3
+          ],
+          [
+            0.2,
+            -0.2078,
+            0.325
+          ],
+          [
+            0.28,
+            -0.0693,
+            0.325
+          ]
+        ],
+        "models": [
+          "broken"
+        ],
+        "faces": [
+          "inside_out"
+        ],
+        "how": "These three faces of the broken stand show you their back. With Face Orientation on, Blender colours them red. This picture can't show red, so they are orange here. A game engine usually draws only the front of a face, so in a game you would look straight through these three.",
+        "menu": "Viewport Overlays > Face Orientation",
+        "step": "s13"
+      },
+      {
+        "id": "turn",
+        "label": "Turn the faces outwards",
+        "at": [
+          0,
+          -0.433,
+          0
+        ],
+        "also": [
+          [
+            0,
+            -0.355,
+            0.075
+          ],
+          [
+            0.1,
+            -0.355,
+            0.075
+          ],
+          [
+            -0.1,
+            -0.355,
+            0.075
+          ]
+        ],
+        "models": [
+          "broken"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press A to select everything.",
+            "keys": [
+              "A"
+            ],
+            "select": [
+              "top",
+              "inside_out",
+              "sides",
+              "under"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press Shift + N to turn the front of every face outwards.",
+            "keys": [
+              "Shift + N"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Shift + N looks at each joined piece and works out which side is its outside. Then it turns the selected faces that disagree. That is why you merge the double points first: a part that only lies against the rest is judged alone and can come out wrong.",
+        "key": "Shift + N",
+        "menu": "Mesh > Normals > Recalculate Outside",
+        "step": "s15"
+      },
+      {
+        "id": "six",
+        "label": "Face with six corners",
+        "at": [
+          0,
+          0,
+          0.75
+        ],
+        "also": [
+          [
+            0.2,
+            0.1,
+            0.75
+          ],
+          [
+            -0.2,
+            0.1,
+            0.75
+          ],
+          [
+            0.2,
+            -0.1,
+            0.75
+          ],
+          [
+            -0.2,
+            -0.1,
+            0.75
+          ]
+        ],
+        "models": [
+          "broken"
+        ],
+        "faces": [
+          "top"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Choose Select > Select All by Trait > Faces by Sides.",
+            "keys": [
+              "Faces by Sides"
+            ],
+            "select": [
+              "inside_out",
+              "sides",
+              "under"
+            ],
+            "together": true
+          },
+          {
+            "text": "In the panel at the bottom left of the viewport, change Type to Greater Than.",
+            "keys": [
+              "Greater Than"
+            ],
+            "select": [
+              "top"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Four corners is the shape Blender's tools are made for. A face with more is called an n-gon. This tool finds n-gons anywhere on a model, also on the underside, where you would not look.",
+        "menu": "Select > Select All by Trait > Faces by Sides",
+        "step": "s19"
+      },
+      {
+        "id": "lid",
+        "label": "Loose top",
+        "at": [
+          0,
+          0,
+          0.95
+        ],
+        "also": [
+          [
+            0.25,
+            0,
+            0.95
+          ],
+          [
+            -0.25,
+            0,
+            0.95
+          ],
+          [
+            0,
+            0.25,
+            0.95
+          ],
+          [
+            0,
+            -0.25,
+            0.95
+          ]
+        ],
+        "models": [
+          "lid"
+        ],
+        "faces": [
+          "top"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Press 3 on the number row for face select.",
+            "keys": [
+              "3"
+            ],
+            "selectMode": "face"
+          },
+          {
+            "text": "Click the top.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "top"
+            ]
+          },
+          {
+            "text": "Press G, then Z, type 0.2 and press Enter.",
+            "keys": [
+              "G",
+              "Z",
+              "0.2",
+              "Enter"
+            ],
+            "model": "lid",
+            "main": true
+          }
+        ],
+        "how": "Lifting a face is a quick test. If the sides stretch with it, the face is joined to them. If it comes off, it has points of its own. Take the test back with Ctrl + Z, or the top stays up in the air.",
+        "key": "G",
+        "menu": "Mesh > Transform > Move",
+        "step": "s7"
+      },
+      {
+        "id": "open",
+        "label": "Open rim",
+        "at": [
+          0.375,
+          -0.217,
+          0.75
+        ],
+        "also": [
+          [
+            0,
+            -0.433,
+            0.75
+          ],
+          [
+            0.375,
+            0.217,
+            0.75
+          ],
+          [
+            -0.375,
+            -0.217,
+            0.75
+          ],
+          [
+            0.375,
+            -0.217,
+            0.68
+          ],
+          [
+            0,
+            -0.433,
+            0.68
+          ]
+        ],
+        "models": [
+          "lid"
+        ],
+        "how": "The sides stayed where they were, so they never shared a point with the top. In a game a seam like this can open when the model bends, or show as a thin dark line.",
+        "step": "s7"
+      },
+      {
+        "id": "cut",
+        "label": "Cut across the top",
+        "at": [
+          0,
+          0,
+          0.75
+        ],
+        "also": [
+          [
+            0.125,
+            0.217,
+            0.75
+          ],
+          [
+            -0.125,
+            -0.217,
+            0.75
+          ],
+          [
+            0.2,
+            -0.15,
+            0.75
+          ],
+          [
+            -0.2,
+            0.15,
+            0.75
+          ]
+        ],
+        "models": [
+          "stand"
+        ],
+        "faces": [
+          "top"
+        ],
+        "make": [
+          {
+            "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode. If you see no dots, press 1 on the number row.",
+            "keys": [
+              "Tab"
+            ],
+            "mode": "edit",
+            "selectMode": "vertex"
+          },
+          {
+            "text": "Click one corner of the top.",
+            "keys": [
+              "Click"
+            ],
+            "select": [
+              "left_corner"
+            ]
+          },
+          {
+            "text": "Hold Shift and click the corner opposite.",
+            "keys": [
+              "Shift + Click"
+            ],
+            "select": [
+              "left_corner",
+              "right_corner"
+            ]
+          },
+          {
+            "text": "Press J.",
+            "keys": [
+              "J"
+            ],
+            "model": "stand",
+            "main": true
+          }
+        ],
+        "how": "J joins two points with an edge and cuts the face between them. A face with six corners becomes two faces with four when you cut between opposite corners. A face with more corners needs more cuts.",
+        "key": "J",
+        "menu": "Vertex > Connect Vertex Path",
+        "step": "s23"
+      },
+      {
+        "id": "skin",
+        "label": "Closed surface",
+        "at": [
+          0.24,
+          -0.139,
+          0.325
+        ],
+        "also": [
+          [
+            0,
+            -0.355,
+            0.075
+          ],
+          [
+            -0.307,
+            0.178,
+            0.56
+          ],
+          [
+            0,
+            -0.277,
+            0.325
+          ],
+          [
+            0,
+            0.277,
+            0.325
+          ],
+          [
+            -0.24,
+            0.139,
+            0.325
+          ],
+          [
+            -0.24,
+            -0.139,
+            0.325
+          ],
+          [
+            0.24,
+            0.139,
+            0.325
+          ],
+          [
+            0.375,
+            -0.217,
+            0.68
+          ],
+          [
+            0,
+            -0.433,
+            0.68
+          ],
+          [
+            0.307,
+            -0.178,
+            0.075
+          ]
+        ],
+        "models": [
+          "stand"
+        ],
+        "faces": [
+          "inside_out",
+          "sides"
+        ],
+        "how": "Every face now shares its corners with its neighbours and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
+        "step": "s24"
+      },
+      {
+        "id": "under",
+        "label": "Underside",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "also": [
+          [
+            0.2,
+            0.1,
+            0
+          ],
+          [
+            -0.2,
+            0.1,
+            0
+          ],
+          [
+            0.2,
+            -0.1,
+            0
+          ],
+          [
+            -0.2,
+            -0.1,
+            0
+          ]
+        ],
+        "models": [
+          "stand"
+        ],
+        "faces": [
+          "under"
+        ],
+        "how": "The underside has six corners round it as well. But it was already cut into two faces with four corners each, so Faces by Sides did not find it. Drag the picture to look at the stand from below.",
+        "step": "s19"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "By Distance says Removed 0 vertices.",
+        "fix": "Either the points were merged before, or nothing was selected. Put the mouse over the model and press A to select everything. Then press M and choose By Distance again. If it still says 0, no doubles are left and you can go on."
+      },
+      {
+        "problem": "You pressed M and a menu about collections opened.",
+        "fix": "You are in Object Mode, where M moves whole objects between collections. Press Esc to close the menu. Press Tab to enter Edit Mode, press A to select everything and press M again."
+      },
+      {
+        "problem": "After M, the whole model shrank to a single point.",
+        "fix": "You chose At Center or another entry from the upper part of the menu. Those pull all selected points into one place. Press Ctrl + Z once. Then press M and choose By Distance, the last entry."
+      },
+      {
+        "problem": "By Distance took corners away that should have stayed, and the model looks crumpled.",
+        "fix": "Merge Distance is too large, so points that belong apart were merged. Press Ctrl + Z once. Press M, choose By Distance and look at the panel called Merge by Distance at the bottom left of the viewport. Double-click the Merge Distance field there, type 0.0001 and press Enter."
+      },
+      {
+        "problem": "You pressed Shift + N, and some faces are still red.",
+        "fix": "Shift + N only turns faces that are selected. Move the mouse over the model, press A and press Shift + N again. If a face stays red, press M and choose By Distance to join the parts. Then press Shift + N once more."
+      },
+      {
+        "problem": "The whole model is red with Face Orientation on.",
+        "fix": "All faces look inwards. That is what Shift + Ctrl + N does. Press A, then press Shift + N without Ctrl."
+      },
+      {
+        "problem": "You deleted the red faces, and now there are holes.",
+        "fix": "A red face is not a bad face. It only looks the wrong way. Press Ctrl + Z until the faces are back. Then press A and Shift + N."
+      },
+      {
+        "problem": "You pressed J, and the face still has too many corners.",
+        "fix": "Two corners next to each other already have an edge between them, so J cuts nothing. Two corners with only one corner between them cut off a triangle and leave a face with five corners. If that happened, press Ctrl + Z once. Click a corner, hold Shift and click a corner with two corners between them, and press J."
+      },
+      {
+        "problem": "You pressed F, and a line runs across the face, but the face is still one.",
+        "fix": "F makes an edge that only lies on the face and does not cut it. Press Ctrl + Z once. The two corners are still selected, so press J."
+      },
+      {
+        "problem": "Dots appeared on both the stand and the bowl.",
+        "fix": "Both were selected when you pressed Tab, so you are editing both at once. Press Tab to go back to Object Mode. Click the one you want and press Tab again."
+      },
+      {
+        "problem": "A point or a line hangs in the air and belongs to nothing.",
+        "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
+      }
+    ],
+    "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. Repair all three. Don't delete or move any part of the bowl. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
+    "exerciseModel": "bowl",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Bowl exists",
+        "name": "Bowl",
+        "hint": "In Object Mode, click the bowl, press F2, type Bowl with a capital B and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Scale is applied",
+        "name": "Bowl",
+        "hint": "In Object Mode, click the bowl and choose Object > Apply > Scale (Ctrl + A, then Scale). The bowl keeps its size."
+      },
+      {
+        "rule": "corners_in_place",
+        "label": "Every corner of the bowl is still in its place",
+        "name": "Bowl",
+        "places": [
+          [
+            0.231,
+            0.0957,
+            0
+          ],
+          [
+            0.0957,
+            0.231,
+            0
+          ],
+          [
+            -0.0957,
+            0.231,
+            0
+          ],
+          [
+            -0.231,
+            0.0957,
+            0
+          ],
+          [
+            -0.231,
+            -0.0957,
+            0
+          ],
+          [
+            -0.0957,
+            -0.231,
+            0
+          ],
+          [
+            0.0957,
+            -0.231,
+            0
+          ],
+          [
+            0.231,
+            -0.0957,
+            0
+          ],
+          [
+            0.4804,
+            0.199,
+            0.26
+          ],
+          [
+            0.199,
+            0.4804,
+            0.26
+          ],
+          [
+            -0.199,
+            0.4804,
+            0.26
+          ],
+          [
+            -0.4804,
+            0.199,
+            0.26
+          ],
+          [
+            -0.4804,
+            -0.199,
+            0.26
+          ],
+          [
+            -0.199,
+            -0.4804,
+            0.26
+          ],
+          [
+            0.199,
+            -0.4804,
+            0.26
+          ],
+          [
+            0.4804,
+            -0.199,
+            0.26
+          ],
+          [
+            0.5543,
+            0.2296,
+            0.4
+          ],
+          [
+            0.2296,
+            0.5543,
+            0.4
+          ],
+          [
+            -0.2296,
+            0.5543,
+            0.4
+          ],
+          [
+            -0.5543,
+            0.2296,
+            0.4
+          ],
+          [
+            -0.5543,
+            -0.2296,
+            0.4
+          ],
+          [
+            -0.2296,
+            -0.5543,
+            0.4
+          ],
+          [
+            0.2296,
+            -0.5543,
+            0.4
+          ],
+          [
+            0.5543,
+            -0.2296,
+            0.4
+          ],
+          [
+            0.4619,
+            0.1913,
+            0.4
+          ],
+          [
+            0.1913,
+            0.4619,
+            0.4
+          ],
+          [
+            -0.1913,
+            0.4619,
+            0.4
+          ],
+          [
+            -0.4619,
+            0.1913,
+            0.4
+          ],
+          [
+            -0.4619,
+            -0.1913,
+            0.4
+          ],
+          [
+            -0.1913,
+            -0.4619,
+            0.4
+          ],
+          [
+            0.1913,
+            -0.4619,
+            0.4
+          ],
+          [
+            0.4619,
+            -0.1913,
+            0.4
+          ],
+          [
+            0.3326,
+            0.1378,
+            0.27
+          ],
+          [
+            0.1378,
+            0.3326,
+            0.27
+          ],
+          [
+            -0.1378,
+            0.3326,
+            0.27
+          ],
+          [
+            -0.3326,
+            0.1378,
+            0.27
+          ],
+          [
+            -0.3326,
+            -0.1378,
+            0.27
+          ],
+          [
+            -0.1378,
+            -0.3326,
+            0.27
+          ],
+          [
+            0.1378,
+            -0.3326,
+            0.27
+          ],
+          [
+            0.3326,
+            -0.1378,
+            0.27
+          ]
+        ],
+        "hint": "Repair this one first. A corner of the bowl is gone or was moved, something was added to the bowl, or this is not the bowl from the starter file. If it just happened, press Ctrl + Z until the bowl is as it was. If not, start again: make a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. When you choose By Distance, check in the panel at the bottom left that Merge Distance is 0.0001. Name the object Bowl when you are done."
+      },
+      {
+        "rule": "no_doubled_vertices",
+        "label": "No double points",
+        "name": "Bowl",
+        "distance": 0.0001,
+        "hint": "Click the bowl and press Tab for Edit Mode. Press A to select everything, press M and choose By Distance. Then press A and Shift + N, because a merge can join faces that do not agree about the outside. A modifier does not count, so merge the mesh itself."
+      },
+      {
+        "rule": "faces_outward",
+        "label": "Every face looks outwards",
+        "name": "Bowl",
+        "hint": "If there are double points too, merge them first. Then click the bowl and press Tab for Edit Mode. Press A to select everything and press Shift + N. To see which faces are wrong, tick Face Orientation in the Viewport Overlays panel. The wrong faces are red."
+      },
+      {
+        "rule": "no_ngons",
+        "label": "No faces with more than 4 sides",
+        "name": "Bowl",
+        "hint": "First find the face. Press Tab for Edit Mode, then 3, then Alt + A. Choose Select > Select All by Trait > Faces by Sides, and set Type to Greater Than in the panel at the bottom left. Then cut the face. Press 1 and click one of its corners. Hold Shift, click a corner with two corners between them and press J. Do this again until no face has more than four corners."
+      },
+      {
+        "rule": "no_holes",
+        "label": "The surface is closed, without holes or hidden faces",
+        "name": "Bowl",
+        "hint": "If there are double points too, merge them first and check again. If this still fails, a face is missing, or there is one face too many, inside the bowl or on top of another face. If you just deleted, moved or added something, press Ctrl + Z until the bowl is as it was. If you are not sure, start again: make a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. A red face is not a bad face, so turn it with Shift + N and don't delete it."
+      },
+      {
+        "rule": "no_loose_parts",
+        "label": "No loose points or edges",
+        "name": "Bowl",
+        "hint": "A point or an edge is left that no face uses. It can lie flat on a face, where you don't see it. That happens when you press F to cut a face. Click the bowl, press Tab for Edit Mode, press A to select everything and choose Mesh > Clean Up > Delete Loose. To cut a face, press J."
+      }
+    ],
+    "hints": [
+      "The three repairs are the same as on the stand, and the first two work on the whole bowl at once. You don't have to find the double points or the red faces yourself. Only the face with too many corners needs you to pick something.",
+      "Join first, then turn, then cut. By Distance and Shift + N both need everything selected. For the last fault, let Faces by Sides show you the face. It is the floor inside the bowl, and it has eight corners, so one cut is not enough. Each cut must cut off a face with four corners. So the two corners you join have two other corners between them.",
+      "Click the bowl, press the full stop key on the numpad (View > Frame Selected) and press Tab. Press A, press M and choose By Distance. Then press Shift + N. To see the floor of the bowl, press 7 on the numpad (View > Viewpoint > Top). Press 1 on the number row. Click a corner of the floor, hold Shift, click the third corner after it and press J. The larger part of the floor still has six corners. Cut it like the top of the stand: click one of its corners, hold Shift, click the corner opposite and press J. Press Tab, then press F2 and name it Bowl."
+    ],
+    "cards": [
+      {
+        "q": "What are doubles?",
+        "a": "Two points in the same place. They look like one, but the parts are not joined."
+      },
+      {
+        "q": "How do you merge double points?",
+        "a": "In Edit Mode press A, then M, and choose By Distance"
+      },
+      {
+        "q": "How can you test whether a face is joined to its neighbours?",
+        "a": "Move it. If it comes off, it has points of its own. Then press Ctrl + Z."
+      },
+      {
+        "q": "Where do you see which faces look the wrong way?",
+        "a": "Viewport Overlays > Face Orientation. The back of a face is red."
+      },
+      {
+        "q": "Turn all faces outwards",
+        "a": "Select everything with A, then press Shift + N"
+      },
+      {
+        "q": "Why does a face that looks inwards matter in a game?",
+        "a": "Most game engines draw only the front of a face, so you look straight through it"
+      },
+      {
+        "q": "What is an n-gon?",
+        "a": "A face with more than four corners. Tools such as the loop cut stop at it."
+      },
+      {
+        "q": "How do you find every face with more than four corners?",
+        "a": "Select > Select All by Trait > Faces by Sides, then set Type to Greater Than"
+      },
+      {
+        "q": "Cut a face between two of its corners",
+        "a": "Select the two corners and press J"
+      },
+      {
+        "q": "What is the difference between F and J on two corners of a face?",
+        "a": "J cuts the face. F only lays an edge on it, which stays loose."
+      },
+      {
+        "q": "How do you remove loose points and edges?",
+        "a": "Select everything, then Mesh > Clean Up > Delete Loose"
+      }
+    ]
+  },
+  {
+    "id": "3-01-material-nodes",
+    "level": 3,
+    "order": 1,
+    "title": "Shader nodes: color and texture",
+    "manual": "https://docs.blender.org/manual/en/5.2/render/shader_nodes/introduction.html",
+    "why": "A model without a material is plain grey. Shader nodes decide its color, its shine and its pattern. So one plain shape can be rusty iron, wood or lava in your game, without a single image file.",
+    "goal": {
+      "model": "brazier",
+      "caption": "A fire brazier of old iron with patches of rust. The pattern is a texture made of nodes, not an image. The picture on this page stays grey: it shows the shape. You see the colors in Blender."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+        "key": "Delete",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear. Both are grey, because they have no material yet. This page shows only the brazier. The crate is for Your turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Both models are selected now. Move the mouse back over the models and click the brazier. The outline round the crate goes away. A new material goes on the model you clicked last, so this click matters.",
+        "key": "Left Click",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s4",
+        "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The brazier fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s5",
+        "text": "Press Z. A round menu with four names opens around the mouse. Click Material Preview. The brazier now stands in soft light. Before, you were in Solid view, which is fast but does not show a material as it really looks. The first time, Blender may need a few seconds.",
+        "key": "Z",
+        "menu": "The third of the four round buttons at the top right of the viewport",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s6",
+        "text": "Look at the right side of the window. The Properties editor is there, with a column of small icons on its left edge. Rest the mouse on an icon to see its name. Click the icon called Material. It is a small ball near the bottom of the column. You now see an empty list and a button called New.",
+        "menu": "Properties editor > Material tab",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s7",
+        "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light grey.",
+        "menu": "Properties editor > Material tab > New",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s8",
+        "text": "The list at the top now has one row, with the name of the material. Double-click that name, type Old iron and press Enter. A game soon has dozens of materials, and a good name tells you which is which.",
+        "key": "Double Click",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s9",
+        "text": "Look further down, under Surface, and find Base Color. Click the wide light grey field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
+        "menu": "Material tab > Surface > Base Color",
+        "model": "bare",
+        "mode": "object"
+      },
+      {
+        "id": "s10",
+        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker, cooler grey now. The picture on this page stays grey, so watch the brazier in Blender.",
+        "key": "Enter",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s11",
+        "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets much darker and starts to mirror what is around it. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
+        "menu": "Material tab > Surface > Metallic",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s12",
+        "text": "Double-click the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
+        "menu": "Material tab > Surface > Roughness",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s13",
+        "text": "Look at the very top of the window. A row of names starts with Layout. Click Shading. The window changes. The large view in the middle is a 3D viewport, already in Material Preview. The wide editor below it is the Shader Editor. The blurry landscape behind the brazier only lights this view. It is not in your scene.",
+        "menu": "Shading, in the row at the top of the window",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s14",
+        "text": "This view shows the brazier from far away again. Move the mouse over it and press the full stop key on the numpad. No numpad? Choose View > Frame Selected at the top of this view.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s15",
+        "text": "Move the mouse down over the Shader Editor and press Home. The editor now shows everything in it: two boxes with a line between them. The boxes are called nodes, and the line is called a wire. No boxes? Click the brazier in the view above, and they appear.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s16",
+        "text": "Look at the left node. It is called Principled BSDF. Base Color, Metallic and Roughness are in it, with the values you typed. It is the same material as in the Material tab, drawn as a node. The wire runs from BSDF to Surface on the other node, Material Output. That wire puts the material on the model.",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s17",
+        "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel towards you a few notches. Stop when the two nodes are about half as large.",
+        "key": "Mouse Wheel",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s18",
+        "text": "Keep the mouse over the Shader Editor. Press Shift + A and choose Texture > Noise Texture. A new node hangs on your mouse. Don't click yet.",
+        "key": "Shift + A",
+        "menu": "Add > Texture > Noise Texture",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s19",
+        "text": "Move the new node to the empty space left of Principled BSDF and click. The node stays there. The brazier does not change, because no wire leads out of the new node yet.",
+        "key": "Left Click",
+        "model": "iron",
+        "mode": "object"
+      },
+      {
+        "id": "s20",
+        "text": "Now draw a wire. The Noise Texture node has two dots on its right edge. Put the mouse on the yellow dot, beside Color. Hold the left mouse button and drag to the yellow dot beside Base Color on the Principled BSDF node. Let go. Soft clouds in many colors now cover the brazier.",
+        "key": "Drag",
+        "model": "clouds",
+        "mode": "object"
+      },
+      {
+        "id": "s21",
+        "text": "Press Shift + A again and choose Color > Color Ramp. The new node hangs on your mouse. Don't click yet.",
+        "key": "Shift + A",
+        "menu": "Add > Color > Color Ramp",
+        "model": "clouds",
+        "mode": "object"
+      },
+      {
+        "id": "s22",
+        "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy grey, because a new Color Ramp runs from black to white.",
+        "key": "Left Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s23",
+        "text": "The next steps are all on the Color Ramp node. Put the mouse on it and turn the mouse wheel away from you, until you can read the node well. Its strip runs from black to white, with a small handle at each end. A handle is called a stop.",
+        "key": "Mouse Wheel",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s24",
+        "text": "The left stop is already chosen, so the number under the strip is 0. Double-click Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
+        "key": "Double Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s25",
+        "text": "Click the handle at the right end of the strip. The number under the strip changes to 1. Now the right stop is chosen.",
+        "key": "Left Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s26",
+        "text": "Double-click Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
+        "key": "Double Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s27",
+        "text": "The right stop is still chosen. Click the white field below Pos. The color picker opens.",
+        "key": "Left Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s28",
+        "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then move the mouse away, and the picker closes. The white patches turn into rust.",
+        "key": "Enter",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s29",
+        "text": "Click the left handle on the strip. The number under the strip is 0 again. Now the left stop is chosen.",
+        "key": "Left Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s30",
+        "text": "Click the black field below Pos. The color picker opens.",
+        "key": "Left Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s31",
+        "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then move the mouse away, and the picker closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
+        "key": "Enter",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s32",
+        "text": "Now go to the Noise Texture node. Double-click the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
+        "key": "Double Click",
+        "model": "brazier",
+        "mode": "object"
+      },
+      {
+        "id": "s33",
+        "text": "Click Layout in the row at the top of the window. You are back in the view you know. It is still in Material Preview, so you see the finished brazier there too. Now go on to Your turn and turn the crate into wood.",
+        "menu": "Layout, in the row at the top of the window",
+        "model": "brazier",
+        "mode": "object"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "plain",
+        "label": "No material",
+        "at": [
+          0.314,
+          -0.314,
+          1.03
+        ],
+        "also": [
+          [
+            0,
+            -0.443,
+            1.03
+          ],
+          [
+            0.443,
+            0,
+            1.03
+          ],
+          [
+            0.314,
+            0.314,
+            1.03
+          ],
+          [
+            0,
+            0.443,
+            1.03
+          ],
+          [
+            -0.314,
+            0.314,
+            1.03
+          ],
+          [
+            -0.443,
+            0,
+            1.03
+          ],
+          [
+            -0.314,
+            -0.314,
+            1.03
+          ],
+          [
+            0,
+            -0.314,
+            0.83
+          ],
+          [
+            0.222,
+            -0.222,
+            0.83
+          ],
+          [
+            0.314,
+            0,
+            0.83
+          ],
+          [
+            0.222,
+            0.222,
+            0.83
+          ],
+          [
+            0,
+            0.314,
+            0.83
+          ],
+          [
+            -0.222,
+            0.222,
+            0.83
+          ],
+          [
+            -0.314,
+            0,
+            0.83
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.83
+          ],
+          [
+            0,
+            -0.217,
+            0.13
+          ],
+          [
+            0.217,
+            0,
+            0.13
+          ],
+          [
+            0.154,
+            0.154,
+            0.13
+          ],
+          [
+            0,
+            0.217,
+            0.13
+          ],
+          [
+            -0.154,
+            0.154,
+            0.13
+          ],
+          [
+            -0.217,
+            0,
+            0.13
+          ],
+          [
+            -0.154,
+            -0.154,
+            0.13
+          ],
+          [
+            0,
+            -0.314,
+            0.04
+          ],
+          [
+            0.222,
+            -0.222,
+            0.04
+          ],
+          [
+            0.314,
+            0,
+            0.04
+          ],
+          [
+            0.222,
+            0.222,
+            0.04
+          ],
+          [
+            0,
+            0.314,
+            0.04
+          ],
+          [
+            -0.222,
+            0.222,
+            0.04
+          ],
+          [
+            -0.314,
+            0,
+            0.04
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.04
+          ],
+          [
+            0,
+            -0.102,
+            0.4
+          ],
+          [
+            0.102,
+            0,
+            0.4
+          ],
+          [
+            0.072,
+            0.072,
+            0.4
+          ],
+          [
+            0,
+            0.102,
+            0.4
+          ],
+          [
+            -0.072,
+            0.072,
+            0.4
+          ],
+          [
+            -0.102,
+            0,
+            0.4
+          ],
+          [
+            -0.072,
+            -0.072,
+            0.4
+          ],
+          [
+            0,
+            -0.11,
+            0.3
+          ],
+          [
+            0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0.11,
+            0,
+            0.3
+          ],
+          [
+            0.078,
+            0.078,
+            0.3
+          ],
+          [
+            0,
+            0.11,
+            0.3
+          ],
+          [
+            -0.078,
+            0.078,
+            0.3
+          ],
+          [
+            -0.11,
+            0,
+            0.3
+          ],
+          [
+            -0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0,
+            -0.092,
+            0.52
+          ],
+          [
+            0.065,
+            -0.065,
+            0.52
+          ],
+          [
+            0.092,
+            0,
+            0.52
+          ],
+          [
+            0.065,
+            0.065,
+            0.52
+          ],
+          [
+            0,
+            0.092,
+            0.52
+          ],
+          [
+            -0.065,
+            0.065,
+            0.52
+          ],
+          [
+            -0.092,
+            0,
+            0.52
+          ],
+          [
+            -0.065,
+            -0.065,
+            0.52
+          ],
+          [
+            0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0.425,
+            0,
+            1.1
+          ],
+          [
+            0.301,
+            0.301,
+            1.1
+          ],
+          [
+            0,
+            0.425,
+            1.1
+          ],
+          [
+            -0.301,
+            0.301,
+            1.1
+          ],
+          [
+            -0.425,
+            0,
+            1.1
+          ],
+          [
+            -0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0,
+            -0.305,
+            0.97
+          ],
+          [
+            0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0.305,
+            0,
+            0.97
+          ],
+          [
+            0.216,
+            0.216,
+            0.97
+          ],
+          [
+            0,
+            0.305,
+            0.97
+          ],
+          [
+            -0.216,
+            0.216,
+            0.97
+          ],
+          [
+            -0.305,
+            0,
+            0.97
+          ],
+          [
+            -0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0,
+            0,
+            0.84
+          ],
+          [
+            0.154,
+            -0.154,
+            0.13
+          ],
+          [
+            0.072,
+            -0.072,
+            0.4
+          ],
+          [
+            0,
+            -0.425,
+            1.1
+          ]
+        ],
+        "models": [
+          "bare"
+        ],
+        "how": "A model without a material is always this plain grey, and so is one with a brand new material. The shape and the look are two separate things in Blender. The mesh says where the surface is. The material says what it is made of. That is why the same crate can be wood in one game and steel in another.",
+        "step": "s7"
+      },
+      {
+        "id": "color",
+        "label": "Base Color",
+        "at": [
+          0.314,
+          -0.314,
+          1.03
+        ],
+        "also": [
+          [
+            0,
+            -0.443,
+            1.03
+          ],
+          [
+            0.443,
+            0,
+            1.03
+          ],
+          [
+            0.314,
+            0.314,
+            1.03
+          ],
+          [
+            0,
+            0.443,
+            1.03
+          ],
+          [
+            -0.314,
+            0.314,
+            1.03
+          ],
+          [
+            -0.443,
+            0,
+            1.03
+          ],
+          [
+            -0.314,
+            -0.314,
+            1.03
+          ],
+          [
+            0,
+            -0.314,
+            0.83
+          ],
+          [
+            0.222,
+            -0.222,
+            0.83
+          ],
+          [
+            0.314,
+            0,
+            0.83
+          ],
+          [
+            0.222,
+            0.222,
+            0.83
+          ],
+          [
+            0,
+            0.314,
+            0.83
+          ],
+          [
+            -0.222,
+            0.222,
+            0.83
+          ],
+          [
+            -0.314,
+            0,
+            0.83
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.83
+          ]
+        ],
+        "models": [
+          "iron"
+        ],
+        "make": [
+          {
+            "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
+            "keys": [
+              "Click"
+            ],
+            "model": "bare"
+          },
+          {
+            "text": "If the list at the top is empty, press New.",
+            "keys": [
+              "Click"
+            ]
+          },
+          {
+            "text": "Click the wide field beside Base Color. A color picker opens.",
+            "keys": [
+              "Click"
+            ]
+          },
+          {
+            "text": "Click the field beside Hex, type 7A7D82 and press Enter.",
+            "keys": [
+              "7A7D82",
+              "Enter"
+            ],
+            "model": "iron",
+            "main": true
+          }
+        ],
+        "how": "Base Color is the color of the surface itself. Light and shadow come on top of it. So pick the color you would see on a cloudy day and leave the shadows to Blender. A Hex code is a short way to write down one exact color. You can copy it from any color picker.",
+        "menu": "Material tab > Surface > Base Color",
+        "step": "s10"
+      },
+      {
+        "id": "metal",
+        "label": "Metallic",
+        "at": [
+          0.154,
+          -0.154,
+          0.13
+        ],
+        "also": [
+          [
+            0,
+            -0.217,
+            0.13
+          ],
+          [
+            0.217,
+            0,
+            0.13
+          ],
+          [
+            0.154,
+            0.154,
+            0.13
+          ],
+          [
+            0,
+            0.217,
+            0.13
+          ],
+          [
+            -0.154,
+            0.154,
+            0.13
+          ],
+          [
+            -0.217,
+            0,
+            0.13
+          ],
+          [
+            -0.154,
+            -0.154,
+            0.13
+          ],
+          [
+            0,
+            -0.314,
+            0.04
+          ],
+          [
+            0.222,
+            -0.222,
+            0.04
+          ],
+          [
+            0.314,
+            0,
+            0.04
+          ],
+          [
+            0.222,
+            0.222,
+            0.04
+          ],
+          [
+            0,
+            0.314,
+            0.04
+          ],
+          [
+            -0.222,
+            0.222,
+            0.04
+          ],
+          [
+            -0.314,
+            0,
+            0.04
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.04
+          ]
+        ],
+        "models": [
+          "iron"
+        ],
+        "make": [
+          {
+            "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
+            "keys": [
+              "Click"
+            ],
+            "model": "iron"
+          },
+          {
+            "text": "Double-click the number beside Metallic, type 1 and press Enter.",
+            "keys": [
+              "Double Click",
+              "1",
+              "Enter"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Metal has almost no color of its own in the shade. What you see on it is mostly a mirror image of what is around it, tinted by Base Color. That is why the brazier got darker where it faces something dark. Real things are either metal or not. So use 1 or 0, and hardly ever a number in between.",
+        "menu": "Material tab > Surface > Metallic",
+        "step": "s11"
+      },
+      {
+        "id": "rough",
+        "label": "Roughness",
+        "at": [
+          0,
+          -0.425,
+          1.1
+        ],
+        "also": [
+          [
+            0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0.425,
+            0,
+            1.1
+          ],
+          [
+            0.301,
+            0.301,
+            1.1
+          ],
+          [
+            0,
+            0.425,
+            1.1
+          ],
+          [
+            -0.301,
+            0.301,
+            1.1
+          ],
+          [
+            -0.425,
+            0,
+            1.1
+          ],
+          [
+            -0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0,
+            -0.305,
+            0.97
+          ],
+          [
+            0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0.305,
+            0,
+            0.97
+          ],
+          [
+            0.216,
+            0.216,
+            0.97
+          ],
+          [
+            0,
+            0.305,
+            0.97
+          ],
+          [
+            -0.216,
+            0.216,
+            0.97
+          ],
+          [
+            -0.305,
+            0,
+            0.97
+          ],
+          [
+            -0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0,
+            0,
+            0.84
+          ],
+          [
+            0.072,
+            -0.072,
+            0.4
+          ],
+          [
+            0,
+            -0.102,
+            0.4
+          ],
+          [
+            0.102,
+            0,
+            0.4
+          ],
+          [
+            0.072,
+            0.072,
+            0.4
+          ],
+          [
+            0,
+            0.102,
+            0.4
+          ],
+          [
+            -0.072,
+            0.072,
+            0.4
+          ],
+          [
+            -0.102,
+            0,
+            0.4
+          ],
+          [
+            -0.072,
+            -0.072,
+            0.4
+          ],
+          [
+            0,
+            -0.11,
+            0.3
+          ],
+          [
+            0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0.11,
+            0,
+            0.3
+          ],
+          [
+            0.078,
+            0.078,
+            0.3
+          ],
+          [
+            0,
+            0.11,
+            0.3
+          ],
+          [
+            -0.078,
+            0.078,
+            0.3
+          ],
+          [
+            -0.11,
+            0,
+            0.3
+          ],
+          [
+            -0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0,
+            -0.092,
+            0.52
+          ],
+          [
+            0.065,
+            -0.065,
+            0.52
+          ],
+          [
+            0.092,
+            0,
+            0.52
+          ],
+          [
+            0.065,
+            0.065,
+            0.52
+          ],
+          [
+            0,
+            0.092,
+            0.52
+          ],
+          [
+            -0.065,
+            0.065,
+            0.52
+          ],
+          [
+            -0.092,
+            0,
+            0.52
+          ],
+          [
+            -0.065,
+            -0.065,
+            0.52
+          ]
+        ],
+        "models": [
+          "iron"
+        ],
+        "make": [
+          {
+            "text": "Click the brazier. In the Properties editor on the right, click the Material icon.",
+            "keys": [
+              "Click"
+            ],
+            "model": "iron"
+          },
+          {
+            "text": "Double-click the number beside Roughness, type 0.2 and press Enter.",
+            "keys": [
+              "Double Click",
+              "0.2",
+              "Enter"
+            ],
+            "main": true
+          }
+        ],
+        "how": "A rough surface has tiny bumps that scatter the light, so its reflections are blurred. A smooth one keeps them sharp. Roughness often tells the eye more about a material than its color does. The same brown is dry wood at 0.8 and wet clay at 0.2.",
+        "menu": "Material tab > Surface > Roughness",
+        "step": "s12"
+      },
+      {
+        "id": "wire",
+        "label": "Noise Texture",
+        "at": [
+          0.314,
+          -0.314,
+          1.03
+        ],
+        "also": [
+          [
+            0,
+            -0.443,
+            1.03
+          ],
+          [
+            0.443,
+            0,
+            1.03
+          ],
+          [
+            0.314,
+            0.314,
+            1.03
+          ],
+          [
+            0,
+            0.443,
+            1.03
+          ],
+          [
+            -0.314,
+            0.314,
+            1.03
+          ],
+          [
+            -0.443,
+            0,
+            1.03
+          ],
+          [
+            -0.314,
+            -0.314,
+            1.03
+          ],
+          [
+            0,
+            -0.314,
+            0.83
+          ],
+          [
+            0.222,
+            -0.222,
+            0.83
+          ],
+          [
+            0.314,
+            0,
+            0.83
+          ],
+          [
+            0.222,
+            0.222,
+            0.83
+          ],
+          [
+            0,
+            0.314,
+            0.83
+          ],
+          [
+            -0.222,
+            0.222,
+            0.83
+          ],
+          [
+            -0.314,
+            0,
+            0.83
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.83
+          ],
+          [
+            0,
+            -0.217,
+            0.13
+          ],
+          [
+            0.217,
+            0,
+            0.13
+          ],
+          [
+            0.154,
+            0.154,
+            0.13
+          ],
+          [
+            0,
+            0.217,
+            0.13
+          ],
+          [
+            -0.154,
+            0.154,
+            0.13
+          ],
+          [
+            -0.217,
+            0,
+            0.13
+          ],
+          [
+            -0.154,
+            -0.154,
+            0.13
+          ],
+          [
+            0,
+            -0.314,
+            0.04
+          ],
+          [
+            0.222,
+            -0.222,
+            0.04
+          ],
+          [
+            0.314,
+            0,
+            0.04
+          ],
+          [
+            0.222,
+            0.222,
+            0.04
+          ],
+          [
+            0,
+            0.314,
+            0.04
+          ],
+          [
+            -0.222,
+            0.222,
+            0.04
+          ],
+          [
+            -0.314,
+            0,
+            0.04
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.04
+          ],
+          [
+            0,
+            -0.102,
+            0.4
+          ],
+          [
+            0.102,
+            0,
+            0.4
+          ],
+          [
+            0.072,
+            0.072,
+            0.4
+          ],
+          [
+            0,
+            0.102,
+            0.4
+          ],
+          [
+            -0.072,
+            0.072,
+            0.4
+          ],
+          [
+            -0.102,
+            0,
+            0.4
+          ],
+          [
+            -0.072,
+            -0.072,
+            0.4
+          ],
+          [
+            0,
+            -0.11,
+            0.3
+          ],
+          [
+            0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0.11,
+            0,
+            0.3
+          ],
+          [
+            0.078,
+            0.078,
+            0.3
+          ],
+          [
+            0,
+            0.11,
+            0.3
+          ],
+          [
+            -0.078,
+            0.078,
+            0.3
+          ],
+          [
+            -0.11,
+            0,
+            0.3
+          ],
+          [
+            -0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0,
+            -0.092,
+            0.52
+          ],
+          [
+            0.065,
+            -0.065,
+            0.52
+          ],
+          [
+            0.092,
+            0,
+            0.52
+          ],
+          [
+            0.065,
+            0.065,
+            0.52
+          ],
+          [
+            0,
+            0.092,
+            0.52
+          ],
+          [
+            -0.065,
+            0.065,
+            0.52
+          ],
+          [
+            -0.092,
+            0,
+            0.52
+          ],
+          [
+            -0.065,
+            -0.065,
+            0.52
+          ],
+          [
+            0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0.425,
+            0,
+            1.1
+          ],
+          [
+            0.301,
+            0.301,
+            1.1
+          ],
+          [
+            0,
+            0.425,
+            1.1
+          ],
+          [
+            -0.301,
+            0.301,
+            1.1
+          ],
+          [
+            -0.425,
+            0,
+            1.1
+          ],
+          [
+            -0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0,
+            -0.305,
+            0.97
+          ],
+          [
+            0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0.305,
+            0,
+            0.97
+          ],
+          [
+            0.216,
+            0.216,
+            0.97
+          ],
+          [
+            0,
+            0.305,
+            0.97
+          ],
+          [
+            -0.216,
+            0.216,
+            0.97
+          ],
+          [
+            -0.305,
+            0,
+            0.97
+          ],
+          [
+            -0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0,
+            0,
+            0.84
+          ],
+          [
+            0.154,
+            -0.154,
+            0.13
+          ],
+          [
+            0.072,
+            -0.072,
+            0.4
+          ],
+          [
+            0,
+            -0.425,
+            1.1
+          ]
+        ],
+        "models": [
+          "clouds"
+        ],
+        "make": [
+          {
+            "text": "Click the brazier. Then click Shading in the row at the top of the window.",
+            "keys": [
+              "Click"
+            ],
+            "model": "iron"
+          },
+          {
+            "text": "Put the mouse over the Shader Editor. Press Shift + A and choose Texture > Noise Texture.",
+            "keys": [
+              "Shift + A"
+            ]
+          },
+          {
+            "text": "Move the node to the left of Principled BSDF and click.",
+            "keys": [
+              "Click"
+            ]
+          },
+          {
+            "text": "Drag from the yellow dot beside Color on Noise Texture to the yellow dot beside Base Color on Principled BSDF.",
+            "keys": [
+              "Drag"
+            ],
+            "model": "clouds",
+            "main": true
+          }
+        ],
+        "how": "A Noise Texture works out a cloudy pattern in space. The model shows the part of the pattern that its surface cuts through. That is why the clouds cover every side at once, with no image file and no other work on the model. The grey you chose is gone from the Principled BSDF node, because Base Color now comes in through the wire. In a node tree, everything runs from left to right, out of one node and into the next.",
+        "key": "Drag",
+        "step": "s20"
+      },
+      {
+        "id": "patches",
+        "label": "Patches",
+        "at": [
+          0.314,
+          -0.314,
+          1.03
+        ],
+        "also": [
+          [
+            0,
+            -0.443,
+            1.03
+          ],
+          [
+            0.443,
+            0,
+            1.03
+          ],
+          [
+            0.314,
+            0.314,
+            1.03
+          ],
+          [
+            0,
+            0.443,
+            1.03
+          ],
+          [
+            -0.314,
+            0.314,
+            1.03
+          ],
+          [
+            -0.443,
+            0,
+            1.03
+          ],
+          [
+            -0.314,
+            -0.314,
+            1.03
+          ],
+          [
+            0,
+            -0.314,
+            0.83
+          ],
+          [
+            0.222,
+            -0.222,
+            0.83
+          ],
+          [
+            0.314,
+            0,
+            0.83
+          ],
+          [
+            0.222,
+            0.222,
+            0.83
+          ],
+          [
+            0,
+            0.314,
+            0.83
+          ],
+          [
+            -0.222,
+            0.222,
+            0.83
+          ],
+          [
+            -0.314,
+            0,
+            0.83
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.83
+          ]
+        ],
+        "make": [
+          {
+            "text": "Start with a Noise Texture that is wired to Base Color.",
+            "model": "clouds"
+          },
+          {
+            "text": "Put the mouse over the Shader Editor. Press Shift + A and choose Color > Color Ramp.",
+            "keys": [
+              "Shift + A"
+            ]
+          },
+          {
+            "text": "Move the node onto the wire. Click when the wire lights up.",
+            "keys": [
+              "Click"
+            ],
+            "model": "brazier"
+          },
+          {
+            "text": "On the Color Ramp node, double-click Pos, type 0.45 and press Enter.",
+            "keys": [
+              "Double Click",
+              "0.45",
+              "Enter"
+            ]
+          },
+          {
+            "text": "Click the right handle on the strip. Double-click Pos, type 0.55 and press Enter.",
+            "keys": [
+              "Click",
+              "0.55",
+              "Enter"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Most values in the clouds lie near 0.5, so a ramp from 0 to 1 shows little more than grey. With the stops at 0.45 and 0.55, everything below becomes one color and everything above the other. The short way between the stops is the soft edge of a patch.",
+        "step": "s26"
+      },
+      {
+        "id": "colors",
+        "label": "Two colors",
+        "at": [
+          0.154,
+          -0.154,
+          0.13
+        ],
+        "also": [
+          [
+            0,
+            -0.217,
+            0.13
+          ],
+          [
+            0.217,
+            0,
+            0.13
+          ],
+          [
+            0.154,
+            0.154,
+            0.13
+          ],
+          [
+            0,
+            0.217,
+            0.13
+          ],
+          [
+            -0.154,
+            0.154,
+            0.13
+          ],
+          [
+            -0.217,
+            0,
+            0.13
+          ],
+          [
+            -0.154,
+            -0.154,
+            0.13
+          ],
+          [
+            0,
+            -0.314,
+            0.04
+          ],
+          [
+            0.222,
+            -0.222,
+            0.04
+          ],
+          [
+            0.314,
+            0,
+            0.04
+          ],
+          [
+            0.222,
+            0.222,
+            0.04
+          ],
+          [
+            0,
+            0.314,
+            0.04
+          ],
+          [
+            -0.222,
+            0.222,
+            0.04
+          ],
+          [
+            -0.314,
+            0,
+            0.04
+          ],
+          [
+            -0.222,
+            -0.222,
+            0.04
+          ]
+        ],
+        "make": [
+          {
+            "text": "On the Color Ramp node, click the right handle on the strip.",
+            "keys": [
+              "Click"
+            ],
+            "model": "brazier"
+          },
+          {
+            "text": "Click the color field below Pos. Beside Hex, type B5602D and press Enter.",
+            "keys": [
+              "Click",
+              "B5602D",
+              "Enter"
+            ],
+            "main": true
+          },
+          {
+            "text": "Click the left handle on the strip.",
+            "keys": [
+              "Click"
+            ]
+          },
+          {
+            "text": "Click the color field below Pos. Beside Hex, type 3C3F45 and press Enter.",
+            "keys": [
+              "Click",
+              "3C3F45",
+              "Enter"
+            ]
+          }
+        ],
+        "how": "The Color Ramp swaps every value for a color. You can change the two colors as often as you like, and the patches stay where they are. A green and a brown make moss on a stone. A black and an orange make lava.",
+        "key": "Left Click",
+        "step": "s28"
+      },
+      {
+        "id": "scale",
+        "label": "Size of the patches",
+        "at": [
+          0.072,
+          -0.072,
+          0.4
+        ],
+        "also": [
+          [
+            0,
+            -0.102,
+            0.4
+          ],
+          [
+            0.102,
+            0,
+            0.4
+          ],
+          [
+            0.072,
+            0.072,
+            0.4
+          ],
+          [
+            0,
+            0.102,
+            0.4
+          ],
+          [
+            -0.072,
+            0.072,
+            0.4
+          ],
+          [
+            -0.102,
+            0,
+            0.4
+          ],
+          [
+            -0.072,
+            -0.072,
+            0.4
+          ],
+          [
+            0,
+            -0.11,
+            0.3
+          ],
+          [
+            0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0.11,
+            0,
+            0.3
+          ],
+          [
+            0.078,
+            0.078,
+            0.3
+          ],
+          [
+            0,
+            0.11,
+            0.3
+          ],
+          [
+            -0.078,
+            0.078,
+            0.3
+          ],
+          [
+            -0.11,
+            0,
+            0.3
+          ],
+          [
+            -0.078,
+            -0.078,
+            0.3
+          ],
+          [
+            0,
+            -0.092,
+            0.52
+          ],
+          [
+            0.065,
+            -0.065,
+            0.52
+          ],
+          [
+            0.092,
+            0,
+            0.52
+          ],
+          [
+            0.065,
+            0.065,
+            0.52
+          ],
+          [
+            0,
+            0.092,
+            0.52
+          ],
+          [
+            -0.065,
+            0.065,
+            0.52
+          ],
+          [
+            -0.092,
+            0,
+            0.52
+          ],
+          [
+            -0.065,
+            -0.065,
+            0.52
+          ],
+          [
+            0,
+            -0.425,
+            1.1
+          ],
+          [
+            0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0.425,
+            0,
+            1.1
+          ],
+          [
+            0.301,
+            0.301,
+            1.1
+          ],
+          [
+            0,
+            0.425,
+            1.1
+          ],
+          [
+            -0.301,
+            0.301,
+            1.1
+          ],
+          [
+            -0.425,
+            0,
+            1.1
+          ],
+          [
+            -0.301,
+            -0.301,
+            1.1
+          ],
+          [
+            0,
+            -0.305,
+            0.97
+          ],
+          [
+            0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0.305,
+            0,
+            0.97
+          ],
+          [
+            0.216,
+            0.216,
+            0.97
+          ],
+          [
+            0,
+            0.305,
+            0.97
+          ],
+          [
+            -0.216,
+            0.216,
+            0.97
+          ],
+          [
+            -0.305,
+            0,
+            0.97
+          ],
+          [
+            -0.216,
+            -0.216,
+            0.97
+          ],
+          [
+            0,
+            0,
+            0.84
+          ]
+        ],
+        "make": [
+          {
+            "text": "In the Shader Editor, find the Noise Texture node on the left.",
+            "model": "brazier"
+          },
+          {
+            "text": "Double-click the number beside Scale, type 3 and press Enter.",
+            "keys": [
+              "Double Click",
+              "3",
+              "Enter"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Scale says how often the pattern fits on the model. A small number spreads the pattern out, so the patches are large. Large patches are easy to see from far away, as a player sees the brazier. Very fine ones turn into a flicker.",
+        "key": "Double Click",
+        "step": "s32"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You chose a color and the brazier stays grey.",
+        "fix": "You are in Solid view. It shows one plain color for each material and leaves out the nodes. Move the mouse over the viewport, press Z and click Material Preview. If you just switched to it, wait a few seconds. Blender gets the material ready first."
+      },
+      {
+        "problem": "The Material tab is not there, or a new material ended up on the wrong model.",
+        "fix": "The Properties editor shows the model you clicked last. Click the brazier in the viewport. The Material tab and its material come back."
+      },
+      {
+        "problem": "You clicked beside Base Color and a long list of node names opened.",
+        "fix": "You clicked the small dot, which swaps the color for a node. Press Esc. Then click the wide color field."
+      },
+      {
+        "problem": "Shift + A opens a menu with Mesh, Curve and Light in it.",
+        "fix": "The mouse is over the 3D viewport, where Shift + A adds objects. Press Esc. Move the mouse down over the Shader Editor and press Shift + A again."
+      },
+      {
+        "problem": "The Shader Editor is empty, and Shift + A does not add a node.",
+        "fix": "The Shader Editor shows the material of the model you clicked last, and that model has none. Click the brazier. If the Shader Editor stays empty, press New at the top of it."
+      },
+      {
+        "problem": "You let go of a wire and a search menu opened.",
+        "fix": "You let go over empty space, and Blender offers you nodes for the end of the wire. Press Esc. Then drag again from the dot beside Color, and let go right on the dot beside Base Color."
+      },
+      {
+        "problem": "The wire is on the wrong dot, for example on Roughness, and the brazier has no clouds on it.",
+        "fix": "Put the mouse on the dot where the wire ends. Press the left mouse button, hold it and drag the end to the dot beside Base Color. If you let go over empty space, the wire is gone. Then draw a new one."
+      },
+      {
+        "problem": "The Color Ramp lies beside the wire and nothing changed on the brazier.",
+        "fix": "The wire did not light up when you clicked. Drag the node by its title onto the middle of the wire, and let go when the wire lights up. You can also draw the wires yourself: from Color on the Noise Texture to Factor on the Color Ramp, and from Color on the Color Ramp to Base Color."
+      },
+      {
+        "problem": "The brazier is completely black, without any light or shadow on it.",
+        "fix": "No shader is wired to the Material Output, for example because Principled BSDF was deleted. Put the mouse over the Shader Editor, press Shift + A and choose Shader > Principled BSDF. Click to put it down. Drag from its BSDF dot to Surface on the Material Output. Drag from Color on the Color Ramp to its Base Color. Then set Metallic and Roughness again."
+      },
+      {
+        "problem": "You wired the Color Ramp straight into Surface on the Material Output, and the brazier looks flat, as if it glows.",
+        "fix": "A color alone does not know what to do with light. Drag from BSDF on the Principled BSDF to Surface. The new wire takes the place of the old one. Then drag from Color on the Color Ramp to Base Color."
+      },
+      {
+        "problem": "You changed the material of the crate and the brazier changed with it.",
+        "fix": "Both models use the same material. Click the crate and look in the Material tab. Beside the name of the material is the number 2. Click that number. The crate gets a copy of its own that you can change."
+      },
+      {
+        "problem": "You loaded the starter file twice. Now there are two crates in the same place, and the check looks at the wrong one.",
+        "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
+      }
+    ],
+    "exercise": "Now turn the crate into wood, without step-by-step help. It is the crate that came with the brazier. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own, not Old iron. Wood is not a metal and it is dull, so Metallic stays at 0 and Roughness goes to 0.7 or more. The color must come from a texture that runs through a Color Ramp into Base Color. Give the Color Ramp two browns, a dark one and a light one. Any texture will do. One texture in the Texture menu draws stripes, which look like the grain of wood. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exerciseModel": "crate",
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Crate exists",
+        "name": "Crate",
+        "hint": "In Object Mode, click your crate, press F2, type Crate with a capital C and press Enter."
+      },
+      {
+        "rule": "material_on_faces",
+        "label": "The crate has a material",
+        "name": "Crate",
+        "hint": "Click the crate and open the Material tab in the Properties editor. If the list at the top is empty, or its only row has no name, press New. Did you already make the material on another model? Then click the ball icon left of New and pick it from the list. If the list has more rows and one of them has no name, click that row and press the minus button beside the list."
+      },
+      {
+        "rule": "material_texture",
+        "label": "A texture gives the crate its color",
+        "name": "Crate",
+        "hint": "Click the crate and look in the Shader Editor. The wires must run like this: from Color on the texture to Factor on the Color Ramp, from Color on the Color Ramp to Base Color on Principled BSDF, and from BSDF to Surface on Material Output. Where a wire is missing, drag from dot to dot. A new wire takes the place of the old one. If a node is missing, add it with Shift + A: Texture > Wave Texture, Color > Color Ramp, Shader > Principled BSDF or Output > Material Output. If a node is switched off, click it and press M."
+      },
+      {
+        "rule": "material_ramp",
+        "label": "A Color Ramp gives the texture two colors of its own",
+        "name": "Crate",
+        "colors": 2,
+        "hint": "In the Shader Editor, the Color Ramp belongs between the texture and Principled BSDF. Color on the texture goes to its Factor. Its own Color, not Alpha, goes to Base Color and nowhere else. To take a wrong wire away, drag its end off the dot and let go over empty space. If the node is switched off, click it and press M. Then click the left handle on its strip, click the color field below Pos and pick a dark brown. Click the right handle and pick a light brown. Keep one handle near each end of the strip."
+      },
+      {
+        "rule": "material_setting",
+        "label": "The wood is not a metal",
+        "name": "Crate",
+        "setting": "Metallic",
+        "at_most": 0.1,
+        "hint": "On the Principled BSDF node, double-click the number beside Metallic, type 0 and press Enter. If a wire ends at Metallic, drag its end off the dot and let go over empty space. The number comes back. If the material has another shader, add Principled BSDF with Shift + A. Drag from its BSDF to Surface on Material Output, and from Color on the Color Ramp to its Base Color."
+      },
+      {
+        "rule": "material_setting",
+        "label": "The wood is dull, not shiny",
+        "name": "Crate",
+        "setting": "Roughness",
+        "at_least": 0.7,
+        "hint": "On the Principled BSDF node, double-click the number beside Roughness, type 0.8 and press Enter. If a wire ends at Roughness, drag its end off the dot and let go over empty space. The number comes back. The numbers under Viewport Display in the Material tab don't count. They only change Solid view."
+      }
+    ],
+    "hints": [
+      "Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.",
+      "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
+      "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field and type 5A3417 beside Hex. Click the right handle and type A86F3C in the same way."
+    ],
+    "cards": [
+      {
+        "q": "What does Material Preview show that Solid view does not?",
+        "a": "What the material really looks like, with its nodes and with light and reflections"
+      },
+      {
+        "q": "How do you switch the viewport to Material Preview?",
+        "a": "Press Z over the viewport and click Material Preview"
+      },
+      {
+        "q": "What is Base Color?",
+        "a": "The color of the surface itself, before light and shadow"
+      },
+      {
+        "q": "Metallic: which number for iron, and which for wood?",
+        "a": "1 for iron, 0 for wood"
+      },
+      {
+        "q": "What does a low Roughness do?",
+        "a": "It makes reflections sharp. 0 is a mirror and 1 is as dull as chalk."
+      },
+      {
+        "q": "What are the boxes in the Shader Editor, and what are the lines?",
+        "a": "Nodes, and the wires that carry a result from one node to the next, from left to right"
+      },
+      {
+        "q": "Which node must every material end in, and at which dot?",
+        "a": "Material Output, at Surface"
+      },
+      {
+        "q": "How do you add a node?",
+        "a": "Shift + A with the mouse over the Shader Editor"
+      },
+      {
+        "q": "Shift + A shows Mesh, Curve and Light. What is wrong?",
+        "a": "The mouse is over the 3D viewport and not over the Shader Editor"
+      },
+      {
+        "q": "You want a texture to color the model. Which two dots do you connect?",
+        "a": "Color on the texture and Base Color on Principled BSDF"
+      },
+      {
+        "q": "What does a Color Ramp do with a texture?",
+        "a": "It swaps the values of the pattern for colors that you choose"
+      },
+      {
+        "q": "How do you put a node into a wire that is already there?",
+        "a": "Move it onto the wire until the wire lights up, then click"
+      },
+      {
+        "q": "The patches of a Noise Texture are too small. What do you change?",
+        "a": "Scale, to a smaller number"
       }
     ]
   }

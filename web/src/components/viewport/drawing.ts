@@ -13,12 +13,16 @@ export const COLOR = {
   axisY: "#5f8232",
   edge: "#17181c",
   select: "#ff9a2e",
+  /** a selected object that is not the active one: `object_selected` in Blender's theme */
+  selectedObject: "#ed5700",
   ghost: "#ffffff",
 };
 /** Line widths and point sizes, in CSS pixels. */
 export const EDGE_WIDTH = 1.2;
 export const SELECTED_EDGE_WIDTH = 1.6;
 export const OUTLINE_WIDTH = 2.5;
+/** How much of an object's outline shows where something lies in front of it. Blender draws it fainter there too. */
+const HIDDEN_OUTLINE = 0.35;
 const ARROW_WIDTH = 3;
 const POINT_SIZE = 5;
 /** How much larger a selected point is in vertex select mode, so it stands out from the orange edges that end there. */
@@ -33,7 +37,7 @@ export const GHOST_DASH = [0.04, 0.03];
  * What is drawn over what. The outline lies under the faces, which leave only the part of it outside
  * the model visible.
  */
-export const ORDER = { grid: 0, axes: 1, outline: 2, faces: 3, edges: 4, ghost: 5, arrows: 5, selectedEdges: 6, points: 7 };
+export const ORDER = { grid: 0, axes: 1, outline: 2, faces: 3, edges: 4, objectOutline: 4.5, ghost: 5, arrows: 5, selectedEdges: 6, points: 7 };
 
 /* The shaders write the colours of the design as they are, so there is no light or colour conversion in them. */
 const SHARED_GLSL = /* glsl */ `
@@ -132,6 +136,31 @@ export function setLines(lines: LineSegments2, points: number[]) {
     lines.geometry.setPositions(points);
   }
   if (lines.material.dashed) lines.computeLineDistances();
+}
+
+/**
+ * The outline of one object among several. `mask` draws nothing: it marks every pixel the object covers, hidden or
+ * not. The two lines lie on the object's rim and are only drawn outside those pixels: `line` where the rim is in
+ * front, and `behind` fainter where something covers it. `number` is different for every object, from 0 to 254.
+ *
+ * All three are transparent, because only those are drawn in the order given: after everything solid, object by object.
+ * The renderer needs a stencil buffer.
+ */
+export function objectOutline(number: number) {
+  const order = ORDER.objectOutline + number / 1000;
+  const marked = { transparent: true, depthWrite: false, stencilWrite: true, stencilRef: number + 1 };
+  const outside = { ...marked, stencilFunc: THREE.NotEqualStencilFunc };
+  const mask = new THREE.Mesh(
+    new THREE.BufferGeometry(),
+    new THREE.MeshBasicMaterial({ ...marked, colorWrite: false, depthTest: false, stencilZPass: THREE.ReplaceStencilOp }),
+  );
+  mask.renderOrder = order;
+  mask.visible = false;
+  const line = lineSegments(COLOR.select, 0, order + 0.0002, outside);
+  // Marks what it draws, so that two lines that meet in a corner are not drawn over each other.
+  const behind = lineSegments(COLOR.select, 0, order + 0.0004, { ...outside, opacity: HIDDEN_OUTLINE, depthFunc: THREE.GreaterDepth, stencilZPass: THREE.ReplaceStencilOp });
+  behind.geometry = line.geometry;
+  return { mask, line, behind };
 }
 
 export const pointAt = (positions: Positions, vertex: number) => [0, 1, 2].map((axis) => positions[vertex * 3 + axis]);
