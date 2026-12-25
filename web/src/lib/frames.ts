@@ -37,8 +37,12 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
   };
 }
 
-/** The select mode a frame looks like: edge and face mode only differ in what is selected. */
-const shownSelectMode = ({ selectMode, select }: Frame) => (selectMode === "edge" && select.length === 0 ? "face" : selectMode);
+/**
+ * The select mode a frame looks like. Edge and face mode draw the same lines and no points, so they only differ in
+ * what is selected, and `looksSame` compares that. Where both have the same selection it holds only what face mode can:
+ * whole faces, which are orange with their edges in both. Only the width of those edges differs, too little to see.
+ */
+const shownSelectMode = ({ selectMode }: Frame) => (selectMode === "edge" ? "face" : selectMode);
 
 /** Whether two frames give the same picture of the model. The view does not count: that is only the camera. */
 export const looksSame = (a: Frame, b: Frame): boolean =>
