@@ -2700,3 +2700,196 @@ def _own_size(obj, bm) -> list[float]:
 def _close(found: list[float], wanted: list[float], tolerance: float) -> bool:
     # The small extra keeps a rounding error from failing a size exactly at the limit.
     return all(abs(a - b) <= tolerance + 1e-5 for a, b in zip(found, wanted, strict=True))
+
+
+# Collections, for lesson 1-04. These look at the collections of the scene, which are the
+# ones the Outliner lists, and never at the shape of an object.
+
+
+def objects_exist(context, names: list[str]) -> Result:
+    """Every one of these objects must be in the scene, as a starter file with several objects leaves them."""
+    missing = [name for name in names if context.scene.objects.get(name) is None]
+    if not missing:
+        return OK
+    if len(missing) == 1:
+        text = f'No object named "{missing[0]}" in this scene'
+        near = _near_name(context, missing[0])
+        return False, f"{text}. {near}" if near else text
+    return False, f"{len(missing)} objects are missing: {_listed(missing)}"
+
+
+def collection_exists(context, collection: str) -> Result:
+    """A collection with exactly this name must be in the scene."""
+    problem = no_collection(context, collection)
+    return (False, problem) if problem else OK
+
+
+def collection_holds(context, collection: str, names: list[str]) -> Result:
+    """The collection must hold exactly these objects, and each of them must be in no other collection.
+
+    Only objects that are directly in it count, as the lines right under it in the Outliner.
+    An object in a collection inside it is not in it. Up to two problems are named.
+    """
+    for problem in (no_collection(context, collection), *(not_a_mesh(context, name) for name in names)):
+        if problem:
+            return False, problem
+    places = _scene_collections(context)
+    found = places[collection][0]
+    problems = []
+    for name in names:
+        homes = [place.name for place, _parents in places.values() if name in place.objects]
+        others = [home for home in homes if home != collection]
+        if collection not in homes:
+            problems.append(f'"{name}" is not in "{collection}". It is in {_listed(others)}')
+        elif others:
+            problems.append(
+                f'"{name}" is in "{collection}" and also in {_listed(others)}. '
+                "An object belongs in one collection only"
+            )
+    problems += [
+        f'"{obj.name}" is in "{collection}" and does not belong there' for obj in found.objects if obj.name not in names
+    ]
+    if not problems:
+        return OK
+    more = len(problems) - 2
+    return False, ". ".join(problems[:2]) + (f", and {more} more" if more > 0 else "")
+
+
+def collections_apart(context, collections: list[str]) -> Result:
+    """None of these collections may be inside another of them. Where else they are does not matter."""
+    for name in collections:
+        problem = no_collection(context, name)
+        if problem:
+            return False, problem
+    places = _scene_collections(context)
+    inside = []
+    for name in collections:
+        # The nearest one says it all: that one is named again when it is inside a third.
+        around = next((parent for parent in reversed(places[name][1]) if parent in collections), None)
+        if around:
+            inside.append(f'"{name}" is inside "{around}"')
+    return (False, ". ".join(inside)) if inside else OK
+
+
+def collections_shown(context, collections: list[str]) -> Result:
+    """These collections and the objects in them must show in the 3D viewport.
+
+    It names the first thing that hides one: a tick box without its tick, a closed eye, on the
+    collection, on one it is inside or on an object, or a collection that is off in all viewports.
+    """
+    for name in collections:
+        problem = no_collection(context, name)
+        if problem:
+            return False, problem
+    for name in collections:
+        lines = _layer_lines(context.view_layer.layer_collection, name)
+        for line in reversed(lines):
+            own = line.collection.name
+            # A tick is the collection's own: one inside a collection without a tick can still have its tick.
+            problem = _hidden_line(line, with_tick=own == name)
+            if problem:
+                return False, problem if own == name else f'"{name}" is inside "{own}", and {problem}'
+        for obj in lines[-1].collection.objects:
+            if obj.hide_get(view_layer=context.view_layer):
+                return False, f'"{obj.name}" is hidden: the eye on its line is closed'
+    return OK
+
+
+def no_parents(context, names: list[str]) -> Result:
+    """None of these objects may be the child of another object, as a drop on an object in the Outliner makes it."""
+    for name in names:
+        problem = not_a_mesh(context, name)
+        if problem:
+            return False, problem
+    children = [
+        f'"{name}" is a child of "{obj.parent.name}": its line in the Outliner is under that object'
+        for name in names
+        if (obj := context.scene.objects[name]).parent is not None
+    ]
+    return (False, ". ".join(children)) if children else OK
+
+
+RULES |= {
+    "objects_exist": objects_exist,
+    "collection_exists": collection_exists,
+    "collection_holds": collection_holds,
+    "collections_apart": collections_apart,
+    "collections_shown": collections_shown,
+    "no_parents": no_parents,
+}
+
+
+def no_collection(context, name: str) -> str:
+    """Say why the scene has no collection with this name, or "" when it has one."""
+    places = _scene_collections(context)
+    if name in places:
+        return ""
+    missing = f'No collection named "{name}" in this scene'
+
+    def plain(text: str) -> str:
+        return "".join(text.split()).lower()
+
+    for other in places:
+        if plain(other) == plain(name):
+            return (
+                f'{missing}. There is one named "{other}". The name must be the same letter for letter, '
+                "with the same capital letters and spaces"
+            )
+    # Ctrl + G makes a collection that no scene has. Its name is taken all the same.
+    if context.blend_data.collections.get(name) is not None:
+        return f'A collection named "{name}" is in this file, but not in this scene, so the Outliner does not list it'
+    for other in places:
+        # Blender puts a number behind a name that is taken.
+        if other.rsplit(".", 1)[0] == name and other.rsplit(".", 1)[-1].isdigit():
+            return f'{missing}. There is one named "{other}"'
+    if context.scene.objects.get(name) is not None:
+        return f"{missing}. An object has that name, but no collection has"
+    return missing
+
+
+def _scene_collections(context) -> dict:
+    """Every collection of the scene by name, as (collection, the names of those it is inside, from the top).
+
+    The Scene Collection itself is among them, with nothing above it. A collection that
+    hangs in two places is taken where it is found first.
+    """
+    found = {}
+
+    def walk(collection, parents: list):
+        if collection.name in found:
+            return
+        found[collection.name] = (collection, parents)
+        for child in collection.children:
+            walk(child, [*parents, collection.name])
+
+    walk(context.scene.collection, [])
+    return found
+
+
+def _layer_lines(line, name: str) -> list:
+    """The lines of the Outliner from the Scene Collection down to this collection, or [] when it is not below."""
+    if line.collection.name == name:
+        return [line]
+    for child in line.children:
+        below = _layer_lines(child, name)
+        if below:
+            return [line, *below]
+    return []
+
+
+def _hidden_line(line, with_tick: bool) -> str:
+    """Say what keeps the objects of this line of the Outliner out of the 3D viewport, or ""."""
+    name = line.collection.name
+    if with_tick and line.exclude:
+        return f'"{name}" has no tick in its box, so Blender leaves out everything in it'
+    if line.hide_viewport:
+        return f'"{name}" is hidden: the eye on its line is closed'
+    if line.collection.hide_viewport:
+        return f'"{name}" is switched off in all viewports'
+    return ""
+
+
+def _listed(names: list[str]) -> str:
+    """Names in quotes, as "A", "B" and "C"."""
+    quoted = [f'"{name}"' for name in names]
+    return quoted[0] if len(quoted) == 1 else ", ".join(quoted[:-1]) + f" and {quoted[-1]}"
