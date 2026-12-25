@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { drawnFaces, shapePositions, type Build } from "../../lib/build";
+import type { Build } from "../../lib/build";
 import { splitLook, splitRig } from "../../lib/rig";
 import { createModel, type Look } from "./model";
 
@@ -9,12 +9,6 @@ export function createRigged(pixelRatio: number) {
   const group = new THREE.Group();
   group.add(body.group, bones.group);
   let parts: ReturnType<typeof splitRig> = null;
-  let ghost: string | null = null;
-  /** The dashes of a rig show the bones that are still to be made. A bone that is only turned has none: they would hang in the air. */
-  const updateGhost = (shape: string) => {
-    const boneFaces = (name: string) => drawnFaces(parts!.bones, shapePositions(parts!.bones, name)).length;
-    bones.setGhost(ghost !== null && boneFaces(shape) < boneFaces(ghost) ? ghost : null);
-  };
   const hitOn = ({ group, faces }: typeof body, ray: THREE.Raycaster) => (group.visible ? ray.intersectObject(faces, false)[0] : undefined);
   return {
     group,
@@ -32,11 +26,10 @@ export function createRigged(pixelRatio: number) {
       const [from, into] = [splitLook(parts, look), to && splitLook(parts, to)];
       body.show(from.body, into?.body, mix);
       bones.show(from.bones, into?.bones, mix);
-      updateGhost(look.model);
     },
     setGhost(shape: string | null) {
-      ghost = shape;
       body.setGhost(parts ? null : shape); // the body is all there from the start
+      bones.setGhost(parts && shape);
     },
     updateOutline(camera: THREE.Camera) {
       body.updateOutline(camera);

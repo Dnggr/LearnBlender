@@ -69,7 +69,7 @@ Text and checkers:
 
 Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
 
-Lessons (38 in all now; levels 1 to 5 are complete, level 6 is begun):
+Lessons (40 in all now; levels 1 to 5 are complete, level 6 is begun):
 
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
@@ -89,6 +89,8 @@ Lessons (38 in all now; levels 1 to 5 are complete, level 6 is begun):
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
 - [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
+- [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 11 steps, 7 checks
+- [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 10 steps, 6 checks
 
 Viewer:
 
@@ -402,5 +404,18 @@ Lesson 6-03, weight painting:
 - [ ] Painting with Auto Normalize and Mirror X makes both boots red, and takes weight from the lower legs
 - [ ] Limit Total and Normalize All use All Groups for their Subset at once
 - [ ] A face painted by hand passes 5 of 5
+
+Lesson 6-04, constraints:
+
+- [ ] Shift + Ctrl + C in Pose Mode uses the first bone as the target and gives the rule to the last one
+- [ ] R on the left knee stops at 0 with Affect Transform on
+- [ ] A rig made by hand passes 7 of 7
+
+Lesson 6-05, Inverse Kinematics:
+
+- [ ] Shift + D and then Enter leaves the copy of the foot bone in its place
+- [ ] The Length field is under Transform in the Bone tab, in Edit Mode
+- [ ] Symmetrize with the five left bones selected gives the right leg its own rules
+- [ ] A stance made by hand passes 6 of 6
 
 Lesson 2-07, mirror, and lessons 2-01 to 2-06: see the lists in `CHECKLIST.md`.

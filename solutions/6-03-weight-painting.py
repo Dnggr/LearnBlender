@@ -16,9 +16,7 @@ import rigging  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "6-03-weight-painting"
-# The boots below the ankle, and the face from the mouth to the forehead. Meters, in the rest pose.
-BOOTS = {"Foot.L": ((0.0, -0.3, -0.02), (0.3, 0.3, 0.155)), "Foot.R": ((-0.3, -0.3, -0.02), (0.0, 0.3, 0.155))}
-FACE = ((-0.2, -0.3, 1.56), (0.2, 0.3, 1.7))
+BOOTS, FACE = rigging.BOOTS, rigging.FACE
 TOE_UP = ("Foot.L", "X", -35)
 
 

@@ -1,0 +1,321 @@
+{
+  "id": "6-05-ik",
+  "level": 6,
+  "order": 5,
+  "title": "Inverse Kinematics: feet that stay on the floor",
+  "manual": "https://docs.blender.org/manual/en/5.2/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html",
+  "why": "Feet that slide or sink are the first thing players notice. With IK you put a foot down once and it stays there, while the body moves above it. Every walk that you animate in level 7 needs this.",
+  "goal": {
+    "model": "crouch",
+    "caption": "The left foot holds on to the floor. The right one, without IK, sinks into it."
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. Click a bone, press Ctrl + Tab for Pose Mode and Numpad 3 for the side. Let the fighter crouch: click Hips, press G, then Z, -0.15 and Enter. Both feet go through the floor. To repair that, you would have to turn six bones by hand.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "model": "sunk",
+      "mode": "pose",
+      "select": ["hips", "hips_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s2",
+      "text": "There is a better way: you place the foot, and Blender works out the leg. That is Inverse Kinematics, in short IK. Press Alt + G. You need a handle for the foot. Press Tab for Edit Mode and click Foot.L. Press Shift + D, then Enter. The copy lies in the same place. Press F2 and name it Foot IK.L.",
+      "key": "Shift + D",
+      "menu": "Armature > Duplicate",
+      "model": "control",
+      "mode": "edit",
+      "select": ["foot_ik_l", "foot_ik_l_tip"]
+    },
+    {
+      "id": "s3",
+      "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg. In the Properties editor, open the Bone tab. Under Transform, set Length to 0.35: now it is longer than the boot and easy to click. Turn off Deform, as with Look in lesson 6-04.",
+      "key": "Alt + P",
+      "menu": "Armature > Parent > Clear Parent",
+      "model": "control",
+      "mode": "edit",
+      "select": ["foot_ik_l", "foot_ik_l_tip"]
+    },
+    {
+      "id": "s4",
+      "text": "The knee needs a handle too. Click the ball at the left knee. Press E, then Y, -0.1 and Enter. Press F2 and name the new bone Knee Pole.L. Press Alt + P and choose Clear Parent. Press G, then Y, -0.4 and Enter. Turn off Deform. It floats in front of the knee now.",
+      "key": "E, Y",
+      "menu": "Armature > Extrude",
+      "model": "pole",
+      "mode": "edit",
+      "select": ["knee_pole_l", "knee_pole_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s5",
+      "text": "Press Ctrl + Tab for Pose Mode. Click the tip of Foot IK.L, then hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. Click only Foot IK.L. Press G, then Z, 0.3 and Enter. Press G, then Y, -0.25 and Enter. The whole body leans over to help the foot!",
+      "key": "Shift + Ctrl + C",
+      "menu": "Pose > Constraints > Add (with Targets)...",
+      "model": "bent",
+      "mode": "pose",
+      "select": ["foot_ik_l", "foot_ik_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s6",
+      "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0, and 0 means: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg. The body stands again. But now the knee bends to the back. A leg has two ways to reach a point, and Blender took the wrong one.",
+      "model": "lifted",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s7",
+      "text": "So you tell it where the knee is. In the same panel, set Pole Target to Rig, and Bone below it to Knee Pole.L. The knee jumps to the side. It points to the pole, but with the wrong side of the bone.",
+      "model": "side",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s8",
+      "text": "Set Pole Angle to -90. Now the knee looks to the pole and bends to the front. For other rigs, try 0, 90, -90 and 180: one of them is right. Click Knee Pole.L and move it with G, and the knee follows. Press Alt + G to put it back.",
+      "model": "poled",
+      "mode": "pose",
+      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s9",
+      "text": "The foot still tips with the shin. It should do what the handle does. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Target and Owner stay in World Space here, because both bones lie in the same direction. The sole is level now.",
+      "key": "Shift + Ctrl + C",
+      "menu": "Pose > Constraints > Add (with Targets)...",
+      "model": "flat",
+      "mode": "pose",
+      "select": ["foot_l", "foot_l_tip"],
+      "view": "right"
+    },
+    {
+      "id": "s10",
+      "text": "Click Foot IK.L and press Alt + G: the foot is back on the floor. Click Hips. Press G, then Z, -0.15 and Enter. The left foot stays where it is, and the knee bends by itself. The right foot goes through the floor as before. That is the whole difference.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "model": "crouch",
+      "mode": "pose",
+      "select": ["hips", "hips_tip"],
+      "view": "right"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "foot",
+      "label": "Foot handle",
+      "at": [0.1273, -0.1231, 0.0599],
+      "models": ["control", "pole", "crouch"],
+      "faces": ["foot_ik_l"],
+      "make": [
+        {
+          "text": "Copy the bone of the foot.",
+          "keys": ["Shift", "D"],
+          "model": "control",
+          "mode": "edit",
+          "select": ["foot_ik_l", "foot_ik_l_tip"]
+        },
+        {
+          "text": "Give Lower Leg.L Inverse Kinematics, Chain Length 2.",
+          "keys": ["Shift", "Ctrl", "C"],
+          "model": "pole",
+          "mode": "pose",
+          "select": ["foot_ik_l", "foot_ik_l_tip", "lower_leg_l", "lower_leg_l_tip"]
+        },
+        {
+          "text": "Lift the handle. The leg follows.",
+          "keys": ["G"],
+          "model": "flat",
+          "mode": "pose",
+          "select": ["foot_ik_l", "foot_ik_l_tip"],
+          "view": "right",
+          "main": true
+        },
+        {
+          "text": "Lower the hips. The foot stays.",
+          "keys": ["G", "Z"],
+          "model": "crouch",
+          "mode": "pose",
+          "select": ["hips", "hips_tip"]
+        }
+      ],
+      "how": "For walking and standing, legs need IK, because the floor decides where a foot is. Arms that swing free are often better without it: you turn them from the shoulder, as in lesson 6-02.",
+      "key": "Shift + Ctrl + C",
+      "step": "s10"
+    },
+    {
+      "id": "pole",
+      "label": "Knee pole",
+      "at": [0.0967, -0.46, 0.52],
+      "models": ["pole", "lifted", "side", "poled", "flat", "crouch"],
+      "faces": ["knee_pole_l"],
+      "how": "Keep a pole well in front of the knee. When a pole comes too near or goes behind the leg, the knee turns around in one moment.",
+      "step": "s8"
+    },
+    {
+      "id": "right",
+      "label": "Right leg",
+      "at": [-0.09, -0.0387, 0.3587],
+      "models": ["control", "pole", "lifted", "side", "poled", "flat"],
+      "faces": ["lower_leg_r"],
+      "how": "You need not do all this again. In Edit Mode, select the three bones of the left leg and the two handles. Choose Armature > Symmetrize. The right side gets the handles and the rules too.",
+      "step": "s7"
+    },
+    {
+      "id": "hips",
+      "label": "Hips",
+      "at": [0.0, -0.0087, 0.852],
+      "models": ["sunk", "crouch"],
+      "faces": ["hips"],
+      "how": "With IK in both legs, Hips is the most important bone of the body. You move it down for a crouch, up for a jump and to the side for a step. The feet hold on to the floor.",
+      "key": "G, Z",
+      "step": "s1"
+    },
+    {
+      "id": "body",
+      "label": "Leaning body",
+      "at": [0.0526, -0.0413, 1.1053],
+      "models": ["bent"],
+      "faces": ["shirt"],
+      "how": "With Chain Length 0, IK turns every bone it finds on the way up. That is good for a rope or a tail, but not for a leg.",
+      "step": "s5"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You click Foot.L and not the handle, or the other way round.",
+      "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. Or click its name in the Outliner."
+    },
+    {
+      "problem": "The leg moves away as soon as IK is there.",
+      "fix": "The IK is on the wrong bone. It belongs on Lower Leg.L and not on Foot.L. Press Ctrl + Z, click the handle first and Lower Leg.L last."
+    },
+    {
+      "problem": "The foot does not reach the handle.",
+      "fix": "The handle is further away than the leg is long. A leg can't grow. Move the handle nearer, or lower the hips."
+    },
+    {
+      "problem": "After Symmetrize, the left leg has lost its rules.",
+      "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, by clicking them, and choose Symmetrize again. In the panel at the lower left, Direction +X to -X means from left to right."
+    },
+    {
+      "problem": "The knee shakes or jumps in a pose.",
+      "fix": "The leg is almost straight, or the pole is too near. Lower the hips a little and move the pole further to the front."
+    },
+    {
+      "problem": "R on the lower leg does nothing.",
+      "fix": "IK turns this bone now. Move the handle of the foot instead. The Limit Rotation from lesson 6-04 does not count inside an IK chain either: the pole keeps the knee right."
+    }
+  ],
+  "exercise": "Now the right leg. Go on in the same file, with the left leg from the steps. Give the right side the same: Foot IK.R, Knee Pole.R, Inverse Kinematics on Lower Leg.R and Copy Rotation on Foot.R. You can do it by hand or with Symmetrize. Then make a fighting stance: lower the hips by at least 0.1 m, put one foot to the front and one to the back, and turn the arms and the chest. When you are done, press Check my work.",
+  "exerciseModel": "own",
+  "checks": [
+    {
+      "rule": "free_controls",
+      "label": "The four controls have no parent and no Deform",
+      "rig": "Rig",
+      "bones": ["Foot IK.L", "Knee Pole.L", "Foot IK.R", "Knee Pole.R"],
+      "hint": "In Edit Mode, click the handle, press Alt + P and choose Clear Parent. In the Bone tab, turn off Deform. The names must be exactly as in the lesson."
+    },
+    {
+      "rule": "bone_has_ik",
+      "label": "The left leg reaches for its handle, and the knee points to the pole",
+      "rig": "Rig",
+      "bone": "Lower Leg.L",
+      "target": "Foot IK.L",
+      "pole": "Knee Pole.L",
+      "chain": 2,
+      "hint": "Lower Leg.L needs Inverse Kinematics with Foot IK.L as its target and Chain Length 2. Set Pole Target to Rig, Bone to Knee Pole.L, and Pole Angle to -90."
+    },
+    {
+      "rule": "bone_copies",
+      "label": "The left foot turns with its handle",
+      "rig": "Rig",
+      "bone": "Foot.L",
+      "source": "Foot IK.L",
+      "space": "WORLD",
+      "hint": "Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Leave Target and Owner in World Space."
+    },
+    {
+      "rule": "bone_has_ik",
+      "label": "The right leg reaches for its handle, and the knee points to the pole",
+      "rig": "Rig",
+      "bone": "Lower Leg.R",
+      "target": "Foot IK.R",
+      "pole": "Knee Pole.R",
+      "chain": 2,
+      "hint": "Lower Leg.R needs Inverse Kinematics with Foot IK.R as its target and Chain Length 2. Set Pole Target to Rig, Bone to Knee Pole.R, and Pole Angle to -90."
+    },
+    {
+      "rule": "bone_copies",
+      "label": "The right foot turns with its handle",
+      "rig": "Rig",
+      "bone": "Foot.R",
+      "source": "Foot IK.R",
+      "space": "WORLD",
+      "hint": "Click Foot IK.R, hold Shift and click Foot.R. Press Shift + Ctrl + C and choose Copy Rotation. Leave Target and Owner in World Space."
+    },
+    {
+      "rule": "bone_moved",
+      "label": "The hips are at least 0.1 m lower than at the start",
+      "rig": "Rig",
+      "bone": "Hips",
+      "direction": [0, 0, -1],
+      "least": 0.1,
+      "hint": "In Pose Mode, click Hips, press G, then Z, -0.15 and Enter. Both feet should stay on the floor."
+    }
+  ],
+  "selfCheck": [
+    {
+      "ask": "Are both soles flat on the floor?",
+      "fix": "Press Numpad 3 and look at the floor line. Move the handles only with G, then X or Y. If one is too high or too low, press Alt + G and place it again."
+    },
+    {
+      "ask": "Do both knees point in the same direction as the toes?",
+      "fix": "Move the pole of that knee to the side with G, then X, until knee and toes agree."
+    },
+    {
+      "ask": "Is the body between the two feet?",
+      "fix": "Click Hips and move it with G, then Y or X. If the hips are outside of the feet, the fighter seems to fall."
+    },
+    {
+      "ask": "Are the knees bent and not quite straight?",
+      "fix": "A straight leg looks stiff, and IK can shake there. Lower the hips by a few centimeters more."
+    }
+  ],
+  "hints": [
+    "The short way is Symmetrize. It copies bones and also their rules, and it changes .L into .R in all names. Select only the left side for it.",
+    "Go to Edit Mode. Click Upper Leg.L, then hold Shift and click Lower Leg.L, Foot.L, Foot IK.L and Knee Pole.L. Choose Armature > Symmetrize. Check in Pose Mode that both legs have their rules.",
+    "For the stance in the picture: Hips G, Z, -0.2. Foot IK.L G, Y, -0.28. Foot IK.R G, Y, 0.2. Spine R, X, 12. Upper Arm.L R, Z, -50 and Lower Arm.L R, Z, -60. Upper Arm.R R, Z, 40 and Lower Arm.R R, Z, 55."
+  ],
+  "cards": [
+    {
+      "q": "What does Inverse Kinematics do?",
+      "a": "You place the end of a chain, such as a foot, and Blender turns the bones above it"
+    },
+    {
+      "q": "Which bone of a leg gets the IK constraint?",
+      "a": "The lower leg, with the handle of the foot as its target"
+    },
+    {
+      "q": "What does Chain Length 2 mean?",
+      "a": "Two bones take part: the lower leg and the upper leg. 0 means all up to the root"
+    },
+    {
+      "q": "What is a pole target for?",
+      "a": "It says where the knee or the elbow points"
+    },
+    {
+      "q": "The knee points to the side of the pole. What do you change?",
+      "a": "Pole Angle: try 0, 90, -90 and 180"
+    },
+    {
+      "q": "How do you copy handles and rules from left to right?",
+      "a": "In Edit Mode, select the bones of the left side and choose Armature > Symmetrize"
+    }
+  ]
+}

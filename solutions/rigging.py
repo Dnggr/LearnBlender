@@ -218,6 +218,63 @@ def bind(body, rig):
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
 
 
+# The boots below the ankle, and the face from the mouth to the forehead. Meters, in the rest pose.
+BOOTS = {"Foot.L": ((0.0, -0.3, -0.02), (0.3, 0.3, 0.155)), "Foot.R": ((-0.3, -0.3, -0.02), (0.0, 0.3, 0.155))}
+FACE = ((-0.2, -0.3, 1.56), (0.2, 0.3, 1.7))
+
+
+def finished():
+    """The fighter bound to its bones with clean weights, as lesson 6-03 leaves it."""
+    body, rig = add_body(), add_rig()
+    bind(body, rig)
+    for bone, box in BOOTS.items():
+        paint(body, bone, *box)
+    paint(body, HEAD, *FACE)
+    clean_weights(body, rig)
+    return body, rig
+
+
+def constrain(rig, kind: str, owner: str, target: str | None = None, **settings):
+    """Shift + Ctrl + C in Pose Mode: the target is selected first, the bone that gets the constraint last."""
+    facts.click(rig)
+    bpy.ops.object.mode_set(mode="POSE")
+    for bone in rig.pose.bones:
+        bone.select = bone.name in (owner, target)
+    rig.data.bones.active = rig.data.bones[owner]
+    bpy.ops.pose.constraint_add_with_targets(type=kind)
+    made = rig.pose.bones[owner].constraints[-1]
+    if made.type != kind or (target and made.subtarget != target):
+        common.fail(f"{owner} got {made.type} with the target {getattr(made, 'subtarget', None)}, not {kind} with {target}")
+    for name, value in settings.items():
+        setattr(made, name, value)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return made
+
+
+def move(rig, bone: str, by):
+    """G in Pose Mode, in the directions of the world."""
+    bpy.context.view_layer.update()
+    posed = rig.pose.bones[bone]
+    matrix = posed.matrix.copy()
+    matrix.translation += Vector(by)
+    posed.matrix = matrix
+    bpy.context.view_layer.update()
+
+
+def pick(rig, *names, parts=("select", "select_head", "select_tail")):
+    """Clicks bones in Edit Mode. The last one is active."""
+    bones = rig.data.edit_bones
+    bpy.ops.armature.select_all(action="DESELECT")
+    for name in names:
+        for part in parts:
+            setattr(bones[name], part, True)
+    bones.active = bones[names[-1]]
+    # A bone at the end of a chain counts as clicked only after Blender has read it again.
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.object.mode_set(mode="EDIT")
+    return rig.data.edit_bones
+
+
 def paint(body, bone: str, low, high, side: int = 0):
     """Makes every point in a box follow only this bone, as painting it red with Auto Normalize does. `side` 1 is only +X."""
     group = body.vertex_groups[bone]

@@ -314,6 +314,149 @@ def bones_posed(context, rig: str, count: int, degrees: float = 10) -> Result:
     return False, f"{len(turned) or 'No'} bone{' is' if len(turned) == 1 else 's are'} turned by {degrees:g} degrees or more, needs {count}"
 
 
+def free_controls(context, rig: str, bones: list) -> Result:
+    """These bones are handles for the hand of the animator: they have no parent, and Deform is off."""
+    problem = _no(bones_exist(context, rig, bones))
+    if problem:
+        return problem
+    found = _bones(context, rig)[0]
+    for name in bones:
+        if found[name].parent:
+            return False, f'"{name}" hangs on "{found[name].parent}", needs no parent'
+        if found[name].deforms:
+            return False, f'Deform is still on for "{name}"'
+    return OK
+
+
+def _constraint(context, rig: str, bone: str, kinds: dict, target: str | None = None):
+    """The constraint of this kind on a bone that works fully, and what is wrong. `kinds` maps a type to its name on the screen."""
+    problem = _no(bones_exist(context, rig, [bone, *([target] if target else [])]))
+    if problem:
+        return None, problem
+    armature = context.scene.objects[rig]
+    shown = next(iter(kinds.values()))
+    found = [limit for limit in armature.pose.bones[bone].constraints if limit.type in kinds]
+    if not found:
+        return None, (False, f'"{bone}" has no {shown} constraint')
+    right = [limit for limit in found if not target or (limit.target is armature and limit.subtarget == target)]
+    if not right:
+        aim = found[0].subtarget or (found[0].target.name if found[0].target else None)
+        return None, (False, f'The {shown} of "{bone}" has {_listed([aim]) if aim else "nothing"} as its target, needs "{target}"')
+    if right[0].mute or not right[0].is_valid:
+        return None, (False, f'The {shown} of "{bone}" is switched off or not complete')
+    if right[0].influence < 0.99:
+        return None, (False, f'The Influence of {shown} on "{bone}" is {right[0].influence:.2f}, needs 1')
+    return right[0], None
+
+
+def bone_looks_at(context, rig: str, bone: str, target: str, front: list, degrees: float = 5) -> Result:
+    """A bone must turn to a target with a Damped Track, and so that its front looks there.
+
+    `front` is the direction of the front in the rest pose, as in [0, -1, 0].
+    """
+    _limit, problem = _constraint(context, rig, bone, {"DAMPED_TRACK": "Damped Track", "TRACK_TO": "Track To"}, target)
+    if problem:
+        return problem
+    armature = context.scene.objects[rig]
+    if armature.data.pose_position == "REST":
+        return False, f'"{rig}" shows its rest position, so no constraint works'
+    posed = armature.pose.bones[bone]
+    turn = posed.matrix.to_3x3() @ armature.data.bones[bone].matrix_local.to_3x3().inverted()
+    looks, aim = turn @ Vector(front), armature.pose.bones[target].head - posed.head
+    if aim.length < 1e-4:
+        return False, f'"{target}" is in the same place as "{bone}"'
+    off = math.degrees(looks.angle(aim))
+    if off <= degrees:
+        return OK
+    return False, f'The front of "{bone}" looks {off:.0f} degrees past "{target}"'
+
+
+def bone_copies(context, rig: str, bone: str, source: str, space: str = "LOCAL") -> Result:
+    """A bone must turn as another one does: each from its own rest pose, or with `space` "WORLD" in the same direction."""
+    limit, problem = _constraint(context, rig, bone, {"COPY_ROTATION": "Copy Rotation"}, source)
+    if problem:
+        return problem
+    spaces = {"Target": limit.target_space, "Owner": limit.owner_space}
+    # The two are the same for bones whose rest poses are the same, and Pose Space is the world of the armature.
+    right = ("LOCAL", "LOCAL_OWNER_ORIENT") if space == "LOCAL" else ("WORLD", "POSE")
+    wrong = [name for name, used in spaces.items() if used not in right]
+    if wrong:
+        return False, f'{" and ".join(wrong)} of the Copy Rotation on "{bone}" must be {"Local" if space == "LOCAL" else "World"} Space'
+    if not (limit.use_x and limit.use_y and limit.use_z) or limit.invert_x or limit.invert_y or limit.invert_z:
+        return False, f'The Copy Rotation of "{bone}" leaves out an axis or inverts one'
+    return OK
+
+
+def bone_has_ik(context, rig: str, bone: str, target: str, pole: str, chain: int = 2) -> Result:
+    """The end of a leg or an arm must reach for a control with Inverse Kinematics, and its joint must point to a pole."""
+    limit, problem = _constraint(context, rig, bone, {"IK": "Inverse Kinematics"}, target)
+    if problem:
+        return problem
+    if limit.chain_count != chain:
+        return False, f'Chain Length of the Inverse Kinematics on "{bone}" is {limit.chain_count}, needs {chain}'
+    problem = _no(bones_exist(context, rig, [pole]))
+    if problem:
+        return problem
+    armature = context.scene.objects[rig]
+    if limit.pole_target is not armature or limit.pole_subtarget != pole:
+        return False, f'The Pole Target of the Inverse Kinematics on "{bone}" is not "{pole}"'
+    if armature.data.pose_position == "REST":
+        return False, f'"{rig}" shows its rest position, so no constraint works'
+    bones = armature.pose.bones
+    lower = bones[bone]
+    upper = lower
+    for _step in range(chain - 1):
+        upper = upper.parent or upper
+    away = (lower.tail - bones[target].head).length
+    if away > 0.02:
+        return False, f'"{bone}" ends {away:.2f} m away from "{target}", which is too far for it to reach'
+    # How far the joint is off the straight line, and in which direction.
+    line = lower.tail - upper.head
+    if line.length < 1e-4:
+        return OK
+
+    def aside(point):
+        offset = point - upper.head
+        return offset - offset.project(line)
+
+    joint, aim = aside(lower.head), aside(bones[pole].head)
+    if joint.length < 0.004 or aim.length < 0.004:
+        return OK  # A straight leg points nowhere.
+    off = math.degrees(joint.angle(aim))
+    if off > 20:
+        return False, f'The joint above "{bone}" points {off:.0f} degrees past "{pole}", so change Pole Angle'
+    return OK
+
+
+def bone_moved(context, rig: str, bone: str, direction: list, least: float) -> Result:
+    """In the pose, the root of a bone must be at least this many meters from its rest place, in one direction."""
+    problem = _no(bones_exist(context, rig, [bone]))
+    if problem:
+        return problem
+    armature = context.scene.objects[rig]
+    moved = (armature.pose.bones[bone].head - armature.data.bones[bone].head_local).dot(Vector(direction).normalized())
+    if armature.data.pose_position == "REST" or moved < least - 0.005:
+        return False, f'"{bone}" is moved by {max(moved, 0):.2f} m, needs {least:g} m or more'
+    return OK
+
+
+def bone_limited(context, rig: str, bone: str, axis: str, low: list, high: list) -> Result:
+    """A Limit Rotation in Local Space must hold one axis of a bone. `low` and `high` are the least and the most degrees for Min and for Max."""
+    limit, problem = _constraint(context, rig, bone, {"LIMIT_ROTATION": "Limit Rotation"})
+    if problem:
+        return problem
+    letter = axis.lower()
+    if not getattr(limit, f"use_limit_{letter}"):
+        return False, f'Limit {axis} is off in the Limit Rotation of "{bone}"'
+    if limit.owner_space != "LOCAL":
+        return False, f'Owner of the Limit Rotation on "{bone}" must be Local Space'
+    for name, value, (least, most) in (("Min", getattr(limit, f"min_{letter}"), low), ("Max", getattr(limit, f"max_{letter}"), high)):
+        value = math.degrees(value)
+        if not least - 0.5 <= value <= most + 0.5:
+            return False, f'{name} of Limit {axis} on "{bone}" is {value:.0f} degrees, needs {f"{least:g} to {most:g}" if least != most else f"{least:g}"}'
+    return OK
+
+
 def no_armature(context, name: str) -> bool:
     """Whether there is no armature with this name and with bones. Then a rule for its bones has nothing to judge."""
     return _bones(context, name)[1] is not None
@@ -332,5 +475,11 @@ RIG_RULES = {
     "region_follows": region_follows,
     "bones_per_point": bones_per_point,
     "weights_add_up": weights_add_up,
+    "free_controls": free_controls,
+    "bone_looks_at": bone_looks_at,
+    "bone_copies": bone_copies,
+    "bone_limited": bone_limited,
+    "bone_has_ik": bone_has_ik,
+    "bone_moved": bone_moved,
 }
 rules.RULES |= RIG_RULES

@@ -230,7 +230,11 @@ export function createModel(pixelRatio: number, bones = false) {
     ghostKey = key;
     if (ghostShape === null) return setLines(ghost, []);
     const goal = shapePositions(build, ghostShape);
-    setLines(ghost, endPoints(movedEdges(build, shapePositions(build, from), goal, surfaceFaces(build, ghostShape), surfaceFaces(build, from)), goal));
+    const now = shapePositions(build, from);
+    let without = surfaceFaces(build, ghostShape);
+    // Of bones, only those that are still to be made. The dashes of one that is only turned would hang in the air.
+    if (bones) without = new Set([...without, ...drawnFaces(build, now)]);
+    setLines(ghost, endPoints(movedEdges(build, now, goal, without, surfaceFaces(build, from)), goal));
   };
 
   /** A cage shows only in Edit Mode, so the dashes of a goal that has one do too. */

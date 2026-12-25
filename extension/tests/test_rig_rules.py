@@ -1,5 +1,6 @@
 """Tests for the rules of level 6: names, parents, mirror images and places of bones."""
 
+import math
 import unittest
 
 import bpy
@@ -241,6 +242,121 @@ class RigRuleTests(unittest.TestCase):
         body.vertex_groups.clear()
         for rule in ("weights_add_up", "bones_per_point"):
             self.check(rule, 'No point of "Body" follows a bone of "Rig"', **both)
+
+    def constrain(self, obj, bone, kind, **settings):
+        limit = obj.pose.bones[bone].constraints.new(kind)
+        for name, value in settings.items():
+            setattr(limit, name, value)
+        bpy.context.view_layer.update()
+        return limit
+
+    def test_free_controls(self):
+        obj = rig()
+        self.check("free_controls", 'Deform is still on for "Hips"', rig=RIG, bones=["Hips"])
+        obj.data.bones["Hips"].use_deform = False
+        self.check("free_controls", rig=RIG, bones=["Hips"])
+        self.check("free_controls", '"Leg.L" hangs on "Hips", needs no parent', rig=RIG, bones=["Leg.L"])
+        self.check("free_controls", 'There is no bone named "Look"', rig=RIG, bones=["Look"])
+
+    def test_looks_at(self):
+        obj = rig()
+        aim = {"rig": RIG, "bone": "Leg.L", "target": "Leg.R", "front": [0, 0, -1]}
+        self.check("bone_looks_at", '"Leg.L" has no Damped Track constraint', **aim)
+        track = self.constrain(obj, "Leg.L", "DAMPED_TRACK", target=obj, subtarget="Hips", track_axis="TRACK_Y")
+        self.check("bone_looks_at", 'The Damped Track of "Leg.L" has "Hips" as its target, needs "Leg.R"', **aim)
+        track.subtarget = "Leg.R"
+        self.check("bone_looks_at", **aim)
+        track.influence = 0.5
+        self.check("bone_looks_at", "The Influence of Damped Track", **aim)
+        track.influence, track.track_axis = 1, "TRACK_X"
+        self.check("bone_looks_at", 'The front of "Leg.L" looks 90 degrees past "Leg.R"', **aim)
+        track.mute = True
+        self.check("bone_looks_at", 'The Damped Track of "Leg.L" is switched off', **aim)
+        track.mute, obj.data.pose_position = False, "REST"
+        self.check("bone_looks_at", '"Rig" shows its rest position', **aim)
+
+    def test_copies(self):
+        obj = rig()
+        pair = {"rig": RIG, "bone": "Leg.L", "source": "Leg.R"}
+        self.check("bone_copies", '"Leg.L" has no Copy Rotation constraint', **pair)
+        copy = self.constrain(obj, "Leg.L", "COPY_ROTATION", target=obj, subtarget="Leg.R")
+        self.check("bone_copies", "Target and Owner of the Copy Rotation", **pair)
+        copy.target_space = copy.owner_space = "LOCAL"
+        self.check("bone_copies", **pair)
+        copy.invert_y = True
+        self.check("bone_copies", 'The Copy Rotation of "Leg.L" leaves out an axis or inverts one', **pair)
+
+    def test_copies_in_world_space(self):
+        obj = rig()
+        copy = self.constrain(obj, "Leg.L", "COPY_ROTATION", target=obj, subtarget="Leg.R")
+        pair = {"rig": RIG, "bone": "Leg.L", "source": "Leg.R", "space": "WORLD"}
+        self.check("bone_copies", **pair)
+        copy.owner_space = "LOCAL"
+        self.check("bone_copies", 'Owner of the Copy Rotation on "Leg.L" must be World Space', **pair)
+
+    def leg(self):
+        """A leg of two bones with a small bend to the front, a handle at its end and a pole in front of it."""
+        armature = bpy.data.armatures.new(RIG)
+        obj = bpy.data.objects.new(RIG, armature)
+        bpy.context.scene.collection.objects.link(obj)
+        click(obj)
+        bpy.ops.object.mode_set(mode="EDIT")
+        for name, head, tail, parent in (("Up", (0, 0, 1), (0, -0.02, 0.5), None), ("Low", (0, -0.02, 0.5), (0, 0, 0.1), "Up"), ("Hold", (0, 0, 0.1), (0, 0.2, 0.1), None), ("Pole", (0, -0.6, 0.5), (0, -0.7, 0.5), None)):
+            bone = armature.edit_bones.new(name)
+            bone.head, bone.tail = head, tail
+            bone.parent = armature.edit_bones[parent] if parent else None
+            bone.use_connect = bool(parent)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        return obj
+
+    def test_ik(self):
+        obj = self.leg()
+        leg = {"rig": RIG, "bone": "Low", "target": "Hold", "pole": "Pole"}
+        self.check("bone_has_ik", '"Low" has no Inverse Kinematics constraint', **leg)
+        reach = self.constrain(obj, "Low", "IK", target=obj, subtarget="Hold")
+        self.check("bone_has_ik", 'Chain Length of the Inverse Kinematics on "Low" is 0, needs 2', **leg)
+        reach.chain_count = 2
+        self.check("bone_has_ik", 'The Pole Target of the Inverse Kinematics on "Low" is not "Pole"', **leg)
+        reach.pole_target, reach.pole_subtarget = obj, "Pole"
+        angles = {}
+        for angle in (0, 90, 180, -90):
+            reach.pole_angle = math.radians(angle)
+            bpy.context.view_layer.update()
+            angles[angle], detail = rig_rules.bone_has_ik(bpy.context, **leg)
+            if not angles[angle]:
+                self.assertRegex(detail, r'The joint above "Low" points (90|180) degrees past "Pole"')
+        self.assertEqual(sum(angles.values()), 1, angles)
+        reach.pole_angle = math.radians(next(angle for angle, right in angles.items() if right))
+        obj.pose.bones["Hold"].location.y = 2
+        self.check("bone_has_ik", '"Low" ends ', **leg)
+        obj.data.pose_position = "REST"
+        self.check("bone_has_ik", '"Rig" shows its rest position', **leg)
+
+    def test_moved(self):
+        obj = rig()
+        down = {"rig": RIG, "bone": "Hips", "direction": [0, 0, -2], "least": 0.1}
+        self.check("bone_moved", '"Hips" is moved by 0.00 m, needs 0.1 m or more', **down)
+        obj.pose.bones["Hips"].location.y = -0.15  # along the bone
+        bpy.context.view_layer.update()
+        self.check("bone_moved", **down)
+        obj.pose.bones["Hips"].location.y = 0.15
+        bpy.context.view_layer.update()
+        self.check("bone_moved", '"Hips" is moved by 0.00 m', **down)
+
+    def test_limited(self):
+        obj = rig()
+        knee = {"rig": RIG, "bone": "Leg.L", "axis": "X", "low": [0, 5], "high": [150, 150]}
+        self.check("bone_limited", '"Leg.L" has no Limit Rotation constraint', **knee)
+        limit = self.constrain(obj, "Leg.L", "LIMIT_ROTATION", max_x=math.radians(150))
+        self.check("bone_limited", "Limit X is off", **knee)
+        limit.use_limit_x = True
+        self.check("bone_limited", "Owner of the Limit Rotation", **knee)
+        limit.owner_space = "LOCAL"
+        self.check("bone_limited", **knee)
+        limit.max_x = math.radians(90)
+        self.check("bone_limited", 'Max of Limit X on "Leg.L" is 90 degrees, needs 150', **knee)
+        limit.min_x = math.radians(-20)
+        self.check("bone_limited", 'Min of Limit X on "Leg.L" is -20 degrees, needs 0 to 5', **knee)
 
     def test_posed(self):
         obj = rig()

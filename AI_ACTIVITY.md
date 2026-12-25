@@ -560,3 +560,5 @@ Tested:
 - Lesson 6-02, parenting: the body is bound with automatic weights, the sword and the shield hang on one bone each. The exercise is a fighting stance.
 - Three rules: `follows_rig`, `hangs_on_bone`, `bones_posed`. The viewer has dashes only for bones that are still to be made.
 - Lesson 6-03, weight painting: the boots and the face become stiff. Three rules: `region_follows`, `bones_per_point`, `weights_add_up`.
+- Lesson 6-04, constraints: a head that looks at a small bone, knees that can't break, and a back that bends with one bone. Four rules: `free_controls`, `bone_looks_at`, `bone_copies`, `bone_limited`.
+- Lesson 6-05, Inverse Kinematics: handles for the feet and poles for the knees. Two rules: `bone_has_ik`, `bone_moved`.
