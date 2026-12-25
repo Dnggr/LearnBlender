@@ -48,6 +48,7 @@ describe("parseBuild", () => {
     expect(Object.keys(real.shapes).sort()).toEqual(["bench", "slab", "table"]);
     expect(parseBuild(small())).toEqual(small());
     expect(parseBuild(smallGrouped())).toEqual(smallGrouped());
+    expect(parseBuild({ ...small(), objects: ["right", "left"] }).objects).toEqual(["right", "left"]);
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -76,6 +77,11 @@ describe("parseBuild", () => {
     ["a vertex group past the last vertex", { ...small(), vertexGroups: { tips: [6] } }, /"tips"/],
     ["a name for faces and edges", { ...small(), edgeGroups: { left: [[1, 2]] } }, /"left".*more than one/],
     ["a name for edges and vertices", { ...small(), edgeGroups: { a: [[1, 2]] }, vertexGroups: { a: [1] } }, /"a".*more than one/],
+    ["objects that are not a list", { ...small(), objects: { left: 1 } }, /objects/],
+    ["no objects in the list", { ...small(), objects: [] }, /objects/],
+    ["an object twice", { ...small(), objects: ["left", "left"] }, /objects/],
+    ["an object that is no group of faces", { ...smallGrouped(), objects: ["left", "seam"] }, /"seam"/],
+    ["an object that is not a name", { ...small(), objects: [0] }, /object 0/],
   ])("throws a readable error for %s", (_name, value, message) => {
     expect(() => parseBuild(value)).toThrow(message);
   });

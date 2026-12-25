@@ -29,6 +29,20 @@ describe("buildTimeline", () => {
     for (let i = 1; i < 5; i++) expect(leg.actions[i].from).toEqual(leg.actions[i - 1].to);
   });
 
+  it("carries the active object over until something else is selected", () => {
+    const text = "x";
+    const make: Hotspot["make"] = [
+      { text, select: ["top", "feet"], active: "feet" },
+      { text, model: "table", main: true },
+      { text, select: ["top"] },
+      { text, select: ["feet"], active: "feet" },
+    ];
+    const { actions } = buildTimeline(lesson, { ...part("leg"), make })!;
+    expect(actions[0].from.active).toBeUndefined();
+    expect(actions.map((action) => action.to.active)).toEqual(["feet", "feet", undefined, "feet"]);
+    expect(actions.map((action) => action.to.select)).toEqual([["top", "feet"], ["top", "feet"], ["top"], ["feet"]]);
+  });
+
   it("carries the select mode over, and starts without one", () => {
     const [tab, press3, ...rest] = part("leg").make!;
     const make: Hotspot["make"] = [tab, { ...press3, selectMode: "edge" }, rest[0], { ...rest[1], selectMode: "face" }, rest[2]];

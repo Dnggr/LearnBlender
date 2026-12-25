@@ -44,9 +44,9 @@ const SHOWN = {
 const NOT_TEXT = {
   lesson: ["id", "level", "order", "exerciseModel"],
   goal: ["model"],
-  step: ["id", "model", "mode", "selectMode", "select", "view"],
+  step: ["id", "model", "mode", "selectMode", "select", "active", "view"],
   hotspot: ["id", "at", "also", "models", "faces", "step"],
-  action: ["model", "mode", "selectMode", "select", "together", "view", "seconds", "main"],
+  action: ["model", "mode", "selectMode", "select", "active", "together", "view", "seconds", "main"],
   mistake: [],
   // `rule` and the rest are for the extension, which also shows the hint
   check: null,

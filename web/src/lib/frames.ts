@@ -13,8 +13,10 @@ export interface Frame {
   mode: Mode;
   /** without one, Edit Mode shows its dots with selected faces */
   selectMode?: SelectMode;
-  /** groups that are selected: of faces, or of anything `selectMode` can hold */
+  /** groups that are selected: of faces, or of anything `selectMode` can hold. In Object Mode: the selected objects */
   select: string[];
+  /** the selected object that is the active one, in a build that names its objects */
+  active?: string;
   /** the select modes the selection has been through since it was clicked: each one dropped what it can't hold */
   passed?: SelectMode[];
   /** in an animation: the parts that are new here are selected all at once, not one after another */
@@ -30,6 +32,7 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     mode: step?.mode ?? "object",
     ...(step?.selectMode && { selectMode: step.selectMode }),
     select: step?.select ?? [],
+    ...(step?.active && { active: step.active }),
     view: step?.view ?? "above",
   };
 }
@@ -39,7 +42,7 @@ const shownSelectMode = ({ selectMode, select }: Frame) => (selectMode === "edge
 
 /** Whether two frames give the same picture of the model. The view does not count: that is only the camera. */
 export const looksSame = (a: Frame, b: Frame): boolean =>
-  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join();
+  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join() && a.active === b.active;
 
 /** What the exercise asks for, or null when the lesson has no model of it. */
 export const exerciseFrame = (lesson: Lesson): Frame | null =>
