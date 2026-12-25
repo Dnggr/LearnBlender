@@ -1161,7 +1161,7 @@ def prove_checks(lesson):
         only_failures(
             lesson,
             "pillar stretched in Object Mode",
-            {"scale_applied": "Scale is (1.000, 1.000, 1.500). Apply it with Ctrl+A > Scale"},
+            {"scale_applied": "Scale is (1.000, 1.000, 1.500). Apply it with Ctrl + A > Scale"},
         )
     )
     with in_viewport():
@@ -1178,7 +1178,7 @@ def prove_checks(lesson):
             lesson,
             "post scaled in Object Mode",
             {
-                "scale_applied": "Scale is (0.500, 0.500, 0.500). Apply it with Ctrl+A > Scale",
+                "scale_applied": "Scale is (0.500, 0.500, 0.500). Apply it with Ctrl + A > Scale",
                 "narrow_rings": NO_RING,
             },
         )

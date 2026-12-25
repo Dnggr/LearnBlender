@@ -8,7 +8,7 @@ export default function ReviewScreen({ cards }: Pick<Lesson, "cards">) {
   return (
     <>
       <ScreenTitle>Review</ScreenTitle>
-      <p className="mt-3 leading-relaxed text-muted">Answer in your head, then tap to check. These cards join your review deck when you pass the lesson.</p>
+      <p className="mt-3 leading-relaxed text-muted">See what you remember. Answer each card in your head, then tap it to check. Come back tomorrow and try again, because that is how it sticks.</p>
       <ul className="mt-4 grid gap-2.5">
         {cards.map((card) => (
           <ReviewCard key={card.q} {...card} />

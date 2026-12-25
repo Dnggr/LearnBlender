@@ -111,6 +111,9 @@ export function validateLesson(lesson) {
   if (lesson.starter !== undefined && !isFileName(lesson.starter, ".blend")) {
     problems.push("starter must be a .blend file name");
   }
+  if (lesson.exerciseContinues !== undefined && (lesson.exerciseContinues !== true || lesson.starter === undefined)) {
+    problems.push("exerciseContinues must be true, in a lesson with a starter, or left out");
+  }
   if (lesson.exerciseModel !== undefined) requireModel(lesson.exerciseModel, "exerciseModel");
 
   const steps = requireList("steps");
@@ -403,6 +406,10 @@ export function validateLessonBuild(lesson, build) {
       problems.push(`${where}${dot}active is ${JSON.stringify(active)}, which select does not name`);
     }
   };
+  // The camera fits the faces, so an empty list leaves it nothing to look at. An action can go back to the whole lesson.
+  const requireCloseup = (names, where, canClear) => {
+    if (names !== undefined && !(canClear && Array.isArray(names) && names.length === 0)) requireGroups(names, `${where}closeup`);
+  };
   // Without one a step looks like vertex mode, so a lesson that uses select modes gives one everywhere.
   const actions = lesson.hotspots.flatMap((hotspot) => hotspot.make ?? []);
   const usesSelectModes = [...lesson.steps, ...actions].some((shown) => shown.selectMode !== undefined);
@@ -414,6 +421,7 @@ export function validateLessonBuild(lesson, build) {
     const where = `step "${step.id}": `;
     requireShape(step.model, `${where}model`);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
+    requireCloseup(step.closeup, where, false);
     if (step.selectMode !== undefined && step.mode === "object") problems.push(`${where}selectMode has no meaning in Object Mode`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
     if (step.mode === "edit" && step.active !== undefined) problems.push(`${where}active has no meaning in Edit Mode`);
@@ -459,6 +467,7 @@ export function validateLessonBuild(lesson, build) {
         if (lacks) problems.push(`${where}make[${index}].together needs ${lacks}`);
       }
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
+      requireCloseup(action.closeup, `${where}make[${index}].`, true);
       if (mode === "edit" && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in Edit Mode`);
       if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");
       if (action.select !== undefined && !(mode === "object" && build.objects)) requireSelection(action.select, `${where}make[${index}].select`, selectMode);

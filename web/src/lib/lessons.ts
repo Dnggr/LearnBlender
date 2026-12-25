@@ -18,6 +18,8 @@ export interface Step {
   active?: string;
   /** where the camera starts; left out means from above */
   view?: Exclude<View, "above">;
+  /** groups of faces the camera comes close to, as they are in `model`; left out means the whole lesson fits */
+  closeup?: string[];
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */
@@ -36,6 +38,8 @@ export interface MakeAction {
   /** what `select` adds is selected all at once, as Alt + Click does with a loop, not one after another */
   together?: true;
   view?: View;
+  /** as in a step, at the end of the action; an empty list goes back to the whole lesson */
+  closeup?: string[];
   /** how long the action plays */
   seconds?: number;
   /** the one action that matters most, which repeats at the end */
@@ -85,6 +89,8 @@ export interface Lesson {
   /** the shape of what the exercise asks for */
   exerciseModel?: string;
   starter?: string;
+  /** the exercise goes on in the file of the steps, with a model that the starter brought, so nobody loads it twice */
+  exerciseContinues?: true;
   checks: Check[];
   hints: string[];
   cards: { q: string; a: string }[];

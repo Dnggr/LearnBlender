@@ -160,6 +160,28 @@ export function shapePositions(build: Build, shape: string): Float32Array {
 }
 
 /** Writes the blend from `a` (t = 0) to `b` (t = 1) into `out` and returns it. */
+/** The corners of the box round some groups of faces in a shape, or without those round every shape. */
+export function boxRound(build: Build, near?: { shape: string; groups: string[] }): { min: [number, number, number]; max: [number, number, number] } | null {
+  const [min, max]: [number, number, number][] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
+  const include = (positions: Positions, vertex: number) => {
+    for (const axis of [0, 1, 2]) {
+      const value = positions[3 * vertex + axis];
+      min[axis] = Math.min(min[axis], value);
+      max[axis] = Math.max(max[axis], value);
+    }
+  };
+  if (near) {
+    const positions = shapePositions(build, near.shape);
+    for (const face of groupFaces(build, near.groups)) for (const vertex of build.faces[face]) include(positions, vertex);
+  } else {
+    for (const name of Object.keys(build.shapes)) {
+      const positions = shapePositions(build, name);
+      for (let vertex = 0; vertex < positions.length / 3; vertex++) include(positions, vertex);
+    }
+  }
+  return min[0] <= max[0] ? { min, max } : null;
+}
+
 export function mixPositions(a: Positions, b: Positions, t: number, out: Float32Array): Float32Array {
   for (let i = 0; i < out.length; i++) out[i] = a[i] * (1 - t) + b[i] * t;
   return out;

@@ -23,7 +23,16 @@ export interface Frame {
   /** in an animation: the parts that are new here are selected all at once, not one after another */
   together?: true;
   view: View;
+  /** groups of faces the camera is close to; without them the whole lesson fits in the picture */
+  closeup?: string[];
 }
+
+/** What of a frame says where the camera is. */
+export type Shot = Pick<Frame, "model" | "view" | "closeup">;
+
+/** Whether two frames have the camera in the same place. */
+export const sameShot = (a: Shot, b: Shot): boolean =>
+  a.view === b.view && (a.closeup ?? []).join() === (b.closeup ?? []).join() && (!a.closeup?.length || a.model === b.model);
 
 /** What the viewer shows for a step. A null step is the finished model. */
 export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
@@ -35,6 +44,7 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     select: step?.select ?? [],
     ...(step?.active && { active: step.active }),
     view: step?.view ?? "above",
+    ...(step?.closeup && { closeup: step.closeup }),
   };
 }
 

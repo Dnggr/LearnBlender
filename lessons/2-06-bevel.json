@@ -103,7 +103,7 @@
     },
     {
       "id": "s11",
-      "text": "Look at the bottom left of the viewport for a small panel called Bevel. If you only see its name, click the arrow beside it to open it. Double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel. The panel changes the last thing you did, for as long as you do nothing else. Now move the mouse back over the stone.",
+      "text": "Look at the bottom left of the viewport for a small panel called Bevel. If you only see its name, click the arrow beside it to open it. F9 opens the same settings at the mouse. Double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel. The panel changes the last thing you did, for as long as you do nothing else. Now move the mouse back over the stone.",
       "key": "F9",
       "menu": "Edit > Adjust Last Operation",
       "model": "seat",
@@ -120,7 +120,7 @@
     },
     {
       "id": "s13",
-      "text": "With the mouse over the viewport, press F2, type Seat and press Enter. Your practice seat is finished. Now go to Your turn on this page and bevel a whole stone.",
+      "text": "With the mouse over the viewport, press F2, type Seat and press Enter. Your practice seat is finished. Now go on to Your turn and bevel a whole stone.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "seat",
@@ -312,8 +312,8 @@
       "fix": "The stone was resized in Object Mode and its scale was not applied. Press Ctrl + Z until the bevel is gone, press Tab to go to Object Mode, then press Ctrl + A and choose Scale (Object > Apply > Scale). Press Tab again and make the bevel once more."
     },
     {
-      "problem": "You added a modifier, such as Bevel or Subdivision Surface, the block looks right, and the check still says its edges are sharp.",
-      "fix": "A modifier only changes what you see, and the check reads the mesh itself. In the Modifiers tab of the Properties editor, click the X at the top right of the modifier to remove it. Then bevel the mesh in Edit Mode with Ctrl + B."
+      "problem": "You added a modifier, such as Bevel or Subdivision Surface. The block looks right, and the check still says its edges are sharp.",
+      "fix": "A modifier is a change that Blender only shows on top of your mesh, and the check reads the mesh itself. Find the Properties editor, the tall area at the bottom right of the window, and click the wrench in it. Then click the X at the top right of the modifier to remove it. Then bevel the mesh in Edit Mode with Ctrl + B."
     },
     {
       "problem": "You kept an earlier block, so Blender named the new one Block.001 and the checker still looked at the old one.",

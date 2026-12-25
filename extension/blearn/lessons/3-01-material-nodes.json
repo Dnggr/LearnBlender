@@ -12,14 +12,14 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows the brazier of this lesson, with the outline it gets when you load it in step 2.",
       "key": "Delete",
       "model": "bare",
       "mode": "object"
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear. Both are grey, because they have no material yet. This page shows only the brazier. The crate is for Your turn.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are grey, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "bare",
@@ -27,7 +27,7 @@
     },
     {
       "id": "s3",
-      "text": "Both models are selected now. Move the mouse back over the models and click the brazier. The outline round the crate goes away. A new material goes on the model you clicked last, so this click matters.",
+      "text": "In Blender, both models are selected now. Move the mouse back over the models and click the brazier. The outline round the crate goes away, and only the brazier has one, as in the picture here. A new material goes on the model you clicked last, so this click matters.",
       "key": "Left Click",
       "model": "bare",
       "mode": "object"
@@ -567,12 +567,13 @@
   "exercise": "Now turn the crate into wood, without step-by-step help. It is the crate that came with the brazier. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own, not Old iron. Wood is not a metal and it is dull, so Metallic stays at 0 and Roughness goes to 0.7 or more. The color must come from a texture that runs through a Color Ramp into Base Color. Give the Color Ramp two browns, a dark one and a light one. Any texture will do. One texture in the Texture menu draws stripes, which look like the grain of wood. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
   "exerciseModel": "crate",
   "starter": "starter.blend",
+  "exerciseContinues": true,
   "checks": [
     {
       "rule": "object_exists",
       "label": "An object named Crate exists",
       "name": "Crate",
-      "hint": "In Object Mode, click your crate, press F2, type Crate with a capital C and press Enter."
+      "hint": "The crate comes with the starter. If it is gone, start a new Blender file, click the grey cube and press Delete. Then load the starter file from the Blearn tab. If your crate is still there and only has another name, click it in Object Mode, press F2, type Crate with a capital C and press Enter."
     },
     {
       "rule": "material_on_faces",

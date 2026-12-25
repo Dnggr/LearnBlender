@@ -643,7 +643,7 @@ def prove_checks(lesson, starter):
         only_failures(
             lesson,
             "ramp stretched in Object Mode",
-            {"scale_applied": "Scale is (1.500, 1.000, 1.000). Apply it with Ctrl+A > Scale"},
+            {"scale_applied": "Scale is (1.500, 1.000, 1.000). Apply it with Ctrl + A > Scale"},
         )
     )
 

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { movedFaces, shapePositions, type Build } from "@/lib/build";
-import type { View } from "@/lib/frames";
+import { boxRound, movedFaces, shapePositions, type Build } from "@/lib/build";
+import { sameShot, type Shot, type View } from "@/lib/frames";
 import { blenderToThree, type Vec3 } from "@/lib/hotspots";
 import { arrowGroup, COLOR, floorLines } from "./drawing";
 import { createModel, type Look } from "./model";
@@ -18,13 +18,13 @@ export interface Stage {
   /** Arrows from the middle of each face that moves between two looks to where it goes. Null takes them away. */
   setArrows(from: Look | null, to?: Look): void;
   /** Glides there in 0.6 s. `instant`, or reduced motion, jumps. */
-  look(view: View, instant?: boolean): void;
+  look(shot: Shot, instant?: boolean): void;
   /**
-   * Puts the camera part way (`mix`) between two views, for an animation. When the learner turns the model, their
-   * angle stays until the views are two different ones again, and then the camera goes on from that angle. It does the
+   * Puts the camera part way (`mix`) between two shots, for an animation. When the learner turns the model, their
+   * angle stays until the shots are two different ones again, and then the camera goes on from that angle. It does the
    * same when they had turned it before the animation. With reduced motion it jumps. Null ends the animation.
    */
-  turn(from: View | null, to?: View, mix?: number): void;
+  turn(from: Shot | null, to?: Shot, mix?: number): void;
   /** Turns the camera slowly round the model, until the learner turns it. */
   setSpin(on: boolean): void;
   /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
@@ -68,6 +68,10 @@ const VIEW_DIRS: Record<View, THREE.Vector3> = {
   top: new THREE.Vector3(0, 1, 0.001).normalize(),
 };
 
+/** A box in Blender coordinates, in those of three.js. */
+const inThree = ({ min, max }: { min: Vec3; max: Vec3 }) =>
+  new THREE.Box3().setFromPoints([min, max].map((corner) => new THREE.Vector3(...blenderToThree(corner))));
+
 /** The three.js side of the viewer. The padding of `host` is room the model stays out of. Throws if WebGL is unavailable. */
 export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true }); // the stencil is for `objectOutline`
@@ -100,7 +104,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   let build: Build | null = null;
 
   /* the camera ----------------------------------------------------------- */
-  let view: View = "above";
+  let shot: Shot = { model: "", view: "above" };
   /** around every shape of the lesson, so the picture does not jump between steps */
   const bounds = new THREE.Box3();
   let fit = 1;
@@ -109,10 +113,10 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   /** a camera movement in progress */
   let glide: { start: number; from: Pose; to: Pose } | null = null;
   /**
-   * The two views an animation is between. `taken` is whether the learner has turned the model since:
+   * The two shots an animation is between. `taken` is whether the learner has turned the model since:
    * then the camera is theirs.
    */
-  let ride: { views: [View, View]; from: Pose; to: Pose; taken: boolean } | null = null;
+  let ride: { shots: [Shot, Shot]; from: Pose; to: Pose; taken: boolean } | null = null;
 
   let spin = false;
   /** whether the angle is the learner's own */
@@ -123,16 +127,23 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     events.onTurned(turned);
   };
 
-  /** The distance at which the whole lesson fits when seen from a view. */
-  const fitDistance = (from: View = view): number => {
-    const dir = VIEW_DIRS[from];
-    const center = bounds.getCenter(new THREE.Vector3());
+  /** What a shot fits in the picture: the whole lesson, or the groups of its closeup. */
+  const boxOf = ({ model, closeup }: Shot): THREE.Box3 => {
+    const near = build && closeup?.length ? boxRound(build, { shape: model, groups: closeup }) : null;
+    return near ? inThree(near) : bounds;
+  };
+
+  /** The distance at which that fits. */
+  const fitDistance = (from: Shot = shot): number => {
+    const dir = VIEW_DIRS[from.view];
+    const box = boxOf(from);
+    const center = box.getCenter(new THREE.Vector3());
     const right = new THREE.Vector3().crossVectors(camera.up, dir).normalize();
     const up = new THREE.Vector3().crossVectors(dir, right);
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / (host.clientHeight || 1);
     let distance = 0;
     for (let i = 0; i < 8; i++) {
-      const { min, max } = bounds;
+      const { min, max } = box;
       const corner = new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).sub(center);
       const across = Math.max(Math.abs(corner.dot(right)) / free.width, Math.abs(corner.dot(up)) / free.height) / tan;
       distance = Math.max(distance, across * 1.2 + corner.dot(dir));
@@ -140,12 +151,10 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     return distance || 1;
   };
 
-  const home = () => bounds.getCenter(new THREE.Vector3());
-
-  const homePose = (from: View): Pose => {
-    const at = new THREE.Spherical().setFromVector3(VIEW_DIRS[from]);
+  const homePose = (from: Shot): Pose => {
+    const at = new THREE.Spherical().setFromVector3(VIEW_DIRS[from.view]);
     at.radius = fitDistance(from);
-    return { at, target: home() };
+    return { at, target: boxOf(from).getCenter(new THREE.Vector3()) };
   };
 
   const currentPose = (): Pose => ({
@@ -164,15 +173,15 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
 
   const setLimits = () => {
     controls.minDistance = fit * 0.35;
-    controls.maxDistance = fit * 2;
+    controls.maxDistance = Math.max(fit, fitDistance({ ...shot, closeup: undefined })) * 2; // far enough to see all
   };
 
-  /** Makes a view the current one, without moving the camera there. */
-  const setView = (next: View) => {
-    view = next;
+  /** Makes a shot the current one, without moving the camera there. */
+  const setShot = (next: Shot) => {
+    shot = next;
     fit = fitDistance();
     setLimits();
-    controls.cursor.copy(home());
+    bounds.getCenter(controls.cursor);
     controls.maxTargetRadius = bounds.getSize(new THREE.Vector3()).length() / 2; // so panning can't lose the model
     stopTurning();
   };
@@ -193,8 +202,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     glide = null;
     if (bounds.isEmpty()) return;
     setTurned(false);
-    setView(view);
-    const [from, to] = [currentPose(), homePose(view)];
+    setShot(shot);
+    const [from, to] = [currentPose(), homePose(shot)];
     if (instant) setPose(from, to, 1);
     else glide = { start: performance.now(), from, to };
     requestDraw();
@@ -208,17 +217,18 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     else requestDraw();
   };
 
-  const turn = (from: View, to: View, mix: number) => {
+  const turn = (from: Shot, to: Shot, mix: number) => {
     if (bounds.isEmpty()) return;
     const [before, calm] = [ride, reducedMotion()];
     if (calm) mix = mix > 0 ? 1 : 0;
-    if (before?.views[0] !== from || before.views[1] !== to) {
-      ride = { views: [from, to], from: homePose(from), to: homePose(to), taken: false };
-      if (from === to) {
+    const still = sameShot(from, to);
+    if (!before || !sameShot(before.shots[0], from) || !sameShot(before.shots[1], to)) {
+      ride = { shots: [from, to], from: homePose(from), to: homePose(to), taken: false };
+      if (still) {
         // From a turn that just ended there is almost nothing left to glide.
         ride.taken = before?.taken ?? false;
         if (!ride.taken) {
-          view = to;
+          shot = to;
           goHome(calm);
         }
       } else {
@@ -227,10 +237,10 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
         if (!calm && (before ? before.taken : turned)) ride[mix < 0.5 ? "from" : "to"] = currentPose();
         glide = null;
         setTurned(false);
-        setView(to);
+        setShot(to);
       }
     }
-    if (!ride || from === to || ride.taken) return;
+    if (!ride || still || ride.taken) return;
     setPose(ride.from, ride.to, mix);
     requestDraw();
   };
@@ -341,10 +351,8 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       ride = null;
       arrows.set([]);
       bounds.makeEmpty();
-      for (const name of Object.keys(next?.shapes ?? {})) {
-        const at = shapePositions(next!, name);
-        for (let i = 0; i < at.length; i += 3) bounds.expandByPoint(new THREE.Vector3(...blenderToThree([at[i], at[i + 1], at[i + 2]])));
-      }
+      const all = next && boxRound(next);
+      if (all) bounds.copy(inThree(all));
       goHome(true);
       requestDraw();
     },
@@ -363,7 +371,7 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
     },
     look(next, instant = false) {
       if (ride) ride.taken = true;
-      view = next;
+      shot = next;
       goHome(instant || reducedMotion());
     },
     turn(from, to = from ?? undefined, mix = 0) {

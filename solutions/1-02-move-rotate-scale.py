@@ -676,7 +676,7 @@ def size_of(name, size, needs=None):
 
 def scale_of(name, *scale):
     x, y, z = scale if len(scale) == 3 else scale * 3
-    return {("scale_applied", name): f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl+A > Scale"}
+    return {("scale_applied", name): f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl + A > Scale"}
 
 
 def off(*problems):

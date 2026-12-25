@@ -597,7 +597,7 @@ def prove_checks(lesson):
         only_failures(
             lesson,
             "stone stretched in Object Mode, then bevelled",
-            {"scale_applied": "Scale is (1.500, 1.000, 1.000). Apply it with Ctrl+A > Scale"},
+            {"scale_applied": "Scale is (1.500, 1.000, 1.000). Apply it with Ctrl + A > Scale"},
         )
     )
 

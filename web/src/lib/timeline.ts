@@ -33,13 +33,13 @@ export interface Timeline {
 /** Null for a part without `make`. Every call gives a new timeline, and a new one is what makes the player start. */
 export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null {
   if (!hotspot.make) return null;
-  let from: Frame = { ...frameForStep(lesson, lesson.steps[0].id), mode: "object", selectMode: undefined, select: [], view: "above" };
+  let from: Frame = { ...frameForStep(lesson, lesson.steps[0].id), mode: "object", selectMode: undefined, select: [], view: "above", closeup: undefined };
   let start = 0;
-  const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, together, view, seconds, main = false, active }): Action => {
+  const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, together, view, closeup, seconds, main = false, active }): Action => {
     // In a new mode the selection keeps only what that mode can hold, and does not get the rest back later.
     const isSwitch = from.selectMode !== undefined && selectMode !== undefined && selectMode !== from.selectMode;
     const passed = select ? undefined : isSwitch ? [...(from.passed ?? []), from.selectMode!] : from.passed;
-    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, active: select ? active : from.active, passed, together, view: view ?? from.view };
+    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, active: select ? active : from.active, passed, together, view: view ?? from.view, closeup: closeup ?? from.closeup };
     const end = start + (seconds ?? (main ? MAIN_SECONDS : ACTION_SECONDS));
     const action = { text, keys, from, to, start, end, main };
     from = to;
@@ -84,6 +84,9 @@ export function playAt(timeline: Timeline, clock: number, repeats: boolean): { p
   // Stops short of `end`, where the action after it starts.
   return { phase: "repeating", seconds: Math.min(start + ((clock - duration) % pass) * REPEAT_SPEED, end - 1e-6) };
 }
+
+/** Whether a time is the end. The lengths of the actions can add up to a hair more than a slider can say. */
+export const isAtEnd = ({ duration }: Timeline, seconds: number): boolean => seconds > duration - SAME_TIME;
 
 /** Where the start of the next action is (`direction` 1), or of this or the one before (-1). The end counts as one. */
 export function neighbourTime({ actions, duration }: Timeline, seconds: number, direction: 1 | -1): number {

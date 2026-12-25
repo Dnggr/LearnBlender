@@ -42,11 +42,11 @@ const SHOWN = {
   card: ["q", "a"],
 };
 const NOT_TEXT = {
-  lesson: ["id", "level", "order", "exerciseModel"],
+  lesson: ["id", "level", "order", "exerciseModel", "exerciseContinues"],
   goal: ["model"],
-  step: ["id", "model", "mode", "selectMode", "select", "active", "view"],
+  step: ["id", "model", "mode", "selectMode", "select", "active", "view", "closeup"],
   hotspot: ["id", "at", "also", "models", "faces", "step"],
-  action: ["model", "mode", "selectMode", "select", "active", "together", "view", "seconds", "main"],
+  action: ["model", "mode", "selectMode", "select", "active", "together", "view", "closeup", "seconds", "main"],
   mistake: [],
   // `rule` and the rest are for the extension, which also shows the hint
   check: null,
@@ -88,7 +88,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     for (const [i, step] of lesson.steps.entries()) {
       const html = htmlOf(lesson, screens[i + 1]);
       shows(html, [step.text, step.menu]);
-      showsKeys(html, step.key?.split(" + "));
+      showsKeys(html, step.key?.split(/ \+ |, /));
     }
   });
 
@@ -104,6 +104,13 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     else expect(words(html)).not.toContain("Load starter file");
     expect(html).toContain('href="/extension"');
     expect(html).toContain(`href="${lesson.manual}"`);
+  });
+
+  it("sends the learner back for the starter only when the exercise needs a fresh one", () => {
+    const page = words(htmlOf(lesson, find("exercise")));
+    // An exercise that continues is about a model that came with the starter of the steps.
+    expect(page.includes("don't load the starter again")).toBe(lesson.exerciseContinues === true);
+    expect(page.includes("Get the starter")).toBe(lesson.starter !== undefined && !lesson.exerciseContinues);
   });
 
   it("opens the hints one at a time", () => {
@@ -135,7 +142,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
       });
       const end = partHtml(lesson, hotspot, hotspot.make ? "done" : "idle", (hotspot.make?.length ?? 1) - 1);
       shows(end, [hotspot.label, hotspot.how, hotspot.menu]);
-      showsKeys(end, hotspot.key?.split(" + "));
+      showsKeys(end, hotspot.key?.split(/ \+ |, /));
     }
   });
 });
@@ -165,7 +172,7 @@ describe("a lesson without a part of the content", () => {
   it("leaves out the parts of the exercise that are not there", () => {
     const html = htmlOf({ ...lesson, starter: undefined, checks: [], hints: [], exerciseModel: undefined }, { kind: "exercise" });
     expect(words(html)).toContain(squash(lesson.exercise));
-    for (const title of ["Get the starter", "What will be checked", "Hints"]) expect(html).not.toContain(title);
+    for (const title of ["Get the starter", "Go on in the same file", "What will be checked", "Hints"]) expect(html).not.toContain(title);
   });
 
   it("shows a step without keys", () => {

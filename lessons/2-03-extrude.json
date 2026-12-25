@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Click the slab to make sure it is the active object, then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector at the left of the viewport header.",
+      "text": "Click the slab, so that it is the active object. That is the object you clicked last, and the one that Tab opens. Then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector. It is the box at the left end of the viewport header, the row of menus along the top of the viewport.",
       "key": "Tab",
       "model": "slab",
       "mode": "edit"
@@ -68,7 +68,7 @@
     },
     {
       "id": "s8",
-      "text": "With the mouse over the viewport, press F2, type Table and press Enter. Your practice table is finished. Now go to Your turn on this page and use the same moves to build something else.",
+      "text": "With the mouse over the viewport, press F2, type Table and press Enter. Your practice table is finished. Now go on to Your turn and use the same moves to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "table",

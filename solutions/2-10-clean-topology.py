@@ -939,7 +939,7 @@ def prove_checks(lesson, starter):
     bowl.scale = (1.5, 1, 1)
     bpy.context.view_layer.update()
     bad("bowl stretched in Object Mode",
-        {"scale_applied": "Scale is (1.500, 1.000, 1.000). Apply it with Ctrl+A > Scale"})
+        {"scale_applied": "Scale is (1.500, 1.000, 1.000). Apply it with Ctrl + A > Scale"})
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     bpy.context.view_layer.update()
     good("  then Object > Apply > Scale")

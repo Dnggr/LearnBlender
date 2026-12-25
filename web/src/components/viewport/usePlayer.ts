@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { playAt, sampleTimeline, type Timeline } from "../../lib/timeline";
+import { isAtEnd, playAt, sampleTimeline, type Timeline } from "../../lib/timeline";
 
 export type PlayerStatus = "idle" | "playing" | "paused" | "repeating" | "done";
 
@@ -113,8 +113,9 @@ export function createPlayer(timeline: Timeline, { repeats, inSteps }: PlayerOpt
     },
     seek(seconds: number, held = false) {
       stop();
-      clock = Math.min(timeline.duration, Math.max(0, seconds));
-      update(clock === timeline.duration && !held ? "done" : "paused");
+      const atEnd = isAtEnd(timeline, seconds);
+      clock = atEnd ? timeline.duration : Math.max(0, seconds);
+      update(atEnd && !held ? "done" : "paused");
     },
     replay: () => start(0),
     /** Asks for no more frames. */

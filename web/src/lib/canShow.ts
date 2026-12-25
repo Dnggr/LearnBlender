@@ -25,6 +25,6 @@ export function canShow(build: Build, { frame, ghost, timeline, highlight = [] }
   return (
     shapes.every((name) => Object.hasOwn(build.shapes, name)) &&
     frames.every((each) => canSelect(build, each)) &&
-    highlight.every((name) => Object.hasOwn(build.groups, name))
+    [...highlight, ...frames.flatMap(({ closeup = [] }) => closeup)].every((name) => Object.hasOwn(build.groups, name))
   );
 }

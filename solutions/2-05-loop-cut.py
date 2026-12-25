@@ -388,7 +388,7 @@ def prove_checks(lesson):
         only_failures(
             lesson,
             "wall stretched in Object Mode",
-            {"scale_applied": "Scale is (1.000, 1.000, 1.500). Apply it with Ctrl+A > Scale"},
+            {"scale_applied": "Scale is (1.000, 1.000, 1.500). Apply it with Ctrl + A > Scale"},
         )
     )
 

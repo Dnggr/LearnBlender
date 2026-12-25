@@ -727,11 +727,11 @@ def prove_checks(lesson):
     goods(barrel=False)
     bpy.ops.surface.primitive_nurbs_surface_cylinder_add(location=(-3, 0, 0))
     rename("Barrel")
-    text = '"Barrel" is not a mesh (type: SURFACE)'
+    text = '"Barrel" is a surface, not a mesh'
     fails(
         "a cylinder from Add > Surface named Barrel",
         {
-            "An object named Barrel exists": '"Barrel" is a surface, not a mesh',
+            "An object named Barrel exists": text,
             **{label: text for label in (BARREL_SHAPE, BARREL_FREE, NOTHING_ELSE)},
         },
     )
@@ -770,6 +770,18 @@ def prove_checks(lesson):
         "a ball, a ground plane and an empty as well",
         {NOTHING_ELSE: '3 objects do not belong here: "Sphere", "Plane" and "Empty"'},
     )
+    goods()
+    click("Crate.001").hide_set(True)
+    fails(
+        "the second crate hidden with H",
+        {
+            TWO_CRATES: '"Crate.001" is hidden, so it does not count. '
+            "Move the mouse over the 3D viewport and press Alt + H to show it"
+        },
+    )
+    bpy.data.objects["Crate.001"].hide_set(False)
+    update()
+    passes("  then shown again with Alt + H")
     goods(keep_cube=True)
     click("Cube").hide_set(True)
     fails("the grey cube hidden with H", {NOTHING_ELSE: EXTRA.format('"Cube" (hidden)')})

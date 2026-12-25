@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block and press Tab. You are now in Edit Mode, where you change the parts of a mesh instead of the whole object. The box at the top left of the viewport now says Edit Mode, and a dot sits on every corner of the block. If you see no dots, press 1 on the number row.",
+      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block and press Tab. You are now in Edit Mode, where you change the parts of a mesh instead of the whole object. The mesh is the net of points, lines and flat sides that gives an object its shape. The box at the top left of the viewport now says Edit Mode, and a dot sits on every corner of the block. If you see no dots, press 1 on the number row.",
       "key": "Tab",
       "model": "block",
       "mode": "edit",
@@ -120,7 +120,7 @@
     },
     {
       "id": "s13",
-      "text": "With the mouse over the viewport, press F2, type Crystal and press Enter. Your practice crystal is finished. Now go to Your turn on this page and move a part on your own.",
+      "text": "With the mouse over the viewport, press F2, type Crystal and press Enter. Your practice crystal is finished. Now go on to Your turn and move a part on your own.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "crystal",

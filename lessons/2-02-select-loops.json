@@ -55,7 +55,7 @@
     },
     {
       "id": "s6",
-      "text": "Put the mouse on the second line from the floor, about halfway between two upright lines. Hold Alt and click. The whole line is highlighted, all the way round the post and at the back too. The edge you clicked is white, and the rest of the line has the highlight colour. This is an edge loop. Blender takes the edge nearest the mouse and follows it from edge to edge, right round the post. If a line from the floor to the top is highlighted instead, you were nearer an upright edge, so Alt-click again.",
+      "text": "Put the mouse on the second line from the floor, about halfway between two upright lines. Hold Alt and click. The whole line is highlighted, all the way round the post and at the back too. The edge you clicked is white, and the rest of the line has the highlight color. This is an edge loop. Blender takes the edge nearest the mouse and follows it from edge to edge, right round the post. If a line from the floor to the top is highlighted instead, you were nearer an upright edge, so Alt-click again.",
       "key": "Alt + Left Click",
       "model": "post",
       "mode": "edit",
@@ -157,7 +157,7 @@
     },
     {
       "id": "s17",
-      "text": "Keep the mouse over the viewport and press F2. Type Urn and press Enter. Your practice urn is finished. Now go to Your turn on this page and use the same keys to shape something else.",
+      "text": "Keep the mouse over the viewport and press F2. Type Urn and press Enter. Your practice urn is finished. Now go on to Your turn and use the same keys to shape something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "urn",
@@ -448,7 +448,7 @@
     },
     {
       "problem": "When you scale, the loop slides to one side or sinks towards the floor.",
-      "fix": "The pivot was changed. Press Esc or Ctrl + Z first. Then press the full stop key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the viewport header. S then scales from the middle of what is selected again."
+      "fix": "The pivot was changed. That is the point from which S makes things larger or smaller. Press Esc or Ctrl + Z first. Then press the full stop key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the row of menus at the top of the viewport. S then scales from the middle of what is selected again."
     },
     {
       "problem": "You pressed L and the post is highlighted too, or something you selected earlier is still highlighted.",
