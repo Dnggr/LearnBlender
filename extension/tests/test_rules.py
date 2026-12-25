@@ -124,6 +124,10 @@ class RuleTests(unittest.TestCase):
                 "no_loose_parts": rules.no_loose_parts,
                 "corners_in_place": rules.corners_in_place,
                 "narrow_rings": rules.narrow_rings,
+                "only_selected": rules.only_selected,
+                "objects_in_place": rules.objects_in_place,
+                "view_from": rules.view_from,
+                "selection_fills_view": rules.selection_fills_view,
             },
         )
 
