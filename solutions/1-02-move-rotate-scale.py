@@ -330,11 +330,11 @@ def build_shapes():
 
 def export_shapes(path):
     """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
-    common.export_build(path, *build_shapes())
+    common.export_build(path, *build_shapes(), objects=list(GROUPS))
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shapes())
+        common.export_build(again, *build_shapes(), objects=list(GROUPS))
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:
@@ -600,11 +600,44 @@ def prove_starter(starter):
     one = (1.0,) * 3
     return [
         expect("selected after Load starter file", sorted(obj.name for obj in bpy.context.selected_objects), sorted(CRATES)),
+        expect("  and the active one, with the lighter line", bpy.context.view_layer.objects.active.name, BLUE),
         *(
             expect(f"Item tab of the {name}", shown(name), (rounded(START[name]), (0, 0, 0), one, one))
             for name in CRATES
         ),
     ]
+
+
+def prove_selection(lesson, starter):
+    """Every step and action outlines the crates that are selected in Blender then. Returns summary lines."""
+    for number, step in enumerate(lesson["steps"], 1):
+        if number < 4:
+            common.reset_scene()  # the crates are loaded in step 4
+        elif number < 6:
+            new_file_with(starter)  # which crate is active depends on the file
+        elif step["model"] == "loose":
+            loose()
+        else:
+            follow(number)
+        common.assert_objects_selected(step, GROUPS, f"step {number}")
+    actions = 0
+    for hotspot in lesson["hotspots"]:
+        # An action that gives no selection keeps the one before it. The first starts with none.
+        shown, model = {}, "start"
+        clicked = RED if hotspot["id"] == "beside" else YELLOW
+        for number, action in enumerate(hotspot.get("make", []), 1):
+            if "select" in action:
+                shown = {key: action[key] for key in ("select", "active") if key in action}
+            model = action.get("model", model)
+            if model == "start":
+                # The shape of the starter file, after the click that every part begins with.
+                build_starter()
+                click(clicked)
+            else:
+                MODELS[model]()
+            common.assert_objects_selected(shown, GROUPS, f"action {number} of {hotspot['id']}")
+            actions += 1
+    return [f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender"]
 
 
 def passes(lesson, what):
@@ -1094,6 +1127,7 @@ def main():
         *prove_screen(),
         *prove_facts(),
         *prove_starter(starter),
+        *prove_selection(lesson, starter),
         *prove_checks(lesson, starter),
         *prove_fixes(lesson),
         time_checks(lesson),

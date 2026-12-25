@@ -132,7 +132,7 @@ Blender coordinates, in metres:
 - The starter has three meshes of 1 m each way: `Blue Crate` at the middle of the grid, `Red Crate` at y = -2 and `Yellow Crate` at y = 2. In Blender's first view the red one is on the left and nearest, and the yellow one on the right.
 - The origin of a crate is in the middle of its underside, so it stays standing when it is resized.
 - Each side has a board that lies 0.04 deep in a frame of 0.1. The top and the underside are flat.
-- `build.json` has one group of faces for each crate (`blue`, `red`, `yellow`), and every shape has all three crates. `loose` is the yellow crate while it follows the mouse, and `red_dragged` and `red_placed` are the red crate moved alone, for the part that shows it.
+- `build.json` has one group of faces for each crate (`blue`, `red`, `yellow`), and every shape has all three crates. The three groups are its `objects`, so a step outlines only the crates that are selected then. After Load starter file all three are, and the blue one is the active one. `loose` is the yellow crate while it follows the mouse, and `red_dragged` and `red_placed` are the red crate moved alone, for the part that shows it.
 - The steps end with `stack`, and the exercise asks for `pile`.
 
 ## Board, bookshelf and wall geometry for 2-05
