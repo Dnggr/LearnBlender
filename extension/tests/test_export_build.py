@@ -721,7 +721,7 @@ class ObjectsTests(unittest.TestCase):
         self.assertIn({"label": "Power", "number": "150.000"}, rows)
         self.assertIn({"label": "Size", "number": "1 m"}, rows)
         step = {"panel": {"tab": "Data", "kind": "camera", "rows": [{"more": True}]}}
-        self.refuses("Data tab of a camera, and in Blender the active object is a light", panels.assert_panel, step)
+        self.refuses("Data tab of kind camera, and in Blender the active object is of kind light", panels.assert_panel, step)
 
         scene = bpy.context.scene
         scene.world = bpy.data.worlds.new("Night")
