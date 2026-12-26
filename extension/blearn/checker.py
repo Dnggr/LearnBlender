@@ -8,7 +8,7 @@ from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not
 # Every other key in a check is a keyword argument for its rule.
 NOT_ARGUMENTS = {"rule", "label", "hint"}
 # The checks that are about a name being there. Their hint says what to do when it is not.
-ABOUT_A_NAME = {"object_exists", "objects_exist", "collection_exists", "light_exists", "armature_exists"}
+ABOUT_A_NAME = {"object_exists", "collection_exists", "light_exists", "armature_exists"}
 
 
 def run_checks(context, lesson: dict) -> list[dict]:
@@ -22,7 +22,7 @@ def run_checks(context, lesson: dict) -> list[dict]:
                 "label": check["label"],
                 "ok": ok,
                 "detail": detail,
-                "hint": "" if ok else _hint(context, check),
+                "hint": "" if ok else _hint(context, check, lesson["checks"]),
             }
         )
     return results
@@ -33,7 +33,7 @@ def summarize(results: list[dict]) -> tuple[int, int]:
     return sum(result["ok"] for result in results), len(results)
 
 
-def _hint(context, check: dict) -> str:
+def _hint(context, check: dict, checks: list[dict]) -> str:
     """The lesson's advice for a failed check.
 
     A rule that never got a mesh or a collection to look at has nothing to advise on,
@@ -55,9 +55,11 @@ def _hint(context, check: dict) -> str:
         # The same for an armature.
         if "rig" in check and no_armature(context, check["rig"]):
             return ""
-        # The same for collections: `collection` is one, and `collections` a list of them.
-        collections = [check[key] for key in ("collection",) if key in check]
-        if any(no_collection(context, name) for name in [*collections, *check.get("collections", [])]):
+        # The same for collections: `collection` is one, and `collections` a list of them. A lesson
+        # that has no check of its own for the name says in this hint how to make the collection.
+        named = {other.get("collection") for other in checks if other["rule"] == "collection_exists"}
+        collections = [*([check["collection"]] if "collection" in check else []), *check.get("collections", [])]
+        if any(name in named and no_collection(context, name) for name in collections):
             return ""
     return check.get("hint", "")
 

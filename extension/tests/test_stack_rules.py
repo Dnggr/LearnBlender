@@ -52,7 +52,7 @@ class StackRuleTests(unittest.TestCase):
         return rules.stands_on_grid(bpy.context, name)
 
     def sorted(self, names=CRATES, into="Crates"):
-        return rules.sorted_into(bpy.context, names=list(names), into=into)
+        return rules.collection_holds(bpy.context, collection=into, names=list(names))
 
     def shown(self):
         return rules.all_shown(bpy.context, NAMES)
@@ -83,7 +83,7 @@ class StackRuleTests(unittest.TestCase):
         self.assertEqual(self.sorted(BARRELS, "Barrels"), OK)
 
     def test_rules_are_in_the_table(self):
-        for name in ("objects_named", "each", "own_meshes", "stands_on_grid", "sorted_into", "all_shown"):
+        for name in ("objects_named", "each", "own_meshes", "stands_on_grid"):
             self.assertIs(rules.RULES[name], getattr(rules, name))
 
     def test_missing_names(self):
@@ -149,22 +149,23 @@ class StackRuleTests(unittest.TestCase):
 
     def test_sorted_wrong(self):
         self.sort("Barrels", "Small")
-        self.assertEqual(self.sorted(), (False, '"Small" is in "Barrels" and not in "Crates"'))
+        self.assertEqual(self.sorted(), (False, '"Small" is not in "Crates". It is in "Barrels"'))
         self.assertEqual(
             self.sorted(BARRELS, "Barrels"), (False, '"Small" is in "Barrels" and does not belong there')
         )
         bpy.data.collections["Crates"].objects.link(self.small)
-        self.assertEqual(self.sorted(), (False, '"Small" is in "Crates" and also in "Barrels"'))
+        self.assertEqual(self.sorted(), (False, '"Small" is in "Crates" and also in "Barrels". An object belongs in one collection only'))
 
     def test_sorted_without_the_collection(self):
         missing = 'No collection named "Crates" in this scene'
         bpy.data.collections["Crates"].name = "crates"
-        self.assertEqual(self.sorted(), (False, f'{missing}. There is one named "crates"'))
+        self.assertEqual(self.sorted(), (False, f'{missing}. There is one named "crates". The name must be the same letter for letter, with the same capital letters and spaces'))
         bpy.data.collections["crates"].name = "Boxes"
         self.assertEqual(self.sorted(), (False, missing))
         # In the file, but not in the scene, as Ctrl + G makes it.
         bpy.data.collections.new("Crates")
-        self.assertEqual(self.sorted(), (False, missing))
+        outside = 'A collection named "Crates" is in this file, but not in this scene, so the Outliner does not list it'
+        self.assertEqual(self.sorted(), (False, outside))
 
     def test_sorted_in_a_collection_that_is_inside_another(self):
         self.sort("Pile")
@@ -176,10 +177,10 @@ class StackRuleTests(unittest.TestCase):
 
     def test_shown(self):
         self.small.hide_set(True)
-        self.assertEqual(self.shown(), (False, '"Small" is hidden'))
+        self.assertEqual(self.shown(), (False, '"Small" is hidden: the eye on its line is closed'))
         self.small.hide_set(False)
         bpy.context.view_layer.layer_collection.children["Barrels"].exclude = True
-        self.assertEqual(self.shown(), (False, '"Barrel 1", "Barrel 2" and "Barrel 3" are hidden'))
+        self.assertEqual(self.shown(), (False, '"Barrel 1" is hidden. "Barrels" has no tick in its box, so Blender leaves out everything in it'))
 
     def test_hints(self):
         """The hint about names is always shown. One about an object that is missing is not."""
@@ -187,7 +188,7 @@ class StackRuleTests(unittest.TestCase):
         checks = [
             {"rule": "objects_named", "label": "Names", "wanted": NAMES, "hint": "Name it."},
             {"rule": "each", "label": "Scale", "names": NAMES, "check": "scale_applied", "hint": "Apply it."},
-            {"rule": "sorted_into", "label": "Sorted", "names": BARRELS, "into": "Tins", "hint": "Press M."},
+            {"rule": "collection_holds", "label": "Sorted", "names": BARRELS, "collection": "Tins", "hint": "Press M."},
         ]
         results = checker.run_checks(bpy.context, {"checks": checks})
         self.assertEqual([result["hint"] for result in results], ["Name it.", "", "Press M."])

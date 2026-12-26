@@ -555,9 +555,9 @@
   "starter": "starter.blend",
   "checks": [
     {
-      "rule": "objects_exist",
+      "rule": "objects_named",
       "label": "The six objects of the starter file are there",
-      "names": ["Red Crate", "Red Barrel", "Blue Crate", "Blue Barrel", "Yellow Crate", "Yellow Barrel"],
+      "wanted": ["Red Crate", "Red Barrel", "Blue Crate", "Blue Barrel", "Yellow Crate", "Yellow Barrel"],
       "hint": "The starter file has six objects: Red Crate, Red Barrel, Blue Crate, Blue Barrel, Yellow Crate and Yellow Barrel. Choose File > New > General, delete the grey cube, load the starter file again and don't delete or rename any of them."
     },
     {
@@ -606,7 +606,7 @@
       "hint": "In the Outliner, a collection that is inside another one has its line under that one, a little further to the right. Press the left mouse button on the name of the collection that is inside. Keep the button down, move the mouse onto the first line, Scene Collection, and let go. Do this for each collection that is named."
     },
     {
-      "rule": "collections_shown",
+      "rule": "all_shown",
       "label": "Nothing in the three collections is hidden",
       "collections": ["Red", "Blue", "Yellow"],
       "hint": "Find the line that the message names in the Outliner, and look at its right end. If the box has no tick, click the box. If the eye is closed, click the eye. If the message says that a collection is switched off in all viewports, right-click its name, go to Visibility and click Enable in Viewports. Then check again, because the message names one thing at a time."

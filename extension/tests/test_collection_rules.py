@@ -1,5 +1,5 @@
-"""Tests of the rules about collections: objects_exist, collection_exists, collection_holds,
-collections_apart, collections_shown and no_parents."""
+"""Tests of the rules about collections: objects_named, collection_exists, collection_holds,
+collections_apart, all_shown and no_parents."""
 
 import unittest
 
@@ -15,7 +15,7 @@ GOODS = [f"{colour} {kind}" for colour in COLOURS for kind in KINDS]
 EXACTLY = "The name must be the same letter for letter, with the same capital letters and spaces"
 
 CHECKS = [
-    {"rule": "objects_exist", "label": "All six", "names": GOODS, "hint": "Load a fresh starter."},
+    {"rule": "objects_named", "label": "All six", "wanted": GOODS, "hint": "Load a fresh starter."},
     *(
         {"rule": "collection_exists", "label": f"{colour} exists", "collection": colour, "hint": "Name it."}
         for colour in COLOURS
@@ -31,7 +31,7 @@ CHECKS = [
         for colour in COLOURS
     ),
     {"rule": "collections_apart", "label": "Apart", "collections": list(COLOURS), "hint": "Drag it out."},
-    {"rule": "collections_shown", "label": "Shown", "collections": list(COLOURS), "hint": "Click the eye."},
+    {"rule": "all_shown", "label": "Shown", "collections": list(COLOURS), "hint": "Click the eye."},
     {"rule": "no_parents", "label": "No children", "names": GOODS, "hint": "Clear the parent."},
 ]
 
@@ -300,14 +300,18 @@ class CollectionRuleTests(unittest.TestCase):
         self.sort()
         self.get("Red Crate").name = "red crate"
         self.assertEqual(
-            rules.objects_exist(bpy.context, GOODS),
+            rules.objects_named(bpy.context, GOODS),
             (False, f'No object named "Red Crate" in this scene. There is one named "red crate". {EXACTLY}'),
         )
         self.get("Blue Barrel").name = "Cask"
         self.get("Yellow Barrel").name = "Tub"
         self.assertEqual(
-            rules.objects_exist(bpy.context, GOODS),
-            (False, '3 objects are missing: "Red Crate", "Blue Barrel" and "Yellow Barrel"'),
+            rules.objects_named(bpy.context, GOODS),
+            (
+                False,
+                f'No object named "Red Crate" in this scene. There is one named "red crate". {EXACTLY}. '
+                'Also missing: "Blue Barrel" and "Yellow Barrel"',
+            ),
         )
 
     def test_collection_inside_another(self):
@@ -357,6 +361,33 @@ class CollectionRuleTests(unittest.TestCase):
         self.assertEqual(self.failed(), {})
         self.assertTrue(self.get("Red Crate").visible_get())
 
+    def test_the_objects_by_name(self):
+        """The names of objects in place of collections: it says what hides the first of them."""
+        self.sort(inside="Collection")
+
+        def shown():
+            return rules.all_shown(bpy.context, names=GOODS)
+
+        self.assertEqual(shown(), OK)
+        self.get("Blue Crate").hide_set(True)
+        self.assertEqual(shown(), (False, '"Blue Crate" is hidden: the eye on its line is closed'))
+        self.get("Blue Crate").hide_set(False)
+        self.get("Blue Crate").hide_viewport = True
+        self.assertEqual(shown(), (False, '"Blue Crate" is hidden: the screen on its line, Disable in Viewports, is off'))
+        self.get("Blue Crate").hide_viewport = False
+        layer("Yellow").exclude = True
+        tick = '"Yellow" has no tick in its box, so Blender leaves out everything in it'
+        self.assertEqual(shown(), (False, f'"Yellow Crate" is hidden. {tick}'))
+        layer("Yellow").exclude = False
+        layer("Collection").hide_viewport = True
+        eye = '"Red" is inside "Collection", and "Collection" is hidden: the eye on its line is closed'
+        self.assertEqual(shown(), (False, f'"Red Crate" is hidden. {eye}'))
+
+    def test_the_hint_for_a_missing_collection_that_no_other_check_names(self):
+        check = next(check for check in CHECKS if check["rule"] == "collection_holds")
+        results = checker.run_checks(bpy.context, {"checks": [check]})
+        self.assertEqual([result["hint"] for result in results], ["Move it."])
+
     def test_disabled_in_viewports(self):
         self.sort()
         self.get("Red Barrel").hide_viewport = True
@@ -399,11 +430,11 @@ class CollectionRuleTests(unittest.TestCase):
 
     def test_rules_are_registered(self):
         for name in (
-            "objects_exist",
+            "objects_named",
             "collection_exists",
             "collection_holds",
             "collections_apart",
-            "collections_shown",
+            "all_shown",
             "no_parents",
         ):
             self.assertIs(rules.RULES[name], getattr(rules, name))

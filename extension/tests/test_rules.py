@@ -2261,6 +2261,43 @@ class CleanMeshTests(unittest.TestCase):
                     bpy.ops.object.transform_apply()
                     self.assertEqual(self.in_place(), (True, ""))
 
+    def apply_all(self, obj):
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.transform_apply()
+
+    def test_corners_of_a_mesh_turned_and_resized_along_one_axis_are_in_place(self):
+        # R and S on one axis, in either order, each with Apply after it or once at the end.
+        for turn in TILTS:
+            for scale in ((2, 1, 1), (1, 1, 0.4), (3, 0.5, 1.5), (-1, 1, 1), (-2, 1, 0.7)):
+                for first in ("both at once", "turned first"):
+                    with self.subTest(turn=turn, scale=scale, first=first):
+                        scenes.reset()
+                        obj = scenes.make_block("none", rotation=turn)
+                        if first == "turned first":
+                            self.apply_all(obj)
+                        obj.scale = scale
+                        self.apply_all(obj)
+                        self.assertEqual(self.in_place(), (True, ""))
+
+    def test_a_turned_and_resized_mesh_with_a_moved_part_is_not_in_place(self):
+        def corner(verts):
+            verts[0].co.x += 0.05
+
+        def side(verts):
+            top = max(vert.co.z for vert in verts)
+            for vert in verts:
+                vert.co.x += 0.3 * (vert.co.z > top - 0.001)
+
+        for turn in TILTS:
+            for move in (corner, side):
+                with self.subTest(turn=turn, move=move.__name__):
+                    scenes.reset()
+                    obj = scenes.make_block("none", rotation=turn, scale=(2, 1, 1))
+                    move(obj.data.vertices)
+                    self.apply_all(obj)
+                    self.assertEqual(self.in_place(), (False, MOVED))
+
     def test_a_turned_mesh_with_a_moved_corner_is_not_in_place(self):
         for turn in TILTS:
             for distance in (0.05, -0.05, 0.4):
@@ -2759,7 +2796,7 @@ class NarrowRingTests(unittest.TestCase):
 
     def test_a_ring_moved_to_one_side(self):
         moved = (False, "A ring was moved to one side, so it is not in the middle any more. Press Ctrl + Z until it is back, and scale it without moving it")
-        for distance, wanted in ((0.02, (True, "")), (0.1, moved), (0.25, moved)):
+        for distance, wanted in ((0.01, (True, "")), (0.02, moved), (0.04, moved), (0.1, moved), (0.25, moved)):
             with self.subTest(distance=distance):
                 scenes.reset()
                 post = scenes.make_post(WAIST)

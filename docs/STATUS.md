@@ -30,7 +30,7 @@ Lessons (20 in all at that time; levels 1 and 2 are complete):
 - [x] Lesson 1-01, look around the 3D viewport, 22 steps
 - [x] Lesson 1-04, collections and the Outliner, 23 steps
 - [x] Lesson 1-05, saving and versions, 22 steps
-- [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 18 checks
+- [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 20 checks
 - [x] Lesson 2-08, the Array modifier, 19 steps
 - [x] Lesson 2-09, the Subdivision Surface modifier, 16 steps
 - [x] Lesson 2-11, the level 2 project: a fire brazier, 14 steps, 15 checks
@@ -137,22 +137,23 @@ Lesson screen and viewer:
 
 Checkers, wrong results that still pass:
 
-- [ ] Select loops: a narrow ring moved less than a fifth of its neighbors' width
-- [ ] Move, rotate, scale: a tilt under half a degree; a gap up to 2 cm
-- [ ] Level 1 project: faces turned inward; a parented crate
-- [ ] Saving: any file name that starts with "stack"
-- [ ] Collections: an object also linked into a collection outside the scene
 - [ ] Look around: a lucky guess of the box (1 in 4)
 
 Checkers, right results that fail:
 
-- [ ] Clean topology and material slots: a model rotated, then resized along one axis, with both applied, fails. Rotated and applied alone passes now
-- [ ] Move, rotate, scale: for a crate scaled by a negative number, only the last sentence of the hint helps
-- [ ] UV unwrap: Smart UV Project fails on purpose, and the lesson says so
+- [ ] UV unwrap, texture painting and baking: a model turned, then resized along one axis, with both applied, fails "it is the model from the starter file". Each alone passes, and nothing in those lessons asks for it
+
+Checkers, looked at and left as they are on purpose:
+
+- Move, rotate, scale: a tilt under half a degree and a gap up to 2 cm pass. Nobody sees that tilt, and the exercise may be done by eye with the tools
+- Move, rotate, scale: a crate scaled by a negative number hangs below its origin, so typing its place does not help. The hint ends with a fresh starter, and that does
+- Level 1 project: a crate whose faces look inwards passes. Add never makes one, applying a negative scale does not either, and level 1 does not teach which way a face looks
+- Saving: every file name that starts with "stack" is a second version, such as stack_final.blend. What the two files hold is checked too
+- Collections: an object that is also in a collection outside the scene passes, because the Outliner does not show that collection
+- UV unwrap: Smart UV Project fails, and the lesson says so
 
 Code:
 
-- [ ] Lesson 1-04 and the level 1 project each have their own rules for the same three jobs (`objects_exist` and `objects_named`, `collection_holds` and `sorted_into`, `collections_shown` and `all_shown`)
 - [ ] `useDeck.ts`, and `isDue` and `formatGap` in `srs.ts`, are used by no page
 
 Other:
