@@ -19,7 +19,7 @@
     },
     {
       "id": "s2",
-      "text": "Press Tab for Edit Mode. Press S, type 0.5 and press Enter. Press S, then Y, type 0.3 and press Enter. Press G, then Z, type 0.5 and press Enter. This is the palm. It is ten times too large, because small numbers are hard to type.",
+      "text": "Press Tab for Edit Mode. Then make the palm:\n- Press S, 0.5 and Enter.\n- Press S, Y, 0.3 and Enter.\n- Press G, Z, 0.5 and Enter.\nIt is ten times too large, because small numbers are hard to type.",
       "key": "Tab, S, G",
       "model": "block",
       "mode": "edit",
@@ -33,7 +33,7 @@
       "menu": "Edge > Loop Cut and Slide",
       "model": "columns",
       "mode": "edit",
-      "selectMode": "edge",
+      "selectMode": "vertex",
       "select": ["upright_lines"]
     },
     {
@@ -43,7 +43,7 @@
       "menu": "Edge > Loop Cut and Slide",
       "model": "cuts",
       "mode": "edit",
-      "selectMode": "edge",
+      "selectMode": "vertex",
       "select": ["level_lines"]
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "id": "s6",
-      "text": "Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter. The borders become the skin between the fingers.",
+      "text": "Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter.\nThe borders become the skin between the fingers.",
       "key": "I, I",
       "menu": "Face > Inset Faces",
       "model": "inset",
@@ -95,7 +95,7 @@
     },
     {
       "id": "s10",
-      "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. Press E, type 0.25 and press Enter. A finger has three bones, and each is shorter than the one before. The rings between them are the joints.",
+      "text": "A finger has three bones, and each is shorter than the one before:\n- Press E, 0.35 and Enter.\n- Press E, 0.3 and Enter.\n- Press E, 0.25 and Enter.\nThe rings between them are the joints.",
       "key": "E",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "bone2",
@@ -161,7 +161,7 @@
     },
     {
       "id": "s17",
-      "text": "Press I, type 0.03 and press Enter. Press E, type 0.2 and press Enter.",
+      "text": "Begin the thumb:\n- Press I, 0.03 and Enter.\n- Press E, 0.2 and Enter.",
       "key": "I, E",
       "menu": "Face > Inset Faces",
       "model": "thumb_out",
@@ -171,7 +171,7 @@
     },
     {
       "id": "s18",
-      "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Press R, then Y, type -45 and press Enter. The face looks up to the right.",
+      "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nPress R, then Y, type -45 and press Enter. The face looks up to the right.",
       "key": "Numpad 1, R, Y",
       "menu": "Mesh > Transform > Rotate",
       "model": "thumb_turned",
@@ -182,7 +182,7 @@
     },
     {
       "id": "s19",
-      "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. The new parts go where the face looks, so the thumb points up to the right by itself.",
+      "text": "Now the bones of the thumb. They go where the face looks, up to the right:\n- Press E, 0.35 and Enter.\n- Press E, 0.3 and Enter.",
       "key": "E",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "thumb_long",
@@ -193,7 +193,7 @@
     },
     {
       "id": "s20",
-      "text": "Press S, type 0.8 and press Enter. A thumb has only two bones that you can see.",
+      "text": "Press S, type 0.8 and press Enter. The tip is thinner now. A thumb has only two bones that you can see.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
       "model": "thumb",
@@ -204,7 +204,7 @@
     },
     {
       "id": "s21",
-      "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Click one of the four faces on the lower side. Hold Shift and click the other three.",
+      "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick one of the four faces on the lower side. Hold Shift and click the other three.",
       "key": "Ctrl + Numpad 7",
       "menu": "View > Viewpoint > Bottom",
       "model": "thumb",
@@ -281,7 +281,7 @@
           "keys": ["Ctrl", "R"],
           "model": "columns",
           "mode": "edit",
-          "selectMode": "edge",
+          "selectMode": "vertex",
           "select": ["upright_lines"],
           "main": true
         },
@@ -290,7 +290,7 @@
           "keys": ["Ctrl", "R"],
           "model": "cuts",
           "mode": "edit",
-          "selectMode": "edge",
+          "selectMode": "vertex",
           "select": ["level_lines"]
         }
       ],
