@@ -28,6 +28,8 @@ export interface Step {
   view?: Exclude<View, "above">;
   /** groups of faces the camera comes close to, as they are in `model`; left out means the whole lesson fits */
   closeup?: string[];
+  /** groups of faces that look inwards, while Face Orientation shows them in red */
+  inwards?: string[];
   /** a picture for Blender or a script for Unity that the step needs: the name of a file beside the lesson's build.json */
   download?: string;
   /** shown in place of the model, until the learner chooses that */
@@ -56,6 +58,8 @@ export interface MakeAction {
   view?: View;
   /** as in a step, at the end of the action; an empty list goes back to the whole lesson */
   closeup?: string[];
+  /** as in a step, at the end of the action; an empty list takes the red away */
+  inwards?: string[];
   /** how long the action plays */
   seconds?: number;
   /** the one action that matters most, which repeats at the end */

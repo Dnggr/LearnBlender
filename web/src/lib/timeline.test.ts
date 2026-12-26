@@ -98,6 +98,14 @@ describe("buildTimeline", () => {
   });
 });
 
+it("the red of an action stays until an action takes it away", () => {
+  const lesson = getLesson("2-03-extrude")!;
+  const text = "Do it";
+  const make = [{ text }, { text, inwards: ["feet"] }, { text }, { text, inwards: [], main: true as const }];
+  const { actions } = buildTimeline(lesson, { ...lesson.hotspots[0], make })!;
+  expect(actions.map(({ to }) => to.inwards)).toEqual([undefined, ["feet"], ["feet"], []]);
+});
+
 describe("the closeup of an action", () => {
   it("stays for the actions after it, until an empty one goes back to the whole lesson", () => {
     const text = "Look.";
@@ -270,6 +278,8 @@ function picture(build: Build, frame: Frame): string {
   const drawn: unknown[] = [Array.from(positions), build.paints ? facePaints(build, frame.model) : null, frame.mode, frame.view];
   // Smooth shading shows in every mode, and seams are red lines in Edit Mode.
   drawn.push(build.smooth?.includes(frame.model) ?? false, frame.mode === "edit" ? (build.seams?.[frame.model] ?? null) : null);
+  // The red of Face Orientation.
+  drawn.push(frame.inwards ?? []);
   // The colors of Weight Paint, and the outlines of the body and of the bones.
   if (frame.mode === "weight") drawn.push(build.weights?.[frame.model] ?? null);
   if (build.rig && frame.mode === "object") drawn.push([...frame.select].sort(), frame.select.length > 1 ? frame.active : null);

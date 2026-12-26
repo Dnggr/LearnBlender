@@ -584,3 +584,8 @@ Tested:
 - Lesson 8-02, Scale and axes: why Unity shows a scale of 100 and a rotation of -90, and the two export settings that repair it. The solution script reads its own FBX file and proves that the front of the model looks along Unity's forward axis
 - Lesson 8-03, Animation clips: which export settings a fighter with bones needs, and which not. The extension reads the FBX file: only the bones that move the body, all four clips, and each as long as it is in Blender
 - Lesson 8-04, the last project: an Animator Controller with four states, and FighterMove.cs to download. The script was compiled and run with small stand-ins for Unity's classes (solutions/unity/FighterMoveTest.cs), not in Unity. Its speed of 1.2 meters in one second was measured from the feet in the walk clip
+
+## 2026-12-26: Open wishes for the viewer
+
+- Lesson 2-10 now shows the faces that look inwards in red, as Blender does with Face Orientation. Shift + N takes the red away in the picture too.
+- The names of Unity's windows and buttons in level 8 were compared with Unity's manual for 2022.3, and they fit.

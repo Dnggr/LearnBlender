@@ -26,6 +26,8 @@ export interface Frame {
   view: View;
   /** groups of faces the camera is close to; without them the whole lesson fits in the picture */
   closeup?: string[];
+  /** groups of faces that look inwards and are red, as with Face Orientation in Blender */
+  inwards?: string[];
   /** the animation in the build that plays over and over; `model` is the shape it starts with */
   clip?: string;
   /** whether the curves of the clip show too */
@@ -53,6 +55,7 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     ...(step?.active && { active: step.active }),
     view: step?.view ?? "above",
     ...(step?.closeup && { closeup: step.closeup }),
+    ...(step?.inwards && { inwards: step.inwards }),
     ...(clip && { clip }),
     ...(clip && graph && { graph }),
     ...(((clip && stepId === null) || step?.mode === "unity") && { noBones: true as const }),
@@ -68,7 +71,7 @@ const shownSelectMode = ({ selectMode }: Frame) => (selectMode === "edge" ? "fac
 
 /** Whether two frames give the same picture of the model. The view does not count: that is only the camera. */
 export const looksSame = (a: Frame, b: Frame): boolean =>
-  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join() && a.active === b.active;
+  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join() && a.active === b.active && (a.inwards ?? []).join() === (b.inwards ?? []).join();
 
 /**
  * The shape that a step shows in dashes over its own: the goal, as what is left to make. Once the last step with the goal

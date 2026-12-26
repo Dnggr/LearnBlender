@@ -64,6 +64,11 @@ describe("canShow", () => {
     expect(asks({ timeline: made({ ...tab, closeup: ["wheels"] }, extrude) })).toBe(false);
   });
 
+  it("is false for red faces that the build does not have", () => {
+    expect(asks({ frame: { ...frame, inwards: ["feet"] } })).toBe(true);
+    for (const name of ["rim", "wheels"]) expect(asks({ frame: { ...frame, inwards: [name] } }), name).toBe(false);
+  });
+
   it("is false for a highlight whose faces are a group of edges or of vertices, or missing", () => {
     for (const name of ["rim", "tip", "wheels", "constructor"]) expect(asks({ highlight: [name] }), name).toBe(false);
   });

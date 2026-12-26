@@ -625,6 +625,12 @@ export function validateLessonBuild(lesson, build) {
   const requireCloseup = (names, where, canClear) => {
     if (names !== undefined && !(canClear && Array.isArray(names) && names.length === 0)) requireGroups(names, `${where}closeup`);
   };
+  // The same goes for the faces that Face Orientation shows in red. The bones of a rig have no such color.
+  const requireInwards = (names, where, canClear) => {
+    if (names === undefined) return;
+    if (build.rig) problems.push(`${where}inwards has no meaning with a rig`);
+    if (!(canClear && Array.isArray(names) && names.length === 0)) requireGroups(names, `${where}inwards`);
+  };
   // Without one a step looks like vertex mode, so a lesson that uses select modes gives one everywhere.
   const actions = lesson.hotspots.flatMap((hotspot) => hotspot.make ?? []);
   const usesSelectModes = [...lesson.steps, ...actions].some((shown) => shown.selectMode !== undefined);
@@ -649,6 +655,7 @@ export function validateLessonBuild(lesson, build) {
     requireClip(step.clip, step.model, `${where}clip`, step.graph);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
+    requireInwards(step.inwards, where, false);
     if (step.selectMode !== undefined && ["object", ...BARE_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
     if (["edit", ...BARE_MODES, ...RIG_MODES].includes(step.mode) && step.active !== undefined) problems.push(`${where}active has no meaning in ${MODE_NAMES[step.mode]}`);
@@ -699,6 +706,7 @@ export function validateLessonBuild(lesson, build) {
       }
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
       requireCloseup(action.closeup, `${where}make[${index}].`, true);
+      requireInwards(action.inwards, `${where}make[${index}].`, true);
       if (mode !== "object" && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in ${MODE_NAMES[mode]}`);
       if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");
       requireRig(mode, model, select, `${where}make[${index}].`);

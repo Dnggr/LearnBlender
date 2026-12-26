@@ -70,6 +70,15 @@ describe("frames", () => {
     expect(frameForStep(lesson, null).selectMode).toBeUndefined();
   });
 
+  it("a step whose faces are red with Face Orientation looks different from one without", () => {
+    const steps = lesson.steps.map((step) => (step.id === "s5" ? { ...step, inwards: ["feet"] } : step));
+    const red = frameForStep({ ...lesson, steps }, "s5");
+    expect(red.inwards).toEqual(["feet"]);
+    expect(Object.hasOwn(frameForStep(lesson, "s5"), "inwards")).toBe(false);
+    expect(looksSame(red, frameForStep(lesson, "s5"))).toBe(false);
+    expect(looksSame({ ...red, inwards: [] }, frameForStep(lesson, "s5"))).toBe(true);
+  });
+
   it("frameForStep gives the closeup of a step that has one, and sameShot says whether the camera is in the same place", () => {
     const steps = lesson.steps.map((step) => (step.id === "s5" ? { ...step, closeup: ["feet"] } : step));
     const close = frameForStep({ ...lesson, steps }, "s5");

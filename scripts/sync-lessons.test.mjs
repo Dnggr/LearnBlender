@@ -738,6 +738,20 @@ test("validateLessonBuild accepts a closeup of groups of faces, and an action th
   assert.deepEqual(validateLessonBuild(lesson, build), []);
 });
 
+test("validateLessonBuild checks the faces that Face Orientation shows in red", () => {
+  const [lesson, build] = [lessonWithoutModes(), realBuild()];
+  lesson.steps[2].inwards = ["feet"];
+  lesson.hotspots.find((h) => h.make).make[0].inwards = ["feet"];
+  lesson.hotspots.find((h) => h.make).make[1].inwards = [];
+  assert.deepEqual(validateLessonBuild(lesson, build), []);
+  lesson.steps[2].inwards = [];
+  lesson.hotspots.find((h) => h.make).make[0].inwards = ["wheels"];
+  const problems = validateLessonBuild(lesson, build);
+  assert.equal(problems.length, 2);
+  assert.match(problems[0], /step "s3": inwards must be a non-empty list/);
+  assert.match(problems[1], /make\[0\]\.inwards names the group "wheels"/);
+});
+
 test("validateLessonBuild reports a closeup that is not a list of groups of faces", () => {
   for (const [closeup, expected] of [[[], /non-empty list/], ["feet", /non-empty list/], [["wheels"], /"wheels", which build.json does not have/]]) {
     const [lesson, build] = [lessonWithoutModes(), realBuild()];

@@ -195,7 +195,9 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
     vertexShader: /* glsl */ `
       attribute float selected;
       attribute float weight;
+      attribute float inward;
       varying float vWeight;
+      varying float vInward;
       varying vec3 vNormal;
       varying float vSelected;
       #ifdef PAINTED
@@ -207,6 +209,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
         vNormal = normalMatrix * normal;
         vSelected = selected;
         vWeight = weight;
+        vInward = inward;
         #ifdef PAINTED
         ${eachPart((name) => `v${capital(name)} = ${name};`)}
           vToEye = -(modelViewMatrix * vec4(position, 1.0)).xyz;
@@ -223,6 +226,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       uniform vec3 pick;
       uniform float weighted;
       varying float vWeight;
+      varying float vInward;
       varying vec3 vNormal;
       varying float vSelected;
       #ifdef PAINTED
@@ -246,6 +250,8 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
           if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : grey, blend);
         #endif
         if (weighted > 0.0 && vWeight >= 0.0) lit = mix(lit, heat(vWeight) * min(1.0, 0.72 + 0.33 * max(0.0, dot(normalize(vNormal), LIGHT))), weighted);
+        // Face Orientation lays this red over the backs of faces: face_back in the theme of Blender.
+        lit = mix(lit, vec3(1.0, 0.0, 0.0), 0.702 * vInward);
         // With mark, the faces that stand out are lighter and not orange: see marksParts in lib/objects.ts.
         gl_FragColor = vec4(mix(lit, mix(pick, vec3(1.0), mark), mix(0.6, MARK, mark) * vSelected), opacity);
       }`,

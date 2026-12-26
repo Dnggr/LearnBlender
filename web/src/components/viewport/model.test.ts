@@ -153,6 +153,20 @@ describe("createModel", () => {
     expect(Array.from(faces.geometry.getAttribute("selected").array).some((amount) => amount === 1)).toBe(true);
   });
 
+  it("lays red over the faces that look inwards, and takes it away part by part", () => {
+    const lesson = getLesson("2-03-extrude")!;
+    const model = modelOf(load(lesson));
+    const plain = { ...lookOf(frameForStep(lesson, lesson.steps[0].id)), select: [] };
+    const [faces] = model.group.children as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[];
+    const reds = () => new Set(faces.geometry.getAttribute("inward").array);
+    model.show(plain);
+    expect(reds()).toEqual(new Set([0]));
+    model.show({ ...plain, inwards: ["feet"] });
+    expect(reds()).toEqual(new Set([0, 1]));
+    model.show({ ...plain, inwards: ["feet"] }, plain, 0.5);
+    expect(reds()).toEqual(new Set([0, 0.5]));
+  });
+
   describe("with groups of edges and vertices", () => {
     // 2-03 with the edges round one foot, one of them, and two of its corners.
     const plain = load(getLesson("2-03-extrude")!);
@@ -309,7 +323,7 @@ describe("createModel", () => {
       const before = modelOf(parseBuild(plain));
       before.show(look("iron"));
       expect(material(before).defines).toEqual({});
-      expect(Object.keys(before.faces.geometry.attributes).sort()).toEqual(["normal", "position", "selected"]);
+      expect(Object.keys(before.faces.geometry.attributes).sort()).toEqual(["inward", "normal", "position", "selected"]);
       expect(material(modelOf(build)).defines).toHaveProperty("PAINTED");
       // The viewer keeps one model for every lesson it shows.
       before.setBuild(build);

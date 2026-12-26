@@ -121,10 +121,11 @@
     },
     {
       "id": "s13",
-      "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. The picture on this page can't show red. Tap the part Faces that look inwards on it, number 2, to see the three faces in orange. Drag that picture, not your view in Blender, to see the one on the far side.",
+      "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. Drag the picture on this page to see the one on the far side.",
       "menu": "Viewport Overlays > Face Orientation",
       "model": "broken",
       "mode": "edit",
+      "inwards": ["inside_out"],
       "selectMode": "face",
       "select": []
     },
@@ -135,6 +136,7 @@
       "menu": "Select > All",
       "model": "broken",
       "mode": "edit",
+      "inwards": ["inside_out"],
       "selectMode": "face",
       "select": ["top", "inside_out", "sides", "under"]
     },
@@ -267,7 +269,7 @@
       ],
       "models": ["broken"],
       "faces": ["inside_out"],
-      "how": "These three faces of the broken stand show you their back. With Face Orientation on, Blender colors them red. This picture can't show red, so they are orange here. A game engine usually draws only the front of a face, so in a game you would look straight through these three.",
+      "how": "These three faces of the broken stand show you their back. With Face Orientation on, Blender colors them red. Here they have the orange of a part that you tapped. A game engine usually draws only the front of a face, so in a game you would look straight through these three.",
       "menu": "Viewport Overlays > Face Orientation",
       "step": "s13"
     },
@@ -280,9 +282,9 @@
       ],
       "models": ["broken"],
       "make": [
-        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex", "inwards": ["inside_out"] },
         { "text": "Press A to select everything.", "keys": ["A"], "select": ["top", "inside_out", "sides", "under"], "together": true },
-        { "text": "Press Shift + N to turn the front of every face outwards.", "keys": ["Shift + N"], "main": true }
+        { "text": "Press Shift + N to turn the front of every face outwards. The red goes away.", "keys": ["Shift + N"], "inwards": [], "main": true }
       ],
       "how": "Shift + N looks at each joined piece and works out which side is its outside. Then it turns the selected faces that disagree. That is why you merge the double points first: a part that only lies against the rest is judged alone and can come out wrong.",
       "key": "Shift + N",

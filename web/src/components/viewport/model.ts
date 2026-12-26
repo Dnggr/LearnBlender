@@ -48,6 +48,8 @@ export interface Look {
    * are lighter instead, and `select` keeps its lines: there orange is for the selected objects.
    */
   highlight?: string[];
+  /** groups of faces that show their back in red, as in `Frame` */
+  inwards?: string[];
 }
 
 const NO_FACES: Set<number> = new Set();
@@ -292,6 +294,7 @@ export function createModel(pixelRatio: number, bones = false) {
     const selection = parts
       ? new Map(mesh.faces.map((face, i) => [face, parts.faces[i]]))
       : selectionAt(build, look.highlight ?? inMesh.select, to.highlight ?? toInMesh.select, mix);
+    const inward = selectionAt(build, look.inwards ?? [], to.inwards ?? [], mix);
     const amountOf = (face: number) => selection.get(face) ?? 0;
     const mostOf = (of: number[]) => Math.max(...of.map(amountOf));
 
@@ -330,6 +333,7 @@ export function createModel(pixelRatio: number, bones = false) {
       position: { values: places, size: 3 },
       normal: { values: facing, size: 3 },
       selected: { values: perCorner.map(amountOf), size: 1 },
+      inward: { values: perCorner.map((face) => inward.get(face) ?? 0), size: 1 },
       ...(build.weights && { weight: { values: split.index.map((vertex) => THREE.MathUtils.lerp(weightFrom?.[vertex] ?? 0, weightTo?.[vertex] ?? 0, mix)), size: 1 } }),
       ...coat?.attributes,
     });
