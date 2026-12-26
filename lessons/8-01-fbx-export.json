@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
+      "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange dot in the middle is its origin.",
       "key": "N",
       "model": "start",
       "mode": "object",
@@ -64,7 +64,7 @@
     },
     {
       "id": "s6",
-      "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. Press Numpad 1 to look from the front (View > Viewpoint > Front). The orange point is at the foot now.",
+      "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. Press Numpad 1 to look from the front (View > Viewpoint > Front). The orange dot is at the foot now.",
       "menu": "Object > Set Origin > Origin to 3D Cursor",
       "model": "foot",
       "mode": "object",

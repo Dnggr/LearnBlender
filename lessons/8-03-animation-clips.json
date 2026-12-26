@@ -244,7 +244,7 @@
     },
     {
       "id": "s13",
-      "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
+      "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it comes in the next lesson.",
       "model": "guard",
       "mode": "unity"
     }

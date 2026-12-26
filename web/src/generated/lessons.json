@@ -62481,7 +62481,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange dot in the middle is its origin.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -62542,7 +62542,7 @@
       },
       {
         "id": "s6",
-        "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. Press Numpad 1 to look from the front (View > Viewpoint > Front). The orange point is at the foot now.",
+        "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. Press Numpad 1 to look from the front (View > Viewpoint > Front). The orange dot is at the foot now.",
         "menu": "Object > Set Origin > Origin to 3D Cursor",
         "model": "foot",
         "mode": "object",
@@ -64039,7 +64039,7 @@
       },
       {
         "id": "s13",
-        "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
+        "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it comes in the next lesson.",
         "model": "guard",
         "mode": "unity"
       }
@@ -64259,7 +64259,7 @@
     "order": 4,
     "title": "Project: your fighter walks in Unity",
     "manual": "https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html",
-    "why": "You began with one gray cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this last lesson you press W, and your fighter walks.",
+    "why": "You began with one gray cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this lesson you press W, and your fighter walks.",
     "goal": {
       "model": "stride",
       "caption": "Idle, Walk, Attack and Hit. The keys decide which clip plays.",
