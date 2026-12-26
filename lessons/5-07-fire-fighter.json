@@ -446,7 +446,7 @@
     },
     {
       "id": "s37",
-      "text": "Over the viewport, press Numpad 1, then Alt + Z. Give each color its faces:\n- Over the viewport, press Alt + A.\n- Drag a box over the faces of the color.\n- Click its slot and press Assign.\nLeather: boots and gloves. Fire: the flame and the row below.\nLast, press Alt + Z and click the eye.",
+      "text": "Over the viewport, press Numpad 1, then Alt + Z. For each color:\n- Over the viewport, press Alt + A.\n- Drag a box over its faces.\n- Click its slot and press Assign.\nLeather: boots, gloves. Skin: face, neck, elbow and lower arm. Fire: flame and the row below.\nLast, press Alt + Z and click the eye.",
       "key": "Numpad 1, Alt + Z, Alt + A",
       "menu": "Material tab > Assign",
       "model": "dressed",
