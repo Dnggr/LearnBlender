@@ -37,7 +37,19 @@
       "menu": "Armature > Parent > Clear Parent",
       "model": "control",
       "mode": "edit",
-      "select": ["foot_ik_l", "foot_ik_l_tip"]
+      "select": ["foot_ik_l", "foot_ik_l_tip"],
+      "panel": {
+        "tab": "Bone",
+        "rows": [
+          { "header": "Transform" },
+          { "more": true },
+          { "label": "Length", "number": "0.35 m", "point": true },
+          { "more": true },
+          { "header": "Bendy Bones", "closed": true },
+          { "header": "Relations", "closed": true },
+          { "header": "Deform", "closed": true, "tick": false, "point": true }
+        ]
+      }
     },
     {
       "id": "s4",
@@ -47,7 +59,19 @@
       "model": "pole",
       "mode": "edit",
       "select": ["knee_pole_l", "knee_pole_l_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone",
+        "rows": [
+          { "header": "Transform" },
+          { "more": true },
+          { "label": "Length", "number": "0.1 m" },
+          { "more": true },
+          { "header": "Bendy Bones", "closed": true },
+          { "header": "Relations", "closed": true },
+          { "header": "Deform", "closed": true, "tick": false, "point": true }
+        ]
+      }
     },
     {
       "id": "s5",
@@ -65,7 +89,19 @@
       "model": "lifted",
       "mode": "pose",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "IK" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Foot IK.L" },
+          { "label": "Pole Target", "object": "" },
+          { "more": true },
+          { "label": "Chain Length", "number": "2", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s7",
@@ -73,7 +109,21 @@
       "model": "side",
       "mode": "pose",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
-      "view": "front"
+      "view": "front",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "IK" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Foot IK.L" },
+          { "label": "Pole Target", "object": "Rig", "point": true },
+          { "label": "Bone", "bone": "Knee Pole.L", "point": true },
+          { "label": "Pole Angle", "number": "0°" },
+          { "more": true },
+          { "label": "Chain Length", "number": "2" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s8",
@@ -81,7 +131,21 @@
       "model": "poled",
       "mode": "pose",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "IK" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Foot IK.L" },
+          { "label": "Pole Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Knee Pole.L" },
+          { "label": "Pole Angle", "number": "-90°", "point": true },
+          { "more": true },
+          { "label": "Chain Length", "number": "2" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s9",
@@ -91,7 +155,19 @@
       "model": "flat",
       "mode": "pose",
       "select": ["foot_l", "foot_l_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "Copy Rotation" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Foot IK.L" },
+          { "more": true },
+          { "label": "Target", "menu": "World Space", "point": true },
+          { "label": "Owner", "menu": "World Space", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s10",

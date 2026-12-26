@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import rigging  # noqa: E402
 import studio  # noqa: E402
 
@@ -116,5 +117,25 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_panels(lesson):
+    """The Properties editor in the steps is what Blender has after them. Returns a summary line."""
+
+    def at(bone, mode="POSE", **options):
+        def build():
+            common.reset_scene()
+            rigging.on_bone(scene(**options), bone, mode)
+
+        return build
+
+    return panels.assert_panels(lesson, {
+        "s3": at("Foot IK.L", "EDIT", controls=1, ik=False),
+        "s4": at("Knee Pole.L", "EDIT", ik=False),
+        "s6": at("Lower Leg.L", angle=None, flat=False),
+        "s7": at("Lower Leg.L", angle=0, flat=False),
+        "s8": at("Lower Leg.L", flat=False),
+        "s9": at("Foot.L"),
+    })
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_panels(lesson)], {}, limits=(900_000, 0), near=0.02)

@@ -112,6 +112,7 @@ Viewer:
 - [x] A picture on a model, laid by its UV map (`images`, `uvs`; used from 3-04 on)
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 6-04 and 6-05. Not yet where 4-01 and 4-02 set a light or the camera
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -322,6 +323,8 @@ Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender
 - [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
 - [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 20)
 - [ ] The nodes under the picture look like those in Blender, and the title of an Image Texture node is the name of its picture (3-06, 3-07)
+- [ ] The panels of the Properties editor on the page look like those in Blender: Mirror (2-07), Array with the box of Merge in a folded panel (2-08), Subdivision (2-09), Deform in the Bone tab (6-04), Limit Rotation with Min and Max beside the box (6-04), IK (6-05)
+- [ ] The arrow with Apply is beside the X in the top row of a modifier (2-07, 2-08)
 - [ ] Color Space is on the Image Texture node after New; Extrusion is inside Selected to Active
 - [ ] The rivets show in Material Preview after the last wire, and Solid view has none
 

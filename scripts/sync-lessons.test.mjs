@@ -899,6 +899,46 @@ test("syncLessons refuses an Outliner that Blender could not show", (t) => {
   }
 });
 
+test("syncLessons refuses a panel that can't be drawn", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const rows = [
+    { header: "Mirror", point: "menu" },
+    { label: "Axis", buttons: ["X", "Y", "Z"], on: ["X"], point: "X" },
+    { more: true },
+    { name: "Clipping", tick: true, point: true },
+    { label: "Merge", tick: true, number: "0.001 m" },
+    { label: "Mirror Object", object: "" },
+    { header: "Data", inside: true, closed: true },
+  ];
+  const good = { tab: "Modifiers", rows };
+  const sync = (panel) => {
+    writeLesson(root, { steps: [{ ...first, panel }, ...rest] });
+    syncLessons({ root });
+  };
+  const change = (index, row) => ({ ...good, rows: rows.map((old, i) => (i === index ? row : old)) });
+  sync(good);
+  sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
+  for (const [wrong, message] of [
+    [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
+    [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone/],
+    [{ ...good, before: false }, /panel\.before must be true or left out/],
+    [{ ...good, title: "Mirror" }, /panel has a title, which no panel has/],
+    [change(0, { label: "Axis" }), /rows\[0\] must have one of: header, button/],
+    [change(4, { label: "Merge", menu: "On", tick: true }), /rows\[4\] has menu and also tick/],
+    [change(4, { label: "Count", number: 3 }), /rows\[4\]\.number must be non-empty text/],
+    [change(3, { name: "Clipping", tick: "yes" }), /rows\[3\]\.tick must be true or false/],
+    [change(1, { label: "Axis", buttons: ["X", "Y"], on: ["Z"] }), /rows\[1\] needs a list of buttons, and a list of those that are on/],
+    [change(1, { label: "Axis", buttons: ["X", "Y"], on: [], point: "Z" }), /rows\[1\]\.point must be one of: true, X, Y/],
+    [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage/],
+    [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point has nothing to point at/],
+    [change(3, { more: true }), /rows\[2\] is there twice in a row/],
+    [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+});
+
 test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
   const root = tempRoot(t);
   const [first, ...rest] = realLesson().steps;

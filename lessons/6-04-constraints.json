@@ -37,7 +37,17 @@
       "model": "look",
       "mode": "edit",
       "select": ["look", "look_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone",
+        "rows": [
+          { "header": "Transform" },
+          { "more": true },
+          { "header": "Bendy Bones", "closed": true },
+          { "header": "Relations", "closed": true },
+          { "header": "Deform", "closed": true, "tick": false, "point": true }
+        ]
+      }
     },
     {
       "id": "s4",
@@ -55,7 +65,19 @@
       "model": "tracked",
       "mode": "pose",
       "select": ["head", "head_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "point": true,
+        "rows": [
+          { "header": "Damped Track" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Look" },
+          { "more": true },
+          { "label": "Track Axis", "buttons": ["X", "Y", "Z", "-X", "-Y", "-Z"], "on": ["-Z"], "point": "-Z" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -84,7 +106,20 @@
       "model": "aside",
       "mode": "pose",
       "select": ["lower_leg_l", "lower_leg_l_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "Limit Rotation" },
+          { "label": "Limit X", "tick": true, "name": "Min", "number": "0°", "point": true },
+          { "name": "Max", "number": "150°", "point": true },
+          { "more": true },
+          { "name": "Affect Transform", "tick": true, "point": true },
+          { "more": true },
+          { "label": "Owner", "menu": "Local Space", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s9",
@@ -98,13 +133,25 @@
     },
     {
       "id": "s10",
-      "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set Target and also Owner to Local Space. Now Chest makes each turn of Spine once more.",
+      "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation. In its panel, set the lower Target and also Owner to Local Space. Now Chest makes each turn of Spine once more.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "knee",
       "mode": "pose",
       "select": ["spine", "spine_tip", "chest", "chest_tip"],
-      "view": "right"
+      "view": "right",
+      "panel": {
+        "tab": "Bone Constraints",
+        "rows": [
+          { "header": "Copy Rotation" },
+          { "label": "Target", "object": "Rig" },
+          { "label": "Bone", "bone": "Spine" },
+          { "more": true },
+          { "label": "Target", "menu": "Local Space", "point": true },
+          { "label": "Owner", "menu": "Local Space", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s11",

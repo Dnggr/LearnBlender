@@ -1,0 +1,125 @@
+import type { PanelPicture, PanelRow } from "@/lib/lessons";
+
+/** The picture on a tab, on a square of 16. */
+const TABS: Record<PanelPicture["tab"], React.ReactNode> = {
+  Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
+  Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
+  "Bone Constraints": <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2zM4.4 4.4l7.2 7.2M3.2 5.6l7.2 7.2M4.4 4.4L3.2 5.6M11.6 11.6l-1.2 1.2" />,
+};
+const OBJECT = <path d="M3 3h10v10H3z" />;
+const DOWN = <path d="M4.5 6.5L8 10l3.5-3.5" />;
+const RIGHT = <path d="M6 4.5L9.5 8 6 11.5" />;
+const CAGE = <path d="M8 3.5L3.5 12h9zM8 2.2v2.6M2.2 12h2.6M11.2 12h2.6" strokeWidth="1.6" />;
+const CROSS = <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />;
+
+function Mark({ children }: { children: React.ReactNode }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+      {children}
+    </svg>
+  );
+}
+
+/** What the learner uses in this step has a blue ring, as in the Outliner. */
+const ring = (on: boolean) => (on ? "rounded-[3px] ring-2 ring-accent-text" : "");
+
+function Box({ on }: { on: boolean }) {
+  return (
+    <>
+      <span aria-hidden className="grid size-4 shrink-0 place-items-center rounded-[3px] bg-field">
+        {on && <Mark><path d="M3.5 8.2l3 3 6-6.4" strokeWidth="1.8" /></Mark>}
+      </span>
+      <span className="sr-only">{on ? "on" : "off"}</span>
+    </>
+  );
+}
+
+/** The top row of a panel. A modifier and a constraint have small buttons in it. */
+function Header({ row, tools }: { row: PanelRow; tools: boolean }) {
+  return (
+    <div className={`flex h-6 items-center gap-1.5 px-2 ${row.inside ? "" : "font-semibold"}`}>
+      <Mark>{row.closed ? RIGHT : DOWN}</Mark>
+      {row.tick === undefined ? (
+        <span className="truncate">{row.header}</span>
+      ) : (
+        <span className={`flex items-center gap-1.5 px-0.5 ${ring(row.point === true)}`}>
+          <Box on={row.tick} />
+          {row.header}
+        </span>
+      )}
+      {tools && !row.inside && (
+        <span aria-hidden className="ml-auto flex items-center gap-1.5 text-muted">
+          {row.point === "cage" && <span className={`text-fg ${ring(true)}`}><Mark>{CAGE}</Mark></span>}
+          …
+          <span className={row.point === "menu" ? `text-fg ${ring(true)}` : ""}><Mark>{DOWN}</Mark></span>
+          <Mark>{CROSS}</Mark>
+        </span>
+      )}
+    </div>
+  );
+}
+
+const FIELD = "flex h-5 min-w-0 flex-1 items-center gap-1 rounded-[3px] bg-field px-1.5";
+
+/** The right half of a row: what can be clicked or typed in. */
+function Controls({ row }: { row: PanelRow }) {
+  return (
+    <>
+      {row.tick !== undefined && <Box on={row.tick} />}
+      {/* The numbers of a row that goes on in the next one stand under each other. */}
+      {row.tick === undefined && row.number !== undefined && row.name && <span className="w-4 shrink-0" />}
+      {row.name && <span className={row.number === undefined ? "" : "w-7 shrink-0 text-muted"}>{row.name}</span>}
+      {row.buttons?.map((name) => {
+        const on = row.on?.includes(name);
+        return (
+          <span key={name} className={`h-5 min-w-0 flex-auto truncate rounded-[3px] px-1 text-center ${on ? "bg-fg font-semibold text-bg" : "bg-field"} ${row.point === name ? "relative z-1 ring-2 ring-accent-text" : ""}`}>
+            {name}
+            {on && <span className="sr-only"> is on</span>}
+          </span>
+        );
+      })}
+      {row.number !== undefined && <span className={`${FIELD} justify-center`}>{row.number}</span>}
+      {row.menu !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.menu}</span><Mark>{DOWN}</Mark></span>}
+      {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object || <span className="sr-only">empty</span>}</span></span>}
+      {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone || <span className="sr-only">empty</span>}</span></span>}
+    </>
+  );
+}
+
+function Row({ row, tools }: { row: PanelRow; tools: boolean }) {
+  if (row.more) return <div className="h-4 text-center leading-3 text-muted"><span aria-hidden>…</span><span className="sr-only">More rows that this step does not need</span></div>;
+  if (row.header) return <Header row={row} tools={tools} />;
+  if (row.button) return <div className="px-3 py-0.5"><div className={`h-5 rounded-[3px] bg-field text-center ${ring(row.point === true)}`}>{row.button}</div></div>;
+  return (
+    <div className="flex h-6 items-center gap-2 pr-3 pl-2">
+      <span className="w-[36%] shrink-0 truncate text-right">{row.label}</span>
+      <span className={`flex min-w-0 flex-1 items-center gap-0.5 ${row.tick === undefined ? "" : "gap-1.5"}`}>
+        <span className={`flex min-w-0 items-center ${row.buttons ? "gap-px" : "gap-1.5"} ${row.tick !== undefined && row.number === undefined ? "pr-1" : "flex-1"} ${ring(row.point === true)}`}>
+          <Controls row={row} />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** One tab of the Properties editor, at the bottom right of the Blender window, as it is when the step is done. */
+export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
+  const tools = panel.tab !== "Bone";
+  return (
+    <figure className="mt-4 overflow-hidden rounded-sm bg-card text-sm">
+      <figcaption className="flex items-center gap-2 bg-head px-3 py-1 text-muted">
+        Properties
+        <span className={`flex items-center gap-1.5 px-1 text-fg ${ring(panel.point === true)}`}>
+          <Mark>{TABS[panel.tab]}</Mark>
+          {panel.tab}
+        </span>
+        {panel.before && <span className="ml-auto">before this step</span>}
+      </figcaption>
+      <div className="py-1">
+        {panel.rows.map((row, i) => (
+          <Row key={i} row={row} tools={tools} />
+        ))}
+      </div>
+    </figure>
+  );
+}

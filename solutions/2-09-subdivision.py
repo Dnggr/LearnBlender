@@ -23,6 +23,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import panels  # noqa: E402
 
 LESSON_ID = "2-09-subdivision"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -1068,7 +1069,7 @@ def main():
     common.save_starter(starter, [build_block()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_apply(lesson), *prove_keys(), *prove_facts(), time_checks(lesson)]
+    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_apply(lesson), *prove_keys(), *prove_facts(), panels.assert_panels(lesson, {"s4": build_sub1, "s5": build_sub2, "s15": build_log}), time_checks(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

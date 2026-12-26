@@ -1,0 +1,369 @@
+"""The rows of a tab of the Properties editor, read from the Blender that runs, for the `panel` of a step.
+
+Blender draws no panel without a window. Three things take the place of that:
+
+- Most tabs are drawn by Python scripts that come with Blender. They run here, on a layout that writes down what
+  it is told to draw. So the labels, their order and what is left out are the script's own.
+- The panel of a node group, as the new Array is one, lists the inputs of the group. The modifier says which show.
+- The panels of the older modifiers are drawn in C++. Their rows are copied into `DRAWN_IN_C` from the source of
+  5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc and MOD_shrinkwrap.cc).
+
+Every value is read from the property that the row belongs to.
+"""
+
+import sys
+from math import degrees, floor, log10
+from types import SimpleNamespace
+
+import bpy
+
+import common
+
+# The name that the mouse shows over a tab, and what its panels have as `bl_context`.
+TABS = {item.name: item.identifier.lower() for item in bpy.types.SpaceProperties.bl_rna.properties["context"].enum_items_static}
+
+XYZ = ("X", "Y", "Z")
+DRAWN_IN_C = {
+    "MIRROR": (
+        lambda out, mod: out.toggles("Axis", XYZ, mod.use_axis),
+        lambda out, mod: out.toggles("Bisect", XYZ, mod.use_bisect_axis),
+        lambda out, mod: out.toggles("Flip", XYZ, mod.use_bisect_flip_axis),
+        lambda out, mod: out.prop(mod, "mirror_object"),
+        lambda out, mod: out.prop(mod, "use_clip", text="Clipping"),
+        lambda out, mod: out.ticked_number("Merge", mod, "use_mirror_merge", "merge_threshold"),
+        lambda out, mod: out.prop(mod, "bisect_threshold", text="Bisect Distance"),
+        lambda out, mod: out.header("Data", inside=True, closed=True),
+    ),
+    "SUBSURF": (
+        lambda out, mod: out.toggles(None, *_choices(mod, "subdivision_type")),
+        lambda out, mod: out.prop(mod, "levels", text="Levels Viewport"),
+        lambda out, mod: out.prop(mod, "render_levels", text="Render"),
+        lambda out, mod: out.prop(mod, "show_only_control_edges"),
+        lambda out, mod: out.header("Advanced", inside=True, closed=True),
+    ),
+    # As it is with a Wrap Method that is not Project.
+    "SHRINKWRAP": (
+        lambda out, mod: out.prop(mod, "wrap_method"),
+        lambda out, mod: out.prop(mod, "wrap_mode"),
+        lambda out, mod: out.prop(mod, "target"),
+        lambda out, mod: out.prop(mod, "offset"),
+        lambda out, mod: out.prop(mod, "vertex_group"),
+    ),
+}
+# The scripts of the constraint panels are named after the C struct.
+CONSTRAINTS = {"DAMPED_TRACK": "bDampTrack", "LIMIT_ROTATION": "bRotLimit", "COPY_ROTATION": "bRotateLike", "IK": "bKinematic"}
+
+
+def _choices(owner, name: str) -> tuple:
+    """The names of an enum's items, and which of them is chosen."""
+    items = [item for item in owner.bl_rna.properties[name].enum_items if item.identifier]
+    return [item.name for item in items], [item.identifier == getattr(owner, name) for item in items]
+
+
+def number_text(prop, value: float) -> str:
+    """A number as its field shows it, by the rules of `but_build_drawstr_float` in interface.cc."""
+    if prop.type == "INT":
+        return str(value)
+    sign, amount = {
+        "NONE": ("", value),
+        "LENGTH": (" m", value),
+        "ROTATION": ("°", degrees(value)),
+    }[prop.unit]
+    if sign:
+        # A number with a unit has fewer places when it is large, and no zeros at its end.
+        whole = floor(log10(abs(amount))) + 1 if abs(amount) > 1e-9 else 0
+        places = min(6, max(0, (2 if prop.precision < 0 else prop.precision) - whole))
+        text = f"{amount:.{places}f}"
+        return (text.rstrip("0").rstrip(".") if places else text) + sign
+    if value == int(value) and prop.step >= 100 and prop.step % 100 == 0:
+        return str(int(value))
+    places = prop.precision if prop.precision >= 0 else 3 if prop.hard_max < 10.001 else 2
+    if 0 < abs(value) < 10**-places:
+        common.fail(f"{prop.name} is {value}: Blender shows more places for so small a number, which is not worked out here")
+    return f"{value:.{places}f}"
+
+
+class Layout:
+    """What a script gets for the layout of its panel. It writes down one dict for each row, as a step's `panel` has them.
+
+    `label` is in the left half of the panel and `name` in the right half, beside a box or before a number.
+    """
+
+    def __init__(self, rows: list, outer: "Layout | None" = None, across: bool = False, heading: str = ""):
+        self.rows, self._outer, self._across, self._heading, self._now = rows, outer, across, heading, None
+
+    def row(self, align=False, heading="", **_rest):
+        return Layout(self.rows, self, True, heading)
+
+    def column(self, align=False, heading="", **_rest):
+        return Layout(self.rows, self, False, heading)
+
+    def split(self, **_rest):
+        return Layout(self.rows, self, True)
+
+    def box(self):
+        return Layout(self.rows, self)
+
+    column_flow = grid_flow = lambda self, **_rest: Layout(self.rows, self)
+
+    def _around(self):
+        layout = self
+        while layout is not None:
+            yield layout
+            layout = layout._outer
+
+    def _add(self, label: str | None, **part):
+        """One control: a row of its own, or more of the row that it stands in."""
+        line = next((layout for layout in self._around() if layout._across), None)
+        if line and line._now is not None:
+            if label:
+                part["name"] = label
+            if "buttons" in part and "buttons" in line._now:
+                line._now["buttons"] += part["buttons"]
+                line._now["on"] += part["on"]
+                return
+            if not part.keys() & line._now.keys():
+                line._now.update(part)
+                return
+            label = None
+        titled = next((layout for layout in self._around() if layout._heading), None)
+        if titled and not label:
+            label, titled._heading = titled._heading, ""
+        row = {**({"label": label} if label else {}), **part}
+        self.rows.append(row)
+        if line:
+            line._now = row
+
+    def prop(self, owner, name, text=None, icon="NONE", expand=False, toggle=False, **_rest):
+        prop = owner.bl_rna.properties[name]
+        value = getattr(owner, name)
+        label = prop.name if text is None else text
+        if icon != "NONE" and not label:
+            return  # only a small icon at the end of a row
+        self.value(label, prop, value, *(_choices(owner, name) if prop.type == "ENUM" else ()), expand=expand, toggle=toggle)
+
+    def value(self, label, prop, value, names=(), chosen=(), expand=False, toggle=False):
+        if prop.type == "BOOLEAN" and toggle:
+            self._add(None, buttons=[label], on=[label] if value else [])
+        elif prop.type == "BOOLEAN":
+            self._add(None, tick=value, **({"name": label} if label else {}))
+        elif prop.type == "ENUM" and expand:
+            self.toggles(label, names, chosen)
+        elif prop.type == "ENUM":
+            self._add(label, menu=names[list(chosen).index(True)])
+        elif prop.type == "POINTER":
+            self._add(label, object=value.name if value else "")
+        elif prop.type == "STRING":
+            self._add(label, text=value)
+        elif getattr(prop, "is_array", False):
+            for index, (letter, part) in enumerate(zip("XYZ", value)):
+                self._add(f"{label} {letter}" if index == 0 else letter, number=number_text(prop, part))
+        else:
+            self._add(label, number=number_text(prop, value))
+
+    def toggles(self, label, names, chosen):
+        self._add(label, buttons=list(names), on=[name for name, on in zip(names, chosen) if on])
+
+    def ticked_number(self, label, owner, box, number):
+        line = self.row(heading=label)
+        line.prop(owner, box, text="")
+        line.prop(owner, number, text="")
+
+    def prop_search(self, owner, name, _place, collection, text=None, **_rest):
+        label = owner.bl_rna.properties[name].name if text is None else text
+        self._add(label, **{"bone" if collection == "bones" else "text": getattr(owner, name)})
+
+    def header(self, title, inside=False, closed=False, tick=None):
+        self.rows.append({"header": title, **({"inside": True} if inside else {}), **({"closed": True} if closed else {}), **({} if tick is None else {"tick": tick})})
+
+    def operator(self, _name, text=None, **_rest):
+        if text:
+            self._add(None, button=text)
+        return SimpleNamespace()
+
+    operator_menu_enum = lambda self, _name, _prop, text="", **_rest: self._add(None, button=text)
+
+    def label(self, text="", **_rest):
+        if text:
+            self._add(None, other=text)
+
+    def __getattr__(self, name):
+        if name.startswith("_"):
+            raise AttributeError(name)
+        if name.startswith(("template_", "menu")):
+            return lambda *_args, **_rest: self._add(None, other=name)
+        # Spaces, dots for keyframes and what a layout is set to change no row.
+        return lambda *_args, **_rest: None
+
+
+class _Seen(SimpleNamespace):
+    """The context that a script gets. What was not given is None."""
+
+    def __getattr__(self, name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        return None
+
+
+def _draw(panel, seen, rows, method="draw", **more):
+    """Run one of a panel's own functions, with everything the panel has to help it."""
+    helpers = {name: item for base in reversed(panel.__mro__) if base.__module__ != "builtins" for name, item in vars(base).items() if callable(item) or isinstance(item, (staticmethod, classmethod))}
+    helpers = {name: item for name, item in helpers.items() if not name.startswith("__")}
+    getattr(type("Panel", (), {**helpers, "bl_space_type": "PROPERTIES", "layout": Layout(rows), **more})(), method)(seen)
+
+
+def _modifiers(obj, rows):
+    _draw(bpy.types.DATA_PT_modifiers, _Seen(object=obj), rows)
+    del rows[1:]  # Add Modifier. What comes under it is drawn in C++.
+    for modifier in obj.modifiers:
+        layout = Layout(rows)
+        layout.header(modifier.name)
+        if modifier.type == "NODES":
+            _inputs(layout, modifier)
+        elif modifier.type in DRAWN_IN_C:
+            for add in DRAWN_IN_C[modifier.type]:
+                add(layout, modifier)
+        else:
+            common.fail(f"the rows of a {modifier.type} modifier are not known here")
+
+
+def _inputs(layout, modifier):
+    """The inputs of a node group, as node_caller_ui.cc and geometry_nodes_caller_ui.cc draw them: in the group's order, without those that do nothing now."""
+    if modifier.show_group_selector:
+        layout._add(None, other="node group")
+    for item in modifier.node_group.interface.items_tree:
+        if item.item_type == "PANEL":
+            sockets = [part for part in item.interface_items if part.item_type == "SOCKET"]
+            if any(modifier.is_input_visible(part.identifier) for part in sockets):
+                box = next((part for part in sockets if part.is_panel_toggle), None)
+                tick = getattr(modifier.properties.inputs, box.identifier).value if box else None
+                # They start closed, and no lesson opens one.
+                layout.header(item.name, inside=True, closed=True, tick=tick)
+            continue
+        if item.in_out != "INPUT" or item.parent.index != -1 or item.hide_in_modifier or not hasattr(getattr(modifier.properties.inputs, item.identifier), "value"):
+            continue
+        if not modifier.is_input_visible(item.identifier):
+            continue
+        field = getattr(modifier.properties.inputs, item.identifier)
+        prop = field.bl_rna.properties["value"]
+        if prop.type == "ENUM":
+            names, chosen = _choices(field, "value")
+            layout.value(item.name, prop, field.value, names, chosen, expand=item.menu_expanded)
+        else:
+            layout.value(item.name, prop, field.value)
+    if modifier.show_manage_panel:
+        layout.header("Manage", inside=True, closed=True)
+
+
+def _bone_constraints(bone, rows):
+    _draw(bpy.types.BONE_PT_constraints, _Seen(pose_bone=bone), rows)
+    del rows[1:]
+    for constraint in bone.constraints:
+        Layout(rows).header(constraint.name)
+        _draw(getattr(bpy.types, f"BONE_PT_{CONSTRAINTS[constraint.type]}Constraint"), _Seen(object=bone.id_data, pose_bone=bone), rows, custom_data=constraint)
+
+
+def _place(panel) -> tuple:
+    """Where a panel stands among those of its tab: by its number, then in the order that its script registers them."""
+    classes = getattr(sys.modules[panel.__module__], "classes", ())
+    return getattr(panel, "bl_order", 0), classes.index(panel) if panel in classes else len(classes)
+
+
+def _scripted(tab, open_panels, rows):
+    """A tab whose panels are all scripts."""
+    obj, scene = bpy.context.object, bpy.context.scene
+    data = obj.data if obj else None
+    bones = data.edit_bones if obj and obj.type == "ARMATURE" and obj.mode == "EDIT" else None
+    seen = _Seen(
+        scene=scene,
+        engine=scene.render.engine,
+        object=obj,
+        armature=data if obj and obj.type == "ARMATURE" else None,
+        edit_bone=bones.active if bones else None,
+        bone=data.bones.active if obj and obj.type == "ARMATURE" and not bones else None,
+    )
+    panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES" and getattr(panel, "bl_context", "") == TABS[tab]), key=_place)
+
+    def shows(panel):
+        return seen.engine in getattr(panel, "COMPAT_ENGINES", {seen.engine}) and (not hasattr(panel, "poll") or panel.poll(seen))
+
+    def add(parent, inside):
+        for panel in panels:
+            if getattr(panel, "bl_parent_id", "") != parent or not shows(panel):
+                continue
+            options = getattr(panel, "bl_options", set())
+            if "HIDE_HEADER" in options:
+                rows.append({"other": panel.__name__})
+                continue
+            closed = panel.bl_label not in open_panels if "DEFAULT_CLOSED" in options else False
+            head = []
+            if hasattr(panel, "draw_header"):
+                _draw(panel, seen, head, "draw_header")
+            Layout(rows).header(panel.bl_label, inside, closed, next((row["tick"] for row in head if "tick" in row), None))
+            if not closed:
+                _draw(panel, seen, rows)
+                add(panel.__name__, True)
+
+    add("", False)
+
+
+def rows_of(tab: str, open_panels=()) -> list[dict]:
+    """The rows of a tab for the active object or bone. `open_panels` are the ones the learner opened, among those that start closed."""
+    rows = []
+    if tab == "Modifiers":
+        _modifiers(bpy.context.object, rows)
+    elif tab == "Bone Constraints":
+        _bone_constraints(bpy.context.object.pose.bones[bpy.context.object.data.bones.active.name], rows)
+    else:
+        _scripted(tab, open_panels, rows)
+    return rows
+
+
+def assert_panel(step: dict, what: str = "it") -> int:
+    """A step with a `panel` must show rows that Blender has now, in its order. Returns how many rows.
+
+    A row `more` must stand wherever rows are left out, and nowhere else. What is above the first panel that the
+    step shows, and under its last one, is not part of the picture. Which panels are open belongs to the window, so
+    the step says that.
+    """
+    said = step.get("panel")
+    if said is None:
+        return 0
+    if said["tab"] not in TABS:
+        common.fail(f"{what} shows the tab {said['tab']}. Blender has {', '.join(TABS)}")
+    rows = [{key: value for key, value in row.items() if key != "point"} for row in said["rows"]]
+    found = rows_of(said["tab"], [row["header"] for row in rows if "header" in row and not row.get("closed")])
+    for row in said["rows"]:
+        if row.get("point") == "cage" and not bpy.context.object.modifiers[row["header"]].show_on_cage:
+            common.fail(f"{what} points at On Cage, and it is off in Blender")
+    listed = "\n  ".join(map(str, found))
+    at, more = None, False
+    for row in rows:
+        if row == {"more": True}:
+            more = True
+            continue
+        start = at or 0
+        if row not in found[start:]:
+            common.fail(f"{what} shows the row {row}. In Blender the tab {said['tab']} has\n  {listed}")
+        place = found.index(row, start)
+        if at is not None and more != (place > at):
+            common.fail(f"{what} {'has a sign for more rows' if more else 'leaves out rows without a sign'} before {row}. In Blender the tab {said['tab']} has\n  {listed}")
+        at, more = place + 1, False
+    rest = found[at:]
+    end = next((index for index, row in enumerate(rest) if "header" in row and not row.get("inside")), len(rest))
+    # Only a button, such as Add Modifier, is a picture of the tab and not of a panel.
+    if any("header" in row for row in rows) and more != (end > 0):
+        common.fail(f"{what} {'has a sign for more rows' if more else 'leaves out rows without a sign'} at its end. In Blender the tab {said['tab']} has\n  {listed}")
+    return len(rows)
+
+
+def assert_panels(lesson: dict, scenes: dict) -> str:
+    """Every step with a `panel` against the scene that `scenes` makes for it. The scene of a step with `before` is the one before it."""
+    shown = {step["id"]: step for step in lesson["steps"] if "panel" in step}
+    if shown.keys() != scenes.keys():
+        common.fail(f"the steps {sorted(shown)} show a panel, and there is a scene for {sorted(scenes)}")
+    count = 0
+    for key, build in scenes.items():
+        build()
+        count += assert_panel(shown[key], f"step {key}")
+    return f"{len(shown)} steps show a panel of the Properties editor, and its {count} rows are Blender's"

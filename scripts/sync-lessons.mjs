@@ -108,6 +108,48 @@ function nodeProblems(picture, where) {
   return problems;
 }
 
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone"];
+/** What a row of a panel can hold, and what may stand beside it. */
+const PANEL_ROWS = {
+  header: ["inside", "closed", "tick"],
+  button: [],
+  more: [],
+  buttons: ["label", "on"],
+  menu: ["label"],
+  object: ["label"],
+  bone: ["label"],
+  number: ["label", "name", "tick"],
+  tick: ["label", "name"],
+};
+
+/** The problems in a panel of the Properties editor. That it is what Blender has is proven by the solution script. */
+function panelProblems(panel, where) {
+  if (!Array.isArray(panel?.rows) || panel.rows.length === 0) return [`${where}panel needs a tab and a list of rows`];
+  const problems = [];
+  if (!PANEL_TABS.includes(panel.tab)) problems.push(`${where}panel.tab must be one of: ${PANEL_TABS.join(", ")}`);
+  for (const key of ["point", "before"]) if (panel[key] !== undefined && panel[key] !== true) problems.push(`${where}panel.${key} must be true or left out`);
+  for (const key of Object.keys(panel)) if (!["tab", "point", "before", "rows"].includes(key)) problems.push(`${where}panel has a ${key}, which no panel has`);
+  panel.rows.forEach((row, index) => {
+    const line = `${where}panel.rows[${index}]`;
+    const kind = Object.keys(PANEL_ROWS).find((key) => row?.[key] !== undefined);
+    if (!kind) return problems.push(`${line} must have one of: ${Object.keys(PANEL_ROWS).join(", ")}`);
+    for (const key of Object.keys(row)) if (![kind, "point", ...PANEL_ROWS[kind]].includes(key)) problems.push(`${line} has ${kind} and also ${key}`);
+    for (const key of ["header", "button", "label", "name", "menu", "number"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
+    // A field for an object or a bone can be empty.
+    for (const key of ["object", "bone"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
+    for (const key of ["more", "inside", "closed"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
+    if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
+    // The title of a modifier or a constraint has small buttons in it. Another title has only its box.
+    const small = kind === "header" && !row.inside && panel.tab !== "Bone";
+    const points = kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined ? [true] : small ? ["menu", "cage"] : [];
+    if (row.point !== undefined && !points.includes(row.point)) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
+    if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);
+  });
+  if (!panel.point && !panel.rows.some((row) => row?.point)) problems.push(`${where}panel points at nothing`);
+  return problems;
+}
+
 /** The problems in the actions that make a part. `validateLessonBuild` checks the shapes and groups they name. */
 function makeProblems(make) {
   if (!Array.isArray(make) || make.length < 1 || make.length > MAX_ACTIONS) {
@@ -220,6 +262,7 @@ export function validateLesson(lesson) {
     optionalRender(step?.render, `${where}render`);
     if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
     if (step?.nodes !== undefined) problems.push(...nodeProblems(step.nodes, where));
+    if (step?.panel !== undefined) problems.push(...panelProblems(step.panel, where));
     optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
