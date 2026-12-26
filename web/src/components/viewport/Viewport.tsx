@@ -321,6 +321,7 @@ export default function Viewport({
         {ready &&
           hotspots.map((h, i) => {
             const selected = h.id === selectedId;
+            const number = numbers?.[h.id] ?? i + 1;
             return (
               <button
                 key={h.id}
@@ -330,13 +331,13 @@ export default function Viewport({
                 }}
                 id={dotId(h.id)}
                 type="button"
-                aria-label={h.label}
+                aria-label={`${number}: ${h.label}`}
                 aria-pressed={selected}
                 onClick={() => onSelect(h.id)}
                 className={`group absolute top-0 left-0 grid size-[44px] place-items-center rounded-full select-none [-webkit-touch-callout:none] ${animated ? "invisible" : "data-behind:opacity-35"} ${selected ? "z-10" : ""}`}
               >
                 <span className={`grid place-items-center rounded-full leading-none font-bold text-black tabular-nums transition-[width,height,background-color] duration-200 ${markLook(selected, h.step === place)}`}>
-                  {numbers?.[h.id] ?? i + 1}
+                  {number}
                 </span>
               </button>
             );

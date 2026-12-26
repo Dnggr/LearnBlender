@@ -662,3 +662,4 @@ Tested:
 - Level 2 has one action a step as well, and no step has more than 56 words. `solutions/replay.py` now also presses the keys that a text names without a number, so ten of the eleven lessons are played from their own texts.
 - All texts for the learner use US spelling now, as Blender does: gray, toward and "period key" on the numpad. A lesson number such as 1-02 is no longer cut in two at the end of a line.
 - The view in a lesson keeps its place when the window changes size, also after it was slid to the side.
+- An accessibility scan (axe) of all pages and six lessons found two small things: a number on the model now says its number to a screen reader, and orange names in the Outliner stand out a little more.

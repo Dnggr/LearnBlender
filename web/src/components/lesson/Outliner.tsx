@@ -30,7 +30,7 @@ export const ring = (on: boolean) => (on ? "rounded-[3px] ring-2 ring-accent-tex
 function Row({ row, hasMore, off }: { row: OutlinerRow; hasMore: boolean; off: boolean }) {
   const states = [row.kind, row.active ? "selected last" : row.selected && "selected", row.folded && "folded", row.hidden === "eye" && "eye closed", row.hidden === "tick" && "no tick"];
   return (
-    <li className={`flex h-6 items-center gap-1.5 pr-2 even:bg-white/[0.03] ${row.active ? "bg-white/15!" : row.selected ? "bg-white/10!" : ""}`} style={{ paddingLeft: `${0.5 + row.depth * 1.1}rem` }}>
+    <li className={`flex h-6 items-center gap-1.5 pr-2 even:bg-white/[0.03] ${row.active ? "bg-white/[0.13]!" : row.selected ? "bg-white/10!" : ""}`} style={{ paddingLeft: `${0.5 + row.depth * 1.1}rem` }}>
       <span className={ring(row.point === "arrow")}>
         <Mark className={row.kind === "collection" && !row.folded ? "rotate-90" : ""}>{hasMore && <path d="M6 4.5L9.5 8 6 11.5" />}</Mark>
       </span>
