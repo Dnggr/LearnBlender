@@ -349,7 +349,7 @@
           "active": "small"
         },
         {
-          "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
+          "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you see only its orange outline.",
           "keys": [
             "Shift + A",
             "Mesh",

@@ -475,7 +475,7 @@
       "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
     }
   ],
-  "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
+  "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. The new file has closed the sidebar, so press N again. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
   "exerciseModel": "pillar",
   "starter": "starter.blend",
   "checks": [

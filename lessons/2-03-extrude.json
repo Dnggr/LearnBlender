@@ -260,7 +260,7 @@
       "fix": "In Object Mode, click the old bench and press Delete. Then click the new one, press F2 and name it Bench."
     }
   ],
-  "exercise": "Now build a bench, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the slab. Load a fresh starter slab. The slab is the seat.\n- Give it four legs, 0.7 m long.\n- Give it a backrest along one long edge, 0.6 m tall.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Bench.",
+  "exercise": "Now build a bench, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the slab. The new file has closed the sidebar, so press N again. Load a fresh starter slab. The slab is the seat.\n- Give it four legs, 0.7 m long.\n- Give it a backrest along one long edge, 0.6 m tall.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Bench.",
   "exerciseModel": "bench",
   "starter": "starter.blend",
   "checks": [
