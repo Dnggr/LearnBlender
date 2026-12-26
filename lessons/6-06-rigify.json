@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off. Choose Edit > Preferences and click Add-ons. Type Rigify in the search field and tick it. Then close the window.",
+      "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off:\n- Choose Edit > Preferences and click Add-ons.\n- Type Rigify in the search field and tick it.\n- Close the window.",
       "menu": "Edit > Preferences",
       "model": "body",
       "mode": "object",
@@ -106,7 +106,7 @@
     },
     {
       "id": "s9",
-      "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab. Head is the lower ball of this bone, and Tail is the upper one. At Head, type 0, 0 and 0.95. At Tail, type 0, 0 and 1.08.",
+      "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab:\n- At Head, the lower ball, type 0, 0 and 0.95.\n- At Tail, the upper ball, type 0, 0 and 1.08.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "low",
@@ -117,7 +117,7 @@
     },
     {
       "id": "s10",
-      "text": "The next bone starts where the last one ends, so it needs only its Tail. Click spine.001 and type 0, 0 and 1.24. Click spine.002 and type 0, 0 and 1.34. Click spine.003 and type 0, 0 and 1.44.",
+      "text": "The next bone starts where the last one ends, so it needs only its Tail:\n- Click spine.001 and type 0, 0 and 1.24.\n- Click spine.002 and type 0, 0 and 1.34.\n- Click spine.003 and type 0, 0 and 1.44.",
       "model": "back",
       "mode": "edit",
       "select": ["spine_003", "spine_002_tip"],
@@ -126,7 +126,7 @@
     },
     {
       "id": "s11",
-      "text": "Click spine.004, the neck. It does not hang on the bone below it, so it needs both ends. At Head, type 0, 0 and 1.44. At Tail, type 0, 0 and 1.49.",
+      "text": "Click spine.004, the neck. It does not hang on the bone below it, so it needs both ends:\n- At Head, type 0, 0 and 1.44.\n- At Tail, type 0, 0 and 1.49.",
       "model": "neck",
       "mode": "edit",
       "select": ["spine_004"],
@@ -135,7 +135,7 @@
     },
     {
       "id": "s12",
-      "text": "Click spine.005. At Tail, type 0, 0 and 1.54. Click spine.006, the head. At Tail, type 0, 0 and 1.75.",
+      "text": "The head needs only Tails again:\n- Click spine.005 and type 0, 0 and 1.54.\n- Click spine.006 and type 0, 0 and 1.75.",
       "model": "head",
       "mode": "edit",
       "select": ["spine_006", "spine_005_tip"],
@@ -144,7 +144,7 @@
     },
     {
       "id": "s13",
-      "text": "Now the arm on the right side of the picture. It is the left arm of the fighter. Click shoulder.L. At Head, type 0.03, 0 and 1.44. At Tail, type 0.2, 0 and 1.43.",
+      "text": "Now the arm on the right side of the picture. It is the left arm of the fighter. Click shoulder.L.\n- At Head, type 0.03, 0 and 1.44.\n- At Tail, type 0.2, 0 and 1.43.",
       "model": "shoulder",
       "mode": "edit",
       "select": ["shoulder_l"],
@@ -153,7 +153,7 @@
     },
     {
       "id": "s14",
-      "text": "Click upper_arm.L. At Head, type 0.22, 0 and 1.42. At Tail, type 0.44, 0.02 and 1.24. So the elbow is a little to the back. Rigify sees from this bend how a joint works.",
+      "text": "Click upper_arm.L.\n- At Head, type 0.22, 0 and 1.42.\n- At Tail, type 0.44, 0.02 and 1.24.\nSo the elbow is a little to the back. Rigify sees from this bend how a joint works.",
       "model": "upper",
       "mode": "edit",
       "select": ["upper_arm_l"],
@@ -162,7 +162,7 @@
     },
     {
       "id": "s15",
-      "text": "Click forearm.L. At Tail, type 0.61, 0 and 1.1. Click hand.L. At Tail, type 0.75, 0 and 0.98.",
+      "text": "The rest of the arm needs only Tails:\n- Click forearm.L and type 0.61, 0 and 1.1.\n- Click hand.L and type 0.75, 0 and 0.98.",
       "model": "arm",
       "mode": "edit",
       "select": ["hand_l", "forearm_l_tip"],
@@ -171,7 +171,7 @@
     },
     {
       "id": "s16",
-      "text": "Now the left leg. Click thigh.L. At Head, type 0.09, 0 and 0.9. At Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front.",
+      "text": "Now the left leg. Click thigh.L.\n- At Head, type 0.09, 0 and 0.9.\n- At Tail, type 0.09, -0.02 and 0.52.\nSo the knee is a little to the front.",
       "model": "thigh",
       "mode": "edit",
       "select": ["thigh_l"],
@@ -189,7 +189,7 @@
     },
     {
       "id": "s18",
-      "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Click foot.L. At Tail, type 0.1, -0.12 and 0.03. Click toe.L. At Tail, type 0.11, -0.21 and 0.03.",
+      "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Then type the Tails:\n- Click foot.L and type 0.1, -0.12 and 0.03.\n- Click toe.L and type 0.11, -0.21 and 0.03.",
       "model": "toe",
       "mode": "edit",
       "select": ["toe_l", "foot_l_tip"],
@@ -197,7 +197,7 @@
     },
     {
       "id": "s19",
-      "text": "Click heel.02.L, the small bone on the floor under the heel. At Head, type 0.04, 0.07 and 0. At Tail, type 0.14, 0.07 and 0. Now every joint is in its place.",
+      "text": "Click heel.02.L, the small bone on the floor under the heel.\n- At Head, type 0.04, 0.07 and 0.\n- At Tail, type 0.14, 0.07 and 0.\nNow every joint is in its place.",
       "model": "fit",
       "mode": "edit",
       "select": ["heel_02_l"],
@@ -226,7 +226,7 @@
     },
     {
       "id": "s21",
-      "text": "Press Generate Rig. After a moment there is a second armature with the name rig. It has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
+      "text": "Press Generate Rig. After a moment there is a second armature with the name rig.\nIt has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
       "model": "both",
       "mode": "object",
       "select": ["rig"],
@@ -267,7 +267,7 @@
     },
     {
       "id": "s24",
-      "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N. Turn off each (FK) and each (Tweak). Now it looks like the picture, with a few small handles more. A box or a ring is one control for a hand, a foot or the body.",
+      "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each is a control for a hand, a foot or the body.",
       "key": "Ctrl + Tab",
       "model": "rig",
       "mode": "pose",
@@ -326,7 +326,7 @@
     },
     {
       "id": "s30",
-      "text": "Click the box around the belly: torso. Press G, then Z, type -0.14 and press Enter. The body goes down, and both feet stay where they are. torso moves everything but the hands and feet. root is the large ring on the floor: it moves the whole fighter.",
+      "text": "Click the box around the belly: torso. Press G, then Z, type -0.14 and press Enter. The body goes down, and both feet stay where they are.\ntorso moves everything but the hands and feet. root, the large ring on the floor, moves the whole fighter.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "crouch",

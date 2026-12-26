@@ -144,6 +144,13 @@ def prove_steps(lesson):
     def along(axis):
         return lambda edge: abs((edge.verts[0].co - edge.verts[1].co)[axis]) > 0.1
 
+    def lines(count, axis):
+        """Ctrl + R. A window goes back to vertex select when the slide ends. See `cut`."""
+        def made():
+            cut(count, along(axis))
+            bpy.ops.mesh.select_mode(type="VERT")
+        return made
+
     def click(test):
         def clicked():
             bpy.context.object.update_from_editmode()
@@ -173,7 +180,7 @@ def prove_steps(lesson):
         bpy.ops.object.subdivision_set(level=2, relative=False)
 
     replay.step(1, name).step(2, lambda: bpy.ops.object.mode_set(mode="EDIT"))
-    replay.step(3, lambda: cut(3, along(0))).step(4, lambda: cut(2, along(2)))
+    replay.step(3, lines(3, 0)).step(4, lines(2, 2))
     replay.step(5, finger(0, 1, 2, 3)).step(6, inset={"use_individual": True}).step(7, finger(0)).step(8, finger(2))
     replay.step(9, finger(0, 1, 2, 3)).step(10).step(11, finger(0)).step(12, finger(3))
     replay.step(13, finger(0, 1, 2, 3), pivot("INDIVIDUAL_ORIGINS"))

@@ -157,7 +157,7 @@ def by_hand(lesson):
     walk.step("type the name Knee Pole.L")
     bpy.ops.armature.parent_clear(type="CLEAR")
     bones.grab("Y", -0.4)
-    walk.step("Alt + P", "Clear Parent", "then Y, type -0.4 ")
+    walk.step("Alt + P", "Clear Parent", "G, Y, -0.4 and Enter")
     rig.data.edit_bones.active.use_deform = False
     walk.step("turn off Deform")
     bones.tab("POSE")
@@ -168,12 +168,12 @@ def by_hand(lesson):
     bones.click_bone(rig, "Foot IK.L")
     bones.grab("Z", UP[0][1][2])
     bones.grab("Y", UP[0][1][1])
-    walk.step(f"then Z, type {UP[0][1][2]} ", f"then Y, type {UP[0][1][1]} ")
+    walk.step(f"G, Z, {UP[0][1][2]} and Enter", f"G, Y, {UP[0][1][1]} and Enter")
     bones.click_bone(rig, "Lower Leg.L")
     reach.chain_count = 2
     walk.step("Set it to 2")
     reach.pole_target, reach.pole_subtarget = rig, "Knee Pole.L"
-    walk.step("set Pole Target to Rig, and Bone below it to Knee Pole.L")
+    walk.step("Set Pole Target to Rig", "Set the Bone below it to Knee Pole.L")
     reach.pole_angle = math.radians(-90)
     walk.step("set Pole Angle to -90")
     bones.click_bone(rig, "Knee Pole.L")

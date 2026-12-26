@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Every character starts with boxes. A blockout answers the big questions first: how high, how wide, how long are the legs? In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder of 1.8 m. From one rung to the next is one head. A grown person is seven and a half heads high.",
+      "text": "Every character starts with boxes. This blockout answers the big questions first: how high, how wide, how long are the legs?\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder: from rung to rung is one head. A person is seven and a half heads high.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "guide",
@@ -43,7 +43,7 @@
     },
     {
       "id": "s4",
-      "text": "Press Tab for Edit Mode. Press S, type 0.12 and press Enter. The cube is one head high now. Press S, then X, type 0.8 and press Enter.",
+      "text": "Press Tab for Edit Mode. Then make the cube one head high, and a little narrower:\n- Press S, 0.12 and Enter.\n- Press S, X, 0.8 and Enter.",
       "key": "Tab, S",
       "model": "small_cube",
       "mode": "edit",
@@ -63,7 +63,7 @@
     },
     {
       "id": "s6",
-      "text": "Press 3 for face select. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Click the lower face of the head.",
+      "text": "Press 3 for face select. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick the lower face of the head.",
       "key": "3, Ctrl + Numpad 7",
       "menu": "View > Viewpoint > Bottom",
       "model": "cube",
@@ -75,7 +75,7 @@
     },
     {
       "id": "s7",
-      "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Press S, type 0.8 and press Enter. A head is narrower at the jaw. One such change already turns a box into a body part.",
+      "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nPress S, type 0.8 and press Enter. A head is narrower at the jaw. One such change already turns a box into a body part.",
       "key": "Numpad 1, S",
       "menu": "View > Viewpoint > Front",
       "model": "head",
@@ -87,7 +87,7 @@
     },
     {
       "id": "s8",
-      "text": "Next, the chest. Stay in Edit Mode and press Shift + A, then Cube. The new cube is part of the same object. Press S, type 0.2 and press Enter. Press S, then Y, type 0.6 and press Enter.",
+      "text": "Next, the chest. Stay in Edit Mode, so that the new cube is part of the same object:\n- Press Shift + A, then Cube.\n- Press S, 0.2 and Enter.\n- Press S, Y, 0.6 and Enter.",
       "key": "Shift + A",
       "menu": "Add > Cube",
       "model": "torso_new",
@@ -99,7 +99,7 @@
     },
     {
       "id": "s9",
-      "text": "Press S, then Z, type 1.05 and press Enter. Press G, then Z, type 1.25 and press Enter.",
+      "text": "Give the chest its height, and put it under the head:\n- Press S, Z, 1.05 and Enter.\n- Press G, Z, 1.25 and Enter.",
       "key": "S, Z, G, Z",
       "model": "torso_plain",
       "mode": "edit",
@@ -110,7 +110,7 @@
     },
     {
       "id": "s10",
-      "text": "Press Ctrl + Numpad 7 and click the lower face of the chest. Press S, type 0.75 and press Enter. Press Numpad 1. The shoulders are wide and the waist is thin. This one line tells more about a character than the whole face. Turn it around, and the hero becomes a baker.",
+      "text": "Press Ctrl + Numpad 7 and click the lower face of the chest. Press S, type 0.75 and press Enter. Then press Numpad 1.\nWide shoulders and a thin waist say more about a hero than the whole face. Turn it around, and the hero becomes a baker.",
       "key": "Ctrl + Numpad 7, S",
       "model": "torso",
       "mode": "edit",
@@ -121,7 +121,7 @@
     },
     {
       "id": "s11",
-      "text": "Now the hips. Press Shift + A, then Cube. Press S, type 0.16 and press Enter. Press S, then Y, type 0.7 and press Enter.",
+      "text": "Now the hips:\n- Press Shift + A, then Cube.\n- Press S, 0.16 and Enter.\n- Press S, Y, 0.7 and Enter.",
       "key": "Shift + A",
       "menu": "Add > Cube",
       "model": "pelvis_new",
@@ -133,7 +133,7 @@
     },
     {
       "id": "s12",
-      "text": "Press S, then Z, type 0.55 and press Enter. Press G, then Z, type 0.94 and press Enter.",
+      "text": "Give the hips their height, and put them under the chest:\n- Press S, Z, 0.55 and Enter.\n- Press G, Z, 0.94 and Enter.",
       "key": "S, Z, G, Z",
       "model": "hips",
       "mode": "edit",
@@ -144,7 +144,7 @@
     },
     {
       "id": "s13",
-      "text": "The neck. Press Shift + A, then Cube. Press S, type 0.05 and press Enter. Press G, then Z, type 1.51 and press Enter.",
+      "text": "The neck:\n- Press Shift + A, then Cube.\n- Press S, 0.05 and Enter.\n- Press G, Z, 1.51 and Enter.",
       "key": "Shift + A",
       "menu": "Add > Cube",
       "model": "middle",
@@ -156,7 +156,7 @@
     },
     {
       "id": "s14",
-      "text": "The right leg. Press Shift + A, then Cube. Press S, type 0.08 and press Enter. Press S, then Z, type 2.5 and press Enter.",
+      "text": "The right leg:\n- Press Shift + A, then Cube.\n- Press S, 0.08 and Enter.\n- Press S, Z, 2.5 and Enter.",
       "key": "Shift + A",
       "menu": "Add > Cube",
       "model": "thigh_new",
@@ -168,7 +168,7 @@
     },
     {
       "id": "s15",
-      "text": "Press G, then X, type 0.1 and press Enter. Press G, then Z, type 0.65 and press Enter. Now the hips are at half of the height. Beginners make legs too short, almost always.",
+      "text": "Put the leg under the hips:\n- Press G, X, 0.1 and Enter.\n- Press G, Z, 0.65 and Enter.\nNow the hips are at half of the height. Beginners make legs too short, almost always.",
       "key": "G, X, G, Z",
       "model": "thigh_plain",
       "mode": "edit",
@@ -190,7 +190,7 @@
     },
     {
       "id": "s17",
-      "text": "The lower leg is a copy. Hold the mouse over the upper leg and press L. L selects one whole part. Press Shift + D, then Z, type -0.385 and press Enter.",
+      "text": "The lower leg is a copy:\n- Hold the mouse over the upper leg and press L. L selects one whole part.\n- Press Shift + D, Z, -0.385 and Enter.",
       "key": "L, Shift + D",
       "menu": "Mesh > Duplicate",
       "model": "shin_copy",
@@ -213,7 +213,7 @@
     },
     {
       "id": "s19",
-      "text": "The foot. Press Shift + A, then Cube. Press S, type 0.055 and press Enter. Press S, then Y, type 2.5 and press Enter.",
+      "text": "The foot:\n- Press Shift + A, then Cube.\n- Press S, 0.055 and Enter.\n- Press S, Y, 2.5 and Enter.",
       "key": "Shift + A",
       "menu": "Add > Cube",
       "model": "foot_new",
@@ -224,7 +224,7 @@
     },
     {
       "id": "s20",
-      "text": "Press G, then X, type 0.1 and press Enter. Press G, then Y, type -0.05 and press Enter. Press G, then Z, type 0.055 and press Enter. The foot is longer in front of the leg than behind it. It is about as long as the head is high.",
+      "text": "Put the foot under the leg:\n- Press G, X, 0.1 and Enter.\n- Press G, Y, -0.05 and Enter.\n- Press G, Z, 0.055 and Enter.\nIt is longer in front of the leg than behind it, and about as long as the head is high.",
       "key": "G",
       "model": "leg",
       "mode": "edit",
@@ -282,7 +282,7 @@
     },
     {
       "id": "s23",
-      "text": "The upper arm. Press Numpad 1. Press Shift + A, then Cube. Press S, type 0.05 and press Enter. Press S, then Z, type 3 and press Enter.",
+      "text": "The upper arm. Press Numpad 1 to see it from the front:\n- Press Shift + A, then Cube.\n- Press S, 0.05 and Enter.\n- Press S, Z, 3 and Enter.",
       "key": "Shift + A",
       "menu": "Add > Cube",
       "model": "upper_new",
@@ -294,7 +294,7 @@
     },
     {
       "id": "s24",
-      "text": "Press G, then X, type 0.32 and press Enter. Press G, then Z, type 1.31 and press Enter. The left arm follows by itself.",
+      "text": "Put the arm beside the shoulder. The left arm follows by itself:\n- Press G, X, 0.32 and Enter.\n- Press G, Z, 1.31 and Enter.",
       "key": "G, X, G, Z",
       "model": "upper_plain",
       "mode": "edit",
@@ -316,7 +316,7 @@
     },
     {
       "id": "s26",
-      "text": "The lower arm is a copy. The upper arm is still selected. Press Shift + D, then X, type 0.19 and press Enter. Press G, then Z, type -0.225 and press Enter. Press S, type 0.9 and press Enter.",
+      "text": "The upper arm is still selected. The lower arm is a copy of it:\n- Press Shift + D, X, 0.19 and Enter.\n- Press G, Z, -0.225 and Enter.\n- Press S, 0.9 and Enter.",
       "key": "Shift + D, G, S",
       "menu": "Mesh > Duplicate",
       "model": "forearm",
@@ -328,7 +328,7 @@
     },
     {
       "id": "s27",
-      "text": "The hand. Press Shift + A, then Cube. Press S, type 0.08 and press Enter. Press S, then X, type 0.28 and press Enter. Press S, then Y, type 0.56 and press Enter.",
+      "text": "The hand:\n- Press Shift + A, then Cube.\n- Press S, 0.08 and Enter.\n- Press S, X, 0.28 and Enter.\n- Press S, Y, 0.56 and Enter.",
       "key": "Shift + A",
       "menu": "Add > Cube",
       "model": "hand_new",
@@ -340,7 +340,7 @@
     },
     {
       "id": "s28",
-      "text": "Press R, then Y, type -40 and press Enter. Press G, then X, type 0.655 and press Enter. Press G, then Z, type 0.915 and press Enter. The finger tips reach to the middle of the upper leg when the arm hangs down.",
+      "text": "Put the hand at the end of the arm:\n- Press R, Y, -40 and Enter.\n- Press G, X, 0.655 and Enter.\n- Press G, Z, 0.915 and Enter.\nThe finger tips reach to the middle of the upper leg when the arm hangs down.",
       "key": "R, Y, G",
       "model": "body",
       "mode": "edit",
@@ -363,7 +363,7 @@
     },
     {
       "id": "s30",
-      "text": "Now change the parts until you like the person. Press Alt + A to select nothing. Hold the mouse over a part and press L. Then use G, R or S. Do the same for each part. Each try takes two seconds. That is why nobody starts with the details.",
+      "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
       "key": "Alt + A, L",
       "model": "body",
       "mode": "edit",
@@ -373,7 +373,7 @@
     },
     {
       "id": "s31",
-      "text": "Press Tab for Object Mode. Zoom out until the body is as small as your thumb. Do you still see a person? Then the blockout is good. The arms stand away from the body on purpose. Later you put bones in, and there the hands need room.",
+      "text": "Press Tab for Object Mode. Zoom out until the body is as small as your thumb. Do you still see a person? Then the blockout is good.\nThe arms stand away from the body on purpose, because the hands need room when you put bones in later.",
       "key": "Tab",
       "menu": "Mode menu > Object Mode",
       "model": "body",

@@ -18,10 +18,10 @@ import common
 import facts
 import panels
 
-# "Press S, then X, type 0.8", "Press E, 0.04", "press Shift + D, then Z, type -0.385", "Shift + A, then Cube", and
+# "Press S, then X, type 0.8", "Press S, X, 0.8", "Press E, 0.04", "press Shift + D, then Z, type -0.385", "Shift + A, then Cube", and
 # "Press I. If … press I once more. Type 0.02".
 TYPED = re.compile(
-    r"[Pp]ress (?P<key>Shift \+ D|Shift \+ Alt \+ S|[SGREI])(?:, then (?P<axis>Shift \+ Z|[XYZ]))?,? (?:type )?(?P<by>-?\d+(?:\.\d+)?)"
+    r"[Pp]ress (?P<key>Shift \+ D|Shift \+ Alt \+ S|[SGREI])(?:, (?:then )?(?P<axis>Shift \+ Z|[XYZ]))?,? (?:type )?(?P<by>-?\d+(?:\.\d+)?)"
     r"|[Pp]ress I\. .*?\bType (?P<late>\d+(?:\.\d+)?)"
     r"|(?P<cube>Shift \+ A,[^.]*\bCube\b)"
 )

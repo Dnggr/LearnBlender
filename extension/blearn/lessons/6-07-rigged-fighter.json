@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
+      "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. You know each of these steps.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield.",
       "model": "body",
       "mode": "object",
       "select": ["fighter", "sword", "shield"],
@@ -21,9 +21,17 @@
     },
     {
       "id": "s2",
-      "text": "Press Shift + C, so that the 3D cursor is in the middle of the world. Press Shift + A and click Armature. If a small menu opens there, choose Single Bone. Press F2 and name it Rig. In the green Data tab, tick In Front and Names. Stuck? Lesson 6-01.",
+      "text": "First an armature, in the middle of the world:\n- Press Shift + C to put the 3D cursor there.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
       "key": "Shift + A",
       "menu": "Add > Armature",
+      "model": "one",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig"
+    },
+    {
+      "id": "s2b",
+      "text": "The bone is inside the body. In the green Data tab, open Viewport Display. Tick In Front and Names, so that you see it and its name.",
       "model": "one",
       "mode": "object",
       "select": ["rig"],
@@ -45,7 +53,7 @@
     },
     {
       "id": "s3",
-      "text": "Press Tab for Edit Mode and Numpad 1 for the front. The first bone goes from 0.95 to 1.08 m: click its lower ball and press G, then Z, 0.95 and Enter. Click its upper ball and press G, then Z, 0.08 and Enter. Press F2 and name it Hips.",
+      "text": "Press Tab for Edit Mode and Numpad 1 for the front. The first bone goes from 0.95 to 1.08 m:\n- Click its lower ball. Press G, Z, 0.95 and Enter.\n- Click its upper ball. Press G, Z, 0.08 and Enter.\n- Press F2 and name it Hips.",
       "key": "G, Z",
       "menu": "Armature > Transform > Move",
       "model": "hips",
@@ -56,7 +64,7 @@
     },
     {
       "id": "s4",
-      "text": "Make the middle from below. For each bone, press E, then Z, type the number and press Enter. Then press F2 and type the name. Spine: 0.16. Chest: 0.2. Neck: 0.1. Head: 0.21.",
+      "text": "Make the middle from below. Use F2 for each name:\n- Press E, Z, 0.16 and Enter. Name it Spine.\n- Press E, Z, 0.2 and Enter. Name it Chest.\n- Press E, Z, 0.1 and Enter. Name it Neck.\n- Press E, Z, 0.21 and Enter. Name it Head.",
       "key": "E, Z",
       "menu": "Armature > Extrude",
       "model": "middle",
@@ -67,7 +75,7 @@
     },
     {
       "id": "s5",
-      "text": "One more bone goes into the flame. Press E, move the mouse up and click. Name the bone Flame. Press N and open the Item tab. Under Tail, type 0, 0.09 and 1.93.",
+      "text": "One more bone goes into the flame:\n- Press E, move the mouse up and click.\n- Name the bone Flame.\n- Press N and open the Item tab. Under Tail, type 0, 0.09 and 1.93.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "spine",
@@ -78,7 +86,7 @@
     },
     {
       "id": "s6",
-      "text": "Now the left side only. Click the upper ball of Chest. Press E, move the mouse and click. Name the bone Shoulder.L. Under Tail, type 0.22, 0 and 1.42. Make three more in the same way. Upper Arm.L: 0.44, 0.02 and 1.24. Lower Arm.L: 0.61, 0 and 1.1. Hand.L: 0.75, 0 and 0.98.",
+      "text": "Now the left side only:\n- Click the upper ball of Chest.\n- Press E, move the mouse and click.\n- Name the bone Shoulder.L.\n- Under Tail, type 0.22, 0 and 1.42.\nMake three more in the same way:\n- Upper Arm.L: 0.44, 0.02 and 1.24.\n- Lower Arm.L: 0.61, 0 and 1.1.\n- Hand.L: 0.75, 0 and 0.98.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "arm",
@@ -89,7 +97,7 @@
     },
     {
       "id": "s7",
-      "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, move the mouse down and click. Name the bone Upper Leg.L. Under Head, type 0.09, 0 and 0.9. Under Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front, as the elbow is a little to the back.",
+      "text": "The leg starts at the hips:\n- Click the lower ball of Hips.\n- Press E, move the mouse down and click.\n- Name the bone Upper Leg.L.\n- Under Head, type 0.09, 0 and 0.9.\n- Under Tail, type 0.09, -0.02 and 0.52.\nSo the knee is a little to the front.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "thigh",
@@ -99,7 +107,7 @@
     },
     {
       "id": "s8",
-      "text": "Click the lower ball of Upper Leg.L. Press E, move the mouse and click. Name the bone Lower Leg.L. Under Tail, type 0.09, 0 and 0.12. Press E again for Foot.L, with 0.11, -0.17 and 0.03 under Tail.",
+      "text": "The rest of the leg:\n- Click the lower ball of Upper Leg.L.\n- Press E, move the mouse and click.\n- Name the bone Lower Leg.L.\n- Under Tail, type 0.09, 0 and 0.12.\n- Press E again for Foot.L, with 0.11, -0.17 and 0.03 under Tail.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "left",
@@ -119,7 +127,7 @@
     },
     {
       "id": "s10",
-      "text": "Each bone has a front and a back too. That is its roll. Bones that you made upward and bones that you made downward have a different one. Make them all alike: press A, then Shift + N, and choose Global +Y Axis. You see almost no change, but the rules of the next steps need it.",
+      "text": "Each bone has a front and a back too. That is its roll. Bones that you made upward and downward have different ones, so make them all alike.\nPress A, then Shift + N, and choose Global +Y Axis. You see almost no change, but the rules of the next steps need it.",
       "key": "A, Shift + N",
       "menu": "Armature > Bone Roll > Recalculate Roll",
       "model": "left",
@@ -129,7 +137,7 @@
     },
     {
       "id": "s11",
-      "text": "The first handle. Click Foot.L. Press Shift + D, then Enter. Name the copy Foot IK.L. Press Alt + P and choose Clear Parent. In the Bone tab, set Length to 0.35 and turn off Deform. Stuck? Lesson 6-05.",
+      "text": "The first handle. Click Foot.L.\n- Press Shift + D, then Enter. Name the copy Foot IK.L.\n- Press Alt + P and choose Clear Parent.\n- In the Bone tab, set Length to 0.35 and turn off Deform.\nStuck? Lesson 6-05.",
       "key": "Shift + D",
       "menu": "Armature > Duplicate",
       "model": "foot_handle",
@@ -151,7 +159,7 @@
     },
     {
       "id": "s12",
-      "text": "The second handle. Click the ball of the left knee. Press Numpad 3 for the side. Press E, then Y, type -0.1 and press Enter. Click the middle of the new bone and name it Knee Pole.L. Press Alt + P and choose Clear Parent. Press G, then Y, type -0.4 and press Enter. Turn off Deform.",
+      "text": "The second handle. Click the ball of the left knee. Press Numpad 3 for the side.\n- Press E, Y, -0.1 and Enter.\n- Click the middle of the new bone and name it Knee Pole.L.\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.4 and Enter.\n- Turn off Deform.",
       "key": "E, Y",
       "menu": "Armature > Extrude",
       "model": "pole",
@@ -174,9 +182,19 @@
     },
     {
       "id": "s13",
-      "text": "The third handle. Click the ball at the tip of Head, between Head and Flame. Press E, then Y, type -0.1 and press Enter. Click the middle of the new bone and name it Look. Press Alt + P and choose Clear Parent. Press G, then Y, -0.6 and Enter. Press G, then Z, -0.1 and Enter. Turn off Deform. Stuck? Lesson 6-04.",
+      "text": "The third handle:\n- Click the ball at the tip of Head.\n- Press E, Y, -0.1 and Enter.\n- Click the middle of the new bone and name it Look.",
       "key": "E, Y",
       "menu": "Armature > Extrude",
+      "model": "third",
+      "mode": "edit",
+      "select": ["look"],
+      "view": "right"
+    },
+    {
+      "id": "s13b",
+      "text": "Set it free and put it in front of the face:\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.6 and Enter.\n- Press G, Z, -0.1 and Enter.\n- In the Bone tab, turn off Deform.\nStuck? Lesson 6-04.",
+      "key": "Alt + P",
+      "menu": "Armature > Parent > Clear",
       "model": "handles",
       "mode": "edit",
       "select": ["look"],
@@ -197,15 +215,24 @@
     },
     {
       "id": "s14",
-      "text": "Give the left leg its rules now, before the right leg exists. Press Ctrl + Tab and choose Pose Mode. Click Foot IK.L, hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. Set Chain Length to 2, Pole Target to Rig, the Bone below it to Knee Pole.L, and Pole Angle to -90.",
+      "text": "Give the left leg its rules now, before the right leg exists.\n- Press Ctrl + Tab and choose Pose Mode.\n- Click Foot IK.L, hold Shift and click Lower Leg.L.\n- Press Shift + Ctrl + C and choose Inverse Kinematics.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
+      "model": "handles",
+      "mode": "pose",
+      "select": ["foot_ik_l", "lower_leg_l"],
+      "view": "right"
+    },
+    {
+      "id": "s14b",
+      "text": "The new rule is in the Bone Constraints tab:\n- Set Chain Length to 2.\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\n- Set Pole Angle to -90.\nYou see no change yet, because the handle is still at the foot.",
       "model": "handles",
       "mode": "pose",
       "select": ["foot_ik_l", "lower_leg_l"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
+        "point": true,
         "rows": [
           { "header": "IK" },
           { "label": "Target", "object": "Rig" },
@@ -221,9 +248,19 @@
     },
     {
       "id": "s15",
-      "text": "Click only Foot IK.L, then hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Now test the leg: click only Foot IK.L, press G, move the mouse and click. The knee bends to the front, and the sole stays level. Press Alt + G to put the handle back.",
+      "text": "The second rule keeps the sole level. Click only Foot IK.L, then hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
+      "model": "handles",
+      "mode": "pose",
+      "select": ["foot_ik_l", "foot_l"],
+      "view": "right"
+    },
+    {
+      "id": "s15b",
+      "text": "Test the leg. Click only Foot IK.L, press G, move the mouse and click. The knee bends to the front, and the sole stays level.\nPress Alt + G to put the handle back.",
+      "key": "G",
+      "menu": "Pose > Transform > Move",
       "model": "handles",
       "mode": "pose",
       "select": ["foot_ik_l"],
@@ -241,7 +278,7 @@
     },
     {
       "id": "s17",
-      "text": "Bind the body. Press Ctrl + Tab and choose Object Mode. Click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. The handles get no weights, because their Deform is off. Stuck? Lesson 6-02.",
+      "text": "Bind the body:\n- Press Ctrl + Tab and choose Object Mode.\n- Click the body, hold Shift and click a bone.\n- Press Ctrl + P and choose With Automatic Weights.\nThe handles get no weights, because their Deform is off. Stuck? Lesson 6-02.",
       "key": "Ctrl + P",
       "menu": "Object > Parent > With Automatic Weights",
       "model": "both",
@@ -251,7 +288,7 @@
     },
     {
       "id": "s18",
-      "text": "Click a bone first. Then hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Turn on Auto Normalize and the X beside the butterfly. Hold Alt and click Head, and paint the whole face red. Then hold Alt and click Foot.L, and paint the boot red up to the ankle. Stuck? Lesson 6-03.",
+      "text": "Click a bone first. Then hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint.\n- Turn on Auto Normalize and the X beside the butterfly.\n- Hold Alt and click Head. Paint the whole face red.\n- Hold Alt and click Foot.L. Paint the boot red up to the ankle.\nStuck? Lesson 6-03.",
       "key": "Ctrl + Tab",
       "model": "red",
       "mode": "weight",
@@ -261,7 +298,7 @@
     },
     {
       "id": "s19",
-      "text": "Choose Weights > Limit Total with All Groups and 4. Then choose Weights > Normalize All with All Groups and without Lock Active.",
+      "text": "Clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All with All Groups and without Lock Active.",
       "menu": "Weights > Limit Total",
       "model": "red",
       "mode": "weight",
@@ -271,7 +308,7 @@
     },
     {
       "id": "s20",
-      "text": "Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Click Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
+      "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "tracked",
@@ -310,7 +347,7 @@
     },
     {
       "id": "s23",
-      "text": "Press Ctrl + Tab for Object Mode and click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now. Press R, then X, type -90 and press Enter. The blade points up.",
+      "text": "Press Ctrl + Tab for Object Mode and click the sword.\n- Press G, Z, 1 and Enter. The right glove holds its grip now.\n- Press R, X, -90 and Enter. The blade points up.",
       "key": "G, Z",
       "menu": "Object > Transform > Move",
       "model": "sword",
@@ -329,7 +366,7 @@
     },
     {
       "id": "s25",
-      "text": "Press Ctrl + Tab for Object Mode and click the shield. Press R, then Y, 50 and Enter. Press G, then X, -0.205 and Enter. Press G, then Y, -0.09 and Enter. Press G, then Z, 1.215 and Enter. Now it is at the outside of the left lower arm.",
+      "text": "Press Ctrl + Tab for Object Mode and click the shield. Put it at the outside of the left lower arm:\n- Press R, Y, 50 and Enter.\n- Press G, X, -0.205 and Enter.\n- Press G, Y, -0.09 and Enter.\n- Press G, Z, 1.215 and Enter.",
       "key": "R, Y",
       "menu": "Object > Transform > Rotate",
       "model": "armed",
@@ -348,7 +385,7 @@
     },
     {
       "id": "s27",
-      "text": "Test everything before you go on. Click Hips, press G, then Z, -0.15 and Enter. Click Foot IK.L, press G, then Z, 0.15 and Enter. The knees bend to the front, the soles stay level, and no part of the body stays behind. If something is wrong, repair it now. In an animation, it costs ten times as much.",
+      "text": "Test everything before you go on:\n- Click Hips. Press G, Z, -0.15 and Enter.\n- Click Foot IK.L. Press G, Z, 0.15 and Enter.\nThe knees bend to the front, the soles stay level, and no part of the body stays behind. If something is wrong, repair it now. In an animation, it costs ten times as much.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "crouch",
@@ -357,8 +394,17 @@
     },
     {
       "id": "s28",
-      "text": "Press A, Alt + G and Alt + R. Now a guard. Click Hips: G, Z, -0.15 and Enter. Foot IK.L: G, Y, -0.26. Foot IK.R: G, Y, 0.22. Then pull the knees to the outside. Knee Pole.L: G, X, 0.15. Knee Pole.R: G, X, -0.2.",
+      "text": "Press A, Alt + G and Alt + R. Now a guard. The body goes down, and one foot stands in front of the other:\n- Click Hips. Press G, Z, -0.15 and Enter.\n- Click Foot IK.L. Press G, Y, -0.26 and Enter.\n- Click Foot IK.R. Press G, Y, 0.22 and Enter.",
       "key": "G, Y",
+      "menu": "Pose > Transform > Move",
+      "model": "wide",
+      "mode": "pose",
+      "select": ["foot_ik_r"]
+    },
+    {
+      "id": "s28b",
+      "text": "Pull the knees to the outside:\n- Click Knee Pole.L. Press G, X, 0.15 and Enter.\n- Click Knee Pole.R. Press G, X, -0.2 and Enter.",
+      "key": "G, X",
       "menu": "Pose > Transform > Move",
       "model": "low",
       "mode": "pose",
@@ -366,7 +412,7 @@
     },
     {
       "id": "s29",
-      "text": "Turn the body to one side. Click Spine: R, Z, -12 and Enter. Click Chest: R, Z, -12 and Enter. The face still looks at Look.",
+      "text": "Turn the body to one side:\n- Click Spine. Press R, Z, -12 and Enter.\n- Click Chest. Press R, Z, -12 and Enter.\nThe face still looks at Look.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
       "model": "turned",
@@ -375,7 +421,7 @@
     },
     {
       "id": "s30",
-      "text": "Lift the sword. Upper Arm.R: R, Y, 45 and Enter, then R, Z, 25 and Enter. Lower Arm.R: R, Y, 55 and Enter. Hand.R: R, Z, 60 and Enter, then R, X, 45 and Enter.",
+      "text": "Lift the sword:\n- Click Upper Arm.R. Press R, Y, 45 and Enter, then R, Z, 25 and Enter.\n- Click Lower Arm.R. Press R, Y, 55 and Enter.\n- Click Hand.R. Press R, Z, 60 and Enter, then R, X, 45 and Enter.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "model": "raised",
@@ -384,7 +430,7 @@
     },
     {
       "id": "s31",
-      "text": "Hold the shield before the body. Upper Arm.L: R, Z, -45 and Enter. Lower Arm.L: R, Z, -65 and Enter. Then change the stance until you like it.",
+      "text": "Hold the shield before the body:\n- Click Upper Arm.L. Press R, Z, -45 and Enter.\n- Click Lower Arm.L. Press R, Z, -65 and Enter.\nThen change the stance until you like it.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
       "model": "stance",
@@ -406,7 +452,7 @@
       "id": "body",
       "label": "Order of work",
       "at": [0.0475, -0.115, 1.2575],
-      "models": ["body", "one", "hips", "middle", "spine", "arm", "thigh", "left", "foot_handle", "pole", "handles", "both", "red", "tracked", "look", "sword", "armed"],
+      "models": ["body", "one", "hips", "middle", "spine", "arm", "thigh", "left", "foot_handle", "pole", "third", "handles", "both", "red", "tracked", "look", "sword", "armed"],
       "faces": ["shirt"],
       "make": [
         {
@@ -470,7 +516,7 @@
       "id": "guard",
       "label": "Turned body",
       "at": [-0.02, -0.1145, 1.21],
-      "models": ["low", "turned", "raised", "stance"],
+      "models": ["wide", "low", "turned", "raised", "stance"],
       "faces": ["shirt"],
       "how": "A stance lives from turns against each other. The hips look to one side, the chest to the other, and the face to the enemy. A body that looks straight ahead with all its parts looks like a doll.",
       "step": "s29"
@@ -549,7 +595,7 @@
         "Lower Leg.R",
         "Foot.R"
       ],
-      "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 3 to 8. If the right side is missing, press A and choose Symmetrize in the Armature menu."
+      "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 4 to 9. If the right side is missing, press A and choose Symmetrize in the Armature menu."
     },
     {
       "rule": "bone_parents",

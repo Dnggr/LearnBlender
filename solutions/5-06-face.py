@@ -185,8 +185,14 @@ def prove_steps(lesson):
     def mode(kind):
         bpy.ops.mesh.select_mode(type=kind)
 
+    def lines(count, axis):
+        """Ctrl + R. A window goes back to vertex select when the slide ends. See `cut`."""
+        def made():
+            cut(count, along(axis))
+            mode("VERT")
+        return made
+
     def nothing():
-        mode("VERT")
         bpy.ops.mesh.select_all(action="DESELECT")
 
     def box(low, top):
@@ -269,13 +275,13 @@ def prove_steps(lesson):
     eyes, nose = [("front", 3, 1), ("front", 3, 3)], [("front", 3, 2), ("front", 2, 2)]
     right, left = ([(side, 3, 1), (side, 2, 1)] for side in ("right", "left"))
     replay.step(1, name).step(2, lambda: bpy.ops.object.mode_set(mode="EDIT"))
-    replay.step(3, lambda: cut(4, along(0))).step(4, lambda: cut(6, along(2))).step(5, lambda: cut(2, along(1)))
+    replay.step(3, lines(4, 0)).step(4, lines(6, 2)).step(5, lines(2, 1))
     replay.step(6, skull).step(7, nothing).step(8, box(-1, 0.24)).step(9).step(10, box(0.24, 0.45)).step(11)
     replay.step(12, click(*eyes)).step(13, inset={"use_individual": True}).step(14)
     replay.step(15, click(*nose)).step(16).step(17, nose_edge)
     replay.step(18, click(*(("front", 1, column) for column in (1, 2, 3)))).step(19).step(20).step(21)
     replay.step(22, click(*right)).step(23, click(*right, *left)).step(24, each_ear).step(25)
-    replay.step(26, ball).step(27, in_socket).step(28, dark).step(29, after=copied)
+    replay.step(26, ball).step(27, in_socket).step(28, dark).step("28b").step(29, after=copied)
     replay.step(30, rounded).step(31, bpy.ops.object.shade_smooth).step(32)
     return replay.line()
 

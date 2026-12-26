@@ -46,6 +46,8 @@ def bones_only(names, handles=(), **ends):
         rig = rigging.complete(bones=names, handles=False, both=False, bound=False, look=False, armed=False, ends={**ENDS, **ends})
         if handles:
             rigging.add_leg_controls(rig, pole="Knee Pole.L" in handles)
+        if "Look" in handles:
+            rigging.add_look(rig, done=False)
     return build
 
 
@@ -61,6 +63,7 @@ STAGES = {
     "left": bones_only(rigging.LEFT_AND_MIDDLE),
     "foot_handle": bones_only(rigging.LEFT_AND_MIDDLE, ["Foot IK.L"]),
     "pole": bones_only(rigging.LEFT_AND_MIDDLE, ["Foot IK.L", "Knee Pole.L"]),
+    "third": bones_only(rigging.LEFT_AND_MIDDLE, ["Foot IK.L", "Knee Pole.L", "Look"]),
     "handles": made(both=False, bound=False, look=False, armed=False),
     "both": made(look=False, armed=False, stiff=False, clean=False),
     "red": made(look=False, armed=False),
@@ -69,6 +72,7 @@ STAGES = {
     "sword": made(held={**HELD, "Shield": rigging.LYING["Shield"]}),
     "armed": made(),
     "crouch": made(moves=CROUCH),
+    "wide": made(moves=GUARD[:3]),
     "low": made(moves=GUARD),
     "turned": made(moves=GUARD, turns=BODY),
     "raised": made(moves=GUARD, turns=[*BODY, *SWORD_ARM]),
@@ -144,12 +148,13 @@ def by_hand(lesson):
     bpy.ops.object.armature_add(location=(0, 0, 0))
     rig = bpy.context.object
     rig.name = "Rig"
+    walk.step("Rig")
     rig.show_in_front = rig.data.show_names = True
-    walk.step("Rig", "In Front", "Names")
+    walk.step("In Front", "Names")
 
     def pull(axis, value):
         bones.grab(axis, value)
-        return f"then {axis}, {value:g}"
+        return f"G, {axis}, {value:g} and Enter"
 
     def ends(name, head=None, tail=None):
         """E, a click somewhere near, F2, and the numbers of the Item tab. The new bone is still the active one."""
@@ -167,7 +172,7 @@ def by_hand(lesson):
     words = []
     for name, up in (("Spine", 0.16), ("Chest", 0.2), ("Neck", 0.1), ("Head", 0.21)):
         bones.extrude(rig, (0, 0, up), name)
-        words.append(f"{name}: {up:g}")
+        words.append(f"E, Z, {up:g} and Enter. Name it {name}.")
     walk.step(*words)
     walk.step(*ends("Flame", tail=ENDS["Flame"][1]))
     bones.click_tip(rig, "Chest")
@@ -200,14 +205,14 @@ def by_hand(lesson):
     bones.click_bone(rig, rig.data.edit_bones.active.name)
     bones.rename(rig, "Knee Pole.L")
     free("Knee Pole.L")
-    bones.grab("Y", -0.4)
-    walk.step("Knee Pole.L", "then Y, type -0.1", "Clear Parent", "then Y, type -0.4", "Deform")
+    walk.step("Knee Pole.L", "E, Y, -0.1 and Enter", "Clear Parent", pull("Y", -0.4), "Deform")
     bones.click_tip(rig, "Head")
     bones.extrude(rig, (0, -0.1, 0))
     bones.click_bone(rig, rig.data.edit_bones.active.name)
     bones.rename(rig, "Look")
+    walk.step("Look", "E, Y, -0.1 and Enter")
     free("Look")
-    walk.step("Look", "then Y, type -0.1", "Clear Parent", pull("Y", -0.6), pull("Z", -0.1), "Deform")
+    walk.step("Clear Parent", pull("Y", -0.6), pull("Z", -0.1), "Deform")
 
     def rule(kind, source, owner):
         bones.click_bone(rig, source, owner)
@@ -216,16 +221,18 @@ def by_hand(lesson):
 
     bones.tab("POSE")
     reach = rule("IK", "Foot IK.L", "Lower Leg.L")
+    walk.step("Inverse Kinematics")
     reach.chain_count, reach.pole_target, reach.pole_subtarget, reach.pole_angle = 2, rig, "Knee Pole.L", math.radians(-90)
-    walk.step("Inverse Kinematics", "Chain Length to 2", "Pole Target to Rig", "Knee Pole.L", "Pole Angle to -90")
+    walk.step("Chain Length to 2", "Pole Target to Rig", "Knee Pole.L", "Pole Angle to -90")
     rule("COPY_ROTATION", "Foot IK.L", "Foot.L")
+    walk.step("Copy Rotation")
     bones.click_bone(rig, "Foot IK.L")
     bones.grab("Z", 0.2)
     bpy.context.view_layer.update()
     if rig.pose.bones["Lower Leg.L"].head.y > -0.1:
         common.fail("the knee does not bend to the front")
     bpy.ops.pose.loc_clear()
-    walk.step("Copy Rotation", "Alt + G")
+    walk.step("Alt + G")
     bones.tab("EDIT")
     bpy.ops.armature.select_all(action="SELECT")
     bpy.ops.armature.symmetrize()
@@ -269,36 +276,37 @@ def by_hand(lesson):
     bones.click(sword)
     bones.grab("Z", 1)
     bones.turn("X", -90)
-    walk.step("then Z, type 1 ", "then X, type -90")
+    walk.step("G, Z, 1 and Enter", "R, X, -90 and Enter")
     hang(sword, "Hand.R")
     bones.tab("OBJECT")
     bones.click(shield)
     bones.turn("Y", 50)
-    walk.step("then Y, 50", *(pull(axis, value) for axis, value in (("X", -0.205), ("Y", -0.09), ("Z", 1.215))))
+    walk.step("R, Y, 50 and Enter", *(pull(axis, value) for axis, value in (("X", -0.205), ("Y", -0.09), ("Z", 1.215))))
     hang(shield, "Lower Arm.L")
 
-    def pose(*changes, short=True):
+    def pose(*changes):
         words = []
         for name, axis, value in changes:
             if name not in words:
                 bones.click_bone(rig, name)
             if name in rigging.HANDLES or name == "Hips":
                 bones.grab(axis, value)
-                words.append(f"G, {axis}, {value:g}" if short else f"then {axis}, {value:g}")
+                words.append(f"G, {axis}, {value:g} and Enter")
             else:
                 bones.turn(axis, value)
-                words.append(f"R, {axis}, {value:g}")
+                words.append(f"R, {axis}, {value:g} and Enter")
             words.append(name)
         walk.step(*words)
 
     def moves(stage):
         return [(name, "XYZ"[index], value) for name, by in stage for index, value in enumerate(by) if value]
 
-    pose(*moves(CROUCH), short=False)
+    pose(*moves(CROUCH))
     bpy.ops.pose.select_all(action="SELECT")
     bpy.ops.pose.loc_clear()
     bpy.ops.pose.rot_clear()
-    pose(*moves(GUARD))
+    pose(*moves(GUARD[:3]))
+    pose(*moves(GUARD[3:]))
     pose(*BODY)
     pose(*SWORD_ARM)
     pose(*SHIELD_ARM)

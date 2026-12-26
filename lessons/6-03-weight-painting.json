@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
+      "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig"],
@@ -93,7 +93,7 @@
     },
     {
       "id": "s9",
-      "text": "The body shows the weights of one bone in colors. Hold Alt and click Foot.L to see those of this foot. Red is 1: the point follows only this bone. Blue is 0: not at all. The toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
+      "text": "Hold Alt and click Foot.L. The body shows the weights of this bone in colors:\n- Red is 1: the point follows only this bone.\n- Blue is 0: not at all.\nThe toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
       "key": "Alt + Left Click",
       "model": "map",
       "mode": "weight",
@@ -103,7 +103,7 @@
     },
     {
       "id": "s10",
-      "text": "Two settings first. Press N and open the Tool tab. Open Options there and turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
+      "text": "Press N and open the Tool tab. Open Options there and turn on Auto Normalize.\nThen the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "map",
@@ -123,7 +123,7 @@
     },
     {
       "id": "s12",
-      "text": "At the top of the viewport, set Weight to 1 and Strength to 1. Press F, move the mouse and click to change the size of the brush. Make it about as large as the boot is high.",
+      "text": "Set up the brush:\n- At the top of the viewport, set Weight to 1 and Strength to 1.\n- Press F, move the mouse and click to change its size. Make it about as large as the boot is high.",
       "key": "F",
       "model": "map",
       "mode": "weight",
@@ -133,7 +133,7 @@
     },
     {
       "id": "s13",
-      "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the other side, the back and the sole.",
+      "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay.\nThe brush paints only what you see, so turn the view for the other side, the back and the sole.",
       "model": "red",
       "mode": "weight",
       "select": ["foot_l"],
@@ -162,7 +162,7 @@
     },
     {
       "id": "s16",
-      "text": "Not everything has to be red. Press Numpad 1. Hold Alt and click Lower Leg.L. The shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
+      "text": "Not everything has to be red. Press Numpad 1. Hold Alt and click Lower Leg.L.\nThe shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
       "key": "Alt + Left Click",
       "model": "shin",
       "mode": "weight",
@@ -171,7 +171,7 @@
     },
     {
       "id": "s17",
-      "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, check that Subset is All Groups and Limit is 4.",
+      "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, check:\n- Subset is All Groups\n- Limit is 4",
       "menu": "Weights > Limit Total",
       "model": "shin",
       "mode": "weight",
@@ -180,7 +180,7 @@
     },
     {
       "id": "s18",
-      "text": "The smallest weights are gone now. Nobody sees a difference, but the weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All. In the panel at the lower left, choose All Groups for Subset and turn off Lock Active, so that no bone keeps a wrong number.",
+      "text": "The weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All. In the panel at the lower left:\n- Choose All Groups for Subset.\n- Turn off Lock Active, so that no bone keeps a wrong number.",
       "menu": "Weights > Normalize All",
       "model": "knee",
       "mode": "weight",

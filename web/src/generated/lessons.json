@@ -43033,7 +43033,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "So far you built models from clean faces. A face or an animal is hard to make that way. Sculpting is like working with clay: you push and pull the surface with brushes. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
+        "text": "A face or an animal is hard to build from clean faces. Sculpting is like working with clay: you push and pull the surface with brushes.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "ball",
@@ -43049,7 +43049,7 @@
       },
       {
         "id": "s3",
-        "text": "Turn on Symmetry first. At the top right of the viewport, click the X beside the small butterfly. It turns blue. From now on, each stroke also happens on the other side. Without it, you must make each eye twice, and they never match.",
+        "text": "At the top right of the viewport, click the X beside the small butterfly. It turns blue. This is Symmetry: from now on, each stroke also happens on the other side. Without it, you must make each eye twice, and they never match.",
         "model": "ball",
         "mode": "sculpt",
         "view": "front"
@@ -43098,7 +43098,7 @@
       },
       {
         "id": "s9",
-        "text": "Begin with the big shape. Drag one side of the ball in a little. The other side follows. Then drag the lower part down, to make a chin.",
+        "text": "Begin with the big shape:\n- Drag one side of the ball in a little. The other side follows.\n- Drag the lower part down, to make a chin.",
         "model": "front_shape",
         "mode": "sculpt",
         "view": "front"
@@ -43114,14 +43114,14 @@
       },
       {
         "id": "s11",
-        "text": "Pull the chin a little to the left. Pull the back of the head a little to the right. A head is about as deep as it is high.",
+        "text": "A head is about as deep as it is high:\n- Pull the chin a little to the left.\n- Pull the back of the head a little to the right.",
         "model": "shape",
         "mode": "sculpt",
         "view": "right"
       },
       {
         "id": "s12",
-        "text": "Press Numpad 1 to look from the front again. Press V for the Draw brush. It lifts the clay under it. Press F and make the brush as large as an eye.",
+        "text": "Get ready for the eyes:\n- Press Numpad 1 to look from the front again.\n- Press V for the Draw brush. It lifts the clay under it.\n- Press F and make the brush as large as an eye.",
         "key": "V",
         "model": "shape",
         "mode": "sculpt",
@@ -43168,7 +43168,7 @@
       },
       {
         "id": "s18",
-        "text": "Press V. Draw a little under the line, for the lower lip. Then draw a thin line above it, for the upper lip.",
+        "text": "Press V for the lips:\n- Draw a little under the line, for the lower lip.\n- Draw a thin line above it, for the upper lip.",
         "key": "V",
         "model": "mouth",
         "mode": "sculpt",
@@ -43689,7 +43689,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A ball can only become so many things. Pull a long neck out of it and its faces get long and thin. So sculptors build from parts and melt them into one. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
+        "text": "Pull a long neck out of a ball, and its faces get long and thin. So sculptors build from parts and melt them into one.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "parts",
@@ -43819,7 +43819,7 @@
       },
       {
         "id": "s12",
-        "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter. Never type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+        "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter.\nNever type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
         "menu": "Remesh > Voxel Size",
         "model": "parts",
         "mode": "sculpt"
@@ -44151,7 +44151,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Every character starts with boxes. A blockout answers the big questions first: how high, how wide, how long are the legs? In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder of 1.8 m. From one rung to the next is one head. A grown person is seven and a half heads high.",
+        "text": "Every character starts with boxes. This blockout answers the big questions first: how high, how wide, how long are the legs?\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder: from rung to rung is one head. A person is seven and a half heads high.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "guide",
@@ -44192,7 +44192,7 @@
       },
       {
         "id": "s4",
-        "text": "Press Tab for Edit Mode. Press S, type 0.12 and press Enter. The cube is one head high now. Press S, then X, type 0.8 and press Enter.",
+        "text": "Press Tab for Edit Mode. Then make the cube one head high, and a little narrower:\n- Press S, 0.12 and Enter.\n- Press S, X, 0.8 and Enter.",
         "key": "Tab, S",
         "model": "small_cube",
         "mode": "edit",
@@ -44218,7 +44218,7 @@
       },
       {
         "id": "s6",
-        "text": "Press 3 for face select. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Click the lower face of the head.",
+        "text": "Press 3 for face select. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick the lower face of the head.",
         "key": "3, Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "model": "cube",
@@ -44232,7 +44232,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Press S, type 0.8 and press Enter. A head is narrower at the jaw. One such change already turns a box into a body part.",
+        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nPress S, type 0.8 and press Enter. A head is narrower at the jaw. One such change already turns a box into a body part.",
         "key": "Numpad 1, S",
         "menu": "View > Viewpoint > Front",
         "model": "head",
@@ -44246,7 +44246,7 @@
       },
       {
         "id": "s8",
-        "text": "Next, the chest. Stay in Edit Mode and press Shift + A, then Cube. The new cube is part of the same object. Press S, type 0.2 and press Enter. Press S, then Y, type 0.6 and press Enter.",
+        "text": "Next, the chest. Stay in Edit Mode, so that the new cube is part of the same object:\n- Press Shift + A, then Cube.\n- Press S, 0.2 and Enter.\n- Press S, Y, 0.6 and Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "torso_new",
@@ -44261,7 +44261,7 @@
       },
       {
         "id": "s9",
-        "text": "Press S, then Z, type 1.05 and press Enter. Press G, then Z, type 1.25 and press Enter.",
+        "text": "Give the chest its height, and put it under the head:\n- Press S, Z, 1.05 and Enter.\n- Press G, Z, 1.25 and Enter.",
         "key": "S, Z, G, Z",
         "model": "torso_plain",
         "mode": "edit",
@@ -44275,7 +44275,7 @@
       },
       {
         "id": "s10",
-        "text": "Press Ctrl + Numpad 7 and click the lower face of the chest. Press S, type 0.75 and press Enter. Press Numpad 1. The shoulders are wide and the waist is thin. This one line tells more about a character than the whole face. Turn it around, and the hero becomes a baker.",
+        "text": "Press Ctrl + Numpad 7 and click the lower face of the chest. Press S, type 0.75 and press Enter. Then press Numpad 1.\nWide shoulders and a thin waist say more about a hero than the whole face. Turn it around, and the hero becomes a baker.",
         "key": "Ctrl + Numpad 7, S",
         "model": "torso",
         "mode": "edit",
@@ -44288,7 +44288,7 @@
       },
       {
         "id": "s11",
-        "text": "Now the hips. Press Shift + A, then Cube. Press S, type 0.16 and press Enter. Press S, then Y, type 0.7 and press Enter.",
+        "text": "Now the hips:\n- Press Shift + A, then Cube.\n- Press S, 0.16 and Enter.\n- Press S, Y, 0.7 and Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "pelvis_new",
@@ -44302,7 +44302,7 @@
       },
       {
         "id": "s12",
-        "text": "Press S, then Z, type 0.55 and press Enter. Press G, then Z, type 0.94 and press Enter.",
+        "text": "Give the hips their height, and put them under the chest:\n- Press S, Z, 0.55 and Enter.\n- Press G, Z, 0.94 and Enter.",
         "key": "S, Z, G, Z",
         "model": "hips",
         "mode": "edit",
@@ -44315,7 +44315,7 @@
       },
       {
         "id": "s13",
-        "text": "The neck. Press Shift + A, then Cube. Press S, type 0.05 and press Enter. Press G, then Z, type 1.51 and press Enter.",
+        "text": "The neck:\n- Press Shift + A, then Cube.\n- Press S, 0.05 and Enter.\n- Press G, Z, 1.51 and Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "middle",
@@ -44329,7 +44329,7 @@
       },
       {
         "id": "s14",
-        "text": "The right leg. Press Shift + A, then Cube. Press S, type 0.08 and press Enter. Press S, then Z, type 2.5 and press Enter.",
+        "text": "The right leg:\n- Press Shift + A, then Cube.\n- Press S, 0.08 and Enter.\n- Press S, Z, 2.5 and Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "thigh_new",
@@ -44344,7 +44344,7 @@
       },
       {
         "id": "s15",
-        "text": "Press G, then X, type 0.1 and press Enter. Press G, then Z, type 0.65 and press Enter. Now the hips are at half of the height. Beginners make legs too short, almost always.",
+        "text": "Put the leg under the hips:\n- Press G, X, 0.1 and Enter.\n- Press G, Z, 0.65 and Enter.\nNow the hips are at half of the height. Beginners make legs too short, almost always.",
         "key": "G, X, G, Z",
         "model": "thigh_plain",
         "mode": "edit",
@@ -44371,7 +44371,7 @@
       },
       {
         "id": "s17",
-        "text": "The lower leg is a copy. Hold the mouse over the upper leg and press L. L selects one whole part. Press Shift + D, then Z, type -0.385 and press Enter.",
+        "text": "The lower leg is a copy:\n- Hold the mouse over the upper leg and press L. L selects one whole part.\n- Press Shift + D, Z, -0.385 and Enter.",
         "key": "L, Shift + D",
         "menu": "Mesh > Duplicate",
         "model": "shin_copy",
@@ -44398,7 +44398,7 @@
       },
       {
         "id": "s19",
-        "text": "The foot. Press Shift + A, then Cube. Press S, type 0.055 and press Enter. Press S, then Y, type 2.5 and press Enter.",
+        "text": "The foot:\n- Press Shift + A, then Cube.\n- Press S, 0.055 and Enter.\n- Press S, Y, 2.5 and Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "foot_new",
@@ -44411,7 +44411,7 @@
       },
       {
         "id": "s20",
-        "text": "Press G, then X, type 0.1 and press Enter. Press G, then Y, type -0.05 and press Enter. Press G, then Z, type 0.055 and press Enter. The foot is longer in front of the leg than behind it. It is about as long as the head is high.",
+        "text": "Put the foot under the leg:\n- Press G, X, 0.1 and Enter.\n- Press G, Y, -0.05 and Enter.\n- Press G, Z, 0.055 and Enter.\nIt is longer in front of the leg than behind it, and about as long as the head is high.",
         "key": "G",
         "model": "leg",
         "mode": "edit",
@@ -44559,7 +44559,7 @@
       },
       {
         "id": "s23",
-        "text": "The upper arm. Press Numpad 1. Press Shift + A, then Cube. Press S, type 0.05 and press Enter. Press S, then Z, type 3 and press Enter.",
+        "text": "The upper arm. Press Numpad 1 to see it from the front:\n- Press Shift + A, then Cube.\n- Press S, 0.05 and Enter.\n- Press S, Z, 3 and Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "upper_new",
@@ -44573,7 +44573,7 @@
       },
       {
         "id": "s24",
-        "text": "Press G, then X, type 0.32 and press Enter. Press G, then Z, type 1.31 and press Enter. The left arm follows by itself.",
+        "text": "Put the arm beside the shoulder. The left arm follows by itself:\n- Press G, X, 0.32 and Enter.\n- Press G, Z, 1.31 and Enter.",
         "key": "G, X, G, Z",
         "model": "upper_plain",
         "mode": "edit",
@@ -44599,7 +44599,7 @@
       },
       {
         "id": "s26",
-        "text": "The lower arm is a copy. The upper arm is still selected. Press Shift + D, then X, type 0.19 and press Enter. Press G, then Z, type -0.225 and press Enter. Press S, type 0.9 and press Enter.",
+        "text": "The upper arm is still selected. The lower arm is a copy of it:\n- Press Shift + D, X, 0.19 and Enter.\n- Press G, Z, -0.225 and Enter.\n- Press S, 0.9 and Enter.",
         "key": "Shift + D, G, S",
         "menu": "Mesh > Duplicate",
         "model": "forearm",
@@ -44613,7 +44613,7 @@
       },
       {
         "id": "s27",
-        "text": "The hand. Press Shift + A, then Cube. Press S, type 0.08 and press Enter. Press S, then X, type 0.28 and press Enter. Press S, then Y, type 0.56 and press Enter.",
+        "text": "The hand:\n- Press Shift + A, then Cube.\n- Press S, 0.08 and Enter.\n- Press S, X, 0.28 and Enter.\n- Press S, Y, 0.56 and Enter.",
         "key": "Shift + A",
         "menu": "Add > Cube",
         "model": "hand_new",
@@ -44627,7 +44627,7 @@
       },
       {
         "id": "s28",
-        "text": "Press R, then Y, type -40 and press Enter. Press G, then X, type 0.655 and press Enter. Press G, then Z, type 0.915 and press Enter. The finger tips reach to the middle of the upper leg when the arm hangs down.",
+        "text": "Put the hand at the end of the arm:\n- Press R, Y, -40 and Enter.\n- Press G, X, 0.655 and Enter.\n- Press G, Z, 0.915 and Enter.\nThe finger tips reach to the middle of the upper leg when the arm hangs down.",
         "key": "R, Y, G",
         "model": "body",
         "mode": "edit",
@@ -44654,7 +44654,7 @@
       },
       {
         "id": "s30",
-        "text": "Now change the parts until you like the person. Press Alt + A to select nothing. Hold the mouse over a part and press L. Then use G, R or S. Do the same for each part. Each try takes two seconds. That is why nobody starts with the details.",
+        "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
         "key": "Alt + A, L",
         "model": "body",
         "mode": "edit",
@@ -44664,7 +44664,7 @@
       },
       {
         "id": "s31",
-        "text": "Press Tab for Object Mode. Zoom out until the body is as small as your thumb. Do you still see a person? Then the blockout is good. The arms stand away from the body on purpose. Later you put bones in, and there the hands need room.",
+        "text": "Press Tab for Object Mode. Zoom out until the body is as small as your thumb. Do you still see a person? Then the blockout is good.\nThe arms stand away from the body on purpose, because the hands need room when you put bones in later.",
         "key": "Tab",
         "menu": "Mode menu > Object Mode",
         "model": "body",
@@ -45172,7 +45172,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A sculpt looks good, but a game can't use it. This arm alone has over a thousand faces, and they run in all directions. So you lay a new, light mesh over it. That is called retopology. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and beside it a leg for Your turn.",
+        "text": "A sculpt looks good, but a game can't use it: this arm has over a thousand faces. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and a leg for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "clay",
@@ -45185,7 +45185,7 @@
       },
       {
         "id": "s2",
-        "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. The panel Add Circle appears at the bottom left. Click its name if it is closed. Set Vertices to 8, Radius to 0.11 and Location Z to 0.7. Eight points are enough for an arm in a game.",
+        "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. In the panel Add Circle at the bottom left, set:\n- Vertices to 8\n- Radius to 0.11\n- Location Z to 0.7\nIs the panel closed? Click its name. Eight points are enough for an arm in a game.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Circle",
         "model": "circle",
@@ -45299,7 +45299,7 @@
       },
       {
         "id": "s6",
-        "text": "Set Snap Mode to Above Surface and Offset to 0.012 m. Now the circle stays just above the arm, so the clay does not hide it.",
+        "text": "The circle must stay just above the arm, so that the clay does not hide it:\n- Set Snap Mode to Above Surface.\n- Set Offset to 0.012 m.",
         "model": "snug",
         "mode": "object",
         "active": "arm_mesh",
@@ -45340,7 +45340,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Tab for Edit Mode. Press 1 for vertex select, then A to select the circle. In face select, the next steps would make no faces.",
+        "text": "Get the circle ready:\n- Press Tab for Edit Mode.\n- Press 1 for vertex select. In face select, the next steps would make no faces.\n- Press A to select the circle.",
         "key": "Tab, 1, A",
         "model": "snug",
         "mode": "edit",
@@ -45396,7 +45396,7 @@
       },
       {
         "id": "s9",
-        "text": "Move the mouse over the viewport. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. Each has four corners. The new ring at its lower end is selected.",
+        "text": "Move the mouse over the viewport. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. The new ring at its lower end is selected.",
         "key": "E, Z",
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "two",
@@ -45412,7 +45412,7 @@
       },
       {
         "id": "s10",
-        "text": "Press E, then Z, type -0.13 and press Enter. The arm is thinner here, so press S, type 0.8 and press Enter. The modifier does the exact fit. You only have to be near. Where nothing bends, long faces are fine.",
+        "text": "Make the next ring. The arm is thinner there:\n- Press E, Z, -0.13 and Enter.\n- Press S, 0.8 and Enter.\nThe modifier does the exact fit. You only have to be near.",
         "key": "E, Z, S",
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "three",
@@ -45444,7 +45444,7 @@
       },
       {
         "id": "s12",
-        "text": "Press E, then Z, type -0.03 and press Enter. Press E, then Z, type -0.03 and press Enter once more. With only one ring, the elbow would get flat like a bent straw.",
+        "text": "Make the other two rings of the elbow:\n- Press E, Z, -0.03 and Enter.\n- Press E, Z, -0.03 and Enter once more.\nWith only one ring, the elbow would get flat like a bent straw.",
         "key": "E, Z",
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "elbow",
@@ -45476,7 +45476,7 @@
       },
       {
         "id": "s14",
-        "text": "Press E, then Z, type -0.14 and press Enter. Press S, type 0.6 and press Enter. This is the wrist. The arm is ready: 56 faces in place of more than a thousand.",
+        "text": "Now the wrist:\n- Press E, Z, -0.14 and Enter.\n- Press S, 0.6 and Enter.\nThe arm is ready: 56 faces in place of more than a thousand.",
         "key": "E, Z, S",
         "menu": "Mesh > Extrude > Extrude Edges",
         "model": "arm",
@@ -45492,7 +45492,7 @@
       },
       {
         "id": "s15",
-        "text": "Press Alt + A to select nothing. Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm, because only the points must fit.",
+        "text": "Press Alt + A to select nothing. Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm.",
         "key": "Alt + A",
         "model": "arm",
         "mode": "edit",
@@ -45875,7 +45875,7 @@
       },
       {
         "id": "s2",
-        "text": "Press Tab for Edit Mode. Press S, type 0.5 and press Enter. Press S, then Y, type 0.3 and press Enter. Press G, then Z, type 0.5 and press Enter. This is the palm. It is ten times too large, because small numbers are hard to type.",
+        "text": "Press Tab for Edit Mode. Then make the palm:\n- Press S, 0.5 and Enter.\n- Press S, Y, 0.3 and Enter.\n- Press G, Z, 0.5 and Enter.\nIt is ten times too large, because small numbers are hard to type.",
         "key": "Tab, S, G",
         "model": "block",
         "mode": "edit",
@@ -45902,7 +45902,7 @@
         "menu": "Edge > Loop Cut and Slide",
         "model": "columns",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "upright_lines"
         ]
@@ -45914,7 +45914,7 @@
         "menu": "Edge > Loop Cut and Slide",
         "model": "cuts",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "level_lines"
         ]
@@ -45935,7 +45935,7 @@
       },
       {
         "id": "s6",
-        "text": "Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter. The borders become the skin between the fingers.",
+        "text": "Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter.\nThe borders become the skin between the fingers.",
         "key": "I, I",
         "menu": "Face > Inset Faces",
         "model": "inset",
@@ -45987,7 +45987,7 @@
       },
       {
         "id": "s10",
-        "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. Press E, type 0.25 and press Enter. A finger has three bones, and each is shorter than the one before. The rings between them are the joints.",
+        "text": "A finger has three bones, and each is shorter than the one before:\n- Press E, 0.35 and Enter.\n- Press E, 0.3 and Enter.\n- Press E, 0.25 and Enter.\nThe rings between them are the joints.",
         "key": "E",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "bone2",
@@ -46079,7 +46079,7 @@
       },
       {
         "id": "s17",
-        "text": "Press I, type 0.03 and press Enter. Press E, type 0.2 and press Enter.",
+        "text": "Begin the thumb:\n- Press I, 0.03 and Enter.\n- Press E, 0.2 and Enter.",
         "key": "I, E",
         "menu": "Face > Inset Faces",
         "model": "thumb_out",
@@ -46091,7 +46091,7 @@
       },
       {
         "id": "s18",
-        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Press R, then Y, type -45 and press Enter. The face looks up to the right.",
+        "text": "Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nPress R, then Y, type -45 and press Enter. The face looks up to the right.",
         "key": "Numpad 1, R, Y",
         "menu": "Mesh > Transform > Rotate",
         "model": "thumb_turned",
@@ -46104,7 +46104,7 @@
       },
       {
         "id": "s19",
-        "text": "Press E, type 0.35 and press Enter. Press E, type 0.3 and press Enter. The new parts go where the face looks, so the thumb points up to the right by itself.",
+        "text": "Now the bones of the thumb. They go where the face looks, up to the right:\n- Press E, 0.35 and Enter.\n- Press E, 0.3 and Enter.",
         "key": "E",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "thumb_long",
@@ -46117,7 +46117,7 @@
       },
       {
         "id": "s20",
-        "text": "Press S, type 0.8 and press Enter. A thumb has only two bones that you can see.",
+        "text": "Press S, type 0.8 and press Enter. The tip is thinner now. A thumb has only two bones that you can see.",
         "key": "S",
         "menu": "Mesh > Transform > Scale",
         "model": "thumb",
@@ -46130,7 +46130,7 @@
       },
       {
         "id": "s21",
-        "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Click one of the four faces on the lower side. Hold Shift and click the other three.",
+        "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick one of the four faces on the lower side. Hold Shift and click the other three.",
         "key": "Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "model": "thumb",
@@ -46228,7 +46228,7 @@
             ],
             "model": "columns",
             "mode": "edit",
-            "selectMode": "edge",
+            "selectMode": "vertex",
             "select": [
               "upright_lines"
             ],
@@ -46242,7 +46242,7 @@
             ],
             "model": "cuts",
             "mode": "edit",
-            "selectMode": "edge",
+            "selectMode": "vertex",
             "select": [
               "level_lines"
             ]
@@ -46546,7 +46546,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth. In a new file, click the gray cube. Press F2, type Head and press Enter.",
+        "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth.\nIn a new file, click the gray cube. Press F2, type Head and press Enter.",
         "key": "F2",
         "model": "start",
         "mode": "object",
@@ -46557,7 +46557,7 @@
       },
       {
         "id": "s2",
-        "text": "Press Tab for Edit Mode. Press S, then X, type 0.75. Press S, then Y, type 0.95. Press S, then Z, type 1.15. Press G, then Z, type 1.15. Press Enter after each number. It is ten times too large, like the hand.",
+        "text": "Press Tab for Edit Mode. Then make a block for the head:\n- Press S, X, 0.75 and Enter.\n- Press S, Y, 0.95 and Enter.\n- Press S, Z, 1.15 and Enter.\n- Press G, Z, 1.15 and Enter.\nIt is ten times too large, like the hand.",
         "key": "Tab, S, G",
         "model": "block",
         "mode": "edit",
@@ -46577,12 +46577,12 @@
       },
       {
         "id": "s3",
-        "text": "A face is as wide as five eyes. So it needs five columns. Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front. Put the mouse over the upper edge of the front, press Ctrl + R and turn the wheel until you see four lines. Click, then right-click.",
+        "text": "A face is as wide as five eyes, so it needs five columns. Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nPut the mouse over the upper edge of the front and press Ctrl + R. Turn the wheel until you see four lines. Click, then right-click.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "columns",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "column_lines"
         ],
@@ -46590,12 +46590,12 @@
       },
       {
         "id": "s4",
-        "text": "Put the mouse over an upright edge, press Ctrl + R and turn the wheel until you see six lines. Click, then right-click. Now there are seven rows, and the one in the middle is for the eyes. The eyes are at half of the height of the head. Almost all beginners put them too high.",
+        "text": "Put the mouse over an upright edge and press Ctrl + R. Turn the wheel until you see six lines. Click, then right-click.\nThe row in the middle is for the eyes, at half of the height of the head. Almost all beginners put them too high.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "rows",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "row_lines"
         ],
@@ -46608,7 +46608,7 @@
         "menu": "Edge > Loop Cut and Slide",
         "model": "cuts",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "side_lines"
         ]
@@ -46620,7 +46620,7 @@
         "menu": "Mesh > Transform > To Sphere",
         "model": "round",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "rest",
           "chin",
@@ -46636,8 +46636,8 @@
       },
       {
         "id": "s7",
-        "text": "Press Numpad 1, then 1 on the number row for vertex select. Press Alt + A to select nothing. Press Alt + Z. This is X-ray: you see through the head, and you can select the points at the back too.",
-        "key": "1, Alt + A, Alt + Z",
+        "text": "The points at the back must be selected too. So get ready:\n- Press Numpad 1.\n- Press Alt + A to select nothing.\n- Press Alt + Z for X-ray. Now you see and select through the head.",
+        "key": "Numpad 1, Alt + A, Alt + Z",
         "model": "round",
         "mode": "edit",
         "selectMode": "vertex",
@@ -46646,7 +46646,7 @@
       },
       {
         "id": "s8",
-        "text": "Now select with a box. Put the mouse left of the chin, hold the left button and drag over the lower side of the head. The lower side is curved, so take all its points and stop just under the next row.",
+        "text": "Now select with a box. Put the mouse left of the chin, hold the left button and drag over the lower side of the head. It is curved, so take all its points and stop just under the next row.",
         "model": "round",
         "mode": "edit",
         "selectMode": "vertex",
@@ -46657,7 +46657,7 @@
       },
       {
         "id": "s9",
-        "text": "Press S, then X, type 0.8 and press Enter. Press G, then Y, type -0.15 and press Enter. The chin comes toward you. You see that only from the side.",
+        "text": "Shape the chin:\n- Press S, X, 0.8 and Enter.\n- Press G, Y, -0.15 and Enter.\nThe chin comes toward you. You see that only from the side.",
         "key": "S, X, G, Y",
         "menu": "Mesh > Transform > Scale",
         "model": "chin_low",
@@ -46707,7 +46707,7 @@
       },
       {
         "id": "s13",
-        "text": "Press I, type 0.03 and press Enter. Press I, type 0.04 and press Enter. Now two rings go round each eye. When an eyelid closes, the rings follow it.",
+        "text": "Make two rings round each eye:\n- Press I, 0.03 and Enter.\n- Press I, 0.04 and Enter.\nWhen an eyelid closes, the rings follow it.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "eye_rings",
@@ -46720,7 +46720,7 @@
       },
       {
         "id": "s14",
-        "text": "The two small faces are still selected. Press G, then Y, type 0.08 and press Enter. The sockets lie deeper than the face now. That gives a shadow, and the shadow makes the look.",
+        "text": "The two small faces are still selected. Press G, then Y, type 0.08 and press Enter. The sockets lie deeper than the face now. The shadow in them makes the look.",
         "key": "G, Y",
         "menu": "Mesh > Transform > Move",
         "model": "eyes",
@@ -46744,7 +46744,7 @@
       },
       {
         "id": "s16",
-        "text": "Turn the view a little, so that you see the nose grow. Press E, type 0.24 and press Enter. Press S, then X, type 0.7 and press Enter. This is a nose from two faces.",
+        "text": "Turn the view a little, so that you see the nose grow:\n- Press E, 0.24 and Enter.\n- Press S, X, 0.7 and Enter.\nThis is a nose from two faces.",
         "key": "E, S, X",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "nose_block",
@@ -46780,7 +46780,7 @@
       },
       {
         "id": "s19",
-        "text": "Press I. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter. Press I, type 0.04 and press Enter.",
+        "text": "Make two rings round the mouth:\n- Press I. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "lip_rings",
@@ -46793,7 +46793,7 @@
       },
       {
         "id": "s20",
-        "text": "Press S, then X, type 0.8 and press Enter. Press S, then Z, type 0.4 and press Enter. The mouth is flat now.",
+        "text": "Make the mouth flat:\n- Press S, X, 0.8 and Enter.\n- Press S, Z, 0.4 and Enter.",
         "key": "S, X, Z",
         "menu": "Mesh > Transform > Scale",
         "model": "lips_flat",
@@ -46818,7 +46818,7 @@
       },
       {
         "id": "s22",
-        "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side. In the row of the eyes, click the face in the middle. Hold Shift and click the one below it.",
+        "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side.\nIn the row of the eyes, click the face in the middle. Hold Shift and click the one below it.",
         "model": "mouth",
         "mode": "edit",
         "selectMode": "face",
@@ -46853,7 +46853,7 @@
       },
       {
         "id": "s25",
-        "text": "Press G, then Y, type 0.08 and press Enter. Press S, then Y, type 0.6 and press Enter.",
+        "text": "Move the ears back a little and make them narrower:\n- Press G, Y, 0.08 and Enter.\n- Press S, Y, 0.6 and Enter.",
         "key": "G, Y, S",
         "menu": "Mesh > Transform > Move",
         "model": "ears",
@@ -46866,7 +46866,7 @@
       },
       {
         "id": "s26",
-        "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. A large ball appears in the head. In the panel at the bottom left, set Segments to 16 and Rings to 8. That is enough for an eye.",
+        "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set:\n- Segments to 16\n- Rings to 8\nThe ball is still much too large. So few faces are enough for an eye.",
         "key": "Tab, Shift + A",
         "menu": "Add > Mesh > UV Sphere",
         "model": "ball",
@@ -46878,7 +46878,7 @@
       },
       {
         "id": "s27",
-        "text": "In the same panel, set Radius to 0.15. Set Location X to 0.345, Y to -0.93 and Z to 1.15. The ball sits in the socket.",
+        "text": "Put the ball into the socket. In the same panel, set:\n- Radius to 0.15\n- Location X to 0.345\n- Y to -0.93\n- Z to 1.15",
         "menu": "Add UV Sphere > Radius",
         "model": "one_eye",
         "mode": "object",
@@ -46890,9 +46890,9 @@
       },
       {
         "id": "s28",
-        "text": "Make the eye dark. In the Material tab, press New. Click the field of Base Color, type 16181D at Hex and press Enter. Set Roughness to 0.2, so that the eye shines. To see it, move the mouse over the viewport, press Z and click Material Preview.",
+        "text": "Make the eye dark. In the Material tab, press New. Then:\n- Click the field of Base Color, type 16181D at Hex and press Enter.\n- Set Roughness to 0.2, so that the eye shines.\nYou see no change yet.",
         "menu": "Material tab > New",
-        "model": "dark_eye",
+        "model": "one_eye",
         "mode": "object",
         "active": "eye_first",
         "select": [
@@ -46928,6 +46928,19 @@
             }
           ]
         }
+      },
+      {
+        "id": "s28b",
+        "text": "Only Material Preview shows the color. Move the mouse over the viewport, press Z and click Material Preview.",
+        "key": "Z",
+        "menu": "Z > Material Preview",
+        "model": "dark_eye",
+        "mode": "object",
+        "active": "eye_first",
+        "select": [
+          "eye_first"
+        ],
+        "view": "front"
       },
       {
         "id": "s29",
@@ -47029,7 +47042,7 @@
             ],
             "model": "rows",
             "mode": "edit",
-            "selectMode": "edge",
+            "selectMode": "vertex",
             "select": [
               "row_lines"
             ]
@@ -47466,14 +47479,14 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the gray cube, press F2, type Fighter and press Enter.",
+        "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube.\nIn a new file, click the gray cube, press F2, type Fighter and press Enter.",
         "key": "F2",
         "model": "start",
         "mode": "object"
       },
       {
         "id": "s2",
-        "text": "Press Tab for Edit Mode. Press S, then X, 0.19. Press S, then Y, 0.115. Press S, then Z, 0.27. Press G, then Z, 1.19. Type each number and press Enter. This is the body from the shoulders to the hips. Stuck? Lesson 5-03, blockout.",
+        "text": "Press Tab for Edit Mode. Then make the body from the shoulders to the hips:\n- Press S, X, 0.19 and Enter.\n- Press S, Y, 0.115 and Enter.\n- Press S, Z, 0.27 and Enter.\n- Press G, Z, 1.19 and Enter.\nStuck? Lesson 5-03, blockout.",
         "key": "Tab, S, G",
         "model": "block",
         "mode": "edit",
@@ -47515,12 +47528,12 @@
       },
       {
         "id": "s3",
-        "text": "Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click. Do the same over an upright edge, with 3 lines too. Stuck? Lesson 5-05, a hand from one cube.",
+        "text": "Cut the front into a grid:\n- Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "rows",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "rows"
         ]
@@ -47532,15 +47545,42 @@
         "menu": "Edge > Loop Cut and Slide",
         "model": "cuts",
         "mode": "edit",
-        "selectMode": "edge",
+        "selectMode": "vertex",
         "select": [
           "ring"
         ]
       },
       {
         "id": "s5",
-        "text": "Press 3 for face select and Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front. Press Alt + Z for X-ray, so that you see and select through the block. Drag a box over the left half. Press X and choose Faces.",
-        "key": "3, Alt + Z, X",
+        "text": "The mirror makes the left half later. So select it:\n- Press 3 for face select.\n- Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\n- Press Alt + Z for X-ray, so that you see and select through the block.\n- Drag a box over the left half.",
+        "key": "3, Numpad 1, Alt + Z",
+        "model": "cuts",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "copy_sole",
+          "copy_toes",
+          "copy_fist",
+          "copy_top",
+          "copy_eye",
+          "copy_shirt",
+          "copy_thigh",
+          "copy_shin",
+          "copy_boots",
+          "copy_sleeve",
+          "copy_forearm",
+          "copy_gloves",
+          "copy_neck",
+          "copy_face",
+          "copy_hair",
+          "copy_flame"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s5b",
+        "text": "Press X and choose Faces. Only the right half is left.",
+        "key": "X",
         "menu": "Mesh > Delete > Faces",
         "model": "half",
         "mode": "edit",
@@ -47599,7 +47639,7 @@
       },
       {
         "id": "s7",
-        "text": "Leave X-ray on and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, -0.045. Press Enter. That is the waist.",
+        "text": "Leave X-ray on and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, type -0.045 and press Enter. That is the waist.",
         "key": "1, G, X",
         "menu": "Mesh > Transform > Move",
         "model": "waist",
@@ -47612,7 +47652,7 @@
       },
       {
         "id": "s8",
-        "text": "At the right border, drag a box over the lowest line. Press G, then X, -0.01 and press Enter. Those are the hips.",
+        "text": "At the right border, drag a box over the lowest line. Press G, then X, type -0.01 and press Enter. Those are the hips.",
         "key": "G, X",
         "menu": "Mesh > Transform > Move",
         "model": "hips",
@@ -47625,7 +47665,7 @@
       },
       {
         "id": "s9",
-        "text": "At the right border, drag a box over the two upper lines. Press G, then X, 0.02 and press Enter. The shoulders are wider than the waist now.",
+        "text": "At the right border, drag a box over the two upper lines. Press G, then X, type 0.02 and press Enter. The shoulders are wider than the waist now.",
         "key": "G, X",
         "menu": "Mesh > Transform > Move",
         "model": "shoulders",
@@ -47638,7 +47678,7 @@
       },
       {
         "id": "s10",
-        "text": "Press Numpad 7 to look from above. Drag a box over the front corner of the right border. Hold Shift and drag a box over its back corner. Press S, then Y, 0.7 and press Enter. The chest is round now.",
+        "text": "Press Numpad 7 to look from above. Drag a box over the front corner of the right border. Hold Shift and drag a box over its back corner. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
         "key": "Numpad 7, S, Y",
         "menu": "Mesh > Transform > Scale",
         "model": "torso",
@@ -47651,7 +47691,7 @@
       },
       {
         "id": "s11",
-        "text": "Press 3 for face select. Press Alt + Z to turn X-ray off, so that a click takes only what you see. Press Ctrl + Numpad 7 to look from below. Click one of the four faces on the right, and the other three with Shift. The left ones are only the mirror.",
+        "text": "Get ready for the leg:\n- Press 3 for face select.\n- Press Alt + Z to turn X-ray off, so clicks take only what you see.\n- Press Ctrl + Numpad 7 to look from below.\n- Click one of the four faces on the right, the other three with Shift.\nThe left ones are only the mirror.",
         "key": "3, Alt + Z",
         "menu": "View > Viewpoint > Bottom",
         "model": "torso",
@@ -47664,7 +47704,7 @@
       },
       {
         "id": "s12",
-        "text": "Press I, 0.01 and press Enter. The new border leaves room between the legs.",
+        "text": "Press I, type 0.01 and press Enter. The new border leaves room between the legs.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "leg_inset",
@@ -47677,7 +47717,7 @@
       },
       {
         "id": "s13",
-        "text": "Press Numpad 1 to look from the front. Press E, 0.36. Press S, 0.8. Type each number and press Enter. This is the upper leg.",
+        "text": "Press Numpad 1 to look from the front. Then make the upper leg:\n- Press E, 0.36 and Enter.\n- Press S, 0.8 and Enter.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "thigh",
@@ -47690,7 +47730,7 @@
       },
       {
         "id": "s14",
-        "text": "Go on down. Press E, 0.04. Press E, 0.04 again. Press E, 0.32. Press S, 0.85. Type each number and press Enter. The three rings close together are the knee, so the leg can bend there. Stuck? Lesson 5-04, retopology.",
+        "text": "Go on down with the knee and the lower leg:\n- Press E, 0.04 and Enter.\n- Press E, 0.04 and Enter once more.\n- Press E, 0.32 and Enter.\n- Press S, 0.85 and Enter.\nThe leg can bend at the three rings close together. Stuck? Lesson 5-04, retopology.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "leg",
@@ -47703,7 +47743,7 @@
       },
       {
         "id": "s15",
-        "text": "The boot: press E, 0.16. Press S, 1.3. Type each number and press Enter.",
+        "text": "The boot:\n- Press E, 0.16 and Enter.\n- Press S, 1.3 and Enter.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "boot_plain",
@@ -47716,7 +47756,7 @@
       },
       {
         "id": "s16",
-        "text": "At the front of the boot, click one of the two faces, and the other one with Shift. Press E, 0.13. Press S, then Z, 0.6. Type each number and press Enter. Large boots make a small fighter stand firmly. In a game, they are easy to see from above too.",
+        "text": "At the front of the boot, click one of the two faces, and the other one with Shift. Then make the toes:\n- Press E, 0.13 and Enter.\n- Press S, Z, 0.6 and Enter.\nLarge boots make a small fighter stand firmly, and you see them well from above.",
         "key": "E, S, Z",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "boots",
@@ -47741,7 +47781,7 @@
       },
       {
         "id": "s18",
-        "text": "Press Numpad 1. Press E, 0.05 and press Enter.",
+        "text": "Press Numpad 1. Press E, type 0.05 and press Enter.",
         "key": "E",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "shoulder_out",
@@ -47754,7 +47794,7 @@
       },
       {
         "id": "s19",
-        "text": "Press R, then Y, 40. The end looks down to the right. Press S, 0.85. Type each number and press Enter.",
+        "text": "Turn the end, so that it looks down to the right:\n- Press R, Y, 40 and Enter.\n- Press S, 0.85 and Enter.",
         "key": "R, Y, S",
         "menu": "Mesh > Transform > Rotate",
         "model": "shoulder",
@@ -47767,7 +47807,7 @@
       },
       {
         "id": "s20",
-        "text": "The arm grows where the end looks. Press E, 0.2. Press E, 0.03. Press E, 0.03 again for the elbow. Press E, 0.18. Press S, 0.8. Type each number and press Enter. Stuck? Lesson 5-05 made a thumb in the same way.",
+        "text": "The arm grows where the end looks. The two short parts are the elbow:\n- Press E, 0.2 and Enter.\n- Press E, 0.03 and Enter.\n- Press E, 0.03 and Enter once more.\n- Press E, 0.18 and Enter.\n- Press S, 0.8 and Enter.\nStuck? Lesson 5-05 made a thumb in the same way.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "arm",
@@ -47780,7 +47820,7 @@
       },
       {
         "id": "s21",
-        "text": "The glove: press E, 0.03. Press S, 1.5. Press E, 0.12. Press E, 0.05. Press S, 0.6. Type each number and press Enter. It is a fist without fingers. Many game characters are seen from so far away that nobody misses them. If you want fingers, build the hand from lesson 5-05 here.",
+        "text": "The glove is a fist without fingers. From far away, nobody misses them:\n- Press E, 0.03 and Enter.\n- Press S, 1.5 and Enter.\n- Press E, 0.12 and Enter.\n- Press E, 0.05 and Enter.\n- Press S, 0.6 and Enter.\nYou want fingers? Build the hand from lesson 5-05 here.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "hand",
@@ -47806,7 +47846,7 @@
       },
       {
         "id": "s23",
-        "text": "Press I, 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is.",
+        "text": "Press I, type 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "neck_in",
@@ -47819,7 +47859,7 @@
       },
       {
         "id": "s24",
-        "text": "Press Numpad 1. Press E, 0.05 and press Enter.",
+        "text": "Press Numpad 1. Press E, type 0.05 and press Enter.",
         "key": "E",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "neck",
@@ -47832,7 +47872,7 @@
       },
       {
         "id": "s25",
-        "text": "The head: press E, 0.02. Press S, 1.35. Press G, then Y, -0.02 for the chin. Type each number and press Enter.",
+        "text": "Now the chin:\n- Press E, 0.02 and Enter.\n- Press S, 1.35 and Enter.\n- Press G, Y, -0.02 and Enter.",
         "key": "E, S, G",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "jaw",
@@ -47851,7 +47891,7 @@
       },
       {
         "id": "s26",
-        "text": "Press E, 0.07. Press S, 1.2. Press E, 0.07 for the row of the eyes. Type each number and press Enter.",
+        "text": "Go on up to the row of the eyes:\n- Press E, 0.07 and Enter.\n- Press S, 1.2 and Enter.\n- Press E, 0.07 and Enter.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "cheeks",
@@ -47870,7 +47910,7 @@
       },
       {
         "id": "s27",
-        "text": "Press E, 0.08. Press S, 0.8. Type each number and press Enter. The head is a little larger than a real one. That helps, because people look at it first.",
+        "text": "Close the head at the top:\n- Press E, 0.08 and Enter.\n- Press S, 0.8 and Enter.\nThe head is a little larger than a real one. That helps, because people look at it first.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "head",
@@ -47889,7 +47929,7 @@
       },
       {
         "id": "s28",
-        "text": "The eye: press Numpad 1. On the right half, click the face next to the middle in the row of the eyes. Press I, 0.018 and press Enter. If there is no border along the middle, tick Boundary again. Press G, then Y, 0.01 and press Enter. Stuck? Lesson 5-06, a face that can move.",
+        "text": "The eye: press Numpad 1. On the right half, click the face next to the middle in the row of the eyes.\n- Press I, 0.018 and Enter. If there is no border along the middle, tick Boundary again.\n- Press G, Y, 0.01 and Enter.\nStuck? Lesson 5-06, a face that can move.",
         "key": "I, G, Y",
         "menu": "Face > Inset Faces",
         "model": "eyes",
@@ -47929,7 +47969,7 @@
       },
       {
         "id": "s30",
-        "text": "Turn the view, so that you see the head from the front and a little from the side. Press E, 0.06. Press S, 1.15. Press G, then Y, 0.02. Type each number and press Enter.",
+        "text": "Turn the view, so that you see the head from the front and a little from the side. Then begin the flame:\n- Press E, 0.06 and Enter.\n- Press S, 1.15 and Enter.\n- Press G, Y, 0.02 and Enter.",
         "key": "E, S, G",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "flame_1",
@@ -47948,7 +47988,7 @@
       },
       {
         "id": "s31",
-        "text": "Press E, 0.08. Press S, 0.7. Press G, then Y, 0.04. Type each number and press Enter.",
+        "text": "The middle of the flame:\n- Press E, 0.08 and Enter.\n- Press S, 0.7 and Enter.\n- Press G, Y, 0.04 and Enter.",
         "key": "E, S, G",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "flame_2",
@@ -47967,7 +48007,7 @@
       },
       {
         "id": "s32",
-        "text": "Press E, 0.07. Press S, 0.1. Press G, then Y, 0.06. Type each number and press Enter. The flame blows back, as if the fighter runs toward you.",
+        "text": "The tip of the flame:\n- Press E, 0.07 and Enter.\n- Press S, 0.1 and Enter.\n- Press G, Y, 0.06 and Enter.\nIt blows back, as if the fighter runs toward you.",
         "key": "E, S, G",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "flame",
@@ -48039,9 +48079,9 @@
       },
       {
         "id": "s35",
-        "text": "Open the Material tab. The cube brought one material with it. Double-click its name in the list, type Shirt and press Enter. Click the field of Base Color. At Hex, type 8C2A1E and press Enter. Set Roughness to 0.8, so that it is dull like cloth. The whole fighter is red now. Stuck? Lesson 3-02, material slots.",
-        "menu": "Material tab > Surface > Base Color",
-        "model": "red",
+        "text": "Open the Material tab. The cube brought one material with it. Double-click its name in the list, type Shirt and press Enter. Stuck? Lesson 3-02, material slots.",
+        "menu": "Material tab",
+        "model": "flame",
         "mode": "edit",
         "selectMode": "face",
         "select": [
@@ -48070,11 +48110,57 @@
               "slots": [
                 {
                   "name": "Shirt",
-                  "color": "#8C2A1E"
+                  "color": "#E7E7E7"
                 }
               ],
               "chosen": 0,
               "point": "Shirt"
+            },
+            {
+              "material": "Shirt"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s35b",
+        "text": "Make the shirt red:\n- Click the field of Base Color. At Hex, type 8C2A1E and press Enter.\n- Set Roughness to 0.8, dull like cloth.\nThe whole fighter is red now.",
+        "menu": "Material tab > Surface > Base Color",
+        "model": "red",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "sole",
+          "toes",
+          "fist",
+          "top",
+          "eye",
+          "shirt",
+          "thigh",
+          "shin",
+          "boots",
+          "sleeve",
+          "forearm",
+          "gloves",
+          "neck",
+          "face",
+          "hair",
+          "flame"
+        ],
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Shirt",
+                  "color": "#8C2A1E"
+                }
+              ],
+              "chosen": 0
             },
             {
               "material": "Shirt"
@@ -48110,7 +48196,7 @@
       },
       {
         "id": "s36",
-        "text": "Make five more materials. For each one, press the plus beside the list and then New. Name it, and give it its color at Hex and Roughness 0.8. Trousers: 2F3440. Leather: 4A2A1E. Skin: C98A63. Fire: F0641E. Eyes: FFD24A. You see no change yet.",
+        "text": "Make five more materials. For each one, press the plus beside the list and then New. Give it its name, its color at Hex and Roughness 0.8:\n- Trousers: 2F3440\n- Leather: 4A2A1E\n- Skin: C98A63\n- Fire: F0641E\n- Eyes: FFD24A\nYou see no change yet.",
         "menu": "Material tab > Add Material Slot",
         "model": "red",
         "mode": "edit",
@@ -48166,7 +48252,7 @@
       },
       {
         "id": "s37",
-        "text": "Press Alt + A to select nothing. Click the faces of one color, with Shift. Click the slot of its material and press Assign. Then do the next color. Leather is for the boots and the gloves. Fire is for the flame and the row below it. Do the eyes last.",
+        "text": "Give each color its faces, the eyes last:\n- Press Alt + A to select nothing.\n- Click all faces of the color, with Shift.\n- Click the slot of its material and press Assign.\nLeather is for the boots and the gloves. Fire is for the flame and the row below it.",
         "key": "Alt + A",
         "menu": "Material tab > Assign",
         "model": "dressed",
@@ -48227,7 +48313,7 @@
       },
       {
         "id": "s38",
-        "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2.",
+        "text": "Fire and eyes glow. Begin with the fire:\n- Click the slot Fire and open Emission.\n- Click the field of Color, type F0641E at Hex and press Enter.\n- Set Strength to 1.2.",
         "menu": "Material tab > Emission",
         "model": "dressed",
         "mode": "edit",
@@ -48311,7 +48397,7 @@
       },
       {
         "id": "s38b",
-        "text": "Do the same for the eyes. Click the slot Eyes and open Emission. Click the field of Color, type FFD24A at Hex and press Enter. Set Strength to 1.2.",
+        "text": "Do the same for the eyes:\n- Click the slot Eyes and open Emission.\n- Click the field of Color, type FFD24A at Hex and press Enter.\n- Set Strength to 1.2.",
         "menu": "Material tab > Emission",
         "model": "dressed",
         "mode": "edit",
@@ -48993,7 +49079,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
+        "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -49084,7 +49170,7 @@
       },
       {
         "id": "s6",
-        "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport. A bone has a ball at each end: the thick end is the root, the thin end is the tip.",
+        "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport.\nA bone has a ball at each end: the thick end is the root, the thin end is the tip.",
         "key": "Tab, Numpad 1",
         "menu": "View > Viewpoint > Front",
         "model": "one",
@@ -49144,7 +49230,7 @@
       },
       {
         "id": "s10",
-        "text": "The upper ball of Hips is still orange. Press E, then Z, type 0.16 and press Enter. A new bone grows out of the tip. Press F2, type Spine and press Enter.",
+        "text": "The upper ball of Hips is still orange. A new bone grows out of it:\n- Press E, Z, 0.16 and Enter.\n- Press F2, type Spine and press Enter.",
         "key": "E, Z",
         "menu": "Armature > Extrude",
         "model": "waist",
@@ -49160,7 +49246,7 @@
       },
       {
         "id": "s11",
-        "text": "Go on in the same way. Press E, then Z, type 0.2 and press Enter. Press F2 and name this bone Chest.",
+        "text": "The next bone, in the same way:\n- Press E, Z, 0.2 and Enter.\n- Press F2 and name it Chest.",
         "key": "E, Z",
         "menu": "Armature > Extrude",
         "model": "ribs",
@@ -49176,7 +49262,7 @@
       },
       {
         "id": "s12",
-        "text": "Two more bones. Press E, then Z, type 0.1 and press Enter. Name this one Neck. Press E, then Z, type 0.21 and press Enter. Name this one Head.",
+        "text": "Two more bones:\n- Press E, Z, 0.1 and Enter. Name it Neck.\n- Press E, Z, 0.21 and Enter. Name it Head.",
         "key": "E, Z",
         "menu": "Armature > Extrude",
         "model": "spine",
@@ -49192,7 +49278,7 @@
       },
       {
         "id": "s13",
-        "text": "Now the arm on the right side of the picture. Click the upper ball of Chest. Press E, move the mouse into the shoulder and click. Press F2 and name the bone Shoulder.L. The L means left: it is the left side of the fighter, not yours. The fighter looks at you.",
+        "text": "Now the arm on the right side of the picture:\n- Click the upper ball of Chest.\n- Press E, move the mouse into the shoulder and click.\n- Press F2 and name the bone Shoulder.L.\nThe L means left. The fighter looks at you, so its left side is on your right.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "shoulder",
@@ -49208,7 +49294,7 @@
       },
       {
         "id": "s14",
-        "text": "A bone bends the body only at its balls, so each ball must be in the middle of a joint. Press N and open the Item tab. Under Tail you see the place of the tip. Type 0.22 at X, 0 at Y and 1.42 at Z.",
+        "text": "A bone bends the body only at its balls, so each ball must be in the middle of a joint.\nPress N and open the Item tab. Under Tail you see the place of the tip. Type 0.22 at X, 0 at Y and 1.42 at Z.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "shoulder",
@@ -49224,7 +49310,7 @@
       },
       {
         "id": "s15",
-        "text": "Press E, move the mouse to the elbow and click. Press F2 and name the bone Upper Arm.L. Under Tail, type 0.44, 0 and 1.24.",
+        "text": "The upper arm:\n- Press E, move the mouse to the elbow and click.\n- Press F2 and name the bone Upper Arm.L.\n- Under Tail, type 0.44, 0 and 1.24.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "upper",
@@ -49240,7 +49326,7 @@
       },
       {
         "id": "s16",
-        "text": "Press E, move the mouse to the wrist and click. Press F2 and name the bone Lower Arm.L. Under Tail, type 0.61, 0 and 1.1.",
+        "text": "The lower arm:\n- Press E, move the mouse to the wrist and click.\n- Press F2 and name the bone Lower Arm.L.\n- Under Tail, type 0.61, 0 and 1.1.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "fore",
@@ -49256,7 +49342,7 @@
       },
       {
         "id": "s17",
-        "text": "Press E, move the mouse to the end of the glove and click. Press F2 and name the bone Hand.L. Under Tail, type 0.75, 0 and 0.98.",
+        "text": "The hand:\n- Press E, move the mouse to the end of the glove and click.\n- Press F2 and name the bone Hand.L.\n- Under Tail, type 0.75, 0 and 0.98.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "arm",
@@ -49268,7 +49354,7 @@
       },
       {
         "id": "s18",
-        "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, then Z, type -0.38 and press Enter. Press F2 and name the bone Upper Leg.L.",
+        "text": "The leg starts at the hips:\n- Click the lower ball of Hips.\n- Press E, Z, -0.38 and Enter.\n- Press F2 and name the bone Upper Leg.L.",
         "key": "E, Z",
         "menu": "Armature > Extrude",
         "model": "thigh",
@@ -49280,7 +49366,7 @@
       },
       {
         "id": "s19",
-        "text": "This bone hangs between the legs. Click its middle, so that all of it is selected. Press G, then X, type 0.09 and press Enter. Press G, then Z, type -0.05 and press Enter. Now its tip is in the knee.",
+        "text": "This bone hangs between the legs. Click its middle, so that all of it is selected. Then put it into the leg:\n- Press G, X, 0.09 and Enter.\n- Press G, Z, -0.05 and Enter.\nNow its tip is in the knee.",
         "key": "G, X",
         "menu": "Armature > Transform > Move",
         "model": "upper_leg",
@@ -49292,7 +49378,7 @@
       },
       {
         "id": "s20",
-        "text": "Click the lower ball of Upper Leg.L. Press E, then Z, type -0.4 and press Enter. Press F2 and name the new bone Lower Leg.L. It ends at the ankle.",
+        "text": "The lower leg ends at the ankle:\n- Click the lower ball of Upper Leg.L.\n- Press E, Z, -0.4 and Enter.\n- Press F2 and name the new bone Lower Leg.L.",
         "key": "E, Z",
         "menu": "Armature > Extrude",
         "model": "shin",
@@ -49304,7 +49390,7 @@
       },
       {
         "id": "s21",
-        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. Press E, move the mouse to the left, to the toes, and click. Press F2 and name the bone Foot.L. Under Tail, type 0.11, -0.17 and 0.03.",
+        "text": "The foot. Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right.\n- Press E, move the mouse to the left, to the toes, and click.\n- Press F2 and name the bone Foot.L.\n- Under Tail, type 0.11, -0.17 and 0.03.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "leg",
@@ -49316,7 +49402,7 @@
       },
       {
         "id": "s22",
-        "text": "A knee bends to the front, and an elbow bends to the back. Show the bones that way now, because lesson 6-05 needs it. Click the ball in the knee. Press G, then Y, type -0.02 and press Enter. The knee is 2 cm further to the front now.",
+        "text": "A knee bends to the front. Show the bones that way now, because lesson 6-05 needs it.\nClick the ball in the knee. Press G, then Y, type -0.02 and press Enter. The knee is 2 cm further to the front now.",
         "key": "G, Y",
         "menu": "Armature > Transform > Move",
         "model": "knee",
@@ -49328,7 +49414,7 @@
       },
       {
         "id": "s23",
-        "text": "From the side, a ball of the back lies exactly over the elbow. So press Numpad 1 and click the ball in the elbow from the front. Press G, then Y, type 0.02 and press Enter. It goes to the back, so from here you see almost no change.",
+        "text": "An elbow bends to the back. Press Numpad 1, because from the side another ball hides it.\nClick the ball in the elbow. Press G, then Y, type 0.02 and press Enter. It goes to the back, so from here you see almost no change.",
         "key": "G, Y",
         "menu": "Armature > Transform > Move",
         "model": "bent",
@@ -49340,7 +49426,7 @@
       },
       {
         "id": "s24",
-        "text": "The leg does not hang on anything yet. Click Upper Leg.L. Hold Shift and click Hips, so that Hips is the last one. Press Ctrl + P and choose Keep Offset. A dashed line shows the connection. Now Hips is the parent: where it goes, the leg goes too.",
+        "text": "The leg does not hang on anything yet. Click Upper Leg.L. Hold Shift and click Hips, so that Hips is the last one. Press Ctrl + P and choose Keep Offset.\nA dashed line shows the connection: where Hips goes, the leg goes too.",
         "key": "Ctrl + P",
         "menu": "Armature > Parent > Make",
         "model": "bent",
@@ -49353,7 +49439,7 @@
       },
       {
         "id": "s25",
-        "text": "The other side is free. Press A to select all bones. Open the Armature menu and choose Symmetrize. Blender makes a mirror image of each bone with .L and gives it the end .R. Bones in the middle stay alone. Now there are 19 bones.",
+        "text": "Press A to select all bones. Open the Armature menu and choose Symmetrize.\nBlender makes a mirror image of each bone with .L and gives it the end .R. Bones in the middle stay alone. Now there are 19 bones.",
         "menu": "Armature > Symmetrize",
         "model": "rest",
         "mode": "edit",
@@ -49400,7 +49486,7 @@
       },
       {
         "id": "s28",
-        "text": "Click Upper Arm.L. Press R, move the mouse up and click. All bones behind it come along. That is what a parent does. The body stays where it is, because nothing connects it to the bones yet. You do that in the next lesson.",
+        "text": "Click Upper Arm.L. Press R, move the mouse up and click. All bones behind it come along, because it is their parent.\nThe body stays where it is. You connect it to the bones in the next lesson.",
         "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "posed",
@@ -49941,7 +50027,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
+        "text": "The skeleton is ready, but the body does not know it yet.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. Each bone shows its name. A sword and a shield lie beside it.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -49954,7 +50040,7 @@
       },
       {
         "id": "s2",
-        "text": "The order of your clicks matters. Click the body of the fighter first. Then hold Shift and click a bone. Both have an outline now. The one you clicked last has the lighter one: it is the active object, and it becomes the parent. So the bones come last.",
+        "text": "Click the body of the fighter first. Then hold Shift and click a bone.\nThe order matters. The one you click last has the lighter outline: it is the active object, and it becomes the parent. So the bones come last.",
         "key": "Shift + Left Click",
         "model": "rest",
         "mode": "object",
@@ -49966,7 +50052,7 @@
       },
       {
         "id": "s3",
-        "text": "Press Ctrl + P. In the menu, choose With Automatic Weights. For each point of the body, Blender now looks which bones are near. A near bone gets a large weight there, a far one gets nothing. The weight says how much the point follows the bone.",
+        "text": "Press Ctrl + P. In the menu, choose With Automatic Weights.\nFor each point of the body, Blender now looks which bones are near. A near bone gets a large weight there, a far one gets nothing. The weight says how much the point follows the bone.",
         "key": "Ctrl + P",
         "menu": "Object > Parent > With Automatic Weights",
         "model": "rest",
@@ -50061,7 +50147,7 @@
       },
       {
         "id": "s9",
-        "text": "In the front view, R turns a bone to the left and right. A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little. Click Upper Leg.R. Press R, then X, type -60 and press Enter.",
+        "text": "A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little.\nClick Upper Leg.R. Press R, then X, type -60 and press Enter.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "thigh",
@@ -50083,7 +50169,7 @@
       },
       {
         "id": "s11",
-        "text": "Undo a pose without fear: the bones know their rest pose. Press A to select all bones. Press Alt + R, and every turn is gone. If you moved a bone with G, press Alt + G too. Remember these two keys, because you need them all the time.",
+        "text": "Press A to select all bones. Press Alt + R, and every turn is gone. The bones know their rest pose, so undo a pose without fear.\nIf you moved a bone with G, press Alt + G too. You need these two keys all the time.",
         "key": "A, Alt + R",
         "menu": "Pose > Clear Transform > Rotation",
         "model": "rest",
@@ -50105,7 +50191,7 @@
       },
       {
         "id": "s13",
-        "text": "Click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now. When you make your own weapon, put its origin in the grip.",
+        "text": "Click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now.\nWhen you make your own weapon, put its origin in the grip.",
         "key": "G, Z",
         "menu": "Object > Transform > Move",
         "model": "armed",
@@ -50537,7 +50623,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
+        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -50648,7 +50734,7 @@
       },
       {
         "id": "s9",
-        "text": "The body shows the weights of one bone in colors. Hold Alt and click Foot.L to see those of this foot. Red is 1: the point follows only this bone. Blue is 0: not at all. The toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
+        "text": "Hold Alt and click Foot.L. The body shows the weights of this bone in colors:\n- Red is 1: the point follows only this bone.\n- Blue is 0: not at all.\nThe toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
         "key": "Alt + Left Click",
         "model": "map",
         "mode": "weight",
@@ -50663,7 +50749,7 @@
       },
       {
         "id": "s10",
-        "text": "Two settings first. Press N and open the Tool tab. Open Options there and turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
+        "text": "Press N and open the Tool tab. Open Options there and turn on Auto Normalize.\nThen the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "map",
@@ -50693,7 +50779,7 @@
       },
       {
         "id": "s12",
-        "text": "At the top of the viewport, set Weight to 1 and Strength to 1. Press F, move the mouse and click to change the size of the brush. Make it about as large as the boot is high.",
+        "text": "Set up the brush:\n- At the top of the viewport, set Weight to 1 and Strength to 1.\n- Press F, move the mouse and click to change its size. Make it about as large as the boot is high.",
         "key": "F",
         "model": "map",
         "mode": "weight",
@@ -50708,7 +50794,7 @@
       },
       {
         "id": "s13",
-        "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the other side, the back and the sole.",
+        "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay.\nThe brush paints only what you see, so turn the view for the other side, the back and the sole.",
         "model": "red",
         "mode": "weight",
         "select": [
@@ -50752,7 +50838,7 @@
       },
       {
         "id": "s16",
-        "text": "Not everything has to be red. Press Numpad 1. Hold Alt and click Lower Leg.L. The shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
+        "text": "Not everything has to be red. Press Numpad 1. Hold Alt and click Lower Leg.L.\nThe shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
         "key": "Alt + Left Click",
         "model": "shin",
         "mode": "weight",
@@ -50763,7 +50849,7 @@
       },
       {
         "id": "s17",
-        "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, check that Subset is All Groups and Limit is 4.",
+        "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, check:\n- Subset is All Groups\n- Limit is 4",
         "menu": "Weights > Limit Total",
         "model": "shin",
         "mode": "weight",
@@ -50774,7 +50860,7 @@
       },
       {
         "id": "s18",
-        "text": "The smallest weights are gone now. Nobody sees a difference, but the weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All. In the panel at the lower left, choose All Groups for Subset and turn off Lock Active, so that no bone keeps a wrong number.",
+        "text": "The weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All. In the panel at the lower left:\n- Choose All Groups for Subset.\n- Turn off Lock Active, so that no bone keeps a wrong number.",
         "menu": "Weights > Normalize All",
         "model": "knee",
         "mode": "weight",
@@ -51067,7 +51153,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A constraint is a rule for a bone. For example: look at this point, or never bend more than this. You set it once, and it works in each pose. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights. Each bone shows its name.",
+        "text": "A constraint is a rule for a bone, such as: look at this point, or never bend more than this. It works in each pose.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter with clean weights. Each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -51123,7 +51209,7 @@
       },
       {
         "id": "s6",
-        "text": "Press G, then Y, type -0.6 and press Enter. Press G, then Z, type -0.1 and press Enter. Now it is in front of the eyes.",
+        "text": "Put it in front of the eyes:\n- Press G, Y, -0.6 and Enter.\n- Press G, Z, -0.1 and Enter.",
         "key": "G, Y",
         "menu": "Armature > Transform > Move",
         "model": "look",
@@ -51182,7 +51268,7 @@
       },
       {
         "id": "s9",
-        "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last. Press Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
+        "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "fallen",
@@ -51195,7 +51281,7 @@
       },
       {
         "id": "s10",
-        "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. Each bone has six sides, and at Track Axis you say which one looks at the target. The face of this fighter is on the side -Z. Click -Z.",
+        "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. At Track Axis you say which side of the bone looks at the target. The face of this fighter is on the side -Z. Click -Z.",
         "model": "tracked",
         "mode": "pose",
         "select": [
@@ -51244,7 +51330,7 @@
       },
       {
         "id": "s11",
-        "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it. From now on you say with one small bone where the fighter looks: at an enemy, at a door, at you. Head has a rule, so R on Head does nothing useful any more.",
+        "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
         "key": "G, X",
         "menu": "Pose > Transform > Move",
         "model": "aside",
@@ -51267,7 +51353,7 @@
       },
       {
         "id": "s13",
-        "text": "Press Numpad 3 for the side. Press R, then X, type -60 and press Enter. The knee bends to the front like the knee of a bird. Nothing stops you, and in a fast animation such a mistake happens to everybody.",
+        "text": "Press Numpad 3 for the side. Press R, then X, type -60 and press Enter. The knee bends to the front like the knee of a bird. In a fast animation such a mistake happens to everybody.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "broken",
@@ -51339,7 +51425,7 @@
       },
       {
         "id": "s16",
-        "text": "Turn on Limit X, with Min 0 and Max 150. Turn on Affect Transform too: then the key R itself stops at the limit. You see no change yet, because the knee is straight.",
+        "text": "Set the limit:\n- Turn on Limit X, with Min 0 and Max 150.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
         "model": "aside",
         "mode": "pose",
         "select": [
@@ -51423,7 +51509,7 @@
       },
       {
         "id": "s20",
-        "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest. Press Shift + Ctrl + C and choose Copy Rotation.",
+        "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest.\nPress Shift + Ctrl + C and choose Copy Rotation.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "knee",
@@ -51479,7 +51565,7 @@
       },
       {
         "id": "s22",
-        "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve. And see what the head does: it still looks at Look. Three simple rules already work together.",
+        "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve, and the head still looks at Look. Three simple rules already work together.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "bow",
@@ -51971,7 +52057,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg. Then drag with the middle mouse button to see the foot from the side.",
+        "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg.\nThen drag with the middle mouse button to see the foot from the side.",
         "key": "Alt + P",
         "menu": "Armature > Parent > Clear",
         "model": "copied",
@@ -51982,7 +52068,7 @@
       },
       {
         "id": "s8",
-        "text": "In the Properties editor, open the Bone tab. Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click. Turn off Deform, as with Look in lesson 6-04.",
+        "text": "In the Properties editor, open the Bone tab:\n- Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click.\n- Turn off Deform, as with Look in lesson 6-04.",
         "model": "control",
         "mode": "edit",
         "select": [
@@ -52061,7 +52147,7 @@
       },
       {
         "id": "s12",
-        "text": "Press Alt + P and choose Clear Parent. Press G, then Y, type -0.4 and press Enter. The whole bone floats in front of the knee now.",
+        "text": "Set the handle free and move it away:\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.4 and Enter.\nThe whole bone floats in front of the knee now.",
         "key": "Alt + P",
         "menu": "Armature > Parent > Clear",
         "model": "pole",
@@ -52126,7 +52212,7 @@
       },
       {
         "id": "s15",
-        "text": "Click the tip of Foot IK.L, then hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. You see no change yet, because the handle is still at the foot.",
+        "text": "Click the tip of Foot IK.L, then hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics.\nYou see no change yet, because the handle is still at the foot.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "pole",
@@ -52138,7 +52224,7 @@
       },
       {
         "id": "s16",
-        "text": "Press Numpad 3 and click only Foot IK.L. Press G, then Z, type 0.3 and press Enter. Press G, then Y, type -0.25 and press Enter. The whole body leans over to help the foot!",
+        "text": "Press Numpad 3 and click only Foot IK.L. Then lift it:\n- Press G, Z, 0.3 and Enter.\n- Press G, Y, -0.25 and Enter.\nThe whole body leans over to help the foot!",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "bent",
@@ -52150,7 +52236,7 @@
       },
       {
         "id": "s17",
-        "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0, and 0 means: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg. The body stands again. But now the knee bends to the back. A leg has two ways to reach a point, and Blender took the wrong one.",
+        "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg.\nThe body stands again. But now the knee bends to the back.",
         "model": "lifted",
         "mode": "pose",
         "select": [
@@ -52191,7 +52277,7 @@
       },
       {
         "id": "s18",
-        "text": "So you tell it where the knee is. In the same panel, set Pole Target to Rig, and Bone below it to Knee Pole.L. Press Numpad 1: the knee has jumped to the side. It points to the pole, but with the wrong side of the bone.",
+        "text": "A leg has two ways to reach a point, and Blender took the wrong one. So you tell it where the knee is. In the same panel:\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\nPress Numpad 1: the knee has jumped to the side.",
         "model": "side",
         "mode": "pose",
         "select": [
@@ -52241,7 +52327,7 @@
       },
       {
         "id": "s19",
-        "text": "Press Numpad 3 and set Pole Angle to -90. Now the knee looks to the pole and bends to the front. For other rigs, try 0, 90, -90 and 180: one of them is right.",
+        "text": "The knee points to the pole, but with the wrong side of the bone. Press Numpad 3 and set Pole Angle to -90. Now it bends to the front.\nFor other rigs, try 0, 90, -90 and 180: one of them is right.",
         "model": "poled",
         "mode": "pose",
         "select": [
@@ -52302,7 +52388,7 @@
       },
       {
         "id": "s21",
-        "text": "The foot still tips with the shin. It should do what the handle does. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Target and Owner stay in World Space here, because both bones lie in the same direction. The sole is level now.",
+        "text": "The foot still tips with the shin. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "flat",
@@ -52714,7 +52800,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off. Choose Edit > Preferences and click Add-ons. Type Rigify in the search field and tick it. Then close the window.",
+        "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off:\n- Choose Edit > Preferences and click Add-ons.\n- Type Rigify in the search field and tick it.\n- Close the window.",
         "menu": "Edit > Preferences",
         "model": "body",
         "mode": "object",
@@ -52869,7 +52955,7 @@
       },
       {
         "id": "s9",
-        "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab. Head is the lower ball of this bone, and Tail is the upper one. At Head, type 0, 0 and 0.95. At Tail, type 0, 0 and 1.08.",
+        "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab:\n- At Head, the lower ball, type 0, 0 and 0.95.\n- At Tail, the upper ball, type 0, 0 and 1.08.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "low",
@@ -52885,7 +52971,7 @@
       },
       {
         "id": "s10",
-        "text": "The next bone starts where the last one ends, so it needs only its Tail. Click spine.001 and type 0, 0 and 1.24. Click spine.002 and type 0, 0 and 1.34. Click spine.003 and type 0, 0 and 1.44.",
+        "text": "The next bone starts where the last one ends, so it needs only its Tail:\n- Click spine.001 and type 0, 0 and 1.24.\n- Click spine.002 and type 0, 0 and 1.34.\n- Click spine.003 and type 0, 0 and 1.44.",
         "model": "back",
         "mode": "edit",
         "select": [
@@ -52900,7 +52986,7 @@
       },
       {
         "id": "s11",
-        "text": "Click spine.004, the neck. It does not hang on the bone below it, so it needs both ends. At Head, type 0, 0 and 1.44. At Tail, type 0, 0 and 1.49.",
+        "text": "Click spine.004, the neck. It does not hang on the bone below it, so it needs both ends:\n- At Head, type 0, 0 and 1.44.\n- At Tail, type 0, 0 and 1.49.",
         "model": "neck",
         "mode": "edit",
         "select": [
@@ -52914,7 +53000,7 @@
       },
       {
         "id": "s12",
-        "text": "Click spine.005. At Tail, type 0, 0 and 1.54. Click spine.006, the head. At Tail, type 0, 0 and 1.75.",
+        "text": "The head needs only Tails again:\n- Click spine.005 and type 0, 0 and 1.54.\n- Click spine.006 and type 0, 0 and 1.75.",
         "model": "head",
         "mode": "edit",
         "select": [
@@ -52929,7 +53015,7 @@
       },
       {
         "id": "s13",
-        "text": "Now the arm on the right side of the picture. It is the left arm of the fighter. Click shoulder.L. At Head, type 0.03, 0 and 1.44. At Tail, type 0.2, 0 and 1.43.",
+        "text": "Now the arm on the right side of the picture. It is the left arm of the fighter. Click shoulder.L.\n- At Head, type 0.03, 0 and 1.44.\n- At Tail, type 0.2, 0 and 1.43.",
         "model": "shoulder",
         "mode": "edit",
         "select": [
@@ -52943,7 +53029,7 @@
       },
       {
         "id": "s14",
-        "text": "Click upper_arm.L. At Head, type 0.22, 0 and 1.42. At Tail, type 0.44, 0.02 and 1.24. So the elbow is a little to the back. Rigify sees from this bend how a joint works.",
+        "text": "Click upper_arm.L.\n- At Head, type 0.22, 0 and 1.42.\n- At Tail, type 0.44, 0.02 and 1.24.\nSo the elbow is a little to the back. Rigify sees from this bend how a joint works.",
         "model": "upper",
         "mode": "edit",
         "select": [
@@ -52957,7 +53043,7 @@
       },
       {
         "id": "s15",
-        "text": "Click forearm.L. At Tail, type 0.61, 0 and 1.1. Click hand.L. At Tail, type 0.75, 0 and 0.98.",
+        "text": "The rest of the arm needs only Tails:\n- Click forearm.L and type 0.61, 0 and 1.1.\n- Click hand.L and type 0.75, 0 and 0.98.",
         "model": "arm",
         "mode": "edit",
         "select": [
@@ -52972,7 +53058,7 @@
       },
       {
         "id": "s16",
-        "text": "Now the left leg. Click thigh.L. At Head, type 0.09, 0 and 0.9. At Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front.",
+        "text": "Now the left leg. Click thigh.L.\n- At Head, type 0.09, 0 and 0.9.\n- At Tail, type 0.09, -0.02 and 0.52.\nSo the knee is a little to the front.",
         "model": "thigh",
         "mode": "edit",
         "select": [
@@ -53001,7 +53087,7 @@
       },
       {
         "id": "s18",
-        "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Click foot.L. At Tail, type 0.1, -0.12 and 0.03. Click toe.L. At Tail, type 0.11, -0.21 and 0.03.",
+        "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Then type the Tails:\n- Click foot.L and type 0.1, -0.12 and 0.03.\n- Click toe.L and type 0.11, -0.21 and 0.03.",
         "model": "toe",
         "mode": "edit",
         "select": [
@@ -53016,7 +53102,7 @@
       },
       {
         "id": "s19",
-        "text": "Click heel.02.L, the small bone on the floor under the heel. At Head, type 0.04, 0.07 and 0. At Tail, type 0.14, 0.07 and 0. Now every joint is in its place.",
+        "text": "Click heel.02.L, the small bone on the floor under the heel.\n- At Head, type 0.04, 0.07 and 0.\n- At Tail, type 0.14, 0.07 and 0.\nNow every joint is in its place.",
         "model": "fit",
         "mode": "edit",
         "select": [
@@ -53065,7 +53151,7 @@
       },
       {
         "id": "s21",
-        "text": "Press Generate Rig. After a moment there is a second armature with the name rig. It has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
+        "text": "Press Generate Rig. After a moment there is a second armature with the name rig.\nIt has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
         "model": "both",
         "mode": "object",
         "select": [
@@ -53139,7 +53225,7 @@
       },
       {
         "id": "s24",
-        "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N. Turn off each (FK) and each (Tweak). Now it looks like the picture, with a few small handles more. A box or a ring is one control for a hand, a foot or the body.",
+        "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each is a control for a hand, a foot or the body.",
         "key": "Ctrl + Tab",
         "model": "rig",
         "mode": "pose",
@@ -53228,7 +53314,7 @@
       },
       {
         "id": "s30",
-        "text": "Click the box around the belly: torso. Press G, then Z, type -0.14 and press Enter. The body goes down, and both feet stay where they are. torso moves everything but the hands and feet. root is the large ring on the floor: it moves the whole fighter.",
+        "text": "Click the box around the belly: torso. Press G, then Z, type -0.14 and press Enter. The body goes down, and both feet stay where they are.\ntorso moves everything but the hands and feet. root, the large ring on the floor, moves the whole fighter.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "crouch",
@@ -53653,7 +53739,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. The steps are short, because you know each of them. In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield. Nothing is connected.",
+        "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. You know each of these steps.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -53665,9 +53751,19 @@
       },
       {
         "id": "s2",
-        "text": "Press Shift + C, so that the 3D cursor is in the middle of the world. Press Shift + A and click Armature. If a small menu opens there, choose Single Bone. Press F2 and name it Rig. In the green Data tab, tick In Front and Names. Stuck? Lesson 6-01.",
+        "text": "First an armature, in the middle of the world:\n- Press Shift + C to put the 3D cursor there.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
         "key": "Shift + A",
         "menu": "Add > Armature",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s2b",
+        "text": "The bone is inside the body. In the green Data tab, open Viewport Display. Tick In Front and Names, so that you see it and its name.",
         "model": "one",
         "mode": "object",
         "select": [
@@ -53712,7 +53808,7 @@
       },
       {
         "id": "s3",
-        "text": "Press Tab for Edit Mode and Numpad 1 for the front. The first bone goes from 0.95 to 1.08 m: click its lower ball and press G, then Z, 0.95 and Enter. Click its upper ball and press G, then Z, 0.08 and Enter. Press F2 and name it Hips.",
+        "text": "Press Tab for Edit Mode and Numpad 1 for the front. The first bone goes from 0.95 to 1.08 m:\n- Click its lower ball. Press G, Z, 0.95 and Enter.\n- Click its upper ball. Press G, Z, 0.08 and Enter.\n- Press F2 and name it Hips.",
         "key": "G, Z",
         "menu": "Armature > Transform > Move",
         "model": "hips",
@@ -53729,7 +53825,7 @@
       },
       {
         "id": "s4",
-        "text": "Make the middle from below. For each bone, press E, then Z, type the number and press Enter. Then press F2 and type the name. Spine: 0.16. Chest: 0.2. Neck: 0.1. Head: 0.21.",
+        "text": "Make the middle from below. Use F2 for each name:\n- Press E, Z, 0.16 and Enter. Name it Spine.\n- Press E, Z, 0.2 and Enter. Name it Chest.\n- Press E, Z, 0.1 and Enter. Name it Neck.\n- Press E, Z, 0.21 and Enter. Name it Head.",
         "key": "E, Z",
         "menu": "Armature > Extrude",
         "model": "middle",
@@ -53746,7 +53842,7 @@
       },
       {
         "id": "s5",
-        "text": "One more bone goes into the flame. Press E, move the mouse up and click. Name the bone Flame. Press N and open the Item tab. Under Tail, type 0, 0.09 and 1.93.",
+        "text": "One more bone goes into the flame:\n- Press E, move the mouse up and click.\n- Name the bone Flame.\n- Press N and open the Item tab. Under Tail, type 0, 0.09 and 1.93.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "spine",
@@ -53763,7 +53859,7 @@
       },
       {
         "id": "s6",
-        "text": "Now the left side only. Click the upper ball of Chest. Press E, move the mouse and click. Name the bone Shoulder.L. Under Tail, type 0.22, 0 and 1.42. Make three more in the same way. Upper Arm.L: 0.44, 0.02 and 1.24. Lower Arm.L: 0.61, 0 and 1.1. Hand.L: 0.75, 0 and 0.98.",
+        "text": "Now the left side only:\n- Click the upper ball of Chest.\n- Press E, move the mouse and click.\n- Name the bone Shoulder.L.\n- Under Tail, type 0.22, 0 and 1.42.\nMake three more in the same way:\n- Upper Arm.L: 0.44, 0.02 and 1.24.\n- Lower Arm.L: 0.61, 0 and 1.1.\n- Hand.L: 0.75, 0 and 0.98.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "arm",
@@ -53780,7 +53876,7 @@
       },
       {
         "id": "s7",
-        "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, move the mouse down and click. Name the bone Upper Leg.L. Under Head, type 0.09, 0 and 0.9. Under Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front, as the elbow is a little to the back.",
+        "text": "The leg starts at the hips:\n- Click the lower ball of Hips.\n- Press E, move the mouse down and click.\n- Name the bone Upper Leg.L.\n- Under Head, type 0.09, 0 and 0.9.\n- Under Tail, type 0.09, -0.02 and 0.52.\nSo the knee is a little to the front.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "thigh",
@@ -53792,7 +53888,7 @@
       },
       {
         "id": "s8",
-        "text": "Click the lower ball of Upper Leg.L. Press E, move the mouse and click. Name the bone Lower Leg.L. Under Tail, type 0.09, 0 and 0.12. Press E again for Foot.L, with 0.11, -0.17 and 0.03 under Tail.",
+        "text": "The rest of the leg:\n- Click the lower ball of Upper Leg.L.\n- Press E, move the mouse and click.\n- Name the bone Lower Leg.L.\n- Under Tail, type 0.09, 0 and 0.12.\n- Press E again for Foot.L, with 0.11, -0.17 and 0.03 under Tail.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "left",
@@ -53817,7 +53913,7 @@
       },
       {
         "id": "s10",
-        "text": "Each bone has a front and a back too. That is its roll. Bones that you made upward and bones that you made downward have a different one. Make them all alike: press A, then Shift + N, and choose Global +Y Axis. You see almost no change, but the rules of the next steps need it.",
+        "text": "Each bone has a front and a back too. That is its roll. Bones that you made upward and downward have different ones, so make them all alike.\nPress A, then Shift + N, and choose Global +Y Axis. You see almost no change, but the rules of the next steps need it.",
         "key": "A, Shift + N",
         "menu": "Armature > Bone Roll > Recalculate Roll",
         "model": "left",
@@ -53829,7 +53925,7 @@
       },
       {
         "id": "s11",
-        "text": "The first handle. Click Foot.L. Press Shift + D, then Enter. Name the copy Foot IK.L. Press Alt + P and choose Clear Parent. In the Bone tab, set Length to 0.35 and turn off Deform. Stuck? Lesson 6-05.",
+        "text": "The first handle. Click Foot.L.\n- Press Shift + D, then Enter. Name the copy Foot IK.L.\n- Press Alt + P and choose Clear Parent.\n- In the Bone tab, set Length to 0.35 and turn off Deform.\nStuck? Lesson 6-05.",
         "key": "Shift + D",
         "menu": "Armature > Duplicate",
         "model": "foot_handle",
@@ -53874,7 +53970,7 @@
       },
       {
         "id": "s12",
-        "text": "The second handle. Click the ball of the left knee. Press Numpad 3 for the side. Press E, then Y, type -0.1 and press Enter. Click the middle of the new bone and name it Knee Pole.L. Press Alt + P and choose Clear Parent. Press G, then Y, type -0.4 and press Enter. Turn off Deform.",
+        "text": "The second handle. Click the ball of the left knee. Press Numpad 3 for the side.\n- Press E, Y, -0.1 and Enter.\n- Click the middle of the new bone and name it Knee Pole.L.\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.4 and Enter.\n- Turn off Deform.",
         "key": "E, Y",
         "menu": "Armature > Extrude",
         "model": "pole",
@@ -53919,9 +54015,21 @@
       },
       {
         "id": "s13",
-        "text": "The third handle. Click the ball at the tip of Head, between Head and Flame. Press E, then Y, type -0.1 and press Enter. Click the middle of the new bone and name it Look. Press Alt + P and choose Clear Parent. Press G, then Y, -0.6 and Enter. Press G, then Z, -0.1 and Enter. Turn off Deform. Stuck? Lesson 6-04.",
+        "text": "The third handle:\n- Click the ball at the tip of Head.\n- Press E, Y, -0.1 and Enter.\n- Click the middle of the new bone and name it Look.",
         "key": "E, Y",
         "menu": "Armature > Extrude",
+        "model": "third",
+        "mode": "edit",
+        "select": [
+          "look"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s13b",
+        "text": "Set it free and put it in front of the face:\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.6 and Enter.\n- Press G, Z, -0.1 and Enter.\n- In the Bone tab, turn off Deform.\nStuck? Lesson 6-04.",
+        "key": "Alt + P",
+        "menu": "Armature > Parent > Clear",
         "model": "handles",
         "mode": "edit",
         "select": [
@@ -53964,9 +54072,20 @@
       },
       {
         "id": "s14",
-        "text": "Give the left leg its rules now, before the right leg exists. Press Ctrl + Tab and choose Pose Mode. Click Foot IK.L, hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. Set Chain Length to 2, Pole Target to Rig, the Bone below it to Knee Pole.L, and Pole Angle to -90.",
+        "text": "Give the left leg its rules now, before the right leg exists.\n- Press Ctrl + Tab and choose Pose Mode.\n- Click Foot IK.L, hold Shift and click Lower Leg.L.\n- Press Shift + Ctrl + C and choose Inverse Kinematics.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
+        "model": "handles",
+        "mode": "pose",
+        "select": [
+          "foot_ik_l",
+          "lower_leg_l"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s14b",
+        "text": "The new rule is in the Bone Constraints tab:\n- Set Chain Length to 2.\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\n- Set Pole Angle to -90.\nYou see no change yet, because the handle is still at the foot.",
         "model": "handles",
         "mode": "pose",
         "select": [
@@ -53976,6 +54095,7 @@
         "view": "right",
         "panel": {
           "tab": "Bone Constraints",
+          "point": true,
           "rows": [
             {
               "header": "IK"
@@ -54019,9 +54139,22 @@
       },
       {
         "id": "s15",
-        "text": "Click only Foot IK.L, then hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Now test the leg: click only Foot IK.L, press G, move the mouse and click. The knee bends to the front, and the sole stays level. Press Alt + G to put the handle back.",
+        "text": "The second rule keeps the sole level. Click only Foot IK.L, then hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
+        "model": "handles",
+        "mode": "pose",
+        "select": [
+          "foot_ik_l",
+          "foot_l"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s15b",
+        "text": "Test the leg. Click only Foot IK.L, press G, move the mouse and click. The knee bends to the front, and the sole stays level.\nPress Alt + G to put the handle back.",
+        "key": "G",
+        "menu": "Pose > Transform > Move",
         "model": "handles",
         "mode": "pose",
         "select": [
@@ -54052,7 +54185,7 @@
       },
       {
         "id": "s17",
-        "text": "Bind the body. Press Ctrl + Tab and choose Object Mode. Click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. The handles get no weights, because their Deform is off. Stuck? Lesson 6-02.",
+        "text": "Bind the body:\n- Press Ctrl + Tab and choose Object Mode.\n- Click the body, hold Shift and click a bone.\n- Press Ctrl + P and choose With Automatic Weights.\nThe handles get no weights, because their Deform is off. Stuck? Lesson 6-02.",
         "key": "Ctrl + P",
         "menu": "Object > Parent > With Automatic Weights",
         "model": "both",
@@ -54065,7 +54198,7 @@
       },
       {
         "id": "s18",
-        "text": "Click a bone first. Then hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Turn on Auto Normalize and the X beside the butterfly. Hold Alt and click Head, and paint the whole face red. Then hold Alt and click Foot.L, and paint the boot red up to the ankle. Stuck? Lesson 6-03.",
+        "text": "Click a bone first. Then hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint.\n- Turn on Auto Normalize and the X beside the butterfly.\n- Hold Alt and click Head. Paint the whole face red.\n- Hold Alt and click Foot.L. Paint the boot red up to the ankle.\nStuck? Lesson 6-03.",
         "key": "Ctrl + Tab",
         "model": "red",
         "mode": "weight",
@@ -54080,7 +54213,7 @@
       },
       {
         "id": "s19",
-        "text": "Choose Weights > Limit Total with All Groups and 4. Then choose Weights > Normalize All with All Groups and without Lock Active.",
+        "text": "Clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All with All Groups and without Lock Active.",
         "menu": "Weights > Limit Total",
         "model": "red",
         "mode": "weight",
@@ -54095,7 +54228,7 @@
       },
       {
         "id": "s20",
-        "text": "Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Click Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
+        "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "tracked",
@@ -54167,7 +54300,7 @@
       },
       {
         "id": "s23",
-        "text": "Press Ctrl + Tab for Object Mode and click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now. Press R, then X, type -90 and press Enter. The blade points up.",
+        "text": "Press Ctrl + Tab for Object Mode and click the sword.\n- Press G, Z, 1 and Enter. The right glove holds its grip now.\n- Press R, X, -90 and Enter. The blade points up.",
         "key": "G, Z",
         "menu": "Object > Transform > Move",
         "model": "sword",
@@ -54190,7 +54323,7 @@
       },
       {
         "id": "s25",
-        "text": "Press Ctrl + Tab for Object Mode and click the shield. Press R, then Y, 50 and Enter. Press G, then X, -0.205 and Enter. Press G, then Y, -0.09 and Enter. Press G, then Z, 1.215 and Enter. Now it is at the outside of the left lower arm.",
+        "text": "Press Ctrl + Tab for Object Mode and click the shield. Put it at the outside of the left lower arm:\n- Press R, Y, 50 and Enter.\n- Press G, X, -0.205 and Enter.\n- Press G, Y, -0.09 and Enter.\n- Press G, Z, 1.215 and Enter.",
         "key": "R, Y",
         "menu": "Object > Transform > Rotate",
         "model": "armed",
@@ -54213,7 +54346,7 @@
       },
       {
         "id": "s27",
-        "text": "Test everything before you go on. Click Hips, press G, then Z, -0.15 and Enter. Click Foot IK.L, press G, then Z, 0.15 and Enter. The knees bend to the front, the soles stay level, and no part of the body stays behind. If something is wrong, repair it now. In an animation, it costs ten times as much.",
+        "text": "Test everything before you go on:\n- Click Hips. Press G, Z, -0.15 and Enter.\n- Click Foot IK.L. Press G, Z, 0.15 and Enter.\nThe knees bend to the front, the soles stay level, and no part of the body stays behind. If something is wrong, repair it now. In an animation, it costs ten times as much.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "crouch",
@@ -54224,8 +54357,19 @@
       },
       {
         "id": "s28",
-        "text": "Press A, Alt + G and Alt + R. Now a guard. Click Hips: G, Z, -0.15 and Enter. Foot IK.L: G, Y, -0.26. Foot IK.R: G, Y, 0.22. Then pull the knees to the outside. Knee Pole.L: G, X, 0.15. Knee Pole.R: G, X, -0.2.",
+        "text": "Press A, Alt + G and Alt + R. Now a guard. The body goes down, and one foot stands in front of the other:\n- Click Hips. Press G, Z, -0.15 and Enter.\n- Click Foot IK.L. Press G, Y, -0.26 and Enter.\n- Click Foot IK.R. Press G, Y, 0.22 and Enter.",
         "key": "G, Y",
+        "menu": "Pose > Transform > Move",
+        "model": "wide",
+        "mode": "pose",
+        "select": [
+          "foot_ik_r"
+        ]
+      },
+      {
+        "id": "s28b",
+        "text": "Pull the knees to the outside:\n- Click Knee Pole.L. Press G, X, 0.15 and Enter.\n- Click Knee Pole.R. Press G, X, -0.2 and Enter.",
+        "key": "G, X",
         "menu": "Pose > Transform > Move",
         "model": "low",
         "mode": "pose",
@@ -54235,7 +54379,7 @@
       },
       {
         "id": "s29",
-        "text": "Turn the body to one side. Click Spine: R, Z, -12 and Enter. Click Chest: R, Z, -12 and Enter. The face still looks at Look.",
+        "text": "Turn the body to one side:\n- Click Spine. Press R, Z, -12 and Enter.\n- Click Chest. Press R, Z, -12 and Enter.\nThe face still looks at Look.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "turned",
@@ -54246,7 +54390,7 @@
       },
       {
         "id": "s30",
-        "text": "Lift the sword. Upper Arm.R: R, Y, 45 and Enter, then R, Z, 25 and Enter. Lower Arm.R: R, Y, 55 and Enter. Hand.R: R, Z, 60 and Enter, then R, X, 45 and Enter.",
+        "text": "Lift the sword:\n- Click Upper Arm.R. Press R, Y, 45 and Enter, then R, Z, 25 and Enter.\n- Click Lower Arm.R. Press R, Y, 55 and Enter.\n- Click Hand.R. Press R, Z, 60 and Enter, then R, X, 45 and Enter.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "model": "raised",
@@ -54257,7 +54401,7 @@
       },
       {
         "id": "s31",
-        "text": "Hold the shield before the body. Upper Arm.L: R, Z, -45 and Enter. Lower Arm.L: R, Z, -65 and Enter. Then change the stance until you like it.",
+        "text": "Hold the shield before the body:\n- Click Upper Arm.L. Press R, Z, -45 and Enter.\n- Click Lower Arm.L. Press R, Z, -65 and Enter.\nThen change the stance until you like it.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "stance",
@@ -54298,6 +54442,7 @@
           "left",
           "foot_handle",
           "pole",
+          "third",
           "handles",
           "both",
           "red",
@@ -54427,6 +54572,7 @@
           1.21
         ],
         "models": [
+          "wide",
           "low",
           "turned",
           "raised",
@@ -54514,7 +54660,7 @@
           "Lower Leg.R",
           "Foot.R"
         ],
-        "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 3 to 8. If the right side is missing, press A and choose Symmetrize in the Armature menu."
+        "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 4 to 9. If the right side is missing, press A and choose Symmetrize in the Armature menu."
       },
       {
         "rule": "bone_parents",

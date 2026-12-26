@@ -152,7 +152,7 @@ def by_hand(lesson):
     bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
     walk.step("Limit Total", "Limit is 4", "All Groups")
     bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
-    walk.step("Normalize All", "All Groups", "turn off Lock Active")
+    walk.step("Normalize All", "All Groups", "Turn off Lock Active")
     walk.step()
     return walk.end()
 

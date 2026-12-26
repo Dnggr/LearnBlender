@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
+      "text": "The skeleton is ready, but the body does not know it yet.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. Each bone shows its name. A sword and a shield lie beside it.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig", "sword", "shield"],
@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "The order of your clicks matters. Click the body of the fighter first. Then hold Shift and click a bone. Both have an outline now. The one you clicked last has the lighter one: it is the active object, and it becomes the parent. So the bones come last.",
+      "text": "Click the body of the fighter first. Then hold Shift and click a bone.\nThe order matters. The one you click last has the lighter outline: it is the active object, and it becomes the parent. So the bones come last.",
       "key": "Shift + Left Click",
       "model": "rest",
       "mode": "object",
@@ -30,7 +30,7 @@
     },
     {
       "id": "s3",
-      "text": "Press Ctrl + P. In the menu, choose With Automatic Weights. For each point of the body, Blender now looks which bones are near. A near bone gets a large weight there, a far one gets nothing. The weight says how much the point follows the bone.",
+      "text": "Press Ctrl + P. In the menu, choose With Automatic Weights.\nFor each point of the body, Blender now looks which bones are near. A near bone gets a large weight there, a far one gets nothing. The weight says how much the point follows the bone.",
       "key": "Ctrl + P",
       "menu": "Object > Parent > With Automatic Weights",
       "model": "rest",
@@ -103,7 +103,7 @@
     },
     {
       "id": "s9",
-      "text": "In the front view, R turns a bone to the left and right. A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little. Click Upper Leg.R. Press R, then X, type -60 and press Enter.",
+      "text": "A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little.\nClick Upper Leg.R. Press R, then X, type -60 and press Enter.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "thigh",
@@ -121,7 +121,7 @@
     },
     {
       "id": "s11",
-      "text": "Undo a pose without fear: the bones know their rest pose. Press A to select all bones. Press Alt + R, and every turn is gone. If you moved a bone with G, press Alt + G too. Remember these two keys, because you need them all the time.",
+      "text": "Press A to select all bones. Press Alt + R, and every turn is gone. The bones know their rest pose, so undo a pose without fear.\nIf you moved a bone with G, press Alt + G too. You need these two keys all the time.",
       "key": "A, Alt + R",
       "menu": "Pose > Clear Transform > Rotation",
       "model": "rest",
@@ -139,7 +139,7 @@
     },
     {
       "id": "s13",
-      "text": "Click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now. When you make your own weapon, put its origin in the grip.",
+      "text": "Click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now.\nWhen you make your own weapon, put its origin in the grip.",
       "key": "G, Z",
       "menu": "Object > Transform > Move",
       "model": "armed",

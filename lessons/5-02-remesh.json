@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A ball can only become so many things. Pull a long neck out of it and its faces get long and thin. So sculptors build from parts and melt them into one. In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
+      "text": "Pull a long neck out of a ball, and its faces get long and thin. So sculptors build from parts and melt them into one.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "parts",
@@ -105,7 +105,7 @@
     },
     {
       "id": "s12",
-      "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter. Never type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+      "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter.\nNever type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
       "menu": "Remesh > Voxel Size",
       "model": "parts",
       "mode": "sculpt"
