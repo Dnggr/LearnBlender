@@ -29,7 +29,7 @@ Lessons (20 in all at that time; levels 1 and 2 are complete):
 
 - [x] Lesson 1-01, look around the 3D viewport, 26 steps
 - [x] Lesson 1-04, collections and the Outliner, 25 steps
-- [x] Lesson 1-05, saving and versions, 23 steps
+- [x] Lesson 1-05, saving and versions, 25 steps
 - [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 20 checks
 - [x] Lesson 2-08, the Array modifier, 21 steps
 - [x] Lesson 2-09, the Subdivision Surface modifier, 17 steps

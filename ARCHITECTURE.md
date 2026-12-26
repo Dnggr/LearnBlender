@@ -191,7 +191,7 @@ Blender coordinates, in metres:
 Saving changes nothing in the model, so lesson 1-05 changes a small pile between its saves:
 
 - The steps use Blender's own new file. The cube is the first crate, a copy stands on it (`Cube.001`), a cylinder is the barrel at x 3, and a third crate (`Cube.002`) is the work that is not saved when Blender closes.
-- `build.json` holds the shapes `one`, `two`, `three`, `broken` (the upper crate deleted), `tall` and `tower` (the exercise). Each picture is the scene in the file that its step talks about. Step 9 shows what is in `crates.blend1` and step 20 what is in `crates2.blend`, and their texts say so.
+- `build.json` holds the shapes `one`, `two`, `three`, `broken` (the upper crate deleted), `tall` and `tower` (the exercise). Each picture is the scene in the file that its step talks about. Step 9 shows what is in `crates.blend1` and step 22 what is in `crates2.blend`, and their texts say so.
 - What the Blender File View window and the title bar show is only said in words. There are no pictures of Blender's interface.
 - The solution script saves and opens real files in a new folder inside the temporary folder, and checks after each step which files are there and which objects each holds. It removes the folder at the end. It never calls File > Recover.
 - Blender clears "has unsaved changes" (`bpy.data.is_dirty`) when a window handles the news of a save or of an opened file. Without a window every file with a name says it has changes. So the solution script and `extension/tests/test_file_rules.py` run the checks with a context that carries that one flag, and no script can prove that Ctrl + S clears it. A person has to.

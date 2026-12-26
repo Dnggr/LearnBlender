@@ -20,6 +20,7 @@ import importlib.util
 import inspect
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -32,12 +33,14 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+from replay import Replay  # noqa: E402
 
 LESSON_ID = "1-05-saving"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
 MAX_BUILD_BYTES = 60_000
 
 ROUND = 32  # the sides a new cylinder has
+LAST_STEP = 25
 
 SAVED = "The scene is saved in a file"
 SECOND = "The open file is your second version"
@@ -220,7 +223,7 @@ def lift(z):
 def follow(last):
     """Do the lesson's steps 1 to `last`. What each step says about the scene and the files is checked here.
 
-    After step 9 and step 20 the scene is the one in the file that the step's picture shows.
+    After step 9 and step 22 the scene is the one in the file that the step's picture shows.
     """
 
     def check(step, objects, selected, name, on_disk, star=False):
@@ -273,29 +276,31 @@ def follow(last):
     if last >= 14:
         open_file("crates.blend")
         check(14, ["Cube", "Cube.001"], "Cube.001", "crates.blend", with_backup)
-    # Step 15 only shows the backup files in the window.
-    if last >= 16:
+    # Step 15 opens the window of File > Open, and step 16 shows the backup files in it.
+    if last >= 17:
         open_file("crates1.blend1")
-        check(16, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates1.blend1", with_backup)
-    # Step 17 opens the window of Save As. The file is still the backup.
+        check(17, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates1.blend1", with_backup)
+    # Step 18 opens the window of Save As. The file is still the backup.
     at_the_end = [*with_backup, "crates2.blend"]
-    if last >= 18:
-        save_as("crates2.blend")
-        check(18, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
-    tall = ["Cube", "Cube.001", "Cube.002", "Cylinder"]
     if last >= 19:
+        save_as("crates2.blend")
+        check(19, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
+    if last >= 20:
         click("Cube.001")
+        check(20, ["Cube", "Cube.001", "Cylinder"], "Cube.001", "crates2.blend", at_the_end, star=True)
+    tall = ["Cube", "Cube.001", "Cube.002", "Cylinder"]
+    if last >= 21:
         copy_up()
-        check(19, tall, "Cube.002", "crates2.blend", at_the_end, star=True)
-    if last == 20:
+        check(21, tall, "Cube.002", "crates2.blend", at_the_end, star=True)
+    if last == 22:
         # Don't Save: the picture is the file, which has no third crate.
         open_file("crates2.blend")
-        check(20, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
+        check(22, ["Cube", "Cube.001", "Cylinder"], "Cylinder", "crates2.blend", at_the_end)
         return
-    # Step 21: Last Session is the scene as it was when Blender closed, so it is the scene of step 19.
-    if last >= 22:
+    # Step 23: Last Session is the scene as it was when Blender closed, so it is the scene of step 21.
+    if last >= 24:
         save()
-        check(22, tall, "Cube.002", "crates2.blend", [*at_the_end, "crates2.blend1"])
+        check(24, tall, "Cube.002", "crates2.blend", [*at_the_end, "crates2.blend1"])
         expect("crates2.blend at the end", inside("crates2.blend"), tall)
 
 
@@ -326,9 +331,9 @@ def tower_scene():
 MODELS = {
     "one": lambda: follow(6),
     "two": lambda: follow(8),
-    "three": lambda: follow(18),
+    "three": lambda: follow(19),
     "broken": lambda: follow(13),
-    "tall": lambda: follow(23),
+    "tall": lambda: follow(LAST_STEP),
     "tower": tower_scene,
 }
 
@@ -588,7 +593,7 @@ def prove_facts():
     ]
 
     # Each step of the lesson, with the files on the disk after it. `follow` ends the run when one differs.
-    follow(23)
+    follow(LAST_STEP)
     facts += [
         "the first save makes crates.blend, and only the second one crates.blend1",
         "Save Incremental makes crates1.blend and leaves crates.blend with two crates",
@@ -598,8 +603,8 @@ def prove_facts():
         ]),
     ]
 
-    # What Ctrl + S would do in step 17.
-    follow(16)
+    # What Ctrl + S would do in step 18.
+    follow(17)
     bpy.ops.wm.save_mainfile()
     facts.append(expect("Ctrl + S with a backup file open saves as", open_name(), "crates1.blend1"))
     odd = [name for name in files() if name.endswith("11")]
@@ -629,11 +634,12 @@ def prove_facts():
 
 
 # The step after which the scene is what an action of a part shows, by the action's shape.
-AFTER = {"two": 8, "three": 11, "tall": 19}
+AFTER = {"two": 8, "three": 11, "tall": 21}
 
 
 def prove_selection(lesson):
     """Every step and action outlines the objects that are selected in Blender then. Returns summary lines."""
+    expect("steps of the lesson", len(lesson["steps"]), LAST_STEP)
     for number, step in enumerate(lesson["steps"], 1):
         follow(number)
         common.assert_objects_selected(step, OBJECTS[step["model"]], f"step {number}")
@@ -649,6 +655,22 @@ def prove_selection(lesson):
             common.assert_objects_selected(shown, OBJECTS[action["model"]], f"action {number} of {hotspot['id']}")
             actions += 1
     return [f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender"]
+
+
+def prove_texts(lesson, build):
+    """Types what the texts say, one step after the other, and compares each picture. Returns a summary line."""
+    new_file()
+    replay = Replay(lesson, build)
+    # Where a crate stands on another, two faces lie in one place.
+    replay.step(7, doubled=True)
+    far = float(re.search(r"set Location X to (\d+) m", replay.steps["s10"]["text"])[1])
+    replay.step(10, lambda: add_cylinder(location=(far, 0, 0)), doubled=True)
+    replay.step(20, lambda: click("Cube.001"), doubled=True).step(21, doubled=True)
+    # The names of the files, as `follow` saves them.
+    for number, name in ((5, "crates.blend"), (19, "crates2.blend")):
+        if f"Type {name} and press Enter" not in replay.steps[f"s{number}"]["text"]:
+            common.fail(f"step {number} does not type the name {name}, which this script gives the file")
+    return replay.line()
 
 
 def failures(lesson, what, wanted):
@@ -765,7 +787,7 @@ def prove_checks(lesson):
     passes("a third version open")
 
     # What a beginner gets wrong, and the hint's way out of it.
-    follow(23)
+    follow(LAST_STEP)
     fails(
         "the files of the finished steps",
         {
@@ -1023,6 +1045,7 @@ def main():
             *export_shapes(build_file),
             *prove_keys(),
             *prove_selection(lesson),
+            prove_texts(lesson, json.loads(build_file.read_text(encoding="utf-8"))),
             *prove_facts(),
             *prove_checks(lesson),
             prove_nothing_written(lesson),
