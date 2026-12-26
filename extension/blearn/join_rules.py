@@ -16,6 +16,7 @@ LEAST_POINTS = 24  # a box with two cuts is no hand
 OUTER = 0.75  # from this share of the way to the wrist on, a point belongs to the arm or the hand and not to the body
 BRIDGE = 0.03  # how far past the wrist the ring of the hand may lie
 SAME = 0.004
+WRIST = 0.08  # the ring of a wrist lies within this far of its middle
 SIZE = (0.65, 1.5)
 TURN = cos(radians(30))
 
@@ -27,20 +28,31 @@ def _hand(points, wrist: Vector) -> tuple:
     return max((point - wrist).length for point in points), middle.normalized(), (low + high) / 2 - wrist.y
 
 
+def _has_wrist(points, wrist: Vector, side: str) -> bool:
+    """Whether the other arm, which nobody works on, has the ring of its wrist at the place it should have."""
+    mirrored = Vector((wrist.x if side == "right" else -wrist.x, wrist.y, wrist.z))
+    return sum((point - mirrored).length < WRIST for point in points) >= 4
+
+
 def hand_like_other(context, name: str, wrist: list, side: str = "right") -> Result:
     """Past the wrist of `side` there must be a hand like the one on the other arm.
 
     `wrist` is the middle of the wrist on the left side of the body, which is at X above 0. The body looks along -Y
-    and its middle is at X 0 of the object.
+    and its middle is at X 0 of the object. When its origin came from another part, it is where that body stands in the world.
     """
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
         wrist = Vector(wrist)
+        # The part that was clicked last gives the origin. After a join with the hand last, the points count from the hand.
+        places = {vert: vert.co for vert in bm.verts}
+        if not _has_wrist(places.values(), wrist, side):
+            world = {vert: obj.matrix_world @ vert.co for vert in bm.verts}
+            places = world if _has_wrist(world.values(), wrist, side) else places
 
         def outer(sign: int) -> dict:
             """The end of the arm on one side with its hand, each point at its place on the left side."""
-            return {vert: Vector((vert.co.x * sign, vert.co.y, vert.co.z)) for vert in bm.verts if vert.co.x * sign > wrist.x * OUTER}
+            return {vert: Vector((point.x * sign, point.y, point.z)) for vert, point in places.items() if point.x * sign > wrist.x * OUTER}
 
         sign = 1 if side == "left" else -1
         own, other = outer(sign), outer(-sign)
