@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cardId, dueCards, formatGap, gradeCard, review, type Deck, type Grade } from "@/lib/srs";
+import { unbroken } from "@/lib/unbroken";
 import { useDeck } from "./useDeck";
 
 /** The cards of one lesson, without the rest of it. */
@@ -89,10 +90,10 @@ function Question({ card, group, gap, onAnswer }: QuestionProps) {
       <Link href={`/learn/${group.id}`} className="inline-flex min-h-11 items-center text-sm text-accent-text underline underline-offset-4">
         {group.number} {group.title}
       </Link>
-      <p className="mt-2 text-2xl leading-snug font-semibold">{card.q}</p>
+      <p className="mt-2 text-2xl leading-snug font-semibold">{unbroken(card.q)}</p>
       {/* The answer has its room from the start, so the buttons under it stay where they are. */}
       <p ref={answer} tabIndex={-1} className={`mt-4 min-h-[3.5rem] text-lg leading-relaxed outline-none! shadow-none! ${open ? "" : "invisible"}`}>
-        {card.a}
+        {unbroken(card.a)}
       </p>
       <div className="mt-4 grid min-h-[5.5rem] content-start">
         {open ? (

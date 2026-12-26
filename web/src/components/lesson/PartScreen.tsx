@@ -84,7 +84,7 @@ export default function PartScreen({ hotspot, number, timeline, player, calm, st
       {ended && (
         <div className={timeline ? "mt-5" : "mt-2"}>
           {timeline && <h2 className="font-semibold">Why it works</h2>}
-          <p className={timeline ? "mt-1 leading-relaxed text-muted" : "text-lg leading-normal"}>{hotspot.how}</p>
+          <p className={timeline ? "mt-1 leading-relaxed text-muted" : "text-lg leading-normal"}>{unbroken(hotspot.how)}</p>
           <Shortcut keys={hotspot.key} menu={hotspot.menu} />
         </div>
       )}

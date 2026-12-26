@@ -665,3 +665,4 @@ Tested:
 - An accessibility scan (axe) of all pages and six lessons found two small things: a number on the model now says its number to a screen reader, and orange names in the Outliner stand out a little more.
 - Two parts of PLAN.md that were never built are there now. The page Review asks the cards of passed lessons again, each just before it would be forgotten. "Keep your progress" on the page Lessons saves everything the browser remembers to a file and adds such a file to another browser.
 - Levels 7 and 8: no step has more than about 60 words, and a pose is a list with one line for each bone. A line of text no longer ends inside a key combination, a lesson number or a number with its unit.
+- `docs/STATUS.md` starts with what works now, in place of the lists of finished work since the first day.

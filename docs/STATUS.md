@@ -1,146 +1,38 @@
 # Blearn status
 
-What is done and what is left. Updated 2026-12-26.
+What works, what is wrong, what is left, and what only a person can check. What changed and when is in [AI_ACTIVITY.md](../AI_ACTIVITY.md). Updated 2026-12-26.
 
 The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are not tested and phone problems are not listed.
 
-## On main
+## What works
 
-- [x] Site: home, lesson list with all eight levels, extension page
-- [x] Minimal lesson screen: one screen per step, and a tapped number plays how that part is made
-- [x] Free resources page
-- [x] Blender extension that checks an exercise offline, with its download
-- [x] Lesson 2-01, Edit Mode
-- [x] Lesson 2-02, select loops
-- [x] Lesson 2-03, extrude
-- [x] Lesson 2-04, inset
-- [x] Lesson 2-05, loop cut
-- [x] Lesson 2-06, bevel
-- [x] The viewer shows selected vertices, edges and faces and the select mode
-- [x] Checked on Blender 5.2 LTS and 5.3: every solution script and 215 extension tests pass
-- [x] Lessons 1-02, 1-03, 2-07, 2-10 and 3-01, pushed on 2026-12-25
-- [x] Viewer: what a modifier makes is drawn as a copy; a stage's material; the outline round selected objects
+Lessons: all 55 lessons of the 8 levels in `PLAN.md`. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
 
-## From branch `blender-look`, on main now
+- [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
+- [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check
+- [x] Each step was looked at in a browser, its picture against its text
 
-Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 extension tests on Blender 5.2.6 pass, every solution script passes, lint and the type check are clean, and the production build passes with all twenty lessons.
+Site:
 
-Lessons (20 in all at that time; levels 1 and 2 are complete):
-
-- [x] Lesson 1-01, look around the 3D viewport, 26 steps
-- [x] Lesson 1-04, collections and the Outliner, 25 steps
-- [x] Lesson 1-05, saving and versions, 25 steps
-- [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 10 steps, 20 checks
-- [x] Lesson 2-08, the Array modifier, 24 steps
-- [x] Lesson 2-09, the Subdivision Surface modifier, 18 steps
-- [x] Lesson 2-11, the level 2 project: a fire brazier, 15 steps, 15 checks
-- [x] Lesson 3-02, material slots, 31 steps
-- [x] Lesson 3-03, seams and UV unwrap, 31 steps
-
-Viewer:
-
-- [x] A step can look straight at the front, the right side or the top
-- [x] A step or a part can bring the camera close to some faces (`closeup`; used in 2-07 and 1-02, where the model was too small)
-- [x] The learner's mesh as lines over the smooth surface a modifier makes of it, and smooth shading (`cage`, `smooth`; used by 2-09)
-- [x] Seams in red, and a model that folds open into its UV map while Unwrap plays (`seams`, `between`; used by 3-03)
-- [x] The crates of lesson 1-02 are blue, red and yellow
-
-Lesson screen:
-
-- [x] Dragging a part's line to its end no longer gets stuck (it did for 13 parts); a test drags every part of every lesson
-- [x] A tapped part without an animation turns lighter, not orange
-- [x] The last picture of a part's animation stays until the part is closed
-- [x] No "Watch again" on a step where nothing in the picture changes; a test checks every step of every lesson
-- [x] A double tap on Next or Back moves one screen, and a held Enter too
-- [x] Going Back to a step that only changes the view no longer cuts to the earlier view
-- [x] Lessons 2-10 and 3-01 no longer tell the learner to load the starter a second time on "Your turn" (`exerciseContinues`)
-- [x] "Your turn" is a list in all 55 lessons, one thing a line, instead of one block of text
-- [x] The page Review asks the cards of passed lessons again when they are due, and the home page says how many. It was planned in `PLAN.md` from the start
-- [x] "Keep your progress" on the page Lessons saves the progress to a file and loads it again, also in another browser
-- [x] The opened hint gets the keyboard focus; the 404 page has a title
-
-Text and checkers:
-
-- [x] The whole-project review was run on 2026-12-25 and its findings fixed, except the slow pattern shader
-- [x] Words are taught before they are used; Ctrl + Z is first taught in 1-02; "color" is spelled as Blender spells it
-- [x] One wording for an object that is not a mesh; hints that did not help in 3-01 and 1-03 are rewritten
-- [x] `stands_free` no longer fails for an open room corner or a ring round a crate
-- [x] `npm run solutions` runs every solution script it finds, so a new lesson needs no change in `package.json`
-
-## From branch `claude/peaceful-tesla-30c405`, on main now
-
-Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 777 extension tests on Blender 5.2.6 pass, lint and the type check are clean, and the production build passes with all 35 lessons.
-
-Lessons (55 in all now; all 8 levels of PLAN.md are complete):
-
-- [x] Lesson 3-04, image textures: bricks on a wall, 21 steps
-- [x] Lesson 3-05, texture painting: a shield, 27 steps
-- [x] Lesson 3-06, baking: a stool, 22 steps
-- [x] Lesson 3-07, normal maps: an iron door and a carved stone, 35 steps, 7 checks
-- [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 49 steps, 18 checks
-- [x] Lesson 4-01, three-point lighting, 22 steps, 17 checks
-- [x] Lesson 4-02, the camera, 14 steps, 8 checks
-- [x] Lesson 4-03, EEVEE and Cycles, 17 steps, 10 checks
-- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 13 steps, 22 checks
-- [x] Lesson 5-01, sculpt brushes: a head from clay, 24 steps, 9 checks
-- [x] Lesson 5-02, Remesh: a duck from six parts, 20 steps, 6 checks
-- [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
-- [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 19 steps, 6 checks
-- [x] Lesson 5-05, a hand from one cube, 24 steps, 10 checks
-- [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 32 steps, 11 checks
-- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 40 steps, 16 checks
-- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 29 steps, 7 checks
-- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 18 steps, 4 checks
-- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 19 steps, 5 checks
-- [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
-- [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
-- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 31 steps, 7 checks
-- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 32 steps, 23 checks, 5 questions to yourself
-- [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 12 steps, 4 checks
-- [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 10 steps, 6 checks
-- [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 15 steps, 7 checks
-- [x] Lesson 7-04, squash and stretch: a slime that hops, 13 steps, 8 checks
-- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 12 steps, 7 checks
-- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, each move with its key and number, 22 steps, 10 checks
-- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, each move with its key and number, 15 steps, 10 checks
-- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 13 steps, 12 checks
-- [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, and the first Unity project, 17 steps, 6 checks, 4 ticks for Unity
-- [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 12 steps, 9 checks, 4 ticks for Unity
-- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 14 steps, 6 checks, 5 ticks for Unity
-- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 20 steps, 4 checks, 7 ticks for Unity
-
-Viewer:
-
-- [x] A picture on a model, laid by its UV map (`images`, `uvs`; used from 3-04 on)
-- [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
-- [x] A step can offer a picture to download (`download`)
-- [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 3-02, 3-04, 3-06, 4-01 to 4-04, 5-03, 5-04, 5-06, 5-07 and level 6
-- [x] The Material tab in such a panel, with the list of slots, the name of the material and its settings
-- [x] The panel Animation with the action, its shield, its X, its slot and the open list of clips: in 7-05 to 7-08 and in 8-03. The right side of the export window: in 8-01, 8-02 and 8-03
-- [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in all of level 8
-- [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
-- [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
-- [x] The mode "Texture Paint" (`mode: "paint"`)
-- [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
-- [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
-- [x] Red for faces that look inwards, as with Face Orientation (`inwards`; used in 2-10)
-- [x] An object made of several groups of faces: the crate of 3-02, the brazier of 8-01 and the chest of 8-02 have the orange line when they are selected
-- [x] Real rotation between two stages: lamps, the camera, lids and the chest keep their size while they turn, and the sword of level 7 follows its clip. Arms and legs between two poses that no clip has still go straight
-- [x] The mode "Sculpt Mode" (`mode: "sculpt"`), and dense shapes without lines (`clay`)
-- [x] An animation takes far less work for each frame: 60 ms before, 8 ms now, on a mesh with 2000 faces
+- [x] Home, lessons, review, extension and free resources
+- [x] One screen for each step. A click on a number plays how that part is made
+- [x] The picture shows what Blender shows for that step: the selection and its mode, the 3D view, and where they matter the Outliner, the Properties editor, the Shader Editor, the UV Editor, the Timeline, the Graph Editor, a render, and Unity's Animator and Inspector
+- [x] Review asks the cards of passed lessons again when they are due, and the home page says how many
+- [x] Progress stays in the browser. "Keep your progress" on the page Lessons saves it to a file and loads it again
+- [x] "Compare it yourself": the learner's own picture beside the model of the lesson, with yes/no questions, in lessons where a check can't see whether it looks good
+- [x] An automatic check of all pages and six lessons for people who use a keyboard or a screen reader finds nothing wrong
 
 Extension:
 
-- [x] Load starter file makes the camera of a starter the one that renders
-- [x] The checker mistakes that were listed here before are fixed, except those that are still under "Known bugs"
+- [x] It checks the exercise of every lesson offline, says what to fix, and only reads the file
+- [x] It loads the starter file, and sends the result to the site in a link
 
 ## Known bugs
 
 Lesson screen and viewer:
 
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
-- [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone
+- [ ] A solution script can hit its time limit of 5 s when the PC is busy. It passes when run alone
 
 Checkers, wrong results that still pass:
 
@@ -169,27 +61,18 @@ Other:
 
 ## To do
 
-Viewer:
-
-- [x] A small node diagram per step (`nodes`): in 3-01, 3-06, 3-07 and 3-08 it stands under the 3D view, where Blender's Shading workspace has the Shader Editor. So no "Model | Nodes" switch is needed
-
-Lessons:
-
-- [ ] Nothing of the plan is left: level 3 has its 8 lessons since 3-07, normal maps. New lessons are the owner's choice
-- [x] The brazier project (2-11) points its face limit to the Subdivision lesson. It offers no bars made with an Array: they would be pieces of their own, and its checks ask for one piece
-
+Nothing of the plan is left to build. New lessons are the owner's choice.
 
 Checks nobody has done:
 
 - [ ] A person follows each lesson by hand in a real Blender window; see "Check by hand" below
 - [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 and 6.2 (Make Transition and Install Editor in the Hub only with search results, and some versions of Unity 6 may group menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari, Firefox and a screen reader
-- [x] A second review: every step of all 54 lessons, its picture against its text, in a browser
 
 For the owner to decide:
 
-- [ ] A licence (GPL-3.0-or-later was recommended)
-- [ ] Deploy the site, then put its address in `blearn.config.json` and build the extension again (the zip opens `http://localhost:3000` until then)
+- [ ] A license for the repository. The extension already says GPL-3.0-or-later, and the same is recommended here
+- [ ] Deploy the site, then put its address in `blearn.config.json` and build the extension again (the zip opens `http://localhost:3000` until then). Release the site and the extension together, because each knows the checks of the other
 - [ ] Should a level stay locked until the one before is passed? (all are open now)
 - [ ] Should a Diffuse BSDF pass the shader nodes and material slots exercises? (it does now)
 - [ ] Should parts be numbered from 1 on every step? (they keep one number through the lesson now)

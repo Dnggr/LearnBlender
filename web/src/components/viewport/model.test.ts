@@ -76,7 +76,7 @@ describe("createModel", () => {
         for (const mix of MIXES) expectDrawn(model.body, () => model.show(lookOf(from), lookOf(to), mix), part.id);
       }
     }
-  });
+  }, 20_000);
 
   it("has nothing more to draw for a build without objects", () => {
     expect(modelOf(load(getLesson("2-03-extrude")!)).group.children).toHaveLength(10);

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SelfQuestion } from "@/lib/lessons";
+import { unbroken } from "@/lib/unbroken";
 import { Section } from "../LessonParts";
 import { Icon } from "../ui";
 
@@ -29,7 +30,7 @@ export function Question({ number, question, answer, onAnswer }: { number: numbe
           </label>
         ))}
       </div>
-      <div aria-live="polite">{answer === "no" && <p className="mt-3 leading-relaxed text-muted">{question.fix}</p>}</div>
+      <div aria-live="polite">{answer === "no" && <p className="mt-3 leading-relaxed text-muted">{unbroken(question.fix)}</p>}</div>
     </fieldset>
   );
 }
@@ -63,7 +64,7 @@ export default function SelfCheck({ questions }: { questions: SelfQuestion[] }) 
   return (
     <Section title="Compare it yourself">
       <p className="mt-2 leading-relaxed text-muted">
-        The checks count and measure. They can&apos;t see whether it looks good, but you can. Press Win + Shift + S and mark your model in Blender. Then press Ctrl + V on this page. Your picture stays on your PC.
+        {unbroken("The checks count and measure. They can't see whether it looks good, but you can. Press Win + Shift + S and mark your model in Blender. Then press Ctrl + V on this page. Your picture stays on your PC.")}
       </p>
       {picture && (
         // eslint-disable-next-line @next/next/no-img-element -- a picture from the learner's PC, which the server never sees
