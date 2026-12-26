@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the lower half of the post. The picture on this page already shows the post, with the outline it gets when you load it in step 2.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the lower half of the post. The picture here already shows the post, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "post",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A round post called Post appears, already selected and standing on the grid, with a flat cap lying on top of it.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A round post called Post stands on the grid, with a flat cap on top. It is already selected.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "post",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the post, then press the full stop key on the numpad to fill the view with the post. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin lines, and they are much easier to hit from close by.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the post and press the full stop key on the numpad. The post fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "post",
@@ -36,7 +36,7 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the post and press Tab to enter Edit Mode. Now you can see four lines that run round the post, between the bottom and the top. They were made for you, and you will cut your own in the loop cut lesson. A new file starts in vertex select, so every corner shows as a dot. No dots? Press 1 on the number row.",
+      "text": "Press Tab for Edit Mode. A new file starts in vertex select, so every corner shows as a dot. Four lines run round the post, between the bottom and the top. No dots? Press 1 on the number row.",
       "key": "Tab",
       "model": "post",
       "mode": "edit",
@@ -45,7 +45,7 @@
     },
     {
       "id": "s5",
-      "text": "Count the four lines from the floor up and click one dot on the second line. Only that one point is selected. It turns white, which is how Blender shows the part you clicked last. The picture here shows every selected part in orange. This line has 12 points, half of them at the back, so selecting it with plain clicks would take 12 careful ones.",
+      "text": "Count the four lines from the floor up and click one dot on the second line. Only that point is selected. The whole line has 12 points, and half of them are at the back, where you can't click them.",
       "key": "Left Click",
       "model": "post",
       "mode": "edit",
@@ -54,7 +54,7 @@
     },
     {
       "id": "s6",
-      "text": "Press 2 on the number row for edge select. The dots go away, and your point is no longer selected. Edge select keeps only whole edges, and one point is not an edge.",
+      "text": "Press 2 on the number row for edge select. Your point is no longer selected. Edge select keeps only whole edges, and one point is not an edge.",
       "key": "2",
       "model": "post",
       "mode": "edit",
@@ -63,7 +63,7 @@
     },
     {
       "id": "s7",
-      "text": "Put the mouse on the second line from the floor, about halfway between two upright lines. Hold Alt and click. The whole line is highlighted, all the way round the post and at the back too. The edge you clicked is white, and the rest of the line has the highlight color. This is an edge loop. Blender takes the edge nearest the mouse and follows it from edge to edge, right round the post. If a line from the floor to the top is highlighted instead, you were nearer an upright edge, so Alt-click again.",
+      "text": "Put the mouse on the second line, halfway between two upright lines. Hold Alt and click. The whole line is selected, also at the back of the post. This is an edge loop. Did you get an upright line? Alt-click again, further away from it.",
       "key": "Alt + Left Click",
       "model": "post",
       "mode": "edit",
@@ -72,7 +72,7 @@
     },
     {
       "id": "s8",
-      "text": "Hold Shift and Alt together and click the third line from the floor in the same way, between two upright lines. Now both loops are highlighted. Without Shift, the new loop would have replaced the first one. Don't Shift + Alt + Click a loop that is already selected, because that takes it out of the selection again.",
+      "text": "Hold Shift and Alt together and click the third line from the floor in the same way. Now both loops are selected. Without Shift, the new loop would have replaced the first one.",
       "key": "Shift + Alt + Left Click",
       "model": "post",
       "mode": "edit",
@@ -81,7 +81,7 @@
     },
     {
       "id": "s9",
-      "text": "Keep the mouse over the viewport, a little way from the post, and press S. Move the mouse without clicking. Away from the middle of the post the loops get wider, and towards it they get narrower. Now type 1.3 and press Enter. Both loops are 1.3 times as wide, and the post has a belly. S scales in every direction from the middle of what is selected, so the two loops also moved a little apart. The rings above and below slope out to meet them.",
+      "text": "Keep the mouse over the viewport. Press S, type 1.3 and press Enter. Both loops are 1.3 times as wide, and the post has a belly. S scales from the middle of what is selected, so the two loops also moved a little apart.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
       "model": "belly",
@@ -91,7 +91,7 @@
     },
     {
       "id": "s10",
-      "text": "Press 3 on the number row for face select. Nothing is highlighted any more, because no face has all four of its edges in the two loops. The post keeps its new shape.",
+      "text": "Press 3 on the number row for face select. Nothing is selected any more, because no face has all four of its edges in the two loops.",
       "key": "3",
       "model": "belly",
       "mode": "edit",
@@ -100,7 +100,7 @@
     },
     {
       "id": "s11",
-      "text": "Find the top ring of the post, just under the cap. Put the mouse on one of its upright lines, about halfway up the ring, hold Alt and click. All 12 faces of the ring are highlighted. A ring of faces like this is called a face loop. In face select the loop runs across the edge you click, not along it. If a strip from the floor to the top is highlighted instead, you were nearer a flat line, so Alt-click again. If only a line is highlighted, you are still in edge select, so press 3 and Alt-click again.",
+      "text": "Find the top ring of the post, just under the cap. Put the mouse on one of its upright lines, halfway up the ring. Hold Alt and click. All 12 faces of the ring are selected. In face select, the loop runs across the edge you click.",
       "key": "Alt + Left Click",
       "model": "belly",
       "mode": "edit",
@@ -109,7 +109,7 @@
     },
     {
       "id": "s12",
-      "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.5 and press Enter. Shift + Z tells S to leave the height alone, so the ring is half as wide and still as tall as it was. This is the neck of the urn. S alone would have made the ring half as tall too.",
+      "text": "Press S, then Shift + Z, type 0.5 and press Enter. Shift + Z leaves the height alone, so the ring is half as wide and still as tall. This is the neck of the urn.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
       "model": "necked",
@@ -119,7 +119,7 @@
     },
     {
       "id": "s13",
-      "text": "Press A. Everything is highlighted, the post and the cap. A selects all, which is handy when you want to change the whole mesh at once. For the next step it is too much.",
+      "text": "Press A. Everything is selected now, the post and the cap. That is handy when you want to change the whole mesh at once. Here it is too much.",
       "key": "A",
       "menu": "Select > All",
       "model": "necked",
@@ -129,7 +129,7 @@
     },
     {
       "id": "s14",
-      "text": "Press Alt + A. Nothing is highlighted now. Make this a habit before you start a new selection, because some keys add to what is already selected. L, in the next step, is one of them.",
+      "text": "Press Alt + A. Nothing is selected now. Do this before you start a new selection, because some keys add to what is already selected. L, in the next step, is one of them.",
       "key": "Alt + A",
       "menu": "Select > None",
       "model": "necked",
@@ -139,7 +139,7 @@
     },
     {
       "id": "s15",
-      "text": "Put the mouse over the cap, on its thin rim or on its top, and press L. Don't click. The whole cap is highlighted, and the post is not. L selects everything that is joined to the face under the mouse. The cap only lies on the post. No edge joins the two, so they are two separate parts in one object.",
+      "text": "Put the mouse over the cap, on its thin rim or on its top, and press L. Don't click. L selects everything that is joined to the face under the mouse. The cap only lies on the post, so it is a part of its own.",
       "key": "L",
       "model": "necked",
       "mode": "edit",
@@ -148,7 +148,7 @@
     },
     {
       "id": "s16",
-      "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.6 and press Enter. The cap shrinks to a lid that fits the neck. Only the cap changed, because only the cap was selected. It still lies on the neck, because Shift + Z left its height alone.",
+      "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.6 and press Enter. The cap shrinks to a lid that fits the neck. The post stays as it is, because it was not selected.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
       "model": "urn",
@@ -158,14 +158,14 @@
     },
     {
       "id": "s17",
-      "text": "Press Tab to go back to Object Mode. The highlight is gone. The urn and its lid are still one object, with one outline around both.",
+      "text": "Press Tab to go back to Object Mode. The urn and its lid are still one object, with one outline around both.",
       "key": "Tab",
       "model": "urn",
       "mode": "object"
     },
     {
       "id": "s18",
-      "text": "Keep the mouse over the viewport and press F2. Type Urn and press Enter. Your practice urn is finished. Now go on to Your turn and use the same keys to shape something else.",
+      "text": "With the mouse over the viewport, press F2, type Urn and press Enter. Your practice urn is finished. Now go on to Your turn and use the same keys to shape something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "urn",

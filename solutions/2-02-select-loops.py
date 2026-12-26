@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+from replay import from_starter  # noqa: E402
 
 LESSON_ID = "2-02-select-loops"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -697,6 +698,18 @@ def new_file_settings():
     """The pivot and the select mode of the file Blender starts with. Ask before anything changes them."""
     settings = bpy.context.scene.tool_settings
     return settings.transform_pivot_point, tuple(settings.mesh_select_mode)
+
+
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture. Returns a summary line."""
+    lines = from_starter(lesson)
+    post = bpy.data.objects["Post"]
+    lines.step(3).step(4).step(5, lambda: click_vertex(post, post_vert(LOW_LOOP, FRONT))).step(6)
+    lines.step(7, lambda: alt_click(flat_edge(post, LOW_LOOP)))
+    lines.step(8, lambda: alt_click(flat_edge(post, HIGH_LOOP), add=True)).step(9).step(10)
+    lines.step(11, lambda: alt_click(upright_edge(post, TOP_RING))).step(12).step(13).step(14)
+    lines.step(15, lambda: press_l(post, cap_vert(0, FRONT))).step(16).step(17).step(18)
+    return lines.all_after(2).line()
 
 
 def prove_facts(new_file):
@@ -1417,6 +1430,7 @@ def main():
     build_file = ASSETS / "build.json"
     proofs = [
         *export_shapes(build_file),
+        prove_steps(lesson),
         *prove_keys(),
         *prove_facts(new_file),
         *prove_checks(lesson),

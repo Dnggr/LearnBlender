@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
-import panels  # noqa: E402
+from replay import choose, from_starter  # noqa: E402
 
 LESSON_ID = "2-08-array"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -523,13 +523,13 @@ def prove_groups(build, lesson):
         bpy.ops.object.mode_set(mode="OBJECT")
     count = common.assert_group_selected(build, "post_top", "five", section.data)
     proofs.append(f"group post_top is the click on five: {count} face")
-    expect("step 14 selects", step_of(lesson, "s14")["select"], ["post_top"])
+    expect("step 16 selects", step_of(lesson, "s16")["select"], ["post_top"])
 
     section = build_five()
     extrude(section, post_top, POST)
     count = common.assert_group_selected(build, "post_top", "posts", section.data)
     proofs.append(f"group post_top is still selected after E on posts: {count} face")
-    expect("step 15 selects", step_of(lesson, "s15")["select"], ["post_top"])
+    expect("step 17 selects", step_of(lesson, "s17")["select"], ["post_top"])
 
     fence = build_applied()
     with in_viewport():
@@ -537,13 +537,13 @@ def prove_groups(build, lesson):
         expect("the select mode after Apply and Tab", tuple(bpy.context.tool_settings.mesh_select_mode), (False, False, True))
         bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.object.mode_set(mode="OBJECT")
-    selected = step_of(lesson, "s19")["select"]
+    selected = step_of(lesson, "s21")["select"]
     proofs.append(assert_faces_selected(build, selected, "applied", fence.data, "A after Apply selects"))
     with in_viewport():
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.fill_holes()
         bpy.ops.object.mode_set(mode="OBJECT")
-    selected = step_of(lesson, "s20")["select"]
+    selected = step_of(lesson, "s22")["select"]
     proofs.append(assert_faces_selected(build, selected, "fence", fence.data, "after Fill Holes is selected"))
     return proofs
 
@@ -944,6 +944,28 @@ ENTRIES = (
 )
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture and its panel. Returns a summary line."""
+    lines = from_starter(lesson, objects={"section": "Section", "drum": "Drum"})
+    section, drum = bpy.data.objects["Section"], bpy.data.objects["Drum"]
+
+    def typed(step, field, vector=False):
+        """What the learner types into a field of the panel in this step."""
+        number = lines.says(step, r"type ([\d.]+) and press Enter")
+        return lambda: set_fields(section, **{field: (number, 0, 0) if vector else int(number)})
+
+    def fill():
+        with in_viewport():
+            bpy.ops.mesh.fill_holes()
+
+    lines.step(3, lambda: delete_object(drum)).step(4, lambda: select_only(section)).step(5).step(6)
+    lines.step(7, lambda: add_array(section)).step(8).step(9, typed(9, "Offset", vector=True))
+    lines.step(10, lambda: set_fields(section, Offset_Method="Offset")).step(11, typed(11, "Translation", vector=True))
+    lines.step(12, typed(12, "Count")).step(13).step(14).step(15).step(16, lambda: choose(post_top)).step(17).step(18)
+    lines.step(19, lambda: set_fields(section, Merge=True)).step(20, lambda: apply_array(section)).step(21)
+    return lines.step(22, fill).step(23).step(24).all_after(2).line()
+
+
 def default_keys():
     """The keys of a new Blender, as {(keymap, key): [(operator, settings)]}.
 
@@ -1161,14 +1183,8 @@ def check_hotspots(lesson):
     }
 
 
-def prove_panels(lesson):
-    """The Properties editor in the steps is what Blender has after them, and before Apply. Returns a summary line."""
-    scenes = {"s6": build_section, "s7": build_three, "s8": build_apart, "s9": build_metres, "s10": build_touching, "s11": build_five, "s17": build_merged, "s18": build_merged}
-    return panels.assert_panels(lesson, scenes)
-
-
 def prove_close(lesson):
-    """Frame Selected in step 12 shows the whole fence with room for its posts, and the face to click large enough."""
+    """Frame Selected in step 13 shows the whole fence with room for its posts, and the face to click large enough."""
     facts.load_starter(lesson)
     section = bpy.data.objects["Section"]
     facts.click(section)
@@ -1177,7 +1193,7 @@ def prove_close(lesson):
     set_fields(section, Count=5)
     top = [(x, y, 0.2) for x in (0.15, 0.35) for y in (-0.1, 0.1)]
     fence = [(x, y, z) for x in (0, 2.5) for y in (-0.1, 0.1) for z in (0, 0.2 + POST)]
-    return facts.goes_close(lesson, lesson["steps"][11], top, fence, 20, closer=False)
+    return facts.goes_close(lesson, lesson["steps"][12], top, fence, 20, closer=False)
 
 
 def time_checks(lesson):
@@ -1209,11 +1225,11 @@ def main():
     build_file = ASSETS / "build.json"
     proofs = [
         *export_shapes(build_file, lesson),
+        prove_steps(lesson),
         *prove_checks(lesson),
         *prove_fixes(lesson),
         *prove_keys(),
         *prove_facts(),
-        prove_panels(lesson),
         time_checks(lesson),
         facts.opens_with_starter(lesson),
         prove_close(lesson),

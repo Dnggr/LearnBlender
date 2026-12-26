@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the stone. The picture on this page already shows the stone, with the outline it gets when you load it in step 2.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the stone. The picture here already shows the stone, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "stone",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A grey block called Stone appears, already selected and lying on the grid. All of its edges are perfectly sharp.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A grey block called Stone lies on the grid. It is already selected, and all its edges are perfectly sharp.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "stone",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the stone, then press the full stop key on the numpad to fill the view with the stone. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin edges, and they are much easier to hit from close by.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the stone and press the full stop key on the numpad. The stone fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "stone",
@@ -36,7 +36,7 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the stone and press Tab to enter Edit Mode. Every corner of the stone gets a dot, because a new Blender file starts in vertex select.",
+      "text": "Press Tab for Edit Mode. Every corner of the stone gets a dot, because a new Blender file starts in vertex select.",
       "key": "Tab",
       "model": "stone",
       "mode": "edit",
@@ -45,7 +45,7 @@
     },
     {
       "id": "s5",
-      "text": "Press 2 on the number row for edge select. The dots go away, and a click now picks a whole edge. A bevel works on edges, so this is the mode to be in.",
+      "text": "Press 2 on the number row for edge select. The dots go away, and a click now picks a whole edge. A bevel works on edges.",
       "key": "2",
       "model": "stone",
       "mode": "edit",
@@ -54,7 +54,7 @@
     },
     {
       "id": "s6",
-      "text": "Find the corner at the top of the stone that is nearest to you. Two edges of the top start there, one to the left and one to the right. Click the one to the left. It is highlighted now, and it is the first edge you will bevel. It is one of the two long edges, but in Blender you see it at a slant, so it may look short.",
+      "text": "Find the top corner of the stone that is nearest to you. Two edges of the top start there, one to the left and one to the right. Click the one to the left. It is selected now.",
       "key": "Left Click",
       "model": "stone",
       "mode": "edit",
@@ -63,7 +63,7 @@
     },
     {
       "id": "s7",
-      "text": "Press Ctrl + B and move the mouse slowly away from the edge. The edge splits into two lines with a flat strip between them. A dashed line runs to your mouse, and the further away the mouse is, the wider the strip gets. Now type 0.1 and press Enter. Each of the two lines lies exactly 0.1 m from where the edge was. Now look at the end of the stone, to the right of the strip: the bevel cut a corner off it. It did the same at the far end, which you can't see from here.",
+      "text": "Press Ctrl + B, type 0.1 and press Enter. A flat strip takes the place of the sharp edge. Each side of the strip lies 0.1 m from where the edge was. You can also set the width with the mouse, but a number is exact.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "model": "one",
@@ -73,7 +73,15 @@
     },
     {
       "id": "s8",
-      "text": "Each end of the stone now has five corners. A bevel that stops at a corner always leaves a face like that, and Blender's tools work best with four. So this bevel was only a try. Press Ctrl + Z to take it back. The edge is sharp again and still selected.",
+      "text": "Look at the end of the stone, to the right of the strip. The bevel cut a corner off, so this end has five corners now. The far end has five too. Blender's tools work best with four, so this bevel was only a try.",
+      "model": "one",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["front_edge"]
+    },
+    {
+      "id": "s9",
+      "text": "Press Ctrl + Z to take the bevel back. The edge is sharp again, and it is still selected.",
       "key": "Ctrl + Z",
       "menu": "Edit > Undo",
       "model": "stone",
@@ -82,8 +90,8 @@
       "select": ["front_edge"]
     },
     {
-      "id": "s9",
-      "text": "Hold Shift and click the other three edges round the top, one after another. All four top edges are selected now. The top face is highlighted along with them, because a face counts as selected when all its edges are. If you clicked a wrong edge, press Ctrl + Z and go on.",
+      "id": "s10",
+      "text": "Hold Shift and click the other three edges round the top, one after another. The top face is selected along with them, because all its edges are. A wrong edge? Press Ctrl + Z and go on.",
       "key": "Shift + Left Click",
       "model": "stone",
       "mode": "edit",
@@ -91,8 +99,8 @@
       "select": ["ring"]
     },
     {
-      "id": "s10",
-      "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips at once, and the strips join in a clean line at each corner. This time no face has five corners, because the bevel runs all the way round the top.",
+      "id": "s11",
+      "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips. No face has five corners this time, because the bevel runs all the way round the top.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "model": "chamfer",
@@ -101,8 +109,8 @@
       "select": ["ring"]
     },
     {
-      "id": "s11",
-      "text": "The bevel is still running, so you can still change it. Turn the mouse wheel away from you, one notch at a time, until the text at the top of the viewport says Segments: 3. Each strip is now three narrow faces that bend round the edge. No wheel? Press S and type 3. Then press Enter to keep the bevel.",
+      "id": "s12",
+      "text": "The bevel is still running. Turn the mouse wheel away from you, one notch at a time, until the text at the top of the viewport says Segments: 3. Then press Enter. Each strip is three narrow faces now. No wheel? Press S and type 3 before you press Enter.",
       "key": "Mouse Wheel",
       "model": "rounded",
       "mode": "edit",
@@ -110,24 +118,33 @@
       "select": ["ring"]
     },
     {
-      "id": "s12",
-      "text": "Look at the bottom left of the viewport for a small panel called Bevel. If you only see its name, click the arrow beside it to open it. F9 opens the same settings at the mouse. Double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel. The panel changes the last thing you did, for as long as you do nothing else. Now move the mouse back over the stone.",
+      "id": "s13",
+      "text": "At the bottom left of the viewport is a small panel called Bevel. If you only see its name, click the arrow beside it. The panel changes the last thing you did, for as long as you do nothing else. F9 opens the same settings at the mouse.",
       "key": "F9",
       "menu": "Edit > Adjust Last Operation",
+      "model": "rounded",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["ring"]
+    },
+    {
+      "id": "s14",
+      "text": "In that panel, double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
+      "menu": "Bevel panel > Width",
       "model": "seat",
       "mode": "edit",
       "selectMode": "edge",
       "select": ["ring"]
     },
     {
-      "id": "s13",
-      "text": "Press Tab to go back to Object Mode. Look at the round edge: its narrow faces catch the light, each a little differently, so the edge reads as soft and solid. The edges at the bottom are still sharp, because you did not select them.",
+      "id": "s15",
+      "text": "Move the mouse back over the stone and press Tab to go back to Object Mode. The narrow faces catch the light, each a little differently, so the round edge looks soft. The edges at the bottom are still sharp.",
       "key": "Tab",
       "model": "seat",
       "mode": "object"
     },
     {
-      "id": "s14",
+      "id": "s16",
       "text": "With the mouse over the viewport, press F2, type Seat and press Enter. Your practice seat is finished. Now go on to Your turn and bevel a whole stone.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
@@ -197,7 +214,7 @@
       "models": ["one"],
       "faces": ["ends"],
       "how": "Before the bevel this end had four corners. The bevel cut one off, so now it has five. Many tools stop at a face with more than four sides, as the loop cut does. A bevel that stops at a corner of the model always leaves one. A bevel that runs all the way round, like the one you make next, does not.",
-      "step": "s7"
+      "step": "s8"
     },
     {
       "id": "corner",
@@ -216,7 +233,7 @@
       "how": "Two strips meet here in one clean line. That works because all four top edges were selected and bevelled in one go, so Blender could fit the strips to each other. Every face still has four corners.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
-      "step": "s10"
+      "step": "s11"
     },
     {
       "id": "round",
@@ -237,7 +254,7 @@
       ],
       "how": "The mouse wheel split each flat strip into three narrow faces that bend round the edge. More segments make the edge rounder, but every segment adds faces all the way round the model. Use as few as look round enough from where the player stands.",
       "key": "Mouse Wheel",
-      "step": "s11"
+      "step": "s12"
     },
     {
       "id": "wide",
@@ -257,7 +274,7 @@
       "how": "This is the same bevel, made wider afterwards in the Bevel panel. The rounding now starts 0.1 m in from where the edge was and ends 0.1 m down the side. A wide, soft edge like this shows as a band of light, and that makes the seat look like worn stone and not like a box.",
       "key": "F9",
       "menu": "Edit > Adjust Last Operation",
-      "step": "s12"
+      "step": "s14"
     },
     {
       "id": "top",
@@ -268,7 +285,7 @@
       ],
       "faces": ["top"],
       "how": "The top is still the face it was, only smaller. The bevel took 0.1 m off each of its sides, so it is now 1.0 m long and 0.6 m wide. A bevel always takes its room from the faces beside the edge, so a bevel that is wider than those faces makes a mess of the model.",
-      "step": "s12"
+      "step": "s14"
     },
     {
       "id": "bottom",
@@ -279,7 +296,7 @@
         [0.6, -0.2, 0], [0.6, 0, 0], [0.6, 0.2, 0]
       ],
       "how": "You did not select the four edges at the bottom, so the bevel left them alone. For a seat that stands on the ground that is fine, because nobody sees them. The four upright edges are still sharp too. In Your turn you bevel all twelve.",
-      "step": "s13"
+      "step": "s15"
     }
   ],
   "mistakes": [

@@ -10,6 +10,7 @@ Run it with `node scripts/run-blender.mjs solutions/2-11-fire-brazier.py`, then 
 import importlib.util
 import inspect
 import json
+import re
 import math
 import sys
 import tempfile
@@ -1043,6 +1044,20 @@ def prove_wrong(lesson):
     return bad
 
 
+def prove_numbers(lesson):
+    """The numbers in the text of each stage are the ones that build the shapes here. Returns a summary line."""
+    wanted = {
+        1: (SIDES, FOOT_RADIUS, FOOT_DEPTH, FOOT_DEPTH / 2), 3: (STEM_INSET,), 4: (STEM_UP,), 5: (BOWL_UP, BOWL_SCALE),
+        6: (WALL_UP, TOP), 7: (RIM_INSET,), 8: (-HOLLOW, FLOOR_SCALE), 9: (CUTS,), 10: (KNOT_SCALE,), 11: (BEVEL,),
+    }
+    for number, numbers in wanted.items():
+        text = lesson["steps"][number - 1]["text"].split("Stuck?")[0]
+        # "Shift + Z" and the like have no number in them, and a stage names no other number than its own.
+        found = [float(word) for word in re.findall(r"-?\d+(?:\.\d+)?", text)]
+        expect(f"the numbers in the text of step {number}", found, [round(each, 4) for each in numbers])
+    return f"the texts of steps {', '.join(map(str, wanted))} have the numbers that build the shapes"
+
+
 def prove_stages(lesson):
     """No stage before the clean-up may pass, whatever its name is."""
     lines = []
@@ -1106,6 +1121,7 @@ def main():
         *prove_facts(),
         *prove_correct(lesson),
         *prove_wrong(lesson),
+        prove_numbers(lesson),
         *prove_stages(lesson),
         time_checks(lesson),
         prove_close(lesson),

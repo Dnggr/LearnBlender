@@ -19,7 +19,7 @@ describe("frames", () => {
   it("frameForStep gives the shape, mode, selection and view of a step", () => {
     expect(frameForStep(lesson, "s7")).toMatchObject({ model: "slab", mode: "edit", selectMode: "face", select: ["feet"], view: "below" });
     expect(frameForStep(lesson, "s1")).toEqual({ model: "slab", mode: "object", select: [], view: "above" });
-    expect(frameForStep(lesson, "s8")).toEqual({ model: "table", mode: "edit", selectMode: "face", select: ["feet"], view: "above" });
+    expect(frameForStep(lesson, "s8")).toEqual({ model: "table", mode: "edit", selectMode: "face", select: ["feet"], view: "below" });
   });
 
   it("frameForStep gives a view straight at a side, as lesson 1-01 has for Front, Right and Top", () => {
@@ -89,7 +89,7 @@ describe("frames", () => {
     expect(sameShot(close, whole)).toBe(false);
     expect(sameShot(close, { ...close, closeup: ["feet"] })).toBe(true);
     expect(sameShot(whole, { ...whole, closeup: [] })).toBe(true);
-    expect(sameShot(whole, { ...whole, view: "below" })).toBe(false);
+    expect(sameShot(whole, { ...whole, view: "above" })).toBe(false);
     // The whole lesson is the same for every shape, and the faces of a closeup can lie elsewhere in another one.
     expect(sameShot(whole, { ...whole, model: "slab" })).toBe(true);
     expect(sameShot(close, { ...close, model: "slab" })).toBe(false);
@@ -121,8 +121,8 @@ describe("frames", () => {
   it("ghostForStep is the goal until the last step that shows it, and nothing after that", () => {
     const mirror = getLesson("2-07-mirror")!; // the goal has its modifier, and the last steps apply that
     const ghosts = mirror.steps.map(({ id }) => ghostForStep(mirror, id));
-    expect(ghosts.slice(0, 22)).toEqual(Array(22).fill(mirror.goal.model));
-    expect(ghosts.slice(22)).toEqual(Array(mirror.steps.length - 22).fill(null));
+    expect(ghosts.slice(0, 24)).toEqual(Array(24).fill(mirror.goal.model));
+    expect(ghosts.slice(24)).toEqual(Array(mirror.steps.length - 24).fill(null));
     expect(lesson.steps.map(({ id }) => ghostForStep(lesson, id))).toEqual(lesson.steps.map(() => "table"));
     // Here the goal goes away in a step and comes back, so the dashes show what is missing.
     const yard = getLesson("1-04-collections")!;

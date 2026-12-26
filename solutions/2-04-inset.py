@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+from replay import click_at, from_starter  # noqa: E402
 
 LESSON_ID = "2-04-inset"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -332,6 +333,19 @@ def prove_inset():
     ]
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture. Returns a summary line."""
+    lines = from_starter(lesson)
+
+    def inset():
+        # The border is as wide in the picture of step 7 as after the number of step 8.
+        bpy.ops.mesh.inset(thickness=lines.says(8, r"type ([\d.]+) and press Enter"), use_individual=True)
+
+    panels = [(0, FRONT, (low + high) / 2) for low, high in CELLS[:2]]
+    lines.step(3).step(4).step(5).step(6, click_at("face", *panels)).step(7, inset).step(8)
+    return lines.step(9).step(10).step(11).step(12).all_after(2).line()
+
+
 def prove_checks(lesson):
     """The cupboard door passes, and the wrong models fail. Returns one summary line for each proof."""
 
@@ -455,7 +469,7 @@ def main():
     common.save_starter(starter, [build_board()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_inset(), *prove_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
+    proofs = [*export_shapes(build_file), prove_steps(lesson), common.assert_select_modes(lesson), *prove_inset(), *prove_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

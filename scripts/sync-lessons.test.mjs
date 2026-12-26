@@ -651,9 +651,9 @@ const lessonOfObjects = () => {
 test("an Object Mode step and action can select the objects of a build that names them", () => {
   const lesson = lessonOfObjects();
   Object.assign(lesson.steps[0], { select: ["top", "feet"], active: "top" });
-  lesson.steps[8].select = ["feet"]; // selected, and none is active
-  lesson.steps[9].select = [];
-  assert.deepEqual([0, 8, 9].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
+  lesson.steps[9].select = ["feet"]; // selected, and none is active
+  lesson.steps[10].select = [];
+  assert.deepEqual([0, 9, 10].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
   assert.deepEqual([...validateLesson(lesson), ...validateLessonBuild(lesson, objectsBuild())], []);
   // In Edit Mode `active` is the object that is edited, and nothing of it has to be selected.
   lesson.steps[6].active = "feet";

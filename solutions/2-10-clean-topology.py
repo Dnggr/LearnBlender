@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+from replay import from_starter  # noqa: E402
 
 LESSON_ID = "2-10-clean-topology"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -330,37 +331,37 @@ def follow(last, facts=None):
         select_none()
     if last >= 14:
         note(14, "faces that look inwards", inward(STAND), 3)
-    if last >= 15:
-        select_all()
     if last >= 16:
+        select_all()
+    if last >= 17:
         outside()
-        note(16, "faces that look inwards", inward(STAND), 0)
-    if last >= 18:
+        note(17, "faces that look inwards", inward(STAND), 0)
+    if last >= 19:
         select_none()
-    if last == 19:
+    if last in (20, 21):
         bpy.ops.mesh.select_face_by_sides()
-        note(19, "faces selected, all but the top", selected()[2], 26)
-    if last >= 20:
-        many_sided()
-        note(20, "vertices, edges and faces selected", selected(), (6, 6, 1))
-    if last >= 21:
-        press("VERT")
-        note(21, "vertices, edges and faces selected", selected(), (6, 6, 1))
-    corners = ring_of(STAND, -1)
+        note(20, "faces selected, all but the top", selected()[2], 26)
     if last >= 22:
-        click("VERT", corners[LEFT])
-        note(22, "vertices, edges and faces selected", selected(), (1, 0, 0))
+        many_sided()
+        note(22, "vertices, edges and faces selected", selected(), (6, 6, 1))
     if last >= 23:
-        click("VERT", corners[RIGHT], shift=True)
-        note(23, "vertices, edges and faces selected", selected(), (2, 0, 0))
+        press("VERT")
+        note(23, "vertices, edges and faces selected", selected(), (6, 6, 1))
+    corners = ring_of(STAND, -1)
     if last >= 24:
-        join()
-        note(24, "vertices, edges and faces selected", selected(), (2, 1, 0))
-        note(24, "vertices and faces", size(), (30, 28))
-        note(24, "corners of the biggest face", max(len(f.verts) for f in edit_mesh().faces), 4)
+        click("VERT", corners[LEFT])
+        note(24, "vertices, edges and faces selected", selected(), (1, 0, 0))
     if last >= 25:
-        tab()
+        click("VERT", corners[RIGHT], shift=True)
+        note(25, "vertices, edges and faces selected", selected(), (2, 0, 0))
     if last >= 26:
+        join()
+        note(26, "vertices, edges and faces selected", selected(), (2, 1, 0))
+        note(26, "vertices and faces", size(), (30, 28))
+        note(26, "corners of the biggest face", max(len(f.verts) for f in edit_mesh().faces), 4)
+    if last >= 27:
+        tab()
+    if last >= 28:
         rename("Stand")
     return stand
 
@@ -406,8 +407,8 @@ def mend_bowl():
 MODELS = {
     "broken": lambda: follow(2),
     "lid": lambda: leave(follow(8)),
-    "stand": lambda: follow(26),
-    "repaired": lambda: follow(26),
+    "stand": lambda: follow(28),
+    "repaired": lambda: follow(28),
     "bowl": mend_bowl,
 }
 # The shapes that show one model alone, without the other one of the starter: the goal and the exercise.
@@ -557,13 +558,31 @@ def prove_selection(build, number, step):
     return f"step {number} shows what is selected in Blender: {len(found_verts)} places, {len(found_faces)} faces"
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture. Returns a summary line."""
+    lines = from_starter(lesson, objects={"stand": STAND["name"], "bowl": BOWL["name"]})
+    corners = ring_of(STAND, -1)
+
+    def greater():
+        """A setting in the panel: Blender takes the selection back and does it again."""
+        bpy.ops.ed.undo()
+        many_sided()
+
+    lines.step(3, lambda: click_object(bpy.data.objects[STAND["name"]])).step(4).step(5).step(6)
+    lines.step(7, lambda: click("FACE", (0, 0, 0.75))).step(8).step(9).step(10).step(11, by_distance).step(12).step(13)
+    lines.step(14).step(15).step(16).step(17).step(18).step(19).step(20, lambda: bpy.ops.mesh.select_face_by_sides())
+    lines.step(21).step(22, greater).step(23).step(24, lambda: click("VERT", corners[LEFT]))
+    lines.step(25, lambda: click("VERT", corners[RIGHT], shift=True)).step(26).step(27).step(28)
+    return lines.all_after(2).line()
+
+
 def prove_facts():
     """What the lesson says about Blender, tried in this Blender. Returns summary lines."""
     facts = []
     follow(8, facts)
-    follow(19, facts)
+    follow(20, facts)
     facts = list(dict.fromkeys(facts))
-    follow(26, facts)
+    follow(28, facts)
     facts = list(dict.fromkeys(facts))
 
     theme = bpy.context.preferences.themes[0].view_3d
@@ -598,7 +617,7 @@ def prove_facts():
     undo(lambda: bpy.ops.mesh.merge(type="CENTER"))
     facts.append("At Center, taken back with one Ctrl + Z")
 
-    follow(15)
+    follow(16)
     bpy.ops.mesh.normals_make_consistent(inside=True)
     facts.append(expect("Shift + Ctrl + N turns this many walls inwards", inward(STAND), 24))
     outside()
@@ -620,14 +639,14 @@ def prove_facts():
     undo(delete_red)
     facts.append("the red faces deleted, taken back with one Ctrl + Z")
 
-    follow(21)
+    follow(23)
     corners = ring_of(STAND, -1)
     for what, one, other, wanted in (
         ("neighbours", 0, 1, [6]),
         ("with one corner between them", 0, 2, [3, 5]),
         ("opposite each other", 0, 3, [4, 4]),
     ):
-        follow(21)
+        follow(23)
         click("VERT", corners[one])
         click("VERT", corners[other], shift=True)
         if wanted != [6]:
@@ -1032,7 +1051,7 @@ def prove_checks(lesson, starter):
     finish(bowl)
     bad("the loose inside deleted and the hole closed with F", {"corners_in_place": MOVED})
 
-    stand = follow(26)
+    stand = follow(28)
     bowl = next(obj for obj in bpy.data.objects if obj.name == BOWL["name"])
     click_object(bowl)
     tab()
@@ -1065,7 +1084,7 @@ def prove_checks(lesson, starter):
     good("everything cut into triangles")
 
     # Copying the steps must not be enough to pass the exercise.
-    follow(26)
+    follow(28)
     rename("Bowl")
     bad("the repaired stand renamed Bowl", {"corners_in_place": MOVED})
     return proofs
@@ -1116,6 +1135,7 @@ def main():
     build_file = ASSETS / "build.json"
     proofs = [
         *export_shapes(build_file),
+        prove_steps(lesson),
         *prove_facts(),
         *prove_checks(lesson, starter),
         time_checks(lesson),

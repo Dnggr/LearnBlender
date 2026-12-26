@@ -8877,7 +8877,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the block. The picture on this page already shows the block, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "block",
@@ -8885,7 +8885,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A smaller, blue cube called Block appears, already selected and standing on the grid.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A small blue cube called Block stands on the grid. It is already selected.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "block",
@@ -8893,7 +8893,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block. Roll the mouse wheel four notches away from you. The block looks larger now, so its corners are easier to click. No wheel? Choose View > Navigation > Zoom In four times.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and roll the mouse wheel four notches away from you. The block looks larger now. No wheel? Choose View > Navigation > Zoom In four times.",
         "key": "Mouse Wheel",
         "menu": "View > Navigation > Zoom In",
         "model": "block",
@@ -8909,7 +8909,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the block and press Tab. You are now in Edit Mode, where you change the parts of a mesh instead of the whole object. The mesh is the net of points, lines and flat sides that gives an object its shape. The box at the top left of the viewport now says Edit Mode, and a dot sits on every corner of the block. If you see no dots, press 1 on the number row.",
+        "text": "Keep the mouse over the block and press Tab. The box at the top left of the viewport now says Edit Mode. Here you don't change the whole object. You change the parts of its mesh.",
         "key": "Tab",
         "model": "block",
         "mode": "edit",
@@ -8926,7 +8926,23 @@
       },
       {
         "id": "s5",
-        "text": "Each dot is a vertex, a single point of the mesh. The lines between the dots are edges, and the flat sides between the edges are faces. A new file starts in vertex select, so a click picks a vertex. Don't turn the view yet. Click the dot on the top corner at the far right. It turns white, which is how Blender shows the part you clicked last. The picture here shows every selected part in orange.",
+        "text": "The mesh is the net that gives an object its shape. Each dot on a corner is a vertex, a single point. The lines between the dots are edges, and the flat sides are faces. No dots? Press 1 on the number row.",
+        "model": "block",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [],
+        "closeup": [
+          "back",
+          "front",
+          "left",
+          "right",
+          "top",
+          "under"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Don't turn the view yet. Click the dot on the top corner at the far right. It turns white, because Blender marks the part you clicked last. The picture here shows every selected part in orange.",
         "key": "Left Click",
         "model": "block",
         "mode": "edit",
@@ -8944,8 +8960,8 @@
         ]
       },
       {
-        "id": "s6",
-        "text": "Keep the mouse over the viewport. Press G to move the vertex, then Z so that it can only go straight up or down. Type 0.5 and press Enter. The corner is now 0.5 m higher and is the tip of the crystal. The three faces that touch it stretched along with it. The top is no longer flat: it folds along a line from the tip to the opposite corner. In Blender you see only the front half of it now, because the other half lies behind the fold.",
+        "id": "s7",
+        "text": "Press G, then Z, type 0.5 and press Enter. G moves the vertex, and Z keeps it going straight up or down. The corner is 0.5 m higher now. It is the tip of the crystal, and the three faces that touch it stretched along.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
         "model": "pointed",
@@ -8964,8 +8980,8 @@
         ]
       },
       {
-        "id": "s7",
-        "text": "Hold Shift and click the top corner nearest to you, where the two sides you see meet. Shift adds to the selection, so both corners are selected now. The edge between them lights up from end to end, because an edge counts as selected when both of its ends are. Without Shift, a click selects only what you click and drops the rest.",
+        "id": "s8",
+        "text": "Hold Shift and click the top corner nearest to you, where the two sides you see meet. Both corners are selected now, and so is the edge between them. Without Shift, a click drops what was selected before.",
         "key": "Shift + Left Click",
         "model": "pointed",
         "mode": "edit",
@@ -8984,8 +9000,8 @@
         ]
       },
       {
-        "id": "s8",
-        "text": "Press 2 on the number row, not the numpad, to switch to edge select. The dots disappear, because a click now picks a whole edge. The edge between your two corners is still highlighted: Blender keeps every part that is complete in the new mode. A single corner would not have stayed selected.",
+        "id": "s9",
+        "text": "Press 2 on the number row, not on the numpad. This is edge select. The dots disappear, and a click now picks a whole edge. The edge between your two corners stays selected, because both its ends are.",
         "key": "2",
         "model": "pointed",
         "mode": "edit",
@@ -9003,8 +9019,8 @@
         ]
       },
       {
-        "id": "s9",
-        "text": "The block shows you two of its sides, one on the left and one on the right. Click the top edge of the side on the left. This click has no Shift, so the edge you had before is no longer selected.",
+        "id": "s10",
+        "text": "You see two sides of the block, one on the left and one on the right. Click the top edge of the left one. You click without Shift, so the edge from before is no longer selected.",
         "key": "Left Click",
         "model": "pointed",
         "mode": "edit",
@@ -9022,8 +9038,8 @@
         ]
       },
       {
-        "id": "s10",
-        "text": "Press G, then Z, type -0.5 and press Enter. The minus sign means down, so the edge drops 0.5 m and the top becomes a slope. Both ends of the edge moved together, and the faces that touch the edge changed shape with it.",
+        "id": "s11",
+        "text": "Press G, then Z, type -0.5 and press Enter. The minus sign means down. The edge drops 0.5 m with both its ends, and the top becomes a slope.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
         "model": "slanted",
@@ -9042,8 +9058,8 @@
         ]
       },
       {
-        "id": "s11",
-        "text": "Press 3 on the number row to switch to face select. Nothing is highlighted any more. One edge is not a complete face, so it did not stay selected.",
+        "id": "s12",
+        "text": "Press 3 on the number row for face select. Nothing is selected any more, because one edge is not a complete face.",
         "key": "3",
         "model": "slanted",
         "mode": "edit",
@@ -9059,8 +9075,8 @@
         ]
       },
       {
-        "id": "s12",
-        "text": "Click the sloping top of the block. The whole top is highlighted. It is one face, and its four edges and four corners are selected with it.",
+        "id": "s13",
+        "text": "Click the sloping top of the block. The whole top is selected. It is one face, and its four edges and four corners are selected with it.",
         "key": "Left Click",
         "model": "slanted",
         "mode": "edit",
@@ -9078,8 +9094,8 @@
         ]
       },
       {
-        "id": "s13",
-        "text": "Press G, then Z, type 1.5 and press Enter. The top rises 1.5 m and takes its four corners with it, so the tip and the slope keep their shape. The four sides grow taller, because they share those corners with the top.",
+        "id": "s14",
+        "text": "Press G, then Z, type 1.5 and press Enter. The top rises 1.5 m and keeps its tip and its slope. The four sides grow taller, because they share their corners with the top.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
         "model": "crystal",
@@ -9090,14 +9106,14 @@
         ]
       },
       {
-        "id": "s14",
-        "text": "Press Tab again to go back to Object Mode. The highlight is gone, and the crystal is one object with an outline around it.",
+        "id": "s15",
+        "text": "Press Tab again to go back to Object Mode. The crystal is one object with an outline around it.",
         "key": "Tab",
         "model": "crystal",
         "mode": "object"
       },
       {
-        "id": "s15",
+        "id": "s16",
         "text": "With the mouse over the viewport, press F2, type Crystal and press Enter. Your practice crystal is finished. Now go on to Your turn and move a part on your own.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
@@ -9438,7 +9454,7 @@
         "how": "G moves what is selected, Z keeps the move straight up and down, and the number says how far in meters. Typing the number is more exact than moving the mouse.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
-        "step": "s6"
+        "step": "s7"
       },
       {
         "id": "around",
@@ -9489,7 +9505,7 @@
           "back"
         ],
         "how": "You moved one vertex, and three faces changed. A face has no shape of its own. It is stretched between its corners, so it follows when one of them moves. The top has four corners that no longer lie flat, so Blender folds it along a line from the tip to the opposite corner. There is no edge on that fold.",
-        "step": "s6"
+        "step": "s7"
       },
       {
         "id": "low_edge",
@@ -9586,7 +9602,7 @@
         "how": "An edge is its two ends, so both corners drop by the same amount and the edge stays level. The top slopes down to it. A number with a minus sign goes down, and one without goes up.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
-        "step": "s10"
+        "step": "s11"
       },
       {
         "id": "point",
@@ -9641,7 +9657,7 @@
         "how": "The tip is one vertex that you moved 0.5 m up before anything else. It stayed 0.5 m above its neighbour through the later steps, because those moved whole edges and faces by the same amount at each corner.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
-        "step": "s6"
+        "step": "s7"
       },
       {
         "id": "slope",
@@ -9712,7 +9728,7 @@
         "how": "This edge went 0.5 m down while the block was still low. That gave the top its slope. Lifting the top later raised this edge with the rest, so the slope stayed the same.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
-        "step": "s10"
+        "step": "s11"
       },
       {
         "id": "top",
@@ -9812,7 +9828,7 @@
         "how": "Moving a face moves its four corners by the same amount, so the face keeps its shape and only changes place. That is why the tip and the slope are still there, 1.5 m higher.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
-        "step": "s13"
+        "step": "s14"
       },
       {
         "id": "walls",
@@ -9886,7 +9902,7 @@
           "left"
         ],
         "how": "You never selected a side, and still all four grew taller. Each top corner belongs to the top face and to two sides at once. When the corner moves, every face that uses it follows, so no gap can open between them.",
-        "step": "s13"
+        "step": "s14"
       },
       {
         "id": "foot",
@@ -9964,7 +9980,7 @@
           "crystal"
         ],
         "how": "In Edit Mode only the highlighted parts move. You never selected these four corners, so they are where they started and the model still stands on the same square of the grid.",
-        "step": "s6"
+        "step": "s7"
       }
     ],
     "mistakes": [
@@ -10113,7 +10129,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the lower half of the post. The picture on this page already shows the post, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the lower half of the post. The picture here already shows the post, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "post",
@@ -10121,7 +10137,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A round post called Post appears, already selected and standing on the grid, with a flat cap lying on top of it.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A round post called Post stands on the grid, with a flat cap on top. It is already selected.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "post",
@@ -10129,7 +10145,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the post, then press the full stop key on the numpad to fill the view with the post. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin lines, and they are much easier to hit from close by.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the post and press the full stop key on the numpad. The post fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "post",
@@ -10137,7 +10153,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the post and press Tab to enter Edit Mode. Now you can see four lines that run round the post, between the bottom and the top. They were made for you, and you will cut your own in the loop cut lesson. A new file starts in vertex select, so every corner shows as a dot. No dots? Press 1 on the number row.",
+        "text": "Press Tab for Edit Mode. A new file starts in vertex select, so every corner shows as a dot. Four lines run round the post, between the bottom and the top. No dots? Press 1 on the number row.",
         "key": "Tab",
         "model": "post",
         "mode": "edit",
@@ -10146,7 +10162,7 @@
       },
       {
         "id": "s5",
-        "text": "Count the four lines from the floor up and click one dot on the second line. Only that one point is selected. It turns white, which is how Blender shows the part you clicked last. The picture here shows every selected part in orange. This line has 12 points, half of them at the back, so selecting it with plain clicks would take 12 careful ones.",
+        "text": "Count the four lines from the floor up and click one dot on the second line. Only that point is selected. The whole line has 12 points, and half of them are at the back, where you can't click them.",
         "key": "Left Click",
         "model": "post",
         "mode": "edit",
@@ -10157,7 +10173,7 @@
       },
       {
         "id": "s6",
-        "text": "Press 2 on the number row for edge select. The dots go away, and your point is no longer selected. Edge select keeps only whole edges, and one point is not an edge.",
+        "text": "Press 2 on the number row for edge select. Your point is no longer selected. Edge select keeps only whole edges, and one point is not an edge.",
         "key": "2",
         "model": "post",
         "mode": "edit",
@@ -10166,7 +10182,7 @@
       },
       {
         "id": "s7",
-        "text": "Put the mouse on the second line from the floor, about halfway between two upright lines. Hold Alt and click. The whole line is highlighted, all the way round the post and at the back too. The edge you clicked is white, and the rest of the line has the highlight color. This is an edge loop. Blender takes the edge nearest the mouse and follows it from edge to edge, right round the post. If a line from the floor to the top is highlighted instead, you were nearer an upright edge, so Alt-click again.",
+        "text": "Put the mouse on the second line, halfway between two upright lines. Hold Alt and click. The whole line is selected, also at the back of the post. This is an edge loop. Did you get an upright line? Alt-click again, further away from it.",
         "key": "Alt + Left Click",
         "model": "post",
         "mode": "edit",
@@ -10177,7 +10193,7 @@
       },
       {
         "id": "s8",
-        "text": "Hold Shift and Alt together and click the third line from the floor in the same way, between two upright lines. Now both loops are highlighted. Without Shift, the new loop would have replaced the first one. Don't Shift + Alt + Click a loop that is already selected, because that takes it out of the selection again.",
+        "text": "Hold Shift and Alt together and click the third line from the floor in the same way. Now both loops are selected. Without Shift, the new loop would have replaced the first one.",
         "key": "Shift + Alt + Left Click",
         "model": "post",
         "mode": "edit",
@@ -10189,7 +10205,7 @@
       },
       {
         "id": "s9",
-        "text": "Keep the mouse over the viewport, a little way from the post, and press S. Move the mouse without clicking. Away from the middle of the post the loops get wider, and towards it they get narrower. Now type 1.3 and press Enter. Both loops are 1.3 times as wide, and the post has a belly. S scales in every direction from the middle of what is selected, so the two loops also moved a little apart. The rings above and below slope out to meet them.",
+        "text": "Keep the mouse over the viewport. Press S, type 1.3 and press Enter. Both loops are 1.3 times as wide, and the post has a belly. S scales from the middle of what is selected, so the two loops also moved a little apart.",
         "key": "S",
         "menu": "Mesh > Transform > Scale",
         "model": "belly",
@@ -10202,7 +10218,7 @@
       },
       {
         "id": "s10",
-        "text": "Press 3 on the number row for face select. Nothing is highlighted any more, because no face has all four of its edges in the two loops. The post keeps its new shape.",
+        "text": "Press 3 on the number row for face select. Nothing is selected any more, because no face has all four of its edges in the two loops.",
         "key": "3",
         "model": "belly",
         "mode": "edit",
@@ -10211,7 +10227,7 @@
       },
       {
         "id": "s11",
-        "text": "Find the top ring of the post, just under the cap. Put the mouse on one of its upright lines, about halfway up the ring, hold Alt and click. All 12 faces of the ring are highlighted. A ring of faces like this is called a face loop. In face select the loop runs across the edge you click, not along it. If a strip from the floor to the top is highlighted instead, you were nearer a flat line, so Alt-click again. If only a line is highlighted, you are still in edge select, so press 3 and Alt-click again.",
+        "text": "Find the top ring of the post, just under the cap. Put the mouse on one of its upright lines, halfway up the ring. Hold Alt and click. All 12 faces of the ring are selected. In face select, the loop runs across the edge you click.",
         "key": "Alt + Left Click",
         "model": "belly",
         "mode": "edit",
@@ -10222,7 +10238,7 @@
       },
       {
         "id": "s12",
-        "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.5 and press Enter. Shift + Z tells S to leave the height alone, so the ring is half as wide and still as tall as it was. This is the neck of the urn. S alone would have made the ring half as tall too.",
+        "text": "Press S, then Shift + Z, type 0.5 and press Enter. Shift + Z leaves the height alone, so the ring is half as wide and still as tall. This is the neck of the urn.",
         "key": "S",
         "menu": "Mesh > Transform > Scale",
         "model": "necked",
@@ -10234,7 +10250,7 @@
       },
       {
         "id": "s13",
-        "text": "Press A. Everything is highlighted, the post and the cap. A selects all, which is handy when you want to change the whole mesh at once. For the next step it is too much.",
+        "text": "Press A. Everything is selected now, the post and the cap. That is handy when you want to change the whole mesh at once. Here it is too much.",
         "key": "A",
         "menu": "Select > All",
         "model": "necked",
@@ -10252,7 +10268,7 @@
       },
       {
         "id": "s14",
-        "text": "Press Alt + A. Nothing is highlighted now. Make this a habit before you start a new selection, because some keys add to what is already selected. L, in the next step, is one of them.",
+        "text": "Press Alt + A. Nothing is selected now. Do this before you start a new selection, because some keys add to what is already selected. L, in the next step, is one of them.",
         "key": "Alt + A",
         "menu": "Select > None",
         "model": "necked",
@@ -10262,7 +10278,7 @@
       },
       {
         "id": "s15",
-        "text": "Put the mouse over the cap, on its thin rim or on its top, and press L. Don't click. The whole cap is highlighted, and the post is not. L selects everything that is joined to the face under the mouse. The cap only lies on the post. No edge joins the two, so they are two separate parts in one object.",
+        "text": "Put the mouse over the cap, on its thin rim or on its top, and press L. Don't click. L selects everything that is joined to the face under the mouse. The cap only lies on the post, so it is a part of its own.",
         "key": "L",
         "model": "necked",
         "mode": "edit",
@@ -10273,7 +10289,7 @@
       },
       {
         "id": "s16",
-        "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.6 and press Enter. The cap shrinks to a lid that fits the neck. Only the cap changed, because only the cap was selected. It still lies on the neck, because Shift + Z left its height alone.",
+        "text": "Keep the mouse over the viewport. Press S, then Shift + Z, type 0.6 and press Enter. The cap shrinks to a lid that fits the neck. The post stays as it is, because it was not selected.",
         "key": "S",
         "menu": "Mesh > Transform > Scale",
         "model": "urn",
@@ -10285,14 +10301,14 @@
       },
       {
         "id": "s17",
-        "text": "Press Tab to go back to Object Mode. The highlight is gone. The urn and its lid are still one object, with one outline around both.",
+        "text": "Press Tab to go back to Object Mode. The urn and its lid are still one object, with one outline around both.",
         "key": "Tab",
         "model": "urn",
         "mode": "object"
       },
       {
         "id": "s18",
-        "text": "Keep the mouse over the viewport and press F2. Type Urn and press Enter. Your practice urn is finished. Now go on to Your turn and use the same keys to shape something else.",
+        "text": "With the mouse over the viewport, press F2, type Urn and press Enter. Your practice urn is finished. Now go on to Your turn and use the same keys to shape something else.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "urn",
@@ -10992,7 +11008,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the slab. The picture on this page already shows the slab, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the slab. The picture here already shows the slab, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "slab",
@@ -11000,7 +11016,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab appears, already selected and floating 0.7 m above the grid.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A flat slab called Slab floats 0.7 m above the grid. It is already selected.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "slab",
@@ -11008,7 +11024,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the slab, then press the full stop key on the numpad to fill the view with the slab. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click small squares, and they are much easier to hit from close by.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the slab and press the full stop key on the numpad. The slab fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "slab",
@@ -11023,7 +11039,7 @@
       },
       {
         "id": "s4",
-        "text": "Click the slab, so that it is the active object. That is the object you clicked last, and the one that Tab opens. Then press Tab to enter Edit Mode. You can now change the parts of the mesh instead of moving the whole object. You can also use the mode selector. It is the box at the left end of the viewport header, the row of menus along the top of the viewport.",
+        "text": "Press Tab for Edit Mode. Now you can change the parts of the mesh. You can also use the mode selector, the box at the top left of the viewport.",
         "key": "Tab",
         "model": "slab",
         "mode": "edit",
@@ -11038,7 +11054,7 @@
       },
       {
         "id": "s5",
-        "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces. The three small buttons beside the mode selector do the same job: vertex, edge, face.",
+        "text": "Press 3 on the number row, not the numpad, for face select. A click now picks a whole face. The three small buttons beside the mode selector do the same: vertex, edge, face.",
         "key": "3",
         "model": "slab",
         "mode": "edit",
@@ -11053,7 +11069,7 @@
       },
       {
         "id": "s6",
-        "text": "Press Ctrl + Numpad 7 to look at the slab from below. No numpad? Drag the round axis gizmo in the top right corner of the viewport until you can see the underside.",
+        "text": "Press Ctrl + Numpad 7 to look at the slab from below. No numpad? Drag the round gizmo in the top right corner of the viewport until you see the underside.",
         "key": "Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "view": "below",
@@ -11070,7 +11086,7 @@
       },
       {
         "id": "s7",
-        "text": "Click one of the small square faces in a corner, then hold Shift and click the other three corners. All four small squares should be highlighted, and nothing else.",
+        "text": "Click one of the small square faces in a corner. Then hold Shift and click the other three corners. All four small squares must be selected, and nothing else.",
         "key": "Shift + Left Click",
         "view": "below",
         "model": "slab",
@@ -11089,9 +11105,21 @@
       },
       {
         "id": "s8",
-        "text": "Press E, type 0.7, then press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. From straight below you won't see much change, so orbit the view by dragging with the middle mouse button to see all four legs. If they don't fit in the view, roll the mouse wheel towards you.",
+        "text": "Press E, type 0.7 and press Enter. Each square moves 0.7 m down, straight out of the slab, and Blender builds the sides of the leg behind it. From straight below you hardly see that.",
         "key": "E",
         "menu": "Face > Extrude Faces",
+        "model": "table",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "feet"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s9",
+        "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel towards you.",
+        "key": "Middle Mouse",
         "model": "table",
         "mode": "edit",
         "selectMode": "face",
@@ -11100,14 +11128,14 @@
         ]
       },
       {
-        "id": "s9",
+        "id": "s10",
         "text": "Press Tab again to go back to Object Mode. The table is one object, and its feet rest on the grid.",
         "key": "Tab",
         "model": "table",
         "mode": "object"
       },
       {
-        "id": "s10",
+        "id": "s11",
         "text": "With the mouse over the viewport, press F2, type Table and press Enter. Your practice table is finished. Now go on to Your turn and use the same moves to build something else.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
@@ -11839,7 +11867,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the lower half of the board. The picture on this page already shows the board, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the lower half of the board. The picture here already shows the board, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "board",
@@ -11847,7 +11875,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A tall board called Board appears, already selected and standing on the grid.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A tall board called Board stands on the grid. It is already selected.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "board",
@@ -11855,7 +11883,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the board, then press the full stop key on the numpad to fill the view with the board. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to make narrow borders, and you can only see them well from close by.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the full stop key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "board",
@@ -11863,7 +11891,7 @@
       },
       {
         "id": "s4",
-        "text": "Click the board, so that it is the active object, the one that the next keys work on. Then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
+        "text": "Press Tab for Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
         "key": "Tab",
         "model": "board",
         "mode": "edit",
@@ -11871,7 +11899,7 @@
       },
       {
         "id": "s5",
-        "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces.",
+        "text": "Press 3 on the number row, not the numpad, for face select. A click now picks a whole face.",
         "key": "3",
         "model": "board",
         "mode": "edit",
@@ -11879,7 +11907,7 @@
       },
       {
         "id": "s6",
-        "text": "Click the large top face on the front of the board, then hold Shift and click the face below it. The front is the wide side that faces you. Leave the lowest face alone, because the bottom of this door stays plain.",
+        "text": "Click the large top face on the front of the board. Then hold Shift and click the face below it. The front is the wide side that faces you. Leave the lowest face alone, because the bottom of this door stays plain.",
         "key": "Shift + Left Click",
         "model": "board",
         "mode": "edit",
@@ -11902,7 +11930,7 @@
       },
       {
         "id": "s8",
-        "text": "Look at the border. Each face needs its own, as in the picture. If one border runs round both faces together, press I once more. Then type 0.1 and press Enter. Each border is now 0.1 m wide, and the two smaller faces inside stay selected.",
+        "text": "Each face needs a border of its own, as in the picture. If one border runs round both faces together, press I once more. Then type 0.1 and press Enter. The borders are 0.1 m wide, and the two inner faces stay selected.",
         "key": "0.1, Enter",
         "model": "inset",
         "mode": "edit",
@@ -11913,7 +11941,7 @@
       },
       {
         "id": "s9",
-        "text": "Press E, type -0.04 and press Enter. The minus sign matters: it pushes the faces into the board, and without it they would stick out. Both panels now lie 0.04 m deep, and Blender has built the narrow sides around them.",
+        "text": "Press E, type -0.04 and press Enter. The minus sign pushes the faces into the board. Both panels now lie 0.04 m deep, and Blender has built the narrow sides around them.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "door",
@@ -11925,18 +11953,27 @@
       },
       {
         "id": "s10",
-        "text": "Press Tab again to go back to Object Mode. Orbit the view by dragging with the middle mouse button and look at the panels from the side, to see how deep they are.",
+        "text": "Press Tab again to go back to Object Mode. The door is one object with an outline around it.",
         "key": "Tab",
         "model": "door",
         "mode": "object"
       },
       {
         "id": "s11",
+        "text": "Hold the middle mouse button and drag to look at the door from the side. Now you see how deep the panels are.",
+        "key": "Middle Mouse",
+        "model": "door",
+        "mode": "object",
+        "turn": 30
+      },
+      {
+        "id": "s12",
         "text": "With the mouse over the viewport, press F2, type Door and press Enter. Your practice door is finished. Now go on to Your turn and use the same moves to build something else.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "door",
-        "mode": "object"
+        "mode": "object",
+        "turn": 30
       }
     ],
     "hotspots": [
@@ -12990,7 +13027,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the board. The picture on this page already shows the board, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the board. The picture here already shows the board, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "board",
@@ -12998,7 +13035,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A plain board called Board appears, already selected and standing on the grid.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A plain board called Board stands on the grid. It is already selected.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "board",
@@ -13006,7 +13043,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the board, then press the full stop key on the numpad to fill the view with the board. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin strips, and they are much easier to hit from close by.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the full stop key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "board",
@@ -13014,74 +13051,91 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the board and press Tab to enter Edit Mode. A dot appears on every corner. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
+        "text": "Press Tab for Edit Mode. The board has only six faces, and its large front is one of them. To get three shelves out of that front, you first need more lines on it.",
         "key": "Tab",
         "model": "board",
         "mode": "edit",
-        "selectMode": "vertex"
+        "selectMode": "vertex",
+        "select": []
       },
       {
         "id": "s5",
-        "text": "Put the mouse over one of the upright edges at the side of the front and press Ctrl + R. A yellow line appears that lies flat across the board. It shows where the cut will go, and nothing is cut yet. If the yellow line stands upright, move the mouse closer to an upright edge.",
+        "text": "Put the mouse over an upright edge at the side of the front and press Ctrl + R. A yellow line lies flat across the board. It shows where the cut will go. Does it stand upright? Then move the mouse closer to an upright edge.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "board",
         "mode": "edit",
-        "selectMode": "vertex"
+        "selectMode": "vertex",
+        "select": []
       },
       {
         "id": "s6",
-        "text": "Keep the mouse where it is and type 8. The one yellow line turns into eight, all evenly spaced. Turning the mouse wheel changes the number too, and so do Page Up and Page Down, but typing works on every laptop. The top of the viewport shows the number of cuts.",
+        "text": "Keep the mouse where it is and type 8. Now there are eight yellow lines, all evenly spaced. The mouse wheel and Page Up change the number too, but only before you click.",
         "key": "8",
         "model": "board",
         "mode": "edit",
-        "selectMode": "vertex"
+        "selectMode": "vertex",
+        "select": []
       },
       {
         "id": "s7",
-        "text": "Click once with the left button to make the cuts. The front is now nine strips. In your Blender the new lines are highlighted and follow the mouse, because Blender lets you slide them. Don't click left again and don't press any other key yet.",
+        "text": "Click once with the left button to make the cuts. The front is nine strips now. The new lines are selected and follow the mouse, because Blender lets you slide them. Don't click left again and don't press a key yet.",
         "key": "Left Click",
         "model": "strips",
         "mode": "edit",
-        "selectMode": "vertex"
+        "selectMode": "edge",
+        "select": [
+          "cut_lines"
+        ]
       },
       {
         "id": "s8",
-        "text": "Click the right button to end the slide. The cuts stay, and the lines go back to where they were, evenly spaced. Each strip is now 0.1 m high.",
+        "text": "Click the right button to end the slide. The lines go back to where they were, evenly spaced. Each strip is 0.1 m high. All points of the lines are selected, and so are the faces between them.",
         "key": "Right Click",
         "model": "strips",
         "mode": "edit",
-        "selectMode": "vertex"
+        "selectMode": "vertex",
+        "select": [
+          "cut_lines"
+        ]
       },
       {
         "id": "s9",
-        "text": "Press 3 on the number row for face select. The dots go away, and a click now picks a whole strip. Without this you would click points instead of strips. In Blender many strips are highlighted now, because all their corners were selected. That is fine, because your next click replaces them.",
+        "text": "Press 3 on the number row for face select. A click now picks a whole strip, not a point. Many strips are still selected. That is fine, because your next click replaces them.",
         "key": "3",
         "model": "strips",
         "mode": "edit",
-        "selectMode": "face"
+        "selectMode": "face",
+        "select": [
+          "gap_fronts",
+          "middle_front",
+          "back",
+          "ends"
+        ]
       },
       {
         "id": "s10",
-        "text": "Click the lowest strip on the front. Then hold Shift and click the strip in the middle and the highest one. Count to be sure: there are three plain strips between each pair of highlighted ones.",
+        "text": "Click the lowest strip on the front. Then hold Shift and click the strip in the middle and the highest one. Count to be sure: three plain strips lie between each pair.",
         "key": "Shift + Left Click",
         "model": "strips",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "shelf_fronts"
+          "outer_fronts",
+          "middle_front"
         ]
       },
       {
         "id": "s11",
-        "text": "Press E, type 0.3, then press Enter. All three strips move 0.3 m forward together and become shelves. The strips you did not select stay behind as the back of the bookshelf.",
+        "text": "Press E, type 0.3 and press Enter. All three strips move 0.3 m forward together and become shelves. The other strips stay behind as the back of the bookshelf.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "bookshelf",
         "mode": "edit",
         "selectMode": "face",
         "select": [
-          "shelf_fronts"
+          "outer_fronts",
+          "middle_front"
         ]
       },
       {
@@ -13165,11 +13219,14 @@
           "board"
         ],
         "faces": [
-          "shelf_fronts",
+          "outer_fronts",
+          "middle_front",
           "gap_fronts",
           "top",
           "ends",
+          "end_rims",
           "back",
+          "back_rims",
           "under"
         ],
         "how": "This is the starter board, 1.4 m wide, 0.9 m high and 0.2 m thick. It has no cut lines at all, so its whole front is one face and there is nothing small enough to pull out. Every face has four sides, which is what a loop cut needs.",
@@ -13454,7 +13511,8 @@
           "strips"
         ],
         "faces": [
-          "shelf_fronts"
+          "outer_fronts",
+          "middle_front"
         ],
         "make": [
           {
@@ -13495,7 +13553,8 @@
               "Shift + Click"
             ],
             "select": [
-              "shelf_fronts"
+              "outer_fronts",
+              "middle_front"
             ],
             "main": true
           }
@@ -13620,7 +13679,8 @@
           ]
         ],
         "faces": [
-          "shelf_fronts",
+          "outer_fronts",
+          "middle_front",
           "shelf_sides"
         ],
         "make": [
@@ -13657,7 +13717,8 @@
             ],
             "selectMode": "face",
             "select": [
-              "shelf_fronts"
+              "outer_fronts",
+              "middle_front"
             ]
           },
           {
@@ -13796,7 +13857,8 @@
             ],
             "selectMode": "face",
             "select": [
-              "shelf_fronts"
+              "outer_fronts",
+              "middle_front"
             ]
           },
           {
@@ -13889,7 +13951,9 @@
         "faces": [
           "top",
           "ends",
-          "back"
+          "end_rims",
+          "back",
+          "back_rims"
         ],
         "how": "This is what is left of the starter board. Extruding only moves the strips you selected, so the board stays where it was and holds the shelves together. The cut lines still run round it, and they don't change its shape.",
         "step": "s11"
@@ -14021,7 +14085,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the stone. The picture on this page already shows the stone, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the stone. The picture here already shows the stone, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "stone",
@@ -14029,7 +14093,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A grey block called Stone appears, already selected and lying on the grid. All of its edges are perfectly sharp.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A grey block called Stone lies on the grid. It is already selected, and all its edges are perfectly sharp.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "stone",
@@ -14037,7 +14101,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the stone, then press the full stop key on the numpad to fill the view with the stone. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to click thin edges, and they are much easier to hit from close by.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the stone and press the full stop key on the numpad. The stone fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "stone",
@@ -14045,7 +14109,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the stone and press Tab to enter Edit Mode. Every corner of the stone gets a dot, because a new Blender file starts in vertex select.",
+        "text": "Press Tab for Edit Mode. Every corner of the stone gets a dot, because a new Blender file starts in vertex select.",
         "key": "Tab",
         "model": "stone",
         "mode": "edit",
@@ -14054,7 +14118,7 @@
       },
       {
         "id": "s5",
-        "text": "Press 2 on the number row for edge select. The dots go away, and a click now picks a whole edge. A bevel works on edges, so this is the mode to be in.",
+        "text": "Press 2 on the number row for edge select. The dots go away, and a click now picks a whole edge. A bevel works on edges.",
         "key": "2",
         "model": "stone",
         "mode": "edit",
@@ -14063,7 +14127,7 @@
       },
       {
         "id": "s6",
-        "text": "Find the corner at the top of the stone that is nearest to you. Two edges of the top start there, one to the left and one to the right. Click the one to the left. It is highlighted now, and it is the first edge you will bevel. It is one of the two long edges, but in Blender you see it at a slant, so it may look short.",
+        "text": "Find the top corner of the stone that is nearest to you. Two edges of the top start there, one to the left and one to the right. Click the one to the left. It is selected now.",
         "key": "Left Click",
         "model": "stone",
         "mode": "edit",
@@ -14074,7 +14138,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Ctrl + B and move the mouse slowly away from the edge. The edge splits into two lines with a flat strip between them. A dashed line runs to your mouse, and the further away the mouse is, the wider the strip gets. Now type 0.1 and press Enter. Each of the two lines lies exactly 0.1 m from where the edge was. Now look at the end of the stone, to the right of the strip: the bevel cut a corner off it. It did the same at the far end, which you can't see from here.",
+        "text": "Press Ctrl + B, type 0.1 and press Enter. A flat strip takes the place of the sharp edge. Each side of the strip lies 0.1 m from where the edge was. You can also set the width with the mouse, but a number is exact.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "model": "one",
@@ -14086,7 +14150,17 @@
       },
       {
         "id": "s8",
-        "text": "Each end of the stone now has five corners. A bevel that stops at a corner always leaves a face like that, and Blender's tools work best with four. So this bevel was only a try. Press Ctrl + Z to take it back. The edge is sharp again and still selected.",
+        "text": "Look at the end of the stone, to the right of the strip. The bevel cut a corner off, so this end has five corners now. The far end has five too. Blender's tools work best with four, so this bevel was only a try.",
+        "model": "one",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "front_edge"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Press Ctrl + Z to take the bevel back. The edge is sharp again, and it is still selected.",
         "key": "Ctrl + Z",
         "menu": "Edit > Undo",
         "model": "stone",
@@ -14097,8 +14171,8 @@
         ]
       },
       {
-        "id": "s9",
-        "text": "Hold Shift and click the other three edges round the top, one after another. All four top edges are selected now. The top face is highlighted along with them, because a face counts as selected when all its edges are. If you clicked a wrong edge, press Ctrl + Z and go on.",
+        "id": "s10",
+        "text": "Hold Shift and click the other three edges round the top, one after another. The top face is selected along with them, because all its edges are. A wrong edge? Press Ctrl + Z and go on.",
         "key": "Shift + Left Click",
         "model": "stone",
         "mode": "edit",
@@ -14108,8 +14182,8 @@
         ]
       },
       {
-        "id": "s10",
-        "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips at once, and the strips join in a clean line at each corner. This time no face has five corners, because the bevel runs all the way round the top.",
+        "id": "s11",
+        "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips. No face has five corners this time, because the bevel runs all the way round the top.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "model": "chamfer",
@@ -14120,8 +14194,8 @@
         ]
       },
       {
-        "id": "s11",
-        "text": "The bevel is still running, so you can still change it. Turn the mouse wheel away from you, one notch at a time, until the text at the top of the viewport says Segments: 3. Each strip is now three narrow faces that bend round the edge. No wheel? Press S and type 3. Then press Enter to keep the bevel.",
+        "id": "s12",
+        "text": "The bevel is still running. Turn the mouse wheel away from you, one notch at a time, until the text at the top of the viewport says Segments: 3. Then press Enter. Each strip is three narrow faces now. No wheel? Press S and type 3 before you press Enter.",
         "key": "Mouse Wheel",
         "model": "rounded",
         "mode": "edit",
@@ -14131,10 +14205,21 @@
         ]
       },
       {
-        "id": "s12",
-        "text": "Look at the bottom left of the viewport for a small panel called Bevel. If you only see its name, click the arrow beside it to open it. F9 opens the same settings at the mouse. Double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel. The panel changes the last thing you did, for as long as you do nothing else. Now move the mouse back over the stone.",
+        "id": "s13",
+        "text": "At the bottom left of the viewport is a small panel called Bevel. If you only see its name, click the arrow beside it. The panel changes the last thing you did, for as long as you do nothing else. F9 opens the same settings at the mouse.",
         "key": "F9",
         "menu": "Edit > Adjust Last Operation",
+        "model": "rounded",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ring"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "In that panel, double-click the Width field, type 0.1 and press Enter. The round edge gets twice as wide, without a new bevel.",
+        "menu": "Bevel panel > Width",
         "model": "seat",
         "mode": "edit",
         "selectMode": "edge",
@@ -14143,14 +14228,14 @@
         ]
       },
       {
-        "id": "s13",
-        "text": "Press Tab to go back to Object Mode. Look at the round edge: its narrow faces catch the light, each a little differently, so the edge reads as soft and solid. The edges at the bottom are still sharp, because you did not select them.",
+        "id": "s15",
+        "text": "Move the mouse back over the stone and press Tab to go back to Object Mode. The narrow faces catch the light, each a little differently, so the round edge looks soft. The edges at the bottom are still sharp.",
         "key": "Tab",
         "model": "seat",
         "mode": "object"
       },
       {
-        "id": "s14",
+        "id": "s16",
         "text": "With the mouse over the viewport, press F2, type Seat and press Enter. Your practice seat is finished. Now go on to Your turn and bevel a whole stone.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
@@ -14402,7 +14487,7 @@
           "ends"
         ],
         "how": "Before the bevel this end had four corners. The bevel cut one off, so now it has five. Many tools stop at a face with more than four sides, as the loop cut does. A bevel that stops at a corner of the model always leaves one. A bevel that runs all the way round, like the one you make next, does not.",
-        "step": "s7"
+        "step": "s8"
       },
       {
         "id": "corner",
@@ -14471,7 +14556,7 @@
         "how": "Two strips meet here in one clean line. That works because all four top edges were selected and bevelled in one go, so Blender could fit the strips to each other. Every face still has four corners.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
-        "step": "s10"
+        "step": "s11"
       },
       {
         "id": "round",
@@ -14570,7 +14655,7 @@
         ],
         "how": "The mouse wheel split each flat strip into three narrow faces that bend round the edge. More segments make the edge rounder, but every segment adds faces all the way round the model. Use as few as look round enough from where the player stands.",
         "key": "Mouse Wheel",
-        "step": "s11"
+        "step": "s12"
       },
       {
         "id": "wide",
@@ -14660,7 +14745,7 @@
         "how": "This is the same bevel, made wider afterwards in the Bevel panel. The rounding now starts 0.1 m in from where the edge was and ends 0.1 m down the side. A wide, soft edge like this shows as a band of light, and that makes the seat look like worn stone and not like a box.",
         "key": "F9",
         "menu": "Edit > Adjust Last Operation",
-        "step": "s12"
+        "step": "s14"
       },
       {
         "id": "top",
@@ -14701,7 +14786,7 @@
           "top"
         ],
         "how": "The top is still the face it was, only smaller. The bevel took 0.1 m off each of its sides, so it is now 1.0 m long and 0.6 m wide. A bevel always takes its room from the faces beside the edge, so a bevel that is wider than those faces makes a mess of the model.",
-        "step": "s12"
+        "step": "s14"
       },
       {
         "id": "bottom",
@@ -14749,7 +14834,7 @@
           ]
         ],
         "how": "You did not select the four edges at the bottom, so the bevel left them alone. For a seat that stands on the ground that is fine, because nobody sees them. The four upright edges are still sharp too. In Your turn you bevel all twelve.",
-        "step": "s13"
+        "step": "s15"
       }
     ],
     "mistakes": [
@@ -14897,7 +14982,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the block. The picture on this page already shows the block, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "half",
@@ -14913,7 +14998,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A small block called Half appears, already selected and standing on the grid. It is the right half of a sword's grip. Its left side, which you can't see from here, is open. There is no face on it, because the other half will join on there.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A small block called Half stands on the grid, already selected. It is the right half of a sword's grip.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "half",
@@ -14929,7 +15014,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block, then press the full stop key on the numpad to fill the view with it. No numpad? Choose View > Frame Selected at the top of the viewport. The block is small, and you are about to click small faces on it.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the full stop key on the numpad. The block fills the view. Its left side, which you can't see from here, is open. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "half",
@@ -14945,7 +15030,7 @@
       },
       {
         "id": "s4",
-        "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
+        "text": "Find the Properties editor, the tall area at the bottom right of the Blender window. A column of small icons runs down its left side. Click the wrench. This is the tab Modifiers.",
         "key": "Left Click",
         "model": "half",
         "mode": "object",
@@ -14969,7 +15054,7 @@
       },
       {
         "id": "s5",
-        "text": "At the top of that tab, click Add Modifier. Shift + A opens the same menu while the mouse is over this tab. In the menu, move to Generate and click Mirror. The left half of the grip appears. Blender made it by mirroring your half, and from now on it repeats there everything you do on the right.",
+        "text": "Click Add Modifier, go to Generate and click Mirror. The left half of the grip appears. A modifier is a change that Blender works out for you. Your own mesh stays as it was. Shift + A with the mouse over this tab opens the same menu.",
         "menu": "Add Modifier > Generate > Mirror",
         "model": "mirrored",
         "mode": "object",
@@ -15040,7 +15125,7 @@
       },
       {
         "id": "s6",
-        "text": "The Properties editor now has a panel called Mirror. In its row called Axis, X is highlighted. X runs from left to right, so the mirror stands in the middle between left and right. It goes through the object's origin, the small orange dot at the bottom of the block. The open side of your half lies exactly there, so the two halves touch. You only have to look here, not change anything.",
+        "text": "Look at the new panel Mirror. In the row Axis, X is on. X runs from left to right, so the mirror stands in the middle. It goes through the object's origin, the small orange dot. Your half is open there, so the two halves touch.",
         "menu": "Mirror panel > Axis",
         "model": "mirrored",
         "mode": "object",
@@ -15108,7 +15193,7 @@
       },
       {
         "id": "s7",
-        "text": "In the same panel, tick Clipping. With Clipping on, points in the middle stay in the middle, so the two halves can't come apart. Leave Merge ticked, and leave Bisect and Flip alone.",
+        "text": "In the same panel, tick Clipping. Now points in the middle stay in the middle, so the two halves can't come apart. Leave the other settings as they are.",
         "menu": "Mirror panel > Clipping",
         "model": "mirrored",
         "mode": "object",
@@ -15176,11 +15261,12 @@
       },
       {
         "id": "s8",
-        "text": "Move the mouse back over the model and press Tab to enter Edit Mode. Then press 3 on the number row, not the numpad, for face select. Thin black lines appear on the right half only. That half is the mesh you model. The left half stays plain, because it is not real mesh. Blender only shows it.",
-        "key": "Tab, 3",
+        "text": "Move the mouse back over the model and press Tab for Edit Mode. Lines and dots appear on the right half only, because that is your mesh. The left half stays plain. Blender only shows it.",
+        "key": "Tab",
         "model": "mirrored",
         "mode": "edit",
-        "selectMode": "face",
+        "selectMode": "vertex",
+        "select": [],
         "closeup": [
           "grip",
           "band",
@@ -15192,6 +15278,23 @@
       },
       {
         "id": "s9",
+        "text": "Press 3 on the number row, not the numpad, for face select. The dots go away, and a click now picks a whole face.",
+        "key": "3",
+        "model": "mirrored",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [],
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "top",
+          "copy_grip",
+          "copy_top"
+        ]
+      },
+      {
+        "id": "s10",
         "text": "Press A to select everything. Only the right half turns orange, because it is all the mesh there is.",
         "key": "A",
         "menu": "Select > All",
@@ -15217,12 +15320,13 @@
         ]
       },
       {
-        "id": "s10",
-        "text": "Now click the left half, close to its left edge. Nothing on the left turns orange, because there is nothing you can select. The right half may lose its orange. That is fine, because the next step selects what you need.",
+        "id": "s11",
+        "text": "Now click the left half, close to its left edge. Nothing on the left turns orange, because there is nothing you can select. The right half may lose its orange. That does no harm.",
         "key": "Left Click",
         "model": "mirrored",
         "mode": "edit",
         "selectMode": "face",
+        "select": [],
         "closeup": [
           "grip",
           "band",
@@ -15233,8 +15337,8 @@
         ]
       },
       {
-        "id": "s11",
-        "text": "Near the top of your half, a line runs round it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle. Only that face is highlighted now.",
+        "id": "s12",
+        "text": "Near the top of your half, a line runs round it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle.",
         "key": "Left Click",
         "model": "mirrored",
         "mode": "edit",
@@ -15252,8 +15356,8 @@
         ]
       },
       {
-        "id": "s12",
-        "text": "Press E, type 0.2, then press Enter. The face moves 0.2 m to the right, and Blender builds the sides behind it. On the left, the same piece grows by itself. This is the guard, the cross piece that protects the hand.",
+        "id": "s13",
+        "text": "Press E, type 0.2 and press Enter. The face moves 0.2 m to the right. On the left, the same piece grows by itself. This is the guard, the cross piece that protects the hand.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "guard",
@@ -15261,22 +15365,42 @@
         "selectMode": "face",
         "select": [
           "band_end"
+        ],
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "copy_grip",
+          "copy_guard",
+          "copy_top"
         ]
       },
       {
-        "id": "s13",
-        "text": "Look at the top of your half. Click the small face just right of the middle line, not the long one, which is the guard. The small one is the top of your half of the grip, and only that face is highlighted now.",
+        "id": "s14",
+        "text": "Look at the top of your half. Click the small face just right of the middle line, not the long one, which is the guard. The small one is the top of your half of the grip.",
         "key": "Left Click",
         "model": "guard",
         "mode": "edit",
         "selectMode": "face",
         "select": [
           "top"
+        ],
+        "closeup": [
+          "grip",
+          "band",
+          "band_end",
+          "guard_sides",
+          "top",
+          "copy_grip",
+          "copy_guard",
+          "copy_top"
         ]
       },
       {
-        "id": "s14",
-        "text": "Press E, type 0.9, then press Enter. The blade grows 0.9 m straight up, on both sides at once, and its top leaves the view. Clipping helped here, although you can't see it. This face touches the middle, and without Clipping Blender would build a wall there, hidden between the two halves of the blade.",
+        "id": "s15",
+        "text": "Press E, type 0.9 and press Enter. The blade grows 0.9 m straight up, on both sides at once, and its top leaves the view. Without Clipping, Blender would now build a hidden wall in the middle of the blade.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "blade",
@@ -15287,8 +15411,8 @@
         ]
       },
       {
-        "id": "s15",
-        "text": "The top face of the blade is still selected, so you can bring it into view. Press the full stop key on the numpad, or choose View > Frame Selected. You now look at the top of the blade from close by. The highlighted face is yours, and the plain one next to it is the mirrored half.",
+        "id": "s16",
+        "text": "The top of the blade is still selected. Press the full stop key on the numpad, or choose View > Frame Selected, to see it from close by. The selected face is yours. The plain one next to it is the mirrored half.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "blade",
@@ -15303,8 +15427,8 @@
         ]
       },
       {
-        "id": "s16",
-        "text": "Press 2 on the number row for edge select. All four edges round the top face are highlighted now. In the next step you pick just one of them.",
+        "id": "s17",
+        "text": "Press 2 on the number row for edge select. All four edges round the top face are selected now. You need only one of them.",
         "key": "2",
         "model": "blade",
         "mode": "edit",
@@ -15318,8 +15442,8 @@
         ]
       },
       {
-        "id": "s17",
-        "text": "Click the edge where the top meets the right side of the blade. Of the four edges, it is the one furthest from the mirrored half. Only that edge is highlighted now.",
+        "id": "s18",
+        "text": "Click the edge where the top meets the right side of the blade. Of the four edges, it is the one furthest from the mirrored half.",
         "key": "Left Click",
         "model": "blade",
         "mode": "edit",
@@ -15333,8 +15457,8 @@
         ]
       },
       {
-        "id": "s18",
-        "text": "Press G to move the edge, then Z so that it only moves up and down. Type -0.2 and press Enter. The edge drops 0.2 m, out of the bottom of the view, and so does its copy on the left.",
+        "id": "s19",
+        "text": "Press G, then Z, type -0.2 and press Enter. The edge drops 0.2 m, and so does its copy on the left. In Blender, both leave the view at the bottom.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
         "model": "sword",
@@ -15349,8 +15473,8 @@
         ]
       },
       {
-        "id": "s19",
-        "text": "Zoom out with the mouse wheel until you see the highlighted edge again. The middle of the blade stayed up, and the outer edge went down on both sides. Seen from the front, the blade now ends in a point.",
+        "id": "s20",
+        "text": "Roll the mouse wheel towards you until you see the selected edge again, as in this picture. The middle of the blade stayed up, and the outer edges went down. Seen from the front, the blade ends in a point.",
         "key": "Mouse Wheel",
         "model": "sword",
         "mode": "edit",
@@ -15364,8 +15488,8 @@
         ]
       },
       {
-        "id": "s20",
-        "text": "Now try what Clipping does. Press G, then X, and move the mouse to the left, past the middle. The edge follows until it reaches the middle and stops there, because nothing can cross to the other side. Don't click the left button. Click the right mouse button to cancel, and the edge goes back to where it was. If you clicked left by mistake, press Ctrl + Z once.",
+        "id": "s21",
+        "text": "Now try Clipping. Press G, then X, and move the mouse to the left, past the middle. The edge stops at the middle and can't cross it. Then click the right mouse button, and the edge goes back to where it was. Clicked left? Press Ctrl + Z once.",
         "key": "G",
         "model": "sword",
         "mode": "edit",
@@ -15379,15 +15503,27 @@
         ]
       },
       {
-        "id": "s21",
-        "text": "Press Tab to go back to Object Mode. Then press the full stop key on the numpad, or choose View > Frame Selected, to see the whole sword. It is still half a mesh with a Mirror modifier on it. You can keep working like that for as long as you want, and Your turn asks you to.",
-        "key": "Tab, Numpad .",
+        "id": "s22",
+        "text": "Press Tab to go back to Object Mode. The sword is still half a mesh with a Mirror modifier on it. You can keep it like that for as long as you want, and Your turn asks you to.",
+        "key": "Tab",
+        "model": "sword",
+        "mode": "object",
+        "closeup": [
+          "top",
+          "copy_top"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Press the full stop key on the numpad, or choose View > Frame Selected. Now you see the whole sword.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
         "model": "sword",
         "mode": "object"
       },
       {
-        "id": "s22",
-        "text": "Here, make the left half real, to see what that changes. Put the mouse over the Mirror panel in the Properties editor and press Ctrl + A. You can also click the small arrow that points down in the panel's top row, next to the X, and choose Apply. The panel disappears. Blender has built the left half into the mesh, and the modifier is gone. Applying only works in Object Mode.",
+        "id": "s24",
+        "text": "In this lesson, make the left half real. Put the mouse over the Mirror panel and press Ctrl + A. Or click the small arrow in the panel's top row and choose Apply. The panel is gone, and the left half is in your mesh. Applying only works in Object Mode.",
         "key": "Ctrl + A",
         "menu": "Mirror panel > Apply",
         "model": "sword",
@@ -15407,8 +15543,8 @@
         }
       },
       {
-        "id": "s23",
-        "text": "Move the mouse back over the sword and press Tab, then A. This time both halves turn orange, because both are real mesh now. From here on, a change on one side is no longer repeated on the other.",
+        "id": "s25",
+        "text": "Move the mouse back over the sword and press Tab, then A. This time both halves turn orange, because both are real mesh. From here on, a change on one side is no longer repeated on the other.",
         "key": "Tab, A",
         "menu": "Select > All",
         "model": "applied",
@@ -15430,9 +15566,16 @@
         ]
       },
       {
-        "id": "s24",
-        "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go on to Your turn and use a mirror to build something else.",
-        "key": "Tab, F2",
+        "id": "s26",
+        "text": "Press Tab to go back to Object Mode. The sword is one object, with both halves in its mesh.",
+        "key": "Tab",
+        "model": "applied",
+        "mode": "object"
+      },
+      {
+        "id": "s27",
+        "text": "With the mouse over the viewport, press F2, type Sword and press Enter. Your practice sword is finished. Now go on to Your turn and use a mirror to build something else.",
+        "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "applied",
         "mode": "object"
@@ -15727,7 +15870,7 @@
         "how": "You extrude only the right end of the band, and the mirror makes the left end. Both ends are always equally long, without any measuring.",
         "key": "E",
         "menu": "Face > Extrude Faces",
-        "step": "s12"
+        "step": "s13"
       },
       {
         "id": "blade",
@@ -15859,7 +16002,7 @@
         "how": "The face you extrude touches the middle. With Clipping on, Blender builds no wall on that side, so the two halves of the blade stay open towards each other and join into one piece. Without Clipping there would be a wall in the middle, hidden inside the blade.",
         "key": "E",
         "menu": "Face > Extrude Faces",
-        "step": "s14"
+        "step": "s15"
       },
       {
         "id": "middle",
@@ -15999,7 +16142,7 @@
         "how": "The edge you pick decides the shape. You move the outer edge down, and the mirror moves its copy on the other side. The edges in the middle stay where they are, so the top becomes a point that sits exactly in the middle.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
-        "step": "s18"
+        "step": "s19"
       }
     ],
     "mistakes": [
@@ -16147,7 +16290,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows both of them. You load them in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "start",
@@ -16159,7 +16302,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. Two small models appear on the grid. The flat one is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. The flat model is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -16176,7 +16319,7 @@
       },
       {
         "id": "s3",
-        "text": "You only need the section now. Move the mouse back over the viewport and click the drum, the round model. Then press Delete. You get a new drum when you load the starter file again in Your turn.",
+        "text": "Move the mouse back over the viewport. Click the drum, the round model, and press Delete. You only need the section now. You get a new drum when you load the starter file again in Your turn.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "section",
@@ -16188,7 +16331,7 @@
       },
       {
         "id": "s4",
-        "text": "Click the section. It gets an orange outline, so it is selected. Its two short ends are open. There is no face on them, because the next section will join on there.",
+        "text": "Click the section. It gets an orange outline, so it is selected. Its two short ends are open, because the next section will join on there.",
         "key": "Left Click",
         "model": "section",
         "mode": "object",
@@ -16202,7 +16345,7 @@
       },
       {
         "id": "s5",
-        "text": "Keep the mouse over the section and press the full stop key on the numpad to fill the view with it. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Keep the mouse over the section and press the full stop key on the numpad. The section fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "section",
@@ -16217,7 +16360,7 @@
       },
       {
         "id": "s6",
-        "text": "Find the Properties editor, the tall area at the bottom right of the Blender window, below the list of objects. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. A modifier is a change that Blender keeps working out for you, on top of the mesh you model. You can switch it off or remove it at any time, and your mesh stays as it was.",
+        "text": "Go to the Properties editor, the tall area at the bottom right of the Blender window. In the column of small icons at its left side, click the wrench. This is the tab Modifiers, as in the last lesson.",
         "key": "Left Click",
         "model": "section",
         "mode": "object",
@@ -16240,7 +16383,7 @@
       },
       {
         "id": "s7",
-        "text": "At the top of that tab, click Add Modifier. In the menu, move to Generate and click Array, the first entry. Don't take Array (Legacy) below it, which is the older kind. Three sections now stand in a row. Only the first one is your mesh. The Array modifier makes the two others as copies. If they don't fit in the view, move the mouse over the viewport and press the full stop key on the numpad (View > Frame Selected).",
+        "text": "Click Add Modifier, go to Generate and click Array, the first entry. Don't take Array (Legacy), which is the older kind. Three sections stand in a row now, and the last ones reach out of the view. The first one is your mesh. The modifier makes the two others as copies.",
         "menu": "Add Modifier > Generate > Array",
         "model": "three",
         "mode": "object",
@@ -16249,8 +16392,7 @@
         ],
         "active": "section",
         "closeup": [
-          "body",
-          "copies"
+          "body"
         ],
         "panel": {
           "tab": "Modifiers",
@@ -16288,7 +16430,23 @@
       },
       {
         "id": "s8",
-        "text": "The Properties editor now has a panel called Array. Find the word Offset in it, with three numbers: X, Y and Z. X is 1. That means each copy moves along X by 1 time the length of your section, so the sections touch. Double-click the number of X, type 1.5 and press Enter. Now each copy moves one and a half lengths, and gaps open between the sections.",
+        "text": "Move the mouse over the viewport and press the full stop key on the numpad again, or choose View > Frame Selected. Now you see all three sections.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "three",
+        "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
+        "closeup": [
+          "body",
+          "copies"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "In the Array panel, find Offset with the numbers X, Y and Z. Each copy moves by X times the length of your section. Double-click the 1 of X, type 1.5 and press Enter. Now gaps open between the sections.",
         "menu": "Array panel > Offset",
         "model": "apart",
         "mode": "object",
@@ -16344,8 +16502,8 @@
         }
       },
       {
-        "id": "s9",
-        "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
+        "id": "s10",
+        "text": "Just above those numbers, click the button Offset. The numbers are called Translation now, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are 0.5 m wide.",
         "menu": "Array panel > Offset",
         "model": "metres",
         "mode": "object",
@@ -16401,8 +16559,8 @@
         }
       },
       {
-        "id": "s10",
-        "text": "Double-click the number of X under Translation, type 0.5 and press Enter. Each copy now starts 0.5 m after the one before it. That is exactly the length of a section, so the sections touch again.",
+        "id": "s11",
+        "text": "Double-click the number of X under Translation, type 0.5 and press Enter. That is exactly the length of a section, so the sections touch again.",
         "menu": "Array panel > Translation",
         "model": "three",
         "mode": "object",
@@ -16458,8 +16616,8 @@
         }
       },
       {
-        "id": "s11",
-        "text": "Now make the fence longer. In the same panel, double-click the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long.",
+        "id": "s12",
+        "text": "Now make the fence longer. Double-click the number beside Count, type 5 and press Enter. Count is the number of sections in the row, with your own. The fence is now 2.5 m long.",
         "menu": "Array panel > Count",
         "model": "five",
         "mode": "object",
@@ -16517,8 +16675,8 @@
         }
       },
       {
-        "id": "s12",
-        "text": "Move the mouse over the viewport and press the full stop key on the numpad. You see the whole fence now, as large as it fits. No numpad? Choose View > Frame Selected.",
+        "id": "s13",
+        "text": "Move the mouse over the viewport and press the full stop key on the numpad, or choose View > Frame Selected. You see the whole fence now, as large as it fits.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "five",
@@ -16535,8 +16693,8 @@
         ]
       },
       {
-        "id": "s13",
-        "text": "Keep the mouse over the fence and press Tab to enter Edit Mode. Then press 3 on the number row, not the numpad, for face select. Thin black lines appear on the first section only. That one is the mesh you model. The four others stay plain, because they are not real mesh. Blender only shows them.",
+        "id": "s14",
+        "text": "Press Tab for Edit Mode. Lines and dots appear on the first section only, because that is your mesh. The four others stay plain. Blender only shows them.",
         "key": "Tab",
         "model": "five",
         "mode": "edit",
@@ -16546,11 +16704,27 @@
           "post_top",
           "copies"
         ],
-        "selectMode": "face"
+        "selectMode": "vertex",
+        "select": []
       },
       {
-        "id": "s14",
-        "text": "The top of your section has three faces. Click the square one in the middle. If it is too small to hit, roll the mouse wheel to zoom in first. Only that face is highlighted now.",
+        "id": "s15",
+        "text": "Press 3 on the number row, not the numpad, for face select. The dots go away, and a click now picks a whole face.",
+        "key": "3",
+        "model": "five",
+        "mode": "edit",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ],
+        "selectMode": "face",
+        "select": []
+      },
+      {
+        "id": "s16",
+        "text": "The top of your section has three faces. Click the square one in the middle. Is it too small to hit? Roll the mouse wheel away from you to go closer.",
         "key": "Left Click",
         "model": "five",
         "mode": "edit",
@@ -16566,8 +16740,8 @@
         ]
       },
       {
-        "id": "s15",
-        "text": "Press E, type 0.5, then press Enter. A post grows 0.5 m out of your section. The same post grows on all four copies, because the modifier repeats everything you model.",
+        "id": "s17",
+        "text": "Press E, type 0.5 and press Enter. A post grows 0.5 m out of your section. The same post grows on all four copies, because the modifier repeats everything you model.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "posts",
@@ -16584,7 +16758,7 @@
         ]
       },
       {
-        "id": "s16",
+        "id": "s18",
         "text": "Press Tab to go back to Object Mode. The fence looks like one model, but it is not joined yet. Where two sections meet, each one has its own points, and they lie in the same place.",
         "key": "Tab",
         "model": "posts",
@@ -16601,8 +16775,8 @@
         ]
       },
       {
-        "id": "s17",
-        "text": "Look near the bottom of the Array panel for the word Merge, with a small box in front of it. Tick the box. Blender now turns points that lie in the same place into one point, so the five sections become one piece. You see no change in the viewport.",
+        "id": "s19",
+        "text": "Near the bottom of the Array panel, tick the box in front of Merge. Points that lie in the same place become one point, so the five sections are one piece now. You see no change in the viewport.",
         "menu": "Array panel > Merge",
         "model": "posts",
         "mode": "object",
@@ -16666,8 +16840,8 @@
         }
       },
       {
-        "id": "s18",
-        "text": "So far only the first section is real mesh. To change one single section, or the two far ends of the fence, you have to make the copies real. Put the mouse over the Array panel and press Ctrl + A. You can also click the small arrow that points down in the panel's top row and choose Apply. The panel disappears. All five sections are mesh now, and the modifier is gone. Applying only works in Object Mode.",
+        "id": "s20",
+        "text": "Now make the copies real, so that you can close the two far ends. Put the mouse over the Array panel and press Ctrl + A. Or click the small arrow in the panel's top row and choose Apply. The panel is gone, and all five sections are mesh. Applying only works in Object Mode.",
         "key": "Ctrl + A",
         "menu": "Array panel > Apply",
         "model": "posts",
@@ -16697,9 +16871,9 @@
         }
       },
       {
-        "id": "s19",
+        "id": "s21",
         "text": "Move the mouse back over the fence and press Tab, then A. This time the whole fence turns orange, because all of it is real mesh now.",
-        "key": "A",
+        "key": "Tab, A",
         "menu": "Select > All",
         "model": "applied",
         "mode": "edit",
@@ -16718,8 +16892,8 @@
         ]
       },
       {
-        "id": "s20",
-        "text": "The two far ends of the fence are still open. Close them now. At the top of the viewport, open the Mesh menu, go to Clean Up and choose Fill Holes. Blender puts a face on each open end. You could not do this before you applied the modifier. A face on the end of your one section would have been copied into every joint, hidden inside the fence.",
+        "id": "s22",
+        "text": "The two far ends of the fence are still open. At the top of the viewport, open the Mesh menu, go to Clean Up and choose Fill Holes. Before you applied the modifier, such a face would have been copied into every joint, hidden inside the fence.",
         "menu": "Mesh > Clean Up > Fill Holes",
         "model": "fence",
         "mode": "edit",
@@ -16739,8 +16913,25 @@
         ]
       },
       {
-        "id": "s21",
-        "text": "Press Tab to go back to Object Mode. With the mouse still over the viewport, press F2, type Fence and press Enter. Your fence is finished. Now go to Your turn on this page and use an array to build something else.",
+        "id": "s23",
+        "text": "Press Tab to go back to Object Mode. The fence is one object, closed at both ends.",
+        "key": "Tab",
+        "model": "fence",
+        "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
+        "closeup": [
+          "body",
+          "post_sides",
+          "post_top",
+          "copies"
+        ]
+      },
+      {
+        "id": "s24",
+        "text": "With the mouse over the viewport, press F2, type Fence and press Enter. Your fence is finished. Now go on to Your turn and use an array to build something else.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "fence",
@@ -16867,7 +17058,7 @@
         ],
         "how": "The modifier makes these from your section, again and again, every time you change something. They are not real mesh, so in Edit Mode they have no points and you can't select them. In Blender the copies appear at once. The animation lets them grow out of the end only to show where they come from.",
         "menu": "Add Modifier > Generate > Array",
-        "step": "s7"
+        "step": "s8"
       },
       {
         "id": "distance",
@@ -16915,7 +17106,7 @@
         ],
         "how": "The three numbers say how far each copy moves from the one before it. With Relative they count in lengths of your piece: 1 makes the copies touch, and more than 1 leaves gaps. If you make the piece longer later, the copies move along and still touch. With Offset the numbers are called Translation and count in meters. Use that for a fixed distance, such as a post every 2 m.",
         "menu": "Array panel > Offset",
-        "step": "s8"
+        "step": "s9"
       },
       {
         "id": "joint",
@@ -16954,7 +17145,7 @@
         ],
         "how": "Here your section ends and the first copy begins. Both have their own points on this line, in the same place. Without Merge the fence is five loose pieces that only touch. With Merge ticked, Blender turns each pair of points into one, and the fence is one piece. Merge only works when the copies really touch. There is no face on this end of your section. If there were one, every joint would have a face hidden inside the fence.",
         "menu": "Array panel > Merge",
-        "step": "s17"
+        "step": "s19"
       },
       {
         "id": "post",
@@ -17055,7 +17246,7 @@
         "how": "You extrude one face on your own section, and the modifier builds the same post on every copy. All five posts are equally high and equally far apart, without any measuring.",
         "key": "E",
         "menu": "Face > Extrude Faces",
-        "step": "s15"
+        "step": "s17"
       },
       {
         "id": "real",
@@ -17128,7 +17319,7 @@
         "how": "Apply builds the copies into the mesh and removes the modifier. After that every section has its own points, and you can change each one alone. But a change to one section is no longer repeated on the others, and Count can't be changed any more. So apply late, and only when you need it. The picture looks the same before and after. What changes is that Edit Mode now shows lines on every section.",
         "key": "Ctrl + A",
         "menu": "Array panel > Apply",
-        "step": "s18"
+        "step": "s20"
       },
       {
         "id": "end",
@@ -17161,7 +17352,7 @@
         "faces": [
           "ends"
         ],
-        "from": "s18",
+        "from": "s20",
         "make": [
           {
             "text": "Apply the Array modifier: Ctrl + A with the mouse over its panel.",
@@ -17207,7 +17398,7 @@
         ],
         "how": "Fill Holes puts a face on every open end that it finds in what is selected. After Apply only the two far ends of the fence are open, so only they get a face. This is why you applied first.",
         "menu": "Mesh > Clean Up > Fill Holes",
-        "step": "s20"
+        "step": "s22"
       }
     ],
     "mistakes": [
@@ -17513,7 +17704,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the block. The picture on this page already shows the block, with the outline it gets when you load it in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "block",
@@ -17521,7 +17712,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A long block called Block appears, already selected and lying on the grid. It has six flat faces and eight corners.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A long block called Block lies on the grid, already selected. It has six flat faces and eight corners.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "block",
@@ -17529,7 +17720,7 @@
       },
       {
         "id": "s3",
-        "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block, then press the full stop key on the numpad to fill the view with the block. No numpad? Choose View > Frame Selected at the top of the viewport.",
+        "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the full stop key on the numpad. The block fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "block",
@@ -17537,7 +17728,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the block. Hold Ctrl and press 1 on the number row, not on the numpad. The block loses its sharp corners. Blender has added a Subdivision Surface modifier. It cuts every face of the block into four smaller faces and pulls them inwards, into a rounder shape. Your block is still there and has not changed. You only see what the modifier makes of it.",
+        "text": "Hold Ctrl and press 1 on the number row, not on the numpad. The block loses its sharp corners. Blender has added a Subdivision Surface modifier. It cuts every face in four and pulls the new faces into a rounder shape. Your own mesh has not changed.",
         "key": "Ctrl + 1",
         "menu": "Add Modifier > Generate > Subdivision Surface",
         "model": "sub1",
@@ -17545,7 +17736,7 @@
       },
       {
         "id": "s5",
-        "text": "Find the Properties editor, the tall area at the bottom right of the Blender window. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. The tab now shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more. You only have to look here, not change anything.",
+        "text": "In the Properties editor at the bottom right of the window, click the wrench. The tab shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more.",
         "key": "Left Click",
         "model": "sub1",
         "mode": "object",
@@ -17582,7 +17773,7 @@
       },
       {
         "id": "s6",
-        "text": "Move the mouse back over the block. Hold Ctrl and press 2 on the number row. In the panel, Levels Viewport is now 2. The six faces of your block have become 96 small ones, and the shape is rounder again. You can still see each small face, because each one is flat.",
+        "text": "Move the mouse back over the block. Hold Ctrl and press 2 on the number row. Levels Viewport is 2 now. The six faces of your block have become 96 small ones. You still see each of them, because each one is flat.",
         "key": "Ctrl + 2",
         "model": "sub2",
         "mode": "object",
@@ -17618,7 +17809,7 @@
       },
       {
         "id": "s7",
-        "text": "Click the shape with the right mouse button and choose Shade Smooth in the menu. The small faces are still there, but Blender now blends the light from one face into the next, so you no longer see where they meet. The shape looks like a smooth pebble.",
+        "text": "Click the shape with the right mouse button and choose Shade Smooth. The small faces are still there, but Blender blends the light from one into the next. The shape looks like a smooth pebble.",
         "key": "Right Click",
         "menu": "Object > Shade Smooth",
         "model": "smooth",
@@ -17626,24 +17817,26 @@
       },
       {
         "id": "s8",
-        "text": "Keep the mouse over the shape and press Tab to enter Edit Mode. Black lines appear round the pebble, with a dot on each of the eight corners. This is your block. It is still the mesh, and it is all you can select and move. Under a Subdivision Surface modifier it is called the cage. The pebble inside it is what the modifier makes.",
+        "text": "Press Tab for Edit Mode. Black lines appear round the pebble, with a dot on each of the eight corners. This is your block, and it is all you can select and move. It is called the cage. The pebble inside it is what the modifier makes.",
         "key": "Tab",
         "model": "smooth",
         "mode": "edit",
-        "selectMode": "vertex"
+        "selectMode": "vertex",
+        "select": []
       },
       {
         "id": "s9",
-        "text": "A log is round along its length and has flat ends. The modifier rounds everything, so you have to hold the ends. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line appears that runs round the middle of the block. It shows where a cut would go, and nothing is cut yet. If the yellow line runs along the block instead, move the mouse closer to a long edge.",
+        "text": "A log needs flat ends, so you have to hold them. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line runs round the middle of the block. Does it run along the block? Move the mouse closer to a long edge.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "smooth",
         "mode": "edit",
-        "selectMode": "vertex"
+        "selectMode": "vertex",
+        "select": []
       },
       {
         "id": "s10",
-        "text": "Click once with the left button. The cut is made in the middle of the block, and the pebble changes at once, because the modifier now works with more lines. The new line is highlighted and follows your mouse. Don't click again yet.",
+        "text": "Click once with the left button. The cut is made in the middle, and the pebble changes at once. The new line is selected and follows your mouse. Don't click again yet.",
         "key": "Left Click",
         "model": "mid",
         "mode": "edit",
@@ -17654,7 +17847,7 @@
       },
       {
         "id": "s11",
-        "text": "Move the mouse slowly to the right and watch the shape. The line slides towards the right end of the block, the end that faces you. The closer it comes, the flatter that end gets and the tighter its edge. Stop when the line is close to the end, but not on it, and click with the left button to keep it there. A line like this, close to an edge to hold it, is called a support loop.",
+        "text": "Move the mouse slowly to the right, until the line is close to the end that faces you, but not on it. The end gets flatter and its edge tighter. Click with the left button. A line that holds an edge like this is called a support loop.",
         "key": "Left Click",
         "model": "one",
         "mode": "edit",
@@ -17677,7 +17870,7 @@
       },
       {
         "id": "s13",
-        "text": "Click once with the left button to make the second cut. Again the new line is highlighted and follows your mouse.",
+        "text": "Click once with the left button to make the second cut. Again the new line is selected and follows your mouse.",
         "key": "Left Click",
         "model": "second",
         "mode": "edit",
@@ -17688,7 +17881,7 @@
       },
       {
         "id": "s14",
-        "text": "Move the mouse to the left until the line is close to the left end, and click to keep it there. Both ends are flat now. To see the left end, hold the middle mouse button and drag to turn the view. The sides are still fully round, because no line runs along the block to hold the four long edges.",
+        "text": "Move the mouse to the left until the line is close to the left end, and click. Both ends are flat now. The sides stay round, because no line runs along the block to hold the four long edges.",
         "key": "Left Click",
         "model": "log",
         "mode": "edit",
@@ -17699,14 +17892,26 @@
       },
       {
         "id": "s15",
+        "text": "Hold the middle mouse button and drag to look at the left end. It is as flat as the right one.",
+        "key": "Middle Mouse",
+        "model": "log",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [
+          "loop_b"
+        ],
+        "turn": -110
+      },
+      {
+        "id": "s16",
         "text": "Press Tab to go back to Object Mode. The cage is hidden, and you see the log: round along its length, with two flat ends. Your mesh is still simple, with only sixteen corners.",
         "key": "Tab",
         "model": "log",
         "mode": "object"
       },
       {
-        "id": "s16",
-        "text": "Look at the Subdivision panel once more. Under Levels Viewport there is a second number, Render. Levels Viewport is what you see while you work. Render is used when Blender makes a finished picture. Both are 2, and that is enough for most models. Keep the two the same, so the picture shows what you saw. You only have to look here.",
+        "id": "s17",
+        "text": "Look at the Subdivision panel once more. Under Levels Viewport is the number Render. Blender uses it when it makes a finished picture. Both are 2. Keep them the same, so that the picture shows what you saw.",
         "menu": "Subdivision panel > Render",
         "model": "log",
         "mode": "object",
@@ -17741,8 +17946,8 @@
         }
       },
       {
-        "id": "s17",
-        "text": "With the mouse over the viewport, press F2, type Log and press Enter. Your practice log is finished. Leave the modifier on. If you applied it, the 224 small faces would become your mesh, and every later change would mean moving hundreds of points. You apply it only at the very end, if another program needs the small faces. Now go to Your turn on this page.",
+        "id": "s18",
+        "text": "With the mouse over the viewport, press F2, type Log and press Enter. Leave the modifier on. You apply it only at the very end, if another program needs the 224 small faces. After that, every change means moving hundreds of points. Now go on to Your turn.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "log",
@@ -18263,7 +18468,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models. The picture on this page already shows both of them. You load them in step 2.",
+        "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the new models. The picture here already shows both of them. You load them in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "broken",
@@ -18271,7 +18476,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. Two things appear: a stone stand and, to the right of it, an iron bowl. Together they are a brazier, a fire bowl that lights an arena. Both look fine, and both are broken.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. You get a stone stand and an iron bowl. Together they are a fire bowl for an arena. Both look fine, and both are broken.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "broken",
@@ -18284,7 +18489,7 @@
       },
       {
         "id": "s3",
-        "text": "Both models are selected now, but you repair one at a time. Click the stand, the taller one on the left. Now only the stand has an outline. The bowl is for later.",
+        "text": "Both models are selected now, but you repair one at a time. Move the mouse back over the viewport and click the stand, the taller one on the left. Now only the stand has an outline.",
         "key": "Left Click",
         "model": "broken",
         "mode": "object",
@@ -18295,7 +18500,7 @@
       },
       {
         "id": "s4",
-        "text": "Keep the mouse over the stand and press the full stop key on the numpad. The stand fills the view. No numpad? Choose View > Frame Selected at the top of the viewport. Don't turn the view in Blender while you follow the steps. Then left and right are the same for you as in the steps. The picture on this page is not Blender, so you can always turn that one.",
+        "text": "Keep the mouse over the stand and press the full stop key on the numpad. The stand fills the view. Don't turn the view while you follow the steps, so that left and right stay the same. No numpad? Choose View > Frame Selected at the top of the viewport.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "broken",
@@ -18313,7 +18518,7 @@
       },
       {
         "id": "s5",
-        "text": "Press Tab to enter Edit Mode. Every corner of the stand gets a dot, because a new Blender file starts in vertex select. The bowl gets no dots, because it is not selected.",
+        "text": "Press Tab for Edit Mode. Every corner of the stand gets a dot. The bowl gets no dots, because it is not selected.",
         "key": "Tab",
         "model": "broken",
         "mode": "edit",
@@ -18345,7 +18550,7 @@
       },
       {
         "id": "s7",
-        "text": "Click the flat top of the stand. The whole top is highlighted, because it is one face.",
+        "text": "Click the flat top of the stand. The whole top is selected, because it is one face.",
         "key": "Left Click",
         "model": "broken",
         "mode": "edit",
@@ -18363,7 +18568,7 @@
       },
       {
         "id": "s8",
-        "text": "Now test the top. Press G, then Z, type 0.2 and press Enter. The top comes off like a lid. That is the first fault. On a sound model the sides would stretch up with the top, because they would share its corners. Here the top has six points of its own. They only lie in the same place as the six points of the rim. Such points are called doubles.",
+        "text": "Now test the top. Press G, then Z, type 0.2 and press Enter. It comes off like a lid. That is the first fault. The top has six points of its own, which only lie in the same place as the six of the rim. Such points are called doubles.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
         "model": "lid",
@@ -18423,7 +18628,7 @@
       },
       {
         "id": "s11",
-        "text": "Press M. A menu called Merge opens. Choose By Distance, the last entry in it. Blender turns points that lie in the same place into one point. You see no change on the stand. But for a few seconds, a message at the bottom of the Blender window says Removed 6 vertices. Those were the doubles. The top and the rim share their points now, so the stand is one piece.",
+        "text": "Press M and choose By Distance, the last entry in the menu. Points that lie in the same place become one point. You see no change on the stand, but a message at the bottom of the window says Removed 6 vertices. Those were the doubles.",
         "key": "M",
         "menu": "Mesh > Merge > By Distance",
         "model": "broken",
@@ -18445,7 +18650,7 @@
       },
       {
         "id": "s12",
-        "text": "Press Alt + A to select nothing. The highlight goes away, so you can see the colors of the next steps.",
+        "text": "Press Alt + A to select nothing. The highlight goes away, so you can see the colors that come next.",
         "key": "Alt + A",
         "menu": "Select > None",
         "model": "broken",
@@ -18462,7 +18667,7 @@
       },
       {
         "id": "s13",
-        "text": "Every face has a front and a back, and the front should look outwards. Blender can color the faces that look the wrong way. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow directly to the right of it. A panel opens with the words Viewport Overlays at the top.",
+        "text": "Every face has a front and a back, and the front should look outwards. At the top right of the viewport, find the button with two overlapping circles. Click the small arrow to the right of it. The panel Viewport Overlays opens.",
         "menu": "Viewport Overlays",
         "model": "broken",
         "mode": "edit",
@@ -18478,7 +18683,7 @@
       },
       {
         "id": "s14",
-        "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The bowl has red faces too, but it waits for Your turn. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. Drag the picture on this page to see the one on the far side.",
+        "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. The bowl has red faces too, but it waits for Your turn. The good faces keep their color.",
         "menu": "Viewport Overlays > Face Orientation",
         "model": "broken",
         "mode": "edit",
@@ -18498,6 +18703,26 @@
       },
       {
         "id": "s15",
+        "text": "A third red face, a narrow one under the rim, is on the far side of the stand. This picture is turned to show it. In Blender, don't turn the view. Only move the mouse back over the stand, so that the panel closes.",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [],
+        "active": "stand",
+        "inwards": [
+          "inside_out",
+          "bowl_inside_out"
+        ],
+        "turn": 180,
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s16",
         "text": "Press A to select everything again.",
         "key": "A",
         "menu": "Select > All",
@@ -18523,8 +18748,8 @@
         ]
       },
       {
-        "id": "s16",
-        "text": "Press Shift + N. Blender works out which side is the outside. Then it turns every selected face that looks inwards. No face of the stand is red any more, also not on the far side. The bowl keeps its red faces, because you did not select it.",
+        "id": "s17",
+        "text": "Press Shift + N. Blender works out which side is the outside and turns every selected face that looks inwards. No face of the stand is red any more. The bowl keeps its red faces, because you did not select it.",
         "key": "Shift + N",
         "menu": "Mesh > Normals > Recalculate Outside",
         "model": "broken",
@@ -18548,7 +18773,7 @@
         ]
       },
       {
-        "id": "s17",
+        "id": "s18",
         "text": "Open the same panel again with the small arrow at the top right of the viewport. Click Face Orientation to switch it off. Then move the mouse back over the stand.",
         "menu": "Viewport Overlays > Face Orientation",
         "model": "broken",
@@ -18569,7 +18794,7 @@
         ]
       },
       {
-        "id": "s18",
+        "id": "s19",
         "text": "Press Alt + A to select nothing. The next tool adds to what is selected, so start from nothing.",
         "key": "Alt + A",
         "menu": "Select > None",
@@ -18586,8 +18811,8 @@
         ]
       },
       {
-        "id": "s19",
-        "text": "Now look for faces with too many corners. At the top of the viewport, open the Select menu. Go to Select All by Trait and choose Faces by Sides. Blender selects every face with exactly four corners. Those are the good ones: all of the stand except its top.",
+        "id": "s20",
+        "text": "Now look for faces with too many corners. At the top of the viewport, open the Select menu. Go to Select All by Trait and choose Faces by Sides. Blender selects every face with exactly four corners. Only the top is left out.",
         "menu": "Select > Select All by Trait > Faces by Sides",
         "model": "broken",
         "mode": "edit",
@@ -18606,10 +18831,30 @@
         ]
       },
       {
-        "id": "s20",
-        "text": "Look at the bottom left of the viewport for a small panel called Select Faces by Sides. If you only see its name, click the arrow beside it to open it. F9 opens the same settings at the mouse. Change Type from Equal To to Greater Than. Now only the top is selected, because it has six corners. That is the third fault. A face with more than four corners is called an n-gon, and tools such as the loop cut stop at it. Now move the mouse back over the stand.",
+        "id": "s21",
+        "text": "At the bottom left of the viewport is a small panel called Select Faces by Sides. If you only see its name, click the arrow beside it. F9 opens the same settings at the mouse.",
         "key": "F9",
         "menu": "Edit > Adjust Last Operation",
+        "model": "broken",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "inside_out",
+          "sides",
+          "under"
+        ],
+        "active": "stand",
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
+      },
+      {
+        "id": "s22",
+        "text": "In that panel, change Type from Equal To to Greater Than. Now only the top is selected, because it has six corners. That is the third fault. A face with more than four corners is an n-gon, and tools such as the loop cut stop at it.",
+        "menu": "Select Faces by Sides panel > Type",
         "model": "broken",
         "mode": "edit",
         "active": "stand",
@@ -18625,8 +18870,8 @@
         ]
       },
       {
-        "id": "s21",
-        "text": "You will cut the top into two faces with four corners each. A cut runs from one point to another, so press 1 on the number row for vertex select. The dots are back, and the six corners of the top are still selected.",
+        "id": "s23",
+        "text": "You will cut the top from one point to another. Move the mouse back over the stand and press 1 on the number row for vertex select. The dots are back, and the six corners of the top are still selected.",
         "key": "1",
         "model": "broken",
         "mode": "edit",
@@ -18643,8 +18888,8 @@
         ]
       },
       {
-        "id": "s22",
-        "text": "Click the corner of the top that is furthest to the left. It turns white, and the other corners are no longer selected. The picture here shows it in orange, and from a slightly different side than Blender does.",
+        "id": "s24",
+        "text": "Click the corner of the top that is furthest to the left. The other corners are no longer selected. The picture here shows the stand from a slightly different side than Blender does.",
         "key": "Left Click",
         "model": "broken",
         "mode": "edit",
@@ -18661,8 +18906,8 @@
         ]
       },
       {
-        "id": "s23",
-        "text": "Hold Shift and click the corner of the top that is furthest to the right. Now two corners are selected. They lie opposite each other, with two corners between them on either side. In the picture here they are the two orange corners.",
+        "id": "s25",
+        "text": "Hold Shift and click the corner of the top that is furthest to the right. Now two corners are selected. They lie opposite each other, with two corners between them on either side.",
         "key": "Shift + Left Click",
         "model": "broken",
         "mode": "edit",
@@ -18680,7 +18925,7 @@
         ]
       },
       {
-        "id": "s24",
+        "id": "s26",
         "text": "Press J to join the two corners. A new edge runs straight across the top and cuts it into two faces. Each has four corners, so the last fault is gone.",
         "key": "J",
         "menu": "Vertex > Connect Vertex Path",
@@ -18700,7 +18945,7 @@
         ]
       },
       {
-        "id": "s25",
+        "id": "s27",
         "text": "Press Tab to go back to Object Mode. The stand looks just as it did when you loaded it. But now you can build on it, and it will not show gaps or holes in a game.",
         "key": "Tab",
         "model": "stand",
@@ -18717,7 +18962,7 @@
         ]
       },
       {
-        "id": "s26",
+        "id": "s28",
         "text": "With the mouse over the viewport, press F2, type Stand and press Enter. The stand is repaired. Now go on to Your turn and repair the bowl on your own.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
@@ -18936,7 +19181,7 @@
         "how": "Shift + N looks at each joined piece and works out which side is its outside. Then it turns the selected faces that disagree. That is why you merge the double points first: a part that only lies against the rest is judged alone and can come out wrong.",
         "key": "Shift + N",
         "menu": "Mesh > Normals > Recalculate Outside",
-        "step": "s16"
+        "step": "s17"
       },
       {
         "id": "six",
@@ -19024,7 +19269,7 @@
         ],
         "how": "Four corners is the shape Blender's tools are made for. A face with more is called an n-gon. This tool finds n-gons anywhere on a model, also on the underside, where you would not look.",
         "menu": "Select > Select All by Trait > Faces by Sides",
-        "step": "s20"
+        "step": "s22"
       },
       {
         "id": "lid",
@@ -19240,7 +19485,7 @@
         "how": "J joins two points with an edge and cuts the face between them. A face with six corners becomes two faces with four when you cut between opposite corners. A face with more corners needs more cuts.",
         "key": "J",
         "menu": "Vertex > Connect Vertex Path",
-        "step": "s24"
+        "step": "s26"
       },
       {
         "id": "skin",
@@ -19311,7 +19556,7 @@
           "sides"
         ],
         "how": "Every face now shares its corners with its neighbours and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
-        "step": "s25"
+        "step": "s27"
       },
       {
         "id": "under",
@@ -19351,7 +19596,7 @@
           "under"
         ],
         "how": "The underside has six corners round it as well. But it was already cut into two faces with four corners each, so Faces by Sides did not find it. Drag the picture to look at the stand from below.",
-        "step": "s20"
+        "step": "s22"
       }
     ],
     "mistakes": [
@@ -19723,7 +19968,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. Start with the foot. In a new file, delete the grey cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. This disc is the foot, and it stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
+        "text": "Each screen is one stage of the plan. Start with the foot. In a new file, delete the grey cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. The foot stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cylinder",
         "model": "disc",
@@ -19731,7 +19976,7 @@
       },
       {
         "id": "s2",
-        "text": "Go close now, because you will click small parts. Move the mouse over the disc and press the full stop key on the numpad. The disc fills the view. Then roll the mouse wheel six notches towards you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
+        "text": "Go close, because you will click small parts. With the mouse over the disc, press the full stop key on the numpad. Then roll the mouse wheel six notches towards you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "disc",
@@ -19739,7 +19984,7 @@
       },
       {
         "id": "s3",
-        "text": "Mark out the stem on top of the foot. Go to Edit Mode, turn on face select and click the top face. Inset it by 0.2. The small face in the middle is where the stem will grow. Stuck? Lesson 2-04, inset.",
+        "text": "Mark out the stem. Go to Edit Mode, turn on face select and click the top face. Inset it by 0.2. The stem will grow from the small face in the middle. Stuck? Lesson 2-04, inset.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "ring",
@@ -19751,7 +19996,7 @@
       },
       {
         "id": "s4",
-        "text": "Raise the stem. The small face is still selected, so extrude it up by 0.6. From here to the end of the bowl, the same face stays selected and does all the work. Stuck? Lesson 2-03, extrude.",
+        "text": "Raise the stem. The small face is still selected, so extrude it up by 0.6. The same face stays selected until the bowl is hollow. Stuck? Lesson 2-03, extrude.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "stem",
@@ -19787,7 +20032,7 @@
       },
       {
         "id": "s7",
-        "text": "Mark out the rim. Inset the top face by 0.08. The border is the rim, and the face inside it will become the floor of the bowl. Stuck? Lesson 2-04, inset.",
+        "text": "Mark out the rim. Inset the top face by 0.08. The border is the rim, and the face inside it becomes the floor of the bowl. Stuck? Lesson 2-04, inset.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "rim",
@@ -19799,7 +20044,7 @@
       },
       {
         "id": "s8",
-        "text": "Make the bowl hollow. Extrude the inner face by -0.25, so that it goes down, and then scale it by 0.6. Without the scale, the floor would come out through the sloping side of the bowl. Stuck? Lesson 2-04 pushes a face in.",
+        "text": "Make the bowl hollow. Extrude the inner face by -0.25, then scale it by 0.6. Without the scale, the floor would come out through the sloping side. Stuck? Lesson 2-04 pushes a face in.",
         "key": "E",
         "menu": "Face > Extrude Faces",
         "model": "hollow",
@@ -19823,7 +20068,7 @@
       },
       {
         "id": "s10",
-        "text": "Give the stem a thicker part to hold it by. Go back to face select and select the middle ring of the stem. Scale it by 1.4, with Shift + Z so that its height stays the same. Stuck? Lesson 2-02, select loops.",
+        "text": "Give the stem a thicker part. Go back to face select and select the middle ring of the stem. Scale it by 1.4, with Shift + Z so that its height stays the same. Stuck? Lesson 2-02, select loops.",
         "key": "S",
         "menu": "Mesh > Transform > Scale",
         "model": "knot",
@@ -19835,7 +20080,7 @@
       },
       {
         "id": "s11",
-        "text": "Soften the two edges that people see most. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
+        "text": "Soften two edges. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "model": "bevelled",
@@ -19847,7 +20092,7 @@
       },
       {
         "id": "s12",
-        "text": "Two faces still have eight corners. The first is the floor of the bowl. In vertex select, press Numpad 7 to look straight down into the bowl. Click a corner of the floor, hold Shift, click the third corner after it and press J. That cuts off four corners. Four others are left. Click the first of those, hold Shift, click the last of them and press J. The floor now has three faces. Stuck? Lesson 2-10, the same cut as in Your turn there.",
+        "text": "The floor of the bowl still has eight corners. In vertex select, press Numpad 7 to look down into it. Select a corner and the third corner after it, and press J. Four corners are left over. Join the first and the last of those with J too. Stuck? Lesson 2-10, clean topology.",
         "key": "J",
         "menu": "Vertex > Connect Vertex Path",
         "model": "floor",
@@ -19861,7 +20106,7 @@
       },
       {
         "id": "s13",
-        "text": "The second one is the underside of the foot, where you would not look. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
+        "text": "The underside of the foot has eight corners too. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
         "key": "J",
         "menu": "Vertex > Connect Vertex Path",
         "model": "brazier",
@@ -19875,7 +20120,7 @@
       },
       {
         "id": "s14",
-        "text": "Check the mesh as you did in the last lesson. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
+        "text": "Check the mesh. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
         "key": "Shift + N",
         "menu": "Mesh > Normals > Recalculate Outside",
         "model": "brazier",
@@ -19899,7 +20144,7 @@
       },
       {
         "id": "s15",
-        "text": "Go back to Object Mode and name the object Brazier. If you scaled it in Object Mode at any time, apply the scale too. The first version is finished. In level 3 you will give it rusty iron. Now go to Your turn, which says what a brazier must have and what you may change.",
+        "text": "Go back to Object Mode and name the object Brazier. If you scaled it in Object Mode, apply the scale too. In level 3 you will give it rusty iron. Now go on to Your turn, which says what a brazier must have and what you may change.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "brazier",

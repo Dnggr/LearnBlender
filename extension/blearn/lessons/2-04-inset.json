@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the lower half of the board. The picture on this page already shows the board, with the outline it gets when you load it in step 2.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the lower half of the board. The picture here already shows the board, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "board",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A tall board called Board appears, already selected and standing on the grid.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A tall board called Board stands on the grid. It is already selected.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "board",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the board, then press the full stop key on the numpad to fill the view with the board. No numpad? Choose View > Frame Selected at the top of the viewport. You are about to make narrow borders, and you can only see them well from close by.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the board and press the full stop key on the numpad. The board fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "board",
@@ -36,7 +36,7 @@
     },
     {
       "id": "s4",
-      "text": "Click the board, so that it is the active object, the one that the next keys work on. Then press Tab to enter Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
+      "text": "Press Tab for Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
       "key": "Tab",
       "model": "board",
       "mode": "edit",
@@ -44,7 +44,7 @@
     },
     {
       "id": "s5",
-      "text": "Press 3 on the number row, not the numpad, to switch to face select. Clicking now picks whole faces.",
+      "text": "Press 3 on the number row, not the numpad, for face select. A click now picks a whole face.",
       "key": "3",
       "model": "board",
       "mode": "edit",
@@ -52,7 +52,7 @@
     },
     {
       "id": "s6",
-      "text": "Click the large top face on the front of the board, then hold Shift and click the face below it. The front is the wide side that faces you. Leave the lowest face alone, because the bottom of this door stays plain.",
+      "text": "Click the large top face on the front of the board. Then hold Shift and click the face below it. The front is the wide side that faces you. Leave the lowest face alone, because the bottom of this door stays plain.",
       "key": "Shift + Left Click",
       "model": "board",
       "mode": "edit",
@@ -71,7 +71,7 @@
     },
     {
       "id": "s8",
-      "text": "Look at the border. Each face needs its own, as in the picture. If one border runs round both faces together, press I once more. Then type 0.1 and press Enter. Each border is now 0.1 m wide, and the two smaller faces inside stay selected.",
+      "text": "Each face needs a border of its own, as in the picture. If one border runs round both faces together, press I once more. Then type 0.1 and press Enter. The borders are 0.1 m wide, and the two inner faces stay selected.",
       "key": "0.1, Enter",
       "model": "inset",
       "mode": "edit",
@@ -80,7 +80,7 @@
     },
     {
       "id": "s9",
-      "text": "Press E, type -0.04 and press Enter. The minus sign matters: it pushes the faces into the board, and without it they would stick out. Both panels now lie 0.04 m deep, and Blender has built the narrow sides around them.",
+      "text": "Press E, type -0.04 and press Enter. The minus sign pushes the faces into the board. Both panels now lie 0.04 m deep, and Blender has built the narrow sides around them.",
       "key": "E",
       "menu": "Face > Extrude Faces",
       "model": "door",
@@ -90,18 +90,27 @@
     },
     {
       "id": "s10",
-      "text": "Press Tab again to go back to Object Mode. Orbit the view by dragging with the middle mouse button and look at the panels from the side, to see how deep they are.",
+      "text": "Press Tab again to go back to Object Mode. The door is one object with an outline around it.",
       "key": "Tab",
       "model": "door",
       "mode": "object"
     },
     {
       "id": "s11",
+      "text": "Hold the middle mouse button and drag to look at the door from the side. Now you see how deep the panels are.",
+      "key": "Middle Mouse",
+      "model": "door",
+      "mode": "object",
+      "turn": 30
+    },
+    {
+      "id": "s12",
       "text": "With the mouse over the viewport, press F2, type Door and press Enter. Your practice door is finished. Now go on to Your turn and use the same moves to build something else.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "door",
-      "mode": "object"
+      "mode": "object",
+      "turn": 30
     }
   ],
   "hotspots": [

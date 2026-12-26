@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. Start with the foot. In a new file, delete the grey cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. This disc is the foot, and it stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
+      "text": "Each screen is one stage of the plan. Start with the foot. In a new file, delete the grey cube and add a cylinder. In the Add Cylinder panel, set Vertices to 8, Radius to 0.35, Depth to 0.08 and Location Z to 0.04. The foot stands exactly on the grid. Stuck? Lesson 1-03, add objects.",
       "key": "Shift + A",
       "menu": "Add > Mesh > Cylinder",
       "model": "disc",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Go close now, because you will click small parts. Move the mouse over the disc and press the full stop key on the numpad. The disc fills the view. Then roll the mouse wheel six notches towards you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
+      "text": "Go close, because you will click small parts. With the mouse over the disc, press the full stop key on the numpad. Then roll the mouse wheel six notches towards you, so that the brazier has room to grow. Stuck? Lesson 1-01, look around.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "disc",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Mark out the stem on top of the foot. Go to Edit Mode, turn on face select and click the top face. Inset it by 0.2. The small face in the middle is where the stem will grow. Stuck? Lesson 2-04, inset.",
+      "text": "Mark out the stem. Go to Edit Mode, turn on face select and click the top face. Inset it by 0.2. The stem will grow from the small face in the middle. Stuck? Lesson 2-04, inset.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "ring",
@@ -38,7 +38,7 @@
     },
     {
       "id": "s4",
-      "text": "Raise the stem. The small face is still selected, so extrude it up by 0.6. From here to the end of the bowl, the same face stays selected and does all the work. Stuck? Lesson 2-03, extrude.",
+      "text": "Raise the stem. The small face is still selected, so extrude it up by 0.6. The same face stays selected until the bowl is hollow. Stuck? Lesson 2-03, extrude.",
       "key": "E",
       "menu": "Face > Extrude Faces",
       "model": "stem",
@@ -68,7 +68,7 @@
     },
     {
       "id": "s7",
-      "text": "Mark out the rim. Inset the top face by 0.08. The border is the rim, and the face inside it will become the floor of the bowl. Stuck? Lesson 2-04, inset.",
+      "text": "Mark out the rim. Inset the top face by 0.08. The border is the rim, and the face inside it becomes the floor of the bowl. Stuck? Lesson 2-04, inset.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "rim",
@@ -78,7 +78,7 @@
     },
     {
       "id": "s8",
-      "text": "Make the bowl hollow. Extrude the inner face by -0.25, so that it goes down, and then scale it by 0.6. Without the scale, the floor would come out through the sloping side of the bowl. Stuck? Lesson 2-04 pushes a face in.",
+      "text": "Make the bowl hollow. Extrude the inner face by -0.25, then scale it by 0.6. Without the scale, the floor would come out through the sloping side. Stuck? Lesson 2-04 pushes a face in.",
       "key": "E",
       "menu": "Face > Extrude Faces",
       "model": "hollow",
@@ -98,7 +98,7 @@
     },
     {
       "id": "s10",
-      "text": "Give the stem a thicker part to hold it by. Go back to face select and select the middle ring of the stem. Scale it by 1.4, with Shift + Z so that its height stays the same. Stuck? Lesson 2-02, select loops.",
+      "text": "Give the stem a thicker part. Go back to face select and select the middle ring of the stem. Scale it by 1.4, with Shift + Z so that its height stays the same. Stuck? Lesson 2-02, select loops.",
       "key": "S",
       "menu": "Mesh > Transform > Scale",
       "model": "knot",
@@ -108,7 +108,7 @@
     },
     {
       "id": "s11",
-      "text": "Soften the two edges that people see most. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
+      "text": "Soften two edges. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "model": "bevelled",
@@ -118,7 +118,7 @@
     },
     {
       "id": "s12",
-      "text": "Two faces still have eight corners. The first is the floor of the bowl. In vertex select, press Numpad 7 to look straight down into the bowl. Click a corner of the floor, hold Shift, click the third corner after it and press J. That cuts off four corners. Four others are left. Click the first of those, hold Shift, click the last of them and press J. The floor now has three faces. Stuck? Lesson 2-10, the same cut as in Your turn there.",
+      "text": "The floor of the bowl still has eight corners. In vertex select, press Numpad 7 to look down into it. Select a corner and the third corner after it, and press J. Four corners are left over. Join the first and the last of those with J too. Stuck? Lesson 2-10, clean topology.",
       "key": "J",
       "menu": "Vertex > Connect Vertex Path",
       "model": "floor",
@@ -129,7 +129,7 @@
     },
     {
       "id": "s13",
-      "text": "The second one is the underside of the foot, where you would not look. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
+      "text": "The underside of the foot has eight corners too. Turn the view until you see it from below and cut it in the same way. Now every face has four corners. Stuck? Lesson 2-10, clean topology.",
       "key": "J",
       "menu": "Vertex > Connect Vertex Path",
       "model": "brazier",
@@ -140,7 +140,7 @@
     },
     {
       "id": "s14",
-      "text": "Check the mesh as you did in the last lesson. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
+      "text": "Check the mesh. Select everything and merge By Distance. It should remove 0 vertices. Then press Shift + N, so that every face looks outwards. Stuck? Lesson 2-10, clean topology.",
       "key": "Shift + N",
       "menu": "Mesh > Normals > Recalculate Outside",
       "model": "brazier",
@@ -150,7 +150,7 @@
     },
     {
       "id": "s15",
-      "text": "Go back to Object Mode and name the object Brazier. If you scaled it in Object Mode at any time, apply the scale too. The first version is finished. In level 3 you will give it rusty iron. Now go to Your turn, which says what a brazier must have and what you may change.",
+      "text": "Go back to Object Mode and name the object Brazier. If you scaled it in Object Mode, apply the scale too. In level 3 you will give it rusty iron. Now go on to Your turn, which says what a brazier must have and what you may change.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "brazier",
