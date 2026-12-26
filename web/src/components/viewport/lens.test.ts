@@ -26,6 +26,6 @@ describe("lensAt", () => {
   });
 
   it("is for the views straight at a side, as Blender has it", () => {
-    expect(FLAT).toEqual({ above: 0, below: 0, front: 1, right: 1, top: 1 });
+    expect(FLAT).toEqual({ above: 0, below: 0, front: 1, right: 1, top: 1, bottom: 1 });
   });
 });

@@ -53,8 +53,8 @@ describe("createModel", () => {
     model.setBuild(build);
     const ghost = lesson.goal.model;
     model.setGhost(ghost);
-    // Only 1-01 has a step in which the scene is empty.
-    const isEmpty = (shape: string) => lesson.id === "1-01-look-around" && shape === "empty";
+    // Only these have a step in which the scene is empty.
+    const isEmpty = (shape: string) => ["1-01-look-around", "10-01-reference"].includes(lesson.id) && shape === "empty";
     for (const id of [null, ...lesson.steps.map((step) => step.id)]) {
       const frame = frameForStep(lesson, id);
       const timeline = id === null ? null : stepChange(lesson, id);

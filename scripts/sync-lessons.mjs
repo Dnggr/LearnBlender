@@ -41,7 +41,7 @@ const SELECT_MODES = ["vertex", "edge", "face"];
 /** The maps of a build.json that name groups, with the select modes that can hold what is in them. */
 const GROUP_MODES = { groups: SELECT_MODES, edgeGroups: ["edge", "vertex"], vertexGroups: ["vertex"] };
 /** Camera positions a step can ask for. Leaving `view` out means the default one. */
-const STEP_VIEWS = ["below", "front", "right", "top"];
+const STEP_VIEWS = ["below", "front", "right", "top", "bottom"];
 /** Camera positions an action can ask for. It names both, because what it leaves out carries over. */
 const ACTION_VIEWS = ["above", ...STEP_VIEWS];
 const OBJECT_NAME = "the name of an object, made of a-z, 0-9 and _";
@@ -419,6 +419,10 @@ export function validateLesson(lesson) {
   }
   if (lesson.exerciseFromNothing !== undefined && (lesson.exerciseFromNothing !== true || lesson.starter === undefined || lesson.exerciseContinues !== undefined)) {
     problems.push("exerciseFromNothing must be true, in a lesson with a starter and without exerciseContinues, or left out");
+  }
+  const files = lesson.exerciseDownloads;
+  if (files !== undefined && !(Array.isArray(files) && files.length > 0 && files.every((file) => isFileName(file, ".png")) && new Set(files).size === files.length)) {
+    problems.push("exerciseDownloads must be a list of different .png file names, or left out");
   }
   if (lesson.exerciseModel !== undefined) requireModel(lesson.exerciseModel, "exerciseModel");
   const optionalClip = (shown, where, key = "clip") => {
@@ -1110,7 +1114,7 @@ function listFiles(root, dir) {
 
 /** The pictures that a valid lesson names, each with the place that names it. */
 function picturesOf(lesson) {
-  const { goal, steps, exerciseRender } = lesson;
+  const { goal, steps, exerciseRender, exerciseDownloads = [] } = lesson;
   return [
     ["goal: render", goal.render?.file],
     ...steps.flatMap((step) => [
@@ -1118,6 +1122,7 @@ function picturesOf(lesson) {
       [`step "${step.id}": render`, step.render?.file],
     ]),
     ["exerciseRender", exerciseRender?.file],
+    ...exerciseDownloads.map((file) => ["exerciseDownloads", file]),
   ].filter(([, file]) => file !== undefined);
 }
 

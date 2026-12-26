@@ -184,8 +184,8 @@ test("validateLesson reports one problem in make, naming the hotspot", () => {
   }
 });
 
-test("validateLesson accepts a view straight at the front, the right side and the top", () => {
-  for (const view of ["front", "right", "top"]) {
+test("validateLesson accepts a view straight at the front, the right side, the top and the bottom", () => {
+  for (const view of ["front", "right", "top", "bottom"]) {
     const lesson = realLesson();
     lesson.steps[1].view = view;
     lesson.hotspots[1].make[2].view = view;
@@ -879,6 +879,20 @@ test("syncLessons copies a picture that a step lets the learner download, and sa
   assert.deepEqual(fs.readFileSync(path.join(web, "bricks.png")), picture);
   writeLesson(root, { steps: [{ ...first, download: "../bricks.png" }, ...rest] });
   assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png or \.cs file name/);
+});
+
+test("syncLessons copies the pictures of the exercise, and says when one is not there", (t) => {
+  const root = tempRoot(t);
+  writeLesson(root, { exerciseDownloads: ["front.png", "side.png"] });
+  write(root, `lessons/assets/${LESSON_ID}/front.png`, "front");
+  assert.throws(() => syncLessons({ root }), /exerciseDownloads names side\.png, which is not in/);
+  write(root, `lessons/assets/${LESSON_ID}/side.png`, "side");
+  syncLessons({ root });
+  assert.deepEqual(fs.readdirSync(path.join(root, "web/public/lessons", LESSON_ID)).sort(), ["build.json", "front.png", "side.png"]);
+  for (const exerciseDownloads of [[], "front.png", ["front.png", "front.png"], ["../front.png"]]) {
+    writeLesson(root, { exerciseDownloads });
+    assert.throws(() => syncLessons({ root }), /exerciseDownloads must be a list of different \.png file names/);
+  }
 });
 
 test("syncLessons refuses an Outliner that Blender could not show", (t) => {

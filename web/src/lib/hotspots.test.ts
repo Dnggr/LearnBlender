@@ -70,12 +70,12 @@ describe("hotspots", () => {
     }
   });
 
-  it("every step of every lesson has at least one part to tap, but the one with an empty scene", () => {
+  it("every step of every lesson has at least one part to tap, but those with an empty scene", () => {
     const without = LESSONS.flatMap((lesson) =>
       [null, ...lesson.steps.map((s) => s.id)].filter((id) => hotspotsForModel(lesson, modelForStep(lesson, id)).length === 0).map((id) => `${lesson.id} ${id}`),
     );
     // Delete has just taken the gray cube away, and nothing is loaded yet.
-    expect(without).toEqual(["1-01-look-around s10"]);
+    expect(without).toEqual(["1-01-look-around s10", "10-01-reference s1", "10-01-reference s2"]);
   });
 
   describe("clicking the real 2-03 models", () => {

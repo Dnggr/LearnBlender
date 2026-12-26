@@ -12,7 +12,7 @@ export const LENS = 32;
 const LONGEST = 120;
 
 /** How flat each view is: 0 for the ordinary lens, 1 for a flat drawing. */
-export const FLAT: Record<View, number> = { above: 0, below: 0, front: 1, right: 1, top: 1 };
+export const FLAT: Record<View, number> = { above: 0, below: 0, front: 1, right: 1, top: 1, bottom: 1 };
 
 /**
  * The lens for `flat`, 0 to 1. The camera has to stand `away` times as far off as with the ordinary lens. Then what it

@@ -374,6 +374,8 @@ export interface Lesson {
   /** the animation of what the exercise asks for */
   exerciseClip?: string;
   exerciseRender?: Render;
+  /** pictures that the exercise needs, such as drawings to build from */
+  exerciseDownloads?: string[];
   starter?: string;
   /** the exercise goes on in the file of the steps, with a model that the starter brought, so nobody loads it twice */
   exerciseContinues?: true;
@@ -386,8 +388,8 @@ export interface Lesson {
   cards: { q: string; a: string }[];
 }
 
-/** Where the file is that a step lets the learner download. */
-export const downloadUrl = (lesson: Lesson, step: Step): string | undefined => step.download && `/lessons/${lesson.id}/${step.download}`;
+/** Where a file is that a step or the exercise lets the learner download. */
+export const downloadUrl = (lesson: Lesson, file: string): string => `/lessons/${lesson.id}/${file}`;
 
 /** The thing the exercise asks for, such as "bench": the object its checks look for, in lower case. */
 export const exerciseName = (lesson: Lesson): string => {

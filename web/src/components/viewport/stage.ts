@@ -79,6 +79,8 @@ const VIEW_DIRS: Record<View, THREE.Vector3> = {
   right: new THREE.Vector3(1, 0, 0),
   // A camera exactly overhead has no upright. This little lean keeps Blender's Y pointing up on the screen.
   top: new THREE.Vector3(0, 1, 0.001).normalize(),
+  // From here the front of the model points up on the screen, as with Ctrl + Numpad 7.
+  bottom: new THREE.Vector3(0, -1, 0.001).normalize(),
 };
 
 /** A box in Blender coordinates, in those of three.js. */

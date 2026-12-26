@@ -885,6 +885,7 @@ WITH_A_PLACE = {
     "one_palette", "palette_squares", "levels_lighter", "same_origin", "same_outline", "convex", "wraps",
     "arena_on_grid", "arena_stands", "arena_free", "arena_closed", "arena_way", "arena_material", "arena_scale",
     "hit_point_held", "hit_point_in_blade",
+    "reference_pictures", "reference_lined_up", "reference_locked", "outline_fits", "hand_like_other",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
@@ -892,7 +893,7 @@ NOTHING_THERE = (
     "are not in this scene any more", "has no UV map yet", "has no surface there", "is not where it was", "there is nothing of it", "There are 0 closed rings",
     "has no points where", "is a mesh, not a light", "All faces lie on one point",
     "There is no copy", "so no copy stands on it",
-    "No collection named", "has no piece that is shown", "There is no surface to walk on",
+    "No collection named", "has no piece that is shown", "There is no surface to walk on", "No reference picture",
 )  # fmt: skip
 
 
