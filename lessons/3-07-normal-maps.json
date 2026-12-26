@@ -105,9 +105,19 @@
     },
     {
       "id": "s9",
-      "text": "Click Shading in the row at the top of the window. The doors are painted green-grey. In the large view you still see the detailed door, because it covers the box. The Shader Editor below shows the material of the box. Move the mouse over it and press Home.",
+      "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the full stop key on the numpad to see the door up close. No numpad? Choose View > Frame Selected at the top of this view. The doors are painted green-grey. You still see the detailed door, because it covers the box.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "iron",
+      "mode": "object",
+      "select": ["door_low"],
+      "active": "door_low"
+    },
+    {
+      "id": "s9b",
+      "text": "Move the mouse over the Shader Editor below and press Home. It shows the material of the box.",
       "key": "Home",
-      "menu": "Shading, in the row at the top of the window",
+      "menu": "View > Frame All",
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
@@ -140,7 +150,7 @@
     },
     {
       "id": "s11",
-      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Door normal and press Enter. Leave Width and Height at 1024 and press OK. The title of the node now says Door normal.",
+      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Door normal and press Enter. Leave Width and Height at 1024 and press New Image. The title of the node now says Door normal.",
       "menu": "Image Texture > New",
       "model": "iron",
       "mode": "object",
@@ -511,9 +521,9 @@
     },
     {
       "id": "s30",
-      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map of the box over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal.",
+      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map of the box over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
       "menu": "UV Editing, in the row at the top of the window",
-      "model": "done",
+      "model": "plain_grey",
       "mode": "edit",
       "select": [],
       "active": "door_low",
@@ -524,7 +534,7 @@
       "text": "Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
-      "model": "done",
+      "model": "plain_grey",
       "mode": "edit",
       "select": [],
       "active": "door_low",
@@ -532,10 +542,28 @@
     },
     {
       "id": "s32",
-      "text": "Click Layout in the row at the top of the window. The door is plain again, because Solid view leaves normal maps out. Material Preview shows them: press Z and click Material Preview. Press Ctrl + S to save the Blender file. Now go on to Your turn and do the same with the stone.",
+      "text": "Click Layout in the row at the top of the window. The door is plain here too, because Solid view leaves normal maps out.",
+      "menu": "Layout, in the row at the top of the window",
+      "model": "plain_grey",
+      "mode": "object",
+      "select": ["door_low"],
+      "active": "door_low"
+    },
+    {
+      "id": "s33",
+      "text": "Move the mouse over the viewport, press Z and click Material Preview. The rivets are back.",
+      "key": "Z",
+      "model": "done",
+      "mode": "object",
+      "select": ["door_low"],
+      "active": "door_low"
+    },
+    {
+      "id": "s34",
+      "text": "Press Ctrl + S to save the Blender file. Now go on to Your turn and do the same with the stone.",
       "key": "Ctrl + S",
       "menu": "File > Save",
-      "model": "plain_grey",
+      "model": "done",
       "mode": "object",
       "select": ["door_low"],
       "active": "door_low"
@@ -638,7 +666,11 @@
     },
     {
       "problem": "The whole picture is light blue, and you see no details in it.",
-      "fix": "Blender looked at the box itself, because only the box was selected or Selected to Active has no tick. Set the tick. In the Outliner, click Door high, then hold Ctrl and click Door low. Press Bake again."
+      "fix": "Blender looked at the box itself, because Selected to Active has no tick. Open Bake and set the tick. In the Outliner, click Door high, then hold Ctrl and click Door low. Press Bake again."
+    },
+    {
+      "problem": "Blender says: No valid selected objects.",
+      "fix": "Selected to Active needs two models, and only the box is selected. In the Outliner, click Door high, then hold Ctrl and click Door low. Press Bake again."
     },
     {
       "problem": "The picture is olive green.",
@@ -773,7 +805,7 @@
   "hints": [
     "The order is the same as for the door: an empty picture on the plain box, Non-Color, bake from the detailed model, connect, save. The settings under Bake are still right if you go on in the same file.",
     "Click Stone low in the Outliner and go to Shading. Add an Image Texture and press New. Set Color Space to Non-Color and click the title of the node. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Only after that, add a Normal Map node and connect it. Then save the picture.",
-    "Click Layout, click Stone low in the Outliner and click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone normal and press OK. Set Color Space to Non-Color. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake and choose Normal. Tick Selected to Active, open it and set Extrusion to 0.05. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Click Stone high in the Outliner and press H over the large view. Click Stone low. In the Shader Editor, press Shift + A and choose Displacement > Normal Map. Drag from Color on the Image Texture to Color on the Normal Map, and from Normal there to Normal on Principled BSDF. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone normal. Choose Image > Save As, pick a folder and press Save As Image."
+    "Click Layout, click Stone low in the Outliner and click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone normal and press New Image. Set Color Space to Non-Color. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake and choose Normal. Tick Selected to Active, open it and set Extrusion to 0.05. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Click Stone high in the Outliner and press H over the large view. Click Stone low. In the Shader Editor, press Shift + A and choose Displacement > Normal Map. Drag from Color on the Image Texture to Color on the Normal Map, and from Normal there to Normal on Principled BSDF. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone normal. Choose Image > Save As, pick a folder and press Save As Image."
   ],
   "cards": [
     {

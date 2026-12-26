@@ -74,7 +74,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
 - [x] Lesson 3-05, texture painting: a shield, 23 steps
 - [x] Lesson 3-06, baking: a stool, 20 steps
-- [x] Lesson 3-07, normal maps: an iron door and a carved stone, 32 steps, 7 checks
+- [x] Lesson 3-07, normal maps: an iron door and a carved stone, 35 steps, 7 checks
 - [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
 - [x] Lesson 4-01, three-point lighting, 20 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
