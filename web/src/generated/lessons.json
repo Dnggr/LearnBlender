@@ -44954,7 +44954,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Every character starts with boxes. This blockout answers the big questions first: how high, how wide, how long are the legs?\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder: from rung to rung is one head. A person is seven and a half heads high.",
+        "text": "Every character starts with boxes. This blockout answers the big questions first: how high, how wide, how long are the legs?\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get a ladder: from rung to rung is one head. A person is 7.5 heads high.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "guide",
@@ -44966,7 +44966,7 @@
       },
       {
         "id": "s2",
-        "text": "In Object Mode, press Shift + A, then choose Mesh and Cube. The new cube is 2 m wide. That is larger than a person, and half of it is under the ground.",
+        "text": "Press Numpad . to bring the ladder close. No numpad? Choose View > Frame Selected.\nIn Object Mode, press Shift + A, then choose Mesh and Cube. The new cube is 2 m wide. That is larger than a person, and half of it is under the ground.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cube",
         "model": "big_cube",
@@ -45443,7 +45443,7 @@
       },
       {
         "id": "s29",
-        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. Nothing stands behind the heels, and the head is over the feet.",
+        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. The head, the chest and the hips are all over the feet. If one of them hung far behind the heels, the person would look as if it falls over.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
         "model": "body",
