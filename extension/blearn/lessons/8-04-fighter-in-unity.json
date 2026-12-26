@@ -14,67 +14,344 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips. In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
+      "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips.",
       "model": "guard",
       "mode": "unity"
     },
     {
       "id": "s2",
-      "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window, then Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state. Idle has another color, because the game begins with it. Click each box and give it a short name in the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
+      "text": "In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
       "model": "guard",
-      "mode": "unity"
+      "mode": "unity",
+      "animator": {
+        "states": []
+      }
     },
     {
       "id": "s3",
-      "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Bool stays on until somebody turns it off. A Trigger goes off by itself as soon as it was used.",
+      "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window first. It turns orange, because the game begins with it. Then drag Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state. Drag the boxes apart, as in the picture.",
       "model": "guard",
-      "mode": "unity"
+      "mode": "unity",
+      "animator": {
+        "states": [{ "name": "Rig|Idle", "point": true }, { "name": "Rig|Walk", "point": true }, { "name": "Rig|Attack", "point": true }, { "name": "Rig|Hit", "point": true }]
+      }
     },
     {
       "id": "s4",
-      "text": "Right-click Idle, choose Make Transition and click Walk. Now an arrow goes from Idle to Walk. Click the arrow. In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
-      "model": "stride",
+      "text": "Click each box and type a short name at the top of the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
+      "model": "guard",
       "mode": "unity",
-      "view": "right",
-      "clip": "walk"
+      "animator": {
+        "states": [{ "name": "Idle", "point": true }, { "name": "Walk", "point": true }, { "name": "Attack", "point": true }, { "name": "Hit", "point": true }]
+      },
+      "panel": {
+        "tab": "Inspector",
+        "rows": [
+          { "typed": "Idle", "point": true },
+          { "label": "Tag", "typed": "" },
+          { "label": "Motion", "object": "Rig|Idle" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s5",
+      "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. A Bool stays on until somebody turns it off.",
+      "model": "guard",
+      "mode": "unity",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool", "point": true }],
+        "point": ["Parameters", "plus"]
+      }
+    },
+    {
+      "id": "s6",
+      "text": "Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Trigger goes off by itself as soon as it was used.",
+      "model": "guard",
+      "mode": "unity",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool" }, { "name": "Attack", "kind": "Trigger", "point": true }, { "name": "Hit", "kind": "Trigger", "point": true }],
+        "point": ["plus"]
+      }
+    },
+    {
+      "id": "s7",
+      "text": "Right-click Idle, choose Make Transition and click Walk. Now an arrow goes from Idle to Walk. Click the arrow.",
+      "model": "stride",
+      "mode": "unity",
+      "view": "right",
+      "clip": "walk",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool" }, { "name": "Attack", "kind": "Trigger" }, { "name": "Hit", "kind": "Trigger" }],
+        "arrows": [
+          { "from": "Idle", "to": "Walk", "exit": true, "point": true }
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "text": "In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+      "model": "stride",
+      "mode": "unity",
+      "view": "right",
+      "clip": "walk",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool" }, { "name": "Attack", "kind": "Trigger" }, { "name": "Hit", "kind": "Trigger" }],
+        "arrows": [
+          { "from": "Idle", "to": "Walk", "when": "Walking", "is": true, "point": true }
+        ]
+      },
+      "panel": {
+        "tab": "Inspector",
+        "of": "Idle -> Walk",
+        "rows": [
+          { "label": "Has Exit Time", "tick": false, "point": true },
+          { "header": "Settings", "point": true },
+          { "more": true },
+          { "label": "Transition Duration (s)", "number": "0.1", "point": true },
+          { "more": true },
+          { "header": "Conditions", "list": true },
+          { "menu": "Walking", "is": "true", "point": true },
+          { "plus": true, "point": true }
+        ]
+      }
+    },
+    {
+      "id": "s9",
       "text": "Make the arrow back, from Walk to Idle: Has Exit Time off, Transition Duration 0.1, and the condition Walking is false. Without this arrow, your fighter would never stop.",
       "model": "stride",
       "mode": "unity",
       "view": "right",
-      "clip": "walk"
+      "clip": "walk",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool" }, { "name": "Attack", "kind": "Trigger" }, { "name": "Hit", "kind": "Trigger" }],
+        "arrows": [
+          { "from": "Idle", "to": "Walk", "when": "Walking", "is": true },
+          { "from": "Walk", "to": "Idle", "when": "Walking", "is": false, "point": true }
+        ]
+      },
+      "panel": {
+        "tab": "Inspector",
+        "of": "Walk -> Idle",
+        "rows": [
+          { "label": "Has Exit Time", "tick": false, "point": true },
+          { "header": "Settings", "point": true },
+          { "more": true },
+          { "label": "Transition Duration (s)", "number": "0.1", "point": true },
+          { "more": true },
+          { "header": "Conditions", "list": true },
+          { "menu": "Walking", "is": "false", "point": true },
+          { "plus": true, "point": true }
+        ]
+      }
     },
     {
-      "id": "s6",
-      "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Its condition is Attack. Make another arrow from Any State to Hit, with the condition Hit. Set Transition Duration to 0.1 for both.",
+      "id": "s10",
+      "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow. Under Conditions, click the plus and choose Attack. Open Settings and set Transition Duration to 0.1.",
       "model": "guard",
       "mode": "unity",
-      "clip": "fight"
+      "clip": "fight",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool" }, { "name": "Attack", "kind": "Trigger" }, { "name": "Hit", "kind": "Trigger" }],
+        "arrows": [
+          { "from": "Idle", "to": "Walk", "when": "Walking", "is": true },
+          { "from": "Walk", "to": "Idle", "when": "Walking", "is": false },
+          { "from": "Any State", "to": "Attack", "when": "Attack", "point": true }
+        ],
+        "point": ["Any State"]
+      },
+      "panel": {
+        "tab": "Inspector",
+        "of": "AnyState -> Attack",
+        "rows": [
+          { "label": "Has Exit Time", "tick": false },
+          { "header": "Settings", "point": true },
+          { "more": true },
+          { "label": "Transition Duration (s)", "number": "0.1", "point": true },
+          { "more": true },
+          { "header": "Conditions", "list": true },
+          { "menu": "Attack", "point": true },
+          { "plus": true, "point": true }
+        ]
+      }
     },
     {
-      "id": "s7",
-      "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. That works without a jump, because your clips end in the first pose of the Idle.",
+      "id": "s11",
+      "text": "Do the same for Hit. Make an arrow from Any State to Hit, with the condition Hit and Transition Duration 0.1.",
       "model": "guard",
       "mode": "unity",
-      "clip": "fight"
+      "clip": "fight",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool" }, { "name": "Attack", "kind": "Trigger" }, { "name": "Hit", "kind": "Trigger" }],
+        "arrows": [
+          { "from": "Idle", "to": "Walk", "when": "Walking", "is": true },
+          { "from": "Walk", "to": "Idle", "when": "Walking", "is": false },
+          { "from": "Any State", "to": "Attack", "when": "Attack" },
+          { "from": "Any State", "to": "Hit", "when": "Hit", "point": true }
+        ],
+        "point": ["Any State"]
+      },
+      "panel": {
+        "tab": "Inspector",
+        "of": "AnyState -> Hit",
+        "rows": [
+          { "label": "Has Exit Time", "tick": false },
+          { "header": "Settings", "point": true },
+          { "more": true },
+          { "label": "Transition Duration (s)", "number": "0.1", "point": true },
+          { "more": true },
+          { "header": "Conditions", "list": true },
+          { "menu": "Hit", "point": true },
+          { "plus": true, "point": true }
+        ]
+      }
     },
     {
-      "id": "s8",
-      "text": "Drag fighter.fbx into the scene, if it is not there yet, and click it in the Hierarchy window. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
+      "id": "s12",
+      "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. Open Settings and set Transition Duration to 0.1 for both. There is no jump, because your clips end in the first pose of the Idle.",
       "model": "guard",
-      "mode": "unity"
+      "mode": "unity",
+      "clip": "fight",
+      "animator": {
+        "states": [{ "name": "Idle" }, { "name": "Walk" }, { "name": "Attack" }, { "name": "Hit" }],
+        "parameters": [{ "name": "Walking", "kind": "Bool" }, { "name": "Attack", "kind": "Trigger" }, { "name": "Hit", "kind": "Trigger" }],
+        "arrows": [
+          { "from": "Idle", "to": "Walk", "when": "Walking", "is": true },
+          { "from": "Walk", "to": "Idle", "when": "Walking", "is": false },
+          { "from": "Any State", "to": "Attack", "when": "Attack" },
+          { "from": "Any State", "to": "Hit", "when": "Hit" },
+          { "from": "Attack", "to": "Idle", "exit": true, "point": true },
+          { "from": "Hit", "to": "Idle", "exit": true, "point": true }
+        ]
+      },
+      "panel": {
+        "tab": "Inspector",
+        "of": "Attack -> Idle",
+        "rows": [
+          { "label": "Has Exit Time", "tick": true },
+          { "header": "Settings", "point": true },
+          { "more": true },
+          { "label": "Transition Duration (s)", "number": "0.1", "point": true },
+          { "more": true },
+          { "header": "Conditions", "list": true },
+          { "item": "List is Empty" },
+          { "plus": true }
+        ]
+      }
     },
     {
-      "id": "s9",
-      "text": "Download the script with the button below and drag it into the folder Assets. Wait until Unity has read it. Then drag it from the Project window onto your fighter in the Hierarchy window. It appears in the Inspector with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+      "id": "s13",
+      "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
+      "model": "guard",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter",
+        "rows": [
+          { "header": "Animator", "tick": true },
+          { "label": "Controller", "object": "Fighter", "point": true },
+          { "more": true },
+          { "label": "Apply Root Motion", "tick": false, "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s14",
+      "text": "In the Inspector, find Transform at the top. Set Position to 0, 0, 0. Now the fighter stands in the middle of the scene.",
+      "model": "guard",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["0", "0", "0"], "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s14b",
+      "text": "The fighter needs a floor. Choose GameObject > 3D Object > Plane. Under Transform, set the Position of the plane to 0, 0, 0 too. Now the feet are on the floor.",
+      "menu": "GameObject > 3D Object > Plane",
+      "model": "guard",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "Plane",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["0", "0", "0"], "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s14c",
+      "text": "Is your brazier still in the scene? It stands in the same place as the fighter. Click it in the Hierarchy window and set its Position X to 2.",
+      "model": "guard",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "brazier",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["2", "0", "0"], "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s15",
+      "text": "Click Main Camera in the Hierarchy window. What this camera sees is what the player sees. Set its Position to 0, 2, -4 and its Rotation to 15, 0, 0. Now it looks at the back of your fighter from close by.",
+      "model": "guard",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "Main Camera",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["0", "2", "-4"], "point": true },
+          { "label": "Rotation", "xyz": ["15", "0", "0"], "point": true },
+          { "label": "Scale", "xyz": ["1", "1", "1"] },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Download the script with the button below. Do not change its name. Drag it into the folder Assets and wait until Unity has read it. Then drag it from the Project window onto fighter in the Hierarchy window. Take the top object and not one below it, because the Animator is there.",
       "model": "guard",
       "mode": "unity",
       "download": "FighterMove.cs"
     },
     {
-      "id": "s10",
+      "id": "s17",
+      "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+      "model": "guard",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter",
+        "rows": [
+          { "header": "Animator", "tick": true, "closed": true },
+          { "header": "Fighter Move (Script)", "tick": true },
+          { "more": true },
+          { "label": "Speed", "number": "1.2", "point": true },
+          { "label": "Turn Speed", "number": "540" }
+        ]
+      }
+    },
+    {
+      "id": "s18",
       "text": "Press the play button at the top of Unity and click into the picture of the game. Walk with W, A, S and D. Attack with Space, and test the hit with H. What you change while the game runs is lost when you stop it. So stop first, then change.",
       "model": "stride",
       "mode": "unity",
@@ -89,7 +366,7 @@
       "models": ["guard"],
       "faces": ["shirt"],
       "how": "This pose is the middle of everything. Attack and Hit begin and end in it, so every arrow in the Animator works without a jump.",
-      "step": "s7"
+      "step": "s12"
     },
     {
       "id": "sword",
@@ -98,7 +375,7 @@
       "models": ["guard"],
       "faces": ["leather"],
       "how": "The sword hangs on the bone of this hand. In Unity you find it under that bone in the Hierarchy window. That is where you put a new weapon.",
-      "step": "s8"
+      "step": "s13"
     },
     {
       "id": "boot",
@@ -107,16 +384,16 @@
       "models": ["stride"],
       "faces": ["leather"],
       "how": "Look at this foot when you test Speed. While it stands, it must stay on one spot of the floor. If it slides back, Speed is too low. If it slides to the front, Speed is too high.",
-      "step": "s9"
+      "step": "s17"
     }
   ],
   "exerciseModel": "own",
   "exerciseClip": "answer",
-  "exercise": "Build a small arena in Unity with your own work. Make a floor with GameObject > 3D Object > Plane. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
+  "exercise": "Build a small arena in Unity with your own work. Make the floor bigger: click Plane and set Scale to 3, 1, 3. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
   "mistakes": [
     {
       "problem": "Unity shows a red error about InputSystem.",
-      "fix": "The package Input System is missing in your project. Open the Package Manager in the menu Window, look for Input System in the Unity Registry and click Install. Say yes when Unity wants to restart."
+      "fix": "The package Input System is missing in your project. Choose Window > Package Management > Package Manager. In older versions it is Window > Package Manager. Choose Unity Registry, look for Input System and click Install. Say yes when Unity wants to restart."
     },
     {
       "problem": "The keys do nothing.",

@@ -108,45 +108,150 @@ function nodeProblems(picture, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone"];
+/** The problems in a picture of Unity's Animator window. That it fits the text and the script is proven by the solution script. */
+function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
+  const at = `${where}animator`;
+  if (!Array.isArray(picture?.states)) return [`${at} needs a list of states`];
+  const problems = [];
+  const { states, parameters, arrows = [], point = [] } = picture;
+  if (mode !== UNITY) problems.push(`${at} is for a step in Unity`);
+  if (nodes !== undefined || timeline !== undefined) problems.push(`${at} stands in the place of another editor`);
+  const onlyKeys = (part, line, keys) => {
+    for (const key of Object.keys(part)) if (!keys.includes(key)) problems.push(`${line} has a ${key}, which is not in the picture`);
+    if (part.point !== undefined && part !== picture && part.point !== true) problems.push(`${line}.point must be true or left out`);
+  };
+  const named = (list, name, keys) =>
+    list.forEach((part, index) => {
+      const line = `${at}.${name}[${index}]`;
+      if (!isText(part?.name)) return problems.push(`${line}.name must be non-empty text`);
+      if (list.findIndex((other) => other?.name === part.name) !== index) problems.push(`${line}.name is there twice`);
+      onlyKeys(part, line, keys);
+    });
+  onlyKeys(picture, at, ["states", "parameters", "arrows", "point"]);
+  named(states, "states", ["name", "point"]);
+  if (parameters !== undefined && !Array.isArray(parameters)) return [...problems, `${at}.parameters must be a list, or left out`];
+  named(parameters ?? [], "parameters", ["name", "kind", "point"]);
+  parameters?.forEach((parameter, index) => {
+    if (!["Bool", "Trigger"].includes(parameter?.kind)) problems.push(`${at}.parameters[${index}].kind must be one of: Bool, Trigger`);
+  });
+  if (!Array.isArray(arrows)) return [...problems, `${at}.arrows must be a list, or left out`];
+  const isState = (name) => states.some((state) => state?.name === name);
+  arrows.forEach((arrow, index) => {
+    const line = `${at}.arrows[${index}]`;
+    if (!(isObject(arrow) && (arrow.from === "Any State" || isState(arrow.from)) && isState(arrow.to) && arrow.from !== arrow.to)) return problems.push(`${line} must go from a state or Any State to another state`);
+    onlyKeys(arrow, line, ["from", "to", "when", "is", "exit", "point"]);
+    if (arrows.findIndex((other) => other?.from === arrow.from && other?.to === arrow.to) !== index) problems.push(`${line} is there twice`);
+    if (arrow.exit !== undefined && arrow.exit !== true) problems.push(`${line}.exit must be true or left out`);
+    // Unity ignores an arrow that has neither.
+    if (arrow.when === undefined && !arrow.exit) problems.push(`${line} needs a condition or an exit time`);
+    const kind = parameters?.find((parameter) => parameter?.name === arrow.when)?.kind;
+    if (arrow.when !== undefined && kind === undefined) problems.push(`${line}.when must be one of the parameters`);
+    else if (typeof arrow.is !== (kind === "Bool" ? "boolean" : "undefined")) problems.push(`${line}.is must be true or false for a Bool, and left out for all others`);
+  });
+  const spots = ["Any State", ...(parameters ? ["Parameters", "plus"] : [])];
+  if (!Array.isArray(point) || !point.every((spot) => spots.includes(spot))) problems.push(`${at}.point must be a list of: ${spots.join(", ")}`);
+  return problems;
+}
+
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector"];
+/** Blender gives the Data tab another picture for each kind of object. */
+const DATA_KINDS = ["camera", "light", "armature"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
-  header: ["inside", "closed", "tick"],
+  header: ["inside", "closed", "tick", "list"],
   button: [],
   more: [],
   buttons: ["label", "on"],
-  menu: ["label"],
+  menu: ["label", "is"],
   object: ["label"],
   bone: ["label"],
   number: ["label", "name", "tick"],
   tick: ["label", "name"],
+  typed: ["label"],
+  xyz: ["label"],
+  item: ["chosen"],
+  plus: [],
 };
+/** What only Unity's Inspector has. */
+const INSPECTOR_KEYS = ["list", "is", "typed", "xyz", "item", "plus"];
 
-/** The problems in a panel of the Properties editor. That it is what Blender has is proven by the solution script. */
+/** The problems in a panel of the Properties editor or of Unity's Inspector. That the first is what Blender has is proven by the solution script. */
 function panelProblems(panel, where) {
   if (!Array.isArray(panel?.rows) || panel.rows.length === 0) return [`${where}panel needs a tab and a list of rows`];
   const problems = [];
   if (!PANEL_TABS.includes(panel.tab)) problems.push(`${where}panel.tab must be one of: ${PANEL_TABS.join(", ")}`);
   for (const key of ["point", "before"]) if (panel[key] !== undefined && panel[key] !== true) problems.push(`${where}panel.${key} must be true or left out`);
-  for (const key of Object.keys(panel)) if (!["tab", "point", "before", "rows"].includes(key)) problems.push(`${where}panel has a ${key}, which no panel has`);
+  for (const key of Object.keys(panel)) if (!["tab", "kind", "of", "point", "before", "rows"].includes(key)) problems.push(`${where}panel has a ${key}, which no panel has`);
+  if (panel.tab === "Data" ? !DATA_KINDS.includes(panel.kind) : panel.kind !== undefined) problems.push(`${where}panel.kind must be one of: ${DATA_KINDS.join(", ")}, and only the Data tab has it`);
+  const inspector = panel.tab === "Inspector";
+  if (panel.of !== undefined && !(inspector && isText(panel.of))) problems.push(`${where}panel.of must be text, and only the Inspector has it`);
   panel.rows.forEach((row, index) => {
     const line = `${where}panel.rows[${index}]`;
     const kind = Object.keys(PANEL_ROWS).find((key) => row?.[key] !== undefined);
     if (!kind) return problems.push(`${line} must have one of: ${Object.keys(PANEL_ROWS).join(", ")}`);
     for (const key of Object.keys(row)) if (![kind, "point", ...PANEL_ROWS[kind]].includes(key)) problems.push(`${line} has ${kind} and also ${key}`);
-    for (const key of ["header", "button", "label", "name", "menu", "number"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
-    // A field for an object or a bone can be empty.
-    for (const key of ["object", "bone"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
-    for (const key of ["more", "inside", "closed"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    for (const key of INSPECTOR_KEYS) if (row[key] !== undefined && !inspector) problems.push(`${line}.${key} is only in the Inspector`);
+    for (const key of ["header", "button", "label", "name", "menu", "number", "is", "item"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
+    // These fields can be empty.
+    for (const key of ["object", "bone", "typed"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
+    for (const key of ["more", "inside", "closed", "list", "chosen", "plus"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    if (row.xyz !== undefined && !(Array.isArray(row.xyz) && row.xyz.length === 3 && row.xyz.every(isText))) problems.push(`${line}.xyz must be three numbers, each as text`);
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
-    // The title of a modifier or a constraint has small buttons in it. Another title has only its box.
-    const small = kind === "header" && !row.inside && panel.tab !== "Bone";
-    const points = kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined ? [true] : small ? ["menu", "cage"] : [];
+    // The title of a modifier or a constraint has small buttons in it. Another title has only its box. In Unity a click on a title opens it.
+    const small = kind === "header" && !row.inside && ["Modifiers", "Bone Constraints"].includes(panel.tab);
+    const points = kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined || (inspector && !row.list) ? [true] : small ? ["menu", "cage"] : [];
     if (row.point !== undefined && !points.includes(row.point)) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
     if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);
   });
   if (!panel.point && !panel.rows.some((row) => row?.point)) problems.push(`${where}panel points at nothing`);
+  return problems;
+}
+
+/** The problems in what the UV Editor shows. `validateLessonBuild` checks that the build has the map and the image. */
+function uvProblems(uv, where) {
+  if (uv === undefined) return [];
+  if (uv === null || typeof uv !== "object" || Array.isArray(uv)) return [`${where}uv must be an object, empty for an empty UV Editor`];
+  const problems = [];
+  for (const key of ["map", "image"]) if (uv[key] !== undefined && !isShapeName(uv[key])) problems.push(`${where}uv.${key} must be a name made of a-z, 0-9 and _`);
+  if (uv.stretch !== undefined && (uv.stretch !== true || uv.map === undefined)) problems.push(`${where}uv.stretch must be true, together with a map, or left out`);
+  for (const key of Object.keys(uv)) if (!["map", "image", "stretch"].includes(key)) problems.push(`${where}uv has a ${key}, which the UV Editor does not show`);
+  return problems;
+}
+
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const FRAME_FIELDS = ["frame", "start", "end"];
+/** The problems in the picture of the Timeline or the Graph Editor under the model. */
+function timelineProblems({ timeline: picture, clip, graph }, where) {
+  const at = `${where}timeline`;
+  if (!isObject(picture)) return [`${at} must be an object`];
+  const problems = [];
+  const diamonds = ({ keys = [], selected = [], holds = [] }, line) => {
+    const inOrder = Array.isArray(keys) && keys.every((frame, i) => Number.isInteger(frame) && (i === 0 || frame > keys[i - 1]));
+    if (!inOrder) return problems.push(`${line}.keys must be whole frames in order`);
+    if (!Array.isArray(selected) || !selected.every((frame) => keys.includes(frame))) problems.push(`${line}.selected must be some of its keys`);
+    if (!Array.isArray(holds) || !holds.every((hold) => Array.isArray(hold) && hold.length === 2 && keys.includes(hold[0]) && keys[keys.indexOf(hold[0]) + 1] === hold[1])) problems.push(`${line}.holds must each go from a key to the next one`);
+  };
+  if (!Array.isArray(picture.keys)) problems.push(`${at}.keys must be a list`);
+  diamonds(picture, at);
+  if (graph) {
+    if (FRAME_FIELDS.some((key) => picture[key] !== undefined)) problems.push(`${at}: the Graph Editor has no fields for the frames`);
+    if (!picture.rows) problems.push(`${at}.rows is missing, and the Graph Editor has its list at the left`);
+  } else {
+    if (!(Number.isInteger(picture.start) && Number.isInteger(picture.end) && picture.start < picture.end)) problems.push(`${at} needs a start and an end after it`);
+    if (clip === undefined ? !Number.isInteger(picture.frame) : picture.frame !== undefined) problems.push(`${at}.frame must be a whole frame, and with a clip it must be left out`);
+  }
+  if (picture.rows !== undefined && !(Array.isArray(picture.rows) && picture.rows.length > 0)) problems.push(`${at}.rows must be a list of lines, or left out`);
+  else
+    picture.rows?.forEach((row, index) => {
+      const line = `${at}.rows[${index}]`;
+      if (!isText(row?.name) || !Number.isInteger(row.depth) || row.depth < 0) return problems.push(`${line} needs a name and a depth`);
+      if ((row.axis === undefined) !== (typeof row.open === "boolean") || !["x", "y", "z", undefined].includes(row.axis)) problems.push(`${line} needs an axis, or open as true or false`);
+      if (![undefined, "arrow", "name"].includes(row.point) || (row.point === "arrow" && row.axis)) problems.push(`${line}.point must be its arrow, if it has one, or its name`);
+      diamonds(row, line);
+    });
+  const spots = [...(graph ? [] : ["start", "end", "frame", "playhead", "view"]), ...(Array.isArray(picture.keys) ? picture.keys : [])];
+  if (picture.point !== undefined && !(Array.isArray(picture.point) && picture.point.every((spot) => spots.includes(spot)))) problems.push(`${at}.point is not in the picture`);
   return problems;
 }
 
@@ -172,6 +277,7 @@ function makeProblems(make) {
     if (action?.seconds !== undefined && !(Number.isFinite(action.seconds) && action.seconds > 0)) {
       problems.push(`${where}seconds must be a number above 0`);
     }
+    problems.push(...uvProblems(action?.uv, where));
   });
   if (make.filter((action) => action?.main === true).length !== 1) {
     problems.push("make must have exactly one action with main: true");
@@ -229,6 +335,7 @@ export function validateLesson(lesson) {
     requireText(render, `${where}.`, ["label"]);
   };
   optionalRender(lesson.goal?.render, "goal.render");
+  problems.push(...uvProblems(lesson.goal?.uv, "goal."));
   optionalRender(lesson.exerciseRender, "exerciseRender");
   if (lesson.starter !== undefined && !isFileName(lesson.starter, ".blend")) {
     problems.push("starter must be a .blend file name");
@@ -264,7 +371,11 @@ export function validateLesson(lesson) {
     optionalRender(step?.render, `${where}render`);
     if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
     if (step?.nodes !== undefined) problems.push(...nodeProblems(step.nodes, where));
+    if (step?.animator !== undefined) problems.push(...animatorProblems(step, where));
     if (step?.panel !== undefined) problems.push(...panelProblems(step.panel, where));
+    problems.push(...uvProblems(step?.uv, where));
+    if (step?.seconds !== undefined && !(Number.isFinite(step.seconds) && step.seconds > 0)) problems.push(`${where}seconds must be a number above 0`);
+    if (step?.timeline !== undefined) problems.push(...timelineProblems(step, where));
     optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
@@ -424,7 +535,6 @@ function paintProblem(paint) {
  * `parseBuild` in web/src/lib/build.ts checks the same rules in the browser.
  */
 export function validateBuild(build) {
-  const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
   if (!isObject(build)) return ["build must be a JSON object"];
   const problems = [];
   if (build.v !== 1) problems.push("v must be 1");
@@ -790,7 +900,30 @@ export function validateLessonBuild(lesson, build) {
     else if (graph && !clip.curves) problems.push(`${where} is ${JSON.stringify(name)}, which has no curves for a graph`);
   };
 
+  /** The UV Editor belongs to Edit Mode and Object Mode, and takes its map and its picture from the build. */
+  const requireUv = (uv, mode, where) => {
+    if (uv === undefined) return;
+    if (!["object", "edit"].includes(mode)) problems.push(`${where}uv has no meaning in ${MODE_NAMES[mode]}`);
+    for (const [key, kind] of [["map", "uvs"], ["image", "images"]]) {
+      if (uv[key] !== undefined && !Object.hasOwn(build[kind] ?? {}, uv[key])) problems.push(`${where}uv.${key} names ${JSON.stringify(uv[key])}, which the ${kind} of build.json do not have`);
+    }
+  };
+
+  /** While a clip plays, its playhead runs over the picture of the Timeline, so both must have the same frames. */
+  const requireSameFrames = ({ timeline, clip: name, graph }, where) => {
+    const clip = Object.hasOwn(build.clips ?? {}, name) ? build.clips[name] : null;
+    if (!timeline || !clip) return;
+    const [first, last] = [clip.frames[0][0], clip.frames.at(-1)[0]];
+    if (!graph && (timeline.start !== first || timeline.end !== (clip.end ?? last))) problems.push(`${where}timeline goes from ${timeline.start} to ${timeline.end}, and its clip from ${first} to ${clip.end ?? last}`);
+    if (!graph) return;
+    const drawn = clip.curves?.map(({ label }) => label) ?? [];
+    const shown = timeline.rows.filter((row) => row.axis && !row.hidden).map(({ name: label }) => label);
+    const missing = shown.filter((label) => !drawn.includes(label));
+    if (missing.length > 0) problems.push(`${where}timeline shows ${missing.join(", ")}, and its clip has no such curve`);
+  };
+
   requireShape(lesson.goal.model, "goal.model");
+  requireUv(lesson.goal.uv, "object", "goal.");
   requireClip(lesson.goal.clip, lesson.goal.model, "goal.clip", lesson.goal.graph);
   requireClip(lesson.exerciseClip, lesson.exerciseModel, "exerciseClip");
   if (lesson.exerciseModel !== undefined) requireShape(lesson.exerciseModel, "exerciseModel");
@@ -798,9 +931,11 @@ export function validateLessonBuild(lesson, build) {
     const where = `step "${step.id}": `;
     requireShape(step.model, `${where}model`);
     requireClip(step.clip, step.model, `${where}clip`, step.graph);
+    requireSameFrames(step, where);
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
     requireInwards(step.inwards, where, false);
+    requireUv(step.uv, step.mode, where);
     if (step.selectMode !== undefined && ["object", ...BARE_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
     if (step.mode === "edit") requireEdited(step, where, "");
@@ -854,6 +989,7 @@ export function validateLessonBuild(lesson, build) {
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
       requireCloseup(action.closeup, `${where}make[${index}].`, true);
       requireInwards(action.inwards, `${where}make[${index}].`, true);
+      requireUv(action.uv, mode, `${where}make[${index}].`);
       if (mode === "edit") requireEdited(action, `${where}make[${index}]`, ".");
       if (!["object", "edit"].includes(mode) && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in ${MODE_NAMES[mode]}`);
       if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");

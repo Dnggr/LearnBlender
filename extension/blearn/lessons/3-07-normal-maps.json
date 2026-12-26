@@ -516,7 +516,8 @@
       "model": "done",
       "mode": "edit",
       "select": [],
-      "active": "door_low"
+      "active": "door_low",
+      "uv": { "map": "map", "image": "door" }
     },
     {
       "id": "s31",
@@ -526,7 +527,8 @@
       "model": "done",
       "mode": "edit",
       "select": [],
-      "active": "door_low"
+      "active": "door_low",
+      "uv": { "map": "map", "image": "door" }
     },
     {
       "id": "s32",

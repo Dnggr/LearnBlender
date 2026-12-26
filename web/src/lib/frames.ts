@@ -1,5 +1,5 @@
 import { modelForStep } from "./hotspots";
-import type { Lesson } from "./lessons";
+import type { Lesson, UvPicture } from "./lessons";
 
 /** "unity" is no mode of Blender: the learner works in Unity, and the picture is what they see there. */
 export type Mode = "object" | "edit" | "paint" | "sculpt" | "pose" | "weight" | "unity";
@@ -38,6 +38,8 @@ export interface Frame {
   graph?: true;
   /** the bones of a rig are hidden: the goal, the exercise and a step in Unity show the model as a player sees it */
   noBones?: true;
+  /** what the UV Editor shows, when it is open */
+  uv?: UvPicture;
 }
 
 /** What of a frame says where the camera is. */
@@ -53,7 +55,7 @@ export const sameShot = (a: Shot, b: Shot): boolean =>
 /** What the viewer shows for a step. A null step is the finished model. */
 export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
   const step = lesson.steps.find((s) => s.id === stepId);
-  const { clip, graph } = stepId === null ? lesson.goal : (step ?? {});
+  const { clip, graph, uv } = stepId === null ? lesson.goal : (step ?? {});
   return {
     model: modelForStep(lesson, stepId),
     mode: step?.mode ?? "object",
@@ -68,6 +70,7 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     ...(clip && { clip }),
     ...(clip && graph && { graph }),
     ...(((clip && stepId === null) || step?.mode === "unity") && { noBones: true as const }),
+    ...(uv && { uv }),
   };
 }
 
@@ -78,9 +81,12 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
  */
 const shownSelectMode = ({ selectMode }: Frame) => (selectMode === "edge" ? "face" : selectMode);
 
-/** Whether two frames give the same picture of the model. The view does not count: that is only the camera. */
+/** Whether the UV Editor shows the same in two frames. One that opens or closes is another workspace, not a change to show. */
+const sameUv = (a: UvPicture | undefined, b: UvPicture | undefined) => !a || !b || (a.map === b.map && a.image === b.image && a.stretch === b.stretch);
+
+/** Whether two frames give the same picture of the model and of its UV map. The view does not count: that is only the camera. */
 export const looksSame = (a: Frame, b: Frame): boolean =>
-  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join() && a.active === b.active && (a.inwards ?? []).join() === (b.inwards ?? []).join();
+  a.model === b.model && a.mode === b.mode && shownSelectMode(a) === shownSelectMode(b) && a.select.join() === b.select.join() && a.active === b.active && (a.inwards ?? []).join() === (b.inwards ?? []).join() && sameUv(a.uv, b.uv);
 
 /**
  * The shape that a step shows in dashes over its own: the goal, as what is left to make. Once the last step with the goal

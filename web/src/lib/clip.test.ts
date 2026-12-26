@@ -21,10 +21,9 @@ describe("a clip", () => {
   });
 
   it("has numbers that are easy to read", () => {
-    const long = (last: number): Clip => ({ frames: [[1, "low"], [last, "high"]], keys: [1] });
-    expect(frameNumbers(long(9))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(frameNumbers(long(48))).toEqual([5, 10, 15, 20, 25, 30, 35, 40, 45]);
-    expect(frameNumbers(long(120))).toEqual([20, 40, 60, 80, 100, 120]);
+    expect(frameNumbers(1, 9)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(frameNumbers(1, 48)).toEqual([5, 10, 15, 20, 25, 30, 35, 40, 45]);
+    expect(frameNumbers(1, 120)).toEqual([20, 40, 60, 80, 100, 120]);
   });
 
   it("has room for its handles in the graph", () => {

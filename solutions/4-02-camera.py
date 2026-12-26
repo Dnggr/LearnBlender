@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "4-02-camera"
@@ -49,6 +50,17 @@ def shot(location=PLACE, rotation=TURN, lens=50.0, size=WIDE, f_stop=None):
     return camera
 
 
+def new_camera(location=(0, 0, 0)):
+    """Add > Camera as in the window: the new camera looks in the direction of the view, which is that of a new file here."""
+    no_camera()
+    with facts.in_viewport():
+        bpy.ops.object.camera_add()
+    camera = bpy.context.object
+    camera.location = location
+    bpy.context.view_layer.update()
+    return camera
+
+
 def hero():
     return shot(**HERO, size=HIGH, f_stop=HERO_F_STOP)
 
@@ -62,8 +74,8 @@ def no_camera():
 
 STAGES = {
     "start": no_camera,
-    "new": lambda: shot((0, 0, 0), (0, 0, 0)),
-    "placed": lambda: shot(rotation=(0, 0, 0)),
+    "new": new_camera,
+    "placed": lambda: new_camera(PLACE),
     "aimed": shot,
     "short_lens": lambda: shot(lens=FAR),
     "long_lens": lambda: shot(lens=LONG),
@@ -146,6 +158,32 @@ def prove_checks(lesson):
     return proofs
 
 
+def prove_panels(lesson) -> str:
+    """The Properties editor in the steps is what Blender has after them."""
+
+    def tall(thirds=False, focus=False, f_stop=None):
+        def scene():
+            camera = shot(lens=LONG, size=HIGH, f_stop=f_stop)
+            facts.click(camera)
+            camera.data.show_composition_thirds = thirds
+            if focus:
+                camera.data.dof.use_dof, camera.data.dof.focus_object = True, bpy.data.objects["Brazier"]
+
+        return scene
+
+    return panels.assert_panels(
+        lesson,
+        {
+            "s8": lambda: facts.click(shot(lens=FAR)),
+            "s9": lambda: facts.click(shot(lens=LONG)),
+            "s10": tall(),
+            "s11": tall(thirds=True),
+            "s12": tall(focus=True),
+            "s13": tall(f_stop=F_STOP),
+        },
+    )
+
+
 def prove_facts():
     keys = facts.Keys()
     proofs = [
@@ -168,15 +206,25 @@ def prove_facts():
         proofs.append(facts.expect(what, piece in code, True))
     code = (facts.SCRIPTS / "startup/bl_ui/space_view3d.py").read_text()
     proofs.append(facts.expect("View tab: Lock, Camera to View", 'col.prop(view, "lock_camera", text="Camera to View")' in code, True))
-    # The first camera of a scene does not render yet. Numpad 0 makes it the one that does.
-    starter()
-    bpy.ops.object.camera_add()
-    added = bpy.context.object
-    proofs.append(facts.expect("a new camera", (added.name, tuple(added.location), tuple(added.rotation_euler), added.data.lens), ("Camera", (0, 0, 0), (0, 0, 0), 50)))
-    proofs.append(facts.expect("the camera of the scene after Add", bpy.context.scene.camera, None))
+    # Add needs the 3D view here. Without it, a new camera looks straight down and is not the active one.
+    added = new_camera()
+    proofs.append(facts.expect("a new camera", (added.name, tuple(added.location), added.data.lens), ("Camera", (0, 0, 0), 50)))
+    proofs.append(facts.expect("the first camera is the active one at once", bpy.context.scene.camera == added, True))
+    turned = [[round(math.degrees(angle)) for angle in added.rotation_euler]]
     with facts.in_viewport():
-        bpy.ops.view3d.view_camera()
-    proofs.append(facts.expect("and after Numpad 0", bpy.context.scene.camera, added))
+        view = bpy.context.region_data
+        seen = [[round(math.degrees(angle)) for angle in view.view_rotation.to_euler()]]
+        bpy.ops.view3d.view_axis(type="FRONT")
+        bpy.ops.object.camera_add()
+        turned.append([round(math.degrees(angle)) for angle in bpy.context.object.rotation_euler])
+        seen.append([round(math.degrees(angle)) for angle in view.view_rotation.to_euler()])
+        proofs.append(facts.expect("a new camera is turned like the view of a new file, and like the front view", turned, seen))
+        proofs.append(facts.expect("and stays it after a second one", bpy.context.scene.camera == added, True))
+        kinds = []
+        for _press in range(2):
+            bpy.ops.view3d.view_camera()
+            kinds.append(view.view_perspective == "CAMERA")
+        proofs.append(facts.expect("Numpad 0 goes into the camera, and again out of it", kinds, [True, False]))
     proofs.append(facts.expect("F-Stop of a new camera", round(added.data.dof.aperture_fstop, 3), 2.8))
     return proofs
 
@@ -187,6 +235,6 @@ studio.write_lesson_files(
     lambda path: studio.export_studio(
         path, STAGES, {"key": "Key", "fill": "Fill", "rim": "Rim"}, PAINTS, extra={"crate": "Crate", "small_crate": "Small Crate"}
     ),
-    lambda lesson: [assert_text(lesson), *prove_checks(lesson), *prove_facts()],
+    lambda lesson: [assert_text(lesson), *prove_checks(lesson), prove_panels(lesson), *prove_facts()],
     RENDERS,
 )

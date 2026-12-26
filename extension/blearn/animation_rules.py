@@ -5,6 +5,8 @@ Everything is read from the curves of an action. The scene stays on the frame wh
 
 import math
 
+from mathutils import Euler, Quaternion
+
 from . import rules
 from .rules import OK, Result
 
@@ -15,13 +17,17 @@ FRAME_SLACK = 0.01
 # How far the first and the last frame of a loop may differ: meters, and radians.
 SAME = 0.005
 FULL_TURN = 2 * math.pi
+# The channels a rotation can be in, each with its values for no rotation.
+ROTATIONS = {"rotation_quaternion": (1, 0, 0, 0), "rotation_euler": (0, 0, 0), "rotation_axis_angle": (0, 0, 1, 0)}
 
 
 class _Animation:
     """An action as one object plays it."""
 
-    def __init__(self, action, slot):
+    def __init__(self, action, slot, obj):
         self.name = action.name
+        # In which order a bone with three angles takes them.
+        self.orders = {bone.name: bone.rotation_mode for bone in obj.pose.bones if len(bone.rotation_mode) == 3} if obj.pose else {}
         bags = (strip.channelbag(slot) for layer in action.layers for strip in layer.strips if strip.type == "KEYFRAME")
         self.curves = [curve for bag in bags if bag for curve in bag.fcurves if len(curve.keyframe_points)]
 
@@ -59,7 +65,7 @@ def _animation(context, name: str, action: str | None = None) -> tuple[_Animatio
             has = f". There is {_listed(others)}" if others else ""
             return None, (False, f'There is no action named "{action}"{has}')
     slot = _slot_for(found, obj)
-    animation = _Animation(found, slot) if slot else None
+    animation = _Animation(found, slot, obj) if slot else None
     if animation is None or not animation.curves:
         return None, (False, f'"{name}" has no keyframes yet' if action is None else f'"{action}" has no keyframes of "{name}"')
     return animation, None
@@ -190,9 +196,11 @@ def travels(context, object: str, frames: list[int], least: float, action: str |
         return problem
     curves = [curve for axis in AXES if (curve := animation.curve("location", axis, bone))]
     found = math.hypot(*(curve.evaluate(frames[1]) - curve.evaluate(frames[0]) for curve in curves))
-    if found >= least - SAME:
+    if found >= least - min(SAME, least / 10):
         return OK
-    return False, f'"{bone or object}" is moved by {found:.2f} m from frame {frames[0]} to {frames[1]}, needs {least:g} m or more'
+    # A short way in centimeters, because 0.01 m can be half a centimeter or more than one.
+    found, needed = (f"{found * 100:.1f} cm", f"{least * 100:g} cm") if least < 0.1 else (f"{found:.2f} m", f"{least:g} m")
+    return False, f'"{bone or object}" is moved by {found} from frame {frames[0]} to {frames[1]}, needs {needed} or more'
 
 
 def spins_evenly(context, object: str, frames: list[int], turns: float, action: str | None = None) -> Result:
@@ -242,14 +250,34 @@ def squash(context, object: str, frame: int, at_most: float | None = None, at_le
     curves = [animation.curve("scale", axis) for axis in AXES]
     if not any(curves):
         return False, f'"{object}" has no Scale keyframes'
-    x, y, z = (curve.evaluate(frame) if curve else 1 for curve in curves)
+    # A channel without keyframes keeps what the object has.
+    still = context.scene.objects[object].scale
+    start = _frames([curve for curve in curves if curve])[0]
+    first, now = ([curve.evaluate(at) if curve else still[axis] for axis, curve in enumerate(curves)] for at in (start, frame))
+    problem = _not_squashed(now, f"at frame {frame}", at_most, at_least)
+    if problem is None or min(abs(size) for size in first) < 1e-3 or max(abs(size - 1) for size in first) < SAME:
+        return problem or OK
+    # Its scale was never applied, so its real size is not 1. The first keyframe shows it.
+    share = [size / own for size, own in zip(now, first)]
+    if _not_squashed(share, "", at_most, at_least) is None:
+        return OK
+    if (at_most is not None and share[2] > at_most + SAME) or (at_least is not None and share[2] < at_least - SAME):
+        needed = f"{at_most:g} or less" if at_most is not None and share[2] > at_most else f"{at_least:g} or more"
+        return False, f"It is {share[2]:.2f} times as high at frame {frame} as at frame {start:g}, needs {needed}"
+    way = "larger" if math.prod(share) > 1 else "smaller"
+    return False, f"At frame {frame} it is {way} than at frame {start:g}, because Scale X and Y are {now[0]:.2f} and {now[1]:.2f}"
+
+
+def _not_squashed(scale: list, when: str, at_most: float | None, at_least: float | None) -> Result | None:
+    """What is wrong with a scale that must be low or high and keep the size of the whole, or None."""
+    x, y, z = scale
     if at_most is not None and z > at_most + SAME:
-        return False, f"Scale Z is {z:.2f} at frame {frame}, needs {at_most:g} or less"
+        return False, f"Scale Z is {z:.2f} {when}, needs {at_most:g} or less"
     if at_least is not None and z < at_least - SAME:
-        return False, f"Scale Z is {z:.2f} at frame {frame}, needs {at_least:g} or more"
+        return False, f"Scale Z is {z:.2f} {when}, needs {at_least:g} or more"
     if not 0.8 <= x * y * z <= 1.25:
-        return False, f"At frame {frame} it is {'larger' if x * y * z > 1 else 'smaller'} than before, because Scale X and Y are {x:.2f} and {y:.2f}"
-    return OK
+        return False, f"A{when[1:]} it is {'larger' if x * y * z > 1 else 'smaller'} than before, because Scale X and Y are {x:.2f} and {y:.2f}"
+    return None
 
 
 def jump(context, object: str, frames: list[int], least: float, action: str | None = None) -> Result:
@@ -360,11 +388,17 @@ def stride(context, object: str, front: str, back: str, frame: int, least: float
 def _pose_at(animation: _Animation, bone: str, frame: int) -> tuple[list, list]:
     """The location and the rotation of a bone at a frame, both in its own axes."""
     location = [curve.evaluate(frame) if (curve := animation.curve("location", axis, bone)) else 0 for axis in AXES]
-    path = f'pose.bones["{bone}"].rotation_quaternion'
-    curves = {curve.array_index: curve for curve in animation.of(bone) if curve.data_path == path}
-    turn = [curves[index].evaluate(frame) if index in curves else float(index == 0) for index in range(4)]
-    length = math.sqrt(sum(value * value for value in turn)) or 1
-    return location, [value / length for value in turn]
+    turns = {channel: {curve.array_index: curve.evaluate(frame) for curve in animation.of(bone) if curve.data_path.endswith(f"].{channel}")} for channel in ROTATIONS}
+    # A bone turns with four numbers, unless its Rotation Mode was changed.
+    channel = next((channel for channel, values in turns.items() if values), "rotation_quaternion")
+    values = [turns[channel].get(index, start) for index, start in enumerate(ROTATIONS[channel])]
+    if channel == "rotation_euler":
+        turn = Euler(values, animation.orders.get(bone, "XYZ")).to_quaternion()
+    elif channel == "rotation_axis_angle":
+        turn = Quaternion(values[1:], values[0])
+    else:
+        turn = Quaternion(values).normalized()
+    return location, list(turn)
 
 
 def mirrored(context, object: str, frames: list[int], action: str | None = None) -> Result:

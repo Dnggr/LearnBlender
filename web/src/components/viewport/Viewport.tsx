@@ -6,16 +6,17 @@ import { canShow } from "@/lib/canShow";
 import { shapesAt } from "@/lib/clip";
 import type { Frame, Mode } from "@/lib/frames";
 import { nearestHotspot, type Vec3 } from "@/lib/hotspots";
-import type { Hotspot } from "@/lib/lessons";
+import type { Layout } from "@/lib/keyframes";
+import type { Hotspot, TimelinePicture } from "@/lib/lessons";
 import { spread } from "@/lib/spread";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import { Icon } from "../ui";
 import { anchorOf, placeOfAnchor } from "./anchor";
-import ClipBar from "./ClipBar";
 import { markLook } from "./markLook";
 import ModeLabel from "./ModeLabel";
 import type { Look } from "./model";
 import { createStage, type Stage } from "./stage";
+import TimeStrip from "./TimeStrip";
 import { useClip } from "./useClip";
 import type { Player } from "./usePlayer";
 
@@ -49,8 +50,12 @@ interface ViewportProps {
    * place of `frame`, and the dots are hidden: not seen, not tapped and not reached with Tab.
    */
   playback?: { timeline: Timeline; player: Player; of: "part" | "step" } | null;
-  /** says whether there is a picture; must be constant */
-  onReady?(ready: boolean): void;
+  /** The editor under the model: what it shows in this step, and what its pictures have in common in the lesson. Without it a clip has only the player. */
+  strip?: { picture?: TimelinePicture; layout: Layout; graph: boolean; hidden: boolean } | null;
+  /** another editor stands under the model, so a clip has no bar there, only a button on the picture */
+  noBar?: boolean;
+  /** gives the build when there is a picture, and null while there is none; must be constant */
+  onReady?(build: Build | null): void;
   /** describes the picture for screen readers */
   label: string;
   /** the number on each dot, by hotspot id; without it dots count from 1 */
@@ -100,6 +105,8 @@ export default function Viewport({
   onSelect,
   onTap,
   playback = null,
+  strip = null,
+  noBar = false,
   onReady,
   label,
   numbers,
@@ -286,7 +293,7 @@ export default function Viewport({
   }, [build, repeated, attempt]);
 
   const ready = status === "ready";
-  useEffect(() => onReady?.(ready), [onReady, ready]);
+  useEffect(() => onReady?.(ready ? build : null), [onReady, ready, build]);
 
   const resetView = () => {
     stage.current?.look(frame);
@@ -333,6 +340,11 @@ export default function Viewport({
             <ModeLabel mode={mode} />
           </p>
         )}
+        {ready && noBar && clipPlayer && (
+          <button type="button" onClick={clipPlayer.playing ? clipPlayer.pause : clipPlayer.play} aria-label={clipPlayer.playing ? "Pause the animation" : "Play the animation"} className="absolute bottom-0 left-1/2 z-20 grid h-11 w-12 -translate-x-1/2 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
+            {clipPlayer.playing ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
+          </button>
+        )}
         {ready && turned && (
           <button type="button" onClick={resetView} aria-label="Reset the view" className="absolute right-1 bottom-0 z-20 grid size-11 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
             <Icon.Rotate aria-hidden />
@@ -362,8 +374,8 @@ export default function Viewport({
         )}
         {children}
       </div>
-      {/* While another animation plays the bar keeps its room, so the model keeps its size. */}
-      {clip && (clipPlayer ? <ClipBar key={place} clip={clip} player={clipPlayer} graph={frame.graph === true} /> : <div className={frame.graph ? "h-[calc(7rem+49px)] shrink-0 bg-head lg:h-[calc(9rem+49px)]" : "h-[49px] shrink-0 bg-head"} />)}
+      {/* While another animation plays it keeps its room, so the model keeps its size. */}
+      {(strip || clip) && !noBar && <TimeStrip key={place} picture={strip?.picture} clip={clip} player={clipPlayer} graph={strip?.graph ?? frame.graph === true} layout={strip?.layout ?? null} hidden={strip?.hidden ?? false} />}
     </div>
   );
 }

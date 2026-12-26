@@ -11,6 +11,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import animator  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import shipping  # noqa: E402
@@ -44,7 +45,7 @@ def scale_applied():
 
 
 def origin_below():
-    """Step 3 and 4, with the operators of the keys: the cursor to the underside, and the origin to the cursor."""
+    """Steps 4 to 6, with the operators of the keys: the cursor to the underside, and the origin to the cursor."""
     obj = scale_applied()
     low = min(vert.co.z for vert in obj.data.vertices)
     bpy.ops.object.mode_set(mode="EDIT")
@@ -114,7 +115,7 @@ def prove_checks(lesson):
     good, bad = proofs.good, proofs.bad
     inside = ("The file holds", "The file is up to date")
     steps = {step["id"]: step for step in lesson["steps"]}
-    for number, make in (("s2", scale_applied), ("s4", origin_below), ("s5", ready)):
+    for number, make in (("s2", scale_applied), ("s3", scale_applied), ("s6", origin_below), ("s7", ready)):
         common.reset_scene()
         make()
         print(" ", common.assert_objects_selected(steps[number], {"brazier": "Brazier", "crate": "Test Crate"}, f"step {number}"))
@@ -151,12 +152,19 @@ def prove_checks(lesson):
     return proofs
 
 
-def prove_facts(_lesson):
+def prove_facts(lesson):
     keys = facts.Keys()
     common.reset_scene()
+    obj = scale_applied()
+    low = min(vert.co.z for vert in obj.data.vertices)
+    under = [face for face in obj.data.polygons if face.normal.z < -0.9 and abs(face.center.z - low) < 1e-4]
     export_menu = facts.menu_rows("TOPBAR_MT_file_export")
     return [
+        animator.assert_transforms(lesson),
         facts.expect("the export menu has FBX", "FBX (.fbx)" in export_menu, True),
+        facts.expect("how many faces the underside has", len(under), 3),
+        facts.expect("3 and Ctrl + Numpad 7", [keys.on("Mesh", "THREE"), keys.on("3D View", "NUMPAD_7", ctrl=True)], [["mesh.select_mode"], ["view3d.view_axis"]]),
+        facts.expect("View > Viewpoint", "Bottom" in facts.menu_rows("VIEW3D_MT_view_viewpoint"), True),
         facts.expect("the snap menu", "Cursor to Selected" in facts.menu_rows("VIEW3D_MT_snap"), True),
         facts.expect("Object > Clear", "Location" in facts.menu_rows("VIEW3D_MT_object_clear"), True),
         facts.expect("Alt + G and Ctrl + A", [keys.on("Object Mode", "G", alt=True), keys.on("Object Mode", "A", ctrl=True)], [["object.location_clear"], ["VIEW3D_MT_object_apply"]]),

@@ -114,10 +114,11 @@ def prove_checks(lesson):
     return proofs
 
 
-def prove_facts(_lesson):
+def prove_facts(lesson):
     settings = bpy.ops.export_scene.fbx.get_rna_type().properties
     names = ("object_types", "use_armature_deform_only", "add_leaf_bones", "bake_anim_use_all_actions", "bake_space_transform")
     lines = [
+        facts.expect("the panel Animation in the Object tab is closed at first", (bpy.types.OBJECT_PT_animation.bl_label, "DEFAULT_CLOSED" in bpy.types.OBJECT_PT_animation.bl_options), ("Animation", True)),
         facts.expect("the settings", [settings[name].name for name in names], ["Object Types", "Only Deform Bones", "Add Leaf Bones", "All Actions", "Apply Transform"]),
         facts.expect("their first values", [settings[name].default for name in names[1:]], [False, True, True, False]),
     ]
@@ -129,6 +130,10 @@ def prove_facts(_lesson):
         path = str(Path(bpy.data.filepath).parent / FILE)
         found = fbx_rules._File(path)
         lines.append(facts.expect("the clips in the file, in seconds", {name: round(seconds, 2) for name, seconds in sorted(found.clips.items())}, {"Rig|Attack": 1.33, "Rig|Hit": 0.62, "Rig|Idle": 2.0, "Rig|Walk": 1.0}))
+        for step in lesson["steps"]:
+            listed = [row["item"] for row in step.get("panel", {}).get("rows", []) if "item" in row]
+            if listed:
+                lines.append(facts.expect(f"the clips in the Inspector of step {step['id']}", listed, sorted(found.clips)))
         small = len(found.bones)
         ship(FILE, apply_scale_options="FBX_SCALE_ALL")
         lines.append(facts.expect("bones with the right settings, and with the first ones", (small, len(fbx_rules._File(path).bones)), (20, 35)))

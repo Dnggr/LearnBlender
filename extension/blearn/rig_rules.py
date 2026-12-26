@@ -6,6 +6,7 @@ of the armature the new bones are only in `edit_bones`, so they are read from th
 
 import math
 
+import bmesh
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -13,13 +14,21 @@ from . import rules
 from .rules import OK, Result
 
 
+# What Blender makes of a typed number is a little off: 10 degrees become 9.9999.
+DEGREES_OFF, METERS_OFF = 0.1, 1e-4
+
+
 class _Bone:
-    """A bone in its rest pose, with its two ends in the world."""
+    """A bone in its rest pose, with its two ends in the world, and `root` as the armature sees it."""
 
     def __init__(self, obj, bone, head, tail):
         self.name = bone.name
         self.parent = bone.parent.name if bone.parent else None
+        self.root = head.copy()
         self.head, self.tail = obj.matrix_world @ head, obj.matrix_world @ tail
+        # The same two ends when the armature stands in the middle and is not turned.
+        size = obj.matrix_world.to_scale()
+        self.own_head, self.own_tail = head * size, tail * size
         self.deforms = bone.use_deform
 
 
@@ -30,7 +39,13 @@ def _bones(context, name: str) -> tuple[dict, Result | None]:
         return {}, rules.object_exists(context, name)
     if obj.type != "ARMATURE":
         return {}, (False, f'"{name}" is not an armature')
-    if obj.mode == "EDIT":
+    problem = rules.no_place(obj)
+    if problem:
+        return {}, (False, problem)
+    if min(abs(size) for size in obj.matrix_world.to_scale()) < 1e-6:
+        return {}, (False, f'The scale of "{name}" is 0, so it has no size. Press Alt + S in Object Mode')
+    # Ask the armature and not the object: a linked duplicate may be the one in Edit Mode.
+    if obj.data.is_editmode:
         found = {bone.name: _Bone(obj, bone, bone.head, bone.tail) for bone in obj.data.edit_bones}
     else:
         found = {bone.name: _Bone(obj, bone, bone.head_local, bone.tail_local) for bone in obj.data.bones}
@@ -67,6 +82,17 @@ def bones_exist(context, rig: str, bones: list[str]) -> Result:
     return False, detail
 
 
+def _bones_with_a_pose(context, rig: str, bones: list[str]) -> Result:
+    """Like `bones_exist`, for the rules that look at the pose. A bone that was just made in Edit Mode has none yet."""
+    problem = bones_exist(context, rig, bones)
+    if not problem[0]:
+        return problem
+    new = [bone for bone in bones if bone not in context.scene.objects[rig].pose.bones]
+    if not new:
+        return OK
+    return False, f"{_listed(new)} {'is' if len(new) == 1 else 'are'} new. Press Tab to leave Edit Mode, then check again"
+
+
 def bone_parents(context, rig: str, parents: dict[str, str]) -> Result:
     """Each bone in `parents` must hang on the bone it names."""
     found, problem = _bones(context, rig)
@@ -85,7 +111,7 @@ def bone_parents(context, rig: str, parents: dict[str, str]) -> Result:
 
 
 def bones_mirrored(context, rig: str, tolerance: float = 0.01) -> Result:
-    """Each bone with .L at the end of its name must have one with .R that is its mirror image, left and right of X 0."""
+    """Each bone with .L at the end of its name must have one with .R that is its mirror image, left and right of the middle."""
     found, problem = _bones(context, rig)
     if problem:
         return problem
@@ -96,16 +122,24 @@ def bones_mirrored(context, rig: str, tolerance: float = 0.01) -> Result:
     alone = [bone.name for bone in sided if bone.name[:-2] + ends[bone.name[-2:]] not in found]
     if alone:
         return False, f"{_listed(alone)} {'has' if len(alone) == 1 else 'have'} no partner on the other side"
+    # Symmetrize has its mirror in the armature, so a rig that was moved aside is as good as one in the middle.
+    problem = _not_mirrored(sided, found, "head", "tail", tolerance)
+    return OK if problem is None or _not_mirrored(sided, found, "own_head", "own_tail", tolerance) is None else problem
+
+
+def _not_mirrored(sided: list, found: dict, head: str, tail: str, tolerance: float) -> Result | None:
+    """What is wrong with the two sides, where `head` and `tail` say which ends of the bones count. None when they are right."""
     for bone in sided:
-        other = found[bone.name[:-2] + ends[bone.name[-2:]]]
-        for one, two in ((bone.head, other.head), (bone.tail, other.tail)):
+        other = found[bone.name[:-2] + {".L": ".R", ".R": ".L"}[bone.name[-2:]]]
+        for end in (head, tail):
+            one, two = getattr(bone, end), getattr(other, end)
             if (Vector((-one.x, one.y, one.z)) - two).length > tolerance:
                 return False, f'"{bone.name}" and "{other.name}" are not mirror images of each other'
     # The front of a character looks along -Y, so its own left is on the side of +X.
-    swapped = [bone.name for bone in sided if bone.name.endswith(".L") and (bone.head + bone.tail).x < 0]
+    swapped = [bone.name for bone in sided if bone.name.endswith(".L") and (getattr(bone, head) + getattr(bone, tail)).x < 0]
     if swapped:
         return False, f"{_listed(swapped)} {'is' if len(swapped) == 1 else 'are'} on the right side of the character"
-    return OK
+    return None
 
 
 def _body(context, name: str) -> tuple:
@@ -163,7 +197,7 @@ def bone_ends(context, rig: str, name: str, ends: dict[str, list[float]]) -> Res
     low, high = (pick(point.z for point in body[0]) for pick in (min, max))
     for bone, (lowest, highest) in known.items():
         up = (found[bone].tail.z - low) / max(high - low, 1e-6)
-        if not lowest <= up <= highest:
+        if not lowest - METERS_OFF <= up <= highest + METERS_OFF:
             way = "low" if up < lowest else "high"
             return False, f'The tip of "{bone}" is too {way}: at {up:.0%} of the height, needs {lowest:.0%} to {highest:.0%}'
     return OK
@@ -194,17 +228,27 @@ def follows_rig(context, rig: str, name: str) -> Result:
         return False, f'"{name}" has {len(modifiers)} Armature modifiers, needs 1'
     if not ours[0].show_viewport:
         return False, f'The Armature modifier of "{name}" is switched off'
-    loose = sum(not follows for follows in _weights(context, obj, rig))
+    points = _weights(context, obj, rig)
+    loose = sum(not follows for follows in points)
     if loose:
-        return False, f"{loose} point{'' if loose == 1 else 's'} of {len(obj.data.vertices)} follow{'s' if loose == 1 else ''} no bone"
+        return False, f"{loose} point{'' if loose == 1 else 's'} of {len(points)} follow{'s' if loose == 1 else ''} no bone"
     return OK
 
 
 def _weights(context, obj, rig: str, least: float = 0.001) -> list[dict]:
-    """For each point of a mesh, how much it follows each bone, by name. In Edit Mode it is what the mesh had before."""
+    """For each point of a mesh, how much it follows each bone, by name."""
     bones = _deforming(context, rig)
     names = {group.index: group.name for group in obj.vertex_groups if group.name in bones}
-    return [{names[entry.group]: entry.weight for entry in vert.groups if entry.group in names and entry.weight > least} for vert in obj.data.vertices]
+    return [{names[group]: weight for group, weight in groups.items() if group in names and weight > least} for _place, groups in _points(obj)]
+
+
+def _points(obj) -> list[tuple]:
+    """The place of each point of a mesh in its own axes, and its weights by the number of the group."""
+    if not obj.data.is_editmode:
+        return [(vert.co, {entry.group: entry.weight for entry in vert.groups}) for vert in obj.data.vertices]
+    bm = bmesh.from_edit_mesh(obj.data)
+    layer = bm.verts.layers.deform.active
+    return [(vert.co.copy(), dict(vert[layer].items()) if layer else {}) for vert in bm.verts]
 
 
 def _bound(context, rig: str, name: str) -> Result | None:
@@ -230,7 +274,7 @@ def region_follows(context, rig: str, name: str, bone: str, low: list, high: lis
         return problem
     obj, armature = context.scene.objects[name], context.scene.objects[rig]
     place = armature.matrix_world.inverted() @ obj.matrix_world
-    inside = [vert.index for vert in obj.data.vertices if all(a <= value <= b for a, value, b in zip(low, place @ vert.co, high))]
+    inside = [number for number, (at, _groups) in enumerate(_points(obj)) if all(a <= value <= b for a, value, b in zip(low, place @ at, high))]
     return _all_follow(context, rig, obj, bone, inside, least)
 
 
@@ -241,9 +285,9 @@ def below_follows(context, rig: str, name: str, bone: str, least: float = 0.9) -
         return problem
     obj, armature = context.scene.objects[name], context.scene.objects[rig]
     place = armature.matrix_world.inverted() @ obj.matrix_world
-    root = _bones(context, rig)[0][bone].head
-    points = [(vert.index, place @ vert.co) for vert in obj.data.vertices]
-    return _all_follow(context, rig, obj, bone, [index for index, point in points if point.z < root.z and point.x * root.x > 0], least)
+    root = _bones(context, rig)[0][bone].root
+    points = [place @ at for at, _groups in _points(obj)]
+    return _all_follow(context, rig, obj, bone, [index for index, point in enumerate(points) if point.z < root.z and point.x * root.x > 0], least)
 
 
 def only_modifiers(context, name: str, types: list[str]) -> Result:
@@ -314,13 +358,19 @@ def hangs_on_bone(context, rig: str, name: str, bone: str, within: float | None 
     if obj.parent_bone != bone:
         return False, f'"{name}" hangs on the bone "{obj.parent_bone}", needs "{bone}"'
     if within is not None and obj.type == "MESH":
+        problem = _bones_with_a_pose(context, rig, [bone])
+        if not problem[0]:
+            return problem
         posed = armature.pose.bones[bone]
         head, tail = (armature.matrix_world @ end for end in (posed.head, posed.tail))
-        points = [obj.matrix_world @ vert.co for vert in obj.data.vertices]
-        tree = BVHTree.FromPolygons(points, [face.vertices for face in obj.data.polygons])
+        with rules._open_mesh(context, name) as (_obj, bm, failure):
+            if failure:
+                return failure
+            bm.verts.index_update()
+            tree, _low, _high = rules._world_tree(obj, bm)
         # Along the bone, so that a hand may hold a stick anywhere.
         off = min(tree.find_nearest(head.lerp(tail, step / 8))[3] for step in range(9))
-        if off > within:
+        if off > within + METERS_OFF:
             return False, f'"{name}" is {off:.2f} m away from the bone "{bone}", needs at most {within:g} m'
     return OK
 
@@ -331,7 +381,7 @@ def bones_posed(context, rig: str, count: int, degrees: float = 10) -> Result:
     if problem:
         return problem
     obj = context.scene.objects[rig]
-    turned = [bone.name for bone in obj.pose.bones if math.degrees(bone.matrix_basis.to_quaternion().angle) % 360 >= degrees]
+    turned = [bone.name for bone in obj.pose.bones if math.degrees(bone.matrix_basis.to_quaternion().angle) % 360 >= degrees - DEGREES_OFF]
     if obj.data.pose_position == "REST":
         return False, f'"{rig}" shows its rest position, so nobody sees the pose'
     if len(turned) >= count:
@@ -353,9 +403,12 @@ def free_controls(context, rig: str, bones: list) -> Result:
     return OK
 
 
-def _constraint(context, rig: str, bone: str, kinds: dict, target: str | None = None):
-    """The constraint of this kind on a bone that works fully, and what is wrong. `kinds` maps a type to its name on the screen."""
-    problem = _no(bones_exist(context, rig, [bone, *([target] if target else [])]))
+def _constraint(context, rig: str, bone: str, kinds: dict, target: str | None = None, best=None):
+    """The constraint of this kind on a bone that works fully, and what is wrong. `kinds` maps a type to its name on the screen.
+
+    Of several, one that `best` says yes to comes first, and one that works.
+    """
+    problem = _no(_bones_with_a_pose(context, rig, [bone, *([target] if target else [])]))
     if problem:
         return None, problem
     armature = context.scene.objects[rig]
@@ -367,6 +420,7 @@ def _constraint(context, rig: str, bone: str, kinds: dict, target: str | None = 
     if not right:
         aim = found[0].subtarget or (found[0].target.name if found[0].target else None)
         return None, (False, f'The {shown} of "{bone}" has {_listed([aim]) if aim else "nothing"} as its target, needs "{target}"')
+    right.sort(key=lambda limit: (bool(best) and not best(limit), limit.mute or not limit.is_valid, limit.influence < 0.99))
     if right[0].mute or not right[0].is_valid:
         return None, (False, f'The {shown} of "{bone}" is switched off or not complete')
     if right[0].influence < 0.99:
@@ -419,7 +473,7 @@ def bone_has_ik(context, rig: str, bone: str, target: str, pole: str, chain: int
         return problem
     if limit.chain_count != chain:
         return False, f'Chain Length of the Inverse Kinematics on "{bone}" is {limit.chain_count}, needs {chain}'
-    problem = _no(bones_exist(context, rig, [pole]))
+    problem = _no(_bones_with_a_pose(context, rig, [pole]))
     if problem:
         return problem
     armature = context.scene.objects[rig]
@@ -455,7 +509,7 @@ def bone_has_ik(context, rig: str, bone: str, target: str, pole: str, chain: int
 
 def bone_moved(context, rig: str, bone: str, direction: list, least: float) -> Result:
     """In the pose, the root of a bone must be at least this many meters from its rest place, in one direction."""
-    problem = _no(bones_exist(context, rig, [bone]))
+    problem = _no(_bones_with_a_pose(context, rig, [bone]))
     if problem:
         return problem
     armature = context.scene.objects[rig]
@@ -467,10 +521,10 @@ def bone_moved(context, rig: str, bone: str, direction: list, least: float) -> R
 
 def bone_limited(context, rig: str, bone: str, axis: str, low: list, high: list) -> Result:
     """A Limit Rotation in Local Space must hold one axis of a bone. `low` and `high` are the least and the most degrees for Min and for Max."""
-    limit, problem = _constraint(context, rig, bone, {"LIMIT_ROTATION": "Limit Rotation"})
+    letter = axis.lower()
+    limit, problem = _constraint(context, rig, bone, {"LIMIT_ROTATION": "Limit Rotation"}, best=lambda limit: getattr(limit, f"use_limit_{letter}"))
     if problem:
         return problem
-    letter = axis.lower()
     if not getattr(limit, f"use_limit_{letter}"):
         return False, f'Limit {axis} is off in the Limit Rotation of "{bone}"'
     if limit.owner_space != "LOCAL":
@@ -488,7 +542,8 @@ def joints_at(context, rig: str, places: dict[str, list[float]], within: float =
     if problem:
         return problem
     found = _bones(context, rig)[0]
-    off = {name: (found[name].head - Vector(place)).length for name, place in places.items()}
+    # A rig that was moved aside with its body keeps its joints. One that was resized may fit only in the world.
+    off = {name: min((end - Vector(place)).length for end in (found[name].head, found[name].own_head)) for name, place in places.items()}
     far = [name for name, distance in off.items() if distance > within]
     if not far:
         return OK

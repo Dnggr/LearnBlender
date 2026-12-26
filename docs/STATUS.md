@@ -30,7 +30,7 @@ Lessons (20 in all at that time; levels 1 and 2 are complete):
 - [x] Lesson 1-01, look around the 3D viewport, 22 steps
 - [x] Lesson 1-04, collections and the Outliner, 23 steps
 - [x] Lesson 1-05, saving and versions, 22 steps
-- [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 18 checks
+- [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 20 checks
 - [x] Lesson 2-08, the Array modifier, 19 steps
 - [x] Lesson 2-09, the Subdivision Surface modifier, 16 steps
 - [x] Lesson 2-11, the level 2 project: a fire brazier, 14 steps, 15 checks
@@ -42,7 +42,7 @@ Viewer:
 - [x] A step can look straight at the front, the right side or the top
 - [x] A step or a part can bring the camera close to some faces (`closeup`; used in 2-07 and 1-02, where the model was too small)
 - [x] The learner's mesh as lines over the smooth surface a modifier makes of it, and smooth shading (`cage`, `smooth`; used by 2-09)
-- [x] Seams in red, and a model that folds open into its UV map (`seams`, `between`; used by 3-03)
+- [x] Seams in red, and a model that folds open into its UV map while Unwrap plays (`seams`, `between`; used by 3-03)
 - [x] The crates of lesson 1-02 are blue, red and yellow
 
 Lesson screen:
@@ -79,7 +79,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 4-01, three-point lighting, 20 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
-- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 11 steps, 22 checks
+- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 12 steps, 22 checks
 - [x] Lesson 5-01, sculpt brushes: a head from clay, 24 steps, 9 checks
 - [x] Lesson 5-02, Remesh: a duck from six parts, 20 steps, 6 checks
 - [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
@@ -87,25 +87,25 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 5-05, a hand from one cube, 24 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 32 steps, 11 checks
 - [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 39 steps, 16 checks
-- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
-- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
-- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
+- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 29 steps, 7 checks
+- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 18 steps, 4 checks
+- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 19 steps, 5 checks
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
-- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
-- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
-- [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 9 steps, 4 checks
-- [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
-- [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
-- [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
-- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 7 steps, 7 checks
-- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
-- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
-- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 8 steps, 12 checks
-- [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, 9 steps, 6 checks, 4 ticks for Unity
-- [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 9 steps, 9 checks, 4 ticks for Unity
-- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 9 steps, 6 checks, 5 ticks for Unity
-- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 10 steps, 4 checks, 7 ticks for Unity
+- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 31 steps, 7 checks
+- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 32 steps, 23 checks, 5 questions to yourself
+- [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 12 steps, 4 checks
+- [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 10 steps, 6 checks
+- [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 15 steps, 7 checks
+- [x] Lesson 7-04, squash and stretch: a slime that hops, 13 steps, 8 checks
+- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 12 steps, 7 checks
+- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, each move with its key and number, 22 steps, 10 checks
+- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, each move with its key and number, 15 steps, 10 checks
+- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 12 steps, 12 checks
+- [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, and the first Unity project, 17 steps, 6 checks, 4 ticks for Unity
+- [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 12 steps, 9 checks, 4 ticks for Unity
+- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 13 steps, 6 checks, 5 ticks for Unity
+- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 20 steps, 4 checks, 7 ticks for Unity
 
 Viewer:
 
@@ -113,7 +113,10 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 5-04, 6-04 and 6-05. Not yet where 4-01 and 4-02 set a light or the camera
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04 and level 6. Not yet where 4-01 sets a light
+- [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in all of level 8
+- [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
+- [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -133,27 +136,30 @@ Extension:
 Lesson screen and viewer:
 
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
-- [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
 - [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone
 
 Checkers, wrong results that still pass:
 
-- [ ] Select loops: a narrow ring moved less than a fifth of its neighbors' width
-- [ ] Move, rotate, scale: a tilt under half a degree; a gap up to 2 cm
-- [ ] Level 1 project: faces turned inward; a parented crate
-- [ ] Saving: any file name that starts with "stack"
-- [ ] Collections: an object also linked into a collection outside the scene
 - [ ] Look around: a lucky guess of the box (1 in 4)
+- [ ] Characters project of level 5: a Mirror without Merge passes, although the two halves are not joined. The lesson has no check for double points
 
 Checkers, right results that fail:
 
-- [ ] Clean topology and material slots: a model rotated, then resized along one axis, with both applied, fails. Rotated and applied alone passes now
-- [ ] Move, rotate, scale: for a crate scaled by a negative number, only the last sentence of the hint helps
-- [ ] UV unwrap: Smart UV Project fails on purpose, and the lesson says so
+- [ ] UV unwrap, texture painting and baking: a model turned, then resized along one axis, with both applied, fails "it is the model from the starter file". Each alone passes, and nothing in those lessons asks for it
+
+Checkers, looked at and left as they are on purpose:
+
+- Move, rotate, scale: a tilt under half a degree and a gap up to 2 cm pass. Nobody sees that tilt, and the exercise may be done by eye with the tools
+- Move, rotate, scale: a crate scaled by a negative number hangs below its origin, so typing its place does not help. The hint ends with a fresh starter, and that does
+- Level 1 project: a crate whose faces look inwards passes. Add never makes one, applying a negative scale does not either, and level 1 does not teach which way a face looks
+- Saving: every file name that starts with "stack" is a second version, such as stack_final.blend. What the two files hold is checked too
+- Collections: an object that is also in a collection outside the scene passes, because the Outliner does not show that collection
+- UV unwrap: Smart UV Project fails, and the lesson says so
+- Remesh: a cactus that is inside out passes. Remesh never makes one, and the lesson does not teach which way a face looks
+- Level 6: a body and a rig that were moved, both with the location applied, fail. The origin of a character belongs between its feet
 
 Code:
 
-- [ ] Lesson 1-04 and the level 1 project each have their own rules for the same three jobs (`objects_exist` and `objects_named`, `collection_holds` and `sorted_into`, `collections_shown` and `all_shown`)
 - [ ] `useDeck.ts`, and `isDue` and `formatGap` in `srs.ts`, are used by no page
 
 Other:
@@ -176,7 +182,7 @@ Lessons:
 Checks nobody has done:
 
 - [ ] A person follows each lesson by hand in a real Blender window; see "Check by hand" below
-- [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 (Make Transition only with a search result, and Unity 6 may group some menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
+- [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 and 6.2 (Make Transition and Install Editor in the Hub only with search results, and some versions of Unity 6 may group menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari, Firefox and a screen reader
 - [x] A second review: every step of all 54 lessons, its picture against its text, in a browser
 
@@ -298,6 +304,8 @@ Lesson 3-03, UV unwrap:
 - [ ] Clicking UV Editing switches to Edit Mode; the stretch overlay is where the text says and all faces turn blue
 - [ ] The dot beside Base Color leads to Image Texture, then New, and the button reads "New Image"
 - [ ] The squares of the Color Grid look right in Material Preview
+- [ ] The UV Editor on the page looks like the one in Blender: dots, lines, orange, and the blue of UV Stretch
+- [ ] The UV Editor opens the Color Grid by itself after New Image (step 28), and keeps it in Object Mode (step 30)
 
 Lesson 3-04, image textures:
 
@@ -340,6 +348,8 @@ Lesson 4-01, three-point lighting. The numbers and the light are proved by rende
 
 Lesson 4-02, the camera:
 
+- [ ] The Data tab and the Output tab look like the pictures in steps 8 to 13, with px behind the resolution
+- [ ] A new camera looks the way the viewport looks, and Numpad 0 goes into it without Ctrl + Numpad 0
 - [ ] Camera to View under Lock in the View tab; orbiting then moves the camera
 - [ ] Composition Guides are inside Viewport Display; Thirds shows its lines in the camera view
 - [ ] The Focus on Object field lets you pick Brazier; F-Stop is under Aperture
@@ -410,7 +420,7 @@ Lesson 5-07, project fire fighter:
 Lesson 6-01, armatures:
 
 - [ ] F2 renames the active bone in Edit Mode, and not the armature
-- [ ] In Front and Names are in the green Data tab, under Viewport Display
+- [ ] A click on the ball between two bones selects the ball, and F2 then names the bone that was made or clicked last
 - [ ] Ctrl + Tab goes from Object Mode to Pose Mode at once
 - [ ] A skeleton made by hand passes 7 of 7
 
@@ -422,7 +432,9 @@ Lesson 6-02, parenting:
 
 Lesson 6-03, weight painting:
 
-- [ ] Alt + Left Click selects a bone in Weight Paint
+- [ ] Alt + Left Click selects a bone in Weight Paint, and the body shows its colors
+- [ ] Weight Paint opens with the group of points that was the active one, so the left boot is blue until Foot.L is clicked
+- [ ] R and Alt + R turn the selected bone in Weight Paint
 - [ ] Painting with Auto Normalize and the X beside the butterfly makes both boots red, and takes weight from the lower legs
 - [ ] Limit Total and Normalize All use All Groups for their Subset at once
 - [ ] A face painted by hand passes 5 of 5
@@ -446,29 +458,34 @@ Lesson 6-05, Inverse Kinematics:
 Lesson 6-06, Rigify:
 
 - [ ] Rigify is in the list under Edit > Preferences > Add-ons
-- [ ] Generate Rig is in the panel Rigify of the green Data tab
+- [ ] In Edit Mode, the Item tab has the fields Head and Tail of the active bone, and a number typed there moves the other side too when X is on
+- [ ] A file with a Rigify rig opens with a question that has Allow Execution, and after that Rig Layers is back
 - [ ] Rig Layers is in the Item tab, with the buttons (FK) and (Tweak)
 - [ ] With the X beside the butterfly on, the right bones of the meta-rig follow the left ones
-- [ ] The rig looks like the picture of step 7 with (FK) and (Tweak) off
+- [ ] The rig looks like the picture of step 24 with (FK) and (Tweak) off
 - [ ] A pose made by hand passes 7 of 7
 
 Lesson 6-07, a rigged fire fighter:
 
-- [ ] A click on Lower Leg.L, then A and Symmetrize, gives the right leg its rules
+- [ ] Shift + N in Edit Mode of an armature opens a menu with Global +Y Axis
+- [ ] Tab from Pose Mode goes to Edit Mode, and Ctrl + Tab there opens a ring that has Object Mode in it
+- [ ] A number typed under Head moves the first ball of a new leg, and the next E starts at the ball that was clicked
 - [ ] The starter file in a file that has a Fighter adds Fighter.001
 - [ ] A fighter of your own from lesson 5-07 passes 23 of 23
 
 Lesson 7-01, keyframes:
 
 - [ ] The current frame, Start and End are in the Timeline under the viewport
+- [ ] The Timeline looks as in the pictures: one line, orange for selected diamonds, a dark part before Start and after End
 - [ ] I over the viewport makes a diamond for the selected object, without a menu
-- [ ] The fields in the Item tab are yellow, green and orange as step 9 says
+- [ ] The fields in the Item tab are yellow, green and orange as step 12 says
 - [ ] A platform made by hand passes 4 of 4
 
 Lesson 7-02, timing:
 
 - [ ] A click on a diamond in the Timeline selects only that one
 - [ ] G and a number over the Timeline move a diamond by that many frames, and Shift + D copies it
+- [ ] A bar joins the two diamonds of a hold
 - [ ] S over the Timeline changes the time around the playhead
 - [ ] A trap made by hand passes 6 of 6
 
@@ -477,6 +494,7 @@ Lesson 7-03, Graph Editor:
 - [ ] Ctrl + Tab over the Timeline shows the Graph Editor with the list at the left
 - [ ] The arrow in front of Object Transforms opens the list, and Shift + H hides the other curves
 - [ ] V > Vector at frame 1 and 49 gives the sharp corners of the picture
+- [ ] In the Item tab at frame 49, Rotation Z is 360. With 720 and I the coin makes two turns
 - [ ] A saw made by hand passes 7 of 7
 
 Lesson 7-04, squash and stretch:
@@ -488,8 +506,9 @@ Lesson 7-04, squash and stretch:
 
 Lesson 7-05, idle:
 
-- [ ] The Object tab in Pose Mode has the panel Animation with the name of the clip and the shield
+- [ ] The Object tab in Pose Mode has the panel Animation. It is closed, and has the name of the clip and the shield
 - [ ] The Timeline shows only the diamonds of the selected bones
+- [ ] View > Channels in the Timeline opens the list at the left, and after the arrow at Summary it has the lines Rig, Idle, Hips, Flame and Hand.R, as in the picture
 - [ ] Only Flame gets keyframes at 13 and 37 when only Flame is selected
 - [ ] The fighter from lesson 6-07 passes 7 of 7 with an idle made by hand
 
@@ -497,32 +516,38 @@ Lesson 7-06, walk:
 
 - [ ] The X beside the name Idle ends that clip, and Idle stays in the list
 - [ ] Shift + Ctrl + V over the viewport flips the pose, with all bones selected
-- [ ] The numbers of the steps give the poses of the pictures
+- [ ] The bones named in the steps can be clicked in the side view
 - [ ] A walk made by hand on the own fighter passes 10 of 10
 
 Lesson 7-07, attack:
 
 - [ ] After Load starter file, the list of actions has Idle and Walk
 - [ ] The X beside the name Idle leaves the fighter in its guard
+- [ ] The panel Animation has the name RigAction after the first I with no clip
 - [ ] The sword goes no strange way between frame 9 and 12
 - [ ] A blow made by hand passes 10 of 10
 
 Lesson 7-08, project:
 
 - [ ] The icon beside the name Idle opens a list with four clips
-- [ ] Purge Unused Data removes RigAction after its shield is off
+- [ ] Purge Unused Data opens a small window, and removes RigAction after its shield is off
 - [ ] A file with four own clips passes 12 of 12
 
 Lesson 8-01, FBX export:
 
 - [ ] The export window shows Selected Objects on its right side
-- [ ] The brazier stands on the ground in Unity
+- [ ] Unity Hub: sign in, the tab Installs with Install Editor, a Unity 6 with LTS behind its number, and the free plan Personal
+- [ ] Unity Hub: the tab Projects, New project, the template Universal 3D (some versions may call it 3D (URP)), a name, Create project
+- [ ] A new project opens with a scene that has only a camera, a light and settings: Hierarchy on the left, Scene in the middle, Inspector on the right, Project at the bottom
+- [ ] brazier.fbx, dragged from Assets into the Hierarchy window, has Position 0, 0, 0, and F over the Scene window shows it
+- [ ] The brazier stands on the grid in Unity
 - [ ] Unity shows about -90 and 100 in Transform
 - [ ] Your own brazier passes 6 of 6
 
 Lesson 8-02, Scale and axes:
 
-- [ ] Operator Presets is at the top of the export settings and saves the name Unity Prop
+- [ ] Operator Presets is at the top of the export settings, the plus is there and saves the name Unity Prop
+- [ ] After a preset is chosen, the name and the folder are those of the old file
 - [ ] In Unity the chest has Rotation 0, 0, 0 and Scale 1, 1, 1
 - [ ] The blue arrow comes out of the lock
 - [ ] The signpost passes 9 of 9
@@ -531,14 +556,21 @@ Lesson 8-03, Animation clips:
 
 - [ ] Object Types, Only Deform Bones, Add Leaf Bones and All Actions are where the steps say
 - [ ] Unity shows the four clips with names such as Rig|Idle
+- [ ] The tabs Rig and Animation in the Inspector have the rows that steps 9 to 11 show, in that order
 - [ ] Loop Time makes Idle and Walk go on
 - [ ] No arm or leg is twisted in Unity
 - [ ] Your own fighter passes 6 of 6
 
 Lesson 8-04, project: the fighter in Unity:
 
-- [ ] Create > Animator Controller is where step 1 says
+- [ ] Create > Animator Controller is where step 2 says
 - [ ] The four clips become states, and their names can be changed
+- [ ] The Animator window looks as the page draws it: Entry, Any State and Exit in a new one, the first clip orange with an arrow from Entry, the tab Layers open at first, a box behind a Bool and a round button behind a Trigger, two arrows between Idle and Walk
+- [ ] In the Inspector: Has Exit Time, Settings > Transition Duration and Conditions, also for an arrow from Any State, in the order that steps 8 to 12 show
+- [ ] Has Exit Time is off for a new arrow from Any State, and on for one from a state
+- [ ] The component Animator and the script in the Inspector have the rows of steps 13 and 19
+- [ ] With Main Camera at 0, 2, -4 and Rotation 15, 0, 0 the Game window shows the whole fighter from behind, standing on the plane
+- [ ] Window > Package Management > Package Manager shows Input System as installed in a project from the template Universal 3D
 - [ ] FighterMove.cs has no error in Unity 6
 - [ ] W, A, S, D, Space and H do what the lesson says
 - [ ] The feet do not slide at Speed 1.2

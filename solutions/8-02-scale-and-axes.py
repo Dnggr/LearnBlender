@@ -6,14 +6,17 @@ Run it with `node scripts/run-blender.mjs solutions/8-02-scale-and-axes.py`, the
 import math
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import bmesh
 import bpy
+from bl_operators.presets import AddPresetOperator
 from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import animating  # noqa: E402
+import animator  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import shipping  # noqa: E402
@@ -81,10 +84,11 @@ def small():
 
 def turned(apply=True):
     obj = small()
-    obj.rotation_euler.z = math.radians(-90)  # R, Z, -90
+    facts.click(obj)
+    with facts.in_viewport():
+        bpy.ops.transform.rotate(value=math.radians(-90), orient_axis="Z", constraint_axis=(False, False, True))  # R, Z, -90
     bpy.context.view_layer.update()
     if apply:
-        facts.click(obj)
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
         bpy.context.view_layer.update()
     return obj
@@ -169,7 +173,7 @@ def prove_checks(lesson):
     return proofs
 
 
-def prove_facts(_lesson):
+def prove_facts(lesson):
     from blearn import fbx_rules
 
     lines = []
@@ -187,7 +191,10 @@ def prove_facts(_lesson):
         lines.append(facts.expect("the lock looks along +Z in the file, and the floor is at Y = 0", ([round(max(points[2::3]), 3), round(-min(points[2::3]), 3)], round(min(points[1::3]), 3)), ([round(DEEP / 2 + 0.035, 3), DEEP / 2], 0.0)))
         lines.append(facts.expect("how many centimeters 1 is in the file", round(fbx_rules._File(path).unit), 100))
     settings = bpy.ops.export_scene.fbx.get_rna_type().properties
+    kept = AddPresetOperator.preset_values.fget(SimpleNamespace(operator="EXPORT_SCENE_OT_fbx"))
     lines += [
+        animator.assert_transforms(lesson),
+        facts.expect("a preset also keeps", [name for name in ("op.use_selection", "op.filepath") if name in kept], ["op.use_selection", "op.filepath"]),
         facts.expect("the settings", [settings[name].name for name in ("apply_scale_options", "bake_space_transform", "axis_forward", "axis_up")], ["Apply Scalings", "Apply Transform", "Forward", "Up"]),
         facts.expect("their first values", [settings[name].default for name in ("apply_scale_options", "bake_space_transform", "axis_forward", "axis_up")], ["FBX_SCALE_NONE", False, "-Z", "Y"]),
         facts.expect("the choice FBX All", settings["apply_scale_options"].enum_items["FBX_SCALE_ALL"].name, "FBX All"),

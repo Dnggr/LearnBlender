@@ -4,6 +4,7 @@ A clip of build.json is a list of shapes with their frames. The viewer blends be
 `clip_of` keeps as many frames as the movement needs, and no more.
 """
 
+import json
 import math
 from contextlib import contextmanager
 
@@ -11,10 +12,12 @@ import bmesh
 import bpy
 
 import common
+import facts
 import studio
 
 # How far the picture may be from Blender between two shapes, in meters.
 TRUE_TO = 0.006
+CHANNEL_NAMES = {"location": "Location", "rotation_euler": "Euler Rotation", "scale": "Scale"}
 
 
 def made(name: str, bm, paint: dict):
@@ -81,13 +84,16 @@ def curves_of(obj) -> list:
 
 @contextmanager
 def graph_editor():
-    """The Graph Editor, for an operator that a key starts there. The Timeline becomes it, as with Ctrl + Tab."""
+    """The Graph Editor, for an operator that a key starts there. The Timeline becomes it, as with Ctrl + Tab, and comes back at the end."""
     window = bpy.context.window_manager.windows[0]
     area = next(area for area in window.screen.areas if area.type in ("DOPESHEET_EDITOR", "GRAPH_EDITOR"))
     area.type = "GRAPH_EDITOR"
     region = next(region for region in area.regions if region.type == "WINDOW")
-    with bpy.context.temp_override(window=window, area=area, region=region):
-        yield
+    try:
+        with bpy.context.temp_override(window=window, area=area, region=region):
+            yield
+    finally:
+        area.ui_type = "TIMELINE"
 
 
 def select_keys(obj, *wanted, frames=None):
@@ -138,7 +144,6 @@ def key_frames(obj) -> list[int]:
 
 def graph_of(obj, channels: list, first: int, last: int, degrees: bool = False) -> list:
     """What the Graph Editor draws of some channels, such as ("location", "Z"), between two frames."""
-    names = {"location": "Location", "rotation_euler": "Euler Rotation", "scale": "Scale"}
     graph = []
     for channel, axis in channels:
         curve = curve_of(obj, channel, axis)
@@ -162,7 +167,7 @@ def graph_of(obj, channels: list, first: int, last: int, degrees: bool = False) 
                 if point.interpolation == "BEZIER":
                     mark |= {"left": place(point.handle_left), "right": place(point.handle_right)}
                 keys.append(mark)
-        graph.append({"label": f"{axis} {names[channel]}", "axis": axis.lower(), "points": [*slim, points[-1]], "keys": keys})
+        graph.append({"label": f"{axis} {CHANNEL_NAMES[channel]}", "axis": axis.lower(), "points": [*slim, points[-1]], "keys": keys})
     return graph
 
 
@@ -264,3 +269,235 @@ class Show:
         mesh.from_pydata(next(iter(points.values())), [], faces)
         paint = {part: {"metallic": 0, "roughness": 0.7, **self.colors[part]} for part in self.meshes}
         common.export_build(path, mesh, points, groups, objects=list(self.meshes), clips=self.clips, paints=dict.fromkeys(points, paint), apart=sorted(self.apart) or None, between=self.ways or None)
+
+
+# --- The Timeline on the page -----------------------------------------------------------------------------------------
+# What a step's `timeline` says is read from Blender after the same keys and clicks, with Blender's own operators. Only a
+# click has no place without a window: `pick` puts the playhead on the frame and selects what is there.
+
+
+@contextmanager
+def over_timeline():
+    """The mouse over the Timeline of Layout, for an operator that a key starts there."""
+    window = bpy.context.window_manager.windows[0]
+    area = next(area for area in window.screen.areas if area.type == "DOPESHEET_EDITOR")
+    region = next(region for region in area.regions if region.type == "WINDOW")
+    with bpy.context.temp_override(window=window, area=area, region=region):
+        yield area.spaces.active
+
+
+@contextmanager
+def same_frame():
+    """For a script that has to look at other frames: the learner stays where they are, with a pose that has no keyframe yet."""
+    scene = bpy.context.scene
+    before = scene.frame_current
+    things = [thing for obj in bpy.context.selected_objects for thing in (obj, *(obj.pose.bones if obj.pose else ()))]
+    places = [(thing, thing.location.copy(), thing.rotation_euler.copy(), thing.rotation_quaternion.copy(), thing.scale.copy()) for thing in things]
+    yield scene
+    scene.frame_set(before)
+    for thing, location, euler, quaternion, scale in places:
+        thing.location, thing.rotation_euler, thing.rotation_quaternion, thing.scale = location, euler, quaternion, scale
+    bpy.context.view_layer.update()
+
+
+def pick(*frames: int):
+    """A click on the diamond at a frame, and Shift + clicks on more."""
+    with same_frame() as scene, over_timeline():
+        bpy.ops.action.select_all(action="DESELECT")
+        for frame in frames:
+            scene.frame_set(frame)
+            bpy.ops.action.select_column(mode="CFRA")
+
+
+def slide(by: int):
+    """G, a number and Enter over the Timeline."""
+    with over_timeline():
+        bpy.ops.transform.transform(mode="TIME_TRANSLATE", value=(by, 0, 0, 0))
+
+
+def copy_diamond(frame: int, by: int):
+    """A click on a diamond, then Shift + D, a number and Enter."""
+    pick(frame)
+    with over_timeline():
+        bpy.ops.action.duplicate_move(TRANSFORM_OT_transform={"mode": "TIME_TRANSLATE", "value": (by, 0, 0, 0)})
+
+
+def insert_key(frame: int | None = None):
+    """I over the viewport, at a frame or where the playhead is."""
+    if frame is not None:
+        bpy.context.scene.frame_set(frame)
+    with facts.in_viewport():
+        bpy.ops.anim.keyframe_insert()
+
+
+def shown_curves() -> list:
+    """The curves of what is selected: with Only Show Selected on, the Timeline shows no others. A bone has to be selected itself."""
+    curves = []
+    for obj in bpy.context.selected_objects:
+        for curve in curves_of(obj):
+            bone = curve.data_path.split('"')[1] if curve.data_path.startswith("pose.bones[") else None
+            if bone is None or obj.pose.bones[bone].select:
+                curves.append(curve)
+    return curves
+
+
+def _frame(value: float):
+    return round(value) if abs(value - round(value)) < 1e-3 else round(value, 2)
+
+
+def _is_hold(one, other) -> bool:
+    """Whether Blender draws a bar between two keyframes of a curve (`compute_keyblock_data` in keyframes_keylist.cc)."""
+    level = lambda *values: all(abs(value - one.co.y) < 1e-6 for value in values)  # noqa: E731
+    if not level(other.co.y):
+        return False
+    return level(one.handle_right.y, other.handle_left.y) if one.interpolation == "BEZIER" else one.interpolation != "ELASTIC"
+
+
+def row_of(curves: list) -> dict:
+    """One row of the Timeline that stands for these curves: its diamonds, the selected ones, and the bars of what stands still in all of them."""
+    points = [sorted(curve.keyframe_points, key=lambda point: point.co.x) for curve in curves]
+    keys = sorted({_frame(point.co.x) for part in points for point in part})
+    picked = {_frame(point.co.x) for part in points for point in part if point.select_control_point or point.select_left_handle or point.select_right_handle}
+    holds = []
+    for start, end in zip(keys, keys[1:]):
+        if all(any(_frame(one.co.x) <= start and end <= _frame(other.co.x) and _is_hold(one, other) for one, other in zip(part, part[1:])) for part in points):
+            holds.append([start, end])
+    return {"keys": keys, **({"selected": sorted(picked)} if picked else {}), **({"holds": holds} if holds else {})}
+
+
+def _jumps() -> list[int]:
+    """The frames that Up Arrow visits, which are the diamonds of the Timeline as Blender lists them."""
+    found = []
+    with same_frame() as scene, over_timeline():
+        scene.frame_set(-100)
+        while bpy.ops.screen.keyframe_jump(next=True) == {"FINISHED"} and scene.frame_current not in found:
+            found.append(scene.frame_current)
+    return found
+
+
+def rows_of(graph: bool) -> list[dict]:
+    """The lines of the list at the left. The Timeline has it after a tick at Channels, and the Graph Editor from the start.
+
+    The names, which of them are folded and which curves are hidden come from Blender. That an object and its action are
+    not folded is what Blender starts with (`EXPANDED_OBJC` and `EXPANDED_ACTC` in ED_anim_api.hh); no script can read it.
+    """
+    if not graph:
+        window = bpy.context.window_manager.windows[0]
+        opened = next(area for area in window.screen.areas if area.type == "DOPESHEET_EDITOR").spaces.active.dopesheet.show_expanded_summary
+        rows = [{"name": "Summary", "depth": 0, "open": opened, **row_of(shown_curves())}]
+        if not opened:
+            return rows
+    else:
+        rows = []
+    for obj in bpy.context.selected_objects:
+        curves = [curve for curve in shown_curves() if curve.id_data == obj.animation_data.action] if curves_of(obj) else []
+        if not curves:
+            continue
+        rows += [{"name": name, "depth": depth, "open": True, **({} if graph else row_of(curves))} for depth, name in enumerate((obj.name, obj.animation_data.action.name), 0 if graph else 1)]
+        for group in dict.fromkeys(curve.group for curve in curves):
+            own = [curve for curve in curves if curve.group == group]
+            opened = group.show_expanded_graph if graph else group.show_expanded
+            rows.append({"name": group.name, "depth": 2 if graph else 3, "open": opened, **({} if graph else row_of(own))})
+            for curve in own if opened else ():
+                axis = "XYZ"[curve.array_index]
+                row = {"name": f"{axis} {CHANNEL_NAMES[curve.data_path]}", "depth": 3 if graph else 4, "axis": axis.lower()}
+                rows.append({**row, **({"hidden": True} if curve.hide else {"lit": True} if curve.select else {}), **({} if graph else row_of([curve]))})
+    return rows
+
+
+def timeline_of(step: dict) -> dict:
+    """What the editor under the viewport shows now, as a step's `timeline` has it."""
+    scene = bpy.context.scene
+    listed = step.get("timeline", {}).get("rows")
+    if step.get("graph"):
+        # Ctrl + Tab made it the Graph Editor, which has no fields for the frames.
+        curves = [curve for curve in shown_curves() if not curve.hide]
+        found = row_of(curves)
+        found.pop("holds", None)
+        for curve in curves:
+            uneven = {_frame(point.co.x) for point in curve.keyframe_points if point.select_control_point != (_frame(point.co.x) in found.get("selected", []))}
+            if uneven:
+                common.fail(f"the keyframes at {uneven} are selected in one curve and not in another, which the page can't show")
+        return {**found, "rows": rows_of(True)}
+    window = bpy.context.window_manager.windows[0]
+    space = next(area for area in window.screen.areas if area.type == "DOPESHEET_EDITOR").spaces.active
+    if (space.mode, scene.show_keys_from_selected_only) != ("TIMELINE", True):
+        common.fail(f"the editor under the viewport is {space.mode}")
+    if bool(listed) != space.show_region_channels:
+        common.fail("the step shows a list of channels, or none, and Blender's Timeline has it the other way round")
+    row = row_of(shown_curves())
+    if row["keys"] != _jumps():
+        common.fail(f"the keyframes are {row['keys']}, and Up Arrow goes to {_jumps()}")
+    found = {"start": scene.frame_start, "end": scene.frame_end, **row, **({"rows": rows_of(False)} if listed else {})}
+    # While a clip plays, the playhead is where that is.
+    return found if step.get("clip") else {"frame": scene.frame_current, **found}
+
+
+class Following:
+    """Goes through the steps of a lesson in Blender and compares what each one shows of the Timeline."""
+
+    def __init__(self, lesson: dict, parts: dict | None = None, meshes=()):
+        """`parts` maps the groups of the build to objects, and for a rig `meshes` are the names of its first ones. With one of these, the model of a step must be what stands in the scene at the frame of its playhead."""
+        self.steps = {step["id"]: step for step in lesson["steps"]}
+        self.build = json.loads((common.repo_root() / "lessons/assets" / lesson["id"] / "build.json").read_text())
+        self.parts, self.meshes, self.seen = parts, meshes, []
+        facts.load_starter(lesson)
+
+    def at(self, name: str):
+        """The scene is now as it is when this step is done."""
+        step = self.steps[name]
+        said = step["timeline"]
+        if not step.get("graph") and not step.get("clip"):
+            self._same_shape(name, step)
+        found = timeline_of(step)
+        plain = {key: value for key, value in said.items() if key != "point"}
+        if "rows" in plain:
+            plain["rows"] = [{key: value for key, value in row.items() if key != "point"} for row in plain["rows"]]
+        if plain != found:
+            common.fail(f"the Timeline of {name} is\n  {json.dumps(plain)}\nand in Blender it is\n  {json.dumps(found)}")
+        if step.get("graph"):
+            self._same_curves(name, step)
+        elif step.get("clip"):
+            clip = self.build["clips"][step["clip"]]
+            if (clip["frames"][0][0], clip.get("end", clip["frames"][-1][0])) != (said["start"], said["end"]):
+                common.fail(f"the clip of {name} does not play from the start to the end of the scene")
+            extra = set(said["keys"]) - set(clip["keys"])
+            if extra:
+                common.fail(f"{name} shows keyframes at {sorted(extra)}, which its clip does not have")
+        self.seen.append(name)
+
+    def _same_shape(self, name: str, step: dict):
+        shape = self.build["shapes"][step["model"]]
+        if self.meshes:
+            bpy.context.view_layer.update()
+            graph = bpy.context.evaluated_depsgraph_get()
+            objects = [bpy.data.objects[mesh].evaluated_get(graph) for mesh in self.meshes]
+            here = [value for obj in objects for vert in obj.data.vertices for value in obj.matrix_world @ vert.co]
+            there = shape[: len(here)]
+        elif self.parts:
+            places = Show(self.parts, {}).read()
+            here = [value for places_of in places.values() for value in places_of]
+            groups = self.build["groups"]
+            there = [value for part in places for vertex in sorted({vertex for face in groups[part] for vertex in self.build["faces"][face]}) for value in shape[3 * vertex : 3 * vertex + 3]]
+        else:
+            return
+        far = max((abs(a - b) for a, b in zip(here, there)), default=0)
+        if len(here) != len(there) or far > 2e-3:
+            common.fail(f"{name} shows the shape {step['model']}, and what stands at frame {step['timeline']['frame']} is up to {far * 100:.1f} cm away from it")
+
+    def _same_curves(self, name: str, step: dict):
+        """The curves of the clip that are not hidden must be those of the scene, with their handles."""
+        clip = self.build["clips"][step["clip"]]
+        obj = bpy.context.selected_objects[0]
+        channels = [(curve.data_path, "XYZ"[curve.array_index]) for curve in shown_curves() if not curve.hide]
+        now = {curve["label"]: curve for curve in graph_of(obj, channels, clip["frames"][0][0], clip["frames"][-1][0])}
+        hidden = {row["name"] for row in step["timeline"]["rows"] if row.get("hidden")}
+        drawn = {curve["label"]: curve for curve in clip["curves"] if curve["label"] not in hidden}
+        if now != drawn:
+            common.fail(f"{name} draws the curves {sorted(drawn)}, and Blender has {sorted(now)}, or with other places")
+
+    def done(self) -> str:
+        left = [name for name, step in self.steps.items() if "timeline" in step and name not in self.seen]
+        if left:
+            common.fail(f"no one looked at the Timeline of {left}")
+        return f"the Timeline of these steps is that of Blender: {', '.join(self.seen)}"

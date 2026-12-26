@@ -20,30 +20,43 @@
       "mode": "object",
       "select": ["chest", "lid", "lock", "gold"],
       "active": "chest",
-      "clip": "slow"
+      "clip": "slow",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 49], "selected": [1, 49], "point": ["end"] }
     },
     {
       "id": "s2",
-      "text": "Give the Timeline more room: drag the line between it and the viewport up. Click the lid, so that its two diamonds show. Now click the diamond at frame 49. It has another color than the first one now, because it is selected. Hold the mouse there, press G, type -36 and press Enter. It is at frame 13. Play it: the same two poses, but now it is quick.",
+      "text": "Give the Timeline more room: drag the line between it and the viewport up. Click the lid. Its two diamonds show in the Timeline.",
+      "model": "closed",
+      "mode": "object",
+      "select": ["lid"],
+      "active": "lid",
+      "clip": "slow",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 49], "selected": [1, 49] }
+    },
+    {
+      "id": "s3",
+      "text": "Click the diamond at frame 49. The one at frame 1 has another color now, because it is not selected. Hold the mouse over the Timeline and press G, type -36 and press Enter. The diamond is at frame 13. Press Space to play it: the same two poses, but now it is quick.",
       "key": "G",
       "model": "closed",
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "fast"
+      "clip": "fast",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13], "selected": [13], "point": [13] }
     },
     {
-      "id": "s3",
+      "id": "s4",
       "text": "A thing with weight does not stop at once. It goes too far and swings back. Drag the playhead to frame 13. With the mouse over the viewport press R, then X, -20 and Enter. Press I. The lid opens too far now.",
       "key": "R, X, I",
       "menu": "Object > Transform > Rotate",
       "model": "over",
       "mode": "object",
       "select": ["lid"],
-      "active": "lid"
+      "active": "lid",
+      "timeline": { "frame": 13, "start": 1, "end": 96, "keys": [1, 13], "selected": [13], "point": ["playhead"] }
     },
     {
-      "id": "s4",
+      "id": "s5",
       "text": "Now the way back. Drag the playhead to frame 19. Press R, then X, 20 and Enter. Press I. Play it. Six frames are only a quarter of a second, but you feel that the lid is heavy. This is called an overshoot.",
       "key": "R, X, I",
       "menu": "Object > Transform > Rotate",
@@ -51,40 +64,54 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "heavy"
+      "clip": "heavy",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19], "selected": [19], "point": ["playhead"] }
     },
     {
-      "id": "s5",
+      "id": "s6",
       "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. There is a copy at frame 61. Between two equal keyframes nothing moves. That is a hold.",
       "key": "Shift + D",
       "model": "closed",
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "held"
+      "clip": "held",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19, 61], "selected": [61], "holds": [[19, 61]], "point": [19] }
     },
     {
-      "id": "s6",
+      "id": "s7",
       "text": "Close the lid with a bang. The closed pose is there already, at frame 1. Click that diamond, press Shift + D, type 68 and press Enter. The copy is at frame 69. The lid shuts in only 8 frames.",
       "key": "Shift + D",
       "model": "closed",
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "shut"
+      "clip": "shut",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19, 61, 69], "selected": [69], "holds": [[19, 61]], "point": [1] }
     },
     {
-      "id": "s7",
-      "text": "You can change the speed of everything at once. Hold the mouse over the Timeline. Press Shift + Left Arrow, so that the playhead is at frame 1. Press A to select all diamonds. Press S, type 0.5 and press Enter. All of it is twice as fast, because S works around the playhead.",
-      "key": "A, S",
+      "id": "s8",
+      "text": "You can change the speed of everything at once. Hold the mouse over the Timeline. Press Shift + Left Arrow, so that the playhead is at frame 1. Press A to select all diamonds.",
+      "key": "Shift + Left Arrow, A",
       "model": "closed",
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "twice"
+      "timeline": { "frame": 1, "start": 1, "end": 96, "keys": [1, 13, 19, 61, 69], "selected": [1, 13, 19, 61, 69], "holds": [[19, 61]] }
     },
     {
-      "id": "s8",
+      "id": "s9",
+      "text": "Press S, type 0.5 and press Enter. All of it is twice as fast. S works around the playhead, so the diamond at frame 1 stays where it is.",
+      "key": "S",
+      "model": "closed",
+      "mode": "object",
+      "select": ["lid"],
+      "active": "lid",
+      "clip": "twice",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 7, 10, 31, 35], "selected": [1, 7, 10, 31, 35], "holds": [[10, 31]] }
+    },
+    {
+      "id": "s10",
       "text": "That is too fast to enjoy. Press Ctrl + Z until the diamonds are at 1, 13, 19, 61 and 69 again. Remember some numbers for your game. A hit takes 2 to 4 frames. A quick move takes 6 to 12. A calm one takes 24 or more. And after a quick move, let it rest.",
       "key": "Ctrl + Z",
       "menu": "Edit > Undo",
@@ -92,7 +119,8 @@
       "mode": "object",
       "select": ["lid"],
       "active": "lid",
-      "clip": "shut"
+      "clip": "shut",
+      "timeline": { "start": 1, "end": 96, "keys": [1, 13, 19, 61, 69], "selected": [1, 13, 19, 61, 69], "holds": [[19, 61]] }
     }
   ],
   "hotspots": [
@@ -104,7 +132,7 @@
       "how": "Only the lid has keyframes. Its origin is at the hinge, so it turns there and nowhere else.",
       "key": "R, X, I",
       "faces": ["lid"],
-      "step": "s3",
+      "step": "s4",
       "make": [
         {
           "text": "Go to frame 13 and turn the lid further than it should stand.",
@@ -148,7 +176,7 @@
       "models": ["over", "open"],
       "how": "This is what the player wants to see. So the lid stays open for almost two seconds.",
       "faces": ["gold"],
-      "step": "s5"
+      "step": "s6"
     },
     {
       "id": "chest",

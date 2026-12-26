@@ -14,7 +14,8 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and look at the list in the panel Animation. Unity gets every clip in this list. So only what the game needs may be there.",
+      "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in this list. So only what the game needs may be there.",
+      "menu": "Object tab > Animation",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
@@ -22,8 +23,8 @@
     },
     {
       "id": "s2",
-      "text": "Save your file, and then choose File > Export > FBX (.fbx). In the panel Include, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are blue. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
-      "menu": "Include > Object Types",
+      "text": "Save your file. Then choose File > Export > FBX (.fbx). In the panel Include, Selected Objects must be off, because the whole fighter goes into the file.",
+      "menu": "Include > Selected Objects",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
@@ -31,6 +32,15 @@
     },
     {
       "id": "s3",
+      "text": "In the same panel, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are blue. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
+      "menu": "Include > Object Types",
+      "model": "guard",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig"
+    },
+    {
+      "id": "s4",
       "text": "In the panel Transform, set Apply Scalings to FBX All, as for a prop. But this time leave Apply Transform off. Blender warns that it does not work well with bones and animations. The body can twist as soon as it moves.",
       "menu": "Transform > Apply Scalings > FBX All",
       "model": "guard",
@@ -39,8 +49,8 @@
       "active": "rig"
     },
     {
-      "id": "s4",
-      "text": "Open the panel Armature. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs. Then turn Add Leaf Bones off. It would add a useless bone behind the last bone of each arm and leg. The game gets 20 bones and not 35.",
+      "id": "s5",
+      "text": "Open the panel Armature with its small arrow. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs.",
       "menu": "Armature > Only Deform Bones",
       "model": "guard",
       "mode": "object",
@@ -48,7 +58,16 @@
       "active": "rig"
     },
     {
-      "id": "s5",
+      "id": "s6",
+      "text": "Turn Add Leaf Bones off. It would add a useless bone behind the last bone of each arm and leg. The game gets 20 bones now, and not 35.",
+      "menu": "Armature > Add Leaf Bones",
+      "model": "guard",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig"
+    },
+    {
+      "id": "s7",
       "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file. Save these settings in Operator Presets with the name Unity Fighter. Type fighter.fbx as the name and click Export FBX.",
       "menu": "Animation > All Actions",
       "model": "guard",
@@ -57,29 +76,88 @@
       "active": "rig"
     },
     {
-      "id": "s6",
-      "text": "Drag fighter.fbx into the folder Assets of your Unity project and click it there. The Inspector shows the tabs Model, Rig, Animation and Materials. Open Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Root node stays None, because your clips walk on the spot. Click Apply.",
+      "id": "s8",
+      "text": "Drag fighter.fbx into the folder Assets of your Unity project and click it there. The Inspector shows the tabs Model, Rig, Animation and Materials.",
       "model": "guard",
       "mode": "unity"
     },
     {
-      "id": "s7",
-      "text": "Open the tab Animation. Under Clips you see all four: Rig|Attack, Rig|Hit, Rig|Idle and Rig|Walk. Rig is the name of your armature. Click Rig|Idle and tick Loop Time. Click Rig|Walk and tick Loop Time there too. Without that tick, a walk stops after one second. Leave it off for Attack and Hit. Scroll down and click Apply.",
+      "id": "s9",
+      "text": "Open the tab Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Leave Root node at None, because your clips walk on the spot. Click Apply.",
+      "model": "guard",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter Import Settings",
+        "rows": [
+          { "buttons": ["Model", "Rig", "Animation", "Materials"], "on": ["Rig"], "point": "Rig" },
+          { "label": "Animation Type", "menu": "Generic", "point": true },
+          { "label": "Avatar Definition", "menu": "Create From This Model", "point": true },
+          { "label": "Root node", "menu": "None" },
+          { "more": true },
+          { "buttons": ["Revert", "Apply"], "on": [], "point": "Apply" }
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Open the tab Animation. Under Clips you see all four: Rig|Attack, Rig|Hit, Rig|Idle and Rig|Walk. Rig is the name of your armature.",
       "model": "stride",
       "mode": "unity",
       "view": "right",
-      "clip": "walk"
+      "clip": "walk",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter Import Settings",
+        "rows": [
+          { "buttons": ["Model", "Rig", "Animation", "Materials"], "on": ["Animation"], "point": "Animation" },
+          { "more": true },
+          { "header": "Clips", "list": true },
+          { "item": "Rig|Attack" },
+          { "item": "Rig|Hit" },
+          { "item": "Rig|Idle" },
+          { "item": "Rig|Walk" },
+          { "plus": true },
+          { "more": true }
+        ]
+      }
     },
     {
-      "id": "s8",
+      "id": "s11",
+      "text": "Click Rig|Idle and tick Loop Time. Click Rig|Walk and tick Loop Time there too. Without that tick, a walk stops after one second. Leave it off for Attack and Hit. Scroll down and click Apply.",
+      "model": "stride",
+      "mode": "unity",
+      "view": "right",
+      "clip": "walk",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter Import Settings",
+        "rows": [
+          { "buttons": ["Model", "Rig", "Animation", "Materials"], "on": ["Animation"]},
+          { "more": true },
+          { "header": "Clips", "list": true },
+          { "item": "Rig|Attack" },
+          { "item": "Rig|Hit" },
+          { "item": "Rig|Idle", "point": true },
+          { "item": "Rig|Walk", "chosen": true, "point": true },
+          { "plus": true },
+          { "more": true },
+          { "label": "Loop Time", "tick": true, "point": true },
+          { "more": true },
+          { "buttons": ["Revert", "Apply"], "on": [], "point": "Apply" }
+        ]
+      }
+    },
+    {
+      "id": "s12",
       "text": "Choose a clip and look at the bottom of the Inspector. There is a small window with your fighter and a play button. Look at each clip once. The walk must go on without a jump, and the feet must stay on the floor.",
       "model": "guard",
       "mode": "unity",
       "clip": "fight"
     },
     {
-      "id": "s9",
-      "text": "Drag fighter.fbx from the Project window into the scene. It stands on the floor, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
+      "id": "s13",
+      "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
       "model": "guard",
       "mode": "unity"
     }
@@ -93,7 +171,7 @@
       "faces": ["shirt"],
       "how": "The body is a Mesh. It goes into the file once, in its rest pose. The bones carry it in every clip.",
       "menu": "Include > Object Types",
-      "step": "s2"
+      "step": "s3"
     },
     {
       "id": "arm",
@@ -103,7 +181,7 @@
       "faces": ["skin"],
       "how": "The bones of the arm move this part, so they go to Unity. The rules and handles that helped you in Blender do not.",
       "menu": "Armature > Only Deform Bones",
-      "step": "s4"
+      "step": "s5"
     },
     {
       "id": "boot",
@@ -112,7 +190,7 @@
       "models": ["guard"],
       "faces": ["leather"],
       "how": "In Blender, a handle with IK holds this foot. The export looks at each frame and writes down how the leg really stood. So the foot is just as still in Unity.",
-      "step": "s4"
+      "step": "s5"
     },
     {
       "id": "step",
@@ -121,7 +199,7 @@
       "models": ["stride"],
       "faces": ["shirt"],
       "how": "This clip begins and ends with the same pose. With Loop Time, Unity plays it again and again, and nobody sees where it begins.",
-      "step": "s7"
+      "step": "s11"
     }
   ],
   "exerciseModel": "own",
@@ -221,7 +299,7 @@
     }
   ],
   "hints": [
-    "If you have the preset Unity Fighter from this lesson, choose it first. Then only the name and the folder are left.",
+    "If you have the preset Unity Fighter from this lesson, choose it first. Then check the folder and type the name fighter.fbx.",
     "Check my work names the setting that is wrong. Change only that one, and export with the same name again.",
     "The armature must have the name Rig and the body the name Fighter. Click it in the Outliner with a double click to change its name."
   ],

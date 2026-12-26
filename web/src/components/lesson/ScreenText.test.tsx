@@ -47,10 +47,10 @@ const SHOWN = {
 // A `render` shows where the model does, and its label is the text of the picture there.
 const NOT_TEXT = {
   lesson: ["id", "level", "order", "exerciseModel", "exerciseClip", "exerciseRender", "exerciseContinues", "exerciseFromNothing"],
-  goal: ["model", "render", "clip", "graph"],
-  step: ["render", "clip", "graph", "id", "model", "mode", "selectMode", "select", "active", "view", "turn", "pan", "closeup", "inwards", "nodes"],
+  goal: ["model", "render", "clip", "graph", "uv"],
+  step: ["render", "clip", "graph", "id", "model", "mode", "selectMode", "select", "active", "view", "turn", "pan", "closeup", "inwards", "nodes", "timeline", "animator", "uv", "seconds"],
   hotspot: ["id", "at", "also", "models", "faces", "from", "step"],
-  action: ["model", "mode", "selectMode", "select", "active", "together", "view", "closeup", "inwards", "seconds", "main"],
+  action: ["model", "mode", "selectMode", "select", "active", "together", "view", "closeup", "inwards", "uv", "seconds", "main"],
   mistake: [],
   // `rule` and the rest are for the extension, which also shows the hint
   check: null,
@@ -98,8 +98,8 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
       shows(html, [step.text, step.menu]);
       showsKeys(html, step.key?.split(/ \+ |, /));
       shows(html, step.outliner?.map(({ name }) => name) ?? []);
-      shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, ...(row.buttons ?? [])]));
-      shows(html, [step.panel?.tab]);
+      shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, row.is, row.typed, row.item, ...(row.buttons ?? [])]));
+      shows(html, [step.panel?.tab, step.panel?.of]);
       expect(html.split("<figure").length - 1).toBe(Number(step.outliner !== undefined) + Number(step.panel !== undefined));
       // As many blue rings in the panel as the lesson asks for.
       const pointed = [step.panel, ...(step.panel?.rows ?? [])].filter((part) => part?.point).length;

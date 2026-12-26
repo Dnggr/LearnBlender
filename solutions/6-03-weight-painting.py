@@ -10,6 +10,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bones  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import rigging  # noqa: E402
@@ -44,13 +45,16 @@ DONE = {"boots": tuple(BOOTS), "clean": True}
 STAGES = {
     "rest": scene,
     "toe": lambda: turned([TOE_UP]),
+    # Weight Paint opens with the group of points that was the active one. That is the last one that binding made.
+    "blue": scene,
     "map": scene,
     "red": lambda: scene(boots=tuple(BOOTS)),
     "stiff": lambda: turned([TOE_UP], boots=tuple(BOOTS)),
+    "shin": lambda: scene(boots=tuple(BOOTS)),
     "knee": lambda: scene(**DONE),
     "own": lambda: turned([("Flame", "X", 35), ("Head", "Z", 25), TOE_UP, ("Upper Leg.L", "X", -25)], face=True, **DONE),
 }
-WEIGHTS = {"map": "Foot.L", "red": "Foot.L", "stiff": "Foot.L", "knee": "Lower Leg.L"}
+WEIGHTS = {"blue": "Foot.R", "map": "Foot.L", "red": "Foot.L", "stiff": "Foot.L", "shin": "Lower Leg.L", "knee": "Lower Leg.L"}
 
 
 def export(path):
@@ -59,7 +63,7 @@ def export(path):
 
 def starter():
     common.reset_scene()
-    scene()
+    rigging.with_names(scene())
     return [bpy.data.objects[name] for name in ("Fighter", "Rig")]
 
 
@@ -104,6 +108,59 @@ def prove_checks(lesson):
     return proofs
 
 
+def by_hand(lesson):
+    """The steps on the starter file. Only the paint is not a stroke of the brush: every point that it must reach gets its weight."""
+    walk = bones.Walk(lesson, STAGES, {"fighter": "Fighter"}, weights=WEIGHTS)
+    facts.load_starter(lesson)
+    body, rig = bpy.data.objects["Fighter"], bpy.data.objects["Rig"]
+    tools = bpy.context.scene.tool_settings
+    walk.step("shows its name")
+    facts.click(rig)
+    bones.tab("POSE")
+    walk.step()
+    bones.pick_pose(rig, "Foot.L")
+    walk.step("Foot.L")
+    walk.step()
+    bones.turn(*TOE_UP[1:])
+    walk.step("then X, type -35")
+    bpy.ops.pose.rot_clear()
+    walk.step("Alt + R")
+    bones.tab("OBJECT")
+    facts.click(rig)
+    bones.add_with_shift(body)
+    walk.step()
+    bones.tab("WEIGHT_PAINT")
+    walk.step()
+
+    def show(bone):
+        """Alt + Left Click on a bone: it is selected, and its group of points is the active one."""
+        bones.pick_pose(rig, bone)
+        body.vertex_groups.active_index = body.vertex_groups[bone].index
+
+    show("Foot.L")
+    walk.step("Hold Alt and click Foot.L")
+    tools.use_auto_normalize = True
+    walk.step("Auto Normalize")
+    body.use_mesh_mirror_x = True
+    walk.step()
+    walk.step("Weight to 1", "Strength to 1")
+    for name, box in BOOTS.items():
+        rigging.paint(body, name, *box)
+    walk.step()
+    bones.turn(*TOE_UP[1:])
+    walk.step("then X, type -35")
+    bpy.ops.pose.rot_clear()
+    walk.step("Alt + R")
+    show("Lower Leg.L")
+    walk.step("click Lower Leg.L")
+    bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
+    walk.step("Limit Total", "Limit is 4", "All Groups")
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+    walk.step("Normalize All", "All Groups", "turn off Lock Active")
+    walk.step()
+    return walk.end()
+
+
 def prove_facts(_lesson):
     keys = facts.Keys()
     common.reset_scene()
@@ -117,6 +174,10 @@ def prove_facts(_lesson):
         facts.expect("what Weights has", [row for row in facts.menu_rows("VIEW3D_MT_paint_weight") if row in ("Normalize All", "Mirror", "Limit Total")], ["Normalize All", "Mirror", "Limit Total"]),
     ]
     facts.click(body)
+    lines += [
+        facts.expect("the panel with Auto Normalize", (bpy.types.VIEW3D_PT_tools_weightpaint_options.bl_label, "DEFAULT_CLOSED" in bpy.types.VIEW3D_PT_tools_weightpaint_options.bl_options), ("Options", True)),
+        facts.expect("Limit and Lock Active at the start", (bpy.ops.object.vertex_group_limit_total.get_rna_type().properties["limit"].default, bpy.ops.object.vertex_group_normalize_all.get_rna_type().properties["lock_active"].default), (4, True)),
+    ]
     tools = bpy.context.scene.tool_settings
     lines.append(facts.expect("Auto Normalize is off at the start", tools.use_auto_normalize, False))
     # Edit Mode: Vertex Groups > Assign, with Auto Normalize.
@@ -145,4 +206,4 @@ def prove_facts(_lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), by_hand(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)

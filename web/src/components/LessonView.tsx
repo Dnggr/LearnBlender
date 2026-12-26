@@ -2,21 +2,26 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { animatorBounds } from "@/lib/animator";
+import type { Build } from "@/lib/build";
 import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
 import { buildUrl, exerciseFrame, frameForStep, ghostForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
+import { layoutOf } from "@/lib/keyframes";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { hasTapped, saveTapped } from "@/lib/tapped";
 import { renderOf, renderUrl } from "@/lib/renders";
 import { boundsOf } from "@/lib/nodes";
 import { buildTimeline, restFrame, stepChange, type Timeline } from "@/lib/timeline";
+import AnimatorStrip from "./lesson/AnimatorStrip";
 import BottomBar from "./lesson/BottomBar";
 import NodeStrip from "./lesson/NodeStrip";
 import PartScreen from "./lesson/PartScreen";
 import ScreenList from "./lesson/ScreenList";
 import ScreenText from "./lesson/ScreenText";
 import TopLine from "./lesson/TopLine";
+import UvEditor from "./lesson/UvEditor";
 import { useCalm } from "./lesson/useCalm";
 import { useMoreBelow } from "./lesson/useMoreBelow";
 import RenderView from "./viewport/RenderView";
@@ -42,8 +47,9 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const [cue, setCue] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const [hintsShown, setHintsShown] = useState(0);
-  /** whether the viewer has a picture; an animation waits for it */
-  const [ready, setReady] = useState(false);
+  /** the lesson's model, when the viewer has a picture of it; an animation waits for that */
+  const [build, setBuild] = useState<Build | null>(null);
+  const ready = build !== null;
   /** on a screen with a render: whether the learner chose the 3D model in its place */
   const [modelChosen, setModelChosen] = useState(false);
   const calm = useCalm();
@@ -67,7 +73,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const nodeBounds = useMemo(() => boundsOf(lesson), [lesson]);
+  const animatorSize = useMemo(() => animatorBounds(lesson), [lesson]);
+  const layout = useMemo(() => layoutOf(lesson), [lesson]);
   const part = open?.part;
+  /** An open part that is not played lights up on the map too. */
+  const uvLook = useMemo(() => ({ ...frame, highlight: part && !open.timeline ? part.faces : undefined }), [frame, open, part]);
   // A part is on the model, so its animation is too.
   const render = part ? undefined : renderOf(lesson, screen);
   const renderShown = render !== undefined && !modelChosen;
@@ -173,38 +183,46 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
       <div className="flex min-h-0 flex-1 flex-col beside:flex-row lg:flex-row">
         {/* On a phone this box is not there, so the picture stays as high when the line under it goes. */}
         <div className="contents beside:flex beside:min-w-0 beside:flex-1 beside:flex-col lg:flex lg:min-w-0 lg:flex-1 lg:flex-col">
-          <Viewport
-            buildUrl={buildUrl(lesson)}
-            frame={frame}
-            outline={step !== undefined && frame.mode === "object"}
-            ghost={ghostForStep(lesson, stepId)}
-            highlight={timeline ? undefined : part?.faces}
-            hotspots={renderShown ? NO_SPOTS : spots}
-            selectedId={part?.id ?? null}
-            place={place}
-            showMode={stepId !== null && !renderShown}
-            spin={screen.kind === "start" && !calm}
-            calm={calm}
-            onSelect={openPart}
-            onTap={playing ? (isRunning(player) ? player.pause : player.play) : undefined}
-            playback={timeline && { timeline, player, of: open ? "part" : "step" }}
-            onReady={setReady}
-            numbers={numbers}
-            label={
-              part
-                ? `3D model: how to make this part, ${part.label}`
-                : exercise
-                  ? `3D model of the ${exerciseName(lesson)} to build`
-                  : stepId
-                    ? `3D model at step ${stepNumber(stepId)}`
-                    : `3D model: ${lesson.goal.caption}`
-            }
-            // The same share on every screen, so the model keeps its size and place.
-            className="min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-1 lg:flex-1"
-          >
-            {render && <RenderView src={renderShown ? renderUrl(lesson, render) : null} label={render.label} onChange={(shown) => setModelChosen(!shown)} />}
-          </Viewport>
+          {/* The same share on every screen, so the model keeps its size and place. */}
+          <div className="flex min-h-0 min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-1 lg:flex-1">
+            {/* As the UV Editing workspace has them: the UV Editor at the left, the 3D viewport at the right. */}
+            {stepFrame.uv && (build ? <UvEditor build={build} lesson={lesson} look={uvLook} timeline={timeline} player={player} calm={calm} hidden={frame.uv === undefined} /> : <div className="flex-1 border-r-2 border-gap" />)}
+            <Viewport
+              buildUrl={buildUrl(lesson)}
+              frame={frame}
+              outline={step !== undefined && frame.mode === "object"}
+              ghost={ghostForStep(lesson, stepId)}
+              highlight={timeline ? undefined : part?.faces}
+              hotspots={renderShown ? NO_SPOTS : spots}
+              selectedId={part?.id ?? null}
+              place={place}
+              showMode={stepId !== null && !renderShown}
+              spin={screen.kind === "start" && !calm}
+              calm={calm}
+              onSelect={openPart}
+              onTap={playing ? (isRunning(player) ? player.pause : player.play) : undefined}
+              playback={timeline && { timeline, player, of: open ? "part" : "step" }}
+              // While a part is made, the Timeline of the step has nothing to say about it.
+              strip={layout && { picture: step?.timeline, layout, graph: stepFrame.graph === true, hidden: open?.timeline != null }}
+              noBar={step?.animator !== undefined}
+              onReady={setBuild}
+              numbers={numbers}
+              label={
+                part
+                  ? `3D model: how to make this part, ${part.label}`
+                  : exercise
+                    ? `3D model of the ${exerciseName(lesson)} to build`
+                    : stepId
+                      ? `3D model at step ${stepNumber(stepId)}`
+                      : `3D model: ${lesson.goal.caption}`
+              }
+              className="min-w-0 flex-1"
+            >
+              {render && <RenderView src={renderShown ? renderUrl(lesson, render) : null} label={render.label} onChange={(shown) => setModelChosen(!shown)} />}
+            </Viewport>
+          </div>
           {step?.nodes && <NodeStrip picture={step.nodes} bounds={nodeBounds!} hidden={part !== undefined} />}
+          {step?.animator && <AnimatorStrip picture={step.animator} bounds={animatorSize!} />}
           {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
           {cue && spots.length > 0 && !renderShown && (
             <p className="shrink-0 bg-head px-4 py-2 text-sm">

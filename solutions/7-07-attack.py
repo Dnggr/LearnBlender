@@ -40,11 +40,16 @@ def own(blow=acting.HEAVY_BLOW, **options):
     return rig
 
 
+def at_step(name: str):
+    """The fighter when the step with this shape is done."""
+    rig = rigging.complete()
+    acting.pose(rig, **acting.GUARD)
+    acting.make(rig, "Attack", acting.ATTACK, name)
+
+
 STAGES = {
     "guard": lambda: posed(acting.GUARD),
-    "wind": lambda: posed(acting.WIND_UP),
-    "strike": lambda: posed(acting.STRIKE),
-    "follow": lambda: posed(acting.FOLLOW),
+    **{name: lambda name=name: at_step(name) for name in ("wind_body", "wind", "strike_legs", "strike_body", "strike_arm", "strike", "follow_body", "follow")},
     "own": lambda: posed(rigging.LUNGE, fighter.BRUTE),
 }
 CLIPS = {
@@ -134,4 +139,4 @@ def prove_facts(_lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_100_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), acting.prove_steps(lesson)], {}, limits=(1_100_000, 0), near=0.02)

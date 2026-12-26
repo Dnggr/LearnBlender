@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, modifierFaces, movedEdges, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
-import { marksParts, objectFaces, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
+import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, modifierFaces, movedEdges, passesThrough, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { editedFaces, marksParts, objectFaces, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
 import { BONE_MODES, isBlue } from "../../lib/rig";
@@ -108,10 +108,6 @@ function paintAttributes(build: Build, faces: number[], vertices: number[], from
 }
 
 /** A direction of length 1. One without a length stays without. */
-/** The faces of the one object that is edited in Edit Mode, or undefined when that is the whole mesh. */
-const editedFaces = (build: Build, look: Look) =>
-  look.active && build.objects?.includes(look.active) ? objectFaces(build, look.active) : undefined;
-
 const unit = (direction: number[]) => {
   const length = Math.hypot(...direction) || 1;
   return direction.map((value) => value / length);
@@ -262,6 +258,8 @@ export function createModel(pixelRatio: number, bones = false) {
     positions = blendShapes(build, look.model, to.model, mix);
     const blending = look.model !== to.model && mix > 0 && mix < 1;
     const isEditing = (style: Look) => ((bones ? BONE_MODES.includes(style.mode) : style.mode === "edit") && !style.highlight ? 1 : 0);
+    // A crate that folds open shows the inside of its sides. Everywhere else only the front of a face is drawn.
+    faces.material.side = blending && !build.rig && passesThrough(build, look.model, to.model) ? THREE.DoubleSide : THREE.FrontSide;
     const editing = THREE.MathUtils.lerp(isEditing(look), isEditing(to), mix);
     // What a modifier makes is plain in Edit Mode: shaded, and nothing else. At an end of the way only that look counts.
     const ends = [mix < 1 ? look : to, mix > 0 ? to : look];

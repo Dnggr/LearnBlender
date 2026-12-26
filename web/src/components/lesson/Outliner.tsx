@@ -10,12 +10,12 @@ const KINDS: Record<OutlinerRow["kind"], React.ReactNode> = {
   armature: <path d="M8 1.5l2.5 4L8 14.5 5.5 5.5zM5.5 5.5h5" />,
   empty: <path d="M8 2v12M2 8h12M4.5 11.5l7-7" />,
 };
-const EYE = <path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8zM8 6.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z" />;
-const CLOSED_EYE = <path d="M1.5 7S4 10.8 8 10.8 14.5 7 14.5 7M3.5 9.5l-1.2 1.7M8 11v2.2M12.5 9.5l1.2 1.7" />;
+export const EYE = <path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8zM8 6.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z" />;
+export const CLOSED_EYE = <path d="M1.5 7S4 10.8 8 10.8 14.5 7 14.5 7M3.5 9.5l-1.2 1.7M8 11v2.2M12.5 9.5l1.2 1.7" />;
 const PHOTO = <path d="M1.5 5h3l1-1.5h5l1 1.5h3v7.5h-13zM8 6.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z" />;
 const TICK = <path d="M4.5 8.2l2.3 2.3 4.7-5" />;
 
-function Mark({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
+export function Mark({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={`shrink-0 ${className}`}>
       {children}
@@ -24,7 +24,7 @@ function Mark({ children, className = "" }: { children?: React.ReactNode; classN
 }
 
 /** What the learner uses in this step has a blue ring, as the control you are on has everywhere here. */
-const ring = (on: boolean) => (on ? "rounded-[3px] ring-2 ring-accent-text" : "");
+export const ring = (on: boolean) => (on ? "rounded-[3px] ring-2 ring-accent-text" : "");
 
 /** `hasMore`: something is under this line, and `off`: it or what it is in is not shown in the 3D viewport. */
 function Row({ row, hasMore, off }: { row: OutlinerRow; hasMore: boolean; off: boolean }) {

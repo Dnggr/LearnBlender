@@ -321,7 +321,9 @@ describe("every step of every lesson", () => {
     const build = parseBuild(JSON.parse(readFileSync(publicDir + buildUrl(each), "utf8")));
     const pictures = each.steps.map(({ id }) => picture(build, frameForStep(each, id)));
     each.steps.forEach(({ id }, i) => {
-      const differs = i > 0 && pictures[i] !== pictures[i - 1];
+      const [before, now] = [each.steps[i - 1]?.uv, each.steps[i].uv];
+      const newMap = before !== undefined && now !== undefined && JSON.stringify(before) !== JSON.stringify(now);
+      const differs = i > 0 && (pictures[i] !== pictures[i - 1] || newMap);
       expect(stepChange(each, id) !== null, `step ${i + 1} (${id}) ${differs ? "changes the picture and does not play" : "plays and nothing changes"}`).toBe(differs);
     });
   });

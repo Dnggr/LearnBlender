@@ -46,8 +46,15 @@ def own(hit=OWN_HIT, name="Hit"):
     return rig
 
 
+def before_the_arms():
+    rig = rigging.complete()
+    acting.pose(rig, **acting.GUARD)
+    acting.make(rig, "Hit", acting.HIT, "hit_body")
+
+
 STAGES = {
     "guard": lambda: posed(acting.GUARD),
+    "hit_body": before_the_arms,
     "hit": lambda: posed(HIT[1][1]),
     "own": lambda: posed(rigging.LUNGE, fighter.BRUTE),
 }
@@ -149,5 +156,9 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_timeline(lesson):
+    return acting.prove_steps(lesson, lambda name: bpy.context.scene.frame_set(1) if name in ("s2", "s12") else None)
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_100_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(1_100_000, 0), near=0.02)

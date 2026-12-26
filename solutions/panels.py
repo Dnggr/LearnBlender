@@ -61,13 +61,14 @@ def _choices(owner, name: str) -> tuple:
 
 
 def number_text(prop, value: float) -> str:
-    """A number as its field shows it, by the rules of `but_build_drawstr_float` in interface.cc."""
+    """A number as its field shows it, by the rules of `but_build_drawstr_float` and `but_build_drawstr_int` in interface.cc."""
     if prop.type == "INT":
-        return str(value)
+        return str(value) + {"PIXEL": " px", "PERCENTAGE": "%"}.get(prop.subtype, "")
     sign, amount = {
         "NONE": ("", value),
         "LENGTH": (" m", value),
         "ROTATION": ("°", degrees(value)),
+        "CAMERA": (" mm", value),
     }[prop.unit]
     if sign:
         # A number with a unit has fewer places when it is large, and no zeros at its end.
@@ -278,6 +279,7 @@ def _scripted(tab, open_panels, rows):
         scene=scene,
         engine=scene.render.engine,
         object=obj,
+        camera=data if obj and obj.type == "CAMERA" else None,
         armature=data if obj and obj.type == "ARMATURE" else None,
         edit_bone=bones.active if bones else None,
         bone=data.bones.active if obj and obj.type == "ARMATURE" and not bones else None,
@@ -331,6 +333,8 @@ def assert_panel(step: dict, what: str = "it") -> int:
         return 0
     if said["tab"] not in TABS:
         common.fail(f"{what} shows the tab {said['tab']}. Blender has {', '.join(TABS)}")
+    if said["tab"] == "Data" and said["kind"] != bpy.context.object.type.lower():
+        common.fail(f"{what} shows the Data tab of a {said['kind']}, and in Blender the active object is a {bpy.context.object.type.lower()}")
     rows = [{key: value for key, value in row.items() if key != "point"} for row in said["rows"]]
     found = rows_of(said["tab"], [row["header"] for row in rows if "header" in row and not row.get("closed")])
     for row in said["rows"]:

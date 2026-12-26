@@ -271,7 +271,8 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
         return strong * clamp(vec3(4.0 * w - 2.0, w < 0.5 ? 4.0 * w : 4.0 - 4.0 * w, 2.0 - 4.0 * w), 0.0, 1.0);
       }
       void main() {
-        vec3 lit = GREY * lightOn(normalize(vNormal));
+        // Only a part that folds shows the back of a face, see model.ts.
+        vec3 lit = GREY * lightOn(normalize(gl_FrontFacing ? vNormal : -vNormal));
         #ifdef PAINTED
           vec3 grey = lit;
           // A pattern is some work, so the side that does not show is left out.

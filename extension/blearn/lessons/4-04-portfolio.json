@@ -30,16 +30,25 @@
     },
     {
       "id": "s3",
-      "text": "Add a camera. Set Location X to 2.2, Y to -3.8 and Z to 2.2. Set Rotation X to 72, Y to 0 and Z to 30. In the Data tab, set Focal Length to 85 mm. In the Output tab, set Resolution X to 1080 and Y to 1350. The camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
+      "text": "Add a camera. In the Item tab, set Location X to 2.2, Y to -3.8 and Z to 2.2. Set Rotation X to 72, Y to 0 and Z to 30. The camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
       "key": "Shift + A",
       "menu": "Add > Camera",
-      "model": "camera",
+      "model": "aimed",
       "mode": "object",
       "select": ["camera"],
       "active": "camera"
     },
     {
       "id": "s4",
+      "text": "The camera is still selected. In the Data tab, set Focal Length to 85 mm. In the Output tab, set Resolution X to 1080 and Y to 1350. That is a long lens and a tall picture, as in lesson 4-02.",
+      "menu": "Data tab > Lens > Focal Length",
+      "model": "camera",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera"
+    },
+    {
+      "id": "s5",
       "text": "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Press Numpad 0, then Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
       "key": "Numpad 0, Z",
       "menu": "Render tab > Render Engine > Cycles",
@@ -51,7 +60,7 @@
       }
     },
     {
-      "id": "s5",
+      "id": "s6",
       "text": "Now the moon. Add an area light and name it Key. Set Location X to -2, Y to -2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to -45. In the Data tab, set Power to 50 W and Size to 1 m. Tick Temperature and set Temperature to 9000. It is weak on purpose: with 150 W the fire would not look bright any more. Stuck? Lesson 4-01.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
@@ -65,7 +74,7 @@
       }
     },
     {
-      "id": "s6",
+      "id": "s7",
       "text": "Add an area light and name it Fill. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50. Set Power to 8 W and Size to 2 m. Tick Temperature and set Temperature to 4000. This light is a little warm, as if it came from the fire.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
@@ -79,7 +88,7 @@
       }
     },
     {
-      "id": "s7",
+      "id": "s8",
       "text": "Add an area light and name it Rim. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145. Set Power to 200 W and Size to 0.5 m. Tick Temperature and set Temperature to 9000. At night the rim light may be strong. It draws the edge between a dark model and a dark wall.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
@@ -93,7 +102,7 @@
       }
     },
     {
-      "id": "s8",
+      "id": "s9",
       "text": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 2. The crate gets a little blurry. You still see what it is, and that is enough. Stuck? Lesson 4-02.",
       "menu": "Data tab > Depth of Field",
       "model": "lit",
@@ -106,7 +115,7 @@
       }
     },
     {
-      "id": "s9",
+      "id": "s10",
       "text": "A new trick for the end. In the Render tab, open Color Management. Choose Medium High Contrast beside Look. Dark parts get darker, and the colors get stronger. It works on the finished picture, so you don't wait for it.",
       "menu": "Render tab > Color Management > Look",
       "model": "lit",
@@ -117,7 +126,7 @@
       }
     },
     {
-      "id": "s10",
+      "id": "s11",
       "text": "Do a quick test before the real render. In the Output tab, set the percentage under Resolution to 50. The render is four times as fast. Press F12 and look at it from far away. Is the fire the first thing you see? Is there a bright spot that pulls your eye away? Change it now.",
       "key": "F12",
       "menu": "Output tab > Format > Resolution > %",
@@ -129,7 +138,7 @@
       }
     },
     {
-      "id": "s11",
+      "id": "s12",
       "text": "Set the percentage back to 100. Press Ctrl + S and save the Blender file. Press F12 and wait for the render. In its window, press Shift + Alt + S, go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
       "key": "Ctrl + S, F12",
       "menu": "Image > Save As",
@@ -146,7 +155,7 @@
       "id": "coals",
       "label": "Coals",
       "at": [-0.1199, 0.0256, 1.1409],
-      "models": ["start", "camera", "key", "fill", "lit"],
+      "models": ["start", "aimed", "camera", "key", "fill", "lit"],
       "faces": ["embers"],
       "how": "The coals are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
       "menu": "Material tab > Emission",
@@ -156,7 +165,7 @@
       "id": "camera",
       "label": "Camera",
       "at": [2.3427, -4.0471, 2.2927],
-      "models": ["camera", "key", "fill", "lit"],
+      "models": ["aimed", "camera", "key", "fill", "lit"],
       "faces": ["camera"],
       "make": [
         {
@@ -194,7 +203,7 @@
       "how": "Its cold blue is the opposite of the orange fire. Two colors that are opposites make both look stronger. Films use blue and orange all the time.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
-      "step": "s5"
+      "step": "s6"
     },
     {
       "id": "fill",
@@ -216,7 +225,7 @@
       "how": "It is very weak, because the night should stay dark. It only makes sure that the dark side is not one black shape.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
-      "step": "s6"
+      "step": "s7"
     },
     {
       "id": "rim",
@@ -238,13 +247,13 @@
       "how": "In a dark picture this is the most important lamp. Turn it off for a moment with the eye in the Outliner, and see how the brazier disappears in the wall.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
-      "step": "s7"
+      "step": "s8"
     },
     {
       "id": "crate",
       "label": "Crate",
       "at": [-0.931, 0.8375, 0.75],
-      "models": ["start", "camera", "key", "fill", "lit"],
+      "models": ["start", "aimed", "camera", "key", "fill", "lit"],
       "faces": ["crate"],
       "how": "One simple thing behind the subject tells a small story: somebody uses this place. It stays dark and blurry, so it does not become the subject."
     }

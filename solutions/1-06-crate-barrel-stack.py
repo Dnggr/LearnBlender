@@ -588,18 +588,25 @@ def follow_hint(rule, detail, check, called, tries):
             beside(TWO, 0.4, -1.15)
             beside(CRATE, 1.25, 0)
             item_tab(SMALL, location=(at[CRATE].x, at[CRATE].y, None))
-    elif rule == "sorted_into":
+    elif rule == "collection_holds":
         for name in check["names"]:
             click(name)
-            press_m(check["into"])
+            press_m(check["collection"])
         for name in re.findall(r'"([^"]+)" is in "[^"]+" and does not belong', detail):
             click(name)
             press_m("Scene Collection")
+    elif rule == "no_parents":
+        for name in re.findall(r'"([^"]+)" is a child of', detail):
+            click(name)
+            bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
+        update()
     elif rule == "all_shown":
-        for name in quoted:
-            get(name).hide_set(False)
-        for line in bpy.context.view_layer.layer_collection.children:
+        # One thing at a time: an object, or the collection that hides it.
+        line = bpy.context.view_layer.layer_collection.children.get(quoted[-1])
+        if line:
             line.exclude = line.hide_viewport = False
+        else:
+            get(quoted[0]).hide_set(False)
         update()
     elif rule == "nothing_else":
         for name in quoted:
@@ -771,13 +778,13 @@ def prove_checks(lesson):
 
     # Missing, extra and names.
     missing = 'No object named "{}" in this scene'
-    fails("no Barrel 2", [missing.format(TWO)] * 8, lambda: delete(TWO))
-    fails("no Small Crate", [missing.format(SMALL)] * 9, lambda: delete(SMALL))
+    fails("no Barrel 2", [missing.format(TWO)] * 9, lambda: delete(TWO))
+    fails("no Small Crate", [missing.format(SMALL)] * 10, lambda: delete(SMALL))
     fails("an extra barrel", ['"Barrel 2.001" is in "Barrels" and does not', '"Barrel 2.001" does not belong here'], lambda: (click(TWO), copy(1, "X")))
     fails("the grey cube left inside", ['"Cube"'] * 2, lambda: add_cube())
     fails(
         "names in small letters",
-        ['There is one named "small crate"', *[missing.format(SMALL)] * 8],
+        ['There is one named "small crate"', *[missing.format(SMALL)] * 9],
         lambda: (click(SMALL), rename("small crate")),
         called={SMALL: "small crate"},
     )
@@ -787,7 +794,7 @@ def prove_checks(lesson):
             get(name).name = old
 
     names = dict(zip((*CRATES, *BARRELS), ("Cube", "Cube.001", "Cube.002", "Cylinder", "Cylinder.001", "Cylinder.002")))
-    fails("Blender's own names kept", ["Also missing", *["No object named"] * 17], default_names, called=names)
+    fails("Blender's own names kept", ["Also missing", *["No object named"] * 18], default_names, called=names)
 
     def swap():
         get(TOP).name = "Free"
@@ -820,10 +827,22 @@ def prove_checks(lesson):
 
     # Sorted, hidden and left over.
     fails("nothing sorted", ['No collection named "Crates"', 'No collection named "Barrels"'], lambda: None, make=lambda: build("pile"))
-    fails("a barrel among the crates", ['"Top Barrel" is in "Crates" and does not', '"Top Barrel" is in "Crates" and not in'], lambda: (
+    fails("a barrel among the crates", ['"Top Barrel" is in "Crates" and does not', '"Top Barrel" is not in "Barrels". It is in "Crates"'], lambda: (
         click(TOP), press_m("Crates")))
     fails("the camera among the crates", ['"Camera" is in "Crates"'], lambda: (click("Camera"), press_m("Crates")))
     fails("a crate hidden with H", ['"Small Crate" is hidden'], lambda: get(SMALL).hide_set(True))
+
+    def no_tick():
+        bpy.context.view_layer.layer_collection.children["Barrels"].exclude = True
+
+    fails("the collection of the barrels without its tick", ['"Barrel 1" is hidden. "Barrels" has no tick'], no_tick)
+
+    def dropped_on():
+        """A name dropped on another object in the Outliner. Blender keeps the object in its place."""
+        click(CRATE, BIG)
+        bpy.ops.object.parent_set(type="OBJECT", keep_transform=True)
+
+    fails("the Crate a child of the Big Crate", ['"Crate" is a child of "Big Crate"'], dropped_on)
     fails("a grey cube left beside the stack", ['"Cube" does not belong here'], lambda: (add_cube(2, (6, 0, 1)), press_m("Collection")))
     fails("a hidden cube", ['"Cube" (hidden)'], lambda: (
         add_cube(2, (6, 0, 1)), press_m("Collection"), get("Cube").hide_set(True)))

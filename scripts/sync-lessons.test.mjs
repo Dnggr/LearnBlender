@@ -937,9 +937,11 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   const change = (index, row) => ({ ...good, rows: rows.map((old, i) => (i === index ? row : old)) });
   sync(good);
   sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
+  sync({ tab: "Data", kind: "camera", rows: [{ header: "Depth of Field", tick: true, point: true }] });
+  sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { label: "Position", xyz: ["0", "2", "-4"], point: true }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
-    [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone/],
+    [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone, Data/],
     [{ ...good, before: false }, /panel\.before must be true or left out/],
     [{ ...good, title: "Mirror" }, /panel has a title, which no panel has/],
     [change(0, { label: "Axis" }), /rows\[0\] must have one of: header, button/],
@@ -950,8 +952,16 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: [], point: "Z" }), /rows\[1\]\.point must be one of: true, X, Y/],
     [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage/],
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point has nothing to point at/],
+    [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature/],
+    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, and only the Data tab has it/],
+    [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point has nothing to point at/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
+    [change(1, { menu: "Walking", is: "true", point: true }), /rows\[1\]\.is is only in the Inspector/],
+    [{ tab: "Inspector", rows: [{ label: "Position", xyz: ["0", "2"], point: true }] }, /rows\[0\]\.xyz must be three numbers/],
+    [{ ...good, of: "Cube" }, /panel\.of must be text, and only the Inspector has it/],
+    [{ tab: "Inspector", rows: [{ item: "Rig|Idle", chosen: false, point: true }] }, /rows\[0\]\.chosen must be true or left out/],
+    [{ tab: "Inspector", rows: [{ header: "Clips", list: true, point: true }] }, /rows\[0\]\.point has nothing to point at/],
   ]) {
     assert.throws(() => sync(wrong), message);
   }
@@ -984,6 +994,69 @@ test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
   ]) {
     assert.throws(() => sync(wrong), message);
   }
+});
+
+test("syncLessons refuses a picture of the Animator window that can't be true", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const step = { id: first.id, text: first.text, model: first.model, mode: "unity" };
+  const [there, back, hit] = [{ from: "Idle", to: "Walk", when: "Walking", is: true, point: true }, { from: "Walk", to: "Idle", exit: true }, { from: "Any State", to: "Walk", when: "Hit" }];
+  const good = { states: [{ name: "Idle", point: true }, { name: "Walk" }], parameters: [{ name: "Walking", kind: "Bool" }, { name: "Hit", kind: "Trigger", point: true }], arrows: [there, back, hit], point: ["Parameters", "plus", "Any State"] };
+  const sync = (animator, more) => {
+    writeLesson(root, { steps: [{ ...step, animator, ...more }, ...rest] });
+    syncLessons({ root });
+  };
+  sync(good);
+  sync({ states: [] });
+  for (const [wrong, message] of [
+    [{}, /animator needs a list of states/],
+    [{ ...good, layers: [] }, /animator has a layers, which is not in the picture/],
+    [{ ...good, states: [...good.states, { name: "Idle" }] }, /animator\.states\[2\]\.name is there twice/],
+    [{ ...good, states: [{ name: "Idle", point: false }, { name: "Walk" }] }, /animator\.states\[0\]\.point must be true/],
+    [{ ...good, parameters: [good.parameters[0], { name: "Hit", kind: "Button" }] }, /animator\.parameters\[1\]\.kind must be one of: Bool, Trigger/],
+    [{ ...good, arrows: [{ ...there, to: "Run" }] }, /animator\.arrows\[0\] must go from a state or Any State to another state/],
+    [{ ...good, arrows: [{ ...hit, to: "Any State" }] }, /animator\.arrows\[0\] must go from/],
+    [{ ...good, arrows: [there, back, back] }, /animator\.arrows\[2\] is there twice/],
+    [{ ...good, arrows: [{ from: "Idle", to: "Walk" }] }, /animator\.arrows\[0\] needs a condition or an exit time/],
+    [{ ...good, arrows: [{ ...hit, when: "Attack" }] }, /animator\.arrows\[0\]\.when must be one of the parameters/],
+    [{ ...good, arrows: [{ ...there, is: undefined }] }, /animator\.arrows\[0\]\.is must be true or false for a Bool/],
+    [{ ...good, arrows: [{ ...hit, is: true }] }, /animator\.arrows\[0\]\.is must be .* left out for all others/],
+    [{ states: good.states, point: ["plus"] }, /animator\.point must be a list of: Any State/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+  assert.throws(() => sync(good, { mode: "object" }), /animator is for a step in Unity/);
+});
+
+test("syncLessons refuses a picture of the Timeline that can't be true", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const good = { frame: 19, start: 1, end: 48, keys: [1, 19, 61], selected: [61], holds: [[19, 61]], point: [19, "end"] };
+  const row = { name: "Rig", depth: 0, open: true, keys: [1], point: "arrow" };
+  const sync = (timeline, more) => {
+    writeLesson(root, { steps: [{ ...first, timeline, ...more }, ...rest] });
+    syncLessons({ root });
+  };
+  sync(good);
+  sync({ ...good, rows: [row, { name: "Z Location", depth: 1, axis: "z", lit: true }] });
+  for (const [wrong, message] of [
+    [[], /timeline must be an object/],
+    [{ ...good, keys: undefined }, /timeline\.keys must be a list/],
+    [{ ...good, keys: [19, 1, 61] }, /timeline\.keys must be whole frames in order/],
+    [{ ...good, selected: [20] }, /timeline\.selected must be some of its keys/],
+    [{ ...good, holds: [[1, 61]] }, /timeline\.holds must each go from a key to the next one/],
+    [{ ...good, end: undefined }, /timeline needs a start and an end after it/],
+    [{ ...good, frame: undefined }, /timeline\.frame must be a whole frame/],
+    [{ ...good, point: [20] }, /timeline\.point is not in the picture/],
+    [{ ...good, rows: [] }, /timeline\.rows must be a list of lines/],
+    [{ ...good, rows: [{ name: "Rig", depth: 0 }] }, /timeline\.rows\[0\] needs an axis, or open/],
+    [{ ...good, rows: [{ ...row, open: undefined, axis: "x" }] }, /timeline\.rows\[0\]\.point must be its arrow, if it has one/],
+    [{ ...good, rows: [{ ...row, selected: [2] }] }, /timeline\.rows\[0\]\.selected must be/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+  assert.throws(() => sync(good, { clip: "hop" }), /with a clip it must be left out/);
+  assert.throws(() => sync(good, { clip: "hop", graph: true }), /the Graph Editor has no fields for the frames[^]*rows is missing/);
 });
 
 test("syncLessons copies the renders that a lesson shows, and says when one is not there", (t) => {
@@ -1174,6 +1247,21 @@ test("a lesson can show a clip, with its curves", () => {
   assert.deepEqual(movingProblems(lesson, build), []);
 });
 
+test("the picture of the Timeline goes with its clip", () => {
+  const [lesson, build] = moving();
+  const rows = [{ name: "Z Location", depth: 0, axis: "z" }, { name: "X Location", depth: 0, axis: "x", hidden: true }];
+  const step = lesson.steps[0];
+  step.timeline = { keys: [1, 12, 24], rows };
+  assert.deepEqual(movingProblems(lesson, build), []);
+  delete rows[1].hidden;
+  assert.match(movingProblems(lesson, build).join(), /shows X Location, and its clip has no such curve/);
+  delete step.graph;
+  step.timeline = { keys: [1], start: 1, end: 24 };
+  assert.deepEqual(movingProblems(lesson, build), []);
+  build.clips.hop.end = 23;
+  assert.match(movingProblems(lesson, build).join(), /timeline goes from 1 to 24, and its clip from 1 to 23/);
+});
+
 test("what is wrong with a clip is reported", () => {
   for (const [name, spoil, expected] of [
     ["a name of nothing", (lesson) => { lesson.steps[0].clip = "jump"; }, /names the clip "jump"/],
@@ -1196,4 +1284,36 @@ test("what is wrong with a clip is reported", () => {
     spoil(lesson, build, other);
     assert.match(movingProblems(lesson, build).join(" / "), expected, name);
   }
+});
+
+test("validateLesson checks what the UV Editor shows", () => {
+  const steps = (change) => {
+    const [first, ...rest] = realLesson().steps;
+    return validateLesson({ ...realLesson(), steps: [{ ...first, ...change }, ...rest] });
+  };
+  assert.deepEqual([{}, { map: "cross" }, { map: "cross", image: "grid", stretch: true }].flatMap((uv) => steps({ uv, seconds: 5 })), []);
+  for (const [uv, message] of [
+    ["cross", /uv must be an object/],
+    [{ map: 1 }, /uv\.map must be a name/],
+    [{ stretch: true }, /uv\.stretch must be true, together with a map/],
+    [{ map: "cross", islands: 2 }, /uv has a islands/],
+  ]) {
+    assert.match(steps({ uv }).join(), message);
+  }
+  assert.match(steps({ seconds: 0 }).join(), /seconds must be a number above 0/);
+  const lesson = realLesson();
+  lesson.hotspots.find((hotspot) => hotspot.make).make[0].uv = [];
+  assert.match(validateLesson(lesson).join(), /make\[0\]\.uv must be an object/);
+});
+
+test("validateLessonBuild wants the map and the picture of the UV Editor in the build, and a mode that has one", () => {
+  const build = { ...realBuild(), uvs: { cross: [] }, images: { grid: {} } };
+  const problems = (change) => {
+    const [first, ...rest] = realLesson().steps;
+    return validateLessonBuild({ ...realLesson(), steps: [{ ...first, ...change }, ...rest] }, build);
+  };
+  assert.deepEqual(problems({ uv: { map: "cross", image: "grid" } }), []);
+  assert.match(problems({ uv: { map: "islands" } }).join(), /uv\.map names "islands", which the uvs of build\.json do not have/);
+  assert.match(problems({ uv: { image: "wood" } }).join(), /uv\.image names "wood", which the images of build\.json do not have/);
+  assert.match(problems({ mode: "paint", uv: {} }).join(), /uv has no meaning in Texture Paint/);
 });

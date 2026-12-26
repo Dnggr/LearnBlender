@@ -60,7 +60,14 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body"]
+      "closeup": ["body"],
+      "panel": {
+        "tab": "Modifiers",
+        "point": true,
+        "rows": [
+          { "button": "Add Modifier" }
+        ]
+      }
     },
     {
       "id": "s6",
@@ -70,7 +77,18 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body", "copies"]
+      "closeup": ["body", "copies"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "button": "Add Modifier", "point": true },
+          { "header": "Array" },
+          { "more": true },
+          { "label": "Count", "number": "3" },
+          { "label": "Offset Method", "buttons": ["Relative", "Offset", "Endpoint"], "on": ["Relative"] },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s7",
@@ -80,7 +98,20 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body", "copies"]
+      "closeup": ["body", "copies"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Array" },
+          { "more": true },
+          { "label": "Count", "number": "3" },
+          { "label": "Offset Method", "buttons": ["Relative", "Offset", "Endpoint"], "on": ["Relative"] },
+          { "label": "Offset X", "number": "1.500", "point": true },
+          { "label": "Y", "number": "0.000" },
+          { "label": "Z", "number": "0.000" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s8",
@@ -90,7 +121,20 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body", "copies"]
+      "closeup": ["body", "copies"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Array" },
+          { "more": true },
+          { "label": "Count", "number": "3" },
+          { "label": "Offset Method", "buttons": ["Relative", "Offset", "Endpoint"], "on": ["Offset"], "point": "Offset" },
+          { "label": "Translation X", "number": "1 m" },
+          { "label": "Y", "number": "0 m" },
+          { "label": "Z", "number": "0 m" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s9",
@@ -100,7 +144,20 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body", "copies"]
+      "closeup": ["body", "copies"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Array" },
+          { "more": true },
+          { "label": "Count", "number": "3" },
+          { "label": "Offset Method", "buttons": ["Relative", "Offset", "Endpoint"], "on": ["Offset"] },
+          { "label": "Translation X", "number": "0.5 m", "point": true },
+          { "label": "Y", "number": "0 m" },
+          { "label": "Z", "number": "0 m" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s10",
@@ -111,7 +168,20 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body", "post_sides", "post_top", "copies"]
+      "closeup": ["body", "post_sides", "post_top", "copies"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Array" },
+          { "more": true },
+          { "label": "Count", "number": "5", "point": true },
+          { "label": "Offset Method", "buttons": ["Relative", "Offset", "Endpoint"], "on": ["Offset"] },
+          { "label": "Translation X", "number": "0.5 m" },
+          { "label": "Y", "number": "0 m" },
+          { "label": "Z", "number": "0 m" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s11",
@@ -165,7 +235,21 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body", "post_sides", "post_top", "copies"]
+      "closeup": ["body", "post_sides", "post_top", "copies"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Array" },
+          { "more": true },
+          { "label": "Count", "number": "5" },
+          { "label": "Offset Method", "buttons": ["Relative", "Offset", "Endpoint"], "on": ["Offset"] },
+          { "label": "Translation X", "number": "0.5 m" },
+          { "label": "Y", "number": "0 m" },
+          { "label": "Z", "number": "0 m" },
+          { "more": true },
+          { "header": "Merge", "inside": true, "closed": true, "tick": true, "point": true }
+        ]
+      }
     },
     {
       "id": "s16",
@@ -176,7 +260,15 @@
       "mode": "object",
       "select": ["section"],
       "active": "section",
-      "closeup": ["body", "post_sides", "post_top", "copies"]
+      "closeup": ["body", "post_sides", "post_top", "copies"],
+      "panel": {
+        "tab": "Modifiers",
+        "before": true,
+        "rows": [
+          { "header": "Array", "point": "menu" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s17",

@@ -14,74 +14,105 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab and its panel Animation. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
+      "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 250, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
     },
     {
       "id": "s2",
-      "text": "Choose Walk and play it, then Attack. Blender does not know how long a clip is, so set End yourself each time: 24 for Walk, 33 for Attack and 48 for Idle. Unity reads the length later from the first and the last keyframe.",
+      "text": "Play each clip. Choose Walk, set End to 24 and press Space over the viewport. Then choose Attack and set End to 33. At last choose Idle and set End to 48. Blender does not know how long a clip is, so you say it each time. Unity reads the length later from the first and the last keyframe.",
       "key": "Space",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] }
     },
     {
       "id": "s3",
-      "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction. Click File > Clean Up > Purge Unused Data... and confirm. Open the list again: three clips are left.",
+      "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction in the list and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction.",
+      "model": "guard",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
+    },
+    {
+      "id": "s4",
+      "text": "Choose File > Clean Up > Purge Unused Data... A small window opens. Confirm it. Open the list with the clips again: three are left.",
       "menu": "File > Clean Up > Purge Unused Data...",
       "model": "guard",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
-    },
-    {
-      "id": "s4",
-      "text": "One clip is missing: what happens when an enemy hits the fighter. With Idle chosen, go to frame 1. Press Ctrl + Tab for Pose Mode, and click the X beside the name Idle. Press A, then I. Name the new action Hit and click the shield. Copy the diamond at frame 1 to frame 16: click it, press Shift + D over the Timeline, type 15 and press Enter. Set End to 16.",
-      "key": "A, I",
-      "menu": "Pose > Animation > Insert Keyframe",
-      "model": "guard",
-      "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49] }
     },
     {
       "id": "s5",
-      "text": "A hit gives no warning, so there is no wind-up. Go to frame 4. Move Hips 14 cm back with G, Y, 0.14. Bend Spine and Chest back with R, X, -12, and turn both away with R, Z, -15. The arms fly to the outside. If your fighter has a flame, it comes later than the head: turn Flame with R, X, -30. Press A, then I.",
-      "key": "R, X",
-      "menu": "Pose > Transform > Rotate",
-      "model": "hit",
-      "mode": "pose",
-      "select": [
-        "hips",
-        "hips_tip",
-        "spine",
-        "spine_tip",
-        "chest",
-        "chest_tip",
-        "flame",
-        "flame_tip",
-        "upper_arm_r",
-        "upper_arm_r_tip",
-        "upper_arm_l",
-        "upper_arm_l_tip"
-      ],
-      "view": "right"
+      "text": "One clip is missing: what happens when an enemy hits the fighter. With Idle chosen, go to frame 1. Click the X beside the name Idle. The fighter stays in its guard. Set End to 16.",
+      "model": "guard",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [], "point": ["end"] }
     },
     {
       "id": "s6",
+      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, double-click the name RigAction, type Hit and press Enter. Click the shield beside it.",
+      "key": "Ctrl + Tab, A, I",
+      "menu": "Pose > Animation > Insert Keyframe",
+      "model": "guard",
+      "mode": "pose",
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [1], "selected": [1] }
+    },
+    {
+      "id": "s7",
+      "text": "Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
+      "key": "Shift + D",
+      "model": "guard",
+      "mode": "pose",
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 16, "keys": [1, 16], "selected": [16], "holds": [[1, 16]], "point": [1] }
+    },
+    {
+      "id": "s8",
+      "text": "A hit gives no warning, so there is no wind-up. Go to frame 4. Press Numpad 3 to look from the side. Click Hips. Press G, Y, 0.14 and Enter. Click Spine. Press R, X, -12 and Enter. Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter. If your fighter has a flame, it comes later than the head. Click Flame. Press R, X, -45 and Enter.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "hit_body",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "spine", "spine_tip", "chest", "chest_tip", "flame", "flame_tip"],
+      "view": "right",
+      "timeline": { "frame": 4, "start": 1, "end": 16, "keys": [1, 16], "selected": [16], "holds": [[1, 16]], "point": ["playhead"] }
+    },
+    {
+      "id": "s9",
+      "text": "The arms fly to the outside. Click Upper Arm.R. Press R, Y, -15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter. Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter. Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter. Press A, then I.",
+      "key": "R, Y",
+      "menu": "Pose > Transform > Rotate",
+      "model": "hit",
+      "mode": "pose",
+      "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip", "lower_arm_l", "lower_arm_l_tip"],
+      "view": "right",
+      "timeline": { "frame": 4, "start": 1, "end": 16, "keys": [1, 4, 16], "selected": [4] }
+    },
+    {
+      "id": "s10",
       "text": "Play it. Three frames to the back, twelve frames to the guard again. A hit that is slow looks as if the fighter leans back on purpose.",
       "key": "Space",
       "model": "guard",
       "mode": "pose",
       "select": [],
       "view": "right",
-      "clip": "reaction"
+      "clip": "reaction",
+      "timeline": { "start": 1, "end": 16, "keys": [1, 4, 16], "selected": [4] }
     },
     {
-      "id": "s7",
+      "id": "s11",
       "text": "A game plays one clip after another. Here is what it will look like: the attack ends, and then the enemy hits. Attack and Hit begin and end in the first pose of the Idle, so there is no jump. In level 8 you do this in Unity.",
       "model": "guard",
       "mode": "pose",
@@ -89,32 +120,27 @@
       "clip": "fight"
     },
     {
-      "id": "s8",
-      "text": "Save the file under a new name, for example fighter_animated. Choose Idle first, so that the file opens with it.",
+      "id": "s12",
+      "text": "In the panel Animation, choose Idle and set End to 48, so that the file opens with it. Then press Shift + Ctrl + S and save the file under a new name, for example fighter_animated.",
       "key": "Shift + Ctrl + S",
       "menu": "File > Save As...",
       "model": "guard",
       "mode": "pose",
-      "select": []
+      "select": [],
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] }
     }
   ],
   "hotspots": [
     {
       "id": "guard",
       "label": "Guard",
-      "at": [
-        0.2433,
-        -0.2105,
-        1.1938
-      ],
-      "models": [
-        "guard"
-      ],
+      "at": [0.2445, -0.2131, 1.1964],
+      "models": ["guard"],
       "faces": [
         "shirt"
       ],
       "how": "This pose is the first one of the Idle. Attack and Hit begin in it and end in it. If you change it in one clip, you must change it in all of them.",
-      "step": "s4",
+      "step": "s6",
       "make": [
         {
           "text": "Frame 1: the guard.",
@@ -151,21 +177,15 @@
     {
       "id": "chest",
       "label": "Chest",
-      "at": [
-        0.2327,
-        0.0155,
-        1.2007
-      ],
-      "models": [
-        "hit"
-      ],
+      "at": [0.1722, 0.0188, 1.2517],
+      "models": ["hit_body", "hit"],
       "faces": [
         "shirt"
       ],
       "how": "The chest takes the hit. Hips, arms and head only follow it.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
-      "step": "s5"
+      "step": "s8"
     },
     {
       "id": "boot",
@@ -175,15 +195,12 @@
         -0.4686,
         0.097
       ],
-      "models": [
-        "guard",
-        "hit"
-      ],
+      "models": ["guard", "hit_body", "hit"],
       "faces": [
         "leather"
       ],
       "how": "The feet hold the floor. IK keeps them there while the hips move.",
-      "step": "s5"
+      "step": "s8"
     }
   ],
   "exerciseModel": "own",
@@ -204,7 +221,7 @@
     },
     {
       "problem": "There is a clip with the name Walk.001.",
-      "fix": "The name Walk was taken. Play both, delete the bad one as in step 3, and then rename the good one."
+      "fix": "The name Walk was taken. Play both, delete the bad one as you did with RigAction, and then rename the good one."
     },
     {
       "problem": "The fighter jumps between Attack and Idle.",

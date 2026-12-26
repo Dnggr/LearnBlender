@@ -32,7 +32,27 @@
     },
     {
       "id": "s3",
-      "text": "Unity puts an object where its origin is. This origin is in the middle, so half of the brazier would stand in the ground. It must be at the underside. Press Tab for Edit Mode and 3 for faces, and look from below with Ctrl + Numpad 7. Hold Shift and click all three faces of the underside. Press Shift + S and choose Cursor to Selected.",
+      "text": "Unity puts an object where its origin is. This origin is in the middle, so half of the brazier would stand in the ground. It must be at the underside. The next three steps bring it there.",
+      "model": "start",
+      "mode": "object",
+      "active": "brazier",
+      "select": ["brazier"]
+    },
+    {
+      "id": "s4",
+      "text": "Press Tab for Edit Mode and 3 for faces. Press Ctrl + Numpad 7 to look from below. Click one face of the underside. Hold Shift and click the other two.",
+      "key": "Tab, 3, Ctrl + Numpad 7",
+      "menu": "View > Viewpoint > Bottom",
+      "model": "start",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "face",
+      "select": ["under"],
+      "view": "below"
+    },
+    {
+      "id": "s5",
+      "text": "Hold the mouse over the viewport. Press Shift + S and choose Cursor to Selected. The 3D cursor, the small red and white ring, jumps to the middle of the underside.",
       "key": "Shift + S",
       "menu": "Mesh > Snap > Cursor to Selected",
       "model": "start",
@@ -43,7 +63,7 @@
       "view": "below"
     },
     {
-      "id": "s4",
+      "id": "s6",
       "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. The orange point is at the foot now.",
       "menu": "Object > Set Origin > Origin to 3D Cursor",
       "model": "foot",
@@ -52,7 +72,7 @@
       "active": "brazier"
     },
     {
-      "id": "s5",
+      "id": "s7",
       "text": "Press Alt + G. The brazier goes to the center of the world, and it stands exactly on the floor. In Unity, every distance from the center would be in the file too.",
       "key": "Alt + G",
       "menu": "Object > Clear > Location",
@@ -62,7 +82,7 @@
       "active": "brazier"
     },
     {
-      "id": "s6",
+      "id": "s8",
       "text": "Save your file first, for example as brazier.blend in a folder of its own. The .blend is your original. The file for Unity is only a copy that you can make again at any time.",
       "key": "Ctrl + S",
       "menu": "File > Save",
@@ -72,8 +92,8 @@
       "active": "brazier"
     },
     {
-      "id": "s7",
-      "text": "Click the brazier, so that only it is selected. Choose File > Export > FBX (.fbx). A window opens. On its right side, in the panel Include, tick Selected Objects. Without that tick the crate goes to Unity too, and every camera and light. Go to the folder of your .blend, type brazier.fbx as the name and click Export FBX.",
+      "id": "s9",
+      "text": "Click the brazier, so that only it is selected. Choose File > Export > FBX (.fbx). A window opens. On its right side, in the panel Include, tick Selected Objects. Without that tick the crate goes to Unity too, and every camera and light.",
       "menu": "File > Export > FBX (.fbx)",
       "model": "ready",
       "mode": "object",
@@ -81,14 +101,80 @@
       "active": "brazier"
     },
     {
-      "id": "s8",
-      "text": "Open your project in Unity. In the Project window, open the folder Assets. Drag brazier.fbx from the Windows Explorer into it. Then drag it from the Project window into the scene. It stands on the ground, because its origin is at the foot.",
+      "id": "s10",
+      "text": "In the same window, go to the folder of your .blend. Type brazier.fbx as the name and click Export FBX.",
+      "model": "ready",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
+    },
+    {
+      "id": "s11",
+      "text": "Now you need Unity, the program that makes the game. It is free while you learn: the plan is called Personal. Download Unity Hub from unity.com, install it and sign in. The Hub is a small program that installs Unity and opens your projects.",
+      "model": "ready",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
+    },
+    {
+      "id": "s12",
+      "text": "In the Hub, open the tab Installs and click Install Editor. Take the newest Unity 6 with LTS behind its number. LTS means that this version gets repairs for a long time. The download is big, so it takes a while.",
+      "model": "ready",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
+    },
+    {
+      "id": "s13",
+      "text": "Open the tab Projects and click New project. Choose the template Universal 3D. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
+      "model": "ready",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
+    },
+    {
+      "id": "s14",
+      "text": "Unity opens with a scene that has almost nothing in it. The Project window at the bottom shows the files of your game. Open the folder Assets there. Drag brazier.fbx from the folder on your computer into it. Then drag it from there into the Hierarchy window on the left. That is the list of all things in the scene, like the Outliner in Blender.",
       "model": "unity",
       "mode": "unity"
     },
     {
-      "id": "s9",
-      "text": "Click the brazier in the Hierarchy window and look at Transform in the Inspector. It looks right, but Rotation X is about -90 and Scale is 100. Blender and Unity do not agree on what is up and how long 1 is. The next lesson repairs that. If you change something in Blender, export again with the same name and copy the file over the old one. Unity then changes every brazier in your game.",
+      "id": "s15",
+      "text": "Click the brazier in the Hierarchy window. The Inspector on the right shows its settings, like the Properties editor in Blender. Under Transform, Position must be 0, 0, 0. Hold the mouse over the Scene window in the middle and press F, so that you see the brazier. It stands on the grid, because its origin is at the foot.",
+      "key": "F",
+      "menu": "Edit > Frame Selected",
+      "model": "unity",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "brazier",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["0", "0", "0"], "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Look at the other numbers under Transform. The brazier looks right, but Rotation X is about -90 and Scale is 100. Blender and Unity do not agree on what is up and how long 1 is. The next lesson repairs that.",
+      "model": "unity",
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "brazier",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["0", "0", "0"] },
+          { "label": "Rotation", "xyz": ["-90", "0", "0"], "point": true },
+          { "label": "Scale", "xyz": ["100", "100", "100"], "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s17",
+      "text": "If you change something in Blender later, export again with the same name. Copy the file over the old one in the folder Assets, which is in the folder of your project. Unity then changes every brazier in your game.",
       "model": "unity",
       "mode": "unity"
     }
@@ -102,7 +188,7 @@
       "faces": ["origin"],
       "how": "The game puts this point on the ground, turns the object round it and makes it bigger from there. For things that stand, it belongs in the middle of the underside. For a door it belongs at the hinge, and for a sword in the grip.",
       "menu": "Object > Set Origin",
-      "step": "s4",
+      "step": "s6",
       "make": [
         {
           "text": "Select the underside, and put the cursor there.",
@@ -141,7 +227,7 @@
       "faces": ["origin"],
       "how": "The origin is at the foot now. The model did not move, only the point did.",
       "menu": "Object > Set Origin",
-      "step": "s4"
+      "step": "s6"
     },
     {
       "id": "zero",
@@ -152,7 +238,7 @@
       "how": "The brazier stands at 0, 0, 0. That is what you want for each prop, one file for one prop.",
       "key": "Alt + G",
       "menu": "Object > Clear > Location",
-      "step": "s5"
+      "step": "s7"
     },
     {
       "id": "crate",
@@ -162,7 +248,7 @@
       "faces": ["crate"],
       "how": "This crate is only there to compare sizes. It must not come into the game. That is why you tick Selected Objects.",
       "menu": "File > Export > FBX (.fbx)",
-      "step": "s7"
+      "step": "s9"
     },
     {
       "id": "iron",
@@ -171,7 +257,7 @@
       "models": ["unity"],
       "faces": ["iron"],
       "how": "In Unity you see the same faces and the same colors. The color of a material comes with the file. Pictures and glow do not always come: you set them again in the material in Unity.",
-      "step": "s8"
+      "step": "s15"
     }
   ],
   "exerciseModel": "own",
@@ -188,11 +274,11 @@
     },
     {
       "problem": "The brazier hangs in the air or stands in the ground.",
-      "fix": "Its origin is not at the underside. Do steps 3 to 5 again, then export again."
+      "fix": "Its origin is not at the underside. Do steps 4 to 7 again, then export again."
     },
     {
       "problem": "You changed the brazier, and Unity shows the old one.",
-      "fix": "Unity does not read your .blend. Export again, and copy brazier.fbx over the old file in the folder Assets."
+      "fix": "Unity has only the file that you exported. Export again, and copy brazier.fbx over the old file in the folder Assets."
     },
     {
       "problem": "The brazier is white in Unity, although it has a picture.",
