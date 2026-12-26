@@ -106,8 +106,12 @@ RENDERS = {
 
 def assert_text(lesson) -> str:
     text = " ".join(step["text"] for step in lesson["steps"])
-    studio.said(text, studio.axes("Location", PLACE), studio.axes("Rotation", TURN))
-    studio.said(text, f"{FAR} mm", f"{LONG} mm", f"F-Stop to {F_STOP}", f"Resolution X to {HIGH[0]} and Y to {HIGH[1]}")
+    place, turn = studio.in_list("Location", PLACE), studio.in_list("Rotation", TURN)
+    studio.listed(lesson, "s4", place)
+    studio.listed(lesson, "s5", turn)
+    studio.listed(lesson, "s7b", place, turn)
+    studio.listed(lesson, "s10", studio.in_list("Resolution", HIGH))
+    studio.said(text, f"{FAR} mm", f"{LONG} mm", f"F-Stop to {F_STOP}")
     last = lesson["hints"][2]
     studio.said(last, studio.axes("Location", HERO["location"]), studio.axes("Rotation", HERO["rotation"]))
     studio.said(last, f"Focal Length to {HERO['lens']:g} mm", f"F-Stop to {HERO_F_STOP}", str(HIGH[0]), str(HIGH[1]))
@@ -174,6 +178,7 @@ def prove_panels(lesson) -> str:
     return panels.assert_panels(
         lesson,
         {
+            "s1b": no_camera,
             "s8": lambda: facts.click(shot(lens=FAR)),
             "s9": lambda: facts.click(shot(lens=LONG)),
             "s10": tall(),
