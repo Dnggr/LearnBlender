@@ -138,6 +138,7 @@ Lesson screen and viewer:
 Checkers, wrong results that still pass:
 
 - [ ] Look around: a lucky guess of the box (1 in 4)
+- [ ] Characters project of level 5: a Mirror without Merge passes, although the two halves are not joined. The lesson has no check for double points
 
 Checkers, right results that fail:
 
@@ -151,6 +152,8 @@ Checkers, looked at and left as they are on purpose:
 - Saving: every file name that starts with "stack" is a second version, such as stack_final.blend. What the two files hold is checked too
 - Collections: an object that is also in a collection outside the scene passes, because the Outliner does not show that collection
 - UV unwrap: Smart UV Project fails, and the lesson says so
+- Remesh: a cactus that is inside out passes. Remesh never makes one, and the lesson does not teach which way a face looks
+- Level 6: a body and a rig that were moved, both with the location applied, fail. The origin of a character belongs between its feet
 
 Code:
 

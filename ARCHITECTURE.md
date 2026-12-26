@@ -320,7 +320,7 @@ Blender coordinates, in metres:
 - `web/src/lib/rig.ts` splits such a build into the body and the bones. `rigged.ts` draws them with two copies of the same model code. The bones come last and get a small part of the depth in front of everything, so they lie over the body as with In Front in Blender. The controls of a Rigify rig are thin bars in the build, with a name that starts with `ctrl_`.
 - With a rig, a step in Edit Mode or Pose Mode selects bones. A selected bone is orange in Edit Mode and blue in Pose Mode. The body has no lines. Dashes show only bones that are still to be made, not bones that will be turned.
 - `weights` in build.json says how much each point follows a bone, for a step in Weight Paint. The shader has Blender's colors, from blue to red.
-- The rules are in `extension/blearn/rig_rules.py`, because `rules.py` is long. The checker loads both. A rule for bones gets the armature as `rig` and the mesh as `name`. Bones are read from `edit_bones` in Edit Mode, and always in the rest pose.
+- The rules are in `extension/blearn/rig_rules.py`, because `rules.py` is long. The checker loads both. A rule for bones gets the armature as `rig` and the mesh as `name`. Bones are read from `edit_bones` in Edit Mode, and always in the rest pose. A bone that was just made there has no pose yet, so a rule about the pose must ask `_bones_with_a_pose` first. The rig may stand anywhere: places are measured in the axes of the armature.
 - Blender does not number the points of the fighter the same way each time it is built. So `rigging.add_body` builds it once and copies it.
 
 ## Animation: level 7
@@ -540,6 +540,8 @@ What a tap does:
 - They are relative: a pile that was moved, turned or lifted as a whole still passes. A box looks the same after every quarter turn, so `turned_from` knows 0 to 45 degrees only.
 - `stands_beside` needs the two on one level, their sides running the same way within `max_turn` degrees, and at least half of the object in front of one side. Without the second, a turned crate passes with one corner against the side.
 - An object that rests on an edge or a corner is called tilted, and the three rules that need it flat say which object it is.
+- A limit that a text names passes at exactly that number. What Blender makes of a typed number is a little off (10 degrees become 9.9999), so a rule leaves a small margin.
+- Blender works out no modifiers for an object that is switched off in the viewport or in a collection without a tick. `_open_shown` and `_open_result` then say what hides it, because the mesh without its modifiers would be judged wrongly.
 - `object_exists` passes for any kind of object. With `mesh: true` it also fails for a curve, a surface or an empty, and its hint is shown then. When the name is missing, its message names an object whose name differs only in capitals or spaces, or whose mesh got the name. With `shown: true` it also fails for a hidden object.
 - `round_shape` and `box_shape` measure a plain cylinder or box in the world, however it was made, turned or scaled.
 - `alike_objects` counts the visible objects with the shape and size of the named one, itself included. A linked copy (Alt + D) does not count, because it shares its mesh. When a copy is only hidden, the message asks to show it with Alt + H, and `nothing_else` does not call that copy too many.
