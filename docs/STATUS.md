@@ -31,8 +31,8 @@ Lessons (20 in all at that time; levels 1 and 2 are complete):
 - [x] Lesson 1-04, collections and the Outliner, 24 steps
 - [x] Lesson 1-05, saving and versions, 23 steps
 - [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 20 checks
-- [x] Lesson 2-08, the Array modifier, 21 steps
-- [x] Lesson 2-09, the Subdivision Surface modifier, 17 steps
+- [x] Lesson 2-08, the Array modifier, 24 steps
+- [x] Lesson 2-09, the Subdivision Surface modifier, 18 steps
 - [x] Lesson 2-11, the level 2 project: a fire brazier, 15 steps, 15 checks
 - [x] Lesson 3-02, material slots, 31 steps
 - [x] Lesson 3-03, seams and UV unwrap, 31 steps
@@ -232,9 +232,10 @@ Lesson 2-10, clean topology:
 - [ ] Step 4: Numpad . frames the stand without turning the view
 - [ ] Step 11: M opens "Merge" with By Distance last; the status bar says "Removed 6 vertices"
 - [ ] Steps 13 and 14: the arrow right of the two circles opens "Viewport Overlays"; with Face Orientation on, two faces are red and the good faces are not blue
-- [ ] Step 16: no red left after A, Shift + N
-- [ ] Steps 19 and 20: the "Select Faces by Sides" panel; Greater Than leaves only the top
-- [ ] Steps 22 to 24: the leftmost and rightmost corners are easy to pick, and J cuts the top
+- [ ] Step 15: moving the mouse off "Viewport Overlays" closes it
+- [ ] Step 17: no red left on the stand after A, Shift + N
+- [ ] Steps 20 to 22: the "Select Faces by Sides" panel; Greater Than leaves only the top
+- [ ] Steps 24 to 26: the leftmost and rightmost corners are easy to pick, and J cuts the top
 - [ ] What the M menu in Object Mode is called (the text says "a menu about collections")
 - [ ] The exercise by the last hint gives 8 of 8, and the long hints are readable in the panel
 
@@ -278,6 +279,10 @@ Lesson 1-06, the level 1 project:
 Lessons 2-01 to 2-11, going close:
 
 - [ ] Four notches of the wheel away from you in 2-01 leave the finished crystal in the view; six towards you in 2-11 leave the whole brazier in it. A script proves both for a viewport of 1574 x 954 pixels; a touchpad and a smaller window are not tried
+
+Lesson 2-05, loop cut:
+
+- [ ] Steps 7 to 9: while the eight cuts slide, only the lines are orange. After the right click the dots are back, and the faces between the lines are orange too. A script does this with the 1 key, because without a window Blender leaves out the way back to vertex select
 
 Lesson 2-08, array:
 
