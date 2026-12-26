@@ -5,6 +5,7 @@ The poses of the walk, the attack and the hit are what comes out when the learne
 WALK, ATTACK and HIT hold those numbers. A pose that was made that way is read from the rig and has the key `bones`.
 """
 
+import json
 import re
 
 import bpy
@@ -112,7 +113,7 @@ def make(rig, name: str, clip: tuple, until: str | None = None):
 
 
 def follow(rig, text: str):
-    """Does what the text of a step says, word for word: the frames, the bones, the keys and the numbers. What it does not know, it does not do."""
+    """Does what the text of a step says, word for word: the frames, the bones, the keys and the numbers. A key or a number that it can't read stops the script."""
     scene, data, diamond = bpy.context.scene, rig.animation_data_create(), 0
     bones = "|".join(re.escape(name) for name in sorted(rig.pose.bones.keys(), key=len, reverse=True))
     known = {
@@ -121,7 +122,11 @@ def follow(rig, text: str):
         "paste": r"Shift \+ Ctrl \+ V", "copy": r"Ctrl \+ C", "save": r"\b(?:press|then|and) I\b", "diamond": r"diamond at frame (\d+)", "double": r"Shift \+ D[.,]? type (\d+)",
         "name": r"double-click [^.]*type (\w+) and press Enter", "shield": "click the (?:small )?shield", "choose": r"choose (Walk|Attack|Idle|RigAction)\b", "purge": "Purge Unused Data",
     }
-    for match in re.finditer("|".join(f"(?P<{name}>{form})" for name, form in known.items()), text, re.IGNORECASE):
+    read = "|".join(f"(?P<{name}>{form})" for name, form in known.items())
+    left = re.search(r"[^.]*(\band Enter\b|(?:Shift|Ctrl|Alt) \+ (?!(?:Ctrl \+ )?S\b)|\bI\b)[^.]*", re.sub(read, "", text, flags=re.IGNORECASE))
+    if left:
+        common.fail(f"the script can't read all of this step, and left: {left[0].strip()}")
+    for match in re.finditer(read, text, re.IGNORECASE):
         said = [part for part in match.groups() if part is not None][1:]
         match match.lastgroup:
             case "frame":
@@ -166,11 +171,17 @@ def follow(rig, text: str):
 def prove_steps(lesson, done=lambda name: None) -> str:
     """Types what the texts of a lesson say, step by step, and compares the fighter and the Timeline with the page. `done` is for what no text can say to a script."""
     step = animating.Following(lesson, meshes=("Fighter", "Sword", "Shield"))
+    clips = json.loads((common.repo_root() / "lessons" / "assets" / lesson["id"] / "build.json").read_text())["clips"]
     for name, said in step.steps.items():
         follow(bpy.data.objects["Rig"], said["text"])
         done(name)
         if "timeline" in said:
             step.at(name)
+        if "timeline" in said and "clip" in said:
+            action = bpy.data.objects["Rig"].animation_data.action
+            keys = sorted({round(key.co.x) for layer in action.layers for strip in layer.strips for bag in strip.channelbags for curve in bag.fcurves for key in curve.keyframe_points})
+            if keys != clips[said["clip"]]["keys"]:
+                common.fail(f"{name} plays {said['clip']} with keyframes at {clips[said['clip']]['keys']}, and the steps make them at {keys}")
     return step.done()
 
 

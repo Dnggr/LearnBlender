@@ -156,16 +156,25 @@
     },
     {
       "id": "s15",
-      "text": "Close the loop. Press A over the viewport, click the diamond at frame 1, and press Shift + D, 24 and Enter over the Timeline. Play it. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
+      "text": "Close the loop. Press A over the viewport. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 24 and press Enter. The copy is at frame 25, one frame after the end.",
       "key": "Shift + D",
+      "model": "other_passing",
+      "mode": "pose",
+      "select": [],
+      "timeline": { "frame": 19, "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25], "point": [1] }
+    },
+    {
+      "id": "s16",
+      "text": "Press Space. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
+      "key": "Space",
       "model": "contact",
       "mode": "pose",
       "select": [],
       "clip": "rough",
-      "timeline": { "start": 1, "end": 24, "keys": [1, 7, 13, 19], "selected": [1], "point": [1] }
+      "timeline": { "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25] }
     },
     {
-      "id": "s16",
+      "id": "s17",
       "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg. Click Hips. Press G, Z, -0.06 and Enter. The knee bends. Click Foot IK.L and press Alt + R. The front foot lies flat.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
@@ -173,10 +182,10 @@
       "mode": "pose",
       "select": ["hips", "hips_tip", "foot_ik_l", "foot_ik_l_tip"],
       "view": "right",
-      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 7, 13, 19], "selected": [1], "point": ["playhead"] }
+      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25], "point": ["playhead"] }
     },
     {
-      "id": "s17",
+      "id": "s18",
       "text": "Now the back foot. It stays behind, and its heel goes up. Click Foot IK.R. Press G, Y, 0.1 and Enter. Press R, X, 20 and Enter. Press A, then I. This pose is called down.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
@@ -184,10 +193,10 @@
       "mode": "pose",
       "select": ["foot_ik_r", "foot_ik_r_tip"],
       "view": "right",
-      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 4, 7, 13, 19], "selected": [4] }
+      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 4, 7, 13, 19, 25], "selected": [4] }
     },
     {
-      "id": "s18",
+      "id": "s19",
       "text": "Go to frame 10. Now the back leg pushes the body up. Click Hips. Press G, Z, 0.03 and Enter. Click Foot IK.R. Press G, Y, -0.06 and Enter. Press G, Z, 0.04 and Enter. Press A, then I. This pose is called up.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
@@ -195,10 +204,10 @@
       "mode": "pose",
       "select": ["hips", "hips_tip", "foot_ik_r", "foot_ik_r_tip"],
       "view": "right",
-      "timeline": { "frame": 10, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 19], "selected": [10], "point": ["playhead"] }
+      "timeline": { "frame": 10, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 19, 25], "selected": [10], "point": ["playhead"] }
     },
     {
-      "id": "s19",
+      "id": "s20",
       "text": "The other step needs both poses too. Go to frame 4, press A and then Ctrl + C. Go to frame 16, press Shift + Ctrl + V and then I.",
       "key": "Ctrl + C, Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
@@ -206,10 +215,10 @@
       "mode": "pose",
       "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
       "view": "right",
-      "timeline": { "frame": 16, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19], "selected": [16], "point": ["playhead"] }
+      "timeline": { "frame": 16, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 25], "selected": [16], "point": ["playhead"] }
     },
     {
-      "id": "s20",
+      "id": "s21",
       "text": "Go to frame 10, press A and then Ctrl + C. Go to frame 22, press Shift + Ctrl + V and then I. Now both steps have all four poses.",
       "key": "Ctrl + C, Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
@@ -217,17 +226,17 @@
       "mode": "pose",
       "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
       "view": "right",
-      "timeline": { "frame": 22, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22], "selected": [22], "point": ["playhead"] }
+      "timeline": { "frame": 22, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22], "point": ["playhead"] }
     },
     {
-      "id": "s21",
+      "id": "s22",
       "text": "Play it. The body goes down and up two times in each loop, once for each step. That gives it weight. Look at one thing at a time: first the hips, then one foot, then the arms. Drag the playhead slowly if something jumps. Save the file.",
       "key": "Space",
       "model": "contact",
       "mode": "pose",
       "select": [],
       "clip": "walk",
-      "timeline": { "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22], "selected": [22] }
+      "timeline": { "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22] }
     }
   ],
   "hotspots": [
@@ -323,7 +332,7 @@
       "how": "The lowest point of the walk. The knee works like a spring. A deep one looks heavy, and a small one looks light.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
-      "step": "s16"
+      "step": "s17"
     },
     {
       "id": "knee_right",
@@ -334,7 +343,7 @@
       "how": "The same pose as at frame 4, for the other leg. The weight falls on the right leg now.",
       "key": "Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
-      "step": "s19"
+      "step": "s20"
     },
     {
       "id": "push",
@@ -345,7 +354,7 @@
       "how": "The highest point of the walk. From here the body falls to the front, onto the next foot.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
-      "step": "s18"
+      "step": "s19"
     },
     {
       "id": "push_left",
@@ -356,7 +365,7 @@
       "how": "As high as at frame 10. Both steps must rise and fall by the same amount, or the fighter limps.",
       "key": "Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
-      "step": "s20"
+      "step": "s21"
     },
     {
       "id": "boot",

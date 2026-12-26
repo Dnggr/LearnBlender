@@ -99,7 +99,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 15 steps, 7 checks
 - [x] Lesson 7-04, squash and stretch: a slime that hops, 13 steps, 8 checks
 - [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 12 steps, 7 checks
-- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, each move with its key and number, 21 steps, 10 checks
+- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, each move with its key and number, 22 steps, 10 checks
 - [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, each move with its key and number, 15 steps, 10 checks
 - [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 12 steps, 12 checks
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, 9 steps, 6 checks, 4 ticks for Unity
