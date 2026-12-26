@@ -882,7 +882,7 @@ WITH_A_PLACE = {
     "tube_thickness", "hangs_down", "touches", "triangle_budget", "ends_closed", "size_applied",
     "ground_size", "one_sheet", "flat_middle", "hills_round", "way_in", "soft_slopes",
     "kit_scale", "kit_on_grid", "kit_between", "openings", "opening_shape", "cutters_hidden",
-    "one_palette", "palette_squares", "levels_lighter", "same_origin", "same_outline", "convex", "wraps",
+    "one_palette", "palette_squares", "uv_shared_only_by_twins", "uv_even_density", "uv_margin", "levels_lighter", "same_origin", "same_outline", "convex", "wraps",
     "arena_on_grid", "arena_stands", "arena_free", "arena_closed", "arena_way", "arena_material", "arena_scale",
     "hit_point_held", "hit_point_in_blade",
     "reference_pictures", "reference_lined_up", "reference_locked", "outline_fits", "hand_like_other",

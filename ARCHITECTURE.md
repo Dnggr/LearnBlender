@@ -474,6 +474,18 @@ One mesh draws all steps. The points of the cut lie on the column to their left 
 
 `hand_like_other` in `extension/blearn/join_rules.py` needs no measures of a hand. It mirrors the arm that already has one, takes away what both arms share, and compares what is left in length, in direction and in the side of the thumb. Head, holes and doubled points are checked by the rules that were there.
 
+## The map of the fighter: 10-03
+
+`solutions/unwrapping.py` has the seams of the fighter: one place on each line that the learner clicks, and the operators behind the clicks. Lesson 10-04 takes its map from there. The export splits the mesh at wrists and ankles, so that gloves and boots fold away while they are hidden (`H`). `assert_uv` compares with a copy without the hidden faces.
+
+`extension/blearn/unwrap_rules.py` has three rules for a character, besides those of 3-03:
+
+- `uv_shared_only_by_twins`: no overlap, except a piece that lies on its mirror image, each face on its twin. Both ways are honest work.
+- `uv_even_density`: no piece below 0.7 or above 1.6 times the density that half of the surface has.
+- `uv_margin`: 0.002 of the picture between two pieces. Unwrap alone leaves less, Pack Islands with 0.01 leaves more.
+
+Faces without room are left to `uv_area`, so the state after the steps fails one check and not three. `uv_stretch` allows 2.4 here: each Unwrap method stays below that with good seams, and a forgotten line on a glove or boot goes to 2.8 or more.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
