@@ -319,13 +319,17 @@ def hit_lands(context, file: str, rig: str, point: str, action: str, body: str =
 
     way = places(action)
     here = way[frame]
-    front = moves.place(hips, clip, (frame - first) * second).y - here.y
-    if front < REACH:
-        where = "behind" if front < 0 else "in front of"
-        return Fault(f'At frame {frame} of "{action}", "{point}" is {abs(front) * 100:.0f} cm {where} the hips, needs {REACH * 100:.0f} cm in front or more', _point_at(context, rig, point))
     speed = {at: (way[at] - way[max(at - STRIKE, first)]).length for at in way}
     if max(speed.values()) < STILL:
-        return Fault(f'"{point}" does not move in "{action}"', _point_at(context, rig, point))
+        return Fault(f'"{point}" does not move in "{action}" in "{file}"', _point_at(context, rig, point))
+    front = moves.place(hips, clip, (frame - first) * second).y - here.y
+    if front < REACH:
+        armature = context.scene.objects.get(rig)
+        ahead = armature.matrix_world.to_3x3() @ Vector((0, -1, 0)) if armature else Vector((0, -1, 0))
+        if ahead.normalized().y > -0.8:
+            return Fault(f'"{rig}" is turned, so the fighter does not look to the front, along -Y. In Object Mode, click it, press Alt + R, and export again', objects_at(armature))
+        where = "behind" if front < 0 else "in front of"
+        return Fault(f'At frame {frame} of "{action}", "{point}" is {abs(front) * 100:.0f} cm {where} the hips, needs {REACH * 100:.0f} cm in front or more', _point_at(context, rig, point))
     if speed[frame] < FAST * max(speed.values()):
         top = max(speed, key=lambda at: speed[at])
         when = "The blow is over at" if frame > top else "The blow is still slow at"

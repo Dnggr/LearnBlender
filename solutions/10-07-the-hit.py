@@ -325,6 +325,8 @@ def prove_checks(lesson):
         good("a weapon with another name")
         answer(lambda: [shove((0, 0, -0.12)), setattr(bpy.data.objects[POINT], "empty_display_type", "PLAIN_AXES")])
         good("a point in the middle of the blade, drawn as axes")
+        answer(lambda: setattr(bpy.data.objects[POINT], "scale", (0.3, 0.3, 0.3)))
+        good("a point that was made small with S")
         answer(lambda: shove((0, 0, 0.28)))
         good("a point at the tip")
         answer(lambda: setattr(bpy.context.scene.timeline_markers["Heavy"], "name", "heavy"))
