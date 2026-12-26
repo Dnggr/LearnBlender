@@ -77350,6 +77350,3960 @@
     ]
   },
   {
+    "id": "10-05-materials-in-unity",
+    "level": 10,
+    "order": 5,
+    "title": "Your materials in Unity: four pictures",
+    "manual": "https://docs.blender.org/manual/en/5.2/render/cycles/baking.html",
+    "why": "A .fbx brings the shape into Unity, but not your nodes. Without them, iron looks like gray plastic. Every game keeps color, metal, bumps and glow in pictures, and Unity wants two of them packed into one. Once you can pack them, everything you paint in Blender looks right in the game.",
+    "goal": {
+      "model": "unity",
+      "caption": "One model and four pictures. The iron shines, the rust does not, and the embers glow."
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start in a new file. Click the gray cube and press Delete. Press N, click the tab Blearn, pick this lesson and load the starter file. It brings the brazier with the rusty iron of lesson 3-01, and a crate for Your turn. Both are already cut open for a picture, as in lesson 3-03.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier",
+          "crate"
+        ],
+        "active": "brazier",
+        "render": {
+          "file": "start.webp",
+          "label": "The rusty brazier with glowing embers, and a wooden crate with an iron frame beside it"
+        }
+      },
+      {
+        "id": "s2",
+        "text": "Press Ctrl + S. Make a new folder for this model and save the file there as brazier.blend. All files for Unity go into the same folder: one model and four pictures.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier",
+          "crate"
+        ],
+        "active": "brazier"
+      },
+      {
+        "id": "s3",
+        "text": "Click the brazier, so that only it is selected. Click Shading at the top of the window. Move the mouse over the large view in the middle and press the period key on the numpad. No numpad? Choose View > Frame Selected.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Move the mouse over the Shader Editor below and press Home. Turn the mouse wheel toward you a few notches, because you need room. All the nodes that make the rust are packed into one here: Rusty iron. It gives out Color, Metallic, Roughness, Normal and Glow. Unity can't read nodes. It needs a picture of each.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true,
+              "selected": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Principled BSDF",
+              "BSDF",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "In the Properties editor on the right, open the Render tab. Set Render Engine to Cycles, because only Cycles can bake. Open Sampling, then Render, and set Max Samples to 16. Stuck? Lesson 3-06.",
+        "menu": "Render tab > Sampling > Render > Max Samples",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true,
+              "selected": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Principled BSDF",
+              "BSDF",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles",
+              "point": true
+            },
+            {
+              "label": "Device",
+              "menu": "CPU"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Sampling"
+            },
+            {
+              "header": "Viewport",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Render",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Max Samples",
+              "number": "16",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Denoise",
+              "inside": true,
+              "closed": true,
+              "tick": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Move the mouse back over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the node to empty space on the left of Rusty iron, where no wire runs, and click. Do not connect it to anything.",
+        "key": "Shift + A",
+        "menu": "Add > Texture > Image Texture",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Principled BSDF",
+              "BSDF",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Press New on this node. Type brazier_color and press Enter. Then press New Image. Every picture of this lesson gets the name of its model and a word for what is in it. So you never mix them up in Unity.",
+        "menu": "Image Texture > New",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_color",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Principled BSDF",
+              "BSDF",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Drag a wire from Color on Rusty iron to Surface on Material Output. Now the brazier shows only its plain color. There is no light, no shadow and no shine. Unity brings its own light, so the picture must have none.",
+        "menu": "Shader Editor > drag from Color to Surface",
+        "model": "color",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_color",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ],
+              "selected": true
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Color",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Click the title of the Image Texture node, so that it has the white outline. Blender bakes into that node. In the Render tab, open Bake. Leave Bake Type at Combined and press Bake. It takes some seconds.",
+        "menu": "Render tab > Bake > Bake",
+        "model": "color",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_color",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Color",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Combined"
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "The picture is in the small Image Editor at the bottom left. Move the mouse over it and press Home. Press Shift + Alt + S. The name brazier_color.png and your folder are already there. Click Save As Image.\nAn old picture there? Click the picture icon at its top and choose brazier_color.",
+        "key": "Shift + Alt + S",
+        "menu": "Image > Save As",
+        "model": "color",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_color",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Color",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "The embers get a picture of their own, because they glow:\n- On the Image Texture node, click the icon with two sheets. Make a new image named brazier_glow.\n- Drag from Glow to Surface.\n- Click the title of the Image Texture node and press Bake.\n- Save it as brazier_glow.png.",
+        "menu": "Render tab > Bake > Bake",
+        "model": "glow",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_glow",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Now the special one. Unity wants Metallic and Smoothness in one picture. A picture has red, green, blue and one more number for each pixel: alpha, which is for see-through. Metallic goes into the colors and Smoothness into alpha. Smoothness is Roughness turned around: 1 minus Roughness.",
+        "model": "glow",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "render": {
+          "file": "packed.webp",
+          "label": "The metal picture in its two halves. Left, Metallic: bare iron is white and rust is black. Right, Smoothness: iron is light gray and rust is nearly black"
+        },
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_glow",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                610,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Two more nodes can do that. Press Shift + A and choose Shader > Mix Shader. Put it into empty space on the right, below Material Output. Add Shader > Transparent BSDF too, and put it below Principled BSDF.",
+        "key": "Shift + A",
+        "menu": "Add > Shader > Mix Shader",
+        "model": "glow",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_glow",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Transparent BSDF",
+              "at": [
+                400,
+                310
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Color",
+                  "side": "in",
+                  "type": "color",
+                  "color": "#FFFFFF"
+                }
+              ],
+              "selected": true
+            },
+            {
+              "name": "Mix Shader",
+              "at": [
+                610,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Shader",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Factor",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.500"
+                },
+                {
+                  "name": "Shader",
+                  "side": "in",
+                  "type": "shader"
+                },
+                {
+                  "name": "Shader ",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ]
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                810,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Drag four wires:\n- Metallic to the upper Shader of Mix Shader.\n- BSDF of Transparent BSDF to the lower Shader.\n- Roughness to Factor.\n- Shader of Mix Shader to Surface.\nNow the brazier is see-through where it is rough. So alpha is small there, and that is 1 minus Roughness.",
+        "menu": "Shader Editor > drag from Roughness to Factor",
+        "model": "metal",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_glow",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "sRGB"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ],
+              "selected": true
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Transparent BSDF",
+              "at": [
+                400,
+                310
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Color",
+                  "side": "in",
+                  "type": "color",
+                  "color": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "name": "Mix Shader",
+              "at": [
+                610,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Shader",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Factor",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Shader",
+                  "side": "in",
+                  "type": "shader"
+                },
+                {
+                  "name": "Shader ",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ]
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                810,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Mix Shader",
+              "Shader"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Mix Shader",
+              "Factor"
+            ],
+            [
+              "Transparent BSDF",
+              "BSDF",
+              "Mix Shader",
+              "Shader "
+            ],
+            [
+              "Mix Shader",
+              "Shader",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "On the Image Texture node, click the two sheets again. Type brazier_metal and press Enter. Tick 32-bit Float, then press New Image. Without that tick, Blender makes the metal darker wherever it is see-through, and Unity would get dull iron.",
+        "menu": "Image Texture > New Image",
+        "model": "metal",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_metal",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Transparent BSDF",
+              "at": [
+                400,
+                310
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Color",
+                  "side": "in",
+                  "type": "color",
+                  "color": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "name": "Mix Shader",
+              "at": [
+                610,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Shader",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Factor",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Shader",
+                  "side": "in",
+                  "type": "shader"
+                },
+                {
+                  "name": "Shader ",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ]
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                810,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Mix Shader",
+              "Shader"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Mix Shader",
+              "Factor"
+            ],
+            [
+              "Transparent BSDF",
+              "BSDF",
+              "Mix Shader",
+              "Shader "
+            ],
+            [
+              "Mix Shader",
+              "Shader",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Beside Color Space on this node, choose Non-Color. This picture holds numbers and not colors. Then click the title of the node and press Bake.",
+        "menu": "Image Texture > Color Space > Non-Color",
+        "model": "metal",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_metal",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "Non-Color"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Transparent BSDF",
+              "at": [
+                400,
+                310
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Color",
+                  "side": "in",
+                  "type": "color",
+                  "color": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "name": "Mix Shader",
+              "at": [
+                610,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Shader",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Factor",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Shader",
+                  "side": "in",
+                  "type": "shader"
+                },
+                {
+                  "name": "Shader ",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ]
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                810,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Mix Shader",
+              "Shader"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Mix Shader",
+              "Factor"
+            ],
+            [
+              "Transparent BSDF",
+              "BSDF",
+              "Mix Shader",
+              "Shader "
+            ],
+            [
+              "Mix Shader",
+              "Shader",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Combined"
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press Shift + Alt + S over the Image Editor. Before you save, look at the settings on the right side of the window. File Format must be PNG. For a picture with 32-bit Float, Blender may offer OpenEXR. Color must be RGBA, because the A is alpha. The name must be brazier_metal.png. Then click Save As Image.",
+        "key": "Shift + Alt + S",
+        "menu": "Image > Save As",
+        "model": "metal",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_metal",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "Non-Color"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Transparent BSDF",
+              "at": [
+                400,
+                310
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Color",
+                  "side": "in",
+                  "type": "color",
+                  "color": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "name": "Mix Shader",
+              "at": [
+                610,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Shader",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Factor",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Shader",
+                  "side": "in",
+                  "type": "shader"
+                },
+                {
+                  "name": "Shader ",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ]
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                810,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Mix Shader",
+              "Shader"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Mix Shader",
+              "Factor"
+            ],
+            [
+              "Transparent BSDF",
+              "BSDF",
+              "Mix Shader",
+              "Shader "
+            ],
+            [
+              "Mix Shader",
+              "Shader",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "The last picture holds the small bumps. You know it from lesson 3-07. Drag from BSDF on Principled BSDF to Surface, and the rusty iron is back. Then make a new image named brazier_normal. The tick at 32-bit Float is still there, so take it away. Set Color Space to Non-Color.",
+        "menu": "Image Texture > New Image",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_normal",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "Non-Color"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Transparent BSDF",
+              "at": [
+                400,
+                310
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Color",
+                  "side": "in",
+                  "type": "color",
+                  "color": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "name": "Mix Shader",
+              "at": [
+                610,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Shader",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Factor",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Shader",
+                  "side": "in",
+                  "type": "shader"
+                },
+                {
+                  "name": "Shader ",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ]
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                810,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Mix Shader",
+              "Shader"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Mix Shader",
+              "Factor"
+            ],
+            [
+              "Transparent BSDF",
+              "BSDF",
+              "Mix Shader",
+              "Shader "
+            ],
+            [
+              "Principled BSDF",
+              "BSDF",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "In the Render tab, set Bake Type to Normal. Click the title of the Image Texture node and press Bake. The picture is light blue, with fine grains where the rust is. Save it as brazier_normal.png.",
+        "menu": "Render tab > Bake > Bake Type > Normal",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "nodes": {
+          "nodes": [
+            {
+              "name": "Image Texture",
+              "title": "brazier_normal",
+              "at": [
+                0,
+                60
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Color Space",
+                  "value": "Non-Color"
+                }
+              ],
+              "selected": true,
+              "more": true
+            },
+            {
+              "name": "Group",
+              "title": "Rusty iron",
+              "at": [
+                190,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Color",
+                  "side": "out",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "out",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "out",
+                  "type": "vector"
+                },
+                {
+                  "name": "Glow",
+                  "side": "out",
+                  "type": "color"
+                }
+              ]
+            },
+            {
+              "name": "Principled BSDF",
+              "at": [
+                400,
+                130
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Base Color",
+                  "side": "in",
+                  "type": "color"
+                },
+                {
+                  "name": "Metallic",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Roughness",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Normal",
+                  "side": "in",
+                  "type": "vector"
+                },
+                {
+                  "name": "Emission Color",
+                  "side": "in",
+                  "type": "color"
+                }
+              ],
+              "more": true
+            },
+            {
+              "name": "Transparent BSDF",
+              "at": [
+                400,
+                310
+              ],
+              "rows": [
+                {
+                  "name": "BSDF",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Color",
+                  "side": "in",
+                  "type": "color",
+                  "color": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "name": "Mix Shader",
+              "at": [
+                610,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Shader",
+                  "side": "out",
+                  "type": "shader"
+                },
+                {
+                  "name": "Factor",
+                  "side": "in",
+                  "type": "value"
+                },
+                {
+                  "name": "Shader",
+                  "side": "in",
+                  "type": "shader"
+                },
+                {
+                  "name": "Shader ",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ]
+            },
+            {
+              "name": "Material Output",
+              "at": [
+                810,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Surface",
+                  "side": "in",
+                  "type": "shader"
+                }
+              ],
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Group",
+              "Color",
+              "Principled BSDF",
+              "Base Color"
+            ],
+            [
+              "Group",
+              "Glow",
+              "Principled BSDF",
+              "Emission Color"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Principled BSDF",
+              "Metallic"
+            ],
+            [
+              "Group",
+              "Normal",
+              "Principled BSDF",
+              "Normal"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Principled BSDF",
+              "Roughness"
+            ],
+            [
+              "Group",
+              "Metallic",
+              "Mix Shader",
+              "Shader"
+            ],
+            [
+              "Group",
+              "Roughness",
+              "Mix Shader",
+              "Factor"
+            ],
+            [
+              "Transparent BSDF",
+              "BSDF",
+              "Mix Shader",
+              "Shader "
+            ],
+            [
+              "Principled BSDF",
+              "BSDF",
+              "Material Output",
+              "Surface"
+            ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Normal",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "render": {
+          "file": "four.webp",
+          "label": "The four pictures of the brazier: its colors, its glow, its metal and its bumps in light blue"
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "Press Ctrl + S. Choose File > Export > FBX (.fbx). In Operator Presets, choose Unity Prop, which you made in lesson 8-02. You have no such preset? Tick Selected Objects, tick Apply Transform and set Apply Scalings to FBX All. The name must be brazier.fbx. Then click Export FBX.",
+        "menu": "File > Export > FBX (.fbx)",
+        "model": "look",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "label": "Limit to",
+              "tick": true,
+              "name": "Selected Objects",
+              "point": true
+            },
+            {
+              "tick": false,
+              "name": "Visible Objects"
+            },
+            {
+              "tick": false,
+              "name": "Active Collection"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Apply Scalings",
+              "menu": "FBX All",
+              "point": true
+            },
+            {
+              "label": "Forward",
+              "menu": "-Z Forward"
+            },
+            {
+              "label": "Up",
+              "menu": "Y Up"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Apply Transform",
+              "warning": true,
+              "point": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s21",
+        "text": "Open your Unity project. Make a folder Brazier inside Assets, and drag brazier.fbx and the four .png files into it. Click brazier_normal in the Project window. In the Inspector, set Texture Type to Normal map. Then click Apply at the bottom.",
+        "model": "unity",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "brazier_normal",
+          "rows": [
+            {
+              "label": "Texture Type",
+              "menu": "Normal map",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s22",
+        "text": "Click brazier_metal. Take away the tick at sRGB (Color Texture) and click Apply. This is Non-Color again: with the tick, Unity would change the numbers. The other two pictures are real colors, so they keep the tick.",
+        "model": "unity",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "brazier_metal",
+          "rows": [
+            {
+              "label": "Texture Type",
+              "menu": "Default"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": false,
+              "name": "sRGB (Color Texture)",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Right-click in the folder and choose Create > Material. Name it Brazier. In the Inspector, drag each picture onto the small square beside its name:\n- brazier_color: Base Map.\n- brazier_metal: Metallic Map.\n- brazier_normal: Normal Map.",
+        "model": "unity",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Brazier",
+          "rows": [
+            {
+              "header": "Surface Inputs"
+            },
+            {
+              "label": "Base Map",
+              "object": "brazier_color",
+              "point": true
+            },
+            {
+              "label": "Metallic Map",
+              "object": "brazier_metal",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Normal Map",
+              "object": "brazier_normal",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s24",
+        "text": "Below Metallic Map, drag the slider Smoothness to 1. Unity multiplies the alpha of your picture by this number. At 0.5, the iron would be only half as smooth. Source must say Metallic Alpha.",
+        "model": "unity",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Brazier",
+          "rows": [
+            {
+              "header": "Surface Inputs"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Metallic Map",
+              "object": "brazier_metal"
+            },
+            {
+              "label": "Smoothness",
+              "number": "1",
+              "point": true
+            },
+            {
+              "label": "Source",
+              "menu": "Metallic Alpha",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s25",
+        "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window, and the material Brazier onto the brazier in the Scene window. The embers glow, and the iron shines.",
+        "model": "unity",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Brazier",
+          "rows": [
+            {
+              "header": "Surface Inputs"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Emission",
+              "point": true
+            },
+            {
+              "label": "Emission Map",
+              "object": "brazier_glow",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "brazier"
+        ]
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "iron",
+        "label": "Bare iron",
+        "at": [
+          0,
+          -0.3141,
+          0.04
+        ],
+        "models": [
+          "look",
+          "unity"
+        ],
+        "faces": [
+          "brazier"
+        ],
+        "how": "Metallic is 1 and Roughness is 0.3 here. In the metal picture this is white, with an alpha of 0.7. That is how Unity knows that it shines.",
+        "menu": "Render tab > Bake > Bake",
+        "step": "s14",
+        "make": [
+          {
+            "text": "Show only the numbers for Metallic and Smoothness.",
+            "model": "metal",
+            "mode": "object",
+            "select": [
+              "brazier"
+            ],
+            "active": "brazier",
+            "closeup": [
+              "brazier"
+            ]
+          },
+          {
+            "text": "Bake them into one picture with 32-bit Float, and save it as a PNG.",
+            "main": true
+          },
+          {
+            "text": "Give that picture to Metallic Map in Unity.",
+            "model": "unity",
+            "mode": "unity",
+            "select": []
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust",
+        "at": [
+          0,
+          -0.4434,
+          1.03
+        ],
+        "models": [
+          "look",
+          "unity"
+        ],
+        "faces": [
+          "brazier"
+        ],
+        "how": "Rust is no metal and it is rough. In the metal picture it is black, with an alpha of only 0.15. Its fine grains are in brazier_normal.",
+        "step": "s19"
+      },
+      {
+        "id": "embers",
+        "label": "Embers",
+        "at": [
+          0,
+          -0.1571,
+          0.84
+        ],
+        "models": [
+          "look",
+          "glow",
+          "unity"
+        ],
+        "faces": [
+          "brazier"
+        ],
+        "how": "Only what glows has a color in the picture brazier_glow. All the rest is black, and black gives no light.",
+        "menu": "Render tab > Bake > Bake",
+        "step": "s11",
+        "make": [
+          {
+            "text": "Show only the glow.",
+            "model": "glow",
+            "mode": "object",
+            "select": [
+              "brazier"
+            ],
+            "active": "brazier",
+            "closeup": [
+              "brazier"
+            ],
+            "main": true
+          },
+          {
+            "text": "Bake it, and give the picture to Emission Map in Unity.",
+            "model": "unity",
+            "mode": "unity",
+            "select": []
+          }
+        ]
+      },
+      {
+        "id": "plain",
+        "label": "Plain color",
+        "at": [
+          0,
+          -0.3141,
+          0.04
+        ],
+        "models": [
+          "color"
+        ],
+        "faces": [
+          "brazier"
+        ],
+        "how": "No side is lighter or darker than another. A color in Surface needs no lamp, so the bake holds exactly the color of the material.",
+        "step": "s8"
+      },
+      {
+        "id": "numbers",
+        "label": "Metal as a number",
+        "at": [
+          0,
+          -0.3141,
+          0.04
+        ],
+        "models": [
+          "metal"
+        ],
+        "faces": [
+          "brazier"
+        ],
+        "how": "White is Metallic 1, which is bare iron. Black is 0, which is rust. How smooth it is you can't see on this page: that is in alpha.",
+        "step": "s14"
+      },
+      {
+        "id": "frame",
+        "label": "Iron frame",
+        "at": [
+          1.3,
+          -0.4,
+          0.76
+        ],
+        "models": [
+          "look"
+        ],
+        "faces": [
+          "crate"
+        ],
+        "how": "The crate has wood and iron in one material. Only a picture can tell Unity which is which. That is your exercise.",
+        "step": "s1"
+      }
+    ],
+    "exerciseModel": "own",
+    "exercise": "Make the pictures for the crate. It stands in the same file, and its node is called Old crate.\n- It glows nowhere, so it needs only three pictures: crate_color.png, crate_metal.png and crate_normal.png.\n- Each is 1024 x 1024, and all are in the folder of your .blend.\n- Metallic is in the colors of crate_metal.png, and Smoothness is in its alpha.\n- Export only the crate as crate.fbx into the same folder.\nPress Check my work: the extension opens your pictures and looks at the wood and at the iron. Then build the material in Unity and go through the list below.",
+    "exerciseRender": {
+      "file": "own.webp",
+      "label": "The three pictures of the crate: its colors, its metal and its bumps in light blue"
+    },
+    "mistakes": [
+      {
+        "problem": "The wrong picture was changed when you pressed Bake.",
+        "fix": "Blender bakes into the Image Texture node that you clicked last. Click its title first, and read the name on it. Then bake again and save again."
+      },
+      {
+        "problem": "The color picture is black on the iron.",
+        "fix": "Bake Type was Diffuse, and metal has no diffuse color. Put Color into Surface and bake with Combined."
+      },
+      {
+        "problem": "Save As makes an .exr file.",
+        "fix": "The picture has 32-bit Float. In the window of Save As, set File Format to PNG. The name changes by itself. If you see no settings on the right side, press N."
+      },
+      {
+        "problem": "You changed Color Space after the bake, and the picture is empty.",
+        "fix": "Blender throws a picture away that was not saved. Leave Color Space at Non-Color, and bake again."
+      },
+      {
+        "problem": "The iron in Unity is dull, or everything shines.",
+        "fix": "Click the material. Smoothness must be 1, and Source must be Metallic Alpha. Then click the metal picture: sRGB (Color Texture) must be off."
+      },
+      {
+        "problem": "The brazier in Unity is still gray.",
+        "fix": "The material is only in the folder. Drag it from the Project window onto the brazier in the Scene window."
+      }
+    ],
+    "checks": [
+      {
+        "rule": "picture_colors",
+        "label": "crate_color.png has the plain colors of the crate",
+        "file": "crate_color.png",
+        "name": "Crate",
+        "parts": {
+          "wood": {
+            "at": [
+              [
+                -0.2,
+                -0.4,
+                0.4
+              ],
+              [
+                0.2,
+                -0.4,
+                0.25
+              ],
+              [
+                0,
+                -0.4,
+                0.6
+              ],
+              [
+                0.4,
+                0.1,
+                0.4
+              ],
+              [
+                0,
+                0,
+                0.8
+              ],
+              [
+                -0.4,
+                0.2,
+                0.5
+              ],
+              [
+                0,
+                0.4,
+                0.4
+              ]
+            ],
+            "colors": [
+              "#5E3A1C",
+              "#A2703F"
+            ]
+          },
+          "iron": {
+            "at": [
+              [
+                -0.36,
+                -0.4,
+                0.4
+              ],
+              [
+                0.36,
+                -0.4,
+                0.2
+              ],
+              [
+                0,
+                -0.4,
+                0.76
+              ],
+              [
+                0.4,
+                -0.36,
+                0.3
+              ],
+              [
+                0.1,
+                0.36,
+                0.8
+              ],
+              [
+                0.36,
+                0.4,
+                0.4
+              ]
+            ],
+            "colors": [
+              "#7F848C"
+            ]
+          }
+        },
+        "hint": "Drag from Color on Old crate to Surface. Click the title of the Image Texture node, set Bake Type to Combined and press Bake. Save the picture as crate_color.png beside your .blend."
+      },
+      {
+        "rule": "picture_packed",
+        "label": "crate_metal.png has Metallic in its colors and Smoothness in its alpha",
+        "file": "crate_metal.png",
+        "name": "Crate",
+        "parts": {
+          "wood": {
+            "at": [
+              [
+                -0.2,
+                -0.4,
+                0.4
+              ],
+              [
+                0.2,
+                -0.4,
+                0.25
+              ],
+              [
+                0,
+                -0.4,
+                0.6
+              ],
+              [
+                0.4,
+                0.1,
+                0.4
+              ],
+              [
+                0,
+                0,
+                0.8
+              ],
+              [
+                -0.4,
+                0.2,
+                0.5
+              ],
+              [
+                0,
+                0.4,
+                0.4
+              ]
+            ],
+            "metallic": 0,
+            "smoothness": 0.2
+          },
+          "iron": {
+            "at": [
+              [
+                -0.36,
+                -0.4,
+                0.4
+              ],
+              [
+                0.36,
+                -0.4,
+                0.2
+              ],
+              [
+                0,
+                -0.4,
+                0.76
+              ],
+              [
+                0.4,
+                -0.36,
+                0.3
+              ],
+              [
+                0.1,
+                0.36,
+                0.8
+              ],
+              [
+                0.36,
+                0.4,
+                0.4
+              ]
+            ],
+            "metallic": 1,
+            "smoothness": 0.7
+          }
+        },
+        "hint": "Do steps 13 to 17 with the crate: Metallic into the upper Shader of Mix Shader, Transparent BSDF into the lower one, Roughness into Factor. Make the image with 32-bit Float, and save it as a PNG with RGBA."
+      },
+      {
+        "rule": "picture_normals",
+        "label": "crate_normal.png is the normal map of the crate",
+        "file": "crate_normal.png",
+        "name": "Crate",
+        "hint": "Drag from BSDF on Principled BSDF to Surface. Make a new image, set its Color Space to Non-Color, set Bake Type to Normal and press Bake. Save it as crate_normal.png."
+      },
+      {
+        "rule": "file_beside",
+        "label": "crate.fbx is in the folder of your .blend",
+        "file": "crate.fbx",
+        "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder, type crate.fbx and click Export FBX."
+      },
+      {
+        "rule": "fbx_holds",
+        "label": "Only the crate is in crate.fbx",
+        "file": "crate.fbx",
+        "objects": [
+          "Crate"
+        ],
+        "hint": "Click only the crate. In the export window, tick Selected Objects or choose your preset Unity Prop. Then export again."
+      },
+      {
+        "rule": "fbx_same_size",
+        "label": "The file is up to date",
+        "file": "crate.fbx",
+        "name": "Crate",
+        "hint": "The size in the file is another one. In the export window, Scale must be 1. If you changed the crate after the export, export it again."
+      },
+      {
+        "rule": "fbx_scale",
+        "label": "In the file its scale is 1",
+        "file": "crate.fbx",
+        "hint": "In the export window, set Apply Scalings to FBX All and leave Scale at 1."
+      },
+      {
+        "rule": "fbx_straight",
+        "label": "In the file it is not turned",
+        "file": "crate.fbx",
+        "hint": "In the export window, tick Apply Transform."
+      }
+    ],
+    "tickList": [
+      {
+        "see": "The wood is dull, and the iron frame shines when you turn the view.",
+        "fix": "In the material, set Smoothness to 1 and Source to Metallic Alpha. If the crate shines everywhere, the metal picture has no alpha: save it again with Color at RGBA."
+      },
+      {
+        "see": "Light from the side shows the lines of the wood.",
+        "fix": "Click crate_normal in the Project window. Texture Type must be Normal map. Click Apply. Then drag it onto Normal Map in the material."
+      },
+      {
+        "see": "The colors are as in Blender, not pale and not dark.",
+        "fix": "Click crate_color. sRGB (Color Texture) must be ticked for this one. The color beside Base Map must be white."
+      },
+      {
+        "see": "In the Inspector, the crate has Rotation 0, 0, 0 and Scale 1, 1, 1.",
+        "fix": "Export again with the preset Unity Prop."
+      }
+    ],
+    "hints": [
+      "Click the crate first. The Shader Editor then shows its material, with the node Old crate. Add an Image Texture there, left of it, and start with the color. Cycles and 16 samples are already set.",
+      "For crate_color.png, put Color into Surface and set Bake Type back to Combined, because Normal is still chosen. For crate_metal.png, build the four wires with Mix Shader and Transparent BSDF again. For crate_normal.png, put BSDF back into Surface.",
+      "Before each bake, read three things. Which node has the white outline, and which name is on it? What goes into Surface? What is the Bake Type? After each bake, save the picture with the mouse over the Image Editor and Shift + Alt + S."
+    ],
+    "cards": [
+      {
+        "q": "Why must you bake nodes before a model goes to Unity?",
+        "a": "Unity can't read Blender's nodes, only pictures"
+      },
+      {
+        "q": "Where does Unity want Metallic and Smoothness?",
+        "a": "In one picture: Metallic in the colors, Smoothness in alpha"
+      },
+      {
+        "q": "What is Smoothness?",
+        "a": "1 minus Roughness"
+      },
+      {
+        "q": "Roughness is 0.3. How much is Smoothness?",
+        "a": "0.7"
+      },
+      {
+        "q": "Which pictures are Non-Color?",
+        "a": "Those with numbers: normal, metallic, roughness. Color and glow are real colors"
+      },
+      {
+        "q": "What must you set for a normal map in Unity?",
+        "a": "Texture Type: Normal map, then Apply"
+      },
+      {
+        "q": "Why is the slider Smoothness in Unity set to 1?",
+        "a": "Unity multiplies it by the alpha of the picture"
+      }
+    ]
+  },
+  {
     "id": "10-06-video",
     "level": 10,
     "order": 6,

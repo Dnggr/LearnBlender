@@ -457,6 +457,16 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 
 On the site the camera is drawn at twice its size and the lamps are left out, because the turn needs so much room. The solution script makes its videos from a plain color, so that each proof has a real file in a second.
 
+## Pictures for Unity: 10-05
+
+`solutions/looks.py` dresses the brazier and the crate: every node of a look is in one node group with the outputs Color, Metallic, Roughness and Normal, and Glow for the brazier. So the lesson can send each output on its own to Surface.
+
+- A color in Surface is light, so the bake type Combined writes exactly that color. Diffuse would leave metal black. The bake type Emit does the same, but always with an alpha of 1.
+- Metallic with Smoothness: Metallic goes into the first Shader of Mix Shader, Transparent BSDF into the second and Roughness into Factor. Combined then writes Metallic into the colors and 1 minus Roughness into alpha. The image needs 32-bit Float. Without it Blender stores the colors multiplied by alpha. The way through the Compositor was tried too: the view transform changes the numbers, and File Output starts with OpenEXR.
+- `texture_export_rules.py` reads the .png files beside the .blend and looks at them where given points of the model lie on the UV map (`picture_colors`, `picture_packed`). So any UV map, size and way of packing passes. The files are read into `bpy.data.temp_data()`, with Non-Color and Channel Packed, because Unity gets the plain numbers. `picture_normals` looks at the whole surface.
+- Blender 5.2 bakes a normal map right into the file even when Color Space is sRGB, if the image has 8 bits. With 32-bit Float it does not. The lesson still says Non-Color.
+- All pictures in a build.json have the same size, so the small ones of the page share one picture, each with a UV map of its own.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
