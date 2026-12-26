@@ -614,6 +614,8 @@ The search field above the list (`SearchField.tsx`, `web/src/lib/search.ts`) fin
 
 `/keys` lists the keys that come back in many lessons, with the lesson that teaches each one. The list is `web/src/lib/keyList.ts`, written by hand. Its test opens the lesson and looks for the key, so a key can't point to a lesson that no longer has it. Add a key there when a lesson teaches one that the learner will need again.
 
+In its search field, typed keys ("g", "ctrl+b") find only the rows with those keys, and other words are looked for in the texts (`findKeys`). `also` holds the names that Blender uses and the row does not, such as "undo".
+
 ## The free resources page
 
 `/resources` lists free things on other sites. It is static: the entries are in `web/src/lib/resources.ts`, in the groups of `RESOURCE_GROUPS`, and the page only draws them.
@@ -650,6 +652,7 @@ What a tap does:
 | Next, Back, or a screen in the list | Shows that screen. A step plays what it changes |
 | Watch again on a step | Plays that change once more |
 
+- Each screen is an entry in the browser's history (`placeInHistory` in `flow.ts`), so Back and Forward of the browser go through the screens. The address stays that of the lesson. An address with a step after `#`, such as `/learn/2-03-extrude#s5`, opens at that step.
 - Move the focus only when it was lost, and only when something had it. Safari gives a tapped button no focus, and focusing the text then draws a blue ring round it.
 
 ## Rules worth knowing
@@ -735,9 +738,11 @@ Everything is in `localStorage`. Missing, corrupt or blocked storage reads as em
 | `blearn:ticks:v1` | What is ticked in the Unity list of each lesson, by its text |
 | `blearn:tapped:v1` | There once a number on a model was tapped |
 
-The page Review (`ReviewApp.tsx`) asks the cards that are due, one at a time. A pass adds the cards of its lesson. A card that was known comes back after 1 day, 4 days and then ever later, and one that was not known comes again in the same round (`srs.ts`). The home page says how many are due.
+The page Review (`ReviewApp.tsx`) asks the cards that are due, one at a time. A pass adds the cards of its lesson. A card that was known comes back after 1 day, 4 days and then ever later, and one that was not known comes again in the same round (`srs.ts`). The home page says how many are due. Both read the deck again when the learner comes back to an open tab, and a card that was answered in another tab leaves the round.
 
-"Keep your progress" under the list of lessons saves all of this but the last key to a file (`backup.ts`). Loading such a file adds to what the browser has and removes nothing: a pass stays a pass, and a card keeps the schedule that has come further. The file is read by the same functions as the storage, so a damaged part counts as empty.
+Next keeps the pages from before in the document, hidden (`cacheComponents`). So their state is still there after Back, their effects run again, and an `id` or a radio `name` that two pages share must come from `useId`.
+
+"Keep your progress" under the list of lessons saves all of this but the last key to a file (`backup.ts`). Loading such a file adds to what the browser has and removes nothing: a pass stays a pass, and a card keeps the schedule that has come further: more lapses first, then more good answers. The file is read by the same functions as the storage, so a damaged part counts as empty.
 
 ## Result link
 
