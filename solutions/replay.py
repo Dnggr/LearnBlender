@@ -1,0 +1,173 @@
+"""Does in Blender what the steps of a lesson tell the learner to press, and compares each step with its picture.
+
+The keys and numbers come from the text of the lesson, so the text itself is what is proven. What a learner does with
+the mouse, such as a click on a face, is given by the solution script. The keys run Blender's own operators on the
+real object, with its real modifiers: a Mirror modifier with Clipping on holds the points here as it does for the
+learner.
+"""
+
+import math
+import re
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+import common
+import facts
+
+# "Press S, then X, type 0.8", "Press E, 0.04", "press Shift + D, then Z, type -0.385", "Shift + A, then Cube".
+TYPED = re.compile(
+    r"[Pp]ress (?P<key>Shift \+ D|Shift \+ Alt \+ S|[SGREI])(?:, then (?P<axis>[XYZ]))?,? (?:type )?(?P<by>-?\d+(?:\.\d+)?)"
+    r"|(?P<cube>Shift \+ A,[^.]*\bCube\b)"
+)
+MODES = {"vertex": "VERT", "edge": "EDGE", "face": "FACE"}
+
+
+def press(key, axis, by):
+    """One key with its axis and its number, in Edit Mode or in Object Mode."""
+    if key in ("G", "R", "Shift + D") and axis is None:
+        common.fail(f"{key} with the number {by:g} needs an axis")
+    along = [by if letter == axis else 0 for letter in "XYZ"]
+    if key == "S":
+        bpy.ops.transform.resize(value=[by if axis in (None, letter) else 1 for letter in "XYZ"])
+    elif key == "G":
+        bpy.ops.transform.translate(value=along)
+    elif key == "R":
+        # As when it is typed, a positive number turns an axis by the right-hand rule.
+        bpy.ops.transform.rotate(value=math.radians(by), orient_axis=axis)
+    elif key == "I":
+        bpy.ops.mesh.inset(thickness=by)
+    elif key == "Shift + Alt + S":
+        bpy.ops.transform.tosphere(value=by)
+    elif key == "Shift + D" and bpy.context.mode == "OBJECT":
+        bpy.ops.object.duplicate_move(TRANSFORM_OT_translate={"value": along})
+    elif key == "Shift + D":
+        bpy.ops.mesh.duplicate_move(TRANSFORM_OT_translate={"value": along})
+    elif key == "E":
+        if axis is None:
+            bm = bmesh.from_edit_mesh(bpy.context.object.data)
+            along = sum((face.normal * face.calc_area() for face in bm.faces if face.select), Vector()).normalized() * by
+        bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": along})
+
+
+def choose(test, kind="face"):
+    """A click, and more with Shift: the faces, edges or points for which `test` is true. It gets the BMesh part."""
+    mesh = bpy.context.object.data
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bm = bmesh.from_edit_mesh(mesh)
+    found = [part for part in {"face": bm.faces, "edge": bm.edges, "vertex": bm.verts}[kind] if test(part)]
+    if not found or not bpy.context.tool_settings.mesh_select_mode[["vertex", "edge", "face"].index(kind)]:
+        common.fail(f"a click finds no {kind} in this select mode")
+    for part in found:
+        part.select_set(True)
+    bm.select_flush_mode()
+    bmesh.update_edit_mesh(mesh)
+    return len(found)
+
+
+def cut(lines: int, test):
+    """Ctrl + R with the mouse over an edge for which `test` is true, the wheel, a click and a right-click."""
+    mesh = bpy.context.object.data
+    bm = bmesh.from_edit_mesh(mesh)
+    bm.edges.index_update()
+    edge = next(edge.index for edge in bm.edges if test(edge))
+    with facts.in_viewport():
+        bpy.ops.mesh.loopcut_slide(
+            MESH_OT_loopcut={"number_cuts": lines, "object_index": 0, "edge_index": edge},
+            TRANSFORM_OT_edge_slide={"value": 0},
+        )
+
+
+class Replay:
+    """`leave` names groups of faces that are not part of what is built, such as the sculpt or the ladder."""
+
+    def __init__(self, lesson: dict, build: dict, leave=()):
+        self.steps = {step["id"]: step for step in lesson["steps"]}
+        self.build, self.leave, self.seen = build, set(leave), []
+
+    def step(self, number: int, before=None, after=None, doubled=False):
+        """Runs `before`, the typed keys of the text and `after`, and then compares the shape and the selection.
+
+        `doubled` is for a moment in which two faces lie in one place and look like one.
+        """
+        step = self.steps[f"s{number}"]
+        if before:
+            before()
+        for found in TYPED.finditer(step["text"]):
+            if found["cube"]:
+                bpy.ops.mesh.primitive_cube_add()
+            else:
+                press(found["key"], found["axis"], float(found["by"]))
+        if after:
+            after()
+        self.compare(step, doubled)
+        self.seen.append(number)
+        return self
+
+    def object_mode(self):
+        """Tab, at the end."""
+        bpy.ops.object.mode_set(mode="OBJECT")
+        return self
+
+    def compare(self, step, doubled=False):
+        name, shape = step["id"], step["model"]
+        obj = bpy.context.object
+        mode = {"OBJECT": "object", "EDIT_MESH": "edit", "SCULPT": "sculpt"}[bpy.context.mode]
+        if mode != step["mode"]:
+            common.fail(f"{name} shows {step['mode']} mode, and Blender is in {mode} mode")
+        obj.update_from_editmode()
+        made = []
+        graph = bpy.context.evaluated_depsgraph_get()
+        for other in bpy.context.scene.objects:
+            if other.type != "MESH" or other.hide_get() or other.name in self.leave:
+                continue
+            mesh = other.evaluated_get(graph).to_mesh()
+            made += [common._face_corners(other.matrix_world @ mesh.vertices[vert].co for vert in face.vertices) for face in mesh.polygons]
+        numbers = [face for group, faces in self.build["groups"].items() if group not in self.leave for face in faces]
+        drawn = common._drawn_faces(self.build, shape, numbers)
+        made = made if not doubled else list(set(made))
+        if not same(drawn, set(made), once=not doubled) or len(made) != len(set(made)):
+            common.fail(f"{name}: the shape {shape} draws {len(drawn)} faces and Blender has {len(made)}\n  only on the page: {sorted(drawn - set(made))[:4]}\n  only in Blender: {sorted(set(made) - drawn)[:4]}")
+        if mode == "edit":
+            self.compare_selection(step, obj)
+
+    def compare_selection(self, step, obj):
+        name, kind = step["id"], step["selectMode"]
+        if tuple(bpy.context.tool_settings.mesh_select_mode) != tuple(kind == other for other in MODES):
+            common.fail(f"{name} shows {kind} select, and Blender is in {tuple(bpy.context.tool_settings.mesh_select_mode)}")
+        bm = bmesh.from_edit_mesh(obj.data)
+        parts = {"face": bm.faces, "edge": bm.edges, "vertex": bm.verts}[kind]
+        picked = {common._face_corners(obj.matrix_world @ vert.co for vert in getattr(part, "verts", [part])) for part in parts if part.select}
+        flat = self.build["shapes"][step["model"]]
+        shown = set()
+        for group in step.get("select", []):
+            faces = [self.build["faces"][face] for face in self.build["groups"].get(group, [])]
+            edges = self.build.get("edgeGroups", {}).get(group) or [pair for face in faces for pair in zip(face, face[1:] + face[:1])]
+            verts = self.build.get("vertexGroups", {}).get(group) or [vert for face in faces for vert in face]
+            for part in {"face": faces, "edge": edges, "vertex": [[vert] for vert in verts]}[kind]:
+                shown.add(common._face_corners(flat[3 * vert : 3 * vert + 3] for vert in part))
+        # What is folded has no area or no length, and nothing of it shows.
+        least = {"face": 3, "edge": 2, "vertex": 1}[kind]
+        shown = {part for part in shown if len(part) >= least}
+        if not same(shown, picked):
+            common.fail(f"{name}: the page shows {len(shown)} selected {kind} parts and Blender has {len(picked)}\n  only on the page: {sorted(shown - picked)[:4]}\n  only in Blender: {sorted(picked - shown)[:4]}")
+
+    def line(self) -> str:
+        return f"the keys of steps {self.seen}, done in Blender, give the shape and the selection of each picture"
+
+
+def same(one: set, other: set, near=0.0003, once=True) -> bool:
+    """Whether two sets of parts are the same, but for the last decimal. Without `once`, two of one side may be one of the other."""
+    def beside(part, there):
+        return len(there) == len(part) and all(max(abs(a - b) for a, b in zip(p, q)) <= near for p, q in zip(part, there))
+
+    only, left = sorted(one - other), sorted(other - one)
+    if not once:
+        return all(any(beside(part, there) for there in there_all) for part, there_all in [(part, other) for part in only] + [(part, one) for part in left])
+    for part in only:
+        match = next((there for there in left if beside(part, there)), None)
+        if match is None:
+            return False
+        left.remove(match)
+    return not left

@@ -82,7 +82,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 11 steps, 22 checks
 - [x] Lesson 5-01, sculpt brushes: a head from clay, 13 steps, 9 checks
 - [x] Lesson 5-02, Remesh: a duck from six parts, 11 steps, 6 checks
-- [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 14 steps, 9 checks
+- [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
 - [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 9 steps, 6 checks
 - [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
@@ -369,7 +369,7 @@ Lesson 5-02, Remesh:
 Lesson 5-03, blockout:
 
 - [ ] The row Bisect in the Mirror panel has X, Y and Z
-- [ ] R with Ctrl held turns in steps of 5 degrees, and the header shows the angle
+- [ ] R, then Y, then -40 turns the lower end of the arm away from the body
 - [ ] A dwarf made by hand passes 9 of 9
 
 Lesson 5-04, retopology:
