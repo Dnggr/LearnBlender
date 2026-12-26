@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen of this plan is one part of the work, and it names the lesson to go back to.\nIn a new file, delete the gray cube and load the starter file. You get a brazier and a crate, both without a material and a UV map. The brazier comes first. Stuck? Lesson 3-01 loads the same two models.",
+      "text": "Each screen is one part, with the lesson to go back to.\nIn a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. You get a brazier and a crate, both without a material and a UV map. The brazier comes first. Stuck? Lesson 3-01 loads the same two models.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",

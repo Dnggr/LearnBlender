@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips.",
+      "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, pick this lesson in the Blearn tab in Blender, load its starter file, export it as in lesson 8-03 and set up its clips.",
       "model": "guard",
       "mode": "unity"
     },

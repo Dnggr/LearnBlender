@@ -1155,7 +1155,7 @@
       },
       {
         "id": "s4",
-        "text": "Pick this lesson, 1-02, from the list at the top of the tab. Then press Load starter file. A red, a blue and a yellow crate stand in a row. All three are selected, so each has an orange line. The line of the blue crate is lighter. That makes no difference here.",
+        "text": "Click the name of the lesson at the top of the tab. Choose Level 1, then 1-02. Then press Load starter file. A red, a blue and a yellow crate stand in a row. All three are selected, so each has an orange line. The line of the blue crate is lighter. That makes no difference here.",
         "key": "Left Click",
         "model": "start",
         "mode": "object",
@@ -3784,7 +3784,7 @@
       },
       {
         "id": "s4",
-        "text": "Pick this lesson from the list, then press Load starter file. Three crates and three barrels appear on the grid, in red, blue and yellow. Each has an orange line, because all six are selected.",
+        "text": "Pick this lesson at the top of the tab, then press Load starter file. Three crates and three barrels appear on the grid, in red, blue and yellow. Each has an orange line, because all six are selected.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -37488,7 +37488,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen of this plan is one part of the work, and it names the lesson to go back to.\nIn a new file, delete the gray cube and load the starter file. You get a brazier and a crate, both without a material and a UV map. The brazier comes first. Stuck? Lesson 3-01 loads the same two models.",
+        "text": "Each screen is one part, with the lesson to go back to.\nIn a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. You get a brazier and a crate, both without a material and a UV map. The brazier comes first. Stuck? Lesson 3-01 loads the same two models.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -40531,7 +40531,7 @@
       },
       {
         "id": "s2",
-        "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of gray paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
+        "text": "Pick this lesson in the Blearn tab and load its starter file. You get the brazier, a sheet of gray paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -41495,7 +41495,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Load the starter file. You get the brazier, two crates behind it and the three lamps.",
+        "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier, two crates behind it and the three lamps.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -42174,7 +42174,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Make a new file, press A and then Delete. Load the starter file. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The 3D model on this page leaves the backdrop out.",
+        "text": "Make a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The 3D model on this page leaves the backdrop out.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -42814,7 +42814,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
+        "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -55895,7 +55895,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file: a crystal and its pedestal. Over the viewport, press the period key on the numpad (View > Frame Selected). The strip at the bottom is the Timeline. Drag its upper edge up a bit. Then turn the mouse wheel back over the viewport: the crystal needs room above it.",
+        "text": "In a new file, delete the gray cube. Pick this lesson in the Blearn tab and load its starter file: a crystal and its pedestal. Choose View > Frame Selected. The strip at the bottom is the Timeline. Drag its upper edge up a bit. Turn the wheel back over the viewport: the crystal needs room above it.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -56408,7 +56408,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file: a treasure chest. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
+        "text": "In a new file, delete the gray cube. Pick this lesson in the Blearn tab and load its starter file: a treasure chest. Over the viewport, press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
         "key": "Space",
         "model": "closed",
         "mode": "object",
@@ -56992,7 +56992,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, but the spin starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why. Press Space to stop.",
+        "text": "In a new file, delete the gray cube. Pick this lesson in the Blearn tab and load its starter file. Click the coin and set End to 48. Press Space over the viewport. The coin hops, but its spin starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why. Press Space to stop.",
         "key": "Space",
         "model": "low",
         "mode": "object",
@@ -58260,7 +58260,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the slime. Press the period key on the numpad (View > Frame Selected). Then turn the mouse wheel back by eight clicks, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
+        "text": "In a new file, delete the gray cube. Pick this lesson in the Blearn tab and load its starter file. Click the slime. Press the period key on the numpad (View > Frame Selected). Then turn the mouse wheel back by eight clicks, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
         "key": "I",
         "menu": "Object > Animation > Insert Keyframe",
         "model": "rest",
@@ -59199,7 +59199,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file: your fighter, in its guard. Press the period key on the numpad (View > Frame Selected). Click the rig and press Ctrl + Tab for Pose Mode. In the header of the Timeline, set End to 48. It is a loop of two seconds.",
+        "text": "In a new file, delete the gray cube. Pick this lesson in the Blearn tab and load its starter file: your fighter, in its guard. Press the period key on the numpad (View > Frame Selected). Click the rig and press Ctrl + Tab for Pose Mode. In the Timeline, set End to 48. It is a loop of two seconds.",
         "key": "Ctrl + Tab",
         "model": "stance",
         "mode": "pose",
@@ -59937,7 +59937,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Press the period key on the numpad (View > Frame Selected). Set End to 24.",
+        "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. The fighter has its idle already. Press the period key on the numpad (View > Frame Selected). Set End to 24.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -60983,7 +60983,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Press the period key on the numpad (View > Frame Selected). Set End to 33 and go to frame 1.",
+        "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. The fighter has two clips, Idle and Walk. Press the period key on the numpad (View > Frame Selected). Set End to 33 and go to frame 1.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -61789,7 +61789,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Press the period key on the numpad (View > Frame Selected). Click the rig. In the Object tab, open the panel Animation. Click the icon on the left of the name Idle. You see all clips: Attack, Idle, RigAction and Walk. The F means Fake User.",
+        "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. Choose View > Frame Selected. Click the rig. In the Object tab, open the panel Animation. Click the icon on the left of the name Idle. You see all clips: Attack, Idle, RigAction and Walk. The F means Fake User.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -61850,7 +61850,7 @@
       },
       {
         "id": "s2",
-        "text": "Set up each clip. Play it and stop it with Space over the viewport.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it later from the first and the last keyframe.",
+        "text": "Set up each clip. Play it and stop it with Space over the viewport.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it from the first and last keyframe.",
         "key": "Space",
         "model": "guard",
         "mode": "object",
@@ -62617,7 +62617,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange dot in the middle is its origin.",
+        "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar. Location is not 0 and Scale is 0.5. The orange dot in the middle is its origin.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -63146,7 +63146,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the chest and open the tab Item in the sidebar, which N opens and closes. In Blender and in Unity, 1 is one meter. The gray box is as tall as your fighter, 1.8 meters. The chest is 1.8 meters long. That is far too big.",
+        "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. Click the chest and open the tab Item in the sidebar. In Blender and in Unity, 1 is one meter. The gray box is as tall as your fighter, 1.8 meters. The chest is as long as that: far too big.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -63718,7 +63718,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click Rig in the Outliner. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
+        "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. Click Rig in the Outliner. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit.",
         "menu": "Object tab > Animation",
         "model": "guard",
         "mode": "object",
@@ -64415,7 +64415,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips.",
+        "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, pick this lesson in the Blearn tab in Blender, load its starter file, export it as in lesson 8-03 and set up its clips.",
         "model": "guard",
         "mode": "unity"
       },
@@ -76337,7 +76337,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A, then Delete. Press N, open the Blearn tab and press Load starter file. You get ground of 20 x 20 m, seven pieces in a row, a stone, and a gray figure, 1.8 m tall.",
+        "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A, then Delete. Press N, pick this lesson in the Blearn tab and load its starter file. You get ground of 20 x 20 m, seven pieces in a row, a stone, and a gray figure, 1.8 m tall.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -84345,7 +84345,7 @@
       },
       {
         "id": "s2",
-        "text": "First comes the brazier alone. In the Outliner, right-click Rig and choose Delete Hierarchy. The fighter is gone, with all that hangs on its bones. It comes back in the exercise.\nThe 3D model on this page leaves the floor and the lamps out.",
+        "text": "First comes the brazier alone. After loading, everything is selected. So click Rig in the Outliner first, and only then right-click it and choose Delete Hierarchy. The fighter is gone, with all that hangs on its bones. The brazier and the lamps are still there.\nThe 3D model on this page leaves the floor and the lamps out.",
         "menu": "Outliner > right-click > Delete Hierarchy",
         "model": "room",
         "mode": "object",
@@ -84410,7 +84410,7 @@
       },
       {
         "id": "s7",
-        "text": "Now hang the camera on the empty. In the Outliner, click Camera, then hold Ctrl and click Turntable. Move the mouse back over the viewport, press Ctrl + P and choose Object. A dashed line goes from one to the other. In the Outliner, Camera is now inside Turntable.",
+        "text": "Now hang the camera on the empty. In the Outliner, click Camera, then hold Ctrl and click Turntable. Move the mouse back over the viewport, press Ctrl + P and choose Object. A dashed line goes from one to the other. In the Outliner, Camera is now under Turntable. Click its small arrow to see it.",
         "key": "Ctrl + P",
         "menu": "Object > Parent > Object",
         "model": "linked",
@@ -84561,7 +84561,7 @@
         "id": "s14",
         "text": "Hold the mouse over the Timeline. Press A to select both keyframes. Press T and choose Linear. Now the speed is the same in every frame. Play it again with Space: you can't tell where the loop begins. Stuck? Lesson 7-03.",
         "key": "A, T",
-        "menu": "Key > Interpolation Mode > Linear",
+        "menu": "Timeline > right-click > Interpolation Mode > Linear",
         "model": "linked",
         "mode": "object",
         "select": [
@@ -84708,7 +84708,7 @@
       },
       {
         "id": "s18",
-        "text": "Now the place. At the top of the panel Output is a field with a path, such as /tmp. Click it, press Ctrl + A, type //test.mp4 and press Enter. The two slashes mean: the folder of this .blend. Without them you will look for your video for a long time.",
+        "text": "Now the place. Roll the mouse wheel up again. At the top of the panel Output is a field with a path, such as /tmp. Click it, press Ctrl + A, type //test.mp4 and press Enter. The two slashes mean: the folder of this .blend. Without them you will look for your video for a long time.",
         "menu": "Output tab > Output > Output Path",
         "model": "linked",
         "mode": "object",
@@ -84952,7 +84952,7 @@
         "fix": "You typed 360 and did not press I. Set it again at frame 121, and press I with the mouse over the viewport."
       }
     ],
-    "exercise": "Film your fighter while it strikes. Start with a new file and the starter file. This time, delete the brazier.\n- The fighter stands beside the middle of the floor. Click its Rig and press Alt + G, and it is under the lamps.\n- The camera goes all the way around it, always at the same speed, and the loop has no jump.\n- The video takes 4 to 10 seconds, at 24 to 30 fps, and the whole clip Attack is in it.\n- In every picture it is whole, with its sword, and it fills at least 40% of the height or the width.\n- The video is an .mp4 with the codec H.264, 960 pixels wide or more, in the folder of your .blend.\nMake a small test first. Then save and check.",
+    "exercise": "Film your fighter while it strikes. Start with a new file and the starter file. This time, click the brazier, so that only it is selected, and delete it.\n- The fighter stands beside the middle of the floor. Click its Rig and press Alt + G, and it is under the lamps.\n- The camera goes all the way around it, always at the same speed, and the loop has no jump.\n- The video takes 4 to 10 seconds, at 24 to 30 fps, and the whole clip Attack is in it.\n- In every picture it is whole, with its sword, and it fills at least 40% of the height or the width.\n- The video is an .mp4 with the codec H.264, 960 pixels wide or more, in the folder of your .blend.\nMake a small test first. Then save and check.",
     "exerciseRender": {
       "file": "own.webp",
       "label": "Six pictures of the video. The fighter strikes with its sword while the camera goes around it"
@@ -84975,7 +84975,7 @@
         "label": "It is whole and large in every picture",
         "name": "Fighter",
         "least": 0.4,
-        "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. The sword reaches far in the strike. Click the camera and change its Location, or aim it higher or lower with Rotation X."
+        "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. The sword reaches far in the strike. Click the camera, which is under the empty in the Outliner, and change its Location, or aim it higher or lower with Rotation X."
       },
       {
         "rule": "clip_in_video",
@@ -85006,13 +85006,14 @@
         "rule": "video_beside",
         "label": "The video is in the folder of your .blend",
         "width": 960,
+        "of_steps": "turntable.mp4",
         "hint": "Save the .blend first. In the Output tab, set % to 50 and the path to //attack.mp4. Then press Ctrl + F12 and wait until the last picture is done."
       }
     ],
     "hints": [
       "It is the same machine as before: an empty in the middle, a camera that hangs on it, two keyframes. The fighter is taller than the brazier and its sword reaches far, so the camera must go further back.",
       "Empty first, then the camera, then Ctrl + P. Give the empty two keyframes, one frame after End for the second, and make them Linear. Drag the playhead over frames 9 to 21 while you look through the camera: there the sword reaches the furthest. The attack plays by itself, because its keyframes are already on the Rig.",
-      "Delete the brazier, then Alt + G on the Rig. Add an empty and a camera. Set the camera's Location X to 0, Y to -7.5 and Z to 2.8, and its Rotation X to 76, Y to 0 and Z to 0. Click Camera, Ctrl + click the empty, Ctrl + P > Object. End 120. The empty: Rotation Z 0 at frame 1, 360 at frame 121, both Linear. Output tab: 50%, Video, MPEG-4, //attack.mp4. Ctrl + F12."
+      "Click the brazier and delete it. Click the Rig and press Alt + G. Add an empty and a camera. Set the camera's Location X to 0, Y to -7.5 and Z to 2.8, and its Rotation X to 76, Y to 0 and Z to 0. Click Camera, Ctrl + click the empty, Ctrl + P > Object. End 120. The empty: Rotation Z 0 at frame 1, 360 at frame 121, both Linear. Output tab: 50%, Video, MPEG-4, //attack.mp4. Ctrl + F12."
     ],
     "cards": [
       {
@@ -85065,7 +85066,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter of lesson 8-03 with its four clips. Choose View > Frame Selected to see all of it. Then click one of the bones, so that only the rig is selected.",
+        "text": "In a new file, delete the gray cube. Press N, open the tab Blearn, pick this lesson and click Load starter file. It is the fighter of lesson 8-03 with its four clips. Choose View > Frame Selected to see all of it. Then click one of the bones, so that only the rig is selected.",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -85387,7 +85388,7 @@
       },
       {
         "id": "s10",
-        "text": "Save your file. Choose File > Export > FBX (.fbx). At the top right, open Operator Presets and choose Unity Fighter from lesson 8-03. If it is not there, set three things yourself:\n- In Transform: Apply Scalings to FBX All.\n- In Armature: Only Deform Bones on.\n- In Armature: Add Leaf Bones off.",
+        "text": "Save your file. Choose File > Export > FBX (.fbx). At the top right, open Operator Presets and choose Unity Fighter from lesson 8-03. If it is not there, set three things yourself:\n- In Transform: Apply Scalings to FBX All.\n- In Armature, a closed panel further down: Only Deform Bones on.\n- Under it: Add Leaf Bones off.",
         "menu": "File > Export > FBX (.fbx)",
         "model": "ready",
         "mode": "object",
@@ -85412,7 +85413,7 @@
       },
       {
         "id": "s11",
-        "text": "One thing is new. In the panel Include, at Object Types, three must be on: Empty, Armature and Mesh. Hold Shift and click a name to turn it on or off. Without Empty, your Hit Point stays in Blender. Then type fighter.fbx as the name and click Export FBX.",
+        "text": "One thing is new. In the panel Include, at Object Types, three must be on: Empty, Armature and Mesh. Hold Shift and click a name to turn it on or off. Without Empty, your Hit Point stays in Blender. Type fighter.fbx as the name and click Export FBX. If the file is there already, the button says Overwrite.",
         "menu": "Include > Object Types",
         "model": "ready",
         "mode": "object",
@@ -85460,7 +85461,7 @@
       },
       {
         "id": "s12",
-        "text": "Open your Unity project from lesson 8-04. In the Project window, right-click fighter.fbx and choose Show in Explorer. On a Mac it is Reveal in Finder. Copy the new fighter.fbx into this folder and replace the old one. Go back to Unity and wait. All your settings stay, because the name is the same.",
+        "text": "Blender is done. Open your Unity project from lesson 8-04. In the Project window, right-click fighter.fbx and choose Show in Explorer. On a Mac it is Reveal in Finder. Copy the new fighter.fbx into this folder and replace the old one. Go back to Unity and wait. All your settings stay, because the name is the same.",
         "model": "ready",
         "mode": "unity",
         "view": "right"
@@ -85803,7 +85804,7 @@
         "label": "There is a clip named Heavy",
         "object": "Rig",
         "action": "Heavy",
-        "hint": "Choose Idle in the panel Animation and click the X beside its name. In Pose Mode, at frame 1, press A and then I. Name the new action Heavy and click the shield."
+        "hint": "Go to frame 1. Choose Idle in the panel Animation and click the X beside its name. In Pose Mode, press A and then I. Name the new action Heavy and click the shield."
       },
       {
         "rule": "same_pose",

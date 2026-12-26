@@ -17,7 +17,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A, then Delete. Press N, open the Blearn tab and press Load starter file. You get ground of 20 x 20 m, seven pieces in a row, a stone, and a gray figure, 1.8 m tall.",
+      "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A, then Delete. Press N, pick this lesson in the Blearn tab and load its starter file. You get ground of 20 x 20 m, seven pieces in a row, a stone, and a gray figure, 1.8 m tall.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",

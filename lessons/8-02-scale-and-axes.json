@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file. Click the chest and open the tab Item in the sidebar, which N opens and closes. In Blender and in Unity, 1 is one meter. The gray box is as tall as your fighter, 1.8 meters. The chest is 1.8 meters long. That is far too big.",
+      "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. Click the chest and open the tab Item in the sidebar. In Blender and in Unity, 1 is one meter. The gray box is as tall as your fighter, 1.8 meters. The chest is as long as that: far too big.",
       "key": "N",
       "model": "start",
       "mode": "object",

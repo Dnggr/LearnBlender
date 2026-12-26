@@ -495,7 +495,7 @@ Faces without room are left to `uv_area`, so the state after the steps fails one
 - `turntable_even`: steps of the same size, and the step from End back to Start is as large as the others. The same picture twice, a gap and soft keyframes each have their own sentence.
 - `turntable_sees`: the model is whole in the picture in up to 48 frames, large enough, and nothing hides it. Things that hang on a bone move along with the pose.
 - `clip_in_video`, `video_length`, `video_format`: the clip, the seconds and the Output tab.
-- `video_beside`: reads the list of pictures in the .mp4 beside the .blend with Python alone (`_read_mp4`). It knows the number of pictures, the rate, the size and the codec, and never what is on the pictures. A video that was stopped or is still rendering has no list yet.
+- `video_beside`: reads the list of pictures in the .mp4 beside the .blend with Python alone (`_read_mp4`). It knows the number of pictures, the rate, the size and the codec, and never what is on the pictures. A video that was stopped or is still rendering has no list yet. `of_steps` names a video of the steps, which does not count as the exercise.
 
 On the site the camera is drawn at twice its size and the lamps are left out, because the turn needs so much room. The solution script makes its videos from a plain color, so that each proof has a real file in a second.
 

@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file. Click Rig in the Outliner. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
+      "text": "In a new file, delete the gray cube, pick this lesson in the Blearn tab and load its starter file. Click Rig in the Outliner. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit.",
       "menu": "Object tab > Animation",
       "model": "guard",
       "mode": "object",

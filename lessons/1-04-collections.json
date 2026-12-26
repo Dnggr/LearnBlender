@@ -34,7 +34,7 @@
     },
     {
       "id": "s4",
-      "text": "Pick this lesson from the list, then press Load starter file. Three crates and three barrels appear on the grid, in red, blue and yellow. Each has an orange line, because all six are selected.",
+      "text": "Pick this lesson at the top of the tab, then press Load starter file. Three crates and three barrels appear on the grid, in red, blue and yellow. Each has an orange line, because all six are selected.",
       "key": "Left Click",
       "model": "yard",
       "mode": "object",

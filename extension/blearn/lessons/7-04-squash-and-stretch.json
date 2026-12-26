@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the slime. Press the period key on the numpad (View > Frame Selected). Then turn the mouse wheel back by eight clicks, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
+      "text": "In a new file, delete the gray cube. Pick this lesson in the Blearn tab and load its starter file. Click the slime. Press the period key on the numpad (View > Frame Selected). Then turn the mouse wheel back by eight clicks, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
       "key": "I",
       "menu": "Object > Animation > Insert Keyframe",
       "model": "rest",

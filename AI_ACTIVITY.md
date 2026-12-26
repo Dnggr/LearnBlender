@@ -719,3 +719,5 @@ Tested:
 - Lesson 10-05 bakes the rusty brazier into four pictures for Unity. Metallic and Smoothness come into one picture with a Mix Shader and a Transparent BSDF, because the Compositor changes the numbers on the way.
 - Lessons 10-01 and 10-02 were played by somebody who had not written them. The drawings on the site are sharp now, advice for a locked picture works, and Show me says why it can't select something locked.
 - The Blearn tab picks a lesson from a menu of levels. The one long list ended at 5-01 on a small screen.
+- Lessons 10-06 and 10-07 were played by somebody who had not written them. A beaten enemy no longer sinks into the floor, the F key stops the fighter at once, and 10-06 no longer lets the learner delete the whole scene by mistake.
+- Every first step that needs a starter file now says to pick the lesson first. After a restart the panel shows the lesson of last time.

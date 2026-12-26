@@ -16,7 +16,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Load the starter file. You get the brazier, two crates behind it and the three lamps.",
+      "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier, two crates behind it and the three lamps.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",

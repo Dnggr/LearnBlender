@@ -35,7 +35,7 @@
     },
     {
       "id": "s4",
-      "text": "Pick this lesson, 1-02, from the list at the top of the tab. Then press Load starter file. A red, a blue and a yellow crate stand in a row. All three are selected, so each has an orange line. The line of the blue crate is lighter. That makes no difference here.",
+      "text": "Click the name of the lesson at the top of the tab. Choose Level 1, then 1-02. Then press Load starter file. A red, a blue and a yellow crate stand in a row. All three are selected, so each has an orange line. The line of the blue crate is lighter. That makes no difference here.",
       "key": "Left Click",
       "model": "start",
       "mode": "object",

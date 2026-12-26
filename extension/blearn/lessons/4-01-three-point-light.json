@@ -24,7 +24,7 @@
     },
     {
       "id": "s2",
-      "text": "Load the starter file with the button in the Blearn tab. You get the brazier, a sheet of gray paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
+      "text": "Pick this lesson in the Blearn tab and load its starter file. You get the brazier, a sheet of gray paper that curves up behind it, and a camera. The camera stands in front of them. The 3D model on this page leaves the paper out.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",

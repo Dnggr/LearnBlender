@@ -360,6 +360,8 @@ def prove_checks(lesson):
         bad("no video", FILE)
         film(width=480)
         bad("only the small test", FILE)
+        film("turntable.mp4")
+        bad("only the video of the steps", FILE)
         film(frames=40)
         bad("stopped after 40 pictures", FILE)
         film("attack.mkv", container="MKV")

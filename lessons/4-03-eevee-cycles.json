@@ -16,7 +16,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Make a new file, press A and then Delete. Load the starter file. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The 3D model on this page leaves the backdrop out.",
+      "text": "Make a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The 3D model on this page leaves the backdrop out.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",

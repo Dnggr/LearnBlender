@@ -8,6 +8,8 @@ using UnityEngine.InputSystem;
 // Attack plays with Space, as before. F plays the clip Heavy, once your Animator Controller has
 //   the state     Heavy
 //   the parameter Heavy (Trigger)
+// The -1 lets it run before FighterMove in each picture. So F can stop the walk at once.
+[DefaultExecutionOrder(-1)]
 [RequireComponent(typeof(Animator))]
 public class FighterHit : MonoBehaviour
 {
@@ -27,15 +29,15 @@ public class FighterHit : MonoBehaviour
     const float FramesPerSecond = 24f;
     // The sword still cuts for so many frames after the hit frame.
     const float CutsFor = 3f;
-    // How fast a beaten fighter falls, in degrees in one second, and how high its back is over the floor when it lies.
+    // How fast a beaten fighter falls, in degrees in one second, and how thick it is behind its middle, in meters.
     const float FallSpeed = 150f;
-    const float LiesAt = 0.25f;
+    const float LiesAt = 0.32f;
 
     Animator animator;
     FighterMove move;
     Transform hitPoint;
     Quaternion lying;
-    float height;
+    float floor;
     // Who was hit by this blow already. One blow counts once.
     readonly HashSet<FighterHit> struck = new HashSet<FighterHit>();
 
@@ -86,15 +88,17 @@ public class FighterHit : MonoBehaviour
         if (move != null) move.enabled = false;
         foreach (Collider own in GetComponentsInChildren<Collider>()) own.enabled = false;
         lying = transform.rotation * Quaternion.Euler(-90f, 0f, 0f);
-        height = transform.position.y + LiesAt;
+        floor = transform.position.y;
     }
 
     void Fall()
     {
         if (!animator.enabled) return;
         transform.rotation = Quaternion.RotateTowards(transform.rotation, lying, FallSpeed * Time.deltaTime);
+        // It turns round its feet. So it must go up a little, or its back would sink into the floor.
+        float fallen = 90f - Quaternion.Angle(transform.rotation, lying);
         Vector3 place = transform.position;
-        place.y = Mathf.MoveTowards(place.y, height, LiesAt * FallSpeed / 90f * Time.deltaTime);
+        place.y = floor + LiesAt * Mathf.Sin(fallen * Mathf.Deg2Rad);
         transform.position = place;
         // It lies, so it must not breathe any more.
         if (Quaternion.Angle(transform.rotation, lying) < 0.1f) animator.enabled = false;

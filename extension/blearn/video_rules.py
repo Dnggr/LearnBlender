@@ -469,10 +469,11 @@ def _video(path: str) -> dict | None:
         return None
 
 
-def video_beside(context, width: int) -> Result:
+def video_beside(context, width: int, of_steps: str = "") -> Result:
     """An .mp4 must be in the folder of the open file, with as many pictures as the range has now, at its rate, and this wide or wider.
 
     Its name does not matter. When there are several, one of them has to be right, and the message is about the newest.
+    `of_steps` is the video that the steps of the lesson make. It does not count, unless the Output Path writes to it now.
     """
     path = context.blend_data.filepath
     if not path:
@@ -488,6 +489,11 @@ def video_beside(context, width: int) -> Result:
         return False, f'There is no video in the folder "{os.path.basename(folder) or folder}", where the open file is'
     if not ours:
         return False, f'"{files[0]}" is no .mp4. Set Container to MPEG-4 and render it again'
+    target = os.path.basename(context.scene.render.filepath.replace("\\", "/")).casefold()
+    if of_steps and of_steps.casefold() not in (target, f"{target}.mp4"):
+        ours = [file for file in ours if file.casefold() != of_steps.casefold()]
+        if not ours:
+            return False, f'"{of_steps}" is the video of the steps. Set the path in the Output tab to a new name, and render this one'
     problems = [_wrong_with(context, os.path.join(folder, file), width) for file in ours]
     return OK if None in problems else (False, problems[0])
 

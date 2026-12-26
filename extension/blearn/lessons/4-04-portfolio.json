@@ -16,7 +16,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
+      "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A and then Delete. Pick this lesson in the Blearn tab and load its starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
