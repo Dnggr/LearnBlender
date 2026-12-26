@@ -520,6 +520,16 @@ class ObjectsTests(unittest.TestCase):
         self.assertIn({"header": "Deform", "closed": True, "tick": True}, rows)
         self.assertIn({"label": "Envelope Distance", "number": "0.25 m"}, panels.rows_of("Bone", ["Deform"]))
 
+    def test_reads_the_rows_of_a_camera_and_of_the_picture(self):
+        bpy.ops.object.camera_add()
+        bpy.context.object.data.lens = 85
+        rows = panels.rows_of("Data")
+        self.assertIn({"label": "Focal Length", "number": "85 mm"}, rows)
+        self.assertIn({"header": "Depth of Field", "closed": True, "tick": False}, rows)
+        self.assertIn({"label": "F-Stop", "number": "2.8"}, panels.rows_of("Data", ["Depth of Field"]))
+        rows = panels.rows_of("Output")
+        self.assertEqual(rows[:4], [{"header": "Format"}, {"label": "Resolution X", "number": "1920 px"}, {"label": "Y", "number": "1080 px"}, {"label": "%", "number": "100%"}])
+
     def test_proves_what_a_step_selects(self):
         names = add_cubes()
         self.assertIn("[]", common.assert_objects_selected({"id": "s1"}, names))

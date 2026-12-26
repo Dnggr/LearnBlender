@@ -108,7 +108,7 @@ function nodeProblems(picture, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone"];
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick"],
@@ -141,7 +141,7 @@ function panelProblems(panel, where) {
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
     // The title of a modifier or a constraint has small buttons in it. Another title has only its box.
-    const small = kind === "header" && !row.inside && panel.tab !== "Bone";
+    const small = kind === "header" && !row.inside && ["Modifiers", "Bone Constraints"].includes(panel.tab);
     const points = kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined ? [true] : small ? ["menu", "cage"] : [];
     if (row.point !== undefined && !points.includes(row.point)) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
     if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);

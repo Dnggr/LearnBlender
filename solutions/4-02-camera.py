@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "4-02-camera"
@@ -157,6 +158,32 @@ def prove_checks(lesson):
     return proofs
 
 
+def prove_panels(lesson) -> str:
+    """The Properties editor in the steps is what Blender has after them."""
+
+    def tall(thirds=False, focus=False, f_stop=None):
+        def scene():
+            camera = shot(lens=LONG, size=HIGH, f_stop=f_stop)
+            facts.click(camera)
+            camera.data.show_composition_thirds = thirds
+            if focus:
+                camera.data.dof.use_dof, camera.data.dof.focus_object = True, bpy.data.objects["Brazier"]
+
+        return scene
+
+    return panels.assert_panels(
+        lesson,
+        {
+            "s8": lambda: facts.click(shot(lens=FAR)),
+            "s9": lambda: facts.click(shot(lens=LONG)),
+            "s10": tall(),
+            "s11": tall(thirds=True),
+            "s12": tall(focus=True),
+            "s13": tall(f_stop=F_STOP),
+        },
+    )
+
+
 def prove_facts():
     keys = facts.Keys()
     proofs = [
@@ -208,6 +235,6 @@ studio.write_lesson_files(
     lambda path: studio.export_studio(
         path, STAGES, {"key": "Key", "fill": "Fill", "rim": "Rim"}, PAINTS, extra={"crate": "Crate", "small_crate": "Small Crate"}
     ),
-    lambda lesson: [assert_text(lesson), *prove_checks(lesson), *prove_facts()],
+    lambda lesson: [assert_text(lesson), *prove_checks(lesson), prove_panels(lesson), *prove_facts()],
     RENDERS,
 )

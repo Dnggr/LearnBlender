@@ -340,6 +340,7 @@ Lesson 4-01, three-point lighting. The numbers and the light are proved by rende
 
 Lesson 4-02, the camera:
 
+- [ ] The Data tab and the Output tab look like the pictures in steps 8 to 13, with px behind the resolution
 - [ ] A new camera looks the way the viewport looks, and Numpad 0 goes into it without Ctrl + Numpad 0
 - [ ] Camera to View under Lock in the View tab; orbiting then moves the camera
 - [ ] Composition Guides are inside Viewport Display; Thirds shows its lines in the camera view
