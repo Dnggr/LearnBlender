@@ -12,9 +12,11 @@ interface EditorStripProps {
 
 /** The room of a drawn editor under the 3D view: Blender's nodes, or Unity's Animator window. */
 export default function EditorStrip({ bounds, words, hidden = false, children }: EditorStripProps) {
+  // Two rows of nodes need more room, or their text gets too small to read.
+  const room = bounds.height > 300 ? "max-h-[47vh]" : "max-h-[38vh]";
   return (
     <div className={`shrink-0 overflow-x-auto border-t border-gap bg-card ${hidden ? "invisible" : ""}`}>
-      <svg viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`} role="img" aria-label={words} className="mx-auto block max-h-[38vh] w-full min-w-[38rem] fill-fg" fontSize="11.5" dominantBaseline="central">
+      <svg viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`} role="img" aria-label={words} className={`mx-auto block ${room} w-full min-w-[38rem] fill-fg`} fontSize="11.5" dominantBaseline="central">
         {children}
       </svg>
     </div>

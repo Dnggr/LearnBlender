@@ -6283,6 +6283,8 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
                 f'"{name}" does not look to the front, so from there its parts hide each other. Press Numpad 1, then R and Z, and turn it until it looks at you',
                 objects_at(context.scene.objects[name]),
             )
+        if not parts:
+            return Fault(f"{where} there is nothing of it, needs {count} part{'' if count == 1 else 's'}", place)
         return Fault(f"{where} it is {len(parts)} part{'' if len(parts) == 1 else 's'} wide, seen from the front, needs {count} side by side", place)
     widest = max(end - start for start, end in parts) / height
     if at_least - 0.002 <= widest <= at_most + 0.002:

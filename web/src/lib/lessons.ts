@@ -29,9 +29,19 @@ export interface OutlinerRow {
 export interface NodeRow {
   /** as Blender writes it on the node */
   name: string;
-  /** the side its dot is on; left out for a setting, which has none */
-  side?: "in" | "out";
-  type?: "color" | "value" | "vector" | "shader";
+  /** the side its dot is on; left out for a setting, which has none. "both" is one row with a dot at each end, as on Join Geometry */
+  side?: "in" | "out" | "both";
+  type?: "color" | "value" | "vector" | "shader" | "geometry" | "rotation" | "boolean" | "integer" | "object" | "text";
+  /** how its dot is drawn in the Geometry Node Editor, when it is no circle: a bar takes one value, a diamond another one for each point */
+  shape?: "bar" | "diamond";
+  /** what leaves this output is another value for each point, so its wire is dashed */
+  field?: true;
+  /** more than one wire may end here */
+  many?: true;
+  /** Blender shows only the value here, without the name */
+  bare?: true;
+  /** the fields X, Y and Z under its name */
+  numbers?: string[];
   /** what its field says; an input with a wire has no field */
   value?: string;
   /** the Hex code in its color field */
@@ -51,13 +61,17 @@ export interface MaterialNode {
   at: [number, number];
   /** it has the white outline of the active node */
   selected?: true;
+  /** the kind that gives its title a color, in the Geometry Node Editor */
+  tint?: "geometry" | "input" | "converter";
   rows: NodeRow[];
   /** the node has more rows in Blender than the picture shows */
   more?: true;
 }
 
-/** The nodes of a material. */
+/** The nodes of a material, or with a `path` those of a Geometry Nodes modifier. */
 export interface NodePicture {
+  /** the line at the top left of the Geometry Node Editor: the object, its modifier and the node group */
+  path?: string[];
   nodes: MaterialNode[];
   /** from a node and its output to a node and its input */
   wires: [string, string, string, string][];

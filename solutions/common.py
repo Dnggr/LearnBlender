@@ -846,6 +846,9 @@ def assert_outliner(step: dict, what: str = "it") -> int:
 
 
 SOCKET_TYPES = {"RGBA": "color", "VALUE": "value", "VECTOR": "vector", "SHADER": "shader"}
+SOCKET_TYPES |= {"GEOMETRY": "geometry", "ROTATION": "rotation", "BOOLEAN": "boolean", "INT": "integer", "OBJECT": "object", "STRING": "text"}
+# What the outline of a dot says in the Geometry Node Editor. A circle can be either.
+SOCKET_SHAPES = {"LINE": "bar", "DIAMOND": "diamond"}
 
 
 def _node_row(node, row: dict) -> dict:
@@ -868,6 +871,69 @@ def _node_row(node, row: dict) -> dict:
         elif socket.type == "RGBA":
             found["color"] = hex_of(socket.default_value)
     return found
+
+
+def _geometry_row(node, row: dict) -> dict:
+    """The same for a node of a Geometry Nodes modifier. `bare` says that Blender shows no name beside a value."""
+    from panels import number_text
+
+    if "side" not in row:
+        setting = next((prop.identifier for prop in node.bl_rna.properties if prop.name == row["name"] and prop.type == "ENUM"), None)
+        if setting is None:
+            fail(f"{node.bl_label} has no setting {row['name']}")
+        return {"name": row["name"], "value": next(item.name for item in node.bl_rna.properties[setting].enum_items if item.identifier == getattr(node, setting)), "bare": True}
+    sides = {side: next((one for one in sockets if one.enabled and one.name == row["name"]), None) for side, sockets in (("in", node.inputs), ("out", node.outputs))}
+    # Join Geometry and Realize Instances have both dots of Geometry on one row.
+    shared = node.bl_idname in ("GeometryNodeJoinGeometry", "GeometryNodeRealizeInstances") and row["name"] == "Geometry"
+    socket = sides["out" if row["side"] == "out" else "in"]
+    if socket is None or shared != (row["side"] == "both"):
+        fail(f"{node.bl_label} has no {row['name']} on the side {row['side']}")
+    found = {"name": socket.name, "side": row["side"], "type": SOCKET_TYPES[socket.type]}
+    if socket.display_shape in SOCKET_SHAPES:
+        found["shape"] = SOCKET_SHAPES[socket.display_shape]
+    if row["side"] == "out" and socket.inferred_structure_type == "FIELD":
+        found["field"] = True
+    if row["side"] != "out" and socket.is_multi_input:
+        found["many"] = True
+    if row["side"] == "in" and not socket.is_linked and hasattr(socket, "default_value"):
+        value, prop = socket.default_value, socket.bl_rna.properties["default_value"]
+        if socket.type in ("OBJECT", "STRING"):
+            found |= {"value": getattr(value, "name", value), "bare": True} if value else {}
+        elif socket.type in ("VECTOR", "ROTATION"):
+            found["numbers"] = [number_text(prop, one) for one in value]
+        elif not socket.hide_value:
+            found["value"] = number_text(prop, value)
+    return found
+
+
+TINTS = {"GEOMETRY": "geometry", "INPUT": "input", "CONVERTER": "converter"}
+
+
+def geometry_nodes_of(obj, shown: list[dict]) -> dict:
+    """The nodes of the last Geometry Nodes modifier of an object as a step's `nodes` has them. See `nodes_of`.
+
+    A node has here its name in the file, because two of one kind can be there, and its title is what Blender writes on it.
+    """
+    modifier = [one for one in obj.modifiers if one.type == "NODES"][-1]
+    tree = modifier.node_group
+    tree.interface_update(bpy.context)
+    bpy.context.view_layer.update()
+    if sorted(node.name for node in tree.nodes) != sorted(node["name"] for node in shown):
+        fail(f"{tree.name} has the nodes {sorted(node.name for node in tree.nodes)}, and the picture {[node['name'] for node in shown]}")
+    nodes = []
+    for plan in shown:
+        node = tree.nodes[plan["name"]]
+        made = {"name": node.name, "at": plan["at"], "rows": [_geometry_row(node, row) for row in plan["rows"]]}
+        if node.bl_label != node.name:
+            made["title"] = node.bl_label
+        if node.color_tag in TINTS:
+            made["tint"] = TINTS[node.color_tag]
+        dots = [one for one in (*node.inputs, *node.outputs) if one.enabled and one.name]
+        if len(dots) > sum({"both": 2}.get(row.get("side"), 1) for row in plan["rows"] if "side" in row):
+            made["more"] = True
+        nodes.append(made)
+    wires = [[one.from_node.name, one.from_socket.name, one.to_node.name, one.to_socket.name] for one in tree.links]
+    return {"path": [obj.name, modifier.name, tree.name], "nodes": nodes, "wires": sorted(wires)}
 
 
 def nodes_of(material, shown: list[dict]) -> dict:
@@ -898,16 +964,21 @@ def nodes_of(material, shown: list[dict]) -> dict:
 def assert_nodes(step: dict, material, what: str = "it") -> int:
     """A step with `nodes` must show the nodes that the material has now. Returns how many there are.
 
+    For the Geometry Node Editor, `material` is the object with the modifier.
+
     Which stop of a ramp is chosen can't be read from Blender, so that and the ring are not compared.
     """
     said = step.get("nodes")
     if said is None:
         return 0
-    found = nodes_of(material, said["nodes"])
-    active = material.node_tree.nodes.active
+    geometry = isinstance(material, bpy.types.Object)
+    found = (geometry_nodes_of if geometry else nodes_of)(material, said["nodes"])
+    if said.get("path") != found.get("path"):
+        fail(f"{what} shows the nodes of {said.get('path')}, and in Blender they are in {found.get('path')}")
+    active = (bpy.data.node_groups[found["path"][2]] if geometry else material.node_tree).nodes.active
     plain = []
     for node in said["nodes"]:
-        if node.get("selected") and (active is None or active.bl_label != node["name"]):
+        if node.get("selected") and (active is None or (active.name if geometry else active.bl_label) != node["name"]):
             fail(f"{what} shows {node['name']} as the active node, and in Blender that is {active and active.bl_label}")
         rows = [{key: value for key, value in row.items() if key != "chosen"} for row in node["rows"]]
         plain.append({**{key: value for key, value in node.items() if key != "selected"}, "rows": rows})

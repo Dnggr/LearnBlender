@@ -1047,6 +1047,32 @@ test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
   }
 });
 
+test("syncLessons knows the nodes of the Geometry Node Editor", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const input = { name: "Group Input", at: [0, 0], rows: [{ name: "Geometry", side: "out", type: "geometry", shape: "bar" }] };
+  const copies = { name: "Instance on Points", at: [190, 80], tint: "geometry", rows: [{ name: "Instances", side: "out", type: "geometry", shape: "bar" }, { name: "Rotation", side: "in", type: "rotation", shape: "diamond" }] };
+  const join = { name: "Join Geometry", at: [380, 0], rows: [{ name: "Geometry", side: "both", type: "geometry", shape: "bar", many: true }] };
+  const wires = [["Group Input", "Geometry", "Join Geometry", "Geometry"], ["Instance on Points", "Instances", "Join Geometry", "Geometry"]];
+  const good = { path: ["Ground", "GeometryNodes", "Scatter stones"], nodes: [input, copies, join], wires };
+  const sync = (nodes) => {
+    writeLesson(root, { steps: [{ ...first, nodes }, ...rest] });
+    syncLessons({ root });
+  };
+  sync(good);
+  const withRow = (row) => ({ ...good, nodes: [input, copies, { ...join, rows: [{ ...join.rows[0], ...row }] }] });
+  for (const [wrong, message] of [
+    [{ ...good, path: ["Ground"] }, /nodes\.path must be the names of an object, a modifier and a node group/],
+    [{ ...good, nodes: [input, { ...copies, tint: "green" }, join] }, /tint must be one of/],
+    [withRow({ shape: "star" }), /shape must be one of: bar, diamond/],
+    [withRow({ numbers: [1, 2, 3] }), /numbers must be a list of texts/],
+    [withRow({ side: "left" }), /side must be one of: in, out, both/],
+    [withRow({ many: undefined }), /two wires end at one input/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+});
+
 test("syncLessons refuses a picture of the Animator window that can't be true", (t) => {
   const root = tempRoot(t);
   const [first, ...rest] = realLesson().steps;

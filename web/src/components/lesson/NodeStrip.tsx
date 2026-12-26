@@ -1,9 +1,18 @@
 import type { MaterialNode, NodePicture, NodeRow } from "@/lib/lessons";
-import { type Box, dotAt, HEADER, NODE_WIDTH, nodeHeight, nodesInWords, ringAt, ROW, STRIP, stopX, topOf } from "@/lib/nodes";
+import { type Box, dotAt, HEADER, NODE_WIDTH, nodeHeight, nodesInWords, PATH, ringAt, ROW, STRIP, stopX, topOf, wireOffset } from "@/lib/nodes";
 import EditorStrip, { Ring } from "./EditorStrip";
 
 /** The dots have the colors they have in Blender, because the steps call them by those. */
-export const DOTS = { color: "#c7c729", value: "#a1a1a1", vector: "#7f7fe0", shader: "#63c763" };
+export const DOTS = { color: "#c7c729", value: "#a1a1a1", vector: "#7f7fe0", shader: "#63c763", geometry: "#00d6a3", rotation: "#a663c7", boolean: "#cca6d6", integer: "#598c5c", object: "#ed9e5c", text: "#70b2ff" };
+/** The colors of the titles in the Geometry Node Editor. The rest are as dark there as here. */
+export const TINTS = { geometry: "#1d725e", input: "#82354c", converter: "#246283" };
+
+function Dot({ x, y, row }: { x: number; y: number; row: NodeRow }) {
+  const paint = { fill: DOTS[row.type!], stroke: "#111" };
+  if (row.shape === "bar") return <rect x={x - 3} y={y - (row.many ? 8 : 5.5)} width="6" height={row.many ? 16 : 11} rx="1" {...paint} />;
+  if (row.shape === "diamond") return <path d={`M${x - 5.5} ${y}l5.5 -5.5l5.5 5.5l-5.5 5.5z`} {...paint} />;
+  return <circle cx={x} cy={y} r="4.5" {...paint} />;
+}
 
 function Row({ node, row }: { node: MaterialNode; row: NodeRow }) {
   const [left] = node.at;
@@ -38,36 +47,47 @@ function Row({ node, row }: { node: MaterialNode; row: NodeRow }) {
   const out = row.side === "out";
   const field = row.value !== undefined;
   // A setting has its name beside its field, and a number has it inside.
-  const from = field && !row.side ? 81 : 8;
+  const from = field && !row.side && !row.bare ? 81 : 8;
   return (
     <g>
       {row.color && <rect x={left + 84} y={top + 2} width={NODE_WIDTH - 92} height={ROW - 4} rx="3" fill={row.color} stroke="#1d1d1d" />}
       {field && <rect x={left + from} y={top + 1} width={NODE_WIDTH - 8 - from} height={ROW - 3} rx="3" className="fill-field" />}
-      <text x={out ? left + NODE_WIDTH - 11 : left + (field && row.side ? 13 : 11)} y={middle} textAnchor={out ? "end" : "start"}>{row.name}</text>
-      {field && <text x={left + NODE_WIDTH - 13} y={middle} textAnchor="end">{row.value}</text>}
-      {row.side && <circle cx={left + (out ? NODE_WIDTH : 0)} cy={middle} r="4.5" fill={DOTS[row.type!]} stroke="#111" />}
+      {!row.bare && <text x={out ? left + NODE_WIDTH - 11 : left + (field && row.side ? 13 : 11)} y={middle} textAnchor={out ? "end" : "start"}>{row.name}</text>}
+      {field && <text x={row.bare ? left + 14 : left + NODE_WIDTH - 13} y={middle} textAnchor={row.bare ? "start" : "end"}>{row.value}</text>}
+      {row.numbers?.map((number, i) => (
+        <g key={i}>
+          <rect x={left + 8} y={top + ROW * (i + 1) + 1} width={NODE_WIDTH - 16} height={ROW - 2} className="fill-field" />
+          <text x={left + NODE_WIDTH / 2} y={middle + ROW * (i + 1)} textAnchor="middle">{number}</text>
+        </g>
+      ))}
+      {row.side && !out && <Dot x={left} y={middle} row={row} />}
+      {(out || row.side === "both") && <Dot x={left + NODE_WIDTH} y={middle} row={{ ...row, many: undefined }} />}
     </g>
   );
 }
 
-/** The Shader Editor as it is when the step is done, in the place where Blender has it: under the 3D viewport. */
+/** The Shader Editor, or the Geometry Node Editor, as it is when the step is done, in the place where Blender has it: under the 3D viewport. */
 export default function NodeStrip({ picture, bounds, hidden }: { picture: NodePicture; bounds: Box; hidden: boolean }) {
   const pointed = picture.point ?? [];
   const isPointed = (name: string, row: string) => pointed.some(([node, what]) => node === name && what === row);
   return (
     <EditorStrip bounds={bounds} words={nodesInWords(picture)} hidden={hidden}>
+      {picture.path && <text x={bounds.x + 14} y={bounds.y + PATH / 2 + 3} className="fill-muted">{picture.path.join("  ›  ")}</text>}
       {/* Before the nodes, so a wire passes behind one that is in its way, as in Blender. */}
-      {picture.wires.map(([from, output, to, input]) => {
+      {picture.wires.map(([from, output, to, input], index) => {
         const [a, b] = [dotAt(picture, from, output, "out"), dotAt(picture, to, input, "in")];
+        b.y += wireOffset(picture, index);
+        const sent = picture.nodes.find((node) => node.name === from)!.rows.find((row) => row.name === output && row.side !== "in")!;
         const bend = Math.max(18, (b.x - a.x) / 2);
         const used = isPointed(from, output) && isPointed(to, input);
-        return <path key={`${to} ${input}`} d={`M${a.x} ${a.y}C${a.x + bend} ${a.y} ${b.x - bend} ${b.y} ${b.x} ${b.y}`} fill="none" className={used ? "stroke-accent-text" : "stroke-muted"} strokeWidth={used ? 3 : 2} />;
+        return <path key={`${from} ${to} ${input}`} d={`M${a.x} ${a.y}C${a.x + bend} ${a.y} ${b.x - bend} ${b.y} ${b.x} ${b.y}`} fill="none" className={used ? "stroke-accent-text" : "stroke-muted"} style={picture.path && !used ? { stroke: DOTS[sent.type!] } : undefined} strokeWidth={used ? 3 : 2} strokeDasharray={sent.field ? "5 3" : undefined} />;
       })}
       {picture.nodes.map((node) => (
         <g key={node.name}>
           <rect x={node.at[0]} y={node.at[1]} width={NODE_WIDTH} height={nodeHeight(node)} rx="5" className="fill-panel" stroke={node.selected ? "#fff" : "#111"} strokeWidth={node.selected ? 1.8 : 1} />
+          {node.tint && <path d={`M${node.at[0] + 1} ${node.at[1] + HEADER}v-${HEADER - 5}q0 -4 4 -4h${NODE_WIDTH - 10}q4 0 4 4v${HEADER - 5}z`} fill={TINTS[node.tint]} />}
           <path d={`M${node.at[0] + 1} ${node.at[1] + HEADER}h${NODE_WIDTH - 2}`} stroke="#1a1a1a" />
-          <text x={node.at[0] + 10} y={node.at[1] + HEADER / 2} fontWeight="600">{node.title ?? node.name}</text>
+          <text x={node.at[0] + 10} y={node.at[1] + HEADER / 2} fontWeight="600" {...((node.title ?? node.name).length > 24 && { textLength: NODE_WIDTH - 20, lengthAdjust: "spacingAndGlyphs" })}>{node.title ?? node.name}</text>
         </g>
       ))}
       {picture.nodes.map((node) => (
