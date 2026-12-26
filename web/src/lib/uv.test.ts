@@ -104,6 +104,7 @@ describe("the UV Editor in the lessons", () => {
       "3-08-textured-props": [...Array(14).fill(0), 70, 70, ...Array(5).fill(0), 54, 54, 54],
       "9-06-color-palette": Array(12).fill(63),
       "10-03-unwrap-character": [...Array(14).fill(0), ...Array(4).fill(272), 348, 348],
+      "10-08-finished-fighter": [1272],
     });
   });
 

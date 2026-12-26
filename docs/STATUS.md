@@ -6,7 +6,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 ## What works
 
-Lessons: all 63 lessons of levels 1 to 9 in `PLAN.md`, and 10-01 to 10-07 of level 10. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
+Lessons: all 63 lessons of levels 1 to 9 in `PLAN.md`, and 10-01 to 10-08 of level 10. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
 
 - [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
 - [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check

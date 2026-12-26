@@ -728,3 +728,4 @@ Tested:
 - The panel of the extension stays English in a translated Blender, and lesson 1-01 says how to set Blender to English, because the lessons use the English names.
 - Lesson 10-04 was played: body strokes now go right through the model, so front, sides and back are painted at once. Show me says the right number of Ctrl + Z after painting.
 - A review of the code since the last push to main: a check that hung on an unwrapped model, two that ended in an error, and slow checks on models with many faces are repaired.
+- Lesson 10-08, the last project, is written: the finished fighter with paint, clips, arena, picture, video and export. All 71 lessons exist. A step can now offer a .blend file.

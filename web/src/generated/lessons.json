@@ -86559,5 +86559,872 @@
         "a": "Unity finds a body only by its collider"
       }
     ]
+  },
+  {
+    "id": "10-08-finished-fighter",
+    "level": 10,
+    "order": 8,
+    "title": "Project: your finished fighter",
+    "manual": "https://docs.blender.org/manual/en/5.2/files/linked_libraries/link_append.html",
+    "why": "You built a body, gave it bones, made it move, painted it and built a place to fight. Until now these are parts in many files. In this last lesson they become one piece of work: your own fighter, in a picture, in a video and in a game.",
+    "goal": {
+      "model": "guard",
+      "caption": "One fighter, finished: body, paint, bones, clips, weapon, arena, light. It is the model of this course. Yours may look completely different.",
+      "render": {
+        "file": "final.webp",
+        "label": "The painted fighter in the middle of a strike, in front of the open gate of a ruined arena. Warm light from the left, a bright edge from behind, blue sky in the gate"
+      }
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Each screen is one stage, with the lesson to go back to. Make a new folder. Open the file with your fighter, its rig and its clips. Choose File > Save As and save it there as fighter.blend. Your old file stays as it is.\nBegin with this file: Append brings only the one clip that a rig plays.",
+        "key": "Shift + Ctrl + S",
+        "menu": "File > Save As",
+        "model": "flat",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "No fighter of your own? In a new file, press A, then Delete. Press N, pick this lesson in the Blearn tab and load its starter file. You get a body in flat colors, a rig with four clips, a sword and a shield. Save it as fighter.blend in the new folder. Choose your own colors, and it becomes yours.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "flat",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Let everything stand still. Click a bone. In the green Data tab, open Pose and click Rest Position. The body stands as you built it, and the clips wait. New parts and seams need it like that.\nThe starter has it on already. You switch back in step 9.",
+        "menu": "Data tab > Pose > Rest Position",
+        "model": "flat",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "panel": {
+          "tab": "Data",
+          "kind": "armature",
+          "point": true,
+          "rows": [
+            {
+              "header": "Pose"
+            },
+            {
+              "buttons": [
+                "Pose Position",
+                "Rest Position"
+              ],
+              "on": [
+                "Rest Position"
+              ],
+              "point": "Rest Position"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "text": "The shape comes first, because map, paint and weights all hang on it.\n- Join a new head or new hands now.\n- Is there a Mirror modifier? Apply it.\n- Name the body Fighter.\nDone: it is one object, and in the Item tab its Scale is 1. Stuck? Lessons 10-02 and 5-07.",
+        "key": "Ctrl + J",
+        "menu": "Object > Join",
+        "model": "flat",
+        "mode": "object",
+        "select": [
+          "fighter"
+        ],
+        "active": "fighter"
+      },
+      {
+        "id": "s5",
+        "text": "Open UV Editing. Mark the seams, unwrap the whole body, then choose UV > Average Islands Scale and UV > Pack Islands.\nDone: all pieces lie inside the square, and none lies on another by mistake. The starter has this map.\nChange no shape after this. A new face has no place on the map and no paint. Stuck? Lesson 10-03.",
+        "key": "U",
+        "menu": "UV > Unwrap > Angle Based",
+        "model": "flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [],
+        "uv": {
+          "map": "map"
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Make one picture of 2048 by 2048 pixels and fill each part with its flat color. Then give the body one material, Fighter, with this picture.\nSave at once: in the left half, choose Image > Save As and put it beside fighter.blend. The paint is not inside the .blend.\nDone: one material, one picture. Stuck? Lesson 10-04.",
+        "menu": "Texture Paint > Image > Save As",
+        "model": "base",
+        "mode": "paint",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire",
+          "trousers",
+          "leather"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Now light and dark. Each color gets a darker tone, under the arms and along the edges, and a lighter one on top. Face and hair come last.\nDone: go far away from it. You still see where each part begins.\nPress Ctrl + S and leave the tick at Save modified image(s). Stuck? Lesson 10-04.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "painted",
+        "mode": "paint",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire",
+          "trousers",
+          "leather"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Does your body follow its rig, and is no part of it new? Then go on. If not, click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights.\nMap and paint stay. But weights that you painted by hand are gone, so make head and boots stiff again. Stuck? Lessons 6-02 and 6-03.",
+        "key": "Ctrl + P",
+        "menu": "Object > Parent > With Automatic Weights",
+        "model": "painted",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s9",
+        "text": "In Weight Paint, choose Weights > Limit Total with 4, then Weights > Normalize All with Lock Active off. In Object Mode, click a bone and choose Pose Position in the Data tab. Press Space over the viewport.\nDone: the face keeps its shape, and no point stays behind. Stuck? Lesson 6-03.",
+        "key": "Space",
+        "menu": "Weights > Limit Total",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "clip": "wait"
+      },
+      {
+        "id": "s10",
+        "text": "In the Object tab, panel Animation, play all clips: Idle, Walk, Attack and Hit. You may have more, such as Heavy.\n- The small shield icon beside each name is on.\n- Idle and Walk are loops.\n- Attack and Hit begin and end in the first pose of Idle.\nDone: you see no jump. Stuck? Lesson 7-08.",
+        "key": "Space",
+        "menu": "Object tab > Animation",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "clip": "strike"
+      },
+      {
+        "id": "s11",
+        "text": "Choose Attack and go to the frame that hits. Choose Marker > Add Marker, then Rename Marker, and type Attack.\nAdd an empty, name it Hit Point, and hang it on the weapon with Object (Without Inverse). Move it into the blade.\nDone: play it, and the ball stays on the weapon. Stuck? Lesson 10-07.",
+        "key": "Ctrl + P",
+        "menu": "Marker > Add Marker",
+        "model": "point",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball"
+      },
+      {
+        "id": "s12",
+        "text": "Press Ctrl + S. Export fighter.fbx beside your .blend: preset Unity Fighter, and at Object Types also Empty. Stuck? Lessons 8-03 and 10-07.\nDo it now, before arena and camera come in. All Actions puts each movement in your file into the .fbx, so the turn of a camera would become a clip of your fighter.",
+        "menu": "File > Export > FBX (.fbx)",
+        "model": "point",
+        "mode": "object",
+        "select": [
+          "ball"
+        ],
+        "active": "ball",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "more": true
+            },
+            {
+              "buttons": [
+                "Empty",
+                "Camera",
+                "Lamp",
+                "Armature",
+                "Mesh",
+                "Other"
+              ],
+              "on": [
+                "Empty",
+                "Armature",
+                "Mesh"
+              ],
+              "label": "Object Types",
+              "stacked": true,
+              "point": "Empty"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "Copy fighter.fbx and your picture into Unity. Put the picture into Base Map of the material.\nDone: it walks with your keys, and after three blows the enemy falls.\nNo time for Unity today? Do this later. The next stages don't need it. Stuck? Lessons 8-04, 10-05 and 10-07.",
+        "model": "point",
+        "mode": "unity"
+      },
+      {
+        "id": "s14",
+        "text": "The part for the game is finished, so protect it. Choose File > Save As and save show.blend in the same folder. From here on you work for the picture and the video.\nDid you find a mistake in the fighter? Repair it in fighter.blend, export again, and save that file as a new show file.",
+        "key": "Shift + Ctrl + S",
+        "menu": "File > Save As",
+        "model": "point",
+        "mode": "object"
+      },
+      {
+        "id": "s15",
+        "text": "Choose File > Append and open your arena.blend, then Collection, then Ruins. Append once more: Object, then Ground. No arena? Take the file below.\nThe slabs are 0.2 m high. Click a bone and set Location Z to 0.2 in the Item tab.\nDone: the soles touch the floor. Stuck? Lesson 9-08.",
+        "menu": "File > Append",
+        "model": "point",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "download": "arena.blend",
+        "render": {
+          "file": "place.webp",
+          "label": "The painted fighter stands on the slabs in the middle of the arena, in plain gray light"
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Choose Attack and find its strongest frame. In this picture it is 12. Set Rotation Z of the rig to -70. Press no I, or you change the clip.\nAdd a camera:\n- Location: -0.3, -6, 1.15\n- Rotation: 89.5, 0, -1\n- Focal Length: 56 mm\nDone: you could cut its outline out of black paper. Stuck? Lesson 4-02.",
+        "key": "Numpad 0",
+        "menu": "Add > Camera",
+        "model": "blow",
+        "mode": "object",
+        "render": {
+          "file": "camera.webp",
+          "label": "The same place through the camera. The fighter strikes in front of the gate, still in plain light"
+        }
+      },
+      {
+        "id": "s17",
+        "text": "Light it as in lesson 4-01:\n- World: Strength 0.6, Color 8FB2DA\n- Area: Location -3.4, -2, 3.2, Rotation 64, 0, -60, Power 260, Color FFEBD6\n- Sun: Rotation 60, 0, 160, Strength 7, Color FFB070\nThe sun stands behind the gate.\nDone: a bright edge parts it from the wall.",
+        "key": "Shift + A",
+        "menu": "Add > Light",
+        "model": "blow",
+        "mode": "object",
+        "render": {
+          "file": "final.webp",
+          "label": "The finished picture: warm light from the left, a bright edge from behind, and blue sky in the gate"
+        }
+      },
+      {
+        "id": "s18",
+        "text": "In the Render tab, choose Cycles, at Render Max Samples 128, and Look Medium High Contrast. Press F12. Save the picture as portrait.png beside show.blend.\nDone: make it as small as a stamp. Can you still tell who is fighting? If not, change pose, camera or light. This picture is worth three tries. Stuck? Lesson 4-04.",
+        "key": "F12",
+        "menu": "Render > Render Image",
+        "model": "blow",
+        "mode": "object",
+        "render": {
+          "file": "final.webp",
+          "label": "The finished picture, 1920 x 1080 pixels"
+        }
+      },
+      {
+        "id": "s19",
+        "text": "Now the turntable. Add an empty in the middle, named Turntable. Move the camera to X 0, Y -4.8, Z 1.9 with Rotation X 79 and 28 mm, so that it stays inside the walls. Hang it on the empty. Turn the empty from 0 at frame 1 to 360 at frame 121, Linear, with End at 120. Stuck? Lesson 10-06.",
+        "key": "Ctrl + P",
+        "menu": "Object > Parent > Object",
+        "model": "guard",
+        "mode": "object",
+        "render": {
+          "file": "turn.webp",
+          "label": "Six pictures of the turntable: the camera goes round the fighter, while it strikes"
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Choose EEVEE. In the Output tab, set Video, MPEG-4, 25% and //test.mp4. Press Ctrl + F12 and watch it: is it whole in each picture, and no wall in front of it?\nThen 50% and //fighter.mp4, and once more Ctrl + F12. Press Ctrl + S.\nA picture, a video, a file for the game: it is finished. Stuck? Lesson 10-06.",
+        "key": "Ctrl + F12",
+        "menu": "Render > Render Animation",
+        "model": "guard",
+        "mode": "object",
+        "clip": "strike"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "shape",
+        "label": "Shape",
+        "at": [
+          0,
+          -0.12,
+          1.2
+        ],
+        "models": [
+          "flat"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "Map, paint and weights all hang on the shape. So look at it from all sides once more. What you change now costs a minute. After painting, it costs an evening.",
+        "step": "s4"
+      },
+      {
+        "id": "flat",
+        "label": "Flat color",
+        "at": [
+          0,
+          -0.12,
+          1.2
+        ],
+        "models": [
+          "base"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "The picture has one flat color for each part now. That is enough to test the map: if a color runs over a border, repair the map before you paint on.",
+        "step": "s6"
+      },
+      {
+        "id": "shirt",
+        "label": "Paint",
+        "at": [
+          0,
+          -0.12,
+          1.2
+        ],
+        "models": [
+          "painted"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "The paint lies on the UV map, and the map belongs to the faces. Bones move the points and never touch the map. So you can bind before or after you paint. Only a new face spoils it.",
+        "step": "s7"
+      },
+      {
+        "id": "boot",
+        "label": "Boot",
+        "at": [
+          0.1,
+          -0.1,
+          0.1
+        ],
+        "models": [
+          "painted"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "With Automatic Weights replaces every weight, also those of the boots that you painted stiff. If you bind again, press Alt + click on Foot.L in Weight Paint and paint the boot red once more.",
+        "step": "s8"
+      },
+      {
+        "id": "face",
+        "label": "Face",
+        "at": [
+          0,
+          -0.15,
+          1.54
+        ],
+        "models": [
+          "guard",
+          "point"
+        ],
+        "faces": [
+          "skin"
+        ],
+        "how": "Watch the face while a clip plays. If it bends, its points follow Neck or Chest too. Paint the head stiff with the bone Head.",
+        "step": "s9"
+      },
+      {
+        "id": "point",
+        "label": "Hit Point",
+        "at": [
+          0,
+          0,
+          1.5
+        ],
+        "models": [
+          "point"
+        ],
+        "faces": [
+          "ball"
+        ],
+        "how": "The game asks this point if the enemy is near. It hangs on the weapon. So it needs no clip of its own.",
+        "step": "s11"
+      },
+      {
+        "id": "blade",
+        "label": "Weapon",
+        "at": [
+          0.1,
+          -1.43,
+          1.36
+        ],
+        "models": [
+          "blow"
+        ],
+        "faces": [
+          "sword"
+        ],
+        "how": "The weapon points out of the body and into free space. So it stays clear in the outline. In front of the chest, nobody would see it.",
+        "step": "s16"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "After you joined a new head, it stays in the air while the body moves.",
+        "fix": "The new points have no weights. In Object Mode, click the body, hold Shift and click a bone, press Ctrl + P and choose With Automatic Weights. Then make head and boots stiff again."
+      },
+      {
+        "problem": "In a part of the body, the paint is torn or shows wrong colors.",
+        "fix": "The shape or the seams changed after you painted. Press Ctrl + Z until it is right again. If that is too long ago, unwrap only the new faces, move them to a free place on the map and paint them."
+      },
+      {
+        "problem": "The body is pink, or the paint is old when you open the file again.",
+        "fix": "The picture was not saved, or it lies in another folder. In Texture Paint, choose Image > Save As in the left half, and save it beside your .blend. It must move with the .blend when you copy the folder."
+      },
+      {
+        "problem": "You appended a fighter, and Walk, Attack and Hit are gone.",
+        "fix": "Append brings only the clip that the rig plays. Turn it round: open the file that has the clips, and append the other parts into it. Or append again, open Action in place of Object, and pick the missing clips."
+      },
+      {
+        "problem": "Unity shows a clip named TurntableAction.",
+        "fix": "You exported from show.blend. Open fighter.blend, where nothing but the fighter moves, and export fighter.fbx again."
+      },
+      {
+        "problem": "In the video, a wall goes past in front of the fighter.",
+        "fix": "The camera goes through your wall. Move it closer and make Focal Length smaller, such as 24 mm. Or take away one wall that nobody will miss."
+      }
+    ],
+    "exercise": "This time there is no model to copy. Finish your own fighter. Broad, small, a robot, a skeleton with a hammer: each of them can pass. Nobody judges its looks. Open show.blend and press Check my work. It looks at this:\n- Fighter is one mesh, 0.5 to 4 m tall, with Scale 1 and 8,000 triangles or fewer. No face looks inward.\n- Its map lies in the square. Pieces share a place only as left and right twins.\n- It has one material with one picture, saved beside the file. In each third of its height, its main color is there in a lighter or darker tone too.\n- Every point follows Rig, with 4 bones or fewer, and at least 10 bones move a part.\n- Idle, Walk, Attack and Hit are there. Idle and Walk are loops. Attack and Hit begin and end in the first pose of Idle.\n- Hit Point is in the weapon, and the marker Attack is in the clip.\n- fighter.fbx has the fighter as it is now, and Attack hits in it.\n- Ground is under its feet, and walls, pillars or hills close a third of the way around it.\n- A rendered .png lies beside the file, 1280 pixels or more along its longer side.\n- An .mp4 lies there too, 4 to 10 seconds long and 960 pixels wide or more. The camera goes around once at an even speed, nothing is in front of the fighter, and it plays Attack.\nLook back for a moment. You began with a gray cube. Now you can model a figure, give it bones, make it move, paint it, light it, film it and put it into a game. You also find your own mistakes, and that is worth more than any key. Hands, faces and cloth will still take you years, as they take everybody. So what next? Something small that only you want to see: an enemy for this fighter, a weapon from your own story, a room that you remember. Finish it, also when it is not perfect. Then begin the next one.",
+    "exerciseModel": "guard",
+    "exerciseRender": {
+      "file": "own.webp",
+      "label": "Another finished fighter in the same arena at night: a skeleton that swings a hammer, in cold moonlight"
+    },
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Fighter exists",
+        "name": "Fighter",
+        "mesh": true,
+        "shown": true,
+        "hint": "In Object Mode, click the body, press F2, type Fighter with a capital F and press Enter. If it is hidden, click its eye in the Outliner."
+      },
+      {
+        "rule": "all_of",
+        "label": "The body is one clean model: scale, size, faces, triangles",
+        "name": "Fighter",
+        "parts": [
+          {
+            "rule": "scale_applied",
+            "hint": "In Object Mode, click the body, press Ctrl + A and choose Scale. Do it in fighter.blend and export again."
+          },
+          {
+            "rule": "height_and_width",
+            "height": [
+              0.5,
+              4
+            ],
+            "width": [
+              0.05,
+              6
+            ],
+            "hint": "A game counts in meters. In fighter.blend, click the rig, press A, then S, and scale all of it together. Then press Ctrl + A and choose Scale."
+          },
+          {
+            "rule": "faces_outward",
+            "hint": "In Edit Mode, press A, then Shift + N."
+          },
+          {
+            "rule": "triangles_at_most",
+            "count": 8000,
+            "hint": "Look for a Subdivision Surface or for a sculpt that you never made light. Lesson 5-04 shows how."
+          }
+        ]
+      },
+      {
+        "rule": "all_of",
+        "label": "Its map is open and in order",
+        "name": "Fighter",
+        "parts": [
+          {
+            "rule": "uv_area",
+            "at_least": 0.2,
+            "hint": "In UV Editing, press A over the right half, then U, and choose Unwrap Angle Based. In the left half, choose UV > Pack Islands."
+          },
+          {
+            "rule": "uv_inside",
+            "hint": "Press A over the right half. In the left half, choose UV > Pack Islands and press Pack. Do it before you paint, because the paint does not move along."
+          },
+          {
+            "rule": "uv_stretch",
+            "at_most": 3.5,
+            "hint": "A seam is missing there. Mark it, unwrap again and pack. Lesson 10-03 shows where cuts help."
+          },
+          {
+            "rule": "uv_shared_only_by_twins",
+            "share": 0.03,
+            "hint": "Two pieces lie on each other, so paint on one shows on the other. Choose UV > Pack Islands in the left half. Only a left and a right twin may share a place."
+          }
+        ]
+      },
+      {
+        "rule": "all_of",
+        "label": "One material, one picture, saved beside the file",
+        "name": "Fighter",
+        "parts": [
+          {
+            "rule": "one_painted_material",
+            "hint": "In the Material tab, press the minus until one material is left. Its Base Color must be an Image Texture with your picture."
+          },
+          {
+            "rule": "picture_beside_file",
+            "hint": "In Texture Paint, choose Image > Save As in the left half. Save it in the folder of your .blend, and then press Ctrl + S."
+          }
+        ]
+      },
+      {
+        "rule": "all_of",
+        "label": "The paint has light and dark from head to foot",
+        "name": "Fighter",
+        "parts": [
+          {
+            "rule": "no_bare_paint",
+            "hint": "Some faces never got paint. Turn the view and look at it from below and from behind."
+          },
+          {
+            "rule": "shaded",
+            "hint": "Press Show me. The largest color there needs a darker or a lighter tone of the same color, and a clear one. Use Paint Soft with Strength 0.7. Stuck? Lesson 10-04."
+          }
+        ]
+      },
+      {
+        "rule": "all_of",
+        "label": "The whole body follows its bones",
+        "name": "Fighter",
+        "rig": "Rig",
+        "parts": [
+          {
+            "rule": "armature_exists",
+            "hint": "In Object Mode, click a bone, press F2, type Rig and press Enter."
+          },
+          {
+            "rule": "follows_rig",
+            "hint": "Click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. Then make head and boots stiff again. Do it in fighter.blend and export again."
+          },
+          {
+            "rule": "bones_used",
+            "least": 10,
+            "hint": "These bones hold no part of the body. Bind it again with Ctrl + P > With Automatic Weights, and look that Deform is on in the Bone tab."
+          },
+          {
+            "rule": "bones_per_point",
+            "most": 4,
+            "hint": "In Weight Paint, choose Weights > Limit Total with All Groups and 4."
+          },
+          {
+            "rule": "weights_add_up",
+            "hint": "In Weight Paint, choose Weights > Normalize All and turn off Lock Active in the panel at the lower left."
+          }
+        ]
+      },
+      {
+        "rule": "all_of",
+        "label": "Idle, Walk, Attack and Hit are there and fit together",
+        "object": "Rig",
+        "parts": [
+          {
+            "rule": "action_kept",
+            "action": "Idle",
+            "hint": "Choose the clip in the panel Animation of the rig and click the shield beside its name. The name must be Idle. If you appended your fighter, append its clips too: File > Append > Action."
+          },
+          {
+            "rule": "action_kept",
+            "action": "Walk",
+            "hint": "Choose the clip in the panel Animation of the rig and click the shield beside its name. The name must be Walk. If you appended your fighter, append its clips too: File > Append > Action."
+          },
+          {
+            "rule": "action_kept",
+            "action": "Attack",
+            "hint": "Choose the clip in the panel Animation of the rig and click the shield beside its name. The name must be Attack. If you appended your fighter, append its clips too: File > Append > Action."
+          },
+          {
+            "rule": "action_kept",
+            "action": "Hit",
+            "hint": "Choose the clip in the panel Animation of the rig and click the shield beside its name. The name must be Hit. If you appended your fighter, append its clips too: File > Append > Action."
+          },
+          {
+            "rule": "loops",
+            "action": "Idle",
+            "hint": "Choose Idle. In the Timeline, copy its first diamond to its last frame with Shift + D."
+          },
+          {
+            "rule": "loops",
+            "action": "Walk",
+            "hint": "Choose Walk. In the Timeline, copy its first diamond to its last frame with Shift + D."
+          },
+          {
+            "rule": "same_pose",
+            "action": "Attack",
+            "frame": 1,
+            "like": "Idle",
+            "like_frame": 1,
+            "hint": "In Pose Mode, choose Idle, go to frame 1, press A and Ctrl + C. Choose Attack, go to frame 1, press Ctrl + V and then I."
+          },
+          {
+            "rule": "same_pose",
+            "action": "Attack",
+            "frame": -1,
+            "like": "Idle",
+            "like_frame": 1,
+            "hint": "In Pose Mode, choose Idle, go to frame 1, press A and Ctrl + C. Choose Attack, go to its last keyframe, press Ctrl + V and then I."
+          },
+          {
+            "rule": "same_pose",
+            "action": "Hit",
+            "frame": 1,
+            "like": "Idle",
+            "like_frame": 1,
+            "hint": "In Pose Mode, choose Idle, go to frame 1, press A and Ctrl + C. Choose Hit, go to frame 1, press Ctrl + V and then I."
+          },
+          {
+            "rule": "same_pose",
+            "action": "Hit",
+            "frame": -1,
+            "like": "Idle",
+            "like_frame": 1,
+            "hint": "In Pose Mode, choose Idle, go to frame 1, press A and Ctrl + C. Choose Hit, go to its last keyframe, press Ctrl + V and then I."
+          }
+        ]
+      },
+      {
+        "rule": "all_of",
+        "label": "The weapon has its Hit Point, and Attack its marker",
+        "rig": "Rig",
+        "point": "Hit Point",
+        "bones": [
+          "Hand.R",
+          "Hand.L"
+        ],
+        "parts": [
+          {
+            "rule": "hit_point_held",
+            "hint": "Click the empty, hold Shift and click the weapon. Press Ctrl + P and choose Object (Without Inverse). The weapon itself hangs on Hand.R or Hand.L."
+          },
+          {
+            "rule": "hit_point_in_blade",
+            "hint": "Click the empty, press G, then Z two times, and move it into the part of the weapon that hits. If your weapon points another way, use X or Y in place of Z."
+          },
+          {
+            "rule": "hit_marked",
+            "actions": [
+              "Attack"
+            ],
+            "hint": "Choose Attack and go to its hit frame. In the Timeline, choose Marker > Add Marker, then Marker > Rename Marker, and type Attack."
+          }
+        ]
+      },
+      {
+        "rule": "all_of",
+        "label": "fighter.fbx holds the fighter as it is now, and Attack hits",
+        "file": "fighter.fbx",
+        "rig": "Rig",
+        "point": "Hit Point",
+        "parts": [
+          {
+            "rule": "file_beside",
+            "hint": "Open fighter.blend. Choose File > Export > FBX (.fbx) with the preset Unity Fighter, and save fighter.fbx in the same folder."
+          },
+          {
+            "rule": "fbx_scale",
+            "hint": "In the panel Transform of the export window, set Apply Scalings to FBX All and leave Scale at 1."
+          },
+          {
+            "rule": "fbx_same_body",
+            "name": "Fighter",
+            "hint": "The body in the file is older than the one here. Open fighter.blend and export again. If you changed the body only in show.blend, change it there too."
+          },
+          {
+            "rule": "fbx_bones",
+            "hint": "In the panel Armature of the export window, tick Only Deform Bones and turn Add Leaf Bones off."
+          },
+          {
+            "rule": "fbx_has_clips",
+            "actions": [
+              "Idle",
+              "Walk",
+              "Attack",
+              "Hit"
+            ],
+            "hint": "Export from fighter.blend, not from show.blend, and leave All Actions on in the panel Animation. The clip of a camera must not be in the file."
+          },
+          {
+            "rule": "fbx_hit_point",
+            "bones": [
+              "Hand.R",
+              "Hand.L"
+            ],
+            "hint": "In the panel Include of the export window, Empty, Armature and Mesh must be on at Object Types. If you moved the empty, export again."
+          },
+          {
+            "rule": "hit_lands",
+            "action": "Attack",
+            "hint": "The hit frame is the first one in which the weapon points at the enemy. Click the triangle of the marker in the Timeline, press G and move it there."
+          }
+        ]
+      },
+      {
+        "rule": "stands_in_arena",
+        "label": "It stands on the ground of an arena",
+        "name": "Fighter",
+        "hint": "Append your arena with File > Append. Then click a bone and change Location Z of the rig, until the soles touch the floor. An open field is no arena: put walls or pillars around it."
+      },
+      {
+        "rule": "still_picture",
+        "label": "A rendered picture lies beside the file",
+        "long": 1280,
+        "hint": "Press F12. In the window with the picture, choose Image > Save As and save it as portrait.png in the folder of your .blend. In the Output tab, Resolution is 1920 x 1080 and % is 100."
+      },
+      {
+        "rule": "all_of",
+        "label": "The turntable shows all of it and the whole attack, as an .mp4",
+        "name": "Fighter",
+        "parts": [
+          {
+            "rule": "turntable_round",
+            "hint": "Hang the camera on an empty in the middle of the fighter. The empty gets two keyframes: Rotation Z 0 at frame 1, and 360 one frame after End."
+          },
+          {
+            "rule": "turntable_even",
+            "hint": "Click the empty, hold the mouse over the Timeline, press A, then T and choose Linear. The last keyframe is one frame after End."
+          },
+          {
+            "rule": "turntable_sees",
+            "least": 0.35,
+            "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. Cut off? Move the camera away, or make Focal Length smaller. A wall in front? Move the camera closer."
+          },
+          {
+            "rule": "clip_in_video",
+            "object": "Rig",
+            "action": "Attack",
+            "hint": "Click the rig and choose Attack in the panel Animation of the Object tab. Pose Position must be on in the Data tab."
+          },
+          {
+            "rule": "video_length",
+            "seconds": [
+              4,
+              10
+            ],
+            "rates": [
+              24,
+              30
+            ],
+            "hint": "Seconds x Frame Rate = frames. 5 seconds at 24 fps are 120 frames. Set End in the Timeline."
+          },
+          {
+            "rule": "video_format",
+            "hint": "Output tab, panel Output: Media Type is Video. In the panel Encoding, Container is MPEG-4 and Video Codec is H.264."
+          },
+          {
+            "rule": "video_beside",
+            "width": 960,
+            "hint": "In the Output tab, set % to 50 and the path to //fighter.mp4. Then press Ctrl + F12 and wait until the last picture is done."
+          }
+        ]
+      }
+    ],
+    "selfCheck": [
+      {
+        "ask": "Fill the outline of your fighter with black in your mind. Do you still know who it is?",
+        "fix": "Turn the pose until arms and weapon stand away from the body. A weapon in front of the chest disappears."
+      },
+      {
+        "ask": "Look at the picture as small as a stamp. Where do your eyes go first?",
+        "fix": "It should be the head or the weapon. Make what is behind it calmer or darker, and give that place the strongest light."
+      },
+      {
+        "ask": "Does the fighter look as if it came from the same world as the arena?",
+        "fix": "Take two colors of the arena into its clothes, or take a color of the fighter for a banner."
+      },
+      {
+        "ask": "Watch the video once without looking at the fighter's front. Is its back finished too?",
+        "fix": "The back is what a player sees all the time. Paint folds, a belt or a strap there."
+      },
+      {
+        "ask": "Can you name one thing on it that no other fighter has?",
+        "fix": "Give it one: a scar, a broken horn, a patch, a tool from its old work. One is enough."
+      }
+    ],
+    "tickList": [
+      {
+        "see": "In Unity, your fighter has its paint and is not gray.",
+        "fix": "Make a material with your picture in Base Map, and choose it at Materials in the Inspector of fighter.fbx. Lesson 10-05."
+      },
+      {
+        "see": "It is as tall as in Blender and stands on the floor.",
+        "fix": "Export again with Apply Scalings at FBX All. In Unity, Scale Factor stays 1. Lesson 8-02."
+      },
+      {
+        "see": "It waits, walks and turns with your keys.",
+        "fix": "Idle and Walk need Loop Time, and the Animator needs its arrows. Lesson 8-04."
+      },
+      {
+        "see": "The enemy flies back in the moment in which the weapon reaches it.",
+        "fix": "Write the frame of your marker into Hit Frame of Fighter Hit. Lesson 10-07."
+      },
+      {
+        "see": "There is no clip that you don't know in fighter.fbx.",
+        "fix": "You exported from show.blend. Export from fighter.blend and replace the file."
+      }
+    ],
+    "hints": [
+      "Go through the list of the checks from the top. The first nine are about fighter.blend, so press Check my work there too, before the arena comes in. The last three need show.blend.",
+      "A check says what it found, and Show me selects the place. Repair the first red line, then check again: often two or three others turn green with it. Each line has its lesson in the plan.",
+      "The shortest way: load the starter and do the plan with it. Fill the picture with colors of your own, one dark and one light tone for each. Bind, add Hit Point and the marker Attack at frame 12, and export. Save as show.blend, append the arena from step 15, and type the numbers of steps 16 to 20."
+    ],
+    "cards": [
+      {
+        "q": "What must be finished before you mark the first seam?",
+        "a": "The shape. Map, paint and weights all hang on it"
+      },
+      {
+        "q": "Do the UV map and the paint survive when you bind the body to a rig?",
+        "a": "Yes. Bones only move points. The map belongs to the faces"
+      },
+      {
+        "q": "What do you lose when you bind a body a second time with Automatic Weights?",
+        "a": "All weights that you painted by hand"
+      },
+      {
+        "q": "You append a rig from another file. Which clips come along?",
+        "a": "Only the one that it plays. The others need File > Append > Action"
+      },
+      {
+        "q": "Why do you export for the game before you add the turntable?",
+        "a": "All Actions would put the turn into the file as one more clip"
+      },
+      {
+        "q": "Is the paint of a fighter saved inside the .blend?",
+        "a": "No. The picture is a file of its own and must be saved too"
+      },
+      {
+        "q": "What tells you that a picture of a fighter works?",
+        "a": "Pose and outline are clear even when it is as small as a stamp"
+      }
+    ]
   }
 ]

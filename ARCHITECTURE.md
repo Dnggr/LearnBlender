@@ -522,6 +522,18 @@ The pictures on the site have 512 pixels a side. For that, an image in build.jso
 - `no_bare_paint`: nothing is plain black, if the picture began in black.
 - `picture_beside_file`: the picture is a file in the folder of the .blend or below, without unsaved paint.
 
+## The finished fighter: 10-08
+
+The last lesson joins the parts of ten lessons, and its rules in `finish_rules.py` know nothing about how a fighter looks.
+
+- `all_of` runs several rules of earlier lessons as one check. The rules stand in `parts`, each with a hint of its own, and what they share, such as `name` or `rig`, stands once beside them. The first part that fails gives the words, the place for Show me and, through `at_fault`, the hint.
+- `shaded` splits the body into three parts by height. In each, the color that covers the most must also occur lighter or darker with the same hue. So flat paint fails for any colors, and a second color is no shade.
+- `fbx_has_clips` lets more clips through as long as they move bones. An export from a file with a turntable gets the turn of the camera as a clip, and that fails. `fbx_same_body` compares the body without its pose, because the file holds the rest pose.
+- `stands_in_arena` looks down from the feet and round in 36 directions. Names and sizes of the arena don't matter.
+- What was tried in Blender for the order of the plan: unwrapping a bound body keeps its weights. Binding again keeps the map and the paint, and replaces all weights. A joined part has no weights. Append brings only the clip that the rig plays.
+- `arena.blend` is a download of a step, the ruins of 9-08 with the palette packed. Only the page has it; the add-on ships the starter alone. The solution script writes it before the shapes, because it empties the folder first.
+- The body in `build.json` wears two pictures of 512 pixels. `export_rig` knows no pictures, so the solution script adds them in between.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
@@ -600,7 +612,7 @@ A paint can also be a picture laid on the model with a UV map:
 - `normals` in a paint names a picture that is a normal map. It lies on the paint's `uv`, and works with a `color` or an `image`, not with a pattern. `paint_of(..., uv=, normals=)` reads it from a Normal Map node on Normal. `tilted` in `drawing.ts` turns the light with it. It finds out where U and V run on the model from how the place changes from pixel to pixel, so the build needs nothing more.
 - Between two paints with the same picture and different maps the picture glides over the model. Another picture fades in.
 - The pictures that lessons use are drawn by `solutions/pictures.py`, so they are the project's own. `write_png` writes a file for the learner, and leaves the file alone when it has the same pixels.
-- `steps[].download` is the name of a `.png`, or of a `.cs` script for Unity, in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
+- `steps[].download` is the name of a `.png`, of a `.cs` script for Unity or of a `.blend` with a part to append, in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
 - `steps[].outliner` is the list at the top right of the Blender window when the step is done, for a step that is about it. Each line has a `name`, a `kind` and a `depth`, and may be `selected`, `active`, `folded` or `hidden` (`"eye"` or `"tick"`). `point` puts a blue ring round what the learner uses: the `name`, the `arrow`, the `eye` or the `tick`. `Outliner.tsx` draws it under the text. `outliner_rows()` in `common.py` reads the lines from Blender, and `assert_outliner` proves that those of a step are the same. Which lines are folded is kept in the window, so `folded` comes from the step and is not proven.
 - `steps[].panel` is one tab of the Properties editor when the step is done, for a step that sets something in it. `PropertiesPanel.tsx` draws it under the text. For Unity's Inspector, see Into Unity: level 8. With the tab `Export FBX` it is the right side of the export window, and the caption says so.
   - `tab` is the name that Blender shows when the mouse is over the tab: `Modifiers`, `Bone Constraints`, `Bone`, `Data`, `Material`, `Output`, `Render`, `World` or `Object`. The picture of `Data` changes with the active object, so there `kind` says which: `camera`, `light`, `armature` or `mesh`. `point: true` rings the tab itself. `before: true` is for a button that is gone after the click, such as Apply, New or the number of users: the panel is then as it was before the step.

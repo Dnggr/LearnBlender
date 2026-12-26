@@ -2,7 +2,7 @@
 
 import traceback
 
-from . import arena_rules, body_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, node_rules, paint_rules, palette_rules, reference_rules, texture_export_rules, unwrap_rules, video_rules  # noqa: F401  they only add their rules to RULES
+from . import arena_rules, body_rules, finish_rules, ground_rules, hit_rules, join_rules, kit_rules, lod_rules, node_rules, paint_rules, palette_rules, reference_rules, texture_export_rules, unwrap_rules, video_rules  # noqa: F401  they only add their rules to RULES
 from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge
@@ -52,7 +52,7 @@ def summarize(results: list[dict]) -> tuple[int, int]:
 
 def _hint(context, check: dict, checks: list[dict]) -> str:
     try:
-        return _advice(context, check, checks)
+        return _advice(context, finish_rules.at_fault(context, check), checks)
     except Exception:  # too much advice is better than no result at all
         traceback.print_exc()
         return check.get("hint", "")

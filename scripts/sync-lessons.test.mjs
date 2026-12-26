@@ -887,7 +887,7 @@ test("syncLessons copies a picture that a step lets the learner download, and sa
   assert.deepEqual(fs.readdirSync(web).sort(), ["bricks.png", "build.json"]);
   assert.deepEqual(fs.readFileSync(path.join(web, "bricks.png")), picture);
   writeLesson(root, { steps: [{ ...first, download: "../bricks.png" }, ...rest] });
-  assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png or \.cs file name/);
+  assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png, \.cs or \.blend file name/);
 });
 
 test("syncLessons copies the pictures of the exercise, and says when one is not there", (t) => {
