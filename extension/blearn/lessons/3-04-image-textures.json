@@ -51,21 +51,55 @@
       "text": "Look at the Properties editor at the right edge of the window. Click the Material icon, the small ball, and press New. The wall has a material now. It still looks grey.",
       "menu": "Properties editor > Material tab > New",
       "model": "bare",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "before": true,
+        "rows": [
+          { "slots": [] },
+          { "material": "", "point": "New" }
+        ]
+      }
     },
     {
       "id": "s7",
       "text": "Find Base Color under Surface. Click the small dot between its name and its color field. A long list opens. Choose Image Texture. An image texture is a picture that gives a model its color.",
       "menu": "Material tab > Surface > Base Color > Image Texture",
       "model": "bare",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "before": true,
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#E7E7E7", "point": "dot" },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s8",
       "text": "Below Base Color there are two buttons now, New and Open. Press Open. A window with your folders appears.",
       "menu": "Material tab > Surface > Base Color > Open",
       "model": "bare",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "node": "Image Texture" },
+          { "buttons": ["New", "Open"], "on": [], "point": "Open" },
+          { "more": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s9",
@@ -143,7 +177,19 @@
       "text": "In the Material tab, double-click the number beside Roughness, type 0.9 and press Enter. The wall shines less. Bricks are dull.",
       "menu": "Material tab > Surface > Roughness",
       "model": "done",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "node": "bricks.png" },
+          { "more": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.900", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s18",

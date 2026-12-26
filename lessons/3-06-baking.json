@@ -125,6 +125,15 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "point": true,
+        "rows": [
+          { "label": "Render Engine", "menu": "Cycles", "point": true },
+          { "label": "Device", "menu": "CPU" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -142,6 +151,20 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Sampling" },
+          { "header": "Viewport", "inside": true },
+          { "more": true },
+          { "header": "Render", "inside": true },
+          { "more": true },
+          { "label": "Max Samples", "number": "16", "point": true },
+          { "more": true },
+          { "header": "Denoise", "inside": true, "closed": true, "tick": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -159,11 +182,21 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake" },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Diffuse", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
       "id": "s12",
-      "text": "Open Influence, just below. Take the ticks away from Direct and Indirect, and leave the tick at Color. Direct and Indirect are light. With them, the light and the shadows of this scene would be baked into the wood, and in a game they would never move.",
+      "text": "Look at Influence, just below. Take the ticks away from Direct and Indirect, and leave the tick at Color. Direct and Indirect are light. With them, the light and the shadows of this scene would be baked into the wood, and in a game they would never move.",
       "menu": "Render tab > Bake > Influence",
       "model": "nodes",
       "mode": "object",
@@ -176,6 +209,21 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake" },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Diffuse" },
+          { "more": true },
+          { "header": "Influence", "inside": true },
+          { "label": "Contributions", "tick": false, "name": "Direct", "point": true },
+          { "tick": false, "name": "Indirect", "point": true },
+          { "tick": true, "name": "Color" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -193,6 +241,21 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake", "point": true },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Diffuse" },
+          { "more": true },
+          { "header": "Influence", "inside": true },
+          { "label": "Contributions", "tick": false, "name": "Direct" },
+          { "tick": false, "name": "Indirect" },
+          { "tick": true, "name": "Color" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -403,7 +466,7 @@
     },
     {
       "problem": "One side of the baked wood is light and the other side is dark.",
-      "fix": "The light of the scene was baked in. Open Bake, then Influence, and take the ticks away from Direct and Indirect. Connect the Color Ramp to Base Color again, click the title of the Image Texture node and bake once more."
+      "fix": "The light of the scene was baked in. Open Bake. Under Influence, take the ticks away from Direct and Indirect. Connect the Color Ramp to Base Color again, click the title of the Image Texture node and bake once more."
     },
     {
       "problem": "Blender says: No active UV layer found in the object.",
@@ -495,7 +558,7 @@
   "hints": [
     "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
     "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Render Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
-    "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+    "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, and under Influence tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
   ],
   "cards": [
     {

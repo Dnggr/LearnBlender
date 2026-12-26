@@ -71,7 +71,16 @@
       "select": [
         "crate"
       ],
-      "active": "crate"
+      "active": "crate",
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }], "chosen": 0 },
+          { "material": "Wood", "users": 2 },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s7",
@@ -82,7 +91,14 @@
       "select": [
         "crate"
       ],
-      "active": "crate"
+      "active": "crate",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "" }], "chosen": 1, "point": "plus" },
+          { "material": "" }
+        ]
+      }
     },
     {
       "id": "s8",
@@ -93,7 +109,15 @@
       "select": [
         "crate"
       ],
-      "active": "crate"
+      "active": "crate",
+      "panel": {
+        "tab": "Material",
+        "before": true,
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "" }], "chosen": 1 },
+          { "material": "", "point": "New" }
+        ]
+      }
     },
     {
       "id": "s9",
@@ -104,7 +128,15 @@
       "select": [
         "crate"
       ],
-      "active": "crate"
+      "active": "crate",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Iron", "color": "#E7E7E7" }], "chosen": 1, "point": "Iron" },
+          { "material": "Iron" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s10",
@@ -115,7 +147,21 @@
       "select": [
         "crate"
       ],
-      "active": "crate"
+      "active": "crate",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Iron", "color": "#E7E7E7" }], "chosen": 1 },
+          { "material": "Iron" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#E7E7E7", "point": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s11",
@@ -138,7 +184,21 @@
       "select": [
         "crate"
       ],
-      "active": "crate"
+      "active": "crate",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Iron", "color": "#7A7D82" }], "chosen": 1 },
+          { "material": "Iron" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#7A7D82" },
+          { "label": "Metallic", "number": "1.000", "point": true },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s13",
@@ -147,7 +207,16 @@
       "model": "wooden",
       "mode": "edit",
       "active": "crate",
-      "selectMode": "vertex"
+      "selectMode": "vertex",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Iron", "color": "#7A7D82" }], "chosen": 1 },
+          { "material": "Iron" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [], "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s14",
@@ -197,7 +266,16 @@
       "mode": "edit",
       "active": "crate",
       "select": ["lower_band", "upper_band", "band_edges"],
-      "selectMode": "face"
+      "selectMode": "face",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Iron", "color": "#7A7D82" }], "chosen": 1, "point": "Iron" },
+          { "material": "Iron" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [] },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s19",
@@ -207,7 +285,16 @@
       "mode": "edit",
       "active": "crate",
       "select": ["lower_band", "upper_band", "band_edges"],
-      "selectMode": "face"
+      "selectMode": "face",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Iron", "color": "#7A7D82" }], "chosen": 1 },
+          { "material": "Iron" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [], "point": "Assign" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s20",
@@ -226,7 +313,16 @@
       "mode": "edit",
       "active": "crate",
       "select": ["lower_band", "upper_band", "band_edges"],
-      "selectMode": "face"
+      "selectMode": "face",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Iron", "color": "#7A7D82" }], "chosen": 1 },
+          { "material": "Iron" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [], "point": "Select" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s22",
@@ -246,7 +342,15 @@
       "model": "banded",
       "mode": "object",
       "select": ["box"],
-      "active": "box"
+      "active": "box",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Old paint", "color": "#A33B2E" }], "chosen": 0 },
+          { "material": "Wood", "users": 2, "point": "users" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s24",
@@ -255,7 +359,21 @@
       "model": "banded",
       "mode": "object",
       "select": ["box"],
-      "active": "box"
+      "active": "box",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#8A5A2B" }, { "name": "Old paint", "color": "#A33B2E" }], "chosen": 0 },
+          { "material": "Wood", "users": 2 },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#8A5A2B", "point": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.800" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s25",
@@ -273,7 +391,16 @@
       "model": "dark",
       "mode": "object",
       "select": ["box"],
-      "active": "box"
+      "active": "box",
+      "panel": {
+        "tab": "Material",
+        "before": true,
+        "rows": [
+          { "slots": [{ "name": "Wood", "color": "#5A3417" }, { "name": "Old paint", "color": "#A33B2E" }], "chosen": 0 },
+          { "material": "Wood", "users": 2, "point": "users" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s27",
@@ -282,7 +409,15 @@
       "model": "dark",
       "mode": "object",
       "select": ["box"],
-      "active": "box"
+      "active": "box",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Green paint", "color": "#5A3417" }, { "name": "Old paint", "color": "#A33B2E" }], "chosen": 0, "point": "Green paint" },
+          { "material": "Green paint" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s28",
@@ -291,7 +426,21 @@
       "model": "dark",
       "mode": "object",
       "select": ["box"],
-      "active": "box"
+      "active": "box",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Green paint", "color": "#5A3417" }, { "name": "Old paint", "color": "#A33B2E" }], "chosen": 0 },
+          { "material": "Green paint" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#5A3417", "point": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.800" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s29",
@@ -309,7 +458,15 @@
       "model": "finished",
       "mode": "object",
       "select": ["box"],
-      "active": "box"
+      "active": "box",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Green paint", "color": "#3F6B4F" }, { "name": "Old paint", "color": "#A33B2E" }], "chosen": 1, "point": "Old paint" },
+          { "material": "Old paint" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s31",
@@ -318,7 +475,15 @@
       "model": "finished",
       "mode": "object",
       "select": ["box"],
-      "active": "box"
+      "active": "box",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Green paint", "color": "#3F6B4F" }], "chosen": 0, "point": "minus" },
+          { "material": "Green paint" },
+          { "more": true }
+        ]
+      }
     }
   ],
   "hotspots": [

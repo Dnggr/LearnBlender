@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 from blearn import rules  # noqa: E402
 
 LESSON_ID = "3-06-baking"
@@ -255,6 +256,23 @@ def prove_nodes(lesson):
     return f"{drawn} steps show the nodes, and their names, values and wires are Blender's"
 
 
+def prove_panels(lesson):
+    """The Render tab under the steps, against Blender after each of them."""
+    stool, _stone = build_starter()
+    facts.click(stool)
+    panel, scene = panels.Follow(lesson), bpy.context.scene
+    scene.render.engine = "CYCLES"
+    panel.seen("s9")
+    scene.cycles.samples = SAMPLES
+    panel.seen("s10")
+    scene.cycles.bake_type = "DIFFUSE"
+    panel.seen("s11")
+    scene.render.bake.use_pass_direct = scene.render.bake.use_pass_indirect = False
+    panel.seen("s12")
+    panel.seen("s13")
+    return panel.done()
+
+
 def baked_stone(**settings):
     _stool, stone = build_starter()
     return stone, bake(stone, "Stone baked", **settings)
@@ -448,6 +466,7 @@ def prove_facts():
         expect("the panel", (cycles_ui.CYCLES_RENDER_PT_bake.bl_label, cycles_ui.CYCLES_RENDER_PT_bake.bl_context), ("Bake", "render")),
         expect("it is closed at first", "DEFAULT_CLOSED" in cycles_ui.CYCLES_RENDER_PT_bake.bl_options, True),
         expect("the panel in it", cycles_ui.CYCLES_RENDER_PT_bake_influence.bl_label, "Influence"),
+        expect("Influence is open at first", "DEFAULT_CLOSED" in getattr(cycles_ui.CYCLES_RENDER_PT_bake_influence, "bl_options", ()), False),
         expect("the ticks", [baking[f"use_pass_{key}"].name for key in ("direct", "indirect", "color")], ["Direct", "Indirect", "Color"]),
         expect("the types", [scene["bake_type"].name, scene["bake_type"].enum_items["DIFFUSE"].name], ["Bake Type", "Diffuse"]),
         expect("the button", bpy.ops.object.bake.get_rna_type().name, "Bake"),
@@ -523,7 +542,7 @@ def main():
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
     build, proofs = export_shapes(build_file, lesson)
-    proofs += [prove_nodes(lesson), *prove_correct(lesson), *prove_wrong(lesson), *prove_facts()]
+    proofs += [prove_nodes(lesson), prove_panels(lesson), *prove_correct(lesson), *prove_wrong(lesson), *prove_facts()]
     common.reset_scene()
     on_surface = facts.check_hotspots(lesson, build)
 

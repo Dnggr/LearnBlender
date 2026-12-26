@@ -44,7 +44,16 @@
       "model": "rest",
       "mode": "object",
       "select": ["fighter"],
-      "active": "fighter"
+      "active": "fighter",
+      "panel": {
+        "tab": "Modifiers",
+        "point": true,
+        "rows": [
+          { "header": "Armature" },
+          { "label": "Object", "object": "Rig" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s5",
@@ -52,7 +61,16 @@
       "model": "rest",
       "mode": "object",
       "select": ["fighter"],
-      "active": "fighter"
+      "active": "fighter",
+      "panel": {
+        "tab": "Data",
+        "kind": "mesh",
+        "point": true,
+        "rows": [
+          { "header": "Vertex Groups" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s6",

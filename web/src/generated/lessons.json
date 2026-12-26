@@ -25130,7 +25130,29 @@
         "select": [
           "crate"
         ],
-        "active": "crate"
+        "active": "crate",
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Wood",
+              "users": 2
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s7",
@@ -25141,7 +25163,28 @@
         "select": [
           "crate"
         ],
-        "active": "crate"
+        "active": "crate",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": ""
+                }
+              ],
+              "chosen": 1,
+              "point": "plus"
+            },
+            {
+              "material": ""
+            }
+          ]
+        }
       },
       {
         "id": "s8",
@@ -25152,7 +25195,29 @@
         "select": [
           "crate"
         ],
-        "active": "crate"
+        "active": "crate",
+        "panel": {
+          "tab": "Material",
+          "before": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": ""
+                }
+              ],
+              "chosen": 1
+            },
+            {
+              "material": "",
+              "point": "New"
+            }
+          ]
+        }
       },
       {
         "id": "s9",
@@ -25163,7 +25228,32 @@
         "select": [
           "crate"
         ],
-        "active": "crate"
+        "active": "crate",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#E7E7E7"
+                }
+              ],
+              "chosen": 1,
+              "point": "Iron"
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s10",
@@ -25174,7 +25264,54 @@
         "select": [
           "crate"
         ],
-        "active": "crate"
+        "active": "crate",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#E7E7E7"
+                }
+              ],
+              "chosen": 1
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#E7E7E7",
+              "point": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s11",
@@ -25197,7 +25334,54 @@
         "select": [
           "crate"
         ],
-        "active": "crate"
+        "active": "crate",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 1
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#7A7D82"
+            },
+            {
+              "label": "Metallic",
+              "number": "1.000",
+              "point": true
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s13",
@@ -25206,7 +25390,40 @@
         "model": "wooden",
         "mode": "edit",
         "active": "crate",
-        "selectMode": "vertex"
+        "selectMode": "vertex",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 1
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": [],
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s14",
@@ -25269,7 +25486,40 @@
           "upper_band",
           "band_edges"
         ],
-        "selectMode": "face"
+        "selectMode": "face",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 1,
+              "point": "Iron"
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": []
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s19",
@@ -25283,7 +25533,40 @@
           "upper_band",
           "band_edges"
         ],
-        "selectMode": "face"
+        "selectMode": "face",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 1
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": [],
+              "point": "Assign"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s20",
@@ -25306,7 +25589,40 @@
           "upper_band",
           "band_edges"
         ],
-        "selectMode": "face"
+        "selectMode": "face",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 1
+            },
+            {
+              "material": "Iron"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": [],
+              "point": "Select"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s22",
@@ -25328,7 +25644,33 @@
         "select": [
           "box"
         ],
-        "active": "box"
+        "active": "box",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Old paint",
+                  "color": "#A33B2E"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Wood",
+              "users": 2,
+              "point": "users"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s24",
@@ -25339,7 +25681,55 @@
         "select": [
           "box"
         ],
-        "active": "box"
+        "active": "box",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#8A5A2B"
+                },
+                {
+                  "name": "Old paint",
+                  "color": "#A33B2E"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Wood",
+              "users": 2
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#8A5A2B",
+              "point": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.800"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s25",
@@ -25361,7 +25751,34 @@
         "select": [
           "box"
         ],
-        "active": "box"
+        "active": "box",
+        "panel": {
+          "tab": "Material",
+          "before": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Wood",
+                  "color": "#5A3417"
+                },
+                {
+                  "name": "Old paint",
+                  "color": "#A33B2E"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Wood",
+              "users": 2,
+              "point": "users"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s27",
@@ -25372,7 +25789,32 @@
         "select": [
           "box"
         ],
-        "active": "box"
+        "active": "box",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Green paint",
+                  "color": "#5A3417"
+                },
+                {
+                  "name": "Old paint",
+                  "color": "#A33B2E"
+                }
+              ],
+              "chosen": 0,
+              "point": "Green paint"
+            },
+            {
+              "material": "Green paint"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s28",
@@ -25383,7 +25825,54 @@
         "select": [
           "box"
         ],
-        "active": "box"
+        "active": "box",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Green paint",
+                  "color": "#5A3417"
+                },
+                {
+                  "name": "Old paint",
+                  "color": "#A33B2E"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Green paint"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#5A3417",
+              "point": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.800"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s29",
@@ -25405,7 +25894,32 @@
         "select": [
           "box"
         ],
-        "active": "box"
+        "active": "box",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Green paint",
+                  "color": "#3F6B4F"
+                },
+                {
+                  "name": "Old paint",
+                  "color": "#A33B2E"
+                }
+              ],
+              "chosen": 1,
+              "point": "Old paint"
+            },
+            {
+              "material": "Old paint"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s31",
@@ -25416,7 +25930,28 @@
         "select": [
           "box"
         ],
-        "active": "box"
+        "active": "box",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Green paint",
+                  "color": "#3F6B4F"
+                }
+              ],
+              "chosen": 0,
+              "point": "minus"
+            },
+            {
+              "material": "Green paint"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -28321,21 +28856,100 @@
         "text": "Look at the Properties editor at the right edge of the window. Click the Material icon, the small ball, and press New. The wall has a material now. It still looks grey.",
         "menu": "Properties editor > Material tab > New",
         "model": "bare",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "before": true,
+          "rows": [
+            {
+              "slots": []
+            },
+            {
+              "material": "",
+              "point": "New"
+            }
+          ]
+        }
       },
       {
         "id": "s7",
         "text": "Find Base Color under Surface. Click the small dot between its name and its color field. A long list opens. Choose Image Texture. An image texture is a picture that gives a model its color.",
         "menu": "Material tab > Surface > Base Color > Image Texture",
         "model": "bare",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "before": true,
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#E7E7E7",
+              "point": "dot"
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s8",
         "text": "Below Base Color there are two buttons now, New and Open. Press Open. A window with your folders appears.",
         "menu": "Material tab > Surface > Base Color > Open",
         "model": "bare",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "node": "Image Texture"
+            },
+            {
+              "buttons": [
+                "New",
+                "Open"
+              ],
+              "on": [],
+              "point": "Open"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s9",
@@ -28421,7 +29035,37 @@
         "text": "In the Material tab, double-click the number beside Roughness, type 0.9 and press Enter. The wall shines less. Bricks are dull.",
         "menu": "Material tab > Surface > Roughness",
         "model": "done",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "node": "bricks.png"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.900",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s18",
@@ -30929,6 +31573,24 @@
               "Factor"
             ]
           ]
+        },
+        "panel": {
+          "tab": "Render",
+          "point": true,
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles",
+              "point": true
+            },
+            {
+              "label": "Device",
+              "menu": "CPU"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -31083,6 +31745,45 @@
               "Color Ramp",
               "Factor"
             ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Sampling"
+            },
+            {
+              "header": "Viewport",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Render",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Max Samples",
+              "number": "16",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Denoise",
+              "inside": true,
+              "closed": true,
+              "tick": true
+            },
+            {
+              "more": true
+            }
           ]
         }
       },
@@ -31239,11 +31940,33 @@
               "Factor"
             ]
           ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Diffuse",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
         "id": "s12",
-        "text": "Open Influence, just below. Take the ticks away from Direct and Indirect, and leave the tick at Color. Direct and Indirect are light. With them, the light and the shadows of this scene would be baked into the wood, and in a game they would never move.",
+        "text": "Look at Influence, just below. Take the ticks away from Direct and Indirect, and leave the tick at Color. Direct and Indirect are light. With them, the light and the shadows of this scene would be baked into the wood, and in a game they would never move.",
         "menu": "Render tab > Bake > Influence",
         "model": "nodes",
         "mode": "object",
@@ -31393,6 +32116,49 @@
               "Color Ramp",
               "Factor"
             ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Diffuse"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Influence",
+              "inside": true
+            },
+            {
+              "label": "Contributions",
+              "tick": false,
+              "name": "Direct",
+              "point": true
+            },
+            {
+              "tick": false,
+              "name": "Indirect",
+              "point": true
+            },
+            {
+              "tick": true,
+              "name": "Color"
+            },
+            {
+              "more": true
+            }
           ]
         }
       },
@@ -31548,6 +32314,48 @@
               "Color Ramp",
               "Factor"
             ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Diffuse"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Influence",
+              "inside": true
+            },
+            {
+              "label": "Contributions",
+              "tick": false,
+              "name": "Direct"
+            },
+            {
+              "tick": false,
+              "name": "Indirect"
+            },
+            {
+              "tick": true,
+              "name": "Color"
+            },
+            {
+              "more": true
+            }
           ]
         }
       },
@@ -32418,7 +33226,7 @@
       },
       {
         "problem": "One side of the baked wood is light and the other side is dark.",
-        "fix": "The light of the scene was baked in. Open Bake, then Influence, and take the ticks away from Direct and Indirect. Connect the Color Ramp to Base Color again, click the title of the Image Texture node and bake once more."
+        "fix": "The light of the scene was baked in. Open Bake. Under Influence, take the ticks away from Direct and Indirect. Connect the Color Ramp to Base Color again, click the title of the Image Texture node and bake once more."
       },
       {
         "problem": "Blender says: No active UV layer found in the object.",
@@ -32541,7 +33349,7 @@
     "hints": [
       "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
       "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Render Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
-      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, and under Influence tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
     ],
     "cards": [
       {
@@ -40679,7 +41487,23 @@
         "key": "N",
         "menu": "World tab > Surface > Strength",
         "model": "start",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "World",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Strength",
+              "number": "0.000",
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s2",
@@ -40701,14 +41525,75 @@
       },
       {
         "id": "s4",
-        "text": "The camera is still selected. In the Data tab, set Focal Length to 85 mm. In the Output tab, set Resolution X to 1080 and Y to 1350. That is a long lens and a tall picture, as in lesson 4-02.",
+        "text": "The camera is still selected. In the Data tab, set Focal Length to 85 mm. That is a long lens, as in lesson 4-02.",
         "menu": "Data tab > Lens > Focal Length",
+        "model": "lens",
+        "mode": "object",
+        "select": [
+          "camera"
+        ],
+        "active": "camera",
+        "panel": {
+          "tab": "Data",
+          "kind": "camera",
+          "rows": [
+            {
+              "header": "Lens"
+            },
+            {
+              "label": "Type",
+              "menu": "Perspective"
+            },
+            {
+              "label": "Focal Length",
+              "number": "85 mm",
+              "point": true
+            },
+            {
+              "label": "Lens Unit",
+              "menu": "Millimeters"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s4b",
+        "text": "In the Output tab, set Resolution X to 1080 and Y to 1350. That is a tall picture. The brazier fits in it, with some air around it.",
+        "menu": "Output tab > Format > Resolution",
         "model": "camera",
         "mode": "object",
         "select": [
           "camera"
         ],
-        "active": "camera"
+        "active": "camera",
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Format"
+            },
+            {
+              "label": "Resolution X",
+              "number": "1080 px",
+              "point": true
+            },
+            {
+              "label": "Y",
+              "number": "1350 px",
+              "point": true
+            },
+            {
+              "label": "%",
+              "number": "100%"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s5",
@@ -40720,6 +41605,53 @@
         "render": {
           "file": "fire.webp",
           "label": "A black picture. Only the coals glow, and they light the bowl from inside"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Sampling"
+            },
+            {
+              "header": "Viewport",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Render",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Max Samples",
+              "number": "128",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Denoise",
+              "inside": true,
+              "closed": true,
+              "tick": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -40736,6 +41668,43 @@
         "render": {
           "file": "key.webp",
           "label": "Cold light from the left shows the brazier and the crate"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Temperature",
+              "tick": true,
+              "number": "9000 K",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "50.000",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "1 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -40752,6 +41721,43 @@
         "render": {
           "file": "fill.webp",
           "label": "The right side of the brazier is not black any more"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Temperature",
+              "tick": true,
+              "number": "4000 K",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "8.000",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "2 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -40768,6 +41774,43 @@
         "render": {
           "file": "rim.webp",
           "label": "Blue light on the edges of the bowl, the stem and the foot"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "light",
+          "rows": [
+            {
+              "header": "Light"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Temperature",
+              "tick": true,
+              "number": "9000 K",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Power",
+              "number": "200.000",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Size",
+              "number": "0.5 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -40783,6 +41826,37 @@
         "render": {
           "file": "blur.webp",
           "label": "The brazier is sharp, and the crate behind it is a little blurry"
+        },
+        "panel": {
+          "tab": "Data",
+          "kind": "camera",
+          "rows": [
+            {
+              "header": "Depth of Field",
+              "tick": true,
+              "point": true
+            },
+            {
+              "label": "Focus on Object",
+              "object": "Brazier",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Aperture",
+              "inside": true
+            },
+            {
+              "label": "F-Stop",
+              "number": "2.0",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -40794,6 +41868,38 @@
         "render": {
           "file": "final.webp",
           "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Color Management"
+            },
+            {
+              "label": "Display",
+              "menu": "sRGB"
+            },
+            {
+              "label": "View",
+              "menu": "AgX"
+            },
+            {
+              "label": "Look",
+              "menu": "Medium High Contrast",
+              "point": true
+            },
+            {
+              "label": "Exposure",
+              "number": "0.000"
+            },
+            {
+              "label": "Gamma",
+              "number": "1.000"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -40806,6 +41912,30 @@
         "render": {
           "file": "final.webp",
           "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        },
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Format"
+            },
+            {
+              "label": "Resolution X",
+              "number": "1080 px"
+            },
+            {
+              "label": "Y",
+              "number": "1350 px"
+            },
+            {
+              "label": "%",
+              "number": "50%",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -40818,6 +41948,30 @@
         "render": {
           "file": "final.webp",
           "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        },
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Format"
+            },
+            {
+              "label": "Resolution X",
+              "number": "1080 px"
+            },
+            {
+              "label": "Y",
+              "number": "1350 px"
+            },
+            {
+              "label": "%",
+              "number": "100%",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       }
     ],
@@ -40833,6 +41987,7 @@
         "models": [
           "start",
           "aimed",
+          "lens",
           "camera",
           "key",
           "fill",
@@ -40855,6 +42010,7 @@
         ],
         "models": [
           "aimed",
+          "lens",
           "camera",
           "key",
           "fill",
@@ -41003,6 +42159,7 @@
         "models": [
           "start",
           "aimed",
+          "lens",
           "camera",
           "key",
           "fill",
@@ -42710,7 +43867,64 @@
         "selectMode": "face",
         "select": [
           "foot"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Mirror"
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ]
+            },
+            {
+              "label": "Bisect",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "label": "Flip",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Clipping",
+              "tick": false
+            },
+            {
+              "label": "Merge",
+              "tick": true,
+              "number": "0.001 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s22",
@@ -42722,7 +43936,62 @@
         "selectMode": "face",
         "select": [
           "foot"
-        ]
+        ],
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "header": "Mirror"
+            },
+            {
+              "label": "Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ]
+            },
+            {
+              "label": "Bisect",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": [
+                "X"
+              ],
+              "point": "X"
+            },
+            {
+              "label": "Flip",
+              "buttons": [
+                "X",
+                "Y",
+                "Z"
+              ],
+              "on": []
+            },
+            {
+              "more": true
+            },
+            {
+              "name": "Clipping",
+              "tick": false
+            },
+            {
+              "label": "Merge",
+              "tick": true,
+              "number": "0.001 m"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s23",
@@ -45065,7 +46334,36 @@
         "select": [
           "eye_first"
         ],
-        "view": "front"
+        "view": "front",
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#16181D",
+              "point": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.200",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s29",
@@ -46199,7 +47497,52 @@
           "face",
           "hair",
           "flame"
-        ]
+        ],
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Shirt",
+                  "color": "#8C2A1E"
+                }
+              ],
+              "chosen": 0,
+              "point": "Shirt"
+            },
+            {
+              "material": "Shirt"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#8C2A1E",
+              "point": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.800",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s36",
@@ -46225,7 +47568,37 @@
           "face",
           "hair",
           "flame"
-        ]
+        ],
+        "panel": {
+          "tab": "Material",
+          "before": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Shirt",
+                  "color": "#8C2A1E"
+                }
+              ],
+              "chosen": 0,
+              "point": "plus"
+            },
+            {
+              "material": "Shirt"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": []
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s37",
@@ -46237,18 +47610,224 @@
         "selectMode": "face",
         "select": [
           "eye"
-        ]
+        ],
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Shirt",
+                  "color": "#8C2A1E"
+                },
+                {
+                  "name": "Trousers",
+                  "color": "#2F3440"
+                },
+                {
+                  "name": "Leather",
+                  "color": "#4A2A1E"
+                },
+                {
+                  "name": "Skin",
+                  "color": "#C98A63"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#F0641E"
+                },
+                {
+                  "name": "Eyes",
+                  "color": "#FFD24A"
+                }
+              ],
+              "chosen": 5
+            },
+            {
+              "material": "Eyes"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": [],
+              "point": "Assign"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s38",
-        "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2. Do the same for the slot Eyes, with FFD24A.",
+        "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2.",
         "menu": "Material tab > Emission",
         "model": "dressed",
         "mode": "edit",
         "selectMode": "face",
         "select": [
           "eye"
-        ]
+        ],
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Shirt",
+                  "color": "#8C2A1E"
+                },
+                {
+                  "name": "Trousers",
+                  "color": "#2F3440"
+                },
+                {
+                  "name": "Leather",
+                  "color": "#4A2A1E"
+                },
+                {
+                  "name": "Skin",
+                  "color": "#C98A63"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#F0641E"
+                },
+                {
+                  "name": "Eyes",
+                  "color": "#FFD24A"
+                }
+              ],
+              "chosen": 4,
+              "point": "Fire"
+            },
+            {
+              "material": "Fire"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": []
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Emission",
+              "inside": true
+            },
+            {
+              "label": "Color",
+              "color": "#F0641E",
+              "point": true
+            },
+            {
+              "label": "Strength",
+              "number": "1.200",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s38b",
+        "text": "Do the same for the eyes. Click the slot Eyes and open Emission. Click the field of Color, type FFD24A at Hex and press Enter. Set Strength to 1.2.",
+        "menu": "Material tab > Emission",
+        "model": "dressed",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "eye"
+        ],
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Shirt",
+                  "color": "#8C2A1E"
+                },
+                {
+                  "name": "Trousers",
+                  "color": "#2F3440"
+                },
+                {
+                  "name": "Leather",
+                  "color": "#4A2A1E"
+                },
+                {
+                  "name": "Skin",
+                  "color": "#C98A63"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#F0641E"
+                },
+                {
+                  "name": "Eyes",
+                  "color": "#FFD24A"
+                }
+              ],
+              "chosen": 5,
+              "point": "Eyes"
+            },
+            {
+              "material": "Eyes"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": []
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Emission",
+              "inside": true
+            },
+            {
+              "label": "Color",
+              "color": "#FFD24A",
+              "point": true
+            },
+            {
+              "label": "Strength",
+              "number": "1.200",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s39",
@@ -47879,7 +49458,23 @@
         "select": [
           "fighter"
         ],
-        "active": "fighter"
+        "active": "fighter",
+        "panel": {
+          "tab": "Modifiers",
+          "point": true,
+          "rows": [
+            {
+              "header": "Armature"
+            },
+            {
+              "label": "Object",
+              "object": "Rig"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s5",
@@ -47889,7 +49484,20 @@
         "select": [
           "fighter"
         ],
-        "active": "fighter"
+        "active": "fighter",
+        "panel": {
+          "tab": "Data",
+          "kind": "mesh",
+          "point": true,
+          "rows": [
+            {
+              "header": "Vertex Groups"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s6",

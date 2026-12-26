@@ -3,7 +3,7 @@ import { type Box, dotAt, HEADER, NODE_WIDTH, nodeHeight, nodesInWords, ringAt, 
 import EditorStrip, { Ring } from "./EditorStrip";
 
 /** The dots have the colors they have in Blender, because the steps call them by those. */
-const DOTS = { color: "#c7c729", value: "#a1a1a1", vector: "#7f7fe0", shader: "#63c763" };
+export const DOTS = { color: "#c7c729", value: "#a1a1a1", vector: "#7f7fe0", shader: "#63c763" };
 
 function Row({ node, row }: { node: MaterialNode; row: NodeRow }) {
   const [left] = node.at;

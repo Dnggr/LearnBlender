@@ -79,14 +79,14 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 4-01, three-point lighting, 22 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 17 steps, 10 checks
-- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 12 steps, 22 checks
+- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 13 steps, 22 checks
 - [x] Lesson 5-01, sculpt brushes: a head from clay, 24 steps, 9 checks
 - [x] Lesson 5-02, Remesh: a duck from six parts, 20 steps, 6 checks
 - [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
 - [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 19 steps, 6 checks
 - [x] Lesson 5-05, a hand from one cube, 24 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 32 steps, 11 checks
-- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 39 steps, 16 checks
+- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 40 steps, 16 checks
 - [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 29 steps, 7 checks
 - [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 18 steps, 4 checks
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 19 steps, 5 checks
@@ -113,7 +113,8 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-01, 4-02, 4-03, 5-04 and level 6
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 3-02, 3-04, 3-06, 4-01 to 4-04, 5-03, 5-04, 5-06, 5-07 and level 6
+- [x] The Material tab in such a panel, with the list of slots, the name of the material and its settings
 - [x] The panel Animation with the action, its shield, its X, its slot and the open list of clips: in 7-05 to 7-08 and in 8-03. The right side of the export window: in 8-01, 8-02 and 8-03
 - [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in all of level 8
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
@@ -301,6 +302,7 @@ Lesson 2-11, the level 2 project:
 Lesson 3-02, material slots:
 
 - [ ] Whether clicking a face changes the chosen row in the slot list (step 18 says so; unproved)
+- [ ] The Material tab looks like the panel under the steps: the signs beside the list, the row with the name, and the dots before the settings
 - [ ] The number beside the material name and the ball icon; Alt + Click on the short upright line of a band
 - [ ] The hammer done by the last hint
 
@@ -316,6 +318,7 @@ Lesson 3-04, image textures:
 
 - [ ] The browser saves both pictures; Open and the file window look as described; the wall turns pink when the picture is gone
 - [ ] Cube Projection shows its panel at the bottom left, with Cube Size
+- [ ] After Image Texture is chosen behind the dot, New and Open show below Base Color without another click
 
 Lesson 3-05, texture painting. No real brush stroke was ever made: a script has no mouse, so it colored the points that a brush would reach:
 

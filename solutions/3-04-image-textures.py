@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import pictures  # noqa: E402
 
 LESSON_ID = "3-04-image-textures"
@@ -128,6 +129,24 @@ def follow_steps(seen=lambda step, wall: None):
     shader_of(wall).inputs["Roughness"].default_value = 0.9
     seen("s17", wall)
     return wall
+
+
+def prove_panels(lesson) -> str:
+    """The Material tab in the steps is what Blender has, step by step."""
+    wall, _crate = build_starter()
+    facts.click(wall)
+    panel = panels.Follow(lesson)
+    panel.seen("s5")
+    wall.data.materials.append(bpy.data.materials.new("Material"))
+    panel.seen("s6")
+    new_material(wall)
+    shader_of(wall).inputs["Base Color"].show_expanded = True  # the menu of the dot opens the rows of the new node (node_templates.cc)
+    panel.seen("s7")
+    panel.seen("s8")
+    open_picture(wall, BRICKS)
+    shader_of(wall).inputs["Roughness"].default_value = 0.9
+    panel.seen("s17")
+    return panel.done()
 
 
 def color_without_map(name):
@@ -437,7 +456,7 @@ def main():
     check = next(check for check in lesson["checks"] if check["rule"] == "image_on_color")
     if check["picture"] != common.colors_of(PICTURES[SIDE]):
         common.fail(f"the check knows another picture than {SIDE}. Its colors are {json.dumps(common.colors_of(PICTURES[SIDE]))}")
-    proofs += [*prove_correct(lesson), *prove_wrong(lesson), *prove_facts()]
+    proofs += [prove_panels(lesson), *prove_correct(lesson), *prove_wrong(lesson), *prove_facts()]
     common.reset_scene()
     on_surface = facts.check_hotspots(lesson, build)
 

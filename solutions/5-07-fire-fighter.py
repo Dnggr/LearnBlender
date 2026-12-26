@@ -230,8 +230,38 @@ def prove_steps(lesson):
     replay.step(28, faces(eye)).step(29, faces(highest))
     for number in range(30, 33):
         replay.step(number)
-    replay.step(33, outward).step(34).step(35).step(36)
-    replay.step(37, faces(lambda at, normal: normal.y < -0.999 and 1.6 < at.z < 1.67 and at.y > -0.17)).step(38).step(39, lambda: bpy.ops.object.mode_set(mode="OBJECT"))
+    # The materials do not change the shape. They are here for the panels under the steps, with the names and codes of the texts.
+    slots = bpy.context.object.data.materials
+    codes = dict(re.findall(r"(\w+): ([0-9A-F]{6})", replay.steps["s36"]["text"]))
+
+    def material(name, code):
+        made = bpy.data.materials.new(name)
+        set_look(made, code)
+        slots.append(made)
+        bpy.context.object.active_material_index = len(slots) - 1
+
+    def set_look(made, code):
+        inputs = made.node_tree.nodes["Principled BSDF"].inputs
+        inputs["Base Color"].default_value, inputs["Roughness"].default_value = common.linear_of(f"#{code}"), 0.8
+
+    def shirt():
+        slots.append(bpy.data.materials.new("Material"))  # as the cube of a new file has it
+        slots[0].name = "Shirt"
+        set_look(slots[0], re.search(r"At Hex, type (\w{6})", replay.steps["s35"]["text"])[1])
+
+    def glow(name, number):
+        def lit():
+            bpy.context.object.active_material_index = slots.find(name)
+            text = replay.steps[number]["text"]
+            inputs = slots[name].node_tree.nodes["Principled BSDF"].inputs
+            inputs["Emission Color"].default_value = common.linear_of("#" + re.search(r"type (\w{6}) at Hex", text)[1])
+            inputs["Emission Strength"].default_value = float(re.search(r"Set Strength to ([\d.]*\d)", text)[1])
+
+        return lit
+
+    replay.step(33, outward).step(34).step(35, shirt).step(36, lambda: [material(*one) for one in codes.items()])
+    replay.step(37, faces(lambda at, normal: normal.y < -0.999 and 1.6 < at.z < 1.67 and at.y > -0.17))
+    replay.step(38, glow("Fire", "s38")).step("38b", glow("Eyes", "s38b")).step(39, lambda: bpy.ops.object.mode_set(mode="OBJECT"))
     return replay.line()
 
 

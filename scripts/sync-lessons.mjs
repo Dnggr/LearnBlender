@@ -153,9 +153,9 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX"];
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material"];
 /** Blender gives the Data tab another picture for each kind of object. */
-const DATA_KINDS = ["camera", "light", "armature"];
+const DATA_KINDS = ["camera", "light", "armature", "mesh"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -171,6 +171,10 @@ const PANEL_ROWS = {
   xyz: ["label"],
   item: ["chosen"],
   plus: [],
+  slots: ["chosen"],
+  material: ["users"],
+  color: ["label"],
+  node: ["label"],
   action: ["shield"],
   slot: [],
 };
@@ -184,7 +188,29 @@ const TABS_WITH = {
   plus: ["Inspector", "Export FBX"],
   action: ["Object"],
   slot: ["Object"],
+  slots: ["Material"],
+  material: ["Material"],
 };
+
+/** What is wrong with a row that the Material tab has, and what can have a ring in it. The other rows have no such list. */
+function materialRow(row, line) {
+  const problems = [];
+  if (row.color !== undefined && !isHex(row.color)) problems.push(`${line}.color must be a color such as #C94B32`);
+  if (row.node !== undefined && !isText(row.node)) problems.push(`${line}.node must be non-empty text`);
+  if (row.color !== undefined || row.node !== undefined) return { problems, points: [true, "dot"] };
+  if (row.slots === undefined && row.material === undefined) return { problems };
+  if (row.slots === undefined) {
+    if (typeof row.material !== "string") problems.push(`${line}.material must be text`);
+    if (row.users !== undefined && !(row.material && Number.isInteger(row.users) && row.users > 1)) problems.push(`${line}.users must be a whole number above 1, and only a material has it`);
+    return { problems, points: row.material ? ["name", ...(row.users ? ["users"] : [])] : ["New"] };
+  }
+  if (!Array.isArray(row.slots) || !row.slots.every((slot) => typeof slot?.name === "string" && (slot.color === undefined || isHex(slot.color)))) {
+    problems.push(`${line}.slots must be a list, and each needs a name and may have a color such as #C94B32`);
+    return { problems, points: [] };
+  }
+  if (row.slots.length ? !(Number.isInteger(row.chosen) && row.slots[row.chosen]) : row.chosen !== undefined) problems.push(`${line}.chosen must be the place of one of the slots, counted from 0`);
+  return { problems, points: ["plus", "minus", ...row.slots.map((slot) => slot.name).filter(Boolean)] };
+}
 
 /** What can have a ring in a row of a panel. */
 function pointsOf(kind, row, tab) {
@@ -218,12 +244,14 @@ function panelProblems(panel, where) {
     for (const key of ["header", "button", "label", "name", "menu", "number", "is", "item", "slot"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
     // These fields can be empty.
     for (const key of ["object", "bone", "typed", "action"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
-    for (const key of ["more", "inside", "closed", "list", "chosen", "plus", "stacked", "warning"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    const material = materialRow(row, line);
+    problems.push(...material.problems);
+    for (const key of ["more", "inside", "closed", "list", "chosen", "plus", "stacked", "warning"]) if (!(key === "chosen" && kind === "slots") && row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
     if (row.xyz !== undefined && !(Array.isArray(row.xyz) && row.xyz.length === 3 && row.xyz.every(isText))) problems.push(`${line}.xyz must be three numbers, each as text`);
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
     if (kind === "action" && typeof row.shield !== (row.action ? "boolean" : "undefined")) problems.push(`${line}.shield must be true or false, and left out when there is no action`);
-    const points = pointsOf(kind, row, panel.tab);
+    const points = material.points ?? pointsOf(kind, row, panel.tab);
     const pointed = [row.point].flat();
     if (row.point !== undefined && !(pointed.length > 0 && pointed.every((point) => points.includes(point)))) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
     if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);
