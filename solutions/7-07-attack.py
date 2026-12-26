@@ -88,6 +88,24 @@ def at(frames: dict):
     return [(frames.get(frame, frame), spec) for frame, spec in acting.HEAVY_BLOW if frames.get(frame, frame)]
 
 
+def _to_euler(rig, clip, name):
+    """The first keyframe with the mode of a new rig stays, and does nothing. All of them are set again in XYZ Euler."""
+    rig.animation_data.action = bpy.data.actions[clip]
+    bone, frames = rig.pose.bones[name], animating.key_frames(rig)
+    turns = []
+    for frame in frames:
+        bpy.context.scene.frame_set(frame)
+        turns.append(bone.rotation_quaternion.copy())
+    for curve in animating.curves_of(rig):
+        if curve.data_path == f'pose.bones["{name}"].rotation_quaternion':
+            for point in reversed(curve.keyframe_points[1:]):
+                curve.keyframe_points.remove(point)
+    bone.rotation_mode = "XYZ"
+    for frame, turn in zip(frames, turns):
+        bone.rotation_euler = turn.to_euler("XYZ")
+        bone.keyframe_insert("rotation_euler", frame=frame)
+
+
 def prove_checks(lesson):
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
@@ -95,6 +113,8 @@ def prove_checks(lesson):
     good("the blow of the picture")
     exercise(lambda rig: setattr(rig.animation_data, "action", bpy.data.actions["Idle"]))
     good("while the idle plays")
+    exercise(lambda rig: _to_euler(rig, "Attack", "Upper Arm.R"))
+    good("the Rotation Mode of the arm changed late, and its keyframes set again")
     exercise(name="Blow")
     bad("the clip has another name", *[check["label"] for check in lesson["checks"] if check.get("action") == "Attack"])
     exercise(blow=[(frame, rigging.LUNGE if frame == 13 else spec) for frame, spec in acting.HEAVY_BLOW])

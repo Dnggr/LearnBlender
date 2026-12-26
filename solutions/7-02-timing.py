@@ -161,6 +161,8 @@ def prove_checks(lesson):
     bad("End was not set", "The loop")
     spikes(((1, -1.1), (28, 0), (52, 0), (76, -1.1)))
     bad("it does not wait in the floor", "There is a keyframe", "They wait 1 second in", "They shoot up")
+    spikes(((1, -1.1), (12, -0.6), (25, -1.1), (28, 0), (52, 0), (76, -1.1)))
+    bad("a diamond in the wait", "They wait 1 second in")
     spikes(((1, -1.1), (25, -1.1), (28, 0), (52, -0.4), (76, -1.1)))
     bad("they sink too early", "They wait 1 second above")
     spikes(((1, -1.1), (25, -1.1), (37, 0), (52, 0), (76, -1.1)))
