@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import sculpting  # noqa: E402
 import studio  # noqa: E402
 
@@ -196,9 +197,26 @@ def prove_facts(lesson):
     ]
 
 
+def prove_panels(lesson):
+    """The Properties editor in the steps is what Blender has after them, and before Apply. Returns a summary line."""
+    arm_clay, _leg_clay = scene()
+
+    def arm(rings, on_cage=False):
+        def build():
+            if "Arm" in bpy.data.objects:
+                bpy.data.objects.remove(bpy.data.objects["Arm"])
+            obj = tube(ARM_RINGS[:rings], "Arm", arm_clay)
+            obj.modifiers[0].show_on_cage = on_cage
+            facts.click(obj)
+
+        return build
+
+    return panels.assert_panels(lesson, {"s3": arm(1), "s4": arm(2, on_cage=True), "s9": arm(len(ARM_RINGS), on_cage=True)})
+
+
 def starter():
     return list(scene())
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(700_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_panels(lesson)], {}, limits=(700_000, 0), near=0.02)
