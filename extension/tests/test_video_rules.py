@@ -124,15 +124,15 @@ class VideoRuleTests(unittest.TestCase):
         self.check("turntable_sees", name="Model", least=0.3)
 
     def test_nothing_that_turns(self):
-        self.turntable('The camera does not go round "Model". "Camera" has no parent, so nothing turns it', 'The camera does not go round "Model"')
+        self.turntable('The camera does not go around "Model". "Camera" has no parent, so nothing turns it', 'The camera does not go around "Model"')
 
     def test_a_camera_that_turns_on_its_own_spot(self):
         keys(self.camera, "rotation_euler", (1, (1.3, 0, 0)), (49, (1.3, 0, 2 * math.pi)))
-        self.turntable('The camera does not go round "Model"', 'The camera does not go round "Model"')
+        self.turntable('The camera does not go around "Model"', 'The camera does not go around "Model"')
 
     def test_half_a_turn(self):
         self.hang(0, 180)
-        self.turntable('The camera goes only 176° round "Model" from frame 1 to 48, needs 360°', "The camera jumps by 176° from frame 48 back to frame 1")
+        self.turntable('The camera goes only 176° around "Model" from frame 1 to 48, needs 360°', "The camera jumps by 176° from frame 48 back to frame 1")
 
     def test_there_and_back(self):
         self.hang()

@@ -202,9 +202,9 @@ def turntable_round(context, name: str) -> Result:
         camera = table.camera
         turned = camera.parent and _Mover(context, camera.parent).animation
         why = "" if turned or camera.parent else f'. "{camera.name}" has no parent, so nothing turns it'
-        return Fault(f'The camera does not go round "{name}"{why}', objects_at(camera))
+        return Fault(f'The camera does not go around "{name}"{why}', objects_at(camera))
     if min(abs(whole), 360) + 2.2 * abs(whole) / len(steps) < 360:
-        return Fault(f'The camera goes only {abs(whole):.0f}° round "{name}" from frame {table.start} to {table.end}, needs 360°', objects_at(table.camera.parent or table.camera))
+        return Fault(f'The camera goes only {abs(whole):.0f}° around "{name}" from frame {table.start} to {table.end}, needs 360°', objects_at(table.camera.parent or table.camera))
     if any(step * whole < 0 and abs(step) > 0.05 for step in steps):
         return Fault("The camera goes back for a part of the way", objects_at(table.camera.parent or table.camera))
     # Round a place beside the model it comes close and goes away again.
@@ -222,7 +222,7 @@ def turntable_even(context, name: str) -> Result:
     steps, back = _steps(table)
     mean = sum(steps) / len(steps)
     if abs(mean) < 0.05:
-        return Fault(f'The camera does not go round "{name}"', objects_at(table.camera))
+        return Fault(f'The camera does not go around "{name}"', objects_at(table.camera))
     turner = objects_at(table.camera.parent or table.camera)
     slow, fast = min(steps, key=lambda step: step / mean), max(steps, key=lambda step: step / mean)
     if slow / mean < 1 - UNEVEN or fast / mean > 1 + UNEVEN:
