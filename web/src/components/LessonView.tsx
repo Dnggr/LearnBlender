@@ -35,7 +35,7 @@ const NO_SPOTS: Hotspot[] = [];
  * A lesson, one screen at a time: the model, what to do now, Back and Next. The viewer is the same element on every
  * screen and in every window size, so it never starts again.
  */
-export default function LessonView({ lesson }: { lesson: Lesson }) {
+export default function LessonView({ lesson, nextId }: { lesson: Lesson; nextId?: string }) {
   const screens = useMemo(() => screensOf(lesson), [lesson]);
   /** the index of the screen on show, which is remembered */
   const [at, setAt] = useState(0);
@@ -276,6 +276,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             more={more}
             first={at === 0}
             last={at === screens.length - 1}
+            nextId={nextId}
             closesTo={part && (screen.kind === "step" ? `step ${screen.number}` : "the lesson")}
             onClose={closePart}
             // The second tap of a double tap is not for the screen that the first one brought.

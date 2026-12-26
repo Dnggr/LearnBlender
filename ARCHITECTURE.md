@@ -545,7 +545,7 @@ A lesson is a row of screens, one at a time: start, one per step, common mistake
 - The layout is only CSS. The picture is above the text, with the same share of the height on every screen. From 768 px (`md:`), and on a phone on its side (`beside:` in `globals.css`), it is beside the text.
 - When a part's animation ends, its last picture stays until the part is closed (`restFrame` in `timeline.ts`): the text is about that picture, and the step may have another object selected. The numbers are then those of that picture's shape, so a shape that only a part ends with has to be in the `models` of its own part and of every other that is true there. A test asks for at least one.
 - Only the steps have numbers on the model. A part keeps its number through the lesson. While an animation plays the numbers are hidden: not drawn, not tapped and not reached with Tab. A part opened from its number gives the focus to its text, and closing it gives the focus back to the number.
-- On the last screen the way out, All lessons, takes the place of Next.
+- On the last screen Next lesson takes the place of Next. In the last lesson of the course it is All lessons.
 - Next, Back and the way out ignore the second tap of a double tap: a press within half a second of the screen's arrival (`isSecondTap` in `flow.ts`). They also ignore Enter while it is held (`isHeldKey`), so key repeat does not run through the screens.
 - Under the picture a line says that the numbers can be tapped, until one was tapped in this browser (`web/src/lib/tapped.ts`). The line has its room on a step from the start, and its words come with the numbers, so the text under it does not move.
 

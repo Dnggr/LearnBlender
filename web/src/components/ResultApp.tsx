@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { lessonAfter } from "@/lib/allLessons";
 import { lessonNumber, type Lesson } from "@/lib/lessons";
 import { recordPass, type Recorded } from "@/lib/recordPass";
 import { adviceFor, decodeResult, judgeResult, type Verdict } from "@/lib/result";
+import { unbroken } from "@/lib/unbroken";
 import { Confetti, Icon } from "./ui";
 
 function savedMessage(saved: Recorded): string {
@@ -41,12 +43,17 @@ export default function ResultApp() {
             All {verdict.total} checks passed
           </p>
           {saved && <p className="mt-3 text-muted leading-relaxed">{savedMessage(saved)}</p>}
-          <BackLink lesson={verdict.lesson} />
-          {saved?.cards && (
-            <Link href="/review" className="btn btn-ghost mt-3 ml-3 px-6 py-3.5 text-base">
-              Review the cards
+          <div className="mt-8 flex flex-wrap gap-3">
+            <NextLink after={verdict.lesson} />
+            {saved?.cards && (
+              <Link href="/review" className="btn btn-ghost px-6 py-3.5 text-base">
+                Review the cards
+              </Link>
+            )}
+            <Link href={`/learn/${verdict.lesson.id}`} className="btn btn-ghost px-6 py-3.5 text-base">
+              Back to the lesson
             </Link>
-          )}
+          </div>
         </>
       );
     case "failed":
@@ -93,6 +100,17 @@ function LessonName({ lesson }: { lesson: Lesson }) {
     <p className="mb-2 text-sm text-muted">
       {lessonNumber(lesson)} {lesson.title}
     </p>
+  );
+}
+
+/** On to the lesson after the one that was passed. */
+function NextLink({ after }: { after: Lesson }) {
+  const next = lessonAfter(after.id);
+  return (
+    <Link href={next ? `/learn/${next.id}` : "/learn"} className="btn btn-primary px-6 py-3.5 text-base">
+      {next ? `Next lesson: ${unbroken(lessonNumber(next))}` : "All lessons"}
+      {next && <Icon.Next width={18} height={18} aria-hidden />}
+    </Link>
   );
 }
 

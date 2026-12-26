@@ -11,6 +11,8 @@ interface BottomBarProps {
   more: boolean;
   first: boolean;
   last: boolean;
+  /** the lesson after this one, for the last screen */
+  nextId?: string;
   /** While a part is open: where closing it goes, such as "step 6". Then that is the only button. */
   closesTo?: string;
   onClose(): void;
@@ -21,8 +23,8 @@ interface BottomBarProps {
   onLeave(event: MouseEvent): void;
 }
 
-/** Back and Next, always in the same place. The first screen only has Start, and the last one leads to the lessons. */
-export default function BottomBar({ ref, more, first, last, closesTo, onClose, onBack, onNext, onLeave }: BottomBarProps) {
+/** Back and Next, always in the same place. The first screen only has Start, and the last one leads to the next lesson. */
+export default function BottomBar({ ref, more, first, last, nextId, closesTo, onClose, onBack, onNext, onLeave }: BottomBarProps) {
   return (
     <nav
       ref={ref}
@@ -50,8 +52,9 @@ export default function BottomBar({ ref, more, first, last, closesTo, onClose, o
             </button>
           )}
           {last ? (
-            <Link data-forward href="/learn" onClick={onLeave} className={FORWARD}>
-              All lessons
+            <Link data-forward href={nextId ? `/learn/${nextId}` : "/learn"} onClick={onLeave} className={FORWARD}>
+              {nextId ? "Next lesson" : "All lessons"}
+              {nextId && <Icon.Next width={18} height={18} aria-hidden />}
             </Link>
           ) : (
             <button data-forward type="button" onClick={onNext} className={FORWARD}>

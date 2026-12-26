@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import LessonView from "@/components/LessonView";
-import { getLesson, LESSONS } from "@/lib/allLessons";
+import { getLesson, lessonAfter, LESSONS } from "@/lib/allLessons";
 
 export const generateStaticParams = () => LESSONS.map((l) => ({ lesson: l.id }));
 
@@ -26,5 +26,5 @@ export default function LessonPage({ params }: PageProps<"/learn/[lesson]">) {
 async function LessonFromParams({ params }: { params: Promise<{ lesson: string }> }) {
   const lesson = getLesson((await params).lesson);
   if (!lesson) notFound();
-  return <LessonView lesson={lesson} />;
+  return <LessonView key={lesson.id} lesson={lesson} nextId={lessonAfter(lesson.id)?.id} />;
 }

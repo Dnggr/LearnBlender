@@ -671,3 +671,4 @@ Tested:
 - Levels 5 and 6: no step has more than 60 words, and moves, values and poses are lists. 5-06, 5-07 and 6-07 have a few steps more, because some steps asked for two things. After a loop cut in level 5 the page shows vertex select with the new points selected, as Blender does.
 - In that window, real mouse clicks showed what a loop cut leaves selected, and the lessons have it right. One bug on the list was already fixed.
 - Levels 3 and 4: no step has more than 60 words, and the values of a lamp, a camera or a tab are a list. The steps that use the Material tab, the Render tab for baking and the Object tab show them. In 4-04 each lamp has two steps: first its place, then its light.
+- The last button of a lesson leads to the next lesson, and so does the main button after "Lesson passed". Both led back before.
