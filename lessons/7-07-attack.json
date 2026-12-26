@@ -91,7 +91,7 @@
     },
     {
       "id": "s7",
-      "text": "Three frames later, the sword hits. Go to frame 12. Press Numpad 3 to look from the side.\n- Click Foot IK.L. Press G, Y, -0.2 and Enter.\n- Click Hips. Press G, Y, -0.28 and Enter.\n- Click Foot IK.R. Press R, X, 20 and Enter.\n- Click Knee Pole.L. Press G, Y, -0.15 and Enter.\n- Click Look. Press G, Y, -0.2 and Enter.",
+      "text": "The sword hits. Go to frame 12 and press Numpad 3.\n- Click Foot IK.L. Press G, Y, -0.2 and Enter.\n- Click Hips. Press G, Y, -0.28 and Enter.\n- Click Foot IK.R. Press R, X, 20 and Enter.\n- Click Knee Pole.L. Press G, Y, -0.15 and Enter.\n- Click Look. Press G, Y, -0.2 and Enter.",
       "key": "G, Y",
       "menu": "Pose > Transform > Move",
       "model": "strike_legs",

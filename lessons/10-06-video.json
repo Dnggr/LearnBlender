@@ -35,7 +35,7 @@
     },
     {
       "id": "s3",
-      "text": "Save now. Press Ctrl + S, make a new folder for this lesson, and give the file the name turntable.blend. The video will go into the same folder later, and Blender must know where that is. Stuck? Lesson 1-05.",
+      "text": "Press Ctrl + S. At the top of the window, click the folder icon with the plus. Type turntable, press Enter and double-click the new folder. Give the file the name turntable.blend and save. The video goes into this folder later. Stuck? Lesson 1-05.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "room",

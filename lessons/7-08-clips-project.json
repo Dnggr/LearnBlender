@@ -36,7 +36,7 @@
     },
     {
       "id": "s2",
-      "text": "Set up each clip. Play it and stop it with Space over the viewport.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it from the first and last keyframe.",
+      "text": "Set up each clip. Play it and stop it with Space over the viewport.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender doesn't know how long a clip is, so you say it. Unity reads it from the first and last keyframe.",
       "key": "Space",
       "model": "guard",
       "mode": "object",

@@ -55122,7 +55122,7 @@
       },
       {
         "id": "s18",
-        "text": "Click a bone at another spot than before. Hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you hit the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
+        "text": "Click a bone away from the last spot. Shift + Click the body. Press Ctrl + Tab, choose Weight Paint and press Numpad 3.\n- Turn on Auto Normalize and X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you hit the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
         "key": "Ctrl + Tab",
         "model": "red",
         "mode": "weight",
@@ -61185,7 +61185,7 @@
       },
       {
         "id": "s7",
-        "text": "Three frames later, the sword hits. Go to frame 12. Press Numpad 3 to look from the side.\n- Click Foot IK.L. Press G, Y, -0.2 and Enter.\n- Click Hips. Press G, Y, -0.28 and Enter.\n- Click Foot IK.R. Press R, X, 20 and Enter.\n- Click Knee Pole.L. Press G, Y, -0.15 and Enter.\n- Click Look. Press G, Y, -0.2 and Enter.",
+        "text": "The sword hits. Go to frame 12 and press Numpad 3.\n- Click Foot IK.L. Press G, Y, -0.2 and Enter.\n- Click Hips. Press G, Y, -0.28 and Enter.\n- Click Foot IK.R. Press R, X, 20 and Enter.\n- Click Knee Pole.L. Press G, Y, -0.15 and Enter.\n- Click Look. Press G, Y, -0.2 and Enter.",
         "key": "G, Y",
         "menu": "Pose > Transform > Move",
         "model": "strike_legs",
@@ -61850,7 +61850,7 @@
       },
       {
         "id": "s2",
-        "text": "Set up each clip. Play it and stop it with Space over the viewport.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it from the first and last keyframe.",
+        "text": "Set up each clip. Play it and stop it with Space over the viewport.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender doesn't know how long a clip is, so you say it. Unity reads it from the first and last keyframe.",
         "key": "Space",
         "model": "guard",
         "mode": "object",
@@ -84895,7 +84895,7 @@
       },
       {
         "id": "s3",
-        "text": "Save now. Press Ctrl + S, make a new folder for this lesson, and give the file the name turntable.blend. The video will go into the same folder later, and Blender must know where that is. Stuck? Lesson 1-05.",
+        "text": "Press Ctrl + S. At the top of the window, click the folder icon with the plus. Type turntable, press Enter and double-click the new folder. Give the file the name turntable.blend and save. The video goes into this folder later. Stuck? Lesson 1-05.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "room",
