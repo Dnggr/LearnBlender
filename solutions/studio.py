@@ -261,8 +261,21 @@ def said(where: str, *words: str):
 
 
 def axes(what: str, numbers) -> str:
-    """How a step gives three numbers: "Location X to 2, Y to -2 and Z to 2.5"."""
+    """How a sentence gives three numbers: "Location X to 2, Y to -2 and Z to 2.5"."""
     return "{} X to {:g}, Y to {:g} and Z to {:g}".format(what, *numbers)
+
+
+def in_list(what: str, numbers) -> str:
+    """How a line of a list gives them: "Location: X 2, Y -2, Z 2.5"."""
+    return f"{what}: " + ", ".join(f"{axis} {number:g}" for axis, number in zip("XYZ", numbers))
+
+
+def listed(lesson: dict, key: str, *lines: str):
+    """Each of these must be a whole line of the list in this step."""
+    text = next(step["text"] for step in lesson["steps"] if step["id"] == key)
+    for line in lines:
+        if f"- {line}" not in text.split("\n"):
+            common.fail(f"the list in step {key} has no line: {line}")
 
 
 class Proofs(list):

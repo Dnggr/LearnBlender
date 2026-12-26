@@ -117,15 +117,21 @@ RENDERS = {
 
 def assert_text(lesson) -> str:
     """Every number of a lamp must stand in the steps, and those of the exercise in the last hint."""
-    text = " ".join(step["text"] for step in lesson["steps"])
+    text = {step["id"]: step["text"] for step in lesson["steps"]}
+    # The steps that place each lamp, turn it, make it bright, give it its size and its color.
+    steps = {"Key": ("s7", "s9", "s8", "s11", "s18"), "Fill": ("s13", "s13", "s14", "s14", "s19"), "Rim": ("s16", "s16", "s17", "s17", None)}
 
     for name, (location, rotation, power, size, temperature) in LAMPS.items():
-        studio.said(text, studio.axes("Location", location))
-        studio.said(text, studio.axes("Rotation", rotation))
-        studio.said(text, f"{power} W")
-        studio.said(text, f"{size:g} m")
+        placed, turned, bright, large, colored = steps[name]
+        studio.listed(lesson, placed, studio.in_list("Location", location))
+        studio.listed(lesson, turned, studio.in_list("Rotation", rotation))
+        if name == "Key":
+            studio.said(text[bright], f"Set Power to {power}.")
+            studio.said(text[large], f"Set Size back to {size:g} m.")
+        else:
+            studio.listed(lesson, bright, f"Power: {power} W", f"Size: {size:g} m")
         if temperature:
-            studio.said(text, f"set it to {temperature}")
+            studio.said(text[colored], f"Click {name} in the Outliner.", f"set it to {temperature}.")
         location, rotation, power, _size, temperature = NIGHT[name]
         studio.said(lesson["hints"][2], f"{name}: Location X {location[0]:g}, Rotation Z {rotation[2]}.")
         studio.said(lesson["hints"][2], f"{power} W")
