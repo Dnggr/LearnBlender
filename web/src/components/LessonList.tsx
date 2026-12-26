@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { countPassed, groupByLevel, nextLesson } from "@/lib/course";
 import type { LessonRow } from "@/lib/lessons";
+import { matches } from "@/lib/search";
 import { Icon } from "./ui";
+import SearchField from "./SearchField";
 import { usePassed } from "./usePassed";
 
 /**
@@ -12,15 +15,23 @@ import { usePassed } from "./usePassed";
  */
 export default function LessonList({ lessons }: { lessons: LessonRow[] }) {
   const passed = usePassed();
+  const [typed, setTyped] = useState("");
   const nextId = passed && nextLesson(lessons, passed)?.id;
+
+  const levels = groupByLevel(lessons)
+    .map((level) => ({ ...level, shown: level.lessons.filter((lesson) => matches(typed, `${level.name} ${lesson.number} ${lesson.title} ${lesson.about}`)) }))
+    .filter((level) => !typed.trim() || level.shown.length > 0);
+  const count = levels.reduce((sum, level) => sum + level.shown.length, 0);
 
   return (
     <>
       <p className="mt-2 text-sm text-muted">
         {passed ? `${countPassed(lessons, passed)} of ${lessons.length} ${lessons.length === 1 ? "lesson" : "lessons"} passed` : "Reading your progress…"}
       </p>
-      <ol className="mt-6 grid gap-0.5">
-        {groupByLevel(lessons).map((level) => {
+      <SearchField label="Search for a lesson, such as &quot;bevel&quot; or &quot;walk&quot;" value={typed} onChange={setTyped} found={`${count} ${count === 1 ? "lesson" : "lessons"} found`} />
+      {typed.trim() && count === 0 && <p className="mt-6">No lesson found. Try another word.</p>}
+      <ol className="mt-4 grid gap-0.5">
+        {levels.map((level) => {
           const empty = level.lessons.length === 0;
           return (
             <li key={level.number} className="rounded-md bg-card">
@@ -46,7 +57,7 @@ export default function LessonList({ lessons }: { lessons: LessonRow[] }) {
               </div>
               {!empty && (
                 <ol className="p-1">
-                  {level.lessons.map((lesson) => (
+                  {level.shown.map((lesson) => (
                     <li key={lesson.id}>
                       <Row lesson={lesson} state={!passed ? "unknown" : passed.has(lesson.id) ? "passed" : lesson.id === nextId ? "next" : "open"} />
                     </li>

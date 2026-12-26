@@ -11,5 +11,8 @@ export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) =>
 
 export const LESSON_ROWS: LessonRow[] = LESSONS.map((l) => ({ id: l.id, level: l.level, order: l.order, number: lessonNumber(l), title: l.title, cards: l.cards.length }));
 
+/** The same with words to find each lesson by. */
+export const LESSON_ROWS_WITH_WORDS: LessonRow[] = LESSONS.map((l, i) => ({ ...LESSON_ROWS[i], about: `${l.why} ${l.goal.caption}` }));
+
 /** The lesson that follows this one in the course, passed or not. None after the last. */
 export const lessonAfter = (id: string): Lesson | undefined => LESSONS[LESSONS.findIndex((l) => l.id === id) + 1];

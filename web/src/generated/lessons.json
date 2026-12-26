@@ -1228,7 +1228,7 @@
       },
       {
         "id": "s10",
-        "text": "Press Ctrl + Z. The crate is back on the grid. Ctrl + Z takes back the last thing you did, and each press goes one thing further back. It works for nearly everything in Blender. So you can try without fear.",
+        "text": "Press Ctrl + Z. The crate is back on the grid. Ctrl + Z takes back the last thing you did, and each press goes one thing further back. Too far? Shift + Ctrl + Z goes forward again. It works for nearly everything in Blender. So you can try without fear.",
         "key": "Ctrl + Z",
         "menu": "Edit > Undo",
         "model": "start",

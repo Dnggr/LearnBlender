@@ -34,6 +34,15 @@ const LINKS: { href: string; label: string; icon: (p: IconProps) => React.ReactN
     ),
   },
   {
+    href: "/keys",
+    label: "Keys",
+    icon: (p) => (
+      <svg viewBox="0 0 24 24" {...stroke} {...p}>
+        <path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1ZM7 10h.01M12 10h.01M17 10h.01M8 14h8" />
+      </svg>
+    ),
+  },
+  {
     href: "/extension",
     label: "Extension",
     icon: (p) => (
@@ -89,7 +98,7 @@ export default function SiteNav({ active, children, tabs = true }: { active?: st
           aria-label="Main"
           className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-gap bg-head pb-[env(safe-area-inset-bottom)] md:hidden"
         >
-          <ul className="grid grid-cols-5">
+          <ul className="grid grid-cols-6">
             {LINKS.map((l) => {
               const on = l.href === active;
               return (

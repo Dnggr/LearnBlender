@@ -525,6 +525,12 @@ The solution script proves that each shape draws exactly the faces Blender build
 - `usePassed.ts` reads the passed lessons in the browser. Until then no row says whether it is passed.
 - The page gets `LESSON_ROWS` from `lessons.ts`, only what a row shows, so the full lessons are not sent for it.
 
+The search field above the list (`SearchField.tsx`, `web/src/lib/search.ts`) finds a lesson by its number, title, level, "why" and goal. Those last two go only to this page (`LESSON_ROWS_WITH_WORDS`).
+
+## The Keys page
+
+`/keys` lists the keys that come back in many lessons, with the lesson that teaches each one. The list is `web/src/lib/keyList.ts`, written by hand. Its test opens the lesson and looks for the key, so a key can't point to a lesson that no longer has it. Add a key there when a lesson teaches one that the learner will need again.
+
 ## The free resources page
 
 `/resources` lists free things on other sites. It is static: the entries are in `web/src/lib/resources.ts`, in the groups of `RESOURCE_GROUPS`, and the page only draws them.

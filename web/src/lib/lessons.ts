@@ -389,6 +389,8 @@ export interface LessonRow {
   order: number;
   number: string;
   title: string;
+  /** more words to find it by, only on the page with the search */
+  about?: string;
   /** how many review cards it has */
   cards: number;
 }
