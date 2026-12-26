@@ -4,14 +4,17 @@ import os
 from array import array
 
 import bpy
+import numpy
 from mathutils import Vector
 
 from . import rules
 from .places import Fault, mesh_at, objects_at
 from .rules import OK, Result
 
-# How far apart two tones must be in red, green or blue, from 0 to 1. Closer, they look like one from some steps away.
+# How far apart two tones must be in red, green or blue as the screen shows them, from 0 to 1. Closer, they look like one from some steps away.
 APART = 0.1
+# In the dark an eye tells smaller steps apart, down to this one. A part is dark when its brightest tone is below BRIGHT.
+APART_DARK, BRIGHT = 0.05, 0.8
 
 
 def one_painted_material(context, name: str) -> Result:
@@ -78,7 +81,8 @@ def painted_parts(context, name: str, parts: list[dict], share: float = 0.004) -
             faces = [face for face in bm.faces if _in_box(face.calc_center_median(), wanted["low"], wanted["high"])]
             if not faces:
                 return False, f'"{name}" is another model: it has nothing in the place of {wanted["part"].lower()}'
-            shares = rules._color_shares(rules._colors_on(read, _Some(bm, faces), uvs), APART)
+            colors = rules._colors_on(read, _Some(bm, faces), uvs)
+            shares = rules._color_shares(colors, _apart(colors))
             tones = sum(one >= share for one in shares)
             if tones < wanted["tones"]:
                 has = "only one color" if tones < 2 else f"only {tones} tones, needs {wanted['tones']}"
@@ -100,6 +104,12 @@ def no_bare_paint(context, name: str, at_most: float = 0.01) -> Result:
         if bare > at_most:
             return False, f'{max(bare, 0.01):.0%} of "{name}" has no paint yet: it is plain black'
         return OK
+
+
+def _apart(colors) -> float:
+    """How far apart two tones of a part must be. The same paint at half the brightness has as many tones as before."""
+    brightest = float(numpy.quantile(colors.max(axis=1), 0.98))
+    return min(APART, max(APART_DARK, APART * brightest / BRIGHT))
 
 
 class _Read:

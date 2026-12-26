@@ -92,6 +92,18 @@ class PaintedPartsTests(FighterCase):
         self.new((slice(40, 48), ALL, (40, 90, 150)))
         self.fails(self.parts((TOP, 2)), "only one color")
 
+    def test_a_gloomy_fighter(self):
+        """Dark trousers with darker folds: 0.075 apart, which an eye sees well in the dark."""
+        everything = (ALL, ALL, (27, 34, 47))
+        self.new(everything, (slice(40, 48), ALL, (13, 17, 28)))
+        self.assertEqual(self.parts((TOP, 2)), OK)
+        self.new(everything, (slice(40, 48), ALL, (22, 28, 39)), name="Too close")
+        self.fails(self.parts((TOP, 2)), "only one color")
+
+    def test_the_same_step_between_light_tones_is_too_small(self):
+        self.new((ALL, ALL, (215, 154, 110)), (slice(40, 48), ALL, (197, 136, 92)))
+        self.fails(self.parts((TOP, 2)), "only one color")
+
     def test_a_dot(self):
         self.new((slice(40, 42), slice(0, 2), GOLD))
         self.fails(self.parts((TOP, 2)), "only one color")
