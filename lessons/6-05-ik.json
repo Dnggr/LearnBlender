@@ -69,7 +69,7 @@
     },
     {
       "id": "s7",
-      "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg. Then drag with the middle mouse button to see the foot from the side.",
+      "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg.\nThen drag with the middle mouse button to see the foot from the side.",
       "key": "Alt + P",
       "menu": "Armature > Parent > Clear",
       "model": "copied",
@@ -78,7 +78,7 @@
     },
     {
       "id": "s8",
-      "text": "In the Properties editor, open the Bone tab. Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click. Turn off Deform, as with Look in lesson 6-04.",
+      "text": "In the Properties editor, open the Bone tab:\n- Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click.\n- Turn off Deform, as with Look in lesson 6-04.",
       "model": "control",
       "mode": "edit",
       "select": ["foot_ik_l"],
@@ -128,7 +128,7 @@
     },
     {
       "id": "s12",
-      "text": "Press Alt + P and choose Clear Parent. Press G, then Y, type -0.4 and press Enter. The whole bone floats in front of the knee now.",
+      "text": "Set the handle free and move it away:\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.4 and Enter.\nThe whole bone floats in front of the knee now.",
       "key": "Alt + P",
       "menu": "Armature > Parent > Clear",
       "model": "pole",
@@ -167,7 +167,7 @@
     },
     {
       "id": "s15",
-      "text": "Click the tip of Foot IK.L, then hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. You see no change yet, because the handle is still at the foot.",
+      "text": "Click the tip of Foot IK.L, then hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics.\nYou see no change yet, because the handle is still at the foot.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "pole",
@@ -176,7 +176,7 @@
     },
     {
       "id": "s16",
-      "text": "Press Numpad 3 and click only Foot IK.L. Press G, then Z, type 0.3 and press Enter. Press G, then Y, type -0.25 and press Enter. The whole body leans over to help the foot!",
+      "text": "Press Numpad 3 and click only Foot IK.L. Then lift it:\n- Press G, Z, 0.3 and Enter.\n- Press G, Y, -0.25 and Enter.\nThe whole body leans over to help the foot!",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "bent",
@@ -186,7 +186,7 @@
     },
     {
       "id": "s17",
-      "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0, and 0 means: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg. The body stands again. But now the knee bends to the back. A leg has two ways to reach a point, and Blender took the wrong one.",
+      "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg.\nThe body stands again. But now the knee bends to the back.",
       "model": "lifted",
       "mode": "pose",
       "select": ["lower_leg_l"],
@@ -206,7 +206,7 @@
     },
     {
       "id": "s18",
-      "text": "So you tell it where the knee is. In the same panel, set Pole Target to Rig, and Bone below it to Knee Pole.L. Press Numpad 1: the knee has jumped to the side. It points to the pole, but with the wrong side of the bone.",
+      "text": "A leg has two ways to reach a point, and Blender took the wrong one. So you tell it where the knee is. In the same panel:\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\nPress Numpad 1: the knee has jumped to the side.",
       "model": "side",
       "mode": "pose",
       "select": ["lower_leg_l"],
@@ -228,7 +228,7 @@
     },
     {
       "id": "s19",
-      "text": "Press Numpad 3 and set Pole Angle to -90. Now the knee looks to the pole and bends to the front. For other rigs, try 0, 90, -90 and 180: one of them is right.",
+      "text": "The knee points to the pole, but with the wrong side of the bone. Press Numpad 3 and set Pole Angle to -90. Now it bends to the front.\nFor other rigs, try 0, 90, -90 and 180: one of them is right.",
       "model": "poled",
       "mode": "pose",
       "select": ["lower_leg_l"],
@@ -260,7 +260,7 @@
     },
     {
       "id": "s21",
-      "text": "The foot still tips with the shin. It should do what the handle does. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Target and Owner stay in World Space here, because both bones lie in the same direction. The sole is level now.",
+      "text": "The foot still tips with the shin. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "flat",
