@@ -110,7 +110,7 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
         added = _added_message(names, target.objects)
         covering = _overlapping_meshes(context, target.objects)
         if covering:
-            self.report({"WARNING"}, f"{added}, {_covered_message(covering)}")
+            self.report({"WARNING"}, f"{added}, {_covered_message(covering, len(names) > 1)}")
         else:
             self.report({"INFO"}, added)
         return {"FINISHED"}
@@ -130,10 +130,10 @@ def _added_message(names: list[str], objects) -> str:
     return "Added " + ", ".join(parts)
 
 
-def _covered_message(covering: list[str]) -> str:
+def _covered_message(covering: list[str], many: bool) -> str:
     names = " or ".join(f'"{name}"' for name in covering)
     return (
-        f"but it may be hidden inside {names}. To delete an object you don't need, "
+        f"but {'one' if many else 'it'} may be hidden inside {names}. To delete an object you don't need, "
         "click it in the viewport and press Delete"
     )
 

@@ -784,6 +784,15 @@ class ViewportTests(ShowMeCase):
         self.assertLess((view().view_location - bpy.data.objects[NAME].location).length, 0.1)
         self.assertLess(view().view_distance, 10)
 
+    def test_an_object_does_not_fill_the_view(self):
+        """What is wrong with its place, such as a gap, is beside it."""
+        with in_viewport("UI"):
+            self.press({"rule": "box_size", "name": NAME, "size": [9, 9, 9]})
+        shown = view().view_distance
+        with in_viewport():
+            bpy.ops.view3d.view_selected()
+        self.assertGreater(shown, 2 * view().view_distance)
+
     def test_a_face_underneath_is_seen_from_its_side(self):
         obj = bpy.data.objects[NAME]
         bm = bmesh.new()
