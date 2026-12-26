@@ -9,6 +9,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -140,6 +141,8 @@ def prove_checks(lesson):
     good("the pumpkin of the picture")
     pumpkin(changed(at17=(1, 1, 0.8), at31=None))
     good("a lower hop that does not swing at the end")
+    pumpkin().data.transform(Matrix.Translation((0, 0, -0.4)))
+    bad("the origin in the middle", "Its origin")
     pumpkin(sharp=False)
     bad("the soft curves of Blender", "It leaves the floor fast")
     pumpkin(changed(at7=REST))

@@ -254,7 +254,7 @@ class RuleTests(unittest.TestCase):
         scenes.make_table(scale=(1, 0, 1))
         self.assertEqual(
             rules.scale_applied(bpy.context, NAME),
-            (False, f'"{NAME}" is scaled to nothing. In Object Mode, press Alt + S to get its size back'),
+            (False, f'The scale of "{NAME}" is 0, so it has no size. Press Alt + S in Object Mode'),
         )
 
     def test_scale_message_shows_a_small_difference(self):

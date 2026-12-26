@@ -141,6 +141,10 @@ class AnimationRuleTests(unittest.TestCase):
         spin = {"object": NAME, "frames": [1, 49], "turns": 1}
         key(obj, 1, location=(0, 0, 0))
         self.check("spins_evenly", '"Platform" has no Rotation keyframes', **spin)
+        obj.rotation_mode = "QUATERNION"
+        obj.keyframe_insert("rotation_quaternion", frame=1)
+        self.check("spins_evenly", 'The keyframes of "Platform" are in the mode Quaternion, which knows no full turns. Set the mode under Rotation in the Item tab to XYZ Euler and set them again', **spin)
+        obj.rotation_mode = "XYZ"
         key(obj, 1, rotation_euler=(0, 0, 0))
         key(obj, 49, rotation_euler=(0, -2 * math.pi, 0))
         self.check("spins_evenly", "It turns faster in one place and slower in another", **spin)

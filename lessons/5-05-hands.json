@@ -403,7 +403,7 @@
       "fix": "That is Subdivision Surface with too few rings. Add a loop cut near each joint, or use only one level with Ctrl + 1."
     }
   ],
-  "exercise": "Now make a glove for the dwarf from the blockout. Start with a new file. It has only three fingers and a thumb, and all of them are thick. Many cartoon and game characters have hands like this, because they read well from far away. The glove is 1.4 to 2.2 m high, so ten times too large, as in the steps. It stands upright with the fingers up. Each finger has two joints, and one finger is the longest. The thumb stands off at the side. All of it is one closed mesh with the name Glove.",
+  "exercise": "Now make a glove for the dwarf from the blockout. Start with a new file. It has only three fingers and a thumb, and all of them are thick. Many cartoon and game characters have hands like this, because they read well from far away. The glove is 1.4 to 2.2 m high, so ten times too large, as in the steps. It stands upright with the fingers up, and with Numpad 1 you see them side by side. Each finger has two joints, and one finger is the longest. The thumb stands off at the side. All of it is one closed mesh with the name Glove.",
   "exerciseModel": "glove",
   "checks": [
     {

@@ -88,7 +88,7 @@ def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
             return OK
         if min(abs(axis) for axis in obj.scale) < 0.0005:
             # Applying this would leave the mesh flat for good.
-            return False, f'"{name}" is scaled to nothing. In Object Mode, press Alt + S to get its size back'
+            return False, f'The scale of "{name}" is 0, so it has no size. Press Alt + S in Object Mode'
         x, y, z = obj.scale
         return False, (
             f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl + A > Scale"
@@ -1073,7 +1073,9 @@ def stands_free(context, name: str) -> Result:
 _NOT_COUNTED = {"CAMERA", "LIGHT"}
 
 
-_ONLY_SHADING = {"WEIGHTED_NORMAL", "NORMAL_EDIT"}
+def only_shades(modifier) -> bool:
+    """Whether a modifier changes only the shading, as the one that Shade Auto Smooth adds."""
+    return modifier.type in ("WEIGHTED_NORMAL", "NORMAL_EDIT") or modifier.name.startswith("Smooth by Angle")
 
 
 def _shown_with_more(context, obj) -> bool:
@@ -1115,8 +1117,7 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
     ]
     changed = next((obj for obj in kept if plain and _shown_with_more(context, obj)), None)
     if not extra and changed:
-        shape = [modifier for modifier in changed.modifiers if modifier.type not in _ONLY_SHADING] or changed.modifiers
-        culprit = next((modifier for modifier in shape if not modifier.name.startswith("Smooth by Angle")), shape[0])
+        culprit = next((modifier for modifier in changed.modifiers if not only_shades(modifier)), changed.modifiers[0])
         return False, (
             f'"{changed.name}" has a modifier, {culprit.name}, which can add more shapes. '
             "Click the object, open the Modifiers tab with the wrench icon and click the X on the modifier"
@@ -5351,8 +5352,11 @@ def _lit(context, light: str, on: str) -> tuple:
     problem = no_light(context, light) or not_a_mesh(context, on)
     if problem:
         return None, None, 0.0, problem
+    lamp = context.scene.objects[light]
+    if lamp.data.type in ("AREA", "SPOT") and _shines_to(lamp).length < 0.5:
+        return None, None, 0.0, f'The scale of "{light}" is 0, so it points nowhere. Press Alt + S in Object Mode'
     middle, reach = _middle_of(context.scene.objects[on])
-    return context.scene.objects[light], middle, reach, ""
+    return lamp, middle, reach, ""
 
 
 def _middle_of(obj) -> tuple[Vector, float]:
@@ -5602,8 +5606,11 @@ def _on_picture(context, camera, obj) -> tuple[Vector, Vector] | None:
     depth = -corners[0].z
     to_camera = camera.matrix_world.normalized().inverted() @ obj.matrix_world
     points = []
-    for vert in obj.data.vertices if obj.type == "MESH" and obj.mode != "EDIT" else [_Corner(Vector(co)) for co in obj.bound_box]:
-        place = to_camera @ vert.co
+    # As it is shown, also in Edit Mode and with a Mirror that is not applied.
+    with _open_shown(context, obj.name) as (_obj, bm, failure):
+        places = [vert.co.copy() for vert in bm.verts] if not failure else [Vector(co) for co in obj.bound_box]
+    for co in places:
+        place = to_camera @ co
         if place.z >= -1e-4:
             return None
         scale = depth / -place.z if camera.data.type == "PERSP" else 1.0
@@ -5613,10 +5620,6 @@ def _on_picture(context, camera, obj) -> tuple[Vector, Vector] | None:
     first = Vector(min(point[axis] for point in points) for axis in range(2))
     last = Vector(max(point[axis] for point in points) for axis in range(2))
     return first, last - first
-
-
-class _Corner(NamedTuple):
-    co: Vector
 
 
 def camera_frames(context, name: str, fills: list[float], off_center: float = 0.15) -> Result:
@@ -5668,7 +5671,10 @@ def camera_raised(context, name: str, at_least: float, at_most: float) -> Result
 
 
 def camera_focus(context, name: str, f_stop: float) -> Result:
-    """Depth of Field must be on and sharp at the object, with an F-Stop of at most `f_stop`."""
+    """Depth of Field must be on and sharp at the object, with an F-Stop of at most `f_stop`.
+
+    It may focus on another object that is as far away, such as an empty in the middle of this one.
+    """
     camera, problem = _active_camera(context)
     problem = problem or not_a_mesh(context, name)
     if problem:
@@ -5677,11 +5683,14 @@ def camera_focus(context, name: str, f_stop: float) -> Result:
     if not focus.use_dof:
         return False, "Depth of Field is off, so everything is sharp"
     middle, reach = _middle_of(context.scene.objects[name])
+    to_camera = camera.matrix_world.normalized().inverted()
+    ahead = -(to_camera @ middle).z
     if focus.focus_object is not None:
-        if focus.focus_object != context.scene.objects[name]:
+        # An empty that stands in the object is as good as the object itself.
+        sharp = -(to_camera @ focus.focus_object.matrix_world.translation).z
+        if focus.focus_object != context.scene.objects[name] and abs(sharp - ahead) > reach:
             return False, f'The camera focuses on "{focus.focus_object.name}", not on "{name}"'
     else:
-        ahead = (camera.matrix_world.normalized().inverted() @ middle).z * -1
         if abs(focus.focus_distance - ahead) > reach:
             return False, f'The camera is sharp at {_number(focus.focus_distance)} m, and "{name}" is {ahead:.1f} m away'
     if focus.aperture_fstop > f_stop + 0.005:
@@ -5751,7 +5760,11 @@ def picture_saved(context, width: int, height: int, transparent: bool = False) -
         return False, _NEVER_SAVED
     folder = os.path.dirname(path)
     others = []
-    for file in sorted(os.listdir(folder)):
+    try:
+        files = sorted(os.listdir(folder))
+    except OSError:
+        return False, f'The folder "{os.path.basename(folder) or folder}" of this file is not there any more. Save the file again'
+    for file in files:
         size = _png_size(os.path.join(folder, file)) if file.casefold().endswith(".png") else None
         if size is None:
             continue
@@ -5831,13 +5844,19 @@ def camera_clear(context, name: str) -> Result:
     return False, f'"{max(covered, key=covered.get)}" is in front of "{name}" as the camera sees it'
 
 
-def hidden_in_render(context, name: str) -> Result:
-    """The object must be there, and must not come out in a render."""
+def hidden_in_render(context, name: str, or_gone: bool = False) -> Result:
+    """The object must be there, and must not come out in a render. With `or_gone` it may also be deleted.
+
+    An object that the camera does not see, or that cuts a hole in the picture, does not come out either: Camera
+    and Holdout, in the panel Visibility of its Object tab.
+    """
+    if or_gone and name not in context.scene.objects:
+        return OK
     problem = not_a_mesh(context, name)
     if problem:
         return False, problem
     obj = context.scene.objects[name]
-    if obj.hide_render or any(line.collection.hide_render for line in _lines_of(context, obj)):
+    if obj.hide_render or not obj.visible_camera or obj.is_holdout or any(line.collection.hide_render for line in _lines_of(context, obj)):
         return OK
     return False, f'"{name}" comes out in the render'
 
@@ -6007,6 +6026,17 @@ def even_faces(context, name: str, size: float) -> Result:
 RULES |= {"even_faces": even_faces}
 
 
+def _side_by_side(cuts: list, way: Vector, gap: float) -> list:
+    """Where the pieces of a level cut begin and end along `way`. Pieces that are less than `gap` apart are one."""
+    parts = []
+    for start, end in sorted((min(along), max(along)) for along in ([point.dot(way) for point in cut] for cut in cuts)):
+        if parts and start <= parts[-1][1] + gap:
+            parts[-1][1] = max(parts[-1][1], end)
+        else:
+            parts.append([start, end])
+    return parts
+
+
 def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, at_most: float = 10.0) -> Result:
     """Cut level at `up`, a share of its height, the object must be `count` parts side by side, seen from the front.
 
@@ -6017,7 +6047,7 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
         if failure:
             return failure
         points = {vert: obj.matrix_world @ vert.co for vert in bm.verts}
-        spans = []
+        cuts = []
         lowest, highest = (pick(point.z for point in points.values()) for pick in (min, max))
         height = highest - lowest
         if height < 1e-6:
@@ -6026,17 +6056,15 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
         level = lowest + (up + 1e-5) * height
         for face in bm.faces:
             corners = [points[vert] for vert in face.verts]
-            cuts = [a.x + (b.x - a.x) * (level - a.z) / (b.z - a.z) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)]
-            if cuts:
-                spans.append((min(cuts), max(cuts)))
-    parts = []
-    for start, end in sorted(spans):
-        if parts and start <= parts[-1][1] + 0.005 * height:
-            parts[-1][1] = max(parts[-1][1], end)
-        else:
-            parts.append([start, end])
+            cut = [a.lerp(b, (level - a.z) / (b.z - a.z)) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)]
+            if cut:
+                cuts.append(cut)
+    parts = _side_by_side(cuts, Vector((1, 0, 0)), 0.005 * height)
     where = f"At {100 * up:.0f}% of its height"
     if len(parts) != count:
+        ways = [Vector((math.cos(turn), math.sin(turn), 0)) for turn in (math.radians(15 * step) for step in range(1, 12))]
+        if len(parts) < count and any(len(_side_by_side(cuts, way, 0.005 * height)) == count for way in ways):
+            return False, f'"{name}" does not look to the front, so from there its parts hide each other. Press Numpad 1, then R and Z, and turn it until it looks at you'
         return False, f"{where} it has {len(parts)} part{'' if len(parts) == 1 else 's'} side by side, needs {count}"
     widest = max(end - start for start, end in parts) / height
     if at_least - 0.002 <= widest <= at_most + 0.002:

@@ -324,7 +324,10 @@ class RigRuleTests(unittest.TestCase):
         _obj, body = self.bound()
         self.check("only_modifiers", name="Body", types=["ARMATURE"])
         body.modifiers.new("Mirror", "MIRROR")
+        body.modifiers.new("Smooth by Angle", "WEIGHTED_NORMAL")
         self.check("only_modifiers", '"Body" still has "Mirror"', name="Body", types=["ARMATURE"])
+        body.modifiers.remove(body.modifiers["Mirror"])
+        self.check("only_modifiers", name="Body", types=["ARMATURE"])
 
     def test_bones_per_point_and_sums(self):
         _obj, body = self.bound()
@@ -452,6 +455,18 @@ class RigRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("bone_moved", '"Hips" is moved by 0.00 m', **down)
 
+    def test_one_in_front_of_the_other(self):
+        obj = rig()
+        feet = {"rig": RIG, "bones": ["Leg.L", "Leg.R"], "least": 0.2}
+        self.check("bones_front_back", '"Leg.L" and "Leg.R" are 0.00 m apart from front to back, needs 0.2 m or more', **feet)
+        for bone, way, wrong in (("Leg.L", 1, None), ("Leg.R", -1, None), ("Leg.R", 1, '"Leg.L" and "Leg.R" are 0.00 m apart')):
+            pose = obj.pose.bones[bone]
+            pose.matrix = Matrix.Translation((0, 0.3 * way, 0)) @ pose.bone.matrix_local
+            bpy.context.view_layer.update()
+            self.check("bones_front_back", wrong, **feet)
+        obj.data.pose_position = "REST"
+        self.check("bones_front_back", '"Rig" shows its rest position', **feet)
+
     def test_joints(self):
         obj = rig()
         places = {name: list(obj.data.bones[name].head_local) for name in ("Hips", "Leg.L")}
@@ -541,6 +556,8 @@ class RigRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("bones_posed", rig=RIG, count=1)
         self.check("bones_posed", "1 bone is turned by 10 degrees or more, needs 2", rig=RIG, count=2)
+        self.check("bones_posed", rig=RIG, count=1, bones=["Leg.L"])
+        self.check("bones_posed", '"Leg.R" is not turned by 10 degrees or more', rig=RIG, count=1, bones=["Leg.L", "Leg.R"])
         obj.data.pose_position = "REST"
         self.check("bones_posed", '"Rig" shows its rest position', rig=RIG, count=1)
 

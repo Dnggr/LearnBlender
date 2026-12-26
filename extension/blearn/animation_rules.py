@@ -210,6 +210,8 @@ def spins_evenly(context, object: str, frames: list[int], turns: float, action: 
         return problem
     first, last = frames
     curves = [curve for axis in AXES if (curve := animation.curve("rotation_euler", axis))]
+    if not curves and any(curve.data_path == "rotation_quaternion" for curve in animation.of(None)):
+        return False, f'The keyframes of "{object}" are in the mode Quaternion, which knows no full turns. Set the mode under Rotation in the Item tab to XYZ Euler and set them again'
     if not curves:
         return False, f'"{object}" has no Rotation keyframes'
     curve = max(curves, key=lambda curve: abs(curve.evaluate(last) - curve.evaluate(first)))

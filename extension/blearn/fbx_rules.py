@@ -216,12 +216,17 @@ def fbx_clips(context, file: str, rig: str, actions: list[str]) -> Result:
     if others:
         return False, f'"{file}" has {_listed(others)} too'
     render = context.scene.render
+    lengths = {}
     for name in actions:
         action = context.blend_data.actions.get(name)
         if action is None:
             return False, f'There is no action named "{name}" in this file'
-        frames = action.frame_range[1] - action.frame_range[0]
-        there = clips[name] * render.fps / render.fps_base
+        lengths[name] = action.frame_range[1] - action.frame_range[0], clips[name] * render.fps / render.fps_base
+    shares = [there / frames for frames, there in lengths.values() if frames > 0]
+    if len(shares) > 1 and abs(shares[0] - 1) > 0.02 and max(shares) - min(shares) < 0.02 * shares[0]:
+        slower = "slower" if shares[0] > 1 else "faster"
+        return False, f'All clips are {slower} in "{file}" than now. Frame Rate was changed after the export. Export it again'
+    for name, (frames, there) in lengths.items():
         if abs(frames - there) > 0.5:
             return False, f'"{name}" is {round(there) + 1} frames long in "{file}", and {round(frames) + 1} now. Export it again'
     return OK
@@ -248,6 +253,16 @@ def pivot_below(context, name: str, tolerance: float = 0.02) -> Result:
         if abs(middle) > max(tolerance * big, 0.05 * size[axis]):
             return False, f'The origin of "{name}" is {abs(middle):.2f} m from its middle along {side}'
     return OK
+
+
+def origin_below(context, name: str, tolerance: float = 0.03) -> Result:
+    """The origin is as high as the lowest point of the object, so that scaling keeps it on the floor. Where the object is does not matter."""
+    low, high, problem = _box(context, name)
+    if problem:
+        return problem
+    if abs(low.z) <= tolerance * (high.z - low.z):
+        return OK
+    return False, f'The origin of "{name}" is {abs(low.z):.2f} m {"above" if low.z < 0 else "below"} its underside'
 
 
 def looks_front(context, name: str, material: str) -> Result:
@@ -279,6 +294,7 @@ FBX_RULES = {
     "fbx_bones": fbx_bones,
     "fbx_clips": fbx_clips,
     "pivot_below": pivot_below,
+    "origin_below": origin_below,
     "looks_front": looks_front,
 }
 rules.RULES |= FBX_RULES
