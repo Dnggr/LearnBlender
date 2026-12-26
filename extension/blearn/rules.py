@@ -5641,6 +5641,14 @@ def _light_reaching(obj, middle: Vector) -> float:
     return power / (4 * math.pi**2 * way.length_squared)
 
 
+def _points_past(obj, middle: Vector) -> float:
+    """How many degrees a lamp that shines one way points past a place. A point light and a sun never do."""
+    way = middle - obj.matrix_world.translation
+    if obj.data.type not in ("AREA", "SPOT") or way.length < 1e-4:
+        return 0.0
+    return math.degrees(_shines_to(obj).angle(way))
+
+
 def light_bright(context, light: str, on: str, at_least: float, at_most: float) -> Result:
     """What reaches the object from the light must be neither too little nor too much. See `_light_reaching`."""
     obj, middle, _reach, problem = _lit(context, light, on)
@@ -5649,6 +5657,9 @@ def light_bright(context, light: str, on: str, at_least: float, at_most: float) 
     found = _light_reaching(obj, middle)
     if at_least * 0.99 <= found <= at_most * 1.01:
         return OK
+    past = _points_past(obj, middle)
+    if found < at_least and past > 45:
+        return False, f'"{light}" points {past:.0f} degrees past the middle of "{on}", so little of its light gets there. Turn it first'
     if found <= 0:
         return False, f'No light of "{light}" reaches "{on}"'
     needs = "Strength" if obj.data.type == "SUN" else "At this distance, Power"
@@ -6264,7 +6275,7 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
                 there.append(face)
         place = mesh_at(obj, bm, there, shown=True)
     parts = _side_by_side(cuts, Vector((1, 0, 0)), 0.005 * height)
-    where = f"At {100 * up:.0f}% of its height"
+    where = "Just above the floor" if up < 0.06 else f"At {100 * up:.0f}% of its height"
     if len(parts) != count:
         ways = [Vector((math.cos(turn), math.sin(turn), 0)) for turn in (math.radians(15 * step) for step in range(1, 12))]
         if len(parts) < count and any(len(_side_by_side(cuts, way, 0.005 * height)) == count for way in ways):
@@ -6272,7 +6283,7 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
                 f'"{name}" does not look to the front, so from there its parts hide each other. Press Numpad 1, then R and Z, and turn it until it looks at you',
                 objects_at(context.scene.objects[name]),
             )
-        return Fault(f"{where} it has {len(parts)} part{'' if len(parts) == 1 else 's'} side by side, needs {count}", place)
+        return Fault(f"{where} it is {len(parts)} part{'' if len(parts) == 1 else 's'} wide, seen from the front, needs {count} side by side", place)
     widest = max(end - start for start, end in parts) / height
     if at_least - 0.002 <= widest <= at_most + 0.002:
         return OK

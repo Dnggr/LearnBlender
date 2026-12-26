@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { lessonAfter } from "@/lib/allLessons";
-import { lessonNumber, type Lesson } from "@/lib/lessons";
+import type { LessonRow } from "@/lib/lessons";
 import { recordPass, type Recorded } from "@/lib/recordPass";
-import { adviceFor, decodeResult, judgeResult, type Verdict } from "@/lib/result";
+import { adviceFor, decodeResult, judgeResult, type ResultLesson, type Verdict } from "@/lib/result";
 import { unbroken } from "@/lib/unbroken";
 import { Confetti, Icon } from "./ui";
 
@@ -16,17 +15,17 @@ function savedMessage(saved: Recorded): string {
 }
 
 /** Reads the result in the address after `#`, shows it, and saves it if it is a pass. */
-export default function ResultApp() {
+export default function ResultApp({ lessons }: { lessons: ResultLesson[] }) {
   const [result, setResult] = useState<{ verdict: Verdict; saved: Recorded | null } | null>(null);
   useEffect(() => {
     const read = () => {
-      const verdict = judgeResult(decodeResult(location.hash));
+      const verdict = judgeResult(decodeResult(location.hash), lessons);
       setResult({ verdict, saved: verdict.kind === "passed" ? recordPass(verdict.lesson, verdict.total) : null });
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, []);
+  }, [lessons]);
 
   if (!result) return <p className="text-muted">Reading your result…</p>;
   const { verdict, saved } = result;
@@ -44,7 +43,7 @@ export default function ResultApp() {
           </p>
           {saved && <p className="mt-3 text-muted leading-relaxed">{savedMessage(saved)}</p>}
           <div className="mt-8 flex flex-wrap gap-3">
-            <NextLink after={verdict.lesson} />
+            <NextLink next={lessons[lessons.indexOf(verdict.lesson) + 1]} />
             {saved?.cards && (
               <Link href="/review" className="btn btn-ghost px-6 py-3.5 text-base">
                 Review the cards
@@ -95,26 +94,25 @@ function Heading({ children }: { children: React.ReactNode }) {
   return <h1 className="font-display text-4xl md:text-5xl font-semibold">{children}</h1>;
 }
 
-function LessonName({ lesson }: { lesson: Lesson }) {
+function LessonName({ lesson }: { lesson: LessonRow }) {
   return (
     <p className="mb-2 text-sm text-muted">
-      {lessonNumber(lesson)} {lesson.title}
+      {lesson.number} {lesson.title}
     </p>
   );
 }
 
 /** On to the lesson after the one that was passed. */
-function NextLink({ after }: { after: Lesson }) {
-  const next = lessonAfter(after.id);
+function NextLink({ next }: { next?: LessonRow }) {
   return (
     <Link href={next ? `/learn/${next.id}` : "/learn"} className="btn btn-primary px-6 py-3.5 text-base">
-      {next ? `Next lesson: ${unbroken(lessonNumber(next))}` : "All lessons"}
+      {next ? `Next lesson: ${unbroken(next.number)}` : "All lessons"}
       {next && <Icon.Next width={18} height={18} aria-hidden />}
     </Link>
   );
 }
 
-function BackLink({ lesson }: { lesson?: Lesson }) {
+function BackLink({ lesson }: { lesson?: LessonRow }) {
   return (
     <Link href={lesson ? `/learn/${lesson.id}` : "/"} className="btn btn-primary mt-8 px-6 py-3.5 text-base">
       {lesson ? "Back to the lesson" : "Go to the home page"}
@@ -122,7 +120,7 @@ function BackLink({ lesson }: { lesson?: Lesson }) {
   );
 }
 
-function Problem({ lesson, children }: { lesson?: Lesson; children: React.ReactNode }) {
+function Problem({ lesson, children }: { lesson?: LessonRow; children: React.ReactNode }) {
   return (
     <>
       <Heading>Result not saved</Heading>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ResultApp from "@/components/ResultApp";
 import SiteNav from "@/components/SiteNav";
+import { RESULT_LESSONS } from "@/lib/allLessons";
 
 export const metadata: Metadata = {
   title: "Your result",
@@ -12,7 +13,7 @@ export default function ResultPage() {
     <>
       <SiteNav />
       <main className="area pt-8 md:pt-16 pb-28 md:pb-16">
-        <ResultApp />
+        <ResultApp lessons={RESULT_LESSONS} />
       </main>
     </>
   );

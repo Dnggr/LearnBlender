@@ -1,5 +1,10 @@
-import { LESSONS } from "./allLessons";
-import type { Check, Lesson } from "./lessons";
+import type { Check, LessonRow } from "./lessons";
+
+/** What the result page needs of a lesson. The page gets this for all lessons, so it holds no steps. */
+export interface ResultLesson extends LessonRow {
+  checks: Pick<Check, "rule" | "name" | "label" | "hint">[];
+}
+type ResultCheck = ResultLesson["checks"][number];
 
 /** What the Blender extension puts in a result link. See contract/result-link.vector.json. */
 export interface ResultPayload {
@@ -50,21 +55,21 @@ export function decodeResult(fragment: string): ResultPayload | null {
 export type Verdict =
   | { kind: "invalid" }
   | { kind: "unknown-lesson"; lessonId: string }
-  | { kind: "outdated"; lesson: Lesson }
-  | { kind: "failed"; lesson: Lesson; failed: Check[]; passed: number; total: number }
-  | { kind: "passed"; lesson: Lesson; total: number };
+  | { kind: "outdated"; lesson: ResultLesson }
+  | { kind: "failed"; lesson: ResultLesson; failed: ResultCheck[]; passed: number; total: number }
+  | { kind: "passed"; lesson: ResultLesson; total: number };
 
 /**
  * The advice for one failed check. Without the named object no other check on it could run, so only
  * the object_exists check gives advice then. The link does not carry the extension's own message.
  */
-export function adviceFor(check: Check, failed: Check[]): string | undefined {
+export function adviceFor(check: ResultCheck, failed: ResultCheck[]): string | undefined {
   const waiting = check.rule !== "object_exists" && failed.some((f) => f.rule === "object_exists" && f.name === check.name);
   return waiting ? `Not checked yet, because there is no object named ${check.name}.` : check.hint;
 }
 
 /** Decides from `checks` alone. The link's own `passed` and `total` are not trusted. */
-export function judgeResult(payload: ResultPayload | null, lessons: Lesson[] = LESSONS): Verdict {
+export function judgeResult(payload: ResultPayload | null, lessons: ResultLesson[]): Verdict {
   if (!payload) return { kind: "invalid" };
   const lesson = lessons.find((l) => l.id === payload.lesson);
   if (!lesson) return { kind: "unknown-lesson", lessonId: payload.lesson };

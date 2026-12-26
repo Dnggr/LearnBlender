@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getLesson } from "./allLessons";
+import { RESULT_LESSONS } from "./allLessons";
 import { adviceFor, decodeResult, judgeResult, type ResultPayload } from "./result";
 
 // Only web/ is guaranteed to be there when the site is deployed.
@@ -11,7 +11,7 @@ const vector = (hasContract ? JSON.parse(readFileSync(contract, "utf8")) : { pay
   fragment: string;
 };
 
-const lesson = getLesson("2-03-extrude")!;
+const lesson = RESULT_LESSONS.find((l) => l.id === "2-03-extrude")!;
 const base64url = (text: string) => `v1.${Buffer.from(text, "utf8").toString("base64url")}`;
 const encode = (change: object) => base64url(JSON.stringify({ ...vector.payload, ...change }));
 
@@ -62,10 +62,10 @@ describe.skipIf(!hasContract)("decodeResult", () => {
 });
 
 describe.skipIf(!hasContract)("judgeResult", () => {
-  const judge = (change: Partial<ResultPayload>) => judgeResult({ ...vector.payload, ...change });
+  const judge = (change: Partial<ResultPayload>) => judgeResult({ ...vector.payload, ...change }, RESULT_LESSONS);
 
   it("judges null as invalid", () => {
-    expect(judgeResult(null)).toEqual({ kind: "invalid" });
+    expect(judgeResult(null, RESULT_LESSONS)).toEqual({ kind: "invalid" });
   });
 
   it("judges an unknown lesson", () => {

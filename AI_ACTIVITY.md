@@ -692,3 +692,4 @@ Tested:
 - 6-03 and 6-07 have a new check: the feet move nothing above the lower legs. A brush that slips off the boot also paints the body behind it, and that body tears when the fighter walks. The hint was tried in a real Blender window.
 - The owner chose the license: GPL-3.0-or-later for the whole repository. `LICENSE` holds the text, the extension zip has a copy, and the page Extension names it. Level 9, "Build a world", is planned: eight lessons that end in an arena for the fighter.
 - The site has a page Keys: every important key, what it does and the lesson that teaches it. The page Lessons has a search field. Lesson 1-02 now also names Redo, Shift + Ctrl + Z, which no lesson did.
+- The page that shows a result no longer loads the text of every lesson. A lamp that points away now gets the advice to turn it, and not to give it a huge Power.

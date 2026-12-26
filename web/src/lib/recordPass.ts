@@ -1,4 +1,4 @@
-import type { Lesson } from "./lessons";
+import type { LessonRow } from "./lessons";
 import { loadProgress, markPassed } from "./progress";
 import { cardId, loadDeck, newCard, saveDeck } from "./srs";
 
@@ -9,11 +9,11 @@ export interface Recorded {
 }
 
 /** Ticks the lesson, then adds its review cards. Cards that are already in the deck keep their schedule. */
-export function recordPass(lesson: Lesson, total: number, storage?: Storage): Recorded {
+export function recordPass(lesson: Pick<LessonRow, "id" | "cards">, total: number, storage?: Storage): Recorded {
   // The tick comes first: it matters more, and must not be lost when the cards can't be saved.
   markPassed(lesson.id, total, total, new Date(), storage);
   const ticked = lesson.id in loadProgress(storage);
-  const fresh = Object.fromEntries(lesson.cards.map((_, i) => [cardId(lesson.id, i), newCard()]));
+  const fresh = Object.fromEntries(Array.from({ length: lesson.cards }, (_, i) => [cardId(lesson.id, i), newCard()]));
   try {
     saveDeck({ ...fresh, ...loadDeck(storage) }, storage);
   } catch {

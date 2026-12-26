@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { getLesson } from "./allLessons";
+import { LESSON_ROWS } from "./allLessons";
 import { loadProgress } from "./progress";
 import { recordPass } from "./recordPass";
 import { loadDeck, newCard, review, saveDeck, SRS_STORE } from "./srs";
 import { fakeStorage, throwingStorage } from "./testStorage";
 
-const lesson = getLesson("2-03-extrude")!;
+const lesson = LESSON_ROWS.find((l) => l.id === "2-03-extrude")!;
 
 describe("recordPass", () => {
   it("ticks the lesson and adds one card for each lesson card", () => {
     const storage = fakeStorage();
     expect(recordPass(lesson, 4, storage)).toEqual({ lesson: true, cards: true });
     expect(loadProgress(storage)[lesson.id]).toMatchObject({ passed: 4, total: 4 });
-    expect(Object.keys(loadDeck(storage))).toEqual(lesson.cards.map((_, i) => `${lesson.id}:${i}`));
+    expect(Object.keys(loadDeck(storage))).toEqual(Array.from({ length: lesson.cards }, (_, i) => `${lesson.id}:${i}`));
   });
 
   it("keeps the schedule of a card that is already in the deck", () => {
@@ -23,7 +23,7 @@ describe("recordPass", () => {
     const deck = loadDeck(storage);
     expect(deck[`${lesson.id}:0`]).toEqual(learned);
     expect(deck["1-01-view:0"]).toEqual(learned);
-    expect(Object.keys(deck)).toHaveLength(lesson.cards.length + 1);
+    expect(Object.keys(deck)).toHaveLength(lesson.cards + 1);
   });
 
   it("still ticks the lesson when the cards can't be saved", () => {

@@ -21,11 +21,11 @@ const reaches = (file: string, wanted: string, seen = new Set<string>()): boolea
   return importsOf(file).some((next) => reaches(next, wanted, seen));
 };
 
-test("only the result page brings the text of all lessons to the browser", () => {
+test("no page brings the text of all lessons to the browser", () => {
   const inBrowser = files.filter((file) => readFileSync(file, "utf8").startsWith('"use client"'));
   expect(inBrowser.length).toBeGreaterThan(5);
   const heavy = inBrowser.filter((file) => reaches(file, join(SRC, "lib/allLessons.ts")));
-  expect(heavy.map((file) => file.slice(SRC.length + 1))).toEqual(["components/ResultApp.tsx"]);
+  expect(heavy.map((file) => file.slice(SRC.length + 1))).toEqual([]);
 });
 
 test("Next lesson leads through the whole course", () => {

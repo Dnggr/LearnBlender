@@ -165,7 +165,12 @@ class LightTests(unittest.TestCase):
         self.assertEqual(self.bright(), OK)
         self.key.rotation_euler.x += math.pi
         update()
-        self.assertEqual(self.bright(), (False, 'No light of "Key" reaches "Thing"'))
+        self.assertEqual(self.bright()[1], '"Key" points 180 degrees past the middle of "Thing", so little of its light gets there. Turn it first')
+
+    def test_bright_says_to_turn_a_lamp_before_it_gets_a_huge_power(self):
+        self.key.rotation_euler.x += math.radians(80)
+        update()
+        self.assertRegex(self.bright()[1], r'^"Key" points \d+ degrees past the middle of "Thing"')
 
     def test_weaker(self):
         def share(low=0.1, high=0.5):
