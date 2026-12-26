@@ -333,7 +333,7 @@
     },
     {
       "problem": "You add an object and see almost nothing of it.",
-      "fix": "The new object is inside another one, because both are at the 3D cursor. Click the name of the panel in the bottom left corner and set Location X there. If the panel shows something else, press G, then X, type 3 and press Enter."
+      "fix": "The new object is inside another one, because both are at the 3D cursor. Set Location X in the panel in the bottom left corner. If the panel is closed, click its name first. If the panel shows something else, press G, then X, type 3 and press Enter."
     },
     {
       "problem": "You pressed Shift + D and then Esc, and it looks as if there is no copy.",
@@ -380,14 +380,14 @@
       "sides": 12,
       "radius": 0.4,
       "depth": 1,
-      "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
+      "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, look at the panel in the bottom left corner. If it is closed, click its name to open it. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
     },
     {
       "rule": "box_shape",
       "label": "The crate is a cube of 1 m",
       "name": "Crate",
       "size": [1, 1, 1],
-      "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
+      "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, look at the panel in the bottom left corner. If it is closed, click its name to open it. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
     },
     {
       "rule": "alike_objects",

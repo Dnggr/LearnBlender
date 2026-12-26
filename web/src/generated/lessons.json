@@ -3600,7 +3600,7 @@
       },
       {
         "problem": "You add an object and see almost nothing of it.",
-        "fix": "The new object is inside another one, because both are at the 3D cursor. Click the name of the panel in the bottom left corner and set Location X there. If the panel shows something else, press G, then X, type 3 and press Enter."
+        "fix": "The new object is inside another one, because both are at the 3D cursor. Set Location X in the panel in the bottom left corner. If the panel is closed, click its name first. If the panel shows something else, press G, then X, type 3 and press Enter."
       },
       {
         "problem": "You pressed Shift + D and then Esc, and it looks as if there is no copy.",
@@ -3647,7 +3647,7 @@
         "sides": 12,
         "radius": 0.4,
         "depth": 1,
-        "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
+        "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, look at the panel in the bottom left corner. If it is closed, click its name to open it. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
       },
       {
         "rule": "box_shape",
@@ -3658,7 +3658,7 @@
           1,
           1
         ],
-        "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
+        "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, look at the panel in the bottom left corner. If it is closed, click its name to open it. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
       },
       {
         "rule": "alike_objects",
@@ -22319,7 +22319,7 @@
       },
       {
         "id": "s22",
-        "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy gray, because a new Color Ramp runs from black to white.",
+        "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, new colors come out at Color. The brazier turns a cloudy gray. Did the nodes slide out of view? Click, press Home and drag the node onto the wire by its title.",
         "key": "Left Click",
         "model": "ramp",
         "mode": "object",
@@ -23762,7 +23762,7 @@
       },
       {
         "id": "s32",
-        "text": "Now go to the Noise Texture node. Click the middle of the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
+        "text": "Now go to the Noise Texture node. Is it cut off at the edge? Press Home. Click the middle of the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
         "key": "Left Click",
         "model": "brazier",
         "mode": "object",
@@ -25705,7 +25705,7 @@
       },
       {
         "problem": "The Color Ramp lies beside the wire and nothing changed on the brazier.",
-        "fix": "The wire did not light up when you clicked. Drag the node by its title onto the middle of the wire, and let go when the wire lights up. You can also draw the wires yourself: from Color on the Noise Texture to Factor on the Color Ramp, and from Color on the Color Ramp to Base Color."
+        "fix": "The wire did not light up when you clicked. If you don't see the wire, put the mouse over the Shader Editor and press Home. Drag the node by its title onto the middle of the wire, and let go when the wire lights up. You can also draw the wires yourself: from Color on the Noise Texture to Factor on the Color Ramp, and from Color on the Color Ramp to Base Color."
       },
       {
         "problem": "The brazier is completely black, without any light or shadow on it.",
@@ -37911,7 +37911,7 @@
       },
       {
         "id": "s6c",
-        "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Click beside the color picker to close it. Then click the foot. The rim turns bronze too, because it is selected.",
+        "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Click beside the color picker to close it. Then click the rim. The foot turns bronze too, because it is selected.",
         "menu": "Tools at the left edge > Fill",
         "model": "painted",
         "mode": "paint",
