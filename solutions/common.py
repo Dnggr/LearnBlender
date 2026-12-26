@@ -928,10 +928,11 @@ def _angles(points) -> list[float]:
     return [math.degrees((points[i - 1] - points[i]).angle(points[(i + 1) % count] - points[i])) for i in range(count)]
 
 
-def assert_uv(build: dict, step: dict, obj, what: str = "it") -> int:
+def assert_uv(build: dict, step: dict, obj, what: str = "it", chosen=None) -> int:
     """A step with `uv` must show the UV map, the selection and the picture that Blender's UV Editor has now.
 
     `obj` is the edited object, or the selected one in Object Mode. Returns how many faces the map shows.
+    `chosen` is the picture that the step chooses by hand, in place of the one that the editor opens.
 
     The page draws the faces that are not selected too. Blender does so only while UV Sync Selection is on, as in a new
     file. A script can't read which picture the editor opens by itself, or the colors of UV Stretch. So this compares
@@ -954,6 +955,7 @@ def assert_uv(build: dict, step: dict, obj, what: str = "it") -> int:
     nodes = obj.active_material.node_tree.nodes if obj.active_material else []
     # `show_texture` stays on the last texture node that was active, also while another kind of node is.
     image = next((node.image for node in nodes if node.type == "TEX_IMAGE" and node.show_texture), None)
+    image = chosen or image
     name = said.get("image")
     if name is None and editing and image is not None:
         fail(f"{what} has no picture in the UV Editor, and Blender opens {image.name} there")

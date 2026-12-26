@@ -436,6 +436,12 @@ class UvTests(unittest.TestCase):
         self.nodes.active = node
         self.assertEqual(self.proves(with_picture), 6)
         self.refuses("has no picture in the UV Editor", self.proves, self.step())
+        # A picture that the learner chooses there takes the place of the node's.
+        green = bpy.data.images.new("Green", 4, 4)
+        self.refuses("has the picture red", common.assert_uv, self.build, with_picture, self.cube, "it", green)
+        node.image = green
+        self.assertEqual(common.assert_uv(self.build, with_picture, self.cube, "it", self.picture), 6)
+        node.image = self.picture
         # Another kind of node that is active changes nothing.
         self.nodes.active = self.nodes["Principled BSDF"]
         self.assertEqual(self.proves(with_picture), 6)

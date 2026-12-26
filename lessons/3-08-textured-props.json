@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, delete the grey cube and load the starter file. You get a brazier and a crate. Both are grey: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
+      "text": "Each screen of this plan is one small part of the work, and it names the lesson to go back to if you are stuck. In a new file, delete the grey cube and load the starter file. You get a brazier and a crate. Both are grey: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
@@ -22,105 +22,626 @@
     },
     {
       "id": "s2",
-      "text": "Cut the brazier open. Click it, go to UV Editing and press 2 for edge select. Alt-click one upright line. It runs from the foot over the rim into the bowl. Then add four rings with Shift + Alt + Click: the line where the foot ends and the stem starts, the line where the stem ends and the bowl starts, the outer edge of the rim and its inner edge. Mark them as seams. Stuck? Lesson 3-03, UV unwrap.",
+      "text": "First, cut the brazier open. Click it, then click UV Editing.",
+      "menu": "UV Editing, in the row at the top of the window",
+      "model": "start",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "vertex",
+      "select": [],
+      "uv": {}
+    },
+    {
+      "id": "s2b",
+      "text": "Move the mouse over the right half and press A to select the whole brazier. Then press the full stop key on the numpad to see it up close. No numpad? Choose View > Frame Selected at the top of the right half.",
+      "key": "A, Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "start",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "vertex",
+      "select": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s2c",
+      "text": "Press 2 on the number row for edge select. Then press 1 on the numpad to look from the front. No numpad? Choose View > Viewpoint > Front.",
+      "key": "2, Numpad 1",
+      "menu": "View > Viewpoint > Front",
+      "model": "start",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "view": "front",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s2d",
+      "text": "You see two upright lines in the middle of the stem. Hold Alt and click the right one. The line runs from the foot over the rim into the bowl. Do not take a line further out. That one also runs across the underside and the floor of the bowl, and cuts everything in two.",
+      "key": "Alt + Click",
+      "model": "start",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["upright"],
+      "view": "front",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s2e",
+      "text": "Now add rings. Hold Shift and Alt and click the line where the foot ends and the stem starts. Do the same with the line where the stem ends and the bowl starts.",
+      "key": "Shift + Alt + Click",
+      "model": "start",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["upright", "low_rings"],
+      "view": "front",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s2f",
+      "text": "Press 7 on the numpad to look into the bowl from above. No numpad? Choose View > Viewpoint > Top. Hold Shift and Alt and click the outer edge of the rim. Do the same with its inner edge.",
+      "key": "Numpad 7, Shift + Alt + Click",
+      "model": "start",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["upright", "low_rings", "rim_rings"],
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s2g",
+      "text": "Press Ctrl + E and choose Mark Seam. Stuck? Lesson 3-03, UV unwrap.",
       "key": "Ctrl + E",
       "menu": "Edge > Mark Seam",
       "model": "cut",
       "mode": "edit",
       "active": "brazier",
       "selectMode": "edge",
-      "select": ["upright", "rings"],
+      "select": ["upright", "low_rings", "rim_rings"],
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
       "uv": {}
     },
     {
       "id": "s3",
-      "text": "Two rings are left: round the floor of the bowl and round the underside. Alt + Click does not go round them, because three faces meet in their corners. So press 3 and click the three faces of the floor, with Shift held. Then choose Select > Select Loops > Boundary of Selected at the top of the viewport. Only the edges round them stay selected. Mark them as a seam. Turn the view and do the same with the three faces of the underside.",
+      "text": "Two rings are left: round the floor of the bowl and round the underside. Alt + Click does not go round them, because three faces meet in their corners. So press 3 for face select. Click the three faces of the floor, with Shift held.",
+      "key": "3, Shift + Click",
+      "model": "cut",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "face",
+      "select": ["floor"],
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s3b",
+      "text": "Choose Select > Select Loops > Boundary of Selected at the top of the right half. Now only the edges round the floor are selected. Blender is in edge select again.",
       "menu": "Select > Select Loops > Boundary of Selected",
+      "model": "cut",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["floor_ring"],
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s3c",
+      "text": "Press Ctrl + E and choose Mark Seam.",
+      "key": "Ctrl + E",
+      "menu": "Edge > Mark Seam",
+      "model": "cut_floor",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["floor_ring"],
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s3d",
+      "text": "Next, the underside. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Press 3 again and click the three faces of the underside, with Shift held.",
+      "key": "Ctrl + Numpad 7, 3, Shift + Click",
+      "model": "cut_floor",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "face",
+      "select": ["under"],
+      "view": "below",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s3e",
+      "text": "Choose Select > Select Loops > Boundary of Selected again.",
+      "menu": "Select > Select Loops > Boundary of Selected",
+      "model": "cut_floor",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["under_ring"],
+      "view": "below",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": {}
+    },
+    {
+      "id": "s3f",
+      "text": "Press Ctrl + E and choose Mark Seam. Now all cuts are marked.",
+      "key": "Ctrl + E",
+      "menu": "Edge > Mark Seam",
       "model": "marked",
       "mode": "edit",
       "active": "brazier",
       "selectMode": "edge",
-      "select": ["ends"],
+      "select": ["under_ring"],
+      "view": "below",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
       "uv": {}
     },
     {
       "id": "s4",
-      "text": "Lay it flat. Select everything and unwrap. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Turn on UV Stretch and look for blue. Is a piece green or red? Then a ring is missing. Turn UV Stretch off again. Stuck? Lesson 3-03, UV unwrap.",
-      "key": "U",
+      "text": "Now lay it flat. Hold the middle mouse button and move the mouse to see the brazier from the side again. Press A, then U, and choose Unwrap Angle Based. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Do you get many more? Then the upright line was a wrong one. The screen Common mistakes says what to do.",
+      "key": "A, U",
       "menu": "UV > Unwrap Angle Based",
       "model": "marked",
       "mode": "edit",
       "active": "brazier",
       "selectMode": "edge",
       "select": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": { "map": "map" }
+    },
+    {
+      "id": "s4b",
+      "text": "Turn on UV Stretch in the left half and look for blue. Is a piece green or red? Then a ring is missing. Turn UV Stretch off again. Stuck? Lesson 3-03, UV unwrap.",
+      "menu": "UV Editor > Overlays > UV Stretch",
+      "model": "marked",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "edge",
+      "select": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
       "uv": { "map": "map" }
     },
     {
       "id": "s5",
-      "text": "Give the brazier a picture to paint on. Go to Texture Paint and make a slot for Base Color, called Brazier paint, with the color 70757D. Then open the Material tab, name the material Iron and set Metallic to 1. Stuck? Lesson 3-05, texture painting.",
+      "text": "Give the brazier a picture to paint on. Click Texture Paint in the row at the top of the window. Then click Texture Slots, press + and choose Base Color. A small window opens.",
+      "menu": "Texture Slots > + > Base Color",
+      "model": "marked",
+      "mode": "paint"
+    },
+    {
+      "id": "s5b",
+      "text": "Type the name Brazier paint and the color 70757D, and press Add. Stuck? Lesson 3-05, texture painting.",
       "menu": "Texture Slots > + > Base Color",
       "model": "iron",
       "mode": "paint"
     },
     {
-      "id": "s6",
-      "text": "Paint the foot and the rim in another metal. Switch the paint mask on with 1 and press Alt + A. Put the mouse on the foot and press L, then do the same on the rim. L stops at your seams, so you get only these two parts. Color them with the Fill tool and A8703A, a dull bronze. Add scratches or a sign with the Brush, if you like. Then switch the mask off. Stuck? Lesson 3-05, texture painting.",
-      "key": "1",
-      "menu": "Tools at the left edge > Fill",
-      "model": "painted",
+      "id": "s5c",
+      "text": "Open the Material tab. Name the material Iron and set Metallic to 1. The brazier looks the same, because this view shows only the picture.",
+      "menu": "Material tab > Surface > Metallic",
+      "model": "iron",
       "mode": "paint"
     },
     {
+      "id": "s6",
+      "text": "Next, paint the foot and the rim in another metal. Press 1 on the number row to switch the paint mask on. Then press the full stop key on the numpad to see the brazier up close.",
+      "key": "1, Numpad .",
+      "model": "iron",
+      "mode": "paint",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s6b",
+      "text": "Press Alt + A, so that nothing is selected. Put the mouse on the foot and press L. Do the same on the rim. L stops at your seams, so you get only these two parts.",
+      "key": "Alt + A, L",
+      "model": "iron",
+      "mode": "paint",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s6c",
+      "text": "Click the Fill tool. Type A8703A in the left color field, a dull bronze. Then click the foot. The rim turns bronze too, because it is selected.",
+      "menu": "Tools at the left edge > Fill",
+      "model": "painted",
+      "mode": "paint",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s6d",
+      "text": "Press 1 to switch the mask off. Add scratches or a sign with the Brush, if you like. Stuck? Lesson 3-05, texture painting.",
+      "key": "1",
+      "model": "painted",
+      "mode": "paint",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
       "id": "s7",
-      "text": "Put embers in the bowl. Go to Layout. Add a second material slot, press New, name it Embers and give it the color D9481C. In Edit Mode, select the three faces of the floor inside the bowl. Press Ctrl + Numpad + once, and the wall inside the bowl is selected too. Click the row Embers and press Assign. In level 4 you will make them glow. Stuck? Lesson 3-02, material slots.",
+      "text": "Put embers in the bowl. Click Layout. Move the mouse over the viewport and press the full stop key on the numpad. The brazier is grey here, because this view is in Solid view.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "marked",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s7b",
+      "text": "Press Z and click Material Preview. Now you see iron and bronze.",
+      "key": "Z",
+      "model": "metal",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s7c",
+      "text": "In the Material tab, press the plus button beside the list, then New. Name the new material Embers and give it the color D9481C.",
+      "menu": "Material tab > the plus button beside the list",
+      "model": "metal",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s7d",
+      "text": "Press Tab for Edit Mode and 3 for face select. Then press Alt + A, so that nothing is selected.",
+      "key": "Tab, 3, Alt + A",
+      "model": "metal",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "face",
+      "select": [],
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s7e",
+      "text": "Press 7 on the numpad to look into the bowl from above. No numpad? Choose View > Viewpoint > Top. Click the three faces of its floor, with Shift held.",
+      "key": "Numpad 7, Shift + Click",
+      "model": "metal",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "face",
+      "select": ["floor"],
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s7f",
+      "text": "Press Ctrl + Numpad + once, and the wall inside the bowl is selected too. No numpad? Choose Select > More/Less > More.",
+      "key": "Ctrl + Numpad +",
+      "menu": "Select > More/Less > More",
+      "model": "metal",
+      "mode": "edit",
+      "active": "brazier",
+      "selectMode": "face",
+      "select": ["floor", "inside"],
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+    },
+    {
+      "id": "s7g",
+      "text": "Click the row Embers and press Assign. Move the mouse over the viewport and press Tab. In level 4 you will make the embers glow. Stuck? Lesson 3-02, material slots.",
       "menu": "Material tab > Assign",
       "model": "embers",
       "mode": "object",
       "select": ["brazier"],
-      "active": "brazier"
+      "active": "brazier",
+      "view": "top",
+      "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
     },
     {
       "id": "s8",
-      "text": "Now the crate. Click it, go to UV Editing and cut it as you did in lesson 3-03: the four upright edges at its corners, and three edges of the underside. Then select everything and unwrap. You get one piece in the shape of a cross. The sunken panels stay on it, because they are not deep. Stuck? Lesson 3-03, UV unwrap.",
+      "text": "Now the crate. Press Home to see it, click it, and go to UV Editing. The right half is in Solid view, so nothing has a color there.",
+      "key": "Home",
+      "model": "marked",
+      "mode": "edit",
+      "active": "crate",
+      "selectMode": "face",
+      "select": [],
+      "uv": {}
+    },
+    {
+      "id": "s8b",
+      "text": "Move the mouse over the right half. Press A, then the full stop key on the numpad, then 2 for edge select.",
+      "key": "A, Numpad ., 2",
+      "model": "marked",
+      "mode": "edit",
+      "active": "crate",
+      "selectMode": "edge",
+      "select": ["crate_faces"],
+      "closeup": ["crate_faces"],
+      "uv": {}
+    },
+    {
+      "id": "s8c",
+      "text": "Click an upright edge at a corner of the crate. Hold Shift and click the other three. Turn the view to reach the one at the back. Take only the outer corners, not the edges of the sunken panels. Ctrl + Alt + Click would select those too.",
+      "key": "Shift + Click",
+      "model": "marked",
+      "mode": "edit",
+      "active": "crate",
+      "selectMode": "edge",
+      "select": ["crate_uprights"],
+      "closeup": ["crate_faces"],
+      "uv": {}
+    },
+    {
+      "id": "s8d",
+      "text": "Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom. Hold Shift and click the right, the left and the lower outer edge of the underside. Leave the upper one alone.",
+      "key": "Ctrl + Numpad 7, Shift + Click",
+      "model": "marked",
+      "mode": "edit",
+      "active": "crate",
+      "selectMode": "edge",
+      "select": ["crate_uprights", "crate_low"],
+      "view": "below",
+      "closeup": ["crate_faces"],
+      "uv": {}
+    },
+    {
+      "id": "s8e",
+      "text": "Press Ctrl + E and choose Mark Seam.",
       "key": "Ctrl + E",
       "menu": "Edge > Mark Seam",
       "model": "crate_marked",
       "mode": "edit",
       "active": "crate",
       "selectMode": "edge",
-      "select": ["crate_faces"],
-      "uv": { "map": "map" }
+      "select": ["crate_uprights", "crate_low"],
+      "view": "below",
+      "closeup": ["crate_faces"],
+      "uv": {}
     },
     {
-      "id": "s9",
-      "text": "Make the wood from nodes. Go to Shading. Give the crate a new material called Wood with Roughness 0.8. Put a Wave Texture and a Color Ramp in front of Base Color. Choose Z on the Wave Texture and set Distortion to 5. Use 5A3417 and A86F3C on the Color Ramp. Stuck? Lesson 3-01, shader nodes.",
-      "key": "Shift + A",
-      "menu": "Add > Texture > Wave Texture",
-      "model": "wood",
-      "mode": "object",
-      "select": ["crate"],
-      "active": "crate"
-    },
-    {
-      "id": "s10",
-      "text": "Bake the wood into a picture. Add an Image Texture, press New and call the picture Crate baked. Leave it unconnected and click its title. In the Render tab, choose Cycles, set Max Samples to 16, choose Diffuse under Bake and tick only Color. Press Bake. After that, connect the picture to Base Color. Stuck? Lesson 3-06, baking.",
-      "menu": "Render tab > Bake > Bake",
-      "model": "baked",
-      "mode": "object",
-      "select": ["crate"],
-      "active": "crate"
-    },
-    {
-      "id": "s11",
-      "text": "Save both pictures. In UV Editing, choose Brazier paint in the left half, then Image > Save As. Do the same with Crate baked. Then save the Blender file. The first version is finished. Now go to Your turn, which says what must be true and what you may change. Stuck? Lesson 3-06, baking.",
-      "key": "Shift + Alt + S",
-      "menu": "Image > Save As",
-      "model": "baked",
+      "id": "s8f",
+      "text": "Press A, then U, and choose Unwrap Angle Based. You get one piece in the shape of a cross. The sunken panels stay on it, because they are not deep. Stuck? Lesson 3-03, UV unwrap.",
+      "key": "A, U",
+      "menu": "UV > Unwrap Angle Based",
+      "model": "crate_marked",
       "mode": "edit",
       "active": "crate",
       "selectMode": "edge",
       "select": ["crate_faces"],
+      "view": "below",
+      "closeup": ["crate_faces"],
+      "uv": { "map": "map" }
+    },
+    {
+      "id": "s9",
+      "text": "Make the wood from nodes. Click Shading. Move the mouse over the large view and press the full stop key on the numpad to see the crate up close.",
+      "key": "Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "embers",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"]
+    },
+    {
+      "id": "s9b",
+      "text": "Press New at the top of the Shader Editor and name the material Wood. Set Roughness to 0.8.",
+      "menu": "Shader Editor > New",
+      "model": "embers",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#E7E7E7"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Principled BSDF", "Roughness"]]
+      }
+    },
+    {
+      "id": "s9c",
+      "text": "Press Shift + A and add Texture > Wave Texture. Choose Z on it and set Distortion to 5. Drag from its Color to Base Color.",
+      "key": "Shift + A",
+      "menu": "Add > Texture > Wave Texture",
+      "model": "waves",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Distortion", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Wave Texture", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Wave Texture", "Color"], ["Principled BSDF", "Base Color"]]
+      }
+    },
+    {
+      "id": "s9d",
+      "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give the left stop the color 5A3417 and the right one A86F3C. Stuck? Lesson 3-01, shader nodes.",
+      "key": "Shift + A",
+      "menu": "Add > Color > Color Ramp",
+      "model": "wood",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Distortion", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]],
+        "point": [["Color Ramp", "Stop color"]]
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Bake the wood into a picture. Add an Image Texture and press New on it. Type the name Crate baked and press New Image. Leave the node unconnected and click its title.",
+      "key": "Shift + A",
+      "menu": "Add > Texture > Image Texture",
+      "model": "wood",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Distortion", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Image Texture", "title": "Crate baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]],
+        "point": [["Image Texture"]]
+      }
+    },
+    {
+      "id": "s10b",
+      "text": "In the Render tab, choose Cycles and set Max Samples to 16.",
+      "menu": "Render tab > Render Engine > Cycles",
+      "model": "wood",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Distortion", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Image Texture", "title": "Crate baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
+    },
+    {
+      "id": "s10c",
+      "text": "Open Bake and choose Diffuse. Under Influence, take the ticks away from Direct and Indirect, and leave Color.",
+      "menu": "Render tab > Bake > Influence",
+      "model": "wood",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Distortion", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Image Texture", "title": "Crate baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
+    },
+    {
+      "id": "s10d",
+      "text": "Press Bake and wait a few seconds. The crate looks the same, because it does not use the picture yet.",
+      "menu": "Render tab > Bake > Bake",
+      "model": "wood",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Distortion", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Image Texture", "title": "Crate baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
+    },
+    {
+      "id": "s10e",
+      "text": "Drag from Color on the Image Texture to Base Color. Now the wood is a picture. Stuck? Lesson 3-06, baking.",
+      "key": "Drag",
+      "model": "baked",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate",
+      "closeup": ["crate_faces"],
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Distortion", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Image Texture", "title": "Crate baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Image Texture", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]],
+        "point": [["Image Texture", "Color"], ["Principled BSDF", "Base Color"]]
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Save both pictures. Go to UV Editing. The left half shows Crate baked. Choose Image > Save As.",
+      "key": "Shift + Alt + S",
+      "menu": "Image > Save As",
+      "model": "crate_marked",
+      "mode": "edit",
+      "active": "crate",
+      "selectMode": "edge",
+      "select": ["crate_faces"],
+      "view": "below",
+      "closeup": ["crate_faces"],
       "uv": { "map": "map", "image": "crate" }
+    },
+    {
+      "id": "s11b",
+      "text": "Click the picture icon at the top of the left half and choose Brazier paint. Then choose Image > Save As again. Stuck? Lesson 3-06, baking.",
+      "key": "Shift + Alt + S",
+      "menu": "Image > Save As",
+      "model": "crate_marked",
+      "mode": "edit",
+      "active": "crate",
+      "selectMode": "edge",
+      "select": ["crate_faces"],
+      "view": "below",
+      "closeup": ["crate_faces"],
+      "uv": { "map": "map", "image": "brazier" }
+    },
+    {
+      "id": "s11c",
+      "text": "Click Layout. Move the mouse over the viewport and press Home to see both models. Then hold the middle mouse button and turn the view, until you see them from the side. Here they have their colors.",
+      "key": "Home",
+      "model": "baked",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate"
+    },
+    {
+      "id": "s11d",
+      "text": "Press Ctrl + S to save the Blender file. The first version is finished. Now go to Your turn, which says what must be true and what you may change.",
+      "key": "Ctrl + S",
+      "menu": "File > Save",
+      "model": "baked",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate"
     }
   ],
   "hotspots": [
@@ -137,11 +658,12 @@
         [-0.2221, 0.2221, 0.04],
         [0.0, 0.3141, 0.04]
       ],
-      "models": ["cut", "marked"],
+      "models": ["cut", "cut_floor", "marked"],
       "make": [
         {
           "text": "Click the brazier and go to UV Editing. Press 2 for edge select.",
           "keys": ["Click", "2"],
+          "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
           "model": "start",
           "mode": "edit",
           "active": "brazier",
@@ -150,14 +672,16 @@
           "uv": {}
         },
         {
-          "text": "Hold Alt and click an upright edge.",
-          "keys": ["Alt + Click"],
+          "text": "Press Numpad 1. Hold Alt and click the right one of the two upright lines in the middle of the stem.",
+          "keys": ["Numpad 1", "Alt + Click"],
+          "view": "front",
           "select": ["upright"]
         },
         {
           "text": "Hold Shift and Alt and click one edge of each of the four rings.",
           "keys": ["Shift + Alt + Click"],
-          "select": ["upright", "rings"]
+          "view": "above",
+          "select": ["upright", "low_rings", "rim_rings"]
         },
         {
           "text": "Press Ctrl + E and choose Mark Seam.",
@@ -167,7 +691,7 @@
         }
       ],
       "how": "The rings cut the brazier into bands. The upright line lets every band open, like the label of a tin can. Cut wherever the surface changes direction sharply. There, nobody notices a seam.",
-      "step": "s2"
+      "step": "s2g"
     },
     {
       "id": "flat",
@@ -200,11 +724,12 @@
         [-0.0719, 0.0719, 0.4],
         [0.0, 0.1016, 0.4]
       ],
-      "models": ["iron", "painted", "embers", "crate_marked", "wood", "baked"],
+      "models": ["iron", "painted", "metal", "embers", "waves", "wood", "baked"],
       "make": [
         {
           "text": "Click the brazier and go to Texture Paint.",
           "keys": ["Click"],
+          "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
           "model": "marked",
           "mode": "paint"
         },
@@ -213,7 +738,7 @@
           "keys": ["Click"]
         },
         {
-          "text": "Type a name and the color 70757D, and press OK.",
+          "text": "Type a name and the color 70757D, and press Add.",
           "keys": ["70757D", "Enter"],
           "model": "iron",
           "main": true
@@ -224,7 +749,7 @@
         }
       ],
       "how": "The picture holds only the color. That the surface is metal comes from Metallic, which is a number for the whole material. So everything painted in this picture is metal, the bronze too.",
-      "step": "s5"
+      "step": "s5b"
     },
     {
       "id": "bronze",
@@ -239,11 +764,12 @@
         [-0.2221, 0.2221, 0.04],
         [0.0, 0.3141, 0.04]
       ],
-      "models": ["painted", "embers", "crate_marked", "wood", "baked"],
+      "models": ["painted", "metal", "embers", "waves", "wood", "baked"],
       "make": [
         {
           "text": "Start in Texture Paint. Press 1 for the paint mask, then Alt + A.",
           "keys": ["1", "Alt + A"],
+          "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
           "model": "iron",
           "mode": "paint"
         },
@@ -259,7 +785,7 @@
         }
       ],
       "how": "Your seams help twice. They cut the map open, and they tell L where a part ends. Two metals make the shape easy to read from far away, and they still need only one picture.",
-      "step": "s6"
+      "step": "s6c"
     },
     {
       "id": "embers",
@@ -275,12 +801,13 @@
         [0.0, 0.3049, 0.97],
         [0, 0, 0.84]
       ],
-      "models": ["embers", "crate_marked", "wood", "baked"],
+      "models": ["embers", "waves", "wood", "baked"],
       "make": [
         {
           "text": "In Layout, click the brazier. In the Material tab, press the plus button beside the list, then New.",
           "keys": ["Click"],
-          "model": "painted",
+          "closeup": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+          "model": "metal",
           "mode": "object",
           "select": ["brazier"],
           "active": "brazier"
@@ -290,18 +817,27 @@
           "keys": ["D9481C", "Enter"]
         },
         {
-          "text": "Press Tab, then 3. Click the three faces of the floor in the bowl with Shift held. Press Ctrl + Numpad +.",
-          "keys": ["Tab", "3", "Shift + Click", "Ctrl + Numpad +"]
+          "text": "Press Tab, then 3, then Alt + A. Click the three faces of the floor in the bowl with Shift held. Press Ctrl + Numpad +.",
+          "keys": ["Tab", "3", "Alt + A", "Shift + Click", "Ctrl + Numpad +"],
+          "mode": "edit",
+          "active": "brazier",
+          "selectMode": "face",
+          "select": ["floor", "inside"],
+          "view": "top"
         },
         {
           "text": "Click the row Embers and press Assign. Press Tab.",
           "keys": ["Click", "Tab"],
           "model": "embers",
+          "mode": "object",
+          "select": ["brazier"],
+          "active": "brazier",
+          "view": "above",
           "main": true
         }
       ],
       "how": "Embers are not metal, and later they will glow. Both are settings of a material, not colors in a picture. That is when a second slot is worth it. Every slot costs the game some speed, so use no more than you need.",
-      "step": "s7"
+      "step": "s7g"
     },
     {
       "id": "box",
@@ -310,7 +846,7 @@
       "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
       "models": ["crate_marked"],
       "how": "The cuts are those of a cardboard box. Alt + Click follows an edge as far as it goes, but here you want single edges, so use Shift + Click.",
-      "step": "s8"
+      "step": "s8e"
     },
     {
       "id": "wood",
@@ -318,12 +854,13 @@
       "at": [0.9, 0.54, 0.4],
       "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
       "models": ["wood"],
-      "from": "s7",
+      "from": "s7g",
       "make": [
         {
           "text": "Click the crate, go to Shading and press New.",
           "keys": ["Click"],
-          "model": "crate_marked",
+          "closeup": ["crate_faces"],
+          "model": "embers",
           "mode": "object",
           "select": ["crate"],
           "active": "crate"
@@ -344,7 +881,7 @@
         }
       ],
       "how": "Nodes are good for trying things out. Change the numbers until you like the wood, and bake only then.",
-      "step": "s9"
+      "step": "s9d"
     },
     {
       "id": "baked",
@@ -355,11 +892,12 @@
         [0.9, 1.26, 0.4]
       ],
       "models": ["baked"],
-      "from": "s9",
+      "from": "s9d",
       "make": [
         {
           "text": "In Shading, add an Image Texture and press New. Leave it unconnected and click its title.",
           "keys": ["Shift + A", "Click"],
+          "closeup": ["crate_faces"],
           "model": "wood",
           "mode": "object",
           "select": ["crate"],
@@ -381,7 +919,7 @@
         }
       ],
       "how": "Now the crate is ready for a game: one model, one material and one picture. The nodes stay in the file, so you can change the wood and bake it again.",
-      "step": "s10"
+      "step": "s10e"
     },
     {
       "id": "ready",
@@ -392,7 +930,7 @@
       ],
       "models": ["baked"],
       "how": "Two props with one picture each. For a game you export the model and give it the picture as its color. You do that in level 8.",
-      "step": "s11"
+      "step": "s11c"
     },
     {
       "id": "grey",
@@ -414,7 +952,11 @@
   "mistakes": [
     {
       "problem": "Alt + Click selects a ring, and you wanted the upright line.",
-      "fix": "The mouse was nearer to an edge that goes round. Alt-click the middle of an upright edge, for example on the stem. For a ring, click the middle of an edge that goes round."
+      "fix": "The mouse was nearer to an edge that goes round. Look from the front with Numpad 1 and Alt-click one of the two upright lines in the middle of the stem. For a ring, click the middle of an edge that goes round."
+    },
+    {
+      "problem": "You get many more than seven pieces after Unwrap.",
+      "fix": "The upright line also ran across the floor of the bowl and the underside. Press A, then Ctrl + E, and choose Clear Seam. Press Numpad 1 and Alt-click one of the two upright lines in the middle of the stem. Then mark the rings again."
     },
     {
       "problem": "Alt + Click on the edge of the floor selects only two or three edges.",
@@ -438,7 +980,7 @@
     },
     {
       "problem": "Baking changed the picture of the brazier.",
-      "fix": "The brazier was selected, not the crate. Press Ctrl + Z. Click the crate, click the title of its own Image Texture node, and bake again."
+      "fix": "The brazier was selected, not the crate. Ctrl + Z does not bring a baked picture back. Did you save the picture before? In UV Editing, choose it in the left half and then Image > Reload. If not, color the brazier again with Fill. Then click the crate, click the title of its own Image Texture node, and bake again."
     },
     {
       "problem": "The Texture Slots of the brazier are empty after you added the embers.",
@@ -449,7 +991,7 @@
       "fix": "A Blender file does not save new pictures by itself. Paint or bake it again. Then choose Image > Save As for each picture, before you save the Blender file."
     }
   ],
-  "exercise": "Now make these two props your own. You can keep what you made with the plan and change it. These things must be true. The brazier and the crate each have a UV map that is cut along seams, inside the square, without faces on top of each other. Nothing on the brazier is stretched. Each of the two gets its color from a picture of its own, and that picture shows at least two colors. The brazier has two materials, one for the metal and one for what burns in it. Both pictures are saved. The rest is up to you: the colors, rust, scratches, a sign on the crate, painted or baked. Do you want to use the brazier you built in lesson 2-11? Then open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and work on your own. It has more bends than this one, so it needs more rings: one wherever its shape changes direction. When you are done, click Layout, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes.",
+  "exercise": "Now make these two props your own. You can keep what you made with the plan and change it. These things must be true. The brazier and the crate each have a UV map that is cut along seams, inside the square, without faces on top of each other. Nothing on the brazier is stretched. Each of the two gets its color from a picture of its own, and that picture shows at least two colors. The brazier has two materials, one for the metal and one for what burns in it. Both pictures are saved. The rest is up to you: the colors, rust, scratches, a sign on the crate, painted or baked. Do you want to use the brazier you built in lesson 2-11? Then open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and work on your own. It has more bends than this one, so it needs more rings: one wherever its shape changes direction. From the front it has only one upright line in the middle of the stem. Take that one. When you are done, click Layout, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes.",
   "exerciseModel": "baked",
   "starter": "starter.blend",
   "exerciseContinues": true,
@@ -465,7 +1007,8 @@
       "label": "The brazier is cut open along seams",
       "name": "Brazier",
       "at_most": 20,
-      "hint": "Click it, go to UV Editing and press 2 with the mouse over the right half. Alt-click one upright line, then the rings with Shift + Alt + Click. For the floor of the bowl and the underside, select the three faces and choose Select > Select Loops > Boundary of Selected. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based. A seam does nothing until you unwrap again. Too many pieces? Clear some seams with Ctrl + E, and unwrap."
+      "whole_ends": true,
+      "hint": "Click it, go to UV Editing and press 2 with the mouse over the right half. Too many seams? Press A, then Ctrl + E, and choose Clear Seam. Press Numpad 1 and Alt-click an upright line in the middle of the stem, not one further out. Add the rings with Shift + Alt + Click. Press Ctrl + E and choose Mark Seam. For the floor of the bowl, press 3, select its three faces, choose Select > Select Loops > Boundary of Selected and mark the seam. Do the same with the underside. Press A, then U, and choose Unwrap Angle Based. A seam does nothing until you unwrap again."
     },
     {
       "rule": "uv_stretch",
