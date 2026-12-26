@@ -33,7 +33,7 @@
     },
     {
       "id": "s3",
-      "text": "All these keyframes together are an action. That is one clip for the game. Blender named it RigAction. In the Properties editor, open the Object tab with the orange square. In the panel Animation, double-click the name and type Idle. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
+      "text": "All these keyframes together are an action. That is one clip for the game. In the Properties editor, open the Object tab with the orange square. Find the panel Animation. It is closed: click the small arrow in front of its name. Blender named the action RigAction.",
       "model": "stance",
       "mode": "pose",
       "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
@@ -41,35 +41,53 @@
     },
     {
       "id": "s4",
-      "text": "Go to frame 25, in the middle. The fighter breathes out. Click Hips and press G, Z, -0.04 and Enter. The feet stay, because their handles hold them. Click Chest and press R, X, 5 and Enter. Turn Upper Arm.L with R, Y, 4 and Upper Arm.R with R, Y, -4. Press A, then I.",
-      "key": "G, Z",
-      "menu": "Pose > Transform > Move",
-      "model": "low",
+      "text": "Double-click the name RigAction, type Idle and press Enter. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
+      "model": "stance",
       "mode": "pose",
-      "select": [
-        "hips",
-        "hips_tip",
-        "chest",
-        "chest_tip",
-        "upper_arm_l",
-        "upper_arm_l_tip",
-        "upper_arm_r",
-        "upper_arm_r_tip"
-      ],
-      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25], "selected": [25], "point": ["playhead"] }
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 48, "keys": [1], "selected": [1] }
     },
     {
       "id": "s5",
-      "text": "Close the loop. Press A over the viewport first, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse there and press Shift + D. Type 48 and press Enter. Play it. The fighter breathes, but all parts turn back at the same time. It looks like a machine.",
-      "key": "Shift + D",
+      "text": "Go to frame 25, in the middle. The fighter breathes out. Click Hips. Press G, Z, -0.04 and Enter. The feet stay, because their handles hold them. Click Chest. Press R, X, 5 and Enter.",
+      "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "model": "breath_body",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "chest", "chest_tip"],
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1], "selected": [1], "point": ["playhead"] }
+    },
+    {
+      "id": "s6",
+      "text": "The arms sink a little. Click Upper Arm.L. Press R, Y, 4 and Enter. Click Upper Arm.R. Press R, Y, -4 and Enter. Press A to select all bones, and then I.",
+      "key": "R, Y",
+      "menu": "Pose > Transform > Rotate",
+      "model": "low",
+      "mode": "pose",
+      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip"],
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25], "selected": [25] }
+    },
+    {
+      "id": "s7",
+      "text": "Close the loop. Hold the mouse over the viewport and press A, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 48 and press Enter.",
+      "key": "A, Shift + D",
+      "model": "low",
+      "mode": "pose",
+      "select": [],
+      "timeline": { "frame": 25, "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49], "point": [1] }
+    },
+    {
+      "id": "s8",
+      "text": "Press Space. The fighter breathes, but all parts turn back at the same time. It looks like a machine.",
+      "key": "Space",
       "model": "stance",
       "mode": "pose",
       "select": [],
       "clip": "breath",
-      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49], "point": [1] }
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [49] }
     },
     {
-      "id": "s6",
+      "id": "s9",
       "text": "Small parts need their own time. Go to frame 13 and click Flame. Press R, Y, 14 and Enter, then I. Go to frame 37 and press R, Y, -14 and Enter, then I. Only Flame gets these keyframes, because only Flame is selected. The body needs two seconds, and the fire goes left and right in between.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
@@ -80,7 +98,7 @@
       "timeline": { "start": 1, "end": 48, "keys": [1, 13, 25, 37, 49], "selected": [37], "point": ["playhead"] }
     },
     {
-      "id": "s7",
+      "id": "s10",
       "text": "The sword is heavy, so it comes last. Go to frame 31, a little after the middle. Click Hand.R and press R, X, 10 and Enter, then I. Play it and look at one part after the other: hips, fire, sword. Nothing is large, and still the fighter is alive.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
@@ -91,8 +109,8 @@
       "timeline": { "start": 1, "end": 48, "keys": [1, 25, 31, 49], "selected": [31], "holds": [[1, 25]], "point": ["playhead"] }
     },
     {
-      "id": "s8",
-      "text": "Look at all three in the Timeline. Click Hips, hold Shift, and click Flame and Hand.R. In the Timeline, open the menu View and tick Channels. A list opens at the left. Click the small arrow in front of Summary, and drag the top edge of the Timeline up. Each bone has its own line now. The diamonds are not all under each other, and that is why it looks alive. Save the file.",
+      "id": "s11",
+      "text": "Look at all three in the Timeline. Click Hips, hold Shift, and click Flame and Hand.R. In the header of the Timeline, open the menu View and tick Channels. A list opens at the left.",
       "menu": "View > Channels",
       "model": "stance",
       "mode": "pose",
@@ -104,6 +122,23 @@
         "keys": [1, 13, 25, 31, 37, 49],
         "selected": [31],
         "point": ["view"],
+        "rows": [
+          { "name": "Summary", "depth": 0, "open": false, "keys": [1, 13, 25, 31, 37, 49], "selected": [31] }
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "text": "Drag the top edge of the Timeline up. Click the small arrow in front of Summary. Each bone has its own line now. The diamonds are not all under each other, and that is why it looks alive. Save the file.",
+      "model": "stance",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "flame", "flame_tip", "hand_r", "hand_r_tip"],
+      "clip": "idle",
+      "timeline": {
+        "start": 1,
+        "end": 48,
+        "keys": [1, 13, 25, 31, 37, 49],
+        "selected": [31],
         "rows": [
           { "name": "Summary", "depth": 0, "open": true, "keys": [1, 13, 25, 31, 37, 49], "selected": [31], "point": "arrow" },
           { "name": "Rig", "depth": 1, "open": true, "keys": [1, 13, 25, 31, 37, 49], "selected": [31] },
@@ -123,7 +158,7 @@
       "models": ["stance"],
       "faces": ["shirt"],
       "how": "The chest carries the breath. It leans a little to the front when the hips go down. A few degrees are enough: an idle runs for minutes, and large movements get on the nerves of the player.",
-      "step": "s4",
+      "step": "s5",
       "make": [
         {
           "text": "At frame 25, lower the hips and lean the chest to the front. Then press A and I.",
@@ -139,10 +174,10 @@
       "id": "boot",
       "label": "Boot",
       "at": [0.1546, -0.4686, 0.097],
-      "models": ["stance", "low"],
+      "models": ["stance", "breath_body", "low"],
       "faces": ["leather"],
       "how": "The feet do not move at all. Their handles have the same values in all keyframes. A foot that slides over the floor is the first thing that players see.",
-      "step": "s4"
+      "step": "s5"
     },
     {
       "id": "fire",
@@ -153,7 +188,7 @@
       "how": "It leans left at frame 13 and right at frame 37. The body has no keyframes there. This is called overlap.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
-      "step": "s6"
+      "step": "s9"
     },
     {
       "id": "sword",
@@ -164,24 +199,24 @@
       "how": "A long weapon shows each small turn of the hand. At frame 31 the hand turns by 10 degrees, when the body is on its way up again.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
-      "step": "s7"
+      "step": "s10"
     },
     {
       "id": "hips",
       "label": "Hips",
       "at": [0.0954, -0.1866, 0.6771],
-      "models": ["low"],
+      "models": ["breath_body", "low"],
       "faces": ["trousers"],
       "how": "Go 4 cm down with the hips, and the knees bend on their own. That is why you made the handles of the legs.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
-      "step": "s4"
+      "step": "s5"
     }
   ],
   "exerciseModel": "own",
   "exerciseClip": "answer",
   "exerciseFromNothing": true,
-  "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 1 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
+  "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 2 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
   "mistakes": [
     {
       "problem": "You press I, and one arm jumps to another place in the loop.",
@@ -223,12 +258,12 @@
     },
     {
       "rule": "travels",
-      "label": "The hips move by at least 1 cm",
+      "label": "The hips move by at least 2 cm",
       "object": "Rig",
       "action": "Idle",
       "bone": "Hips",
       "frames": [1, 31],
-      "least": 0.015,
+      "least": 0.02,
       "hint": "At frame 31, click Hips and press G, Z, -0.04 and Enter. Then press I."
     },
     {

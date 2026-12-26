@@ -39,7 +39,13 @@ def low():
     acting.change(rig, **acting.BREATH)
 
 
-STAGES = {"stance": lambda: rigging.complete(**rigging.STANCE), "low": low, "own": lambda: rigging.complete(plan=fighter.BRUTE, **rigging.LUNGE)}
+def half_low():
+    """Before the arms sink."""
+    rig = rigging.complete(**rigging.STANCE)
+    acting.change(rig, acting.BREATH["moves"], acting.BREATH["turns"][:1])
+
+
+STAGES = {"stance": lambda: rigging.complete(**rigging.STANCE), "breath_body": half_low, "low": low, "own": lambda: rigging.complete(plan=fighter.BRUTE, **rigging.LUNGE)}
 CLIPS = {
     "breath": ("stance", lambda: play(flame=None, sword=None), 1, 49, 48),
     "fire": ("stance", lambda: play(sword=None), 1, 49, 48),
@@ -133,33 +139,15 @@ def prove_facts(_lesson):
 
 
 def prove_timeline(lesson):
-    """Does the steps with Blender's own keys and compares the Timeline of each."""
-    step, rig = animating.Following(lesson), bpy.data.objects["Rig"]
-    acting.enter_pose_mode(rig)
-    bpy.context.scene.frame_end = 48
-    step.at("s1")
-    acting.pick_bones(rig)
-    animating.insert_key(1)
-    step.at("s2")
-    rig.animation_data.action.name = "Idle"
-    rig.animation_data.action.use_fake_user = True
-    step.at("s3")
-    acting.set_key(rig, 25, acting.BREATH)
-    step.at("s4")
-    animating.copy_diamond(1, 48)
-    step.at("s5")
-    for name, bone, axis, turns in (("s6", "Flame", "Y", ((13, 14), (37, -14))), ("s7", "Hand.R", "X", ((31, 10),))):
-        acting.pick_bones(rig, bone)
-        for frame, degrees in turns:
-            bpy.context.scene.frame_set(frame)
-            rigging.turn(rig, bone, axis, degrees)
-            animating.insert_key()
-        step.at(name)
-    acting.pick_bones(rig, "Hips", "Flame", "Hand.R")
-    with animating.over_timeline() as timeline:
-        timeline.show_region_channels = timeline.dopesheet.show_expanded_summary = True
-    step.at("s8")
-    return step.done()
+    def show(name):
+        """What the last two steps do in the Timeline itself."""
+        with animating.over_timeline() as timeline:
+            if name in ("s11", "s12"):
+                acting.pick_bones(bpy.data.objects["Rig"], "Hips", "Flame", "Hand.R")
+                timeline.show_region_channels = True
+            timeline.dopesheet.show_expanded_summary = name == "s12"
+
+    return acting.prove_steps(lesson, show)
 
 
 if __name__ == "__main__":
