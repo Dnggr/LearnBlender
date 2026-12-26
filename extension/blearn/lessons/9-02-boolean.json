@@ -523,7 +523,7 @@
     { "q": "Keep an object out of renders", "a": "Click the small camera at the right end of its line in the Outliner" },
     { "q": "Which Solver is the safe choice for a Boolean?", "a": "Exact, also when two sides lie in one plane" },
     { "q": "When do you apply a Boolean?", "a": "When you want to edit the mesh round the hole. Delete the cutter only after that." },
-    { "q": "What is an n-gon?", "a": "A face with more than 4 corners" },
+    { "q": "Union, Difference and Intersect: what does each one keep?", "a": "Union joins both shapes, Difference takes one out of the other, Intersect keeps what they share" },
     { "q": "When is an n-gon no problem?", "a": "On a flat side that does not bend. The game makes triangles of it." }
   ]
 }

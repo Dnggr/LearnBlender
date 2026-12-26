@@ -67724,8 +67724,8 @@
         "a": "When you want to edit the mesh round the hole. Delete the cutter only after that."
       },
       {
-        "q": "What is an n-gon?",
-        "a": "A face with more than 4 corners"
+        "q": "Union, Difference and Intersect: what does each one keep?",
+        "a": "Union joins both shapes, Difference takes one out of the other, Intersect keeps what they share"
       },
       {
         "q": "When is an n-gon no problem?",
@@ -69249,8 +69249,8 @@
         "a": "Up to 45 degrees, unless you change its Slope Limit"
       },
       {
-        "q": "What does Shade Smooth change?",
-        "a": "Only the light on the faces. No point moves, and there are no more triangles"
+        "q": "A hill is 4 m high. How large should Proportional Size be at least?",
+        "a": "6 m, one and a half times the height. Then a fighter can walk up"
       }
     ]
   },
@@ -76083,8 +76083,8 @@
         "a": "Decimate, with Ratio. 0.5 keeps half of the triangles"
       },
       {
-        "q": "Where does Blender show how many triangles a model has?",
-        "a": "Viewport Overlays > Statistics"
+        "q": "What must a lighter copy keep?",
+        "a": "The outline. It is what you see from far away"
       },
       {
         "q": "How do you name three levels, so that Unity makes an LOD Group from them?",
@@ -77219,16 +77219,16 @@
     ],
     "cards": [
       {
-        "q": "Which key makes a copy that shares its mesh with the first one?",
-        "a": "Alt + D. Shift + D makes a copy with a mesh of its own"
+        "q": "You turned a wall, and now it stands one step too far to the side. Why?",
+        "a": "A piece turns round its origin, and the origin is in a corner"
       },
       {
         "q": "Why does a scene from linked copies stay small?",
         "a": "Each mesh is stored once. A copy is only a place, a turn and a scale"
       },
       {
-        "q": "What must be the last node, so that scattered stones reach Unity?",
-        "a": "Realize Instances"
+        "q": "Why are the two banners the only red things in the arena?",
+        "a": "The eye goes to the strongest color first, so it finds the gate"
       },
       {
         "q": "How do you select everything in a collection?",

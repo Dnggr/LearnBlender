@@ -713,8 +713,8 @@
       "a": "Decimate, with Ratio. 0.5 keeps half of the triangles"
     },
     {
-      "q": "Where does Blender show how many triangles a model has?",
-      "a": "Viewport Overlays > Statistics"
+      "q": "What must a lighter copy keep?",
+      "a": "The outline. It is what you see from far away"
     },
     {
       "q": "How do you name three levels, so that Unity makes an LOD Group from them?",
