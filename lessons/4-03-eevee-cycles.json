@@ -263,7 +263,7 @@
     },
     {
       "id": "s13",
-      "text": "Now the background is black. In the Render tab, open Film and tick Transparent. Press F12. Small gray squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
+      "text": "A render would be black there now. In the Render tab, open Film and tick Transparent. Press F12. Small gray squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
       "key": "F12",
       "menu": "Render > Render Image",
       "model": "start",
@@ -342,8 +342,8 @@
       "fix": "There are two parts under Sampling. Viewport is for the 3D view, and Render is for F12. For the picture you save, only Render counts."
     },
     {
-      "problem": "Device is gray, so you can't choose GPU Compute.",
-      "fix": "First choose your card in Edit > Preferences > System, under Cycles Render Devices. If it is not in the list, update the driver of the card. Or stay with CPU."
+      "problem": "You chose GPU Compute, and Device turned gray.",
+      "fix": "Blender knows no graphics card, so it still renders with the processor. Choose your card in Edit > Preferences > System, under Cycles Render Devices. If it is not in the list, update the driver of the card. Or set Device back to CPU."
     },
     {
       "problem": "The saved picture has a black background.",
