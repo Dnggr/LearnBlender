@@ -1,6 +1,6 @@
 # Blearn status
 
-What is done and what is left. Updated 2026-12-25.
+What is done and what is left. Updated 2026-12-26.
 
 The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are not tested and phone problems are not listed.
 
@@ -130,7 +130,6 @@ Lesson screen and viewer:
 
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
 - [ ] The viewer can go close for a step (`closeup`) but not pan, so 1-01 teaches panning in text only; it has no picture of the Outliner (1-04)
-- [ ] 2-08: ticking Merge and applying the modifier show no change in the picture
 - [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
 - [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone
 
