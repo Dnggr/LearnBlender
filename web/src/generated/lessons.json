@@ -65344,5 +65344,4661 @@
         "a": "Speed in the script, until it fits to the steps of the walk clip"
       }
     ]
+  },
+  {
+    "id": "9-05-scatter-nodes",
+    "level": 9,
+    "order": 5,
+    "title": "Geometry Nodes: scatter stones over the ground",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/geometry_nodes/introduction.html",
+    "why": "Geometry Nodes put hundreds of copies of a small model on a surface, and you can change all of them with one number. In a game, the stones, grass, leaves and trees of a level are scattered this way.",
+    "goal": {
+      "model": "rubble",
+      "caption": "A piece of the arena with 17 stones round a free middle. You model one stone, and the nodes do the rest."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Start a new Blender file. Click the gray cube in the middle and press Delete. It would stand in the middle of the new ground. The picture here already shows what you load in step 2.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. The sand is called Ground, and the gray model beside it Stone. The small tuft of grass and the green yard are for Your turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "ground",
+          "stone",
+          "tuft",
+          "yard"
+        ],
+        "active": "ground"
+      },
+      {
+        "id": "s3",
+        "text": "Click the sand, so that only it has an outline. Then click Geometry Nodes in the row of names at the very top of the window. The 3D viewport is now at the top. Below it is a wide empty editor, the Geometry Node Editor. The table on the left is the Spreadsheet.",
+        "key": "Left Click",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "active": "ground",
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "The ground is far away in this viewport. Move the mouse over it and press the period key on the numpad. No numpad? Choose View > Frame Selected at the top of this viewport.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "active": "ground",
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press New at the top of the wide editor. The ground gets a Geometry Nodes modifier with two nodes. Group Input is the ground as it was modeled. Group Output is what you see. The green wire carries the ground straight from one to the other, so nothing changes yet.",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "active": "ground",
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Geometry Nodes"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry"
+                }
+              ]
+            }
+          ],
+          "wires": [
+            [
+              "Group Input",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Click the name Geometry Nodes beside the button you just pressed, type Scatter stones and press Enter. Then drag Group Output by its title far to the right, because more nodes go between the two. If a node is ever out of sight, press Home with the mouse over this editor.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "active": "ground",
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry"
+                }
+              ],
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Group Input",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ]
+          ],
+          "point": [
+            [
+              "Group Output"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "With the mouse over the node editor, press Shift + A, type distribute and click Distribute Points on Faces. Move its title onto the wire, and click when the wire lights up. Then click the middle of the number beside Density, type 1 and press Enter. The ground turns into dots, about one on each square meter.",
+        "key": "Shift + A",
+        "menu": "Add > Point > Distribute Points on Faces",
+        "model": "points",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "active": "ground",
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Random",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Density",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "diamond",
+                  "value": "1.000"
+                }
+              ],
+              "tint": "geometry",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ]
+          ],
+          "point": [
+            [
+              "Distribute Points on Faces",
+              "Density"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Press Shift + A, type instance on and click Instance on Points. Drop it on the wire to the right of the last node. Missed the wire? Then drag the node onto it by its title. The dots are gone now. This node puts a model on each dot, and it has no model yet.",
+        "key": "Shift + A",
+        "menu": "Add > Instances > Instance on Points",
+        "model": "empty",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "active": "ground",
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Random",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Density",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "diamond",
+                  "value": "1.000"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Group Output",
+              "Geometry"
+            ]
+          ],
+          "point": [
+            [
+              "Instance on Points"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "Go to the Outliner, the list at the top right of the window. Press the left mouse button on the name Stone, drag it down into the node editor and let go in a free place. A node called Object Info appears, with Stone in it. It brings the model in.",
+        "key": "Left Drag",
+        "menu": "Add > Input > Scene > Object Info",
+        "model": "empty",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Random",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Density",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "diamond",
+                  "value": "1.000"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Group Output",
+              "Geometry"
+            ]
+          ],
+          "point": [
+            [
+              "Object Info"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Drag from the green dot beside Geometry on Object Info to the green dot beside Instance on Instance on Points. A stone sits on each dot. The ground is still missing, because only the stones reach Group Output.",
+        "key": "Left Drag",
+        "model": "floating",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Random",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Density",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "diamond",
+                  "value": "1.000"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ]
+          ],
+          "point": [
+            [
+              "Object Info",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instance"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Press Shift + A, type join and click Join Geometry. Drop it on the wire in front of Group Output. Nothing changes yet, because only the stones go through it.",
+        "key": "Shift + A",
+        "menu": "Add > Geometry > Join Geometry",
+        "model": "floating",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Random",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Density",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "diamond",
+                  "value": "1.000"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry",
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ]
+          ],
+          "point": [
+            [
+              "Join Geometry"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Drag from Geometry on Group Input to the green dot on the left side of Join Geometry. That dot takes more than one wire. Now it gets the stones and the ground, and the ground is back.",
+        "key": "Left Drag",
+        "model": "joined",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Random",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Density",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "diamond",
+                  "value": "1.000"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry",
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ]
+          ],
+          "point": [
+            [
+              "Group Input",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "Some stones touch and other places are empty. On Distribute Points on Faces, set:\n- the menu that says Random: Poisson Disk\n- Distance Min: 0.8\n- Seed: 3\nThe stones now keep 0.8 m apart. Seed is a new throw of the dice: every number gives another pattern. Here you see 3.",
+        "model": "even",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ]
+          ],
+          "point": [
+            [
+              "Distribute Points on Faces",
+              "Distribution Method"
+            ],
+            [
+              "Distribute Points on Faces",
+              "Distance Min"
+            ],
+            [
+              "Distribute Points on Faces",
+              "Seed"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "The fighter needs a free middle. The ground came with a vertex group (lesson 6-03) called Rubble, which leaves the middle out. Press Shift + A, type named and click Named Attribute. Drop it in a free place on the left. Click its empty field Name and choose Rubble from the list.",
+        "key": "Shift + A",
+        "menu": "Add > Geometry > Read > Named Attribute",
+        "model": "even",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ]
+          ],
+          "point": [
+            [
+              "Named Attribute",
+              "Name"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "Drag from Attribute on Named Attribute to Selection on Distribute Points on Faces. The stones in the middle go away. This wire is dashed, because it carries a value for each point of the ground and not one for all of it.",
+        "key": "Left Drag",
+        "model": "ring",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ]
+          ],
+          "point": [
+            [
+              "Named Attribute",
+              "Attribute"
+            ],
+            [
+              "Distribute Points on Faces",
+              "Selection"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Next, the sizes. Press Shift + A, type random and click Random Value. Drop it below Instance on Points. Click the middle of the number beside Min, type 0.6 and press Enter. Set Max to 1.4 in the same way.",
+        "key": "Shift + A",
+        "menu": "Add > Utilities > Random Value",
+        "model": "ring",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Random Value",
+              "at": [
+                385,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "value",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Float",
+                  "bare": true
+                },
+                {
+                  "name": "Min",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.600"
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "value",
+                  "value": "1.400"
+                }
+              ],
+              "tint": "converter",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ]
+          ],
+          "point": [
+            [
+              "Random Value",
+              "Min"
+            ],
+            [
+              "Random Value",
+              "Max"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s17",
+        "text": "Drag from Value on Random Value to Scale on Instance on Points. Each stone now has its own size, from 0.6 to 1.4 times that of the model.",
+        "key": "Left Drag",
+        "model": "sizes",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Scale",
+                  "side": "in",
+                  "type": "vector",
+                  "shape": "diamond"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Random Value",
+              "at": [
+                385,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "value",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Float",
+                  "bare": true
+                },
+                {
+                  "name": "Min",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.600"
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "value",
+                  "value": "1.400"
+                }
+              ],
+              "tint": "converter",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ],
+            [
+              "Random Value",
+              "Value",
+              "Instance on Points",
+              "Scale"
+            ]
+          ],
+          "point": [
+            [
+              "Random Value",
+              "Value"
+            ],
+            [
+              "Instance on Points",
+              "Scale"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s18",
+        "text": "For the turns, add a second Random Value in the same way. Drop it below Distribute Points on Faces and set:\n- the menu that says Float: Vector\n- the three numbers under Max: 6.28 each\nThese are the turns round X, Y and Z. They count in radians here, and 6.28 is one full turn.",
+        "key": "Shift + A",
+        "menu": "Add > Utilities > Random Value",
+        "model": "sizes",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Scale",
+                  "side": "in",
+                  "type": "vector",
+                  "shape": "diamond"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Random Value",
+              "at": [
+                385,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "value",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Float",
+                  "bare": true
+                },
+                {
+                  "name": "Min",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.600"
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "value",
+                  "value": "1.400"
+                }
+              ],
+              "tint": "converter",
+              "more": true
+            },
+            {
+              "name": "Random Value.001",
+              "at": [
+                180,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "vector",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Vector",
+                  "bare": true
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "vector",
+                  "numbers": [
+                    "6.280",
+                    "6.280",
+                    "6.280"
+                  ]
+                }
+              ],
+              "title": "Random Value",
+              "tint": "converter",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ],
+            [
+              "Random Value",
+              "Value",
+              "Instance on Points",
+              "Scale"
+            ]
+          ],
+          "point": [
+            [
+              "Random Value.001",
+              "Data Type"
+            ],
+            [
+              "Random Value.001",
+              "Max"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s19",
+        "text": "Drag from Value on this second Random Value to Rotation on Instance on Points. Each stone now lies another way. They look like different stones, and you modeled only one. When you change Stone, all of them follow.",
+        "key": "Left Drag",
+        "model": "rubble",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Rotation",
+                  "side": "in",
+                  "type": "rotation",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Scale",
+                  "side": "in",
+                  "type": "vector",
+                  "shape": "diamond"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Random Value",
+              "at": [
+                385,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "value",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Float",
+                  "bare": true
+                },
+                {
+                  "name": "Min",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.600"
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "value",
+                  "value": "1.400"
+                }
+              ],
+              "tint": "converter",
+              "more": true
+            },
+            {
+              "name": "Random Value.001",
+              "at": [
+                180,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "vector",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Vector",
+                  "bare": true
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "vector",
+                  "numbers": [
+                    "6.280",
+                    "6.280",
+                    "6.280"
+                  ]
+                }
+              ],
+              "title": "Random Value",
+              "tint": "converter",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ],
+            [
+              "Random Value",
+              "Value",
+              "Instance on Points",
+              "Scale"
+            ],
+            [
+              "Random Value.001",
+              "Value",
+              "Instance on Points",
+              "Rotation"
+            ]
+          ],
+          "point": [
+            [
+              "Random Value.001",
+              "Value"
+            ],
+            [
+              "Instance on Points",
+              "Rotation"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Look at the Spreadsheet at the top left. Beside Stone it says 17. These copies are instances. Blender keeps the stone once, and for each copy only its place, turn and size. So even thousands take little memory. The graphics card still draws every one, so don't scatter more than you need.",
+        "model": "rubble",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Rotation",
+                  "side": "in",
+                  "type": "rotation",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Scale",
+                  "side": "in",
+                  "type": "vector",
+                  "shape": "diamond"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Random Value",
+              "at": [
+                385,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "value",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Float",
+                  "bare": true
+                },
+                {
+                  "name": "Min",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.600"
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "value",
+                  "value": "1.400"
+                }
+              ],
+              "tint": "converter",
+              "more": true
+            },
+            {
+              "name": "Random Value.001",
+              "at": [
+                180,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "vector",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Vector",
+                  "bare": true
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "vector",
+                  "numbers": [
+                    "6.280",
+                    "6.280",
+                    "6.280"
+                  ]
+                }
+              ],
+              "title": "Random Value",
+              "tint": "converter",
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ],
+            [
+              "Random Value",
+              "Value",
+              "Instance on Points",
+              "Scale"
+            ],
+            [
+              "Random Value.001",
+              "Value",
+              "Instance on Points",
+              "Rotation"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s21",
+        "text": "Unity needs real mesh. An FBX export (lesson 8-01) of this ground would leave all the stones out. Press Shift + A, type realize and click Realize Instances. Drop it on the last wire, in front of Group Output. Now the stones are part of the mesh, and they are in the file too.",
+        "key": "Shift + A",
+        "menu": "Add > Instances > Realize Instances",
+        "model": "rubble",
+        "mode": "object",
+        "select": [
+          "stone"
+        ],
+        "closeup": [
+          "sand",
+          "stones",
+          "stone"
+        ],
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "0.8 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                50
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Rotation",
+                  "side": "in",
+                  "type": "rotation",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Scale",
+                  "side": "in",
+                  "type": "vector",
+                  "shape": "diamond"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                146
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                62
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Random Value",
+              "at": [
+                385,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "value",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Float",
+                  "bare": true
+                },
+                {
+                  "name": "Min",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.600"
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "value",
+                  "value": "1.400"
+                }
+              ],
+              "tint": "converter",
+              "more": true
+            },
+            {
+              "name": "Random Value.001",
+              "at": [
+                180,
+                232
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "vector",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Vector",
+                  "bare": true
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "vector",
+                  "numbers": [
+                    "6.280",
+                    "6.280",
+                    "6.280"
+                  ]
+                }
+              ],
+              "title": "Random Value",
+              "tint": "converter",
+              "more": true
+            },
+            {
+              "name": "Realize Instances",
+              "at": [
+                705,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true,
+              "selected": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Realize Instances",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ],
+            [
+              "Random Value",
+              "Value",
+              "Instance on Points",
+              "Scale"
+            ],
+            [
+              "Random Value.001",
+              "Value",
+              "Instance on Points",
+              "Rotation"
+            ],
+            [
+              "Realize Instances",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ]
+          ],
+          "point": [
+            [
+              "Realize Instances"
+            ]
+          ]
+        }
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "ground",
+        "label": "Ground",
+        "at": [
+          0.5,
+          -1.5,
+          0.031
+        ],
+        "also": [
+          [
+            -1.5,
+            -1,
+            -0.042
+          ],
+          [
+            1.5,
+            -1,
+            0.034
+          ],
+          [
+            1.5,
+            1.5,
+            0.08
+          ],
+          [
+            -0.5,
+            1.5,
+            0.05
+          ],
+          [
+            -1,
+            1,
+            0.119
+          ],
+          [
+            2,
+            0,
+            0.08
+          ]
+        ],
+        "models": [
+          "start",
+          "joined",
+          "even",
+          "ring",
+          "sizes",
+          "rubble"
+        ],
+        "faces": [
+          "sand"
+        ],
+        "how": "The sheet of sand is your own mesh, and no node changes it. It comes in at Group Input. Everything that should be seen has to reach Group Output, so the ground needs a wire to Join Geometry as well.",
+        "step": "s12"
+      },
+      {
+        "id": "stone",
+        "label": "The model",
+        "at": [
+          2.67,
+          -1.45,
+          0.19
+        ],
+        "also": [
+          [
+            2.43,
+            -1.46,
+            0.04
+          ],
+          [
+            2.78,
+            -1.35,
+            0.05
+          ]
+        ],
+        "models": [
+          "start",
+          "points",
+          "empty",
+          "floating",
+          "joined",
+          "even",
+          "ring",
+          "sizes",
+          "rubble"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "how": "This is the pattern for every copy. The copies sit with its origin on the dots. The origin of this stone is in its middle, so each copy sinks into the sand by half. That looks as if it has been there for years.",
+        "step": "s9"
+      },
+      {
+        "id": "yard",
+        "label": "Yard",
+        "at": [
+          6.205,
+          -1.5,
+          0
+        ],
+        "also": [
+          [
+            5,
+            -2,
+            0.115
+          ],
+          [
+            5.616,
+            -1.5,
+            0.102
+          ],
+          [
+            6.156,
+            -1,
+            0
+          ],
+          [
+            7.192,
+            -0.5,
+            0
+          ],
+          [
+            8.2,
+            0,
+            0.078
+          ],
+          [
+            9,
+            0.5,
+            -0.012
+          ],
+          [
+            5,
+            1.5,
+            0.067
+          ],
+          [
+            5.871,
+            2,
+            -0.003
+          ],
+          [
+            6.866,
+            -2,
+            0
+          ],
+          [
+            6.156,
+            -1,
+            0
+          ],
+          [
+            7.192,
+            -0.5,
+            0
+          ],
+          [
+            7.258,
+            0.5,
+            0
+          ],
+          [
+            6.895,
+            1.5,
+            0
+          ],
+          [
+            7.584,
+            2,
+            0
+          ]
+        ],
+        "models": [
+          "start"
+        ],
+        "faces": [
+          "lawn",
+          "path"
+        ],
+        "how": "A second ground, for Your turn. Its vertex group Grass holds the grass and leaves the path out."
+      },
+      {
+        "id": "tuft",
+        "label": "Tuft",
+        "at": [
+          4.532,
+          -1.352,
+          0.3
+        ],
+        "also": [
+          [
+            4.454,
+            -1.417,
+            0
+          ]
+        ],
+        "models": [
+          "start"
+        ],
+        "faces": [
+          "tuft"
+        ],
+        "how": "Three blades with nine triangles, for Your turn. Its origin is at its root, so a copy stands on the ground and does not sink in."
+      },
+      {
+        "id": "dots",
+        "label": "Dots",
+        "at": [
+          -0.673,
+          -0.654,
+          0.026
+        ],
+        "also": [
+          [
+            -1.506,
+            -1.666,
+            -0.009
+          ],
+          [
+            0.131,
+            -1.114,
+            0.025
+          ],
+          [
+            0.682,
+            -0.342,
+            0.014
+          ],
+          [
+            -1.125,
+            0.448,
+            0.079
+          ],
+          [
+            0.774,
+            0.613,
+            0.014
+          ],
+          [
+            1.729,
+            1.759,
+            0.108
+          ]
+        ],
+        "models": [
+          "points"
+        ],
+        "faces": [
+          "stones"
+        ],
+        "make": [
+          {
+            "text": "Click the sand, open the workspace Geometry Nodes and press New in the wide editor.",
+            "select": [
+              "ground"
+            ],
+            "active": "ground",
+            "closeup": [
+              "sand",
+              "stones",
+              "stone"
+            ]
+          },
+          {
+            "text": "Drop Distribute Points on Faces on the wire and set Density to 1.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "points",
+            "main": true
+          }
+        ],
+        "how": "Each dot is only a place, with no size and no face. Density says how many there are on a square meter, and this ground has about 16. In Blender they are small orange circles.",
+        "key": "Shift + A",
+        "menu": "Add > Point > Distribute Points on Faces",
+        "step": "s7"
+      },
+      {
+        "id": "copies",
+        "label": "Copies",
+        "at": [
+          -0.613,
+          -0.697,
+          0.104
+        ],
+        "also": [
+          [
+            -1.446,
+            -1.709,
+            0.068
+          ],
+          [
+            0.192,
+            -1.157,
+            0.103
+          ],
+          [
+            0.743,
+            -0.385,
+            0.091
+          ],
+          [
+            -1.065,
+            0.405,
+            0.156
+          ],
+          [
+            0.834,
+            0.57,
+            0.091
+          ],
+          [
+            1.789,
+            1.716,
+            0.185
+          ]
+        ],
+        "models": [
+          "floating",
+          "joined"
+        ],
+        "faces": [
+          "stones"
+        ],
+        "make": [
+          {
+            "text": "Click the sand, open the workspace Geometry Nodes and press New in the wide editor.",
+            "select": [
+              "ground"
+            ],
+            "active": "ground",
+            "closeup": [
+              "sand",
+              "stones",
+              "stone"
+            ]
+          },
+          {
+            "text": "Drop Distribute Points on Faces on the wire and set Density to 1.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "points"
+          },
+          {
+            "text": "Drop Instance on Points behind it. Drag Stone from the Outliner into the editor, and wire its Geometry to Instance.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "floating",
+            "select": [
+              "stone"
+            ],
+            "main": true
+          }
+        ],
+        "how": "Instance on Points puts one model on every dot. The dots came from pure chance, so some stones touch and other places stay bare.",
+        "key": "Shift + A",
+        "menu": "Add > Instances > Instance on Points",
+        "step": "s10"
+      },
+      {
+        "id": "even",
+        "label": "Even distance",
+        "at": [
+          -0.651,
+          -0.74,
+          0.106
+        ],
+        "also": [
+          [
+            -1.703,
+            -1.571,
+            0.118
+          ],
+          [
+            1.252,
+            -0.671,
+            0.114
+          ],
+          [
+            1.891,
+            -0.1,
+            0.144
+          ],
+          [
+            1.104,
+            0.22,
+            0.088
+          ],
+          [
+            -1.677,
+            -0.691,
+            0.059
+          ]
+        ],
+        "models": [
+          "even"
+        ],
+        "faces": [
+          "stones"
+        ],
+        "make": [
+          {
+            "text": "Scatter stones on dots, with Distribute Points on Faces and Instance on Points.",
+            "model": "floating",
+            "closeup": [
+              "sand",
+              "stones",
+              "stone"
+            ]
+          },
+          {
+            "text": "Bring the ground back with Join Geometry.",
+            "model": "joined"
+          },
+          {
+            "text": "Choose Poisson Disk on Distribute Points on Faces and set Distance Min to 0.8.",
+            "model": "even",
+            "main": true
+          }
+        ],
+        "how": "Poisson Disk throws the dice many times and keeps only the dots that are far enough from all others. Rubble, trees and grass look natural this way: no clumps, and no rows.",
+        "step": "s13"
+      },
+      {
+        "id": "free",
+        "label": "Free middle",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "also": [
+          [
+            0.5,
+            0.5,
+            0
+          ],
+          [
+            -0.5,
+            -0.5,
+            0.001
+          ],
+          [
+            0.5,
+            -0.5,
+            0.001
+          ],
+          [
+            -0.5,
+            0.5,
+            0
+          ]
+        ],
+        "models": [
+          "ring",
+          "sizes",
+          "rubble"
+        ],
+        "faces": [
+          "sand"
+        ],
+        "make": [
+          {
+            "text": "Scatter stones with Poisson Disk, joined with the ground.",
+            "model": "even",
+            "closeup": [
+              "sand",
+              "stones",
+              "stone"
+            ]
+          },
+          {
+            "text": "Add Named Attribute, choose Rubble as its Name, and wire Attribute to Selection.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "ring",
+            "main": true
+          }
+        ],
+        "how": "Selection says where dots may be. A square of the ground counts as soon as one of its corners is in the group. The fighters can move here without a stone between their feet.",
+        "key": "Shift + A",
+        "menu": "Add > Geometry > Read > Named Attribute",
+        "step": "s15"
+      },
+      {
+        "id": "size",
+        "label": "Own size",
+        "at": [
+          -0.937,
+          0.273,
+          0.181
+        ],
+        "also": [
+          [
+            -1.726,
+            -1.555,
+            0.088
+          ],
+          [
+            0.199,
+            1.348,
+            0.134
+          ],
+          [
+            -1.826,
+            0.431,
+            0.087
+          ],
+          [
+            1.827,
+            1.895,
+            0.24
+          ]
+        ],
+        "models": [
+          "sizes"
+        ],
+        "faces": [
+          "stones"
+        ],
+        "make": [
+          {
+            "text": "Scatter stones with Poisson Disk, round a free middle.",
+            "model": "ring",
+            "closeup": [
+              "sand",
+              "stones",
+              "stone"
+            ]
+          },
+          {
+            "text": "Add Random Value with Min 0.6 and Max 1.4, and wire Value to Scale.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "sizes",
+            "main": true
+          }
+        ],
+        "how": "A dashed wire brings another number to each stone. In nature few things have the same size, so this step does more for the look than a finer model.",
+        "key": "Shift + A",
+        "menu": "Add > Utilities > Random Value",
+        "step": "s17"
+      },
+      {
+        "id": "turn",
+        "label": "Own turn",
+        "at": [
+          -1.14,
+          0.422,
+          0.276
+        ],
+        "also": [
+          [
+            -1.77,
+            -1.558,
+            0.149
+          ],
+          [
+            0.018,
+            1.547,
+            0.197
+          ],
+          [
+            -1.932,
+            0.566,
+            0.163
+          ],
+          [
+            1.711,
+            2.022,
+            0.341
+          ]
+        ],
+        "models": [
+          "rubble"
+        ],
+        "faces": [
+          "stones"
+        ],
+        "make": [
+          {
+            "text": "Scatter stones of different sizes.",
+            "model": "sizes",
+            "closeup": [
+              "sand",
+              "stones",
+              "stone"
+            ]
+          },
+          {
+            "text": "Add a second Random Value, set it to Vector and Max to 6.28 three times. Wire Value to Rotation.",
+            "keys": [
+              "Shift + A"
+            ],
+            "model": "rubble",
+            "main": true
+          }
+        ],
+        "how": "A stone may lie any way round, so all three numbers go up to a full turn. A tuft of grass or a tree has to stay upright. There only the third number, round Z, may be more than 0.",
+        "key": "Shift + A",
+        "menu": "Add > Utilities > Random Value",
+        "step": "s19"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The stones are there, and the ground is gone.",
+        "fix": "Only what reaches Group Output is seen. Add Join Geometry in front of it. Then drag a second wire from Geometry on Group Input to Join Geometry."
+      },
+      {
+        "problem": "The copies float beside the ground, all shifted by the same way.",
+        "fix": "Object Info is set to Relative, so the place of the model counts too. Click Original on that node."
+      },
+      {
+        "problem": "The node editor is empty, or it shows the nodes of another object.",
+        "fix": "It shows the object that you clicked last. Click the ground in the viewport, and its nodes come back. If there is only the button New, that object has no nodes yet."
+      },
+      {
+        "problem": "Shift + A opens a menu with Mesh, Curve and Light in it.",
+        "fix": "The mouse is over the 3D viewport. Press Esc, move the mouse over the node editor and press Shift + A again."
+      },
+      {
+        "problem": "The tufts of grass lie on their side or hang upside down.",
+        "fix": "On the Random Value for Rotation, set the first two numbers under Max to 0. Then a tuft turns only round Z, like a plant that grows up."
+      },
+      {
+        "problem": "You made your own vertex group, and copies still stand outside of it.",
+        "fix": "A face counts as soon as one of its corners is in the group. Select the corners along the edge of the free part and take them out of the group with Remove, in the tab Data of the Properties editor."
+      }
+    ],
+    "exercise": "Now let grass grow in a yard, without step-by-step help. Go on in the same file. The green ground with a path is called Yard, and the small tuft beside it Tuft. Click the yard first, so that your nodes go on it.\n- Yard has a Geometry Nodes modifier with a node group of its own, and you still see the yard.\n- 12 to 60 copies of Tuft stand on the grass, and none on the path. The yard came with a vertex group called Grass.\n- Every tuft grows upward from the ground. None floats, and none is sunk in.\n- The tufts are turned different ways and have different sizes.\n- The yard and its tufts have at most 700 triangles together.\n- Leave the modifier on and don't apply it, because the checker looks at it.",
+    "exerciseModel": "grass",
+    "exerciseContinues": true,
+    "starter": "starter.blend",
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Yard exists",
+        "name": "Yard",
+        "mesh": true,
+        "hint": "Click the green ground, press F2, type Yard with a capital Y and press Enter. If you deleted it, load the starter file again."
+      },
+      {
+        "rule": "nodes_modifier",
+        "label": "Yard has Geometry Nodes with a node group",
+        "name": "Yard",
+        "hint": "Click the green yard and open the workspace Geometry Nodes. Press New at the top of the wide editor. If you applied the modifier, press Ctrl + Z until it is back. If it is switched off, click the small screen in its title, in the tab Modifiers of the Properties editor."
+      },
+      {
+        "rule": "scatter_ground",
+        "label": "The yard itself is still there",
+        "name": "Yard",
+        "hint": "Drop Join Geometry on the wire in front of Group Output. Then drag from Geometry on Group Input to its left side, so that the yard gets there too."
+      },
+      {
+        "rule": "scatter_count",
+        "label": "It has 12 to 60 copies of Tuft",
+        "name": "Yard",
+        "other": "Tuft",
+        "at_least": 12,
+        "at_most": 60,
+        "hint": "No copies yet? Drop Instance on Points behind Distribute Points on Faces, drag Tuft from the Outliner into the editor and wire its Geometry to Instance. Too many or too few? Choose Poisson Disk on Distribute Points on Faces. A larger Distance Min gives fewer copies. If other pieces are named above, check that Object Info says Tuft."
+      },
+      {
+        "rule": "scatter_on_ground",
+        "label": "Every tuft stands on the ground",
+        "name": "Yard",
+        "hint": "On Object Info, click Original and not Relative. The points must come from Distribute Points on Faces, with Group Input wired to its Mesh. If you moved the origin of the tuft or changed the tuft in Edit Mode, press Ctrl + Z until it is as it was: its origin is at its root."
+      },
+      {
+        "rule": "scatter_keeps_off",
+        "label": "No tuft stands on the path",
+        "name": "Yard",
+        "material": "Path",
+        "hint": "Add Named Attribute and choose Grass as its Name. Then drag from Attribute to Selection on Distribute Points on Faces."
+      },
+      {
+        "rule": "scatter_upright",
+        "label": "Every tuft grows upward",
+        "name": "Yard",
+        "other": "Tuft",
+        "hint": "On the Random Value that is wired to Rotation, set the first two numbers under Max to 0, and those under Min too. Only the third number may turn a tuft."
+      },
+      {
+        "rule": "scatter_varied",
+        "label": "The tufts are turned different ways",
+        "name": "Yard",
+        "other": "Tuft",
+        "what": "turns",
+        "hint": "Add Random Value and set its menu to Vector. Set the third number under Max to 6.28, one full turn, and leave the first two at 0. Then drag from Value to Rotation on Instance on Points."
+      },
+      {
+        "rule": "scatter_varied",
+        "label": "The tufts have different sizes",
+        "name": "Yard",
+        "other": "Tuft",
+        "what": "sizes",
+        "hint": "Add Random Value and leave its menu on Float. Set Min to 0.7 and Max to 1.3. Then drag from Value to Scale on Instance on Points."
+      },
+      {
+        "rule": "scatter_triangles",
+        "label": "At most 700 triangles, the yard included",
+        "name": "Yard",
+        "at_most": 700,
+        "hint": "First bring the number of copies down with a larger Distance Min. If it is right already, Tuft itself has become too heavy. Take modifiers such as Subdivision Surface off the yard and the tuft."
+      }
+    ],
+    "hints": [
+      "The yard needs the same row of nodes as the sand: points on its faces, a model on each point, and the ground joined in at the end. Three things are different: the model, the vertex group, and how a plant may turn.",
+      "Click the yard and press New, then build the row again. Drag Tuft into the editor in place of Stone, and use the vertex group Grass in place of Rubble. A stone may lie any way round, but grass grows up. So let only the third number of the turn be random, the one round Z.",
+      "Click the yard and press New. Drop Distribute Points on Faces, Instance on Points and Join Geometry on the wire. Wire Group Input to Join Geometry too. Drag Tuft from the Outliner into the editor and wire Geometry to Instance. Choose Poisson Disk and set Distance Min to 0.65. Wire a Named Attribute with Grass to Selection. Wire a Random Value from 0.7 to 1.3 to Scale. Wire a second one, set to Vector with 0, 0 and 6.28 under Max, to Rotation."
+    ],
+    "cards": [
+      {
+        "q": "What do Group Input and Group Output stand for in Geometry Nodes?",
+        "a": "The mesh as you modeled it, and what the modifier shows in the end"
+      },
+      {
+        "q": "Which node makes places for the copies on a surface?",
+        "a": "Distribute Points on Faces"
+      },
+      {
+        "q": "Which node puts a model on each point?",
+        "a": "Instance on Points, with the model wired to Instance"
+      },
+      {
+        "q": "You scattered stones and the ground is gone. What is missing?",
+        "a": "Join Geometry, with a second wire from Group Input"
+      },
+      {
+        "q": "How do you keep copies from touching each other?",
+        "a": "Choose Poisson Disk on Distribute Points on Faces and set Distance Min"
+      },
+      {
+        "q": "What does another Seed change?",
+        "a": "The pattern. It is a new throw of the dice with the same settings."
+      },
+      {
+        "q": "How do you turn plants at random and keep them upright?",
+        "a": "Random Value set to Vector, with only the third number of Max above 0, wired to Rotation"
+      },
+      {
+        "q": "Why do instances take so little memory?",
+        "a": "Blender keeps the model once, and for each copy only a place, a turn and a size"
+      },
+      {
+        "q": "What happens to instances in an FBX export, and what helps?",
+        "a": "They are left out. Realize Instances in front of Group Output makes them real mesh."
+      }
+    ]
   }
 ]

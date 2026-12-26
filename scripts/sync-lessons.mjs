@@ -79,11 +79,14 @@ const ACTION_KEYS = ["text", "keys", "model", "mode", "selectMode", "select", "a
 /** A misspelled field would do nothing on the page, and nobody would hear of it. */
 const unknownKeys = (part, where, keys) => (isObject(part) ? Object.keys(part).filter((key) => !keys.includes(key)).map((key) => `${where}${key} is not a field that the site knows here`) : []);
 
+const NODE_TYPES = ["color", "value", "vector", "shader", "geometry", "rotation", "boolean", "integer", "object", "text"];
+
 /** The problems in a picture of nodes. That it is what Blender has is proven by the solution script. */
 function nodeProblems(picture, where) {
   if (!Array.isArray(picture?.nodes) || picture.nodes.length === 0 || !Array.isArray(picture.wires)) return [`${where}nodes needs a list of nodes and a list of wires`];
   const problems = [];
-  const { nodes, wires, point = [] } = picture;
+  const { nodes, wires, point = [], path } = picture;
+  if (path !== undefined && !(Array.isArray(path) && path.length === 3 && path.every(isText))) problems.push(`${where}nodes.path must be the names of an object, a modifier and a node group`);
   if (!Array.isArray(point)) return [`${where}nodes.point must be a list, or left out`];
   const known = (name) => nodes.find((node) => node?.name === name);
   nodes.forEach((node, index) => {
@@ -91,12 +94,15 @@ function nodeProblems(picture, where) {
     if (!isText(node?.name) || !Array.isArray(node.rows) || node.rows.length === 0) return problems.push(`${at} needs a name and rows`);
     if (known(node.name) !== node) problems.push(`${at}.name is there twice`);
     if (!(Array.isArray(node.at) && node.at.length === 2 && node.at.every(Number.isFinite))) problems.push(`${at}.at must be two numbers`);
+    if (node.tint !== undefined && !["geometry", "input", "converter"].includes(node.tint)) problems.push(`${at}.tint must be one of: geometry, input, converter`);
     node.rows.forEach((row, number) => {
       const line = `${at}.rows[${number}]`;
       if (!isText(row?.name)) problems.push(`${line}.name must be non-empty text`);
-      if (row?.side !== undefined && !["in", "out"].includes(row.side)) problems.push(`${line}.side must be one of: in, out`);
-      if ((row?.side !== undefined) !== ["color", "value", "vector", "shader"].includes(row?.type)) problems.push(`${line} needs a side and a type, or neither`);
+      if (row?.side !== undefined && !["in", "out", "both"].includes(row.side)) problems.push(`${line}.side must be one of: in, out, both`);
+      if ((row?.side !== undefined) !== NODE_TYPES.includes(row?.type)) problems.push(`${line} needs a side and a type, or neither`);
       if (row?.color !== undefined && !isHex(row.color)) problems.push(`${line}.color must be a Hex code such as #7A7D82`);
+      if (row?.shape !== undefined && !["bar", "diamond"].includes(row.shape)) problems.push(`${line}.shape must be one of: bar, diamond`);
+      if (row?.numbers !== undefined && !(Array.isArray(row.numbers) && row.numbers.every(isText))) problems.push(`${line}.numbers must be a list of texts`);
       if (row?.stops === undefined) return;
       const good = Array.isArray(row.stops) && row.stops.length > 0 && row.stops.every((stop) => Array.isArray(stop) && stop[0] >= 0 && stop[0] <= 1 && isHex(stop[1]));
       if (!good) problems.push(`${line}.stops must be a list of places from 0 to 1, each with a Hex code`);
@@ -104,11 +110,12 @@ function nodeProblems(picture, where) {
     });
   });
   if (problems.length > 0) return problems;
-  const has = (name, row, side) => known(name)?.rows.some((one) => one.name === row && one.side === side);
+  const has = (name, row, side) => known(name)?.rows.some((one) => one.name === row && (one.side === side || one.side === "both"));
   wires.forEach((wire, index) => {
     if (!(Array.isArray(wire) && wire.length === 4 && has(wire[0], wire[1], "out") && has(wire[2], wire[3], "in"))) problems.push(`${where}nodes.wires[${index}] must go from an output to an input that the picture shows`);
   });
-  if (new Set(wires.map((wire) => `${wire[2]} ${wire[3]}`)).size !== wires.length) problems.push(`${where}nodes.wires: two wires end at one input`);
+  const single = wires.filter((wire) => !known(wire?.[2])?.rows.some((row) => row.name === wire[3] && row.many));
+  if (new Set(single.map((wire) => `${wire[2]} ${wire[3]}`)).size !== single.length) problems.push(`${where}nodes.wires: two wires end at one input`);
   point.forEach((target, index) => {
     const node = Array.isArray(target) ? known(target[0]) : undefined;
     const stops = node?.rows.find((row) => row.stops)?.stops ?? [];
