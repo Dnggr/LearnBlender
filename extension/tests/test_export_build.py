@@ -666,6 +666,13 @@ class ObjectsTests(unittest.TestCase):
         self.assertIn({"label": "Focal Length", "number": "85 mm"}, rows)
         self.assertIn({"header": "Depth of Field", "closed": True, "tick": False}, rows)
         self.assertIn({"label": "F-Stop", "number": "2.8"}, panels.rows_of("Data", ["Depth of Field"]))
+        # With Cycles that part is another panel, whose script names the Render tab. It follows the panel it is in.
+        render = bpy.context.scene.render
+        self.addCleanup(setattr, render, "engine", render.engine)
+        render.engine = "CYCLES"
+        rows = panels.rows_of("Data", ["Depth of Field"])
+        self.assertIn({"label": "F-Stop", "number": "2.8"}, rows[rows.index({"header": "Aperture", "inside": True}) :])
+        self.assertNotIn({"header": "Aperture", "inside": True}, panels.rows_of("Render"))
         rows = panels.rows_of("Output")
         self.assertEqual(rows[:4], [{"header": "Format"}, {"label": "Resolution X", "number": "1920 px"}, {"label": "Y", "number": "1080 px"}, {"label": "%", "number": "100%"}])
 
