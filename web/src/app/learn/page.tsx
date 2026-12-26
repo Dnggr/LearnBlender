@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LessonList from "@/components/LessonList";
 import SiteNav from "@/components/SiteNav";
-import { LESSON_ROWS } from "@/lib/lessons";
+import { LESSON_ROWS } from "@/lib/allLessons";
 
 export const metadata: Metadata = {
   title: "Lessons",

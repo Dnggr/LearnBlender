@@ -1,13 +1,21 @@
 import type { PanelPicture, PanelRow } from "@/lib/lessons";
 
 /** The picture on a tab, on a square of 16. */
-const TABS: Record<PanelPicture["tab"], React.ReactNode> = {
+const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
   Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
   "Bone Constraints": <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2zM4.4 4.4l7.2 7.2M3.2 5.6l7.2 7.2M4.4 4.4L3.2 5.6M11.6 11.6l-1.2 1.2" />,
-  // Data has another picture for each kind of object. Only a camera is shown so far.
-  Data: <path d="M2.5 7h7.5v5.5H2.5zM10 9l3.5-2v5.5L10 10.8M4.3 7a1.7 1.7 0 1 1 .1 0M8 7a1.4 1.4 0 1 1 .1 0" />,
   Output: <path d="M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7z" />,
+  Inspector: <path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2zM8 7.4v3.4M8 5v.4" />,
+  // the back of a camera, with its screen and two buttons
+  Render: <path d="M2 5h3.3l1-1.8h3.4l1 1.8H14v7.8H2zM4 7.2h5.6v3.6H4zM11.9 7.4v.1M11.9 10.3v.1" />,
+  World: <path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2zM2.2 8h11.6M8 2.2c-3.4 3.4-3.4 8.2 0 11.6M8 2.2c3.4 3.4 3.4 8.2 0 11.6" />,
+};
+/** The Data tab has another picture for each kind of object. */
+const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
+  camera: <path d="M2.5 7h7.5v5.5H2.5zM10 9l3.5-2v5.5L10 10.8M4.3 7a1.7 1.7 0 1 1 .1 0M8 7a1.4 1.4 0 1 1 .1 0" />,
+  light: <path d="M8 2.2a4 4 0 0 1 2.2 7.3v1.7H5.8V9.5A4 4 0 0 1 8 2.2zM6.3 13.6h3.4" />,
+  armature: <path d="M8 4.6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM3 6h10M8 6v4M8 10l-2.6 4.4M8 10l2.6 4.4" />,
 };
 const OBJECT = <path d="M3 3h10v10H3z" />;
 const DOWN = <path d="M4.5 6.5L8 10l3.5-3.5" />;
@@ -41,9 +49,9 @@ function Box({ on }: { on: boolean }) {
 function Header({ row, tools }: { row: PanelRow; tools: boolean }) {
   return (
     <div className={`flex h-6 items-center gap-1.5 px-2 ${row.inside ? "" : "font-semibold"}`}>
-      <Mark>{row.closed ? RIGHT : DOWN}</Mark>
+      {!row.list && <Mark>{row.closed ? RIGHT : DOWN}</Mark>}
       {row.tick === undefined ? (
-        <span className="truncate">{row.header}</span>
+        <span className={`truncate px-0.5 ${ring(row.point === true)}`}>{row.header}</span>
       ) : (
         <span className={`flex items-center gap-1.5 px-0.5 ${ring(row.point === true)}`}>
           <Box on={row.tick} />
@@ -83,19 +91,45 @@ function Controls({ row }: { row: PanelRow }) {
       })}
       {row.number !== undefined && <span className={`${FIELD} justify-center`}>{row.number}</span>}
       {row.menu !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.menu}</span><Mark>{DOWN}</Mark></span>}
+      {row.is !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.is}</span><Mark>{DOWN}</Mark></span>}
+      {row.typed !== undefined && <span className={FIELD}><span className="truncate">{row.typed}</span></span>}
+      {row.xyz?.map((number, i) => (
+        <span key={i} className="flex min-w-0 flex-1 items-center gap-1 first:pl-1">
+          <span className="text-muted">{"XYZ"[i]}</span>
+          <span className={FIELD}>{number}</span>
+        </span>
+      ))}
       {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object || <span className="sr-only">empty</span>}</span></span>}
       {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone || <span className="sr-only">empty</span>}</span></span>}
     </>
   );
 }
 
-function Row({ row, tools }: { row: PanelRow; tools: boolean }) {
+function Row({ row, tools, unity }: { row: PanelRow; tools: boolean; unity: boolean }) {
   if (row.more) return <div className="h-4 text-center leading-3 text-muted"><span aria-hidden>…</span><span className="sr-only">More rows that this step does not need</span></div>;
   if (row.header) return <Header row={row} tools={tools} />;
   if (row.button) return <div className="px-3 py-0.5"><div className={`h-5 rounded-[3px] bg-field text-center ${ring(row.point === true)}`}>{row.button}</div></div>;
+  if (row.item) {
+    return (
+      <div className={`mx-3 flex h-6 items-center px-1.5 ${row.chosen ? "bg-white/15" : "bg-white/[0.03]"}`}>
+        <span className={`px-0.5 ${ring(row.point === true)}`}>{row.item}</span>
+        {row.chosen && <span className="sr-only">, selected</span>}
+      </div>
+    );
+  }
+  if (row.plus) {
+    return (
+      <div className="mr-3 flex h-6 items-center justify-end gap-2">
+        <span className={ring(row.point === true)}><Mark><path d="M8 3.5v9M3.5 8h9" /></Mark><span className="sr-only">Add</span></span>
+        <span className="text-muted"><Mark><path d="M3.5 8h9" /></Mark></span>
+      </div>
+    );
+  }
+  // Blender has the labels at the right, beside the controls, and Unity at the left. A condition in Unity has none.
+  const label = unity ? (row.xyz ? "w-[24%] pl-1" : row.label ? "w-[44%] pl-1" : "w-0") : "w-[36%] text-right";
   return (
     <div className="flex h-6 items-center gap-2 pr-3 pl-2">
-      <span className="w-[36%] shrink-0 truncate text-right">{row.label}</span>
+      <span className={`shrink-0 truncate ${label}`}>{row.label}</span>
       <span className={`flex min-w-0 flex-1 items-center gap-0.5 ${row.tick === undefined ? "" : "gap-1.5"}`}>
         <span className={`flex min-w-0 items-center ${row.buttons ? "gap-px" : "gap-1.5"} ${row.tick !== undefined && row.number === undefined ? "pr-1" : "flex-1"} ${ring(row.point === true)}`}>
           <Controls row={row} />
@@ -105,22 +139,24 @@ function Row({ row, tools }: { row: PanelRow; tools: boolean }) {
   );
 }
 
-/** One tab of the Properties editor, at the bottom right of the Blender window, as it is when the step is done. */
+/** One tab of the Properties editor, at the bottom right of the Blender window, or Unity's Inspector, as it is when the step is done. */
 export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
+  const unity = panel.tab === "Inspector";
   const tools = panel.tab === "Modifiers" || panel.tab === "Bone Constraints";
   return (
     <figure className="mt-4 overflow-hidden rounded-sm bg-card text-sm">
       <figcaption className="flex items-center gap-2 bg-head px-3 py-1 text-muted">
-        Properties
+        {!unity && "Properties"}
         <span className={`flex items-center gap-1.5 px-1 text-fg ${ring(panel.point === true)}`}>
-          <Mark>{TABS[panel.tab]}</Mark>
+          <Mark>{panel.tab === "Data" ? DATA[panel.kind!] : TABS[panel.tab]}</Mark>
           {panel.tab}
         </span>
+        {panel.of && <span className="truncate">{panel.of}</span>}
         {panel.before && <span className="ml-auto">before this step</span>}
       </figcaption>
       <div className="py-1">
         {panel.rows.map((row, i) => (
-          <Row key={i} row={row} tools={tools} />
+          <Row key={i} row={row} tools={tools} unity={unity} />
         ))}
       </div>
     </figure>

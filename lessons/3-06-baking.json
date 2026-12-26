@@ -77,7 +77,7 @@
     },
     {
       "id": "s7",
-      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press OK. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
+      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press New Image. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
       "menu": "Image Texture > New",
       "model": "nodes",
       "mode": "object",
@@ -265,9 +265,9 @@
     },
     {
       "id": "s18",
-      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked.",
+      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is grey there.",
       "menu": "UV Editing, in the row at the top of the window",
-      "model": "baked",
+      "model": "grey",
       "mode": "edit",
       "uv": { "map": "map", "image": "stool" }
     },
@@ -276,13 +276,28 @@
       "text": "Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
-      "model": "baked",
+      "model": "grey",
       "mode": "edit",
       "uv": { "map": "map", "image": "stool" }
     },
     {
       "id": "s20",
-      "text": "Click Layout in the row at the top of the window. You are back in the view you know. Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone.",
+      "text": "Click Layout in the row at the top of the window. The stool is grey here too, because Layout is in Solid view.",
+      "menu": "Layout, in the row at the top of the window",
+      "model": "grey",
+      "mode": "object"
+    },
+    {
+      "id": "s21",
+      "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. The baked wood is there.",
+      "key": "Z",
+      "menu": "Z > Material Preview",
+      "model": "baked",
+      "mode": "object"
+    },
+    {
+      "id": "s22",
+      "text": "Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "baked",
@@ -316,7 +331,7 @@
           "keys": ["Shift + A"]
         },
         {
-          "text": "Press New on the node, type a name and press OK.",
+          "text": "Press New on the node, type a name and press New Image.",
           "keys": ["Click"]
         },
         {
@@ -400,7 +415,7 @@
     },
     {
       "problem": "The picture of another model changed.",
-      "fix": "Blender bakes into the picture of the node that was clicked last, in the material of the selected model. Press Ctrl + Z. In Layout, click the right model. Then click the title of its own Image Texture node, and bake."
+      "fix": "Blender bakes into the picture of the node that was clicked last, in the material of the selected model. Ctrl + Z does not bring the old picture back. Did you save it? Then choose it in the left half of UV Editing, and choose Image > Reload. If not, bake that model again. After that, click the right model in Layout. Click the title of its own Image Texture node, and bake."
     },
     {
       "problem": "You baked, but in the Image Editor you still see an old picture.",
@@ -480,7 +495,7 @@
   "hints": [
     "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
     "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Render Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
-    "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press OK. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+    "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, open Influence and tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
   ],
   "cards": [
     {

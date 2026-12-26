@@ -108,7 +108,8 @@ def lay(obj, operator, **options):
 
 
 # The shape of the wall after each step that changes how it looks.
-SHAPE_AFTER = {"s5": "bare", "s10": "plain", "s13": "fitted", "s14": "large", "s15": "bricks", "s17": "done"}
+# UV Editing, in s18, is in Solid view, which leaves pictures out. Layout is in Material Preview since s10.
+SHAPE_AFTER = {"s5": "bare", "s10": "plain", "s13": "fitted", "s14": "large", "s15": "bricks", "s17": "done", "s18": "bare", "s19": "done"}
 
 
 def follow_steps(seen=lambda step, wall: None):
@@ -218,13 +219,15 @@ def export_shapes(path, lesson):
             common.fail(f"step {step['id']} shows {step['model']}, and the wall is at {now}")
     wall = follow_steps()
     bpy.ops.object.mode_set(mode="EDIT")
-    on_map = common.assert_uv(build, next(step for step in lesson["steps"] if step["id"] == "s18"), wall, "step s18")
+    for step in lesson["steps"]:
+        if "uv" in step:
+            on_map = common.assert_uv(build, step, wall, f"step {step['id']}")
     wall, crate = build_starter()
     count = common.assert_shape_matches(build, "bricks", wall.data) + common.assert_shape_matches(build, "crate", crate.data)
     return build, [
         f"shapes bricks and crate equal Blender's: {count} faces",
         f"steps {', '.join(SHAPE_AFTER)} show the material and the UV map that the wall has in Blender then",
-        f"step s18 shows the UV map of the {on_map} faces, the selection and the picture that Blender has",
+        f"steps s18 and s18b show the UV map of the {on_map} faces, the selection and the picture that Blender has",
         f"two exports of {path.name} are the same {len(written)} bytes",
     ]
 
@@ -408,6 +411,11 @@ def prove_facts():
     expect("the picture is in the file at first", bool(image.packed_file), False)
     bpy.ops.file.pack_all()
     proofs.append(expect("the picture is in the file after Pack Resources", bool(image.packed_file), True))
+    # The exercise asks for it once more, for its own picture.
+    other = bpy.data.images.load(str(ASSETS / "crate.png"))
+    bpy.ops.file.pack_all()
+    proofs.append(expect("a second picture is in the file after Pack Resources again", bool(other.packed_file), True))
+    proofs.append(facts.grey_in_solid_view("UV Editing", wall.active_material))
     return proofs
 
 

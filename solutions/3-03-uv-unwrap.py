@@ -20,6 +20,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+from facts import grey_in_solid_view  # noqa: E402
 
 LESSON_ID = "3-03-uv-unwrap"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -264,7 +265,8 @@ def lay_test_picture(obj, seen=lambda step: None):
 
 
 # The shape of the crate after each step that changes it.
-SHAPE_AFTER = {"s4": "crate", "s9": "sides_marked", "s12": "marked", "s15": "unwrapped", "s21": "cut_off", "s23": "apart", "s29": "tested"}
+# Layout, in s31, is in Solid view, so the crate looks as it did before the test picture.
+SHAPE_AFTER = {"s4": "crate", "s9": "sides_marked", "s12": "marked", "s15": "unwrapped", "s21": "cut_off", "s23": "apart", "s29": "tested", "s31": "apart"}
 
 
 def uvs_of(mesh):
@@ -855,6 +857,20 @@ def prove_facts():
     seam = [round(value * 255) for value in bpy.context.preferences.themes[0].view_3d.seam]
     facts.append(expect("the colour of a seam", "#" + "".join(f"{value:02x}" for value in seam), "#db2512"))
 
+    # What the learner sees from below, and what brings the barrel of the last hint closer.
+    crate, barrel = build_starter()
+    edit(barrel)
+    with in_viewport():
+        view = bpy.context.region_data
+        bpy.ops.view3d.view_axis(type="BOTTOM")
+        right, up = (tuple(round(value) for value in view.view_rotation @ Vector(way)) for way in ((1, 0, 0), (0, 1, 0)))
+        facts.append(expect("in the Bottom view, right and up are", (right, up), ((1, 0, 0), (0, -1, 0))))
+        before = view.view_distance
+        press_a()
+        bpy.ops.view3d.view_selected()
+        facts.append(expect("A and Frame Selected bring the barrel closer", view.view_distance < before / 4, True))
+    leave()
+
     # What Unwrap does and does not do.
     crate, barrel = build_starter()
     expect("Unwrap in Object Mode", bpy.ops.uv.unwrap.poll(), False)
@@ -888,6 +904,7 @@ def prove_facts():
     mark_seam(clear=True)
     lay_flat(barrel)
     facts.append(expect("pieces when one edge of the upper rim is no seam", pieces_of(barrel), [1, 37]))
+    facts.append(grey_in_solid_view("Layout", follow_steps().active_material))
     return facts
 
 

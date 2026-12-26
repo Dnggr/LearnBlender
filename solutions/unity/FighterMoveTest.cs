@@ -1,7 +1,7 @@
 // Runs FighterMove.cs of lesson 8-04 without Unity: small stand-ins for Unity's classes, and an Animator with the arrows
-// of the lesson. It proves the logic of the script, not that Unity takes it. With Mono installed:
-//   mcs -out:/tmp/test.exe solutions/unity/FighterMoveTest.cs lessons/assets/8-04-fighter-in-unity/FighterMove.cs && mono /tmp/test.exe
-using System; using System.Collections.Generic;
+// that the last picture of the lesson shows. It proves the logic of the script, not that Unity takes it. With Mono installed:
+//   mcs -out:/tmp/test.exe solutions/unity/FighterMoveTest.cs lessons/assets/8-04-fighter-in-unity/FighterMove.cs && mono /tmp/test.exe lessons/8-04-fighter-in-unity.json
+using System; using System.Collections.Generic; using System.IO; using System.Linq; using System.Text.RegularExpressions;
 namespace UnityEngine {
  public class TooltipAttribute:Attribute{public TooltipAttribute(string s){}}
  public class RequireComponent:Attribute{public RequireComponent(Type t){}}
@@ -15,19 +15,29 @@ namespace UnityEngine {
  public class Transform{public Vector3 position;public Quaternion rotation;}
  public static class Time{public static float deltaTime=0.02f;}
  public struct AnimatorStateInfo{public string n;public bool IsName(string s)=>n==s;}
- // The controller of the lesson: Idle<->Walk, Any State->Attack and Hit, and back to Idle at the end. A blend takes 0.1 s.
- public class Animator{public bool applyRootMotion=true;public string now="Idle",next=null;float t,b;public bool walking;public HashSet<string> on=new HashSet<string>();public List<string> log=new List<string>();
-  public void SetTrigger(string s)=>on.Add(s);public void SetBool(string s,bool v){if(s!="Walking")throw new Exception(s);walking=v;}
+ // The controller of the lesson. The arrows of Any State come first, and at the end of a clip those with an exit time. A blend takes 0.1 s.
+ public class Animator{public bool applyRootMotion=true;public string now="Idle",next=null;float t,b;public HashSet<string> on=new HashSet<string>();public List<string> log=new List<string>();
+  static readonly Dictionary<string,float> Ends=new Dictionary<string,float>{{"Attack",1.2f},{"Hit",0.5f}};
+  // An arrow is one line in the lesson: from, to, and what it has of when, is and exit.
+  public static List<Match> arrows;
+  public void SetTrigger(string s)=>on.Add(s);public void SetBool(string s,bool v){if(v)on.Add(s);else on.Remove(s);}
   public AnimatorStateInfo GetCurrentAnimatorStateInfo(int l)=>new AnimatorStateInfo{n=now};public AnimatorStateInfo GetNextAnimatorStateInfo(int l)=>new AnimatorStateInfo{n=next};
   void Go(string s){next=s;b=0;log.Add(s);}
   public void Step(){t+=0.02f;if(next!=null){b+=0.02f;if(b>=0.1f){now=next;next=null;t=b;}return;}
-   if(on.Remove("Hit"))Go("Hit");else if(on.Remove("Attack"))Go("Attack");else if(now=="Idle"&&walking)Go("Walk");else if(now=="Walk"&&!walking)Go("Idle");else if(now=="Attack"&&t>1.2f||now=="Hit"&&t>0.5f)Go("Idle");}}
+   foreach(var a in arrows.OrderBy(a=>a.Groups["from"].Value!="Any State")){string from=a.Groups["from"].Value,when=a.Groups["when"].Value,must=a.Groups["is"].Value;
+    if(from!="Any State"&&from!=now||a.Groups["exit"].Success&&!(Ends.ContainsKey(now)&&t>Ends[now])||when!=""&&on.Contains(when)!=(must!="false"))continue;
+    if(must=="")on.Remove(when);
+    Go(a.Groups["to"].Value);return;}}}
  public class MonoBehaviour{public Transform transform=new Transform();public Animator a=new Animator();public T GetComponent<T>() where T:class=>a as T;}
 }
 namespace UnityEngine.InputSystem{public class Key{public bool isPressed,wasPressedThisFrame;}
  public class Keyboard{public static Keyboard current;public Key wKey=new Key(),aKey=new Key(),sKey=new Key(),dKey=new Key(),hKey=new Key(),spaceKey=new Key();}}
 class Test{static void Is(string w,bool ok){Console.WriteLine((ok?"ok   ":"FAIL ")+w);if(!ok)Environment.ExitCode=1;}
- static void Main(){var f=new FighterMove();var T=typeof(FighterMove);var P=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+ static void Main(string[] files){
+  var lesson=File.ReadAllText(files[0]);
+  UnityEngine.Animator.arrows=Regex.Matches(lesson.Substring(lesson.LastIndexOf("\"animator\"")),"\"from\": \"(?<from>[^\"]+)\", \"to\": \"(?<to>[^\"]+)\"(, \"when\": \"(?<when>[^\"]+)\")?(, \"is\": (?<is>true|false))?(?<exit>, \"exit\": true)?").Cast<Match>().ToList();
+  Is("six arrows in the last picture",UnityEngine.Animator.arrows.Count==6);
+  var f=new FighterMove();var T=typeof(FighterMove);var P=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
   T.GetMethod("Awake",P).Invoke(f,null);var u=T.GetMethod("Update",P);Is("root motion is off",!f.a.applyRootMotion);
   Action<int> run=n=>{for(int i=0;i<n;i++){u.Invoke(f,null);f.a.Step();var q=UnityEngine.InputSystem.Keyboard.current;if(q!=null)q.spaceKey.wasPressedThisFrame=q.hKey.wasPressedThisFrame=false;}};
   run(1);Is("no keyboard, no error",f.transform.position.magnitude==0);

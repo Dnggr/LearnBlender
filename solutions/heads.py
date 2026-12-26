@@ -65,10 +65,12 @@ def head(plan, name="Head", until=None):
     grown.choose(chin, part="chin")
     grown.scale(plan["chin"], 1, 1)
     grown.move(0, plan["chin_forward"], 0)
+    grown.keep("chin_low")
     ring = sorted(range(len(grown.parents)), key=lambda number: abs(grown.stages["cuts"][number][2] - levels))
     ring = [grown.placed[number].copy() for number in ring if abs(grown.stages["cuts"][number][2] - levels) < 1e-6]
     grown.choose(points=lambda at: any((at - place).length < 1e-5 for place in ring))
     grown.scale(plan["jaw"], 1, 1)
+    grown.mark("jaw_points")
     grown.keep("chin")
 
     grown.choose(eyes, part="eyes")
@@ -76,31 +78,40 @@ def head(plan, name="Head", until=None):
         grown.inset(by, each=True)
     grown.keep("eye_rings")
     grown.move(0, plan["eye_in"], 0)
+    grown.mark("eye_inner")
     grown.keep("eyes")
 
     grown.choose(nose, part="nose")
-    grown.extrude(plan["nose_out"])
+    grown.extrude(plan["nose_out"], "nose")
     grown.scale(plan["nose_wide"], 1, 1)
+    grown.mark("nose_tip")
     grown.keep("nose_block")
     bm = grown.edit()
     front = [face for face in bm.faces if face.select]
     top = max(vert.co.z for face in front for vert in face.verts)
     tips = [vert.co.copy() for face in front for vert in face.verts if vert.co.z > top - 0.05]
     grown.choose(points=lambda at: any((at - place).length < 1e-5 for place in tips))
+    grown.mark("nose_edge")
     grown.move(0, plan["nose_top"], 0)
     grown.keep("nose")
 
     grown.choose(mouth, part="mouth")
     for by in plan["lip_rings"]:
         grown.inset(by)
+    grown.keep("lip_rings")
     grown.scale(plan["lips_wide"], 1, plan["lips_high"])
+    grown.keep("lips_flat")
     grown.move(0, plan["mouth_in"], 0)
+    grown.mark("mouth_inner")
     grown.keep("mouth")
 
     grown.choose(ears, part="ears")
     grown.extrude_each(plan["ear_out"])
+    grown.keep("ears_out")
     grown.move(0, plan["ear_back"], 0)
     grown.scale(1, plan["ear_wide"], 1)
+    grown.mark("ear_right", lambda at: at.x > 0)
+    grown.mark("ear_left", lambda at: at.x < 0)
     grown.keep("ears")
     grown.finish()
     grown.obj.location.z = -lowest

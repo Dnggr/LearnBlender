@@ -3,6 +3,8 @@
 Run it with `node scripts/run-blender.mjs solutions/5-03-blockout.py`, then `npm run sync`.
 """
 
+import json
+import math
 import sys
 from pathlib import Path
 
@@ -18,20 +20,34 @@ import common  # noqa: E402
 import facts  # noqa: E402
 import sculpting  # noqa: E402
 import studio  # noqa: E402
+from replay import TYPED, Replay, choose, press  # noqa: E402
 
 LESSON_ID = "5-03-blockout"
 HEAD = 0.24
-# What the steps type for a part, on a new cube of 2 m: S, S on an axis, and G on an axis. And how much narrower the
-# lower face gets. The rest of the parts are placed by eye.
-TYPED = {
-    "head": (2, [("S", None, 0.12), ("S", "X", 0.8), ("G", "Z", 1.68)], None),
-    "torso": (4, [("S", None, 0.2), ("S", "Y", 0.6), ("S", "Z", 1.05), ("G", "Z", 1.25)], None),
-    "pelvis": (6, [("S", None, 0.16), ("S", "Y", 0.7), ("S", "Z", 0.55), ("G", "Z", 0.94)], None),
-    "neck": (6, [("S", None, 0.05), ("G", "Z", 1.51)], None),
-    "thigh": (7, [("S", None, 0.08), ("S", "Z", 2.5), ("G", "X", 0.1), ("G", "Z", 0.65)], None),
-    "foot": (9, [("S", None, 0.055), ("S", "Y", 2.5), ("G", "X", 0.1), ("G", "Y", -0.05), ("G", "Z", 0.055)], None),
-    "upper_arm": (11, [("S", None, 0.05), ("S", "Z", 3), ("G", "X", 0.32), ("G", "Z", 1.31)], None),
+# A part before all its numbers are typed: half the size, the middle and how much narrower the lower face is.
+HALFWAY = {
+    "big_cube": ("head", (1, 1, 1), (0, 0, 0), 1),
+    "small_cube": ("head", (0.096, 0.12, 0.12), (0, 0, 0), 1),
+    "cube": ("head", (0.096, 0.12, 0.12), (0, 0, 1.68), 1),
+    "torso_new": ("torso", (0.2, 0.12, 0.2), (0, 0, 0), 1),
+    "torso_plain": ("torso", (0.2, 0.12, 0.21), (0, 0, 1.25), 1),
+    "pelvis_new": ("pelvis", (0.16, 0.112, 0.16), (0, 0, 0), 1),
+    "thigh_new": ("thigh", (0.08, 0.08, 0.2), (0, 0, 0), 1),
+    "thigh_plain": ("thigh", (0.08, 0.08, 0.2), (0.1, 0, 0.65), 1),
+    "shin_copy": ("shin", (0.08, 0.08, 0.2), (0.1, 0, 0.265), 0.8),
+    "foot_new": ("foot", (0.055, 0.1375, 0.055), (0, 0, 0), 1),
+    "upper_new": ("upper_arm", (0.05, 0.05, 0.15), (0, 0, 0), 1),
+    "upper_plain": ("upper_arm", (0.05, 0.05, 0.15), (0.32, 0, 1.31), 1),
+    "hand_new": ("hand", (0.0224, 0.0448, 0.08), (0, 0, 0), 1),
 }
+# What the last hint says. "Below it" and "turned like the arm" leave a little room, so those are read as in the picture.
+HINT = {
+    "head": ((0.16, 0.16, 0.16), (0, 0, 1.13), 0, 1), "torso": ((0.25, 0.175, 0.2), (0, 0, 0.77), 0, 1), "pelvis": ((0.21, 0.21, 0.0945), (0, 0, 0.49), 0, 1),
+    "thigh": ((0.09, 0.09, 0.09), (0.12, 0, 0.31), 0, 1), "shin": ((0.09, 0.09, 0.09), (0.12, 0, 0.15), 0, 1), "foot": ((0.08, 0.144, 0.08), (0.12, 0, 0.08), 0, 1),
+    "upper_arm": ((0.08, 0.08, 0.128), (0.36, 0, 0.82), 35, 1), "forearm": ((0.08, 0.08, 0.128), (0.5, 0, 0.62), 35, 1), "hand": ((0.048, 0.08, 0.08), (0.6, 0, 0.46), 35, 1),
+}
+# The parts whose lower face the learner clicks.
+CLICKED = ("head", "torso", "thigh")
 
 
 def guide():
@@ -63,50 +79,52 @@ def export(path):
     layers = sculpting.Layers()
     ladder = guide()
     layers.add("guide", ladder)
-    plain = {}
-    for name, (half, middle, lean, _below) in body.HUMAN.items():
-        both = middle[0] != 0
+    for name, (_half, middle, _lean, _below) in body.HUMAN.items():
         obj = body.body({name: body.HUMAN[name]}, name, mirror=False)
-        layers.add(name, obj, core=middle)
-        plain[name] = [tuple(corner) for corner in body.box((half, middle, lean, 1))]
-        if both:
+        # The lower face is the first one of a box.
+        layers.add(name, obj, {name: range(1, 6), f"{name}_low": [0]} if name in CLICKED else None, core=middle)
+        if middle[0]:
             obj.data.transform(np.diag([-1, 1, 1, 1]).tolist())
             obj.data.flip_normals()
             layers.add(f"copy_{name}", obj, core=(-middle[0], *middle[1:]))
     common.reset_scene()
     layers.add("dwarf", facts_mesh(body.body(body.DWARF, "Dwarf")), core=(0, 0, 0.65))
 
-    def shape(*parts, **more):
-        return layers.shape(guide=True, **{part: True for part in parts}, **more)
-
-    middle_parts = ["head", "torso", "pelvis", "neck"]
+    trunk = ["head", "torso", "pelvis", "neck"]
     leg, arm = ["thigh", "shin", "foot"], ["upper_arm", "forearm", "hand"]
+    copies = {}
 
-    def with_copies(parts):
-        return [*parts, *(f"copy_{part}" for part in parts)]
+    def shape(name, *parts, mirrored=False):
+        """The parts that are done, and the one that the learner is at. With the modifier, arms and legs have a copy."""
+        made = {part: True for part in parts}
+        if name in HALFWAY:
+            part, *box = HALFWAY[name]
+            half, middle, below = box
+            made[part] = body.box((half, middle, 0, below))
+        if mirrored:
+            copies[name] = [f"copy_{part}" for part in made if part in (*leg, *arm)]
+            for part in [part for part in made if part in (*leg, *arm)]:
+                # A part at the middle lies in its own copy. The copy is a hair smaller, so the learner's box is the one you see.
+                hair = 0.0002 if made[part] is not True and middle[0] == 0 else 0
+                made[f"copy_{part}"] = True if made[part] is True else [(math.copysign(abs(x) - hair, -x), math.copysign(abs(y) - hair, y), math.copysign(abs(z) - hair, z)) for x, y, z in made[part]]
+        return layers.shape(guide=True, **made)
 
-    shapes = {
-        "guide": shape(),
-        "cube": shape(head=plain["head"]),
-        "head": shape("head"),
-        "torso_plain": shape("head", torso=plain["torso"]),
-        "torso": shape("head", "torso"),
-        "middle": shape(*middle_parts),
-        "thigh": shape(*middle_parts, "thigh"),
-        "shin": shape(*middle_parts, "thigh", "shin"),
-        "leg": shape(*middle_parts, *leg),
-        "legs": shape(*middle_parts, *with_copies(leg)),
-        "upper": shape(*middle_parts, *with_copies([*leg, "upper_arm"])),
-        "body": shape(*middle_parts, *with_copies([*leg, *arm])),
-        "dwarf": layers.shape(dwarf=True),
-    }
-    copies = {
-        "legs": [f"copy_{part}" for part in leg],
-        "upper": [f"copy_{part}" for part in [*leg, "upper_arm"]],
-        "body": [f"copy_{part}" for part in [*leg, *arm]],
-    }
+    plan = [
+        ("guide", []), ("big_cube", []), ("small_cube", []), ("cube", []), ("head", trunk[:1]),
+        ("torso_new", trunk[:1]), ("torso_plain", trunk[:1]), ("torso", trunk[:2]),
+        ("pelvis_new", trunk[:2]), ("hips", trunk[:3]), ("middle", trunk),
+        ("thigh_new", trunk), ("thigh_plain", trunk), ("thigh", [*trunk, *leg[:1]]),
+        ("shin_copy", [*trunk, *leg[:1]]), ("shin", [*trunk, *leg[:2]]), ("foot_new", [*trunk, *leg[:2]]), ("leg", [*trunk, *leg]),
+    ]
+    shapes = {name: shape(name, *parts) for name, parts in plan}
+    done = [*trunk, *leg]
+    for name, parts in (
+        ("legs", []), ("upper_new", []), ("upper_plain", []), ("upper", arm[:1]), ("forearm", arm[:2]), ("hand_new", arm[:2]), ("body", arm),
+    ):
+        shapes[name] = shape(name, *done, *parts, mirrored=True)
+    shapes["dwarf"] = layers.shape(dwarf=True)
     objects = {"ladder": ["guide"], "person": [name for name in layers.groups if name not in ("guide", "dwarf")], "dwarf": ["dwarf"]}
-    common.export_build(path, layers.mesh(), shapes, layers.groups, by_modifier=copies, objects=objects)
+    common.export_build(path, layers.mesh(), shapes, layers.groups, by_modifier=copies, objects=objects, apart=["big_cube"])
 
 
 def facts_mesh(obj):
@@ -139,6 +157,9 @@ def prove_checks(lesson):
     good("still in Edit Mode")
     facts_mesh(changed())
     good("with the modifier applied")
+    common.reset_scene()
+    body.body(HINT, "Dwarf")
+    good("with the numbers of the last hint")
 
     common.reset_scene()
     body.body(body.HUMAN, "Dwarf")
@@ -160,31 +181,104 @@ def prove_checks(lesson):
     return proofs
 
 
-def prove_facts(lesson):
-    proofs = []
-    # The numbers of the steps, with Blender's own Scale and Move on a new cube in Edit Mode.
-    for name, (number, typed, _rest) in TYPED.items():
+def lower_face(face):
+    """The lower face of the part that was added last: the ones before it are not under it."""
+    top = max(vert.index for vert in face.verts)
+    return face.normal.z < -0.99 and top >= len(bpy.context.object.data.vertices) - 8
+
+
+def add_mirror(bisect=True, clip=False):
+    """Add Modifier > Generate > Mirror, on the object that is in Edit Mode."""
+    bpy.ops.object.modifier_add(type="MIRROR")
+    modifier = bpy.context.object.modifiers[-1]
+    modifier.use_bisect_axis[0], modifier.use_clip = bisect, clip
+
+
+def follow(lesson):
+    """The steps from the first cube to the finished body, with the keys and numbers of their texts."""
+    build = json.loads((common.repo_root() / "lessons" / "assets" / LESSON_ID / "build.json").read_text())
+    facts.load_starter(lesson)
+    obj = bpy.context.object
+    names = {"ladder": obj.name, "person": "Body"}
+    lines = [common.assert_objects_selected(lesson["steps"][0], names, "step 1, after the button")]
+    replay = Replay(lesson, build, leave=("guide", obj.name))
+
+    def faces():
+        bpy.ops.mesh.select_mode(type="FACE")
+        choose(lower_face)
+
+    def low():
+        bpy.context.object.update_from_editmode()
+        choose(lower_face)
+
+    def whole_leg():
+        """L with the mouse over the upper leg."""
+        bpy.ops.mesh.select_linked()
+
+    def name():
+        bpy.context.object.name = "Body"
+
+    def bisect():
+        bpy.context.object.modifiers[0].use_bisect_axis[0] = True
+
+    replay.step(2).step(3, name).step(4, lambda: bpy.ops.object.mode_set(mode="EDIT")).step(5)
+    replay.step(6, faces).step(7).step(8).step(9).step(10, low)
+    for number in range(11, 16):
+        replay.step(number)
+    replay.step(16, low).step(17, whole_leg)
+    for number in range(18, 21):
+        replay.step(number)
+    replay.step(21, lambda: add_mirror(bisect=False), doubled=True)
+    mirror = bpy.context.object.modifiers[0]
+    lines.append(facts.expect("Clipping on a new Mirror modifier", mirror.use_clip, False))
+    twice = volume(bpy.context.object)
+    bisect()
+    lines.append(f"Bisect takes away what was there twice: {twice:.4f} to {volume(bpy.context.object):.4f} cubic meters")
+    mirror.use_bisect_axis[0] = False
+    # Bisect cuts the head and the chest in two along the middle. That changes no outline, so the page draws them whole,
+    # and here the modifier is compared without it.
+    for number in range(22, 30):
+        replay.step(number, doubled=True)
+    replay.step(30, lambda: bpy.ops.mesh.select_all(action="DESELECT"), doubled=True)
+    bisect()
+    replay.object_mode()
+    lines.append(common.assert_objects_selected(lesson["steps"][30], names, "step 31"))
+    lines.append(replay.line())
+    return lines
+
+
+def volume(obj):
+    """What all parts of the object fill together, each counted by itself."""
+    obj.update_from_editmode()
+    bm = bmesh.new()
+    bm.from_object(obj, bpy.context.evaluated_depsgraph_get())
+    size = bm.calc_volume()
+    bm.free()
+    return size
+
+
+def prove_clipping(lesson):
+    """Why the text says to leave Clipping off: with it, the left side of the new arm stays at the middle."""
+    text = lesson["steps"][22]["text"] + lesson["steps"][23]["text"]
+    found = {}
+    for clip in (False, True):
         common.reset_scene()
         bpy.ops.object.add(type="MESH")
         bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.primitive_cube_add()
-        text = " ".join(step["text"] for step in lesson["steps"][number - 1 : number + 1])
-        for key, axis, value in typed:
-            words = f"{key}{f', then {axis}' if axis else ''}, type {value:g}"
-            if words not in text:
-                common.fail(f"step {number} does not say: {words}")
-            if key == "S":
-                bpy.ops.transform.resize(value=[value if axis in (None, letter) else 1 for letter in "XYZ"])
+        add_mirror(clip=clip)
+        for typed in TYPED.finditer(text):
+            if typed["cube"]:
+                bpy.ops.mesh.primitive_cube_add()
             else:
-                bpy.ops.transform.translate(value=[value if letter == axis else 0 for letter in "XYZ"])
+                press(typed["key"], typed["axis"], float(typed["by"]))
         bpy.ops.object.mode_set(mode="OBJECT")
-        points = [vert.co for vert in bpy.context.object.data.vertices]
-        half, middle, _lean, _below = body.HUMAN[name]
-        for axis in range(3):
-            low, high = (pick(point[axis] for point in points) for pick in (min, max))
-            if abs((high - low) / 2 - half[axis]) > 1e-4 or abs((high + low) / 2 - middle[axis]) > 1e-4:
-                common.fail(f"{name}: the typed numbers give {(high - low) / 2:.4f} at {(high + low) / 2:.4f} on {'XYZ'[axis]}, not {half[axis]} at {middle[axis]}")
-        proofs.append(f"the numbers for the {name} give its box")
+        across = [vert.co.x for vert in bpy.context.object.data.vertices]
+        found[clip] = (round(min(across), 3), round(max(across), 3))
+    return [facts.expect("the arm on X without Clipping and with it", (found[False], found[True]), ((0.27, 0.37), (0.0, 0.37)))]
+
+
+def prove_facts(lesson):
+    proofs = [*follow(lesson), *prove_clipping(lesson)]
     common.reset_scene()
     human = body.body(body.HUMAN)
     high = max((human.matrix_world @ Vector(corner)).z for corner in human.evaluated_get(bpy.context.evaluated_depsgraph_get()).bound_box)
@@ -205,4 +299,4 @@ def starter():
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {})
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(160_000, 0))

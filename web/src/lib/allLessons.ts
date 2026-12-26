@@ -1,0 +1,12 @@
+import generated from "../generated/lessons.json";
+import { lessonNumber, type Lesson, type LessonRow } from "./lessons";
+
+// The text of all lessons, over a megabyte. A component that runs in the browser gets its lesson from the page, and
+// must not import this file or one that does. Only the result page needs it there.
+
+/** All lessons in course order. The sync script validates and sorts them. */
+export const LESSONS = generated as unknown as Lesson[];
+
+export const getLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
+
+export const LESSON_ROWS: LessonRow[] = LESSONS.map((l) => ({ id: l.id, level: l.level, order: l.order, number: lessonNumber(l), title: l.title }));

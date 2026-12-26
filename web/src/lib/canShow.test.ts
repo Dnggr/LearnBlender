@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Build } from "./build";
 import { canShow, type Asked } from "./canShow";
 import type { Frame } from "./frames";
-import { getLesson, type Hotspot } from "./lessons";
+import { getLesson } from "./allLessons";
+import type { Hotspot } from "./lessons";
 import { buildTimeline } from "./timeline";
 
 const build: Build = {

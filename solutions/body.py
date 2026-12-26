@@ -22,9 +22,9 @@ HUMAN = {
     "thigh": ((0.08, 0.08, 0.2), (0.1, 0, 0.65), 0, 0.8),
     "shin": ((0.072, 0.072, 0.18), (0.1, 0, 0.265), 0, 0.8),
     "foot": ((0.055, 0.1375, 0.055), (0.1, -0.05, 0.055), 0, 1),
-    "upper_arm": ((0.05, 0.05, 0.15), (0.32, 0, 1.31), 40, 0.85),
-    "forearm": ((0.045, 0.045, 0.135), (0.51, 0, 1.085), 40, 0.8),
-    "hand": ((0.022, 0.045, 0.08), (0.655, 0, 0.915), 40, 0.8),
+    "upper_arm": ((0.05, 0.05, 0.15), (0.32, 0, 1.31), 40, 1),
+    "forearm": ((0.045, 0.045, 0.135), (0.51, 0, 1.085), 40, 1),
+    "hand": ((0.0224, 0.0448, 0.08), (0.655, 0, 0.915), 40, 1),
 }
 DWARF = {
     "head": ((0.16, 0.16, 0.17), (0, -0.02, 1.13), 0, 0.9),
@@ -61,7 +61,9 @@ BOX_FACES = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6
 
 
 def body(plan, name="Body", mirror=True):
-    """All boxes in one object with its origin at the ground, and the Mirror modifier with Bisect."""
+    """All boxes in one object with its origin at the ground, and the Mirror modifier with Bisect.
+
+    Clipping stays off: it would hold a new part at the middle, see `prove_clipping` in 5-03."""
     bm = bmesh.new()
     for part in plan.values():
         verts = [bm.verts.new(corner) for corner in box(part)]
@@ -76,7 +78,6 @@ def body(plan, name="Body", mirror=True):
     if mirror:
         modifier = obj.modifiers.new("Mirror", "MIRROR")
         modifier.use_bisect_axis[0] = True
-        modifier.use_clip = True
     bpy.context.view_layer.update()
     return obj
 

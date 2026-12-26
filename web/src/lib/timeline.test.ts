@@ -6,7 +6,8 @@ import { buildUrl, frameForStep, type Frame } from "./frames";
 import { objectOutlines } from "./objects";
 import { facePaints } from "./paint";
 import { jointsOf, selectedParts } from "./selection";
-import { getLesson, LESSONS, type Hotspot } from "./lessons";
+import { getLesson, LESSONS } from "./allLessons";
+import type { Hotspot } from "./lessons";
 import { ACTION_SECONDS, buildTimeline, MAIN_SECONDS, neighbourTime, playAt, REPEATS, restFrame, sampleTimeline, stepChange } from "./timeline";
 
 const lesson = getLesson("2-03-extrude")!;

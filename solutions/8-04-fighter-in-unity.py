@@ -1,4 +1,5 @@
-"""Exports the fighter of the last lesson, proves the checks on the real files, and measures how fast the walk is.
+"""Exports the fighter of the last lesson, proves the checks on the real files, measures how fast the walk is,
+and proves the pictures of the Animator window against the texts and the script.
 
 The bodies, the clips and the shapes are those of lesson 8-03.
 Run it with `node scripts/run-blender.mjs solutions/8-04-fighter-in-unity.py`, then `npm run sync`.
@@ -15,6 +16,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import acting  # noqa: E402
+import animator  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import fighter  # noqa: E402
@@ -84,12 +86,17 @@ def camera_view(lesson) -> str:
 def prove_facts(lesson):
     text = SCRIPT.read_text()
     speed = float(re.search(r"float speed = ([\d.]+)f", text)[1])
+    controller, pictures = animator.assert_animator(lesson)
+    rows = next(step for step in lesson["steps"] if step["id"] == "s17")["panel"]["rows"]
     walks = [round(ground_speed(plan), 2) for plan in (fighter.FIGHTER, fighter.BRUTE)]
     return [
         camera_view(lesson),
         facts.expect("the speed in the script fits the walk of both fighters", [abs(speed - walk) < 0.1 for walk in walks], [True, True]),
         f"the feet go {walks} m in one second, and the script {speed} m",
-        facts.expect("the states and parameters in the script", sorted(set(re.findall(r'"(\w+)"', text.split("Hit (Trigger)")[1]))), ["Attack", "Hit", "Walking"]),
+        pictures,
+        animator.assert_transforms(lesson),
+        animator.assert_plays(controller, text),
+        facts.expect("the script in the Inspector", {"title": rows[1]["header"], **{row["label"]: row["number"] for row in rows if "number" in row}}, animator.script_rows(text)),
     ]
 
 

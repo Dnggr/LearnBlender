@@ -51,16 +51,19 @@ def head(seen=lambda step, clay: None, until=None):
 
     def nose():
         clay.draw([at(0, 0.72), at(0, 0.52)], 0.1, 0.11)
+        seen("ridge", clay)
         clay.grab(at(0, 0.52), (0, -0.09, -0.02), 0.14)
 
     def mouth():
         clay.draw([at(0, 0.33), at(0.16, 0.36)], 0.07, -0.24, 12)
+        seen("mouth_line", clay)
         clay.draw([at(0, 0.25), at(0.09, 0.26)], 0.07, 0.04)
         clay.draw([at(0, 0.41), at(0.09, 0.40)], 0.06, 0.025)
 
     def cheeks():
-        clay.grab(at(0, 0.14), (0, -0.07, -0.02), 0.22)
         clay.inflate(at(0.27, 0.42), 0.18, 0.04)
+        seen("round_cheeks", clay)
+        clay.grab(at(0, 0.14), (0, -0.07, -0.02), 0.22)
 
     def smooth():
         clay.smooth(strength=0.4)
@@ -111,6 +114,9 @@ def export(path):
     common.reset_scene()
     stages = {}
     head(lambda step, clay: stages.update({step: clay.points.copy()}))
+    # What is pulled in the front view goes sideways, up or down. The way to the front and to the back comes in the side view.
+    stages["front_shape"] = stages["shape"].copy()
+    stages["front_shape"][:, 1] = stages["ball"][:, 1]
     groups = parts_of(stages)
     common.reset_scene()
     stages["goblin"] = sculpting.Clay(goblin()).points
@@ -217,4 +223,4 @@ def starter():
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(440_000, 0), near=0.05)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(640_000, 0), near=0.05)

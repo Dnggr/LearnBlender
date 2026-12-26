@@ -2,7 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { screensOf, type Screen } from "@/lib/flow";
 import { hotspotsForModel } from "@/lib/hotspots";
-import { LESSONS, type Hotspot, type Lesson } from "@/lib/lessons";
+import { LESSONS } from "@/lib/allLessons";
+import type { Hotspot, Lesson } from "@/lib/lessons";
 import { buildTimeline } from "@/lib/timeline";
 import type { Player, PlayerStatus } from "../viewport/usePlayer";
 import PartScreen from "./PartScreen";
@@ -48,7 +49,7 @@ const SHOWN = {
 const NOT_TEXT = {
   lesson: ["id", "level", "order", "exerciseModel", "exerciseClip", "exerciseRender", "exerciseContinues", "exerciseFromNothing"],
   goal: ["model", "render", "clip", "graph", "uv"],
-  step: ["render", "clip", "graph", "id", "model", "mode", "selectMode", "select", "active", "view", "turn", "pan", "closeup", "inwards", "nodes", "timeline", "uv", "seconds"],
+  step: ["render", "clip", "graph", "id", "model", "mode", "selectMode", "select", "active", "view", "turn", "pan", "closeup", "inwards", "nodes", "timeline", "animator", "uv", "seconds"],
   hotspot: ["id", "at", "also", "models", "faces", "from", "step"],
   action: ["model", "mode", "selectMode", "select", "active", "together", "view", "closeup", "inwards", "uv", "seconds", "main"],
   mistake: [],
@@ -98,8 +99,8 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
       shows(html, [step.text, step.menu]);
       showsKeys(html, step.key?.split(/ \+ |, /));
       shows(html, step.outliner?.map(({ name }) => name) ?? []);
-      shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, ...(row.buttons ?? [])]));
-      shows(html, [step.panel?.tab]);
+      shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, row.is, row.typed, row.item, ...(row.buttons ?? [])]));
+      shows(html, [step.panel?.tab, step.panel?.of]);
       expect(html.split("<figure").length - 1).toBe(Number(step.outliner !== undefined) + Number(step.panel !== undefined));
       // As many blue rings in the panel as the lesson asks for.
       const pointed = [step.panel, ...(step.panel?.rows ?? [])].filter((part) => part?.point).length;

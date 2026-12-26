@@ -4,6 +4,7 @@ Run it with `node scripts/run-blender.mjs solutions/6-02-parenting.py`, then `np
 """
 
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bones  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import rigging  # noqa: E402
@@ -63,13 +65,17 @@ def turned(turns, **options):
 
 WAVE = (("Upper Arm.L", "Y", -55), ("Lower Arm.L", "Y", -35))
 KNEE = (*WAVE, ("Upper Leg.R", "X", -60), ("Lower Leg.R", "X", 75))
+STRIKE = (("Upper Arm.R", "Y", 60), ("Lower Arm.R", "Y", 25))
 STAGES = {
     # Binding moves nothing, so this is also the body without weights.
     "rest": scene,
+    "raised": lambda: turned(WAVE[:1]),
     "wave": lambda: turned(WAVE),
+    "thigh": lambda: turned(KNEE[:3]),
     "knee": lambda: turned(KNEE),
     "armed": lambda: scene(armed=True),
-    "strike": lambda: turned((("Upper Arm.R", "Y", 60), ("Lower Arm.R", "Y", 25)), armed=True, hung=True),
+    "swing": lambda: turned(STRIKE[:1], armed=True, hung=True),
+    "strike": lambda: turned(STRIKE, armed=True, hung=True),
     "own": lambda: turned(STANCE, armed=True, hung=True, shield=True),
 }
 
@@ -80,7 +86,7 @@ def export(path):
 
 def starter():
     common.reset_scene()
-    scene(bound=False)
+    rigging.with_names(scene(bound=False))
     return [bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield")]
 
 
@@ -132,6 +138,89 @@ def prove_checks(lesson):
     return proofs
 
 
+def by_hand(lesson):
+    """The steps on the starter file, with Blender's own operators, each beside its picture."""
+    walk = bones.Walk(lesson, STAGES, {"fighter": "Fighter", "sword": "Sword", "shield": "Shield"})
+    facts.load_starter(lesson)
+    body, rig, sword, shield = (bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield"))
+    walk.step("20 bones", "shows its name")
+    facts.click(body)
+    bones.add_with_shift(rig)
+    walk.step()
+    bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+    walk.step("With Automatic Weights")
+    facts.click(body)
+    walk.step("named Armature")
+    walk.step("Vertex Groups")
+    facts.click(rig)
+    bones.tab("POSE")
+    walk.step()
+
+    def turn(bone, axis, degrees):
+        bones.pick_pose(rig, bone)
+        bones.turn(axis, degrees)
+
+    turn(*WAVE[0])
+    walk.step("Upper Arm.L")
+    turn(*WAVE[1])
+    walk.step("Lower Arm.L")
+    for bone, axis, degrees in KNEE[2:]:
+        turn(bone, axis, degrees)
+        walk.step(bone, f"then {axis}, type {degrees} ")
+    bpy.ops.pose.select_all(action="SELECT")
+    bpy.ops.pose.rot_clear()
+    walk.step("Press A", "Alt + R")
+    bones.tab("OBJECT")
+    walk.step()
+    facts.click(sword)
+    bones.grab("Z", SWORD_UP)
+    walk.step(f"type {SWORD_UP:g} ")
+    bones.add_with_shift(rig)
+    bones.tab("POSE")
+    walk.step("Hold Shift")
+    bones.pick_pose(rig, "Hand.R")
+    bpy.ops.object.parent_set(type="BONE")
+    walk.step("Hand.R", "choose Bone")
+    turn(*STRIKE[0])
+    walk.step("Upper Arm.R")
+    turn(*STRIKE[1])
+    walk.step("Lower Arm.R")
+    bones.tab("OBJECT")
+    facts.click(rig)
+    walk.step()
+    return [walk.end(), *by_hints(lesson, rig, shield)]
+
+
+def by_hints(lesson, rig, shield):
+    """The numbers of the second and the third hint, after the steps. The fighter must pass with them."""
+    place, stance = lesson["hints"][1:]
+    bones.tab("POSE")
+    bpy.ops.pose.select_all(action="SELECT")
+    bpy.ops.pose.rot_clear()
+    bones.tab("OBJECT")
+    facts.click(shield)
+    bones.turn("Y", 50)
+    studio.said(place, "Y, 50.")
+    for axis, value in (("X", -0.205), ("Y", -0.09), ("Z", 1.215)):
+        bones.grab(axis, value)
+        studio.said(place, f"{axis}, {value}.")
+    bpy.context.view_layer.update()
+    off = max(abs(one - other) for row, line in zip(shield.matrix_world, ON_ARM) for one, other in zip(row, line))
+    bones.add_with_shift(rig)
+    bones.tab("POSE")
+    bones.pick_pose(rig, "Lower Arm.L")
+    bpy.ops.object.parent_set(type="BONE")
+    told = [(bone, axis, float(degrees)) for bone, turns in re.findall(r"([A-Z][A-Za-z .]*?) ((?:[XYZ] -?\d+(?:, then )?)+)", stance.split(": ", 1)[1]) for axis, degrees in re.findall(r"([XYZ]) (-?\d+)", turns)]
+    wanted = [turn for turn in STANCE if turn[0] not in ("Flame", "Hand.R")]
+    if sorted(told) != sorted(wanted):
+        common.fail(f"the third hint turns {told}, the picture {wanted}")
+    for bone, axis, degrees in told:
+        bones.pick_pose(rig, bone)
+        bones.turn(axis, degrees)
+    bones.tab("OBJECT")
+    return [facts.expect("the second hint puts the shield where the picture has it", off < 1e-4, True), facts.passes(lesson, "the steps and then the hints")]
+
+
 def prove_facts(_lesson):
     keys = facts.Keys()
     common.reset_scene()
@@ -160,4 +249,4 @@ def prove_facts(_lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *by_hand(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)

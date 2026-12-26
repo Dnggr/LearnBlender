@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Clip } from "./clip";
 import { GRAPH_LINE, layoutOf, LINE, NUMBERS, pictureOf, spanOf, timelineInWords } from "./keyframes";
-import { LESSONS, type Lesson, type Step } from "./lessons";
+import { LESSONS } from "./allLessons";
+import type { Lesson, Step } from "./lessons";
 
 const clip: Clip = { frames: [[1, "low"], [33, "low"]], end: 32, keys: [1, 9, 33] };
 const lesson = (...steps: Partial<Step>[]) => ({ steps }) as Lesson;
