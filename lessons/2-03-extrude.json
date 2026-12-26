@@ -4,7 +4,7 @@
   "order": 3,
   "title": "Extrude: build a table",
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/extrude_faces.html",
-  "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many low-poly props start this way, including the tables and crates that fill a tavern or an arena.",
+  "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many props with few faces, called low-poly, start this way, including the tables and crates that fill a tavern or an arena.",
   "goal": {
     "model": "table",
     "caption": "A four-legged table made from one slab, with every leg pulled out of the slab itself."

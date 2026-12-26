@@ -315,7 +315,7 @@
           "main": true
         }
       ],
-      "how": "Without a UV map, every point of the wall reads the same point of the picture, its lower left corner. There is mortar in that corner, so the whole wall has the color of mortar. One flat color where a picture should be nearly always means: no UV map.",
+      "how": "Without a UV map, every point of the wall reads the same point of the picture, its lower left corner. That corner shows mortar, the gray between the bricks, so the whole wall has the color of mortar. One flat color where a picture should be nearly always means: no UV map.",
       "step": "s10"
     },
     {

@@ -298,7 +298,7 @@
     },
     {
       "id": "s20",
-      "text": "At the right end of the line Crates are a tick box, an eye and a camera. Click the eye. The crates disappear, but they are not deleted: their names are still in the list.",
+      "text": "At the right end of the line Crates are a checkbox, an eye and a camera. Click the eye. The crates disappear, but they are not deleted: their names are still in the list.",
       "key": "Left Click",
       "model": "barrels_only",
       "mode": "object",
@@ -344,7 +344,7 @@
     },
     {
       "id": "s22",
-      "text": "Click the tick box on the line Crates, so that its tick is gone. The crates disappear again. This is stronger than the eye: a picture that you render later leaves the crates out too. With only the eye closed, they would be in that picture.",
+      "text": "Click the checkbox on the line Crates, so that its tick is gone. The crates disappear again. This is stronger than the eye: a picture that you render later leaves the crates out too. With only the eye closed, they would be in that picture.",
       "key": "Left Click",
       "model": "barrels_only",
       "mode": "object",
@@ -556,7 +556,7 @@
       "fix": "Another collection already has that name. Give the other one a new name first: double-click its name in the Outliner and type another one. Then double-click the name with .001 and type the name you want."
     }
   ],
-  "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. The new file has closed the sidebar, so press N again. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are.",
+  "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. The new file has closed the sidebar, so press N again. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every checkbox has its tick and every eye is open. The camera and the light stay where they are.",
   "exerciseModel": "yard",
   "starter": "starter.blend",
   "checks": [
@@ -655,7 +655,7 @@
       "a": "It hides the objects of the collection in the 3D viewport. A rendered picture still shows them."
     },
     {
-      "q": "What does the tick box on the line of a collection do?",
+      "q": "What does the checkbox on the line of a collection do?",
       "a": "Without the tick, Blender leaves the collection out: in the 3D viewport and in a rendered picture."
     },
     {
@@ -672,7 +672,7 @@
     },
     {
       "q": "An object is gone from the 3D viewport. What do you look at in the Outliner?",
-      "a": "The eye and the tick box of its collection, and the eye of the object"
+      "a": "The eye and the checkbox of its collection, and the eye of the object"
     }
   ]
 }

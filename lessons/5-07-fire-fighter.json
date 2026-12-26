@@ -233,7 +233,7 @@
     },
     {
       "id": "s21",
-      "text": "The glove is a fist without fingers. From far away, nobody misses them:\n- Press E, 0.03 and Enter.\n- Press S, 1.5 and Enter.\n- Press E, 0.12 and Enter.\n- Press E, 0.05 and Enter.\n- Press S, 0.6 and Enter.\nYou want fingers? Build the hand from lesson 5-05 here.",
+      "text": "The glove is a fist without fingers. From far away, nobody misses them:\n- Press E, 0.03 and Enter.\n- Press S, 1.5 and Enter.\n- Press E, 0.12 and Enter.\n- Press E, 0.05 and Enter.\n- Press S, 0.6 and Enter.\nYou want fingers? Build the hand from lesson 5-05 here.\nThe body is finished. Press Ctrl + S to save your file. This is a good place for a break.",
       "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "hand",

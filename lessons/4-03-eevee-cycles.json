@@ -67,7 +67,7 @@
     },
     {
       "id": "s4",
-      "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but with short cuts. In it, a glowing surface gives no light to the things around it.",
+      "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but it takes shortcuts. In it, a glowing surface gives no light to the things around it.",
       "menu": "Render tab > Render Engine",
       "model": "start",
       "mode": "object",

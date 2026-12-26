@@ -397,8 +397,8 @@
       "a": "Up to 45 degrees, unless you change its Slope Limit"
     },
     {
-      "q": "What does Shade Smooth change?",
-      "a": "Only the light on the faces. No point moves, and there are no more triangles"
+      "q": "A hill is 4 m high. How large should Proportional Size be at least?",
+      "a": "6 m, one and a half times the height. Then a fighter can walk up"
     }
   ]
 }

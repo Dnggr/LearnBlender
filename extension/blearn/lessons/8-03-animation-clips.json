@@ -244,7 +244,7 @@
     },
     {
       "id": "s13",
-      "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
+      "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it comes in the next lesson.",
       "model": "guard",
       "mode": "unity"
     }
@@ -291,7 +291,7 @@
   ],
   "exerciseModel": "own",
   "exerciseClip": "answer",
-  "exercise": "Bring your own fighter into Unity with all its clips. Open your file from lesson 7-08. If you have none, load the starter file again in a new file.\n- Save the .blend, and export fighter.fbx into the same folder, with the settings of this lesson.\n- Press Check my work. The extension opens the file and looks at the scale, the bones and the length of each clip.\n- Set up the tabs Rig and Animation in Unity, and go through the list below.\nKeep the Unity project for the last lesson.",
+  "exercise": "Bring your own fighter into Unity with all its clips. Open your file from lesson 7-08. If you have none, load the starter file again in a new file.\n- Save the .blend, and export fighter.fbx into the same folder, with the settings of this lesson.\n- Press Check my work. The extension opens the file and looks at the scale, the bones and the length of each clip.\n- Set up the tabs Rig and Animation in Unity, and go through the list below.\nKeep the Unity project for the next lesson.",
   "mistakes": [
     {
       "problem": "There are no clips in the tab Animation in Unity.",

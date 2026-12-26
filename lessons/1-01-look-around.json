@@ -4,7 +4,7 @@
   "order": 1,
   "title": "Look around: the 3D viewport",
   "manual": "https://docs.blender.org/manual/en/5.2/editors/3dview/navigate/index.html",
-  "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. A prop for a game is seen from every side, and you can only fix the side that you have looked at.",
+  "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. In a game, a prop such as a crate or a barrel is seen from every side, and you can only fix the side that you have looked at.",
   "goal": {
     "model": "yard",
     "caption": "A small house with four boxes round it. Its front, its right side and its top look different, so you can always tell from where you are looking."

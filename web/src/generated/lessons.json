@@ -5,7 +5,7 @@
     "order": 1,
     "title": "Look around: the 3D viewport",
     "manual": "https://docs.blender.org/manual/en/5.2/editors/3dview/navigate/index.html",
-    "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. A prop for a game is seen from every side, and you can only fix the side that you have looked at.",
+    "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. In a game, a prop such as a crate or a barrel is seen from every side, and you can only fix the side that you have looked at.",
     "goal": {
       "model": "yard",
       "caption": "A small house with four boxes round it. Its front, its right side and its top look different, so you can always tell from where you are looking."
@@ -4555,7 +4555,7 @@
       },
       {
         "id": "s20",
-        "text": "At the right end of the line Crates are a tick box, an eye and a camera. Click the eye. The crates disappear, but they are not deleted: their names are still in the list.",
+        "text": "At the right end of the line Crates are a checkbox, an eye and a camera. Click the eye. The crates disappear, but they are not deleted: their names are still in the list.",
         "key": "Left Click",
         "model": "barrels_only",
         "mode": "object",
@@ -4712,7 +4712,7 @@
       },
       {
         "id": "s22",
-        "text": "Click the tick box on the line Crates, so that its tick is gone. The crates disappear again. This is stronger than the eye: a picture that you render later leaves the crates out too. With only the eye closed, they would be in that picture.",
+        "text": "Click the checkbox on the line Crates, so that its tick is gone. The crates disappear again. This is stronger than the eye: a picture that you render later leaves the crates out too. With only the eye closed, they would be in that picture.",
         "key": "Left Click",
         "model": "barrels_only",
         "mode": "object",
@@ -5849,7 +5849,7 @@
         "fix": "Another collection already has that name. Give the other one a new name first: double-click its name in the Outliner and type another one. Then double-click the name with .001 and type the name you want."
       }
     ],
-    "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. The new file has closed the sidebar, so press N again. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are.",
+    "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. The new file has closed the sidebar, so press N again. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every checkbox has its tick and every eye is open. The camera and the light stay where they are.",
     "exerciseModel": "yard",
     "starter": "starter.blend",
     "checks": [
@@ -5983,7 +5983,7 @@
         "a": "It hides the objects of the collection in the 3D viewport. A rendered picture still shows them."
       },
       {
-        "q": "What does the tick box on the line of a collection do?",
+        "q": "What does the checkbox on the line of a collection do?",
         "a": "Without the tick, Blender leaves the collection out: in the 3D viewport and in a rendered picture."
       },
       {
@@ -6000,7 +6000,7 @@
       },
       {
         "q": "An object is gone from the 3D viewport. What do you look at in the Outliner?",
-        "a": "The eye and the tick box of its collection, and the eye of the object"
+        "a": "The eye and the checkbox of its collection, and the eye of the object"
       }
     ]
   },
@@ -8793,12 +8793,12 @@
     ],
     "cards": [
       {
-        "q": "Add a new object",
-        "a": "Shift + A, with the mouse over the 3D viewport"
+        "q": "Why does half of a new cube stand under the grid?",
+        "a": "A new object has its middle at the height 0. Lift it by half its height"
       },
       {
-        "q": "Move, rotate and scale: which keys?",
-        "a": "G, R and S"
+        "q": "What do you set on each object of a stack, and in which order?",
+        "a": "Its size, its place, its scale, then its name"
       },
       {
         "q": "Make an object three quarters of its size",
@@ -8821,12 +8821,12 @@
         "a": "F2, with the mouse over the 3D viewport"
       },
       {
-        "q": "Move the selected objects to a collection",
-        "a": "M, with the mouse over the 3D viewport"
+        "q": "Two barrels with a radius of 0.4 m touch. How far apart are their middles?",
+        "a": "0.8 m, twice the radius"
       },
       {
-        "q": "Save the file",
-        "a": "Ctrl + S"
+        "q": "You applied Location by mistake, and it says 0 three times. What makes it right again?",
+        "a": "Object > Set Origin > Origin to Geometry"
       },
       {
         "q": "A cube of 1.5 m stands on the grid. What is its Location at Z?",
@@ -8837,8 +8837,8 @@
         "a": "1.25 m: 0.75 m and 0.5 m, half of each"
       },
       {
-        "q": "Where do you read the exact place, turn, scale and size of an object?",
-        "a": "In the Item tab of the sidebar, which N opens"
+        "q": "A crate of 0.5 m stands on a crate of 1 m. What is its Location at Z?",
+        "a": "1.25 m: the height of the crate below, 1 m, and half its own height, 0.25 m"
       }
     ]
   },
@@ -10987,7 +10987,7 @@
     "order": 3,
     "title": "Extrude: build a table",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/extrude_faces.html",
-    "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many low-poly props start this way, including the tables and crates that fill a tavern or an arena.",
+    "why": "Extrude grows new geometry out of faces you already have, so one simple block can become a table, a sword or a whole building. In a game, many props with few faces, called low-poly, start this way, including the tables and crates that fill a tavern or an arena.",
     "goal": {
       "model": "table",
       "caption": "A four-legged table made from one slab, with every leg pulled out of the slab itself."
@@ -17679,8 +17679,8 @@
         "a": "Late, and only when you must change single copies or the ends. After Apply the copies no longer follow your piece."
       },
       {
-        "q": "Apply a modifier",
-        "a": "Ctrl + A with the mouse over its panel, in Object Mode. Or the down arrow in the panel's top row, then Apply."
+        "q": "Why do you close the ends of a fence only after Apply?",
+        "a": "Before that, the face at the end is copied into every joint, hidden inside the fence"
       },
       {
         "q": "Close the open ends of a mesh",
@@ -30268,7 +30268,7 @@
             "main": true
           }
         ],
-        "how": "Without a UV map, every point of the wall reads the same point of the picture, its lower left corner. There is mortar in that corner, so the whole wall has the color of mortar. One flat color where a picture should be nearly always means: no UV map.",
+        "how": "Without a UV map, every point of the wall reads the same point of the picture, its lower left corner. That corner shows mortar, the gray between the bricks, so the whole wall has the color of mortar. One flat color where a picture should be nearly always means: no UV map.",
         "step": "s10"
       },
       {
@@ -41075,7 +41075,7 @@
             "main": true
           }
         ],
-        "how": "The fill light makes the shadows less black. It gives about a quarter of the light of the key. A very weak fill looks dark and exciting. A strong fill looks friendly and flat.",
+        "how": "The fill light makes the shadows less black. It gives about a quarter of the light of the key. A very weak fill looks dark and exciting. A strong fill looks friendly and flat. The distance counts too: from twice as far away, only a quarter of the light of a lamp arrives.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
         "step": "s12"
@@ -41622,7 +41622,7 @@
       },
       {
         "id": "s9",
-        "text": "Set Focal Length to 85 mm. That is a long lens. It sees little of the room, so the brazier gets large, and straight lines stay calm. Photographers use it for people and products. Now the brazier does not fit any more: it is cut off at the top and at the bottom.",
+        "text": "Set Focal Length to 85 mm. That is a long lens. It sees little of the room, so the brazier gets large, and straight lines stay straight. Photographers use it for people and products. Now the brazier does not fit any more: it is cut off at the top and at the bottom.",
         "menu": "Data tab > Lens > Focal Length",
         "model": "long_lens",
         "mode": "object",
@@ -42089,8 +42089,8 @@
     ],
     "cards": [
       {
-        "q": "Which key looks through the camera?",
-        "a": "Numpad 0"
+        "q": "A tall model does not fit in the picture, and the lens is right. What do you change?",
+        "a": "The shape of the picture, with Resolution in the Output tab"
       },
       {
         "q": "Which key makes the selected camera the active one?",
@@ -42215,7 +42215,7 @@
       },
       {
         "id": "s4",
-        "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but with short cuts. In it, a glowing surface gives no light to the things around it.",
+        "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but it takes shortcuts. In it, a glowing surface gives no light to the things around it.",
         "menu": "Render tab > Render Engine",
         "model": "start",
         "mode": "object",
@@ -43544,6 +43544,10 @@
     ],
     "mistakes": [
       {
+        "problem": "You moved a lamp, and its light no longer falls on the brazier.",
+        "fix": "Click the lamp in the Outliner. Put the mouse beside the brazier and press Shift + T. Move the mouse onto the brazier and click. The lamp turns to the place that you clicked."
+      },
+      {
         "problem": "The picture is nice, but you don't know where to look.",
         "fix": "Too many things are bright. Turn off all lamps with the eye in the Outliner. Then turn them on one after another, and make each only as strong as it must be. The subject stays the brightest."
       },
@@ -43763,7 +43767,7 @@
         "fix": "Turn down the lamp that burns out the white places. Move it further to the side for more shadow."
       },
       {
-        "ask": "Is the picture free of noise and of black spots?",
+        "ask": "Is the picture free of grain and of black spots?",
         "fix": "Render with more Max Samples. Black spots come from faces that point inward: select all in Edit Mode and press Shift + N."
       },
       {
@@ -44795,7 +44799,7 @@
             "main": true
           }
         ],
-        "how": "A part must be at least two or three voxels thick, or it breaks. If the thinnest part of your model is 10 cm, use a Voxel Size of 3 to 5 cm.",
+        "how": "Remesh builds the model from small cubes, called voxels. A part must be at least two or three voxels thick, or it breaks. If the thinnest part of your model is 10 cm, use a Voxel Size of 3 to 5 cm.",
         "step": "s13"
       },
       {
@@ -45440,7 +45444,7 @@
       },
       {
         "id": "s29",
-        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. The head, the chest and the hips are all over the feet. If one of them hung far behind the heels, the person would look as if it falls over.",
+        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. The head, the chest and the hips are all over the feet. If one of them hung far behind the heels, the person would seem to fall over.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
         "model": "body",
@@ -46417,7 +46421,7 @@
         "faces": [
           "leg_clay"
         ],
-        "how": "The sculpt stays under the light mesh as a model to copy from. In a studio it also gives the small details: they are baked into a picture, as you did in lesson 3-06."
+        "how": "The sculpt stays under the light mesh as a model to copy from. In a studio it also gives the small details: they are baked into a normal map, as you did in lesson 3-07."
       },
       {
         "id": "band",
@@ -48263,8 +48267,8 @@
     ],
     "cards": [
       {
-        "q": "Where are the eyes on a head?",
-        "a": "At half of its height"
+        "q": "How long are the ears, and where do they sit?",
+        "a": "They reach from the eyes down to the tip of the nose"
       },
       {
         "q": "How many eyes fit into the width of a face?",
@@ -48643,7 +48647,7 @@
       },
       {
         "id": "s21",
-        "text": "The glove is a fist without fingers. From far away, nobody misses them:\n- Press E, 0.03 and Enter.\n- Press S, 1.5 and Enter.\n- Press E, 0.12 and Enter.\n- Press E, 0.05 and Enter.\n- Press S, 0.6 and Enter.\nYou want fingers? Build the hand from lesson 5-05 here.",
+        "text": "The glove is a fist without fingers. From far away, nobody misses them:\n- Press E, 0.03 and Enter.\n- Press S, 1.5 and Enter.\n- Press E, 0.12 and Enter.\n- Press E, 0.05 and Enter.\n- Press S, 0.6 and Enter.\nYou want fingers? Build the hand from lesson 5-05 here.\nThe body is finished. Press Ctrl + S to save your file. This is a good place for a break.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "hand",
@@ -52478,7 +52482,7 @@
             "view": "above"
           }
         ],
-        "how": "Which side of a bone is the front depends on its roll. If -Z is wrong for your own character, try the other buttons. One of them is right.",
+        "how": "Which side of a bone is the front depends on its roll, the turn of the bone around its own length. If -Z is wrong for your own character, try the other buttons. One of them is right.",
         "key": "Shift + Ctrl + C",
         "step": "s10"
       },
@@ -53624,7 +53628,7 @@
     "order": 6,
     "title": "Rigify: a full rig with one button",
     "manual": "https://docs.blender.org/manual/en/5.2/addons/rigify/index.html",
-    "why": "Studios don't build each rig by hand. You put a plan of bones into the body, press one button and get a rig with over 200 bones. And because you built one yourself, you understand what the program did.",
+    "why": "Studios don't build each rig by hand. You put a plan of bones into the body, press one button and get a rig with over 200 bones. And because you built one yourself, you understand what the program did. This lesson shows another way: in 6-07 you go on with bones that you place yourself.",
     "goal": {
       "model": "wave",
       "caption": "Three controls make this pose. Rigify built all of them."
@@ -58145,7 +58149,7 @@
     "order": 4,
     "title": "Squash and stretch: things that feel alive",
     "manual": "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/scale.html",
-    "why": "A stiff thing that goes up and down looks like a lift. A thing that crouches, gets long and lands flat looks alive. Slimes, coins, balls and buttons in games all use this, and it needs only one object and its scale.",
+    "why": "A stiff thing that goes up and down looks like an elevator. A thing that crouches, gets long and lands flat looks alive. Slimes, coins, balls and buttons in games all use this, and it needs only one object and its scale.",
     "goal": {
       "model": "rest",
       "caption": "A slime that hops in place, 36 frames long. It crouches, flies and lands flat.",
@@ -62477,7 +62481,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange dot in the middle is its origin.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -62538,7 +62542,7 @@
       },
       {
         "id": "s6",
-        "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. Press Numpad 1 to look from the front (View > Viewpoint > Front). The orange point is at the foot now.",
+        "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. Press Numpad 1 to look from the front (View > Viewpoint > Front). The orange dot is at the foot now.",
         "menu": "Object > Set Origin > Origin to 3D Cursor",
         "model": "foot",
         "mode": "object",
@@ -64035,7 +64039,7 @@
       },
       {
         "id": "s13",
-        "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
+        "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it comes in the next lesson.",
         "model": "guard",
         "mode": "unity"
       }
@@ -64114,7 +64118,7 @@
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
-    "exercise": "Bring your own fighter into Unity with all its clips. Open your file from lesson 7-08. If you have none, load the starter file again in a new file.\n- Save the .blend, and export fighter.fbx into the same folder, with the settings of this lesson.\n- Press Check my work. The extension opens the file and looks at the scale, the bones and the length of each clip.\n- Set up the tabs Rig and Animation in Unity, and go through the list below.\nKeep the Unity project for the last lesson.",
+    "exercise": "Bring your own fighter into Unity with all its clips. Open your file from lesson 7-08. If you have none, load the starter file again in a new file.\n- Save the .blend, and export fighter.fbx into the same folder, with the settings of this lesson.\n- Press Check my work. The extension opens the file and looks at the scale, the bones and the length of each clip.\n- Set up the tabs Rig and Animation in Unity, and go through the list below.\nKeep the Unity project for the next lesson.",
     "mistakes": [
       {
         "problem": "There are no clips in the tab Animation in Unity.",
@@ -64255,7 +64259,7 @@
     "order": 4,
     "title": "Project: your fighter walks in Unity",
     "manual": "https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html",
-    "why": "You began with one gray cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this last lesson you press W, and your fighter walks.",
+    "why": "You began with one gray cube. Now you have a fighter with a body, colors, bones and clips, and all of it is your work. In this lesson you press W, and your fighter walks.",
     "goal": {
       "model": "stride",
       "caption": "Idle, Walk, Attack and Hit. The keys decide which clip plays.",
@@ -65216,7 +65220,7 @@
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
-    "exercise": "Build a small arena in Unity with your own work.\n- Make the floor bigger: click Plane and set Scale to 3, 1, 3.\n- Put your own fighter on it, with the Animator Controller and the script.\n- Put your brazier, your signpost and other props around it.\n- Walk through your arena and attack.\nThe extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender.\nYou are done with Blearn, and you have a character that is yours.",
+    "exercise": "Build a small arena in Unity with your own work.\n- Make the floor bigger: click Plane and set Scale to 3, 1, 3.\n- Put your own fighter on it, with the Animator Controller and the script.\n- Put your brazier, your signpost and other props around it.\n- Walk through your arena and attack.\nThe extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender.\nNow you have a character that is yours. In level 9 you build the place where it fights.",
     "mistakes": [
       {
         "problem": "Unity shows a red error about InputSystem.",
@@ -67720,8 +67724,8 @@
         "a": "When you want to edit the mesh round the hole. Delete the cutter only after that."
       },
       {
-        "q": "What is an n-gon?",
-        "a": "A face with more than 4 corners"
+        "q": "Union, Difference and Intersect: what does each one keep?",
+        "a": "Union joins both shapes, Difference takes one out of the other, Intersect keeps what they share"
       },
       {
         "q": "When is an n-gon no problem?",
@@ -69245,8 +69249,8 @@
         "a": "Up to 45 degrees, unless you change its Slope Limit"
       },
       {
-        "q": "What does Shade Smooth change?",
-        "a": "Only the light on the faces. No point moves, and there are no more triangles"
+        "q": "A hill is 4 m high. How large should Proportional Size be at least?",
+        "a": "6 m, one and a half times the height. Then a fighter can walk up"
       }
     ]
   },
@@ -76079,8 +76083,8 @@
         "a": "Decimate, with Ratio. 0.5 keeps half of the triangles"
       },
       {
-        "q": "Where does Blender show how many triangles a model has?",
-        "a": "Viewport Overlays > Statistics"
+        "q": "What must a lighter copy keep?",
+        "a": "The outline. It is what you see from far away"
       },
       {
         "q": "How do you name three levels, so that Unity makes an LOD Group from them?",
@@ -77054,7 +77058,7 @@
         "fix": "The sun shines where its line points. Click it and look at the thin line: it must point down into the arena. Set its Rotation again."
       }
     ],
-    "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m round the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way round, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie round the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it.",
+    "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m round the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way round, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie round the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
     "exerciseModel": "rubble",
     "exerciseRender": {
       "file": "own.webp",
@@ -77215,16 +77219,16 @@
     ],
     "cards": [
       {
-        "q": "Which key makes a copy that shares its mesh with the first one?",
-        "a": "Alt + D. Shift + D makes a copy with a mesh of its own"
+        "q": "You turned a wall, and now it stands one step too far to the side. Why?",
+        "a": "A piece turns round its origin, and the origin is in a corner"
       },
       {
         "q": "Why does a scene from linked copies stay small?",
         "a": "Each mesh is stored once. A copy is only a place, a turn and a scale"
       },
       {
-        "q": "What must be the last node, so that scattered stones reach Unity?",
-        "a": "Realize Instances"
+        "q": "Why are the two banners the only red things in the arena?",
+        "a": "The eye goes to the strongest color first, so it finds the gate"
       },
       {
         "q": "How do you select everything in a collection?",

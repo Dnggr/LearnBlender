@@ -478,7 +478,7 @@
       "fix": "The sun shines where its line points. Click it and look at the thin line: it must point down into the arena. Set its Rotation again."
     }
   ],
-  "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m round the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way round, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie round the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it.",
+  "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m round the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way round, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie round the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
   "exerciseModel": "rubble",
   "exerciseRender": {
     "file": "own.webp",
@@ -632,16 +632,16 @@
   ],
   "cards": [
     {
-      "q": "Which key makes a copy that shares its mesh with the first one?",
-      "a": "Alt + D. Shift + D makes a copy with a mesh of its own"
+      "q": "You turned a wall, and now it stands one step too far to the side. Why?",
+      "a": "A piece turns round its origin, and the origin is in a corner"
     },
     {
       "q": "Why does a scene from linked copies stay small?",
       "a": "Each mesh is stored once. A copy is only a place, a turn and a scale"
     },
     {
-      "q": "What must be the last node, so that scattered stones reach Unity?",
-      "a": "Realize Instances"
+      "q": "Why are the two banners the only red things in the arena?",
+      "a": "The eye goes to the strongest color first, so it finds the gate"
     },
     {
       "q": "How do you select everything in a collection?",
