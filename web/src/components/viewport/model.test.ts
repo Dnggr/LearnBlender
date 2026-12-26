@@ -478,6 +478,19 @@ describe("createModel", () => {
       }
     });
 
+    it("draws the cage over everything when the build asks for it, and only in Edit Mode", () => {
+      const hides = (build: Build, ...looks: Look[]) => {
+        const model = modelOf(build);
+        model.show(looks[0], looks[1], 0.5);
+        const points = model.group.children.find((child): child is THREE.Points => child instanceof THREE.Points)!;
+        return (points.material as THREE.Material).depthTest;
+      };
+      const front: Build = { ...cageBuild, cageInFront: true };
+      const [edit, object] = [look({ mode: "edit", selectMode: "vertex" }), look({})];
+      expect(hides(front, edit)).toBe(false);
+      expect([hides(front, object), hides(front, edit, object), hides(cageBuild, edit)]).toEqual([true, true, true]);
+    });
+
     it("is an ordinary mesh in a shape without the modifier", () => {
       const { faces, edges } = show(look({ model: "bare" }));
       expect(faces![4]).toHaveLength(2 * 9);

@@ -1,6 +1,7 @@
 """Runs the checks of one lesson against the current scene."""
 
 from .animation_rules import nothing_to_judge
+from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge
 from .places import Place, place_of
 from .rig_rules import no_armature
@@ -57,7 +58,8 @@ def _hint(context, check: dict, checks: list[dict]) -> str:
         return ""
     if check["rule"] not in ABOUT_A_NAME:
         # `other` is the object that a rule compares `name` with, and `names` is a list of them.
-        names = [check[key] for key in ("name", "other", "on") if key in check]
+        # The rules of curve_rules take a curve as they take a mesh.
+        names = [check[key] for key in ("name", "other", "on") if key in check and not (key == "name" and is_a_curve(context, check))]
         if any(not_a_mesh(context, name) for name in [*names, *check.get("names", [])]):
             return ""
         # The same for a light, and for the one that it is compared with.
