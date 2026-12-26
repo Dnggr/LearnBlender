@@ -119,7 +119,6 @@ def helmet(name="Helmet"):
         "cuts": rows(rounded=False),
         "round": rows(),
         "first_row": rows(all_rows[:1] + none[1:], all_rows[:1] + none[1:]),
-        "second_row": rows(all_rows[:2] + none[2:], all_rows[:2] + none[2:]),
         "front_fit": rows(all_rows, all_rows),
         "side_rows": rows(all_rows, all_rows, none[:1] + all_rows[1:]),
         "side_fit": rows(**fitted),

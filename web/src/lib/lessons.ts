@@ -363,7 +363,7 @@ export interface Lesson {
   title: string;
   manual: string;
   why: string;
-  goal: { model: string; caption: string; render?: Render; clip?: string; graph?: true; uv?: UvPicture };
+  goal: { model: string; caption: string; render?: Render; clip?: string; graph?: true; uv?: UvPicture; /** the last step with the dashed outline of the goal, when something else shows it after that */ dashesUntil?: string };
   steps: Step[];
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];

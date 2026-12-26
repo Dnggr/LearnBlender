@@ -84,7 +84,7 @@ export default function ExtensionPage() {
 
         <h2 className="mt-12 font-display text-2xl font-semibold">Use it</h2>
         <p className="mt-3 text-muted leading-relaxed">
-          In a new Blender file, first click the gray cube in the middle and press <Menu>Delete</Menu>, because it can hide the starter object. Pick a lesson in the Blearn tab and press <Menu>Load starter file</Menu>. When you finish the exercise, press <Menu>Check my work</Menu>. <Menu>Show me</Menu> beside a mistake selects it in your scene. When every check passes, press <Menu>Send to site</Menu> to tick the lesson off here.
+          In a new Blender file, first click the gray cube in the middle and press <Menu>Delete</Menu>, because it can hide the starter object. Pick a level and a lesson at the top of the Blearn tab, and press <Menu>Load starter file</Menu>. When you finish the exercise, press <Menu>Check my work</Menu>. <Menu>Show me</Menu> beside a mistake selects it in your scene. When every check passes, press <Menu>Send to site</Menu> to tick the lesson off here.
         </p>
         <Shot src={panel} alt="A bench with one short leg in Blender. The Blearn tab beside it says 5 of 6 checks pass, that the bench rests on 3 places and needs 4, and how to repair it, with the button Show me." />
         <p className="mt-3 text-muted leading-relaxed">

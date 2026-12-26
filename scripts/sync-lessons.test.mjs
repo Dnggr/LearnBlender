@@ -365,6 +365,9 @@ const picturedBuild = () => ({
 
 test("validateBuild accepts a picture on a UV map", () => {
   assert.deepEqual(validateBuild(picturedBuild()), []);
+  const drawn = picturedBuild();
+  drawn.images.dot = { size: 1, colors: drawn.images.dot.colors, runs: "AAA=" };
+  assert.deepEqual(validateBuild(drawn), []);
   const tilted = picturedBuild();
   tilted.paints.open = { left: { ...DOTTED, normals: "dot" }, "*": { color: "#000000", normals: "dot", uv: "flat", metallic: 1, roughness: 0.5 } };
   assert.deepEqual(validateBuild(tilted), []);
@@ -379,6 +382,11 @@ test("validateBuild reports one problem in a picture or a UV map", () => {
     ["an image with a pixel too many", (build) => { build.images.dot.pixels = "AAA="; }, /^images\.dot needs pixels/],
     ["pixels that are no base64", (build) => { build.images.dot.pixels = "A*=="; }, /^images\.dot needs pixels/],
     ["a pixel of a color it does not have", (build) => { build.images.dot.pixels = "AQ=="; }, /^images\.dot needs pixels/],
+    ["an image with both pixels and runs", (build) => { build.images.dot.runs = "AAA="; }, /^images\.dot needs either/],
+    ["an image without pixels", (build) => { delete build.images.dot.pixels; }, /^images\.dot needs either/],
+    ["runs that are too long", (build) => { build.images.dot = { size: 1, colors: ["#000000"], runs: "AAE=" }; }, /^images\.dot needs runs/],
+    ["runs of a color it does not have", (build) => { build.images.dot = { size: 1, colors: ["#000000"], runs: "AQA=" }; }, /^images\.dot needs runs/],
+    ["half a run", (build) => { build.images.dot = { size: 1, colors: ["#000000"], runs: "AAAA" }; }, /^images\.dot needs runs/],
     ["images of different sizes", (build) => { build.images.large = { ...PIXEL, size: 2, pixels: "AAAAAA==" }; }, /^images must all have the same size/],
     ["uvs that are a list", (build) => { build.uvs = []; delete build.paints; }, /^uvs must be an object/],
     ["a UV map without a face", (build) => { build.uvs.flat.pop(); }, /^uvs\.flat must have a U and a V/],

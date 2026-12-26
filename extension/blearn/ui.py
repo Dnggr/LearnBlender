@@ -229,6 +229,38 @@ class BLEARN_OT_send_to_site(bpy.types.Operator):
         return bpy.ops.wm.url_open(url=result_url(lessons.site_url(), payload))
 
 
+# As in web/src/lib/course.ts.
+LEVELS = (
+    "First steps", "Modeling", "Materials and textures", "Light and render", "Sculpt and character",
+    "Rigging", "Animation", "Into Unity", "Build a world", "Your fighter, finished",
+)  # fmt: skip
+
+
+def _menu_of_level(level: int, name: str) -> type:
+    """The lessons of one level. A menu can't be told which level it is for, so each level has a menu of its own."""
+
+    def draw(self, context):
+        for lesson in lessons.all_lessons():
+            if lesson["level"] == level:
+                self.layout.prop_enum(context.window_manager, "blearn_lesson", lesson["id"])
+
+    return type(f"BLEARN_MT_level_{level}", (bpy.types.Menu,), {"bl_idname": f"BLEARN_MT_level_{level}", "bl_label": f"Level {level}: {name}", "draw": draw})
+
+
+LEVEL_MENUS = [_menu_of_level(level, name) for level, name in enumerate(LEVELS, 1)]
+
+
+class BLEARN_MT_lessons(bpy.types.Menu):
+    """All levels, each with its lessons. One long list would not fit on the screen, and only a tiny arrow would say so."""
+
+    bl_idname = "BLEARN_MT_lessons"
+    bl_label = "Pick a lesson"
+
+    def draw(self, context):
+        for menu in LEVEL_MENUS:
+            self.layout.menu(menu.bl_idname)
+
+
 class BLEARN_PT_lesson(bpy.types.Panel):
     bl_label = "Blearn"
     bl_space_type = "VIEW_3D"
@@ -237,8 +269,8 @@ class BLEARN_PT_lesson(bpy.types.Panel):
 
     def draw(self, context):
         layout = self.layout
-        layout.prop(context.window_manager, "blearn_lesson", text="")
         lesson = _selected_lesson(context)
+        layout.menu(BLEARN_MT_lessons.bl_idname, text=_heading(lesson) if lesson else BLEARN_MT_lessons.bl_label)
         if lesson is None:
             return
         # Above the results, so that a long list never pushes them out of view.
@@ -280,7 +312,7 @@ def _draw_results(layout, results: list[dict], room: float):
             button.label(text="", icon="BLANK1")
             button.operator(BLEARN_OT_show_me.bl_idname, icon="VIEWZOOM").number = number
             if show_me.last_shown and show_me.last_shown[0] == number:
-                first, *rest = _wrap(show_me.last_shown[1] + ". Press Home to see everything again.", room)
+                first, *rest = _wrap(show_me.last_shown[1], room)
                 column.label(text=first, icon="RESTRICT_SELECT_OFF")
                 for line in rest:
                     column.label(text=line, icon="BLANK1")
@@ -334,6 +366,8 @@ _register_classes, _unregister_classes = bpy.utils.register_classes_factory(
         BLEARN_OT_show_me,
         BLEARN_OT_load_starter,
         BLEARN_OT_send_to_site,
+        *LEVEL_MENUS,
+        BLEARN_MT_lessons,
         BLEARN_PT_lesson,
         BlearnPreferences,
     )

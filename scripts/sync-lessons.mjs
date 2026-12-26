@@ -403,6 +403,9 @@ export function validateLesson(lesson) {
   }
   requireModel(lesson.goal?.model, "goal.model");
   requireText(lesson.goal, "goal.", ["caption"]);
+  if (lesson.goal?.dashesUntil !== undefined && !(Array.isArray(lesson.steps) && lesson.steps.some((step) => step?.id === lesson.goal.dashesUntil))) {
+    problems.push("goal.dashesUntil must be the id of a step, or left out");
+  }
   const optionalRender = (render, where) => {
     if (render === undefined) return;
     if (!isFileName(render?.file, ".webp")) problems.push(`${where}.file must be a .webp file name`);
@@ -546,11 +549,20 @@ const isHex = (value) => typeof value === "string" && /^#[0-9A-F]{6}$/.test(valu
 /** Why a value is no picture the viewer can draw, or null. `imageProblem` in web/src/lib/paint.ts has the same rules. */
 function imageProblem(image) {
   if (image === null || typeof image !== "object" || Array.isArray(image)) return "is not a picture";
-  const unknown = Object.keys(image).filter((key) => !["size", "colors", "pixels"].includes(key));
+  const unknown = Object.keys(image).filter((key) => !["size", "colors", "pixels", "runs"].includes(key));
   if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw`;
-  const { size, colors, pixels } = image;
+  const { size, colors, pixels, runs } = image;
   if (!Number.isInteger(size) || size < 1) return "needs a size in pixels";
   if (!Array.isArray(colors) || colors.length < 1 || colors.length > 256 || !colors.every(isHex)) return "needs 1 to 256 colors such as #7A7D82";
+  if ((pixels === undefined) === (runs === undefined)) return "needs either pixels or runs";
+  if (runs !== undefined) {
+    const pairs = typeof runs === "string" ? Buffer.from(runs, "base64") : Buffer.alloc(0);
+    const total = pairs.reduce((sum, byte, i) => sum + (i % 2 ? byte + 1 : 0), 0);
+    if (pairs.toString("base64") !== runs || pairs.length % 2 !== 0 || total !== size ** 2 || pairs.some((byte, i) => i % 2 === 0 && byte >= colors.length)) {
+      return "needs runs: two bytes in base64 for each one, the number of its color and its length less 1";
+    }
+    return null;
+  }
   const bytes = typeof pixels === "string" ? Buffer.from(pixels, "base64") : null;
   // Buffer skips what is no base64, so it has to give the same text back.
   if (bytes === null || bytes.toString("base64") !== pixels || bytes.length !== size ** 2 || bytes.some((color) => color >= colors.length)) {

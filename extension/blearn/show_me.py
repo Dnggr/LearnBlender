@@ -39,7 +39,7 @@ class BLEARN_OT_show_me(bpy.types.Operator):
         if not 0 <= self.number < len(checks):
             return {"CANCELLED"}
         kind, message, changed = show(context, checks[self.number])
-        last_shown = (self.number, message)
+        last_shown = (self.number, f"{message}. Press Home to see everything again." if kind == "INFO" else message)
         self.report({kind}, message)
         return {"FINISHED"} if changed else {"CANCELLED"}
 
@@ -114,8 +114,11 @@ def _in_the_way(context, obj, place: Place) -> str:
         return rules._why_hidden(context, obj.name)
     if space and not obj.visible_in_viewport_get(space):
         return f'This 3D viewport does not show "{obj.name}"'
-    if obj.hide_select or any(line.collection.hide_select for line in _lines_of(context, obj)):
-        return f'"{obj.name}" can\'t be selected: the arrow on its line in the Outliner is off'
+    if obj.hide_select:
+        return f'"{obj.name}" can\'t be selected. In Object Mode, click it in the Outliner. In the tab Object, open Visibility and tick Selectable, then Show me again'
+    locked = next((line.collection for line in _lines_of(context, obj) if line.collection.hide_select), None)
+    if locked:
+        return f'"{obj.name}" can\'t be selected. Click its collection "{locked.name}" in the Outliner. In the tab Collection, open Visibility and tick Selectable, then Show me again'
     # A linked mesh can't be edited, and a linked object can't change its mode. See File > Link.
     linked = [obj] if place.kind == "BONE" else [obj, obj.data] if place.kind in _PARTS else []
     if any(data.library or data.override_library for data in linked):

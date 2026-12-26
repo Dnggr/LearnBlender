@@ -579,6 +579,8 @@ A paint can also be a picture laid on the model with a UV map:
 "paints": { "wall": { "*": { "image": "bricks", "uv": "cube", "metallic": 0, "roughness": 0.9 } } }
 ```
 
+- A drawing with few flat colors can have `runs` in place of `pixels`: base64 with two bytes for each run, the place of the color and how often it comes in a row. `picture_of(..., runs=True)` makes it.
+- `goal.dashesUntil` names the last step with the dashed outline of the goal, for a lesson in which a drawing shows the goal from there on.
 - `images` holds small copies of the pictures, all of one size and square. `colors` has at most 256 Hex codes. `pixels` is base64 with one byte for each pixel, the place of its color in that list, with rows from the bottom up as Blender has them. `picture_of(pixels, size)` in `common.py` makes one. 64 pixels each way are about 7 kB, 128 about 24 kB.
 - `uvs` holds UV maps by name: for each face, U and V of its corners, in the order of `faces`. `uvs_of(mesh)` reads the map of a mesh. `export_build` turns them in the same way as it turns the faces, so the mesh of the map must be the one that is exported.
 - `paint_of(material, obj, image="bricks", uv="cube")` reads the paint of an Image Texture that is wired to Base Color. A picture goes on outside the square, as with Extension Repeat.
@@ -789,6 +791,7 @@ A failed check that knows where its problem is gets the button Show me in the pa
 - Some places are where something is missing and not what is wrong: `relief`, `parts_at`, `rings_between` and `rings_round` show the part they looked at, and `ground_contacts` what the object rests on. `one_piece` takes the largest piece for the model and shows the others.
 - Hidden objects, faces and bones stay hidden, and so does what is outside Local View. The report says what to press. Linked objects and unselectable ones get a report too.
 - **The view.** For whole objects and bones it is View > Frame Selected. For parts of a mesh, that would go so close to a small face that the learner no longer knows where it is. So most of the model stays in the picture, and the view turns to the side that the faces look to. When the model itself covers every selected part, as with a face inside it, the report says to press Alt + Z.
+- The panel picks a lesson from a menu of levels, each with a menu of its lessons. One list of all lessons did not fit on a small screen.
 - It is one step for Ctrl + Z. From a brush mode into Edit Mode it is two, or an undo would take brush strokes back. Blender's own undo keeps which object is selected when a step leaves Edit Mode of a mesh. So after one Ctrl + Z, the shown object can still be the selected one.
 - With Lock Camera to View on, Frame Selected would move the learner's camera, so the view then stays.
 - `extension/tests/test_show_me.py` presses the button for each kind of place, in odd scenes, and for every failed check of every lesson. A new rule that has a place belongs in `WITH_A_PLACE` there or in `places.WHOLE`.

@@ -259,6 +259,22 @@ class ReferenceRuleTests(unittest.TestCase):
         _ok, _detail, place = checker.check_now(bpy.context, check)
         self.assertEqual((place.kind, place.parts), ("VERT", (number,)))
 
+    def test_the_place_is_every_point_that_lies_there_in_this_view(self):
+        """A flat board with a middle column: from the side, its left, middle and right points are one."""
+        bpy.data.objects.remove(self.vase)
+        bm = bmesh.new()
+        columns = [[bm.verts.new((x, y, z)) for y, z in ((-0.05, 0), (0.05, 0), (0.05, 0.5), (0.05, 1), (-0.05, 1), (-0.05, 0.5))] for x in (-0.3, 0, 0.3)]
+        for left, right in zip(columns, columns[1:]):
+            for one in range(6):
+                bm.faces.new((left[one], left[(one + 1) % 6], right[(one + 1) % 6], right[one]))
+        self.vase = scenes._placed(bm, "Vase", (0, 0, 0))
+        bpy.context.view_layer.update()
+        check = {"rule": "outline_fits", "label": "", "name": "Vase", "picture": SIDE, "view": "side", "outline": OUTLINE, "within": 0.03}
+        _ok, _detail, place = checker.check_now(bpy.context, check)
+        for number in place.parts:
+            here = self.vase.data.vertices[number].co.yz
+            self.assertEqual(sum((self.vase.data.vertices[one].co.yz - here).length < 1e-4 for one in place.parts), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

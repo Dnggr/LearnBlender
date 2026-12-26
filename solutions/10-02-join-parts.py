@@ -332,8 +332,8 @@ def prove_checks(lesson):
     in_edit(lambda: bpy.ops.mesh.quads_convert_to_tris())
     good("a fighter of triangles")
 
-    closed, like, high, one = "The fighter is closed", "The right hand", "He is between", "Head, body and hands"
-    outward, through, doubled, budget = "All faces look outward", "No faces pass", "No two points", "He has 1,500"
+    closed, like, high, one = "The fighter is closed", "The right hand", "It is between", "Head, body and hands"
+    outward, through, doubled, budget = "All faces look outward", "No faces pass", "No two points", "It has 1,500"
 
     starter()
     bad("the starter as it is", like, high, closed)

@@ -250,6 +250,9 @@ def outline_fits(context, name: str, picture: str, view: str, outline: list, wit
         near = sorted(border, key=lambda one: (one[0] - spot).length)
         edges = {edge for place, edge in near[:3]}
         verts = {min(edge.verts, key=lambda vert: (flatten(world[vert]) - spot).length) for edge in edges}
+        # From this side the points behind one another are one. Those move together, as a box with X-ray takes them.
+        ends = [flatten(world[vert]) for vert in verts]
+        verts |= {vert for edge in flat for vert in edge.verts if any((flatten(world[vert]) - end).length < 1e-3 for end in ends)}
         low = min(point.y for point in line)
         side = _side(spot, line, view)
         return Fault(f"From the {view}, the model is {_centimeters(off)} {what} the drawn line {(spot.y - low) * 100:.0f} cm above its lower end, {side}", mesh_at(obj, bm, verts, shown=True))

@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import types
 import unittest
@@ -20,6 +21,8 @@ CLASS_NAMES = (
     "BLEARN_OT_load_starter",
     "BLEARN_OT_send_to_site",
     "BLEARN_OT_show_me",
+    "BLEARN_MT_lessons",
+    "BLEARN_MT_level_1",
     "BLEARN_PT_lesson",
 )
 
@@ -48,6 +51,8 @@ class LayoutRecorder:
 
     def prop(self, *_args, **_options):
         pass
+
+    menu = prop
 
     def separator(self, **_options):
         pass
@@ -102,6 +107,16 @@ class AddonTests(unittest.TestCase):
         ids = [item.identifier for item in prop.enum_items]
         self.assertIn(LESSON_ID, ids)
         self.assertEqual(ids, [lesson["id"] for lesson in lessons.all_lessons()])
+
+    def test_the_menu_of_lessons_has_a_menu_for_each_level_with_all_its_lessons(self):
+        course = (ROOT / "web/src/lib/course.ts").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'number: \d+, name: "([^"]+)"', course), list(ui.LEVELS))
+        layout = mock.Mock()
+        ui.BLEARN_MT_lessons.draw(mock.Mock(layout=layout), bpy.context)
+        self.assertEqual([call.args for call in layout.menu.call_args_list], [(menu.bl_idname,) for menu in ui.LEVEL_MENUS])
+        for menu in ui.LEVEL_MENUS:
+            menu.draw(mock.Mock(layout=layout), bpy.context)
+        self.assertEqual([call.args[2] for call in layout.prop_enum.call_args_list], [lesson["id"] for lesson in lessons.all_lessons()])
 
     def test_check_three_legged_bench(self):
         scenes.make_bench(legs=3)

@@ -717,3 +717,5 @@ Tested:
 - Lessons 10-01 (work from drawings), 10-02 (join a head and a hand), 10-03 (unwrap a whole fighter) and 10-06 (a turntable as a video) were written, each played in a real window of Blender 5.2.6.
 - Seven lessons of levels 3 and 6 were played a second time. A face bone that ends in the wrong place (6-01) and a thigh that was pulled off the hips (6-05, 6-07) now fail. Show me no longer costs brush strokes when you undo it.
 - Lesson 10-05 bakes the rusty brazier into four pictures for Unity. Metallic and Smoothness come into one picture with a Mix Shader and a Transparent BSDF, because the Compositor changes the numbers on the way.
+- Lessons 10-01 and 10-02 were played by somebody who had not written them. The drawings on the site are sharp now, advice for a locked picture works, and Show me says why it can't select something locked.
+- The Blearn tab picks a lesson from a menu of levels. The one long list ended at 5-01 on a small screen.

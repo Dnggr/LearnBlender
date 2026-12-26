@@ -73,6 +73,16 @@ class PictureTests(unittest.TestCase):
         self.assertEqual(rows, ["#FF0000", "#00FF00", "#0000FF", "#FF0000"])
         self.assertEqual(common.picture_of(quarters(), 1)["colors"], ["#804040"])
 
+    def test_runs_say_the_same_as_pixels(self):
+        wide = np.zeros((32, 32, 3), np.uint8)  # 1000 pixels of one color, so more than one run can hold
+        wide[31, 8:] = 255
+        for pixels, size in ((quarters(), 2), (wide, 32)):
+            plain, short = common.picture_of(pixels, size), common.picture_of(pixels, size, runs=True)
+            self.assertNotIn("pixels", short)
+            self.assertEqual(short["colors"], plain["colors"])
+            pairs = base64.b64decode(short["runs"])
+            self.assertEqual(b"".join(bytes([pairs[i]]) * (pairs[i + 1] + 1) for i in range(0, len(pairs), 2)), base64.b64decode(plain["pixels"]))
+
     def test_a_picture_with_many_colors_gets_256_at_most(self):
         pixels = np.random.default_rng(1).integers(0, 256, (64, 64, 3), np.uint8)
         self.assertLessEqual(len(common.picture_of(pixels, 64)["colors"]), 256)

@@ -91,12 +91,14 @@ export const looksSame = (a: Frame, b: Frame): boolean =>
 /**
  * The shape that a step shows in dashes over its own: the goal, as what is left to make. Once the last step with the goal
  * is over the learner has made it, and what comes after has nothing left. Null for that and for no step. A goal that
- * moves has none either: the shape it starts with is not what is left to make.
+ * moves has none either: the shape it starts with is not what is left to make. After the step `goal.dashesUntil` something
+ * else shows it, such as a drawing behind the model.
  */
 export function ghostForStep(lesson: Lesson, stepId: string | null): string | null {
   const index = lesson.steps.findIndex((step) => step.id === stepId);
-  const made = lesson.steps.findLastIndex((step) => step.model === lesson.goal.model);
-  return index < 0 || lesson.goal.clip || (made >= 0 && index > made) ? null : lesson.goal.model;
+  const { model, dashesUntil } = lesson.goal;
+  const made = lesson.steps.findLastIndex((step) => (dashesUntil ? step.id === dashesUntil : step.model === model));
+  return index < 0 || lesson.goal.clip || (made >= 0 && index > made) ? null : model;
 }
 
 /** What the exercise asks for, or null when the lesson has no model of it. */

@@ -77467,7 +77467,8 @@
     "why": "Game teams rarely model from memory. Somebody draws a sword, a shield or a whole character first, and the model has to fit that drawing. When you can do that, you can build anything you can draw or find a picture of.",
     "goal": {
       "model": "helmet",
-      "caption": "A low-poly helmet that fits two drawings, one from the front and one from the side."
+      "caption": "A low-poly helmet that fits two drawings, one from the front and one from the side.",
+      "dashesUntil": "s9"
     },
     "steps": [
       {
@@ -77489,7 +77490,7 @@
       },
       {
         "id": "s3",
-        "text": "With the mouse over the viewport, press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\nPress Shift + A and choose Image > Reference. Go to the folder, click helmet-front.png and press the blue button Add Empty Image/Drop Image to Empty. The picture stands up straight, because you looked from the front.",
+        "text": "With the mouse over the viewport, press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\nPress Shift + A and choose Image > Reference. Go to the folder, click helmet-front.png and press the blue button at the bottom right: Add Empty Image. The picture stands up straight, because you looked from the front.",
         "key": "Numpad 1, Shift + A",
         "menu": "Add > Image > Reference",
         "model": "added",
@@ -77581,7 +77582,7 @@
       },
       {
         "id": "s7",
-        "text": "Now the side. Press Numpad 3, or choose View > Viewpoint > Right. Then do the same again:\n- Press Shift + A, choose Image > Reference and add helmet-side.png.\n- In the tab Data, set Size to 0.6.\n- Over the viewport, press G, then Z, type 0.21 and press Enter.\nHere the ground is a green line.",
+        "text": "Now the side. Press Numpad 3, or choose View > Viewpoint > Right. Then do the same again:\n- Press Shift + A, choose Image > Reference and add helmet-side.png. It fills the window at first.\n- In the tab Data, set Size to 0.6.\n- Over the viewport, press G, then Z, type 0.21 and press Enter.\nHere the ground is a green line.",
         "key": "Numpad 3, Shift + A",
         "menu": "Add > Image > Reference",
         "model": "side_lined",
@@ -77618,7 +77619,7 @@
       },
       {
         "id": "s9",
-        "text": "A click must never move a picture by accident. In the Properties editor, click the orange square: the tab Object. Open Visibility and untick Selectable. In the Outliner, click Front picture and do the same.\nTo change one later, click it in the Outliner. You need not hide them from the camera: an empty never shows in a render.",
+        "text": "A click must never move a picture by accident. In the Properties editor, click the orange square: the tab Object. Open Visibility and untick Selectable. In the Outliner, click Front picture and do the same.\nTo move one later, click it in the Outliner and tick Selectable again. An empty never shows in a render.",
         "menu": "Object tab > Visibility > Selectable",
         "model": "pictures",
         "mode": "object",
@@ -77662,7 +77663,7 @@
       },
       {
         "id": "s10",
-        "text": "Over the viewport, press Shift + A and choose Mesh > Cube. Press F2, type Helmet and press Enter. Press Tab, and make a block as high as the dome:\n- Press S, X, 0.1 and Enter.\n- Press S, Y, 0.16 and Enter.\n- Press S, Z, 0.15 and Enter.\n- Press G, Z, 0.15 and Enter.",
+        "text": "Over the viewport, press Shift + A and choose Mesh > Cube. It covers everything at first. Press F2, type Helmet and press Enter. Press Tab, and make a block as high as the dome:\n- Press S, X, 0.1 and Enter.\n- Press S, Y, 0.16 and Enter.\n- Press S, Z, 0.15 and Enter.\n- Press G, Z, 0.15 and Enter.",
         "key": "Shift + A, Tab, S, G",
         "menu": "Add > Mesh > Cube",
         "model": "block",
@@ -77790,31 +77791,7 @@
       },
       {
         "id": "s15",
-        "text": "Drag a box over the second row. It has two things to do:\n- Press G, then Z. Move the mouse until the row lies on the thin line below it. Click.\n- Press S, then X. Move the mouse until the outer points lie on the thick line. Click.",
-        "key": "G, Z, S, X",
-        "menu": "Mesh > Transform",
-        "model": "second_row",
-        "mode": "edit",
-        "active": "helmet",
-        "selectMode": "vertex",
-        "select": [
-          "row_2"
-        ],
-        "view": "front",
-        "closeup": [
-          "dome",
-          "strip_front",
-          "strip_rest",
-          "crest_sides",
-          "crest_top",
-          "eye_rims",
-          "eye_walls",
-          "eye_floors"
-        ]
-      },
-      {
-        "id": "s16",
-        "text": "Do the same with the other four rows. Height first, then width. The fourth and the highest row are at the right height already.\nPoints belong where the drawn line bends. Between two bends you need none.",
+        "text": "Do the other five rows, from below to above. Drag a box over each:\n- Press G, then Z. Move the mouse until it lies on the nearest thin line. Click.\n- Press S, then X, as before. Click.\nRows four and six keep their height. Points belong where the drawn line bends. Between two bends you need none.",
         "key": "G, Z, S, X",
         "menu": "Mesh > Transform",
         "model": "front_fit",
@@ -77837,7 +77814,7 @@
         ]
       },
       {
-        "id": "s17",
+        "id": "s16",
         "text": "Press Numpad 3. From this side each row has its height already, so you only set how deep it is. Drag a box over the highest row, press S, then Y, move the mouse until its ends lie on the line round the gray dome, and click.\nThe four rows below it work the same way.",
         "key": "Numpad 3, S, Y",
         "menu": "Mesh > Transform > Scale",
@@ -77861,7 +77838,7 @@
         ]
       },
       {
-        "id": "s18",
+        "id": "s17",
         "text": "The lowest row lies further forward than back, so it needs two moves:\n- Drag a box over it. Press S, then Y, and make it as long as the drawn ground of the helmet. Click.\n- Press G, then Y, and slide it forward, onto the drawing. Click.",
         "key": "S, Y, G, Y",
         "menu": "Mesh > Transform",
@@ -77885,7 +77862,7 @@
         ]
       },
       {
-        "id": "s19",
+        "id": "s18",
         "text": "The crest needs a strip along the middle. Press Numpad 1, then Alt + Z to turn X-ray off. Press 2 for edge select. Hold Alt and click the upright line in the middle: the whole ring lights up.\nPress Ctrl + B, type 0.012 and press Enter. Stuck? Lesson 2-06.",
         "key": "2, Ctrl + B",
         "menu": "Edge > Bevel Edges",
@@ -77909,7 +77886,7 @@
         ]
       },
       {
-        "id": "s20",
+        "id": "s19",
         "text": "Press 3 for face select. The new strip stays selected, all the way round. The crest only needs its upper part. Press Numpad 3, then Alt + Z for X-ray. Hold Ctrl and drag a box over everything below the crest. Ctrl takes faces out of the selection.",
         "key": "3, Alt + Z, Ctrl + Drag",
         "model": "strip",
@@ -77931,7 +77908,7 @@
         ]
       },
       {
-        "id": "s21",
+        "id": "s20",
         "text": "With the mouse over the viewport, press Alt + E and choose Extrude Faces Along Normals. Type 0.05 and press Enter. With this command each face goes where it looks, up or forward or back. A plain E would push them all in one direction.",
         "key": "Alt + E",
         "menu": "Mesh > Extrude > Extrude Faces Along Normals",
@@ -77955,8 +77932,8 @@
         ]
       },
       {
-        "id": "s22",
-        "text": "The crest is drawn with 7 corners, and you have 7 pairs of points. Zoom out until you see the whole crest.\nPress 1. Drag a small box over the first pair, at the forehead. Press G, move it onto the first drawn corner and click. Do the same with the other six, from the front to the back.",
+        "id": "s21",
+        "text": "The crest is drawn with 7 corners, and you have 7 pairs of points. Zoom out until you see the whole crest.\nPress 1. Drag a small box over the first pair, at the left end. Press G, move it onto the first drawn corner and click. Do the same with the other six, from the front to the back.",
         "key": "1, G",
         "menu": "Mesh > Transform > Move",
         "model": "crest",
@@ -77979,8 +77956,8 @@
         ]
       },
       {
-        "id": "s23",
-        "text": "Now what lies inside the outline: the eyes. Press Alt + Z, then Numpad 1, then 3 for face select.\n- Click the face for one eye, and the other one with Shift.\n- Press I, type 0.014 and press Enter.\n- Press E, type -0.03 and press Enter.\nThe minus pushes the faces in.",
+        "id": "s22",
+        "text": "Now what lies inside the outline: the eyes. Press Alt + Z, then Numpad 1, then 3 for face select.\n- Click the face for one eye, beside the strip in the third row from below. Click the other one with Shift.\n- Press I, type 0.014 and press Enter.\n- Press E, type -0.03 and press Enter.\nThe minus pushes the faces in.",
         "key": "Alt + Z, 3, I, E",
         "menu": "Face > Inset Faces",
         "model": "helmet",
@@ -78002,7 +77979,7 @@
         ]
       },
       {
-        "id": "s24",
+        "id": "s23",
         "text": "Press Tab and turn the view. The helmet fits both drawings, and it came from about 100 points.\nPictures in the way? In the tab Data of each picture, tick Only Axis Aligned. Then you see it only from the front or the side.\nSave the file. On the fighter of lesson 5-07, the helmet sits 1.5 m higher.",
         "key": "Tab",
         "model": "helmet",
@@ -78058,7 +78035,6 @@
           "cuts",
           "round",
           "first_row",
-          "second_row",
           "front_fit",
           "side_rows",
           "side_fit",
@@ -78119,7 +78095,6 @@
           "cuts",
           "round",
           "first_row",
-          "second_row",
           "front_fit",
           "side_rows",
           "side_fit",
@@ -78190,7 +78165,6 @@
         "models": [
           "round",
           "first_row",
-          "second_row",
           "front_fit",
           "side_rows",
           "side_fit",
@@ -78328,7 +78302,7 @@
         ],
         "how": "Seven corners on the drawing, seven pairs of points. More points would only make the line wavy.",
         "key": "G",
-        "step": "s22"
+        "step": "s21"
       },
       {
         "id": "eyes",
@@ -78392,17 +78366,17 @@
         ],
         "how": "The outline comes first, and what lies inside it comes last. Then a wrong width costs you no details.",
         "key": "I, E",
-        "step": "s23"
+        "step": "s22"
       }
     ],
     "mistakes": [
       {
         "problem": "The picture lies flat on the ground or stands askew.",
-        "fix": "You added it from another view. Click it in the Outliner and press Delete. Press Numpad 1 for the front drawing or Numpad 3 for the side drawing, and add it again. A new picture always faces the view."
+        "fix": "You added it from another view. A new picture always faces the view. In Object Mode, click it in the Outliner. In the tab Object, set Rotation X, Y and Z to 90, 0 and 0 for the front drawing, and to 90, 0 and 90 for the side drawing."
       },
       {
         "problem": "The model fits from the front, and from the side it is too high or too low.",
-        "fix": "The two pictures don't have the same size or height. Click each one in the Outliner and compare Size in the tab Data, and Location Z in the tab Object."
+        "fix": "The two pictures don't have the same size or height. In Object Mode, click each one in the Outliner and compare Size in the tab Data, and Location Z in the tab Object."
       },
       {
         "problem": "You can't see the drawing through the model.",
@@ -78447,7 +78421,7 @@
         "label": "The two drawings stand in the front view and in the right view",
         "front": "shield-front.png",
         "side": "shield-side.png",
-        "hint": "Press Numpad 1, then Shift + A, and choose Image > Reference for shield-front.png. Press Numpad 3 and do the same for shield-side.png. If one stands wrong, delete it and add it again from the right view."
+        "hint": "Press Numpad 1, then Shift + A, and choose Image > Reference for shield-front.png. Press Numpad 3 and do the same for shield-side.png. If one stands wrong, click it in the Outliner in Object Mode. In the tab Object, set Rotation to 90, 0, 0 for the front one, or to 90, 0, 90 for the side one."
       },
       {
         "rule": "reference_lined_up",
@@ -78457,14 +78431,14 @@
         "ground": 0.125,
         "top": 0.875,
         "high": 0.9,
-        "hint": "Click a picture in the Outliner. In the tab Data, set Size to 1.2. In the tab Object, set Location Z to 0.45 for both, and Location X to 0 for the front picture."
+        "hint": "In Object Mode, click a picture in the Outliner. In the tab Data, set Size to 1.2. In the tab Object, set Location Z to 0.45 for both, and Location X to 0 for the front picture."
       },
       {
         "rule": "reference_locked",
         "label": "A click does not select the drawings",
         "front": "shield-front.png",
         "side": "shield-side.png",
-        "hint": "Click the picture in the Outliner. In the tab Object, open Visibility and untick Selectable."
+        "hint": "In Object Mode, click the picture in the Outliner. In the tab Object, open Visibility and untick Selectable."
       },
       {
         "rule": "outline_fits",
@@ -78515,7 +78489,7 @@
           ]
         ],
         "within": 0.021,
-        "hint": "Press Numpad 1, then Tab and Alt + Z. Show me selects the points at the wrong place. Put a row of points at each bend of the drawn line, and scale it with S and X."
+        "hint": "Press Numpad 1. Be in Edit Mode with X-ray on: Tab, Alt + Z. Show me selects the points at the wrong place. Put a row of points at each bend of the drawn line, and scale it with S and X."
       },
       {
         "rule": "outline_fits",
@@ -78566,7 +78540,7 @@
           ]
         ],
         "within": 0.021,
-        "hint": "Press Numpad 3, then Tab and Alt + Z. The front line of the drawing belongs to the middle column of points, and the back line to the rim. Move them with G and Y."
+        "hint": "Press Numpad 3. Be in Edit Mode with X-ray on: Tab, Alt + Z. The front line of the drawing belongs to the middle column of points, and the back line to the rim. Move them with G and Y."
       },
       {
         "rule": "symmetric",
@@ -78644,7 +78618,7 @@
     "order": 2,
     "title": "Join parts: head, body and hand",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/bridge_edge_loops.html",
-    "why": "Nobody builds a figure in one go. You make a head in one file and a hand in another, and you use them again for the next figure. A game needs one closed mesh from all of them, or the joints tear open when he moves.",
+    "why": "Nobody builds a figure in one go. You make a head in one file and a hand in another, and you use them again for the next figure. A game needs one closed mesh from all of them, or the joints tear open when it moves.",
     "goal": {
       "model": "bridged",
       "caption": "The head sits on the neck, and both are one mesh. The right hand comes in Your turn."
@@ -78652,7 +78626,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, click the gray cube and press Delete. The picture here already shows what you load in step 2: the fighter of lesson 5-07 without a head, and the head of lesson 5-06, with his flame on it.",
+        "text": "In a new file, click the gray cube and press Delete. The picture here already shows what you load in step 2: the fighter of lesson 5-07 without a head, and the head of lesson 5-06, with its flame on it.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "parts",
@@ -78757,7 +78731,7 @@
       },
       {
         "id": "s8",
-        "text": "With the same number on both sides, each point gets a partner. So take two away:\n- Click the short edge at the right end of the hole. Press M and choose At Center.\n- Do the same with the short edge at the left end.\nEach edge shrinks to one point.",
+        "text": "With the same number on both sides, each point gets a partner. So take two away:\n- Click the edge at the right end of the hole. Press M and choose At Center.\n- Do the same with the edge at the left end.\nEach edge shrinks to one point.",
         "key": "M",
         "menu": "Mesh > Merge > At Center",
         "model": "merged",
@@ -78771,7 +78745,7 @@
       },
       {
         "id": "s9",
-        "text": "Hold Alt and click the border of the hole again. Now the numbers say 8 edges, as many as the neck has.\nThe hole is a little small for him. Press S, type 1.3 and press Enter.",
+        "text": "Hold Alt and click the border of the hole again. Now the numbers say 8 edges, as many as the neck has.\nThe hole is a little small for the neck. Press S, type 1.3 and press Enter.",
         "key": "Alt + Click, S",
         "menu": "Mesh > Transform > Scale",
         "model": "wide",
@@ -78788,7 +78762,7 @@
       },
       {
         "id": "s10",
-        "text": "Press Tab for Object Mode, then Numpad 1. The head is 4.35 m high, and the whole body only 1.5 m.\nPress S, type 0.1 and press Enter. Now it has the size of the fighter.",
+        "text": "Press Tab for Object Mode, then Numpad 1. Press Home to see everything. The head is 4.35 m high, and the whole body only 1.5 m.\nPress S, type 0.1 and press Enter. Now it has the size of the fighter.",
         "key": "Tab, Numpad 1, S",
         "menu": "Object > Transform > Scale",
         "model": "small",
@@ -78832,7 +78806,7 @@
       },
       {
         "id": "s12",
-        "text": "Press Alt + G. The head jumps to the middle of the grid, between his feet. Press G, then Z, type 1.53 and press Enter. Press Numpad . to come close.\nIt floats 2 cm above the neck. Leave that gap: the new faces go there.",
+        "text": "Press Alt + G. The head jumps to the middle of the grid, between the feet of the body. Press G, then Z, type 1.53 and press Enter. Press Numpad . to come close.\nIt floats 2 cm above the neck. Leave that gap: the new faces go there.",
         "key": "Alt + G, G, Z",
         "menu": "Object > Clear > Location",
         "model": "placed",
@@ -78870,7 +78844,7 @@
       },
       {
         "id": "s14",
-        "text": "The neck is a little wide. Press Tab, then Numpad 1, and zoom in on the neck. Press 2. Hold Alt and click the upper edge of the neck: 8 edges.\nPress S, type 0.8 and press Enter.",
+        "text": "The neck is a little wide. Press Tab, then Numpad 1, then 2. Hold Alt and click the upper edge of the neck: 8 edges. Press Numpad . to come close.\nPress S, type 0.8 and press Enter.",
         "key": "Tab, 2, S",
         "menu": "Mesh > Transform > Scale",
         "model": "slim",
@@ -78953,7 +78927,7 @@
       },
       {
         "id": "s18",
-        "text": "Now look for holes that are left. Press Alt + A. Choose Select > Select All by Trait > Non Manifold. Blender selects every open border. The numbers say 6 edges.\nZoom out. They lie at his right wrist, where a hand is missing. Around the neck nothing lights up.",
+        "text": "Now look for holes that are left. Press Alt + A. Choose Select > Select All by Trait > Non Manifold. Blender selects every open border. The numbers say 6 edges.\nZoom out. They lie at the right wrist, where a hand is missing. Around the neck nothing lights up.",
         "key": "Alt + A",
         "menu": "Select > Select All by Trait > Non Manifold",
         "model": "bridged",
@@ -78966,7 +78940,7 @@
       },
       {
         "id": "s19",
-        "text": "Press Tab and turn the view. Head and body are one mesh, without a border between them. The fighter is 1.97 m high, flame included.\nSave the file. In Your turn he gets his hand.",
+        "text": "Press Tab and turn the view. Head and body are one mesh, without a border between them. The fighter is 1.97 m high, flame included.\nSave the file. In Your turn it gets its hand.",
         "key": "Tab",
         "model": "bridged",
         "mode": "object",
@@ -79056,7 +79030,7 @@
             ]
           },
           {
-            "text": "Shrink the two short edges to points. 8 edges are left.",
+            "text": "Shrink the edges at both ends to points. 8 edges are left.",
             "keys": [
               "2",
               "M"
@@ -79201,14 +79175,14 @@
       },
       {
         "problem": "The numbers say 9 or 10 edges at the hole after the merge.",
-        "fix": "One short edge is still there. Click it alone, press M and choose At Center. Then hold Alt and click the border again."
+        "fix": "The edge at one end of the hole is still there. Click it alone, press M and choose At Center. Then hold Alt and click the border again."
       },
       {
         "problem": "Merge by Distance removes hundreds of points.",
         "fix": "The distance is too large for a model of this size. Set Merge Distance back to 0.0001 m in the panel at the bottom left."
       }
     ],
-    "exercise": "Now the glove, without step-by-step help. It belongs on his right wrist. His left hand shows you how it has to look.\n- The glove is closed at the wrist and has 8 points there. The arm has 6.\n- It is about ten times too large, and it points up.\n- The thumb points to the front, where he looks.\n- In the end, everything is one mesh called Fighter: no hole, no face inside, no two points in one place.\n- He has 1,500 triangles or fewer.",
+    "exercise": "Now the glove, without step-by-step help. It belongs on the right wrist of the fighter. The left hand shows you how it has to look.\n- The glove is closed at the wrist and has 8 points there. The arm has 6.\n- It is about ten times too large, and it points up.\n- The thumb points to the front, where the fighter looks.\n- In the end, everything is one mesh called Fighter: no hole, no face inside, no two points in one place.\n- The fighter has 1,500 triangles or fewer.",
     "exerciseModel": "finished",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -79247,7 +79221,7 @@
       },
       {
         "rule": "height_and_width",
-        "label": "He is between 1.8 and 2.1 m high",
+        "label": "It is between 1.8 and 2.1 m high",
         "name": "Fighter",
         "height": [
           1.8,
@@ -79257,7 +79231,7 @@
           0.3,
           3
         ],
-        "hint": "With the head on his neck he is 1.97 m high. Do steps 3 to 16 first."
+        "hint": "With the head on its neck, the fighter is 1.97 m high. Do steps 3 to 16 first."
       },
       {
         "rule": "no_holes",
@@ -79289,7 +79263,7 @@
       },
       {
         "rule": "triangles_at_most",
-        "label": "He has 1,500 triangles or fewer",
+        "label": "It has 1,500 triangles or fewer",
         "name": "Fighter",
         "count": 1500,
         "hint": "Head, body and hands together have about 1,400. Take back a Subdivide or delete a modifier."

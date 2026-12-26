@@ -133,6 +133,7 @@ describe("paintNumbers", () => {
 describe("imageProblem", () => {
   it("accepts a square picture", () => {
     expect(imageProblem(picture)).toBeNull();
+    expect(imageProblem({ size: 2, colors: picture.colors, runs: btoa("\0\x03") })).toBeNull();
   });
 
   it.each<[string, unknown, RegExp]>([
@@ -144,6 +145,11 @@ describe("imageProblem", () => {
     ["pixels that are no base64", { ...picture, pixels: "*" }, /pixels/],
     ["a pixel too few", { ...picture, pixels: btoa(String.fromCharCode(0, 1, 1)) }, /pixels/],
     ["a pixel of a color it does not have", { ...picture, pixels: btoa(String.fromCharCode(0, 1, 1, 2)) }, /pixels/],
+    ["both pixels and runs", { ...picture, runs: btoa("\0\x03") }, /either/],
+    ["no pixels", { size: 2, colors: picture.colors }, /either/],
+    ["runs that are too short", { size: 2, colors: picture.colors, runs: btoa("\0\x02") }, /runs/],
+    ["half a run", { size: 2, colors: picture.colors, runs: btoa("\0\x03\0") }, /runs/],
+    ["a run of a color it does not have", { size: 2, colors: picture.colors, runs: btoa("\x02\x03") }, /runs/],
     ["something else", { ...picture, url: "bricks.png" }, /url/],
   ])("says what is wrong with %s", (_name, value, message) => {
     expect(imageProblem(value)).toMatch(message);
@@ -157,6 +163,11 @@ describe("imageLayers", () => {
     expect([size, count]).toEqual([2, 2]);
     expect([...data.slice(0, 16)]).toEqual([255, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 0, 0, 255]);
     expect([...data.slice(16, 20)]).toEqual([0, 255, 0, 255]);
+  });
+
+  it("reads runs of one color as the pixels they stand for", () => {
+    const runs: Picture = { size: 2, colors: picture.colors, runs: btoa(String.fromCharCode(0, 0, 1, 1, 0, 0)) };
+    expect(imageLayers({ runs })).toEqual(imageLayers({ picture }));
   });
 
   it("is nothing for a build without pictures", () => {
