@@ -7,12 +7,12 @@
   "why": "People look at the face first, in a game as in real life. A light face with the right rings can blink, talk and be angry. A face without them can only stare.",
   "goal": {
     "model": "head",
-    "caption": "A head from 192 faces, with rings round the eyes and the mouth."
+    "caption": "A head from 192 faces, with rings around the eyes and the mouth."
   },
   "steps": [
     {
       "id": "s1",
-      "text": "A face has to blink, speak and shout, so it needs rings of faces round the eyes and the mouth.\nIn a new file, click the gray cube. Press F2, type Head and press Enter.",
+      "text": "A face has to blink, speak and shout, so it needs rings of faces around the eyes and the mouth.\nIn a new file, click the gray cube. Press F2, type Head and press Enter.",
       "key": "F2",
       "model": "start",
       "mode": "object",
@@ -82,7 +82,7 @@
     },
     {
       "id": "s8",
-      "text": "Now select with a box. Put the mouse left of the chin, hold the left button and drag over the lower side of the head. It is curved, so take all its points and stop just under the next row.",
+      "text": "Now select with a box. Put the mouse left of the chin, hold the left button and drag over the lower side of the head.\nIt is curved. All its points must turn orange. The outer points of the next row sit only a little higher, and they must stay black. Wrong points? Drag again.",
       "model": "round",
       "mode": "edit",
       "selectMode": "vertex",
@@ -133,7 +133,7 @@
     },
     {
       "id": "s13",
-      "text": "Make two rings round each eye:\n- Press I, 0.03 and Enter.\n- Press I, 0.04 and Enter.\nWhen an eyelid closes, the rings follow it.",
+      "text": "Make two rings around each eye:\n- Press I, 0.03 and Enter.\n- Press I, 0.04 and Enter.\nWhen an eyelid closes, the rings follow it.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "eye_rings",
@@ -194,7 +194,7 @@
     },
     {
       "id": "s19",
-      "text": "Make two rings round the mouth:\n- Press I. Move the mouse a little. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
+      "text": "Make two rings around the mouth:\n- Press I. Move the mouse a little. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "lip_rings",
@@ -216,7 +216,7 @@
     },
     {
       "id": "s21",
-      "text": "Press G, then Y, type 0.06 and press Enter. The inner faces go into the head, and the ring round them becomes the lips.",
+      "text": "Press G, then Y, type 0.06 and press Enter. The inner faces go into the head, and the ring around them becomes the lips.",
       "key": "G, Y",
       "menu": "Mesh > Transform > Move",
       "model": "mouth",
@@ -417,7 +417,7 @@
     },
     {
       "id": "eye",
-      "label": "Ring round the eye",
+      "label": "Ring around the eye",
       "at": [0.3415, -1.0988, 1.325],
       "models": [
         "eye_rings",
@@ -455,7 +455,7 @@
           "select": ["eye_inner"]
         }
       ],
-      "how": "The muscles round a real eye form a ring too. A mesh that copies the muscles folds in the same places as skin.",
+      "how": "The muscles around a real eye form a ring too. A mesh that copies the muscles folds in the same places as skin.",
       "key": "I",
       "step": "s13"
     },
@@ -550,7 +550,7 @@
       "fix": "Check the height of the eyes first. Then turn the head and look from the side. In most cases, the face is too flat."
     }
   ],
-  "exercise": "Now make the head of an ogre. Start with a new file. An ogre is not only a green human.\n- It looks to the front, the side you see with Numpad 1.\n- The head is broader than it is high. Build it ten times too large, 1.6 to 3 m high, as in the steps.\n- The jaw is wide and comes far forward.\n- The eyes are small, and the nose sticks out.\n- Two rings go round each eye, and two round the mouth.\n- Both sides are alike.\n- The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners.\nEyeballs, tusks and horns can be objects of their own.",
+  "exercise": "Now make the head of an ogre. Start with a new file. An ogre is not only a green human.\n- It looks to the front, the side you see with Numpad 1.\n- The head is broader than it is high. Build it ten times too large, 1.6 to 3 m high, as in the steps.\n- The jaw is wide and comes far forward.\n- The eyes are small, and the nose sticks out.\n- Two rings go around each eye, and two around the mouth.\n- Both sides are alike.\n- The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners.\nEyeballs, tusks and horns can be objects of their own.",
   "exerciseModel": "ogre",
   "checks": [
     {
@@ -589,7 +589,7 @@
     },
     {
       "rule": "rings_round",
-      "label": "Two rings go round each eye",
+      "label": "Two rings go around each eye",
       "name": "Ogre",
       "across": [0.12, 0.25],
       "up": [0.38, 0.6],
@@ -598,7 +598,7 @@
     },
     {
       "rule": "rings_round",
-      "label": "Two rings go round the mouth",
+      "label": "Two rings go around the mouth",
       "name": "Ogre",
       "across": [-0.03, 0.03],
       "up": [0.12, 0.32],
@@ -681,7 +681,7 @@
       "a": "Five"
     },
     {
-      "q": "Why do rings go round the eyes and the mouth?",
+      "q": "Why do rings go around the eyes and the mouth?",
       "a": "So that they can close and open, and the skin follows"
     },
     {

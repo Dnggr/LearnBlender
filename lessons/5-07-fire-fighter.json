@@ -124,7 +124,7 @@
     },
     {
       "id": "s11",
-      "text": "Get ready for the leg:\n- Press 3 for face select.\n- Press Alt + Z to turn X-ray off, so clicks take only what you see.\n- Press Ctrl + Numpad 7 to look from below.\n- Click one of the four faces on the right, the other three with Shift.\nThe left ones are only the mirror.",
+      "text": "Get ready for the leg:\n- Press 3 for face select.\n- Press Alt + Z to turn X-ray off, so clicks take only what you see.\n- Press Ctrl + Numpad 7 to look from below.\n- Click one of the four light faces on the right, the other three with Shift. The dark strip is the chest.",
       "key": "3, Alt + Z",
       "menu": "View > Viewpoint > Bottom",
       "model": "torso",
@@ -146,7 +146,7 @@
     },
     {
       "id": "s13",
-      "text": "Press Numpad 1 to look from the front. Then make the upper leg:\n- Press E, 0.36 and Enter.\n- Press S, 0.8 and Enter.",
+      "text": "Press Numpad 1 to look from the front. Zoom out until the body is small, because the legs need room below it. Then make the upper leg:\n- Press E, 0.36 and Enter.\n- Press S, 0.8 and Enter.",
       "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "thigh",
@@ -179,7 +179,7 @@
     },
     {
       "id": "s16",
-      "text": "At the front of the boot, click one of the two faces, and the other one with Shift. Then make the toes:\n- Press E, 0.13 and Enter.\n- Press S, Z, 0.6 and Enter.\nLarge boots make a small fighter stand firmly, and you see them well from above.",
+      "text": "At the front of the boot, click one of the two faces, and the other one with Shift. Then make the toes:\n- Press E, 0.13 and Enter.\n- Press S, Z, 0.6 and Enter.\nFrom the front you don't see them grow. Large boots make a small fighter stand firmly, and you see them well from above.",
       "key": "E, S, Z",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "boots",
@@ -427,7 +427,7 @@
     },
     {
       "id": "s36",
-      "text": "Make five more materials. For each one, press the plus beside the list and then New. Give it its name, its color at Hex and Roughness 0.8:\n- Trousers: 2F3440\n- Leather: 4A2A1E\n- Skin: C98A63\n- Fire: F0641E\n- Eyes: FFD24A\nYou see no change yet.",
+      "text": "Make five more materials. For each one, press the plus beside the list and then New. Give it its name, its color at Hex and Roughness 0.8:\n- Trousers: 2F3440\n- Leather: 4A2A1E\n- Skin: C98A63\n- Fire: F0641E\n- Eyes: FFD24A\nYou see no change yet. The list shows five names. Turn the mouse wheel over it for more.",
       "menu": "Material tab > Add Material Slot",
       "model": "red",
       "mode": "edit",
@@ -446,7 +446,7 @@
     },
     {
       "id": "s37",
-      "text": "Over the viewport, press Numpad 1, then Alt + Z. For each color:\n- Over the viewport, press Alt + A.\n- Drag a box over its faces.\n- Click its slot and press Assign.\nLeather: boots, gloves. Skin: face, neck, elbow and lower arm. Fire: flame and the row below.\nLast, press Alt + Z and click the eye.",
+      "text": "Over the viewport, press Numpad 1, then Alt + Z. For each color:\n- Press Alt + A there.\n- Drag a box over its faces.\n- Click its slot and press Assign.\nTrousers: legs. Leather: boots, gloves. Skin: face, neck, elbow, lower arm. Fire: flame and the row below.\nLast, press Alt + Z and click the eye.",
       "key": "Numpad 1, Alt + Z, Alt + A",
       "menu": "Material tab > Assign",
       "model": "dressed",

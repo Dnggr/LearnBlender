@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get an arm and a leg. The arm is the thinner one.\nPress Numpad . or choose View > Frame Selected.",
+      "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get a leg and a thinner arm.\nPress Numpad . or choose View > Frame Selected.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "clay",

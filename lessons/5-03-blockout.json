@@ -363,7 +363,7 @@
     },
     {
       "id": "s30",
-      "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L. Take a part on the right side: the left leg and arm are only a mirror picture.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
+      "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L. Take the right leg or arm: the left ones are only a mirror.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
       "key": "Alt + A, L",
       "model": "body",
       "mode": "edit",
