@@ -62424,7 +62424,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. This brazier looks good, but it is not ready for a game. Click it and press N. In the tab Item, Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the brazier and press the period key on the numpad (View > Frame Selected). Open the tab Item in the sidebar, which N opens and closes. Location is not 0 and Scale is 0.5. The orange point in the middle is its origin.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -62485,7 +62485,7 @@
       },
       {
         "id": "s6",
-        "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. The orange point is at the foot now.",
+        "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. Press Numpad 1 to look from the front (View > Viewpoint > Front). The orange point is at the foot now.",
         "menu": "Object > Set Origin > Origin to 3D Cursor",
         "model": "foot",
         "mode": "object",
@@ -62556,7 +62556,7 @@
       },
       {
         "id": "s10",
-        "text": "In the same window, go to the folder of your .blend. Type brazier.fbx as the name and click Export FBX.",
+        "text": "In the same window, look at the folder and the name. Blender offers those of your .blend. The name must be brazier.fbx. If it is not, click it, type brazier.fbx and press Enter. Then click Export FBX.",
         "model": "ready",
         "mode": "object",
         "select": [
@@ -62685,7 +62685,7 @@
       },
       {
         "id": "s17",
-        "text": "If you change something in Blender later, export again with the same name. Copy the file over the old one in the folder Assets, which is in the folder of your project. Unity then changes every brazier in your game.",
+        "text": "If you change something in Blender later, export again with the same name. The button is red then and says Overwrite, and that is right. Copy the file over the old one in the folder Assets, which is in the folder of your project. Unity then changes every brazier in your game.",
         "model": "unity",
         "mode": "unity"
       }
@@ -62953,7 +62953,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the chest and press N. In Blender and in Unity, 1 is one meter. The gray box is 1.8 meters high, as tall as your fighter. The chest is 1.8 meters long and over a meter high. Nobody could look into it.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click the chest and open the tab Item in the sidebar, which N opens and closes. In Blender and in Unity, 1 is one meter. The gray box is as tall as your fighter, 1.8 meters. The chest is 1.8 meters long. That is far too big.",
         "key": "N",
         "model": "start",
         "mode": "object",
@@ -63076,7 +63076,7 @@
       },
       {
         "id": "s7",
-        "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself.",
+        "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender turns the object by -90 degrees to make up for it. Roll the mouse wheel down over the settings. Tick Apply Transform, and Blender turns the model itself.",
         "menu": "Transform > Apply Transform",
         "model": "front",
         "mode": "object",
@@ -63163,7 +63163,7 @@
       },
       {
         "id": "s9",
-        "text": "You need these settings for every prop. At the top of the settings is the menu Operator Presets. Click the plus beside it, give the name Unity Prop and click OK. From now on you only choose Unity Prop in that menu.",
+        "text": "You need these settings for every prop. Roll the mouse wheel up to the menu Operator Presets, at the top of the settings. Click the plus beside it, give the name Unity Prop and click OK. From now on you only choose Unity Prop in that menu.",
         "menu": "Operator Presets",
         "model": "front",
         "mode": "object",
@@ -63187,7 +63187,7 @@
       },
       {
         "id": "s10",
-        "text": "Type chest.fbx as the name and click Export FBX. When you choose the preset for the next prop, check the folder and the name again. A preset keeps those of the old file too.",
+        "text": "Check the name at the bottom: it must be chest.fbx. Then click Export FBX. A preset keeps only the settings. The folder and the name come from your .blend, so save the .blend of the next prop first.",
         "model": "front",
         "mode": "object",
         "select": [
@@ -63474,7 +63474,7 @@
     "hints": [
       "Start with a cube for the post. Scale it, and in Edit Mode add a second cube with Shift + A for the board. So both are one object from the start.",
       "Give the whole signpost a material first. Then select the front face of the board, add a second material, name it Front and click Assign.",
-      "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets first. Selected Objects is in it too. Then check the folder and type the name signpost.fbx, because a preset also keeps those of the old file."
+      "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets first. Selected Objects is in it too. Then check the folder and the name: it must be signpost.fbx."
     ],
     "cards": [
       {
@@ -63515,7 +63515,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
+        "text": "In a new file, delete the gray cube and load the starter file. Click Rig in the Outliner. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
         "menu": "Object tab > Animation",
         "model": "guard",
         "mode": "object",
@@ -63637,7 +63637,7 @@
       },
       {
         "id": "s4",
-        "text": "In the panel Transform, set Apply Scalings to FBX All, as for a prop. But this time leave Apply Transform off. Blender warns that it does not work well with bones and animations. The body can twist as soon as it moves.",
+        "text": "In the panel Transform, set Apply Scalings to FBX All, as for a prop. But this time leave Apply Transform off. Roll the mouse wheel over the settings to see it. Its sign warns that it does not work well with bones and animations. The body can twist as soon as it moves.",
         "menu": "Transform > Apply Scalings > FBX All",
         "model": "guard",
         "mode": "object",
@@ -63776,7 +63776,7 @@
       },
       {
         "id": "s7b",
-        "text": "Save these settings for the next fighter. Click the plus beside Operator Presets, at the top of the settings. Give the name Unity Fighter and click OK. Then type fighter.fbx as the name of the file and click Export FBX.",
+        "text": "Save these settings for the next fighter. Roll the mouse wheel up to Operator Presets and click the plus beside it. Give the name Unity Fighter and click OK. Then type fighter.fbx as the name of the file and click Export FBX.",
         "menu": "Operator Presets",
         "model": "guard",
         "mode": "object",
@@ -64169,7 +64169,7 @@
       }
     ],
     "hints": [
-      "If you have the preset Unity Fighter from this lesson, choose it first. Then check the folder and type the name fighter.fbx.",
+      "If you have the preset Unity Fighter from this lesson, choose it first. Then check the folder and the name: it must be fighter.fbx.",
       "Check my work names the setting that is wrong. Change only that one, and export with the same name again.",
       "The armature must have the name Rig and the body the name Fighter. Click it in the Outliner with a double click to change its name."
     ],

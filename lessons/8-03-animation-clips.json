@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file. Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
+      "text": "In a new file, delete the gray cube and load the starter file. Click Rig in the Outliner. In the Object tab, open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in it: Idle, Walk, Attack and Hit. Keep only what the game needs.",
       "menu": "Object tab > Animation",
       "model": "guard",
       "mode": "object",
@@ -73,7 +73,7 @@
     },
     {
       "id": "s4",
-      "text": "In the panel Transform, set Apply Scalings to FBX All, as for a prop. But this time leave Apply Transform off. Blender warns that it does not work well with bones and animations. The body can twist as soon as it moves.",
+      "text": "In the panel Transform, set Apply Scalings to FBX All, as for a prop. But this time leave Apply Transform off. Roll the mouse wheel over the settings to see it. Its sign warns that it does not work well with bones and animations. The body can twist as soon as it moves.",
       "menu": "Transform > Apply Scalings > FBX All",
       "model": "guard",
       "mode": "object",
@@ -148,7 +148,7 @@
     },
     {
       "id": "s7b",
-      "text": "Save these settings for the next fighter. Click the plus beside Operator Presets, at the top of the settings. Give the name Unity Fighter and click OK. Then type fighter.fbx as the name of the file and click Export FBX.",
+      "text": "Save these settings for the next fighter. Roll the mouse wheel up to Operator Presets and click the plus beside it. Give the name Unity Fighter and click OK. Then type fighter.fbx as the name of the file and click Export FBX.",
       "menu": "Operator Presets",
       "model": "guard",
       "mode": "object",
@@ -386,7 +386,7 @@
     }
   ],
   "hints": [
-    "If you have the preset Unity Fighter from this lesson, choose it first. Then check the folder and type the name fighter.fbx.",
+    "If you have the preset Unity Fighter from this lesson, choose it first. Then check the folder and the name: it must be fighter.fbx.",
     "Check my work names the setting that is wrong. Change only that one, and export with the same name again.",
     "The armature must have the name Rig and the body the name Fighter. Click it in the Outliner with a double click to change its name."
   ],

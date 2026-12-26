@@ -194,7 +194,8 @@ def prove_facts(lesson):
     kept = AddPresetOperator.preset_values.fget(SimpleNamespace(operator="EXPORT_SCENE_OT_fbx"))
     lines += [
         animator.assert_transforms(lesson),
-        facts.expect("a preset also keeps", [name for name in ("op.use_selection", "op.filepath") if name in kept], ["op.use_selection", "op.filepath"]),
+        # The path is written into the preset too, but the open window keeps its own folder and name (seen in 5.2.6).
+        facts.expect("a preset also writes", [name for name in ("op.use_selection", "op.filepath") if name in kept], ["op.use_selection", "op.filepath"]),
         facts.expect("the settings", [settings[name].name for name in ("apply_scale_options", "bake_space_transform", "axis_forward", "axis_up")], ["Apply Scalings", "Apply Transform", "Forward", "Up"]),
         facts.expect("their first values", [settings[name].default for name in ("apply_scale_options", "bake_space_transform", "axis_forward", "axis_up")], ["FBX_SCALE_NONE", False, "-Z", "Y"]),
         facts.expect("the choice FBX All", settings["apply_scale_options"].enum_items["FBX_SCALE_ALL"].name, "FBX All"),

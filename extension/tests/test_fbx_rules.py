@@ -72,6 +72,7 @@ class FbxRuleTests(unittest.TestCase):
     def test_without_a_file_only_its_own_check_gives_advice(self):
         chest()
         self.check("fbx_scale", "This file was never saved, so it has no name yet", hint="", file="prop.fbx")
+        self.check("file_beside", "This file was never saved, so it has no name yet", file="prop.fbx")
         self.save()
         missing = f'No file named "prop.fbx" in the folder "{self.folder.name}", where the open file is'
         self.check("fbx_scale", missing, hint="", file="prop.fbx")
