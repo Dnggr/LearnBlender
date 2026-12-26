@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "The skeleton is ready, but the body does not know it yet.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. Each bone shows its name. A sword and a shield lie beside it.",
+      "text": "In a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. You get the fighter with 20 bones, a sword and a shield.\nTo bring them close, move the mouse back over the fighter and press the period key on the numpad. No numpad? Choose View > Frame Selected.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig", "sword", "shield"],
@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "Click the body of the fighter first. Then hold Shift and click a bone.\nThe order matters. The one you click last has the lighter outline: it is the active object, and it becomes the parent. So the bones come last.",
+      "text": "The body does not know its bones yet.\nClick the body first, at a place without a bone, like the side of the head. Then hold Shift and click a bone.\nThe order matters. The one you click last has the lighter outline: it is the active object, and it becomes the parent. So the bones come last.",
       "key": "Shift + Left Click",
       "model": "rest",
       "mode": "object",
@@ -40,7 +40,7 @@
     },
     {
       "id": "s4",
-      "text": "Look at what you got. Click only the body. In the Properties editor, open the tab with the blue wrench. There is a modifier named Armature, and its Object is Rig. This modifier bends the body.",
+      "text": "Look at what you got. Click only the body, at the side of the head again. In the Properties editor, open the tab with the blue wrench. There is a modifier named Armature. If the editor is narrow, you read only Ar... Its Object is Rig. This modifier bends the body.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter"],
@@ -103,7 +103,7 @@
     },
     {
       "id": "s9",
-      "text": "A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little.\nClick Upper Leg.R. Press R, then X, type -60 and press Enter.",
+      "text": "A knee must bend to the front, so you need another axis. Drag to the right with the middle mouse button until you see the fighter a little from the side.\nClick Upper Leg.R. Press R, then X, type -60 and press Enter.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "thigh",
@@ -345,7 +345,7 @@
     },
     {
       "problem": "The body moves twice as far as the bones.",
-      "fix": "It has two Armature modifiers, because you bound it two times. In the tab with the blue wrench, delete one of them."
+      "fix": "It has two Armature modifiers. Click the body, open the tab with the blue wrench and delete one of them."
     },
     {
       "problem": "Ctrl + P in Pose Mode has no effect on the sword.",
@@ -408,7 +408,7 @@
     },
     {
       "ask": "Do the elbows and knees bend the right way?",
-      "fix": "An elbow bends to the front and a knee to the back, as your own. Press R, then X, and turn the lower leg or the lower arm to the other side."
+      "fix": "A knee points to the front and an elbow to the back, as your own. Press R, then X, and turn the lower leg or the lower arm to the other side."
     },
     {
       "ask": "Do both sides of the body do something different?",

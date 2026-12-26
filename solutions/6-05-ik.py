@@ -147,7 +147,7 @@ def by_hand(lesson):
     walk.step("Alt + P", "Clear Parent")
     handle = rig.data.edit_bones.active
     handle.length, handle.use_deform = rigging.HANDLE, False
-    walk.step(f"Length to {rigging.HANDLE}", "Turn off Deform")
+    walk.step(f"beside Length, type {rigging.HANDLE} ", "Turn off Deform")
     bones.click_tip(rig, "Upper Leg.L")
     walk.step()
     bones.extrude(rig, (0, -0.1, 0))
@@ -171,7 +171,7 @@ def by_hand(lesson):
     walk.step(f"G, Z, {UP[0][1][2]} and Enter", f"G, Y, {UP[0][1][1]} and Enter")
     bones.click_bone(rig, "Lower Leg.L")
     reach.chain_count = 2
-    walk.step("Set it to 2")
+    walk.step("Chain Length is 0", "the number, type 2 ")
     reach.pole_target, reach.pole_subtarget = rig, "Knee Pole.L"
     walk.step("Set Pole Target to Rig", "Set the Bone below it to Knee Pole.L")
     reach.pole_angle = math.radians(-90)

@@ -81,7 +81,7 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 1-06, 2-01 to 2-05 and 5-01 to 5-07. All their exercises pass. What did not match was corrected.
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 1-06, 2-01 to 2-05, 5-01 to 5-07 and 6-01 to 6-07. All their exercises pass. What did not match was corrected.
 
 Left there:
 
@@ -243,63 +243,6 @@ Lesson 4-04, the level 4 project:
 
 - [ ] The whole plan done by hand gives 22 of 22
 - [ ] The same with the brazier of lesson 3-08 in place of the starter's
-
-Lesson 6-01, armatures:
-
-- [ ] F2 renames the active bone in Edit Mode, and not the armature
-- [ ] A click on the ball between two bones selects the ball, and F2 then names the bone that was made or clicked last
-- [ ] Ctrl + Tab goes from Object Mode to Pose Mode at once
-- [ ] A skeleton made by hand passes 7 of 7
-
-Lesson 6-02, parenting:
-
-- [ ] Clicking the body and then a bone with Shift makes the armature the active object
-- [ ] Ctrl + P in Pose Mode shows Bone in its menu, with the sword still selected
-- [ ] A stance made by hand passes 4 of 4
-
-Lesson 6-03, weight painting:
-
-- [ ] Alt + Left Click selects a bone in Weight Paint, and the body shows its colors
-- [ ] Weight Paint opens with the group of points that was the active one, so the left boot is blue until Foot.L is clicked
-- [ ] R and Alt + R turn the selected bone in Weight Paint
-- [ ] Painting with Auto Normalize and the X beside the butterfly makes both boots red, and takes weight from the lower legs
-- [ ] Limit Total and Normalize All use All Groups for their Subset at once
-- [ ] A face painted by hand passes 5 of 5
-
-Lesson 6-04, constraints:
-
-- [ ] Shift + Ctrl + C in Pose Mode uses the first bone as the target and gives the rule to the last one
-- [ ] R on the left knee stops at 0 with Affect Transform on, also when you type -100
-- [ ] Ctrl + Tab in Edit Mode of an armature opens a ring with Pose Mode in it (6-04 and 6-05)
-- [ ] After E, a click on the middle of the new bone selects all of it, and F2 names it (6-04 and 6-05)
-- [ ] In Edit Mode, a selected bone that is connected colors the ball it shares with its parent. In Pose Mode that ball stays gray (6-01 to 6-07)
-- [ ] A rig made by hand passes 7 of 7
-
-Lesson 6-05, Inverse Kinematics:
-
-- [ ] Shift + D and then Enter leaves the copy of the foot bone in its place
-- [ ] From the front, a click on the ball at the left knee selects it, and then E grows a bone out of it
-- [ ] The Length field is under Transform in the Bone tab, in Edit Mode
-- [ ] Symmetrize with the five left bones selected gives the right leg its own rules
-- [ ] A stance made by hand passes 6 of 6
-
-Lesson 6-06, Rigify:
-
-- [ ] Rigify is in the list under Edit > Preferences > Add-ons
-- [ ] In Edit Mode, the Item tab has the fields Head and Tail of the active bone, and a number typed there moves the other side too when X is on
-- [ ] A file with a Rigify rig opens with a question that has Allow Execution, and after that Rig Layers is back
-- [ ] Rig Layers is in the Item tab, with the buttons (FK) and (Tweak)
-- [ ] With the X beside the butterfly on, the right bones of the meta-rig follow the left ones
-- [ ] The rig looks like the picture of step 24 with (FK) and (Tweak) off
-- [ ] A pose made by hand passes 7 of 7
-
-Lesson 6-07, a rigged fire fighter:
-
-- [ ] Shift + N in Edit Mode of an armature opens a menu with Global +Y Axis
-- [ ] Tab from Pose Mode goes to Edit Mode, and Ctrl + Tab there opens a ring that has Object Mode in it
-- [ ] A number typed under Head moves the first ball of a new leg, and the next E starts at the ball that was clicked
-- [ ] The starter file in a file that has a Fighter adds Fighter.001
-- [ ] A fighter of your own from lesson 5-07 passes 23 of 23
 
 Lesson 7-01, keyframes:
 

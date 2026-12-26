@@ -49883,7 +49883,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
+        "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones.\nIn a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. You get the fire fighter of lesson 5-07 as one mesh.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -49893,7 +49893,7 @@
       },
       {
         "id": "s2",
-        "text": "Move the mouse over the 3D viewport and press Shift + C. The 3D cursor goes to the middle of the world. A new object always appears at the 3D cursor.",
+        "text": "Move the mouse over the 3D viewport and press Shift + C. The 3D cursor goes to the middle of the world. A new object always appears at the 3D cursor.\nNow the fighter looks small. Press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.",
         "key": "Shift + C",
         "menu": "View > Align View > Center Cursor and Frame All",
         "model": "body",
@@ -49974,7 +49974,7 @@
       },
       {
         "id": "s6",
-        "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport.\nA bone has a ball at each end: the thick end is the root, the thin end is the tip.",
+        "text": "Move the mouse back over the 3D viewport. Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport.\nA bone has a ball at each end: the thick end is the root, the thin end is the tip.",
         "key": "Tab, Numpad 1",
         "menu": "View > Viewpoint > Front",
         "model": "one",
@@ -50098,9 +50098,7 @@
       },
       {
         "id": "s14",
-        "text": "A bone bends the body only at its balls, so each ball must be in the middle of a joint.\nPress N and open the Item tab. Under Tail you see the place of the tip. Type 0.22 at X, 0 at Y and 1.42 at Z.",
-        "key": "N",
-        "menu": "View > Sidebar",
+        "text": "A bone bends the body only at its balls, so each must be in the middle of a joint.\nClick the Item tab in the sidebar. Under Tail is the place of the tip. Click the middle of the number beside X, type 0.22 and press Enter. In the same way, type 0 at Y and 1.42 at Z.",
         "model": "shoulder",
         "mode": "edit",
         "select": [
@@ -50114,7 +50112,7 @@
       },
       {
         "id": "s15",
-        "text": "The upper arm:\n- Press E, move the mouse to the elbow and click.\n- Press F2 and name the bone Upper Arm.L.\n- Under Tail, type 0.44, 0 and 1.24.",
+        "text": "The upper arm:\n- Move the mouse back over the fighter, because over a number E does something else.\n- Press E, move the mouse to the elbow and click.\n- Press F2 and name the bone Upper Arm.L.\n- Under Tail, type 0.44, 0 and 1.24.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "upper",
@@ -50130,7 +50128,7 @@
       },
       {
         "id": "s16",
-        "text": "The lower arm:\n- Press E, move the mouse to the wrist and click.\n- Press F2 and name the bone Lower Arm.L.\n- Under Tail, type 0.61, 0 and 1.1.",
+        "text": "The lower arm:\n- With the mouse over the fighter, press E, move it to the wrist and click.\n- Press F2 and name the bone Lower Arm.L.\n- Under Tail, type 0.61, 0 and 1.1.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "fore",
@@ -50146,7 +50144,7 @@
       },
       {
         "id": "s17",
-        "text": "The hand:\n- Press E, move the mouse to the end of the glove and click.\n- Press F2 and name the bone Hand.L.\n- Under Tail, type 0.75, 0 and 0.98.",
+        "text": "The hand:\n- With the mouse over the fighter, press E, move it to the end of the glove and click.\n- Press F2 and name the bone Hand.L.\n- Under Tail, type 0.75, 0 and 0.98.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "arm",
@@ -50649,8 +50647,8 @@
         "fix": "The names don't end in .L, or no bone was selected. The dot and the capital L are needed. Name the bones, press A and try again."
       },
       {
-        "problem": "Symmetrize makes bones named .R.001.",
-        "fix": "There were bones for the right side already. Press Ctrl + Z, delete the old bones of the right side and use Symmetrize again."
+        "problem": "You changed the left side, but Symmetrize brings its old shape back.",
+        "fix": "When both sides have bones, Blender copies the right side to the left. Open the Symmetrize panel at the bottom left of the viewport and choose +X to -X under Direction."
       },
       {
         "problem": "The whole bone moves, but you want to move one end.",
@@ -50731,7 +50729,7 @@
         "rule": "bones_mirrored",
         "label": "Both sides are mirror images",
         "rig": "Rig",
-        "hint": "Delete the bones of the right side. Press A and choose Symmetrize in the Armature menu. The armature must be in the middle: in Object Mode, press Alt + G and Alt + R."
+        "hint": "In Edit Mode, delete the bones of the right side. Press A and choose Symmetrize in the Armature menu. The armature must be in the middle: in Object Mode, press Alt + G and Alt + R."
       },
       {
         "rule": "bones_inside",
@@ -50831,7 +50829,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "The skeleton is ready, but the body does not know it yet.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. Each bone shows its name. A sword and a shield lie beside it.",
+        "text": "In a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. You get the fighter with 20 bones, a sword and a shield.\nTo bring them close, move the mouse back over the fighter and press the period key on the numpad. No numpad? Choose View > Frame Selected.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -50844,7 +50842,7 @@
       },
       {
         "id": "s2",
-        "text": "Click the body of the fighter first. Then hold Shift and click a bone.\nThe order matters. The one you click last has the lighter outline: it is the active object, and it becomes the parent. So the bones come last.",
+        "text": "The body does not know its bones yet.\nClick the body first, at a place without a bone, like the side of the head. Then hold Shift and click a bone.\nThe order matters. The one you click last has the lighter outline: it is the active object, and it becomes the parent. So the bones come last.",
         "key": "Shift + Left Click",
         "model": "rest",
         "mode": "object",
@@ -50869,7 +50867,7 @@
       },
       {
         "id": "s4",
-        "text": "Look at what you got. Click only the body. In the Properties editor, open the tab with the blue wrench. There is a modifier named Armature, and its Object is Rig. This modifier bends the body.",
+        "text": "Look at what you got. Click only the body, at the side of the head again. In the Properties editor, open the tab with the blue wrench. There is a modifier named Armature. If the editor is narrow, you read only Ar... Its Object is Rig. This modifier bends the body.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -50951,7 +50949,7 @@
       },
       {
         "id": "s9",
-        "text": "A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little.\nClick Upper Leg.R. Press R, then X, type -60 and press Enter.",
+        "text": "A knee must bend to the front, so you need another axis. Drag to the right with the middle mouse button until you see the fighter a little from the side.\nClick Upper Leg.R. Press R, then X, type -60 and press Enter.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "thigh",
@@ -51310,7 +51308,7 @@
       },
       {
         "problem": "The body moves twice as far as the bones.",
-        "fix": "It has two Armature modifiers, because you bound it two times. In the tab with the blue wrench, delete one of them."
+        "fix": "It has two Armature modifiers. Click the body, open the tab with the blue wrench and delete one of them."
       },
       {
         "problem": "Ctrl + P in Pose Mode has no effect on the sword.",
@@ -51373,7 +51371,7 @@
       },
       {
         "ask": "Do the elbows and knees bend the right way?",
-        "fix": "An elbow bends to the front and a knee to the back, as your own. Press R, then X, and turn the lower leg or the lower arm to the other side."
+        "fix": "A knee points to the front and an elbow to the back, as your own. Press R, then X, and turn the lower leg or the lower arm to the other side."
       },
       {
         "ask": "Do both sides of the body do something different?",
@@ -51427,7 +51425,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
+        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one.\nIn a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. The fighter is already bound to its bones, and each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -51438,7 +51436,7 @@
       },
       {
         "id": "s2",
-        "text": "Click a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
+        "text": "Move the mouse back over the fighter and press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.\nClick a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
         "key": "Ctrl + Tab, Numpad 1",
         "model": "rest",
         "mode": "pose",
@@ -51458,7 +51456,7 @@
       },
       {
         "id": "s4",
-        "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right. Turn the mouse wheel until the boot is large.",
+        "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.\nThen press the period key on the numpad, or choose View > Frame Selected. The foot comes close. Turn the wheel a little toward you until you see the whole boot.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
         "model": "rest",
@@ -51506,7 +51504,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Ctrl + Tab for Object Mode. Click a bone first. Then hold Shift and click the body. This time the body comes last.",
+        "text": "Press Ctrl + Tab for Object Mode. Click a bone first. Then hold Shift and click the body, beside the bones. This time the body comes last.",
         "key": "Ctrl + Tab, Shift + Left Click",
         "model": "rest",
         "mode": "object",
@@ -51523,7 +51521,7 @@
       },
       {
         "id": "s8",
-        "text": "Press Ctrl + Tab. The body is active now, so this opens a ring of modes. Choose Weight Paint. The body turns blue here.",
+        "text": "Press Ctrl + Tab. The body is active now, so this opens a ring of modes. Choose Weight Paint. The boot turns black, because you see the weights of another bone.",
         "key": "Ctrl + Tab",
         "model": "blue",
         "mode": "weight",
@@ -51538,7 +51536,7 @@
       },
       {
         "id": "s9",
-        "text": "Hold Alt and click Foot.L. The body shows the weights of this bone in colors:\n- Red is 1: the point follows only this bone.\n- Blue is 0: not at all.\nThe toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
+        "text": "Hold Alt and click Foot.L. Still black? You got the right foot, which lies behind. Click again with Alt.\nThe colors show the weights:\n- Red is 1: the point follows only this bone.\n- Blue is very little, and black is 0.\nThe toe is red. The heel is yellow and green: it also follows Lower Leg.L.",
         "key": "Alt + Left Click",
         "model": "map",
         "mode": "weight",
@@ -51553,9 +51551,7 @@
       },
       {
         "id": "s10",
-        "text": "Press N and open the Tool tab. Open Options there and turn on Auto Normalize.\nThen the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
-        "key": "N",
-        "menu": "View > Sidebar",
+        "text": "Click the Tool tab in the sidebar. Open Options at the bottom and turn on Auto Normalize.\nThen the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
         "model": "map",
         "mode": "weight",
         "select": [
@@ -51583,7 +51579,7 @@
       },
       {
         "id": "s12",
-        "text": "Set up the brush:\n- At the top of the viewport, set Weight to 1 and Strength to 1.\n- Press F, move the mouse and click to change its size. Make it about as large as the boot is high.",
+        "text": "Set up the brush:\n- Look at the top of the viewport: Weight and Strength must be 1.\n- Put the mouse over the boot. Press F, move the mouse and click to change the size. Make it about as large as the boot is high.",
         "key": "F",
         "model": "map",
         "mode": "weight",
@@ -51598,7 +51594,7 @@
       },
       {
         "id": "s13",
-        "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay.\nThe brush paints only what you see, so turn the view for the other side, the back and the sole.",
+        "text": "Hold the left mouse button and paint over each corner of the boot, until the toe and all of the sole are red. The color change at the ankle may stay.\nThe brush paints only what you see, so turn the view for the other side, the back and the sole.",
         "model": "red",
         "mode": "weight",
         "select": [
@@ -51642,7 +51638,7 @@
       },
       {
         "id": "s16",
-        "text": "Not everything has to be red. Press Numpad 1. Hold Alt and click Lower Leg.L.\nThe shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
+        "text": "Not everything has to be red. Press Numpad 1 and turn the wheel toward you until you see the whole leg. Hold Alt and click Lower Leg.L.\nBelow the knee it is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
         "key": "Alt + Left Click",
         "model": "shin",
         "mode": "weight",
@@ -51653,7 +51649,7 @@
       },
       {
         "id": "s17",
-        "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, check:\n- Subset is All Groups\n- Limit is 4",
+        "text": "Unity uses at most four bones for each point by default. Some points here have five or six. At the top of the viewport, open Weights and choose Limit Total. Click the name of the panel in the bottom left corner to open it, and check:\n- Subset is All Groups\n- Limit is 4",
         "menu": "Weights > Limit Total",
         "model": "shin",
         "mode": "weight",
@@ -51664,7 +51660,7 @@
       },
       {
         "id": "s18",
-        "text": "The weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All. In the panel at the lower left:\n- Choose All Groups for Subset.\n- Turn off Lock Active, so that no bone keeps a wrong number.",
+        "text": "The weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All.\nIn the panel in the bottom left corner, turn off Lock Active, so that no bone keeps a wrong number. Leave Subset at Deform Pose Bones. Those are all your bones.",
         "menu": "Weights > Normalize All",
         "model": "knee",
         "mode": "weight",
@@ -51804,14 +51800,14 @@
         "faces": [
           "shirt"
         ],
-        "how": "In Weight Paint, blue is not a problem. It says only that the selected bone does nothing here. Look for the wrong colors: green on the other leg, or yellow on a hard piece.",
+        "how": "In Weight Paint, black and blue are not a problem. They say that the selected bone does nothing here, or almost nothing. Look for the wrong colors: green on the other leg, or yellow on a hard piece.",
         "step": "s18"
       }
     ],
     "mistakes": [
       {
-        "problem": "Weight Paint is not in the ring of modes.",
-        "fix": "The armature is the active object. In Object Mode, click a bone first, then hold Shift and click the body. The one you click last counts."
+        "problem": "Ctrl + Tab opens Pose Mode and not the ring of modes.",
+        "fix": "The armature is the active object. Press Ctrl + Tab again for Object Mode. Click a bone first, then hold Shift and click the body. The one you click last counts."
       },
       {
         "problem": "Alt + Left Click does not select a bone.",
@@ -51819,7 +51815,7 @@
       },
       {
         "problem": "You paint and nothing happens.",
-        "fix": "Look at Weight at the top of the viewport. If it is 0, you paint blue. If it is 1 and the place is already red, there is nothing left to do."
+        "fix": "Look at Weight at the top of the viewport. If it is 0, you paint black. If it is 1 and the place is already red, there is nothing left to do."
       },
       {
         "problem": "Some corners of the boot still stay behind.",
@@ -51834,7 +51830,7 @@
         "fix": "It has no weight left. Select the right bone and paint the place red."
       }
     ],
-    "exercise": "Now repair the head. Go on in the same file, with the two stiff boots from the steps.\nIn Pose Mode, turn the bone Flame: the forehead and the eyes go with it, because Flame is near.\n- In Weight Paint, make the whole face follow Head, from the mouth to the edge of the flame, on all sides of the head.\n- The flame itself may stay as it is.\n- At the end, use Limit Total with 4 and then Normalize All without Lock Active.",
+    "exercise": "Now repair the head. Go on in the same file, with the two stiff boots from the steps.\nTurn the bone Flame: the forehead and the eyes go with it, because Flame is near.\n- In Weight Paint, make the whole face follow Head, on all sides of the head. The face goes from the mouth to the edge right above the eyes. There the flame begins.\n- The flame itself may stay as it is.\n- At the end, use Limit Total with 4 and then Normalize All without Lock Active.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -51854,7 +51850,7 @@
           0.155
         ],
         "least": 0.9,
-        "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below."
+        "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below. If Show me opened Edit Mode, press Ctrl + Z first to come back."
       },
       {
         "rule": "region_follows",
@@ -51873,7 +51869,7 @@
           0.155
         ],
         "least": 0.9,
-        "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
+        "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too. If Show me opened Edit Mode, press Ctrl + Z first to come back."
       },
       {
         "rule": "region_follows",
@@ -51892,7 +51888,7 @@
           1.7
         ],
         "least": 0.9,
-        "hint": "Hold Alt and click Head. Paint the skin and the eyes red, all around the head, up to the edge of the flame. Auto Normalize must be on, so that Flame gets less."
+        "hint": "Hold Alt and click Head. Paint red all around the head, from the mouth to the edge right above the eyes. Auto Normalize must be on, so that Flame gets less. If Show me opened Edit Mode, press Ctrl + Z first to come back."
       },
       {
         "rule": "bones_per_point",
@@ -51900,25 +51896,25 @@
         "rig": "Rig",
         "name": "Fighter",
         "most": 4,
-        "hint": "In Weight Paint, choose Weights > Limit Total. In the panel at the lower left, set Limit to 4 and Subset to All Groups."
+        "hint": "In Weight Paint, choose Weights > Limit Total. In the panel in the bottom left corner, set Limit to 4 and Subset to All Groups."
       },
       {
         "rule": "weights_add_up",
         "label": "The weights of each point add up to 1",
         "rig": "Rig",
         "name": "Fighter",
-        "hint": "In Weight Paint, choose Weights > Normalize All. In the panel at the lower left, set Subset to All Groups and turn off Lock Active."
+        "hint": "In Weight Paint, choose Weights > Normalize All. In the panel in the bottom left corner, turn off Lock Active."
       }
     ],
     "hints": [
-      "The colors always belong to the selected bone. Hold Alt and click Flame first, and look how far its color goes down over the face. That is what must go away.",
-      "You don't have to paint Flame blue. Hold Alt and click Head. Set Weight to 1, turn on Auto Normalize under N > Tool > Options, and paint the face red. What Head gets, Flame, Neck and the shoulders lose.",
-      "For the exact way, select the body in Object Mode and press Tab. Press Alt + Z, then Numpad 1. Drag a box around the points from the mouth to the last row below the flame. In the green Data tab, click Head under Vertex Groups, set Weight to 1, turn on Auto Normalize and press Assign."
+      "The colors always belong to the selected bone. Hold Alt and click Flame first. The period key on the numpad brings it close. Look how far its color goes down over the face. That is what must go away.",
+      "You don't have to paint Flame black. Hold Alt and click Head. Set Weight to 1, turn on Auto Normalize in the Tool tab under Options, and paint the face red. What Head gets, Flame, Neck and the shoulders lose.",
+      "For the exact way, select the body in Object Mode and press Tab. Press Alt + Z, then Numpad 1. Drag a box around the two rows of points right below and right above the eyes. In the green Data tab, click Head under Vertex Groups, set Weight to 1, turn on Auto Normalize and press Assign."
     ],
     "cards": [
       {
-        "q": "What do red and blue mean in Weight Paint?",
-        "a": "Red is 1, the point follows only this bone. Blue is 0, it does not follow it"
+        "q": "What do red and black mean in Weight Paint?",
+        "a": "Red is 1, the point follows only this bone. Black is 0, it does not follow it"
       },
       {
         "q": "What does Auto Normalize do?",
@@ -51957,7 +51953,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A constraint is a rule for a bone, such as: look at this point, or never bend more than this. It works in each pose.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter with clean weights. Each bone shows its name.",
+        "text": "A constraint is a rule for a bone, such as: look at this point, or never bend more than this. It works in each pose.\nIn a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. You get the fighter with clean weights. Each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -51968,7 +51964,7 @@
       },
       {
         "id": "s2",
-        "text": "First you need something to look at. Click a bone and press Tab for Edit Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
+        "text": "First you need something to look at.\nMove the mouse back over the fighter and press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.\nClick a bone and press Tab for Edit Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
         "key": "Tab, Numpad 3",
         "model": "rest",
         "mode": "edit",
@@ -52061,7 +52057,7 @@
       },
       {
         "id": "s8",
-        "text": "Press Ctrl + Tab. In Edit Mode, this opens a ring of modes. Choose Pose Mode.",
+        "text": "Move the mouse back over the fighter and press Ctrl + Tab. In Edit Mode, this opens a ring of modes. Choose Pose Mode.",
         "key": "Ctrl + Tab",
         "model": "look",
         "mode": "pose",
@@ -52229,7 +52225,7 @@
       },
       {
         "id": "s16",
-        "text": "Set the limit:\n- Turn on Limit X, with Min 0 and Max 150.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
+        "text": "Set the limit:\n- Turn on Limit X. Leave Min at 0. Click the middle of the number beside Max, type 150 and press Enter.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
         "model": "aside",
         "mode": "pose",
         "select": [
@@ -52277,7 +52273,7 @@
       },
       {
         "id": "s17",
-        "text": "Test it. Press R, then X, type 75 and press Enter. The knee bends to the back, as it should.",
+        "text": "Test it. Move the mouse back over the fighter. Press R, then X, type 75 and press Enter. The knee bends to the back, as it should.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "knee",
@@ -52313,7 +52309,7 @@
       },
       {
         "id": "s20",
-        "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest.\nPress Shift + Ctrl + C and choose Copy Rotation.",
+        "text": "A back has many bones, but you want to bend it with one.\nPress Numpad 1, because from the side the arms are in front of these bones. Click Spine, hold Shift and click Chest.\nPress Shift + Ctrl + C and choose Copy Rotation.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "knee",
@@ -52322,7 +52318,7 @@
           "spine",
           "chest"
         ],
-        "view": "right"
+        "view": "front"
       },
       {
         "id": "s21",
@@ -52333,7 +52329,7 @@
           "spine",
           "chest"
         ],
-        "view": "right",
+        "view": "front",
         "panel": {
           "tab": "Bone Constraints",
           "rows": [
@@ -52369,7 +52365,7 @@
       },
       {
         "id": "s22",
-        "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve, and the head still looks at Look. Three simple rules already work together.",
+        "text": "Click only Spine. Press Numpad 3 for the side. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve, and the head still looks at Look. Three simple rules already work together.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "bow",
@@ -52628,8 +52624,8 @@
         "fix": "There is one with a similar name: Object Constraints is for the whole armature. You see Bone Constraints only when a bone is active, best in Pose Mode."
       },
       {
-        "problem": "A line from the target to the bone is red and the constraint does nothing.",
-        "fix": "Its target is missing. In the panel, choose Rig at Target, and the name of the bone in the field below."
+        "problem": "The icon beside the name of the constraint is red, and the constraint does nothing.",
+        "fix": "Its target is missing. In the panel, choose Rig at Target. Then a field for the bone appears below it. Choose the name of the bone there."
       },
       {
         "problem": "The leg turns away when you switch on the limit.",
@@ -52794,7 +52790,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights again, without the rules of lesson 6-04. Each bone shows its name.",
+        "text": "In a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. It is the fighter with clean weights again, without the rules of lesson 6-04. Each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -52805,16 +52801,16 @@
       },
       {
         "id": "s2",
-        "text": "Click a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
+        "text": "Move the mouse back over the fighter and press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.\nClick a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
         "key": "Ctrl + Tab",
         "model": "rest",
         "mode": "pose",
         "select": [],
-        "view": "right"
+        "view": "front"
       },
       {
         "id": "s3",
-        "text": "Let the fighter crouch. Click Hips. Press G, then Z, type -0.15 and press Enter. Both feet go through the floor. To repair that, you would have to turn six bones by hand.",
+        "text": "Let the fighter crouch. Click Hips, the lowest bone of the back. Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.\nPress G, then Z, type -0.15 and press Enter. Both feet go through the floor. To repair that, you would have to turn six bones by hand.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "sunk",
@@ -52838,14 +52834,14 @@
       },
       {
         "id": "s5",
-        "text": "You need a handle for the foot. Press Tab for Edit Mode and Numpad 1 for the front. No numpad? Choose View > Viewpoint > Front. Click Foot.L, on the right side of the picture.",
-        "key": "Tab, Numpad 1",
+        "text": "You need a handle for the foot. Press Tab for Edit Mode. Click Foot.L, the bone in the boot. The left foot lies in front of the right one here.\nThe name of the active bone is at the top left of the viewport. Does it say Foot.R? Then click once more.",
+        "key": "Tab",
         "model": "rest",
         "mode": "edit",
         "select": [
           "foot_l"
         ],
-        "view": "front"
+        "view": "right"
       },
       {
         "id": "s6",
@@ -52857,27 +52853,29 @@
         "select": [
           "foot_ik_l"
         ],
-        "view": "front"
+        "view": "right"
       },
       {
         "id": "s7",
-        "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg.\nThen drag with the middle mouse button to see the foot from the side.",
+        "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg.\nYou see no change, but now it is free.",
         "key": "Alt + P",
         "menu": "Armature > Parent > Clear",
         "model": "copied",
         "mode": "edit",
         "select": [
           "foot_ik_l"
-        ]
+        ],
+        "view": "right"
       },
       {
         "id": "s8",
-        "text": "In the Properties editor, open the Bone tab:\n- Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click.\n- Turn off Deform, as with Look in lesson 6-04.",
+        "text": "In the Properties editor, open the Bone tab:\n- Under Transform, click the middle of the number beside Length, type 0.35 and press Enter. Now the handle is longer than the boot and easy to click.\n- Turn off Deform, as with Look in lesson 6-04.",
         "model": "control",
         "mode": "edit",
         "select": [
           "foot_ik_l"
         ],
+        "view": "right",
         "panel": {
           "tab": "Bone",
           "point": true,
@@ -52915,7 +52913,7 @@
       },
       {
         "id": "s9",
-        "text": "The knee needs a handle too. Press Numpad 1 again. Click the ball at the left knee, on the right side of the picture.",
+        "text": "The knee needs a handle too. Move the mouse back over the fighter and press Numpad 1. Click the ball at the left knee, on the right side of the picture.",
         "key": "Numpad 1",
         "menu": "View > Viewpoint > Front",
         "model": "control",
@@ -53006,7 +53004,7 @@
       },
       {
         "id": "s14",
-        "text": "Press Ctrl + Tab and choose Pose Mode. Drag with the middle mouse button to see the leg a little from the front.",
+        "text": "Move the mouse back over the fighter. Press Ctrl + Tab and choose Pose Mode. Drag with the middle mouse button to see the leg a little from the front.",
         "key": "Ctrl + Tab",
         "model": "pole",
         "mode": "pose",
@@ -53040,7 +53038,7 @@
       },
       {
         "id": "s17",
-        "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg.\nThe body stands again. But now the knee bends to the back.",
+        "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0: every bone up to the hips takes part. Click the middle of the number, type 2 and press Enter, for the lower and the upper leg.\nThe body stands again. But now the knee bends to the back.",
         "model": "lifted",
         "mode": "pose",
         "select": [
@@ -53081,7 +53079,7 @@
       },
       {
         "id": "s18",
-        "text": "A leg has two ways to reach a point, and Blender took the wrong one. So you tell it where the knee is. In the same panel:\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\nPress Numpad 1: the knee has jumped to the side.",
+        "text": "A leg has two ways to reach a point, and Blender took the wrong one. So you tell it where the knee is. In the same panel:\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\nMove the mouse back over the fighter and press Numpad 1: the knee has jumped to the side.",
         "model": "side",
         "mode": "pose",
         "select": [
@@ -53180,7 +53178,7 @@
       },
       {
         "id": "s20",
-        "text": "Click Knee Pole.L, press G, move the mouse and click. The knee follows. Then press Alt + G to put the pole back.",
+        "text": "Press Numpad 1. Click Knee Pole.L, press G, move the mouse to the side and click. The knee follows. Then press Alt + G to put the pole back.",
         "key": "Alt + G",
         "menu": "Pose > Clear Transform > Location",
         "model": "poled",
@@ -53188,11 +53186,11 @@
         "select": [
           "knee_pole_l"
         ],
-        "view": "right"
+        "view": "front"
       },
       {
         "id": "s21",
-        "text": "The foot still tips with the shin. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
+        "text": "The foot still tips with the shin. Press Numpad 3. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "flat",
@@ -53249,7 +53247,7 @@
       },
       {
         "id": "s23",
-        "text": "Click Hips. Press G, then Z, type -0.15 and press Enter. The left foot stays where it is, and the knee bends by itself. The right foot goes through the floor as before. That is the whole difference.",
+        "text": "Press Numpad 1 and click Hips. Press Numpad 3. Press G, then Z, type -0.15 and press Enter. The left foot stays where it is, and the knee bends by itself. The right foot goes through the floor as before. That is the whole difference.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "crouch",
@@ -53378,7 +53376,7 @@
         "faces": [
           "lower_leg_r"
         ],
-        "how": "You need not do all this again. In Edit Mode, select the three bones of the left leg and the two handles. Choose Armature > Symmetrize. The right side gets the handles and the rules too.",
+        "how": "You need not do all this again. In Edit Mode, drag a box around the left leg with its two handles. Choose Armature > Symmetrize. The right side gets the handles and the rules too.",
         "step": "s18"
       },
       {
@@ -53421,7 +53419,7 @@
     "mistakes": [
       {
         "problem": "You click Foot.L and not the handle, or the other way round.",
-        "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. Or click its name in the Outliner."
+        "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. If you get the wrong bone, click again: Blender takes the next one."
       },
       {
         "problem": "After G, Y, -0.4, the pole still hangs on the knee and is 0.5 m long.",
@@ -53437,7 +53435,7 @@
       },
       {
         "problem": "After Symmetrize, the left leg has lost its rules.",
-        "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, by clicking them, and choose Symmetrize again. In the panel at the lower left, Direction +X to -X means from left to right."
+        "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, with a box around the left leg, and choose Symmetrize again."
       },
       {
         "problem": "The knee shakes or jumps in a pose.",
@@ -53559,8 +53557,8 @@
     ],
     "hints": [
       "The short way is Symmetrize. It copies bones and also their rules, and it changes .L into .R in all names. Select only the left side for it.",
-      "Go to Edit Mode. Click Upper Leg.L, then hold Shift and click Lower Leg.L, Foot.L, Foot IK.L and Knee Pole.L. Choose Armature > Symmetrize. Check in Pose Mode that both legs have their rules.",
-      "For the stance in the picture: Hips G, Z, -0.2. Foot IK.L G, Y, -0.28. Foot IK.R G, Y, 0.2. Spine R, X, 12. Upper Arm.L R, Z, -50 and Lower Arm.L R, Z, -60. Upper Arm.R R, Z, 40 and Lower Arm.R R, Z, 55."
+      "Go to Edit Mode and press Numpad 1. Drag a box around all of the left leg, from the ball at the hip to the tip of the handle below the boot. Then all five bones are selected. Choose Armature > Symmetrize. Check in Pose Mode that both legs have their rules.",
+      "For the stance in the picture: first press Alt + G on Hips, then G, Z, -0.2. Foot IK.L G, Y, -0.28. Foot IK.R G, Y, 0.2. Spine R, X, 12. Chest R, Z, 15. Upper Arm.L R, Z, -50 and Lower Arm.L R, Z, -60. Upper Arm.R R, Z, 40 and Lower Arm.R R, Z, 55."
     ],
     "cards": [
       {
@@ -53604,7 +53602,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off:\n- Choose Edit > Preferences and click Add-ons.\n- Type Rigify in the search field and tick it.\n- Close the window.",
+        "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off:\n- Choose Edit > Preferences and click Add-ons.\n- Tick Rigify in the list. If the list is long, type Rigify in the field Search Add-ons.\n- Close the window.",
         "menu": "Edit > Preferences",
         "model": "body",
         "mode": "object",
@@ -53620,7 +53618,7 @@
       },
       {
         "id": "s2",
-        "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab.",
+        "text": "In a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file.\nThen move the mouse back over the fighter and press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -53635,9 +53633,9 @@
       },
       {
         "id": "s3",
-        "text": "Press Shift + A and choose Armature > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits.",
+        "text": "Press Shift + A and choose Armature > Rigify Meta-Rigs > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits.",
         "key": "Shift + A",
-        "menu": "Add > Armature > Basic > Basic Human",
+        "menu": "Add > Armature > Rigify Meta-Rigs > Basic > Basic Human",
         "model": "meta",
         "mode": "object",
         "select": [
@@ -53651,7 +53649,7 @@
       },
       {
         "id": "s4",
-        "text": "In the Properties editor, click the green tab Data with the small figure. Under Viewport Display, tick In Front and Names.",
+        "text": "In the Properties editor, click the green tab Data with the small figure. Open Viewport Display and tick In Front and Names.",
         "model": "meta",
         "mode": "object",
         "select": [
@@ -53700,7 +53698,7 @@
       },
       {
         "id": "s5",
-        "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
+        "text": "Move the mouse back over the fighter and press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
         "key": "Tab, Numpad 1",
         "model": "meta",
         "mode": "edit",
@@ -53715,7 +53713,7 @@
       },
       {
         "id": "s6",
-        "text": "The breast and pelvis bones have no use here. Click breast.L. Hold Shift and click breast.R, pelvis.L and pelvis.R.",
+        "text": "The breast and pelvis bones have no use here. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
         "key": "Shift + Left Click",
         "model": "meta",
         "mode": "edit",
@@ -53759,9 +53757,7 @@
       },
       {
         "id": "s9",
-        "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab:\n- At Head, the lower ball, type 0, 0 and 0.95.\n- At Tail, the upper ball, type 0, 0 and 1.08.",
-        "key": "N",
-        "menu": "View > Sidebar",
+        "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Click the Item tab in the sidebar.\n- At Head, the lower ball, type 0, 0 and 0.95.\n- At Tail, the upper ball, type 0, 0 and 1.08.\nFor that, click the middle of each number, type and press Enter.",
         "model": "low",
         "mode": "edit",
         "select": [
@@ -53891,7 +53887,7 @@
       },
       {
         "id": "s18",
-        "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Then type the Tails:\n- Click foot.L and type 0.1, -0.12 and 0.03.\n- Click toe.L and type 0.11, -0.21 and 0.03.",
+        "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to look a little from the side.\n- Click foot.L. Press the period key on the numpad to bring it close.\n- At Tail, type 0.1, -0.12 and 0.03.\n- Click toe.L. At Tail, type 0.11, -0.21 and 0.03.",
         "model": "toe",
         "mode": "edit",
         "select": [
@@ -53920,7 +53916,7 @@
       },
       {
         "id": "s20",
-        "text": "Press Tab for Object Mode. In the green Data tab, find the panel Rigify. It has the button for the next step.",
+        "text": "Move the mouse back over the viewport and press Tab for Object Mode. In the green Data tab, turn the mouse wheel until you see the panel Rigify. It has the button for the next step.",
         "key": "Tab",
         "model": "fit",
         "mode": "object",
@@ -53955,7 +53951,7 @@
       },
       {
         "id": "s21",
-        "text": "Press Generate Rig. After a moment there is a second armature with the name rig.\nIt has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
+        "text": "Press Generate Rig. After a moment there is a second armature with the name rig. Move the mouse over the viewport and press the period key on the numpad to see all of it.\nIt has over 200 bones, but you see only its handles. This picture shows fewer of them. You turn the others off soon.",
         "model": "both",
         "mode": "object",
         "select": [
@@ -53969,7 +53965,7 @@
       },
       {
         "id": "s22",
-        "text": "In the Outliner, click metarig and press H to hide it. Keep it: if a joint is wrong, you change it there and generate again.",
+        "text": "In the Outliner, click metarig and press H to hide it. You don't see the name? Turn the mouse wheel there.\nDo not delete the meta-rig: if a joint is wrong, you change it there and generate again.",
         "key": "H",
         "model": "rig",
         "mode": "object",
@@ -53981,7 +53977,7 @@
       },
       {
         "id": "s23",
-        "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, tick In Front for this armature too.",
+        "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, under Viewport Display, tick In Front for this armature too.",
         "model": "rig",
         "mode": "object",
         "select": [
@@ -54029,7 +54025,7 @@
       },
       {
         "id": "s24",
-        "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each is a control for a hand, a foot or the body.",
+        "text": "Move the mouse back over the viewport and press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each handle is a control.",
         "key": "Ctrl + Tab",
         "model": "rig",
         "mode": "pose",
@@ -54041,7 +54037,7 @@
       },
       {
         "id": "s25",
-        "text": "Now bind the body. Press Ctrl + Tab for Object Mode. Click the body, hold Shift and click a handle of the rig. The rig comes last, as in lesson 6-02.",
+        "text": "Now bind the body. Move the mouse back over the fighter and press Ctrl + Tab for Object Mode. Click the body, hold Shift and click a handle of the rig. The rig comes last, as in lesson 6-02.",
         "key": "Ctrl + Tab, Shift + Left Click",
         "model": "rig",
         "mode": "object",
@@ -54074,7 +54070,7 @@
       },
       {
         "id": "s27",
-        "text": "Click a handle and press Ctrl + Tab for Pose Mode. Click the frame around the left foot. At the top left of the viewport you read its name: foot_ik.L.",
+        "text": "Click a handle and press Ctrl + Tab for Pose Mode. Drag with the middle mouse button to look a little from above. Click the frame around the left foot, on its line. At the top left of the viewport you read its name: foot_ik.L.",
         "key": "Ctrl + Tab",
         "model": "rig",
         "mode": "pose",
@@ -54299,7 +54295,7 @@
     ],
     "mistakes": [
       {
-        "problem": "There is no Basic in the menu Armature.",
+        "problem": "There is no Rigify Meta-Rigs in the menu Armature.",
         "fix": "Rigify is off. Choose Edit > Preferences > Add-ons, search for Rigify and tick it."
       },
       {
@@ -54543,7 +54539,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. You know each of these steps.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter as one mesh, a sword and a shield.",
+        "text": "Now you make the whole rig from nothing: 20 bones for the body, 5 handles, clean weights and two weapons. You know each of these steps.\nIn a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. You get the fighter as one mesh, a sword and a shield.",
         "model": "body",
         "mode": "object",
         "select": [
@@ -54555,7 +54551,7 @@
       },
       {
         "id": "s2",
-        "text": "First an armature, in the middle of the world:\n- Press Shift + C to put the 3D cursor there.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
+        "text": "First an armature:\n- Move the mouse back over the fighter and press Shift + C.\n- Press the period key on the numpad to bring it close.\n- Press Shift + A and click Armature. If a small menu opens there, choose Single Bone.\n- Press F2 and name it Rig.\nStuck? Lesson 6-01.",
         "key": "Shift + A",
         "menu": "Add > Armature",
         "model": "one",
@@ -54612,7 +54608,7 @@
       },
       {
         "id": "s3",
-        "text": "Press Tab for Edit Mode and Numpad 1 for the front. The first bone goes from 0.95 to 1.08 m:\n- Click its lower ball. Press G, Z, 0.95 and Enter.\n- Click its upper ball. Press G, Z, 0.08 and Enter.\n- Press F2 and name it Hips.",
+        "text": "Move the mouse back over the fighter. Press Tab for Edit Mode and Numpad 1 for the front. The first bone goes from 0.95 to 1.08 m:\n- Click its lower ball. Press G, Z, 0.95 and Enter.\n- Click its upper ball. Press G, Z, 0.08 and Enter.\n- Press F2 and name it Hips.",
         "key": "G, Z",
         "menu": "Armature > Transform > Move",
         "model": "hips",
@@ -54646,7 +54642,7 @@
       },
       {
         "id": "s5",
-        "text": "One more bone goes into the flame:\n- Press E, move the mouse up and click.\n- Name the bone Flame.\n- Press N and open the Item tab. Under Tail, type 0, 0.09 and 1.93.",
+        "text": "One more bone goes into the flame:\n- Press E, move the mouse up and click.\n- Name the bone Flame.\n- Click the Item tab in the sidebar. Under Tail, type 0, 0.09 and 1.93.\nBefore you press the next key, move the mouse back over the bones. Do that each time after you typed numbers.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "spine",
@@ -54663,7 +54659,7 @@
       },
       {
         "id": "s6",
-        "text": "Now the left side only:\n- Click the upper ball of Chest.\n- Press E, move the mouse and click.\n- Name the bone Shoulder.L.\n- Under Tail, type 0.22, 0 and 1.42.\nMake three more in the same way:\n- Upper Arm.L: 0.44, 0.02 and 1.24.\n- Lower Arm.L: 0.61, 0 and 1.1.\n- Hand.L: 0.75, 0 and 0.98.",
+        "text": "Now the left side only:\n- Click the upper ball of Chest.\n- Press E, move the mouse and click. Name the bone Shoulder.L.\n- Under Tail, type 0.22, 0 and 1.42.\nMake three more in the same way:\n- Upper Arm.L: 0.44, 0.02 and 1.24.\n- Lower Arm.L: 0.61, 0 and 1.1.\n- Hand.L: 0.75, 0 and 0.98.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "arm",
@@ -54692,7 +54688,7 @@
       },
       {
         "id": "s8",
-        "text": "The rest of the leg:\n- Click the lower ball of Upper Leg.L.\n- Press E, move the mouse and click.\n- Name the bone Lower Leg.L.\n- Under Tail, type 0.09, 0 and 0.12.\n- Press E again for Foot.L, with 0.11, -0.17 and 0.03 under Tail.",
+        "text": "The rest of the leg:\n- Click the lower ball of Upper Leg.L.\n- Press E, move the mouse and click.\n- Name the bone Lower Leg.L.\n- Under Tail, type 0.09, 0 and 0.12.\n- Move the mouse back over the leg. Press E again for Foot.L, with 0.11, -0.17 and 0.03 under Tail.",
         "key": "E",
         "menu": "Armature > Extrude",
         "model": "left",
@@ -54729,7 +54725,7 @@
       },
       {
         "id": "s11",
-        "text": "The first handle. Click Foot.L.\n- Press Shift + D, then Enter. Name the copy Foot IK.L.\n- Press Alt + P and choose Clear Parent.\n- In the Bone tab, set Length to 0.35 and turn off Deform.\nStuck? Lesson 6-05.",
+        "text": "The first handle. Press Numpad 3 for the side and click Foot.L.\n- Press Shift + D, then Enter. Name the copy Foot IK.L.\n- Press Alt + P and choose Clear Parent.\n- In the Bone tab, set Length to 0.35 and turn off Deform.\nStuck? Lesson 6-05.",
         "key": "Shift + D",
         "menu": "Armature > Duplicate",
         "model": "foot_handle",
@@ -54737,6 +54733,7 @@
         "select": [
           "foot_ik_l"
         ],
+        "view": "right",
         "panel": {
           "tab": "Bone",
           "point": true,
@@ -54774,7 +54771,7 @@
       },
       {
         "id": "s12",
-        "text": "The second handle. Click the ball of the left knee. Press Numpad 3 for the side.\n- Press E, Y, -0.1 and Enter.\n- Click the middle of the new bone and name it Knee Pole.L.\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.4 and Enter.\n- Turn off Deform.",
+        "text": "The second handle. Click the ball of the knee.\n- Press E, Y, -0.1 and Enter.\n- Click the middle of the new bone and name it Knee Pole.L.\n- Press Alt + P and choose Clear Parent.\n- Press G, Y, -0.4 and Enter.\n- Turn off Deform.",
         "key": "E, Y",
         "menu": "Armature > Extrude",
         "model": "pole",
@@ -54876,7 +54873,7 @@
       },
       {
         "id": "s14",
-        "text": "Give the left leg its rules now, before the right leg exists.\n- Press Ctrl + Tab and choose Pose Mode.\n- Click Foot IK.L, hold Shift and click Lower Leg.L.\n- Press Shift + Ctrl + C and choose Inverse Kinematics.",
+        "text": "Give the left leg its rules now, before the right leg exists.\n- Move the mouse back over the fighter. Press Ctrl + Tab and choose Pose Mode.\n- Click the tip of Foot IK.L, hold Shift and click Lower Leg.L.\n- Press Shift + Ctrl + C and choose Inverse Kinematics.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "handles",
@@ -54956,7 +54953,7 @@
       },
       {
         "id": "s15b",
-        "text": "Test the leg. Click only Foot IK.L, press G, move the mouse and click. The knee bends to the front, and the sole stays level.\nPress Alt + G to put the handle back.",
+        "text": "Test the leg. Click only Foot IK.L, press G, move the mouse and click. The knee bends to the front, and Foot.L stays level. The body does not follow yet.\nPress Alt + G to put the handle back.",
         "key": "G",
         "menu": "Pose > Transform > Move",
         "model": "handles",
@@ -54968,7 +54965,7 @@
       },
       {
         "id": "s16",
-        "text": "Here is the prize for the good order. Press Tab for Edit Mode, then A. Choose Armature > Symmetrize. The right side gets its bones, its handles and its rules at once. Now there are 25 bones: 20 for the body and 5 handles.",
+        "text": "Here is the prize for the good order. Press Tab for Edit Mode, then A. Choose Armature > Symmetrize. Press Numpad 1. The right side got its bones, its handles and its rules at once. Now there are 25 bones: 20 for the body and 5 handles.",
         "key": "Tab, A",
         "menu": "Armature > Symmetrize",
         "model": "both",
@@ -55002,7 +54999,7 @@
       },
       {
         "id": "s18",
-        "text": "Click a bone first. Then hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint.\n- Turn on Auto Normalize and the X beside the butterfly.\n- Hold Alt and click Head. Paint the whole face red.\n- Hold Alt and click Foot.L. Paint the boot red up to the ankle.\nStuck? Lesson 6-03.",
+        "text": "Click a bone, hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and the X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you get the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
         "key": "Ctrl + Tab",
         "model": "red",
         "mode": "weight",
@@ -55017,7 +55014,7 @@
       },
       {
         "id": "s19",
-        "text": "Clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All with All Groups and without Lock Active.",
+        "text": "Clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All. In the panel in the bottom left corner, turn off Lock Active. Leave Subset at Deform Pose Bones.",
         "menu": "Weights > Limit Total",
         "model": "red",
         "mode": "weight",
@@ -55032,7 +55029,7 @@
       },
       {
         "id": "s20",
-        "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
+        "text": "Now the head. Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3.\nClick Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "tracked",
@@ -55041,6 +55038,7 @@
           "look",
           "head"
         ],
+        "view": "right",
         "panel": {
           "tab": "Bone Constraints",
           "point": true,
@@ -55082,14 +55080,15 @@
       },
       {
         "id": "s21",
-        "text": "Click only Look. Press G, then X, type 0.4 and press Enter. The face follows it. Later, in an animation, you move one bone and the fighter looks at its enemy.",
+        "text": "Click only Look. Press G, then X, type 0.4 and press Enter. Press Numpad 1. The face follows it. Later, in an animation, you move one bone and the fighter looks at its enemy.",
         "key": "G, X",
         "menu": "Pose > Transform > Move",
         "model": "look",
         "mode": "pose",
         "select": [
           "look"
-        ]
+        ],
+        "view": "front"
       },
       {
         "id": "s22",
@@ -55100,7 +55099,8 @@
         "mode": "pose",
         "select": [
           "look"
-        ]
+        ],
+        "view": "front"
       },
       {
         "id": "s23",
@@ -55415,7 +55415,7 @@
         "fix": "The Mirror modifier is still on it. Press Ctrl + Z to a time before you bound it. In Object Mode, open the menu of the modifier and choose Apply."
       }
     ],
-    "exercise": "Now rig your own fighter from lesson 5-07. If you have none, use the one from the steps.\nOpen your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter, which is named Fighter.001 now. The joints are in other places than in the steps, so look for each one.\nThese things must be true:\n- All bones have the names from the steps. Without a flame you need no bone Flame.\n- Both legs have IK, and the face looks at Look.\n- The boots are stiff, and the weights are clean.\n- The sword hangs on Hand.R, and the shield on Lower Arm.L.\n- The fighter has a stance of your own: the hips are at least 5 cm lower, and at least five bones are turned by 10 degrees or more.\nKeep the file for level 7.",
+    "exercise": "Now rig your own fighter from lesson 5-07. If you have none, use the one from the steps.\nOpen your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter: click Fighter.001 in the Outliner and press Delete. The joints are in other places than in the steps, so look for each one.\nThese things must be true:\n- All bones have the names from the steps. Without a flame you need no bone Flame.\n- Both legs have IK, and the face looks at Look.\n- The boots are stiff, and the weights are clean.\n- The sword hangs on Hand.R, and the shield on Lower Arm.L.\n- The fighter has a stance of your own: the hips are at least 5 cm lower, and at least five bones are turned by 10 degrees or more.\nKeep the file for level 7.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -55553,7 +55553,7 @@
         "name": "Fighter",
         "bone": "Foot.L",
         "least": 0.9,
-        "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below."
+        "hint": "In Weight Paint, hold Alt and click Foot.L. If its handle is selected, click again with Alt. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below."
       },
       {
         "rule": "below_follows",
@@ -55570,14 +55570,14 @@
         "rig": "Rig",
         "name": "Fighter",
         "most": 4,
-        "hint": "In Weight Paint, choose Weights > Limit Total. In the panel at the lower left, set Limit to 4 and Subset to All Groups."
+        "hint": "In Weight Paint, choose Weights > Limit Total. In the panel in the bottom left corner, set Limit to 4 and Subset to All Groups."
       },
       {
         "rule": "weights_add_up",
         "label": "The weights of each point add up to 1",
         "rig": "Rig",
         "name": "Fighter",
-        "hint": "In Weight Paint, choose Weights > Normalize All. In the panel at the lower left, set Subset to All Groups and turn off Lock Active."
+        "hint": "In Weight Paint, choose Weights > Normalize All. In the panel in the bottom left corner, turn off Lock Active. Leave Subset at Deform Pose Bones."
       },
       {
         "rule": "hangs_on_bone",

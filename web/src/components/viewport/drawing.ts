@@ -222,6 +222,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       attribute float weight;
       attribute float inward;
       varying float vWeight;
+      varying float vNone;
       varying float vInward;
       varying vec3 vNormal;
       varying float vSelected;
@@ -234,6 +235,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
         vNormal = normalMatrix * normal;
         vSelected = selected;
         vWeight = weight;
+        vNone = weight == 0.0 ? 1.0 : 0.0;
         vInward = inward;
         #ifdef PAINTED
         ${eachPart((name) => `v${capital(name)} = ${name};`)}
@@ -256,6 +258,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       uniform vec3 pick;
       uniform float weighted;
       varying float vWeight;
+      varying float vNone;
       varying float vInward;
       varying vec3 vNormal;
       varying float vSelected;
@@ -265,10 +268,10 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
         varying vec3 vToEye;
         ${PAINT_GLSL}
       #endif
-      /* Blender's colors in Weight Paint: blue for 0, then green and yellow, and red for 1. */
-      vec3 heat(float w) {
+      /* Blender's colors in Weight Paint: blue for a little, then green and yellow, and red for 1. A point without any weight is black. */
+      vec3 heat(float w, float none) {
         float strong = 0.5 + 0.5 * w;
-        return strong * clamp(vec3(4.0 * w - 2.0, w < 0.5 ? 4.0 * w : 4.0 - 4.0 * w, 2.0 - 4.0 * w), 0.0, 1.0);
+        return mix(strong * clamp(vec3(4.0 * w - 2.0, w < 0.5 ? 4.0 * w : 4.0 - 4.0 * w, 2.0 - 4.0 * w), 0.0, 1.0), vec3(0.08), none);
       }
       void main() {
         // Only a part that folds shows the back of a face, see model.ts.
@@ -279,7 +282,7 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
           if (blend < 1.0) lit = vPatternA.x > 0.5 ? ${paintOf("A")} : gray;
           if (blend > 0.0) lit = mix(lit, vPatternB.x > 0.5 ? ${paintOf("B")} : gray, blend);
         #endif
-        if (weighted > 0.0 && vWeight >= 0.0) lit = mix(lit, heat(vWeight) * min(1.0, 0.72 + 0.33 * max(0.0, dot(normalize(vNormal), LIGHT))), weighted);
+        if (weighted > 0.0 && vWeight >= 0.0) lit = mix(lit, heat(vWeight, vNone) * min(1.0, 0.72 + 0.33 * max(0.0, dot(normalize(vNormal), LIGHT))), weighted);
         // Face Orientation lays this red over the backs of faces: face_back in the theme of Blender.
         lit = mix(lit, vec3(1.0, 0.0, 0.0), 0.702 * vInward);
         // With mark, the faces that stand out are lighter and not orange: see marksParts in lib/objects.ts.

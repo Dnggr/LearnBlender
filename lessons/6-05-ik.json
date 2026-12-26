@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. It is the fighter with clean weights again, without the rules of lesson 6-04. Each bone shows its name.",
+      "text": "In a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. It is the fighter with clean weights again, without the rules of lesson 6-04. Each bone shows its name.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig"],
@@ -21,16 +21,16 @@
     },
     {
       "id": "s2",
-      "text": "Click a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
+      "text": "Move the mouse back over the fighter and press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.\nClick a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
       "key": "Ctrl + Tab",
       "model": "rest",
       "mode": "pose",
       "select": [],
-      "view": "right"
+      "view": "front"
     },
     {
       "id": "s3",
-      "text": "Let the fighter crouch. Click Hips. Press G, then Z, type -0.15 and press Enter. Both feet go through the floor. To repair that, you would have to turn six bones by hand.",
+      "text": "Let the fighter crouch. Click Hips, the lowest bone of the back. Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.\nPress G, then Z, type -0.15 and press Enter. Both feet go through the floor. To repair that, you would have to turn six bones by hand.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "sunk",
@@ -50,12 +50,12 @@
     },
     {
       "id": "s5",
-      "text": "You need a handle for the foot. Press Tab for Edit Mode and Numpad 1 for the front. No numpad? Choose View > Viewpoint > Front. Click Foot.L, on the right side of the picture.",
-      "key": "Tab, Numpad 1",
+      "text": "You need a handle for the foot. Press Tab for Edit Mode. Click Foot.L, the bone in the boot. The left foot lies in front of the right one here.\nThe name of the active bone is at the top left of the viewport. Does it say Foot.R? Then click once more.",
+      "key": "Tab",
       "model": "rest",
       "mode": "edit",
       "select": ["foot_l"],
-      "view": "front"
+      "view": "right"
     },
     {
       "id": "s6",
@@ -65,23 +65,25 @@
       "model": "copied",
       "mode": "edit",
       "select": ["foot_ik_l"],
-      "view": "front"
+      "view": "right"
     },
     {
       "id": "s7",
-      "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg.\nThen drag with the middle mouse button to see the foot from the side.",
+      "text": "Press Alt + P and choose Clear Parent, so that the handle does not hang on the leg.\nYou see no change, but now it is free.",
       "key": "Alt + P",
       "menu": "Armature > Parent > Clear",
       "model": "copied",
       "mode": "edit",
-      "select": ["foot_ik_l"]
+      "select": ["foot_ik_l"],
+      "view": "right"
     },
     {
       "id": "s8",
-      "text": "In the Properties editor, open the Bone tab:\n- Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click.\n- Turn off Deform, as with Look in lesson 6-04.",
+      "text": "In the Properties editor, open the Bone tab:\n- Under Transform, click the middle of the number beside Length, type 0.35 and press Enter. Now the handle is longer than the boot and easy to click.\n- Turn off Deform, as with Look in lesson 6-04.",
       "model": "control",
       "mode": "edit",
       "select": ["foot_ik_l"],
+      "view": "right",
       "panel": {
         "tab": "Bone",
         "point": true,
@@ -98,7 +100,7 @@
     },
     {
       "id": "s9",
-      "text": "The knee needs a handle too. Press Numpad 1 again. Click the ball at the left knee, on the right side of the picture.",
+      "text": "The knee needs a handle too. Move the mouse back over the fighter and press Numpad 1. Click the ball at the left knee, on the right side of the picture.",
       "key": "Numpad 1",
       "menu": "View > Viewpoint > Front",
       "model": "control",
@@ -159,7 +161,7 @@
     },
     {
       "id": "s14",
-      "text": "Press Ctrl + Tab and choose Pose Mode. Drag with the middle mouse button to see the leg a little from the front.",
+      "text": "Move the mouse back over the fighter. Press Ctrl + Tab and choose Pose Mode. Drag with the middle mouse button to see the leg a little from the front.",
       "key": "Ctrl + Tab",
       "model": "pole",
       "mode": "pose",
@@ -186,7 +188,7 @@
     },
     {
       "id": "s17",
-      "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg.\nThe body stands again. But now the knee bends to the back.",
+      "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0: every bone up to the hips takes part. Click the middle of the number, type 2 and press Enter, for the lower and the upper leg.\nThe body stands again. But now the knee bends to the back.",
       "model": "lifted",
       "mode": "pose",
       "select": ["lower_leg_l"],
@@ -206,7 +208,7 @@
     },
     {
       "id": "s18",
-      "text": "A leg has two ways to reach a point, and Blender took the wrong one. So you tell it where the knee is. In the same panel:\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\nPress Numpad 1: the knee has jumped to the side.",
+      "text": "A leg has two ways to reach a point, and Blender took the wrong one. So you tell it where the knee is. In the same panel:\n- Set Pole Target to Rig.\n- Set the Bone below it to Knee Pole.L.\nMove the mouse back over the fighter and press Numpad 1: the knee has jumped to the side.",
       "model": "side",
       "mode": "pose",
       "select": ["lower_leg_l"],
@@ -250,17 +252,17 @@
     },
     {
       "id": "s20",
-      "text": "Click Knee Pole.L, press G, move the mouse and click. The knee follows. Then press Alt + G to put the pole back.",
+      "text": "Press Numpad 1. Click Knee Pole.L, press G, move the mouse to the side and click. The knee follows. Then press Alt + G to put the pole back.",
       "key": "Alt + G",
       "menu": "Pose > Clear Transform > Location",
       "model": "poled",
       "mode": "pose",
       "select": ["knee_pole_l"],
-      "view": "right"
+      "view": "front"
     },
     {
       "id": "s21",
-      "text": "The foot still tips with the shin. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
+      "text": "The foot still tips with the shin. Press Numpad 3. Click Foot IK.L, hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. The sole is level now.\nTarget and Owner stay in World Space here, because both bones lie in the same direction.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "flat",
@@ -292,7 +294,7 @@
     },
     {
       "id": "s23",
-      "text": "Click Hips. Press G, then Z, type -0.15 and press Enter. The left foot stays where it is, and the knee bends by itself. The right foot goes through the floor as before. That is the whole difference.",
+      "text": "Press Numpad 1 and click Hips. Press Numpad 3. Press G, then Z, type -0.15 and press Enter. The left foot stays where it is, and the knee bends by itself. The right foot goes through the floor as before. That is the whole difference.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "crouch",
@@ -359,7 +361,7 @@
       "at": [-0.09, -0.0387, 0.3587],
       "models": ["rest", "copied", "control", "grown", "pole", "lifted", "side", "poled", "flat"],
       "faces": ["lower_leg_r"],
-      "how": "You need not do all this again. In Edit Mode, select the three bones of the left leg and the two handles. Choose Armature > Symmetrize. The right side gets the handles and the rules too.",
+      "how": "You need not do all this again. In Edit Mode, drag a box around the left leg with its two handles. Choose Armature > Symmetrize. The right side gets the handles and the rules too.",
       "step": "s18"
     },
     {
@@ -385,7 +387,7 @@
   "mistakes": [
     {
       "problem": "You click Foot.L and not the handle, or the other way round.",
-      "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. Or click its name in the Outliner."
+      "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. If you get the wrong bone, click again: Blender takes the next one."
     },
     {
       "problem": "After G, Y, -0.4, the pole still hangs on the knee and is 0.5 m long.",
@@ -401,7 +403,7 @@
     },
     {
       "problem": "After Symmetrize, the left leg has lost its rules.",
-      "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, by clicking them, and choose Symmetrize again. In the panel at the lower left, Direction +X to -X means from left to right."
+      "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, with a box around the left leg, and choose Symmetrize again."
     },
     {
       "problem": "The knee shakes or jumps in a pose.",
@@ -507,8 +509,8 @@
   ],
   "hints": [
     "The short way is Symmetrize. It copies bones and also their rules, and it changes .L into .R in all names. Select only the left side for it.",
-    "Go to Edit Mode. Click Upper Leg.L, then hold Shift and click Lower Leg.L, Foot.L, Foot IK.L and Knee Pole.L. Choose Armature > Symmetrize. Check in Pose Mode that both legs have their rules.",
-    "For the stance in the picture: Hips G, Z, -0.2. Foot IK.L G, Y, -0.28. Foot IK.R G, Y, 0.2. Spine R, X, 12. Upper Arm.L R, Z, -50 and Lower Arm.L R, Z, -60. Upper Arm.R R, Z, 40 and Lower Arm.R R, Z, 55."
+    "Go to Edit Mode and press Numpad 1. Drag a box around all of the left leg, from the ball at the hip to the tip of the handle below the boot. Then all five bones are selected. Choose Armature > Symmetrize. Check in Pose Mode that both legs have their rules.",
+    "For the stance in the picture: first press Alt + G on Hips, then G, Z, -0.2. Foot IK.L G, Y, -0.28. Foot IK.R G, Y, 0.2. Spine R, X, 12. Chest R, Z, 15. Upper Arm.L R, Z, -50 and Lower Arm.L R, Z, -60. Upper Arm.R R, Z, 40 and Lower Arm.R R, Z, 55."
   ],
   "cards": [
     {

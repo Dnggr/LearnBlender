@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the fire fighter of lesson 5-07 as one mesh.",
+      "text": "A mesh can't move by itself. It needs a skeleton, just like you. In Blender the skeleton is called an armature, and it is made of bones.\nIn a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. You get the fire fighter of lesson 5-07 as one mesh.",
       "model": "body",
       "mode": "object",
       "select": ["fighter"],
@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "Move the mouse over the 3D viewport and press Shift + C. The 3D cursor goes to the middle of the world. A new object always appears at the 3D cursor.",
+      "text": "Move the mouse over the 3D viewport and press Shift + C. The 3D cursor goes to the middle of the world. A new object always appears at the 3D cursor.\nNow the fighter looks small. Press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.",
       "key": "Shift + C",
       "menu": "View > Align View > Center Cursor and Frame All",
       "model": "body",
@@ -73,7 +73,7 @@
     },
     {
       "id": "s6",
-      "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport.\nA bone has a ball at each end: the thick end is the root, the thin end is the tip.",
+      "text": "Move the mouse back over the 3D viewport. Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport.\nA bone has a ball at each end: the thick end is the root, the thin end is the tip.",
       "key": "Tab, Numpad 1",
       "menu": "View > Viewpoint > Front",
       "model": "one",
@@ -160,9 +160,7 @@
     },
     {
       "id": "s14",
-      "text": "A bone bends the body only at its balls, so each ball must be in the middle of a joint.\nPress N and open the Item tab. Under Tail you see the place of the tip. Type 0.22 at X, 0 at Y and 1.42 at Z.",
-      "key": "N",
-      "menu": "View > Sidebar",
+      "text": "A bone bends the body only at its balls, so each must be in the middle of a joint.\nClick the Item tab in the sidebar. Under Tail is the place of the tip. Click the middle of the number beside X, type 0.22 and press Enter. In the same way, type 0 at Y and 1.42 at Z.",
       "model": "shoulder",
       "mode": "edit",
       "select": ["shoulder_l_tip"],
@@ -171,7 +169,7 @@
     },
     {
       "id": "s15",
-      "text": "The upper arm:\n- Press E, move the mouse to the elbow and click.\n- Press F2 and name the bone Upper Arm.L.\n- Under Tail, type 0.44, 0 and 1.24.",
+      "text": "The upper arm:\n- Move the mouse back over the fighter, because over a number E does something else.\n- Press E, move the mouse to the elbow and click.\n- Press F2 and name the bone Upper Arm.L.\n- Under Tail, type 0.44, 0 and 1.24.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "upper",
@@ -182,7 +180,7 @@
     },
     {
       "id": "s16",
-      "text": "The lower arm:\n- Press E, move the mouse to the wrist and click.\n- Press F2 and name the bone Lower Arm.L.\n- Under Tail, type 0.61, 0 and 1.1.",
+      "text": "The lower arm:\n- With the mouse over the fighter, press E, move it to the wrist and click.\n- Press F2 and name the bone Lower Arm.L.\n- Under Tail, type 0.61, 0 and 1.1.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "fore",
@@ -193,7 +191,7 @@
     },
     {
       "id": "s17",
-      "text": "The hand:\n- Press E, move the mouse to the end of the glove and click.\n- Press F2 and name the bone Hand.L.\n- Under Tail, type 0.75, 0 and 0.98.",
+      "text": "The hand:\n- With the mouse over the fighter, press E, move it to the end of the glove and click.\n- Press F2 and name the bone Hand.L.\n- Under Tail, type 0.75, 0 and 0.98.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "arm",
@@ -496,8 +494,8 @@
       "fix": "The names don't end in .L, or no bone was selected. The dot and the capital L are needed. Name the bones, press A and try again."
     },
     {
-      "problem": "Symmetrize makes bones named .R.001.",
-      "fix": "There were bones for the right side already. Press Ctrl + Z, delete the old bones of the right side and use Symmetrize again."
+      "problem": "You changed the left side, but Symmetrize brings its old shape back.",
+      "fix": "When both sides have bones, Blender copies the right side to the left. Open the Symmetrize panel at the bottom left of the viewport and choose +X to -X under Direction."
     },
     {
       "problem": "The whole bone moves, but you want to move one end.",
@@ -578,7 +576,7 @@
       "rule": "bones_mirrored",
       "label": "Both sides are mirror images",
       "rig": "Rig",
-      "hint": "Delete the bones of the right side. Press A and choose Symmetrize in the Armature menu. The armature must be in the middle: in Object Mode, press Alt + G and Alt + R."
+      "hint": "In Edit Mode, delete the bones of the right side. Press A and choose Symmetrize in the Armature menu. The armature must be in the middle: in Object Mode, press Alt + G and Alt + R."
     },
     {
       "rule": "bones_inside",

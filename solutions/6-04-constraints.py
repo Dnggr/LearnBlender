@@ -169,7 +169,7 @@ def by_hand(lesson):
     knee.owner_space = "LOCAL"
     walk.step("choose Limit Rotation", "Owner to Local Space")
     knee.use_limit_x, knee.min_x, knee.max_x, knee.use_transform_limit = True, *map(math.radians, KNEE), True
-    walk.step(f"Min {KNEE[0]} and Max {KNEE[1]}", "Affect Transform")
+    walk.step(f"Min at {KNEE[0]}", f"beside Max, type {KNEE[1]} ", "Affect Transform")
     turn(75)
     turn(-100)
     turn(75)

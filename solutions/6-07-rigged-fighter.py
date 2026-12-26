@@ -252,7 +252,7 @@ def by_hand(lesson):
     bones.click_bone(rig, "Foot.L")
     walk.step("Weight Paint", "click Head", "click Foot.L")
     bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
-    bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode="BONE_DEFORM", lock_active=False)
     walk.step("Limit Total", "Normalize All")
     bones.tab("OBJECT")
     bones.click(rig)
