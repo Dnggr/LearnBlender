@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blenderToThree, hotspotsForModel, modelForStep, nearestHotspot, type Vec3 } from "./hotspots";
-import { getLesson, LESSONS, type Hotspot, type Lesson } from "./lessons";
+import { getLesson, LESSONS } from "./allLessons";
+import type { Hotspot, Lesson } from "./lessons";
 import { buildTimeline } from "./timeline";
 
 const spot = (id: string, at: Vec3): Hotspot => ({ id, label: id, at, how: "" });

@@ -16,18 +16,42 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The lamps are weak here, so you can see the glow. The 3D model on this page leaves the backdrop out.",
+      "text": "Make a new file, press A and then Delete. Load the starter file. You get the brazier with glowing embers, a backdrop, a camera and three lamps. The 3D model on this page leaves the backdrop out.",
       "key": "N",
-      "menu": "World tab > Surface > Strength",
+      "menu": "View > Sidebar",
       "model": "start",
       "mode": "object"
+    },
+    {
+      "id": "s1b",
+      "text": "In the World tab, the red globe, set Strength to 0. The lamps are weak here, so you can see the glow.",
+      "menu": "World tab > Surface > Strength",
+      "model": "start",
+      "mode": "object",
+      "panel": {
+        "tab": "World",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Strength", "number": "0.000", "point": true }
+        ]
+      }
     },
     {
       "id": "s2",
       "text": "In the Output tab, the printer, set Resolution X and Y to 1080. That makes a square picture.",
       "menu": "Output tab > Format > Resolution",
       "model": "start",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Output",
+        "rows": [
+          { "header": "Format" },
+          { "label": "Resolution X", "number": "1080 px", "point": true },
+          { "label": "Y", "number": "1080 px", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s3",
@@ -50,6 +74,14 @@
       "render": {
         "file": "eevee.webp",
         "label": "The embers glow, but the inside of the bowl around them is dark"
+      },
+      "panel": {
+        "tab": "Render",
+        "point": true,
+        "rows": [
+          { "label": "Render Engine", "menu": "EEVEE" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -61,17 +93,39 @@
       "render": {
         "file": "noise.webp",
         "label": "The inside of the bowl is orange now, but grain covers the whole picture"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "label": "Render Engine", "menu": "Cycles", "point": true },
+          { "label": "Device", "menu": "CPU" },
+          { "more": true }
+        ]
       }
     },
     {
       "id": "s6",
-      "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096 samples, and that can take very long. In the Render tab, open Sampling and then Render. Set Max Samples to 128.",
+      "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096 samples for a render, and that can take very long. In the Render tab, find the part Render under Sampling. Set Max Samples to 128. The view does not change: this number only counts when you render with F12.",
       "menu": "Render tab > Sampling > Render > Max Samples",
       "model": "start",
       "mode": "object",
       "render": {
         "file": "samples.webp",
-        "label": "Much less grain. Only the dark parts still have some"
+        "label": "A render with 128 samples has much less grain. Only the dark parts still have some"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Sampling" },
+          { "header": "Viewport", "inside": true },
+          { "more": true },
+          { "header": "Render", "inside": true },
+          { "more": true },
+          { "label": "Max Samples", "number": "128", "point": true },
+          { "more": true },
+          { "header": "Denoise", "inside": true, "closed": true, "tick": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -83,11 +137,25 @@
       "render": {
         "file": "cycles.webp",
         "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Sampling" },
+          { "header": "Viewport", "inside": true },
+          { "more": true },
+          { "header": "Render", "inside": true },
+          { "more": true },
+          { "label": "Max Samples", "number": "128" },
+          { "more": true },
+          { "header": "Denoise", "inside": true, "closed": true, "tick": true, "point": true },
+          { "more": true }
+        ]
       }
     },
     {
       "id": "s8",
-      "text": "Render the picture. Cycles needs some seconds or minutes. The top of the window shows how many samples are done. Press Esc if you want to stop.",
+      "text": "Render the picture. Cycles needs some seconds or minutes. The top of the window shows how many samples are done. Press Esc if you want to stop. When it is done, press Esc to close the window.",
       "key": "F12",
       "menu": "Render > Render Image",
       "model": "start",
@@ -99,13 +167,43 @@
     },
     {
       "id": "s9",
-      "text": "Is it slow? Your graphics card is many times faster than your processor. Choose Edit > Preferences and click System. At the top, under Cycles Render Devices, click the kind that you have: OptiX for NVIDIA, HIP for AMD, oneAPI for Intel. Tick your card and close the window. Then choose GPU Compute beside Device in the Render tab. If your card is not in the list, stay with CPU. It gives the same picture.",
+      "text": "Is it slow? Your graphics card is many times faster than your processor. Choose Edit > Preferences and click System.",
       "menu": "Edit > Preferences > System",
       "model": "start",
       "mode": "object",
       "render": {
         "file": "cycles.webp",
         "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      }
+    },
+    {
+      "id": "s9b",
+      "text": "At the top, under Cycles Render Devices, click the kind that you have: OptiX for NVIDIA, HIP for AMD, oneAPI for Intel, Metal for a Mac. Tick your card and close the window. If your card is not there, choose None.",
+      "menu": "Preferences > System > Cycles Render Devices",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "cycles.webp",
+        "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      }
+    },
+    {
+      "id": "s9c",
+      "text": "In the Render tab, choose GPU Compute beside Device. No card? Leave it at CPU. It is slower and gives the same picture.",
+      "menu": "Render tab > Device",
+      "model": "start",
+      "mode": "object",
+      "render": {
+        "file": "cycles.webp",
+        "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "label": "Render Engine", "menu": "Cycles" },
+          { "label": "Device", "menu": "GPU Compute", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -117,6 +215,14 @@
       "render": {
         "file": "raytracing.webp",
         "label": "EEVEE with raytracing: a weak orange light around the embers"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "label": "Render Engine", "menu": "EEVEE", "point": true },
+          { "more": true },
+          { "header": "Raytracing", "closed": true, "tick": true, "point": true }
+        ]
       }
     },
     {
@@ -128,6 +234,13 @@
       "render": {
         "file": "cycles.webp",
         "label": "The same brazier. The embers light the inside of the bowl orange, and the picture is clean"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "label": "Render Engine", "menu": "Cycles", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -141,12 +254,21 @@
       "id": "s13",
       "text": "Now the background is black. In the Render tab, open Film and tick Transparent. Press F12. Small grey squares show where the picture is empty. In a shop or a game, you see the page behind it there.",
       "key": "F12",
-      "menu": "Render tab > Film > Transparent",
+      "menu": "Render > Render Image",
       "model": "start",
       "mode": "object",
       "render": {
         "file": "transparent.webp",
         "label": "The brazier alone, without floor and wall. The rest of the picture is empty"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Film" },
+          { "more": true },
+          { "header": "Transparent", "inside": true, "tick": true, "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -198,7 +320,7 @@
   "mistakes": [
     {
       "problem": "The render takes forever.",
-      "fix": "Press Esc. Look at Max Samples in the Render tab, under Sampling > Render. It is 4096 in a new file. Set it to 128. If it is still slow, use your graphics card: see step 9."
+      "fix": "Press Esc. Look at Max Samples in the Render tab, under Sampling > Render. It is 4096 in a new file. Set it to 128. If it is still slow, use your graphics card, as this lesson shows after the first render."
     },
     {
       "problem": "The picture has grain or blurry spots.",
@@ -297,7 +419,7 @@
   "hints": [
     "Every setting is in one of three tabs of the Properties editor: Render, Output or Object. Go through the steps again and stop at each one that the shop needs.",
     "Render tab: the engine, the samples, Denoise and Transparent. Output tab: the size. Object tab: click Backdrop first, then look under Visibility. The light: click Key and look in the Data tab. Save the Blender file before the picture, so you know which folder to use.",
-    "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Under Film, tick Transparent. In the Output tab, set Resolution X and Y to 1200. Click Backdrop, and in the Object tab under Visibility take the tick away from Renders. Click Key, and in the Data tab set the Power of Key to 150 W. Press Ctrl + S and save the file. Press F12 and wait. In the window with the render, press Shift + Alt + S, go to the same folder and click Save As Image."
+    "Make a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Under Film, tick Transparent. In the Output tab, set Resolution X and Y to 1200. Click Backdrop, and in the Object tab under Visibility take the tick away from Renders. Click Key, and in the Data tab set the Power of Key to 150 W. Press Ctrl + S and save the file. Press F12 and wait. In the window with the render, press Shift + Alt + S, go to the same folder and click Save As Image."
   ],
   "cards": [
     {

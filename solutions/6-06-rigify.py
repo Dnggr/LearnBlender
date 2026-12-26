@@ -13,6 +13,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bones as hand  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import rigging  # noqa: E402
@@ -36,11 +37,12 @@ CONTROLS = ["root", "torso", "hips", "chest", "neck", "head", *(f"{name}.{side}"
 GRIP = Matrix.Translation((-0.68, 0, 1.04))
 
 
-def scene(meta=True, fit=True, generate=True, bound=True, sword=False, moves=(), turns=()):
+def scene(meta=True, fit=True, generate=True, hidden=True, bound=True, sword=False, moves=(), turns=()):
     addon_utils.enable("rigify", default_set=True)
     body = rigging.add_body()
     blade = rigging.add_sword()
     blade.matrix_world = Matrix.Translation((-0.7, 0, 0.022)) @ Matrix.Rotation(math.radians(90), 4, "X")
+    """`fit` is how many bones of FIT are in their place: all, a number of them, or False, and then the extra bones are still there."""
     if not meta:
         return None
     bpy.ops.object.select_all(action="DESELECT")
@@ -48,11 +50,11 @@ def scene(meta=True, fit=True, generate=True, bound=True, sword=False, moves=(),
     bpy.ops.object.armature_basic_human_metarig_add()
     rig = bpy.context.object
     rig.show_in_front = True
-    if fit:
+    if fit is not False:
         with rigging.editing(rig) as bones:
             for name in EXTRA:
                 bones.remove(bones[name])
-            for name, ends in FIT.items():
+            for name, ends in list(FIT.items())[: None if fit is True else fit]:
                 for flip, letter in ((1, ".L"), (-1, ".R")):
                     if letter == ".R" and not name.endswith(".L"):
                         continue
@@ -64,7 +66,7 @@ def scene(meta=True, fit=True, generate=True, bound=True, sword=False, moves=(),
         facts.click(rig)
         if bpy.ops.pose.rigify_generate() != {"FINISHED"}:
             common.fail("Rigify made no rig")
-        rig.hide_set(True)
+        rig.hide_set(hidden)
         rig = bpy.data.objects[RIG]
         if bound:
             rigging.bind(body, rig)
@@ -80,15 +82,21 @@ def scene(meta=True, fit=True, generate=True, bound=True, sword=False, moves=(),
     return rig
 
 
-STEP = [("foot_ik.L", (0.02, -0.3, 0.16))]
-CROUCH = [*STEP, ("torso", (0, -0.05, -0.14))]
-WAVE = [*CROUCH, ("hand_ik.L", (-0.05, -0.25, 0.6))]
+LIFT = [("foot_ik.L", (0, 0, 0.16))]
+STEP = [("foot_ik.L", (0, -0.3, 0.16))]
+CROUCH = [*STEP, ("torso", (0, 0, -0.14))]
+WAVE = [*CROUCH, ("hand_ik.L", (0, 0, 0.45))]
+# The shapes of the meta-rig on its way into the body, and the last bone that is right in each.
+FITTED = {"clean": None, "low": "spine", "back": "spine.003", "neck": "spine.004", "head": "spine.006", "shoulder": "shoulder.L", "upper": "upper_arm.L", "arm": "hand.L", "thigh": "thigh.L", "shin": "shin.L", "toe": "toe.L"}
 POSE = {"moves": [("torso", (0, 0.02, -0.16)), ("foot_ik.L", (0.06, -0.3, 0)), ("foot_ik.R", (-0.06, 0.22, 0)), ("hand_ik.R", (0.05, -0.12, 0.62)), ("hand_ik.L", (-0.22, -0.4, 0.16))], "turns": [("chest", "Z", 14), ("head", "Z", -10), ("hand_ik.R", "X", -25)]}
 STAGES = {
     "body": lambda: scene(meta=False),
     "meta": lambda: scene(fit=False, generate=False),
+    **{shape: (lambda last=last: scene(fit=[None, *FIT].index(last), generate=False)) for shape, last in FITTED.items()},
     "fit": lambda: scene(generate=False),
+    "both": lambda: scene(hidden=False, bound=False),
     "rig": scene,
+    "lift": lambda: scene(moves=LIFT),
     "step": lambda: scene(moves=STEP),
     "crouch": lambda: scene(moves=CROUCH),
     "wave": lambda: scene(moves=WAVE),
@@ -151,6 +159,83 @@ def prove_checks(lesson):
     return proofs
 
 
+def by_hand(lesson):
+    """The steps on the starter file."""
+    walk = hand.Walk(lesson, STAGES, {"fighter": "Fighter", "sword": "Sword"}, rig=RIG, roots=LOOSE, controls=CONTROLS)
+    facts.load_starter(lesson)
+    addon_utils.enable("rigify", default_set=True)
+    body = bpy.data.objects["Fighter"]
+    walk.step()
+    walk.step()
+    bpy.ops.object.armature_basic_human_metarig_add()
+    meta = bpy.context.object
+    walk.step("Armature > Basic > Basic Human")
+    meta.show_in_front = meta.data.show_names = True
+    walk.step("In Front", "Names")
+    hand.tab("EDIT")
+    walk.step()
+    hand.click_bone(meta, *EXTRA)
+    walk.step(*EXTRA)
+    bpy.ops.armature.delete()
+    walk.step()
+    meta.data.use_mirror_x = True
+    walk.step()
+
+    def place(*names):
+        """A click on each bone, and its numbers in the Item tab. What was typed must be in the text."""
+        words = []
+        for name in names:
+            hand.click_bone(meta, name)
+            root, tip = FIT[name]
+            hand.type_ends(meta, head=root, tail=tip)
+            words += [name, *(hand.said(end) for end in (root, tip) if end)]
+        walk.step(*words)
+
+    for names in (["spine"], ["spine.001", "spine.002", "spine.003"], ["spine.004"], ["spine.005", "spine.006"], ["shoulder.L"], ["upper_arm.L"], ["forearm.L", "hand.L"], ["thigh.L"], ["shin.L"], ["foot.L", "toe.L"], ["heel.02.L"]):
+        place(*names)
+    hand.tab("OBJECT")
+    walk.step("Rigify")
+    if bpy.ops.pose.rigify_generate() != {"FINISHED"}:
+        common.fail("Rigify made no rig")
+    rig = bpy.data.objects[RIG]
+    walk.step("Press Generate Rig", "with the name rig")
+    facts.click(meta)
+    meta.hide_set(True)
+    walk.step("metarig")
+    facts.click(rig)
+    rig.show_in_front = True
+    walk.step("In Front")
+    hand.tab("POSE")
+    for layer in rig.data.collections_all:
+        if layer.rigify_ui_title in ("(FK)", "(Tweak)"):
+            layer.is_visible = False
+    seen = {bone.name for bone in rig.pose.bones if any(layer.is_visible for layer in bone.bone.collections)}
+    if set(CONTROLS) - seen:
+        common.fail(f"with (FK) and (Tweak) off, these controls are hidden: {set(CONTROLS) - seen}")
+    walk.step("(FK)", "(Tweak)")
+    hand.tab("OBJECT")
+    facts.click(body)
+    hand.add_with_shift(rig)
+    walk.step()
+    bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+    walk.step("With Automatic Weights")
+    facts.click(rig)
+    hand.tab("POSE")
+    hand.pick_pose(rig, "foot_ik.L")
+    walk.step("foot_ik.L")
+    hand.grab("Z", 0.16)
+    walk.step("then Z, type 0.16")
+    hand.grab("Y", -0.3)
+    walk.step("then Y, type -0.3")
+    hand.pick_pose(rig, "torso")
+    hand.grab("Z", -0.14)
+    walk.step("torso", "then Z, type -0.14")
+    hand.pick_pose(rig, "hand_ik.L")
+    hand.grab("Z", 0.45)
+    walk.step("hand_ik.L", "then Z, type 0.45")
+    return [walk.end(), f"controls that (FK) and (Tweak) leave: {len(seen)}, and the page draws {len(CONTROLS)} of them: not " + ", ".join(sorted(seen - set(CONTROLS)))]
+
+
 def prove_facts(_lesson):
     common.reset_scene()
     addon_utils.enable("rigify", default_set=True)
@@ -171,4 +256,4 @@ def prove_facts(_lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *by_hand(lesson), *prove_facts(lesson)], {}, limits=(1_100_000, 0), near=0.02)

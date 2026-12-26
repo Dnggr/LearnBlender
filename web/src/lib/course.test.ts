@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countPassed, groupByLevel, LEVELS, nextLesson } from "./course";
-import { LESSONS } from "./lessons";
+import { LESSONS } from "./allLessons";
 
 const lesson = (level: number, order: number) => ({ id: `${level}-${order}`, level, order });
 const ids = (lessons: { id: string }[]) => lessons.map((l) => l.id);

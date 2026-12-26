@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getLesson } from "./lessons";
+import { getLesson } from "./allLessons";
 import { adviceFor, decodeResult, judgeResult, type ResultPayload } from "./result";
 
 // Only web/ is guaranteed to be there when the site is deployed.

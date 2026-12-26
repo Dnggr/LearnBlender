@@ -17,131 +17,209 @@
       "menu": "View > Sidebar",
       "model": "clay",
       "mode": "object",
-      "select": ["arm_sculpt", "leg_sculpt"],
-      "active": "arm_sculpt"
+      "active": "arm_sculpt",
+      "select": ["arm_sculpt", "leg_sculpt"]
     },
     {
       "id": "s2",
-      "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. Open the panel Add Circle at the bottom left. Set Vertices to 8, Radius to 0.11 and Location Z to 0.7. Press F2 and name it Arm. Eight points are enough for an arm in a game.",
+      "text": "In Object Mode, press Shift + A, then choose Mesh and Circle. The panel Add Circle appears at the bottom left. Click its name if it is closed. Set Vertices to 8, Radius to 0.11 and Location Z to 0.7. Eight points are enough for an arm in a game.",
       "key": "Shift + A",
       "menu": "Add > Mesh > Circle",
       "model": "circle",
       "mode": "object",
-      "select": ["arm_mesh"],
       "active": "arm_mesh",
+      "select": ["arm_mesh"],
       "closeup": ["arm_clay"]
     },
     {
       "id": "s3",
-      "text": "Click the wrench in the Properties editor, then Add Modifier, Deform and Shrinkwrap. Click the field Target and choose ArmSculpt. Set Snap Mode to Above Surface and Offset to 0.012 m. The circle jumps onto the arm and stays just above it. From now on, each new point does the same by itself.",
-      "menu": "Add Modifier > Deform > Shrinkwrap",
-      "model": "snug",
+      "text": "Press F2, type Arm and press Enter.",
+      "key": "F2",
+      "model": "circle",
       "mode": "object",
-      "select": ["arm_mesh"],
       "active": "arm_mesh",
-      "closeup": ["arm_clay"],
-      "panel": {
-        "tab": "Modifiers",
-        "point": true,
-        "rows": [
-          { "button": "Add Modifier", "point": true },
-          { "header": "Shrinkwrap" },
-          { "more": true },
-          { "label": "Snap Mode", "menu": "Above Surface", "point": true },
-          { "label": "Target", "object": "ArmSculpt", "point": true },
-          { "label": "Offset", "number": "0.012 m", "point": true },
-          { "more": true }
-        ]
-      }
+      "select": ["arm_mesh"],
+      "closeup": ["arm_clay"]
     },
     {
       "id": "s4",
-      "text": "Press Tab for Edit Mode and A to select the circle. In the top row of the Shrinkwrap panel, click the On Cage button, a triangle with three points. Now you see and click the points where they really lie. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. Each has four corners.",
-      "key": "E",
+      "text": "Click the wrench in the Properties editor, then Add Modifier, Deform and Shrinkwrap. Nothing changes yet, because the modifier doesn't know what to stick to.",
+      "menu": "Add Modifier > Deform > Shrinkwrap",
+      "model": "circle",
+      "mode": "object",
+      "active": "arm_mesh",
+      "select": ["arm_mesh"],
+      "closeup": ["arm_clay"],
+      "panel": {"tab": "Modifiers", "point": true, "rows": [{"button": "Add Modifier", "point": true}, {"header": "Shrinkwrap"}, {"more": true}, {"label": "Snap Mode", "menu": "On Surface"}, {"label": "Target", "object": ""}, {"label": "Offset", "number": "0 m"}, {"more": true}]}
+    },
+    {
+      "id": "s5",
+      "text": "Click the field Target and choose ArmSculpt. The circle jumps onto the arm. From now on, each new point does the same by itself.",
+      "model": "pulled",
+      "mode": "object",
+      "active": "arm_mesh",
+      "select": ["arm_mesh"],
+      "closeup": ["arm_clay"],
+      "panel": {"tab": "Modifiers", "rows": [{"header": "Shrinkwrap"}, {"more": true}, {"label": "Snap Mode", "menu": "On Surface"}, {"label": "Target", "object": "ArmSculpt", "point": true}, {"label": "Offset", "number": "0 m"}, {"more": true}]}
+    },
+    {
+      "id": "s6",
+      "text": "Set Snap Mode to Above Surface and Offset to 0.012 m. Now the circle stays just above the arm, so the clay does not hide it.",
+      "model": "snug",
+      "mode": "object",
+      "active": "arm_mesh",
+      "select": ["arm_mesh"],
+      "closeup": ["arm_clay"],
+      "panel": {"tab": "Modifiers", "rows": [{"header": "Shrinkwrap"}, {"more": true}, {"label": "Snap Mode", "menu": "Above Surface", "point": true}, {"label": "Target", "object": "ArmSculpt"}, {"label": "Offset", "number": "0.012 m", "point": true}, {"more": true}]}
+    },
+    {
+      "id": "s7",
+      "text": "Press Tab for Edit Mode. Press 1 for vertex select, then A to select the circle. In face select, the next steps would make no faces.",
+      "key": "Tab, 1, A",
+      "model": "snug",
+      "mode": "edit",
+      "active": "arm_mesh",
+      "selectMode": "vertex",
+      "select": ["ring_1"],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s8",
+      "text": "In the top row of the Shrinkwrap panel, click the On Cage button, a triangle with three points. Now you see and click the points where they really lie.",
+      "model": "snug",
+      "mode": "edit",
+      "active": "arm_mesh",
+      "selectMode": "vertex",
+      "select": ["ring_1"],
+      "closeup": ["arm_clay"],
+      "panel": {"tab": "Modifiers", "rows": [{"header": "Shrinkwrap", "point": "cage"}, {"more": true}, {"label": "Snap Mode", "menu": "Above Surface"}, {"label": "Target", "object": "ArmSculpt"}, {"label": "Offset", "number": "0.012 m"}, {"more": true}]}
+    },
+    {
+      "id": "s9",
+      "text": "Move the mouse over the viewport. Press E, then Z, type -0.12 and press Enter. A band of eight faces lies on the arm. Each has four corners. The new ring at its lower end is selected.",
+      "key": "E, Z",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "two",
       "mode": "edit",
       "active": "arm_mesh",
-      "selectMode": "face",
-      "select": ["top"],
-      "closeup": ["arm_clay"],
-      "panel": {
-        "tab": "Modifiers",
-        "rows": [
-          { "header": "Shrinkwrap", "point": "cage" },
-          { "more": true },
-          { "label": "Snap Mode", "menu": "Above Surface" },
-          { "label": "Target", "object": "ArmSculpt" },
-          { "label": "Offset", "number": "0.012 m" },
-          { "more": true }
-        ]
-      }
+      "selectMode": "vertex",
+      "select": ["ring_2"],
+      "closeup": ["arm_clay"]
     },
     {
-      "id": "s5",
-      "text": "Press E, then Z, type -0.13 and press Enter. The arm is thinner here, so press S and type 0.8. The modifier does the exact fit. You only have to be near. Where nothing bends, long faces are fine.",
-      "key": "E, S",
+      "id": "s10",
+      "text": "Press E, then Z, type -0.13 and press Enter. The arm is thinner here, so press S, type 0.8 and press Enter. The modifier does the exact fit. You only have to be near. Where nothing bends, long faces are fine.",
+      "key": "E, Z, S",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "three",
       "mode": "edit",
       "active": "arm_mesh",
-      "selectMode": "face",
-      "select": ["upper"],
+      "selectMode": "vertex",
+      "select": ["ring_3"],
       "closeup": ["arm_clay"]
     },
     {
-      "id": "s6",
-      "text": "Now the elbow. Here the arm bends, so it needs three rings close together: one above, one on it and one below. Press E, then Z, type -0.05, and press Enter. Do E, Z and -0.03 two times more. With only one ring, the elbow would get flat like a bent straw.",
-      "key": "E",
+      "id": "s11",
+      "text": "Now the elbow. Here the arm bends, so it needs three rings close together: one above, one on it and one below. Press E, then Z, type -0.05 and press Enter. That is the first one.",
+      "key": "E, Z",
+      "menu": "Mesh > Extrude > Extrude Edges",
+      "model": "above",
+      "mode": "edit",
+      "active": "arm_mesh",
+      "selectMode": "vertex",
+      "select": ["ring_4"],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s12",
+      "text": "Press E, then Z, type -0.03 and press Enter. Press E, then Z, type -0.03 and press Enter once more. With only one ring, the elbow would get flat like a bent straw.",
+      "key": "E, Z",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "elbow",
       "mode": "edit",
       "active": "arm_mesh",
-      "selectMode": "face",
-      "select": ["above", "elbow_a", "elbow_b"],
+      "selectMode": "vertex",
+      "select": ["ring_6"],
       "closeup": ["arm_clay"]
     },
     {
-      "id": "s7",
-      "text": "Go on to the hand. Press E, then Z, type -0.1 for the thick part of the lower arm. Press E, then Z, type -0.14 for the wrist, and scale it with S. The arm is ready: 56 faces in place of more than a thousand.",
-      "key": "E",
+      "id": "s13",
+      "text": "Go on to the hand. Press E, then Z, type -0.1 and press Enter. This is the thick part of the lower arm.",
+      "key": "E, Z",
+      "menu": "Mesh > Extrude > Extrude Edges",
+      "model": "lower_arm",
+      "mode": "edit",
+      "active": "arm_mesh",
+      "selectMode": "vertex",
+      "select": ["ring_7"],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s14",
+      "text": "Press E, then Z, type -0.14 and press Enter. Press S, type 0.6 and press Enter. This is the wrist. The arm is ready: 56 faces in place of more than a thousand.",
+      "key": "E, Z, S",
       "menu": "Mesh > Extrude > Extrude Edges",
       "model": "arm",
       "mode": "edit",
       "active": "arm_mesh",
-      "selectMode": "face",
-      "select": ["lower", "wrist"],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+      "selectMode": "vertex",
+      "select": ["ring_8"],
+      "closeup": ["arm_clay"]
     },
     {
-      "id": "s8",
-      "text": "Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm, because only the points must fit. If a point sits wrong, press G twice and slide it along its edge. The faces must point outward: press A, then Shift + N.",
-      "key": "G, G, Shift + N",
+      "id": "s15",
+      "text": "Press Alt + A to select nothing. Turn the view and look for bad places. A ring must lie across the arm, like a bracelet. Clay that looks through the middle of a long face does no harm, because only the points must fit.",
+      "key": "Alt + A",
+      "model": "arm",
+      "mode": "edit",
+      "active": "arm_mesh",
+      "selectMode": "vertex",
+      "select": [],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s16",
+      "text": "Does a point sit wrong? Click it. Press G twice, move the mouse and click. The point slides along its edge. If all points are fine, go on.",
+      "key": "G, G",
+      "model": "arm",
+      "mode": "edit",
+      "active": "arm_mesh",
+      "selectMode": "vertex",
+      "select": [],
+      "closeup": ["arm_clay"]
+    },
+    {
+      "id": "s17",
+      "text": "The faces must point outward. Press A to select all, then Shift + N.",
+      "key": "A, Shift + N",
       "menu": "Mesh > Normals > Recalculate Outside",
       "model": "arm",
       "mode": "edit",
       "active": "arm_mesh",
-      "selectMode": "face",
-      "select": [],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+      "selectMode": "vertex",
+      "select": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"],
+      "closeup": ["arm_clay"]
     },
     {
-      "id": "s9",
-      "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it needs the sculpt no more. Click ArmSculpt and press H to hide it.",
-      "key": "Tab, H",
+      "id": "s18",
+      "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it needs the sculpt no more.",
+      "key": "Tab",
       "menu": "Shrinkwrap panel > Apply",
+      "model": "arm",
+      "mode": "object",
+      "active": "arm_mesh",
+      "select": ["arm_mesh"],
+      "closeup": ["arm_clay"],
+      "panel": {"tab": "Modifiers", "before": true, "rows": [{"header": "Shrinkwrap", "point": "menu"}, {"more": true}]}
+    },
+    {
+      "id": "s19",
+      "text": "Click ArmSculpt and press H to hide it.",
+      "key": "H",
       "model": "alone",
       "mode": "object",
       "select": [],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"],
-      "panel": {
-        "tab": "Modifiers",
-        "before": true,
-        "rows": [
-          { "header": "Shrinkwrap", "point": "menu" },
-          { "more": true }
-        ]
-      }
+      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
     }
   ],
   "hotspots": [
@@ -149,7 +227,7 @@
       "id": "sculpt",
       "label": "The sculpt",
       "at": [0.5, -0.1143, 0.66],
-      "models": ["clay", "circle", "snug", "two", "three", "elbow", "arm", "alone"],
+      "models": ["clay", "circle", "pulled", "snug", "two", "three", "above", "elbow", "lower_arm", "arm", "alone"],
       "faces": ["leg_clay"],
       "how": "The sculpt stays under the light mesh as a model to copy from. In a studio it also gives the small details: they are baked into a picture, as you did in lesson 3-06."
     },
@@ -157,7 +235,7 @@
       "id": "band",
       "label": "Band",
       "at": [0.0, -0.0938, 0.6408],
-      "models": ["two", "three", "elbow", "arm", "alone"],
+      "models": ["two", "three", "above", "elbow", "lower_arm", "arm", "alone"],
       "faces": ["top"],
       "make": [
         {
@@ -176,26 +254,26 @@
           "closeup": ["arm_clay"]
         },
         {
-          "text": "Extrude it down.",
+          "text": "In vertex select, extrude it down.",
           "keys": ["E"],
           "model": "two",
           "mode": "edit",
           "active": "arm_mesh",
-          "selectMode": "face",
-          "select": ["top"],
+          "selectMode": "vertex",
+          "select": ["ring_2"],
           "closeup": ["arm_clay"],
           "main": true
         }
       ],
       "how": "Shrinkwrap moves each point to the nearest place on the sculpt. So you think only about where the rings go, and never about how thick the arm is.",
       "key": "E",
-      "step": "s4"
+      "step": "s9"
     },
     {
       "id": "elbow",
       "label": "Elbow",
       "at": [0.0, -0.0566, 0.3861],
-      "models": ["elbow", "arm", "alone"],
+      "models": ["elbow", "lower_arm", "arm", "alone"],
       "faces": ["elbow_a", "elbow_b"],
       "make": [
         {
@@ -204,8 +282,8 @@
           "model": "three",
           "mode": "edit",
           "active": "arm_mesh",
-          "selectMode": "face",
-          "select": ["upper"],
+          "selectMode": "vertex",
+          "select": ["ring_3"],
           "closeup": ["arm_clay"]
         },
         {
@@ -213,15 +291,15 @@
           "keys": ["E"],
           "model": "elbow",
           "mode": "edit",
-          "selectMode": "face",
-          "select": ["above", "elbow_a", "elbow_b"],
+          "selectMode": "vertex",
+          "select": ["ring_6"],
           "closeup": ["arm_clay"],
           "main": true
         }
       ],
       "how": "When the arm bends, the outer side gets longer and the inner side gets shorter. Three rings share that work, so the elbow stays round. Knees, fingers and shoulders need the same.",
       "key": "E",
-      "step": "s6"
+      "step": "s11"
     }
   ],
   "mistakes": [
@@ -232,6 +310,10 @@
     {
       "problem": "Parts of the light mesh are hidden inside the sculpt.",
       "fix": "Set Snap Mode to Above Surface and make Offset a little larger. In the middle of a large face it can still go in. Add a ring there, or leave it: only the points must fit."
+    },
+    {
+      "problem": "E makes only lines or nothing at all, and no faces.",
+      "fix": "You are in face select, or the ring is not selected. Press Ctrl + Z. Press 1 for vertex select, select the lowest ring with Alt + Click, and press E again."
     },
     {
       "problem": "In Edit Mode, the points float beside the faces.",
@@ -310,7 +392,7 @@
   "hints": [
     "It is the same work as on the arm, only at another place. The leg is half a meter to the right, and it begins at a height of 0.86 m.",
     "Add the circle with Location X 0.5 and Location Z 0.84, 8 vertices and a radius of 0.13. Give it the Shrinkwrap modifier with LegSculpt as Target. Then extrude down with E and Z, and think about where the knee is.",
-    "Circle: Vertices 8, Radius 0.13, Location X 0.5, Location Z 0.84. Name it Leg. Shrinkwrap: Target LegSculpt, Snap Mode Above Surface, Offset 0.012 m. Tab, A, and then these, each with E and Z: -0.16, -0.14, -0.05, -0.035, -0.035, -0.12, -0.18. After the first two, press S and type 0.8. After the last one, press S and type 0.6. Then press A and Shift + N."
+    "Circle: Vertices 8, Radius 0.13, Location X 0.5, Location Z 0.84. Name it Leg. Shrinkwrap: Target LegSculpt, Snap Mode Above Surface, Offset 0.012 m. Tab, 1, A, and then these, each with E and Z: -0.16, -0.14, -0.05, -0.035, -0.035, -0.12, -0.18. After the first two, press S and type 0.8. After the last one, press S and type 0.6. Then press A and Shift + N."
   ],
   "cards": [
     {

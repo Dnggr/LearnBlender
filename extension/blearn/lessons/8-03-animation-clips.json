@@ -85,7 +85,19 @@
       "id": "s9",
       "text": "Open the tab Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Leave Root node at None, because your clips walk on the spot. Click Apply.",
       "model": "guard",
-      "mode": "unity"
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter Import Settings",
+        "rows": [
+          { "buttons": ["Model", "Rig", "Animation", "Materials"], "on": ["Rig"], "point": "Rig" },
+          { "label": "Animation Type", "menu": "Generic", "point": true },
+          { "label": "Avatar Definition", "menu": "Create From This Model", "point": true },
+          { "label": "Root node", "menu": "None" },
+          { "more": true },
+          { "buttons": ["Revert", "Apply"], "on": [], "point": "Apply" }
+        ]
+      }
     },
     {
       "id": "s10",
@@ -93,7 +105,22 @@
       "model": "stride",
       "mode": "unity",
       "view": "right",
-      "clip": "walk"
+      "clip": "walk",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter Import Settings",
+        "rows": [
+          { "buttons": ["Model", "Rig", "Animation", "Materials"], "on": ["Animation"], "point": "Animation" },
+          { "more": true },
+          { "header": "Clips", "list": true },
+          { "item": "Rig|Attack" },
+          { "item": "Rig|Hit" },
+          { "item": "Rig|Idle" },
+          { "item": "Rig|Walk" },
+          { "plus": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s11",
@@ -101,7 +128,25 @@
       "model": "stride",
       "mode": "unity",
       "view": "right",
-      "clip": "walk"
+      "clip": "walk",
+      "panel": {
+        "tab": "Inspector",
+        "of": "fighter Import Settings",
+        "rows": [
+          { "buttons": ["Model", "Rig", "Animation", "Materials"], "on": ["Animation"]},
+          { "more": true },
+          { "header": "Clips", "list": true },
+          { "item": "Rig|Attack" },
+          { "item": "Rig|Hit" },
+          { "item": "Rig|Idle", "point": true },
+          { "item": "Rig|Walk", "chosen": true, "point": true },
+          { "plus": true },
+          { "more": true },
+          { "label": "Loop Time", "tick": true, "point": true },
+          { "more": true },
+          { "buttons": ["Revert", "Apply"], "on": [], "point": "Apply" }
+        ]
+      }
     },
     {
       "id": "s12",

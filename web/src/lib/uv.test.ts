@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseBuild, type Build } from "./build";
 import { frameForStep, looksSame } from "./frames";
-import { getLesson, LESSONS } from "./lessons";
+import { getLesson, LESSONS } from "./allLessons";
 import { buildTimeline, stepChange } from "./timeline";
 import { uvBounds, uvDrawing, uvInWords, type UvLook } from "./uv";
 
@@ -98,7 +98,7 @@ describe("the UV Editor in the lessons", () => {
     });
     expect(Object.fromEntries(counts)).toEqual({
       "3-03-uv-unwrap": [...Array(11).fill(0), ...Array(16).fill(6)],
-      "3-04-image-textures": [6],
+      "3-04-image-textures": [6, 6],
       "3-06-baking": [98, 98],
       "3-07-normal-maps": [6, 6],
       "3-08-textured-props": [0, 0, 70, 54, 54],

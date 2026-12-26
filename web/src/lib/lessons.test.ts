@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { hasGroup, parseBuild } from "./build";
 import { buildUrl } from "./frames";
-import { exerciseName, firstWords, getLesson, LESSONS, lessonNumber } from "./lessons";
+import { getLesson, LESSONS } from "./allLessons";
+import { exerciseName, firstWords, lessonNumber } from "./lessons";
 
 const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
 const sourceDir = fileURLToPath(new URL("../../../lessons", import.meta.url));

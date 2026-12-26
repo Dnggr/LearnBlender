@@ -3,19 +3,23 @@
 Run it with `node scripts/run-blender.mjs solutions/5-06-face.py`, then `npm run sync`.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import growing  # noqa: E402
 import heads  # noqa: E402
 import sculpting  # noqa: E402
 import studio  # noqa: E402
+from replay import Replay, choose, cut  # noqa: E402
 
 LESSON_ID = "5-06-face"
 BLACK, GREY = "#16181D", "#8E929C"
@@ -33,6 +37,13 @@ def smooth_of(obj, name):
     return made
 
 
+def first_eye(points):
+    """The ball as Add makes it, and then in the socket. The other eye is not there yet, so it is one point."""
+    middle, size = heads.HEAD["eye_at"], heads.HEAD["eyeball"]
+    ball = [tuple((at - to) / size for at, to in zip(point, middle)) if point[0] > 0 else (0, 0, 0) for point in points.tolist()]
+    return ball, [tuple(point) if point[0] > 0 else middle for point in points.tolist()]
+
+
 def export(path):
     common.reset_scene()
     grown = heads.head(heads.HEAD)
@@ -41,7 +52,8 @@ def export(path):
     ogre = heads.head(heads.OGRE, "Ogre").obj
     layers = sculpting.Layers()
     middle = (0, 0, 1.2)
-    layers.add("head", head, grown.groups, core=middle)
+    groups = grown.split_groups()
+    layers.add("head", head, groups, core=middle)
     # Two objects in Blender: the first eyeball, and the copy that Shift + D makes.
     balls = heads.eyeballs(heads.HEAD)
     sides = {"eye_first": [], "eye_copy": []}
@@ -54,15 +66,31 @@ def export(path):
     balls.location = ogre.location
     bpy.context.view_layer.update()
     layers.add("ogre_eyes", balls, core=middle)
+    wide, deep, high = heads.HEAD["size"]
     shapes = {stage: layers.shape(head=grown.positions(stage)) for stage in grown.stages}
+    # The same block as the cube of a new file.
+    shapes["start"] = layers.shape(head=[(x / wide, y / deep, z / high - 1) for x, y, z in grown.positions("block")])
+    shapes["ball"], shapes["one_eye"] = (layers.shape(head=True, eyeballs=points) for points in first_eye(layers.places["eyeballs"]))
+    shapes["dark_eye"] = shapes["one_eye"]
     shapes["head"] = layers.shape(head=True, eyeballs=True)
-    shapes["smooth"] = layers.shape(skin=True, eyeballs=True)
+    shapes["rounded"] = shapes["smooth"] = layers.shape(skin=True, eyeballs=True)
     shapes["ogre"] = layers.shape(ogre=True, ogre_eyes=True)
     grey, black = ({"color": color, "metallic": 0, "roughness": rough} for color, rough in ((GREY, 0.6), (BLACK, 0.2)))
+    mesh = layers.mesh()
+
+    def lines(axis, count, first, size):
+        """The lines that Ctrl + R puts across the block in even places."""
+        return growing.edge_numbers(mesh, growing.loops(grown, *(lambda at, place=first + size * number / count: abs(at[axis] - place) < 0.001 for number in range(1, count))))
+
+    loops = {
+        "column_lines": lines(0, 5, -wide, 2 * wide), "row_lines": lines(2, 7, 0, 2 * high), "side_lines": lines(1, 3, -deep, 2 * deep),
+        "nose_edge": growing.edge_numbers(mesh, {tuple(grown.points["nose_edge"])}),
+    }
     common.export_build(
-        path, layers.mesh(), shapes, layers.groups, smooth=["smooth"], clay=["smooth"],
-        paints={name: {"*": grey, "eye_first": black, "eye_copy": black, "ogre_eyes": black} for name in shapes},
-        objects={"head": [*grown.groups, "skin"], "eye_first": ["eye_first"], "eye_copy": ["eye_copy"], "ogre": ["ogre"], "ogre_eyes": ["ogre_eyes"]},
+        path, mesh, shapes, layers.groups, smooth=["smooth"], clay=["smooth"],
+        paints={name: {"*": grey, **({} if name in ("ball", "one_eye") else {"eye_first": black, "eye_copy": black, "ogre_eyes": black})} for name in shapes},
+        objects={"head": [*groups, "skin"], "eye_first": ["eye_first"], "eye_copy": ["eye_copy"], "ogre": ["ogre"], "ogre_eyes": ["ogre_eyes"]},
+        edge_groups=loops, vertex_groups={"jaw_points": grown.points["jaw_points"]}, apart=["start"],
     )
 
 
@@ -139,6 +167,116 @@ def prove_checks(lesson):
     return proofs
 
 
+def prove_steps(lesson):
+    """The steps from the cube of a new file to the smooth head, with the keys and numbers of their texts."""
+    build = json.loads((common.repo_root() / "lessons" / "assets" / LESSON_ID / "build.json").read_text())
+    common.reset_scene()
+    bpy.ops.mesh.primitive_cube_add()
+    head = bpy.context.object
+    replay = Replay(lesson, build)
+    wide, deep, high = heads.HEAD["size"]
+
+    def name():
+        head.name = "Head"
+
+    def along(axis):
+        return lambda edge: abs((edge.verts[0].co - edge.verts[1].co)[axis]) > 0.1
+
+    def mode(kind):
+        bpy.ops.mesh.select_mode(type=kind)
+
+    def nothing():
+        mode("VERT")
+        bpy.ops.mesh.select_all(action="DESELECT")
+
+    def box(low, top):
+        """A box in the front view with X-ray on takes every point between two heights."""
+        return lambda: choose(lambda vert: low < vert.co.z < top, "vertex")
+
+    def number_faces():
+        """Gives each face of the block its place in the grid, so that a click finds it again after To Sphere."""
+        size = (2 * wide / 5, 2 * deep / 3, 2 * high / 7)
+        bm = bmesh.from_edit_mesh(head.data)
+        layer = bm.faces.layers.int.new("place")
+        for face in bm.faces:
+            at = face.calc_center_median()
+            column, depth, row = int((at.x + wide) / size[0]), int((at.y + deep) / size[1]), int(at.z / size[2])
+            face[layer] = place("front", row, column) if face.normal.y < -0.9 else place("right", row, depth) if face.normal.x > 0.9 else place("left", row, depth) if face.normal.x < -0.9 else -1
+        bmesh.update_edit_mesh(head.data)
+
+    def place(side, row, column):
+        return ("front", "right", "left").index(side) * 100 + row * 10 + column
+
+    def click(*places):
+        """Faces by their side, their row from below and their column, both counted from 0."""
+        def clicked():
+            mode("FACE")
+            layer = bmesh.from_edit_mesh(head.data).faces.layers.int["place"]
+            wanted = [place(*each) for each in places]
+            # The new side faces of the nose have the numbers of their neighbors, and they look to the side or down.
+            if choose(lambda face: face[layer] in wanted and max(-face.normal.y, abs(face.normal.x)) > 0.7) != len(places):
+                common.fail(f"the clicks on {places} take other faces too")
+        return clicked
+
+    def skull():
+        number_faces()
+        bpy.ops.mesh.select_all(action="SELECT")
+
+    def nose_edge():
+        mode("EDGE")
+
+        def between(edge):
+            one, two = (vert.co for vert in edge.verts)
+            return abs(one.x + two.x) < 0.001 and abs(one.x - two.x) > 0.1 and one.y < -deep - 0.2
+
+        edges = [edge for edge in bmesh.from_edit_mesh(head.data).edges if between(edge)]
+        top = max(edge.verts[0].co.z for edge in edges)
+        choose(lambda edge: between(edge) and edge.verts[0].co.z > top - 0.001, "edge")
+
+    def each_ear():
+        """Alt + E, Extrude Faces Along Normals. The step types its number without a key of its own."""
+        bpy.ops.mesh.extrude_region_shrink_fatten(TRANSFORM_OT_shrink_fatten={"value": typed(24, r"Type (\S+) and press Enter")})
+
+    def typed(number, words):
+        return float(re.search(words, replay.steps[f"s{number}"]["text"])[1])
+
+    def ball():
+        bpy.ops.object.mode_set(mode="OBJECT")
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=int(typed(26, r"Segments to (\d+)")), ring_count=int(typed(26, r"Rings to (\d+)")))
+
+    def in_socket():
+        """The panel at the bottom left makes the ball again with the new numbers."""
+        bpy.ops.object.delete()
+        where = [typed(27, words) for words in (r"Location X to ([\d.-]*\d)", r"Y to ([\d.-]*\d)", r"Z to ([\d.-]*\d)")]
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=typed(27, r"Radius to ([\d.]*\d)"), location=where)
+
+    def dark():
+        bpy.context.object.data.materials.append(bpy.data.materials.new("Eye"))
+        if f"type {BLACK[1:]} at Hex" not in replay.steps["s28"]["text"]:
+            common.fail(f"the eyes on the page are {BLACK}, and step 28 types something else")
+
+    def copied():
+        if bpy.context.object.data.materials[0].name != "Eye":
+            common.fail("the copy of the eye has no dark color")
+
+    def rounded():
+        facts.click(head)
+        bpy.ops.object.subdivision_set(level=2, relative=False)
+
+    eyes, nose = [("front", 3, 1), ("front", 3, 3)], [("front", 3, 2), ("front", 2, 2)]
+    right, left = ([(side, 3, 1), (side, 2, 1)] for side in ("right", "left"))
+    replay.step(1, name).step(2, lambda: bpy.ops.object.mode_set(mode="EDIT"))
+    replay.step(3, lambda: cut(4, along(0))).step(4, lambda: cut(6, along(2))).step(5, lambda: cut(2, along(1)))
+    replay.step(6, skull).step(7, nothing).step(8, box(-1, 0.24)).step(9).step(10, box(0.24, 0.45)).step(11)
+    replay.step(12, click(*eyes)).step(13, inset={"use_individual": True}).step(14)
+    replay.step(15, click(*nose)).step(16).step(17, nose_edge)
+    replay.step(18, click(*(("front", 1, column) for column in (1, 2, 3)))).step(19).step(20).step(21)
+    replay.step(22, click(*right)).step(23, click(*right, *left)).step(24, each_ear).step(25)
+    replay.step(26, ball).step(27, in_socket).step(28, dark).step(29, after=copied)
+    replay.step(30, rounded).step(31, bpy.ops.object.shade_smooth).step(32)
+    return replay.line()
+
+
 def prove_facts(lesson):
     keys = facts.Keys()
     plan = heads.HEAD
@@ -150,6 +288,7 @@ def prove_facts(lesson):
     missing = sorted(set(numbers) - typed)
     if missing:
         common.fail(f"no step types {missing}")
+    steps = prove_steps(lesson)
     common.reset_scene()
     head = heads.head(plan).obj
     import bl_ui.space_view3d as panels  # noqa: PLC0415
@@ -159,6 +298,7 @@ def prove_facts(lesson):
         common.fail("the menu of Alt + E has no Extrude Faces Along Normals")
     return [
         "every number that made the head is in a step, and Blender's own tools made it",
+        steps,
         facts.expect("faces of the head", len(head.data.polygons), 192),
         facts.expect("Shift + Alt + S", keys.on("Mesh", "S", shift=True, alt=True), ["transform.tosphere"]),
         facts.expect("Alt + E", keys.on("Mesh", "E", alt=True), ["VIEW3D_MT_edit_mesh_extrude"]),
@@ -166,4 +306,4 @@ def prove_facts(lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, None, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.03)
+    studio.write_lesson_files(LESSON_ID, None, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_400_000, 0), near=0.03)

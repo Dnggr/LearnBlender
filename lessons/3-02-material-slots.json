@@ -552,6 +552,7 @@
   "exercise": "Now give the hammer its materials, without step-by-step help. It is the hammer that came with the crate, and it has no material yet. The head is iron. The small ring at the lower end of the handle is iron too. The handle is wood. So the hammer needs two material slots. Iron is a grey metal, with Metallic at 1. Wood is brown, with Metallic at 0. The crate already has both materials, and one material can be used by many objects. So you can pick them from the list behind the ball icon left of New. You can also make new ones. The head, the handle and the ring are three separate parts in one mesh, so there is a quick way to pick each. Leave no slot empty, and no slot that no face uses. If the hammer is gone, start a new Blender file, delete the grey cube and load the starter file again. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
   "exerciseModel": "hammer",
   "starter": "starter.blend",
+  "exerciseContinues": true,
   "checks": [
     {
       "rule": "object_exists",

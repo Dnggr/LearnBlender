@@ -11,6 +11,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import animator  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import shipping  # noqa: E402
@@ -151,7 +152,7 @@ def prove_checks(lesson):
     return proofs
 
 
-def prove_facts(_lesson):
+def prove_facts(lesson):
     keys = facts.Keys()
     common.reset_scene()
     obj = scale_applied()
@@ -159,6 +160,7 @@ def prove_facts(_lesson):
     under = [face for face in obj.data.polygons if face.normal.z < -0.9 and abs(face.center.z - low) < 1e-4]
     export_menu = facts.menu_rows("TOPBAR_MT_file_export")
     return [
+        animator.assert_transforms(lesson),
         facts.expect("the export menu has FBX", "FBX (.fbx)" in export_menu, True),
         facts.expect("how many faces the underside has", len(under), 3),
         facts.expect("3 and Ctrl + Numpad 7", [keys.on("Mesh", "THREE"), keys.on("3D View", "NUMPAD_7", ctrl=True)], [["mesh.select_mode"], ["view3d.view_axis"]]),

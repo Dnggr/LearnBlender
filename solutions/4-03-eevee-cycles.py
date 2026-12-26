@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "4-03-eevee-cycles"
@@ -92,7 +93,7 @@ RENDERS = {
 
 def assert_text(lesson) -> str:
     text = " ".join(step["text"] for step in lesson["steps"])
-    studio.said(text, f"Resolution X and Y to {SIDE}", f"Max Samples to {SAMPLES}")
+    studio.said(text, "set Strength to 0", f"Resolution X and Y to {SIDE}", f"Max Samples to {SAMPLES}")
     frames = next(check for check in lesson["checks"] if check["rule"] == "camera_frames")
     studio.said(frames["hint"], f"Location to {PLACE[0]}, {PLACE[1]} and {PLACE[2]}", f"Rotation to {TURN[0]}, {TURN[1]} and {TURN[2]}", f"{LENS:g} mm")
     studio.said(lesson["hints"][2], f"Resolution X and Y to {SHOP_SIDE}", f"Max Samples to {SAMPLES}", f"Power of Key to {SHOP_POWER} W")
@@ -157,10 +158,34 @@ def prove_checks(lesson):
     return proofs
 
 
+def prove_panels(lesson) -> str:
+    """The Properties editor in the steps is what Blender has after them."""
+
+    def on_card():
+        scene("CYCLES", SAMPLES)
+        bpy.context.scene.cycles.device = "GPU"
+
+    return panels.assert_panels(
+        lesson,
+        {
+            "s1b": scene,
+            "s2": scene,
+            "s4": scene,
+            "s5": lambda: scene("CYCLES"),
+            "s6": lambda: scene("CYCLES", SAMPLES),
+            "s7": lambda: scene("CYCLES", SAMPLES),
+            "s9c": on_card,
+            "s10": lambda: scene(raytracing=True),
+            "s11": lambda: scene("CYCLES", SAMPLES),
+            "s13": no_background,
+        },
+    )
+
+
 def prove_facts():
     keys = facts.Keys()
     ui = facts.SCRIPTS / "startup/bl_ui"
-    render, cycles, object_tab, image, prefs = (
+    render, cycles, object_tab, image, prefs, devices = (
         path.read_text()
         for path in (
             ui / "properties_render.py",
@@ -168,6 +193,7 @@ def prove_facts():
             ui / "properties_object.py",
             ui / "space_image.py",
             ui / "space_userpref.py",
+            facts.SCRIPTS / "addons_core/cycles/properties.py",
         )
     )
     proofs = [
@@ -182,14 +208,18 @@ def prove_facts():
             ("Object tab: Visibility > Renders", 'col.prop(ob, "hide_render", text="Renders"', object_tab),
             ("the render window: Image > Save As", 'layout.operator("image.save_as", text="Save As...")', image),
             ("Preferences: Cycles Render Devices", 'bl_label = "Cycles Render Devices"', prefs),
+            *((f"Cycles Render Devices: {kind}", f'"{kind}", n_("', devices) for kind in ("None", "OptiX", "HIP", "oneAPI", "Metal")),
         )
     ]
+    proofs.append(facts.expect("Esc closes the window with the render", "render.view_cancel" in keys.on("Screen", "ESC"), True))
     proofs.append(facts.expect("Shift + Alt + S over the render", keys.on("Image Generic", "S", shift=True, alt=True), ["image.save_as"]))
     proofs.append(facts.expect("F12", keys.on("Screen", "F12"), ["render.render"]))
     bpy.ops.wm.read_factory_settings()
     now = bpy.context.scene
     proofs.append(facts.expect("a new file: Denoise", now.cycles.use_denoising, True))
     proofs.append(facts.expect("a new file: Max Samples and Noise Threshold", (now.cycles.samples, now.cycles.use_adaptive_sampling), (4096, True)))
+    now.cycles.samples = SAMPLES
+    proofs.append(facts.expect("Max Samples of the viewport stays", now.cycles.preview_samples, 1024))
     proofs.append(facts.expect("a new file: Raytracing of EEVEE", now.eevee.use_raytracing, False))
     proofs.append(facts.expect("a new file: engine and format", (now.render.engine, now.render.image_settings.file_format, now.render.image_settings.color_mode), ("BLENDER_EEVEE", "PNG", "RGBA")))
     return proofs
@@ -199,7 +229,7 @@ studio.write_lesson_files(
     LESSON_ID,
     starter,
     lambda path: studio.export_studio(path, {"start": scene}, {"key": "Key", "fill": "Fill", "rim": "Rim"}, PAINTS, slots={"embers": 2}),
-    lambda lesson: [assert_text(lesson), *prove_checks(lesson), *prove_facts()],
+    lambda lesson: [assert_text(lesson), prove_panels(lesson), *prove_checks(lesson), *prove_facts()],
     RENDERS,
     limits=(80_000, 110_000),
 )

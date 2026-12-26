@@ -58,8 +58,24 @@
     },
     {
       "id": "s7",
-      "text": "Double-click the field beside Name and type Shield paint. Then click the field beside Color, type 8A5A32 beside Hex and press Enter. Move the mouse out of the color picker and press OK. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it.",
-      "menu": "Texture Slots > + > Base Color",
+      "text": "Give the picture a name. Double-click the field beside Name, type Shield paint and press Enter.",
+      "menu": "Texture Slots > + > Base Color > Name",
+      "model": "bare",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s7b",
+      "text": "Click the field beside Color. Type 8A5A32 beside Hex and press Enter. Then move the mouse out of the color picker.",
+      "menu": "Texture Slots > + > Base Color > Color",
+      "model": "bare",
+      "mode": "paint",
+      "view": "front"
+    },
+    {
+      "id": "s7c",
+      "text": "Press Add. The shield is brown now. Blender made a brown picture of 1024 by 1024 pixels, and a material with that picture in it.",
+      "menu": "Texture Slots > + > Base Color > Add",
       "model": "wood",
       "mode": "paint",
       "view": "front"
@@ -187,7 +203,22 @@
     },
     {
       "id": "s23",
-      "text": "Click Layout in the row at the top of the window. You are back in Object Mode. Press Ctrl + S to save the Blender file, and the picture is saved with it. Do both again after you paint more: first Save All Images, then Ctrl + S. Now go on to Your turn.",
+      "text": "Click Layout in the row at the top of the window. You are back in Object Mode. The shield is grey here, because Layout is in Solid view.",
+      "menu": "Layout, in the row at the top of the window",
+      "model": "bare",
+      "mode": "object"
+    },
+    {
+      "id": "s24",
+      "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. Your painting is there.",
+      "key": "Z",
+      "menu": "Z > Material Preview",
+      "model": "cross",
+      "mode": "object"
+    },
+    {
+      "id": "s25",
+      "text": "Press Ctrl + S to save the Blender file, and the picture is saved with it. Do both again after you paint more: first Save All Images, then Ctrl + S. Now go on to Your turn.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "cross",
@@ -229,7 +260,7 @@
       "also": [[0.2, -0.044, 0.35], [-0.2, -0.044, 0.35], [0.2, -0.044, 0.75]],
       "faces": ["board"],
       "models": ["bare"],
-      "how": "The board has no material yet. Its UV map is ready: the front is one large round piece, and the back is a small one, because nobody looks at it. More room on the map means a sharper picture."
+      "how": "The UV map of the board came with the starter file: the front is one large round piece, and the back is a small one, because nobody looks at it. More room on the map means a sharper picture."
     },
     {
       "id": "slot",
@@ -250,14 +281,14 @@
           "keys": ["Click"]
         },
         {
-          "text": "Type a name, pick a color and press OK.",
+          "text": "Type a name, pick a color and press Add.",
           "keys": ["Enter"],
           "model": "wood",
           "main": true
         }
       ],
       "how": "A brush needs a picture to paint on. A slot makes three things at once: a picture in this color, a material, and an Image Texture that is wired to Base Color. It is the same material that you made by hand in lesson 3-04.",
-      "step": "s7"
+      "step": "s7c"
     },
     {
       "id": "iron",
@@ -439,7 +470,7 @@
       "fix": "The second banner is called Banner.001, and the check looks for Banner. Click Layout. Look at the list of names at the top right of the window. Double-click Banner there, type Old banner and press Enter. Then double-click Banner.001, type Banner and press Enter."
     }
   ],
-  "exercise": "Now paint the banner, without step-by-step help. It is the banner that came with the shield. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the banner first, so that you paint on the banner. Give it a picture of its own, not the one of the shield. Choose a strong color for the cloth. Then paint a sign on it in a second color: a cross, a sun, a letter, whatever you like. The sign must be large enough to be seen from far away, so it must cover 5% of the banner or more. Two colors that look nearly the same do not count. Then save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exercise": "Now paint the banner, without step-by-step help. It is the banner that came with the shield. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the banner first, so that you paint on the banner. In Texture Paint, the view is still close to the shield, and the banner stands to the right of it. Hold Shift and the middle mouse button and drag to the left until you see it. Give it a picture of its own, not the one of the shield. Choose a strong color for the cloth. Then paint a sign on it in a second color: a cross, a sun, a letter, whatever you like. The sign must be large enough to be seen from far away, so it must cover 5% of the banner or more. Two colors that look nearly the same do not count. Then save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
   "exerciseModel": "banner",
   "starter": "starter.blend",
   "exerciseContinues": true,
@@ -462,7 +493,7 @@
       "rule": "image_on_color",
       "label": "A painted picture gives the banner its color",
       "name": "Banner",
-      "hint": "In Layout, click the banner. Click Texture Paint at the top of the window. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Pick a color and press OK. Then paint on the banner."
+      "hint": "In Layout, click the banner. Click Texture Paint at the top of the window. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Pick a color and press Add. Then paint on the banner."
     },
     {
       "rule": "image_own",
@@ -494,7 +525,7 @@
   "hints": [
     "It is the same work as on the shield, only with one part instead of three. First the picture with the color of the cloth, then the sign, then save the picture. You need no mask.",
     "In Layout, click the banner and go to Texture Paint. Make a new slot for Base Color and pick the color of the cloth right there, in the window that opens. Take the Brush tool, a very different color and a large brush. With Alt + E and Line you get straight stripes. Do not forget Save All Images.",
-    "Click Layout and click the banner. Click Texture Paint. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex, press Enter, and press OK. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex and press Enter. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
+    "Click Layout and click the banner. Click Texture Paint. With the mouse over the right half, hold Shift and the middle mouse button and drag to the left until you see the banner. Click Texture Slots in the bar at the top of the right half, press + and choose Base Color. Click the field beside Color, type 1F4E8C beside Hex, press Enter, and press Add. Click Brush at the top of the tools. Click the left color field, type E0B040 beside Hex and press Enter. Press F, make the circle about a third as wide as the banner and click. Press Alt + E and choose Line. Drag from the upper part of the banner down to the middle. Drag once more from left to right across it. Click Banner paint, or whatever your picture is called, in the bar at the top and press Save All Images."
   ],
   "cards": [
     {

@@ -99,7 +99,7 @@
     },
     {
       "id": "s10",
-      "text": "Press Ctrl + Numpad 7 to look at the crate from below. No numpad? Drag the round axis gizmo in the top right corner of the right half until you see the underside.",
+      "text": "Press Ctrl + Numpad 7 to look at the crate from below. No numpad? Choose View > Viewpoint > Bottom at the top of the right half.",
       "key": "Ctrl + Numpad 7",
       "menu": "View > Viewpoint > Bottom",
       "model": "sides_marked",
@@ -319,9 +319,9 @@
     },
     {
       "id": "s31",
-      "text": "Click Layout in the row at the top of the window. You are back in the view you know. Now go on to Your turn and unwrap the barrel.",
+      "text": "Click Layout in the row at the top of the window. The crate is grey here, because Layout is in Solid view. Now go on to Your turn and unwrap the barrel.",
       "menu": "Layout, in the row at the top of the window",
-      "model": "tested",
+      "model": "apart",
       "mode": "object"
     }
   ],
@@ -621,6 +621,7 @@
   "exercise": "Now unwrap the barrel, without step-by-step help. It is the barrel that came with the crate. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the barrel first, so that only the barrel is selected. A barrel is round, so the seams of a crate don't fit. Think of a tin can with a paper label: which cuts take off its two round ends, and which cut lets the label roll out flat? Choose the edges yourself, mark them as seams and unwrap. Use no more than 6 pieces. Nothing may be stretched much, no pieces may lie on top of each other, and all of it must be inside the square. Smart UV Project does not count here, because it cuts without your seams. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
   "exerciseModel": "barrel",
   "starter": "starter.blend",
+  "exerciseContinues": true,
   "checks": [
     {
       "rule": "object_exists",
@@ -694,7 +695,7 @@
   "hints": [
     "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way round. The side is still a closed tube then. It needs one more cut before it can lie flat.",
     "Work in UV Editing, in the right half, with edge select. Alt + Click selects a whole line. The upper rim and the lower rim are one line each. The third seam is one upright line from rim to rim, best at the back where nobody looks. Mark all three with Ctrl + E, and don't forget to select everything before you unwrap.",
-    "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half and press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
+    "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the full stop key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
   ],
   "cards": [
     {

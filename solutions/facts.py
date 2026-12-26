@@ -86,6 +86,17 @@ def menu_rows(menu: str) -> list[str]:
     return [row.text for row in layout.rows]
 
 
+def grey_in_solid_view(workspace: str, *materials) -> str:
+    """The viewport of a workspace starts in Solid view, and these materials are plain grey there. Opens a new file, so what was made is gone."""
+    plain = tuple(bpy.data.materials.new("Plain").diffuse_color)
+    for material in materials:
+        expect(f"the color of {material.name} under Viewport Display", tuple(material.diffuse_color), plain)
+    bpy.ops.wm.read_factory_settings()
+    areas = bpy.data.workspaces[workspace].screens[0].areas
+    shading = next(area for area in areas if area.type == "VIEW_3D").spaces.active.shading
+    return expect(f"the viewport of {workspace} starts in, colored by", (shading.type, shading.color_type), ("SOLID", "MATERIAL"))
+
+
 def in_viewport():
     """The 3D viewport, for an operator that a key starts there."""
     window = bpy.context.window_manager.windows[0]

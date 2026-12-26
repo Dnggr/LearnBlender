@@ -71,29 +71,29 @@ Made on 2026-12-25, on top of the work above. 68 root tests, 1029 web tests and 
 
 Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 
-- [x] Lesson 3-04, image textures: bricks on a wall, 20 steps
-- [x] Lesson 3-05, texture painting: a shield, 23 steps
-- [x] Lesson 3-06, baking: a stool, 20 steps
+- [x] Lesson 3-04, image textures: bricks on a wall, 21 steps
+- [x] Lesson 3-05, texture painting: a shield, 27 steps
+- [x] Lesson 3-06, baking: a stool, 22 steps
 - [x] Lesson 3-07, normal maps: an iron door and a carved stone, 32 steps, 7 checks
 - [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 11 steps, 18 checks
-- [x] Lesson 4-01, three-point lighting, 20 steps, 17 checks
+- [x] Lesson 4-01, three-point lighting, 22 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
-- [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
+- [x] Lesson 4-03, EEVEE and Cycles, 17 steps, 10 checks
 - [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 12 steps, 22 checks
-- [x] Lesson 5-01, sculpt brushes: a head from clay, 13 steps, 9 checks
-- [x] Lesson 5-02, Remesh: a duck from six parts, 11 steps, 6 checks
-- [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 14 steps, 9 checks
-- [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 9 steps, 6 checks
-- [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
-- [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
-- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
-- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
-- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
-- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
+- [x] Lesson 5-01, sculpt brushes: a head from clay, 24 steps, 9 checks
+- [x] Lesson 5-02, Remesh: a duck from six parts, 20 steps, 6 checks
+- [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
+- [x] Lesson 5-04, retopology: a light mesh over a sculpted arm with Shrinkwrap, 19 steps, 6 checks
+- [x] Lesson 5-05, a hand from one cube, 24 steps, 10 checks
+- [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 32 steps, 11 checks
+- [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 39 steps, 16 checks
+- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 29 steps, 7 checks
+- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 18 steps, 4 checks
+- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 19 steps, 5 checks
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
-- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
-- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
+- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 31 steps, 7 checks
+- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 32 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 12 steps, 4 checks
 - [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 10 steps, 6 checks
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 15 steps, 7 checks
@@ -105,7 +105,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, and the first Unity project, 17 steps, 6 checks, 4 ticks for Unity
 - [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 12 steps, 9 checks, 4 ticks for Unity
 - [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 13 steps, 6 checks, 5 ticks for Unity
-- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 18 steps, 4 checks, 7 ticks for Unity
+- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 20 steps, 4 checks, 7 ticks for Unity
 
 Viewer:
 
@@ -113,7 +113,8 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04, 6-04 and 6-05. Not yet where 4-01 sets a light
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-01, 4-02, 4-03, 5-04 and level 6
+- [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in all of level 8
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
 - [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
 - [x] The mode "Texture Paint" (`mode: "paint"`)
@@ -325,7 +326,7 @@ Lesson 3-05, texture painting. No real brush stroke was ever made: a script has 
 Lesson 3-06, baking:
 
 - [ ] The Shading workspace shows the picture at the bottom left after the bake
-- [ ] New on the Image Texture node; the white outline; the progress bar; how long the bake takes on a PC
+- [ ] New Image on the Image Texture node; the white outline; the progress bar; how long the bake takes on a PC
 - [ ] Image > Save As in the UV Editing workspace
 
 Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender's own, the clicks are not:
@@ -347,6 +348,7 @@ Lesson 4-01, three-point lighting. The numbers and the light are proved by rende
 - [ ] After Load starter file, Numpad 0 looks through the camera; the lamps show their line and their square
 - [ ] Shift + T over the brazier turns the selected lamp to the place of the click, and the click ends it
 - [ ] The Data tab is a green lamp for a light; Temperature has a tick box, and Color is called Tint after that
+- [ ] The World tab and the Data tab look like the pictures in the steps, and the field Power has no W behind the number
 - [ ] The camera icon in the Outliner's funnel, as the last mistake says
 
 Lesson 4-02, the camera:
@@ -360,6 +362,7 @@ Lesson 4-02, the camera:
 Lesson 4-03, EEVEE and Cycles:
 
 - [ ] The top of the render window shows the samples; how long 128 samples take on a PC with and without a graphics card
+- [ ] The Render tab looks like the pictures in the steps: Render and Denoise are under Sampling, and Transparent is a part of Film with Cycles
 - [ ] Cycles Render Devices in the Preferences, and Device after that. The machine used here has no graphics card
 - [ ] Shift + Alt + S over the render opens the file window with .png and RGBA chosen; Send to site gets 10 of 10
 
@@ -385,7 +388,7 @@ Lesson 5-02, Remesh:
 Lesson 5-03, blockout:
 
 - [ ] The row Bisect in the Mirror panel has X, Y and Z
-- [ ] R with Ctrl held turns in steps of 5 degrees, and the header shows the angle
+- [ ] R, then Y, then -40 turns the lower end of the arm away from the body
 - [ ] A dwarf made by hand passes 9 of 9
 
 Lesson 5-04, retopology:
@@ -398,13 +401,15 @@ Lesson 5-05, a hand from one cube:
 
 - [ ] Ctrl + R over the long upper edge gives upright lines, and the wheel changes how many
 - [ ] I, I, then a number insets each face by itself
+- [ ] The full stop key on the main keyboard opens the pivot menu with Individual Origins and Median Point
+- [ ] R, then Y, then -45 turns the end of the thumb up to the right
 - [ ] After the turn with R, E moves the thumb along the way its end looks
 - [ ] A glove made by hand passes 10 of 10
 
 Lesson 5-06, a face that can move:
 
 - [ ] Shift + Alt + S, then 0.7, rounds the block (To Sphere)
-- [ ] With X-ray on, a box round the lowest line takes the points at the back too
+- [ ] With X-ray on, a box over the lower side takes its points at the back and at the corners too, and stops under the next row
 - [ ] Alt + E has Extrude Faces Along Normals, and both ears grow outward
 - [ ] An ogre made by hand passes 11 of 11
 
@@ -412,14 +417,16 @@ Lesson 5-07, project fire fighter:
 
 - [ ] With Clipping on, E makes no wall in the middle, and the scaled neck and head stay closed there
 - [ ] Boundary is in the Inset Faces panel, and without it there is no border along the middle
-- [ ] R with Ctrl held shows 40 degrees in the header
+- [ ] Ctrl + Numpad 7 looks from below, and with X-ray off a click there takes only the four lower faces
+- [ ] R, then Y, then 40 turns the end of the shoulder down to the right
+- [ ] A double-click on the name in the list of slots renames the material of the first cube
 - [ ] Statistics in the Overlays menu shows 696 triangles for the fighter of the steps
-- [ ] A fighter made by hand passes 15 of 15
+- [ ] A fighter made by hand passes 16 of 16
 
 Lesson 6-01, armatures:
 
 - [ ] F2 renames the active bone in Edit Mode, and not the armature
-- [ ] In Front and Names are in the green Data tab, under Viewport Display
+- [ ] A click on the ball between two bones selects the ball, and F2 then names the bone that was made or clicked last
 - [ ] Ctrl + Tab goes from Object Mode to Pose Mode at once
 - [ ] A skeleton made by hand passes 7 of 7
 
@@ -431,7 +438,9 @@ Lesson 6-02, parenting:
 
 Lesson 6-03, weight painting:
 
-- [ ] Alt + Left Click selects a bone in Weight Paint
+- [ ] Alt + Left Click selects a bone in Weight Paint, and the body shows its colors
+- [ ] Weight Paint opens with the group of points that was the active one, so the left boot is blue until Foot.L is clicked
+- [ ] R and Alt + R turn the selected bone in Weight Paint
 - [ ] Painting with Auto Normalize and the X beside the butterfly makes both boots red, and takes weight from the lower legs
 - [ ] Limit Total and Normalize All use All Groups for their Subset at once
 - [ ] A face painted by hand passes 5 of 5
@@ -455,15 +464,18 @@ Lesson 6-05, Inverse Kinematics:
 Lesson 6-06, Rigify:
 
 - [ ] Rigify is in the list under Edit > Preferences > Add-ons
-- [ ] Generate Rig is in the panel Rigify of the green Data tab
+- [ ] In Edit Mode, the Item tab has the fields Head and Tail of the active bone, and a number typed there moves the other side too when X is on
+- [ ] A file with a Rigify rig opens with a question that has Allow Execution, and after that Rig Layers is back
 - [ ] Rig Layers is in the Item tab, with the buttons (FK) and (Tweak)
 - [ ] With the X beside the butterfly on, the right bones of the meta-rig follow the left ones
-- [ ] The rig looks like the picture of step 7 with (FK) and (Tweak) off
+- [ ] The rig looks like the picture of step 24 with (FK) and (Tweak) off
 - [ ] A pose made by hand passes 7 of 7
 
 Lesson 6-07, a rigged fire fighter:
 
-- [ ] A click on Lower Leg.L, then A and Symmetrize, gives the right leg its rules
+- [ ] Shift + N in Edit Mode of an armature opens a menu with Global +Y Axis
+- [ ] Tab from Pose Mode goes to Edit Mode, and Ctrl + Tab there opens a ring that has Object Mode in it
+- [ ] A number typed under Head moves the first ball of a new leg, and the next E starts at the ball that was clicked
 - [ ] The starter file in a file that has a Fighter adds Fighter.001
 - [ ] A fighter of your own from lesson 5-07 passes 23 of 23
 
@@ -550,6 +562,7 @@ Lesson 8-03, Animation clips:
 
 - [ ] Object Types, Only Deform Bones, Add Leaf Bones and All Actions are where the steps say
 - [ ] Unity shows the four clips with names such as Rig|Idle
+- [ ] The tabs Rig and Animation in the Inspector have the rows that steps 9 to 11 show, in that order
 - [ ] Loop Time makes Idle and Walk go on
 - [ ] No arm or leg is twisted in Unity
 - [ ] Your own fighter passes 6 of 6
@@ -558,7 +571,10 @@ Lesson 8-04, project: the fighter in Unity:
 
 - [ ] Create > Animator Controller is where step 2 says
 - [ ] The four clips become states, and their names can be changed
-- [ ] In the Inspector: Has Exit Time, Settings > Transition Duration and Conditions, also for an arrow from Any State
+- [ ] The Animator window looks as the page draws it: Entry, Any State and Exit in a new one, the first clip orange with an arrow from Entry, the tab Layers open at first, a box behind a Bool and a round button behind a Trigger, two arrows between Idle and Walk
+- [ ] In the Inspector: Has Exit Time, Settings > Transition Duration and Conditions, also for an arrow from Any State, in the order that steps 8 to 12 show
+- [ ] Has Exit Time is off for a new arrow from Any State, and on for one from a state
+- [ ] The component Animator and the script in the Inspector have the rows of steps 13 and 19
 - [ ] With Main Camera at 0, 2, -4 and Rotation 15, 0, 0 the Game window shows the whole fighter from behind, standing on the plane
 - [ ] Window > Package Management > Package Manager shows Input System as installed in a project from the template Universal 3D
 - [ ] FighterMove.cs has no error in Unity 6
