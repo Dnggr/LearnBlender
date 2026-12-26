@@ -5,6 +5,7 @@ import unittest
 import bmesh
 import bpy
 import numpy
+from mathutils import Matrix
 
 import scenes
 from blearn import checker
@@ -133,6 +134,33 @@ class PaletteRuleTests(unittest.TestCase):
         self.well.data.uv_layers.remove(self.well.data.uv_layers[0])
         self.squares('"Well" has no UV map yet')
         self.check("palette_colors", '"Well" has no UV map yet', name="Well", at_least=4)
+
+    def test_parts_of_another_kind_have_another_color(self):
+        obj = bpy.data.objects.new("Post", bpy.data.meshes.new("Post"))
+        bm = bmesh.new()
+        for x in range(3):
+            bmesh.ops.create_cube(bm, size=0.5, matrix=Matrix.Translation((x, 0, 0)))
+        bm.to_mesh(obj.data)
+        bm.free()
+        bpy.context.scene.collection.objects.link(obj)
+        layer = obj.data.uv_layers.new().data
+        parts = {"the wall": ["stone", [0, 0, 0.25]], "the post": ["wood", [1, 0, 0.25]], "the beam": ["wood", [2, 0, 0.25]]}
+
+        def color(*squares):
+            for face in obj.data.polygons:
+                column = squares[round(face.center.x)]
+                for loop in face.loop_indices:
+                    layer[loop].uv = ((column + 0.5) / 4, 0.1)
+
+        for squares, words in (((0, 1, 1), None), ((0, 1, 2), None), ((0, 1, 0), '"Post": the beam has the same color as the wall'), ((0.5, 1, 2), 'The wall of "Post" lies on several squares')):
+            color(*squares)
+            ok, detail, where = checker.check_now(bpy.context, {"rule": "palette_apart", "label": "", "name": "Post", "parts": parts})
+            self.assertEqual((ok, detail.startswith(words or "")), (words is None, True), detail)
+            if "same" in detail:
+                self.assertEqual((where.kind, len(where.parts)), ("FACE", 6))
+        color(0, 1, 1)
+        parts["the beam"][1] = [2, 0, 1]
+        self.assertEqual(checker.check_now(bpy.context, {"rule": "palette_apart", "label": "", "name": "Post", "parts": parts})[1], '"Post" is another model: it has no part where the beam should be')
 
     def test_colors(self):
         self.check("palette_colors", name="Well", at_least=4)

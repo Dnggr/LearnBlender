@@ -597,7 +597,7 @@
       "hint": "Select the faces for both eyes and inset them two times with I. The eyes must be at about half of the height. All faces in the rings need four corners."
     },
     {
-      "rule": "rings_round",
+      "rule": "rings_round_one",
       "label": "Two rings go around the mouth",
       "name": "Ogre",
       "across": [-0.03, 0.03],
@@ -614,6 +614,14 @@
       "up": [0.28, 0.55],
       "by": 0.08,
       "hint": "Select the faces between and below the eyes and extrude them with E. The nose of an ogre can be long. Look from the side with Numpad 3."
+    },
+    {
+      "rule": "chin_forward",
+      "label": "Its jaw comes far forward",
+      "name": "Ogre",
+      "chin": [0.03, 0.15],
+      "forehead": [0.7, 0.85],
+      "hint": "Look from the side with Numpad 3. In Edit Mode, select the lowest points at the front and move them forward with G, Y and a number below 0. The chin must be at least as far forward as the forehead."
     },
     {
       "rule": "only_quads",

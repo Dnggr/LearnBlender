@@ -429,7 +429,7 @@ def well_places(well) -> list:
 def prove_checks(lesson):
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
-    material, squares_well, squares_bucket, four, two = "The well and the bucket", "Each face of the well", "Each face of the bucket", "The well has", "The bucket has"
+    material, squares_well, squares_bucket, four, two, apart = "The well and the bucket", "Each face of the well", "Each face of the bucket", "The well has", "The bucket has", "Stone, wood"
 
     well, _bucket = finished()
     known = next(check["places"] for check in lesson["checks"] if check["rule"] == "corners_in_place")
@@ -450,16 +450,16 @@ def prove_checks(lesson):
     good("a face that is small in its square, and not a point")
 
     follow_steps()
-    bad("the steps, and nothing done to the well", material, squares_well, squares_bucket, four, two)
+    bad("the steps, and nothing done to the well", material, squares_well, squares_bucket, four, two, apart)
     link_material([bpy.data.objects[name] for name in ("Well", "Bucket")], bpy.data.objects["Block"])
-    bad("only the material on both", squares_well, squares_bucket, four, two)
+    bad("only the material on both", squares_well, squares_bucket, four, two, apart)
     pillar = bpy.data.objects["Pillar"]
     for name in ("Well", "Bucket"):
         bpy.data.objects[name].name = f"Old {name}"
     pillar.name = "Well"
-    bad("the pillar with the name Well", "Objects named Well", "It is still the well", material, squares_bucket, two, silent="No object")
+    bad("the pillar with the name Well", "Objects named Well", "It is still the well", material, squares_bucket, two, apart, silent="No object")
     bpy.data.objects["Block"].name = "Bucket"
-    bad("the pillar and the block with the names of the well and the bucket", "It is still the well")
+    bad("the pillar and the block with the names of the well and the bucket", "It is still the well", apart)
 
     well, bucket = finished()
     bucket.data.materials[0] = bucket.data.materials[0].copy()
@@ -469,7 +469,15 @@ def prove_checks(lesson):
     well.data.materials[0].node_tree.nodes["Image Texture"].image = bpy.data.images.new("Other", 64, 64)
     bad("another picture", material)
     finished({name: "stone" if color == "brick" else color for name, color in WELL.items()})
-    bad("three colors on the well", four)
+    bad("three colors on the well", four, apart)
+    parts = names_of(add_well)
+    well, _bucket = finished()
+    # Without L on the second post and on the beam, they stay as everything was before.
+    open_uv_editing(well)
+    pick(well, [number for number, name in enumerate(parts) if name == "wood"][6:])
+    move_to(well, "stone", pictures.palette_place("wood"))
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bad("one post and the beam are still stone", apart)
     finished(bucket={"wood": "wood", "hoop": "wood"})
     bad("one color on the bucket", two)
 

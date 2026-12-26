@@ -8,6 +8,7 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -230,6 +231,14 @@ def by_hint(lesson, select="VERT"):
     return obj
 
 
+def edit(obj, change):
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    change(bm)
+    bm.to_mesh(obj.data)
+    bm.free()
+
+
 def prove_checks(lesson):
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
@@ -246,7 +255,7 @@ def prove_checks(lesson):
     by_hint(lesson)
     good("with the numbers of the last hint")
     by_hint(lesson, "FACE")
-    bad("the same in face select", "It has 40 to 120 faces", "Every face", "The faces point outward", "It lies on the sculpt", "Three rings")
+    bad("the same in face select", "It has 40 to 120 faces", "Every face", "The faces point outward", "It has no holes", "No double points", "It lies on the sculpt", "Three rings")
 
     exercise(wrap=False)
     bad("without Shrinkwrap", "It lies on the sculpt")
@@ -262,6 +271,12 @@ def prove_checks(lesson):
     obj.modifiers.new("Triangulate", "TRIANGULATE")
     bpy.ops.object.modifier_apply(modifier="Triangulate")
     bad("triangles", "Every face has four corners")
+    obj = exercise()
+    edit(obj, lambda bm: bmesh.ops.delete(bm, geom=[min(bm.faces, key=lambda face: abs(face.calc_center_median().z - 0.65))], context="FACES"))
+    bad("a face is missing", "It has no holes")
+    obj = exercise()
+    edit(obj, lambda bm: bmesh.ops.duplicate(bm, geom=[*bm.verts, *bm.edges, *bm.faces]))
+    bad("everything is there twice", "It has no holes", "No double points")
     obj = exercise()
     obj.data.flip_normals()
     bad("inside out", "The faces point outward")

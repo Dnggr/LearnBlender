@@ -497,7 +497,7 @@ def arena_triangles(context, at_most: int) -> Result:
 
 
 def arena_fbx(context, file: str, collection: str, names: list[str]) -> Result:
-    """The exported file holds every piece and the objects in `names`, each with as many triangles as it shows now."""
+    """The exported file holds every piece and the objects in `names`, each with as many triangles as it shows now and in the same place."""
     found, problem = fbx_rules._file(context, file)
     if problem:
         return problem
@@ -514,6 +514,20 @@ def arena_fbx(context, file: str, collection: str, names: list[str]) -> Result:
         there, here = found.objects[name]["triangles"], now.get(name, 0)
         if there != here:
             return False, f'"{name}" has {there} triangles in "{file}", and shows {here} here'
+    # Lengths, because the axes in the file are others. The place of a child is measured from its parent there.
+    objects = context.scene.objects
+    free = [objects[name] for name in wanted if objects[name].parent is None]
+    ways = [
+        ((Vector(found.objects[obj.name]["place"]) - Vector(found.objects[first.name]["place"])).length * found.unit / 100, (obj.matrix_world.translation - first.matrix_world.translation).length, obj)
+        for first in free[:1]
+        for obj in free[1:]
+    ]
+    # Scale in the export window makes all of them longer, and that is not a piece that was moved.
+    larger = median([there / here for there, here, _obj in ways if here > 0.01] or [1])
+    moved = [obj for there, here, obj in ways if abs(there - here * larger) > 0.01 * larger]
+    if moved:
+        more = f" and {len(moved) - 1} more were" if len(moved) > 1 else " was"
+        return Fault(f'"{moved[0].name}"{more} moved after the export. Export "{file}" again', objects_at(*moved))
     return OK
 
 

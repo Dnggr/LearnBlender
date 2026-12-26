@@ -314,13 +314,10 @@
       "hint": "Make Voxel Size smaller and press Ctrl + R. For a cactus of 1.6 m, 0.06 is good. If you pulled a part after the last Remesh, press Ctrl + R once more."
     },
     {
-      "rule": "proportion",
-      "label": "It has an arm on both sides, so it is wider than it is deep",
+      "rule": "sticks_out_both",
+      "label": "It has an arm on both sides",
       "name": "Cactus",
-      "of": "x",
-      "to": "y",
-      "at_least": 1.6,
-      "at_most": 6,
+      "by": 1.4,
       "hint": "Put one arm on the left and one on the right, as you see them with Numpad 1. Each arm must stick out clearly."
     }
   ],

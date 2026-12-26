@@ -11,6 +11,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -308,6 +309,14 @@ def prove_checks(lesson):
     bad("arms at the body", "The arms stand away")
     exercise(lambda obj: obj.modifiers.clear())
     bad("without the mirror", "It stands on the ground", "Both sides are alike", "The surface is closed", "It has two legs", "The arms stand away")
+
+    def look_back(obj):
+        facts.click(obj)
+        bpy.ops.object.modifier_apply(modifier="Mirror")
+        obj.data.transform(Matrix.Rotation(math.pi, 4, "Z"))
+
+    exercise(look_back)
+    bad("it looks to the back", "It looks to the front")
 
     def subdivide(obj):
         obj.modifiers.new("Subdivision", "SUBSURF").levels = 2

@@ -229,7 +229,8 @@
       "object": "Spikes",
       "first": 1,
       "last": 25,
-      "hint": "The keyframes at 1 and 25 must be equal. Click the diamond at frame 1, press Shift + D, type 24 and press Enter."
+      "still": true,
+      "hint": "The keyframes at 1 and 25 must be equal. Click the diamond at frame 1, press Shift + D, type 24 and press Enter. If there is a diamond between them, click it, press X and delete it."
     },
     {
       "rule": "channel_moves",
@@ -247,7 +248,8 @@
       "object": "Spikes",
       "first": 28,
       "last": 52,
-      "hint": "The keyframes at 28 and 52 must be equal. Click the diamond at frame 28, press Shift + D, type 24 and press Enter."
+      "still": true,
+      "hint": "The keyframes at 28 and 52 must be equal. Click the diamond at frame 28, press Shift + D, type 24 and press Enter. If there is a diamond between them, click it, press X and delete it."
     },
     {
       "rule": "loops",

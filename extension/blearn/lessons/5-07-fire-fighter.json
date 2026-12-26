@@ -865,6 +865,12 @@
       "hint": "From the front you must see light between the legs. Move the inner points of the leg to the outside."
     },
     {
+      "rule": "feet_to_front",
+      "label": "It looks to the front",
+      "name": "Fighter",
+      "hint": "Press Numpad 1. You must see its face and the tips of its boots. If you see its back, go to Object Mode, press R, Z, 180 and Enter. Then press Ctrl + A and choose Rotation."
+    },
+    {
       "rule": "parts_at",
       "label": "The arms stand away from the body",
       "name": "Fighter",

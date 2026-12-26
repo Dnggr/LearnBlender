@@ -5,7 +5,7 @@ Everything is read from the curves of an action. The scene stays on the frame wh
 
 import math
 
-from mathutils import Euler, Quaternion
+from mathutils import Euler, Quaternion, Vector
 
 from . import rules
 from .places import Fault, Place, bones_at, objects_at
@@ -17,6 +17,8 @@ CHANNELS = {"location": "Location", "rotation_euler": "Rotation", "scale": "Scal
 FRAME_SLACK = 0.01
 # How far the first and the last frame of a loop may differ: meters, and radians.
 SAME = 0.005
+# How far something may move while it waits, in meters.
+STILL = 0.05
 FULL_TURN = 2 * math.pi
 # The channels a rotation can be in, each with its values for no rotation.
 ROTATIONS = {"rotation_quaternion": (1, 0, 0, 0), "rotation_euler": (0, 0, 0), "rotation_axis_angle": (0, 0, 1, 0)}
@@ -31,6 +33,18 @@ class _Animation:
         self.orders = {bone.name: bone.rotation_mode for bone in obj.pose.bones if len(bone.rotation_mode) == 3} if obj.pose else {}
         bags = (strip.channelbag(slot) for layer in action.layers for strip in layer.strips if strip.type == "KEYFRAME")
         self.curves = [curve for bag in bags if bag for curve in bag.fcurves if len(curve.keyframe_points)]
+        self._drop_unused(obj)
+
+    def _drop_unused(self, obj):
+        """Leaves out the keyframes from before the Rotation Mode was changed. Blender keeps them, and they do nothing."""
+        turned = [obj, *(obj.pose.bones if obj.pose else ())]
+        used = {thing: {"QUATERNION": "rotation_quaternion", "AXIS_ANGLE": "rotation_axis_angle"}.get(thing.rotation_mode, "rotation_euler") for thing in turned}
+        paths = {curve.data_path for curve in self.curves}
+        for thing, channel in used.items():
+            start = "" if thing == obj else f'pose.bones["{thing.name}"].'
+            if start + channel in paths:
+                others = {start + other for other in ROTATIONS if other != channel}
+                self.curves = [curve for curve in self.curves if curve.data_path not in others]
 
     def of(self, bone: str | None) -> list:
         """The curves of one bone, or all of them."""
@@ -166,10 +180,11 @@ def _plain(path: str) -> str:
     return f'{name} of "{bone}"' if bone else name
 
 
-def loops(context, object: str, first: int | None = None, last: int | None = None, action: str | None = None) -> Result:
+def loops(context, object: str, first: int | None = None, last: int | None = None, action: str | None = None, still: bool = False) -> Result:
     """The animation must look the same in the first and in the last frame, so that it can start again without a jump.
 
-    Without frames they are those of its first and its last keyframe, so a clip may have any length.
+    Without frames they are those of its first and its last keyframe, so a clip may have any length. With `still` the
+    object must also wait at its place between them. A tremble of a few centimeters is still a wait.
     """
     animation, problem = _animation(context, object, action)
     if problem:
@@ -180,12 +195,23 @@ def loops(context, object: str, first: int | None = None, last: int | None = Non
         return False, f"All keyframes are at frame {first:g}"
     wrong = [path for path, curves in _groups(animation.curves).items() if _differs(path, curves, first, last)]
     if not wrong:
-        return OK
+        return _waits(animation, object, first, last) if still else OK
     more = f" and {len(wrong) - 2} more" if len(wrong) > 2 else ""
     return Fault(
         f"{', '.join(map(_plain, wrong[:2]))}{more} is not the same in frame {first:g} and in frame {last:g}",
         _at(context, object, [_bone_of(path) for path in wrong]),
     )
+
+
+def _waits(animation: _Animation, object: str, first: int, last: int) -> Result:
+    curves = [curve for axis in AXES if (curve := animation.curve("location", axis))]
+    start = [curve.evaluate(first) for curve in curves]
+    far, frame = max((math.dist(start, [curve.evaluate(frame) for curve in curves]), -frame) for frame in range(round(first), round(last) + 1))
+    if far <= STILL:
+        return OK
+    between = [key for key in _frames(curves) if first < key < last]
+    why = f". There is a keyframe at frame {_numbers(between)}" if between else ""
+    return False, f'"{object}" does not wait: at frame {-frame} it is {far:.2f} m from where it was at frame {first:g}{why}'
 
 
 def channel_moves(context, object: str, channel: str, axis: str, frames: list[int], least: float, action: str | None = None, bone: str | None = None) -> Result:
@@ -222,8 +248,11 @@ def travels(context, object: str, frames: list[int], least: float, action: str |
     return False, f'"{bone or object}" is moved by {found} from frame {frames[0]} to {frames[1]}, needs {needed} or more'
 
 
-def spins_evenly(context, object: str, frames: list[int], turns: float, action: str | None = None) -> Result:
-    """Around one axis the object must make at least this many full turns, with the same speed all the time."""
+def spins_evenly(context, object: str, frames: list[int], turns: float, action: str | None = None, wheel: bool = False) -> Result:
+    """Around one axis the object must make at least this many full turns, with the same speed all the time.
+
+    With `wheel` it is a disc that stands on its edge and turns as a wheel does, not over its edge like a coin.
+    """
     animation, problem = _animation(context, object, action)
     if problem:
         return problem
@@ -240,6 +269,33 @@ def spins_evenly(context, object: str, frames: list[int], turns: float, action: 
     off = max(abs(curve.evaluate(frame) - start - whole * (frame - first) / (last - first)) for frame in range(first, last + 1))
     if off > math.radians(5):
         return False, "It turns faster in one place and slower in another"
+    return _as_a_wheel(context, animation, object, frames) if wheel else OK
+
+
+def _as_a_wheel(context, animation: _Animation, object: str, frames: list[int]) -> Result:
+    """Whether the flat sides of a disc look to the same side all the time, and not up."""
+    obj = context.scene.objects[object]
+    points = [vert.co for vert in obj.data.vertices] if obj.type == "MESH" else []
+    if not points:
+        return OK
+    size = [(max(point[axis] for point in points) - min(point[axis] for point in points)) * abs(obj.scale[axis]) for axis in range(3)]
+    thin, middle, _long = sorted(size)
+    if thin > 0.7 * middle:
+        return OK  # it is no disc, so nobody can say which way it should turn
+    flat = Vector([float(axis == size.index(thin)) for axis in range(3)])
+    around = obj.matrix_world.to_quaternion() @ obj.matrix_basis.to_quaternion().inverted()
+    order = obj.rotation_mode if len(obj.rotation_mode) == 3 else "XYZ"
+    curves = [animation.curve("rotation_euler", axis) for axis in AXES]
+    looks = []
+    for step in range(25):
+        frame = frames[0] + (frames[1] - frames[0]) * step / 24 / 2
+        angles = [curve.evaluate(frame) if curve else obj.rotation_euler[axis] for axis, curve in enumerate(curves)]
+        looks.append(around @ Euler(angles, order).to_quaternion() @ flat)
+    # A hub in the middle of a saw may lean a little.
+    if min(abs(looks[0].dot(look)) for look in looks) < math.cos(math.radians(15)):
+        return False, f'"{object}" turns over its edge like a coin, not like a wheel. Turn it round the axis that goes through its flat sides'
+    if abs(looks[0].z) > math.cos(math.radians(45)):
+        return False, f'"{object}" lies flat. It must stand on its edge'
     return OK
 
 

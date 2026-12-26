@@ -78,6 +78,17 @@ class AnimationRuleTests(unittest.TestCase):
         key(obj, 49, location=(0.1, 0, 0))
         self.check("loops", "Location is not the same in frame 1 and in frame 49", object=NAME, first=1, last=49)
 
+    def test_a_wait_is_still(self):
+        obj = platform()
+        for frame, height in ((1, 0), (25, 0)):
+            key(obj, frame, location=(0, 0, height))
+        self.check("loops", object=NAME, first=1, last=25, still=True)
+        key(obj, 12, location=(0, 0, 0.03))  # it trembles
+        self.check("loops", object=NAME, first=1, last=25, still=True)
+        key(obj, 12, location=(0, 0, 0.4))
+        self.check("loops", object=NAME, first=1, last=25)
+        self.check("loops", '"Platform" does not wait: at frame 12 it is 0.40 m from where it was at frame 1. There is a keyframe at frame 12', object=NAME, first=1, last=25, still=True)
+
     def test_loops_with_quaternions(self):
         bone = scenes_rig().pose.bones["Arm"]
         for frame, turn in ((1, (1, 0, 0, 0)), (12, (0.7, 0.7, 0, 0)), (24, (-1, 0, 0, 0))):
@@ -129,6 +140,54 @@ class AnimationRuleTests(unittest.TestCase):
             key(arm, 5, **{channel: turn})
             self.check("turns", **blow)
             self.check("same_pose", '"Arm" is at frame 5 not as in frame 1 of "Swing"', object="Rig", action=self.named(rig), frame=5, like="Swing", like_frame=1)
+
+    def test_keyframes_from_before_the_rotation_mode_was_changed(self):
+        rig = scenes_rig()
+        arm = rig.pose.bones["Arm"]
+        key(arm, 1, rotation_quaternion=(1, 0, 0, 0))
+        arm.rotation_mode = "XYZ"
+        key(arm, 1, rotation_euler=(0, 0, 0))
+        key(arm, 5, rotation_euler=(1, 0, 0))
+        self.check("turns", object="Rig", bone="Arm", frames=[1, 5], least=40)
+        # In a clip that has only the old ones they still count.
+        rig.animation_data.action.name = "New"
+        rig.animation_data.action = None
+        arm.rotation_mode = "QUATERNION"
+        key(arm, 1, rotation_quaternion=(1, 0, 0, 0))
+        key(arm, 5, rotation_quaternion=(0.7, 0.7, 0, 0))
+        rig.animation_data.action.name = "Old"
+        arm.rotation_mode = "XYZ"
+        self.check("turns", object="Rig", bone="Arm", frames=[1, 5], least=40, action="Old")
+
+    def test_a_wheel_and_a_coin(self):
+        wheel = {"object": NAME, "frames": [1, 49], "turns": 1, "wheel": True}
+        coin = '"Platform" turns over its edge like a coin, not like a wheel. Turn it round the axis that goes through its flat sides'
+        flat = '"Platform" lies flat. It must stand on its edge'
+        upright = math.pi / 2
+        # Which way the disc was turned, whether that was applied, the axis of the spin, and what is said.
+        for turn, applied, axis, wanted in (
+            ((upright, 0, 0), True, 1, None),
+            ((0, upright, 0), True, 0, None),
+            ((upright, 0, 0), True, 2, coin),
+            ((upright, 0, 0), False, 2, coin),
+            ((upright, 0, 0), False, 1, None),
+            ((0, 0, 0), True, 2, flat),
+        ):
+            with self.subTest(turn=turn, applied=applied, axis=axis):
+                bpy.data.batch_remove(bpy.data.objects)
+                bpy.ops.mesh.primitive_cylinder_add(radius=0.5, depth=0.1, rotation=turn)
+                obj = bpy.context.object
+                obj.name = NAME
+                if applied:
+                    bpy.ops.object.transform_apply(rotation=True)
+                obj.keyframe_insert("rotation_euler", frame=1)
+                obj.rotation_euler[axis] += 2 * math.pi
+                obj.keyframe_insert("rotation_euler", frame=49)
+                for curve in curves(obj):
+                    for point in curve.keyframe_points:
+                        point.interpolation = "LINEAR"
+                self.check("spins_evenly", **{**wheel, "wheel": False})
+                self.check("spins_evenly", wanted, **wheel)
 
     def named(self, rig):
         for old in [action for action in bpy.data.actions if action != rig.animation_data.action]:

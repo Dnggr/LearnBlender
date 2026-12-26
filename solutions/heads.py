@@ -97,7 +97,7 @@ def head(plan, name="Head", until=None):
 
     grown.choose(mouth, part="mouth")
     for by in plan["lip_rings"]:
-        grown.inset(by)
+        grown.inset(by, each=plan.get("lips_each", False))
     grown.keep("lip_rings")
     grown.scale(plan["lips_wide"], 1, plan["lips_high"])
     grown.keep("lips_flat")
