@@ -164,7 +164,7 @@
       "active": "arm_mesh",
       "selectMode": "vertex",
       "select": ["ring_8"],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+      "closeup": ["arm_clay"]
     },
     {
       "id": "s15",
@@ -175,7 +175,7 @@
       "active": "arm_mesh",
       "selectMode": "vertex",
       "select": [],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+      "closeup": ["arm_clay"]
     },
     {
       "id": "s16",
@@ -186,7 +186,7 @@
       "active": "arm_mesh",
       "selectMode": "vertex",
       "select": [],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+      "closeup": ["arm_clay"]
     },
     {
       "id": "s17",
@@ -198,7 +198,7 @@
       "active": "arm_mesh",
       "selectMode": "vertex",
       "select": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"]
+      "closeup": ["arm_clay"]
     },
     {
       "id": "s18",
@@ -209,7 +209,7 @@
       "mode": "object",
       "active": "arm_mesh",
       "select": ["arm_mesh"],
-      "closeup": ["top", "upper", "above", "elbow_a", "elbow_b", "lower", "wrist"],
+      "closeup": ["arm_clay"],
       "panel": {"tab": "Modifiers", "before": true, "rows": [{"header": "Shrinkwrap", "point": "menu"}, {"more": true}]}
     },
     {
