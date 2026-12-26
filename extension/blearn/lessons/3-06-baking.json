@@ -138,7 +138,7 @@
     },
     {
       "id": "s10",
-      "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
+      "text": "Below it, open Sampling, then Render, if they are closed. There are two rows called Max Samples. You need the one under Render, with 4096. Click the middle of that number, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
       "menu": "Render tab > Sampling > Render > Max Samples",
       "model": "nodes",
       "mode": "object",
@@ -169,7 +169,7 @@
     },
     {
       "id": "s11",
-      "text": "Scroll down in the Render tab and click Bake to open that part. Click the field beside Bake Type and choose Diffuse. Diffuse is the color of a surface.",
+      "text": "Scroll down in the Render tab and click Bake to open that part. Scroll on, until you see its rows. Click the field beside Bake Type and choose Diffuse. Diffuse is the color of a surface.",
       "menu": "Render tab > Bake > Bake Type > Diffuse",
       "model": "nodes",
       "mode": "object",
@@ -360,7 +360,7 @@
     },
     {
       "id": "s22",
-      "text": "Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone.",
+      "text": "Press Ctrl + S to save the Blender file too. Now go on to Your turn and bake the stone. You don't see it? Turn the mouse wheel toward you.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "baked",
@@ -540,7 +540,7 @@
         "#6E7261",
         "#707463"
       ],
-      "hint": "Is the picture all black, or has it other colors? Drag from Color on the Color Ramp to Base Color. Click the title of the Image Texture node. In the Render tab, open Bake and choose Diffuse. Under Influence, tick only Color. Set Metallic to 0. Press Bake. Only then, drag from Color on the Image Texture to Base Color. If you changed the UV map or the colors of the stone, load the starter file again."
+      "hint": "Is the picture all black, or has it other colors? Go to Shading. Drag from Color on the Color Ramp to Base Color. Click the title of the Image Texture node. In the Render tab, open Bake and choose Diffuse. Under Influence, tick only Color. Set Metallic to 0. Press Bake. Only then, drag from Color on the Image Texture to Base Color. If you changed the UV map or the colors of the stone, load the starter file again."
     },
     {
       "rule": "image_own",

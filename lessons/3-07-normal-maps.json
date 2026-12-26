@@ -229,7 +229,7 @@
     },
     {
       "id": "s15",
-      "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. That is enough for a clean normal map.",
+      "text": "Below it, open Sampling, then Render, if they are closed. There are two rows called Max Samples. You need the one under Render, with 4096. Click the middle of that number, type 16 and press Enter. That is enough for a clean normal map.",
       "menu": "Render tab > Sampling > Render > Max Samples",
       "model": "iron",
       "mode": "object",
@@ -260,7 +260,7 @@
     },
     {
       "id": "s16",
-      "text": "Scroll down in the Render tab and click Bake to open that part. Click the field beside Bake Type and choose Normal.",
+      "text": "Scroll down in the Render tab and click Bake to open that part. Scroll on, until you see its rows. Click the field beside Bake Type and choose Normal.",
       "menu": "Render tab > Bake > Bake Type > Normal",
       "model": "iron",
       "mode": "object",
