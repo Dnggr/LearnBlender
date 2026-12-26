@@ -52,6 +52,8 @@ interface ViewportProps {
   playback?: { timeline: Timeline; player: Player; of: "part" | "step" } | null;
   /** The editor under the model: what it shows in this step, and what its pictures have in common in the lesson. Without it a clip has only the player. */
   strip?: { picture?: TimelinePicture; layout: Layout; graph: boolean; hidden: boolean } | null;
+  /** another editor stands under the model, so a clip has no bar there, only a button on the picture */
+  noBar?: boolean;
   /** gives the build when there is a picture, and null while there is none; must be constant */
   onReady?(build: Build | null): void;
   /** describes the picture for screen readers */
@@ -104,6 +106,7 @@ export default function Viewport({
   onTap,
   playback = null,
   strip = null,
+  noBar = false,
   onReady,
   label,
   numbers,
@@ -337,6 +340,11 @@ export default function Viewport({
             <ModeLabel mode={mode} />
           </p>
         )}
+        {ready && noBar && clipPlayer && (
+          <button type="button" onClick={clipPlayer.playing ? clipPlayer.pause : clipPlayer.play} aria-label={clipPlayer.playing ? "Pause the animation" : "Play the animation"} className="absolute bottom-0 left-1/2 z-20 grid h-11 w-12 -translate-x-1/2 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
+            {clipPlayer.playing ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
+          </button>
+        )}
         {ready && turned && (
           <button type="button" onClick={resetView} aria-label="Reset the view" className="absolute right-1 bottom-0 z-20 grid size-11 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
             <Icon.Rotate aria-hidden />
@@ -367,7 +375,7 @@ export default function Viewport({
         {children}
       </div>
       {/* While another animation plays it keeps its room, so the model keeps its size. */}
-      {(strip || clip) && <TimeStrip key={place} picture={strip?.picture} clip={clip} player={clipPlayer} graph={strip?.graph ?? frame.graph === true} layout={strip?.layout ?? null} hidden={strip?.hidden ?? false} />}
+      {(strip || clip) && !noBar && <TimeStrip key={place} picture={strip?.picture} clip={clip} player={clipPlayer} graph={strip?.graph ?? frame.graph === true} layout={strip?.layout ?? null} hidden={strip?.hidden ?? false} />}
     </div>
   );
 }

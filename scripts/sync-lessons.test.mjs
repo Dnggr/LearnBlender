@@ -938,6 +938,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   sync(good);
   sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
   sync({ tab: "Data", rows: [{ header: "Depth of Field", tick: true, point: true }] });
+  sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
     [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone/],
@@ -954,6 +955,10 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [{ tab: "Data", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point has nothing to point at/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
+    [change(1, { menu: "Walking", is: "true", point: true }), /rows\[1\]\.is is only in the Inspector/],
+    [{ ...good, of: "Cube" }, /panel\.of must be text, and only the Inspector has it/],
+    [{ tab: "Inspector", rows: [{ item: "Rig|Idle", chosen: false, point: true }] }, /rows\[0\]\.chosen must be true or left out/],
+    [{ tab: "Inspector", rows: [{ header: "Clips", list: true, point: true }] }, /rows\[0\]\.point has nothing to point at/],
   ]) {
     assert.throws(() => sync(wrong), message);
   }
@@ -986,6 +991,38 @@ test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
   ]) {
     assert.throws(() => sync(wrong), message);
   }
+});
+
+test("syncLessons refuses a picture of the Animator window that can't be true", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const step = { id: first.id, text: first.text, model: first.model, mode: "unity" };
+  const [there, back, hit] = [{ from: "Idle", to: "Walk", when: "Walking", is: true, point: true }, { from: "Walk", to: "Idle", exit: true }, { from: "Any State", to: "Walk", when: "Hit" }];
+  const good = { states: [{ name: "Idle", point: true }, { name: "Walk" }], parameters: [{ name: "Walking", kind: "Bool" }, { name: "Hit", kind: "Trigger", point: true }], arrows: [there, back, hit], point: ["Parameters", "plus", "Any State"] };
+  const sync = (animator, more) => {
+    writeLesson(root, { steps: [{ ...step, animator, ...more }, ...rest] });
+    syncLessons({ root });
+  };
+  sync(good);
+  sync({ states: [] });
+  for (const [wrong, message] of [
+    [{}, /animator needs a list of states/],
+    [{ ...good, layers: [] }, /animator has a layers, which is not in the picture/],
+    [{ ...good, states: [...good.states, { name: "Idle" }] }, /animator\.states\[2\]\.name is there twice/],
+    [{ ...good, states: [{ name: "Idle", point: false }, { name: "Walk" }] }, /animator\.states\[0\]\.point must be true/],
+    [{ ...good, parameters: [good.parameters[0], { name: "Hit", kind: "Button" }] }, /animator\.parameters\[1\]\.kind must be one of: Bool, Trigger/],
+    [{ ...good, arrows: [{ ...there, to: "Run" }] }, /animator\.arrows\[0\] must go from a state or Any State to another state/],
+    [{ ...good, arrows: [{ ...hit, to: "Any State" }] }, /animator\.arrows\[0\] must go from/],
+    [{ ...good, arrows: [there, back, back] }, /animator\.arrows\[2\] is there twice/],
+    [{ ...good, arrows: [{ from: "Idle", to: "Walk" }] }, /animator\.arrows\[0\] needs a condition or an exit time/],
+    [{ ...good, arrows: [{ ...hit, when: "Attack" }] }, /animator\.arrows\[0\]\.when must be one of the parameters/],
+    [{ ...good, arrows: [{ ...there, is: undefined }] }, /animator\.arrows\[0\]\.is must be true or false for a Bool/],
+    [{ ...good, arrows: [{ ...hit, is: true }] }, /animator\.arrows\[0\]\.is must be .* left out for all others/],
+    [{ states: good.states, point: ["plus"] }, /animator\.point must be a list of: Any State/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+  assert.throws(() => sync(good, { mode: "object" }), /animator is for a step in Unity/);
 });
 
 test("syncLessons refuses a picture of the Timeline that can't be true", (t) => {
