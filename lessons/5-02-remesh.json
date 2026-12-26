@@ -120,13 +120,13 @@
     },
     {
       "id": "s14",
-      "text": "Press Tab for Edit Mode and look at the new mesh. All faces are squares of about the same size, on the whole duck. That is what clay needs.",
-      "key": "Tab",
+      "text": "Press Tab for Edit Mode, then 2 for edge select, and look at the new mesh. All faces are squares of about the same size, on the whole duck. That is what clay needs.",
+      "key": "Tab, 2",
       "menu": "Mode menu > Edit Mode",
       "model": "skin",
       "mode": "edit",
       "active": "skin",
-      "selectMode": "vertex",
+      "selectMode": "edge",
       "select": []
     },
     {

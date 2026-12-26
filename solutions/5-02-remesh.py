@@ -239,7 +239,7 @@ def prove_steps(lesson):
     bpy.ops.object.mode_set(mode="SCULPT")
     replay.step(11).step(12)
     remesh("s13", typed)
-    replay.step(14, lambda: bpy.ops.object.mode_set(mode="EDIT")).step(15, lambda: bpy.ops.object.mode_set(mode="SCULPT"))
+    replay.step(14, lambda: (bpy.ops.object.mode_set(mode="EDIT"), bpy.ops.mesh.select_mode(type="EDGE"))).step(15, lambda: bpy.ops.object.mode_set(mode="SCULPT"))
     return [*lines, f"Remesh at 0.1 and at {typed:g} gives the shapes of steps 9 and 13", replay.line()]
 
 
