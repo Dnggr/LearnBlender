@@ -19,7 +19,7 @@
     },
     {
       "id": "s2",
-      "text": "Press Tab for Edit Mode. Then make the body from the shoulders to the hips:\n- Press S, X, 0.19 and Enter.\n- Press S, Y, 0.115 and Enter.\n- Press S, Z, 0.27 and Enter.\n- Press G, Z, 1.19 and Enter.\nStuck? Lesson 5-03, blockout.",
+      "text": "Press Tab for Edit Mode. Then make the body from the shoulders to the hips:\n- Press S, X, 0.19 and Enter.\n- Press S, Y, 0.115 and Enter.\n- Press S, Z, 0.27 and Enter.\n- Press G, Z, 1.19 and Enter.\nPress Numpad . to come close. No numpad? Choose View > Frame Selected.\nStuck? Lesson 5-03, blockout.",
       "key": "Tab, S, G",
       "model": "block",
       "mode": "edit",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Cut the front into a grid:\n- Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
+      "text": "Cut the front into a grid:\n- Press Numpad 1. Put the mouse over the upper edge and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "rows",
@@ -80,7 +80,7 @@
     },
     {
       "id": "s7",
-      "text": "Leave X-ray on and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, type -0.045 and press Enter. That is the waist.",
+      "text": "Leave X-ray on. Move the mouse over the viewport and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, type -0.045 and press Enter. That is the waist.",
       "key": "1, G, X",
       "menu": "Mesh > Transform > Move",
       "model": "waist",
@@ -113,7 +113,7 @@
     },
     {
       "id": "s10",
-      "text": "Press Numpad 7 to look from above. Drag a box over the front corner of the right border. Hold Shift and drag a box over its back corner. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
+      "text": "Press Numpad 7 to look from above. The front is at the bottom now. Drag a box over the three points at the bottom right. Hold Shift and drag a box over the three points at the top right. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
       "key": "Numpad 7, S, Y",
       "menu": "Mesh > Transform > Scale",
       "model": "torso",
@@ -255,7 +255,7 @@
     },
     {
       "id": "s23",
-      "text": "Press I, type 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is.",
+      "text": "Press I, type 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Is the panel closed? Click its name. Now there is no border along the middle, where the mirror is.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "neck_in",
@@ -299,7 +299,7 @@
     },
     {
       "id": "s27",
-      "text": "Close the head at the top:\n- Press E, 0.08 and Enter.\n- Press S, 0.8 and Enter.\nThe head is a little larger than a real one. That helps, because people look at it first.",
+      "text": "Close the head at the top:\n- Press E, 0.08 and Enter.\n- Press S, 0.8 and Enter.\nPress Numpad . and zoom out, so that you see the whole head. It is a little larger than a real one. That helps, because people look at it first.",
       "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "head",
@@ -404,7 +404,7 @@
     },
     {
       "id": "s35b",
-      "text": "Make the shirt red:\n- Click the field of Base Color. At Hex, type 8C2A1E and press Enter.\n- Set Roughness to 0.8, dull like cloth.\nThe whole fighter is red now.",
+      "text": "Make the shirt red:\n- Click the field of Base Color. At Hex, type 8C2A1E and press Enter.\n- Click anywhere outside the picker to close it. Don't press Esc, or the old color comes back.\n- Set Roughness to 0.8, dull like cloth.\nThe whole fighter is red now.",
       "menu": "Material tab > Surface > Base Color",
       "model": "red",
       "mode": "edit",
@@ -446,8 +446,8 @@
     },
     {
       "id": "s37",
-      "text": "Give each color its faces, the eyes last:\n- Press Alt + A to select nothing.\n- Click all faces of the color, with Shift.\n- Click the slot of its material and press Assign.\nLeather is for the boots and the gloves. Fire is for the flame and the row below it.",
-      "key": "Alt + A",
+      "text": "Over the viewport, press Numpad 1, then Alt + Z. For each color:\n- Over the viewport, press Alt + A.\n- Drag a box over its faces.\n- Click its slot and press Assign.\nLeather: boots, gloves. Skin: face, neck, elbow and lower arm. Fire: flame and the row below.\nLast, press Alt + Z and click the eye.",
+      "key": "Numpad 1, Alt + Z, Alt + A",
       "menu": "Material tab > Assign",
       "model": "dressed",
       "mode": "edit",
@@ -465,7 +465,7 @@
     },
     {
       "id": "s38",
-      "text": "Fire and eyes glow. Begin with the fire:\n- Click the slot Fire and open Emission.\n- Click the field of Color, type F0641E at Hex and press Enter.\n- Set Strength to 1.2.",
+      "text": "Fire and eyes glow. Begin with the fire:\n- Click the slot Fire. Further down, open Emission.\n- Click the field of Color, type F0641E at Hex and press Enter.\n- Set Strength to 1.2.",
       "menu": "Material tab > Emission",
       "model": "dressed",
       "mode": "edit",
@@ -489,7 +489,7 @@
     },
     {
       "id": "s38b",
-      "text": "Do the same for the eyes:\n- Click the slot Eyes and open Emission.\n- Click the field of Color, type FFD24A at Hex and press Enter.\n- Set Strength to 1.2.",
+      "text": "Do the same for the eyes:\n- Click the slot Eyes. Emission is still open.\n- Click the field of Color, type FFD24A at Hex and press Enter.\n- Set Strength to 1.2.",
       "menu": "Material tab > Emission",
       "model": "dressed",
       "mode": "edit",
@@ -513,7 +513,7 @@
     },
     {
       "id": "s39",
-      "text": "Press Tab for Object Mode. Open the Overlays menu and tick Statistics: 696 triangles. That is little, even for a phone.",
+      "text": "Move the mouse over the viewport and press Tab for Object Mode. At the top right, click the small arrow beside the two circles. In the panel Viewport Overlays, tick Statistics. Press Esc to close the panel. The fighter has 696 triangles. That is little, even for a phone.",
       "key": "Tab",
       "menu": "Viewport Overlays > Statistics",
       "model": "finished",
@@ -814,7 +814,7 @@
     },
     {
       "problem": "You can't find the statistics.",
-      "fix": "At the top right of the viewport, click the small arrow beside the two circles. That is the Overlays menu. Tick Statistics there."
+      "fix": "At the top right of the viewport, click the small arrow beside the two circles. The panel Viewport Overlays opens. Tick Statistics there."
     }
   ],
   "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file.\nThese things must be true:\n- It is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet.\n- It looks to the front, the side you see with Numpad 1.\n- It has two legs with a gap between them, and its arms stand away from the body.\n- Three rings lie close together at the knee.\n- It is one closed mesh of 1500 triangles or fewer, without double points, and each face has four corners.\n- Both sides are alike. The Mirror modifier may stay on.\n- It has at least four materials.\n- Its name is Fighter. If you resize it in Object Mode, apply the scale.\nThe rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists.\nKeep the file, because level 6 begins with it.",
@@ -886,7 +886,7 @@
       "label": "It has 1500 triangles or fewer",
       "name": "Fighter",
       "count": 1500,
-      "hint": "Tick Statistics in the Overlays menu to see the number. If a Subdivision Surface modifier is on the fighter, delete it."
+      "hint": "Tick Statistics in the panel Viewport Overlays to see the number. If a Subdivision Surface modifier is on the fighter, delete it."
     },
     {
       "rule": "only_quads",
@@ -912,7 +912,7 @@
       "label": "The two halves are joined, without double points",
       "name": "Fighter",
       "modifiers": true,
-      "hint": "Click the wrench, open the Mirror modifier and tick Merge. If the modifier is already applied, press A in Edit Mode, then M, and choose By Distance."
+      "hint": "In Edit Mode, press A, then M, and choose By Distance. If the points in the middle are still double, click the wrench, open the Mirror modifier and tick Merge."
     },
     {
       "rule": "faces_outward",
@@ -970,7 +970,7 @@
     },
     {
       "q": "Where do you see how many triangles a model has?",
-      "a": "In the Overlays menu, with Statistics on"
+      "a": "In the panel Viewport Overlays, with Statistics on"
     },
     {
       "q": "What does Clipping in the Mirror modifier do for Extrude?",

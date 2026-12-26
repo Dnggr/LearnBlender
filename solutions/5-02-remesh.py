@@ -224,7 +224,7 @@ def prove_steps(lesson):
     replay.step(5, bpy.ops.object.join).step(6, lambda: setattr(bpy.context.object, "name", "Duck"))
     replay.step(7, lambda: bpy.ops.object.mode_set(mode="SCULPT"))
     duck = bpy.context.object
-    typed = float(re.search(r"Set Voxel Size to ([\d.]*\d)", steps["s12"]["text"])[1])
+    typed = float(re.search(r"beside Voxel Size, type ([\d.]*\d)", steps["s12"]["text"])[1])
     joined_mesh = duck.data.copy()
 
     def remesh(number, voxel):

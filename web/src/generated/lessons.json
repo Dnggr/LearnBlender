@@ -43811,7 +43811,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A face or an animal is hard to build from clean faces. Sculpting is like working with clay: you push and pull the surface with brushes.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ball of clay.",
+        "text": "A face or an animal is hard to build from clean faces. Sculpting is like working with clay: you push and pull the surface with brushes.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get a ball of clay.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "ball",
@@ -43819,7 +43819,7 @@
       },
       {
         "id": "s2",
-        "text": "Click the ball. Press Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle round the mouse shows how large the brush is.",
+        "text": "Click the ball. Press Numpad . to bring it close. No numpad? Choose View > Frame Selected. Then zoom out a little, so there is room around it.\nPress Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle round the mouse shows how large the brush is.",
         "key": "Ctrl + Tab",
         "menu": "Mode menu > Sculpt Mode",
         "model": "ball",
@@ -43834,7 +43834,7 @@
       },
       {
         "id": "s4",
-        "text": "Press F, move the mouse and click. That sets the size of the brush.",
+        "text": "Press F, move the mouse and click. That sets the size of the brush. To the right the circle grows, and to the left it shrinks.",
         "key": "F",
         "model": "ball",
         "mode": "sculpt",
@@ -43842,7 +43842,7 @@
       },
       {
         "id": "s5",
-        "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush.",
+        "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush. To the right it gets stronger. The number in the circle shows how strong.",
         "key": "Shift + F",
         "model": "ball",
         "mode": "sculpt",
@@ -43915,7 +43915,7 @@
       },
       {
         "id": "s14",
-        "text": "Let go of Ctrl. Press F and make the brush smaller. Draw a line above one eye, from the middle to the outside. That is the brow. It makes a face look strong or angry.",
+        "text": "Let go of Ctrl. Press F and make the brush smaller. Draw a line above one eye, from the middle to the outside. Go over it again until you see it well. That is the brow. It makes a face look strong or angry.",
         "key": "F",
         "model": "brow",
         "mode": "sculpt",
@@ -43923,14 +43923,14 @@
       },
       {
         "id": "s15",
-        "text": "Draw a short line down the middle, from between the eyes. That is the ridge of the nose.",
+        "text": "Draw a short line down the middle, from between the eyes. Go over it a few times. That is the ridge of the nose.",
         "model": "ridge",
         "mode": "sculpt",
         "view": "front"
       },
       {
         "id": "s16",
-        "text": "Press Numpad 3. Press G and make the brush small. Pull the tip of the nose to the left, away from the face.",
+        "text": "Press Numpad 3. Press G and make the brush as large as the nose.\nPut the mouse on the outer edge of the face, where the nose is. Pull it to the left, away from the face. If you begin further inside, you pull a cheek and not the nose.",
         "key": "Numpad 3, G",
         "model": "nose",
         "mode": "sculpt",
@@ -43938,7 +43938,7 @@
       },
       {
         "id": "s17",
-        "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side.",
+        "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side, and go over it until it is deep. Do you see no line? Make the brush a little larger.",
         "key": "Shift + C",
         "model": "mouth_line",
         "mode": "sculpt",
@@ -43954,7 +43954,7 @@
       },
       {
         "id": "s19",
-        "text": "Press I for the Inflate/Deflate brush. It blows the clay up like a balloon. Touch the cheek with it.",
+        "text": "Press I for the Inflate/Deflate brush. It blows the clay up like a balloon. Rub the cheek with it for a moment.",
         "key": "I",
         "model": "round_cheeks",
         "mode": "sculpt",
@@ -43962,7 +43962,7 @@
       },
       {
         "id": "s20",
-        "text": "Press Numpad 3, then G. Pull the chin a little to the left once more.",
+        "text": "Press Numpad 3, then G. Put the mouse on the outer edge of the chin. Pull it a little to the left once more.",
         "key": "Numpad 3, G",
         "model": "cheeks",
         "mode": "sculpt",
@@ -44248,11 +44248,15 @@
         "fix": "Press F, move the mouse to the middle of the screen and click. The [ and ] keys make it smaller and larger step by step."
       },
       {
+        "problem": "The head has two noses side by side.",
+        "fix": "In the side view you pulled the face beside the nose, and Symmetry did the same on the other side. Press Ctrl + Z. Put the mouse on the outer edge of the face, and pull again."
+      },
+      {
         "problem": "The nose got flat after you made the surface smooth.",
         "fix": "Smooth pulls everything toward the middle. Press Ctrl + Z. Use a smaller brush, and stay away from the parts that must stay sharp."
       },
       {
-        "problem": "You press Tab to leave, and orange points cover the head.",
+        "problem": "You press Tab to leave, and small black points cover the head.",
         "fix": "Tab goes to Edit Mode. Press Tab again. The menu on Ctrl + Tab has all modes."
       }
     ],
@@ -44274,7 +44278,7 @@
         "name": "Clay",
         "within": 0.015,
         "share": 0.95,
-        "hint": "Turn on Symmetry: the X beside the butterfly, at the top right of the viewport in Sculpt Mode. If only a small place is different, click the small arrow after X, Y and Z and press Symmetrize. It copies one half to the other."
+        "hint": "Turn on Symmetry: the X beside the butterfly, at the top right of the viewport in Sculpt Mode. If only a small place is different, click the small arrow after X, Y and Z and press Symmetrize. With -X to +X it copies the half that is on the left in the front view. For the other half, choose +X to -X under Direction."
       },
       {
         "rule": "relief",
@@ -44291,7 +44295,7 @@
         ],
         "by": 0.18,
         "reach": 0.12,
-        "hint": "Look from the side with Numpad 3. Press G, make the brush a bit larger than the nose, and pull it to the left, away from the face. Then make the brush smaller and pull the tip again. The face must look to the front, the side you see with Numpad 1."
+        "hint": "Look from the side with Numpad 3. Press G and make the brush a bit larger than the nose. Put the mouse on the outer edge of the face and pull to the left. Then make the brush smaller and pull the tip again. If you see two noses from the front, you began too far inside: press Ctrl + Z. The face must look to the front, the side you see with Numpad 1."
       },
       {
         "rule": "relief",
@@ -44412,7 +44416,7 @@
     "hints": [
       "Start as with the head: Symmetry, then the big shape, then the eyes. Leave the nose and the ears for the end, because every large stroke moves them.",
       "Pull the nose in the side view and the ears in the front view. Pull twice each time: first with a large brush, so the root is thick, and then with a small brush, so the tip is thin. A single pull with a small brush makes a thorn.",
-      "Click the X beside the butterfly. Press Numpad 1. With G and a large brush, push the sides in and pull the chin down. With V and Ctrl held, press the eyes in. With V alone, draw the brow. With Shift + C, draw the mouth. Press Numpad 3, then G, and pull the nose out by a third of the height of the head. Press Numpad 1 and pull each ear out by as much. Hold Shift to smooth. Press Ctrl + Tab and choose Object Mode."
+      "Click the X beside the butterfly. Press Numpad 1. With G and a large brush, push the sides in and pull the chin down. With V and Ctrl held, press the eyes in. With V alone, draw the brow and the ridge of the nose. With Shift + C, draw the mouth. Press Numpad 3, then G. Put the mouse on the outer edge of the face, at the nose, and pull it out by a third of the height of the head. Press Numpad 1 and pull each ear out by as much. Hold Shift to smooth. Press Ctrl + Tab and choose Object Mode."
     ],
     "cards": [
       {
@@ -44467,7 +44471,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Pull a long neck out of a ball, and its faces get long and thin. So sculptors build from parts and melt them into one.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
+        "text": "Pull a long neck out of a ball, and its faces get long and thin. So sculptors build from parts and melt them into one.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. Numpad . or View > Frame Selected brings the duck close.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "parts",
@@ -44494,7 +44498,7 @@
       },
       {
         "id": "s3",
-        "text": "Press A to select all parts.",
+        "text": "Press A to select all parts. The camera and the light are selected too, and that does no harm.",
         "key": "A",
         "menu": "Select > All",
         "model": "parts",
@@ -44575,7 +44579,7 @@
       },
       {
         "id": "s9",
-        "text": "Press the Remesh button in the panel. With the mouse over the duck, Ctrl + R does the same.",
+        "text": "Press the Remesh button at the bottom of the panel. The panel stays open. Click once anywhere beside it to close it.\nWith the mouse over the duck, Ctrl + R does the same.",
         "key": "Ctrl + R",
         "menu": "Remesh > Remesh",
         "model": "coarse",
@@ -44597,14 +44601,14 @@
       },
       {
         "id": "s12",
-        "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter.\nNever type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+        "text": "Click Remesh at the top right again. Click the middle of the number beside Voxel Size, type 0.05 and press Enter.\nNever type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
         "menu": "Remesh > Voxel Size",
         "model": "parts",
         "mode": "sculpt"
       },
       {
         "id": "s13",
-        "text": "Move the mouse back over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
+        "text": "Click beside the panel to close it. Then hold the mouse over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
         "key": "Ctrl + R",
         "menu": "Remesh > Remesh",
         "model": "skin",
@@ -44612,7 +44616,7 @@
       },
       {
         "id": "s14",
-        "text": "Press Tab for Edit Mode, then 2 for edge select, and look at the new mesh. All faces are squares of about the same size, on the whole duck. That is what clay needs.",
+        "text": "Press Tab for Edit Mode, then 2 for edge select, and look at the new mesh. The faces are small squares of about the same size, on the whole duck. That is what clay needs.",
         "key": "Tab, 2",
         "menu": "Mode menu > Edit Mode",
         "model": "skin",
@@ -44810,6 +44814,10 @@
         "fix": "Remesh works on one object. Join the parts first with Ctrl + J. It also refuses an object with a Multiresolution modifier."
       },
       {
+        "problem": "Ctrl + R or Ctrl + Z does nothing.",
+        "fix": "The Remesh panel is still open, and it catches the keys. Click once anywhere beside it. Then hold the mouse over the model and press the keys again."
+      },
+      {
         "problem": "Thin parts are gone or full of holes.",
         "fix": "They are thinner than the voxels. Press Ctrl + Z, make Voxel Size smaller, or make the part thicker before you remesh."
       },
@@ -44882,7 +44890,7 @@
     "hints": [
       "Do it in this order: all parts, then Ctrl + J, then the scale, then Remesh. After Remesh you can't move a single part any more, so look at the shape from all sides before.",
       "For a part, press Shift + A, then Mesh, then UV Sphere. Press S, then Z, to make it long, and S, then Shift + Z, to make it thin. An arm is one ball that lies and one that stands, and their ends must run into each other. Shift + D makes a copy for the other side.",
-      "Make the trunk 1.6 m high. Add both arms, each from two balls. Press A, then hold Shift and click the trunk, and press Ctrl + J. Press Ctrl + A and choose Scale. Press F2 and type Cactus. Press Ctrl + Tab and choose Sculpt Mode. Click Remesh at the top right, set Voxel Size to 0.06 and press the Remesh button. Hold Shift and smooth the places where the arms begin. Go back to Object Mode and check."
+      "Make the trunk 1.6 m high. Add both arms, each from two balls. Press A, then hold Shift and click the trunk, and press Ctrl + J. Press Ctrl + A and choose Scale. Press F2 and type Cactus. Press Ctrl + Tab and choose Sculpt Mode. Click Remesh at the top right, set Voxel Size to 0.06 and press the Remesh button. Click beside the panel to close it. Hold Shift and smooth the places where the arms begin. Go back to Object Mode and check."
     ],
     "cards": [
       {
@@ -44929,7 +44937,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Every character starts with boxes. This blockout answers the big questions first: how high, how wide, how long are the legs?\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a ladder: from rung to rung is one head. A person is seven and a half heads high.",
+        "text": "Every character starts with boxes. This blockout answers the big questions first: how high, how wide, how long are the legs?\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get a ladder: from rung to rung is one head. A person is 7.5 heads high.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "guide",
@@ -44941,7 +44949,7 @@
       },
       {
         "id": "s2",
-        "text": "In Object Mode, press Shift + A, then choose Mesh and Cube. The new cube is 2 m wide. That is larger than a person, and half of it is under the ground.",
+        "text": "Press Numpad . to bring the ladder close. No numpad? Choose View > Frame Selected.\nIn Object Mode, press Shift + A, then choose Mesh and Cube. The new cube is 2 m wide. That is larger than a person, and half of it is under the ground.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cube",
         "model": "big_cube",
@@ -45418,7 +45426,7 @@
       },
       {
         "id": "s29",
-        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. Nothing stands behind the heels, and the head is over the feet.",
+        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. The head, the chest and the hips are all over the feet. If one of them hung far behind the heels, the person would look as if it falls over.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
         "model": "body",
@@ -45950,7 +45958,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A sculpt looks good, but a game can't use it: this arm has over a thousand faces. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and a leg for Your turn.",
+        "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get an arm and a leg.\nPress Numpad . or choose View > Frame Selected.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "clay",
@@ -46118,7 +46126,7 @@
       },
       {
         "id": "s7",
-        "text": "Get the circle ready:\n- Press Tab for Edit Mode.\n- Press 1 for vertex select. In face select, the next steps would make no faces.\n- Press A to select the circle.",
+        "text": "Get the circle ready:\n- Move the mouse over the viewport and press Tab for Edit Mode.\n- Press 1 for vertex select. In face select, the next steps would make no faces.\n- Press A to select the circle.",
         "key": "Tab, 1, A",
         "model": "snug",
         "mode": "edit",
@@ -46346,7 +46354,7 @@
       },
       {
         "id": "s19",
-        "text": "Click ArmSculpt and press H to hide it.",
+        "text": "Click the brown clay that looks out at the top. That is ArmSculpt. Press H to hide it.",
         "key": "H",
         "model": "alone",
         "mode": "object",
@@ -46675,7 +46683,7 @@
       },
       {
         "id": "s3",
-        "text": "Four fingers need four columns. Put the mouse over the long upper edge and press Ctrl + R. Turn the mouse wheel until you see three lines. Click, then right-click, so that the lines stay in even places.",
+        "text": "Press Numpad . or choose View > Frame Selected to come close.\nFour fingers need four columns. Put the mouse over the long upper edge and press Ctrl + R. Turn the mouse wheel until you see three lines. Click, then right-click, so that the lines stay in even places.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "columns",
@@ -46699,7 +46707,7 @@
       },
       {
         "id": "s5",
-        "text": "Press 3 for face select. Turn the view until you look down on the top. Click the first of the four faces there. Hold Shift and click the other three.",
+        "text": "Press 3 for face select. Press Numpad 1 for the front view. No numpad? Choose View > Viewpoint > Front.\nThen turn the view only a little, until you see the top. Click the first of the four faces there. Hold Shift and click the other three.",
         "key": "3",
         "model": "cuts",
         "mode": "edit",
@@ -46713,7 +46721,7 @@
       },
       {
         "id": "s6",
-        "text": "Press I. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter.\nThe borders become the skin between the fingers.",
+        "text": "Press I. Move the mouse a little. If the four faces share one border, press I once more, so that each gets its own. Type 0.02 and press Enter.\nThe borders become the skin between the fingers.",
         "key": "I, I",
         "menu": "Face > Inset Faces",
         "model": "inset",
@@ -46780,7 +46788,7 @@
       },
       {
         "id": "s11",
-        "text": "Look down on the tips. Click the tip of the little finger. Press G, then Z, type -0.12 and press Enter.",
+        "text": "Zoom out and look down on the tips. Click the tip of the little finger. Press G, then Z, type -0.12 and press Enter.",
         "key": "G, Z",
         "menu": "Mesh > Transform > Move",
         "model": "tip_low",
@@ -46908,7 +46916,7 @@
       },
       {
         "id": "s21",
-        "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick one of the four faces on the lower side. Hold Shift and click the other three.",
+        "text": "A wrist is thinner than a palm. Press Ctrl + Numpad 7 to look from below. No numpad? Choose View > Viewpoint > Bottom.\nClick one of the four faces on the lower side. Hold Shift and click the other three. The faces on the right belong to the thumb.",
         "key": "Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "model": "thumb",
@@ -47183,8 +47191,8 @@
         "fix": "The pivot point is still Median Point. Press the period key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
       },
       {
-        "problem": "A finger has a dark line round its lower end, or it moves away from nothing.",
-        "fix": "You pressed E and then Esc. The new faces are still there, on top of the old ones. Press Ctrl + Z, or press M and choose By Distance."
+        "problem": "A finger has a dark line round one end, or a face comes loose when you move it.",
+        "fix": "You pressed E and then Esc. The new faces are still there, on top of the old ones. Press Ctrl + Z. Too late for that? Press A, then M, and choose By Distance."
       },
       {
         "problem": "The thumb grows straight to the side.",
@@ -47269,13 +47277,19 @@
         "rule": "no_holes",
         "label": "The surface is closed",
         "name": "Glove",
-        "hint": "In Edit Mode, press Alt + A, then use Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
+        "hint": "In Edit Mode, press 2 for edge select and Alt + A. Choose Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
       },
       {
         "rule": "faces_outward",
         "label": "The faces point outward",
         "name": "Glove",
         "hint": "In Edit Mode, press A and then Shift + N."
+      },
+      {
+        "rule": "no_doubled_vertices",
+        "label": "No double points",
+        "name": "Glove",
+        "hint": "They come from E and then Esc. In Edit Mode, press A, then M, and choose By Distance."
       }
     ],
     "hints": [
@@ -47335,7 +47349,7 @@
       },
       {
         "id": "s2",
-        "text": "Press Tab for Edit Mode. Then make a block for the head:\n- Press S, X, 0.75 and Enter.\n- Press S, Y, 0.95 and Enter.\n- Press S, Z, 1.15 and Enter.\n- Press G, Z, 1.15 and Enter.\nIt is ten times too large, like the hand.",
+        "text": "Press Tab for Edit Mode. Then make a block for the head:\n- Press S, X, 0.75 and Enter.\n- Press S, Y, 0.95 and Enter.\n- Press S, Z, 1.15 and Enter.\n- Press G, Z, 1.15 and Enter.\nLike the hand, it is ten times too large. Press Numpad . or choose View > Frame Selected.",
         "key": "Tab, S, G",
         "model": "block",
         "mode": "edit",
@@ -47473,7 +47487,7 @@
       },
       {
         "id": "s12",
-        "text": "Press Numpad 1, then 3 for face select. In the middle row, click the second face from the left. Hold Shift and click the fourth.",
+        "text": "Press Numpad 1, then 3 for face select. In the middle row, the face in the middle is for the nose. Click the face to its left. Hold Shift and click the face to its right.",
         "key": "3",
         "model": "chin",
         "mode": "edit",
@@ -47546,7 +47560,7 @@
       },
       {
         "id": "s18",
-        "text": "Press Numpad 1, then 3 for face select. In the second row from below, click the first of the three faces in the middle. Hold Shift and click the other two.",
+        "text": "Press Numpad 1, then 3 for face select. Click the face directly below the nose. Hold Shift and click the face to its left and the face to its right.",
         "key": "3",
         "model": "nose",
         "mode": "edit",
@@ -47558,7 +47572,7 @@
       },
       {
         "id": "s19",
-        "text": "Make two rings round the mouth:\n- Press I. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
+        "text": "Make two rings round the mouth:\n- Press I. Move the mouse a little. If each face gets its own border, press I once more, so that the three share one. Type 0.03 and press Enter.\n- Press I, 0.04 and Enter.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "lip_rings",
@@ -47596,7 +47610,7 @@
       },
       {
         "id": "s22",
-        "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side.\nIn the row of the eyes, click the face in the middle. Hold Shift and click the one below it.",
+        "text": "Ears reach from the eyes down to the tip of the nose. Turn the view until you see the right side, but still see an eye.\nIn the row of the eyes, click the face in the middle of the side. Hold Shift and click the one below it.",
         "model": "mouth",
         "mode": "edit",
         "selectMode": "face",
@@ -47644,7 +47658,7 @@
       },
       {
         "id": "s26",
-        "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set:\n- Segments to 16\n- Rings to 8\nThe ball is still much too large. So few faces are enough for an eye.",
+        "text": "Press Tab for Object Mode. Press Shift + A, then choose Mesh and UV Sphere. In the panel at the bottom left, set:\n- Segments to 16\n- Rings to 8\nIs the panel closed? Click its name. The ball is still much too large. So few faces are enough for an eye.",
         "key": "Tab, Shift + A",
         "menu": "Add > Mesh > UV Sphere",
         "model": "ball",
@@ -47656,7 +47670,7 @@
       },
       {
         "id": "s27",
-        "text": "Put the ball into the socket. In the same panel, set:\n- Radius to 0.15\n- Location X to 0.345\n- Y to -0.93\n- Z to 1.15",
+        "text": "Press Numpad 1. Put the ball into the socket. In the same panel, set:\n- Radius to 0.15\n- Location X to 0.345\n- Y to -0.93\n- Z to 1.15",
         "menu": "Add UV Sphere > Radius",
         "model": "one_eye",
         "mode": "object",
@@ -47668,7 +47682,7 @@
       },
       {
         "id": "s28",
-        "text": "Make the eye dark. In the Material tab, press New. Then:\n- Click the field of Base Color, type 16181D at Hex and press Enter.\n- Set Roughness to 0.2, so that the eye shines.\nYou see no change yet.",
+        "text": "Make the eye dark. In the Material tab, press New. Then:\n- Click the field of Base Color, type 16181D at Hex and press Enter.\n- Click anywhere outside the picker to close it. Don't press Esc, or the old color comes back.\n- Set Roughness to 0.2, so that the eye shines.\nYou see no change yet.",
         "menu": "Material tab > New",
         "model": "one_eye",
         "mode": "object",
@@ -47758,7 +47772,7 @@
       },
       {
         "id": "s32",
-        "text": "Now play. In Edit Mode, select a ring with Alt + Click and move it a little. Look how the mood of the face changes.",
+        "text": "Now play. Press Tab for Edit Mode and 2 for edge select. Select a ring with Alt + Click and move it a little with G. Look how the mood of the face changes.",
         "key": "Alt + Click",
         "model": "smooth",
         "mode": "object",
@@ -48184,13 +48198,19 @@
         "rule": "no_holes",
         "label": "The surface is closed",
         "name": "Ogre",
-        "hint": "In Edit Mode, press Alt + A, then use Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
+        "hint": "In Edit Mode, press 2 for edge select and Alt + A. Choose Select > Select All by Trait > Non Manifold. Fill a hole with F. If there are double faces, press A, then M and By Distance."
       },
       {
         "rule": "faces_outward",
         "label": "The faces point outward",
         "name": "Ogre",
         "hint": "In Edit Mode, press A and then Shift + N."
+      },
+      {
+        "rule": "no_doubled_vertices",
+        "label": "No double points",
+        "name": "Ogre",
+        "hint": "They come from E and then Esc. In Edit Mode, press A, then M, and choose By Distance."
       }
     ],
     "selfCheck": [
@@ -48264,7 +48284,7 @@
       },
       {
         "id": "s2",
-        "text": "Press Tab for Edit Mode. Then make the body from the shoulders to the hips:\n- Press S, X, 0.19 and Enter.\n- Press S, Y, 0.115 and Enter.\n- Press S, Z, 0.27 and Enter.\n- Press G, Z, 1.19 and Enter.\nStuck? Lesson 5-03, blockout.",
+        "text": "Press Tab for Edit Mode. Then make the body from the shoulders to the hips:\n- Press S, X, 0.19 and Enter.\n- Press S, Y, 0.115 and Enter.\n- Press S, Z, 0.27 and Enter.\n- Press G, Z, 1.19 and Enter.\nPress Numpad . to come close. No numpad? Choose View > Frame Selected.\nStuck? Lesson 5-03, blockout.",
         "key": "Tab, S, G",
         "model": "block",
         "mode": "edit",
@@ -48306,7 +48326,7 @@
       },
       {
         "id": "s3",
-        "text": "Cut the front into a grid:\n- Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
+        "text": "Cut the front into a grid:\n- Press Numpad 1. Put the mouse over the upper edge and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click.\n- Do the same over an upright edge, with 3 lines too.\nStuck? Lesson 5-05, a hand from one cube.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "rows",
@@ -48417,7 +48437,7 @@
       },
       {
         "id": "s7",
-        "text": "Leave X-ray on and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, type -0.045 and press Enter. That is the waist.",
+        "text": "Leave X-ray on. Move the mouse over the viewport and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, type -0.045 and press Enter. That is the waist.",
         "key": "1, G, X",
         "menu": "Mesh > Transform > Move",
         "model": "waist",
@@ -48456,7 +48476,7 @@
       },
       {
         "id": "s10",
-        "text": "Press Numpad 7 to look from above. Drag a box over the front corner of the right border. Hold Shift and drag a box over its back corner. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
+        "text": "Press Numpad 7 to look from above. The front is at the bottom now. Drag a box over the three points at the bottom right. Hold Shift and drag a box over the three points at the top right. Press S, then Y, type 0.7 and press Enter. The chest is round now.",
         "key": "Numpad 7, S, Y",
         "menu": "Mesh > Transform > Scale",
         "model": "torso",
@@ -48624,7 +48644,7 @@
       },
       {
         "id": "s23",
-        "text": "Press I, type 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is.",
+        "text": "Press I, type 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Is the panel closed? Click its name. Now there is no border along the middle, where the mirror is.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "neck_in",
@@ -48688,7 +48708,7 @@
       },
       {
         "id": "s27",
-        "text": "Close the head at the top:\n- Press E, 0.08 and Enter.\n- Press S, 0.8 and Enter.\nThe head is a little larger than a real one. That helps, because people look at it first.",
+        "text": "Close the head at the top:\n- Press E, 0.08 and Enter.\n- Press S, 0.8 and Enter.\nPress Numpad . and zoom out, so that you see the whole head. It is a little larger than a real one. That helps, because people look at it first.",
         "key": "E, S",
         "menu": "Mesh > Extrude > Extrude Faces",
         "model": "head",
@@ -48905,7 +48925,7 @@
       },
       {
         "id": "s35b",
-        "text": "Make the shirt red:\n- Click the field of Base Color. At Hex, type 8C2A1E and press Enter.\n- Set Roughness to 0.8, dull like cloth.\nThe whole fighter is red now.",
+        "text": "Make the shirt red:\n- Click the field of Base Color. At Hex, type 8C2A1E and press Enter.\n- Click anywhere outside the picker to close it. Don't press Esc, or the old color comes back.\n- Set Roughness to 0.8, dull like cloth.\nThe whole fighter is red now.",
         "menu": "Material tab > Surface > Base Color",
         "model": "red",
         "mode": "edit",
@@ -49030,8 +49050,8 @@
       },
       {
         "id": "s37",
-        "text": "Give each color its faces, the eyes last:\n- Press Alt + A to select nothing.\n- Click all faces of the color, with Shift.\n- Click the slot of its material and press Assign.\nLeather is for the boots and the gloves. Fire is for the flame and the row below it.",
-        "key": "Alt + A",
+        "text": "Over the viewport, press Numpad 1, then Alt + Z. For each color:\n- Over the viewport, press Alt + A.\n- Drag a box over its faces.\n- Click its slot and press Assign.\nLeather: boots, gloves. Skin: face, neck, elbow and lower arm. Fire: flame and the row below.\nLast, press Alt + Z and click the eye.",
+        "key": "Numpad 1, Alt + Z, Alt + A",
         "menu": "Material tab > Assign",
         "model": "dressed",
         "mode": "edit",
@@ -49091,7 +49111,7 @@
       },
       {
         "id": "s38",
-        "text": "Fire and eyes glow. Begin with the fire:\n- Click the slot Fire and open Emission.\n- Click the field of Color, type F0641E at Hex and press Enter.\n- Set Strength to 1.2.",
+        "text": "Fire and eyes glow. Begin with the fire:\n- Click the slot Fire. Further down, open Emission.\n- Click the field of Color, type F0641E at Hex and press Enter.\n- Set Strength to 1.2.",
         "menu": "Material tab > Emission",
         "model": "dressed",
         "mode": "edit",
@@ -49175,7 +49195,7 @@
       },
       {
         "id": "s38b",
-        "text": "Do the same for the eyes:\n- Click the slot Eyes and open Emission.\n- Click the field of Color, type FFD24A at Hex and press Enter.\n- Set Strength to 1.2.",
+        "text": "Do the same for the eyes:\n- Click the slot Eyes. Emission is still open.\n- Click the field of Color, type FFD24A at Hex and press Enter.\n- Set Strength to 1.2.",
         "menu": "Material tab > Emission",
         "model": "dressed",
         "mode": "edit",
@@ -49259,7 +49279,7 @@
       },
       {
         "id": "s39",
-        "text": "Press Tab for Object Mode. Open the Overlays menu and tick Statistics: 696 triangles. That is little, even for a phone.",
+        "text": "Move the mouse over the viewport and press Tab for Object Mode. At the top right, click the small arrow beside the two circles. In the panel Viewport Overlays, tick Statistics. Press Esc to close the panel. The fighter has 696 triangles. That is little, even for a phone.",
         "key": "Tab",
         "menu": "Viewport Overlays > Statistics",
         "model": "finished",
@@ -49660,7 +49680,7 @@
       },
       {
         "problem": "You can't find the statistics.",
-        "fix": "At the top right of the viewport, click the small arrow beside the two circles. That is the Overlays menu. Tick Statistics there."
+        "fix": "At the top right of the viewport, click the small arrow beside the two circles. The panel Viewport Overlays opens. Tick Statistics there."
       }
     ],
     "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file.\nThese things must be true:\n- It is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet.\n- It looks to the front, the side you see with Numpad 1.\n- It has two legs with a gap between them, and its arms stand away from the body.\n- Three rings lie close together at the knee.\n- It is one closed mesh of 1500 triangles or fewer, without double points, and each face has four corners.\n- Both sides are alike. The Mirror modifier may stay on.\n- It has at least four materials.\n- Its name is Fighter. If you resize it in Object Mode, apply the scale.\nThe rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists.\nKeep the file, because level 6 begins with it.",
@@ -49738,7 +49758,7 @@
         "label": "It has 1500 triangles or fewer",
         "name": "Fighter",
         "count": 1500,
-        "hint": "Tick Statistics in the Overlays menu to see the number. If a Subdivision Surface modifier is on the fighter, delete it."
+        "hint": "Tick Statistics in the panel Viewport Overlays to see the number. If a Subdivision Surface modifier is on the fighter, delete it."
       },
       {
         "rule": "only_quads",
@@ -49764,7 +49784,7 @@
         "label": "The two halves are joined, without double points",
         "name": "Fighter",
         "modifiers": true,
-        "hint": "Click the wrench, open the Mirror modifier and tick Merge. If the modifier is already applied, press A in Edit Mode, then M, and choose By Distance."
+        "hint": "In Edit Mode, press A, then M, and choose By Distance. If the points in the middle are still double, click the wrench, open the Mirror modifier and tick Merge."
       },
       {
         "rule": "faces_outward",
@@ -49822,7 +49842,7 @@
       },
       {
         "q": "Where do you see how many triangles a model has?",
-        "a": "In the Overlays menu, with Statistics on"
+        "a": "In the panel Viewport Overlays, with Statistics on"
       },
       {
         "q": "What does Clipping in the Mirror modifier do for Extrude?",

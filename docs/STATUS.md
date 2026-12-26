@@ -81,13 +81,14 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 1-06 and 2-01 to 2-05. All their exercises pass. What did not match was corrected.
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 1-06, 2-01 to 2-05 and 5-01 to 5-07. All their exercises pass. What did not match was corrected.
 
 Left there:
 
 - [ ] A touchpad, and a mouse without a wheel button (Emulate 3 Button Mouse)
 - [ ] Windows and macOS: the window with folders in 1-01 and 1-05, and keys that macOS keeps for itself
 - [ ] Auto Save after a real crash (1-05)
+- [ ] The checks of 5-02 to 5-07 are kind: a cactus with clearly long spikes, a dwarf whose feet overlap and a small difference between left and right all pass. Look whether that is too kind
 
 Lesson 2-10, clean topology:
 
@@ -242,58 +243,6 @@ Lesson 4-04, the level 4 project:
 
 - [ ] The whole plan done by hand gives 22 of 22
 - [ ] The same with the brazier of lesson 3-08 in place of the starter's
-
-Lesson 5-01, sculpt brushes. No stroke could be tried, because Blender needs a window for that:
-
-- [ ] Each brush does what its step says on the ball of the starter, with the size and strength it has at first
-- [ ] The X beside the butterfly is at the top right of the viewport in Sculpt Mode, and Symmetrize is behind the small arrow next to it
-- [ ] The ball has enough faces for the mouth. If not, `CUTS` in the solution script must go up
-- [ ] A goblin sculpted by hand passes 9 of 9. If a check is too strict, change its `by` in the lesson
-
-Lesson 5-02, Remesh:
-
-- [ ] Remesh is at the top right of the viewport in Sculpt Mode, and its panel has Voxel Size and the Remesh button
-- [ ] Ctrl + R in Sculpt Mode remeshes at once, and Ctrl + Z takes it back
-- [ ] Tab in Sculpt Mode opens Edit Mode, and Tab again goes back to Sculpt Mode and not to Object Mode
-- [ ] A cactus made by hand from UV Spheres passes 6 of 6
-
-Lesson 5-03, blockout:
-
-- [ ] The row Bisect in the Mirror panel has X, Y and Z
-- [ ] R, then Y, then -40 turns the lower end of the arm away from the body
-- [ ] A dwarf made by hand passes 9 of 9
-
-Lesson 5-04, retopology:
-
-- [ ] The On Cage button is in the top row of the Shrinkwrap panel while you are in Edit Mode, and the points then sit on the sculpt
-- [ ] E, then Z, then a number pulls the ring straight down
-- [ ] A leg made by hand passes 6 of 6
-
-Lesson 5-05, a hand from one cube:
-
-- [ ] Ctrl + R over the long upper edge gives upright lines, and the wheel changes how many
-- [ ] I, I, then a number insets each face by itself
-- [ ] The period key on the main keyboard opens the pivot menu with Individual Origins and Median Point
-- [ ] R, then Y, then -45 turns the end of the thumb up to the right
-- [ ] After the turn with R, E moves the thumb along the way its end looks
-- [ ] A glove made by hand passes 10 of 10
-
-Lesson 5-06, a face that can move:
-
-- [ ] Shift + Alt + S, then 0.7, rounds the block (To Sphere)
-- [ ] With X-ray on, a box over the lower side takes its points at the back and at the corners too, and stops under the next row
-- [ ] Alt + E has Extrude Faces Along Normals, and both ears grow outward
-- [ ] An ogre made by hand passes 11 of 11
-
-Lesson 5-07, project fire fighter:
-
-- [ ] With Clipping on, E makes no wall in the middle, and the scaled neck and head stay closed there
-- [ ] Boundary is in the Inset Faces panel, and without it there is no border along the middle
-- [ ] Ctrl + Numpad 7 looks from below, and with X-ray off a click there takes only the four lower faces
-- [ ] R, then Y, then 40 turns the end of the shoulder down to the right
-- [ ] A double-click on the name in the list of slots renames the material of the first cube
-- [ ] Statistics in the Overlays menu shows 696 triangles for the fighter of the steps
-- [ ] A fighter made by hand passes 16 of 16
 
 Lesson 6-01, armatures:
 

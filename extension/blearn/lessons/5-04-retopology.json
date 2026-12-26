@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A sculpt looks good, but a game can't use it: this arm has over a thousand faces. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get the arm, and a leg for Your turn.",
+      "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get an arm and a leg.\nPress Numpad . or choose View > Frame Selected.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "clay",
@@ -74,7 +74,7 @@
     },
     {
       "id": "s7",
-      "text": "Get the circle ready:\n- Press Tab for Edit Mode.\n- Press 1 for vertex select. In face select, the next steps would make no faces.\n- Press A to select the circle.",
+      "text": "Get the circle ready:\n- Move the mouse over the viewport and press Tab for Edit Mode.\n- Press 1 for vertex select. In face select, the next steps would make no faces.\n- Press A to select the circle.",
       "key": "Tab, 1, A",
       "model": "snug",
       "mode": "edit",
@@ -214,7 +214,7 @@
     },
     {
       "id": "s19",
-      "text": "Click ArmSculpt and press H to hide it.",
+      "text": "Click the brown clay that looks out at the top. That is ArmSculpt. Press H to hide it.",
       "key": "H",
       "model": "alone",
       "mode": "object",
