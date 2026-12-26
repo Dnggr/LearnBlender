@@ -202,6 +202,18 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
+The button Show me, in any lesson with a mistake in it:
+
+- [ ] In a wide sidebar it stands at the right end of the row of its check, and the label can still be read
+- [ ] In a narrow sidebar it stands in a row of its own under the label, at the right, and is not cut off
+- [ ] Its tooltip says "Select the problem in your scene and bring it into view"
+- [ ] A press moves the view to the place, also for one small face, for a bone in Pose Mode and for a light
+- [ ] The selected faces, edges or points can be seen well, also when they are at the back of the model
+- [ ] The report in the bar at the bottom can be read. A hidden object gives a yellow one
+- [ ] From the camera view it leaves the camera view, and with Lock Camera to View on the camera stays where it is
+- [ ] One Ctrl + Z leaves Edit Mode again
+- [ ] After a press in Sculpt Mode, the learner finds the way back from Edit Mode
+
 Lesson 1-02, move, rotate and scale:
 
 - [ ] Clicking beside the welcome picture closes it; the cube can then be clicked and deleted
