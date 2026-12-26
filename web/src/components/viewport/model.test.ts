@@ -37,11 +37,11 @@ const drawn = (model: ReturnType<typeof createModel>) =>
   });
 
 const MIXES = [0, 0.3, 0.5, 0.8, 1];
-/** Shows something, and checks that there are faces and that no number got lost on the way. */
-const expectDrawn = (model: ReturnType<typeof createModel>, show: () => void, name: string) => {
+/** Shows something, and checks that there are faces, or none in an `empty` scene, and that no number got lost on the way. */
+const expectDrawn = (model: ReturnType<typeof createModel>, show: () => void, name: string, empty = false) => {
   show();
   const { array } = model.faces.geometry.getAttribute("position");
-  expect(array.length, name).toBeGreaterThan(0);
+  expect(array.length > 0, name).toBe(!empty);
   expect(array.every(Number.isFinite), name).toBe(true);
 };
 
@@ -53,12 +53,16 @@ describe("createModel", () => {
     model.setBuild(build);
     const ghost = lesson.goal.model;
     model.setGhost(ghost);
+    // Only 1-01 has a step in which the scene is empty.
+    const isEmpty = (shape: string) => lesson.id === "1-01-look-around" && shape === "empty";
     for (const id of [null, ...lesson.steps.map((step) => step.id)]) {
       const frame = frameForStep(lesson, id);
       const timeline = id === null ? null : stepChange(lesson, id);
       expect(canShow(build, { frame, ghost, timeline }), `${id}`).toBe(true);
-      for (const { from, to } of timeline?.actions ?? []) for (const mix of MIXES) expectDrawn(model.body, () => model.show(lookOf(from), lookOf(to), mix), id!);
-      expectDrawn(model.body, () => model.show(lookOf(frame)), `${id}`);
+      for (const { from, to } of timeline?.actions ?? []) {
+        for (const mix of MIXES) expectDrawn(model.body, () => model.show(lookOf(from), lookOf(to), mix), id!, (mix === 0 && isEmpty(from.model)) || (mix === 1 && isEmpty(to.model)));
+      }
+      expectDrawn(model.body, () => model.show(lookOf(frame)), `${id}`, isEmpty(frame.model));
     }
     const exercise = exerciseFrame(lesson);
     if (exercise) model.show(lookOf(exercise));

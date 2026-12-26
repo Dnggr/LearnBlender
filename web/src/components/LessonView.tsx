@@ -223,10 +223,10 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           </div>
           {step?.nodes && <NodeStrip picture={step.nodes} bounds={nodeBounds!} hidden={part !== undefined} />}
           {step?.animator && <AnimatorStrip picture={step.animator} bounds={animatorSize!} />}
-          {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
-          {cue && spots.length > 0 && !renderShown && (
+          {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers, and an empty scene has none. */}
+          {cue && stepId && !renderShown && (
             <p className="shrink-0 bg-head px-4 py-2 text-sm">
-              <span className={numbersShown ? "" : "invisible"}>Tap a number to see how that part is made.</span>
+              <span className={numbersShown && spots.length > 0 ? "" : "invisible"}>Tap a number to see how that part is made.</span>
             </p>
           )}
         </div>

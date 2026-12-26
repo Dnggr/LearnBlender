@@ -330,7 +330,7 @@ def add_cube():
 
 
 def build_shape():
-    """The mesh of the site with its two shapes, `cube` and `yard`. In each, what is not there yet or any more is folded to a point."""
+    """The mesh of the site with its shapes: the `cube`, `empty` when it is deleted, and the `yard`. What is not there is folded to a point."""
     # The picture on the site has no cross: finding it in Blender is the exercise.
     build_yard(cross=False)
     feet = {group: tuple(get(who).location) for group, who in GROUPS.items()}
@@ -347,6 +347,7 @@ def build_shape():
     shapes = {
         "yard": [*points, *[(0, 0, 0)] * len(corners)],
         "cube": [*(feet[owner[vertex]] for vertex in range(len(points))), *corners],
+        "empty": [*(feet[owner[vertex]] for vertex in range(len(points))), *[(0, 0, 0)] * len(corners)],
     }
     return mesh, shapes, groups
 
@@ -365,6 +366,8 @@ def export_shapes(path):
     build = json.loads(written)
     bpy.ops.wm.read_factory_settings()
     proofs = [f"shape cube equals the cube of a new file: {common.assert_shape_matches(build, 'cube', get('Cube').data)} faces"]
+    # That Delete leaves no mesh object is proven in `follow`.
+    proofs.append(f"shape empty has nothing, as after Delete: {common.assert_shape_matches(build, 'empty', bpy.data.meshes.new('Nothing'))} faces")
     build_yard(cross=False)
     proofs.append(f"shape yard equals Blender's: {common.assert_shape_matches(build, 'yard', merged()[0])} faces")
     flat = build["shapes"]["yard"]
@@ -719,8 +722,8 @@ def prove_selection(lesson, starter):
     for number, step in enumerate(lesson["steps"], 1):
         follow(number, starter)
         common.assert_objects_selected(step, {**GROUPS, "cube": "Cube"}, f"step {number}")
-        # The cube is on the page as long as it is in Blender. After Delete the page shows the house a step early, and says so.
-        expect(f"the shape of step {number}", step["model"], "cube" if "Cube" in bpy.context.scene.objects else "yard")
+        there = [obj.name for obj in bpy.context.scene.objects if obj.type == "MESH"]
+        expect(f"the shape of step {number}", step["model"], "cube" if there == ["Cube"] else "yard" if there else "empty")
     actions = 0
     for hotspot in lesson["hotspots"]:
         shown = {}
@@ -881,8 +884,8 @@ def check_hotspots(lesson):
     """Returns how many hotspots each shape of the steps has."""
     named = common.lesson_models(lesson)
     named |= {action["model"] for part in lesson["hotspots"] for action in part.get("make", []) if "model" in action}
-    if named != {"cube", "yard"}:
-        common.fail(f"the lesson names the shapes {sorted(named)}, and cube and yard are built")
+    if named != {"cube", "empty", "yard"}:
+        common.fail(f"the lesson names the shapes {sorted(named)}, and cube, empty and yard are built")
     build_yard(cross=False)
     obj = bpy.data.objects.new("Yard", merged()[0])
     bpy.context.scene.collection.objects.link(obj)

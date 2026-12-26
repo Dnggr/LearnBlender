@@ -93,10 +93,10 @@
     },
     {
       "id": "s10",
-      "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The picture here already shows the house. No orange line? Click the cube first.",
+      "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the grid is empty. Now the house has room. No orange line? Click the cube first.",
       "key": "Delete",
       "menu": "Object > Delete",
-      "model": "yard",
+      "model": "empty",
       "mode": "object"
     },
     {
