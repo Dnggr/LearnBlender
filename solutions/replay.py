@@ -15,6 +15,7 @@ from mathutils import Vector
 
 import common
 import facts
+import panels
 
 # "Press S, then X, type 0.8", "Press E, 0.04", "press Shift + D, then Z, type -0.385", "Shift + A, then Cube".
 TYPED = re.compile(
@@ -80,11 +81,14 @@ def cut(lines: int, test):
 
 
 class Replay:
-    """`leave` names groups of faces that are not part of what is built, such as the sculpt or the ladder."""
+    """`leave` names objects and groups of faces that are not part of what is built, such as the sculpt or the ladder.
 
-    def __init__(self, lesson: dict, build: dict, leave=()):
+    Without a `build` nothing is compared. Then `then` gets each step when it is done, to take its shape from Blender.
+    """
+
+    def __init__(self, lesson: dict, build: dict | None, leave=(), then=None):
         self.steps = {step["id"]: step for step in lesson["steps"]}
-        self.build, self.leave, self.seen = build, set(leave), []
+        self.build, self.leave, self.then, self.seen, self.rows = build, set(leave), then, [], 0
 
     def step(self, number: int, before=None, after=None, doubled=False):
         """Runs `before`, the typed keys of the text and `after`, and then compares the shape and the selection.
@@ -92,6 +96,9 @@ class Replay:
         `doubled` is for a moment in which two faces lie in one place and look like one.
         """
         step = self.steps[f"s{number}"]
+        early = step.get("panel", {}).get("before")
+        if self.build and early:
+            self.rows += panels.assert_panel(step, step["id"])
         if before:
             before()
         for found in TYPED.finditer(step["text"]):
@@ -101,7 +108,11 @@ class Replay:
                 press(found["key"], found["axis"], float(found["by"]))
         if after:
             after()
-        self.compare(step, doubled)
+        if self.then:
+            self.then(step)
+        if self.build:
+            self.compare(step, doubled)
+            self.rows += 0 if early else panels.assert_panel(step, step["id"])
         self.seen.append(number)
         return self
 
@@ -116,16 +127,21 @@ class Replay:
         mode = {"OBJECT": "object", "EDIT_MESH": "edit", "SCULPT": "sculpt"}[bpy.context.mode]
         if mode != step["mode"]:
             common.fail(f"{name} shows {step['mode']} mode, and Blender is in {mode} mode")
-        obj.update_from_editmode()
-        made = []
+        if mode == "edit":
+            obj.update_from_editmode()
+        made, points = [], set()
         graph = bpy.context.evaluated_depsgraph_get()
         for other in bpy.context.scene.objects:
             if other.type != "MESH" or other.hide_get() or other.name in self.leave:
                 continue
             mesh = other.evaluated_get(graph).to_mesh()
+            points |= {tuple(other.matrix_world @ vert.co) for vert in mesh.vertices}
             made += [common._face_corners(other.matrix_world @ mesh.vertices[vert].co for vert in face.vertices) for face in mesh.polygons]
         numbers = [face for group, faces in self.build["groups"].items() if group not in self.leave for face in faces]
         drawn = common._drawn_faces(self.build, shape, numbers)
+        if not made and drawn:
+            # A circle has no faces. The page draws it as a band of some millimeters.
+            made = [part for part in drawn if all(min((Vector(corner) - Vector(point)).length for point in points) < 0.005 for corner in part)]
         made = made if not doubled else list(set(made))
         if not same(drawn, set(made), once=not doubled) or len(made) != len(set(made)):
             common.fail(f"{name}: the shape {shape} draws {len(drawn)} faces and Blender has {len(made)}\n  only on the page: {sorted(drawn - set(made))[:4]}\n  only in Blender: {sorted(set(made) - drawn)[:4]}")
@@ -138,7 +154,12 @@ class Replay:
             common.fail(f"{name} shows {kind} select, and Blender is in {tuple(bpy.context.tool_settings.mesh_select_mode)}")
         bm = bmesh.from_edit_mesh(obj.data)
         parts = {"face": bm.faces, "edge": bm.edges, "vertex": bm.verts}[kind]
-        picked = {common._face_corners(obj.matrix_world @ vert.co for vert in getattr(part, "verts", [part])) for part in parts if part.select}
+        # A modifier that only moves the points, such as Shrinkwrap with On Cage, shows them at their new place.
+        moved = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices
+        if len(moved) != len(bm.verts):
+            moved = bm.verts
+            moved.ensure_lookup_table()
+        picked = {common._face_corners(obj.matrix_world @ moved[vert.index].co for vert in getattr(part, "verts", [part])) for part in parts if part.select}
         flat = self.build["shapes"][step["model"]]
         shown = set()
         for group in step.get("select", []):
@@ -154,7 +175,7 @@ class Replay:
             common.fail(f"{name}: the page shows {len(shown)} selected {kind} parts and Blender has {len(picked)}\n  only on the page: {sorted(shown - picked)[:4]}\n  only in Blender: {sorted(picked - shown)[:4]}")
 
     def line(self) -> str:
-        return f"the keys of steps {self.seen}, done in Blender, give the shape and the selection of each picture"
+        return f"the keys of steps {self.seen}, done in Blender, give the shape and the selection of each picture{f', and the {self.rows} rows of its panels' if self.rows else ''}"
 
 
 def same(one: set, other: set, near=0.0003, once=True) -> bool:
