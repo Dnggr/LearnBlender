@@ -11,6 +11,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bones  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import rigging  # noqa: E402
@@ -18,18 +19,9 @@ import studio  # noqa: E402
 
 LESSON_ID = "6-01-armature"
 FLAME = rigging.FLAME
-ENDS = rigging.skeleton()
+ENDS = bones.typed()
 PARENTS = {name: parent for name, parent in rigging.PARENTS.items() if name != FLAME}  # what the steps make
-LEFT = [f"{name}.L" for name in (*rigging.ARM, *rigging.LEG)]
-ARM, LEG = LEFT[:4], LEFT[4:]
-
-
-def straight() -> dict:
-    """The arm and the leg before the elbow and the knee are bent."""
-    ends = {bone: tuple(end.copy() for end in ENDS[bone]) for bone in ENDS}
-    for upper, lower in (("Upper Arm.L", "Lower Arm.L"), ("Upper Leg.L", "Lower Leg.L")):
-        ends[upper][1].y = ends[lower][0].y = 0
-    return ends
+ARM, LEG, LEFT = bones.ARM, bones.LEG, [*bones.ARM, *bones.LEG]
 
 
 def stage(names, ends=None):
@@ -46,17 +38,28 @@ def posed():
     stage(list(PARENTS))()
     rig = bpy.data.objects["Rig"]
     rigging.turn(rig, "Upper Arm.L", "Y", -50)
-    rigging.turn(rig, "Lower Arm.L", "Y", -60)
 
 
 MIDDLE = list(rigging.MIDDLE)
+STRAIGHT = bones.typed(knee=False, elbow=False)
 STAGES = {
     "body": stage(None),
     "one": stage(["Hips"], {"Hips": (Vector((0, 0, 0)), Vector((0, 0, 1)))}),
-    "hips": stage(["Hips"]),
+    "root": stage(["Hips"], {"Hips": (ENDS["Hips"][0], Vector((0, 0, 1)))}),
+    "hips": stage(MIDDLE[:1]),
+    "waist": stage(MIDDLE[:2]),
+    "ribs": stage(MIDDLE[:3]),
     "spine": stage(MIDDLE),
-    "arm": stage([*MIDDLE, *ARM], straight()),
-    "leg": stage([*MIDDLE, *LEFT], straight()),
+    "shoulder": stage([*MIDDLE, *ARM[:1]], STRAIGHT),
+    "upper": stage([*MIDDLE, *ARM[:2]], STRAIGHT),
+    "fore": stage([*MIDDLE, *ARM[:3]], STRAIGHT),
+    "arm": stage([*MIDDLE, *ARM], STRAIGHT),
+    # The new bone starts at the root of Hips, between the legs.
+    "thigh": stage([*MIDDLE, *ARM, LEG[0]], {**STRAIGHT, LEG[0]: (ENDS["Hips"][0], ENDS["Hips"][0] - Vector((0, 0, 0.38)))}),
+    "upper_leg": stage([*MIDDLE, *ARM, *LEG[:1]], STRAIGHT),
+    "shin": stage([*MIDDLE, *ARM, *LEG[:2]], STRAIGHT),
+    "leg": stage([*MIDDLE, *LEFT], STRAIGHT),
+    "knee": stage([*MIDDLE, *LEFT], bones.typed(elbow=False)),
     "bent": stage([*MIDDLE, *LEFT]),
     "rest": stage(list(PARENTS)),
     "posed": posed,
@@ -112,78 +115,103 @@ def prove_checks(lesson):
     return proofs
 
 
-def by_hand():
-    """The steps of the lesson with Blender's own operators, and the places of the bones that come out."""
-    common.reset_scene()
-    rigging.add_body()
+def by_hand(lesson):
+    """The steps of the lesson with Blender's own operators, each beside its picture. Then the checks and the third hint."""
+    walk = bones.Walk(lesson, STAGES, {"fighter": "Fighter"}, new={"Bone": "Hips"})
+    facts.click(rigging.add_body())
+    walk.step()
+    walk.step()
     bpy.ops.object.armature_add()
     rig = bpy.context.object
-    first = [tuple(end) for bone in rig.data.bones for end in (bone.head_local, bone.tail_local)]
-    if first != [(0, 0, 0), (0, 0, 1)]:
-        common.fail(f"a new armature has a bone from and to {first}")
+    walk.step("1 m high")
     rig.name = "Rig"
-    bpy.ops.object.mode_set(mode="EDIT")
-    bones = rig.data.edit_bones
-
-    def pick(bone, *ends):
-        bpy.ops.armature.select_all(action="DESELECT")
-        for end in ends:
-            setattr(bones[bone], end, True)
-        if len(ends) == 3:
-            bones.active = bones[bone]
-
-    whole = ("select", "select_head", "select_tail")
-
-    def grow(name, by):
-        old = {bone.name for bone in bones}
-        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": by})
-        made = next(bone for bone in bones if bone.name not in old)
-        made.name = name
-
-    pick("Bone", "select_head")
-    bpy.ops.transform.translate(value=(0, 0, 0.95))
-    pick("Bone", "select_tail")
-    bpy.ops.transform.translate(value=(0, 0, 0.08))
-    bones["Bone"].name = "Hips"
-    for name, by in (("Spine", 0.16), ("Chest", 0.2), ("Neck", 0.1), ("Head", 0.21)):
-        grow(name, (0, 0, by))
-    pick("Chest", "select_tail")
-    for name in ARM:
-        grow(name, straight()[name][1] - straight()[name][0])
-    pick("Hips", "select_head")
-    grow("Upper Leg.L", (0, 0, -0.38))
-    if bones["Upper Leg.L"].parent:
+    walk.step("type Rig")
+    rig.show_in_front = rig.data.show_names = True
+    walk.step("In Front", "Names")
+    bones.tab("EDIT")
+    walk.step()
+    bones.click_root(rig, "Bone")
+    bones.grab("Z", 0.95)
+    walk.step("type 0.95")
+    bones.click_tip(rig, "Bone")
+    bones.grab("Z", 0.08)
+    walk.step("type 0.08")
+    bones.rename(rig, "Hips")
+    walk.step("type Hips")
+    # Each time the new tip is the only thing that is selected, so nobody has to click before the next E.
+    bones.extrude(rig, (0, 0, 0.16), "Spine")
+    walk.step("type 0.16", "Spine")
+    bones.extrude(rig, (0, 0, 0.2), "Chest")
+    walk.step("type 0.2", "Chest")
+    bones.extrude(rig, (0, 0, 0.1), "Neck")
+    bones.extrude(rig, (0, 0, 0.21), "Head")
+    walk.step("type 0.1", "Neck", "type 0.21", "Head")
+    bones.click_tip(rig, "Chest")
+    bones.extrude(rig, (0.2, 0, -0.01), "Shoulder.L")
+    walk.step("Shoulder.L", near=0.05)
+    bones.type_ends(rig, tail=bones.TIPS["Shoulder.L"])
+    walk.step("Type 0.22 at X, 0 at Y and 1.42 at Z")
+    for name, by in (("Upper Arm.L", (0.2, 0, -0.2)), ("Lower Arm.L", (0.2, 0, -0.1)), ("Hand.L", (0.1, 0, -0.1))):
+        bones.extrude(rig, by, name)
+        bones.type_ends(rig, tail=bones.TIPS[name])
+        walk.step(name, bones.said(bones.TIPS[name]))
+    bones.click_root(rig, "Hips")
+    bones.extrude(rig, (0, 0, -0.38), "Upper Leg.L")
+    if rig.data.edit_bones["Upper Leg.L"].parent:
         common.fail("a bone from the root of the hips has a parent already")
-    pick("Upper Leg.L", *whole)
-    bpy.ops.transform.translate(value=(0.09, 0, -0.05))
-    pick("Upper Leg.L", "select_tail")
-    for name in LEG[1:]:
-        grow(name, straight()[name][1] - straight()[name][0])
-    for upper, by in (("Upper Leg.L", -0.02), ("Upper Arm.L", 0.02)):
-        pick(upper, "select_tail")
-        bpy.ops.transform.translate(value=(0, by, 0))
-    pick("Upper Leg.L", *whole)
-    for part in whole:
-        setattr(bones["Hips"], part, True)
-    bones.active = bones["Hips"]
+    walk.step("type -0.38", "Upper Leg.L")
+    bones.click_bone(rig, "Upper Leg.L")
+    bones.grab("X", 0.09)
+    bones.grab("Z", -0.05)
+    walk.step("type 0.09", "type -0.05")
+    bones.click_tip(rig, "Upper Leg.L")
+    bones.extrude(rig, (0, 0, -0.4), "Lower Leg.L")
+    walk.step("type -0.4", "Lower Leg.L")
+    bones.extrude(rig, (0, -0.15, -0.1), "Foot.L")
+    bones.type_ends(rig, tail=bones.TIPS["Foot.L"])
+    walk.step("Foot.L", bones.said(bones.TIPS["Foot.L"]))
+    bones.click_tip(rig, "Upper Leg.L")
+    bones.grab("Y", bones.KNEE)
+    walk.step(f"type {bones.KNEE}")
+    bones.click_tip(rig, "Upper Arm.L")
+    bones.grab("Y", bones.ELBOW)
+    walk.step(f"type {bones.ELBOW}")
+    bones.click_bone(rig, "Upper Leg.L", "Hips")
     bpy.ops.armature.parent_set(type="OFFSET")
+    walk.step("Keep Offset")
     bpy.ops.armature.select_all(action="SELECT")
     bpy.ops.armature.symmetrize()
-    found = {bone.name: (bone.parent.name if bone.parent else None, bone.head.copy(), bone.tail.copy()) for bone in bones}
-    bpy.ops.object.mode_set(mode="OBJECT")
-    if {name: parent for name, (parent, *_ends) in found.items()} != PARENTS:
+    walk.step("Symmetrize", "19 bones")
+    bones.tab("OBJECT")
+    walk.step()
+    bones.tab("POSE")
+    walk.step()
+    bones.pick_pose(rig, "Upper Arm.L")
+    bones.turn("Y", -50)
+    walk.step("Upper Arm.L")
+    bpy.ops.pose.rot_clear()
+    walk.step()
+    found = {bone.name: bone.parent.name if bone.parent else None for bone in rig.data.bones}
+    if found != PARENTS:
         common.fail(f"the steps make {found}")
-    off = max((one - other).length for name, (_parent, *ends) in found.items() for one, other in zip(ends, ENDS[name]))
-    if off > 0.002:
-        common.fail(f"the steps put a bone {off:.3f} m from where the site shows it")
-    return f"the steps with Blender's own tools make these {len(found)} bones, at most {off * 1000:.1f} mm away"
+    bones.tab("EDIT")
+    bones.click_tip(rig, "Head")
+    bones.extrude(rig, (0, 0.05, 0.1), FLAME)
+    bones.type_ends(rig, tail=bones.TIPS[FLAME])
+    studio.said(lesson["hints"][2], bones.said(bones.TIPS[FLAME]))
+    bones.tab("OBJECT")
+    return [walk.end(), facts.passes(lesson, "the skeleton of the steps with the bone of the third hint")]
 
 
-def prove_facts(_lesson):
+def prove_facts(lesson):
     keys = facts.Keys()
     parent = bpy.ops.armature.parent_set.get_rna_type().properties["type"].enum_items
     return [
-        by_hand(),
+        *by_hand(lesson),
+        # Then a click on Armature adds the bone at once. The row Single Bone is there only when an add-on, as Rigify, has more.
+        facts.expect("Add > Armature is a menu while Rigify is off", bpy.types.VIEW3D_MT_armature_add.is_extended(), False),
+        facts.expect("Shift + C", keys.on("3D View", "C", shift=True), ["view3d.view_all"]),
+        facts.expect("F2", keys.on("Window", "F2"), ["TOPBAR_PT_name"]),
         facts.expect("Ctrl + P in Edit Mode", keys.on("Armature", "P", ctrl=True), ["armature.parent_set"]),
         facts.expect("E in Edit Mode", keys.on("Armature", "E"), ["armature.extrude_move"]),
         facts.expect("Ctrl + Tab", keys.on("Object Non-modal", "TAB", ctrl=True), ["view3d.object_mode_pie_or_toggle"]),

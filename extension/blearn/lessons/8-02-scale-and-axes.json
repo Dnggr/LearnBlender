@@ -108,7 +108,18 @@
       "id": "s11",
       "text": "Drag chest.fbx into the folder Assets of your Unity project, and from there into the Hierarchy window. It stands in the same place as the brazier, so set its Position X to -2 in the Inspector. Look at the other numbers under Transform: Rotation is 0, 0, 0 and Scale is 1, 1, 1.",
       "model": "unity",
-      "mode": "unity"
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "chest",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["-2", "0", "0"], "point": true },
+          { "label": "Rotation", "xyz": ["0", "0", "0"], "point": true },
+          { "label": "Scale", "xyz": ["1", "1", "1"], "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s12",

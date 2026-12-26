@@ -99,6 +99,7 @@
       },
       "panel": {
         "tab": "Data",
+        "kind": "camera",
         "rows": [
           { "header": "Lens" },
           { "label": "Type", "menu": "Perspective" },
@@ -122,6 +123,7 @@
       },
       "panel": {
         "tab": "Data",
+        "kind": "camera",
         "rows": [
           { "header": "Lens" },
           { "label": "Type", "menu": "Perspective" },
@@ -168,6 +170,7 @@
       },
       "panel": {
         "tab": "Data",
+        "kind": "camera",
         "rows": [
           { "header": "Viewport Display" },
           { "more": true },
@@ -191,6 +194,7 @@
       },
       "panel": {
         "tab": "Data",
+        "kind": "camera",
         "rows": [
           { "header": "Depth of Field", "tick": true, "point": true },
           { "label": "Focus on Object", "object": "Brazier", "point": true },
@@ -212,6 +216,7 @@
       },
       "panel": {
         "tab": "Data",
+        "kind": "camera",
         "rows": [
           { "header": "Depth of Field", "tick": true },
           { "more": true },

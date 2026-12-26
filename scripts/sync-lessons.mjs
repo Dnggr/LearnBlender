@@ -108,41 +108,99 @@ function nodeProblems(picture, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output"];
+/** The problems in a picture of Unity's Animator window. That it fits the text and the script is proven by the solution script. */
+function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
+  const at = `${where}animator`;
+  if (!Array.isArray(picture?.states)) return [`${at} needs a list of states`];
+  const problems = [];
+  const { states, parameters, arrows = [], point = [] } = picture;
+  if (mode !== UNITY) problems.push(`${at} is for a step in Unity`);
+  if (nodes !== undefined || timeline !== undefined) problems.push(`${at} stands in the place of another editor`);
+  const onlyKeys = (part, line, keys) => {
+    for (const key of Object.keys(part)) if (!keys.includes(key)) problems.push(`${line} has a ${key}, which is not in the picture`);
+    if (part.point !== undefined && part !== picture && part.point !== true) problems.push(`${line}.point must be true or left out`);
+  };
+  const named = (list, name, keys) =>
+    list.forEach((part, index) => {
+      const line = `${at}.${name}[${index}]`;
+      if (!isText(part?.name)) return problems.push(`${line}.name must be non-empty text`);
+      if (list.findIndex((other) => other?.name === part.name) !== index) problems.push(`${line}.name is there twice`);
+      onlyKeys(part, line, keys);
+    });
+  onlyKeys(picture, at, ["states", "parameters", "arrows", "point"]);
+  named(states, "states", ["name", "point"]);
+  if (parameters !== undefined && !Array.isArray(parameters)) return [...problems, `${at}.parameters must be a list, or left out`];
+  named(parameters ?? [], "parameters", ["name", "kind", "point"]);
+  parameters?.forEach((parameter, index) => {
+    if (!["Bool", "Trigger"].includes(parameter?.kind)) problems.push(`${at}.parameters[${index}].kind must be one of: Bool, Trigger`);
+  });
+  if (!Array.isArray(arrows)) return [...problems, `${at}.arrows must be a list, or left out`];
+  const isState = (name) => states.some((state) => state?.name === name);
+  arrows.forEach((arrow, index) => {
+    const line = `${at}.arrows[${index}]`;
+    if (!(isObject(arrow) && (arrow.from === "Any State" || isState(arrow.from)) && isState(arrow.to) && arrow.from !== arrow.to)) return problems.push(`${line} must go from a state or Any State to another state`);
+    onlyKeys(arrow, line, ["from", "to", "when", "is", "exit", "point"]);
+    if (arrows.findIndex((other) => other?.from === arrow.from && other?.to === arrow.to) !== index) problems.push(`${line} is there twice`);
+    if (arrow.exit !== undefined && arrow.exit !== true) problems.push(`${line}.exit must be true or left out`);
+    // Unity ignores an arrow that has neither.
+    if (arrow.when === undefined && !arrow.exit) problems.push(`${line} needs a condition or an exit time`);
+    const kind = parameters?.find((parameter) => parameter?.name === arrow.when)?.kind;
+    if (arrow.when !== undefined && kind === undefined) problems.push(`${line}.when must be one of the parameters`);
+    else if (typeof arrow.is !== (kind === "Bool" ? "boolean" : "undefined")) problems.push(`${line}.is must be true or false for a Bool, and left out for all others`);
+  });
+  const spots = ["Any State", ...(parameters ? ["Parameters", "plus"] : [])];
+  if (!Array.isArray(point) || !point.every((spot) => spots.includes(spot))) problems.push(`${at}.point must be a list of: ${spots.join(", ")}`);
+  return problems;
+}
+
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector"];
+/** Blender gives the Data tab another picture for each kind of object. */
+const DATA_KINDS = ["camera", "light", "armature"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
-  header: ["inside", "closed", "tick"],
+  header: ["inside", "closed", "tick", "list"],
   button: [],
   more: [],
   buttons: ["label", "on"],
-  menu: ["label"],
+  menu: ["label", "is"],
   object: ["label"],
   bone: ["label"],
   number: ["label", "name", "tick"],
   tick: ["label", "name"],
+  typed: ["label"],
+  xyz: ["label"],
+  item: ["chosen"],
+  plus: [],
 };
+/** What only Unity's Inspector has. */
+const INSPECTOR_KEYS = ["list", "is", "typed", "xyz", "item", "plus"];
 
-/** The problems in a panel of the Properties editor. That it is what Blender has is proven by the solution script. */
+/** The problems in a panel of the Properties editor or of Unity's Inspector. That the first is what Blender has is proven by the solution script. */
 function panelProblems(panel, where) {
   if (!Array.isArray(panel?.rows) || panel.rows.length === 0) return [`${where}panel needs a tab and a list of rows`];
   const problems = [];
   if (!PANEL_TABS.includes(panel.tab)) problems.push(`${where}panel.tab must be one of: ${PANEL_TABS.join(", ")}`);
   for (const key of ["point", "before"]) if (panel[key] !== undefined && panel[key] !== true) problems.push(`${where}panel.${key} must be true or left out`);
-  for (const key of Object.keys(panel)) if (!["tab", "point", "before", "rows"].includes(key)) problems.push(`${where}panel has a ${key}, which no panel has`);
+  for (const key of Object.keys(panel)) if (!["tab", "kind", "of", "point", "before", "rows"].includes(key)) problems.push(`${where}panel has a ${key}, which no panel has`);
+  if (panel.tab === "Data" ? !DATA_KINDS.includes(panel.kind) : panel.kind !== undefined) problems.push(`${where}panel.kind must be one of: ${DATA_KINDS.join(", ")}, and only the Data tab has it`);
+  const inspector = panel.tab === "Inspector";
+  if (panel.of !== undefined && !(inspector && isText(panel.of))) problems.push(`${where}panel.of must be text, and only the Inspector has it`);
   panel.rows.forEach((row, index) => {
     const line = `${where}panel.rows[${index}]`;
     const kind = Object.keys(PANEL_ROWS).find((key) => row?.[key] !== undefined);
     if (!kind) return problems.push(`${line} must have one of: ${Object.keys(PANEL_ROWS).join(", ")}`);
     for (const key of Object.keys(row)) if (![kind, "point", ...PANEL_ROWS[kind]].includes(key)) problems.push(`${line} has ${kind} and also ${key}`);
-    for (const key of ["header", "button", "label", "name", "menu", "number"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
-    // A field for an object or a bone can be empty.
-    for (const key of ["object", "bone"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
-    for (const key of ["more", "inside", "closed"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    for (const key of INSPECTOR_KEYS) if (row[key] !== undefined && !inspector) problems.push(`${line}.${key} is only in the Inspector`);
+    for (const key of ["header", "button", "label", "name", "menu", "number", "is", "item"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
+    // These fields can be empty.
+    for (const key of ["object", "bone", "typed"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
+    for (const key of ["more", "inside", "closed", "list", "chosen", "plus"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    if (row.xyz !== undefined && !(Array.isArray(row.xyz) && row.xyz.length === 3 && row.xyz.every(isText))) problems.push(`${line}.xyz must be three numbers, each as text`);
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
-    // The title of a modifier or a constraint has small buttons in it. Another title has only its box.
+    // The title of a modifier or a constraint has small buttons in it. Another title has only its box. In Unity a click on a title opens it.
     const small = kind === "header" && !row.inside && ["Modifiers", "Bone Constraints"].includes(panel.tab);
-    const points = kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined ? [true] : small ? ["menu", "cage"] : [];
+    const points = kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined || (inspector && !row.list) ? [true] : small ? ["menu", "cage"] : [];
     if (row.point !== undefined && !points.includes(row.point)) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
     if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);
   });
@@ -313,6 +371,7 @@ export function validateLesson(lesson) {
     optionalRender(step?.render, `${where}render`);
     if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
     if (step?.nodes !== undefined) problems.push(...nodeProblems(step.nodes, where));
+    if (step?.animator !== undefined) problems.push(...animatorProblems(step, where));
     if (step?.panel !== undefined) problems.push(...panelProblems(step.panel, where));
     problems.push(...uvProblems(step?.uv, where));
     if (step?.seconds !== undefined && !(Number.isFinite(step.seconds) && step.seconds > 0)) problems.push(`${where}seconds must be a number above 0`);

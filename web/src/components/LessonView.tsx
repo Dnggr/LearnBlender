@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { animatorBounds } from "@/lib/animator";
 import type { Build } from "@/lib/build";
 import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
 import { buildUrl, exerciseFrame, frameForStep, ghostForStep } from "@/lib/frames";
@@ -13,6 +14,7 @@ import { hasTapped, saveTapped } from "@/lib/tapped";
 import { renderOf, renderUrl } from "@/lib/renders";
 import { boundsOf } from "@/lib/nodes";
 import { buildTimeline, restFrame, stepChange, type Timeline } from "@/lib/timeline";
+import AnimatorStrip from "./lesson/AnimatorStrip";
 import BottomBar from "./lesson/BottomBar";
 import NodeStrip from "./lesson/NodeStrip";
 import PartScreen from "./lesson/PartScreen";
@@ -71,6 +73,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const nodeBounds = useMemo(() => boundsOf(lesson), [lesson]);
+  const animatorSize = useMemo(() => animatorBounds(lesson), [lesson]);
   const layout = useMemo(() => layoutOf(lesson), [lesson]);
   const part = open?.part;
   /** An open part that is not played lights up on the map too. */
@@ -201,6 +204,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
               playback={timeline && { timeline, player, of: open ? "part" : "step" }}
               // While a part is made, the Timeline of the step has nothing to say about it.
               strip={layout && { picture: step?.timeline, layout, graph: stepFrame.graph === true, hidden: open?.timeline != null }}
+              noBar={step?.animator !== undefined}
               onReady={setBuild}
               numbers={numbers}
               label={
@@ -218,6 +222,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             </Viewport>
           </div>
           {step?.nodes && <NodeStrip picture={step.nodes} bounds={nodeBounds!} hidden={part !== undefined} />}
+          {step?.animator && <AnimatorStrip picture={step.animator} bounds={animatorSize!} />}
           {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
           {cue && spots.length > 0 && !renderShown && (
             <p className="shrink-0 bg-head px-4 py-2 text-sm">

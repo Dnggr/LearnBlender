@@ -144,13 +144,33 @@
       "key": "F",
       "menu": "Edit > Frame Selected",
       "model": "unity",
-      "mode": "unity"
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "brazier",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["0", "0", "0"], "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s16",
       "text": "Look at the other numbers under Transform. The brazier looks right, but Rotation X is about -90 and Scale is 100. Blender and Unity do not agree on what is up and how long 1 is. The next lesson repairs that.",
       "model": "unity",
-      "mode": "unity"
+      "mode": "unity",
+      "panel": {
+        "tab": "Inspector",
+        "of": "brazier",
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Position", "xyz": ["0", "0", "0"] },
+          { "label": "Rotation", "xyz": ["-90", "0", "0"], "point": true },
+          { "label": "Scale", "xyz": ["100", "100", "100"], "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s17",
