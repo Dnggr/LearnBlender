@@ -1,6 +1,7 @@
 import type { Step } from "@/lib/lessons";
 import { Shortcut } from "../LessonParts";
 import { Icon } from "../ui";
+import DownloadButton from "./DownloadButton";
 import Outliner from "./Outliner";
 import Prose from "./Prose";
 import PropertiesPanel from "./PropertiesPanel";
@@ -23,12 +24,9 @@ export default function StepScreen({ step, number, downloadUrl, onWatchAgain }: 
       <Shortcut keys={step.key} menu={step.menu} />
       {step.outliner && <Outliner rows={step.outliner} />}
       {step.panel && <PropertiesPanel panel={step.panel} />}
-      {downloadUrl && (
+      {downloadUrl && step.download && (
         <div className="mt-4">
-          <a href={downloadUrl} download={step.download} className="btn btn-ghost min-h-11 px-5">
-            <Icon.Download width={18} height={18} aria-hidden />
-            Download {step.download}
-          </a>
+          <DownloadButton url={downloadUrl} file={step.download} />
         </div>
       )}
       {onWatchAgain && (

@@ -172,7 +172,7 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
 
 const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material"];
 /** Blender gives the Data tab another picture for each kind of object. */
-const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve"];
+const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve", "empty"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -417,6 +417,10 @@ export function validateLesson(lesson) {
   }
   if (lesson.exerciseFromNothing !== undefined && (lesson.exerciseFromNothing !== true || lesson.starter === undefined || lesson.exerciseContinues !== undefined)) {
     problems.push("exerciseFromNothing must be true, in a lesson with a starter and without exerciseContinues, or left out");
+  }
+  const files = lesson.exerciseDownloads;
+  if (files !== undefined && !(Array.isArray(files) && files.length > 0 && files.every((file) => isFileName(file, ".png")) && new Set(files).size === files.length)) {
+    problems.push("exerciseDownloads must be a list of different .png file names, or left out");
   }
   if (lesson.exerciseModel !== undefined) requireModel(lesson.exerciseModel, "exerciseModel");
   const optionalClip = (shown, where, key = "clip") => {
@@ -1108,7 +1112,7 @@ function listFiles(root, dir) {
 
 /** The pictures that a valid lesson names, each with the place that names it. */
 function picturesOf(lesson) {
-  const { goal, steps, exerciseRender } = lesson;
+  const { goal, steps, exerciseRender, exerciseDownloads = [] } = lesson;
   return [
     ["goal: render", goal.render?.file],
     ...steps.flatMap((step) => [
@@ -1116,6 +1120,7 @@ function picturesOf(lesson) {
       [`step "${step.id}": render`, step.render?.file],
     ]),
     ["exerciseRender", exerciseRender?.file],
+    ...exerciseDownloads.map((file) => ["exerciseDownloads", file]),
   ].filter(([, file]) => file !== undefined);
 }
 

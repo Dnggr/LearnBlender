@@ -352,12 +352,19 @@ def colors_of(pixels: np.ndarray) -> list[str]:
     return ["#" + "".join(f"{round(value):02X}" for value in color) for color in parts]
 
 
-def write_png(path: Path, pixels: np.ndarray) -> bool:
+def write_png(path: Path, pixels: np.ndarray, few: bool = False) -> bool:
     """Write a picture as a PNG file, unless the file there has the same pixels already. Returns whether it wrote it.
 
-    The file has nothing but the picture, so it does not say on which computer or when it was made.
+    The file has nothing but the picture, so it does not say on which computer or when it was made. With `few`, for a
+    drawing of at most 256 colors, it has a list of them and one byte for each pixel, which makes it much smaller.
     """
     height, width, _channels = pixels.shape
+    colors = b""
+    if few:
+        listed, numbers = np.unique(pixels.reshape(-1, 3), axis=0, return_inverse=True)
+        if len(listed) > 256:
+            fail(f"{path.name} has {len(listed)} colors, and a list has room for 256")
+        colors, pixels = listed.tobytes(), numbers.astype(np.uint8).reshape(height, width, 1)
     lines = b"".join(b"\0" + row.tobytes() for row in pixels[::-1])  # a PNG starts at the top
 
     def chunk(kind, data):
@@ -370,10 +377,10 @@ def write_png(path: Path, pixels: np.ndarray) -> bool:
             kind, data = old[at + 4 : at + 8], old[at + 8 : at + 8 + length]
             packed, header = packed + data * (kind == b"IDAT"), data if kind == b"IHDR" else header
             at += length + 12
-        if header[:8] == struct.pack(">II", width, height) and zlib.decompress(packed) == lines:
+        if header[:8] == struct.pack(">II", width, height) and zlib.decompress(packed) == lines and colors in old:
             return False
-    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
-    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(lines, 9)) + chunk(b"IEND", b""))
+    header = struct.pack(">IIBBBBB", width, height, 8, 3 if few else 2, 0, 0, 0)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + (chunk(b"PLTE", colors) if few else b"") + chunk(b"IDAT", zlib.compress(lines, 9)) + chunk(b"IEND", b""))
     return True
 
 

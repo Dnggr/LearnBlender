@@ -881,6 +881,20 @@ test("syncLessons copies a picture that a step lets the learner download, and sa
   assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png or \.cs file name/);
 });
 
+test("syncLessons copies the pictures of the exercise, and says when one is not there", (t) => {
+  const root = tempRoot(t);
+  writeLesson(root, { exerciseDownloads: ["front.png", "side.png"] });
+  write(root, `lessons/assets/${LESSON_ID}/front.png`, "front");
+  assert.throws(() => syncLessons({ root }), /exerciseDownloads names side\.png, which is not in/);
+  write(root, `lessons/assets/${LESSON_ID}/side.png`, "side");
+  syncLessons({ root });
+  assert.deepEqual(fs.readdirSync(path.join(root, "web/public/lessons", LESSON_ID)).sort(), ["build.json", "front.png", "side.png"]);
+  for (const exerciseDownloads of [[], "front.png", ["front.png", "front.png"], ["../front.png"]]) {
+    writeLesson(root, { exerciseDownloads });
+    assert.throws(() => syncLessons({ root }), /exerciseDownloads must be a list of different \.png file names/);
+  }
+});
+
 test("syncLessons refuses an Outliner that Blender could not show", (t) => {
   const root = tempRoot(t);
   const [first, ...rest] = realLesson().steps;
@@ -978,7 +992,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature, mesh/],
     [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
-    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, and only the Data tab has it/],
+    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, empty, and only the Data tab has it/],
     [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point must be one of: arrow/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],

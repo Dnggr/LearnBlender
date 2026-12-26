@@ -77348,5 +77348,1185 @@
         "a": "A flat, free middle and a way in that is wide and high enough"
       }
     ]
+  },
+  {
+    "id": "10-01-reference",
+    "level": 10,
+    "order": 1,
+    "title": "Work from drawings: a helmet",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/empties.html",
+    "why": "Game teams rarely model from memory. Somebody draws a sword, a shield or a whole character first, and the model has to fit that drawing. When you can do that, you can build anything you can draw or find a picture of.",
+    "goal": {
+      "model": "helmet",
+      "caption": "A low-poly helmet that fits two drawings, one from the front and one from the side."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "A model often begins as two drawings: one from the front and one from the side. You put them behind your model and build on top of them. Here it is a helmet for the fighter of lesson 5-07.\nDownload the first drawing. In a new Blender file, click the gray cube and press Delete.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "empty",
+        "mode": "object",
+        "download": "helmet-front.png"
+      },
+      {
+        "id": "s2",
+        "text": "Download the second drawing too. Then choose File > Save As and save the file as helmet.blend in the folder with the two pictures. Blender only remembers where a picture lies. Leave the pictures there, or it can't find them any more.",
+        "menu": "File > Save As",
+        "model": "empty",
+        "mode": "object",
+        "download": "helmet-side.png"
+      },
+      {
+        "id": "s3",
+        "text": "With the mouse over the viewport, press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\nPress Shift + A and choose Image > Reference. Go to the folder, click helmet-front.png and press the blue button Add Empty Image/Drop Image to Empty. The picture stands up straight, because you looked from the front.",
+        "key": "Numpad 1, Shift + A",
+        "menu": "Add > Image > Reference",
+        "model": "added",
+        "mode": "object",
+        "active": "front",
+        "select": [
+          "front"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "It is 5 m wide, but the drawing shows 0.6 m. In the Properties editor, click the red picture at the bottom: the tab Data. Click the middle of the number beside Size, type 0.6 and press Enter.\nMove the mouse back over the viewport and press Numpad . to come close. No numpad? Choose View > Frame Selected.",
+        "menu": "Data tab > Empty > Size",
+        "model": "sized",
+        "mode": "object",
+        "active": "front",
+        "select": [
+          "front"
+        ],
+        "view": "front",
+        "panel": {
+          "tab": "Data",
+          "kind": "empty",
+          "point": true,
+          "rows": [
+            {
+              "header": "Empty"
+            },
+            {
+              "label": "Display As",
+              "menu": "Image"
+            },
+            {
+              "label": "Size",
+              "number": "0.6 m",
+              "point": true
+            },
+            {
+              "label": "Offset X",
+              "number": "-0.50"
+            },
+            {
+              "label": "Y",
+              "number": "-0.50"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Two lines on the drawing help you: the ground line, and the dashed middle line. The ground line must lie on the red line of the grid. Press G, then Z, type 0.21 and press Enter.\nFor drawings of your own, move the mouse until the lines meet, and click.",
+        "key": "G, Z",
+        "menu": "Object > Transform > Move",
+        "model": "lined",
+        "mode": "object",
+        "active": "front",
+        "select": [
+          "front"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s6",
+        "text": "The picture stands where the helmet will be. Push it back: press G, then Y, type 0.3 and press Enter. From the front you see no difference. That is what makes this view so useful.\nPress F2, type Front picture and press Enter.",
+        "key": "G, Y, F2",
+        "menu": "Object > Transform > Move",
+        "model": "front_placed",
+        "mode": "object",
+        "active": "front",
+        "select": [
+          "front"
+        ],
+        "closeup": [
+          "front",
+          "side",
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Now the side. Press Numpad 3, or choose View > Viewpoint > Right. Then do the same again:\n- Press Shift + A, choose Image > Reference and add helmet-side.png.\n- In the tab Data, set Size to 0.6.\n- Over the viewport, press G, then Z, type 0.21 and press Enter.\nHere the ground is a green line.",
+        "key": "Numpad 3, Shift + A",
+        "menu": "Add > Image > Reference",
+        "model": "side_lined",
+        "mode": "object",
+        "active": "side",
+        "select": [
+          "side"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s8",
+        "text": "Push this one back too, away from you: press G, then X, type -0.3 and press Enter. Press F2, type Side picture and press Enter.\nTurn the view. The two pictures stand at a right angle, like two walls of a room. The helmet grows in front of both.",
+        "key": "G, X, F2",
+        "menu": "Object > Transform > Move",
+        "model": "pictures",
+        "mode": "object",
+        "active": "side",
+        "select": [
+          "side"
+        ],
+        "closeup": [
+          "front",
+          "side",
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "A click must never move a picture by accident. In the Properties editor, click the orange square: the tab Object. Open Visibility and untick Selectable. In the Outliner, click Front picture and do the same.\nTo change one later, click it in the Outliner. You need not hide them from the camera: an empty never shows in a render.",
+        "menu": "Object tab > Visibility > Selectable",
+        "model": "pictures",
+        "mode": "object",
+        "active": "front",
+        "select": [
+          "front"
+        ],
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "more": true
+            },
+            {
+              "header": "Visibility",
+              "point": "arrow"
+            },
+            {
+              "name": "Selectable",
+              "tick": false,
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "front",
+          "side",
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Over the viewport, press Shift + A and choose Mesh > Cube. Press F2, type Helmet and press Enter. Press Tab, and make a block as high as the dome:\n- Press S, X, 0.1 and Enter.\n- Press S, Y, 0.16 and Enter.\n- Press S, Z, 0.15 and Enter.\n- Press G, Z, 0.15 and Enter.",
+        "key": "Shift + A, Tab, S, G",
+        "menu": "Add > Mesh > Cube",
+        "model": "block",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ],
+        "closeup": [
+          "front",
+          "side",
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Press Numpad 1, then Numpad . to come close. Press Alt + Z for X-ray: now you see the drawing through the block.\n- Put the mouse over the upper edge, press Ctrl + R, click and right-click.\n- Put it over an upright edge, press Ctrl + R, turn the wheel until you see 4 lines, click and right-click.",
+        "key": "Numpad 1, Alt + Z, Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "columns",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "inner_rows"
+        ],
+        "view": "front",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Press Numpad 3. Put the mouse over the upper edge of the block, press Ctrl + R, click and right-click. The block has six rows of points now, one for each line on the drawing. Stuck? Lesson 2-05.",
+        "key": "Numpad 3, Ctrl + R",
+        "menu": "Edge > Loop Cut and Slide",
+        "model": "cuts",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "side_column"
+        ],
+        "view": "right",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "No drawing shows the helmet from above, so you decide. A head is round:\n- Press Numpad 7.\n- Drag a box over the points on the middle line from top to bottom. Press S, Y, 1.2 and Enter.\n- Drag a box over the points on the middle line from left to right. Press S, X, 1.2 and Enter.",
+        "key": "Numpad 7, S",
+        "menu": "Mesh > Transform > Scale",
+        "model": "round",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "side_column"
+        ],
+        "view": "top",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Press Numpad 1. Begin with the lowest row: drag a box over all its points. Put the mouse beside the outer point on the right. Press S, then X, and move the mouse until the outer points lie on the thick line. Click.\nBoth sides move together, so the helmet stays even.",
+        "key": "Numpad 1, S, X",
+        "menu": "Mesh > Transform > Scale",
+        "model": "first_row",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "row_1"
+        ],
+        "view": "front",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Drag a box over the second row. It has two things to do:\n- Press G, then Z. Move the mouse until the row lies on the thin line below it. Click.\n- Press S, then X. Move the mouse until the outer points lie on the thick line. Click.",
+        "key": "G, Z, S, X",
+        "menu": "Mesh > Transform",
+        "model": "second_row",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "row_2"
+        ],
+        "view": "front",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Do the same with the other four rows. Height first, then width. The fourth and the highest row are at the right height already.\nPoints belong where the drawn line bends. Between two bends you need none.",
+        "key": "G, Z, S, X",
+        "menu": "Mesh > Transform",
+        "model": "front_fit",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "row_6"
+        ],
+        "view": "front",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press Numpad 3. From this side each row has its height already, so you only set how deep it is. Drag a box over the highest row, press S, then Y, move the mouse until its ends lie on the line round the gray dome, and click.\nThe four rows below it work the same way.",
+        "key": "Numpad 3, S, Y",
+        "menu": "Mesh > Transform > Scale",
+        "model": "side_rows",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "row_2"
+        ],
+        "view": "right",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "The lowest row lies further forward than back, so it needs two moves:\n- Drag a box over it. Press S, then Y, and make it as long as the drawn ground of the helmet. Click.\n- Press G, then Y, and slide it forward, onto the drawing. Click.",
+        "key": "S, Y, G, Y",
+        "menu": "Mesh > Transform",
+        "model": "side_fit",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "row_1"
+        ],
+        "view": "right",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "The crest needs a strip along the middle. Press Numpad 1, then Alt + Z to turn X-ray off. Press 2 for edge select. Hold Alt and click the upright line in the middle: the whole ring lights up.\nPress Ctrl + B, type 0.012 and press Enter. Stuck? Lesson 2-06.",
+        "key": "2, Ctrl + B",
+        "menu": "Edge > Bevel Edges",
+        "model": "strip",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "edge",
+        "select": [
+          "strip_edges"
+        ],
+        "view": "front",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "Press 3 for face select. The new strip stays selected, all the way round. The crest only needs its upper part. Press Numpad 3, then Alt + Z for X-ray. Hold Ctrl and drag a box over everything below the crest. Ctrl takes faces out of the selection.",
+        "key": "3, Alt + Z, Ctrl + Drag",
+        "model": "strip",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "face",
+        "select": [
+          "crest_top"
+        ],
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s21",
+        "text": "With the mouse over the viewport, press Alt + E and choose Extrude Faces Along Normals. Type 0.05 and press Enter. With this command each face goes where it looks, up or forward or back. A plain E would push them all in one direction.",
+        "key": "Alt + E",
+        "menu": "Mesh > Extrude > Extrude Faces Along Normals",
+        "model": "crest_up",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "face",
+        "select": [
+          "crest_top"
+        ],
+        "view": "right",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s22",
+        "text": "The crest is drawn with 7 corners, and you have 7 pairs of points. Zoom out until you see the whole crest.\nPress 1. Drag a small box over the first pair, at the forehead. Press G, move it onto the first drawn corner and click. Do the same with the other six, from the front to the back.",
+        "key": "1, G",
+        "menu": "Mesh > Transform > Move",
+        "model": "crest",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "vertex",
+        "select": [
+          "crest_7"
+        ],
+        "view": "right",
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Now what lies inside the outline: the eyes. Press Alt + Z, then Numpad 1, then 3 for face select.\n- Click the face for one eye, and the other one with Shift.\n- Press I, type 0.014 and press Enter.\n- Press E, type -0.03 and press Enter.\nThe minus pushes the faces in.",
+        "key": "Alt + Z, 3, I, E",
+        "menu": "Face > Inset Faces",
+        "model": "helmet",
+        "mode": "edit",
+        "active": "helmet",
+        "selectMode": "face",
+        "select": [
+          "eye_floors"
+        ],
+        "closeup": [
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      },
+      {
+        "id": "s24",
+        "text": "Press Tab and turn the view. The helmet fits both drawings, and it came from about 100 points.\nPictures in the way? In the tab Data of each picture, tick Only Axis Aligned. Then you see it only from the front or the side.\nSave the file. On the fighter of lesson 5-07, the helmet sits 1.5 m higher.",
+        "key": "Tab",
+        "model": "helmet",
+        "mode": "object",
+        "select": [
+          "helmet"
+        ],
+        "active": "helmet",
+        "closeup": [
+          "front",
+          "side",
+          "dome",
+          "strip_front",
+          "strip_rest",
+          "crest_sides",
+          "crest_top",
+          "eye_rims",
+          "eye_walls",
+          "eye_floors"
+        ]
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "sheet",
+        "label": "Front picture",
+        "at": [
+          -0.2,
+          0,
+          0.2
+        ],
+        "models": [
+          "added",
+          "sized",
+          "lined"
+        ],
+        "how": "It is an empty: an object that only shows a picture and never shows in a render. Blender makes its longer side as long as Size says."
+      },
+      {
+        "id": "front_picture",
+        "label": "Front picture",
+        "at": [
+          -0.2,
+          0.3,
+          0.43
+        ],
+        "models": [
+          "front_placed",
+          "side_lined",
+          "pictures",
+          "block",
+          "columns",
+          "cuts",
+          "round",
+          "first_row",
+          "second_row",
+          "front_fit",
+          "side_rows",
+          "side_fit",
+          "strip",
+          "crest_up",
+          "crest",
+          "helmet"
+        ],
+        "faces": [
+          "front"
+        ],
+        "from": "s6",
+        "make": [
+          {
+            "text": "Push the picture back, away from the model.",
+            "keys": [
+              "G",
+              "Y"
+            ],
+            "model": "front_placed",
+            "mode": "object",
+            "select": [
+              "front"
+            ],
+            "active": "front",
+            "main": true
+          }
+        ],
+        "how": "In the front view nothing gets smaller with the distance. So the drawing keeps its size, and the model stands free in front of it.",
+        "key": "G, Y",
+        "step": "s6"
+      },
+      {
+        "id": "side_low",
+        "label": "Side picture",
+        "at": [
+          0,
+          0.2,
+          0.43
+        ],
+        "models": [
+          "side_lined"
+        ],
+        "how": "It has the same Size and the same height as the front picture. So a corner lies at one height on both."
+      },
+      {
+        "id": "side_picture",
+        "label": "Side picture",
+        "at": [
+          -0.3,
+          0.2,
+          0.43
+        ],
+        "models": [
+          "pictures",
+          "block",
+          "columns",
+          "cuts",
+          "round",
+          "first_row",
+          "second_row",
+          "front_fit",
+          "side_rows",
+          "side_fit",
+          "strip",
+          "crest_up",
+          "crest",
+          "helmet"
+        ],
+        "faces": [
+          "side"
+        ],
+        "from": "s6",
+        "make": [
+          {
+            "text": "Look from the right and add the second drawing with the same Size and height.",
+            "keys": [
+              "Numpad 3"
+            ],
+            "model": "side_lined",
+            "mode": "object",
+            "select": [
+              "side"
+            ],
+            "active": "side",
+            "view": "right"
+          },
+          {
+            "text": "Push it back, away from you.",
+            "keys": [
+              "G",
+              "X"
+            ],
+            "model": "pictures",
+            "view": "above",
+            "main": true
+          }
+        ],
+        "how": "Both pictures have one size and one ground line. Without that, a row that fits from the front does not fit from the side.",
+        "key": "G, X",
+        "step": "s8"
+      },
+      {
+        "id": "block",
+        "label": "Block",
+        "at": [
+          0.05,
+          -0.16,
+          0.15
+        ],
+        "models": [
+          "block",
+          "columns",
+          "cuts"
+        ],
+        "faces": [
+          "dome"
+        ],
+        "how": "It is as high as the dome. Its rows of points become the lines on the drawing."
+      },
+      {
+        "id": "dome",
+        "label": "Dome",
+        "at": [
+          0.03,
+          0,
+          0.3
+        ],
+        "models": [
+          "round",
+          "first_row",
+          "second_row",
+          "front_fit",
+          "side_rows",
+          "side_fit",
+          "strip",
+          "crest_up",
+          "crest",
+          "helmet"
+        ],
+        "faces": [
+          "dome"
+        ],
+        "from": "s9",
+        "make": [
+          {
+            "text": "Cut a block into six rows.",
+            "keys": [
+              "Ctrl + R"
+            ],
+            "model": "cuts",
+            "mode": "edit",
+            "active": "helmet",
+            "selectMode": "vertex",
+            "select": [],
+            "view": "front",
+            "closeup": [
+              "dome",
+              "strip_front",
+              "strip_rest",
+              "crest_sides",
+              "crest_top",
+              "eye_rims",
+              "eye_walls",
+              "eye_floors"
+            ]
+          },
+          {
+            "text": "From the front, give each row its height and its width.",
+            "keys": [
+              "S",
+              "X"
+            ],
+            "model": "front_fit",
+            "select": [
+              "row_6"
+            ],
+            "main": true
+          },
+          {
+            "text": "From the side, give each row its depth.",
+            "keys": [
+              "S",
+              "Y"
+            ],
+            "model": "side_fit",
+            "select": [
+              "row_1"
+            ],
+            "view": "right"
+          }
+        ],
+        "how": "Each view sets two directions and leaves the third alone: the front sets width and height, and the side sets depth.",
+        "key": "S, X",
+        "step": "s14"
+      },
+      {
+        "id": "crest",
+        "label": "Crest",
+        "at": [
+          0,
+          0.183,
+          0.35
+        ],
+        "models": [
+          "crest",
+          "helmet"
+        ],
+        "faces": [
+          "crest_top",
+          "crest_sides"
+        ],
+        "from": "s9",
+        "make": [
+          {
+            "text": "Bevel the ring in the middle, so that there is a strip.",
+            "keys": [
+              "2",
+              "Alt + Click",
+              "Ctrl + B"
+            ],
+            "model": "strip",
+            "mode": "edit",
+            "active": "helmet",
+            "selectMode": "edge",
+            "select": [
+              "strip_edges"
+            ],
+            "view": "above",
+            "closeup": [
+              "dome",
+              "strip_front",
+              "strip_rest",
+              "crest_sides",
+              "crest_top",
+              "eye_rims",
+              "eye_walls",
+              "eye_floors"
+            ]
+          },
+          {
+            "text": "Extrude its upper part along the normals.",
+            "keys": [
+              "3",
+              "Alt + E"
+            ],
+            "model": "crest_up",
+            "selectMode": "face",
+            "select": [
+              "crest_top"
+            ]
+          },
+          {
+            "text": "From the side, put each pair of points on a drawn corner.",
+            "keys": [
+              "1",
+              "G"
+            ],
+            "model": "crest",
+            "selectMode": "vertex",
+            "select": [
+              "crest_7"
+            ],
+            "view": "right",
+            "main": true
+          }
+        ],
+        "how": "Seven corners on the drawing, seven pairs of points. More points would only make the line wavy.",
+        "key": "G",
+        "step": "s22"
+      },
+      {
+        "id": "eyes",
+        "label": "Eyes",
+        "at": [
+          0.059,
+          -0.147,
+          0.145
+        ],
+        "also": [
+          [
+            -0.059,
+            -0.147,
+            0.145
+          ]
+        ],
+        "models": [
+          "helmet"
+        ],
+        "faces": [
+          "eye_floors",
+          "eye_walls"
+        ],
+        "from": "s9",
+        "make": [
+          {
+            "text": "Inset the two faces for the eyes.",
+            "keys": [
+              "3",
+              "I"
+            ],
+            "model": "eye_rims",
+            "mode": "edit",
+            "active": "helmet",
+            "selectMode": "face",
+            "select": [
+              "eye_floors"
+            ],
+            "view": "front",
+            "closeup": [
+              "dome",
+              "strip_front",
+              "strip_rest",
+              "crest_sides",
+              "crest_top",
+              "eye_rims",
+              "eye_walls",
+              "eye_floors"
+            ]
+          },
+          {
+            "text": "Push them in.",
+            "keys": [
+              "E",
+              "-0.03"
+            ],
+            "model": "helmet",
+            "view": "above",
+            "main": true
+          }
+        ],
+        "how": "The outline comes first, and what lies inside it comes last. Then a wrong width costs you no details.",
+        "key": "I, E",
+        "step": "s23"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The picture lies flat on the ground or stands askew.",
+        "fix": "You added it from another view. Click it in the Outliner and press Delete. Press Numpad 1 for the front drawing or Numpad 3 for the side drawing, and add it again. A new picture always faces the view."
+      },
+      {
+        "problem": "The model fits from the front, and from the side it is too high or too low.",
+        "fix": "The two pictures don't have the same size or height. Click each one in the Outliner and compare Size in the tab Data, and Location Z in the tab Object."
+      },
+      {
+        "problem": "You can't see the drawing through the model.",
+        "fix": "Press Alt + Z for X-ray. If the picture is still not there, the view is not straight: press Numpad 1 or Numpad 3."
+      },
+      {
+        "problem": "A picture is pink or gray.",
+        "fix": "Blender can't find the file. Click the picture in the Outliner. In the tab Data, click the small folder beside the path and choose the file again."
+      },
+      {
+        "problem": "You drag a box, and only the front points move.",
+        "fix": "X-ray was off, so the box took only what you saw. Press Ctrl + Z, then Alt + Z, and drag the box again."
+      },
+      {
+        "problem": "The row jumps to a wild width when you press S.",
+        "fix": "The mouse was too close to the middle. Right-click to cancel. Put the mouse beside the outer point first, then press S and X."
+      }
+    ],
+    "exercise": "Now a shield, from two other drawings. Start a new Blender file, and save it in the folder with the pictures below.\n- Both pictures stand behind the shield, one in the front view and one in the right view. A click does not select them.\n- Each drawing shows 1.2 m by 1.2 m. The shield is 0.9 m high.\n- The middle line of the front picture runs through the middle of the grid. Both ground lines have one height.\n- Seen from the front and from the right, the shield fits its outline. 2 cm off is fine.\n- It is one closed mesh named Shield, the same on the left and on the right, with at most 200 triangles.\nFrom the side you see that it bulges forward in the middle. Its rim lies further back.",
+    "exerciseModel": "shield",
+    "exerciseDownloads": [
+      "shield-front.png",
+      "shield-side.png"
+    ],
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "Your model is named Shield",
+        "name": "Shield",
+        "mesh": true,
+        "shown": true,
+        "hint": "In Object Mode, click the shield, press F2, type Shield and press Enter."
+      },
+      {
+        "rule": "scale_applied",
+        "label": "Its scale is 1",
+        "name": "Shield",
+        "hint": "You changed its size in Object Mode. Click the shield, press Ctrl + A with the mouse over the viewport and choose Scale."
+      },
+      {
+        "rule": "reference_pictures",
+        "label": "The two drawings stand in the front view and in the right view",
+        "front": "shield-front.png",
+        "side": "shield-side.png",
+        "hint": "Press Numpad 1, then Shift + A, and choose Image > Reference for shield-front.png. Press Numpad 3 and do the same for shield-side.png. If one stands wrong, delete it and add it again from the right view."
+      },
+      {
+        "rule": "reference_lined_up",
+        "label": "Both have the same size and height, and the middle line is in the middle",
+        "front": "shield-front.png",
+        "side": "shield-side.png",
+        "ground": 0.125,
+        "top": 0.875,
+        "high": 0.9,
+        "hint": "Click a picture in the Outliner. In the tab Data, set Size to 1.2. In the tab Object, set Location Z to 0.45 for both, and Location X to 0 for the front picture."
+      },
+      {
+        "rule": "reference_locked",
+        "label": "A click does not select the drawings",
+        "front": "shield-front.png",
+        "side": "shield-side.png",
+        "hint": "Click the picture in the Outliner. In the tab Object, open Visibility and untick Selectable."
+      },
+      {
+        "rule": "outline_fits",
+        "label": "From the front, the shield fits its drawing",
+        "name": "Shield",
+        "picture": "shield-front.png",
+        "view": "front",
+        "outline": [
+          [
+            0.5167,
+            0.125
+          ],
+          [
+            0.6083,
+            0.25
+          ],
+          [
+            0.7083,
+            0.4583
+          ],
+          [
+            0.7333,
+            0.6667
+          ],
+          [
+            0.7,
+            0.875
+          ],
+          [
+            0.3,
+            0.875
+          ],
+          [
+            0.2667,
+            0.6667
+          ],
+          [
+            0.2917,
+            0.4583
+          ],
+          [
+            0.3917,
+            0.25
+          ],
+          [
+            0.4833,
+            0.125
+          ]
+        ],
+        "within": 0.021,
+        "hint": "Press Numpad 1, then Tab and Alt + Z. Show me selects the points at the wrong place. Put a row of points at each bend of the drawn line, and scale it with S and X."
+      },
+      {
+        "rule": "outline_fits",
+        "label": "From the side, the shield fits its drawing",
+        "name": "Shield",
+        "picture": "shield-side.png",
+        "view": "side",
+        "outline": [
+          [
+            0.4833,
+            0.125
+          ],
+          [
+            0.45,
+            0.25
+          ],
+          [
+            0.4167,
+            0.4583
+          ],
+          [
+            0.4083,
+            0.6667
+          ],
+          [
+            0.4333,
+            0.875
+          ],
+          [
+            0.5333,
+            0.875
+          ],
+          [
+            0.5417,
+            0.6667
+          ],
+          [
+            0.5417,
+            0.4583
+          ],
+          [
+            0.5333,
+            0.25
+          ],
+          [
+            0.525,
+            0.125
+          ]
+        ],
+        "within": 0.021,
+        "hint": "Press Numpad 3, then Tab and Alt + Z. The front line of the drawing belongs to the middle column of points, and the back line to the rim. Move them with G and Y."
+      },
+      {
+        "rule": "symmetric",
+        "label": "The left and the right side are the same",
+        "name": "Shield",
+        "within": 0.02,
+        "share": 0.95,
+        "hint": "Scale whole rows with S and X, or use a Mirror modifier. The middle of the shield must lie on the middle of the grid."
+      },
+      {
+        "rule": "no_holes",
+        "label": "It is closed",
+        "name": "Shield",
+        "modifiers": true,
+        "hint": "In Edit Mode, press Alt + A, then choose Select > Select All by Trait > Non Manifold. Close a hole with F."
+      },
+      {
+        "rule": "faces_outward",
+        "label": "All its faces look outward",
+        "name": "Shield",
+        "modifiers": true,
+        "hint": "In Edit Mode, press A, then Shift + N."
+      },
+      {
+        "rule": "triangles_at_most",
+        "label": "It has 200 triangles or fewer",
+        "name": "Shield",
+        "count": 200,
+        "hint": "A flat board with 1 cut across and 3 rows is enough. Take away rows that lie between two bends: hold Alt, click the row, press X and choose Edge Loops."
+      }
+    ],
+    "hints": [
+      "Begin with the pictures, as in steps 3 to 9: add, Size, height, push back, lock. Then make the front outline from a thin board. The side comes after it.",
+      "The front drawing has 5 lines where it bends or ends, so the board needs 3 cuts across. For the bulge it needs 1 cut from top to bottom. Scale each row with S and X. Then select the middle column from the front and move it forward from the side.",
+      "Pictures: Size 1.2, Location Z 0.45. Board: in Edit Mode S, X, 0.25, then S, Y, 0.015, then S, Z, 0.45 and G, Z, 0.45. Rows at the heights 0, 0.15, 0.4, 0.65 and 0.9, with half widths of 0.02, 0.13, 0.25, 0.28 and 0.24. The middle column comes 2 to 11 cm in front of the middle line, and the back of the rim lies 3 to 5 cm behind it."
+    ],
+    "cards": [
+      {
+        "q": "Add a picture to build from",
+        "a": "Shift + A, then Image > Reference"
+      },
+      {
+        "q": "Which view must you be in when you add the front drawing?",
+        "a": "The front view, Numpad 1. A new picture faces the view."
+      },
+      {
+        "q": "How large must two reference pictures be?",
+        "a": "Both show the same meters, so they get the same Size, and their ground lines have one height"
+      },
+      {
+        "q": "See the drawing through the model",
+        "a": "Alt + Z, X-ray"
+      },
+      {
+        "q": "Stop a click from selecting a picture",
+        "a": "Object tab > Visibility, untick Selectable"
+      },
+      {
+        "q": "Does a reference picture show in a render?",
+        "a": "No. It is an empty, and an empty is never rendered. A Mesh Plane is."
+      },
+      {
+        "q": "Where do you need points on an outline?",
+        "a": "Where the drawn line bends, and nowhere else"
+      },
+      {
+        "q": "What does the front view set, and what the side view?",
+        "a": "The front sets width and height, the side sets depth"
+      }
+    ]
   }
 ]

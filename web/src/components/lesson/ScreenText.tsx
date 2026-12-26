@@ -23,7 +23,7 @@ export default function ScreenText({ lesson, screen, hintsShown, onShowHint, onW
       return <StartScreen lesson={lesson} />;
     case "step": {
       const step = lesson.steps[screen.number - 1];
-      return <StepScreen step={step} number={screen.number} downloadUrl={downloadUrl(lesson, step)} onWatchAgain={onWatchAgain} />;
+      return <StepScreen step={step} number={screen.number} downloadUrl={step.download && downloadUrl(lesson, step.download)} onWatchAgain={onWatchAgain} />;
     }
     case "mistakes":
       return <MistakesScreen mistakes={lesson.mistakes} />;

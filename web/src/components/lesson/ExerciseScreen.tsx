@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
-import type { Lesson } from "@/lib/lessons";
+import { downloadUrl, type Lesson } from "@/lib/lessons";
 import { unbroken } from "@/lib/unbroken";
 import { ScreenTitle, Section } from "../LessonParts";
 import { Icon } from "../ui";
 import { usePassed } from "../usePassed";
+import DownloadButton from "./DownloadButton";
 import Prose from "./Prose";
 import SelfCheck from "./SelfCheck";
 import TickList from "./TickList";
@@ -33,7 +34,7 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
     asked.current = true;
     onShowHint();
   };
-  const { exercise, exerciseContinues, exerciseFromNothing, checks, selfCheck, tickList, hints, manual } = lesson;
+  const { exercise, exerciseDownloads, exerciseContinues, exerciseFromNothing, checks, selfCheck, tickList, hints, manual } = lesson;
   const starter = exerciseFromNothing ? undefined : lesson.starter;
   return (
     <>
@@ -47,6 +48,13 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
       <div className="mt-3">
         <Prose text={exercise} />
       </div>
+      {exerciseDownloads && (
+        <div className="mt-4 flex flex-wrap gap-3">
+          {exerciseDownloads.map((file) => (
+            <DownloadButton key={file} url={downloadUrl(lesson, file)} file={file} />
+          ))}
+        </div>
+      )}
       {starter && (
         <Section title={exerciseContinues ? "Go on in the same file" : "Get the starter"}>
           <p className="mt-2 leading-relaxed text-muted">

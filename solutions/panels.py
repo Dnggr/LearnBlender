@@ -184,12 +184,15 @@ class Layout:
         if line:
             line._now = row
 
-    def prop(self, owner, name, text=None, icon="NONE", expand=False, toggle=False, icon_only=False, invert_checkbox=False, **_rest):
+    def prop(self, owner, name, text=None, icon="NONE", expand=False, toggle=False, icon_only=False, invert_checkbox=False, index=-1, **_rest):
         prop = owner.bl_rna.properties[name]
         value = not getattr(owner, name) if invert_checkbox else getattr(owner, name)
         label = prop.name if text is None else text
         if icon_only or (icon != "NONE" and not label):
             return  # only a small icon at the end of a row
+        if index >= 0 and getattr(prop, "is_array", False):
+            self._add(label, number=number_text(prop, value[index]))
+            return
         several = prop.type == "ENUM" and prop.is_enum_flag
         if prop.type == "ENUM" and not (expand or several):
             # The list in `prop` is empty when a script makes it, as for the render engines.

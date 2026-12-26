@@ -445,6 +445,14 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 - The models of the page are lighter than the scene, to keep `build.json` below 120 kB: fewer stones, a simple front of the tower and fewer cuts in the rope. The renders and the starter show the real pieces.
 - The stones come from a vertex group that starts 5.8 m from the center. So they stay out of the free 4 m with every seed.
 
+## Reference pictures: 10-01
+
+- `solutions/drawings.py` draws the four sheets that the learner downloads, from two short plans in meters: `HELMET` and `SHIELD`. `solutions/helmet.py` builds the models from the same plans, so a drawing and its model can't drift apart. The outlines in the checks are shares of a sheet, and the solution script compares them with the drawings.
+- `extension/blearn/reference_rules.py` finds a picture by the name of its file, also as `front (1).png`, and works out where each drawn line is in the world from the size, the offset and the matrix of the empty. `outline_fits` compares the shadow of the evaluated mesh with the drawn outline both ways: no part of the model is far outside, and no part of the line is far from the edge of the model.
+- The helmet in `build.json` has one topology in all steps, the finished one. Each point remembers the point it grew from, so before a bevel, an extrude or an inset it lies on that one. Every stage is proven against Blender's own operators by the replay.
+- X-ray steps use `wire`, which shows only the lines of the helmet in front of the drawing. The pictures on the page are smaller copies with thicker lines.
+- `exerciseDownloads` in a lesson lists `.png` files for the exercise, next to `download` for a step. The panel of the tab Data can have the kind `empty`.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

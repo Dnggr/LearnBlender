@@ -35,7 +35,7 @@ const partHtml = (lesson: Lesson, hotspot: Hotspot, status: PlayerStatus = "play
 
 /** What this test looks for on a screen, and what is not text for the learner on this site. A new key must join one of them. */
 const SHOWN = {
-  lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "starter", "manual", "checks", "selfCheck", "tickList", "hints", "cards"],
+  lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "exerciseDownloads", "starter", "manual", "checks", "selfCheck", "tickList", "hints", "cards"],
   goal: ["caption"],
   step: ["text", "key", "menu", "download", "outliner", "panel"],
   hotspot: ["label", "how", "key", "menu", "make"],
@@ -121,6 +121,8 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
     // A lesson that starts from Blender's own new file has no starter to load.
     if (lesson.starter && !lesson.exerciseFromNothing) shows(html, ["Load starter file"]);
     else expect(words(html)).not.toContain("Load starter file");
+    for (const file of lesson.exerciseDownloads ?? []) expect(html).toContain(`href="/lessons/${lesson.id}/${file}" download="${file}"`);
+    expect(html.split("download=").length - 1).toBe(lesson.exerciseDownloads?.length ?? 0);
     expect(html).toContain('href="/extension"');
     expect(html).toContain(`href="${lesson.manual}"`);
   });
