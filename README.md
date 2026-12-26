@@ -94,7 +94,7 @@ In `web/`:
 
 Nothing is online yet, so `siteUrl` in `blearn.config.json` is `http://localhost:3000`. That address is built into the extension, so **Send to site only works on the same PC** until you do this:
 
-1. Create the Vercel project, set its root directory to `web/` and deploy it.
+1. The repository is connected to a Vercel project with the root directory `web/`. A push deploys nothing, because `web/vercel.json` says so. To go live, remove `"deploymentEnabled": false` there and push to `main`.
 2. Put the new address in `blearn.config.json`, starting with `https://`.
 3. Run `npm run build:extension`. The warning about localhost should be gone.
 4. Commit `blearn.config.json`, `extension/blearn/config.json` and the files in `web/public/downloads/`, then deploy again.
