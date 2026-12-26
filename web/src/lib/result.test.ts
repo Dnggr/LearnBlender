@@ -47,8 +47,8 @@ describe.skipIf(!hasContract)("decodeResult", () => {
 
   it("rejects checks that are not all 0 or 1, and non-integer counts", () => {
     for (const change of [
-      { checks: [1, 1, 1, 1, 2] },
-      { checks: [1, 1, 1, 1, true] },
+      { checks: [1, 1, 1, 1, 1, 2] },
+      { checks: [1, 1, 1, 1, 1, true] },
       { checks: "11111" },
       { passed: 3.5 },
       { passed: "3" },
@@ -73,21 +73,21 @@ describe.skipIf(!hasContract)("judgeResult", () => {
   });
 
   it("judges a wrong check count as outdated", () => {
-    for (const checks of [[], [1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]) expect(judge({ checks })).toEqual({ kind: "outdated", lesson });
+    for (const checks of [[], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1]]) expect(judge({ checks })).toEqual({ kind: "outdated", lesson });
   });
 
-  it("judges 1,1,1,0,1 as failed and returns the fourth check", () => {
-    expect(judge({})).toEqual({ kind: "failed", lesson, failed: [lesson.checks[3]], passed: 4, total: 5 });
+  it("judges 1,1,1,0,1,1 as failed and returns the fourth check", () => {
+    expect(judge({})).toEqual({ kind: "failed", lesson, failed: [lesson.checks[3]], passed: 5, total: 6 });
     expect(lesson.checks[3].rule).toBe("ground_contacts");
   });
 
   it("judges all ones as passed", () => {
-    expect(judge({ checks: [1, 1, 1, 1, 1], passed: 5 })).toEqual({ kind: "passed", lesson, total: 5 });
+    expect(judge({ checks: [1, 1, 1, 1, 1, 1], passed: 6 })).toEqual({ kind: "passed", lesson, total: 6 });
   });
 
   it("does not trust passed/total when checks disagree", () => {
-    expect(judge({ passed: 5, total: 5 })).toMatchObject({ kind: "failed", passed: 4, total: 5 });
-    expect(judge({ passed: 0, total: 9, checks: [1, 1, 1, 1, 1] })).toMatchObject({ kind: "passed", total: 5 });
+    expect(judge({ passed: 6, total: 6 })).toMatchObject({ kind: "failed", passed: 5, total: 6 });
+    expect(judge({ passed: 0, total: 9, checks: [1, 1, 1, 1, 1, 1] })).toMatchObject({ kind: "passed", total: 6 });
   });
 
   it("judges against the lessons it is given", () => {

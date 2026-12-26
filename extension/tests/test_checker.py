@@ -22,7 +22,7 @@ class CheckerTests(unittest.TestCase):
     def assert_only_failure(self, rule, detail):
         """Every check passes but one, which shows the lesson's own hint."""
         results = self.run_checks()
-        self.assertEqual(checker.summarize(results), (4, 5))
+        self.assertEqual(checker.summarize(results), (5, 6))
         check = next(c for c in self.lesson["checks"] if c["rule"] == rule)
         self.assertTrue(check["hint"])
         self.assertEqual(
@@ -42,9 +42,9 @@ class CheckerTests(unittest.TestCase):
     def test_real_lesson_bench_passes(self):
         scenes.make_bench()
         results = self.run_checks()
-        self.assertEqual(checker.summarize(results), (5, 5))
-        self.assertEqual([r["detail"] for r in results], [""] * 5)
-        self.assertEqual([r["hint"] for r in results], [""] * 5)
+        self.assertEqual(checker.summarize(results), (6, 6))
+        self.assertEqual([r["detail"] for r in results], [""] * 6)
+        self.assertEqual([r["hint"] for r in results], [""] * 6)
 
     def test_real_lesson_other_benches_pass(self):
         for options in (
@@ -55,7 +55,7 @@ class CheckerTests(unittest.TestCase):
             with self.subTest(options):
                 scenes.reset()
                 scenes.make_bench(**options)
-                self.assertEqual(checker.summarize(self.run_checks()), (5, 5))
+                self.assertEqual(checker.summarize(self.run_checks()), (6, 6))
 
     def test_real_lesson_three_legged_bench(self):
         scenes.make_bench(legs=3)
@@ -81,15 +81,15 @@ class CheckerTests(unittest.TestCase):
     def test_correct_bench_with_the_wrong_name_gets_only_the_rename_hint(self):
         scenes.make_bench(name="Slab")
         results = self.run_checks()
-        self.assertEqual(checker.summarize(results), (0, 5))
+        self.assertEqual(checker.summarize(results), (0, 6))
         self.assertIn("F2", results[0]["hint"])
-        self.assertEqual([r["hint"] for r in results[1:]], [""] * 4)
+        self.assertEqual([r["hint"] for r in results[1:]], [""] * 5)
 
     def test_non_mesh_gets_no_hints(self):
         scenes.add_object("Bench")
         results = self.run_checks()
-        self.assertEqual([r["ok"] for r in results], [True] + [False] * 4)
-        self.assertEqual([r["hint"] for r in results], [""] * 5)
+        self.assertEqual([r["ok"] for r in results], [True] + [False] * 5)
+        self.assertEqual([r["hint"] for r in results], [""] * 6)
 
     def test_a_check_on_several_names_gets_no_hint_while_one_is_missing(self):
         checks = [{"rule": "nothing_else", "label": "Only these", "names": ["Bench", "Seat"], "hint": "Delete it."}]
@@ -123,7 +123,7 @@ class CheckerTests(unittest.TestCase):
         checks = self.lesson["checks"]
         checks[1]["nonsense"] = 1
         results = self.run_checks(checks)
-        self.assertEqual([r["ok"] for r in results], [True, False, True, True, True])
+        self.assertEqual([r["ok"] for r in results], [True, False, True, True, True, True])
         self.assertRegex(results[1]["detail"], r"^This check could not run: .*nonsense")
 
     def test_results_keep_lesson_order_and_labels(self):
@@ -132,4 +132,4 @@ class CheckerTests(unittest.TestCase):
             self.assertEqual(
                 [r[key] for r in results], [c[key] for c in self.lesson["checks"]]
             )
-        self.assertEqual(checker.summarize(results), (0, 5))
+        self.assertEqual(checker.summarize(results), (0, 6))

@@ -106,7 +106,7 @@ class AddonTests(unittest.TestCase):
         scenes.make_bench(legs=3)
         self.assertEqual(bpy.ops.blearn.check(), {"FINISHED"})
         results = ui.current_results(bpy.context)
-        self.assertEqual([r["ok"] for r in results], [True, True, True, False, True])
+        self.assertEqual([r["ok"] for r in results], [True, True, True, False, True, True])
         self.assertEqual(results[3]["detail"], "Rests on 3 places, needs 4")
         self.assertIn("Is a leg missing", results[3]["hint"])
 
@@ -114,9 +114,9 @@ class AddonTests(unittest.TestCase):
         scenes.make_bench()
         bpy.ops.blearn.check()
         self.assertEqual(
-            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 5
+            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 6
         )
-        self.assertEqual(self.report_of(ui.BLEARN_OT_check), "5 / 5 checks passed")
+        self.assertEqual(self.report_of(ui.BLEARN_OT_check), "6 / 6 checks passed")
 
     def test_check_from_edit_mode_keeps_mode(self):
         bench = scenes.make_bench()
@@ -130,7 +130,7 @@ class AddonTests(unittest.TestCase):
         bpy.ops.blearn.check()
 
         self.assertEqual(
-            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 5
+            [r["ok"] for r in ui.current_results(bpy.context)], [True] * 6
         )
         self.assertEqual(bpy.context.mode, "EDIT_MESH")
         self.assertEqual(bpy.context.view_layer.objects.active, bench)
@@ -297,9 +297,9 @@ class AddonTests(unittest.TestCase):
         payload = {
             "v": 1,
             "lesson": LESSON_ID,
-            "passed": 4,
-            "total": 5,
-            "checks": [1, 1, 1, 0, 1],
+            "passed": 5,
+            "total": 6,
+            "checks": [1, 1, 1, 0, 1, 1],
             "ext": "0.1.0",
             "blender": ".".join(map(str, bpy.app.version)),
             "at": 1766563200,
@@ -397,11 +397,11 @@ class AddonTests(unittest.TestCase):
         bpy.ops.blearn.check()
         labels = self.draw_panel().labels
         texts = [text for text, _icon in labels]
-        self.assertIn("4 of 5 checks pass", texts)
+        self.assertIn("5 of 6 checks pass", texts)
         checks = lessons.get_lesson(LESSON_ID)["checks"]
         self.assertEqual(
             [icon for text, icon in labels if text in {c["label"] for c in checks}],
-            ["CHECKMARK"] * 3 + ["ERROR", "CHECKMARK"],
+            ["CHECKMARK"] * 3 + ["ERROR", "CHECKMARK", "CHECKMARK"],
         )
         failed = texts.index("Rests on 4 feet of equal length")
         self.assertEqual(

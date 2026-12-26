@@ -38,6 +38,7 @@ CUTS = (
 WOOD = (0.60, 0.38, 0.19, 1.0)
 
 THREE_LEGS_DETAIL = "Rests on 3 places, needs 4"
+DOUBLED_DETAIL = "Some points lie on top of each other, so there are more than you see"
 FLAT_TOP_DETAIL = (
     "The highest part covers 100% of the object seen from above, needs 20% or less"
 )
@@ -259,6 +260,22 @@ def prove_checks(lesson):
     proofs.append(
         common.assert_only_failure(
             lesson, "three-legged bench", "ground_contacts", THREE_LEGS_DETAIL
+        )
+    )
+
+    # E and then Esc: the new faces of the backrest stay behind, where nobody can see them.
+    bench = build_table(legs=4)
+    bench.name = "Bench"
+    bm = bmesh.new()
+    bm.from_mesh(bench.data)
+    for vert, offset in extrude_backrest(bm):
+        vert.co -= offset
+    extrude_backrest(bm)
+    bm.to_mesh(bench.data)
+    bm.free()
+    proofs.append(
+        common.assert_only_failure(
+            lesson, "bench with a cancelled extrude", "no_doubled_vertices", DOUBLED_DETAIL
         )
     )
 

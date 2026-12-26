@@ -18,9 +18,9 @@ describe("firstWords", () => {
 });
 
 describe("lessons", () => {
-  it("has lesson 2-03-extrude with 5 checks and 3 hints", () => {
+  it("has lesson 2-03-extrude with 6 checks and 3 hints", () => {
     const lesson = getLesson("2-03-extrude");
-    expect(lesson?.checks).toHaveLength(5);
+    expect(lesson?.checks).toHaveLength(6);
     expect(lesson?.checks.map((c) => c.rule)).toContain("top_coverage");
     expect(lesson?.hints).toHaveLength(3);
     expect(getLesson("9-99-nope")).toBeUndefined();

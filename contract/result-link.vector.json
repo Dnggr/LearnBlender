@@ -2,18 +2,19 @@
   "payload": {
     "v": 1,
     "lesson": "2-03-extrude",
-    "passed": 4,
-    "total": 5,
+    "passed": 5,
+    "total": 6,
     "checks": [
       1,
       1,
       1,
       0,
+      1,
       1
     ],
     "ext": "0.1.0",
     "blender": "5.3.1",
     "at": 1766563200
   },
-  "fragment": "v1.eyJ2IjoxLCJsZXNzb24iOiIyLTAzLWV4dHJ1ZGUiLCJwYXNzZWQiOjQsInRvdGFsIjo1LCJjaGVja3MiOlsxLDEsMSwwLDFdLCJleHQiOiIwLjEuMCIsImJsZW5kZXIiOiI1LjMuMSIsImF0IjoxNzY2NTYzMjAwfQ"
+  "fragment": "v1.eyJ2IjoxLCJsZXNzb24iOiIyLTAzLWV4dHJ1ZGUiLCJwYXNzZWQiOjUsInRvdGFsIjo2LCJjaGVja3MiOlsxLDEsMSwwLDEsMV0sImV4dCI6IjAuMS4wIiwiYmxlbmRlciI6IjUuMy4xIiwiYXQiOjE3NjY1NjMyMDB9"
 }

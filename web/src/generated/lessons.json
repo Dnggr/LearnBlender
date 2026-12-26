@@ -11798,6 +11798,12 @@
         "name": "Bench",
         "at_most": 0.2,
         "hint": "A bench needs a backrest along one long edge only. If you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
+      },
+      {
+        "rule": "no_doubled_vertices",
+        "label": "No double points",
+        "name": "Bench",
+        "hint": "They come from E and then Esc or right-click. In Edit Mode, press A, then M, and choose By Distance."
       }
     ],
     "hints": [
