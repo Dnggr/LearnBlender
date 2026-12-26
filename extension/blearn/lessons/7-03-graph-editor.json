@@ -15,7 +15,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, but the spin starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
+      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, but the spin starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why. Press Space to stop.",
       "key": "Space",
       "model": "low",
       "mode": "object",
@@ -26,7 +26,7 @@
     },
     {
       "id": "s2",
-      "text": "The Graph Editor can. First make room: drag the top edge of the Timeline up, so that it has half of the window.",
+      "text": "The Graph Editor can. First make room: drag the top edge of the Timeline up, to half of the window. The coin is out of sight now. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Roll the mouse wheel toward you twice, so that there is room for the hop.",
       "model": "low",
       "mode": "object",
       "select": ["coin"],
@@ -49,14 +49,13 @@
         "selected": [1, 25, 49],
         "rows": [
           { "name": "Coin", "depth": 0, "open": true },
-          { "name": "CoinAction", "depth": 1, "open": true },
-          { "name": "Object Transforms", "depth": 2, "open": false }
+          { "name": "CoinAction", "depth": 1, "open": false }
         ]
       }
     },
     {
       "id": "s4",
-      "text": "At the left is a list with all values that have keyframes. Click the small arrow in front of Object Transforms to open it. Then click Z Euler Rotation.",
+      "text": "At the left is a list with all values that have keyframes. It is folded. Click the small arrow in front of CoinAction, then the one in front of Object Transforms. Then click Z Euler Rotation.",
       "model": "low",
       "mode": "object",
       "select": ["coin"],
@@ -68,7 +67,7 @@
         "selected": [1, 25, 49],
         "rows": [
           { "name": "Coin", "depth": 0, "open": true },
-          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true, "point": "arrow" },
           { "name": "Object Transforms", "depth": 2, "open": true, "point": "arrow" },
           { "name": "X Location", "depth": 3, "axis": "x" },
           { "name": "Y Location", "depth": 3, "axis": "y" },
@@ -160,7 +159,7 @@
     },
     {
       "id": "s8",
-      "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Hold the mouse over the viewport, press N and open the Item tab. Under Rotation, Z is 360. That is one full turn.",
+      "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "low",
@@ -187,7 +186,7 @@
     },
     {
       "id": "s9",
-      "text": "Double-click that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
+      "text": "Click the middle of that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
       "key": "I",
       "menu": "Object > Animation > Insert Keyframe",
       "model": "low",
@@ -214,7 +213,7 @@
     },
     {
       "id": "s10",
-      "text": "Now the hop. Hold the mouse over the curves and press Alt + H to show all curves. Click Z Location in the list. Hold the mouse over the curves again and press Shift + H, then Home.",
+      "text": "Now the hop. Hold the mouse over the curves and press Alt + H to show all curves. Click Z Location in the list. Hold the mouse over the curves again and press Shift + H, then Home. Roll the mouse wheel toward you twice, so that the small bar in the corner covers no keyframe.",
       "key": "Alt + H, Shift + H, Home",
       "menu": "Channel > Reveal Curves",
       "model": "low",
@@ -319,7 +318,7 @@
     },
     {
       "id": "s14",
-      "text": "You can change a value right here, without the viewport. Click the keyframe at frame 25. Press G, then Y, 0.3 and Enter. In this editor, Y is the value and X is the time. The hill is higher, and so is the hop.",
+      "text": "You can change a value right here, without the viewport. Click the keyframe at frame 25. Press G, then Y, 0.3 and Enter. In this editor, Y is the value and X is the time. The hill is higher, and so is the hop. Press Home to see all of it.",
       "key": "G, Y",
       "menu": "Key > Transform > Move",
       "model": "low",
@@ -431,11 +430,11 @@
   "mistakes": [
     {
       "problem": "You type R and 360, and the object does not turn.",
-      "fix": "After a full turn it stands as before, so Blender saves no change. Press N, open the Item tab and type 360 or more in the Rotation field. Then press I."
+      "fix": "After a full turn it stands as before, so Blender saves no change. Open the Item tab in the sidebar and type 360 or more in the Rotation field. Then press I."
     },
     {
       "problem": "You don't find Z Location in the list.",
-      "fix": "The list is folded. Click the small arrows in front of the name of your object and of Object Transforms."
+      "fix": "The list is folded. Click the small arrows in front of the name of your object, of its action and of Object Transforms."
     },
     {
       "problem": "The Graph Editor is empty.",
@@ -506,7 +505,7 @@
   ],
   "hints": [
     "The saw has two movements, and they need two kinds of curves: a soft one for the way and a straight one for the spin.",
-    "To make the disc, add a cylinder and turn it by 90 degrees with R, X, 90. Press Ctrl + A and choose Rotation, so that the turns start at 0. Now the saw spins around its Y axis.",
+    "To make the disc, add a cylinder. Make it flat with S, Z, 0.1 and turn it by 90 degrees with R, X, 90. Press Ctrl + A and choose Rotation & Scale, so that the turns start at 0. Now the saw spins around its Y axis.",
     "Set the place at 1, 49 and 97, and Rotation Y in the Item tab to 0, 360 and 720 at the same frames. Press I each time. In the Graph Editor, show only Y Euler Rotation, press A, then T, and choose Linear."
   ],
   "selfCheck": [

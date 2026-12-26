@@ -576,21 +576,23 @@ class ObjectsTests(unittest.TestCase):
         animating.slide(2)
         self.assertEqual(animating.timeline_of({**step, "clip": "lift"}), {**found, "keys": [3, 15, 23], "selected": [3, 15], "holds": [[15, 23]]})
         self.refuses("the other way round", animating.timeline_of, {"timeline": {"rows": [{"name": "Summary"}]}})
-        # In the Graph Editor, the group is closed at first, and Shift + H leaves what is selected.
+        # In the Graph Editor, the action and then its group are closed at first, and Shift + H leaves what is selected.
+        step = {"graph": True, "timeline": {"rows": [{"name": "Cube", "depth": 0, "open": True}, {"name": "CubeAction", "depth": 1, "open": True}]}}
         with animating.graph_editor():
             closed = animating.timeline_of({"graph": True})
-            self.assertEqual([row["name"] for row in closed["rows"]], ["Cube", "CubeAction", "Object Transforms"])
+            self.assertEqual([(row["name"], row["open"]) for row in closed["rows"]], [("Cube", True), ("CubeAction", False)])
+            self.assertEqual([(row["name"], row["open"]) for row in animating.timeline_of(step)["rows"][1:]], [("CubeAction", True), ("Object Transforms", False)])
             height = animating.curve_of(cube, "location", "Z")
             height.group.show_expanded_graph = True
             for curve in animating.curves_of(cube):
                 curve.select = curve == height
             bpy.ops.graph.hide(unselected=True)
-            rows = animating.timeline_of({"graph": True})["rows"]
+            rows = animating.timeline_of(step)["rows"]
         self.assertEqual([row["name"] for row in rows if row.get("lit")], ["Z Location"])
         self.assertEqual(sum(row.get("hidden", False) for row in rows), 8)
         # What is not selected has no diamonds, as with Only Show Selected.
         cube.select_set(False)
-        self.assertEqual(animating.timeline_of(step)["keys"], [])
+        self.assertEqual(animating.timeline_of({"timeline": {}})["keys"], [])
 
     def test_reads_and_proves_the_outliner(self):
         add_cubes()

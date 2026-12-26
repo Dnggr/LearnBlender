@@ -55741,7 +55741,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a fire crystal and its pedestal. The strip at the bottom of the window is the Timeline. Each number there is one frame, and a frame is one picture. Blender shows 24 of them in a second.",
+        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. You get a fire crystal and its pedestal. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to come close. The strip at the bottom is the Timeline. Drag the line above it up a bit.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -55758,7 +55758,7 @@
       },
       {
         "id": "s2",
-        "text": "First, say how long the animation is. In the Timeline, at the right, there are two fields: Start 1 and End 250. Double-click End, type 48 and press Enter. Now two seconds play, and then they start again. A game loves such a short loop.",
+        "text": "Each number in the Timeline is a frame, and a frame is one picture. Blender shows 24 in a second. At the right are Start and End. Click the middle of the number beside End, type 48 and press Enter. That is two seconds. In the Timeline, choose View > Frame Scene Range. Now the 48 frames fill the strip.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -55772,13 +55772,14 @@
           "end": 48,
           "keys": [],
           "point": [
-            "end"
+            "end",
+            "view"
           ]
         }
       },
       {
         "id": "s3",
-        "text": "Click the crystal. Hold the mouse over the viewport and press Shift + Left Arrow. The playhead jumps to frame 1. It is the line with the number in the Timeline. Now press I. A small diamond appears at frame 1. This is a keyframe. It says: at this time, the crystal is here.",
+        "text": "Click the crystal. Hold the mouse over the viewport and press Shift + Left Arrow. The playhead jumps to frame 1. It is the line with the number in the Timeline. Now press I. A small diamond appears at frame 1, half hidden behind the playhead. This is a keyframe. It says: at this time, the crystal is here.",
         "key": "I",
         "menu": "Object > Animation > Insert Keyframe",
         "model": "rest",
@@ -55801,7 +55802,7 @@
       },
       {
         "id": "s4",
-        "text": "One second later is frame 25. Drag the playhead there. You can also double-click the number field to the left of Start, type 25 and press Enter.",
+        "text": "One second later is frame 25. Drag the playhead there, by the number at its top. You can also click the middle of the number to the left of Start, type 25 and press Enter. Now you see the whole diamond at frame 1.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -55998,7 +55999,7 @@
       },
       {
         "id": "s12",
-        "text": "Press N and open the Item tab. The fields have a color now:\n- Yellow means: there is a keyframe on this frame.\n- Green means: this moves, but the keyframes are on other frames.\n- Orange means: you changed it and did not save it with I.\nPress Space and watch your work.",
+        "text": "Open the Item tab in the sidebar. N opens and closes the sidebar. The fields have a color now:\n- Yellow means: there is a keyframe on this frame.\n- Green means: the keyframes are on other frames. Drag the playhead to see it.\n- Orange means: you changed it and did not save it with I.\nPress Space and watch.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "rest",
@@ -56124,7 +56125,7 @@
     "exerciseModel": "platform",
     "exerciseClip": "ride",
     "exerciseFromNothing": true,
-    "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file.\n- The platform is a flat cube with the name Platform.\n- Frame 1: it is on one side.\n- Frame 49, two seconds later: it is at least 3 m further, on the other side.\n- Frame 97: it is back where it began.\n- End is set so that the loop has no double picture.\nThe two blocks beside it are only for the look.",
+    "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file. In it the Timeline is low again and the sidebar is closed.\n- The platform is a flat cube with the name Platform.\n- Frame 1: it is on one side.\n- Frame 49, two seconds later: it is at least 3 m further, on the other side.\n- Frame 97: it is back where it began.\n- End is set so that the loop has no double picture.\nThe two blocks beside it are only for the look.",
     "mistakes": [
       {
         "problem": "You moved the object, and after a change of the frame it is back at its old place.",
@@ -56132,7 +56133,7 @@
       },
       {
         "problem": "You press I and no diamond appears.",
-        "fix": "The mouse must be over the viewport, and the object must be selected. The Timeline shows only the keyframes of what is selected."
+        "fix": "The mouse must be over the viewport, and the object must be selected. The Timeline shows only the keyframes of what is selected. The playhead hides a diamond on its own frame, so drag it away. If the Timeline is too low, it cuts the diamonds off: drag the line above it up."
       },
       {
         "problem": "The diamond is on the wrong frame.",
@@ -56177,7 +56178,7 @@
         "object": "Platform",
         "first": 1,
         "last": 97,
-        "hint": "At frame 97 the platform needs the same place, turn and size as at frame 1. Go to frame 97, press G, then X, -3 and Enter, and press I."
+        "hint": "At frame 97 the platform needs the same place, turn and size as at frame 1. Go to frame 1 and read the numbers in the Item tab. Go to frame 97 and type the same numbers there. Then press I over the viewport."
       },
       {
         "rule": "frame_range",
@@ -56253,7 +56254,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get a treasure chest, and its lid moves already. Set End to 96 in the Timeline. Hold the mouse over the viewport and press Space. The lid opens in two whole seconds, like a heavy gate.",
+        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. You get a treasure chest. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
         "key": "Space",
         "model": "closed",
         "mode": "object",
@@ -56283,7 +56284,7 @@
       },
       {
         "id": "s2",
-        "text": "Give the Timeline more room: drag the line between it and the viewport up. Click the lid. Its two diamonds show in the Timeline.",
+        "text": "Press Space again to stop. Give the Timeline more room: drag the line between it and the viewport up. In its menu, choose View > Frame Scene Range, so that the 96 frames fill it. Click the lid. Its two diamonds show in the Timeline.",
         "model": "closed",
         "mode": "object",
         "select": [
@@ -56359,7 +56360,7 @@
       },
       {
         "id": "s5",
-        "text": "Now the way back. Drag the playhead to frame 19. Press R, then X, 20 and Enter. Press I. Play it. Six frames are only a quarter of a second, but you feel that the lid is heavy. This is called an overshoot.",
+        "text": "Now the way back. Drag the playhead to frame 19. With the mouse over the viewport press R, then X, 20 and Enter. Press I. Play it. Six frames are only a quarter of a second, but you feel that the lid is heavy. This is called an overshoot.",
         "key": "R, X, I",
         "menu": "Object > Transform > Rotate",
         "model": "closed",
@@ -56770,7 +56771,7 @@
     ],
     "hints": [
       "You need only two poses: down and up. All the rest are copies of them with Shift + D.",
-      "Frame 1: the spikes are in the floor, press I. Frame 28: press G, Z, 1, Enter, then I. Now you have both poses.",
+      "The grid is the floor. Frame 1: press G, Z, -1, Enter, so that the cone is under the grid. Press I. Frame 28: press G, Z, 1, Enter, then I. Now you have both poses.",
       "Click the diamond at 1, press Shift + D and type 24. Click the one at 1 again, press Shift + D and type 75. Click the one at 28, press Shift + D and type 24. Set End to 75."
     ],
     "selfCheck": [
@@ -56835,7 +56836,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, but the spin starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why.",
+        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the coin and set End to 48. Press Space over the viewport. The coin spins and hops, but the spin starts slowly, gets fast and stops. In each loop it stutters. The Timeline can't tell you why. Press Space to stop.",
         "key": "Space",
         "model": "low",
         "mode": "object",
@@ -56864,7 +56865,7 @@
       },
       {
         "id": "s2",
-        "text": "The Graph Editor can. First make room: drag the top edge of the Timeline up, so that it has half of the window.",
+        "text": "The Graph Editor can. First make room: drag the top edge of the Timeline up, to half of the window. The coin is out of sight now. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Roll the mouse wheel toward you twice, so that there is room for the hop.",
         "model": "low",
         "mode": "object",
         "select": [
@@ -56919,11 +56920,6 @@
             {
               "name": "CoinAction",
               "depth": 1,
-              "open": true
-            },
-            {
-              "name": "Object Transforms",
-              "depth": 2,
               "open": false
             }
           ]
@@ -56931,7 +56927,7 @@
       },
       {
         "id": "s4",
-        "text": "At the left is a list with all values that have keyframes. Click the small arrow in front of Object Transforms to open it. Then click Z Euler Rotation.",
+        "text": "At the left is a list with all values that have keyframes. It is folded. Click the small arrow in front of CoinAction, then the one in front of Object Transforms. Then click Z Euler Rotation.",
         "model": "low",
         "mode": "object",
         "select": [
@@ -56960,7 +56956,8 @@
             {
               "name": "CoinAction",
               "depth": 1,
-              "open": true
+              "open": true,
+              "point": "arrow"
             },
             {
               "name": "Object Transforms",
@@ -57234,7 +57231,7 @@
       },
       {
         "id": "s8",
-        "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Hold the mouse over the viewport, press N and open the Item tab. Under Rotation, Z is 360. That is one full turn.",
+        "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "low",
@@ -57311,7 +57308,7 @@
       },
       {
         "id": "s9",
-        "text": "Double-click that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
+        "text": "Click the middle of that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
         "key": "I",
         "menu": "Object > Animation > Insert Keyframe",
         "model": "low",
@@ -57388,7 +57385,7 @@
       },
       {
         "id": "s10",
-        "text": "Now the hop. Hold the mouse over the curves and press Alt + H to show all curves. Click Z Location in the list. Hold the mouse over the curves again and press Shift + H, then Home.",
+        "text": "Now the hop. Hold the mouse over the curves and press Alt + H to show all curves. Click Z Location in the list. Hold the mouse over the curves again and press Shift + H, then Home. Roll the mouse wheel toward you twice, so that the small bar in the corner covers no keyframe.",
         "key": "Alt + H, Shift + H, Home",
         "menu": "Channel > Reveal Curves",
         "model": "low",
@@ -57703,7 +57700,7 @@
       },
       {
         "id": "s14",
-        "text": "You can change a value right here, without the viewport. Click the keyframe at frame 25. Press G, then Y, 0.3 and Enter. In this editor, Y is the value and X is the time. The hill is higher, and so is the hop.",
+        "text": "You can change a value right here, without the viewport. Click the keyframe at frame 25. Press G, then Y, 0.3 and Enter. In this editor, Y is the value and X is the time. The hill is higher, and so is the hop. Press Home to see all of it.",
         "key": "G, Y",
         "menu": "Key > Transform > Move",
         "model": "low",
@@ -57951,11 +57948,11 @@
     "mistakes": [
       {
         "problem": "You type R and 360, and the object does not turn.",
-        "fix": "After a full turn it stands as before, so Blender saves no change. Press N, open the Item tab and type 360 or more in the Rotation field. Then press I."
+        "fix": "After a full turn it stands as before, so Blender saves no change. Open the Item tab in the sidebar and type 360 or more in the Rotation field. Then press I."
       },
       {
         "problem": "You don't find Z Location in the list.",
-        "fix": "The list is folded. Click the small arrows in front of the name of your object and of Object Transforms."
+        "fix": "The list is folded. Click the small arrows in front of the name of your object, of its action and of Object Transforms."
       },
       {
         "problem": "The Graph Editor is empty.",
@@ -58042,7 +58039,7 @@
     ],
     "hints": [
       "The saw has two movements, and they need two kinds of curves: a soft one for the way and a straight one for the spin.",
-      "To make the disc, add a cylinder and turn it by 90 degrees with R, X, 90. Press Ctrl + A and choose Rotation, so that the turns start at 0. Now the saw spins around its Y axis.",
+      "To make the disc, add a cylinder. Make it flat with S, Z, 0.1 and turn it by 90 degrees with R, X, 90. Press Ctrl + A and choose Rotation & Scale, so that the turns start at 0. Now the saw spins around its Y axis.",
       "Set the place at 1, 49 and 97, and Rotation Y in the Item tab to 0, 360 and 720 at the same frames. Press I each time. In the Graph Editor, show only Y Euler Rotation, press A, then T, and choose Linear."
     ],
     "selfCheck": [
@@ -58106,7 +58103,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube and load the starter file with the button in the Blearn tab. Click the slime and set End to 36. Its origin is at the bottom, on the floor. So when you scale it, its feet stay where they are. At frame 1, press I with the mouse over the viewport.",
+        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the slime. Press the period key on the numpad (View > Frame Selected). Then roll the mouse wheel toward you a few times, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
         "key": "I",
         "menu": "Object > Animation > Insert Keyframe",
         "model": "rest",
@@ -58132,7 +58129,7 @@
       },
       {
         "id": "s2",
-        "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. The slime is lower, but it looks smaller, and that is wrong.",
+        "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks smaller now, and that is wrong.",
         "key": "S, Z",
         "menu": "Object > Transform > Scale",
         "model": "low",
@@ -58239,7 +58236,7 @@
       },
       {
         "id": "s6",
-        "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor now.",
+        "text": "On the way down it gets long again. You have this pose already. Drag the line above the Timeline up, until you see the diamonds. Click the one at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor.",
         "key": "Shift + D",
         "model": "stretch",
         "mode": "object",
@@ -58393,7 +58390,7 @@
       },
       {
         "id": "s11",
-        "text": "Drag the top edge of the Timeline up, so that it has half of the window. Hold the mouse over it and press Ctrl + Tab. Open Object Transforms in the list with its small arrow, and click Z Location.",
+        "text": "Drag the top edge of the Timeline up, so that it has half of the window. Hold the mouse over it and press Ctrl + Tab. In the list, open SlimeAction and then Object Transforms with their small arrows. Click Z Location.",
         "key": "Ctrl + Tab",
         "model": "rest",
         "mode": "object",
@@ -58426,7 +58423,8 @@
             {
               "name": "SlimeAction",
               "depth": 1,
-              "open": true
+              "open": true,
+              "point": "arrow"
             },
             {
               "name": "Object Transforms",
@@ -58586,7 +58584,7 @@
       },
       {
         "id": "s13",
-        "text": "Click the keyframe at frame 10. Hold Shift and click the one at frame 24. Press V and choose Vector. Now the curve has two sharp corners. The slime leaves the floor at once, hangs at the top for a moment, and comes down faster and faster.",
+        "text": "Click the keyframe at frame 10, where the hill begins. Hold Shift and click the one at frame 24, where it ends. Press V and choose Vector. Now the curve has two sharp corners. The slime leaves the floor at once, hangs at the top for a moment, and comes down faster and faster.",
         "key": "V",
         "menu": "Key > Handle Type > Vector",
         "model": "rest",
