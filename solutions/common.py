@@ -322,10 +322,12 @@ def pixels_of(image) -> np.ndarray:
     return np.rint(np.clip(values.reshape(height, width, image.channels)[:, :, :3], 0, 1) * 255).astype(np.uint8)
 
 
-def picture_of(pixels: np.ndarray, size: int = 64) -> dict:
+def picture_of(pixels: np.ndarray, size: int = 64, runs: bool = False) -> dict:
     """A picture as the site draws it: made smaller to `size` pixels each way, with at most 256 colors.
 
     `pixels` is what `pixels_of` gives, and square. A pixel of the small one is the mean of those it stands for.
+    With `runs` it says how often a color comes in a row. For a drawing with flat colors that is far shorter than a byte for each
+    pixel, and for a photo it is longer.
     """
     large = len(pixels)
     if pixels.shape != (large, large, 3) or large % size:
@@ -339,11 +341,16 @@ def picture_of(pixels: np.ndarray, size: int = 64) -> dict:
         )
         if len(colors) <= 256:
             break
-    return {
-        "size": size,
-        "colors": ["#" + "".join(f"{value:02X}" for value in color) for color in colors],
-        "pixels": base64.b64encode(numbers.astype(np.uint8).tobytes()).decode(),
-    }
+    written = {"size": size, "colors": ["#" + "".join(f"{value:02X}" for value in color) for color in colors]}
+    numbers = numbers.reshape(-1).astype(np.uint8)
+    if not runs:
+        return {**written, "pixels": base64.b64encode(numbers.tobytes()).decode()}
+    starts = np.concatenate([[0], np.flatnonzero(np.diff(numbers.astype(int))) + 1, [len(numbers)]])
+    pairs = bytearray()
+    for start, end in zip(starts[:-1].tolist(), starts[1:].tolist()):
+        for first in range(start, end, 256):
+            pairs += bytes((int(numbers[start]), min(end - first, 256) - 1))
+    return {**written, "runs": base64.b64encode(bytes(pairs)).decode()}
 
 
 def colors_of(pixels: np.ndarray) -> list[str]:

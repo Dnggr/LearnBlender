@@ -132,6 +132,13 @@ describe("frames", () => {
     expect(ghostForStep({ ...lesson, goal: { ...lesson.goal, clip: "hop" } }, lesson.steps[0].id)).toBeNull();
   });
 
+  it("ghostForStep stops after the step in dashesUntil, where a drawing shows the goal from there on", () => {
+    const drawn = getLesson("10-01-reference")!;
+    const ghosts = drawn.steps.map(({ id }) => ghostForStep(drawn, id));
+    expect(ghosts.slice(0, 9)).toEqual(Array(9).fill("helmet"));
+    expect(ghosts.slice(9)).toEqual(Array(drawn.steps.length - 9).fill(null));
+  });
+
   it("exerciseFrame shows what the exercise asks for, or is null when the lesson has no model of it", () => {
     expect(exerciseFrame(lesson)).toEqual({ model: "bench", mode: "object", select: [], view: "above" });
     expect(exerciseFrame({ ...lesson, exerciseModel: undefined })).toBeNull();

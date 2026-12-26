@@ -52,7 +52,7 @@ SIZE = HELMET["sheet"]
 FRONT, SIDE = quad("front", SIZE, (0, 0.3, UP)), quad("side", SIZE, (-0.3, 0, UP))
 PICTURES = {"front": FRONT, "side": SIDE}
 # The steps in which X-ray is on.
-SEEN_THROUGH = ("columns", "cuts", "round", "first_row", "second_row", "front_fit", "side_rows", "side_fit", "crest_up", "crest")
+SEEN_THROUGH = ("columns", "cuts", "round", "first_row", "front_fit", "side_rows", "side_fit", "crest_up", "crest")
 
 
 def export(path):
@@ -85,7 +85,7 @@ def export(path):
     mesh = layers.mesh()
     strip_edges = [edge.index for edge in mesh.edges if any(set(edge.vertices) <= set(mesh.polygons[face].vertices) for face in strip)]
     turned = [[(0, 0), (1, 0), (1, 1), (0, 1)] if face.index in (*layers.groups["front"], *layers.groups["side"]) else [(0, 0)] * len(face.vertices) for face in mesh.polygons]
-    images = {view: common.picture_of(drawings.pixels(file[:-4], bold=2.6), 128) for view, file in FILES.items()}
+    images = {view: common.picture_of(drawings.pixels(file[:-4], bold=1.3), 512, runs=True) for view, file in FILES.items()}
     paper = {view: {"image": view, "uv": "Sheet", "metallic": 0, "roughness": 0.9} for view in FILES}
     common.export_build(
         path, mesh, shapes, layers.groups, edge_groups={"strip_edges": strip_edges}, vertex_groups=points,
@@ -208,32 +208,31 @@ def prove_steps(lesson):
         scale(wide[row])
 
     replay.step(14, lambda: fit(0))
-    replay.step(15, lambda: fit(1))
-    replay.step(16, lambda: [fit(row) for row in (2, 3, 4, 5)])
+    replay.step(15, lambda: [fit(row) for row in (1, 2, 3, 4, 5)])
 
     def fit_side(row):
         at_height(row, True)()
         scale(y=deep[row])
         slide((HELMET["front"][row] + HELMET["back"][row]) / 2)
 
-    replay.step(17, lambda: [fit_side(row) for row in (5, 4, 3, 2, 1)])
-    replay.step(18, lambda: fit_side(0))
+    replay.step(16, lambda: [fit_side(row) for row in (5, 4, 3, 2, 1)])
+    replay.step(17, lambda: fit_side(0))
 
     def ring():
         bpy.ops.mesh.select_mode(type="EDGE")
         choose(lambda edge: all(abs(vert.co.x) < 1e-4 for vert in edge.verts), "edge")
 
-    replay.step(19, ring)
+    replay.step(18, ring)
 
     def fewer():
-        """Ctrl + Drag takes faces out of what step 19 left."""
+        """Ctrl + Drag takes faces out of what step 18 left."""
         bm = bmesh.from_edit_mesh(new().data)
         lines.append(facts.expect("faces of the strip after 3", sum(face.select for face in bm.faces), 14))
         choose(making.in_crest)
 
-    replay.step(20, None, fewer)
-    high = replay.says(21, r"Type ([\d.]+\d)")
-    replay.step(21, lambda: bpy.ops.mesh.extrude_region_shrink_fatten(TRANSFORM_OT_shrink_fatten={"value": high}))
+    replay.step(19, None, fewer)
+    high = replay.says(20, r"Type ([\d.]+\d)")
+    replay.step(20, lambda: bpy.ops.mesh.extrude_region_shrink_fatten(TRANSFORM_OT_shrink_fatten={"value": high}))
 
     def crest():
         before = {}
@@ -247,14 +246,14 @@ def prove_steps(lesson):
             spot = next(vert.co.copy() for vert in bmesh.from_edit_mesh(new().data).verts if vert.select)
             slide(corner[0] - spot.y, corner[1] - spot.z)
 
-    replay.step(22, None, crest)
+    replay.step(21, None, crest)
 
     def eyes():
         bpy.ops.mesh.select_mode(type="FACE")
         lines.append(facts.expect("a click for each eye", choose(making.is_eye), 2))
 
-    replay.step(23, eyes)
-    replay.step(24)
+    replay.step(22, eyes)
+    replay.step(23)
     replay.all_after(0)
     lines.append(replay.line())
     made = bpy.data.objects["Helmet"]
@@ -468,4 +467,4 @@ def prove(lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, None, export, prove, {}, limits=(120_000, 0), near=0.03)
+    studio.write_lesson_files(LESSON_ID, None, export, prove, {}, limits=(150_000, 0), near=0.03)

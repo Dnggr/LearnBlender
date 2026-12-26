@@ -628,7 +628,16 @@ class OddSceneTests(ShowMeCase):
     def test_an_object_that_can_not_be_selected(self):
         obj, _other = self.bad_crate()
         obj.hide_select = True
-        self.assert_nothing_happens(NGONS, "the arrow on its line")
+        self.assert_nothing_happens(NGONS, "In the tab Object, open Visibility and tick Selectable")
+
+    def test_an_object_in_a_locked_collection(self):
+        obj, _other = self.bad_crate()
+        home = bpy.data.collections.new("Locked")
+        bpy.context.scene.collection.children.link(home)
+        home.objects.link(obj)
+        bpy.context.scene.collection.objects.unlink(obj)
+        home.hide_select = True
+        self.assert_nothing_happens(NGONS, 'Click its collection "Locked" in the Outliner. In the tab Collection, open Visibility')
 
     def test_hidden_faces(self):
         obj, _other = self.bad_crate()
