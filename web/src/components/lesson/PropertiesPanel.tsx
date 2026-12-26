@@ -67,18 +67,18 @@ function Header({ row, tools }: { row: PanelRow; tools: boolean }) {
     <div className={`flex h-6 items-center gap-1.5 px-2 ${row.inside ? "" : "font-semibold"}`}>
       {!row.list && (pointsAt(row, "arrow") ? <span className={ring(true)}><Mark>{row.closed ? RIGHT : DOWN}</Mark></span> : <Mark>{row.closed ? RIGHT : DOWN}</Mark>)}
       {row.tick === undefined ? (
-        <span className={`truncate px-0.5 ${ring(row.point === true)}`}>{row.header}</span>
+        <span className={`truncate px-0.5 ${ring(pointsAt(row, true))}`}>{row.header}</span>
       ) : (
-        <span className={`flex items-center gap-1.5 px-0.5 ${ring(row.point === true)}`}>
+        <span className={`flex items-center gap-1.5 px-0.5 ${ring(pointsAt(row, true))}`}>
           <Box on={row.tick} />
           {row.header}
         </span>
       )}
       {tools && !row.inside && (
         <span aria-hidden className="ml-auto flex items-center gap-1.5 text-muted">
-          {row.point === "cage" && <span className={`text-fg ${ring(true)}`}><Mark>{CAGE}</Mark></span>}
+          {pointsAt(row, "cage") && <span className={`text-fg ${ring(true)}`}><Mark>{CAGE}</Mark></span>}
           …
-          <span className={row.point === "menu" ? `text-fg ${ring(true)}` : ""}><Mark>{DOWN}</Mark></span>
+          <span className={pointsAt(row, "menu") ? `text-fg ${ring(true)}` : ""}><Mark>{DOWN}</Mark></span>
           <Mark>{CROSS}</Mark>
         </span>
       )}
@@ -149,14 +149,14 @@ function Slots({ row }: { row: PanelRow }) {
         {slots.map((slot, i) => (
           <div key={i} className={`${i < first || i >= first + room ? "hidden" : "flex"} h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20" : ""}`}>
             <Ball color={slot.color} />
-            {slot.name ? <span className={`truncate px-0.5 ${partRing(row.point === slot.name)}`}>{slot.name}</span> : <span className="sr-only">empty slot</span>}
+            {slot.name ? <span className={`truncate px-0.5 ${partRing(pointsAt(row, slot.name))}`}>{slot.name}</span> : <span className="sr-only">empty slot</span>}
             {i === row.chosen && <span className="sr-only">, selected</span>}
           </div>
         ))}
       </div>
       <div className="flex flex-col gap-0.5 text-muted">
-        <span className={row.point === "plus" ? `text-fg ${partRing(true)}` : ""}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
-        <span className={row.point === "minus" ? `text-fg ${partRing(true)}` : ""}><Mark>{MINUS}</Mark><span className="sr-only">Remove</span></span>
+        <span className={pointsAt(row, "plus") ? `text-fg ${partRing(true)}` : ""}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
+        <span className={pointsAt(row, "minus") ? `text-fg ${partRing(true)}` : ""}><Mark>{MINUS}</Mark><span className="sr-only">Remove</span></span>
         <span aria-hidden><Mark>{DOWN}</Mark></span>
         {slots.length > 1 && <span aria-hidden><Mark>{UP}</Mark><Mark>{DOWN}</Mark></span>}
       </div>
@@ -172,14 +172,14 @@ function Material({ row }: { row: PanelRow }) {
       <span className={`${part} rounded-l-[3px]`}><Mark>{TABS.Material}</Mark><Mark>{DOWN}</Mark></span>
       {row.material ? (
         <>
-          <span className={`${part} min-w-0 flex-1 px-1.5 ${partRing(row.point === "name")}`}><span className="truncate">{row.material}</span></span>
-          {row.users && <span className={`${part} px-2 ${partRing(row.point === "users")}`}>{row.users}<span className="sr-only"> users</span></span>}
+          <span className={`${part} min-w-0 flex-1 px-1.5 ${partRing(pointsAt(row, "name"))}`}><span className="truncate">{row.material}</span></span>
+          {row.users && <span className={`${part} px-2 ${partRing(pointsAt(row, "users"))}`}>{row.users}<span className="sr-only"> users</span></span>}
           <span className={part}><Mark>{SHIELD}</Mark></span>
           <span className={part}><Mark>{COPY}</Mark></span>
           <span className={`${part} rounded-r-[3px]`}><Mark>{CROSS}</Mark></span>
         </>
       ) : (
-        <span className={`${part} flex-1 justify-center gap-1 rounded-r-[3px] ${partRing(row.point === "New")}`}><Mark>{PLUS}</Mark>New</span>
+        <span className={`${part} flex-1 justify-center gap-1 rounded-r-[3px] ${partRing(pointsAt(row, "New"))}`}><Mark>{PLUS}</Mark>New</span>
       )}
     </div>
   );
@@ -218,7 +218,7 @@ function ActionRow({ row }: { row: PanelRow }) {
 /** The dot of an input in a material has the color of what goes in. */
 function Dot({ row }: { row: PanelRow }) {
   const color = row.label === "Surface" ? DOTS.shader : row.number === undefined ? DOTS.color : DOTS.value;
-  return <span aria-hidden className={`grid size-4 shrink-0 place-items-center ${partRing(row.point === "dot")}`}><span className="size-2 rounded-full" style={{ background: color }} /></span>;
+  return <span aria-hidden className={`grid size-4 shrink-0 place-items-center ${partRing(pointsAt(row, "dot"))}`}><span className="size-2 rounded-full" style={{ background: color }} /></span>;
 }
 
 function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity: boolean; dots: boolean }) {
@@ -226,11 +226,11 @@ function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity
   if (row.material !== undefined) return <Material row={row} />;
   if (row.more) return <div className="h-4 text-center leading-3 text-muted"><span aria-hidden>…</span><span className="sr-only">More rows that this step does not need</span></div>;
   if (row.header) return <Header row={row} tools={tools} />;
-  if (row.button) return <div className="px-3 py-0.5"><div className={`h-5 rounded-[3px] bg-field text-center ${ring(row.point === true)}`}>{row.button}</div></div>;
+  if (row.button) return <div className="px-3 py-0.5"><div className={`h-5 rounded-[3px] bg-field text-center ${ring(pointsAt(row, true))}`}>{row.button}</div></div>;
   if (row.item) {
     return (
       <div className={`mx-3 flex h-6 items-center px-1.5 ${row.chosen ? "bg-white/15" : "bg-white/[0.03]"}`}>
-        <span className={`px-0.5 ${ring(row.point === true)}`}>{row.item}</span>
+        <span className={`px-0.5 ${ring(pointsAt(row, true))}`}>{row.item}</span>
         {row.chosen && <span className="sr-only">, selected</span>}
       </div>
     );
@@ -239,7 +239,7 @@ function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity
   if (row.plus && row.menu === undefined) {
     return (
       <div className="mr-3 flex h-6 items-center justify-end gap-2">
-        <span className={ring(row.point === true)}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
+        <span className={ring(pointsAt(row, true))}><Mark>{PLUS}</Mark><span className="sr-only">Add</span></span>
         <span className="text-muted"><Mark>{MINUS}</Mark></span>
       </div>
     );
@@ -253,7 +253,7 @@ function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity
       {!wide && <span className={`shrink-0 truncate ${label}`}>{row.label}</span>}
       {dots && row.label && (row.number !== undefined || row.color !== undefined || row.node !== undefined) && <Dot row={row} />}
       <span className={`flex min-w-0 flex-1 items-center gap-0.5 ${row.tick === undefined ? "" : "gap-1.5"}`}>
-        <span className={`flex min-w-0 ${row.stacked ? "flex-col gap-px" : `items-center ${row.buttons ? "gap-px" : "gap-1.5"}`} ${row.tick !== undefined && row.number === undefined ? "pr-1" : "flex-1"} ${ring(row.point === true)}`}>
+        <span className={`flex min-w-0 ${row.stacked ? "flex-col gap-px" : `items-center ${row.buttons ? "gap-px" : "gap-1.5"}`} ${row.tick !== undefined && row.number === undefined ? "pr-1" : "flex-1"} ${ring(pointsAt(row, true))}`}>
           <Controls row={row} />
         </span>
       </span>

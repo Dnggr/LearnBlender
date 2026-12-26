@@ -70,11 +70,17 @@ function outlinerProblems(rows, where) {
   return problems;
 }
 
+const STEP_KEYS = ["id", "text", "key", "menu", "model", "mode", "selectMode", "select", "active", "view", "turn", "pan", "closeup", "inwards", "download", "render", "clip", "graph", "outliner", "panel", "nodes", "animator", "uv", "seconds", "timeline"];
+const ACTION_KEYS = ["text", "keys", "model", "mode", "selectMode", "select", "active", "view", "closeup", "inwards", "uv", "seconds", "main", "together"];
+/** A misspelled field would do nothing on the page, and nobody would hear of it. */
+const unknownKeys = (part, where, keys) => (isObject(part) ? Object.keys(part).filter((key) => !keys.includes(key)).map((key) => `${where}${key} is not a field that the site knows here`) : []);
+
 /** The problems in a picture of nodes. That it is what Blender has is proven by the solution script. */
 function nodeProblems(picture, where) {
   if (!Array.isArray(picture?.nodes) || picture.nodes.length === 0 || !Array.isArray(picture.wires)) return [`${where}nodes needs a list of nodes and a list of wires`];
   const problems = [];
   const { nodes, wires, point = [] } = picture;
+  if (!Array.isArray(point)) return [`${where}nodes.point must be a list, or left out`];
   const known = (name) => nodes.find((node) => node?.name === name);
   nodes.forEach((node, index) => {
     const at = `${where}nodes.nodes[${index}]`;
@@ -297,6 +303,7 @@ function timelineProblems({ timeline: picture, clip, graph }, where) {
   else
     picture.rows?.forEach((row, index) => {
       const line = `${at}.rows[${index}]`;
+      if (row?.axis && picture.rows.some((other, before) => before < index && other?.axis && other.name === row.name)) problems.push(`${line}: there is a curve named ${row.name} already`);
       if (!isText(row?.name) || !Number.isInteger(row.depth) || row.depth < 0) return problems.push(`${line} needs a name and a depth`);
       if ((row.axis === undefined) !== (typeof row.open === "boolean") || !["x", "y", "z", undefined].includes(row.axis)) problems.push(`${line} needs an axis, or open as true or false`);
       if (![undefined, "arrow", "name"].includes(row.point) || (row.point === "arrow" && row.axis)) problems.push(`${line}.point must be its arrow, if it has one, or its name`);
@@ -315,6 +322,7 @@ function makeProblems(make) {
   const problems = [];
   make.forEach((action, index) => {
     const where = `make[${index}].`;
+    problems.push(...unknownKeys(action, where, ACTION_KEYS));
     if (!isText(action?.text)) problems.push(`${where}text must be non-empty text`);
     if (action?.keys !== undefined && !(Array.isArray(action.keys) && action.keys.every(isText))) {
       problems.push(`${where}keys must be a list of non-empty text`);
@@ -412,6 +420,7 @@ export function validateLesson(lesson) {
     const where = `steps[${index}].`;
     requireText(step, where, ["id", "text"]);
     optionalText(step, where, ["key", "menu"]);
+    problems.push(...unknownKeys(step, where, STEP_KEYS));
     requireModel(step?.model, `${where}model`);
     if (step?.view !== undefined && !STEP_VIEWS.includes(step.view)) {
       problems.push(`${where}view must be one of: ${STEP_VIEWS.join(", ")}`);
@@ -434,6 +443,13 @@ export function validateLesson(lesson) {
     }
   });
   requireUniqueIds("steps", steps);
+  // The strip has the same frames in every step, from the first to the last that any of them needs (`layoutOf` in keyframes.ts).
+  const timelines = steps.map((step) => step?.timeline).filter(isObject);
+  const drawn = timelines.flatMap(({ start, end, keys }) => [start, end, keys].flat()).filter(Number.isInteger);
+  if (drawn.length > 0 && Math.min(...drawn) === Math.max(...drawn)) problems.push("the timelines of the steps have only one frame, so there is nothing to draw");
+  steps.forEach((step, index) => {
+    if (step?.timeline?.frame < Math.min(...drawn) || step?.timeline?.frame > Math.max(...drawn)) problems.push(`steps[${index}].timeline.frame is outside the frames that the lesson shows`);
+  });
 
   const hotspots = requireList("hotspots");
   // The shape that a part's animation ends with stays on the picture until the part is closed, so it can have numbers too.

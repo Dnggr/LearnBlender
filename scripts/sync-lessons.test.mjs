@@ -996,6 +996,18 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   }
 });
 
+test("syncLessons refuses a field that the site doesn't know", (t) => {
+  const root = tempRoot(t);
+  const { steps, hotspots } = realLesson();
+  const [first, ...rest] = steps;
+  writeLesson(root, { steps: [{ ...first, closeUp: ["top"] }, ...rest] });
+  assert.throws(() => syncLessons({ root }), /steps\[0\]\.closeUp is not a field that the site knows here/);
+  const index = hotspots.findIndex((hotspot) => hotspot.make);
+  const { make } = hotspots[index];
+  writeLesson(root, { hotspots: hotspots.with(index, { ...hotspots[index], make: [{ ...make[0], turn: 30 }, ...make.slice(1)] }) });
+  assert.throws(() => syncLessons({ root }), /make\[0\]\.turn is not a field that the site knows here/);
+});
+
 test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
   const root = tempRoot(t);
   const [first, ...rest] = realLesson().steps;
@@ -1081,6 +1093,8 @@ test("syncLessons refuses a picture of the Timeline that can't be true", (t) => 
     [{ ...good, rows: [{ name: "Rig", depth: 0 }] }, /timeline\.rows\[0\] needs an axis, or open/],
     [{ ...good, rows: [{ ...row, open: undefined, axis: "x" }] }, /timeline\.rows\[0\]\.point must be its arrow, if it has one/],
     [{ ...good, rows: [{ ...row, selected: [2] }] }, /timeline\.rows\[0\]\.selected must be/],
+    [{ ...good, frame: 300 }, /timeline\.frame is outside the frames that the lesson shows/],
+    [{ ...good, rows: [row, { name: "X", depth: 1, axis: "x" }, { name: "X", depth: 1, axis: "x" }] }, /timeline\.rows\[2\]: there is a curve named X already/],
   ]) {
     assert.throws(() => sync(wrong), message);
   }
