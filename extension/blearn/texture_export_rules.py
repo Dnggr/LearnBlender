@@ -46,7 +46,7 @@ class _Picture:
         target[:] = self.values.reshape(-1)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=1)  # one of 4096 pixels takes 256 MB, for as long as Blender is open
 def _read(path: str, _changed: int, _bytes: int) -> _Picture:
     return _Picture(path)
 
