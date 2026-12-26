@@ -288,7 +288,7 @@ def prove_checks(lesson):
         wall.modifiers[2].object = None
 
     scene(change=empty)
-    bad("a modifier without a cutter", "Three openings", "One is a round window")
+    bad("a modifier without a cutter", "Three openings", "Above them is a round window")
 
     def wide(wall):
         bpy.data.objects["Slit1"].data.transform(Matrix.Translation((1, 0, 0)) @ Matrix.Diagonal((3, 1, 1, 1)) @ Matrix.Translation((-1, 0, 0)))
@@ -307,9 +307,9 @@ def prove_checks(lesson):
         return lambda wall: bpy.data.objects["Window"].data.transform(Matrix.Translation((x, 0, z)) @ Matrix.Diagonal((by, 1, up, 1)) @ Matrix.Translation((-x, 0, -z)))
 
     scene(change=window(0.6, 0.6))
-    bad("a window of 0.7 m", "One is a round window")
+    bad("a window of 0.7 m", "Above them is a round window")
     scene(change=window(1.8, 1))
-    bad("an oval window", "One is a round window")
+    bad("an oval window", "Above them is a round window")
 
     def square(wall):
         x, z, width = ruins.WINDOW
@@ -318,7 +318,7 @@ def prove_checks(lesson):
         ruins.cut(wall, [ruins.new("Window", ruins.prism([(x - half, z - half), (x + half, z - half), (x + half, z + half), (x - half, z + half)], -0.5, 1.5), turned=False)], apply=False)
 
     scene(change=square)
-    bad("a square window", "One is a round window")
+    bad("a square window", "Above them is a round window")
     scene(change=lambda wall: setattr(bpy.data.objects["Window"], "hide_render", False))
     bad("a cutter that a render shows", "No cutter shows")
 

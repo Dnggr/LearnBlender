@@ -264,6 +264,8 @@ class _Opening(NamedTuple):
     height: float
     # How much of its own box is open, from 0 to 1. A circle fills 0.79 of it.
     filled: float
+    # The height of its middle, measured from the bottom of the wall in meters.
+    middle: float
 
 
 # How far apart the lines are that look through a wall, in meters, and how many of them at most along one side.
@@ -331,7 +333,7 @@ def _look_through(context, name: str) -> tuple:
     openings = []
     for area in _areas(opened):
         wide, tall = [max(cell[side] for cell in area) - min(cell[side] for cell in area) + 1 for side in (0, 1)]
-        openings.append(_Opening(wide * steps[0] * scale[across], tall * steps[1] * scale[up], len(area) / (wide * tall)))
+        openings.append(_Opening(wide * steps[0] * scale[across], tall * steps[1] * scale[up], len(area) / (wide * tall), (min(cell[1] for cell in area) + tall / 2) * steps[1] * scale[up]))
     return openings, len(_areas(hollow)), None
 
 
@@ -369,8 +371,8 @@ def openings(context, name: str, count: int) -> Result:
     return Fault(detail, objects_at(context.scene.objects[name]))
 
 
-def opening_shape(context, name: str, shape: str, count: int = 1, width: list[float] | None = None, height: float = 0.0) -> Result:
-    """At least `count` openings are a `slit`, much higher than wide, or `round`.
+def opening_shape(context, name: str, shape: str, count: int = 1, width: list[float] | None = None, height: float = 0.0, on_top: bool = False) -> Result:
+    """At least `count` openings are a `slit`, much higher than wide, or `round`. With `on_top` all others must be lower.
 
     `width` is the least and the most in meters, and `height` the least. Both are measured with lines that are some
     centimeters apart, so that much is allowed.
@@ -390,6 +392,8 @@ def opening_shape(context, name: str, shape: str, count: int = 1, width: list[fl
     least, most = width or (0.0, math.inf)
     good = [one for one in like if least - STEP - 1e-6 <= one.width <= most + STEP + 1e-6 and one.height >= height - STEP - 1e-6]
     if len(good) >= count:
+        if on_top and any(other.middle >= one.middle for one in good for other in found if other not in good):
+            return Fault(f'The {"round opening" if shape == "round" else "slit"} is not above the other openings', place)
         return OK
     wrong = next(one for one in like if one not in good)
     size = f"about {_meters(round(wrong.width, 1))} m wide and {_meters(round(wrong.height, 1))} m high"

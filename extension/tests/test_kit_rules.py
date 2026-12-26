@@ -290,6 +290,14 @@ class KitRuleTests(unittest.TestCase):
         third.scale = (1, 1, 0.6)
         self.check("opening_shape", '0 openings of "Wall" are round, needs 1', {"Wall"}, modes=["OBJECT"], **window)
 
+    def test_the_window_must_be_above_the_slits(self):
+        wall = tower()
+        window = {"name": "Wall", "shape": "round", "width": [1, 3.5], "on_top": True}
+        self.check("opening_shape", modes=["OBJECT"], **window)
+        first, second, third = [modifier.object for modifier in wall.modifiers]
+        third.location.z, first.location.z, second.location.z = 1.2, 4, 4
+        self.check("opening_shape", "The round opening is not above the other openings", {"Wall"}, modes=["OBJECT"], **window)
+
     def test_a_square_or_a_diamond_is_not_round(self):
         square = cutter((2, 0.5, 3), (1.5, 2, 1.5))
         cut_wall(square)

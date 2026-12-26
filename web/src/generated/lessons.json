@@ -65453,7 +65453,7 @@
       },
       {
         "id": "s6",
-        "text": "Give the wall a sunken panel:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nIn a kit, detail goes inwards. Then the wall still fills exactly 2 x 0.5 x 2 m, and nothing sticks out into the piece beside it.",
+        "text": "Give the wall a sunken panel:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nIn a kit, detail goes inward. Then the wall still fills exactly 2 x 0.5 x 2 m, and nothing sticks out into the piece beside it.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "panel",
@@ -66380,7 +66380,7 @@
         "fix": "The magnet is still on, and Snap Target is Vertex. Press Ctrl + Z, then Shift + Tab to turn the magnet off. Numbers that you type work with and without the magnet."
       }
     ],
-    "exercise": "Now make two other pieces and build a longer run, without step-by-step help. Start a new Blender file. The grid is 1 m this time.\n- LowWall is 3 m long, 1 m wide and 1 m high.\n- Pillar is 1 m long, 1 m wide and 3 m high.\n- Both have some detail, such as a sunken panel, a foot or a cap. It goes inwards, so the sizes stay.\n- The origin is in a bottom corner, and the scale is 1.\n- Build a run with at least 3 pillars and 2 low walls. A pillar stands at both ends of every low wall. The run may turn a corner.\n- Make every copy with Alt + D. The pieces touch without a gap, and none overlap.",
+    "exercise": "Now make two other pieces and build a longer run, without step-by-step help. Start a new Blender file. The grid is 1 m this time.\n- LowWall is 3 m long, 1 m wide and 1 m high.\n- Pillar is 1 m long, 1 m wide and 3 m high.\n- Both have some detail, such as a sunken panel, a foot or a cap. It goes inward, so the sizes stay.\n- The origin is in a bottom corner, and the scale is 1.\n- Build a run with at least 3 pillars and 2 low walls. A pillar stands at both ends of every low wall. The run may turn a corner.\n- Make every copy with Alt + D. The pieces touch without a gap, and none overlap.",
     "exerciseModel": "run",
     "checks": [
       {
@@ -66544,7 +66544,7 @@
         "a": "In a bottom corner. Then whole meters at Location put its ends on the grid."
       },
       {
-        "q": "Why does detail on a kit piece go inwards?",
+        "q": "Why does detail on a kit piece go inward?",
         "a": "What sticks out runs into the piece beside it"
       }
     ]
@@ -66653,7 +66653,7 @@
       },
       {
         "id": "s6",
-        "text": "Press 2 on the number row for edge select. Click the left edge of the top, the one that runs toward the wall. Hold Shift and click the right edge that runs beside it. Two edges are selected.",
+        "text": "Press 2 on the number row for edge select. At the top of the cutter, two edges run into the wall. Click one of them, hold Shift and click the other. Two edges are selected.",
         "key": "2",
         "model": "tall",
         "mode": "edit",
@@ -67061,7 +67061,7 @@
       },
       {
         "id": "s18",
-        "text": "One face round the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and round the arch. It goes inwards, so the wall keeps its size.",
+        "text": "One face round the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and round the arch. It goes inward, so the wall keeps its size.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "gate",
@@ -67647,13 +67647,14 @@
       },
       {
         "rule": "opening_shape",
-        "label": "One is a round window, 1 m wide or more",
+        "label": "Above them is a round window, 1 m wide or more",
         "name": "TowerWall",
         "shape": "round",
         "width": [
           1,
           3.5
         ],
+        "on_top": true,
         "hint": "Use a cylinder as the cutter: Shift + A, then Mesh > Cylinder. It stands upright, so turn it with R, X, 90. Then it goes through the wall from the front to the back. Scale it with S so that it stays round."
       },
       {
