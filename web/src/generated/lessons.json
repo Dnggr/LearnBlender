@@ -66441,5 +66441,1093 @@
         "a": "Closest in place of Linear, on the Image Texture"
       }
     ]
+  },
+  {
+    "id": "9-07-far-models",
+    "level": 9,
+    "order": 7,
+    "title": "Light models for far away",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/decimate.html",
+    "why": "A rock near the player needs its detail. The same rock on the horizon is a few dots, and the game still draws all of its triangles. With lighter copies for far away, your arena can have many more things and still run fast. A simple collision model saves even more.",
+    "goal": {
+      "model": "hull",
+      "caption": "From left to right: 300, 150 and 44 triangles, and the shape that the player bumps into."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, click the gray cube and press Delete. Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. You get a rock and a pillar. This page shows only the rock. The pillar is for Your turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Click the rock. Press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.",
+        "key": "Numpad .",
+        "menu": "View > Frame Selected",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "rock_lod0"
+        ],
+        "active": "rock_lod0",
+        "closeup": [
+          "rock_stone",
+          "rock_moss"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "At the top right of the viewport are two circles that overlap. Click the small arrow beside them. The panel Viewport Overlays opens. Tick Statistics. Press Esc to close the panel, and move the mouse back. The numbers at the top left count what is selected: the rock has 300 triangles.",
+        "menu": "Viewport Overlays > Statistics",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "rock_lod0"
+        ],
+        "active": "rock_lod0",
+        "closeup": [
+          "rock_stone",
+          "rock_moss"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "A game with 200 such rocks has to draw all their triangles, also for a rock that is a dot on the horizon. So it gets lighter copies for far away. LOD means level of detail, and 0 is the best one. Press F2, type Rock_LOD0 and press Enter.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Object",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "rock_lod0"
+        ],
+        "active": "rock_lod0",
+        "closeup": [
+          "rock_stone",
+          "rock_moss"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Make a copy beside it.\n- Press Shift + D, then Y. Type 2.5 and press Enter.\n- Press F2, type Rock_LOD1 and press Enter.\nThe exact names matter. Unity reads them later.",
+        "key": "Shift + D, Y",
+        "menu": "Object > Duplicate Objects",
+        "model": "copied",
+        "mode": "object",
+        "select": [
+          "rock_heavy"
+        ],
+        "active": "rock_heavy"
+      },
+      {
+        "id": "s6",
+        "text": "In the Properties editor, click the wrench, the tab Modifiers. Choose Add Modifier > Generate > Decimate. Decimate joins points of the model until only a part of the triangles is left. With a Ratio of 1 nothing happens yet.",
+        "menu": "Add Modifier > Generate > Decimate",
+        "model": "copied",
+        "mode": "object",
+        "select": [
+          "rock_heavy"
+        ],
+        "active": "rock_heavy",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier",
+              "point": true
+            },
+            {
+              "header": "Decimate"
+            },
+            {
+              "buttons": [
+                "Collapse",
+                "Un-Subdivide",
+                "Planar"
+              ],
+              "on": [
+                "Collapse"
+              ]
+            },
+            {
+              "label": "Ratio",
+              "number": "1.0000"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "Click the middle of the number beside Ratio, type 0.5 and press Enter. Half of the triangles are left: 150. The faces are larger, but the outline is nearly the same. The outline is what you see from far away.",
+        "menu": "Decimate panel > Ratio",
+        "model": "half",
+        "mode": "object",
+        "select": [
+          "rock_lod1"
+        ],
+        "active": "rock_lod1",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Decimate"
+            },
+            {
+              "buttons": [
+                "Collapse",
+                "Un-Subdivide",
+                "Planar"
+              ],
+              "on": [
+                "Collapse"
+              ]
+            },
+            {
+              "label": "Ratio",
+              "number": "0.5000",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Now the copy for the horizon. Move the mouse over the viewport.\n- Press Shift + D, then Y. Type 2.5 and press Enter.\n- Press F2, type Rock_LOD2 and press Enter.\n- Set its Ratio to 0.15.\nThe copy has its own Decimate. It counts from the full rock, so 44 triangles are left.",
+        "key": "Shift + D, Y",
+        "menu": "Decimate panel > Ratio",
+        "model": "levels",
+        "mode": "object",
+        "select": [
+          "rock_lod2"
+        ],
+        "active": "rock_lod2",
+        "panel": {
+          "tab": "Modifiers",
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Decimate"
+            },
+            {
+              "buttons": [
+                "Collapse",
+                "Un-Subdivide",
+                "Planar"
+              ],
+              "on": [
+                "Collapse"
+              ]
+            },
+            {
+              "label": "Ratio",
+              "number": "0.1500",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "Move the mouse over the viewport and press Home to see everything. Now roll the mouse wheel down until the rocks are as small as a fingernail. Can you still tell which one is the light one? That is all it has to do. Press Home again.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "levels",
+        "mode": "object",
+        "select": [
+          "rock_lod2"
+        ],
+        "active": "rock_lod2"
+      },
+      {
+        "id": "s10",
+        "text": "The game also needs a shape that the player bumps into. Nobody sees it, so it can be very simple. Start with a copy of the lightest rock.\n- Press Shift + D, then Y. Type 2.5 and press Enter.\n- Press F2, type Rock_Collider and press Enter.\n- Press the period key on the numpad.",
+        "key": "Shift + D, Y",
+        "menu": "Object > Duplicate Objects",
+        "model": "shell",
+        "mode": "object",
+        "select": [
+          "rock_shell"
+        ],
+        "active": "rock_shell"
+      },
+      {
+        "id": "s11",
+        "text": "This copy must be a real mesh, because you will change its points. Hold the mouse over the Decimate panel and press Ctrl + A. The panel is gone, and its 44 triangles are the mesh now.",
+        "key": "Ctrl + A",
+        "menu": "Decimate panel > arrow > Apply",
+        "model": "shell",
+        "mode": "object",
+        "select": [
+          "rock_shell"
+        ],
+        "active": "rock_shell",
+        "panel": {
+          "tab": "Modifiers",
+          "before": true,
+          "rows": [
+            {
+              "button": "Add Modifier"
+            },
+            {
+              "header": "Decimate",
+              "point": "menu"
+            },
+            {
+              "buttons": [
+                "Collapse",
+                "Un-Subdivide",
+                "Planar"
+              ],
+              "on": [
+                "Collapse"
+              ]
+            },
+            {
+              "label": "Ratio",
+              "number": "0.1500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Move the mouse over the viewport. Press Tab for Edit Mode and A to select everything. Choose Mesh > Convex Hull. It is as if you wrapped the rock in tight foil: all dents are gone. A shape without dents is called convex.",
+        "key": "Tab, A",
+        "menu": "Mesh > Convex Hull",
+        "model": "hull",
+        "mode": "edit",
+        "active": "rock_collider",
+        "selectMode": "vertex",
+        "select": [
+          "hull_stone",
+          "hull_moss"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Press Tab for Object Mode. The collision model has 34 triangles. Unity finds out very fast whether something touches a convex shape. It allows 255 triangles at most, and far fewer are better.",
+        "key": "Tab",
+        "menu": "Object Interaction Mode > Object Mode",
+        "model": "hull",
+        "mode": "object",
+        "select": [
+          "rock_collider"
+        ],
+        "active": "rock_collider"
+      },
+      {
+        "id": "s14",
+        "text": "In the Outliner, the list at the top right, click Rock_Collider. Hold Shift and click Rock_LOD2. All four are selected now. If one is not, hold Ctrl and click it.",
+        "key": "Shift + Left Click",
+        "menu": "Outliner",
+        "model": "hull",
+        "mode": "object",
+        "select": [
+          "rock_lod0",
+          "rock_lod1",
+          "rock_lod2",
+          "rock_collider"
+        ],
+        "active": "rock_collider"
+      },
+      {
+        "id": "s15",
+        "text": "Move the mouse over the viewport and press Alt + G. All four go to the center of the world, into each other. It looks wrong, and it is right: when Unity changes from one rock to the next, the new one must be in the same place. Otherwise the rock jumps.",
+        "key": "Alt + G",
+        "menu": "Object > Clear > Location",
+        "model": "together",
+        "mode": "object",
+        "select": [
+          "rock_lod0",
+          "rock_lod1",
+          "rock_lod2",
+          "rock_collider"
+        ],
+        "active": "rock_collider",
+        "closeup": [
+          "rock_stone",
+          "rock_moss",
+          "hull_stone",
+          "hull_moss"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Press Ctrl + S and save the file as rock.blend in a folder of its own. Leave all four selected. Choose File > Export > FBX (.fbx). In the panel Include, tick Selected Objects, so that the pillar stays here.",
+        "key": "Ctrl + S",
+        "menu": "File > Export > FBX (.fbx)",
+        "model": "together",
+        "mode": "object",
+        "select": [
+          "rock_lod0",
+          "rock_lod1",
+          "rock_lod2",
+          "rock_collider"
+        ],
+        "active": "rock_collider",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Include"
+            },
+            {
+              "label": "Limit to",
+              "tick": true,
+              "name": "Selected Objects",
+              "point": true
+            },
+            {
+              "tick": false,
+              "name": "Visible Objects"
+            },
+            {
+              "tick": false,
+              "name": "Active Collection"
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "rock_stone",
+          "rock_moss",
+          "hull_stone",
+          "hull_moss"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "In the panel Transform, use the settings from lesson 8-02. Set Apply Scalings to FBX All. Tick Apply Transform.",
+        "menu": "Transform > Apply Scalings > FBX All",
+        "model": "together",
+        "mode": "object",
+        "select": [
+          "rock_lod0",
+          "rock_lod1",
+          "rock_lod2",
+          "rock_collider"
+        ],
+        "active": "rock_collider",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Apply Scalings",
+              "menu": "FBX All",
+              "point": true
+            },
+            {
+              "label": "Forward",
+              "menu": "-Z Forward"
+            },
+            {
+              "label": "Up",
+              "menu": "Y Up"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Apply Transform",
+              "warning": true,
+              "point": true
+            }
+          ]
+        },
+        "closeup": [
+          "rock_stone",
+          "rock_moss",
+          "hull_stone",
+          "hull_moss"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "Open the panel Geometry. Apply Modifiers is ticked, and it must stay so. It gives Unity the light copies, and your file keeps the modifiers. The name at the bottom must be rock.fbx. Then click Export FBX.",
+        "menu": "Geometry > Apply Modifiers",
+        "model": "together",
+        "mode": "object",
+        "select": [
+          "rock_lod0",
+          "rock_lod1",
+          "rock_lod2",
+          "rock_collider"
+        ],
+        "active": "rock_collider",
+        "panel": {
+          "tab": "Export FBX",
+          "rows": [
+            {
+              "header": "Geometry",
+              "point": "arrow"
+            },
+            {
+              "more": true
+            },
+            {
+              "tick": true,
+              "name": "Apply Modifiers",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "rock_stone",
+          "rock_moss",
+          "hull_stone",
+          "hull_moss"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Open your Unity project from level 8. Drag rock.fbx into the folder Assets, and from there into the Hierarchy window. Click rock there. The Inspector shows a part that you never added: LOD Group. Unity made it, because the names end in _LOD0, _LOD1 and _LOD2.",
+        "model": "start",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "rock",
+          "rows": [
+            {
+              "more": true
+            },
+            {
+              "header": "LOD Group",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "rock_stone",
+          "rock_moss"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "In the LOD Group is a bar with a colored part for each level and a small camera. Drag the camera slowly to the right. In the Scene window the view moves away, and the rock changes to its lighter copies. Watch the outline. It should hardly move.",
+        "model": "distant",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "rock",
+          "rows": [
+            {
+              "more": true
+            },
+            {
+              "header": "LOD Group",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "far_stone",
+          "far_moss"
+        ]
+      },
+      {
+        "id": "s21",
+        "text": "Click the small arrow beside rock in the Hierarchy window, then click Rock_Collider. In the Inspector, untick the box before Mesh Renderer. Now nobody sees it.",
+        "model": "start",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Rock_Collider",
+          "rows": [
+            {
+              "more": true
+            },
+            {
+              "header": "Mesh Renderer",
+              "tick": false,
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        },
+        "closeup": [
+          "rock_stone",
+          "rock_moss"
+        ]
+      },
+      {
+        "id": "s22",
+        "text": "Click Add Component, type Mesh Collider and click it in the list. Tick Convex. Thin green lines show the shape in the Scene window. The player bumps into it, whichever rock you see. Your crates can fall on it too.",
+        "model": "bumper",
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "Rock_Collider",
+          "rows": [
+            {
+              "more": true
+            },
+            {
+              "header": "Mesh Collider",
+              "tick": true
+            },
+            {
+              "label": "Convex",
+              "tick": true,
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "button": "Add Component",
+              "point": true
+            }
+          ]
+        },
+        "closeup": [
+          "rock_stone",
+          "rock_moss",
+          "hull_stone",
+          "hull_moss"
+        ]
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "lod0",
+        "label": "Rock_LOD0",
+        "at": [
+          0.397,
+          -0.397,
+          1.198
+        ],
+        "models": [
+          "start",
+          "copied",
+          "half",
+          "levels",
+          "shell",
+          "hull"
+        ],
+        "how": "The rock for close up, with 300 triangles. It keeps all its detail, because here the player sees it.",
+        "key": "F2",
+        "step": "s4",
+        "faces": [
+          "rock_stone",
+          "rock_moss"
+        ]
+      },
+      {
+        "id": "lod1",
+        "label": "Rock_LOD1",
+        "at": [
+          0.378,
+          2.122,
+          1.189
+        ],
+        "models": [
+          "half",
+          "levels",
+          "shell",
+          "hull"
+        ],
+        "make": [
+          {
+            "text": "Press Shift + D, then Y. Type 2.5 and press Enter.",
+            "keys": [
+              "Shift",
+              "D",
+              "Y"
+            ],
+            "model": "copied",
+            "mode": "object",
+            "select": [
+              "rock_heavy"
+            ],
+            "active": "rock_heavy"
+          },
+          {
+            "text": "Add a Decimate modifier and set Ratio to 0.5.",
+            "model": "half",
+            "mode": "object",
+            "select": [
+              "rock_lod1"
+            ],
+            "active": "rock_lod1",
+            "main": true
+          }
+        ],
+        "how": "Decimate joins two points into one, first where the form changes least. So flat places lose more faces than edges do. The moss keeps its place too.",
+        "menu": "Add Modifier > Generate > Decimate",
+        "step": "s7",
+        "faces": [
+          "half_stone",
+          "half_moss"
+        ]
+      },
+      {
+        "id": "lod2",
+        "label": "Rock_LOD2",
+        "at": [
+          0.396,
+          4.604,
+          1.198
+        ],
+        "models": [
+          "levels",
+          "shell",
+          "hull"
+        ],
+        "how": "Only 44 triangles. Close up you see every one of them. From 50 meters away it is a rock like the others.",
+        "menu": "Decimate panel > Ratio",
+        "step": "s8",
+        "faces": [
+          "far_stone",
+          "far_moss"
+        ]
+      },
+      {
+        "id": "hull",
+        "label": "Rock_Collider",
+        "at": [
+          0.402,
+          7.098,
+          1.201
+        ],
+        "models": [
+          "hull"
+        ],
+        "make": [
+          {
+            "text": "Copy the lightest rock.",
+            "keys": [
+              "Shift",
+              "D",
+              "Y"
+            ],
+            "model": "shell",
+            "mode": "object",
+            "select": [
+              "rock_shell"
+            ],
+            "active": "rock_shell"
+          },
+          {
+            "text": "Apply the modifier. In Edit Mode, press A and choose Mesh > Convex Hull.",
+            "keys": [
+              "Ctrl",
+              "A",
+              "Tab",
+              "A"
+            ],
+            "model": "hull",
+            "mode": "edit",
+            "active": "rock_collider",
+            "selectMode": "vertex",
+            "select": [
+              "hull_stone",
+              "hull_moss"
+            ],
+            "main": true
+          }
+        ],
+        "how": "A shape without dents. From each point inside you can go straight to each other point and never leave it. That makes it easy to compute, and Unity can use it for things that move.",
+        "menu": "Mesh > Convex Hull",
+        "step": "s12",
+        "faces": [
+          "hull_stone",
+          "hull_moss"
+        ]
+      },
+      {
+        "id": "one",
+        "label": "All in one place",
+        "at": [
+          0.475,
+          -0.475,
+          0.938
+        ],
+        "models": [
+          "together"
+        ],
+        "make": [
+          {
+            "text": "Select all four in the Outliner.",
+            "keys": [
+              "Click",
+              "Shift",
+              "Click"
+            ],
+            "model": "hull",
+            "mode": "object",
+            "select": [
+              "rock_lod0",
+              "rock_lod1",
+              "rock_lod2",
+              "rock_collider"
+            ],
+            "active": "rock_collider",
+            "closeup": []
+          },
+          {
+            "text": "Press Alt + G over the viewport.",
+            "keys": [
+              "Alt",
+              "G"
+            ],
+            "model": "together",
+            "main": true,
+            "closeup": [
+              "rock_stone",
+              "rock_moss",
+              "hull_stone",
+              "hull_moss"
+            ]
+          }
+        ],
+        "how": "Four models at 0, 0, 0. In Unity only one of the three rocks shows at a time.",
+        "key": "Alt + G",
+        "menu": "Object > Clear > Location",
+        "step": "s15",
+        "faces": [
+          "hull_stone",
+          "hull_moss"
+        ]
+      },
+      {
+        "id": "bump",
+        "label": "Collision model",
+        "at": [
+          0.475,
+          -0.475,
+          0.938
+        ],
+        "models": [
+          "bumper"
+        ],
+        "how": "Here you see both at once. In the game the outer shape is invisible. It is a little larger than the rock where the rock has dents.",
+        "step": "s22",
+        "faces": [
+          "hull_stone",
+          "hull_moss"
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The numbers at the top left count both models.",
+        "fix": "They show what is selected, then everything. Click only one model and read the number before the slash."
+      },
+      {
+        "problem": "You typed 0.5 for Ratio, and the model did not change.",
+        "fix": "You may be in Edit Mode, where Decimate does nothing. Move the mouse over the viewport and press Tab."
+      },
+      {
+        "problem": "The light copy has holes or looks torn.",
+        "fix": "Ratio is too low, or the model has points on top of each other. Set Ratio higher. Then try Mesh > Merge > By Distance on the first model, as in lesson 2-10."
+      },
+      {
+        "problem": "Ctrl + A opens a menu with Location, Rotation and Scale.",
+        "fix": "The mouse was over the viewport. Press Esc, hold it over the Decimate panel and press Ctrl + A again."
+      },
+      {
+        "problem": "In Unity there is no LOD Group.",
+        "fix": "A name is wrong. All three must be the same up to _LOD0, _LOD1 and _LOD2, with capital letters. Repair the names, export again and copy the file over the old one."
+      },
+      {
+        "problem": "In Unity the rock jumps to the side when you go away.",
+        "fix": "The copies were not in one place. In Blender, select all of them, press Alt + G and export again."
+      }
+    ],
+    "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes round the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend.\nThen bring the pillar into Unity and go through the list below.",
+    "exerciseModel": "pillar",
+    "starter": "starter.blend",
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "objects_named",
+        "label": "The three levels and the collision model have their names",
+        "wanted": [
+          "Pillar_LOD0",
+          "Pillar_LOD1",
+          "Pillar_LOD2",
+          "Pillar_Collider"
+        ],
+        "hint": "In Object Mode, click the model, press F2 and type its name: Pillar_LOD0, Pillar_LOD1, Pillar_LOD2 or Pillar_Collider."
+      },
+      {
+        "rule": "corners_in_place",
+        "label": "Pillar_LOD0 is the pillar from the starter file",
+        "name": "Pillar_LOD0",
+        "places": [
+          [
+            0.167,
+            0.249,
+            1.85
+          ],
+          [
+            0.249,
+            0.167,
+            1.949
+          ],
+          [
+            0.294,
+            0.059,
+            1.967
+          ],
+          [
+            0.294,
+            -0.059,
+            1.916
+          ],
+          [
+            0.249,
+            -0.167,
+            1.859
+          ],
+          [
+            -0.55,
+            -0.55,
+            0
+          ],
+          [
+            -0.55,
+            0.55,
+            0
+          ],
+          [
+            0.55,
+            -0.55,
+            0
+          ],
+          [
+            0.55,
+            0.55,
+            0
+          ],
+          [
+            -0.55,
+            0,
+            0
+          ],
+          [
+            0,
+            0.55,
+            0
+          ],
+          [
+            0.55,
+            0,
+            0
+          ],
+          [
+            0,
+            -0.55,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "hint": "The first level keeps all its detail. Give Decimate only to the copies. If the first pillar is changed for good, load the starter file again."
+      },
+      {
+        "rule": "levels_lighter",
+        "label": "Each level is clearly lighter than the one before",
+        "names": [
+          "Pillar_LOD0",
+          "Pillar_LOD1",
+          "Pillar_LOD2"
+        ],
+        "at_most": [
+          0.6,
+          0.25
+        ],
+        "hint": "Click the model and set the Ratio of its Decimate modifier lower. 0.5 is good for LOD1 and 0.15 for LOD2."
+      },
+      {
+        "rule": "same_outline",
+        "label": "LOD1 looks like the first pillar",
+        "name": "Pillar_LOD1",
+        "target": "Pillar_LOD0",
+        "within": 0.06,
+        "hint": "Set Ratio of LOD1 higher, for example to 0.5. Don't move its points or change its size."
+      },
+      {
+        "rule": "same_outline",
+        "label": "LOD2 looks like the first pillar from far away",
+        "name": "Pillar_LOD2",
+        "target": "Pillar_LOD0",
+        "within": 0.12,
+        "hint": "Set Ratio of LOD2 higher, for example to 0.15. Don't move its points or change its size."
+      },
+      {
+        "rule": "convex",
+        "label": "The collision model is closed, light and without dents",
+        "name": "Pillar_Collider",
+        "hint": "Apply its modifier. Then press Tab, press A and choose Mesh > Convex Hull."
+      },
+      {
+        "rule": "wraps",
+        "label": "The collision model fits round the pillar",
+        "name": "Pillar_Collider",
+        "target": "Pillar_LOD0",
+        "within": 0.1,
+        "larger": 2,
+        "hint": "Make it from a copy of a pillar: apply Decimate, press Tab, press A and choose Mesh > Convex Hull. Don't change its size."
+      },
+      {
+        "rule": "same_origin",
+        "label": "All four have their origin in one place",
+        "names": [
+          "Pillar_LOD0",
+          "Pillar_LOD1",
+          "Pillar_LOD2",
+          "Pillar_Collider"
+        ],
+        "hint": "Select all four in the Outliner. Move the mouse over the viewport and press Alt + G."
+      },
+      {
+        "rule": "pivot_below",
+        "label": "The pillar stands at the center of the world",
+        "name": "Pillar_LOD0",
+        "hint": "Select all four in the Outliner. Move the mouse over the viewport and press Alt + G."
+      },
+      {
+        "rule": "each",
+        "label": "The scale of all four is applied",
+        "names": [
+          "Pillar_LOD0",
+          "Pillar_LOD1",
+          "Pillar_LOD2",
+          "Pillar_Collider"
+        ],
+        "check": "scale_applied",
+        "hint": "Select all four, press Ctrl + A over the viewport and choose Scale."
+      },
+      {
+        "rule": "file_beside",
+        "label": "pillar.fbx is in the folder of your .blend",
+        "file": "pillar.fbx",
+        "hint": "Save the .blend. Select the four models and choose File > Export > FBX (.fbx). Type the name pillar.fbx and click Export FBX."
+      },
+      {
+        "rule": "fbx_holds",
+        "label": "The file holds these four and nothing else",
+        "file": "pillar.fbx",
+        "objects": [
+          "Pillar_LOD0",
+          "Pillar_LOD1",
+          "Pillar_LOD2",
+          "Pillar_Collider"
+        ],
+        "hint": "Select exactly the four models. Export again with Selected Objects ticked."
+      },
+      {
+        "rule": "fbx_levels",
+        "label": "The file is up to date",
+        "file": "pillar.fbx",
+        "names": [
+          "Pillar_LOD0",
+          "Pillar_LOD1",
+          "Pillar_LOD2",
+          "Pillar_Collider"
+        ],
+        "hint": "Export again under the same name, with Apply Modifiers ticked in the panel Geometry."
+      }
+    ],
+    "tickList": [
+      {
+        "see": "The Inspector of pillar shows an LOD Group with three levels.",
+        "fix": "Look at the names in Blender: Pillar_LOD0, Pillar_LOD1 and Pillar_LOD2. Export again and copy the file over the old one."
+      },
+      {
+        "see": "When you drag the small camera in the LOD Group, the pillar gets lighter and stays in its place.",
+        "fix": "If it jumps, the levels were not in one place in Blender. Select all four, press Alt + G and export again."
+      },
+      {
+        "see": "You see only the pillar and no second shape round it.",
+        "fix": "Click Pillar_Collider in the Hierarchy window and untick the box before Mesh Renderer."
+      },
+      {
+        "see": "Pillar_Collider has a Mesh Collider with Convex ticked, and thin green lines go round the pillar.",
+        "fix": "Click Pillar_Collider, then Add Component > Mesh Collider, and tick Convex."
+      }
+    ],
+    "hints": [
+      "It is the same way as for the rock: two lighter copies, one collision model, everything into one place, then the export. Only the names and the model are new.",
+      "The pillar stands away from the center. That does not matter while you work. Alt + G brings all four to 0, 0, 0 at the end. Before you export, look at the Outliner: only the four pillars may be selected.",
+      "Click the pillar, press F2 and name it Pillar_LOD0. Press Shift + D, Y, 2.5, Enter, name the copy Pillar_LOD1 and give it Decimate with Ratio 0.5. Copy that one, name it Pillar_LOD2 and set Ratio to 0.15. Copy again, name it Pillar_Collider, press Ctrl + A over the Decimate panel, then Tab, A and Mesh > Convex Hull. Press Tab, select all four in the Outliner, press Alt + G, save and export pillar.fbx."
+    ],
+    "cards": [
+      {
+        "q": "What is an LOD of a model?",
+        "a": "A lighter copy that the game shows from far away. LOD means level of detail"
+      },
+      {
+        "q": "Which modifier makes a model lighter, and with which number?",
+        "a": "Decimate, with Ratio. 0.5 keeps half of the triangles"
+      },
+      {
+        "q": "Where does Blender show how many triangles a model has?",
+        "a": "Viewport Overlays > Statistics"
+      },
+      {
+        "q": "How do you name three levels, so that Unity makes an LOD Group from them?",
+        "a": "The same name with _LOD0, _LOD1 and _LOD2 at its end"
+      },
+      {
+        "q": "Why must all levels have their origin in one place?",
+        "a": "Otherwise the model jumps when the game changes from one to the next"
+      },
+      {
+        "q": "What does Mesh > Convex Hull make?",
+        "a": "The tightest shape round the model that has no dents"
+      },
+      {
+        "q": "Why does a game use a simple collision model?",
+        "a": "Nobody sees it, and a shape with few triangles is much faster to compute"
+      },
+      {
+        "q": "Which box in the FBX export gives Unity the light copies?",
+        "a": "Apply Modifiers in the panel Geometry"
+      }
+    ]
   }
 ]

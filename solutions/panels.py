@@ -6,7 +6,8 @@ Blender draws no panel without a window. Four things take the place of that:
   it is told to draw. So the labels, their order and what is left out are the script's own.
 - The panel of a node group, as the new Array is one, lists the inputs of the group. The modifier says which show.
 - The panels of the older modifiers are drawn in C++. Their rows are copied into `DRAWN_IN_C` from the source of
-  5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc, MOD_shrinkwrap.cc and MOD_armature.cc).
+  5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc, MOD_shrinkwrap.cc and MOD_armature.cc),
+  and those of Decimate from its panel in the window of 5.2.6.
 - The row of an action, the row of its slot and the row Operator Presets are drawn in C++ too. `Layout.template_action`,
   `Layout.template_search` and `_export` say what they copy.
 
@@ -57,6 +58,16 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "target"),
         lambda out, mod: out.prop(mod, "offset"),
         lambda out, mod: out.prop(mod, "vertex_group"),
+    ),
+    # As it is with Collapse.
+    "DECIMATE": (
+        lambda out, mod: out.toggles(None, *_choices(mod, "decimate_type")),
+        lambda out, mod: out.prop(mod, "ratio"),
+        lambda out, mod: out.prop(mod, "use_symmetry", text="Symmetry"),
+        lambda out, mod: out.prop(mod, "use_collapse_triangulate"),
+        lambda out, mod: out.prop(mod, "vertex_group"),
+        lambda out, mod: out.prop(mod, "vertex_group_factor"),
+        lambda out, mod: out.label(text="Face Count"),
     ),
     "ARMATURE": (
         lambda out, mod: out.prop(mod, "object"),

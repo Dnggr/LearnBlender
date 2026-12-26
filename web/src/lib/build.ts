@@ -556,12 +556,24 @@ const faceCenter = (face: number[], positions: Positions): [number, number, numb
   return [mean(0), mean(1), mean(2)];
 };
 
+type Move = { from: [number, number, number]; to: [number, number, number] };
+
+/** With more faces than this that go the same way, as in a whole model that moves, one arrow says it, and many would hide the model. */
+const MOST_ARROWS = 24;
+
 /** The faces drawn in `from` that are somewhere else in `to`, as the middle of each before and after. Not those in `without`. */
-export function movedFaces(build: Build, from: Positions, to: Positions, without?: Set<number>): { from: [number, number, number]; to: [number, number, number] }[] {
-  return drawnFaces(build, from)
+export function movedFaces(build: Build, from: Positions, to: Positions, without?: Set<number>): Move[] {
+  const moves: Move[] = drawnFaces(build, from)
     .filter((number) => !without?.has(number))
     .map((number) => ({ from: faceCenter(build.faces[number], from), to: faceCenter(build.faces[number], to) }))
     .filter((move) => Math.hypot(...move.from.map((value, axis) => move.to[axis] - value)) > MIN_MOVE);
+  const same = new Map<string, Move[]>();
+  for (const move of moves) {
+    const way = move.from.map((value, axis) => Math.round((move.to[axis] - value) * 20)).join();
+    same.set(way, [...(same.get(way) ?? []), move]);
+  }
+  const middle = (points: [number, number, number][]) => [0, 1, 2].map((axis) => points.reduce((sum, point) => sum + point[axis], 0) / points.length) as [number, number, number];
+  return [...same.values()].flatMap((group) => (group.length > MOST_ARROWS ? [{ from: middle(group.map((move) => move.from)), to: middle(group.map((move) => move.to)) }] : group));
 }
 
 /**

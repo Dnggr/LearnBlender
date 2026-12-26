@@ -404,6 +404,22 @@ describe("movedFaces", () => {
   it("is empty when nothing moves", () => {
     expect(movedFaces(real, slab, slab)).toEqual([]);
   });
+
+  it("has one arrow for a model of many faces that moves as a whole, and one for each face of a small one", () => {
+    const strip = (faces: number, moved: number) => {
+      const flat = (up: number) => Array.from({ length: faces + 1 }, (_, i) => [i, 0, up, i, 1, up]).flat();
+      const build = parseBuild({
+        v: 1,
+        faces: Array.from({ length: faces }, (_, i) => [2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1]),
+        groups: { all: Array.from({ length: faces }, (_, i) => i) },
+        shapes: { before: flat(0), after: flat(moved) },
+      });
+      return movedFaces(build, shapePositions(build, "before"), shapePositions(build, "after"));
+    };
+    expect(strip(10, 2)).toHaveLength(10);
+    expect(strip(50, 2)).toEqual([{ from: [25, 0.5, 0], to: [25, 0.5, 2] }]);
+    expect(strip(50, 0)).toEqual([]);
+  });
 });
 
 describe("selectionAt", () => {

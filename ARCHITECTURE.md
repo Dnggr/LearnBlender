@@ -372,6 +372,16 @@ Blender coordinates, in meters:
 - In a window the UV Editor's operators run on what is selected in the viewport. `over_uv_editor` in the solution script does the same without a window.
 - The well may have any colors. `corners_in_place` knows it by its foot and its roof, so the pillar of the steps does not pass with another name.
 
+## Light models for far away: 9-07
+
+- The rock has 300 triangles, its copies 150 and 44 (Decimate, Collapse, Ratio 0.5 and 0.15), and the collision model 34 (the lightest copy, applied, then Mesh > Convex Hull). They stand 2.5 apart while they are made and end in one place (Alt + G). The exercise is a broken pillar in the same starter file.
+- `extension/blearn/lod_rules.py` has the rules. `levels_lighter` counts the triangles that are shown, each level as a share of the first one. `same_outline` measures how far the surface of a copy is from the first one, both ways, as a share of its size. `convex` wants a closed shape with every corner on its hull. It does not test the planes of the faces, because Convex Hull joins triangles to faces with four corners that are slightly bent. `wraps` wants the target inside the shape and limits the volume to a multiple of the target's hull.
+- `fbx_levels` in `fbx_rules.py` compares the triangles in the .fbx with those in Blender, and how the models lie to each other. So an export without Apply Modifiers, or from before Alt + G, fails.
+- Decimate does nothing in Edit Mode. `_open_shown` in `rules.py` says so when a model that is open there has a visible Decimate, instead of a number of triangles that nobody can explain.
+- `build.json` keeps a copy before and after Decimate as two parts, since they have different faces. A part that is not there yet is folded to a point at its own place (`fold` in the solution script), so it grows there and does not fly in from the center.
+- `movedFaces` in `web/src/lib/build.ts` gives one arrow for more than 24 faces that go the same way.
+- The Unity steps were written without Unity. Unity's manual says that a name with `_LOD0`, `_LOD1` and so on makes a LOD Group (`importing-lod-meshes`) and that a convex Mesh Collider has 255 triangles at most (`class-MeshCollider`).
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
