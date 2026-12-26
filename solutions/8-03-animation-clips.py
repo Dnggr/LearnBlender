@@ -14,6 +14,7 @@ import acting  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
 import fighter  # noqa: E402
+import panels  # noqa: E402
 import rigging  # noqa: E402
 import shipping  # noqa: E402
 import studio  # noqa: E402
@@ -122,6 +123,11 @@ def prove_facts(lesson):
         facts.expect("the settings", [settings[name].name for name in names], ["Object Types", "Only Deform Bones", "Add Leaf Bones", "All Actions", "Apply Transform"]),
         facts.expect("their first values", [settings[name].default for name in names[1:]], [False, True, True, False]),
     ]
+    starter()
+    first = lesson["steps"][0]
+    used = acting.follow(bpy.data.objects["Rig"], first["text"])
+    lines.append(facts.expect("what step s1 uses of the panel Animation", used, panels.rings_of(first["panel"])))
+    lines.append(f"step s1 shows the panel with the action, and its {panels.assert_panel(first, 'step s1')} rows are Blender's")
     from blearn import fbx_rules
 
     with shipping.folder() as ship:
@@ -131,7 +137,7 @@ def prove_facts(lesson):
         found = fbx_rules._File(path)
         lines.append(facts.expect("the clips in the file, in seconds", {name: round(seconds, 2) for name, seconds in sorted(found.clips.items())}, {"Rig|Attack": 1.33, "Rig|Hit": 0.62, "Rig|Idle": 2.0, "Rig|Walk": 1.0}))
         for step in lesson["steps"]:
-            listed = [row["item"] for row in step.get("panel", {}).get("rows", []) if "item" in row]
+            listed = [row["item"] for row in step.get("panel", {}).get("rows", []) if "item" in row and step["panel"]["tab"] == "Inspector"]
             if listed:
                 lines.append(facts.expect(f"the clips in the Inspector of step {step['id']}", listed, sorted(found.clips)))
         small = len(found.bones)
@@ -141,4 +147,4 @@ def prove_facts(lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_100_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), shipping.prove_window(lesson, shipping.RIGGED)], {}, limits=(1_100_000, 0), near=0.02)
