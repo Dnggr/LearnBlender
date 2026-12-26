@@ -161,7 +161,9 @@ def kit_detail(context, name: str) -> Result:
         if failure:
             return failure
         # Cuts across a flat side show nothing, so only the ways that the faces look and where they lie count.
-        flat = {(*(round(value, 2) for value in face.normal), round(face.normal.dot(face.verts[0].co), 3)) for face in bm.faces}
+        # A panel that was pushed out and back again has rims without an area. They look nowhere.
+        seen = [face for face in bm.faces if face.calc_area() > 1e-5]
+        flat = {(*(round(value, 2) for value in face.normal), round(face.normal.dot(face.verts[0].co), 3)) for face in seen}
     if len(flat) > 6:
         return OK
     return False, f'"{name}" is still a plain box'

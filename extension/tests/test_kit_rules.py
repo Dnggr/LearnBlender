@@ -169,6 +169,17 @@ class KitRuleTests(unittest.TestCase):
         scenes.reset()
         piece(PILLAR, (1, 1, 3))
         self.check("kit_detail", name=PILLAR)
+        # A panel that went out and back again until it lies flat with its side shows nothing.
+        scenes.reset()
+        piece(PILLAR, (1, 1, 3), detail=False)
+
+        def flush(bm):
+            top = max(bm.faces, key=lambda face: face.calc_center_median().z)
+            bmesh.ops.inset_individual(bm, faces=[top], thickness=0.15)
+            bmesh.ops.extrude_discrete_faces(bm, faces=[top])
+
+        _edit(bpy.data.objects[PILLAR], flush)
+        self.check("kit_detail", f'"{PILLAR}" is still a plain box', {PILLAR}, name=PILLAR)
 
     def test_on_the_grid(self):
         parts = run()
