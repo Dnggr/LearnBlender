@@ -355,7 +355,13 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
       const before = fit;
       setFit();
       const scale = fit / before;
-      camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);
+      camera.position.sub(controls.target);
+      // A picture that was slid to the side keeps its place too: that is a part of its height, and not a length.
+      if (!glide && !ride) {
+        const middle = boxOf(shot).getCenter(new THREE.Vector3());
+        controls.target.sub(middle).multiplyScalar(scale).add(middle);
+      }
+      camera.position.multiplyScalar(scale).add(controls.target);
       for (const pose of [glide?.from, glide?.to, ride?.from, ride?.to]) if (pose) pose.at.radius *= scale;
     }
     // Resizing clears the canvas, so draw in the same frame instead of flashing empty.
