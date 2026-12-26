@@ -67,7 +67,7 @@
     },
     {
       "id": "s7",
-      "text": "The knuckles of a hand never lie in a straight line. Click only the inner face on the left, for the little finger. Press G, then Z, type -0.12 and press Enter.",
+      "text": "The knuckles of a hand never lie in a straight line. Click only the inner face on the left, for the little finger. Press G, then Z, type -0.12 and press Enter. It sinks into the palm like a small pit. That is right: this finger starts lower.",
       "key": "G, Z",
       "menu": "Mesh > Transform > Move",
       "model": "knuckle_low",
@@ -87,7 +87,10 @@
     },
     {
       "id": "s9",
-      "text": "Click the inner face on the left again. Hold Shift and click the other three.",
+      "text": "Press Numpad 7 to look from above. No numpad? Choose View > Viewpoint > Top. Only from here do you see the bottom of the pit.\nClick it. Hold Shift and click the other three inner faces.",
+      "key": "Numpad 7",
+      "menu": "View > Viewpoint > Top",
+      "view": "top",
       "model": "knuckles",
       "mode": "edit",
       "selectMode": "face",
@@ -95,7 +98,7 @@
     },
     {
       "id": "s10",
-      "text": "A finger has three bones, and each is shorter than the one before:\n- Press E, 0.35 and Enter.\n- Press E, 0.3 and Enter.\n- Press E, 0.25 and Enter.\nThe rings between them are the joints.",
+      "text": "A finger has three bones, and each is shorter than the one before:\n- Press E, 0.35 and Enter.\n- Press E, 0.3 and Enter.\n- Press E, 0.25 and Enter.\nTurn the view to see the fingers. The rings between the parts are the joints.",
       "key": "E",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "bone2",
@@ -391,7 +394,7 @@
       "fix": "The pivot point is still Median Point. Press the period key on the main keyboard, not the numpad, and choose Individual Origins. Set it back to Median Point later."
     },
     {
-      "problem": "A finger has a dark line round one end, or a face comes loose when you move it.",
+      "problem": "A finger has a dark line around one end, or a face comes loose when you move it.",
       "fix": "You pressed E and then Esc. The new faces are still there, on top of the old ones. Press Ctrl + Z. Too late for that? Press A, then M, and choose By Distance."
     },
     {
@@ -450,7 +453,7 @@
       "name": "Glove",
       "up": 0.25,
       "count": 2,
-      "hint": "Extrude the lowest face on the right side. In the front view, turn it with R, Y and -45. Then extrude it again. Seen from the front, there must be a gap between the thumb and the palm, at a quarter of the height."
+      "hint": "Extrude the lowest face on the right side. In the front view, turn it with R, Y and -45. Then extrude it again. Seen from the front, there must be a gap between the thumb and the palm, at a quarter of the height. Is the thumb there already, but flat? Click the face at its end, press G and Z, and move it up."
     },
     {
       "rule": "rings_between",

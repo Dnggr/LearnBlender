@@ -91,7 +91,7 @@
     },
     {
       "id": "s10",
-      "text": "Now it is one skin, and what was inside is gone. But the beak is a lump. Each face is 10 cm wide, so nothing smaller than that can stay.",
+      "text": "Now it is one skin, and what was inside is gone. But the beak lost its form, and the neck looks torn. Each face is 10 cm wide, so nothing smaller than that can stay.",
       "model": "coarse",
       "mode": "sculpt"
     },
@@ -112,7 +112,7 @@
     },
     {
       "id": "s13",
-      "text": "Click beside the panel to close it. Then hold the mouse over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
+      "text": "Click beside the panel to close it. Then hold the mouse over the duck and press Ctrl + R. Now the beak keeps its form. The neck still looks rough; you smooth it soon. Half the size gives four times as many faces.",
       "key": "Ctrl + R",
       "menu": "Remesh > Remesh",
       "model": "skin",
@@ -325,8 +325,8 @@
     }
   ],
   "hints": [
-    "Do it in this order: all parts, then Ctrl + J, then the scale, then Remesh. After Remesh you can't move a single part any more, so look at the shape from all sides before.",
-    "For a part, press Shift + A, then Mesh, then UV Sphere. Press S, then Z, to make it long, and S, then Shift + Z, to make it thin. An arm is one ball that lies and one that stands, and their ends must run into each other. Shift + D makes a copy for the other side.",
+    "Do it in this order: all parts, then Ctrl + J, then the scale, then Remesh. After Remesh you can't move a single part anymore, so look at the shape from all sides before.",
+    "For a part, press Shift + A, then Mesh, then UV Sphere. Press S, then Z, to make it long, and S, then Shift + Z, to make it thin. An arm is one ball that lies and one that stands, and their ends must run into each other. For the other side, copy each ball alone with Shift + D and move it to the left. If you copy the whole arm at once, it still bends to the right.",
     "Make the trunk 1.6 m high. Add both arms, each from two balls. Press A, then hold Shift and click the trunk, and press Ctrl + J. Press Ctrl + A and choose Scale. Press F2 and type Cactus. Press Ctrl + Tab and choose Sculpt Mode. Click Remesh at the top right, set Voxel Size to 0.06 and press the Remesh button. Click beside the panel to close it. Hold Shift and smooth the places where the arms begin. Go back to Object Mode and check."
   ],
   "cards": [

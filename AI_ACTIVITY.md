@@ -701,3 +701,5 @@ Tested:
 - Lesson 9-06 colors a whole kit with one small picture. Lesson 9-07 makes light copies of a rock for far away and a simple shape to bump into, ready for the LOD Group of Unity.
 - Nine lessons of levels 6 to 8 were played a second time. Two checks passed wrong work and no longer do: in 7-04 a pumpkin that is flat in the air, in 8-03 a file that also holds the camera and the light. Several steps now say how far to zoom, because the model left the view.
 - Under Show me, the Blearn tab says that Home shows everything again.
+- The seven lessons of level 5 were played a second time. In 5-05 a step told the learner to click a face that is hidden in a pit, and now it looks from above first. Many smaller places say what a beginner sees and why it is right.
+- A color code in a lesson shows its color and is copied with one click, so nobody types six signs by hand.

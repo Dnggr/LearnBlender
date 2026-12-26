@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Click the ball. Press Numpad . to bring it close. No numpad? Choose View > Frame Selected. Then zoom out a little, so there is room around it.\nPress Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle round the mouse shows how large the brush is.",
+      "text": "Click the ball. Press Numpad . to bring it close. No numpad? Choose View > Frame Selected. Then zoom out a little, so there is room around it.\nPress Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle around the mouse shows how large the brush is.",
       "key": "Ctrl + Tab",
       "menu": "Mode menu > Sculpt Mode",
       "model": "ball",
@@ -43,7 +43,7 @@
     },
     {
       "id": "s5",
-      "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush. To the right it gets stronger. The number in the circle shows how strong.",
+      "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush. To the right it gets stronger. The number in the circle shows how strong. End with about 0.5: at 0 a brush does nothing, and near 1 it is hard to control.",
       "key": "Shift + F",
       "model": "ball",
       "mode": "sculpt",
@@ -51,7 +51,7 @@
     },
     {
       "id": "s6",
-      "text": "Hold the left mouse button and draw over the clay. That is a stroke. Press Ctrl + Z to take it back. Try some strokes and take them all back.",
+      "text": "Hold the left mouse button and draw over the clay. That is a stroke. Press Ctrl + Z to take it back. Try some strokes and take them all back. Nothing happens when you draw? You went back too far. Press Ctrl + Tab and choose Sculpt Mode.",
       "key": "Ctrl + Z",
       "menu": "Edit > Undo",
       "model": "ball",
@@ -77,7 +77,7 @@
     },
     {
       "id": "s9",
-      "text": "Begin with the big shape:\n- Drag one side of the ball in a little. The other side follows.\n- Drag the lower part down, to make a chin.",
+      "text": "Begin with the big shape:\n- Drag one side of the ball in a little. The other side follows.\n- Drag the lower part down, to make a chin.\nThe clay moves less than the mouse. That is normal: pull again until it is enough. Nothing moves? Then you began beside the clay.",
       "model": "front_shape",
       "mode": "sculpt",
       "view": "front"
@@ -139,7 +139,7 @@
     },
     {
       "id": "s17",
-      "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side, and go over it until it is deep. Do you see no line? Make the brush a little larger.",
+      "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side, and go over it until it is deep. No line? This brush is weak at first. Press Shift + F, move the mouse to the right to about 0.6, and click.",
       "key": "Shift + C",
       "model": "mouth_line",
       "mode": "sculpt",
@@ -187,7 +187,7 @@
     },
     {
       "id": "s23",
-      "text": "Turn the head round and compare all sides. Big shapes first, then the small ones, then smooth: work in this order every time.",
+      "text": "Turn the head around and compare all sides. Big shapes first, then the small ones, then smooth: work in this order every time.",
       "model": "smooth",
       "mode": "sculpt"
     },
@@ -361,7 +361,7 @@
     },
     {
       "problem": "The head has two noses side by side.",
-      "fix": "In the side view you pulled the face beside the nose, and Symmetry did the same on the other side. Press Ctrl + Z. Put the mouse on the outer edge of the face, and pull again."
+      "fix": "In the side view you pulled the face beside the nose, and Symmetry did the same on the other side. Press Ctrl + Z. Press Numpad 1 and V, and draw the ridge of the nose down the middle. In the side view this ridge is the outer edge, so you can take hold of it. Press G and pull again."
     },
     {
       "problem": "The nose got flat after you made the surface smooth.",
@@ -401,7 +401,7 @@
       "up": [0.25, 0.75],
       "by": 0.18,
       "reach": 0.12,
-      "hint": "Look from the side with Numpad 3. Press G and make the brush a bit larger than the nose. Put the mouse on the outer edge of the face and pull to the left. Then make the brush smaller and pull the tip again. If you see two noses from the front, you began too far inside: press Ctrl + Z. The face must look to the front, the side you see with Numpad 1."
+      "hint": "Do you see two noses from the front? Press Ctrl + Z until they are gone. First draw the ridge of the nose with V, down the middle, in the front view. Then press Numpad 3 and G. Put the mouse on the outer edge of that ridge and pull to the left, several times. The face must look to the front, the side you see with Numpad 1."
     },
     {
       "rule": "relief",
@@ -443,7 +443,7 @@
       "up": [0.35, 0.95],
       "by": 0.18,
       "look": "right",
-      "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outwards. Then pull the tip again with a smaller brush."
+      "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outward. Then pull the tip again with a smaller brush."
     },
     {
       "rule": "relief",
@@ -454,7 +454,7 @@
       "up": [0.35, 0.95],
       "by": 0.18,
       "look": "left",
-      "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outwards. If only the other ear is there, Symmetry was off."
+      "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outward. If only the other ear is there, Symmetry was off."
     },
     {
       "rule": "proportion",
