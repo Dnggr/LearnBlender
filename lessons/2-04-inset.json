@@ -97,7 +97,7 @@
     },
     {
       "id": "s11",
-      "text": "Hold the middle mouse button and drag to look at the door from the side. Now you see how deep the panels are.",
+      "text": "Hold the middle mouse button and drag a little to each side. Keep the front of the door in view. Now you see how deep the panels are.",
       "key": "Middle Mouse",
       "model": "door",
       "mode": "object",
@@ -241,7 +241,7 @@
   "mistakes": [
     {
       "problem": "One border runs round both faces together, so your door has one tall panel instead of two.",
-      "fix": "If the inset is still running, press I once more. If you have just pressed Enter, open the Inset Faces panel at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
+      "fix": "If the inset is still running, press I once more. If you have just pressed Enter, click the name Inset Faces at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
     },
     {
       "problem": "The number was too large, so the new edges cross each other and the faces look folded.",

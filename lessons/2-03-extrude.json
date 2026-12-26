@@ -88,7 +88,7 @@
     },
     {
       "id": "s9",
-      "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel toward you.",
+      "text": "Hold the middle mouse button and drag down, until you see all four legs from the side. Does the table stand on its head? Then you dragged up: drag down again. If the legs don't fit in the view, roll the mouse wheel toward you.",
       "key": "Middle Mouse",
       "model": "table",
       "mode": "edit",

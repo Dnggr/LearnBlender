@@ -455,6 +455,10 @@
       "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
     },
     {
+      "problem": "After S and Shift + Z you see only thin lines, and you can look through the post.",
+      "fix": "Nothing was selected, so S did not start. Then Shift + Z switches to a view that shows only the lines. Press Shift + Z once more to switch back. The period in the number may have changed the pivot too. Press the period key on the main keyboard, not the numpad, and choose Median Point. Then select the ring or the cap, and scale it again."
+    },
+    {
       "problem": "When you scale, the loop slides to one side or sinks toward the floor.",
       "fix": "The pivot was changed. That is the point from which S makes things larger or smaller. Press Esc or Ctrl + Z first. Then press the period key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the row of menus at the top of the viewport. S then scales from the middle of what is selected again."
     },
