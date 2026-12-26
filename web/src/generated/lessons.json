@@ -65598,7 +65598,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -65710,7 +65710,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -65745,7 +65745,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -65855,7 +65855,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -65890,7 +65890,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -65919,7 +65919,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -66024,7 +66024,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66059,7 +66059,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66088,7 +66088,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -66205,7 +66205,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66240,7 +66240,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66269,7 +66269,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -66403,7 +66403,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66438,7 +66438,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66467,7 +66467,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -66559,7 +66559,7 @@
       },
       {
         "id": "s13",
-        "text": "Some stones touch and other places are empty. On Distribute Points on Faces, set:\n- the menu that says Random: Poisson Disk\n- Distance Min: 0.8\n- Seed: 3\nThe stones now keep 0.8 m apart. Seed is a new throw of the dice: every number gives another pattern. Here you see 3.",
+        "text": "Some stones touch and other places are empty. On Distribute Points on Faces, set:\n- the menu that says Random: Poisson Disk\n- Distance Min: 0.8\n- Seed: 5\nThe stones now keep 0.8 m apart. Seed is a new throw of the dice: every number gives another pattern. Here you see 5.",
         "model": "even",
         "mode": "object",
         "select": [
@@ -66611,7 +66611,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66649,7 +66649,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -66659,7 +66659,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66688,7 +66688,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -66837,7 +66837,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66875,7 +66875,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -66885,7 +66885,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -66914,7 +66914,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -66956,7 +66956,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -67081,7 +67081,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -67119,7 +67119,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -67129,7 +67129,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -67158,7 +67158,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -67200,7 +67200,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -67336,7 +67336,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -67374,7 +67374,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -67384,7 +67384,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -67413,7 +67413,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -67455,7 +67455,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -67481,7 +67481,7 @@
               "name": "Random Value",
               "at": [
                 385,
-                232
+                214
               ],
               "rows": [
                 {
@@ -67624,7 +67624,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -67662,7 +67662,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -67672,7 +67672,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -67707,7 +67707,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -67749,7 +67749,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -67775,7 +67775,7 @@
               "name": "Random Value",
               "at": [
                 385,
-                232
+                214
               ],
               "rows": [
                 {
@@ -67925,7 +67925,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -67963,7 +67963,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -67973,7 +67973,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -68008,7 +68008,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -68050,7 +68050,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -68076,7 +68076,7 @@
               "name": "Random Value",
               "at": [
                 385,
-                232
+                214
               ],
               "rows": [
                 {
@@ -68110,7 +68110,7 @@
               "name": "Random Value.001",
               "at": [
                 180,
-                232
+                214
               ],
               "rows": [
                 {
@@ -68258,7 +68258,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -68296,7 +68296,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -68306,7 +68306,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -68347,7 +68347,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -68389,7 +68389,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -68415,7 +68415,7 @@
               "name": "Random Value",
               "at": [
                 385,
-                232
+                214
               ],
               "rows": [
                 {
@@ -68449,7 +68449,7 @@
               "name": "Random Value.001",
               "at": [
                 180,
-                232
+                214
               ],
               "rows": [
                 {
@@ -68602,7 +68602,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -68640,7 +68640,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -68650,7 +68650,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -68691,7 +68691,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -68733,7 +68733,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -68759,7 +68759,7 @@
               "name": "Random Value",
               "at": [
                 385,
-                232
+                214
               ],
               "rows": [
                 {
@@ -68793,7 +68793,7 @@
               "name": "Random Value.001",
               "at": [
                 180,
-                232
+                214
               ],
               "rows": [
                 {
@@ -68937,7 +68937,7 @@
               "name": "Distribute Points on Faces",
               "at": [
                 180,
-                50
+                40
               ],
               "rows": [
                 {
@@ -68975,7 +68975,7 @@
                   "side": "in",
                   "type": "integer",
                   "shape": "bar",
-                  "value": "3"
+                  "value": "5"
                 }
               ],
               "tint": "geometry",
@@ -68985,7 +68985,7 @@
               "name": "Instance on Points",
               "at": [
                 385,
-                50
+                40
               ],
               "rows": [
                 {
@@ -69026,7 +69026,7 @@
               "name": "Object Info",
               "at": [
                 0,
-                146
+                190
               ],
               "rows": [
                 {
@@ -69068,7 +69068,7 @@
               "name": "Named Attribute",
               "at": [
                 0,
-                62
+                66
               ],
               "rows": [
                 {
@@ -69094,7 +69094,7 @@
               "name": "Random Value",
               "at": [
                 385,
-                232
+                214
               ],
               "rows": [
                 {
@@ -69128,7 +69128,7 @@
               "name": "Random Value.001",
               "at": [
                 180,
-                232
+                214
               ],
               "rows": [
                 {
@@ -69251,30 +69251,15 @@
         "id": "ground",
         "label": "Ground",
         "at": [
+          1.5,
           0.5,
-          -1.5,
-          0.031
+          0.017
         ],
         "also": [
           [
-            -1.5,
-            -1,
-            -0.042
-          ],
-          [
             1.5,
-            -1,
-            0.034
-          ],
-          [
-            1.5,
-            1.5,
-            0.08
-          ],
-          [
-            -0.5,
-            1.5,
-            0.05
+            0.5,
+            0.017
           ],
           [
             -1,
@@ -69282,9 +69267,19 @@
             0.119
           ],
           [
-            2,
+            1.5,
+            -0.5,
+            0.023
+          ],
+          [
+            -1,
+            0.5,
+            0.065
+          ],
+          [
             0,
-            0.08
+            -1.5,
+            0.006
           ]
         ],
         "models": [
@@ -69454,40 +69449,40 @@
         "id": "dots",
         "label": "Dots",
         "at": [
-          -0.673,
-          -0.654,
-          0.026
+          -0.638,
+          -0.69,
+          0.027
         ],
         "also": [
           [
-            -1.506,
-            -1.666,
-            -0.009
+            -1.649,
+            -1.523,
+            0.01
           ],
           [
-            0.131,
-            -1.114,
-            0.025
+            0.403,
+            -1.385,
+            0.035
           ],
           [
-            0.682,
-            -0.342,
+            0.675,
+            -0.334,
             0.014
           ],
           [
-            -1.125,
-            0.448,
-            0.079
+            -1.035,
+            0.358,
+            0.07
           ],
           [
-            0.774,
-            0.613,
-            0.014
+            0.629,
+            0.757,
+            0.022
           ],
           [
-            1.729,
-            1.759,
-            0.108
+            1.775,
+            1.712,
+            0.102
           ]
         ],
         "models": [
@@ -69527,40 +69522,40 @@
         "id": "copies",
         "label": "Copies",
         "at": [
-          -0.613,
-          -0.697,
+          -0.577,
+          -0.733,
           0.104
         ],
         "also": [
           [
-            -1.446,
-            -1.709,
-            0.068
+            -1.589,
+            -1.566,
+            0.087
           ],
           [
-            0.192,
-            -1.157,
-            0.103
+            0.463,
+            -1.428,
+            0.112
           ],
           [
-            0.743,
-            -0.385,
+            0.735,
+            -0.377,
             0.091
           ],
           [
-            -1.065,
-            0.405,
-            0.156
+            -0.975,
+            0.315,
+            0.147
           ],
           [
-            0.834,
-            0.57,
-            0.091
+            0.69,
+            0.714,
+            0.099
           ],
           [
-            1.789,
-            1.716,
-            0.185
+            1.836,
+            1.669,
+            0.179
           ]
         ],
         "models": [
@@ -69611,35 +69606,35 @@
         "id": "even",
         "label": "Even distance",
         "at": [
-          -0.651,
-          -0.74,
+          -0.677,
+          -0.373,
           0.106
         ],
         "also": [
           [
-            -1.703,
-            -1.571,
-            0.118
+            -1.695,
+            -1.964,
+            0.18
           ],
           [
-            1.252,
-            -0.671,
-            0.114
+            1.404,
+            -1.068,
+            0.126
           ],
           [
-            1.891,
-            -0.1,
-            0.144
+            1.241,
+            -0.079,
+            0.093
           ],
           [
-            1.104,
-            0.22,
-            0.088
+            0.508,
+            0.773,
+            0.102
           ],
           [
-            -1.677,
-            -0.691,
-            0.059
+            -1.734,
+            -0.134,
+            0.066
           ]
         ],
         "models": [
@@ -69737,30 +69732,30 @@
         "id": "size",
         "label": "Own size",
         "at": [
-          -0.937,
-          0.273,
-          0.181
+          -0.79,
+          0.757,
+          0.136
         ],
         "also": [
           [
-            -1.726,
-            -1.555,
-            0.088
+            -1.716,
+            -1.949,
+            0.153
           ],
           [
-            0.199,
-            1.348,
-            0.134
+            1.428,
+            -1.086,
+            0.157
           ],
           [
-            -1.826,
-            0.431,
-            0.087
+            -1.636,
+            0.673,
+            0.15
           ],
           [
-            1.827,
-            1.895,
-            0.24
+            1.93,
+            0.797,
+            0.191
           ]
         ],
         "models": [
@@ -69797,30 +69792,30 @@
         "id": "turn",
         "label": "Own turn",
         "at": [
-          -1.14,
-          0.422,
-          0.276
+          -0.796,
+          0.735,
+          0.192
         ],
         "also": [
           [
-            -1.77,
-            -1.558,
-            0.149
+            -1.768,
+            -1.906,
+            0.224
           ],
           [
-            0.018,
-            1.547,
-            0.197
+            1.323,
+            -0.898,
+            0.267
           ],
           [
-            -1.932,
-            0.566,
-            0.163
+            -1.653,
+            0.704,
+            0.233
           ],
           [
-            1.711,
-            2.022,
-            0.341
+            1.983,
+            0.898,
+            0.245
           ]
         ],
         "models": [

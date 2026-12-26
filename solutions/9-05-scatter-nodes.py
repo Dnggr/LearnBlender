@@ -41,7 +41,11 @@ def sheet(name, rows, paint):
     for low, high in zip(grid, grid[1:]):
         for i in range(len(low) - 1):
             bm.faces.new((low[i], low[i + 1], high[i + 1], high[i]))
-    return animating.made(name, bm, paint)
+    obj = animating.made(name, bm, paint)
+    # Blender can't know the outside of an open sheet, and Unity shows a face only from its front.
+    if obj.data.polygons[0].normal.z < 0:
+        obj.data.flip_normals()
+    return obj
 
 
 def group(obj, name, inside):
@@ -194,7 +198,7 @@ class Scatter:
         self.drop(self.real, "Geometry", "Geometry")
 
 
-TURN, DISTANCE, SEED = 6.28, 0.8, 3
+TURN, DISTANCE, SEED = 6.28, 0.8, 5
 # What the steps do, one after another, and the shape that each one ends with.
 STEPS = [
     ("points", lambda it: it.points()),
@@ -530,6 +534,9 @@ def _in_fbx(only, **settings):
 def prove_facts(lesson):
     keys = facts.Keys()
     text = {step["id"]: step["text"] for step in lesson["steps"]}
+    starter()
+    if any(face.normal.z <= 0 for name in ("Ground", "Yard") for face in bpy.data.objects[name].data.polygons):
+        common.fail("a face of the ground looks down")
     proofs = [facts.opens_with_starter(lesson), facts.expect("the workspace of step 3", facts.workspace("Geometry Nodes")[0], "OBJECT")]
     proofs.append(facts.expect("Shift + A and Home in the node editor", [keys.on("Node Editor", "A", shift=True), keys.on("Node Editor", "HOME")], [["NODE_MT_add"], ["node.view_all"]]))
     for kind, title, menu in (

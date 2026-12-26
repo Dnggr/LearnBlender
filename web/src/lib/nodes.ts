@@ -60,7 +60,7 @@ export function ringAt(picture: NodePicture, [name, what]: [string, string?]): B
     if (stop) return { x: stopX(strip.stops![Number(stop[1])][0], left) - 7, y: under - 16, width: 14, height: 15 };
   }
   const row = node.rows.find((one) => one.name === what)!;
-  return { x: left - 6, y: top + topOf(node, row), width: NODE_WIDTH + 12, height: ROW };
+  return { x: left - 6, y: top + topOf(node, row), width: NODE_WIDTH + 12, height: heightOf(row) };
 }
 
 export const stopX = (position: number, left: number) => left + 8 + position * (NODE_WIDTH - 16);

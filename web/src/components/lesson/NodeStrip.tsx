@@ -87,7 +87,7 @@ export default function NodeStrip({ picture, bounds, hidden }: { picture: NodePi
           <rect x={node.at[0]} y={node.at[1]} width={NODE_WIDTH} height={nodeHeight(node)} rx="5" className="fill-panel" stroke={node.selected ? "#fff" : "#111"} strokeWidth={node.selected ? 1.8 : 1} />
           {node.tint && <path d={`M${node.at[0] + 1} ${node.at[1] + HEADER}v-${HEADER - 5}q0 -4 4 -4h${NODE_WIDTH - 10}q4 0 4 4v${HEADER - 5}z`} fill={TINTS[node.tint]} />}
           <path d={`M${node.at[0] + 1} ${node.at[1] + HEADER}h${NODE_WIDTH - 2}`} stroke="#1a1a1a" />
-          <text x={node.at[0] + 10} y={node.at[1] + HEADER / 2} fontWeight="600">{node.title ?? node.name}</text>
+          <text x={node.at[0] + 10} y={node.at[1] + HEADER / 2} fontWeight="600" {...((node.title ?? node.name).length > 24 && { textLength: NODE_WIDTH - 20, lengthAdjust: "spacingAndGlyphs" })}>{node.title ?? node.name}</text>
         </g>
       ))}
       {picture.nodes.map((node) => (
