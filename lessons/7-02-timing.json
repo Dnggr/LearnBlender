@@ -191,7 +191,7 @@
   "exerciseModel": "spikes",
   "exerciseClip": "trap",
   "exerciseFromNothing": true,
-  "exercise": "Build a trap. Start with a new file. Make spikes, one cone is enough, and give them the name Spikes. For one second they wait in the floor, from frame 1 to 25. Then they shoot up in only 3 frames, at least 0.5 m. They stay up for one second, from frame 28 to 52. Then they sink back slowly, until frame 76. Set End so that the loop has no double picture. The floor in the picture is only for the look. When you are done, press Check my work.",
+  "exercise": "Build a trap. Start with a new file. Make spikes, one cone is enough, and give them the name Spikes. For one second they wait in the floor, from frame 1 to 25. Then they shoot up in only 3 frames, at least 0.5 m. They stay up for one second, from frame 28 to 52. Then they sink back slowly, until frame 76. Move the whole spikes for this. Don't make them longer. Set End so that the loop has no double picture. The floor in the picture is only for the look. When you are done, press Check my work.",
   "mistakes": [
     {
       "problem": "G in the Timeline moves the lid and not the diamond.",

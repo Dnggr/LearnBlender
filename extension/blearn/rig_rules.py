@@ -421,6 +421,10 @@ def _constraint(context, rig: str, bone: str, kinds: dict, target: str | None = 
         return None, (False, f'"{bone}" has no {shown} constraint')
     right = [limit for limit in found if not target or (limit.target is armature and limit.subtarget == target)]
     if not right:
+        if found[0].subtarget == target:
+            # The bone is right, but it is a bone of nothing, or of another armature.
+            has = f'"{found[0].target.name}"' if found[0].target else "nothing"
+            return None, (False, f'The {shown} of "{bone}" has {has} as its target, needs "{rig}" and then the bone "{target}"')
         aim = found[0].subtarget or (found[0].target.name if found[0].target else None)
         return None, (False, f'The {shown} of "{bone}" has {_listed([aim]) if aim else "nothing"} as its target, needs "{target}"')
     right.sort(key=lambda limit: (bool(best) and not best(limit), limit.mute or not limit.is_valid, limit.influence < 0.99))

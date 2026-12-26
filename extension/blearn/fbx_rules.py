@@ -177,7 +177,9 @@ def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02) -> Res
     there, here = sorted(thing["size"]), sorted(high - low)
     if all(abs(one - other) <= max(tolerance * other, 0.001) for one, other in zip(there, here)):
         return OK
-    return False, f'"{name}" is {_plain(there[-1])} m long in "{file}", and {_plain(here[-1])} m now. Export it again'
+    if abs(there[-1] - here[-1]) > max(tolerance * here[-1], 0.001):
+        return False, f'"{name}" is {_plain(there[-1])} m long in "{file}", and {_plain(here[-1])} m now. Export it again'
+    return False, f'"{name}" is as long as in "{file}", but wider or narrower now. Export it again'
 
 
 def fbx_bones(context, file: str, rig: str) -> Result:

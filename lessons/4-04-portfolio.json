@@ -333,7 +333,6 @@
       "rule": "light_exists",
       "label": "There is a light named Key",
       "light": "Key",
-      "kinds": ["AREA", "SPOT", "POINT"],
       "hint": "Press Shift + A, choose Light > Area, press F2, type Key and press Enter. If it is hidden, click the eye on its line in the Outliner."
     },
     {
@@ -344,7 +343,7 @@
       "side": "either",
       "around": [15, 100],
       "raised": [10, 70],
-      "hint": "Look at the scene from above with Numpad 7. The key light belongs on the side of the camera, but not right beside it. Move it to the left or to the right, and up."
+      "hint": "Look at the scene from above with Numpad 7. The key light belongs on the side of the camera, but not right beside it. Move it to the left or to the right, and up. A sun is different: turn it with R."
     },
     {
       "rule": "light_aimed",
@@ -366,7 +365,6 @@
       "rule": "light_exists",
       "label": "There is a light named Fill",
       "light": "Fill",
-      "kinds": ["AREA", "SPOT", "POINT"],
       "hint": "Press Shift + A, choose Light > Area, press F2, type Fill and press Enter. If it is hidden, click the eye on its line in the Outliner."
     },
     {
@@ -390,7 +388,6 @@
       "rule": "light_exists",
       "label": "There is a light named Rim",
       "light": "Rim",
-      "kinds": ["AREA", "SPOT", "POINT"],
       "hint": "Press Shift + A, choose Light > Area, press F2, type Rim and press Enter. If it is hidden, click the eye on its line in the Outliner."
     },
     {

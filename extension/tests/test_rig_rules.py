@@ -368,7 +368,9 @@ class RigRuleTests(unittest.TestCase):
         self.check("bone_looks_at", '"Leg.L" has no Damped Track constraint', **aim)
         track = self.constrain(obj, "Leg.L", "DAMPED_TRACK", target=obj, subtarget="Hips", track_axis="TRACK_Y")
         self.check("bone_looks_at", 'The Damped Track of "Leg.L" has "Hips" as its target, needs "Leg.R"', **aim)
-        track.subtarget = "Leg.R"
+        track.subtarget, track.target = "Leg.R", None
+        self.check("bone_looks_at", 'The Damped Track of "Leg.L" has nothing as its target, needs "Rig" and then the bone "Leg.R"', **aim)
+        track.target = obj
         self.check("bone_looks_at", **aim)
         track.influence = 0.5
         self.check("bone_looks_at", "The Influence of Damped Track", **aim)

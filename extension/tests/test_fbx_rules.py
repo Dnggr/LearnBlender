@@ -110,6 +110,10 @@ class FbxRuleTests(unittest.TestCase):
         for options in ({}, CLEAN, {"apply_scale_options": "FBX_SCALE_UNITS"}):
             self.export(**options)
             self.check("fbx_same_size", file="prop.fbx", name="Chest")
+        shortest = min(range(3), key=lambda axis: obj.dimensions[axis])
+        obj.scale[shortest] = 0.5
+        bpy.context.view_layer.update()
+        self.check("fbx_same_size", '"Chest" is as long as in "prop.fbx", but wider or narrower now. Export it again', file="prop.fbx", name="Chest")
         obj.scale = (2, 2, 2)
         bpy.context.view_layer.update()
         self.check("fbx_same_size", '"Chest" is 0.9 m long in "prop.fbx", and 1.8 m now. Export it again', file="prop.fbx", name="Chest")

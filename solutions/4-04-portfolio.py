@@ -221,6 +221,8 @@ def prove_checks(lesson):
         bpy.data.objects["Fill"].data.color, bpy.data.objects["Key"].data.type = (1, 0.6, 0.3), "SPOT"
         bpy.data.objects["Key"].data.energy = 300
         good("with a spot light as key and a color for the fill")
+        bpy.data.objects["Key"].data.type, bpy.data.objects["Key"].data.energy = "SUN", 3
+        good("with a sun as key")
 
         scene(LAMPS)
         save()

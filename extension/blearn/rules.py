@@ -5429,19 +5429,21 @@ def light_from(
         return False, problem
     way = _way_to(obj, middle)
     turn = _from_camera(context, middle, way)
+    # Moving a sun changes nothing, so its messages say what does.
+    help_sun = ". A sun shines everywhere from the same side. Turn it with R" if obj.data.type == "SUN" else ""
     if turn is None:
         return False, f"{_NO_CAMERA}, so there is no left or right to compare with"
     where = "behind the model" if abs(turn) > 110 else "beside the model" if abs(turn) > 70 else "in front of the model"
     hand = "right" if turn > 0 else "left"
     low, high = around
     if side != "either" and side != hand and 5 < abs(turn) < 175:
-        return False, f'"{light}" is on the {hand} as the camera sees it, needs the {side}'
+        return False, f'"{light}" is on the {hand} as the camera sees it, needs the {side}{help_sun}'
     if not low - 0.5 <= abs(turn) <= high + 0.5:
         wanted = "behind the model" if low >= 100 else f"about {(low + high) / 2:.0f} degrees round it, seen from the camera"
-        return False, f'"{light}" is {where}, {abs(turn):.0f} degrees round it, needs a place {wanted}'
+        return False, f'"{light}" is {where}, {abs(turn):.0f} degrees round it, needs a place {wanted}{help_sun}'
     height = math.degrees(math.asin(max(-1.0, min(1.0, way.z))))
     if raised and not raised[0] - 0.5 <= height <= raised[1] + 0.5:
-        return False, f'"{light}" is too {"low" if height < raised[0] else "high"}: it shines from {_height_words(height)}'
+        return False, f'"{light}" is too {"low" if height < raised[0] else "high"}: it shines from {_height_words(height)}{help_sun}'
     return OK
 
 
@@ -5488,9 +5490,9 @@ def light_bright(context, light: str, on: str, at_least: float, at_most: float) 
         return OK
     if found <= 0:
         return False, f'No light of "{light}" reaches "{on}"'
-    unit = "Strength" if obj.data.type == "SUN" else "Power"
+    needs = "Strength" if obj.data.type == "SUN" else "At this distance, Power"
     better = _round_number(obj.data.energy * math.sqrt(at_least * at_most) / found)
-    return False, f'"{light}" is too {"weak" if found < at_least else "strong"}. At this distance, {unit} should be about {better}'
+    return False, f'"{light}" is too {"weak" if found < at_least else "strong"}. {needs} should be about {better}'
 
 
 def _round_number(value: float) -> str:

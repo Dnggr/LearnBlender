@@ -126,6 +126,9 @@ class LightTests(unittest.TestCase):
     def test_a_sun_comes_from_where_it_is_turned(self):
         add_light("Sun", (0, 0, 0), kind="SUN", at=(2, 2, -2))
         self.assertEqual(self.side(light="Sun"), OK)
+        ok, detail = self.side("right", light="Sun")
+        self.assertFalse(ok)
+        self.assertEqual(detail, '"Sun" is on the left as the camera sees it, needs the right. A sun shines everywhere from the same side. Turn it with R')
 
     def test_no_camera(self):
         bpy.context.scene.camera = None
