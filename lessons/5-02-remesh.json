@@ -6,7 +6,7 @@
   "manual": "https://docs.blender.org/manual/en/5.2/sculpt_paint/sculpting/tool_settings/remesh.html",
   "why": "This is how most characters begin: balls for the head, the body and the arms, pushed into each other and melted together. You get the big shape in five minutes, and then you sculpt on one clean skin.",
   "goal": {
-    "model": "soft",
+    "model": "even",
     "caption": "A duck from six parts, melted into one skin."
   },
   "steps": [
@@ -17,8 +17,8 @@
       "menu": "View > Sidebar",
       "model": "parts",
       "mode": "object",
-      "select": ["body", "head", "beak", "tail", "wing_l", "wing_r"],
-      "active": "beak"
+      "active": "beak",
+      "select": ["body", "head", "beak", "tail", "wing_l", "wing_r"]
     },
     {
       "id": "s2",
@@ -30,7 +30,26 @@
     },
     {
       "id": "s3",
-      "text": "Press A to select all parts. Then hold Shift and click the body once more. The body is now the active object, with the lighter line. Press Ctrl + J. The six parts are one object, but it still has six skins inside each other.",
+      "text": "Press A to select all parts.",
+      "key": "A",
+      "menu": "Select > All",
+      "model": "parts",
+      "mode": "object",
+      "active": "head",
+      "select": ["body", "head", "beak", "tail", "wing_l", "wing_r"]
+    },
+    {
+      "id": "s4",
+      "text": "Hold Shift and click the body once more. The body is now the active object, with the lighter line.",
+      "key": "Shift + Click",
+      "model": "parts",
+      "mode": "object",
+      "active": "body",
+      "select": ["body", "head", "beak", "tail", "wing_l", "wing_r"]
+    },
+    {
+      "id": "s5",
+      "text": "Press Ctrl + J. The six parts are one object, but it still has six skins inside each other.",
       "key": "Ctrl + J",
       "menu": "Object > Join",
       "model": "parts",
@@ -39,70 +58,123 @@
       "select": ["body", "head", "beak", "tail", "wing_l", "wing_r"]
     },
     {
-      "id": "s4",
-      "text": "Press F2, type Duck and press Enter. Then press Ctrl + Tab and choose Sculpt Mode.",
-      "key": "F2, Ctrl + Tab",
+      "id": "s6",
+      "text": "Press F2, type Duck and press Enter.",
+      "key": "F2",
+      "model": "parts",
+      "mode": "object",
+      "active": "body",
+      "select": ["body", "head", "beak", "tail", "wing_l", "wing_r"]
+    },
+    {
+      "id": "s7",
+      "text": "Press Ctrl + Tab and choose Sculpt Mode.",
+      "key": "Ctrl + Tab",
       "menu": "Mode menu > Sculpt Mode",
       "model": "parts",
       "mode": "sculpt"
     },
     {
-      "id": "s5",
-      "text": "Click Remesh at the top right of the viewport. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be. Press the Remesh button below it. Or press Ctrl + R, which does the same.",
+      "id": "s8",
+      "text": "Click Remesh at the top right of the viewport. A small panel opens. Voxel Size is 0.1 m. That is how large each new face will be.",
+      "menu": "Remesh > Voxel Size",
+      "model": "parts",
+      "mode": "sculpt"
+    },
+    {
+      "id": "s9",
+      "text": "Press the Remesh button in the panel. With the mouse over the duck, Ctrl + R does the same.",
       "key": "Ctrl + R",
       "menu": "Remesh > Remesh",
       "model": "coarse",
       "mode": "sculpt"
     },
     {
-      "id": "s6",
-      "text": "Now it is one skin, and what was inside is gone. But the beak is a lump. Each face is 10 cm wide, so nothing smaller than that can stay. Press Ctrl + Z to go back. A coarse mesh can't get its details back by itself.",
-      "key": "Ctrl + Z",
-      "menu": "Edit > Undo",
+      "id": "s10",
+      "text": "Now it is one skin, and what was inside is gone. But the beak is a lump. Each face is 10 cm wide, so nothing smaller than that can stay.",
       "model": "coarse",
       "mode": "sculpt"
     },
     {
-      "id": "s7",
-      "text": "Set Voxel Size to 0.05 and press Ctrl + R again. Now the beak keeps its form. Half the size gives four times as many faces. So never type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+      "id": "s11",
+      "text": "Press Ctrl + Z to go back. A coarse mesh can't get its details back by itself.",
+      "key": "Ctrl + Z",
+      "menu": "Edit > Undo",
+      "model": "parts",
+      "mode": "sculpt"
+    },
+    {
+      "id": "s12",
+      "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter. Never type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+      "menu": "Remesh > Voxel Size",
+      "model": "parts",
+      "mode": "sculpt"
+    },
+    {
+      "id": "s13",
+      "text": "Move the mouse back over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
       "key": "Ctrl + R",
       "menu": "Remesh > Remesh",
       "model": "skin",
       "mode": "sculpt"
     },
     {
-      "id": "s8",
-      "text": "Look at the new mesh. Press Tab for Edit Mode. All faces are squares of about the same size, on the whole duck. That is what clay needs. Press Tab again to go back to Sculpt Mode.",
+      "id": "s14",
+      "text": "Press Tab for Edit Mode and look at the new mesh. All faces are squares of about the same size, on the whole duck. That is what clay needs.",
       "key": "Tab",
       "menu": "Mode menu > Edit Mode",
       "model": "skin",
       "mode": "edit",
-      "selectMode": "edge"
+      "active": "skin",
+      "selectMode": "vertex",
+      "select": []
     },
     {
-      "id": "s9",
-      "text": "Now a brush can go over the neck. Hold Shift and draw where the head meets the body, until the hard line is a soft bend. Do the same at the wings and at the tail.",
+      "id": "s15",
+      "text": "Press Tab again to go back to Sculpt Mode.",
+      "key": "Tab",
+      "menu": "Mode menu > Sculpt Mode",
+      "model": "skin",
+      "mode": "sculpt"
+    },
+    {
+      "id": "s16",
+      "text": "Now a brush can go over the neck. Hold Shift and draw where the head meets the body, until the hard line is a soft bend.",
+      "key": "Shift",
+      "model": "neck",
+      "mode": "sculpt"
+    },
+    {
+      "id": "s17",
+      "text": "Do the same at the wings and at the tail.",
       "key": "Shift",
       "model": "soft",
       "mode": "sculpt"
     },
     {
-      "id": "s10",
-      "text": "From now on, use Ctrl + R again and again while you sculpt. Pull a long tail with the Grab brush, and its faces get long. Press Ctrl + R, and they are even again. Start with a large Voxel Size, and make it smaller only when you need finer parts.",
-      "key": "Ctrl + R",
-      "menu": "Remesh > Remesh",
-      "model": "soft",
+      "id": "s18",
+      "text": "Press G for the Grab brush and pull the tail a little longer. Its faces get long too.",
+      "key": "G",
+      "model": "long_tail",
       "mode": "sculpt"
     },
     {
-      "id": "s11",
+      "id": "s19",
+      "text": "Press Ctrl + R, and they are even again. Do this again and again while you sculpt. Start with a large Voxel Size, and make it smaller only when you need finer parts.",
+      "key": "Ctrl + R",
+      "menu": "Remesh > Remesh",
+      "model": "even",
+      "mode": "sculpt"
+    },
+    {
+      "id": "s20",
       "text": "Press Ctrl + Tab and choose Object Mode. The duck is one closed skin. It is good clay, but it has far too many faces for a game. That is what lesson 5-04 is for.",
       "key": "Ctrl + Tab",
       "menu": "Mode menu > Object Mode",
-      "model": "soft",
+      "model": "even",
       "mode": "object",
-      "active": "skin",
-      "select": ["skin"]
+      "active": "even",
+      "select": ["even"]
     }
   ],
   "hotspots": [
@@ -110,8 +182,8 @@
       "id": "neck",
       "label": "Neck",
       "at": [0.176, -0.4039, 0.7985],
-      "models": ["parts", "coarse", "skin", "soft"],
-      "faces": ["skin"],
+      "models": ["parts", "coarse", "skin", "neck", "soft", "long_tail", "even"],
+      "faces": ["skin", "even"],
       "make": [
         {
           "text": "Join all parts.",
@@ -138,14 +210,14 @@
       ],
       "how": "Remesh fills the model with small cubes, as if you built it from blocks, and lays a new skin over them. It keeps only the outside. So two parts that touch become one, and what was inside is gone.",
       "key": "Ctrl + R",
-      "step": "s7"
+      "step": "s13"
     },
     {
       "id": "beak",
       "label": "Beak",
       "at": [0.0, -0.6965, 0.9456],
-      "models": ["parts", "skin", "soft"],
-      "faces": ["skin"],
+      "models": ["parts", "skin", "neck", "soft", "long_tail", "even"],
+      "faces": ["skin", "even"],
       "make": [
         {
           "text": "Voxel Size 0.1: the beak is a lump.",
@@ -162,14 +234,14 @@
         }
       ],
       "how": "A part must be at least two or three voxels thick, or it breaks. If the thinnest part of your model is 10 cm, use a Voxel Size of 3 to 5 cm.",
-      "step": "s7"
+      "step": "s13"
     },
     {
       "id": "wing",
       "label": "Wing",
       "at": [0.4368, 0.1493, 0.5],
-      "models": ["parts", "coarse", "skin", "soft"],
-      "faces": ["skin"],
+      "models": ["parts", "coarse", "skin", "neck", "soft", "long_tail", "even"],
+      "faces": ["skin", "even"],
       "how": "Push each part a little into the other before you remesh. If they only touch, or if there is a gap, they stay two pieces, also after Remesh."
     }
   ],
