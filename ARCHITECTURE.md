@@ -163,7 +163,7 @@ Blender coordinates, in metres:
 - Blender has no window when the solution script runs, and most of the Outliner's operators need its drawn lines. New Collection runs there. A drag, the eye, the tick box and Select Objects are done on the data, and the script prints that list.
 ## The project of level 1, 1-06
 
-- A project teaches nothing new. Its steps are the plan of the exercise itself, one screen for each stage, with what to measure and the lesson to go back to, and not every key. The keys are in the parts: a tap on a number plays how that object is made. So the finished steps pass the checks, and the solution script proves that no earlier step does.
+- A project teaches nothing new. Its steps are the plan of the exercise itself, one screen for each stage, with what to measure and the lesson to go back to, and not every key. The keys are in the parts: a tap on a number plays how that object is made. So the finished steps pass the checks, and the solution script proves that no earlier step does. In 1-06 the step before the last fails only the check that the file is saved.
 - There is no starter file. The grey cube of a new file, 2 m wide, becomes the `Big Crate`.
 - The Big Crate is 1.5 m, with its middle at (0, 0, 0.75). The `Crate` is 1 m, at (1.25, 0, 0.5). The `Small Crate` is 0.5 m, at (1.25, 0, 1.25) and turned 30 degrees. `Barrel 1` and `Barrel 2`, the barrel of 1-03, are at (-0.4, -1.15, 0.5) and (0.4, -1.15, 0.5), and the `Top Barrel` is at (0, 0, 2).
 - `build.json` has one group of faces for each object, all six as its `objects`. An object that is not made yet is folded to a point at the object it is copied from, or where it will stand. The objects are grey, because no lesson before this one gives an object a material.

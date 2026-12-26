@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "These steps are a plan. They say what to build and how to measure it, and not every key. When you want to see how a part is made, tap its number on the picture. The dashed lines show the finished stack. Start with a new file: File, New, General. The grey cube in it is 2 m wide. Don't delete it this time, because it becomes your first crate. If the 3D viewport itself is still strange to you, go back to lesson 1-01.",
+      "text": "These steps are a plan: what to build and how to measure it, but not every key. To see how a part is made, tap its number on the picture. Start with a new file: File, New, General. Keep the grey cube. It is 2 m wide and becomes your first crate. Stuck? Lesson 1-01 shows the 3D viewport.",
       "menu": "File > New > General",
       "model": "cube",
       "mode": "object",
@@ -23,7 +23,7 @@
     },
     {
       "id": "s2",
-      "text": "Build from the bottom up. The Big Crate comes first, because everything else stands on it or against it. Make the grey cube 1.5 m wide, deep and high. Its middle is at the height 0, so half of it is under the grid. Lift it by half its height: 0.75 m. Apply the scale and name it Big Crate. Do this with every object: size, place, scale, name. Then you forget nothing. Stuck? Lesson 1-02 shows how to move and scale.",
+      "text": "Build from the bottom up: the Big Crate first. Make the grey cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
       "model": "big",
       "mode": "object",
       "select": [
@@ -33,7 +33,7 @@
     },
     {
       "id": "s3",
-      "text": "Next is the Crate, a new cube of 1 m. It stands on the grid, flat against one side of the Big Crate. To find its place, add the two halves: 0.75 m of the Big Crate and 0.5 m of the Crate. So the two middles are 1.25 m apart. The height of its middle is half its own height, 0.5 m. Stuck? Lesson 1-03 shows how to add an object and set its numbers.",
+      "text": "The Crate is a new cube of 1 m. It stands on the grid, flat against a side of the Big Crate. Add the two halves, 0.75 m and 0.5 m: the two middles are 1.25 m apart. Its own middle is at the height 0.5 m. Stuck? Lesson 1-03 shows how to add an object.",
       "model": "crate",
       "mode": "object",
       "select": [
@@ -43,7 +43,7 @@
     },
     {
       "id": "s4",
-      "text": "The Small Crate is a copy of the Crate, at half the size: 0.5 m. It stands on the middle of the Crate and is turned 30 degrees, so that the stack looks less stiff. The top of the Crate is at 1 m. Add half the height of the Small Crate, 0.25 m, and its middle belongs at 1.25 m. You resized it, so apply its scale. Stuck? Lesson 1-02 shows how to turn and apply, and lesson 1-03 how to copy.",
+      "text": "The Small Crate is a copy of the Crate at half the size, 0.5 m. It stands on the middle of the Crate, turned 30 degrees. The top of the Crate is at 1 m, so its middle belongs at 1.25 m. Stuck? Lesson 1-02 shows how to turn and scale, and lesson 1-03 how to copy.",
       "model": "small",
       "mode": "object",
       "select": [
@@ -53,7 +53,17 @@
     },
     {
       "id": "s5",
-      "text": "Now two barrels on the grid. A barrel is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Make one, name it Barrel 1 and copy it for Barrel 2. Both touch a side of the Big Crate: 0.75 m and the radius 0.4 m make 1.15 m from middle to middle. Side by side, the two barrels are 0.8 m apart, twice the radius. Stuck? Lesson 1-03 shows the settings of a cylinder.",
+      "text": "Barrel 1 is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. It stands on the grid and touches a side of the Big Crate. 0.75 m and the radius make 1.15 m from middle to middle. Leave room beside it for Barrel 2. Stuck? Lesson 1-03 shows how to add a cylinder.",
+      "model": "one_barrel",
+      "mode": "object",
+      "select": [
+        "barrel_1"
+      ],
+      "active": "barrel_1"
+    },
+    {
+      "id": "s6",
+      "text": "Barrel 2 is a copy of Barrel 1. It touches the same side of the Big Crate, right beside Barrel 1. The two barrels touch too, so their middles are 0.8 m apart, twice the radius. Stuck? Lesson 1-03 shows how to copy and rename.",
       "model": "barrels",
       "mode": "object",
       "select": [
@@ -62,8 +72,8 @@
       "active": "barrel_2"
     },
     {
-      "id": "s6",
-      "text": "The third barrel, the Top Barrel, stands on the middle of the Big Crate. Copy one of the others, and you don't have to set its size again. The top of the Big Crate is at 1.5 m. Half a barrel is 0.5 m. So its middle belongs at 2 m. Name it Top Barrel. Now walk round the stack with your view and look for gaps. Stuck? Lesson 1-03 shows how to copy.",
+      "id": "s7",
+      "text": "The Top Barrel is a copy too. It stands on the middle of the Big Crate. The top of that crate is at 1.5 m, and half a barrel is 0.5 m, so its middle belongs at 2 m. Look at the stack from all sides. Is there a gap? Stuck? Lesson 1-03 shows how to copy.",
       "model": "pile",
       "mode": "object",
       "select": [
@@ -72,8 +82,8 @@
       "active": "top_barrel"
     },
     {
-      "id": "s7",
-      "text": "Go through the stack before you call it finished. Click one object after another and look at the Item tab of the sidebar. Scale must say 1.000 three times. If it does not, apply it. Look at the names in the Outliner too. A copy that you forgot still ends in .001. Look at the Small Crate with care, because you resized it. Stuck? Lesson 1-02 shows the Item tab, and lesson 1-03 how to rename.",
+      "id": "s8",
+      "text": "Now check every object. Click it and look at the Item tab: Scale must say 1.000 three times. The picture starts with the Small Crate, because you resized it. Then read the names in the Outliner. A copy that you forgot still ends in .001. Stuck? Lesson 1-02 shows the Item tab, and lesson 1-03 how to rename.",
       "model": "pile",
       "mode": "object",
       "select": [
@@ -82,8 +92,34 @@
       "active": "small"
     },
     {
-      "id": "s8",
-      "text": "Last, sort and save. Put the three crates in a collection named Crates, and the three barrels in one named Barrels. The picture shows the barrels selected, ready to move together. The camera and the light stay in Collection. Then save your file under a name you will know again, because this stack is the first piece of your game. Stuck? Lesson 1-04 shows collections, and lesson 1-05 saving. Now go to Your turn.",
+      "id": "s9",
+      "text": "Sort the stack. The three crates belong in a collection named Crates, and the three barrels in one named Barrels. The camera and the light stay in Collection. Stuck? Lesson 1-04 shows collections.",
+      "model": "pile",
+      "mode": "object",
+      "select": [
+        "barrel_1",
+        "barrel_2",
+        "top_barrel"
+      ],
+      "active": "top_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
+        { "name": "Big Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Small Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Barrel 1", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Barrel 2", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Top Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
+    },
+    {
+      "id": "s10",
+      "text": "Save your file under a name that you will know again. This stack is the first piece of your game. Stuck? Lesson 1-05 shows how to save. Now go to Your turn, and let Blender check the stack.",
       "model": "pile",
       "mode": "object",
       "select": [
@@ -401,7 +437,7 @@
         }
       ],
       "how": "A copy has the same shape and size, so it needs only a new place and a new name. Two times the radius is 0.8 m. With that, the two barrels touch.",
-      "step": "s5"
+      "step": "s6"
     },
     {
       "id": "top_barrel",
@@ -463,7 +499,7 @@
         }
       ],
       "how": "The Big Crate stands at 0 for X and Y, so the same numbers put the barrel over its middle. For Z, add the height of the Big Crate and half a barrel: 1.5 m and 0.5 m.",
-      "step": "s6"
+      "step": "s7"
     }
   ],
   "mistakes": [

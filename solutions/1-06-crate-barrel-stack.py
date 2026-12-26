@@ -1,7 +1,8 @@
 """Builds the stack of the project of level 1, proves its checks work and exports its shapes.
 
 A project is not like the other lessons: its steps are the plan of the exercise itself, so the
-finished steps pass the checks. What must fail is every step before the last.
+finished steps pass the checks. What must fail is every step before the last: the step before
+it has the whole stack, and only the file is not saved yet.
 
 Each stage is made from the one before with the operators that the learner's keys start. Numbers
 in the Item tab are set as properties, which is what typing them there does. A click needs a
@@ -293,11 +294,12 @@ def pile():
 
 def follow(number):
     """The scene at the end of a step of the plan. Returns the object of each part."""
-    objects = build(["cube", "big", "crate", "small", "barrels", "pile", "pile", "pile"][number - 1])
-    if number == 7:
-        click(SMALL)
+    objects = build(["cube", "big", "crate", "small", "one_barrel", "barrels", "pile", "pile", "pile", "pile"][number - 1])
     if number == 8:
+        click(SMALL)
+    if number >= 9:
         sort_the_pile()
+    if number == 10:
         save_the_stack()
     return objects
 
@@ -492,9 +494,11 @@ def prove_facts():
 
 def prove_selection(lesson):
     """Every step and action outlines the objects that are selected in Blender then. Returns a summary line."""
+    lines = 0
     for number, step in enumerate(lesson["steps"], 1):
         names = {part: obj.name for part, obj in follow(number).items()}
         common.assert_objects_selected(step, names, f"step {number}")
+        lines += common.assert_outliner(step, f"step {number}")
     actions = 0
     for hotspot in lesson["hotspots"]:
         shown, model = {}, lesson["steps"][0]["model"]
@@ -505,7 +509,7 @@ def prove_selection(lesson):
             names = {part: obj.name for part, obj in build(model).items()}
             common.assert_objects_selected(shown, names, f"action {number} of {hotspot['id']}")
             actions += 1
-    return f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender"
+    return f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender. {lines} lines of the Outliner are Blender's"
 
 
 # The checks.
@@ -698,6 +702,9 @@ def prove_checks(lesson):
         follow(number)
         if all(result["ok"] for result in common.run_checks(bpy.context, lesson)):
             common.fail(f"all checks pass after step {number}")
+    left = [check["label"] for check, result in zip(lesson["checks"], common.run_checks(bpy.context, lesson)) if not result["ok"]]
+    wanted = [check["label"] for check in lesson["checks"] if check["rule"] == "file_saved"]
+    proofs.append(expect(f"checks that fail after step {number}, where the stack is sorted and not saved", left, wanted))
     follow(len(lesson["steps"]))
     left = [result["label"] for result in common.run_checks(bpy.context, lesson) if not result["ok"]]
     proofs.append(expect("checks that fail at the end of the plan, and only there none do", left, []))
