@@ -66,7 +66,7 @@
     },
     {
       "id": "s5",
-      "text": "Go to frame 25, in the middle. The fighter breathes out. Click Hips. Press G, Z, -0.04 and Enter. The feet stay, because their handles hold them. Click Chest. Press R, X, 5 and Enter.",
+      "text": "Go to frame 25, in the middle. The fighter breathes out. The feet stay, because their handles hold them.\n- Click Hips. Press G, Z, -0.04 and Enter.\n- Click Chest. Press R, X, 5 and Enter.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "breath_body",
@@ -76,7 +76,7 @@
     },
     {
       "id": "s6",
-      "text": "The arms sink a little. Click Upper Arm.L. Press R, Y, 4 and Enter. Click Upper Arm.R. Press R, Y, -4 and Enter. Press A to select all bones, and then I.",
+      "text": "The arms sink a little.\n- Click Upper Arm.L. Press R, Y, 4 and Enter.\n- Click Upper Arm.R. Press R, Y, -4 and Enter.\nPress A to select all bones, and then I.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "model": "low",
@@ -105,7 +105,7 @@
     },
     {
       "id": "s9",
-      "text": "Small parts need their own time. Go to frame 13 and click Flame. Press R, Y, 14 and Enter, then I. Go to frame 37 and press R, Y, -14 and Enter, then I. Only Flame gets these keyframes, because only Flame is selected. The body needs two seconds, and the fire goes left and right in between.",
+      "text": "Small parts need their own time. The fire goes left and right while the body breathes. Click Flame.\n- Go to frame 13. Press R, Y, 14 and Enter, then I.\n- Go to frame 37. Press R, Y, -14 and Enter, then I.\nOnly Flame gets these keyframes, because only Flame is selected.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "model": "stance",
