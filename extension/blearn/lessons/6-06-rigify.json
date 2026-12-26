@@ -3,7 +3,7 @@
   "level": 6,
   "order": 6,
   "title": "Rigify: a full rig with one button",
-  "manual": "https://docs.blender.org/manual/en/5.2/addons/rigging/rigify/index.html",
+  "manual": "https://docs.blender.org/manual/en/5.2/addons/rigify/index.html",
   "why": "Studios don't build each rig by hand. You put a plan of bones into the body, press one button and get a rig with over 200 bones. And because you built one yourself, you understand what the program did.",
   "goal": {
     "model": "wave",

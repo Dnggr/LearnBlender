@@ -42134,7 +42134,7 @@
     "level": 4,
     "order": 3,
     "title": "EEVEE and Cycles: fast or true",
-    "manual": "https://docs.blender.org/manual/en/5.2/render/cycles/introduction.html",
+    "manual": "https://docs.blender.org/manual/en/5.2/render/cycles/index.html",
     "why": "Blender has two engines that make pictures. One is fast like a game, and the other is slow and true like a film. If you know what each does, you don't wait an hour for a test, and your best picture is not spoiled by a wrong shortcut.",
     "goal": {
       "model": "start",
@@ -53585,7 +53585,7 @@
     "level": 6,
     "order": 6,
     "title": "Rigify: a full rig with one button",
-    "manual": "https://docs.blender.org/manual/en/5.2/addons/rigging/rigify/index.html",
+    "manual": "https://docs.blender.org/manual/en/5.2/addons/rigify/index.html",
     "why": "Studios don't build each rig by hand. You put a plan of bones into the body, press one button and get a rig with over 200 bones. And because you built one yourself, you understand what the program did.",
     "goal": {
       "model": "wave",

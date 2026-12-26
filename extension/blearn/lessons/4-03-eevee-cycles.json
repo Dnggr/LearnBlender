@@ -3,7 +3,7 @@
   "level": 4,
   "order": 3,
   "title": "EEVEE and Cycles: fast or true",
-  "manual": "https://docs.blender.org/manual/en/5.2/render/cycles/introduction.html",
+  "manual": "https://docs.blender.org/manual/en/5.2/render/cycles/index.html",
   "why": "Blender has two engines that make pictures. One is fast like a game, and the other is slow and true like a film. If you know what each does, you don't wait an hour for a test, and your best picture is not spoiled by a wrong shortcut.",
   "goal": {
     "model": "start",

@@ -673,3 +673,4 @@ Tested:
 - Levels 3 and 4: no step has more than 60 words, and the values of a lamp, a camera or a tab are a list. The steps that use the Material tab, the Render tab for baking and the Object tab show them. In 4-04 each lamp has two steps: first its place, then its light.
 - The last button of a lesson leads to the next lesson, and so does the main button after "Lesson passed". Both led back before.
 - The switch "Render" had black text on blue, which was hard to read. It is white now, as on the other blue buttons. The production build was walked from the first to the last screen of all 55 lessons without an error.
+- Opened all 49 manual links for the first time. The links of 4-03 (Cycles) and 6-06 (Rigify) had moved, and now lead to the right pages.
