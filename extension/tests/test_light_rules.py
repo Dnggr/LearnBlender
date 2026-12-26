@@ -263,6 +263,14 @@ class CameraTests(unittest.TestCase):
         update()
         return rules.camera_frames(bpy.context, THING, [low, high], off_center)
 
+    def test_a_camera_without_a_size(self):
+        camera = bpy.context.scene.camera
+        camera.scale = (0, 0, 0)
+        bpy.context.view_layer.update()
+        flat = (False, f'"{camera.name}" is flat, because a Scale is 0. Set it to 1')
+        self.assertEqual(rules.camera_frames(bpy.context, THING, [0.1, 1]), flat)
+        self.assertEqual(rules.camera_focus(bpy.context, THING, 4), flat)
+
     def test_active(self):
         self.assertEqual(rules.camera_active(bpy.context), OK)
         self.assertEqual(rules.camera_active(bpy.context, "Shot"), (False, 'The active camera is "Camera", not "Shot"'))
