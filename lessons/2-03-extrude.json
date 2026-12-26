@@ -291,7 +291,7 @@
     },
     {
       "rule": "top_coverage",
-      "label": "A backrest rises above the seat, along a long edge",
+      "label": "A backrest along a long edge",
       "name": "Bench",
       "at_most": 0.2,
       "min_height": 0.3,
