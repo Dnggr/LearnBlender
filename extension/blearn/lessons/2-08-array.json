@@ -491,8 +491,9 @@
           "closeup": ["body", "copies"]
         },
         {
-          "text": "Under Offset, double-click the number of X, type 1.5 and press Enter.",
+          "text": "Under Offset, click the middle of the number of X, type 1.5 and press Enter.",
           "keys": [
+            "Click",
             "1.5",
             "Enter"
           ],

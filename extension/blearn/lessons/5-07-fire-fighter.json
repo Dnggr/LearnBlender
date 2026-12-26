@@ -465,7 +465,7 @@
     },
     {
       "id": "s38",
-      "text": "Fire and eyes glow. Begin with the fire:\n- Click the slot Fire. Further down, open Emission.\n- Click the field of Color, type F0641E at Hex and press Enter.\n- Set Strength to 1.2.",
+      "text": "Fire and eyes glow. Begin with the fire:\n- Click the slot Fire. Further down, open Emission.\n- Click the field of Color, type F0641E at Hex and press Enter. Click beside the picker to close it.\n- Set Strength to 1.2.",
       "menu": "Material tab > Emission",
       "model": "dressed",
       "mode": "edit",
@@ -489,7 +489,7 @@
     },
     {
       "id": "s38b",
-      "text": "Do the same for the eyes:\n- Click the slot Eyes. Emission is still open.\n- Click the field of Color, type FFD24A at Hex and press Enter.\n- Set Strength to 1.2.",
+      "text": "Do the same for the eyes:\n- Click the slot Eyes. Emission is still open.\n- Click the field of Color, type FFD24A at Hex and press Enter. Click beside the picker to close it.\n- Set Strength to 1.2.",
       "menu": "Material tab > Emission",
       "model": "dressed",
       "mode": "edit",

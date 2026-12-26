@@ -330,6 +330,23 @@ def saved_with_picture(size):
         shutil.rmtree(folder)
 
 
+def color_solid_view():
+    """Give each material its own color in Solid view too. Without this, all of a starter file is gray there."""
+    for material in bpy.data.materials:
+        node = material.node_tree and material.node_tree.nodes.get("Principled BSDF")
+        if node:
+            glows = node.inputs["Emission Strength"].default_value > 0
+            shown = node.inputs["Emission Color" if glows else "Base Color"]
+            # A texture has no single color. The last one of its Color Ramp comes closest, and a picture gets the color of PAINTS.
+            ramp = next((other.color_ramp for other in material.node_tree.nodes if other.type == "VALTORGB"), None)
+            if not shown.is_linked:
+                material.diffuse_color = shown.default_value
+            elif ramp:
+                material.diffuse_color = ramp.elements[-1].color
+            elif material.name in PAINTS:
+                material.diffuse_color = common.linear_of(PAINTS[material.name][0])
+
+
 def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dict, limits=(80_000, 80_000), near=0.01):
     """The main part of a solution script from level 4 on: starter, shapes, proofs and renders, and the report of them.
 
@@ -349,7 +366,9 @@ def write_lesson_files(lesson_id: str, make_starter, export, prove, renders: dic
         if file.suffix != ".cs" and not (keep and file.suffix == ".webp"):
             file.unlink()
     if start_file:
-        common.save_starter(start_file, make_starter())
+        starter = make_starter()
+        color_solid_view()
+        common.save_starter(start_file, starter)
         kept = common.keep_if_same(start_file, old)
     build_file = assets / "build.json"
     export(build_file)
