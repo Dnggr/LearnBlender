@@ -5478,6 +5478,8 @@ def no_light(context, light: str) -> str:
     if obj.type != "LIGHT":
         return f'"{light}" is {_KINDS.get(obj.type, "a mesh" if obj.type == "MESH" else "another kind of object")}, not a light'
     if not _shines(context, obj):
+        if obj.hide_render and obj.visible_get(view_layer=context.view_layer):
+            return f'"{light}" is off in the render. Click the small camera on its line in the Outliner'
         return f'"{light}" is hidden, so it gives no light'
     return ""
 

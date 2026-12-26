@@ -40617,7 +40617,7 @@
         "active": "key",
         "render": {
           "file": "key_down.webp",
-          "label": "A pool of light on the floor at the left. The brazier is almost black"
+          "label": "Light on the floor at the left and a little on the brazier. The paper behind it is almost black"
         },
         "panel": {
           "tab": "Data",
@@ -40649,7 +40649,7 @@
       },
       {
         "id": "s9",
-        "text": "Turn the lamp to the brazier. In the Item tab, set:\n- Rotation: X 55, Y 0, Z -45\nOne side of the brazier is light now and one is black. That difference shows its shape. Press Numpad 0 to see the lamp itself. The line on it shows where it points. Press Numpad 0 again to go back.",
+        "text": "Turn the lamp to the brazier. In the Item tab, set:\n- Rotation: X 55, Y 0, Z -45\nOne side of the brazier is brighter now, and one stays black. That difference shows its shape. Press Numpad 0 to see the lamp itself. The line on it shows where it points. Press Numpad 0 again to go back.",
         "menu": "View > Sidebar > Item",
         "model": "key",
         "mode": "object",
@@ -40880,7 +40880,7 @@
       },
       {
         "id": "s18",
-        "text": "Now add some color. Click Key in the Outliner. In the Data tab, tick Temperature and set it to 4000. That is a warm light, like a lamp in a room. A lower number is more orange.",
+        "text": "Now add some color. Click Key in the Outliner. Can't see it? Roll the mouse wheel over the Outliner. In the Data tab, tick Temperature and set it to 4000. That is a warm light, like a lamp in a room. A lower number is more orange.",
         "menu": "Data tab > Light > Temperature",
         "model": "lit",
         "mode": "object",
@@ -41207,7 +41207,7 @@
       },
       {
         "problem": "F12 shows a black picture, but the viewport is fine.",
-        "fix": "A lamp can be off for renders only. In the Outliner, look for a small camera icon with a cross on the line of the lamp and click it. If there are no camera icons, open the funnel at the top right of the Outliner and click the camera there."
+        "fix": "A lamp can be off for renders only. In the Outliner, every line has a small camera at the right. If the camera of the lamp is only an outline, click it to fill it. If there are no cameras, click the small arrow to the right of the search field of the Outliner. Then click the camera at the top of that menu."
       }
     ],
     "exercise": "Now make it night. Go on in the same file, with the same three lamps and their names.\n- Key is the moon: it stands on the right side of the camera, and it is cold and blue.\n- Fill is a fire: it stands on the left, it is warm, and it is much weaker than the moon.\n- Rim stays behind the brazier.\nIf the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
@@ -41265,7 +41265,7 @@
         "label": "The key light points at the brazier",
         "light": "Key",
         "on": "Brazier",
-        "hint": "Click Key in the Outliner. In the Item tab, set Rotation X to 55, Y to 0 and Z to 45. Or press Shift + T with the mouse over the brazier and click it."
+        "hint": "Click Key in the Outliner. In the Item tab, set Rotation X to 55, Y to 0 and Z to 45. Or put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click."
       },
       {
         "rule": "light_bright",
@@ -41315,7 +41315,7 @@
         "label": "The fill light points at the brazier",
         "light": "Fill",
         "on": "Brazier",
-        "hint": "Click Fill in the Outliner. In the Item tab, set Rotation X to 75, Y to 0 and Z to -50. Or press Shift + T with the mouse over the brazier and click it."
+        "hint": "Click Fill in the Outliner. In the Item tab, set Rotation X to 75, Y to 0 and Z to -50. Or put the mouse beside the brazier, press Shift + T, move the mouse onto the brazier and click."
       },
       {
         "rule": "light_weaker",

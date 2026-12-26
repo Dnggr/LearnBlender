@@ -190,7 +190,7 @@ def prove_checks(lesson):
     bad("a fill without its name", "There is a light named Fill", "The fill light stands", "The fill light points", "The fill light is much", "The fill light is warm", "No other light")
     night()
     bpy.data.objects["Rim"].hide_render = True
-    bad("a rim that does not render", "There is a light named Rim", "The rim light stands", "The rim light points", "The rim light is strong", silent='"Rim" is hidden')
+    bad("a rim that does not render", "There is a light named Rim", "The rim light stands", "The rim light points", "The rim light is strong", silent='"Rim" is off in the render')
     return proofs
 
 
