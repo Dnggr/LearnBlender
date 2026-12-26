@@ -252,7 +252,7 @@
       "id": "s18",
       "text": "Click a bone first. Then hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Turn on Auto Normalize and the X beside the butterfly. Hold Alt and click Head, and paint the whole face red. Then hold Alt and click Foot.L, and paint the boot red up to the ankle. Stuck? Lesson 6-03.",
       "key": "Ctrl + Tab",
-      "model": "painted",
+      "model": "red",
       "mode": "weight",
       "select": ["foot_l", "foot_l_tip"],
       "view": "right",
@@ -405,7 +405,7 @@
       "id": "body",
       "label": "Order of work",
       "at": [0.0475, -0.115, 1.2575],
-      "models": ["body", "one", "hips", "middle", "spine", "arm", "thigh", "left", "foot_handle", "pole", "handles", "both", "painted", "red", "tracked", "look", "sword", "armed"],
+      "models": ["body", "one", "hips", "middle", "spine", "arm", "thigh", "left", "foot_handle", "pole", "handles", "both", "red", "tracked", "look", "sword", "armed"],
       "faces": ["shirt"],
       "make": [
         {
@@ -466,7 +466,7 @@
       "id": "boot",
       "label": "Boot",
       "at": [0.0846, -0.2086, 0.097],
-      "models": ["both", "painted", "red", "tracked", "look", "sword", "armed"],
+      "models": ["both", "red", "tracked", "look", "sword", "armed"],
       "faces": ["leather"],
       "how": "The most common mistake in student rigs is at the feet: the sole bends when the ankle turns. Test each boot with R, X, 30 before you say that the weights are ready.",
       "step": "s18"

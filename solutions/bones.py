@@ -220,11 +220,11 @@ class Walk:
         else:
             self._compare(step, "select", self._bones(armature), sorted(step.get("select", [])))
         if mode == "weight":
-            # Weight Paint colors the body for the active group of points.
+            # Weight Paint colors the body for the active group of points. build.json has two decimals of a weight.
             body, shown = bpy.context.object, self.colors[step["model"]]
             self._compare(step, "bone of the colors", body.vertex_groups.active.name, self.weights[step["model"]])
             seen = rigging._weights(body, body.vertex_groups.active.name)
-            self._compare(step, "colors", [point for point in range(len(body.data.vertices)) if abs(seen.get(point, 0) - shown.get(point, 0)) > 0.001], [])
+            self._compare(step, "colors", [point for point in range(len(body.data.vertices)) if abs(seen.get(point, 0) - shown.get(point, 0)) > 0.01], [])
         panels.assert_panel(step, f"step {step['id']}")
         editing = mode == "edit"
         if editing:

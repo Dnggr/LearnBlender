@@ -63,7 +63,6 @@ STAGES = {
     "pole": bones_only(rigging.LEFT_AND_MIDDLE, ["Foot IK.L", "Knee Pole.L"]),
     "handles": made(both=False, bound=False, look=False, armed=False),
     "both": made(look=False, armed=False, stiff=False, clean=False),
-    "painted": made(look=False, armed=False, clean=False),
     "red": made(look=False, armed=False),
     "tracked": made(armed=False),
     "look": made(armed=False, moves=ASIDE),
@@ -76,7 +75,7 @@ STAGES = {
     "stance": made(moves=GUARD, turns=[*BODY, *SWORD_ARM, *SHIELD_ARM]),
     "own": lambda: rigging.complete(plan=fighter.BRUTE, **rigging.LUNGE),
 }
-WEIGHTS = {"painted": "Foot.L", "red": "Foot.L"}
+WEIGHTS = {"red": "Foot.L"}
 
 
 def export(path):

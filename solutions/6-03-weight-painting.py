@@ -21,14 +21,6 @@ BOOTS, FACE = rigging.BOOTS, rigging.FACE
 TOE_UP = ("Foot.L", "X", -35)
 
 
-def most_four():
-    """Weights > Limit Total alone. After it some points have less than 1 in all."""
-    facts.click(bpy.data.objects["Fighter"])
-    bpy.ops.object.mode_set(mode="WEIGHT_PAINT")
-    bpy.ops.object.vertex_group_limit_total(limit=4)
-    bpy.ops.object.mode_set(mode="OBJECT")
-
-
 def scene(boots=(), face=False, clean=False):
     body = rigging.add_body()
     rig = rigging.add_rig()
@@ -37,9 +29,7 @@ def scene(boots=(), face=False, clean=False):
         rigging.paint(body, name, *BOOTS[name])
     if face:
         rigging.paint(body, "Head", *FACE)
-    if clean == "limited":
-        most_four()
-    elif clean:
+    if clean:
         rigging.clean_weights(body, rig)
     return rig
 
@@ -61,11 +51,10 @@ STAGES = {
     "red": lambda: scene(boots=tuple(BOOTS)),
     "stiff": lambda: turned([TOE_UP], boots=tuple(BOOTS)),
     "shin": lambda: scene(boots=tuple(BOOTS)),
-    "limited": lambda: scene(boots=tuple(BOOTS), clean="limited"),
     "knee": lambda: scene(**DONE),
     "own": lambda: turned([("Flame", "X", 35), ("Head", "Z", 25), TOE_UP, ("Upper Leg.L", "X", -25)], face=True, **DONE),
 }
-WEIGHTS = {"blue": "Foot.R", "map": "Foot.L", "red": "Foot.L", "stiff": "Foot.L", "shin": "Lower Leg.L", "limited": "Lower Leg.L", "knee": "Lower Leg.L"}
+WEIGHTS = {"blue": "Foot.R", "map": "Foot.L", "red": "Foot.L", "stiff": "Foot.L", "shin": "Lower Leg.L", "knee": "Lower Leg.L"}
 
 
 def export(path):
