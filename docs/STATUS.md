@@ -128,7 +128,6 @@ Extension:
 
 Lesson screen and viewer:
 
-- [ ] A tapped red crate looks pink while its part is open
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
 - [ ] The viewer can go close for a step (`closeup`) but not pan, so 1-01 teaches panning in text only; it has no picture of the Outliner (1-04)
 - [ ] 2-08: ticking Merge and applying the modifier show no change in the picture

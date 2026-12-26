@@ -220,7 +220,8 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
       ${pictures ? "precision highp sampler2DArray;" : ""}
       const vec3 LIGHT = vec3(-0.447, 0.745, 0.496);
       const vec3 GREY = vec3(158.0, 160.0, 172.0) / 255.0;
-      const float MARK = 0.45;
+      const float MARK_LIGHT = 1.5;
+      const float MARK_WHITE = 0.25;
       uniform float opacity;
       uniform float mark;
       uniform vec3 pick;
@@ -253,7 +254,10 @@ export const faceMaterial = (painted = false, pictures: THREE.DataArrayTexture |
         // Face Orientation lays this red over the backs of faces: face_back in the theme of Blender.
         lit = mix(lit, vec3(1.0, 0.0, 0.0), 0.702 * vInward);
         // With mark, the faces that stand out are lighter and not orange: see marksParts in lib/objects.ts.
-        gl_FragColor = vec4(mix(lit, mix(pick, vec3(1.0), mark), mix(0.6, MARK, mark) * vSelected), opacity);
+        // First more of the same color, then a little white. With white alone, red turns pink.
+        float most = max(max(lit.r, lit.g), max(lit.b, 0.001));
+        vec3 lighter = mix(lit * min(MARK_LIGHT, 1.0 / most), vec3(1.0), MARK_WHITE);
+        gl_FragColor = vec4(mix(lit, mix(mix(lit, pick, 0.6), lighter, mark), vSelected), opacity);
       }`,
   });
   if (pictures) material.addEventListener("dispose", () => pictures.dispose());

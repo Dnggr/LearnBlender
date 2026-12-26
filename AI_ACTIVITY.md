@@ -607,5 +607,6 @@ Tested:
 - After "Load starter file" Blender has everything selected. The first picture of a lesson now shows that in levels 3, 6 and 7 too.
 - Where a step says "Press A", all bones are blue (6-02, 7-05 to 7-08). After Symmetrize the new right side is selected (6-07), as in 6-01.
 - Every step of all 54 lessons was compared with its picture in a browser.
+- A tapped part gets lighter in its own color. A red crate looked pink before.
 - The exercise of 3-01 asks for two browns, but any two colors passed. Now the Color Ramp must have two browns. A bright orange no longer counts as wood, in 3-01 and in 3-02.
 - The scripts of the fighter and the heads now give the same file each time they run. Before, points and faces had another order each time. Because of that, some poses in level 6 moved by up to 2 cm.
