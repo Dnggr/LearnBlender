@@ -167,7 +167,7 @@
     },
     {
       "id": "s12",
-      "text": "On the same node, click the field beside Color Space and choose Non-Color. This picture will hold directions and not colors, so Blender must take its numbers as they are. Do this before you bake. If you change it later, Blender throws the unsaved picture away.",
+      "text": "On the same node, click the field beside Color Space and choose Non-Color. This picture will hold directions and not colors, so Blender must take its numbers as they are. Do this before you bake. After that, the field is gray until the picture is saved.",
       "menu": "Image Texture > Color Space > Non-Color",
       "model": "iron",
       "mode": "object",

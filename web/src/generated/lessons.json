@@ -34751,7 +34751,7 @@
       },
       {
         "id": "s12",
-        "text": "On the same node, click the field beside Color Space and choose Non-Color. This picture will hold directions and not colors, so Blender must take its numbers as they are. Do this before you bake. If you change it later, Blender throws the unsaved picture away.",
+        "text": "On the same node, click the field beside Color Space and choose Non-Color. This picture will hold directions and not colors, so Blender must take its numbers as they are. Do this before you bake. After that, the field is gray until the picture is saved.",
         "menu": "Image Texture > Color Space > Non-Color",
         "model": "iron",
         "mode": "object",
@@ -79325,10 +79325,10 @@
     "order": 3,
     "title": "Unwrap a whole fighter",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/editing.html",
-    "why": "A crate has six flat sides. A fighter has a face, arms and legs, and all of them must fit into one picture. Where you cut him decides how easy he is to paint and whether players see the cuts. Good cuts hide under the arms, along the sides and where the clothes end.",
+    "why": "A crate has six flat sides. A fighter has a face, arms and legs, and all of them must fit into one picture. Where you cut it decides how easy it is to paint and whether players see the cuts. Good cuts hide under the arms, along the sides and where the clothes end.",
     "goal": {
       "model": "packed",
-      "caption": "The fighter with his seams, and the map of his body: front and back of shirt and head, both arms and the trousers.",
+      "caption": "The fighter with its seams, and the map of its body: front and back of shirt and head, both arms and the trousers.",
       "uv": {
         "map": "tidy"
       }
@@ -79336,7 +79336,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, click the gray cube and press Delete. It would stand in the way. The picture here already shows the fighter. You load him in step 2.",
+        "text": "In a new file, click the gray cube and press Delete. It would stand in the way. The picture here already shows the fighter. You load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "whole",
@@ -79344,7 +79344,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. This is the fighter of level 5, both halves in one mesh. He has six plain colors and no UV map yet. Without a map you can't paint him.",
+        "text": "Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. This is the fighter of level 5, both halves in one mesh. It has six plain colors and no UV map yet. Without a map you can't paint it.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "whole",
@@ -79352,7 +79352,7 @@
       },
       {
         "id": "s3",
-        "text": "Click UV Editing in the row of names at the very top of the window. The left half is the UV Editor, and it is empty. The right half is a 3D viewport. Blender goes into Edit Mode for you. He looks small, but you go closer soon.",
+        "text": "Click UV Editing in the row of names at the very top of the window. The left half is the UV Editor, and it is empty. The right half is a 3D viewport. Blender goes into Edit Mode for you. The fighter looks small, but you go closer soon.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "whole",
         "mode": "edit",
@@ -79436,7 +79436,7 @@
       },
       {
         "id": "s6",
-        "text": "Press 2 for edge select. Then bring him close: press A, then the period key on the numpad, then Alt + A so that nothing is selected.\nNo numpad? Choose View > Frame Selected in place of the period key.",
+        "text": "Press 2 for edge select. Then bring the fighter close: press A, then the period key on the numpad, then Alt + A so that nothing is selected.\nNo numpad? Choose View > Frame Selected in place of the period key.",
         "key": "2, A, Numpad ., Alt + A",
         "menu": "View > Frame Selected",
         "model": "body",
@@ -79447,7 +79447,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Numpad 3 to look from his side. No numpad? Choose View > Viewpoint > Right.\nPut the mouse on his head and turn the wheel three notches away from you.",
+        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right.\nPut the mouse on the head and turn the wheel three notches away from you.",
         "key": "Numpad 3, Mouse Wheel",
         "menu": "View > Viewpoint > Right",
         "model": "body",
@@ -79463,7 +79463,7 @@
       },
       {
         "id": "s8",
-        "text": "Hold Alt and click the upright line in the middle of the side of his face. The whole line gets selected. It goes up over his head, down the other side, and along both shoulders and arms to the wrists. That cut parts his front from his back.",
+        "text": "Hold Alt and click the upright line in the middle of the side of the face. The whole line gets selected. It goes up over the head, down the other side, and along both shoulders and arms to the wrists. That cut parts the front from the back.",
         "key": "Alt + Left Click",
         "menu": "Select > Select Loops > Edge Loops",
         "model": "body",
@@ -79481,7 +79481,7 @@
       },
       {
         "id": "s9",
-        "text": "Hold Shift and Alt and click the line where his neck meets his chin. Shift keeps the first line. The ring round the neck lies in the shadow of the chin, so nobody sees the cut.\nWrong line? The same click on it takes it away again.",
+        "text": "Hold Shift and Alt and click the line where the neck meets the chin. Shift keeps the first line. The ring round the neck lies in the shadow of the chin, so nobody sees the cut.\nWrong line? The same click on it takes it away again.",
         "key": "Shift + Alt + Left Click",
         "menu": "Select > Select Loops > Edge Loops",
         "model": "body",
@@ -79500,7 +79500,7 @@
       },
       {
         "id": "s10",
-        "text": "Turn the wheel three notches toward you. Hold Shift and Alt and click the upright line in the middle of his leg. It runs from the ankle up the outside of the leg and the side of the body, and under the arm to the wrist.",
+        "text": "Turn the wheel three notches toward you. Hold Shift and Alt and click the upright line in the middle of the leg. It runs from the ankle up the outside of the leg and the side of the body, and under the arm to the wrist.",
         "key": "Shift + Alt + Left Click",
         "menu": "Select > Select Loops > Edge Loops",
         "model": "body",
@@ -79516,7 +79516,7 @@
       },
       {
         "id": "s11",
-        "text": "Press Ctrl + Numpad 3 to look from his other side. No numpad? Choose View > Viewpoint > Left.\nHold Shift and Alt and click the same line on this leg.",
+        "text": "Press Ctrl + Numpad 3 to look from the other side. No numpad? Choose View > Viewpoint > Left.\nHold Shift and Alt and click the same line on this leg.",
         "key": "Ctrl + Numpad 3, Shift + Alt + Left Click",
         "menu": "View > Viewpoint > Left",
         "model": "body",
@@ -79533,7 +79533,7 @@
       },
       {
         "id": "s12",
-        "text": "Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\nHold Shift and Alt and click the lower edge of his shirt, left of the middle. Then click it right of the middle too. Click between two upright lines, or you get one of those.",
+        "text": "Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\nHold Shift and Alt and click the lower edge of the shirt, left of the middle. Then click it right of the middle too. Click between two upright lines, or you get one of those.",
         "key": "Numpad 1, Shift + Alt + Left Click",
         "menu": "View > Viewpoint > Front",
         "model": "body",
@@ -79570,7 +79570,7 @@
       },
       {
         "id": "s14",
-        "text": "Press Ctrl + E and choose Mark Seam. All the lines are seams now. A seam is red as soon as nothing covers it with orange. Look at him: the cuts run along his sides, under his arms, in the shadow of the chin and where the cloth ends. Nobody looks there long.",
+        "text": "Press Ctrl + E and choose Mark Seam. All the lines are seams now. You see them in red as soon as they are no longer selected. Look at the fighter: the cuts run along the sides, under the arms, in the shadow of the chin and where the cloth ends. Nobody looks there long.",
         "key": "Ctrl + E",
         "menu": "Edge > Mark Seam",
         "model": "body_marked",
@@ -79638,7 +79638,7 @@
       },
       {
         "id": "s18",
-        "text": "Move the mouse over the left half and press Home to see the whole square. Find his eyes. Around them is the front of his head. Each piece is large and simple, so you know what you paint. That is worth more than a map without any stretch.",
+        "text": "Move the mouse over the left half and press Home to see the whole square. Find the eyes. Around them is the front of the head. Each piece is large and simple, so you know what you paint. That is worth more than a map without any stretch.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "body_flat",
@@ -79696,7 +79696,7 @@
       },
       {
         "id": "s21",
-        "text": "Move the mouse over the right half and press Alt + H. Gloves and boots are back, and selected. On the map they are only a point in the lower left corner, because they were hidden when you unwrapped.",
+        "text": "Move the mouse over the right half and press Alt + H. Gloves and boots are back, and selected. On the map they are only a point in the lower left corner, under the red and white ring, because they were hidden when you unwrapped.",
         "key": "Alt + H",
         "menu": "Mesh > Show/Hide > Reveal Hidden",
         "model": "packed",
@@ -79782,7 +79782,7 @@
             "uv": {}
           },
           {
-            "text": "Press Numpad 3. Hold Alt and click the upright line on the side of his face.",
+            "text": "Press Numpad 3. Hold Alt and click the upright line on the side of the face.",
             "keys": [
               "Numpad 3",
               "Alt + Click"
@@ -79802,7 +79802,7 @@
             "main": true
           }
         ],
-        "how": "This line parts the front from the back, like the seam at the side of a real shirt. In a fighting game you see him from the side, so it does show a little there. On the hair a cut disappears between the strands.",
+        "how": "This line parts the front from the back, like the seam at the side of a real shirt. In a fighting game you see the fighter from the side, so it does show a little there. On the hair a cut disappears between the strands.",
         "key": "Alt + Left Click",
         "menu": "Select > Select Loops > Edge Loops",
         "step": "s8"
@@ -80053,6 +80053,10 @@
         "fix": "You pressed H in vertex or edge select. Then neighbors go away too. Press Alt + H, press 3, press Alt + A, click Select in the Material tab again and press H."
       },
       {
+        "problem": "The line on a boot runs on up the leg and over the shirt.",
+        "fix": "It follows everything that shows. Show only the leather first, then the line ends at the ankle. Is the long line a seam already? Alt-click it, press Ctrl + E and choose Clear Seam. Then mark the boot again."
+      },
+      {
         "problem": "The map did not change after a new seam.",
         "fix": "A seam is only a mark. Press A, then U, and choose Unwrap Angle Based again. After that, pack again too."
       },
@@ -80065,7 +80069,7 @@
         "fix": "The gloves were unwrapped alone and got the whole square for themselves. Select everything with A over the right half. Then choose UV > Average Islands Scale and after it UV > Pack Islands in the left half."
       }
     ],
-    "exercise": "Now unwrap the gloves and the boots, without step-by-step help. Go on with the same fighter. The rings at wrists and ankles are seams already.\n- Show only the leather: do the same as in step 4, and press Shift + H in place of H.\n- Think where each glove and each boot must be cut so that it lies flat. Two halves are fine.\n- In the end, all of the fighter is on one map, gloves and boots too. All pieces have the same density, with a gap between them.\nA left and a right part may share one place if they fit exactly. The head may be up to one and a half times larger than the rest.",
+    "exercise": "Now unwrap the gloves and the boots, without step-by-step help. Go on with the same fighter. The rings at wrists and ankles are seams already.\n- Show only the leather. Press 3, then Alt + A, because everything is selected now. Click Leather and Select as in step 4. Then press Shift + H in place of H, and 2 for edge select.\n- Think where each glove and each boot must be cut so that it lies flat. Two halves are fine.\n- In the end, all of the fighter is on one map, gloves and boots too. All pieces have the same density, with a gap between them.\nA left and a right part may share one place if they fit exactly. The head may be up to one and a half times larger than the rest.",
     "exerciseModel": "leather",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -80075,7 +80079,7 @@
         "label": "An object named Fighter exists",
         "name": "Fighter",
         "mesh": true,
-        "hint": "In Object Mode, click your fighter, press F2, type Fighter with a capital F and press Enter. If he is gone, load the starter file again."
+        "hint": "In Object Mode, click your fighter, press F2, type Fighter with a capital F and press Enter. If it is gone, load the starter file again."
       },
       {
         "rule": "corners_in_place",
@@ -80292,20 +80296,20 @@
         "label": "Every face has room on the map",
         "name": "Fighter",
         "at_least": 0.35,
-        "hint": "Gloves and boots need a seam all the way round first. Then unwrap everything together. If the whole map is small, Pack Islands makes it larger. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+        "hint": "Gloves and boots need a seam all the way round first. Press 2, show only the leather as in Your turn, and mark the lines. Then unwrap everything together. If the whole map is small, Pack Islands makes it larger. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
       },
       {
         "rule": "uv_stretch",
         "label": "Nothing is stretched much",
         "name": "Fighter",
         "at_most": 2.4,
-        "hint": "A cut is missing there. A glove needs a line all the way round between palm and back of the hand. A boot needs a line from the ankle over the toes and under the sole to the heel. Mark it. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+        "hint": "A cut is missing there. A glove needs a line all the way round between palm and back of the hand. A boot needs a line from the ankle over the toes and under the sole to the heel. Press 2, show only the leather as in Your turn, and mark it. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
       },
       {
         "rule": "uv_shared_only_by_twins",
         "label": "No faces share a place by mistake",
         "name": "Fighter",
-        "hint": "Pieces lie on each other. That is only fine for a left and a right part that fit exactly. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+        "hint": "Pieces lie on each other. That is only fine for a left and a right part that fit exactly. Press Show me. One piece folded onto itself has a seam missing or a seam too many. For one too many, press 2, Alt-click that line, press Ctrl + E and choose Clear Seam. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
       },
       {
         "rule": "uv_even_density",
@@ -80398,7 +80402,7 @@
       },
       {
         "id": "s2",
-        "text": "Press Ctrl + S. Make a new folder for this model and save the file there as brazier.blend. All files for Unity go into the same folder: one model and four pictures.",
+        "text": "Press Ctrl + S. At the top of the window, click the folder icon with the plus. Type brazier and press Enter. Double-click the new folder to go into it. Click the name at the bottom, type brazier.blend, press Enter and click Save Blender File. All files for Unity go into this folder: one model and four pictures.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "look",
@@ -80574,7 +80578,7 @@
       },
       {
         "id": "s5",
-        "text": "In the Properties editor on the right, open the Render tab. Set Render Engine to Cycles, because only Cycles can bake. Open Sampling, then Render, and set Max Samples to 16. Stuck? Lesson 3-06.",
+        "text": "In the Properties editor on the right, open the Render tab. Set Render Engine to Cycles, because only Cycles can bake. Under Sampling > Render, set Max Samples to 16. There is another Max Samples above it, under Viewport. That is not the one. Stuck? Lesson 3-06.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "look",
         "mode": "object",
@@ -80771,172 +80775,10 @@
         ]
       },
       {
-        "id": "s6",
-        "text": "Move the mouse back over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the node to empty space on the left of Rusty iron, where no wire runs, and click. Do not connect it to anything.",
+        "id": "s7",
+        "text": "Move the mouse back over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Click empty space left of Rusty iron, and do not connect the node. Press New on it, type brazier_color, press Enter and press New Image. Every picture gets the name of its model and a word for what is in it.",
         "key": "Shift + A",
         "menu": "Add > Texture > Image Texture",
-        "model": "look",
-        "mode": "object",
-        "select": [
-          "brazier"
-        ],
-        "active": "brazier",
-        "nodes": {
-          "nodes": [
-            {
-              "name": "Image Texture",
-              "at": [
-                0,
-                60
-              ],
-              "rows": [
-                {
-                  "name": "Color",
-                  "side": "out",
-                  "type": "color"
-                }
-              ],
-              "selected": true,
-              "more": true
-            },
-            {
-              "name": "Group",
-              "title": "Rusty iron",
-              "at": [
-                190,
-                0
-              ],
-              "rows": [
-                {
-                  "name": "Color",
-                  "side": "out",
-                  "type": "color"
-                },
-                {
-                  "name": "Metallic",
-                  "side": "out",
-                  "type": "value"
-                },
-                {
-                  "name": "Roughness",
-                  "side": "out",
-                  "type": "value"
-                },
-                {
-                  "name": "Normal",
-                  "side": "out",
-                  "type": "vector"
-                },
-                {
-                  "name": "Glow",
-                  "side": "out",
-                  "type": "color"
-                }
-              ]
-            },
-            {
-              "name": "Principled BSDF",
-              "at": [
-                400,
-                130
-              ],
-              "rows": [
-                {
-                  "name": "BSDF",
-                  "side": "out",
-                  "type": "shader"
-                },
-                {
-                  "name": "Base Color",
-                  "side": "in",
-                  "type": "color"
-                },
-                {
-                  "name": "Metallic",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Roughness",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Normal",
-                  "side": "in",
-                  "type": "vector"
-                },
-                {
-                  "name": "Emission Color",
-                  "side": "in",
-                  "type": "color"
-                }
-              ],
-              "more": true
-            },
-            {
-              "name": "Material Output",
-              "at": [
-                610,
-                0
-              ],
-              "rows": [
-                {
-                  "name": "Surface",
-                  "side": "in",
-                  "type": "shader"
-                }
-              ],
-              "more": true
-            }
-          ],
-          "wires": [
-            [
-              "Group",
-              "Color",
-              "Principled BSDF",
-              "Base Color"
-            ],
-            [
-              "Group",
-              "Glow",
-              "Principled BSDF",
-              "Emission Color"
-            ],
-            [
-              "Group",
-              "Metallic",
-              "Principled BSDF",
-              "Metallic"
-            ],
-            [
-              "Group",
-              "Normal",
-              "Principled BSDF",
-              "Normal"
-            ],
-            [
-              "Group",
-              "Roughness",
-              "Principled BSDF",
-              "Roughness"
-            ],
-            [
-              "Principled BSDF",
-              "BSDF",
-              "Material Output",
-              "Surface"
-            ]
-          ]
-        },
-        "closeup": [
-          "brazier"
-        ]
-      },
-      {
-        "id": "s7",
-        "text": "Press New on this node. Type brazier_color and press Enter. Then press New Image. Every picture of this lesson gets the name of its model and a word for what is in it. So you never mix them up in Unity.",
-        "menu": "Image Texture > New",
         "model": "look",
         "mode": "object",
         "select": [
@@ -81269,7 +81111,7 @@
       },
       {
         "id": "s9",
-        "text": "Click the title of the Image Texture node, so that it has the white outline. Blender bakes into that node. In the Render tab, open Bake. Leave Bake Type at Combined and press Bake. It takes some seconds.",
+        "text": "Click the title of the Image Texture node, so that it has the white outline. Blender bakes into that node. In the Render tab, scroll down and open Bake. Leave Bake Type at Combined and press the button Bake. It takes some seconds.",
         "menu": "Render tab > Bake > Bake",
         "model": "color",
         "mode": "object",
@@ -81626,7 +81468,7 @@
       },
       {
         "id": "s11",
-        "text": "The embers get a picture of their own, because they glow:\n- On the Image Texture node, click the icon with two sheets. Make a new image named brazier_glow.\n- Drag from Glow to Surface.\n- Click the title of the Image Texture node and press Bake.\n- Save it as brazier_glow.png.",
+        "text": "The embers glow, so they get a picture of their own:\n- On the Image Texture node, click the icon with two sheets. Make a new image named brazier_glow.\n- Drag from Glow to Surface. All but the embers turns black.\n- Click the title of the Image Texture node and press Bake.\n- Save it as brazier_glow.png.",
         "menu": "Render tab > Bake > Bake",
         "model": "glow",
         "mode": "object",
@@ -81963,7 +81805,7 @@
       },
       {
         "id": "s13",
-        "text": "Two more nodes can do that. Press Shift + A and choose Shader > Mix Shader. Put it into empty space on the right, below Material Output. Add Shader > Transparent BSDF too, and put it below Principled BSDF.",
+        "text": "Two more nodes can do that.\n- Put the mouse below Material Output and press Shift + A. Type mix shader and click Mix Shader in the list. Click again to put the node there.\n- Add Transparent BSDF in the same way, to the left of Mix Shader.",
         "key": "Shift + A",
         "menu": "Add > Shader > Mix Shader",
         "model": "glow",
@@ -82414,239 +82256,9 @@
         ]
       },
       {
-        "id": "s15",
-        "text": "On the Image Texture node, click the two sheets again. Type brazier_metal and press Enter. Tick 32-bit Float, then press New Image. Without that tick, Blender makes the metal darker wherever it is see-through, and Unity would get dull iron.",
-        "menu": "Image Texture > New Image",
-        "model": "metal",
-        "mode": "object",
-        "select": [
-          "brazier"
-        ],
-        "active": "brazier",
-        "nodes": {
-          "nodes": [
-            {
-              "name": "Image Texture",
-              "title": "brazier_metal",
-              "at": [
-                0,
-                60
-              ],
-              "rows": [
-                {
-                  "name": "Color",
-                  "side": "out",
-                  "type": "color"
-                }
-              ],
-              "selected": true,
-              "more": true
-            },
-            {
-              "name": "Group",
-              "title": "Rusty iron",
-              "at": [
-                190,
-                0
-              ],
-              "rows": [
-                {
-                  "name": "Color",
-                  "side": "out",
-                  "type": "color"
-                },
-                {
-                  "name": "Metallic",
-                  "side": "out",
-                  "type": "value"
-                },
-                {
-                  "name": "Roughness",
-                  "side": "out",
-                  "type": "value"
-                },
-                {
-                  "name": "Normal",
-                  "side": "out",
-                  "type": "vector"
-                },
-                {
-                  "name": "Glow",
-                  "side": "out",
-                  "type": "color"
-                }
-              ]
-            },
-            {
-              "name": "Principled BSDF",
-              "at": [
-                400,
-                130
-              ],
-              "rows": [
-                {
-                  "name": "BSDF",
-                  "side": "out",
-                  "type": "shader"
-                },
-                {
-                  "name": "Base Color",
-                  "side": "in",
-                  "type": "color"
-                },
-                {
-                  "name": "Metallic",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Roughness",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Normal",
-                  "side": "in",
-                  "type": "vector"
-                },
-                {
-                  "name": "Emission Color",
-                  "side": "in",
-                  "type": "color"
-                }
-              ],
-              "more": true
-            },
-            {
-              "name": "Transparent BSDF",
-              "at": [
-                400,
-                310
-              ],
-              "rows": [
-                {
-                  "name": "BSDF",
-                  "side": "out",
-                  "type": "shader"
-                },
-                {
-                  "name": "Color",
-                  "side": "in",
-                  "type": "color",
-                  "color": "#FFFFFF"
-                }
-              ]
-            },
-            {
-              "name": "Mix Shader",
-              "at": [
-                610,
-                190
-              ],
-              "rows": [
-                {
-                  "name": "Shader",
-                  "side": "out",
-                  "type": "shader"
-                },
-                {
-                  "name": "Factor",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Shader",
-                  "side": "in",
-                  "type": "shader"
-                },
-                {
-                  "name": "Shader ",
-                  "side": "in",
-                  "type": "shader"
-                }
-              ]
-            },
-            {
-              "name": "Material Output",
-              "at": [
-                810,
-                0
-              ],
-              "rows": [
-                {
-                  "name": "Surface",
-                  "side": "in",
-                  "type": "shader"
-                }
-              ],
-              "more": true
-            }
-          ],
-          "wires": [
-            [
-              "Group",
-              "Color",
-              "Principled BSDF",
-              "Base Color"
-            ],
-            [
-              "Group",
-              "Glow",
-              "Principled BSDF",
-              "Emission Color"
-            ],
-            [
-              "Group",
-              "Metallic",
-              "Principled BSDF",
-              "Metallic"
-            ],
-            [
-              "Group",
-              "Normal",
-              "Principled BSDF",
-              "Normal"
-            ],
-            [
-              "Group",
-              "Roughness",
-              "Principled BSDF",
-              "Roughness"
-            ],
-            [
-              "Group",
-              "Metallic",
-              "Mix Shader",
-              "Shader"
-            ],
-            [
-              "Group",
-              "Roughness",
-              "Mix Shader",
-              "Factor"
-            ],
-            [
-              "Transparent BSDF",
-              "BSDF",
-              "Mix Shader",
-              "Shader "
-            ],
-            [
-              "Mix Shader",
-              "Shader",
-              "Material Output",
-              "Surface"
-            ]
-          ]
-        },
-        "closeup": [
-          "brazier"
-        ]
-      },
-      {
         "id": "s16",
-        "text": "Beside Color Space on this node, choose Non-Color. This picture holds numbers and not colors. Then click the title of the node and press Bake.",
-        "menu": "Image Texture > Color Space > Non-Color",
+        "text": "On the Image Texture node, click the two sheets again. Type brazier_metal and press Enter.\n- Tick 32-bit Float and press New Image. Without the tick, Blender makes metal darker where it is see-through.\n- Set Color Space to Non-Color. This picture holds numbers and not colors.\n- Click the title of the node and press Bake.",
+        "menu": "Image Texture > New Image",
         "model": "metal",
         "mode": "object",
         "select": [
@@ -82901,7 +82513,7 @@
       },
       {
         "id": "s17",
-        "text": "Press Shift + Alt + S over the Image Editor. Before you save, look at the settings on the right side of the window. File Format must be PNG. For a picture with 32-bit Float, Blender may offer OpenEXR. Color must be RGBA, because the A is alpha. The name must be brazier_metal.png. Then click Save As Image.",
+        "text": "Move the mouse over the Image Editor and press Home. Press Shift + Alt + S. Before you save, look at the settings on the right side of the window. File Format must be PNG. Color must be RGBA, because the A is alpha: without it, Smoothness is lost. The name must be brazier_metal.png. Then click Save As Image.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "metal",
@@ -83135,242 +82747,8 @@
         ]
       },
       {
-        "id": "s18",
-        "text": "The last picture holds the small bumps. You know it from lesson 3-07. Drag from BSDF on Principled BSDF to Surface, and the rusty iron is back. Then make a new image named brazier_normal. The tick at 32-bit Float is still there, so take it away. Set Color Space to Non-Color.",
-        "menu": "Image Texture > New Image",
-        "model": "look",
-        "mode": "object",
-        "select": [
-          "brazier"
-        ],
-        "active": "brazier",
-        "nodes": {
-          "nodes": [
-            {
-              "name": "Image Texture",
-              "title": "brazier_normal",
-              "at": [
-                0,
-                60
-              ],
-              "rows": [
-                {
-                  "name": "Color",
-                  "side": "out",
-                  "type": "color"
-                },
-                {
-                  "name": "Color Space",
-                  "value": "Non-Color"
-                }
-              ],
-              "selected": true,
-              "more": true
-            },
-            {
-              "name": "Group",
-              "title": "Rusty iron",
-              "at": [
-                190,
-                0
-              ],
-              "rows": [
-                {
-                  "name": "Color",
-                  "side": "out",
-                  "type": "color"
-                },
-                {
-                  "name": "Metallic",
-                  "side": "out",
-                  "type": "value"
-                },
-                {
-                  "name": "Roughness",
-                  "side": "out",
-                  "type": "value"
-                },
-                {
-                  "name": "Normal",
-                  "side": "out",
-                  "type": "vector"
-                },
-                {
-                  "name": "Glow",
-                  "side": "out",
-                  "type": "color"
-                }
-              ]
-            },
-            {
-              "name": "Principled BSDF",
-              "at": [
-                400,
-                130
-              ],
-              "rows": [
-                {
-                  "name": "BSDF",
-                  "side": "out",
-                  "type": "shader"
-                },
-                {
-                  "name": "Base Color",
-                  "side": "in",
-                  "type": "color"
-                },
-                {
-                  "name": "Metallic",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Roughness",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Normal",
-                  "side": "in",
-                  "type": "vector"
-                },
-                {
-                  "name": "Emission Color",
-                  "side": "in",
-                  "type": "color"
-                }
-              ],
-              "more": true
-            },
-            {
-              "name": "Transparent BSDF",
-              "at": [
-                400,
-                310
-              ],
-              "rows": [
-                {
-                  "name": "BSDF",
-                  "side": "out",
-                  "type": "shader"
-                },
-                {
-                  "name": "Color",
-                  "side": "in",
-                  "type": "color",
-                  "color": "#FFFFFF"
-                }
-              ]
-            },
-            {
-              "name": "Mix Shader",
-              "at": [
-                610,
-                190
-              ],
-              "rows": [
-                {
-                  "name": "Shader",
-                  "side": "out",
-                  "type": "shader"
-                },
-                {
-                  "name": "Factor",
-                  "side": "in",
-                  "type": "value"
-                },
-                {
-                  "name": "Shader",
-                  "side": "in",
-                  "type": "shader"
-                },
-                {
-                  "name": "Shader ",
-                  "side": "in",
-                  "type": "shader"
-                }
-              ]
-            },
-            {
-              "name": "Material Output",
-              "at": [
-                810,
-                0
-              ],
-              "rows": [
-                {
-                  "name": "Surface",
-                  "side": "in",
-                  "type": "shader"
-                }
-              ],
-              "more": true
-            }
-          ],
-          "wires": [
-            [
-              "Group",
-              "Color",
-              "Principled BSDF",
-              "Base Color"
-            ],
-            [
-              "Group",
-              "Glow",
-              "Principled BSDF",
-              "Emission Color"
-            ],
-            [
-              "Group",
-              "Metallic",
-              "Principled BSDF",
-              "Metallic"
-            ],
-            [
-              "Group",
-              "Normal",
-              "Principled BSDF",
-              "Normal"
-            ],
-            [
-              "Group",
-              "Roughness",
-              "Principled BSDF",
-              "Roughness"
-            ],
-            [
-              "Group",
-              "Metallic",
-              "Mix Shader",
-              "Shader"
-            ],
-            [
-              "Group",
-              "Roughness",
-              "Mix Shader",
-              "Factor"
-            ],
-            [
-              "Transparent BSDF",
-              "BSDF",
-              "Mix Shader",
-              "Shader "
-            ],
-            [
-              "Principled BSDF",
-              "BSDF",
-              "Material Output",
-              "Surface"
-            ]
-          ]
-        },
-        "closeup": [
-          "brazier"
-        ]
-      },
-      {
         "id": "s19",
-        "text": "In the Render tab, set Bake Type to Normal. Click the title of the Image Texture node and press Bake. The picture is light blue, with fine grains where the rust is. Save it as brazier_normal.png.",
+        "text": "The last picture holds the small bumps.\n- Drag from BSDF on Principled BSDF to Surface.\n- Make a new image named brazier_normal. Take away the tick at 32-bit Float.\n- Set Color Space to Non-Color and Bake Type to Normal.\n- Click the title of the Image Texture node and press Bake.\n- Save it as brazier_normal.png.",
         "menu": "Render tab > Bake > Bake Type > Normal",
         "model": "look",
         "mode": "object",
@@ -83750,8 +83128,8 @@
         ]
       },
       {
-        "id": "s23",
-        "text": "Right-click in the folder and choose Create > Material. Name it Brazier. In the Inspector, drag each picture onto the small square beside its name:\n- brazier_color: Base Map.\n- brazier_metal: Metallic Map.\n- brazier_normal: Normal Map.",
+        "id": "s24",
+        "text": "Right-click in the folder and choose Create > Material. In some versions it is under Create > Rendering. Name it Brazier. In the Inspector, drag each picture onto the small square beside its name:\n- brazier_color: Base Map.\n- brazier_metal: Metallic Map.\n- brazier_normal: Normal Map.\nDrag the slider Smoothness to 1. Unity multiplies the alpha of your picture by it. Source must say Metallic Alpha.",
         "model": "unity",
         "mode": "unity",
         "panel": {
@@ -83772,7 +83150,14 @@
               "point": true
             },
             {
-              "more": true
+              "label": "Smoothness",
+              "number": "1",
+              "point": true
+            },
+            {
+              "label": "Source",
+              "menu": "Metallic Alpha",
+              "point": true
             },
             {
               "label": "Normal Map",
@@ -83789,46 +83174,8 @@
         ]
       },
       {
-        "id": "s24",
-        "text": "Below Metallic Map, drag the slider Smoothness to 1. Unity multiplies the alpha of your picture by this number. At 0.5, the iron would be only half as smooth. Source must say Metallic Alpha.",
-        "model": "unity",
-        "mode": "unity",
-        "panel": {
-          "tab": "Inspector",
-          "of": "Brazier",
-          "rows": [
-            {
-              "header": "Surface Inputs"
-            },
-            {
-              "more": true
-            },
-            {
-              "label": "Metallic Map",
-              "object": "brazier_metal"
-            },
-            {
-              "label": "Smoothness",
-              "number": "1",
-              "point": true
-            },
-            {
-              "label": "Source",
-              "menu": "Metallic Alpha",
-              "point": true
-            },
-            {
-              "more": true
-            }
-          ]
-        },
-        "closeup": [
-          "brazier"
-        ]
-      },
-      {
         "id": "s25",
-        "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window, and the material Brazier onto the brazier in the Scene window. The embers glow, and the iron shines.",
+        "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window and set its Position X to -2. Drag the material Brazier onto it in the Scene window. The embers glow, and the iron shines.",
         "model": "unity",
         "mode": "unity",
         "panel": {
@@ -84017,7 +83364,7 @@
       }
     ],
     "exerciseModel": "own",
-    "exercise": "Make the pictures for the crate. It stands in the same file, and its node is called Old crate.\n- It glows nowhere, so it needs only three pictures: crate_color.png, crate_metal.png and crate_normal.png.\n- Each is 1024 x 1024, and all are in the folder of your .blend.\n- Metallic is in the colors of crate_metal.png, and Smoothness is in its alpha.\n- Export only the crate as crate.fbx into the same folder.\nPress Check my work: the extension opens your pictures and looks at the wood and at the iron. Then build the material in Unity and go through the list below.",
+    "exercise": "Make the pictures for the crate. It stands in the same file, and its node is called Old crate.\n- It glows nowhere, so it needs only three pictures: crate_color.png, crate_metal.png and crate_normal.png.\n- Each is 1024 x 1024, and all are in the folder of your .blend.\n- Metallic is in the colors of crate_metal.png, and Smoothness is in its alpha.\n- Export only the crate as crate.fbx into the same folder. Blender offers the name brazier.fbx, so type the new one.\nPress Check my work: the extension opens your pictures and looks at the wood and at the iron. Then build the material in Unity and go through the list below.",
     "exerciseRender": {
       "file": "own.webp",
       "label": "The three pictures of the crate: its colors, its metal and its bumps in light blue"
@@ -84032,12 +83379,16 @@
         "fix": "Bake Type was Diffuse, and metal has no diffuse color. Put Color into Surface and bake with Combined."
       },
       {
-        "problem": "Save As makes an .exr file.",
-        "fix": "The picture has 32-bit Float. In the window of Save As, set File Format to PNG. The name changes by itself. If you see no settings on the right side, press N."
+        "problem": "Save As offers a name such as crate_metal.001.png.",
+        "fix": "You made a second image with the same name, and Blender put a number behind it. Click the name at the bottom of the window, type crate_metal.png and press Enter. Then click Overwrite, so that the new picture takes the place of the old one."
       },
       {
-        "problem": "You changed Color Space after the bake, and the picture is empty.",
-        "fix": "Blender throws a picture away that was not saved. Leave Color Space at Non-Color, and bake again."
+        "problem": "Color Space is gray, and you can't change it.",
+        "fix": "The picture is baked and not saved yet. Click the two sheets on the node and make a new image. Set Color Space to Non-Color first, and then bake again."
+      },
+      {
+        "problem": "You added a node, and it is nowhere to be seen.",
+        "fix": "You chose it from the long list under Shader. That list goes past the edge of the editor, and then the node hangs far below the mouse. Click, press Home over the Shader Editor, and drag the node by its title to its place."
       },
       {
         "problem": "The iron in Unity is dull, or everything shines.",
@@ -84051,6 +83402,7 @@
     "checks": [
       {
         "rule": "picture_colors",
+        "least": 1024,
         "label": "crate_color.png has the plain colors of the crate",
         "file": "crate_color.png",
         "name": "Crate",
@@ -84136,10 +83488,11 @@
             ]
           }
         },
-        "hint": "Drag from Color on Old crate to Surface. Click the title of the Image Texture node, set Bake Type to Combined and press Bake. Save the picture as crate_color.png beside your .blend."
+        "hint": "Drag from Color on Old crate to Surface. On the Image Texture node, click the small picture and choose crate_color. Click the title of the node, set Bake Type to Combined and press Bake. Save the picture as crate_color.png beside your .blend."
       },
       {
         "rule": "picture_packed",
+        "least": 1024,
         "label": "crate_metal.png has Metallic in its colors and Smoothness in its alpha",
         "file": "crate_metal.png",
         "name": "Crate",
@@ -84222,14 +83575,15 @@
             "smoothness": 0.7
           }
         },
-        "hint": "Do steps 13 to 17 with the crate: Metallic into the upper Shader of Mix Shader, Transparent BSDF into the lower one, Roughness into Factor. Make the image with 32-bit Float, and save it as a PNG with RGBA."
+        "hint": "Do steps 12 to 15 with the crate: Metallic into the upper Shader of Mix Shader, Transparent BSDF into the lower one, Roughness into Factor. Make a new image with 32-bit Float. Save it as a PNG with RGBA, under the name crate_metal.png without a number."
       },
       {
         "rule": "picture_normals",
+        "least": 1024,
         "label": "crate_normal.png is the normal map of the crate",
         "file": "crate_normal.png",
         "name": "Crate",
-        "hint": "Drag from BSDF on Principled BSDF to Surface. Make a new image, set its Color Space to Non-Color, set Bake Type to Normal and press Bake. Save it as crate_normal.png."
+        "hint": "Drag from BSDF on Principled BSDF to Surface. Make a new image and set its Color Space to Non-Color. Click the title of the node, set Bake Type to Normal and press Bake. Save it as crate_normal.png, without a number in the name."
       },
       {
         "rule": "file_beside",

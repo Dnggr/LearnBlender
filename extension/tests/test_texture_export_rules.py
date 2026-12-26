@@ -1,5 +1,6 @@
 """Tests of the rules about pictures for a game engine."""
 
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -79,6 +80,27 @@ class TextureExportRuleTests(unittest.TestCase):
     def test_colors_black(self):
         self.write((0, 0, 0), WOOD)
         self.colors("is black on the iron")
+
+    def test_colors_baked_as_a_normal_map(self):
+        self.write((0.5, 0.5, 1), (0.5, 0.5, 1))
+        self.colors("light blue like a normal map on the iron. Set Bake Type to Combined")
+
+    def test_newer_copy_with_a_number(self):
+        self.write(WOOD, IRON)
+        os.utime(self.place / "a.png", (1, 1))
+        self.write(IRON, WOOD, "a.001.png")
+        self.colors('on the iron, needs about #CCCCE6. But "a.001.png" is newer: save that picture again, with the name "a.png"')
+        # Not when the file itself is the newer one, and not when it is right.
+        os.utime(self.place / "a.001.png", (0, 0))
+        ok, detail = texture_export_rules.TEXTURE_EXPORT_RULES["picture_colors"](bpy.context, "a.png", "Board", parts=COLORS, least=SIDE)
+        self.assertEqual((ok, "newer" in detail), (False, False))
+        self.write(IRON, WOOD)
+        self.write(WOOD, IRON, "a.002.png")
+        self.colors()
+
+    def test_only_a_copy(self):
+        self.write(IRON, WOOD, "a.001.png")
+        self.colors('But "a.001.png" is newer')
 
     def test_no_file(self):
         self.colors('"a.png"')

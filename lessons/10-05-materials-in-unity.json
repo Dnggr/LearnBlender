@@ -27,7 +27,7 @@
     },
     {
       "id": "s2",
-      "text": "Press Ctrl + S. Make a new folder for this model and save the file there as brazier.blend. All files for Unity go into the same folder: one model and four pictures.",
+      "text": "Press Ctrl + S. At the top of the window, click the folder icon with the plus. Type brazier and press Enter. Double-click the new folder to go into it. Click the name at the bottom, type brazier.blend, press Enter and click Save Blender File. All files for Unity go into this folder: one model and four pictures.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "look",
@@ -67,7 +67,7 @@
     },
     {
       "id": "s5",
-      "text": "In the Properties editor on the right, open the Render tab. Set Render Engine to Cycles, because only Cycles can bake. Open Sampling, then Render, and set Max Samples to 16. Stuck? Lesson 3-06.",
+      "text": "In the Properties editor on the right, open the Render tab. Set Render Engine to Cycles, because only Cycles can bake. Under Sampling > Render, set Max Samples to 16. There is another Max Samples above it, under Viewport. That is not the one. Stuck? Lesson 3-06.",
       "menu": "Render tab > Sampling > Render > Max Samples",
       "model": "look",
       "mode": "object",
@@ -88,29 +88,10 @@
       "closeup": ["brazier"]
     },
     {
-      "id": "s6",
-      "text": "Move the mouse back over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the node to empty space on the left of Rusty iron, where no wire runs, and click. Do not connect it to anything.",
+      "id": "s7",
+      "text": "Move the mouse back over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Click empty space left of Rusty iron, and do not connect the node. Press New on it, type brazier_color, press Enter and press New Image. Every picture gets the name of its model and a word for what is in it.",
       "key": "Shift + A",
       "menu": "Add > Texture > Image Texture",
-      "model": "look",
-      "mode": "object",
-      "select": ["brazier"],
-      "active": "brazier",
-      "nodes": {
-        "nodes": [
-          {"name": "Image Texture", "at": [0, 60], "rows": [{"name": "Color", "side": "out", "type": "color"}], "selected": true, "more": true},
-          {"name": "Group", "title": "Rusty iron", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Metallic", "side": "out", "type": "value"}, {"name": "Roughness", "side": "out", "type": "value"}, {"name": "Normal", "side": "out", "type": "vector"}, {"name": "Glow", "side": "out", "type": "color"}]},
-          {"name": "Principled BSDF", "at": [400, 130], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value"}, {"name": "Roughness", "side": "in", "type": "value"}, {"name": "Normal", "side": "in", "type": "vector"}, {"name": "Emission Color", "side": "in", "type": "color"}], "more": true},
-          {"name": "Material Output", "at": [610, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
-        ],
-        "wires": [["Group", "Color", "Principled BSDF", "Base Color"], ["Group", "Glow", "Principled BSDF", "Emission Color"], ["Group", "Metallic", "Principled BSDF", "Metallic"], ["Group", "Normal", "Principled BSDF", "Normal"], ["Group", "Roughness", "Principled BSDF", "Roughness"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]]
-      },
-      "closeup": ["brazier"]
-    },
-    {
-      "id": "s7",
-      "text": "Press New on this node. Type brazier_color and press Enter. Then press New Image. Every picture of this lesson gets the name of its model and a word for what is in it. So you never mix them up in Unity.",
-      "menu": "Image Texture > New",
       "model": "look",
       "mode": "object",
       "select": ["brazier"],
@@ -147,7 +128,7 @@
     },
     {
       "id": "s9",
-      "text": "Click the title of the Image Texture node, so that it has the white outline. Blender bakes into that node. In the Render tab, open Bake. Leave Bake Type at Combined and press Bake. It takes some seconds.",
+      "text": "Click the title of the Image Texture node, so that it has the white outline. Blender bakes into that node. In the Render tab, scroll down and open Bake. Leave Bake Type at Combined and press the button Bake. It takes some seconds.",
       "menu": "Render tab > Bake > Bake",
       "model": "color",
       "mode": "object",
@@ -190,7 +171,7 @@
     },
     {
       "id": "s11",
-      "text": "The embers get a picture of their own, because they glow:\n- On the Image Texture node, click the icon with two sheets. Make a new image named brazier_glow.\n- Drag from Glow to Surface.\n- Click the title of the Image Texture node and press Bake.\n- Save it as brazier_glow.png.",
+      "text": "The embers glow, so they get a picture of their own:\n- On the Image Texture node, click the icon with two sheets. Make a new image named brazier_glow.\n- Drag from Glow to Surface. All but the embers turns black.\n- Click the title of the Image Texture node and press Bake.\n- Save it as brazier_glow.png.",
       "menu": "Render tab > Bake > Bake",
       "model": "glow",
       "mode": "object",
@@ -231,7 +212,7 @@
     },
     {
       "id": "s13",
-      "text": "Two more nodes can do that. Press Shift + A and choose Shader > Mix Shader. Put it into empty space on the right, below Material Output. Add Shader > Transparent BSDF too, and put it below Principled BSDF.",
+      "text": "Two more nodes can do that.\n- Put the mouse below Material Output and press Shift + A. Type mix shader and click Mix Shader in the list. Click again to put the node there.\n- Add Transparent BSDF in the same way, to the left of Mix Shader.",
       "key": "Shift + A",
       "menu": "Add > Shader > Mix Shader",
       "model": "glow",
@@ -273,30 +254,9 @@
       "closeup": ["brazier"]
     },
     {
-      "id": "s15",
-      "text": "On the Image Texture node, click the two sheets again. Type brazier_metal and press Enter. Tick 32-bit Float, then press New Image. Without that tick, Blender makes the metal darker wherever it is see-through, and Unity would get dull iron.",
-      "menu": "Image Texture > New Image",
-      "model": "metal",
-      "mode": "object",
-      "select": ["brazier"],
-      "active": "brazier",
-      "nodes": {
-        "nodes": [
-          {"name": "Image Texture", "title": "brazier_metal", "at": [0, 60], "rows": [{"name": "Color", "side": "out", "type": "color"}], "selected": true, "more": true},
-          {"name": "Group", "title": "Rusty iron", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Metallic", "side": "out", "type": "value"}, {"name": "Roughness", "side": "out", "type": "value"}, {"name": "Normal", "side": "out", "type": "vector"}, {"name": "Glow", "side": "out", "type": "color"}]},
-          {"name": "Principled BSDF", "at": [400, 130], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value"}, {"name": "Roughness", "side": "in", "type": "value"}, {"name": "Normal", "side": "in", "type": "vector"}, {"name": "Emission Color", "side": "in", "type": "color"}], "more": true},
-          {"name": "Transparent BSDF", "at": [400, 310], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Color", "side": "in", "type": "color", "color": "#FFFFFF"}]},
-          {"name": "Mix Shader", "at": [610, 190], "rows": [{"name": "Shader", "side": "out", "type": "shader"}, {"name": "Factor", "side": "in", "type": "value"}, {"name": "Shader", "side": "in", "type": "shader"}, {"name": "Shader ", "side": "in", "type": "shader"}]},
-          {"name": "Material Output", "at": [810, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
-        ],
-        "wires": [["Group", "Color", "Principled BSDF", "Base Color"], ["Group", "Glow", "Principled BSDF", "Emission Color"], ["Group", "Metallic", "Principled BSDF", "Metallic"], ["Group", "Normal", "Principled BSDF", "Normal"], ["Group", "Roughness", "Principled BSDF", "Roughness"], ["Group", "Metallic", "Mix Shader", "Shader"], ["Group", "Roughness", "Mix Shader", "Factor"], ["Transparent BSDF", "BSDF", "Mix Shader", "Shader "], ["Mix Shader", "Shader", "Material Output", "Surface"]]
-      },
-      "closeup": ["brazier"]
-    },
-    {
       "id": "s16",
-      "text": "Beside Color Space on this node, choose Non-Color. This picture holds numbers and not colors. Then click the title of the node and press Bake.",
-      "menu": "Image Texture > Color Space > Non-Color",
+      "text": "On the Image Texture node, click the two sheets again. Type brazier_metal and press Enter.\n- Tick 32-bit Float and press New Image. Without the tick, Blender makes metal darker where it is see-through.\n- Set Color Space to Non-Color. This picture holds numbers and not colors.\n- Click the title of the node and press Bake.",
+      "menu": "Image Texture > New Image",
       "model": "metal",
       "mode": "object",
       "select": ["brazier"],
@@ -320,7 +280,7 @@
     },
     {
       "id": "s17",
-      "text": "Press Shift + Alt + S over the Image Editor. Before you save, look at the settings on the right side of the window. File Format must be PNG. For a picture with 32-bit Float, Blender may offer OpenEXR. Color must be RGBA, because the A is alpha. The name must be brazier_metal.png. Then click Save As Image.",
+      "text": "Move the mouse over the Image Editor and press Home. Press Shift + Alt + S. Before you save, look at the settings on the right side of the window. File Format must be PNG. Color must be RGBA, because the A is alpha: without it, Smoothness is lost. The name must be brazier_metal.png. Then click Save As Image.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
       "model": "metal",
@@ -341,29 +301,8 @@
       "closeup": ["brazier"]
     },
     {
-      "id": "s18",
-      "text": "The last picture holds the small bumps. You know it from lesson 3-07. Drag from BSDF on Principled BSDF to Surface, and the rusty iron is back. Then make a new image named brazier_normal. The tick at 32-bit Float is still there, so take it away. Set Color Space to Non-Color.",
-      "menu": "Image Texture > New Image",
-      "model": "look",
-      "mode": "object",
-      "select": ["brazier"],
-      "active": "brazier",
-      "nodes": {
-        "nodes": [
-          {"name": "Image Texture", "title": "brazier_normal", "at": [0, 60], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "selected": true, "more": true},
-          {"name": "Group", "title": "Rusty iron", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Metallic", "side": "out", "type": "value"}, {"name": "Roughness", "side": "out", "type": "value"}, {"name": "Normal", "side": "out", "type": "vector"}, {"name": "Glow", "side": "out", "type": "color"}]},
-          {"name": "Principled BSDF", "at": [400, 130], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value"}, {"name": "Roughness", "side": "in", "type": "value"}, {"name": "Normal", "side": "in", "type": "vector"}, {"name": "Emission Color", "side": "in", "type": "color"}], "more": true},
-          {"name": "Transparent BSDF", "at": [400, 310], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Color", "side": "in", "type": "color", "color": "#FFFFFF"}]},
-          {"name": "Mix Shader", "at": [610, 190], "rows": [{"name": "Shader", "side": "out", "type": "shader"}, {"name": "Factor", "side": "in", "type": "value"}, {"name": "Shader", "side": "in", "type": "shader"}, {"name": "Shader ", "side": "in", "type": "shader"}]},
-          {"name": "Material Output", "at": [810, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
-        ],
-        "wires": [["Group", "Color", "Principled BSDF", "Base Color"], ["Group", "Glow", "Principled BSDF", "Emission Color"], ["Group", "Metallic", "Principled BSDF", "Metallic"], ["Group", "Normal", "Principled BSDF", "Normal"], ["Group", "Roughness", "Principled BSDF", "Roughness"], ["Group", "Metallic", "Mix Shader", "Shader"], ["Group", "Roughness", "Mix Shader", "Factor"], ["Transparent BSDF", "BSDF", "Mix Shader", "Shader "], ["Principled BSDF", "BSDF", "Material Output", "Surface"]]
-      },
-      "closeup": ["brazier"]
-    },
-    {
       "id": "s19",
-      "text": "In the Render tab, set Bake Type to Normal. Click the title of the Image Texture node and press Bake. The picture is light blue, with fine grains where the rust is. Save it as brazier_normal.png.",
+      "text": "The last picture holds the small bumps.\n- Drag from BSDF on Principled BSDF to Surface.\n- Make a new image named brazier_normal. Take away the tick at 32-bit Float.\n- Set Color Space to Non-Color and Bake Type to Normal.\n- Click the title of the Image Texture node and press Bake.\n- Save it as brazier_normal.png.",
       "menu": "Render tab > Bake > Bake Type > Normal",
       "model": "look",
       "mode": "object",
@@ -429,32 +368,20 @@
       "closeup": ["brazier"]
     },
     {
-      "id": "s23",
-      "text": "Right-click in the folder and choose Create > Material. Name it Brazier. In the Inspector, drag each picture onto the small square beside its name:\n- brazier_color: Base Map.\n- brazier_metal: Metallic Map.\n- brazier_normal: Normal Map.",
-      "model": "unity",
-      "mode": "unity",
-      "panel": {
-        "tab": "Inspector",
-        "of": "Brazier",
-        "rows": [{"header": "Surface Inputs"}, {"label": "Base Map", "object": "brazier_color", "point": true}, {"label": "Metallic Map", "object": "brazier_metal", "point": true}, {"more": true}, {"label": "Normal Map", "object": "brazier_normal", "point": true}, {"more": true}]
-      },
-      "closeup": ["brazier"]
-    },
-    {
       "id": "s24",
-      "text": "Below Metallic Map, drag the slider Smoothness to 1. Unity multiplies the alpha of your picture by this number. At 0.5, the iron would be only half as smooth. Source must say Metallic Alpha.",
+      "text": "Right-click in the folder and choose Create > Material. In some versions it is under Create > Rendering. Name it Brazier. In the Inspector, drag each picture onto the small square beside its name:\n- brazier_color: Base Map.\n- brazier_metal: Metallic Map.\n- brazier_normal: Normal Map.\nDrag the slider Smoothness to 1. Unity multiplies the alpha of your picture by it. Source must say Metallic Alpha.",
       "model": "unity",
       "mode": "unity",
       "panel": {
         "tab": "Inspector",
         "of": "Brazier",
-        "rows": [{"header": "Surface Inputs"}, {"more": true}, {"label": "Metallic Map", "object": "brazier_metal"}, {"label": "Smoothness", "number": "1", "point": true}, {"label": "Source", "menu": "Metallic Alpha", "point": true}, {"more": true}]
+        "rows": [{"header": "Surface Inputs"}, {"label": "Base Map", "object": "brazier_color", "point": true}, {"label": "Metallic Map", "object": "brazier_metal", "point": true}, {"label": "Smoothness", "number": "1", "point": true}, {"label": "Source", "menu": "Metallic Alpha", "point": true}, {"label": "Normal Map", "object": "brazier_normal", "point": true}, {"more": true}]
       },
       "closeup": ["brazier"]
     },
     {
       "id": "s25",
-      "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window, and the material Brazier onto the brazier in the Scene window. The embers glow, and the iron shines.",
+      "text": "Tick Emission. Drag brazier_glow onto Emission Map. Is the color beside it black? Black means no glow, so click it and make it white. Then drag brazier.fbx into the Hierarchy window and set its Position X to -2. Drag the material Brazier onto it in the Scene window. The embers glow, and the iron shines.",
       "model": "unity",
       "mode": "unity",
       "panel": {
@@ -553,7 +480,7 @@
     }
   ],
   "exerciseModel": "own",
-  "exercise": "Make the pictures for the crate. It stands in the same file, and its node is called Old crate.\n- It glows nowhere, so it needs only three pictures: crate_color.png, crate_metal.png and crate_normal.png.\n- Each is 1024 x 1024, and all are in the folder of your .blend.\n- Metallic is in the colors of crate_metal.png, and Smoothness is in its alpha.\n- Export only the crate as crate.fbx into the same folder.\nPress Check my work: the extension opens your pictures and looks at the wood and at the iron. Then build the material in Unity and go through the list below.",
+  "exercise": "Make the pictures for the crate. It stands in the same file, and its node is called Old crate.\n- It glows nowhere, so it needs only three pictures: crate_color.png, crate_metal.png and crate_normal.png.\n- Each is 1024 x 1024, and all are in the folder of your .blend.\n- Metallic is in the colors of crate_metal.png, and Smoothness is in its alpha.\n- Export only the crate as crate.fbx into the same folder. Blender offers the name brazier.fbx, so type the new one.\nPress Check my work: the extension opens your pictures and looks at the wood and at the iron. Then build the material in Unity and go through the list below.",
   "exerciseRender": {
     "file": "own.webp",
     "label": "The three pictures of the crate: its colors, its metal and its bumps in light blue"
@@ -561,15 +488,16 @@
   "mistakes": [
     {"problem": "The wrong picture was changed when you pressed Bake.", "fix": "Blender bakes into the Image Texture node that you clicked last. Click its title first, and read the name on it. Then bake again and save again."},
     {"problem": "The color picture is black on the iron.", "fix": "Bake Type was Diffuse, and metal has no diffuse color. Put Color into Surface and bake with Combined."},
-    {"problem": "Save As makes an .exr file.", "fix": "The picture has 32-bit Float. In the window of Save As, set File Format to PNG. The name changes by itself. If you see no settings on the right side, press N."},
-    {"problem": "You changed Color Space after the bake, and the picture is empty.", "fix": "Blender throws a picture away that was not saved. Leave Color Space at Non-Color, and bake again."},
+    {"problem": "Save As offers a name such as crate_metal.001.png.", "fix": "You made a second image with the same name, and Blender put a number behind it. Click the name at the bottom of the window, type crate_metal.png and press Enter. Then click Overwrite, so that the new picture takes the place of the old one."},
+    {"problem": "Color Space is gray, and you can't change it.", "fix": "The picture is baked and not saved yet. Click the two sheets on the node and make a new image. Set Color Space to Non-Color first, and then bake again."},
+    {"problem": "You added a node, and it is nowhere to be seen.", "fix": "You chose it from the long list under Shader. That list goes past the edge of the editor, and then the node hangs far below the mouse. Click, press Home over the Shader Editor, and drag the node by its title to its place."},
     {"problem": "The iron in Unity is dull, or everything shines.", "fix": "Click the material. Smoothness must be 1, and Source must be Metallic Alpha. Then click the metal picture: sRGB (Color Texture) must be off."},
     {"problem": "The brazier in Unity is still gray.", "fix": "The material is only in the folder. Drag it from the Project window onto the brazier in the Scene window."}
   ],
   "checks": [
-    {"rule": "picture_colors", "label": "crate_color.png has the plain colors of the crate", "file": "crate_color.png", "name": "Crate", "parts": {"wood": {"at": [[-0.2, -0.4, 0.4], [0.2, -0.4, 0.25], [0, -0.4, 0.6], [0.4, 0.1, 0.4], [0, 0, 0.8], [-0.4, 0.2, 0.5], [0, 0.4, 0.4]], "colors": ["#5E3A1C", "#A2703F"]}, "iron": {"at": [[-0.36, -0.4, 0.4], [0.36, -0.4, 0.2], [0, -0.4, 0.76], [0.4, -0.36, 0.3], [0.1, 0.36, 0.8], [0.36, 0.4, 0.4]], "colors": ["#7F848C"]}}, "hint": "Drag from Color on Old crate to Surface. Click the title of the Image Texture node, set Bake Type to Combined and press Bake. Save the picture as crate_color.png beside your .blend."},
-    {"rule": "picture_packed", "label": "crate_metal.png has Metallic in its colors and Smoothness in its alpha", "file": "crate_metal.png", "name": "Crate", "parts": {"wood": {"at": [[-0.2, -0.4, 0.4], [0.2, -0.4, 0.25], [0, -0.4, 0.6], [0.4, 0.1, 0.4], [0, 0, 0.8], [-0.4, 0.2, 0.5], [0, 0.4, 0.4]], "metallic": 0, "smoothness": 0.2}, "iron": {"at": [[-0.36, -0.4, 0.4], [0.36, -0.4, 0.2], [0, -0.4, 0.76], [0.4, -0.36, 0.3], [0.1, 0.36, 0.8], [0.36, 0.4, 0.4]], "metallic": 1, "smoothness": 0.7}}, "hint": "Do steps 13 to 17 with the crate: Metallic into the upper Shader of Mix Shader, Transparent BSDF into the lower one, Roughness into Factor. Make the image with 32-bit Float, and save it as a PNG with RGBA."},
-    {"rule": "picture_normals", "label": "crate_normal.png is the normal map of the crate", "file": "crate_normal.png", "name": "Crate", "hint": "Drag from BSDF on Principled BSDF to Surface. Make a new image, set its Color Space to Non-Color, set Bake Type to Normal and press Bake. Save it as crate_normal.png."},
+    {"rule": "picture_colors", "least": 1024, "label": "crate_color.png has the plain colors of the crate", "file": "crate_color.png", "name": "Crate", "parts": {"wood": {"at": [[-0.2, -0.4, 0.4], [0.2, -0.4, 0.25], [0, -0.4, 0.6], [0.4, 0.1, 0.4], [0, 0, 0.8], [-0.4, 0.2, 0.5], [0, 0.4, 0.4]], "colors": ["#5E3A1C", "#A2703F"]}, "iron": {"at": [[-0.36, -0.4, 0.4], [0.36, -0.4, 0.2], [0, -0.4, 0.76], [0.4, -0.36, 0.3], [0.1, 0.36, 0.8], [0.36, 0.4, 0.4]], "colors": ["#7F848C"]}}, "hint": "Drag from Color on Old crate to Surface. On the Image Texture node, click the small picture and choose crate_color. Click the title of the node, set Bake Type to Combined and press Bake. Save the picture as crate_color.png beside your .blend."},
+    {"rule": "picture_packed", "least": 1024, "label": "crate_metal.png has Metallic in its colors and Smoothness in its alpha", "file": "crate_metal.png", "name": "Crate", "parts": {"wood": {"at": [[-0.2, -0.4, 0.4], [0.2, -0.4, 0.25], [0, -0.4, 0.6], [0.4, 0.1, 0.4], [0, 0, 0.8], [-0.4, 0.2, 0.5], [0, 0.4, 0.4]], "metallic": 0, "smoothness": 0.2}, "iron": {"at": [[-0.36, -0.4, 0.4], [0.36, -0.4, 0.2], [0, -0.4, 0.76], [0.4, -0.36, 0.3], [0.1, 0.36, 0.8], [0.36, 0.4, 0.4]], "metallic": 1, "smoothness": 0.7}}, "hint": "Do steps 12 to 15 with the crate: Metallic into the upper Shader of Mix Shader, Transparent BSDF into the lower one, Roughness into Factor. Make a new image with 32-bit Float. Save it as a PNG with RGBA, under the name crate_metal.png without a number."},
+    {"rule": "picture_normals", "least": 1024, "label": "crate_normal.png is the normal map of the crate", "file": "crate_normal.png", "name": "Crate", "hint": "Drag from BSDF on Principled BSDF to Surface. Make a new image and set its Color Space to Non-Color. Click the title of the node, set Bake Type to Normal and press Bake. Save it as crate_normal.png, without a number in the name."},
     {"rule": "file_beside", "label": "crate.fbx is in the folder of your .blend", "file": "crate.fbx", "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder, type crate.fbx and click Export FBX."},
     {"rule": "fbx_holds", "label": "Only the crate is in crate.fbx", "file": "crate.fbx", "objects": ["Crate"], "hint": "Click only the crate. In the export window, tick Selected Objects or choose your preset Unity Prop. Then export again."},
     {"rule": "fbx_same_size", "label": "The file is up to date", "file": "crate.fbx", "name": "Crate", "hint": "The size in the file is another one. In the export window, Scale must be 1. If you changed the crate after the export, export it again."},

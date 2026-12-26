@@ -25,7 +25,7 @@ import shipping  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "10-05-materials-in-unity"
-SIZE, SMALL = 1024, 512  # the pictures of the lesson, and those of the proofs that need no more
+SIZE = 1024
 EXPORT = {"use_selection": True, **shipping.PROP}
 STATE = {}  # the pixels of the brazier's pictures, once they are baked
 
@@ -255,7 +255,7 @@ def prove_checks(lesson):
         return store / f"{name}.png"
 
     def press_bake_into(obj, name, kind, **settings):
-        new_image(obj, name, **{"size": SMALL, **settings})
+        new_image(obj, name, **{"size": SIZE, **settings})
         return press_bake(obj, kind)
 
     def metal(name, image=None, **wires):
@@ -298,7 +298,7 @@ def prove_checks(lesson):
 
         # Right results.
         good("the exercise as the steps do it")
-        good("512 x 512", crate_color=picture("color_small", lambda: show(crate, "Color")), crate_metal=metal("metal_small"), crate_normal=picture("normal_small", lambda: show_model(crate), "NORMAL", image={"data": True}))
+        good("2048 x 2048", crate_color=picture("color_large", lambda: show(crate, "Color"), image={"size": 2048}))
         good("all three with 32-bit Float", crate_color=picture("color_deep", lambda: show(crate, "Color"), image={"deep": True}), crate_normal=picture("normal_deep", lambda: show_model(crate), "NORMAL", image={"data": True, "deep": True}))
         good("the metal picture with 8 bits", crate_metal=edited("metal_8", right["crate_metal"], lambda numbers: numbers))
         good("the metal picture without Non-Color, because 0 and 1 stay as they are", crate_metal=metal("metal_linear", image={"data": False}))
@@ -317,7 +317,7 @@ def prove_checks(lesson):
         bad("the color picture is missing", COLOR, crate_color=None)
         bad("baked with Diffuse", COLOR, crate_color=picture("diffuse", lambda: show_model(crate), "DIFFUSE"))
         bad("baked with the light", COLOR, crate_color=picture("lit", lambda: show_model(crate)))
-        bad("256 x 256", COLOR, crate_color=picture("tiny", lambda: show(crate, "Color"), image={"size": 256}))
+        bad("512 x 512", COLOR, crate_color=picture("tiny", lambda: show(crate, "Color"), image={"size": 512}))
         bad("Roughness in Surface and not Color", COLOR, crate_color=picture("rough", lambda: show(crate, "Roughness")))
         # The metal.
         bad("without 32-bit Float", METAL, crate_metal=metal("metal_dark", image={"deep": False}))
@@ -379,8 +379,6 @@ def follow(lesson):
     done("s4")
     set_bake()
     done("s5")
-    add_node(brazier, "ShaderNodeTexImage")
-    done("s6")
     new_image(brazier, "brazier_color")
     done("s7")
     show(brazier, "Color")
@@ -399,14 +397,12 @@ def follow(lesson):
     show_metal(brazier)
     done("s14")
     metal = new_image(brazier, "brazier_metal", deep=True)
-    done("s15")
     metal.colorspace_settings.name = "Non-Color"
     press_bake(brazier)
     done("s16")
     done("s17")
     show_model(brazier)
     new_image(brazier, "brazier_normal", data=True)
-    done("s18")
     press_bake(brazier, "NORMAL")
     done("s19")
     if shown != sum("nodes" in step for step in lesson["steps"]):

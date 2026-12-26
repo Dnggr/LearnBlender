@@ -5,7 +5,8 @@ file, from 0 to 1, because these are what Unity gets.
 """
 
 import os
-from functools import lru_cache
+import re
+from functools import lru_cache, wraps
 
 import bpy
 import numpy
@@ -67,6 +68,35 @@ def _picture(context, file: str, least: int) -> tuple[_Picture | None, str]:
         return _read(found, state.st_mtime_ns, state.st_size), ""
     except Exception:  # half a file
         return None, f'"{file}" can\'t be read. Save it again'
+
+
+def _newer_copy(context, file: str) -> str:
+    """A second image with the same name is "a.001" in Blender, and Save As offers "a.001.png". Then the old file stays as it was."""
+    path = context.blend_data.filepath
+    folder, (stem, ending) = os.path.dirname(path), os.path.splitext(file)
+    old, copies = rules._beside(path, file), {}
+    try:
+        for name in os.listdir(folder):
+            if re.fullmatch(re.escape(stem) + r"\.\d{3}" + re.escape(ending), name, re.IGNORECASE):
+                copies[name] = os.stat(os.path.join(folder, name)).st_mtime_ns
+        if copies and (not old or max(copies.values()) > os.stat(old).st_mtime_ns):
+            return max(copies, key=copies.get)
+    except OSError:
+        pass
+    return ""
+
+
+def _names_the_copy(rule):
+    """The rule, which says so when it fails and the right picture may be in a newer file with a number in its name."""
+
+    @wraps(rule)
+    def judge(context, file: str, *args, **settings) -> Result:
+        ok, detail = rule(context, file, *args, **settings)
+        if not ok and context.blend_data.filepath and (copy := _newer_copy(context, file)):
+            return False, f'{detail}. But "{copy}" is newer: save that picture again, with the name "{file}"'
+        return ok, detail
+
+    return judge
 
 
 def _numbers_at(picture: _Picture, bm, uvs: dict, points: list):
@@ -134,6 +164,8 @@ def picture_colors(context, file: str, name: str, parts: dict, least: int = 512)
                 continue
             if color[:3].max() < 0.03:
                 return False, f'"{file}" is black on the {part}. Put the color into Surface and bake with Combined. The bake type Diffuse leaves metal out'
+            if numpy.abs(color[:3] - BLUE).max() <= NEAR:
+                return False, f'"{file}" is light blue like a normal map on the {part}. Set Bake Type to Combined and bake it again'
             return False, f'"{file}" is {_hex(color)} on the {part}, needs about {" to ".join(wanted["colors"])}'
     return OK
 
@@ -190,10 +222,6 @@ def picture_normals(context, file: str, name: str, least: int = 512, rough: floa
     return OK
 
 
-TEXTURE_EXPORT_RULES = {
-    "picture_colors": picture_colors,
-    "picture_packed": picture_packed,
-    "picture_normals": picture_normals,
-}
+TEXTURE_EXPORT_RULES = {rule.__name__: _names_the_copy(rule) for rule in (picture_colors, picture_packed, picture_normals)}
 
 rules.RULES |= TEXTURE_EXPORT_RULES

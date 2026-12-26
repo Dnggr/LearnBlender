@@ -90,7 +90,7 @@ Left there:
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind on purpose: a cactus with long spikes and a small difference between left and right pass. The exercises do not forbid them. Look whether that is too kind
 
-Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, steps 21 to 25 of 10-05, and steps 12 to 20 of 10-07. No Unity was available here, so these screens come from its manual:
+Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, steps 18 to 21 of 10-05, and steps 12 to 20 of 10-07. No Unity was available here, so these screens come from its manual:
 
 Lesson 10-05, painted materials:
 
