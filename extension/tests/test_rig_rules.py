@@ -7,6 +7,7 @@ import bpy
 from blearn import checker, rig_rules
 
 import scenes
+from mathutils import Matrix
 
 RIG = "Rig"
 BONES = {
@@ -112,6 +113,14 @@ class RigRuleTests(unittest.TestCase):
             rig(change)
             self.check("bones_mirrored", wanted, rig=RIG)
 
+    def test_mirrored_wherever_the_armature_stands(self):
+        obj = rig()
+        # Symmetrize has its mirror in the armature, so a rig beside the middle is still as good.
+        for place, turn in (((2, 1, 0), 0), ((0, 0, 0), math.pi / 2)):
+            obj.location, obj.rotation_euler.z = place, turn
+            bpy.context.view_layer.update()
+            self.check("bones_mirrored", rig=RIG)
+
     def test_inside(self):
         rig()
         body = block()
@@ -197,6 +206,48 @@ class RigRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("hangs_on_bone", '"Ball" is ', rig=RIG, name="Ball", bone="Leg.L", within=0.06)
 
+    def test_what_hangs_there_has_no_faces(self):
+        obj = rig()
+        for points, edges in (([], []), ([(0.2, 0, 0.5), (0.2, 0, 0.6)], [(0, 1)])):
+            mesh = bpy.data.meshes.new("Stick")
+            mesh.from_pydata(points, edges, [])
+            stick = bpy.data.objects.new("Stick", mesh)
+            bpy.context.scene.collection.objects.link(stick)
+            stick.parent, stick.parent_type, stick.parent_bone = obj, "BONE", "Leg.L"
+            bpy.context.view_layer.update()
+            self.check("hangs_on_bone", '"Stick" has no faces', rig=RIG, name="Stick", bone="Leg.L", within=0.06)
+            bpy.data.objects.remove(stick)
+
+    def test_a_bone_that_was_just_made_has_no_pose_yet(self):
+        obj, ball = rig(), block((0.1, 0.1, 0.1), (0.2, 0, 0.5), "Ball")
+        ball.parent, ball.parent_type, ball.parent_bone = obj, "BONE", "Arm"
+        click(obj)
+        bpy.ops.object.mode_set(mode="EDIT")
+        for name in ("Arm", "Look"):
+            bone = obj.data.edit_bones.new(name)
+            bone.head, bone.tail = (1, 0, 0), (1, 0, 1)
+        limits = {"bone_looks_at": {"target": "Look", "front": [0, -1, 0]}, "bone_copies": {"source": "Look"}, "bone_has_ik": {"target": "Look", "pole": "Look"}}
+        limits |= {"bone_limited": {"axis": "X", "low": [0, 0], "high": [1, 1]}, "bone_moved": {"direction": [0, 0, 1], "least": 1}, "hangs_on_bone": {"name": "Ball", "within": 0.05}}
+        for rule, options in limits.items():
+            result = rig_rules.RIG_RULES[rule](bpy.context, rig=RIG, bone="Arm", **options)
+            both = "target" in options or "source" in options
+            new = '"Arm", "Look" are' if both else '"Arm" is'
+            self.assertEqual(result, (False, f"{new} new. Press Tab to leave Edit Mode, then check again"), rule)
+        obj.pose.bones["Leg.L"].constraints.new("DAMPED_TRACK")
+        result = rig_rules.bone_looks_at(bpy.context, RIG, "Leg.L", "Look", [0, -1, 0])
+        self.assertEqual(result, (False, '"Look" is new. Press Tab to leave Edit Mode, then check again'))
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    def test_a_linked_duplicate_in_edit_mode_shows_the_new_bones(self):
+        obj = rig()
+        twin = obj.copy()
+        bpy.context.scene.collection.objects.link(twin)
+        click(twin)
+        bpy.ops.object.mode_set(mode="EDIT")
+        obj.data.edit_bones.new("Arm").tail = (0, 0, 1)
+        self.assertEqual(rig_rules.bones_exist(bpy.context, RIG, ["Arm"]), rig_rules.OK)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
     def weigh(self, body, **weights):
         """Gives the first point these weights and no other."""
         for group in body.vertex_groups:
@@ -237,6 +288,37 @@ class RigRuleTests(unittest.TestCase):
         for vert in lower:
             body.vertex_groups["Hips"].add([vert], 1, "REPLACE")
         self.check("below_follows", '2 of 2 points there follow "Leg.L" too little', **low)
+
+    def test_below_follows_beside_the_middle(self):
+        obj, body = self.bound()
+        for vert in body.data.vertices:
+            side = "Leg.L" if vert.co.x > 0 else "Leg.R"
+            if vert.co.z < 0:
+                for group in body.vertex_groups:
+                    group.remove([vert.index])
+                body.vertex_groups[side].add([vert.index], 1, "REPLACE")
+        obj.location.x = 3
+        bpy.context.view_layer.update()
+        for bone in ("Leg.L", "Leg.R"):
+            self.check("below_follows", rig=RIG, name="Body", bone=bone)
+
+    def test_weights_that_were_given_in_edit_mode(self):
+        _obj, body = self.bound()
+        both = {"rig": RIG, "name": "Body"}
+        click(body)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.object.vertex_group_remove_from(use_all_groups=True)
+        self.assertEqual(rig_rules.follows_rig(bpy.context, **both), (False, "8 points of 8 follow no bone"))
+        body.vertex_groups.active = body.vertex_groups["Hips"]
+        bpy.context.scene.tool_settings.vertex_group_weight = 1
+        bpy.ops.object.vertex_group_assign()
+        box = {"low": [-9, -9, -9], "high": [9, 9, 9]}
+        for rule, options in (("follows_rig", {}), ("weights_add_up", {}), ("bones_per_point", {"most": 1}), ("region_follows", {"bone": "Hips", **box}), ("below_follows", {"bone": "Hips"})):
+            result = rig_rules.RIG_RULES[rule](bpy.context, **both, **options)
+            # The root of the hips is above the lower points, in the middle, so it has no side of the body.
+            self.assertEqual(result[0], rule != "below_follows", (rule, result))
+        bpy.ops.object.mode_set(mode="OBJECT")
 
     def test_only_modifiers(self):
         _obj, body = self.bound()
@@ -293,6 +375,14 @@ class RigRuleTests(unittest.TestCase):
         self.check("bone_looks_at", 'The Damped Track of "Leg.L" is switched off', **aim)
         track.mute, obj.data.pose_position = False, "REST"
         self.check("bone_looks_at", '"Rig" shows its rest position', **aim)
+
+    def test_the_constraint_that_works_counts(self):
+        obj = rig()
+        aim = {"rig": RIG, "bone": "Leg.L", "target": "Leg.R", "front": [0, 0, -1]}
+        first = self.constrain(obj, "Leg.L", "DAMPED_TRACK", target=obj, subtarget="Leg.R", track_axis="TRACK_X")
+        first.mute = True
+        self.constrain(obj, "Leg.L", "DAMPED_TRACK", target=obj, subtarget="Leg.R", track_axis="TRACK_Y")
+        self.check("bone_looks_at", **aim)
 
     def test_copies(self):
         obj = rig()
@@ -373,6 +463,13 @@ class RigRuleTests(unittest.TestCase):
         self.check("joints_at", '1 of 2 joints are not in their place, "Leg.L" is 0.20 m off', rig=RIG, places=places)
         self.check("joints_at", 'There is no bone named "Missing"', rig=RIG, places={"Missing": [0, 0, 0]})
 
+    def test_joints_go_with_the_armature(self):
+        obj = rig()
+        places = {name: list(obj.data.bones[name].head_local) for name in ("Hips", "Leg.L")}
+        obj.location, obj.rotation_euler.z = (2, 1, 0), 1
+        bpy.context.view_layer.update()
+        self.check("joints_at", rig=RIG, places=places)
+
     def test_limited(self):
         obj = rig()
         knee = {"rig": RIG, "bone": "Leg.L", "axis": "X", "low": [0, 5], "high": [150, 150]}
@@ -387,6 +484,53 @@ class RigRuleTests(unittest.TestCase):
         self.check("bone_limited", 'Max of Limit X on "Leg.L" is 90 degrees, needs 150', **knee)
         limit.min_x = math.radians(-20)
         self.check("bone_limited", 'Min of Limit X on "Leg.L" is -20 degrees, needs 0 to 5', **knee)
+
+    def test_the_limit_of_this_axis_counts(self):
+        obj = rig()
+        self.constrain(obj, "Leg.L", "LIMIT_ROTATION", use_limit_y=True, owner_space="LOCAL")
+        self.constrain(obj, "Leg.L", "LIMIT_ROTATION", use_limit_x=True, owner_space="LOCAL", max_x=math.radians(150))
+        self.check("bone_limited", rig=RIG, bone="Leg.L", axis="X", low=[0, 5], high=[150, 150])
+
+    def test_exactly_the_number_in_the_text_is_enough(self):
+        obj, ball = rig(), block((0.1, 0.1, 0.1), (0.3, 0, 0.5), "Ball")
+        obj.location = (0.7, 0.3, 0)
+        click(obj)
+        bpy.ops.object.mode_set(mode="POSE")
+        for bone in obj.data.bones:
+            obj.pose.bones[bone.name].select = bone.name == "Leg.L"
+        for axis in "XYZ":
+            obj.pose.bones["Leg.L"].rotation_quaternion = (1, 0, 0, 0)
+            bpy.ops.transform.rotate(value=math.radians(10), orient_axis=axis)
+            self.assertEqual(rig_rules.bones_posed(bpy.context, RIG, 1), rig_rules.OK, axis)
+        obj.pose.bones["Leg.L"].rotation_quaternion = (math.cos(math.radians(4.9)), math.sin(math.radians(4.9)), 0, 0)
+        self.assertFalse(rig_rules.bones_posed(bpy.context, RIG, 1)[0])
+        obj.pose.bones["Leg.L"].rotation_quaternion = (1, 0, 0, 0)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        # The ball begins 5 cm beside the bone.
+        bpy.context.view_layer.update()
+        ball.parent, ball.parent_type, ball.parent_bone = obj, "BONE", "Leg.L"
+        for shift in (0, 0.1, 0.7, 1.3):
+            obj.location.x = shift
+            bpy.context.view_layer.update()
+            ball.matrix_world = obj.matrix_world @ Matrix.Translation((0.3, 0, 0.5)) @ Matrix.Scale(0.1, 4)
+            bpy.context.view_layer.update()
+            self.check("hangs_on_bone", rig=RIG, name="Ball", bone="Leg.L", within=0.05)
+
+    def test_an_armature_without_a_size_gives_a_reason(self):
+        obj, _body = self.bound()
+        self.constrain(obj, "Leg.L", "DAMPED_TRACK", target=obj, subtarget="Leg.R", track_axis="TRACK_Y")
+        both = {"rig": RIG, "name": "Body"}
+        asks = {"bone_looks_at": {"rig": RIG, "bone": "Leg.L", "target": "Leg.R", "front": [0, 0, -1]}, "below_follows": {**both, "bone": "Leg.L"}, "bones_inside": both}
+        asks["region_follows"] = {**both, "bone": "Hips", "low": [-9, -9, -9], "high": [9, 9, 9]}
+        for scale in ((0, 0, 0), (1, 1, 0)):
+            obj.scale = scale
+            bpy.context.view_layer.update()
+            for rule, options in asks.items():
+                self.check(rule, 'The scale of "Rig" is 0, so it has no size', **options)
+        obj.scale, obj.location.x = (1, 1, 1), 1e20
+        bpy.context.view_layer.update()
+        for rule, options in asks.items():
+            self.check(rule, '"Rig" is much too far away to measure it', **options)
 
     def test_posed(self):
         obj = rig()
