@@ -6,6 +6,7 @@
 using System; using System.Collections.Generic; using System.Globalization; using System.IO; using System.Linq; using System.Reflection;
 namespace UnityEngine {
  public class TooltipAttribute:Attribute{public TooltipAttribute(string s){}}
+ public class DefaultExecutionOrder:Attribute{public int order;public DefaultExecutionOrder(int o){order=o;}}
  public class RequireComponent:Attribute{public RequireComponent(Type t){}}
  public struct Vector3{public float x,y,z;public Vector3(float a,float b,float c){x=a;y=b;z=c;}
   public static Vector3 zero=>new Vector3(0,0,0);public static Vector3 forward=>new Vector3(0,0,1);public static Vector3 back=>new Vector3(0,0,-1);public static Vector3 right=>new Vector3(1,0,0);public static Vector3 left=>new Vector3(-1,0,0);
@@ -22,7 +23,7 @@ namespace UnityEngine {
   public static float Angle(Quaternion a,Quaternion b){double d=Math.Min(1,Math.Abs(Dot(a,b)));return d>0.9999999?0:(float)(2*Math.Acos(d)*180/Math.PI);}
   public static Quaternion LookRotation(Vector3 v)=>Euler(0,(float)(Math.Atan2(v.x,v.z)*180/Math.PI),0);
   public static Quaternion RotateTowards(Quaternion a,Quaternion b,float d){float g=Angle(a,b);if(g<=d)return b;double t=d/g,o=g*Math.PI/360,s=Dot(a,b)<0?-1:1,p=Math.Sin((1-t)*o)/Math.Sin(o),q=s*Math.Sin(t*o)/Math.Sin(o);return Q(a.x*p+b.x*q,a.y*p+b.y*q,a.z*p+b.z*q,a.w*p+b.w*q);}}
- public static class Mathf{public static float Max(float a,float b)=>Math.Max(a,b);public static int Max(int a,int b)=>Math.Max(a,b);public static float MoveTowards(float a,float b,float d)=>Math.Abs(b-a)<=d?b:a+Math.Sign(b-a)*d;}
+ public static class Mathf{public static float Max(float a,float b)=>Math.Max(a,b);public static int Max(int a,int b)=>Math.Max(a,b);public const float Deg2Rad=(float)(Math.PI/180);public static float Sin(float a)=>(float)Math.Sin(a);}
  public static class Time{public static float deltaTime=1/60f;}
  public class Object{public string name;}
  public static class Debug{public static List<string> log=new List<string>();public static void Log(object o,Object c)=>log.Add(""+o);public static void LogWarning(object o,Object c)=>log.Add("warning: "+o);}
@@ -63,6 +64,7 @@ class Test{
   var g=new UnityEngine.GameObject(name);g.transform.position=new UnityEngine.Vector3(0,0,z);if(!player)g.transform.rotation=UnityEngine.Quaternion.Euler(0,180,0);
   g.Add<UnityEngine.Animator>();if(player)g.Add<FighterMove>();else UnityEngine.Physics.all.Add(g.Add<UnityEngine.CapsuleCollider>());g.Add<FighterHit>();
   if(point)new UnityEngine.GameObject("Hit Point",new UnityEngine.GameObject("Sword",new UnityEngine.GameObject("Hand.R",g)));all.Add(g);return g;}
+ static int Order(object o)=>o.GetType().GetCustomAttribute<UnityEngine.DefaultExecutionOrder>()?.order??0;
  static T Of<T>(UnityEngine.GameObject g) where T:class=>g.transform.GetComponent<T>();
  static void Start(float rate=60){all=new List<UnityEngine.GameObject>();UnityEngine.Physics.all.Clear();UnityEngine.Debug.log.Clear();fps=rate;UnityEngine.Time.deltaTime=1/rate;}
  static void Wake(){foreach(var g in all)foreach(var p in g.parts.OfType<UnityEngine.MonoBehaviour>())Call(p,"Awake");}
@@ -71,10 +73,13 @@ class Test{
   var n=a.GetNextAnimatorStateInfo(0);var i=n.n!=null?n:a.GetCurrentAnimatorStateInfo(0);float f=i.normalizedTime*i.length*24-(i.n=="Heavy"?4:0);if(i.n!="Attack"&&i.n!="Heavy")f=0;
   f=Math.Max(0,Math.Min(path.Count-1.001f,f));int k=(int)f;p.transform.position=g.transform.position+g.transform.rotation*(path[k]*(1-(f-k))+path[k+1]*(f-k));}
  static void Run(float seconds,Action each=null){int n=(int)Math.Round(seconds*fps);for(int i=0;i<n;i++){
-  foreach(var g in all)foreach(var p in g.parts.OfType<UnityEngine.MonoBehaviour>())if(p.enabled)Call(p,"Update");
+  foreach(var p in all.SelectMany(g=>g.parts.OfType<UnityEngine.MonoBehaviour>()).OrderBy(Order).ToList())if(p.enabled)Call(p,"Update");
   var k=UnityEngine.InputSystem.Keyboard.current;k.spaceKey.wasPressedThisFrame=k.fKey.wasPressedThisFrame=k.hKey.wasPressedThisFrame=false;
   foreach(var g in all){Of<UnityEngine.Animator>(g).Step();Pose(g);}each?.Invoke();}}
  static void Press(Func<UnityEngine.InputSystem.Keyboard,UnityEngine.InputSystem.Key> k)=>k(UnityEngine.InputSystem.Keyboard.current).wasPressedThisFrame=true;
+ // The heels and the back are 0.313 m behind the middle of the fighter, measured in Blender in the first pose of the Idle.
+ const float Back=0.32f;static readonly UnityEngine.Vector3[] Behind={new UnityEngine.Vector3(0,0,-0.313f),new UnityEngine.Vector3(0,1.7f,-0.313f)};
+ static float Lowest(UnityEngine.GameObject g)=>Behind.Min(p=>(g.transform.position+g.transform.rotation*p).y);
  static void Main(string[] files){
   path=File.ReadAllLines(files[0]).Select(l=>l.Split(' ').Select(n=>float.Parse(n,CultureInfo.InvariantCulture)).ToArray()).Select(v=>new UnityEngine.Vector3(v[0],v[1],v[2])).ToList();
   Is("the way of Attack has 33 frames",path.Count==33);
@@ -83,12 +88,13 @@ class Test{
    Press(k=>k.spaceKey);Run(2,()=>{time+=1/rate;if(at==0&&eh.health<3)at=time;});
    Is($"{rate} pictures: one blow takes 1, at frame {1+at*24:0.0}",eh.health==2&&1+at*24>=12&&1+at*24<15.5);
    Is($"{rate} pictures: the enemy plays Hit once and nobody else does",Of<UnityEngine.Animator>(e).played.Count(p=>p=="Hit")==1&&!Of<UnityEngine.Animator>(f).played.Contains("Hit"));
-   Press(k=>k.spaceKey);Run(2);Press(k=>k.spaceKey);Run(2.5f);
+   float low=0;Press(k=>k.spaceKey);Run(2);Press(k=>k.spaceKey);Run(2.5f,()=>low=Math.Min(low,Lowest(e)));
+   Is($"{rate} pictures: it does not sink into the floor on the way down, {low*100:0.0} cm",low>-0.01f);
    var up=e.transform.rotation*new UnityEngine.Vector3(0,1,0);
-   Is($"{rate} pictures: after three blows it lies on its back, away from the fighter, and is quiet",eh.health==0&&up.z>0.99f&&Math.Abs(e.transform.position.y-0.25f)<0.001f&&!Of<UnityEngine.Animator>(e).enabled&&!Of<UnityEngine.CapsuleCollider>(e).enabled);
+   Is($"{rate} pictures: after three blows it lies on its back, away from the fighter, and is quiet",eh.health==0&&up.z>0.99f&&Math.Abs(e.transform.position.y-Back)<0.001f&&!Of<UnityEngine.Animator>(e).enabled&&!Of<UnityEngine.CapsuleCollider>(e).enabled);
    Press(k=>k.spaceKey);Run(2);Is($"{rate} pictures: a fourth blow does nothing",eh.health==0&&UnityEngine.Debug.log.Count==3&&UnityEngine.Debug.log[0]=="Enemy was hit. Health: 2");}
   {Start();var f=Make("fighter",0,true);var e=Make("Enemy",1.5f,false);Wake();Press(k=>k.fKey);var k2=UnityEngine.InputSystem.Keyboard.current;k2.wKey.isPressed=true;Run(1.2f);
-   Is("Heavy takes 2",Of<FighterHit>(e).health==1);Is("while Heavy plays, W does not walk, but for the one picture in which F goes down",f.transform.position.z<0.03f);Is("F does nothing at the enemy",!Of<UnityEngine.Animator>(e).played.Contains("Heavy"));
+   Is("Heavy takes 2",Of<FighterHit>(e).health==1);Is("while Heavy plays, W does not walk, not even in the picture in which F goes down",f.transform.position.z==0);Is("F does nothing at the enemy",!Of<UnityEngine.Animator>(e).played.Contains("Heavy"));
    Run(1);k2.wKey.isPressed=false;Is("after it, W walks again",f.transform.position.z>0.1f);
    Press(k=>k.spaceKey);Run(0.2f);Press(k=>k.fKey);Run(0.4f);Is("F does not stop an Attack",Of<UnityEngine.Animator>(f).played.Count(p=>p=="Heavy")==1);}
   {Start();Make("fighter",0,true);var e=Make("Enemy",3,false);Wake();Press(k=>k.spaceKey);Run(2);Is("an enemy 3 m away is not hit",Of<FighterHit>(e).health==3);}

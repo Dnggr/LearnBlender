@@ -192,11 +192,12 @@ def fight():
     end = acting.BLOW[-1][0]
     acting.attack(foe, [(1, GUARD), *((HIT_FRAME + frame - 1, spec) for frame, spec in acting.THE_HIT), (end, GUARD)])
     fall = numbers()
-    for frame, part in ((HIT_FRAME, 0), (HIT_FRAME + 24 * 90 / fall["FallSpeed"], 1)):
-        foe.rotation_euler = (math.radians(-90) * part, 0, math.pi)
-        foe.location.z = fall["LiesAt"] * part
+    for frame in range(HIT_FRAME, end + 1):
+        fallen = math.radians(min(90, (frame - HIT_FRAME) / 24 * fall["FallSpeed"]))
+        foe.rotation_euler = (-fallen, 0, math.pi)
+        foe.location.z = fall["LiesAt"] * math.sin(fallen)
         for channel in ("rotation_euler", "location"):
-            foe.keyframe_insert(channel, frame=round(frame))
+            foe.keyframe_insert(channel, frame=frame)
     for curve in animating.curves_of(foe):
         if "pose" not in curve.data_path:
             for key in curve.keyframe_points:
@@ -503,12 +504,17 @@ def prove_unity(lesson) -> list:
                     print_path(moves, clip, last)
     common.reset_scene()
     fight()
-    bpy.context.scene.frame_set(33)
-    bpy.context.view_layer.update()
-    foe = bpy.data.objects["Enemy"].evaluated_get(bpy.context.evaluated_depsgraph_get())
-    low = min((foe.matrix_world @ vert.co).z for vert in foe.data.vertices)
-    facts.expect("the beaten enemy lies on the floor", -0.12 < low < 0.05, True)
-    lines.append(f"the lowest point of the beaten enemy is at {low:.2f} m")
+    lows = []
+    # The point of its sword goes into the ground, because its hand is behind its head. The body must not.
+    armed = bpy.data.objects["Enemy"].vertex_groups["Hand.R"].index
+    for frame in range(HIT_FRAME, 34):
+        bpy.context.scene.frame_set(frame)
+        bpy.context.view_layer.update()
+        foe = bpy.data.objects["Enemy"].evaluated_get(bpy.context.evaluated_depsgraph_get())
+        lows.append(min((foe.matrix_world @ vert.co).z for vert in foe.data.vertices if all(group.group != armed for group in vert.groups)))
+    if min(lows) < -0.03 or not -0.01 < lows[-1] < 0.03:
+        common.fail(f"the beaten enemy sinks into the floor or stays in the air: {[round(low, 3) for low in lows]}")
+    lines.append(f"the lowest point of the enemy while it falls is at {min(lows) * 100:.1f} cm, and at {lows[-1] * 100:.1f} cm when it lies")
     if "GetComponent<FighterMove>" not in text or not MOVE.exists():
         common.fail("the script must work together with FighterMove.cs of lesson 8-04")
     return lines
