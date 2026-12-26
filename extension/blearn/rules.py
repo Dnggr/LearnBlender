@@ -8,7 +8,7 @@ never write there.
 import itertools
 import math
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import contextmanager
 from typing import NamedTuple
 
@@ -20,7 +20,10 @@ from mathutils.geometry import barycentric_transform, box_fit_2d, closest_point_
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 
-# (ok, detail). detail is "" when ok, else one sentence for the user.
+from .places import Fault, Place, mesh_at, objects_at, place_of, together
+
+# (ok, detail). detail is "" when ok, else one sentence for the user. A `Fault` is one too, and
+# knows where the problem is, for the button Show me. See places.py.
 Result = tuple[bool, str]
 
 OK: Result = (True, "")
@@ -35,10 +38,10 @@ def object_exists(context, name: str, mesh: bool = False, shown: bool = False) -
     obj = context.scene.objects.get(name)
     if obj is None:
         missing = f'No object named "{name}" in this scene'
-        near = _near_name(context, name)
-        return False, f"{missing}. {near}" if near else missing
+        near, words = _near_name(context, name)
+        return Fault(f"{missing}. {words}" if near else missing, objects_at(near))
     if mesh and obj.type != "MESH":
-        return False, not_a_mesh(context, name)
+        return Fault(not_a_mesh(context, name), objects_at(obj))
     if shown and not obj.visible_get(view_layer=context.view_layer):
         if not obj.hide_get(view_layer=context.view_layer):
             return False, _why_hidden(context, name)
@@ -58,26 +61,26 @@ _KINDS = {
 }
 
 
-def _near_name(context, name: str) -> str:
-    """What to say about an object that was nearly given this name, or ""."""
+def _near_name(context, name: str) -> tuple:
+    """An object that was nearly given this name and what to say about it, or None and ""."""
 
     def plain(text: str) -> str:
         return "".join(text.split()).lower()
 
     for obj in context.scene.objects:
         if plain(obj.name) == plain(name):
-            return (
+            return obj, (
                 f'There is one named "{obj.name}". The name must be the same letter for letter, '
                 "with the same capital letters and spaces"
             )
     for obj in context.scene.objects:
         if obj.data is not None and obj.data.name == name:
-            return (
+            return obj, (
                 f'The mesh inside "{obj.name}" has that name, but the object itself does not'
                 if obj.type == "MESH"
                 else f'The data inside "{obj.name}" has that name, but the object itself does not'
             )
-    return ""
+    return None, ""
 
 
 def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
@@ -96,14 +99,14 @@ def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
 
 
 def no_ngons(context, name: str, modifiers: bool = False) -> Result:
-    with (_open_shown if modifiers else _open_mesh)(context, name) as (_obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        ngons = sum(len(face.verts) > 4 for face in bm.faces)
-        if ngons == 0:
+        ngons = [face for face in bm.faces if len(face.verts) > 4]
+        if not ngons:
             return OK
-        faces = "1 face has" if ngons == 1 else f"{ngons} faces have"
-        return False, f"{faces} more than 4 sides"
+        faces = "1 face has" if len(ngons) == 1 else f"{len(ngons)} faces have"
+        return Fault(f"{faces} more than 4 sides", mesh_at(obj, bm, ngons, modifiers))
 
 
 def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> Result:
@@ -125,7 +128,7 @@ def ground_contacts(context, name: str, count: int, tolerance: float = 0.01) -> 
         if found == count:
             return OK
         places = "1 place" if found == 1 else f"{found} places"
-        return False, f"Rests on {places}, needs {count}"
+        return Fault(f"Rests on {places}, needs {count}", mesh_at(obj, bm, touching))
 
 
 def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) -> Result:
@@ -143,10 +146,11 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
             return failure
         matrix = obj.matrix_world
         mirrored = matrix.determinant() < 0  # this turns the corner order round
-        faces = [[matrix @ vert.co for vert in face.verts] for face in bm.faces]
-        highest = max(corner.z for corners in faces for corner in corners)
+        faces = {face: [matrix @ vert.co for vert in face.verts] for face in bm.faces}
+        highest = max(corner.z for corners in faces.values() for corner in corners)
         total = top = 0.0
-        for corners in faces:
+        at_the_top = []
+        for face, corners in faces.items():
             normal = _area_normal(corners)
             area = normal.length
             up = -normal.z if mirrored else normal.z
@@ -155,6 +159,7 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
             total += area
             if all(highest - corner.z <= tolerance for corner in corners):
                 top += area
+                at_the_top.append(face)
         if total == 0:
             return False, f'"{name}" has no faces that point up'
         if top / total <= at_most + 0.001:
@@ -163,9 +168,10 @@ def top_coverage(context, name: str, at_most: float, tolerance: float = 0.01) ->
         # 0.01 keeps a rounding error from turning 25% into 26%, or 29% into 28%.
         covered = math.ceil(100 * top / total - 0.01)
         limit = math.floor(100 * at_most + 0.01)
-        return False, (
+        return Fault(
             f"The highest part covers {covered}% of the object seen from above, "
-            f"needs {limit}% or less"
+            f"needs {limit}% or less",
+            mesh_at(obj, bm, at_the_top),
         )
 
 
@@ -296,11 +302,11 @@ def no_crossed_faces(context, name: str) -> Result:
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        crossed = _count_crossed_faces(obj, bm)
-        if crossed == 0:
+        crossed = _crossed_faces(obj, bm)
+        if not crossed:
             return OK
-        faces = "1 face is" if crossed == 1 else f"{crossed} faces are"
-        return False, f"{faces} folded over, with edges that cross"
+        faces = "1 face is" if len(crossed) == 1 else f"{len(crossed)} faces are"
+        return Fault(f"{faces} folded over, with edges that cross", mesh_at(obj, bm, crossed))
 
 
 def mirror_modifier(context, name: str, axis: str = "X") -> Result:
@@ -373,15 +379,18 @@ def mirror_one_side(context, name: str, axis: str = "X", tolerance: float = 0.00
     the mesh itself and not at the copy a modifier makes, and it ignores
     vertices that belong to no face.
     """
-    with _open_mesh(context, name) as (_obj, bm, failure):
+    with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
         for number in _axis_numbers(axis):
-            along = [vert.co[number] for vert in bm.verts if vert.link_faces]
-            if min(along) < -tolerance and max(along) > tolerance:
-                return False, (
+            along = {vert: vert.co[number] for vert in bm.verts if vert.link_faces}
+            sides = [[vert for vert, at in along.items() if at * way > tolerance] for way in (-1, 1)]
+            if all(sides):
+                # The side with fewer points is the one that came across.
+                return Fault(
                     f'Parts of "{name}" lie on both sides of the middle, '
-                    "but only one half should be modelled"
+                    "but only one half should be modelled",
+                    mesh_at(obj, bm, min(sides, key=len)),
                 )
         return OK
 
@@ -394,7 +403,7 @@ def mirror_joined(context, name: str, axis: str = "X", tolerance: float = 0.0005
     touch it. A hole next to the open side is part of the same loop. Other holes in the mesh are not judged. See mirror_one_side for
     the plane and `tolerance`.
     """
-    with _open_mesh(context, name) as (_obj, bm, failure):
+    with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
         numbers = _axis_numbers(axis)
@@ -408,18 +417,22 @@ def mirror_joined(context, name: str, axis: str = "X", tolerance: float = 0.0005
         touching = [loop for loop in loops if any(in_middle(vert) for vert in loop)]
         if not touching:
             along = [vert.co[numbers[0]] for vert in bm.verts if vert.link_faces]
+            open_side = mesh_at(obj, bm, set().union(*loops))
             if min(along) < -tolerance and max(along) > tolerance:
-                return False, f'The open side of "{name}" lies past the middle, so the two halves overlap'
+                return Fault(f'The open side of "{name}" lies past the middle, so the two halves overlap', open_side)
             if min(abs(value) for value in along) > tolerance:
-                return False, (
+                return Fault(
                     f'The open side of "{name}" does not reach the middle, '
-                    "so there is a gap between the two halves"
+                    "so there is a gap between the two halves",
+                    open_side,
                 )
             return False, f'"{name}" is closed in the middle, but a half needs its open side there'
-        if not all(in_middle(vert) for loop in touching for vert in loop):
-            return False, (
+        beside = [vert for loop in touching for vert in loop if not in_middle(vert)]
+        if beside:
+            return Fault(
                 f'The open side of "{name}" has points that are not in the middle, '
-                "or a face next to it is missing"
+                "or a face next to it is missing",
+                mesh_at(obj, bm, beside),
             )
         return OK
 
@@ -433,17 +446,21 @@ def mirror_no_inner_faces(
     Faces without area, which a cancelled extrude leaves behind, can't be seen
     and are ignored. See mirror_one_side for the plane and `tolerance`.
     """
-    with _open_mesh(context, name) as (_obj, bm, failure):
+    with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        for number in _axis_numbers(axis):
-            for face in bm.faces:
-                flat = all(abs(vert.co[number]) <= tolerance for vert in face.verts)
-                if flat and face.calc_area() > 1e-8:
-                    return False, (
-                        f'At least one face of "{name}" lies flat in the middle, '
-                        "hidden between the two halves"
-                    )
+        inner = [
+            face
+            for face in bm.faces
+            if face.calc_area() > 1e-8
+            and any(all(abs(vert.co[number]) <= tolerance for vert in face.verts) for number in _axis_numbers(axis))
+        ]
+        if inner:
+            return Fault(
+                f'At least one face of "{name}" lies flat in the middle, '
+                "hidden between the two halves",
+                mesh_at(obj, bm, inner),
+            )
         return OK
 
 
@@ -520,8 +537,9 @@ def no_intersecting_faces(context, name: str, modifiers: bool = False) -> Result
     with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        if _faces_intersect(*_welded(obj, bm)):
-            return False, "Some faces pass through each other"
+        crossing = _crossing_faces(*_welded(obj, bm))
+        if crossing:
+            return Fault("Some faces pass through each other", mesh_at(obj, bm, crossing, modifiers))
         return OK
 
 
@@ -547,23 +565,30 @@ def no_sharp_edges(
         if failure:
             return failure
         points, faces = _welded(obj, bm)
-        if _faces_intersect(points, faces):
-            return False, "Some faces pass through each other, so the edges can't be judged"
+        crossing = _crossing_faces(points, faces)
+        if crossing:
+            return Fault("Some faces pass through each other, so the edges can't be judged", mesh_at(obj, bm, crossing))
         normals = _face_normals(obj, faces)
-        if _has_sharp_edge(faces, normals, max_angle):
+        sharp = _sharp_edges(faces, normals, max_angle)
+        if sharp:
+            place = mesh_at(obj, bm, _edges_at(obj, bm, sharp))
             if _modifiers_change_shape(context, obj, bm):
-                return False, (
+                return Fault(
                     "Some edges are still sharp in the mesh itself. "
-                    "A modifier that is not applied only changes what you see"
+                    "A modifier that is not applied only changes what you see",
+                    place,
                 )
-            return False, "Some edges are still sharp"
-        if min_width > 0 and _turns_within(points, faces, normals, max_angle, min_width):
-            return False, (
+            return Fault("Some edges are still sharp", place)
+        narrow = _turns_within(points, faces, normals, max_angle, min_width) if min_width > 0 else None
+        if narrow:
+            return Fault(
                 "Some edges still look sharp, because the bevel is too narrow to see "
-                "or leaves only a thin strip of a side"
+                "or leaves only a thin strip of a side",
+                mesh_at(obj, bm, _edges_at(obj, bm, narrow)),
             )
-        if closed and any(len(beside) == 1 for beside in _faces_beside(faces).values()):
-            return False, "A face is missing, so the surface has a hole"
+        rim = [edge for edge, beside in _faces_beside(faces).items() if len(beside) == 1] if closed else None
+        if rim:
+            return Fault("A face is missing, so the surface has a hole", mesh_at(obj, bm, _edges_at(obj, bm, rim)))
         return OK
 def narrow_rings(
     context, name: str, count: int, at_most: float = 0.9, tolerance: float = 0.01, ends_widest: bool = False
@@ -686,7 +711,7 @@ def no_doubled_vertices(context, name: str, distance: float = 0.0001, modifiers:
     tool's own default. A vertex exactly that far away does not count, so a mesh that was
     just merged always passes. Vertices that belong to no face count too.
     """
-    with (_open_shown if modifiers else _open_mesh)(context, name) as (_obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
         tree = KDTree(len(bm.verts))
@@ -694,11 +719,17 @@ def no_doubled_vertices(context, name: str, distance: float = 0.0001, modifiers:
             tree.insert(vert.co, number)
         tree.balance()
         limit = distance * 0.99
+        doubled = []
         for vert in bm.verts:
             nearest = tree.find_n(vert.co, 2)
             if len(nearest) == 2 and nearest[1][2] < limit:
-                return False, "Some points lie on top of each other, so there are more than you see"
-        return OK
+                doubled.append(vert)
+        if not doubled:
+            return OK
+        return Fault(
+            "Some points lie on top of each other, so there are more than you see",
+            mesh_at(obj, bm, doubled, modifiers),
+        )
 
 
 def faces_outward(context, name: str, modifiers: bool = False) -> Result:
@@ -717,11 +748,12 @@ def faces_outward(context, name: str, modifiers: bool = False) -> Result:
         if obj.matrix_world.determinant() < 0:
             faces = {face: ring[::-1] for face, ring in faces.items()}
         wrong = _faces_inward(points, faces)
-        if wrong == 0:
+        if not wrong:
             return OK
-        if wrong == len(faces):
-            return False, "All faces look inwards, so the model is inside out"
-        return False, "Some faces look inwards, with their back to the outside"
+        place = mesh_at(obj, bm, wrong, modifiers)
+        if len(wrong) == len(faces):
+            return Fault("All faces look inwards, so the model is inside out", place)
+        return Fault("Some faces look inwards, with their back to the outside", place)
 
 
 def no_holes(context, name: str, modifiers: bool = False) -> Result:
@@ -735,21 +767,25 @@ def no_holes(context, name: str, modifiers: bool = False) -> Result:
             return failure
         points, faces = _welded(obj, bm)
         beside_edges = _faces_beside(faces)
-        meeting = [len(beside) for beside in beside_edges.values()]
-        if 1 in meeting:
-            return False, "The surface has a hole or a gap in it"
-        if any(count > 2 for count in meeting):
-            return False, (
+        rim = [edge for edge, beside in beside_edges.items() if len(beside) == 1]
+        if rim:
+            place = mesh_at(obj, bm, _edges_at(obj, bm, rim), modifiers)
+            return Fault("The surface has a hole or a gap in it", place)
+        crowded = [edge for edge, beside in beside_edges.items() if len(beside) > 2]
+        if crowded:
+            return Fault(
                 "More than two faces meet at some edges, "
-                "so a face probably lies inside the model or on top of another one"
+                "so a face probably lies inside the model or on top of another one",
+                mesh_at(obj, bm, _edges_at(obj, bm, crowded), modifiers),
             )
-        if _hidden_part(points, faces, beside_edges):
-            return False, "A separate part lies hidden inside the model"
+        hidden = _hidden_part(points, faces, beside_edges)
+        if hidden:
+            return Fault("A separate part lies hidden inside the model", mesh_at(obj, bm, hidden, modifiers))
         return OK
 
 
-def _hidden_part(points: list[Vector], faces: dict, beside_edges: dict) -> bool:
-    """Whether one closed part of a mesh lies wholly inside another one."""
+def _hidden_part(points: list[Vector], faces: dict, beside_edges: dict) -> list:
+    """The faces of each closed part of a mesh that lies wholly inside another one."""
     neighbours = {face: [] for face in faces}
     for beside in beside_edges.values():
         for face, _up in beside:
@@ -766,27 +802,33 @@ def _hidden_part(points: list[Vector], faces: dict, beside_edges: dict) -> bool:
             stack += new
         parts.append(part)
     if len(parts) == 1 or len(parts) > 50:
-        return False
+        return []
     corners = [{number for face in part for number in faces[face]} for part in parts]
     trees = [BVHTree.FromPolygons(points, [faces[face] for face in part]) for part in parts]
-    return any(
-        all(_is_inside(points[number], tree) for number in inner)
-        for outer, tree in enumerate(trees)
+    return [
+        face
         for index, inner in enumerate(corners)
-        if index != outer
-    )
+        if any(
+            all(_is_inside(points[number], tree) for number in inner)
+            for outer, tree in enumerate(trees)
+            if index != outer
+        )
+        for face in parts[index]
+    ]
 
 
 def no_loose_parts(context, name: str, modifiers: bool = False) -> Result:
     """No vertex and no edge may be left without a face."""
-    with (_open_shown if modifiers else _open_mesh)(context, name) as (_obj, bm, failure):
+    with (_open_shown if modifiers else _open_mesh)(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        if any(not vert.link_faces for vert in bm.verts) or any(
-            not edge.link_faces for edge in bm.edges
-        ):
-            return False, "Some points or edges are loose: they belong to no face"
-        return OK
+        edges = [edge for edge in bm.edges if not edge.link_faces]
+        loose = [vert for vert in bm.verts if not vert.link_edges]
+        if loose:  # parts of one kind only can be selected, and a point is no edge
+            loose += [vert for edge in edges for vert in edge.verts]
+        if not loose and not edges:
+            return OK
+        return Fault("Some points or edges are loose: they belong to no face", mesh_at(obj, bm, loose or edges, modifiers))
 
 
 def corners_in_place(context, name: str, places: list, tolerance: float = 0.002) -> Result:
@@ -1029,9 +1071,10 @@ def alike_objects(context, name: str, count: int, tolerance: float = 0.02) -> Re
     if len(own) >= count:
         return OK
     if linked and len(alike) >= count:
-        return False, (
+        return Fault(
             f'"{linked[0].name}" is a linked copy of "{name}". The two share one mesh, '
-            "so a change to one changes the other too"
+            "so a change to one changes the other too",
+            objects_at(linked[0]),
         )
     hidden = _hidden_alike(context, name, tolerance)
     if hidden and len(own) + len(hidden) >= count:
@@ -1067,7 +1110,7 @@ def stands_free(context, name: str) -> Result:
     pairs = [*itertools.combinations(own, 2), *itertools.product(own, others)]
     for one, other in pairs:
         if smaller[one] and solids[other] and _overlap(smaller[one], solids[other]):
-            return False, f'"{one.name}" and "{other.name}" are in the same place or overlap'
+            return Fault(f'"{one.name}" and "{other.name}" are in the same place or overlap', objects_at(one, other))
     return OK
 
 
@@ -1112,26 +1155,27 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
             # With two names swapped, the copy is alike the other one. The names are wrong then, not the copy.
             others = [obj for other in names if other != name for obj in _alike(context, other)[1:] if obj not in kept]
         kept += others[:allowed]
+    too_many = [obj for obj in context.scene.objects if obj.type not in _NOT_COUNTED and obj not in kept]
     extra = [
         f'"{obj.name}"' if obj.visible_get(view_layer=context.view_layer) else f'"{obj.name}" (hidden)'
-        for obj in context.scene.objects
-        if obj.type not in _NOT_COUNTED and obj not in kept
+        for obj in too_many
     ]
     changed = next((obj for obj in kept if plain and _shown_with_more(context, obj)), None)
     if not extra and changed:
         culprit = next((modifier for modifier in changed.modifiers if not only_shades(modifier)), changed.modifiers[0])
-        return False, (
+        return Fault(
             f'"{changed.name}" has a modifier, {culprit.name}, which can add more shapes. '
-            "Click the object, open the Modifiers tab with the wrench icon and click the X on the modifier"
+            "Click the object, open the Modifiers tab with the wrench icon and click the X on the modifier",
+            objects_at(changed),
         )
     if not extra:
         return OK
     if len(extra) == 1:
-        return False, f"{extra[0]} does not belong here"
+        return Fault(f"{extra[0]} does not belong here", objects_at(*too_many))
     shown = extra[:3]
     more = len(extra) - len(shown)
     listed = ", ".join(shown) + f" and {more} more" if more else ", ".join(shown[:-1]) + f" and {shown[-1]}"
-    return False, f"{len(extra)} objects do not belong here: {listed}"
+    return Fault(f"{len(extra)} objects do not belong here: {listed}", objects_at(*too_many))
 
 
 RULES: dict[str, Callable[..., Result]] = {
@@ -1348,7 +1392,7 @@ def _sunken_panels(obj, bm, parallel: float = 0.999) -> tuple[list[float], str]:
     A shape that can't be measured gets advice that is right however it was made,
     never a number that can't be seen on the model.
     """
-    if _count_crossed_faces(obj, bm):
+    if _crossed_faces(obj, bm):
         return [], "Some faces are folded over, so the panels can't be judged"
     corners, neighbours, edges_at = _visible_faces(obj, bm)
     normals = _outward_normals(obj, corners)
@@ -1534,9 +1578,9 @@ def _spread(start, neighbours: dict, belongs: Callable) -> set:
     return found
 
 
-def _count_crossed_faces(obj, bm) -> int:
+def _crossed_faces(obj, bm) -> list:
     matrix = obj.matrix_world
-    return sum(_crosses_itself([matrix @ vert.co for vert in face.verts]) for face in bm.faces)
+    return [face for face in bm.faces if _crosses_itself([matrix @ vert.co for vert in face.verts])]
 
 
 def _crosses_itself(corners: list[Vector], margin: float = 0.001) -> bool:
@@ -1701,6 +1745,18 @@ def _welded(obj, bm) -> tuple[list[Vector], dict]:
     has the size and direction it has in the world, measured from the object's
     origin. Vertices without a face are ignored.
     """
+    points, place = _spots(obj, bm)
+    faces = {}
+    for face in bm.faces:
+        numbers = [place[vert] for vert in face.verts]
+        ring = [number for i, number in enumerate(numbers) if number != numbers[i - 1]]
+        if len(set(ring)) >= 3 and _area_normal([points[number] for number in ring]).length > 1e-8:
+            faces[face] = ring
+    return points, faces
+
+
+def _spots(obj, bm) -> tuple[list[Vector], dict]:
+    """The points of `_welded`, and the number of its point for each vertex that has a face."""
     verts = [vert for vert in bm.verts if vert.link_faces]
     turned = obj.matrix_world.to_3x3()
     points = [turned @ vert.co for vert in verts]
@@ -1713,14 +1769,14 @@ def _welded(obj, bm) -> tuple[list[Vector], dict]:
         if vert not in place:
             for _co, near, _distance in tree.find_range(points[number], _SAME_PLACE):
                 place.setdefault(verts[near], number)
+    return points, place
 
-    faces = {}
-    for face in bm.faces:
-        numbers = [place[vert] for vert in face.verts]
-        ring = [number for i, number in enumerate(numbers) if number != numbers[i - 1]]
-        if len(set(ring)) >= 3 and _area_normal([points[number] for number in ring]).length > 1e-8:
-            faces[face] = ring
-    return points, faces
+
+def _edges_at(obj, bm, ends: Iterable[tuple[int, int]]) -> list:
+    """The edges of a mesh between these pairs of points of `_welded`, the lower number first."""
+    ends = set(ends)
+    _points, place = _spots(obj, bm)
+    return [edge for edge in bm.edges if edge.link_faces and tuple(sorted(place[vert] for vert in edge.verts)) in ends]
 
 
 def _face_normals(obj, faces: dict) -> dict:
@@ -1731,16 +1787,17 @@ def _face_normals(obj, faces: dict) -> dict:
     }
 
 
-def _faces_intersect(points: list[Vector], faces: dict) -> bool:
-    """Whether a face passes through another one. Faces that share an edge or a corner do not."""
+def _crossing_faces(points: list[Vector], faces: dict) -> list:
+    """The faces that pass through another one. Faces that share an edge or a corner do not."""
     if not faces:
-        return False
+        return []
     tree = BVHTree.FromPolygons(points, list(faces.values()), epsilon=_SAME_PLACE)
-    return bool(tree.overlap(tree))
+    crossing = {number for pair in tree.overlap(tree) for number in pair}
+    return [face for number, face in enumerate(faces) if number in crossing]
 
 
-def _has_sharp_edge(faces: dict, normals: dict, max_angle: float) -> bool:
-    """Whether the surface turns more than `max_angle` degrees at an edge between two faces."""
+def _sharp_edges(faces: dict, normals: dict, max_angle: float) -> list:
+    """The edges between two faces where the surface turns more than `max_angle` degrees, as pairs of points."""
     # At each edge, the normal of every face there. It is reversed for a face that goes
     # round the other way, so two faces that agree on what is outside give opposite ones.
     # That makes the turn the same when one of the two faces is inside out.
@@ -1750,15 +1807,15 @@ def _has_sharp_edge(faces: dict, normals: dict, max_angle: float) -> bool:
             normal = normals[face] if a < b else -normals[face]
             beside.setdefault((min(a, b), max(a, b)), []).append(normal)
     limit = math.radians(max_angle) + 1e-4
-    return any(
-        len(found) == 2 and math.pi - found[0].angle(found[1]) > limit for found in beside.values()
-    )
+    return [
+        edge for edge, found in beside.items() if len(found) == 2 and math.pi - found[0].angle(found[1]) > limit
+    ]
 
 
 def _turns_within(
     points: list[Vector], faces: dict, normals: dict, max_angle: float, width: float
-) -> bool:
-    """Whether the surface turns more than `max_angle` degrees somewhere within `width` metres.
+) -> set:
+    """Where the surface turns more than `max_angle` degrees within `width` metres: the edges there, as pairs of points.
 
     Looks at the faces that come within half of `width` of the middle of a narrow
     face, or of the end of a short edge. So a face narrower than `width` doesn't
@@ -1766,7 +1823,7 @@ def _turns_within(
     is not used, only how far two faces are from lying flat together.
 
     Only narrow faces and short edges can hide such a turn, so a model without them
-    takes no time. A turn between two faces that share an edge is `_has_sharp_edge`.
+    takes no time. A turn between two faces that share an edge is for `_sharp_edges`.
     """
     rings = list(faces.values())
     # Faces that point the same way are of one kind: a cut-up flat face is hundreds of them.
@@ -1786,20 +1843,23 @@ def _turns_within(
                 turning.add(number)
     at_a_turn = [index for index, ring in enumerate(rings) if not turning.isdisjoint(ring)]
 
-    middles = []
-    short = set()
+    middles, edges = [], []  # and the edges round each middle
+    short = {}
     for ring in rings:
         corners = [points[number] for number in ring]
+        sides = [(min(a, b), max(a, b)) for a, b in zip(ring, ring[1:] + ring[:1])]
         lengths = [(b - a).length for a, b in zip(corners, corners[1:] + corners[:1])]
-        for number, length in zip(ring, lengths):
+        for number, side, length in zip(ring, sides, lengths):
             if length < width:
-                short.add(number)
+                short.setdefault(number, []).append(side)
         # The area of a strip is its length times its width.
         if _area_normal(corners).length < width * max(lengths):
             middles.append(sum(corners, Vector()) / len(corners))
+            edges.append(sides)
     middles += [points[number] for number in short]
+    edges += short.values()
     if not middles or not at_a_turn:
-        return False
+        return set()
 
     tree = BVHTree.FromPolygons(points, [rings[index] for index in at_a_turn])
     limit = math.cos(math.radians(max_angle) + 1e-4)
@@ -1820,6 +1880,7 @@ def _turns_within(
         beside.insert(middle, number)
     beside.balance()
     done = [False] * len(middles)
+    turns = set()
     for number, middle in enumerate(middles):
         if done[number]:
             continue
@@ -1829,13 +1890,13 @@ def _turns_within(
             covered = width / 2
         elif not sharp_turn(found, width * 3 / 4):
             covered = width / 4
-        elif sharp_turn(found, width / 2):
-            return True
         else:
+            if sharp_turn(found, width / 2):
+                turns.update(edges[number])
             continue
         for _co, other, _distance in beside.find_range(middle, covered):
             done[other] = True
-    return False
+    return turns
 
 
 def _modifiers_change_shape(context, obj, bm) -> bool:
@@ -1871,8 +1932,8 @@ def _faces_beside(faces: dict) -> dict:
     return beside
 
 
-def _faces_inward(points: list[Vector], faces: dict) -> int:
-    """How many faces of `_welded` have their front on the inside.
+def _faces_inward(points: list[Vector], faces: dict) -> list:
+    """The faces of `_welded` that have their front on the inside.
 
     Two faces that agree on what is outside run along their shared edge in opposite
     directions. That sorts each part into two sides, and its volume tells which one is
@@ -1889,7 +1950,7 @@ def _faces_inward(points: list[Vector], faces: dict) -> int:
             neighbours[one].append((other, up == other_up))
             neighbours[other].append((one, up == other_up))
 
-    wrong = 0
+    wrong = []
     turned = {}
     for start in faces:
         if start in turned:
@@ -1901,7 +1962,7 @@ def _faces_inward(points: list[Vector], faces: dict) -> int:
                 if other not in turned:
                     turned[other] = turned[face] != disagrees
                     part.append(other)
-        reversed_faces = sum(turned[face] for face in part)
+        sides = [[face for face in part if turned[face] == side] for side in (True, False)]
         volume = area = 0.0
         if open_faces.isdisjoint(part):
             corners = [[points[number] for number in faces[face]] for face in part]
@@ -1912,9 +1973,9 @@ def _faces_inward(points: list[Vector], faces: dict) -> int:
             volume = _volume(corners, normals)
             area = sum(normal.length for normal in normals)
         if abs(volume) <= 1e-4 * area**1.5:
-            wrong += min(reversed_faces, len(part) - reversed_faces)
+            wrong += min(sides, key=len)
         else:
-            wrong += reversed_faces if volume > 0 else len(part) - reversed_faces
+            wrong += sides[0] if volume > 0 else sides[1]
     return wrong
 
 
@@ -2171,8 +2232,10 @@ def material_on_faces(context, name: str) -> Result:
             return OK
         if not any(slot.material for slot in obj.material_slots):
             return False, f'"{name}" has no material yet'
-        return False, (
-            f'{"Some of the" if len(areas) > 1 else "The"} faces of "{name}" use a material slot that is empty'
+        slots = obj.material_slots
+        return Fault(
+            f'{"Some of the" if len(areas) > 1 else "The"} faces of "{name}" use a material slot that is empty',
+            mesh_at(obj, bm, [face for face in bm.faces if not slots[min(face.material_index, len(slots) - 1)].material]),
         )
 
 
@@ -3353,7 +3416,10 @@ def objects_in_place(context, places: dict, tolerance: float = 0.01) -> Result:
         if not all(_close(list(a), list(b), tolerance) for a, b in zip(found, (low, high))):
             changed.append(name)
     if changed:
-        return False, f"{_listed(changed)} {'was' if len(changed) == 1 else 'were'} moved, turned or resized"
+        return Fault(
+            f"{_listed(changed)} {'was' if len(changed) == 1 else 'were'} moved, turned or resized",
+            objects_at(*(context.scene.objects[name] for name in changed)),
+        )
     return OK
 
 
@@ -3525,17 +3591,20 @@ def array_no_inner_faces(context, name: str, distance: float = 0.0001) -> Result
     every one of its edges, whether Merge is on or not. Copies that only touch along one
     edge hide nothing. Faces without area are ignored.
     """
-    with _shown_mesh(context, name, weld=distance) as (_obj, shown, failure):
+    with _shown_mesh(context, name, weld=distance) as (obj, shown, failure):
         if failure:
             return failure
 
         def crowded(edge):
             return sum(face.calc_area() > 1e-8 for face in edge.link_faces) > 2
 
-        for face in shown.faces:
-            if face.calc_area() > 1e-8 and all(crowded(edge) for edge in face.edges):
-                return False, f'Faces of "{name}" are hidden inside it, where one copy meets the next'
-        return OK
+        inner = [face for face in shown.faces if face.calc_area() > 1e-8 and all(crowded(edge) for edge in face.edges)]
+        if not inner:
+            return OK
+        return Fault(
+            f'Faces of "{name}" are hidden inside it, where one copy meets the next',
+            mesh_at(obj, shown, inner, shown=True),
+        )
 
 
 RULES.update(
@@ -3716,36 +3785,40 @@ def material_look(context, name: str, part: str, at: list, look: str, places: li
         if not faces:
             return False, f"The {part} is not where it was in the starter file"
         slots = [slot.material for slot in obj.material_slots]
-        materials = {slots[min(face.material_index, len(slots) - 1)] if slots else None for face in faces}
+        uses_it = {}
+        for face in faces:
+            uses_it.setdefault(slots[min(face.material_index, len(slots) - 1)] if slots else None, []).append(face)
+        materials = set(uses_it)
         some = len(materials) > 1
         who = f"Some faces of the {part}" if some else f"The {part}"
         if None in materials:
-            return False, f"{who} {'have' if some else 'has'} no material"
+            return Fault(f"{who} {'have' if some else 'has'} no material", mesh_at(obj, bm, uses_it[None]))
         for material in sorted(materials, key=lambda found: found.name):
+            place = mesh_at(obj, bm, uses_it[material])
             uses = f'{who} {"use" if some else "uses"} "{material.name}"'
             _tree, shaders, problem = _shaders_of(material)
             problem = problem or _why_not_plain(shaders)
             if problem:
-                return False, f"{uses}. {problem}"
+                return Fault(f"{uses}. {problem}", place)
             for shader in shaders:
                 value = _FIXED_SETTINGS.get((shader.bl_idname, "Metallic"))
                 socket = shader.inputs.get("Metallic")
                 if value is None and socket is not None and _live_links(socket):
-                    return False, f"{uses}. A wire is connected to Metallic, so the number you set there is not used"
+                    return Fault(f"{uses}. A wire is connected to Metallic, so the number you set there is not used", place)
                 if value is None:
                     value = socket.default_value if socket is not None else 0.0
                 # The slack is what the rounding in the message hides.
                 if metal and value < 0.8995:
-                    return False, f"{uses}, which is not a metal: Metallic is {_number(value)}, needs 0.9 or more"
+                    return Fault(f"{uses}, which is not a metal: Metallic is {_number(value)}, needs 0.9 or more", place)
                 if not metal and value > 0.1005:
-                    return False, f"{uses}, which is a metal: Metallic is {_number(value)}, needs 0.1 or less"
+                    return Fault(f"{uses}, which is a metal: Metallic is {_number(value)}, needs 0.1 or less", place)
                 colors = _colors_behind(_colour_input(shader))
                 if colors is None:
                     continue
                 if metal and not any(map(_is_gray, colors)):
-                    return False, f"{uses}, which is not gray"
+                    return Fault(f"{uses}, which is not gray", place)
                 if not metal and sum(map(_is_brown, colors)) < max(1, len(colors) / 2):
-                    return False, f"{uses}, which is not brown"
+                    return Fault(f"{uses}, which is not brown", place)
         return OK
 
 
@@ -3834,7 +3907,7 @@ def collection_holds(context, collection: str, names: list[str]) -> Result:
             return False, problem
     places = _scene_collections(context)
     found = places[collection][0]
-    problems = []
+    problems, wrong = [], []
     for name in names:
         homes = [place.name for place, _parents in places.values() if name in place.objects]
         others = [home for home in homes if home != collection]
@@ -3845,15 +3918,17 @@ def collection_holds(context, collection: str, names: list[str]) -> Result:
                 f'"{name}" is in "{collection}" and also in {_listed(others)}. '
                 "An object belongs in one collection only"
             )
-    problems += [
-        f'"{name}" is in "{collection}" and does not belong there'
-        for name in sorted(obj.name for obj in found.objects)
-        if name not in names
-    ]
+        if others:
+            wrong.append(name)
+    strangers = [name for name in sorted(obj.name for obj in found.objects) if name not in names]
+    problems += [f'"{name}" is in "{collection}" and does not belong there' for name in strangers]
     if not problems:
         return OK
     more = len(problems) - 2
-    return False, ". ".join(problems[:2]) + (f", and {more} more" if more > 0 else "")
+    return Fault(
+        ". ".join(problems[:2]) + (f", and {more} more" if more > 0 else ""),
+        objects_at(*(context.scene.objects[name] for name in [*wrong, *strangers])),
+    )
 
 
 def collections_apart(context, collections: list[str]) -> Result:
@@ -3927,12 +4002,16 @@ def no_parents(context, names: list[str]) -> Result:
         problem = not_a_mesh(context, name)
         if problem:
             return False, problem
-    children = [
-        f'"{name}" is a child of "{obj.parent.name}": its line in the Outliner is under that object'
-        for name in names
-        if (obj := context.scene.objects[name]).parent is not None
-    ]
-    return (False, ". ".join(children)) if children else OK
+    children = [obj for name in names if (obj := context.scene.objects[name]).parent is not None]
+    if not children:
+        return OK
+    return Fault(
+        ". ".join(
+            f'"{obj.name}" is a child of "{obj.parent.name}": its line in the Outliner is under that object'
+            for obj in children
+        ),
+        objects_at(*children),
+    )
 
 
 RULES |= {
@@ -4023,24 +4102,25 @@ def objects_named(context, wanted: list[str]) -> Result:
 
     It says what object_exists says about the first one that is missing, and lists the rest.
     """
-    problems = {name: detail for name in wanted if (detail := object_exists(context, name, mesh=True)[1])}
+    problems = {name: result for name in wanted if not (result := object_exists(context, name, mesh=True))[0]}
     if not problems:
         return OK
     first, *others = problems
-    return False, problems[first] + (f". Also missing: {_listed(others)}" if others else "")
+    return Fault(problems[first][1] + (f". Also missing: {_listed(others)}" if others else ""), problems[first].place)
 
 
 def each(context, names: list[str], check: str, **arguments) -> Result:
     """The rule named `check` must pass for every one of these objects. Up to two problems are named."""
-    problems = []
+    problems, places = [], []
     for name in names:
-        ok, detail = RULES[check](context, name=name, **arguments)
+        result = ok, detail = RULES[check](context, name=name, **arguments)
         if not ok:
             problems.append(detail if f'"{name}"' in detail else f'"{name}": {detail}')
+            places.append(place_of(context, {"rule": check, "name": name, **arguments}, result))
     if not problems:
         return OK
     more = len(problems) - 2
-    return False, ". ".join(problems[:2]) + (f". And {more} more" if more > 0 else "")
+    return Fault(". ".join(problems[:2]) + (f". And {more} more" if more > 0 else ""), together(places))
 
 
 def own_meshes(context, names: list[str]) -> Result:
@@ -4055,9 +4135,10 @@ def own_meshes(context, names: list[str]) -> Result:
         shared = [obj.name for obj in objects if obj.name != name and obj.data == objects[name].data]
         if shared:
             first = next((other for other in names if other in shared), shared[0])
-            return False, (
+            return Fault(
                 f'"{name}" is a linked copy of "{first}". The two share one mesh, '
-                "so a change to one changes the other too"
+                "so a change to one changes the other too",
+                objects_at(objects[name]),
             )
     return OK
 
@@ -4314,24 +4395,35 @@ def one_piece(context, name: str) -> Result:
     with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        _points, faces = _welded(obj, bm)
+        points, faces = _welded(obj, bm)
         beside = {}
         for ring in faces.values():
             for number in ring:
                 beside.setdefault(number, set()).update(ring)
-        remaining, pieces = set(beside), 0
+        remaining, pieces = set(beside), []
         while remaining:
-            pieces += 1
             stack = [remaining.pop()]
+            piece = set(stack)
             while stack:
                 near = beside[stack.pop()] & remaining
                 remaining -= near
+                piece |= near
                 stack.extend(near)
-        if pieces == 1:
+            pieces.append(piece)
+        if len(pieces) == 1:
             return OK
         if not pieces:
             return False, "It is so small or so flat that no face is left to look at"
-        return False, f"It is made of {pieces} separate pieces that are not joined"
+
+        def surface(piece):
+            return sum(_area_normal([points[number] for number in ring]).length for ring in faces.values() if ring[0] in piece)
+
+        # The largest piece is the model, and the others have to be joined to it.
+        model = max(pieces, key=surface)
+        return Fault(
+            f"It is made of {len(pieces)} separate pieces that are not joined",
+            mesh_at(obj, bm, [face for face, ring in faces.items() if ring[0] not in model], shown=True),
+        )
 
 
 def not_from_lesson(context, name: str, lesson: str, places: list) -> Result:
@@ -4558,22 +4650,24 @@ def uv_seams(context, name: str, at_most: int, whole_ends: bool = False) -> Resu
     upright line that crosses both ends comes back on the other side and cuts every band in two,
     and the number of pieces can still be small enough.
     """
-    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
         if not any(edge.seam for edge in bm.edges):
             return False, f'No edge of "{name}" is marked as a seam'
         joined = _joined_edges(bm, uvs)
-        cut_elsewhere = any(len(edge.link_faces) == 2 and not edge.seam and edge not in joined for edge in bm.edges)
+        cut_elsewhere = [edge for edge in bm.edges if len(edge.link_faces) == 2 and not edge.seam and edge not in joined]
         pieces = _uv_pieces(bm, joined)
         by_seams = _uv_pieces(bm, {edge for edge in bm.edges if len(edge.link_faces) == 2 and not edge.seam})
         if cut_elsewhere or len(pieces) != len(by_seams):
-            return False, (
+            return Fault(
                 "The UV map does not follow the seams. The seams changed after Unwrap, "
-                "or something else than Unwrap made the UV map"
+                "or something else than Unwrap made the UV map",
+                mesh_at(obj, bm, cut_elsewhere),
             )
-        if whole_ends and _cut_ends(bm, pieces):
-            return False, f'A seam runs across a flat end of "{name}" and cuts it into pieces'
+        cut_ends = _cut_ends(bm, pieces) if whole_ends else None
+        if cut_ends:
+            return Fault(f'A seam runs across a flat end of "{name}" and cuts it into pieces', mesh_at(obj, bm, cut_ends))
         if len(pieces) > at_most:
             return False, f"The seams cut the model into {len(pieces)} pieces, needs {at_most} or fewer"
         return OK
@@ -4585,17 +4679,17 @@ def uv_area(context, name: str, at_least: float = 0.1) -> Result:
     A face has no room when it is less than a twentieth as large, side by side, as the largest one
     would make it. Blender's Unwrap makes all faces nearly the same scale and fills 0.37 or more.
     """
-    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
         areas = {face: abs(_uv_face_area(corners)) for face, corners in uvs.items()}
         total = sum(areas.values())
         if total < 1e-9:
             return False, "All faces lie on one point or one line in the UV map"
-        empty = len(_without_room(bm, uvs))
+        empty = _without_room(bm, uvs)
         if empty:
-            faces = "1 face has" if empty == 1 else f"{empty} of {len(areas)} faces have"
-            return False, f"{faces} no room in the UV map"
+            faces = "1 face has" if len(empty) == 1 else f"{len(empty)} of {len(areas)} faces have"
+            return Fault(f"{faces} no room in the UV map", mesh_at(obj, bm, empty))
         if total < at_least:
             share = f"only {total:.0%}" if total >= 0.01 else "less than 1%"
             return False, f"The pieces cover {share} of the square, so a picture on the model would be a blur"
@@ -4619,16 +4713,17 @@ def uv_stretch(context, name: str, at_most: float = 1.5) -> Result:
             return OK
         scale = obj.matrix_world.to_scale()
         if max(map(abs, scale)) > 1.001 * min(map(abs, scale)) and not _stretched_faces(bm, uvs, Matrix(), at_most):
-            return False, (
+            return Fault(
                 "The object was scaled in one direction and its scale is not applied, "
-                "so a picture would be stretched with it"
+                "so a picture would be stretched with it",
+                objects_at(obj),
             )
-        return False, f"A picture would be stretched on {len(stretched)} of {len(uvs)} faces"
+        return Fault(f"A picture would be stretched on {len(stretched)} of {len(uvs)} faces", mesh_at(obj, bm, stretched))
 
 
 def uv_no_overlap(context, name: str, share: float = 0.02) -> Result:
     """No two faces may share a place in the UV map. Less than `share` of the smaller one is a rounding error."""
-    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
         triangles = []
@@ -4637,18 +4732,22 @@ def uv_no_overlap(context, name: str, share: float = 0.02) -> Result:
             if abs(area) > 1e-10:
                 points = [(point.x, point.y) for point in (corners if area > 0 else corners[::-1])]
                 triangles.append((face, points, abs(area)))
-        return (False, "Some faces lie on top of each other in the UV map") if _any_overlap(triangles, share) else OK
+        overlapping = _overlapping(triangles, share)
+        if not overlapping:
+            return OK
+        return Fault("Some faces lie on top of each other in the UV map", mesh_at(obj, bm, overlapping))
 
 
 def uv_inside(context, name: str, tolerance: float = 0.002) -> Result:
     """The whole UV map must lie in the square from 0 to 1, where the picture is."""
-    with _open_uvs(context, name) as (_obj, _bm, uvs, failure):
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
         low, high = -tolerance, 1 + tolerance
-        if all(low <= value <= high for corners in uvs.values() for point in corners for value in point):
+        outside = [face for face, corners in uvs.items() if not all(low <= value <= high for point in corners for value in point)]
+        if not outside:
             return OK
-        return False, "A part of the UV map lies outside the square"
+        return Fault("A part of the UV map lies outside the square", mesh_at(obj, bm, outside))
 
 
 RULES |= {
@@ -4715,12 +4814,13 @@ def _uv_pieces(bm, joined: set) -> list[list]:
     return pieces
 
 
-def _cut_ends(bm, pieces: list[list]) -> bool:
-    """Whether a flat end is cut into two or more pieces of its own.
+def _cut_ends(bm, pieces: list[list]) -> list:
+    """The faces of the flat ends that are cut into two or more pieces of their own.
 
     An end is faces in one plane without a hole. So a rim that two upright seams halve is not one,
     and neither is a flat part of a side, whose pieces go on round the corner.
     """
+    cut = []
     flat = {edge for edge in bm.edges if len(edge.link_faces) == 2 and edge.calc_face_angle(math.pi) < 0.01}
     for end in _uv_pieces(bm, flat):
         inside = set(end)
@@ -4729,8 +4829,8 @@ def _cut_ends(bm, pieces: list[list]) -> bool:
         edges = {edge for face in end for edge in face.edges}
         verts = {vert for face in end for vert in face.verts}
         if len(verts) - len(edges) + len(end) == 1:
-            return True
-    return False
+            cut += end
+    return cut
 
 
 def _without_room(bm, uvs: dict) -> set:
@@ -4803,31 +4903,39 @@ def _lengthening(corners: list, flat: list) -> tuple | None:
     return math.sqrt((e + g) / 2 + spread), math.sqrt(max(0.0, (e + g) / 2 - spread)), area
 
 
-def _any_overlap(triangles: list, share: float) -> bool:
-    """Whether two triangles of different faces lie on each other. Each one is its face, its corners and its area.
+def _overlapping(triangles: list, share: float) -> set:
+    """The faces with a triangle that lies on one of another face. Each one is its face, its corners and its area.
 
-    The triangles go into the cells of a grid, so only the ones in the same cell are compared.
+    The triangles go into the cells of a grid, so only the ones in the same cell are compared. Of a pile of a
+    thousand, each is compared with one only: a face that was found needs no second partner.
     """
     if not triangles:
-        return False
+        return set()
     points = [point for _face, corners, _area in triangles for point in corners]
     low = [min(point[axis] for point in points) for axis in (0, 1)]
     size = max(max(point[axis] for point in points) - low[axis] for axis in (0, 1))
-    cell = max(size / max(1.0, math.sqrt(len(triangles))), 1e-9)
-    grid = {}
-    for number, (_face, corners, _area) in enumerate(triangles):
+    # Large ones in small cells would lie in all of them.
+    usual = sum(max(max(along) - min(along) for along in zip(*corners)) for _face, corners, _area in triangles) / len(triangles)
+    cell = max(size / math.sqrt(len(triangles)), usual, 1e-9)
+    grid, found = {}, set()
+    for triangle in triangles:
+        face, corners, _area = triangle
         columns, rows = (
             range(int((min(along) - low[axis]) / cell), int((max(along) - low[axis]) / cell) + 1)
             for axis, along in enumerate(zip(*corners))
         )
         for column in columns:
             for row in rows:
-                here = grid.setdefault((column, row), [])
-                for other in here:
-                    if _lie_on_each_other(triangles[number], triangles[other], share):
-                        return True
-                here.append(number)
-    return False
+                alone, paired = grid.setdefault((column, row), ([], []))
+                for other in alone:
+                    if _lie_on_each_other(triangle, other, share):
+                        found |= {face, other[0]}
+                if face not in found and any(_lie_on_each_other(triangle, other, share) for other in paired):
+                    found.add(face)
+                alone.append(triangle)
+                paired += [other for other in alone if other[0] in found]
+                alone[:] = [other for other in alone if other[0] not in found]
+    return found
 
 
 def _lie_on_each_other(one: tuple, other: tuple, share: float) -> bool:
@@ -4886,21 +4994,21 @@ def uv_whole_picture(context, name: str, tolerance: float = 0.01) -> Result:
 
     The picture goes on outside the square, so a face may lie on any whole square beside it.
     """
-    with _open_uvs(context, name) as (_obj, bm, uvs, failure):
+    with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        wrong = [corners for corners in uvs.values() if not _is_whole_square(corners, tolerance)]
+        wrong = {face: corners for face, corners in uvs.items() if not _is_whole_square(corners, tolerance)}
         if not wrong:
             return OK
-        where = f"{len(wrong)} of {len(uvs)} sides"
-        areas = [abs(_uv_face_area(corners)) for corners in wrong]
+        where, place = f"{len(wrong)} of {len(uvs)} sides", mesh_at(obj, bm, wrong)
+        areas = [abs(_uv_face_area(corners)) for corners in wrong.values()]
         if all(area < 1e-6 for area in areas):
-            return False, f"{where} show only one color of the picture"
+            return Fault(f"{where} show only one color of the picture", place)
         if all(area < 1 - tolerance for area in areas):
-            return False, f"{where} show only a part of the picture"
+            return Fault(f"{where} show only a part of the picture", place)
         if all(area > 1 + tolerance for area in areas):
-            return False, f"{where} show more than one copy of the picture"
-        return False, f"{where} do not show the whole picture once"
+            return Fault(f"{where} show more than one copy of the picture", place)
+        return Fault(f"{where} do not show the whole picture once", place)
 
 
 RULES |= {
@@ -5345,7 +5453,7 @@ def no_light(context, light: str) -> str:
     """Say why there is no light with this name that shines, or "" when there is one."""
     obj = context.scene.objects.get(light)
     if obj is None:
-        near = _near_name(context, light)
+        _obj, near = _near_name(context, light)
         return f'No light named "{light}" in this scene' + (f". {near}" if near else "")
     if obj.type != "LIGHT":
         return f'"{light}" is {_KINDS.get(obj.type, "a mesh" if obj.type == "MESH" else "another kind of object")}, not a light'
@@ -5361,11 +5469,16 @@ def _shines(context, obj) -> bool:
 def light_exists(context, light: str, kinds: list[str] | None = None) -> Result:
     """A light with exactly this name must be there and not be hidden. `kinds` are the types it may have, as "AREA"."""
     problem = no_light(context, light)
+    obj = context.scene.objects.get(light)
     if problem:
-        return False, problem
-    kind = context.scene.objects[light].data.type
+        near = _near_name(context, light)[0] if obj is None else obj if obj.type != "LIGHT" else None
+        return Fault(problem, objects_at(near))
+    kind = obj.data.type
     if kinds and kind not in kinds:
-        return False, f'"{light}" is {_a(_LIGHTS[kind])}, needs {" or ".join(_a(_LIGHTS[wanted]) for wanted in kinds)}'
+        return Fault(
+            f'"{light}" is {_a(_LIGHTS[kind])}, needs {" or ".join(_a(_LIGHTS[wanted]) for wanted in kinds)}',
+            objects_at(obj),
+        )
     return OK
 
 
@@ -5566,7 +5679,10 @@ def only_lights(context, lights: list[str], world: float = 0.02) -> Result:
     """No other light may shine, and the world may be at most this bright."""
     others = sorted(obj.name for obj in context.scene.objects if obj.type == "LIGHT" and obj.name not in lights and _shines(context, obj))
     if others:
-        return False, f"{_listed(others[:3])} {'shines' if len(others) == 1 else 'shine'} too. Delete {'it' if len(others) == 1 else 'them'}"
+        return Fault(
+            f"{_listed(others[:3])} {'shines' if len(others) == 1 else 'shine'} too. Delete {'it' if len(others) == 1 else 'them'}",
+            objects_at(*(context.scene.objects[name] for name in others)),
+        )
     found = _world_brightness(context.scene.world)
     if found is None:
         return False, "The world has more than a plain color, so its light can't be measured"
@@ -5600,7 +5716,7 @@ def camera_active(context, camera: str | None = None) -> Result:
     if active.type != "CAMERA":
         return False, f'The scene renders through "{active.name}", which is not a camera'
     if camera and active.name != camera:
-        return False, f'The active camera is "{active.name}", not "{camera}"'
+        return Fault(f'The active camera is "{active.name}", not "{camera}"', objects_at(context.scene.objects.get(camera)))
     return OK
 
 
@@ -5869,7 +5985,8 @@ def camera_clear(context, name: str) -> Result:
             covered[other.name] = covered.get(other.name, 0) + 1
     if hidden <= 0.25 * len(places):
         return OK
-    return False, f'"{max(covered, key=covered.get)}" is in front of "{name}" as the camera sees it'
+    front = max(covered, key=covered.get)
+    return Fault(f'"{front}" is in front of "{name}" as the camera sees it', objects_at(context.scene.objects.get(front)))
 
 
 def hidden_in_render(context, name: str, or_gone: bool = False) -> Result:
@@ -5979,7 +6096,33 @@ def relief(context, name: str, kind: str, across: list[float], up: list[float], 
     if best > 0.2 * by:
         what = "sticks out" if kind == "bump" else "is pressed in"
         found = f"it {what} by {_percent(best)} of the height"
-    return False, f"From the {look}, {found} there, needs {_percent(by)}"
+    return Fault(f"From the {look}, {found} there, needs {_percent(by)}", _part_seen(context, name, across, up, look))
+
+
+def _part_seen(context, name: str, across: list[float], up: list[float], look: str) -> Place | None:
+    """The faces that are seen in a part of the model from one side. See `relief` for the numbers."""
+    with _open_shown(context, name) as (obj, bm, failure):
+        if failure:
+            return None
+        bm.verts.index_update()
+        tree, low, high = _world_tree(obj, bm)
+        eye, right = _LOOKS[look]
+        middle, height = _middle_across(obj, low, high), high.z - low.z
+        far = eye * 10 * (high - low).length
+
+        def seen(over: float, above: float) -> int | None:
+            place = Vector((middle.x, middle.y, low.z + above * height)) + right * over * height
+            return tree.ray_cast(place + far, -eye)[2]
+
+        # The large faces that reach into this part, and the small ones whose middle is in it.
+        steps = [step / 12 for step in range(13)]
+        found = {seen(across[0] + (across[1] - across[0]) * one, up[0] + (up[1] - up[0]) * two) for one in steps for two in steps}
+        for number, face in enumerate(bm.faces):
+            center = obj.matrix_world @ face.calc_center_median()
+            over, above = (center - middle).dot(right) / height, (center.z - low.z) / height
+            if across[0] <= over <= across[1] and up[0] <= above <= up[1] and seen(over, above) == number:
+                found.add(number)
+        return mesh_at(obj, bm, [face for number, face in enumerate(bm.faces) if number in found], shown=True)
 
 
 def _percent(share: float) -> str:
@@ -5992,22 +6135,29 @@ def symmetric(context, name: str, within: float = 0.01, share: float = 0.98) -> 
     The mirror is at the origin, or in the middle of the mesh when the origin is somewhere else. `within` is how far
     apart the two sides may be, as a share of the largest size. `share` of the points must fit.
     """
-    with _open_shown(context, name) as (_obj, bm, failure):
+    with _open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
         tree = BVHTree.FromBMesh(bm)
-        points = [vert.co.copy() for vert in bm.verts]
-    low, high = ([pick(point[axis] for point in points) for axis in range(3)] for pick in (min, max))
-    size = max(end - start for start, end in zip(low, high))
+        points = {vert: vert.co.copy() for vert in bm.verts}
+        low, high = ([pick(point[axis] for point in points.values()) for axis in range(3)] for pick in (min, max))
+        size = max(end - start for start, end in zip(low, high))
 
-    def alone(ends: float) -> int:
-        """How many points have no partner when both ends of the model add up to this along X."""
-        return sum((tree.find_nearest(Vector((ends - point.x, point.y, point.z)))[3] or 0) > within * size for point in points)
+        def alone(ends: float) -> list:
+            """The points that have no partner when both ends of the model add up to this along X."""
+            return [
+                vert
+                for vert, point in points.items()
+                if (tree.find_nearest(Vector((ends - point.x, point.y, point.z)))[3] or 0) > within * size
+            ]
 
-    off = min(alone(0), alone(low[0] + high[0]))
-    if off <= (1 - share) * len(points):
-        return OK
-    return False, f"{100 * off / len(points):.0f}% of the points have no partner on the other side"
+        off = min(alone(0), alone(low[0] + high[0]), key=len)
+        if len(off) <= (1 - share) * len(points):
+            return OK
+        return Fault(
+            f"{100 * len(off) / len(points):.0f}% of the points have no partner on the other side",
+            mesh_at(obj, bm, off, shown=True),
+        )
 
 
 def proportion(context, name: str, of: str, to: str, at_least: float, at_most: float) -> Result:
@@ -6038,16 +6188,18 @@ def even_faces(context, name: str, size: float) -> Result:
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        lengths = sorted((obj.matrix_world.to_3x3() @ (edge.verts[1].co - edge.verts[0].co)).length for edge in bm.edges)
+        length = {edge: (obj.matrix_world.to_3x3() @ (edge.verts[1].co - edge.verts[0].co)).length for edge in bm.edges}
+        lengths = sorted(length.values())
+        middle, long = lengths[len(lengths) // 2], lengths[len(lengths) * 9 // 10]
+        place = mesh_at(obj, bm, [edge for edge in bm.edges if length[edge] > 2 * middle]) if long > 2 * middle else None
         _tree, low, high = _world_tree(obj, bm)
-    middle, long = lengths[len(lengths) // 2], lengths[len(lengths) * 9 // 10]
     largest = max(high - low)
     if largest < 1e-6 or middle < 1e-9:
         return False, f'"{name}" has faces without a size'
     if middle > size * largest * 1.02:
         return False, f"An edge is {_percent(middle / largest)} of the whole length, needs at most {_percent(size)}"
     if long > 2 * middle:
-        return False, "Some faces are much larger than the others"
+        return Fault("Some faces are much larger than the others", place)
     return OK
 
 
@@ -6075,7 +6227,7 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
         if failure:
             return failure
         points = {vert: obj.matrix_world @ vert.co for vert in bm.verts}
-        cuts = []
+        cuts, there = [], []
         lowest, highest = (pick(point.z for point in points.values()) for pick in (min, max))
         height = highest - lowest
         if height < 1e-6:
@@ -6087,18 +6239,23 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
             cut = [a.lerp(b, (level - a.z) / (b.z - a.z)) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)]
             if cut:
                 cuts.append(cut)
+                there.append(face)
+        place = mesh_at(obj, bm, there, shown=True)
     parts = _side_by_side(cuts, Vector((1, 0, 0)), 0.005 * height)
     where = f"At {100 * up:.0f}% of its height"
     if len(parts) != count:
         ways = [Vector((math.cos(turn), math.sin(turn), 0)) for turn in (math.radians(15 * step) for step in range(1, 12))]
         if len(parts) < count and any(len(_side_by_side(cuts, way, 0.005 * height)) == count for way in ways):
-            return False, f'"{name}" does not look to the front, so from there its parts hide each other. Press Numpad 1, then R and Z, and turn it until it looks at you'
-        return False, f"{where} it has {len(parts)} part{'' if len(parts) == 1 else 's'} side by side, needs {count}"
+            return Fault(
+                f'"{name}" does not look to the front, so from there its parts hide each other. Press Numpad 1, then R and Z, and turn it until it looks at you',
+                objects_at(context.scene.objects[name]),
+            )
+        return Fault(f"{where} it has {len(parts)} part{'' if len(parts) == 1 else 's'} side by side, needs {count}", place)
     widest = max(end - start for start, end in parts) / height
     if at_least - 0.002 <= widest <= at_most + 0.002:
         return OK
     needed = f"at least {_percent(at_least)}" if widest < at_least else f"at most {_percent(at_most)}"
-    return False, f"{where} the widest part is {_percent(widest)} of the height, needs {needed}"
+    return Fault(f"{where} the widest part is {_percent(widest)} of the height, needs {needed}", place)
 
 
 RULES |= {"parts_at": parts_at}
@@ -6106,16 +6263,17 @@ RULES |= {"parts_at": parts_at}
 
 def only_quads(context, name: str) -> Result:
     """Every face must have four corners, as a mesh that bends needs it."""
-    with _open_mesh(context, name) as (_obj, bm, failure):
+    with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        wrong = [len(face.verts) for face in bm.faces if len(face.verts) != 4]
+        wrong = [face for face in bm.faces if len(face.verts) != 4]
+        three = sum(len(face.verts) == 3 for face in wrong)
+        place = mesh_at(obj, bm, wrong)
     if not wrong:
         return OK
-    three = wrong.count(3)
     if three == len(wrong):
-        return False, f"{three} face{'' if three == 1 else 's'} {'is a triangle' if three == 1 else 'are triangles'}, needs only faces with 4 corners"
-    return False, f"{len(wrong)} face{' does' if len(wrong) == 1 else 's do'} not have 4 corners"
+        return Fault(f"{three} face{'' if three == 1 else 's'} {'is a triangle' if three == 1 else 'are triangles'}, needs only faces with 4 corners", place)
+    return Fault(f"{len(wrong)} face{' does' if len(wrong) == 1 else 's do'} not have 4 corners", place)
 
 
 def hugs(context, name: str, target: str, within: float, covers: float) -> Result:
@@ -6134,11 +6292,12 @@ def hugs(context, name: str, target: str, within: float, covers: float) -> Resul
             bm.verts.index_update()
             skin, _low, _high = _world_tree(under, sculpt)
             light, _low, _high = _world_tree(obj, bm)
-            points = [obj.matrix_world @ vert.co for vert in bm.verts]
+            off = {vert: skin.find_nearest(obj.matrix_world @ vert.co)[3] for vert in bm.verts}
             clay = [under.matrix_world @ vert.co for vert in sculpt.verts]
-    far = max(skin.find_nearest(point)[3] for point in points)
+        far = max(off.values())
+        place = mesh_at(obj, bm, [vert for vert, distance in off.items() if distance > within + 1e-5], shown=True)
     if far > within + 1e-5:
-        return False, f'A point is {far:.3f} m away from the surface of "{target}", needs at most {within:g} m'
+        return Fault(f'A point is {far:.3f} m away from the surface of "{target}", needs at most {within:g} m', place)
     # Enough of them to know, and not all of a sculpt with a million.
     some = clay[:: max(1, len(clay) // 2000)]
     near = sum(1 for point in some if light.find_nearest(point)[3] <= 2 * within) / len(some)
@@ -6164,16 +6323,18 @@ def faces_off(context, name: str, target: str) -> Result:
             turn = obj.matrix_world.inverted_safe().transposed().to_3x3()
             # A negative scale turns the corners of the sculpt round, and with them the side its faces look to.
             sign = -1 if under.matrix_world.determinant() < 0 else 1
-            wrong = total = 0
+            inward = []
             for face in bm.faces:
                 normal = skin.find_nearest(obj.matrix_world @ face.calc_center_median())[1]
-                total += 1
-                wrong += sign * (turn @ face.normal).dot(normal) < 0
+                if sign * (turn @ face.normal).dot(normal) < 0:
+                    inward.append(face)
+            wrong, total = len(inward), len(bm.faces)
+            place = mesh_at(obj, bm, inward, shown=True)
     if wrong == 0:
         return OK
     if wrong == total:
-        return False, f'All faces look into "{target}", so the mesh is inside out'
-    return False, f'{wrong} face{"" if wrong == 1 else "s"} look{"s" if wrong == 1 else ""} into "{target}", with the back to the outside'
+        return Fault(f'All faces look into "{target}", so the mesh is inside out', place)
+    return Fault(f'{wrong} face{"" if wrong == 1 else "s"} look{"s" if wrong == 1 else ""} into "{target}", with the back to the outside', place)
 
 
 def rings_between(context, name: str, low: float, high: float, count: int) -> Result:
@@ -6188,12 +6349,17 @@ def rings_between(context, name: str, low: float, high: float, count: int) -> Re
         # Two triangles are one side of the tube.
         sides = sum((len(face.verts) - 2) / 2 for face in bm.faces if any(levels[vert] > middle for vert in face.verts) and any(levels[vert] <= middle for vert in face.verts))
         found = sum(1 for level in levels.values() if start <= level <= end)
+        reach = {face: [levels[vert] for vert in face.verts] for face in bm.faces}
+        place = mesh_at(obj, bm, [face for face, at in reach.items() if min(at) < end and max(at) > start])
     if sides == 0:
         return False, f'"{name}" is flat'
     rings = round(found / sides)
     if rings >= count:
         return OK
-    return False, f"There {'is' if rings == 1 else 'are'} {rings} ring{'' if rings == 1 else 's'} between {100 * low:.0f}% and {100 * high:.0f}% of its height, needs {count}"
+    return Fault(
+        f"There {'is' if rings == 1 else 'are'} {rings} ring{'' if rings == 1 else 's'} between {100 * low:.0f}% and {100 * high:.0f}% of its height, needs {count}",
+        place,
+    )
 
 
 def faces_between(context, name: str, at_least: int, at_most: int) -> Result:
@@ -6234,9 +6400,10 @@ def rings_round(context, name: str, across: list[float], up: list[float], count:
                     # A closed mouth is a thin slit, so a ray can miss it. The faces beside the one it hits count too.
                     found |= {bm.faces[hit[2]], *(face for edge in bm.faces[hit[2]].edges for face in edge.link_faces)}
         best = max((_rings(row) for face in found for row in _rows(face)), default=0)
+        place = mesh_at(obj, bm, found)
     if best >= count:
         return OK
-    return False, f"There {'is' if best == 1 else 'are'} {best} closed ring{'' if best == 1 else 's'} of faces there, needs {count}"
+    return Fault(f"There {'is' if best == 1 else 'are'} {best} closed ring{'' if best == 1 else 's'} of faces there, needs {count}", place)
 
 
 def _rows(face):

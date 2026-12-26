@@ -7,7 +7,7 @@ The lesson file is the center of the project. Four parts connect to it or to eac
 - **Lesson file** (`lessons/<id>.json`) holds the steps, hotspots, exercise, hints, cards and checks.
 - **Solution script** (`solutions/<id>.py`) builds the correct model in Blender, proves the checks can be passed, and exports the 3D model as shapes the site can draw.
 - **Website** (`web/`) shows the lesson and its 3D models, and saves progress in the browser.
-- **Blender extension** (`extension/blearn/`) loads the starter file, checks the scene offline, and says what to fix.
+- **Blender extension** (`extension/blearn/`) loads the starter file, checks the scene offline, says what to fix and shows where.
 
 What moves between them:
 
@@ -617,6 +617,20 @@ What a tap does:
 - `no_ngons`, `no_doubled_vertices`, `no_intersecting_faces`, `no_holes`, `faces_outward` and `no_loose_parts` read the learner's mesh. With `modifiers` they read what the modifiers make of it.
 - Load starter file never changes or removes the learner's objects. It warns when another visible mesh overlaps the new object, as the cube in a new Blender file does.
 - `subdivision_modifier`, `shaded_smooth`, `faces_at_most`, `tight_ends` and `round_sides` are for a mesh under a Subdivision Surface modifier (lesson 2-09). The first wants exactly one, switched on, Catmull-Clark, with Levels Viewport from `min_levels` to `max_levels` and Render the same or higher, up to `max_levels`. `faces_at_most` counts the faces of the mesh itself, so it fails a mesh whose modifier was applied. `tight_ends` and `round_sides` measure the surface the modifiers make, in the object's own axes. `tight_ends` cuts it at a tenth of its size from each end of `axis` and compares the area of that cut with the outline seen along `axis`: a flat end with a tight edge fills at least 0.9 of it, a dome far less. `round_sides` compares that outline with the smallest rectangle round it, turned any way: an oval fills 0.79 of it, a shape with corners nearly all, and the rule passes up to 0.9.
+
+## Show me
+
+A failed check that knows where its problem is gets the button Show me in the panel. It selects that place and frames it. The rules still only read. This button is in `show_me.py`.
+
+- **A place comes from the rule itself.** A rule fails with `Fault(detail, place)` from `places.py` instead of `(False, detail)`. It still unpacks as two values, so no caller has to know. `mesh_at`, `points_at`, `bones_at` and `objects_at` make a place from the parts that the rule counted for its message, so the two can't disagree. A rule about one object or bone as a whole, such as `scale_applied`, needs no code: its name in `places.WHOLE` says which key of the check to select.
+- **No place, no button.** That is right for what is missing (an object, a hollow in a bowl, a corner that was deleted) and for what is not in the 3D viewport (files, render settings, nodes). A result says only `has_place`. No numbers of faces are kept, and none go into the result link.
+- **The press runs the rule again**, because the mesh can have changed. When the problem is gone, it says so and changes nothing. In another mode it leaves that mode first and then looks once more, because only then does the mesh hold what was done there.
+- With `modifiers`, a rule reads a mesh that can't be selected. Its parts are found again in the learner's mesh, by their order when the modifiers only move points and else by their place. When only a modifier made them, there is no button.
+- Some places are where something is missing and not what is wrong: `relief`, `parts_at`, `rings_between` and `rings_round` show the part they looked at, and `ground_contacts` what the object rests on. `one_piece` takes the largest piece for the model and shows the others.
+- Hidden objects, faces and bones stay hidden, and so does what is outside Local View. The report says what to press. Linked objects and unselectable ones get a report too.
+- It is one step for Ctrl + Z. Blender's own undo keeps which object is selected when a step leaves Edit Mode of a mesh. So after one Ctrl + Z, the shown object can still be the selected one.
+- With Lock Camera to View on, Frame Selected would move the learner's camera, so the view then stays.
+- `extension/tests/test_show_me.py` presses the button for each kind of place, in odd scenes, and for every failed check of every lesson. A new rule that has a place belongs in `WITH_A_PLACE` there or in `places.WHOLE`.
 
 ## What the browser remembers
 

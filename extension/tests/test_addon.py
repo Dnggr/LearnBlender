@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import bpy
@@ -16,6 +17,7 @@ CLASS_NAMES = (
     "BLEARN_OT_check",
     "BLEARN_OT_load_starter",
     "BLEARN_OT_send_to_site",
+    "BLEARN_OT_show_me",
     "BLEARN_PT_lesson",
 )
 
@@ -26,14 +28,21 @@ class LayoutRecorder:
     def __init__(self):
         self.labels = []
         self.operators = []
+        self.buttons = []
+        self.drawn = []  # both, in order
 
     def _child(self, **_options):
         return self
 
-    row = column = box = _child
+    column = box = _child
+
+    def row(self, **_options):
+        self.drawn.append("row")
+        return self
 
     def label(self, text="", icon="NONE"):
         self.labels.append((text, icon))
+        self.drawn.append((text, icon))
 
     def prop(self, *_args, **_options):
         pass
@@ -43,6 +52,11 @@ class LayoutRecorder:
 
     def operator(self, idname, **_options):
         self.operators.append(idname)
+        self.drawn.append(idname)
+        button = SimpleNamespace()  # takes the options of the button
+        if idname == "blearn.show_me":
+            self.buttons.append(button)
+        return button
 
 
 class AddonTests(unittest.TestCase):
@@ -120,6 +134,34 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(bpy.context.mode, "EDIT_MESH")
         self.assertEqual(bpy.context.view_layer.objects.active, bench)
         self.assertEqual(bpy.context.selected_objects, [bench])
+
+    def test_a_failed_check_with_a_place_has_a_button(self):
+        """In the row of its label when both fit, and else in a row of its own. The button knows only which check it is for."""
+        scenes.make_bench(legs=3)
+        bpy.ops.blearn.check()
+        label = ui.current_results(bpy.context)[3]["label"]
+        for width, rows in ((200, 1), (20, 2)):
+            layout = LayoutRecorder()
+            ui._draw_results(layout, ui.current_results(bpy.context), width)
+            self.assertEqual(layout.operators, ["blearn.show_me"])
+            self.assertEqual([vars(button) for button in layout.buttons], [{"number": 3}])
+            between = layout.drawn[layout.drawn.index((label, "ERROR")) + 1 : layout.drawn.index("blearn.show_me")]
+            self.assertEqual(between, ["row"] * rows)
+
+    def test_no_button_without_a_place(self):
+        scenes.make_bench(name="Seat")
+        bpy.ops.blearn.check()
+        self.assertFalse(any(result["ok"] for result in ui.current_results(bpy.context)))
+        self.assertNotIn("blearn.show_me", self.draw_panel().operators)
+
+    def test_the_button_of_the_panel_shows_the_place(self):
+        bench = scenes.make_bench(legs=3)
+        bpy.ops.blearn.check()
+        layout = self.draw_panel()
+        self.assertEqual(bpy.ops.blearn.show_me(number=layout.buttons[0].number), {"FINISHED"})
+        self.assertEqual((bpy.context.mode, bpy.context.object), ("EDIT_MESH", bench))
+        # The results stay, so that the learner can press the next button.
+        self.assertIsNotNone(ui.current_results(bpy.context))
 
     def test_load_starter_adds_slab(self):
         table = scenes.make_table(location=(5, 0, 0))

@@ -12,6 +12,7 @@ from mathutils import Vector
 from . import lessons
 from .checker import run_checks, summarize
 from .result_link import make_payload, result_url
+from .show_me import BLEARN_OT_show_me
 
 _MANIFEST = Path(__file__).with_name("blender_manifest.toml")
 EXT_VERSION = tomllib.loads(_MANIFEST.read_text(encoding="utf-8"))["version"]
@@ -215,13 +216,25 @@ class BLEARN_PT_lesson(bpy.types.Panel):
         buttons.operator(BLEARN_OT_send_to_site.bl_idname, icon="URL")
 
 
+# How many characters the button Show me is wide, with its margins.
+_BUTTON_LENGTH = 12
+
+
 def _draw_results(layout, results: list[dict], line_length: int):
     column = layout.column(align=True)
-    for result in results:
+    for number, result in enumerate(results):
         icon = "CHECKMARK" if result["ok"] else "ERROR"
-        column.label(text=result["label"], icon=icon)
+        row = column.row(align=True)
+        row.label(text=result["label"], icon=icon)
         if result["ok"]:
             continue
+        if result["has_place"]:
+            # Beside a long label in a narrow panel it would leave no room to read the label.
+            if len(result["label"]) + _BUTTON_LENGTH > line_length:
+                row = column.row(align=True)
+            button = row.row()
+            button.alignment = "RIGHT"
+            button.operator(BLEARN_OT_show_me.bl_idname).number = number
         for text in (result["detail"], result["hint"]):
             for line in textwrap.wrap(text, line_length):
                 column.label(text=line, icon="BLANK1")
@@ -252,6 +265,7 @@ class BlearnPreferences(bpy.types.AddonPreferences):
 _register_classes, _unregister_classes = bpy.utils.register_classes_factory(
     (
         BLEARN_OT_check,
+        BLEARN_OT_show_me,
         BLEARN_OT_load_starter,
         BLEARN_OT_send_to_site,
         BLEARN_PT_lesson,

@@ -24,14 +24,14 @@ Site:
 
 Extension:
 
-- [x] It checks the exercise of every lesson offline, says what to fix, and only reads the file
+- [x] It checks the exercise of every lesson offline, and says what to fix. A check only reads the file
+- [x] "Show me" beside a failed check selects the place of the problem and brings it into view, where the check knows it
 - [x] It loads the starter file, and sends the result to the site in a link
 
 ## Known bugs
 
 Lesson screen and viewer:
 
-- [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
 - [ ] A solution script can hit its time limit of 5 s when the PC is busy. It passes when run alone
 
 Checkers, wrong results that still pass:
@@ -81,6 +81,18 @@ For the owner to decide:
 ## Check by hand in a Blender 5.2 window
 
 Background mode cannot show these. Each takes a few minutes.
+
+The button Show me, in any lesson with a mistake in it:
+
+- [ ] In a wide sidebar it stands at the right end of the row of its check, and the label can still be read
+- [ ] In a narrow sidebar it stands in a row of its own under the label, at the right, and is not cut off
+- [ ] Its tooltip says "Select the problem in your scene and bring it into view"
+- [ ] A press moves the view to the place, also for one small face, for a bone in Pose Mode and for a light
+- [ ] The selected faces, edges or points can be seen well, also when they are at the back of the model
+- [ ] The report in the bar at the bottom can be read. A hidden object gives a yellow one
+- [ ] From the camera view it leaves the camera view, and with Lock Camera to View on the camera stays where it is
+- [ ] One Ctrl + Z leaves Edit Mode again
+- [ ] After a press in Sculpt Mode, the learner finds the way back from Edit Mode
 
 Lesson 1-02, move, rotate and scale:
 

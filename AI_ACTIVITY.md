@@ -666,3 +666,4 @@ Tested:
 - Two parts of PLAN.md that were never built are there now. The page Review asks the cards of passed lessons again, each just before it would be forgotten. "Keep your progress" on the page Lessons saves everything the browser remembers to a file and adds such a file to another browser.
 - Levels 7 and 8: no step has more than about 60 words, and a pose is a list with one line for each bone. A line of text no longer ends inside a key combination, a lesson number or a number with its unit.
 - `docs/STATUS.md` starts with what works now, in place of the lists of finished work since the first day.
+- The extension has a button "Show me" beside a failed check. It selects the faces, points, bones or objects that are wrong and brings them into view. Not yet looked at in a Blender window; the list for that is in `docs/STATUS.md`. Lesson 3-01 is not slow any more: 60 pictures a second without a graphics card.

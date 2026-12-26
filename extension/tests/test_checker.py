@@ -34,6 +34,7 @@ class CheckerTests(unittest.TestCase):
                     "ok": False,
                     "detail": detail,
                     "hint": check["hint"],
+                    "has_place": True,
                 }
             ],
         )
@@ -112,6 +113,7 @@ class CheckerTests(unittest.TestCase):
                     "ok": False,
                     "detail": 'This lesson needs a newer Blearn extension (unknown check "x")',
                     "hint": "",
+                    "has_place": False,
                 }
             ],
         )

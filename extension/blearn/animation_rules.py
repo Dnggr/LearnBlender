@@ -8,6 +8,7 @@ import math
 from mathutils import Euler, Quaternion
 
 from . import rules
+from .places import Fault, Place, bones_at, objects_at
 from .rules import OK, Result
 
 AXES = {"X": 0, "Y": 1, "Z": 2}
@@ -57,7 +58,7 @@ def _animation(context, name: str, action: str | None = None) -> tuple[_Animatio
     if action is None:
         found = obj.animation_data.action if obj.animation_data else None
         if found is None:
-            return None, (False, f'"{name}" has no keyframes yet')
+            return None, Fault(f'"{name}" has no keyframes yet', objects_at(obj))
     else:
         found = context.blend_data.actions.get(action)
         if found is None:
@@ -67,7 +68,7 @@ def _animation(context, name: str, action: str | None = None) -> tuple[_Animatio
     slot = _slot_for(found, obj)
     animation = _Animation(found, slot, obj) if slot else None
     if animation is None or not animation.curves:
-        return None, (False, f'"{name}" has no keyframes yet' if action is None else f'"{action}" has no keyframes of "{name}"')
+        return None, Fault(f'"{name}" has no keyframes yet' if action is None else f'"{action}" has no keyframes of "{name}"', objects_at(obj))
     return animation, None
 
 
@@ -87,6 +88,17 @@ def nothing_to_judge(context, check: dict) -> bool:
 def _listed(names: list, most: int = 4) -> str:
     shown = ", ".join(f'"{name}"' for name in names[:most])
     return f"{shown} and {len(names) - most} more" if len(names) > most else shown
+
+
+def _at(context, object: str, bones: list) -> Place | None:
+    """The place of these bones, or of the object itself when None is among them. Its keyframes show in the Timeline then."""
+    obj = context.scene.objects[object]
+    return objects_at(obj) if None in bones else bones_at(obj, bones)
+
+
+def _bone_of(path: str) -> str | None:
+    """The bone that a channel belongs to, or None for one of the object."""
+    return path.split('"')[1] if path.startswith("pose.bones[") else None
 
 
 def _frames(curves) -> list[float]:
@@ -118,7 +130,7 @@ def keys_at(context, object: str, frames: list[int], action: str | None = None, 
         if missing:
             who = f'"{bone or object}"' + (f" has no {CHANNELS.get(channel, channel)} keyframe" if channel else " has no keyframe")
             has = f". It has them at {_numbers(found)}" if found else ""
-            return False, f"{who} at frame {_numbers(missing)}{has}"
+            return Fault(f"{who} at frame {_numbers(missing)}{has}", _at(context, object, [bone]))
     return OK
 
 
@@ -144,7 +156,7 @@ def _differs(path: str, curves: dict, first: int, last: int) -> bool:
 
 def _plain(path: str) -> str:
     """The name of a channel as the learner knows it."""
-    bone = path.split('"')[1] if path.startswith("pose.bones[") else None
+    bone = _bone_of(path)
     channel = path.rsplit(".", 1)[-1]
     name = "Rotation" if channel.startswith("rotation") else CHANNELS.get(channel, channel)
     return f'{name} of "{bone}"' if bone else name
@@ -162,11 +174,14 @@ def loops(context, object: str, first: int | None = None, last: int | None = Non
     first, last = frames[0] if first is None else first, frames[-1] if last is None else last
     if first == last:
         return False, f"All keyframes are at frame {first:g}"
-    wrong = [_plain(path) for path, curves in _groups(animation.curves).items() if _differs(path, curves, first, last)]
+    wrong = [path for path, curves in _groups(animation.curves).items() if _differs(path, curves, first, last)]
     if not wrong:
         return OK
     more = f" and {len(wrong) - 2} more" if len(wrong) > 2 else ""
-    return False, f"{', '.join(wrong[:2])}{more} is not the same in frame {first:g} and in frame {last:g}"
+    return Fault(
+        f"{', '.join(map(_plain, wrong[:2]))}{more} is not the same in frame {first:g} and in frame {last:g}",
+        _at(context, object, [_bone_of(path) for path in wrong]),
+    )
 
 
 def channel_moves(context, object: str, channel: str, axis: str, frames: list[int], least: float, action: str | None = None, bone: str | None = None) -> Result:
@@ -325,7 +340,7 @@ def holds_still(context, object: str, bones: list[str], first: int, last: int, a
         for path, curves in _groups(animation.of(bone)).items():
             moved = [frame for frame in range(first, last + 1) if _differs(path, curves, first, frame)]
             if moved:
-                return False, f"{_plain(path)} changes from frame {moved[0]} on"
+                return Fault(f"{_plain(path)} changes from frame {moved[0]} on", _at(context, object, [bone]))
     return OK
 
 
@@ -384,7 +399,10 @@ def stride(context, object: str, front: str, back: str, frame: int, least: float
     found = places[1][1] - places[0][1]
     if found >= least - SAME:
         return OK
-    return False, f'"{front}" is {found * 100:.0f} cm in front of "{back}" at frame {frame}, needs {least * 100:g} cm or more'
+    return Fault(
+        f'"{front}" is {found * 100:.0f} cm in front of "{back}" at frame {frame}, needs {least * 100:g} cm or more',
+        _at(context, object, [front, back]),
+    )
 
 
 def _pose_at(animation: _Animation, bone: str, frame: int) -> tuple[list, list]:
@@ -420,7 +438,10 @@ def mirrored(context, object: str, frames: list[int], action: str | None = None)
     if not wrong:
         return OK
     more = f" and {len(wrong) - 3} more" if len(wrong) > 3 else ""
-    return False, f"At frame {frames[1]}, {_listed(wrong[:3])}{more} {'is' if len(wrong) == 1 else 'are'} not as the other side at frame {frames[0]}"
+    return Fault(
+        f"At frame {frames[1]}, {_listed(wrong[:3])}{more} {'is' if len(wrong) == 1 else 'are'} not as the other side at frame {frames[0]}",
+        _at(context, object, wrong),
+    )
 
 
 def _angle(one: list, other: list) -> float:
@@ -461,7 +482,10 @@ def same_pose(context, object: str, action: str, frame: int, like: str, like_fra
     if not wrong:
         return OK
     more = f" and {len(wrong) - 3} more" if len(wrong) > 3 else ""
-    return False, f'{_listed(wrong[:3])}{more} {"is" if len(wrong) == 1 else "are"} at frame {frame:g} not as in frame {like_frame:g} of "{like}"'
+    return Fault(
+        f'{_listed(wrong[:3])}{more} {"is" if len(wrong) == 1 else "are"} at frame {frame:g} not as in frame {like_frame:g} of "{like}"',
+        _at(context, object, wrong),
+    )
 
 
 def only_clips(context, object: str, actions: list[str], start: int = 1) -> Result:

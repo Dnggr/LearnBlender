@@ -11,6 +11,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 from . import rules
+from .places import Fault, bones_at, objects_at, points_at
 from .rules import OK, Result
 
 
@@ -38,7 +39,7 @@ def _bones(context, name: str) -> tuple[dict, Result | None]:
     if obj is None:
         return {}, rules.object_exists(context, name)
     if obj.type != "ARMATURE":
-        return {}, (False, f'"{name}" is not an armature')
+        return {}, Fault(f'"{name}" is not an armature', objects_at(obj))
     problem = rules.no_place(obj)
     if problem:
         return {}, (False, problem)
@@ -79,7 +80,7 @@ def bones_exist(context, rig: str, bones: list[str]) -> Result:
     near = next((other for other in found if plain(other) == plain(missing[0])), None)
     if near:
         detail += f'. There is one named "{near}". The name must be the same letter for letter'
-    return False, detail
+    return Fault(detail, bones_at(context.scene.objects[rig], [near] if near else []))
 
 
 def _bones_with_a_pose(context, rig: str, bones: list[str]) -> Result:
@@ -107,7 +108,7 @@ def bone_parents(context, rig: str, parents: dict[str, str]) -> Result:
     first = found[wrong[0]]
     has = f'hangs on "{first.parent}"' if first.parent else "hangs on no bone"
     more = f". {len(wrong) - 1} more {'is' if len(wrong) == 2 else 'are'} wrong" if len(wrong) > 1 else ""
-    return False, f'"{first.name}" {has}, needs "{parents[first.name]}"{more}'
+    return Fault(f'"{first.name}" {has}, needs "{parents[first.name]}"{more}', bones_at(context.scene.objects[rig], wrong))
 
 
 def bones_mirrored(context, rig: str, tolerance: float = 0.01) -> Result:
@@ -115,30 +116,31 @@ def bones_mirrored(context, rig: str, tolerance: float = 0.01) -> Result:
     found, problem = _bones(context, rig)
     if problem:
         return problem
+    obj = context.scene.objects[rig]
     ends = {".L": ".R", ".R": ".L"}
     sided = [bone for bone in found.values() if bone.name[-2:] in ends]
     if not sided:
         return False, "No bone has .L or .R at the end of its name"
     alone = [bone.name for bone in sided if bone.name[:-2] + ends[bone.name[-2:]] not in found]
     if alone:
-        return False, f"{_listed(alone)} {'has' if len(alone) == 1 else 'have'} no partner on the other side"
+        return Fault(f"{_listed(alone)} {'has' if len(alone) == 1 else 'have'} no partner on the other side", bones_at(obj, alone))
     # Symmetrize has its mirror in the armature, so a rig that was moved aside is as good as one in the middle.
-    problem = _not_mirrored(sided, found, "head", "tail", tolerance)
-    return OK if problem is None or _not_mirrored(sided, found, "own_head", "own_tail", tolerance) is None else problem
+    problem = _not_mirrored(obj, sided, found, "head", "tail", tolerance)
+    return OK if problem is None or _not_mirrored(obj, sided, found, "own_head", "own_tail", tolerance) is None else problem
 
 
-def _not_mirrored(sided: list, found: dict, head: str, tail: str, tolerance: float) -> Result | None:
+def _not_mirrored(obj, sided: list, found: dict, head: str, tail: str, tolerance: float) -> Result | None:
     """What is wrong with the two sides, where `head` and `tail` say which ends of the bones count. None when they are right."""
     for bone in sided:
         other = found[bone.name[:-2] + {".L": ".R", ".R": ".L"}[bone.name[-2:]]]
         for end in (head, tail):
             one, two = getattr(bone, end), getattr(other, end)
             if (Vector((-one.x, one.y, one.z)) - two).length > tolerance:
-                return False, f'"{bone.name}" and "{other.name}" are not mirror images of each other'
+                return Fault(f'"{bone.name}" and "{other.name}" are not mirror images of each other', bones_at(obj, [bone.name, other.name]))
     # The front of a character looks along -Y, so its own left is on the side of +X.
     swapped = [bone.name for bone in sided if bone.name.endswith(".L") and (getattr(bone, head) + getattr(bone, tail)).x < 0]
     if swapped:
-        return False, f"{_listed(swapped)} {'is' if len(swapped) == 1 else 'are'} on the right side of the character"
+        return Fault(f"{_listed(swapped)} {'is' if len(swapped) == 1 else 'are'} on the right side of the character", bones_at(obj, swapped))
     return None
 
 
@@ -177,7 +179,7 @@ def bones_inside(context, rig: str, name: str, bones: list[str] | None = None, w
     ]
     if not outside:
         return OK
-    return False, f'{_listed(outside)} {"reaches" if len(outside) == 1 else "reach"} out of "{name}"'
+    return Fault(f'{_listed(outside)} {"reaches" if len(outside) == 1 else "reach"} out of "{name}"', bones_at(context.scene.objects[rig], outside))
 
 
 def bone_ends(context, rig: str, name: str, ends: dict[str, list[float]]) -> Result:
@@ -199,7 +201,10 @@ def bone_ends(context, rig: str, name: str, ends: dict[str, list[float]]) -> Res
         up = (found[bone].tail.z - low) / max(high - low, 1e-6)
         if not lowest - METERS_OFF <= up <= highest + METERS_OFF:
             way = "low" if up < lowest else "high"
-            return False, f'The tip of "{bone}" is too {way}: at {up:.0%} of the height, needs {lowest:.0%} to {highest:.0%}'
+            return Fault(
+                f'The tip of "{bone}" is too {way}: at {up:.0%} of the height, needs {lowest:.0%} to {highest:.0%}',
+                bones_at(context.scene.objects[rig], [bone]),
+            )
     return OK
 
 
@@ -229,9 +234,10 @@ def follows_rig(context, rig: str, name: str) -> Result:
     if not ours[0].show_viewport:
         return False, f'The Armature modifier of "{name}" is switched off'
     points = _weights(context, obj, rig)
-    loose = sum(not follows for follows in points)
-    if loose:
-        return False, f"{loose} point{'' if loose == 1 else 's'} of {len(points)} follow{'s' if loose == 1 else ''} no bone"
+    free = [number for number, follows in enumerate(points) if not follows]
+    if free:
+        loose = len(free)
+        return Fault(f"{loose} point{'' if loose == 1 else 's'} of {len(points)} follow{'s' if loose == 1 else ''} no bone", points_at(obj, free))
     return OK
 
 
@@ -310,7 +316,7 @@ def _all_follow(context, rig: str, obj, bone: str, inside: list, least: float) -
     worst = min(soft, key=shares.get)
     other = max((follow for follow in follows[worst] if follow != bone), key=follows[worst].get, default=None)
     also = f', and one of them follows "{other}" with {follows[worst][other]:.2f}' if other else ""
-    return False, f'{len(soft)} of {len(inside)} points there follow "{bone}" too little{also}'
+    return Fault(f'{len(soft)} of {len(inside)} points there follow "{bone}" too little{also}', points_at(obj, soft))
 
 
 def _no(result: Result) -> Result | None:
@@ -323,11 +329,15 @@ def bones_per_point(context, rig: str, name: str, most: int = 4) -> Result:
     problem = _bound(context, rig, name)
     if problem:
         return problem
-    counts = [len(follows) for follows in _weights(context, context.scene.objects[name], rig, 0)]
-    over = sum(count > most for count in counts)
+    obj = context.scene.objects[name]
+    counts = [len(follows) for follows in _weights(context, obj, rig, 0)]
+    over = [number for number, count in enumerate(counts) if count > most]
     if not over:
         return OK
-    return False, f"{over} point{' follows' if over == 1 else 's follow'} more than {most} bones, the most is {max(counts)}"
+    return Fault(
+        f"{len(over)} point{' follows' if len(over) == 1 else 's follow'} more than {most} bones, the most is {max(counts)}",
+        points_at(obj, over),
+    )
 
 
 def weights_add_up(context, rig: str, name: str, within: float = 0.01) -> Result:
@@ -335,11 +345,15 @@ def weights_add_up(context, rig: str, name: str, within: float = 0.01) -> Result
     problem = _bound(context, rig, name)
     if problem:
         return problem
-    sums = [sum(follows.values()) for follows in _weights(context, context.scene.objects[name], rig, 0)]
-    off = [total for total in sums if abs(total - 1) > within]
+    obj = context.scene.objects[name]
+    sums = [sum(follows.values()) for follows in _weights(context, obj, rig, 0)]
+    off = {number: total for number, total in enumerate(sums) if abs(total - 1) > within}
     if not off:
         return OK
-    return False, f"The weights of {len(off)} point{'' if len(off) == 1 else 's'} do not add up to 1, one has {max(off, key=lambda total: abs(total - 1)):.2f}"
+    return Fault(
+        f"The weights of {len(off)} point{'' if len(off) == 1 else 's'} do not add up to 1, one has {max(off.values(), key=lambda total: abs(total - 1)):.2f}",
+        points_at(obj, off),
+    )
 
 
 def hangs_on_bone(context, rig: str, name: str, bone: str, within: float | None = None) -> Result:
@@ -386,7 +400,7 @@ def bones_posed(context, rig: str, count: int, degrees: float = 10, bones: list[
         return False, f'"{rig}" shows its rest position, so nobody sees the pose'
     still = [bone for bone in bones or [] if bone not in turned]
     if still:
-        return False, f"{_listed(still)} {'is' if len(still) == 1 else 'are'} not turned by {degrees:g} degrees or more"
+        return Fault(f"{_listed(still)} {'is' if len(still) == 1 else 'are'} not turned by {degrees:g} degrees or more", bones_at(obj, still))
     if len(turned) >= count:
         return OK
     return False, f"{len(turned) or 'No'} bone{' is' if len(turned) == 1 else 's are'} turned by {degrees:g} degrees or more, needs {count}"
@@ -399,10 +413,11 @@ def free_controls(context, rig: str, bones: list) -> Result:
         return problem
     found = _bones(context, rig)[0]
     for name in bones:
+        place = bones_at(context.scene.objects[rig], [name])
         if found[name].parent:
-            return False, f'"{name}" hangs on "{found[name].parent}", needs no parent'
+            return Fault(f'"{name}" hangs on "{found[name].parent}", needs no parent', place)
         if found[name].deforms:
-            return False, f'Deform is still on for "{name}"'
+            return Fault(f'Deform is still on for "{name}"', place)
     return OK
 
 
@@ -571,7 +586,10 @@ def joints_at(context, rig: str, places: dict[str, list[float]], within: float =
     if not far:
         return OK
     worst = max(far, key=off.get)
-    return False, f'{len(far)} of {len(places)} joints are not in their place, "{worst}" is {off[worst]:.2f} m off'
+    return Fault(
+        f'{len(far)} of {len(places)} joints are not in their place, "{worst}" is {off[worst]:.2f} m off',
+        bones_at(context.scene.objects[rig], sorted(far, key=off.get, reverse=True)),
+    )
 
 
 def no_armature(context, name: str) -> bool:
