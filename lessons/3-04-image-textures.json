@@ -147,10 +147,20 @@
     },
     {
       "id": "s18",
-      "text": "Click UV Editing in the row at the top of the window. Move the mouse over the left half and press Home. You see the UV map of the wall. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square. No bricks behind the map? Click the picture icon at the top of the left half and choose bricks.png.",
+      "text": "Click UV Editing in the row at the top of the window. The left half shows the UV map of the wall, with the bricks behind it. No bricks? Click the picture icon at the top of the left half and choose bricks.png. The right half is in Solid view, so the wall is grey there.",
+      "menu": "UV Editing, in the row at the top of the window",
+      "model": "bare",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["wall"],
+      "uv": { "map": "map_3", "image": "bricks" }
+    },
+    {
+      "id": "s18b",
+      "text": "Move the mouse over the left half and press Home to see the whole map. The long front sticks out of the square on the left and on the right. That is fine here, because the picture starts again outside its square.",
       "key": "Home",
       "menu": "View > Frame All",
-      "model": "done",
+      "model": "bare",
       "mode": "edit",
       "selectMode": "vertex",
       "select": ["wall"],
@@ -158,7 +168,7 @@
     },
     {
       "id": "s19",
-      "text": "Click Layout in the row at the top of the window. You are back in the view you know, in Object Mode.",
+      "text": "Click Layout in the row at the top of the window. You are back in Object Mode. Layout is still in Material Preview, so the bricks are there.",
       "menu": "Layout, in the row at the top of the window",
       "model": "done",
       "mode": "object"
@@ -450,7 +460,7 @@
       "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
     }
   ],
-  "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own and put the picture crate.png on it. This picture is not like the bricks. It shows one whole side of a crate, with its frame. So every side of the crate must show the whole picture, once and from edge to edge. You know two rows of the U menu now. Which one does that? Wood is dull, so set Roughness to 0.7 or more. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own and put the picture crate.png on it. This picture is not like the bricks. It shows one whole side of a crate, with its frame. So every side of the crate must show the whole picture, once and from edge to edge. You know two rows of the U menu now. Which one does that? Wood is dull, so set Roughness to 0.7 or more. Then choose File > External Data > Pack Resources again, so that this picture is in the file too. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
   "exerciseModel": "crate",
   "starter": "starter.blend",
   "exerciseContinues": true,
