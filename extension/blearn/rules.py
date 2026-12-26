@@ -5084,12 +5084,15 @@ def _overlapping(bm, uvs: _Uvs, share: float, without=None) -> list[int]:
         return list(_overlapping_on_a_pile(list(zip(face.tolist(), points.tolist(), area.tolist())), share))
     found = set()
     of_face, (left, below), (right, above) = face[number], low[number].T.copy(), high[number].T.copy()
+    start = numpy.arange(len(number))
     for further in range(1, inside.max()):
         # Each triangle in a cell and the one that is so many places further in the same cell. Boxes that don't meet are apart.
-        near = (place[further:] == place[:-further]) & (of_face[further:] != of_face[:-further])
-        for start, end in ((left, right), (below, above)):
-            near &= (start[further:] < end[:-further]) & (start[:-further] < end[further:])
-        near = numpy.flatnonzero(near)
+        start = start[: numpy.searchsorted(start, len(number) - further)]
+        start = start[place[start + further] == place[start]]
+        near = start
+        for low_end, high_end in ((left, right), (below, above)):
+            near = near[(low_end[near + further] < high_end[near]) & (low_end[near] < high_end[near + further])]
+        near = near[of_face[near + further] != of_face[near]]
         one, other = _not_kept_apart(points, number[near + further], number[near])
         for pair in zip(one.tolist(), other.tolist()):
             its, others = ((int(face[number]), points[number].tolist(), float(area[number])) for number in pair)
