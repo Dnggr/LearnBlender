@@ -445,6 +445,18 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 - The models of the page are lighter than the scene, to keep `build.json` below 120 kB: fewer stones, a simple front of the tower and fewer cuts in the rope. The renders and the starter show the real pieces.
 - The stones come from a vertex group that starts 5.8 m from the center. So they stay out of the free 4 m with every seed.
 
+## A video of the model: 10-06
+
+`video_rules.py` checks a turntable without moving the playhead. `_Mover` works out where an object is in a frame from its f-curves, its parents and Track To or Damped Track. What it can't work out (a driver, NLA, another constraint) becomes a sentence and never a wrong answer. All that counts is where the camera is as seen from the model. So a turning model passes just like a turning camera, and an empty, a keyed camera and a quaternion are all right.
+
+- `turntable_round`: 360° or whole turns of it, always one way, with the same distance.
+- `turntable_even`: steps of the same size, and the step from End back to Start is as large as the others. The same picture twice, a gap and soft keyframes each have their own sentence.
+- `turntable_sees`: the model is whole in the picture in up to 48 frames, large enough, and nothing hides it. Things that hang on a bone move along with the pose.
+- `clip_in_video`, `video_length`, `video_format`: the clip, the seconds and the Output tab.
+- `video_beside`: reads the list of pictures in the .mp4 beside the .blend with Python alone (`_read_mp4`). It knows the number of pictures, the rate, the size and the codec, and never what is on the pictures. A video that was stopped or is still rendering has no list yet.
+
+On the site the camera is drawn at twice its size and the lamps are left out, because the turn needs so much room. The solution script makes its videos from a plain color, so that each proof has a real file in a second.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

@@ -342,6 +342,20 @@ class Layout:
             common.fail("the action has no slot for the object, and Blender then shows the button New")
         self.rows.append({"slot": slot.name_display})
 
+    def template_image_settings(self, settings, **_rest):
+        """What a render is saved as, as `template_image_settings` in interface_template_image.cc draws it. Checked in the window of 5.2.6 for a video and for a .png."""
+        self.prop(settings, "media_type")
+        if settings.media_type == "VIDEO":
+            self.toggles("Color", ["BW", "RGB"], [settings.color_mode == "BW", settings.color_mode != "BW"])
+        elif settings.file_format == "PNG":
+            names, chosen = _choices(settings, "file_format")
+            self._add("File Format", menu=names[chosen.index(True)])
+            self.toggles("Color", ["BW", "RGB", "RGBA"], [settings.color_mode == mode for mode in ("BW", "RGB", "RGBA")])
+            self.toggles("Color Depth", ["8", "16"], [settings.color_depth == depth for depth in ("8", "16")])
+            self.prop(settings, "compression")
+        else:
+            self._add(None, other="template_image_settings")
+
     def operator(self, name, text=None, **_rest):
         if text is None:
             place, name = name.split(".")

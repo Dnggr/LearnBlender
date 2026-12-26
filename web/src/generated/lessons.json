@@ -77348,5 +77348,740 @@
         "a": "A flat, free middle and a way in that is wide and high enough"
       }
     ]
+  },
+  {
+    "id": "10-06-video",
+    "level": 10,
+    "order": 6,
+    "title": "Turntable: a video of your model",
+    "manual": "https://docs.blender.org/manual/en/5.2/render/output/properties/output.html",
+    "why": "A picture shows one side of your work. A turntable shows all of them: the camera goes once around the model, and the video starts again without a jump. People who look for artists expect it, and an attack is only an attack when it moves.",
+    "goal": {
+      "model": "linked",
+      "caption": "The camera hangs on an empty in the middle. When the empty turns, the camera goes around the brazier.",
+      "clip": "even"
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, press A and then Delete. Press N, click the tab Blearn, pick this lesson and load the starter file. It brings what you made in earlier lessons: the brazier, three lamps, and your fighter with the attack of lesson 7-07. A round floor is new.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "room",
+        "mode": "object",
+        "closeup": [
+          "brazier"
+        ],
+        "render": {
+          "file": "start.webp",
+          "label": "A dark round floor with a brazier in the middle and the fighter with sword and shield beside it"
+        }
+      },
+      {
+        "id": "s2",
+        "text": "First comes the brazier alone. In the Outliner, right-click Rig and choose Delete Hierarchy. The fighter is gone, with all that hangs on its bones. It comes back in the exercise.\nThe 3D model on this page leaves the floor and the lamps out.",
+        "menu": "Outliner > right-click > Delete Hierarchy",
+        "model": "room",
+        "mode": "object",
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Save now. Press Ctrl + S, make a new folder for this lesson, and give the file the name turntable.blend. The video will go into the same folder later, and Blender must know where that is. Stuck? Lesson 1-05.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "room",
+        "mode": "object",
+        "closeup": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Hold the mouse over the viewport. Press Shift + A and choose Empty > Plain Axes. An empty is only a place with a direction. No render shows it. It stands at the 3D cursor, which is the middle of a new file, right in the foot of the brazier.",
+        "key": "Shift + A",
+        "menu": "Add > Empty > Plain Axes",
+        "model": "empty",
+        "mode": "object",
+        "closeup": [
+          "brazier",
+          "turntable"
+        ],
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable"
+      },
+      {
+        "id": "s5",
+        "text": "Press F2, type Turntable and press Enter. This empty will turn, and it will take the camera along. So you never have to move the camera itself around the model.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "empty",
+        "mode": "object",
+        "closeup": [
+          "brazier",
+          "turntable"
+        ],
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable"
+      },
+      {
+        "id": "s6",
+        "text": "Press Shift + A and choose Camera. In the sidebar, click the tab Item. Click the middle of each number, type and press Enter:\n- Location: X 0, Y -4.4, Z 2\n- Rotation: X 72, Y 0, Z 0\nThe camera is in front of the brazier and looks down a little.",
+        "key": "Shift + A",
+        "menu": "Add > Camera",
+        "model": "camera",
+        "mode": "object",
+        "select": [
+          "camera"
+        ],
+        "active": "camera"
+      },
+      {
+        "id": "s7",
+        "text": "Now hang the camera on the empty. In the Outliner, click Camera, then hold Ctrl and click Turntable. Move the mouse back over the viewport, press Ctrl + P and choose Object. A dashed line goes from one to the other. In the Outliner, Camera is now inside Turntable.",
+        "key": "Ctrl + P",
+        "menu": "Object > Parent > Object",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable",
+          "camera"
+        ],
+        "active": "turntable"
+      },
+      {
+        "id": "s8",
+        "text": "Hold the mouse over the viewport and press 0 on the numpad to look through the camera. No numpad? Choose View > Cameras > Active Camera at the top of the viewport. Look for some air around the model, on all sides. Press 0 again to get out.",
+        "key": "Numpad 0",
+        "menu": "View > Cameras > Active Camera",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable",
+          "camera"
+        ],
+        "active": "turntable",
+        "render": {
+          "file": "first.webp",
+          "label": "The camera's view: the brazier in the middle of a dark floor, with space on all sides"
+        }
+      },
+      {
+        "id": "s9",
+        "text": "How long is the video? 5 seconds are enough to see a prop from all sides. Blender shows 24 pictures in a second, so you need 5 x 24 = 120 frames. In the Timeline, set End to 120.",
+        "menu": "Timeline > End",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable",
+          "camera"
+        ],
+        "active": "turntable",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 120,
+          "keys": [],
+          "point": [
+            "end"
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "In the Outliner, click Turntable, so that only the empty is selected. The playhead is at frame 1. If not, press Shift + Left Arrow. Hold the mouse over the viewport and press I. That is the first keyframe. The camera needs none, because it only comes along.",
+        "key": "I",
+        "menu": "Object > Animation > Insert Keyframe",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 120,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Click the frame number at the top of the Timeline, left of Start. Type 121 and press Enter. In the Item tab, set Rotation Z to 360. Hold the mouse over the viewport and press I.",
+        "key": "I",
+        "menu": "Object > Animation > Insert Keyframe",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "timeline": {
+          "frame": 121,
+          "start": 1,
+          "end": 120,
+          "keys": [
+            1,
+            121
+          ],
+          "selected": [
+            121
+          ],
+          "point": [
+            "frame"
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Why 121, when the video ends at 120? After 360 degrees all looks as it did at 0. So frame 121 is the same picture as frame 1. With both in the video, the camera would stop for a moment in each loop. End leaves one of them out.",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "timeline": {
+          "frame": 121,
+          "start": 1,
+          "end": 120,
+          "keys": [
+            1,
+            121
+          ],
+          "selected": [
+            121
+          ],
+          "point": [
+            "end"
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "Hold the mouse over the viewport and press Space. The camera starts slowly, gets fast in the middle and brakes at the end. Blender does this between all keyframes. In a loop it looks like a stutter. Press Space again to stop.",
+        "key": "Space",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "clip": "soft",
+        "timeline": {
+          "start": 1,
+          "end": 120,
+          "keys": [
+            1,
+            121
+          ],
+          "selected": [
+            121
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "Hold the mouse over the Timeline. Press A to select both keyframes. Press T and choose Linear. Now the speed is the same in every frame. Play it again with Space: you can't tell where the loop begins. Stuck? Lesson 7-03.",
+        "key": "A, T",
+        "menu": "Key > Interpolation Mode > Linear",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "clip": "even",
+        "timeline": {
+          "start": 1,
+          "end": 120,
+          "keys": [
+            1,
+            121
+          ],
+          "selected": [
+            1,
+            121
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "A video is 120 renders. So never start with the big one: a small test shows each mistake in a fraction of the time. In the Properties editor, click the Output tab, the printer. Under Resolution, set % to 25.",
+        "menu": "Output tab > Format > Resolution > %",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "panel": {
+          "tab": "Output",
+          "point": true,
+          "rows": [
+            {
+              "header": "Format"
+            },
+            {
+              "label": "Resolution X",
+              "number": "1920 px"
+            },
+            {
+              "label": "Y",
+              "number": "1080 px"
+            },
+            {
+              "label": "%",
+              "number": "25%",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Roll the mouse wheel down to the panel Output in the same tab. Click the menu beside Media Type and choose Video. With Image, Blender would save 120 single pictures.",
+        "menu": "Output tab > Output > Media Type > Video",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Output",
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Media Type",
+              "menu": "Video",
+              "point": true
+            },
+            {
+              "label": "Color",
+              "buttons": [
+                "BW",
+                "RGB"
+              ],
+              "on": [
+                "RGB"
+              ]
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s17",
+        "text": "Under it, open the panel Encoding with its small arrow. Set Container to MPEG-4. That makes an .mp4, which every phone, browser and chat can play. Leave Video Codec at H.264 and Output Quality at Medium Quality.",
+        "menu": "Output tab > Output > Encoding > Container",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Encoding",
+              "inside": true,
+              "point": "arrow"
+            },
+            {
+              "label": "Container",
+              "menu": "MPEG-4",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Video",
+              "inside": true
+            },
+            {
+              "label": "Video Codec",
+              "menu": "H.264"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Output Quality",
+              "menu": "Medium Quality"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s18",
+        "text": "Now the place. At the top of the panel Output is a field with a path, such as /tmp. Click it, press Ctrl + A, type //test.mp4 and press Enter. The two slashes mean: the folder of this .blend. Without them you will look for your video for a long time.",
+        "menu": "Output tab > Output > Output Path",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable"
+      },
+      {
+        "id": "s19",
+        "text": "Render one picture first. Hold the mouse over the viewport and press F12. When it is done, press F12 once more, because the first render also has to get ready. Now read Time at the top left of the picture. That number x 120 is how long the video will take.",
+        "key": "F12",
+        "menu": "Render > Render Image",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "render": {
+          "file": "first.webp",
+          "label": "The first picture of the video: the brazier on a dark floor, lit warm from the left and cold from the right"
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Press Ctrl + F12. Blender renders all 120 pictures, one after another, and the Timeline shows how far it is. Leave Blender alone now. Did you see a mistake? Press Esc over the render window to stop, repair it, and start again.",
+        "key": "Ctrl + F12",
+        "menu": "Render > Render Animation",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "clip": "even"
+      },
+      {
+        "id": "s21",
+        "text": "Watch it. Press Ctrl + F11, and Blender plays the video in a small window, over and over. Or open test.mp4 in your folder.\n- Is the model whole in every picture?\n- Does it go on without a stop or a jump?\nClose the small window with Esc.",
+        "key": "Ctrl + F11",
+        "menu": "Render > View Animation",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "clip": "even"
+      },
+      {
+        "id": "s22",
+        "text": "Now the real one. In the Output tab, set % to 50 and the path to //turntable.mp4. Press F12 twice and look at Time again. At 2 seconds a picture, 120 pictures take 4 minutes. Press Ctrl + S to save, then Ctrl + F12.",
+        "key": "Ctrl + F12",
+        "menu": "Render > Render Animation",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Format"
+            },
+            {
+              "label": "Resolution X",
+              "number": "1920 px"
+            },
+            {
+              "label": "Y",
+              "number": "1080 px"
+            },
+            {
+              "label": "%",
+              "number": "50%",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s23",
+        "text": "Does it take more than 10 minutes? Make the work smaller, in this order:\n- Render tab > Sampling > Render: set Samples from 64 to 16.\n- Close other programs, and plug in the laptop.\n- Go back to 25% while you still try things out.\nStay with EEVEE as Render Engine. Cycles needs many times longer.",
+        "menu": "Render tab > Sampling > Render > Samples",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable"
+      },
+      {
+        "id": "s24",
+        "text": "Look at turntable.mp4 in your folder. It is a file of its own: send it, or put it on your page. A site or a chat can play it over and over, and your loop has no jump. In the exercise you film something that moves by itself.",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "turntable"
+        ],
+        "active": "turntable",
+        "clip": "even"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "empty",
+        "label": "The empty",
+        "at": [
+          0,
+          0,
+          0.98
+        ],
+        "models": [
+          "linked",
+          "empty",
+          "camera"
+        ],
+        "faces": [
+          "turntable"
+        ],
+        "step": "s4",
+        "key": "Shift + A",
+        "menu": "Add > Empty > Plain Axes",
+        "how": "It stands where the camera must turn around. Two keyframes turn it, and all that hangs on it goes along.",
+        "from": "s2",
+        "make": [
+          {
+            "text": "Add an empty in the middle.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "empty",
+            "mode": "object",
+            "select": [
+              "turntable"
+            ],
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "camera",
+        "label": "Camera",
+        "at": [
+          0,
+          -4.4,
+          2
+        ],
+        "models": [
+          "linked",
+          "camera"
+        ],
+        "faces": [
+          "camera"
+        ],
+        "step": "s6",
+        "key": "Ctrl + P",
+        "menu": "Object > Parent > Object",
+        "how": "The camera itself never gets a keyframe. It keeps its place to the empty, so it is always as far away and as high.",
+        "from": "s5",
+        "make": [
+          {
+            "text": "A camera in front of the brazier.",
+            "keys": [
+              "Shift",
+              "A"
+            ],
+            "model": "camera",
+            "mode": "object",
+            "select": [
+              "camera"
+            ]
+          },
+          {
+            "text": "Camera first, then the empty, and hang one on the other.",
+            "keys": [
+              "Ctrl",
+              "P"
+            ],
+            "model": "linked",
+            "mode": "object",
+            "select": [
+              "camera",
+              "turntable"
+            ],
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "brazier",
+        "label": "Brazier",
+        "at": [
+          0,
+          -0.4435,
+          1.03
+        ],
+        "models": [
+          "room",
+          "empty",
+          "camera",
+          "linked"
+        ],
+        "faces": [
+          "brazier"
+        ],
+        "step": "s2",
+        "how": "It stands still. The light stays with it, so each side of it looks different on the way around."
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "The video stops for a moment each time it starts again.",
+        "fix": "The first and the last picture are the same. The keyframe with 360 degrees must be one frame after End: 121 and 120. Or the keyframes are not Linear: click Turntable, then press A and T over the Timeline."
+      },
+      {
+        "problem": "Ctrl + F12 says: No camera found in scene \"Scene\".",
+        "fix": "Click the camera in the Outliner and press Ctrl + Numpad 0. No numpad? Choose View > Cameras > Set Active Object as Camera."
+      },
+      {
+        "problem": "The video is nowhere.",
+        "fix": "Look at the path in the panel Output. It must begin with //, and the .blend must be saved. With /tmp it went into a folder for things that nobody keeps."
+      },
+      {
+        "problem": "The folder is full of pictures and has no video.",
+        "fix": "Media Type is still Image. Delete the pictures, set Media Type to Video, and set Container to MPEG-4."
+      },
+      {
+        "problem": "The camera turns on its own spot and loses the model.",
+        "fix": "The camera got the keyframes and not the empty. Press Ctrl + Z until they are gone. Click Turntable in the Outliner, so that only the empty is selected, and press I again."
+      },
+      {
+        "problem": "The rotation goes back to 0 as soon as you move the playhead.",
+        "fix": "You typed 360 and did not press I. Set it again at frame 121, and press I with the mouse over the viewport."
+      }
+    ],
+    "exercise": "Film your fighter while it strikes. Start with a new file and the starter file. This time, delete the brazier.\n- The fighter stands beside the middle of the floor. Click its Rig and press Alt + G, and it is under the lamps.\n- The camera goes all the way around it, always at the same speed, and the loop has no jump.\n- The video takes 4 to 10 seconds, at 24 to 30 fps, and the whole clip Attack is in it.\n- In every picture it is whole, with its sword, and it fills at least 40% of the height or the width.\n- The video is an .mp4 with the codec H.264, 960 pixels wide or more, in the folder of your .blend.\nMake a small test first. Then save and check.",
+    "exerciseRender": {
+      "file": "own.webp",
+      "label": "Six pictures of the video. The fighter strikes with its sword while the camera goes around it"
+    },
+    "checks": [
+      {
+        "rule": "turntable_round",
+        "label": "The camera goes all the way around the fighter",
+        "name": "Fighter",
+        "hint": "Hang the camera on an empty with Ctrl + P. The empty stands in the middle of the fighter. It gets two keyframes: Rotation Z 0 at the first frame, and 360 one frame after End."
+      },
+      {
+        "rule": "turntable_even",
+        "label": "It has the same speed all the time, and the loop has no jump",
+        "name": "Fighter",
+        "hint": "Click the empty, hold the mouse over the Timeline, press A, then T and choose Linear. The last keyframe is one frame after End."
+      },
+      {
+        "rule": "turntable_sees",
+        "label": "It is whole and large in every picture",
+        "name": "Fighter",
+        "least": 0.4,
+        "hint": "Look through the camera with Numpad 0 and drag the playhead over all frames. The sword reaches far in the strike. Click the camera and change its Location, or aim it higher or lower with Rotation X."
+      },
+      {
+        "rule": "clip_in_video",
+        "label": "The whole attack is in the video",
+        "object": "Rig",
+        "action": "Attack",
+        "hint": "The attack goes from frame 1 to 33. Start must be 1, and End must be later than that. The clip is chosen in the Object tab, in the panel Animation of the Rig."
+      },
+      {
+        "rule": "video_length",
+        "label": "It takes 4 to 10 seconds, at 24 to 30 fps",
+        "seconds": [
+          4,
+          10
+        ],
+        "rates": [
+          24,
+          30
+        ],
+        "hint": "Seconds x Frame Rate = frames. 5 seconds at 24 fps are 120 frames. Set End in the Timeline."
+      },
+      {
+        "rule": "video_format",
+        "label": "The output is a video: MPEG-4 with H.264",
+        "hint": "Output tab, panel Output: Media Type is Video. In the panel Encoding, Container is MPEG-4 and Video Codec is H.264."
+      },
+      {
+        "rule": "video_beside",
+        "label": "The video is in the folder of your .blend",
+        "width": 960,
+        "hint": "Save the .blend first. In the Output tab, set % to 50 and the path to //attack.mp4. Then press Ctrl + F12 and wait until the last picture is done."
+      }
+    ],
+    "hints": [
+      "It is the same machine as before: an empty in the middle, a camera that hangs on it, two keyframes. The fighter is taller than the brazier and its sword reaches far, so the camera must go further back.",
+      "Empty first, then the camera, then Ctrl + P. Give the empty two keyframes, one frame after End for the second, and make them Linear. Drag the playhead over frames 9 to 21 while you look through the camera: there the sword reaches the furthest. The attack plays by itself, because its keyframes are already on the Rig.",
+      "Delete the brazier, then Alt + G on the Rig. Add an empty and a camera. Set the camera's Location X to 0, Y to -7.5 and Z to 2.8, and its Rotation X to 76, Y to 0 and Z to 0. Click Camera, Ctrl + click the empty, Ctrl + P > Object. End 120. The empty: Rotation Z 0 at frame 1, 360 at frame 121, both Linear. Output tab: 50%, Video, MPEG-4, //attack.mp4. Ctrl + F12."
+    ],
+    "cards": [
+      {
+        "q": "What turns the camera in a turntable?",
+        "a": "An empty in the middle of the model. The camera is its child (Ctrl + P > Object)"
+      },
+      {
+        "q": "A loop of 120 frames: at which frame is the keyframe with 360 degrees?",
+        "a": "At 121. It looks like frame 1, so End stays at 120"
+      },
+      {
+        "q": "Same speed between keyframes",
+        "a": "A, then T > Linear, with the mouse over the Timeline"
+      },
+      {
+        "q": "Render the whole animation",
+        "a": "Ctrl + F12"
+      },
+      {
+        "q": "Watch the rendered video",
+        "a": "Ctrl + F11"
+      },
+      {
+        "q": "What does // mean at the start of a path?",
+        "a": "The folder of the saved .blend"
+      },
+      {
+        "q": "Which settings make an .mp4?",
+        "a": "Output tab: Media Type Video, Container MPEG-4, Video Codec H.264"
+      },
+      {
+        "q": "How long will a video take to render?",
+        "a": "Time of one picture x the number of frames"
+      }
+    ]
   }
 ]
