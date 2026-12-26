@@ -23,6 +23,7 @@ import studio  # noqa: E402
 
 LESSON_ID = "4-04-portfolio"
 SIZE, SHOWN = (1080, 1350), (720, 900)
+NEW_SIZE, NEW_LENS = (1920, 1080), 50
 SAMPLES = 128
 PICTURE = 512
 CRATE_PLACE, CRATE_TURN = (-1.1, 1.2), 25
@@ -130,6 +131,15 @@ def scene(lamps=(), blur=False, look=False, camera=True, engine="CYCLES"):
     bpy.context.view_layer.update()
 
 
+def camera_added():
+    """The camera at its place, still with the lens and the size of picture that a new file has."""
+    scene(camera=False)
+    now = bpy.context.scene
+    now.render.resolution_x, now.render.resolution_y = NEW_SIZE
+    studio.add_camera(PLACE, TURN, NEW_LENS)
+    bpy.context.view_layer.update()
+
+
 def focus_at_brazier(camera, f_stop):
     if f_stop:
         camera.data.dof.use_dof = True
@@ -153,6 +163,7 @@ def own():
 
 STAGES = {
     "start": lambda: scene(camera=False),
+    "aimed": camera_added,
     "camera": scene,
     "key": lambda: scene(["Key"]),
     "fill": lambda: scene(["Key", "Fill"]),
@@ -258,6 +269,8 @@ def prove_facts():
         facts.expect("Output tab: %", 'col.prop(rd, "resolution_percentage", text="%")' in output, True),
     ]
     bpy.ops.wm.read_factory_settings()
+    render = bpy.context.scene.render
+    proofs.append(facts.expect("a new file: the size of the picture, and the lens", ((render.resolution_x, render.resolution_y), bpy.context.scene.camera.data.lens), (NEW_SIZE, NEW_LENS)))
     view = bpy.context.scene.view_settings
     proofs.append(facts.expect("a new file: View Transform and Look", (view.view_transform, view.look), ("AgX", "None")))
     # The glow is a material, so it needs no lamp, and the pictures of the props came along in the file.
