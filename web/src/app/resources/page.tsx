@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 const LICENCES = [
   { name: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/", meaning: "Use it for anything. No credit needed." },
-  { name: "CC BY", url: "https://creativecommons.org/licenses/by/4.0/", meaning: "Use it for anything, but credit the author, link to the licence and say what you changed." },
-  { name: "CC BY-SA", url: "https://creativecommons.org/licenses/by-sa/4.0/", meaning: "The same as CC BY, and if you share your changed version, it must have the same licence." },
+  { name: "CC BY", url: "https://creativecommons.org/licenses/by/4.0/", meaning: "Use it for anything, but credit the author, link to the license and say what you changed." },
+  { name: "CC BY-SA", url: "https://creativecommons.org/licenses/by-sa/4.0/", meaning: "The same as CC BY, and if you share your changed version, it must have the same license." },
 ];
 
 /** A link to another site. It opens in a new tab, and says so to a screen reader. */
@@ -63,8 +63,8 @@ export default function ResourcesPage() {
           ))}
         </div>
 
-        <h2 className="mt-12 font-display text-2xl font-semibold">What the licences mean</h2>
-        <p className="mt-3 text-muted leading-relaxed">In short. The links go to the summary of each licence. Check the licence of a file on its own page before you use it, because it can change.</p>
+        <h2 className="mt-12 font-display text-2xl font-semibold">What the licenses mean</h2>
+        <p className="mt-3 text-muted leading-relaxed">In short. The links go to the summary of each license. Check the license of a file on its own page before you use it, because it can change.</p>
         <dl className="mt-3 grid gap-2">
           {LICENCES.map((l) => (
             <div key={l.name}>

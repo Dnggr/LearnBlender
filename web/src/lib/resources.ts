@@ -88,7 +88,7 @@ export const RESOURCES: Resource[] = [
     name: "Blender demo files",
     url: "https://www.blender.org/download/demo-files/",
     about: "Finished scenes to open and take apart, and human base meshes for sculpting. Some files are very large.",
-    terms: "Free download. The licence is next to each file: CC0, CC BY or CC BY-SA.",
+    terms: "Free download. The license is next to each file: CC0, CC BY or CC BY-SA.",
   },
   {
     group: "help",
@@ -116,7 +116,7 @@ export const RESOURCES: Resource[] = [
     name: "Wikimedia Commons",
     url: "https://commons.wikimedia.org/wiki/Main_Page",
     about: "Photos of almost anything. Look at a few of the real object before you model it.",
-    terms: "Free to use. Each file has its own licence on its page, and many ask for credit.",
+    terms: "Free to use. Each file has its own license on its page, and many ask for credit.",
   },
   {
     group: "more",
