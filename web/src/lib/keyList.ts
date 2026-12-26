@@ -65,6 +65,7 @@ export const KEY_GROUPS: KeyGroup[] = [
       row("1", "Edit Mode: select points", "2-01"),
       row("2", "Edit Mode: select edges", "2-01"),
       row("3", "Edit Mode: select faces", "2-01"),
+      row("Ctrl + Left Click", "Edit Mode: select all on the way to there", "9-04"),
       row("Alt + Left Click", "Edit Mode: select a whole loop", "2-02"),
       row("L", "Edit Mode: select the whole part under the mouse", "2-02"),
     ],
@@ -81,6 +82,7 @@ export const KEY_GROUPS: KeyGroup[] = [
       row("G, G", "Edit Mode: slide along the surface", "5-04"),
       row("Ctrl + A", "Apply: make the size you see the real size", "1-02"),
       row("Shift + S", "Send the 3D Cursor or the selection somewhere", "8-01"),
+      row("Alt + G", "Go back to the middle of the world", "9-07"),
     ],
   },
   {
@@ -90,6 +92,7 @@ export const KEY_GROUPS: KeyGroup[] = [
     rows: [
       row("Shift + A", "Add something new", "1-03"),
       row("Shift + D", "Make a copy", "1-03"),
+      row("Alt + D", "Make a linked copy: change one, and all change", "9-01"),
       row("X", "Delete", "1-03"),
       row("F2", "Give it a name", "1-03"),
       row("M", "Move it into a collection", "1-04"),
@@ -110,6 +113,9 @@ export const KEY_GROUPS: KeyGroup[] = [
       row("Ctrl + R", "Loop cut: a new line round the model", "2-05"),
       row("Ctrl + B", "Bevel: round the selected edges", "2-06"),
       row("J", "Connect two points through a face", "2-10"),
+      row("Ctrl + T", "Cut the selected faces into triangles", "9-02"),
+      row("O", "Proportional editing on or off: the neighbors come along", "9-04"),
+      row("V", "Curve: choose the kind of handle", "9-03"),
       row("Shift + N", "Turn all faces to the outside", "2-10"),
       row("Ctrl + E", "The edge menu, with Mark Seam", "3-03"),
       row("U", "Unwrap: lay the faces flat for a picture", "3-03"),
