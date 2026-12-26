@@ -66,6 +66,47 @@ export interface NodePicture {
   point?: [string, string?][];
 }
 
+/** One row of a panel in the Properties editor. It has one control, or a box with a number behind it. */
+export interface PanelRow {
+  /** the title of a panel; the rows after it are in it */
+  header?: string;
+  /** with `header`: it is a panel inside the one above */
+  inside?: true;
+  /** with `header`: it is folded, so its rows don't show */
+  closed?: true;
+  /** what stands left of the control; left out when nothing does */
+  label?: string;
+  /** what stands behind a box or before a number */
+  name?: string;
+  tick?: boolean;
+  /** as its field shows it, with the unit */
+  number?: string;
+  /** a row of buttons of which one or more are `on` */
+  buttons?: string[];
+  on?: string[];
+  /** the choice that a menu shows */
+  menu?: string;
+  /** the name in a field for an object or a bone; empty when nothing is chosen */
+  object?: string;
+  bone?: string;
+  button?: string;
+  /** a sign that Blender has more rows here */
+  more?: true;
+  /** what the learner uses in the step: the control of the row, or the name of one of its `buttons`; in the title of a modifier "menu" or "cage", its On Cage button */
+  point?: true | string;
+}
+
+/** One tab of the Properties editor. */
+export interface PanelPicture {
+  /** as Blender calls it when the mouse is over it */
+  tab: "Modifiers" | "Bone Constraints" | "Bone";
+  /** the learner clicks the tab itself in the step */
+  point?: true;
+  /** the step takes the panel away, so it is shown as it was before */
+  before?: true;
+  rows: PanelRow[];
+}
+
 export interface Step {
   id: string;
   text: string;
@@ -101,6 +142,8 @@ export interface Step {
   graph?: true;
   /** the lines of the Outliner when the step is done, for a step that is about them */
   outliner?: OutlinerRow[];
+  /** the panel of the Properties editor when the step is done, for a step that sets something in it */
+  panel?: PanelPicture;
   /** the Shader Editor when the step is done, for a step in the Shading workspace */
   nodes?: NodePicture;
 }

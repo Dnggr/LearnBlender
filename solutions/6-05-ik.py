@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import rigging  # noqa: E402
 import studio  # noqa: E402
 
@@ -39,12 +40,33 @@ def scene(controls=2, ik=True, chain=2, angle: float | None = -90, flat=True, ri
     return rig
 
 
+def copied():
+    """The copy of the foot bone, before it is made longer."""
+    rig = scene(controls=1, ik=False)
+    with rigging.editing(rig) as bones:
+        bones["Foot IK.L"].length = bones["Foot.L"].length
+    return rig
+
+
+def grown():
+    """The bone that grows out of the knee, before it is moved to the front."""
+    rig = scene(controls=1, ik=False)
+    with rigging.editing(rig):
+        bones = rigging.pick(rig, "Upper Leg.L", parts=("select_tail",))
+        old = {bone.name for bone in bones}
+        bpy.ops.armature.extrude_move(TRANSFORM_OT_translate={"value": (0, -0.1, 0)})
+        next(bone for bone in rig.data.edit_bones if bone.name not in old).name = "Knee Pole.L"
+    return rig
+
+
 UP = [("Foot IK.L", (0, -0.25, 0.3))]
 DOWN = [("Hips", (0, 0, -0.15))]
 STAGES = {
     "rest": lambda: scene(controls=0),
     "sunk": lambda: scene(controls=0, moves=DOWN),
     "control": lambda: scene(controls=1, ik=False),
+    "copied": copied,
+    "grown": grown,
     "pole": lambda: scene(ik=False),
     "bent": lambda: scene(chain=0, angle=None, flat=False, moves=UP),
     "lifted": lambda: scene(angle=None, flat=False, moves=UP),
@@ -62,7 +84,7 @@ def export(path):
 
 def starter():
     common.reset_scene()
-    rigging.finished()
+    rigging.with_names(rigging.finished()[1])
     return [bpy.data.objects[name] for name in ("Fighter", "Rig")]
 
 
@@ -109,6 +131,30 @@ def prove_facts(_lesson):
         facts.expect("Shift + I in Pose Mode", keys.on("Pose", "I", shift=True), ["pose.ik_add"]),
         facts.expect("Chain Length at the start", bpy.types.KinematicConstraint.bl_rna.properties["chain_count"].name, "Chain Length"),
     ]
+    for click in (False, True):
+        common.reset_scene()
+        rig = grown()
+        bpy.ops.object.mode_set(mode="EDIT")
+        bone = rig.data.edit_bones["Knee Pole.L"]
+        if click:
+            rigging.pick(rig, "Knee Pole.L")
+        bpy.ops.armature.parent_clear(type="CLEAR")
+        bpy.ops.transform.translate(value=(0, -0.4, 0))
+        bone = rig.data.edit_bones["Knee Pole.L"]
+        found = bone.parent and bone.parent.name, round(bone.length, 2)
+        lines.append(facts.expect(f"the pole after Alt + P and G, {'all of it' if click else 'only its tip'} selected", found, (None, 0.1) if click else ("Upper Leg.L", 0.5)))
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    def places(**options):
+        common.reset_scene()
+        rig = scene(**options)
+        return [bone.tail.copy() for bone in rig.pose.bones]
+
+    still = places(ik=False)
+    moved = [max((one - other).length for one, other in zip(still, places(**options))) for options in ({"chain": 0, "angle": None, "flat": False}, {})]
+    lines.append(facts.expect("the rules move no bone by 1 mm as long as the handle is at the foot", max(moved) < 0.001, True))
+    common.reset_scene()
+    rig = scene()
     rigging.symmetrize(rig)
     for letter in "LR":
         reach = rig.pose.bones[f"Lower Leg.{letter}"].constraints[0]
@@ -116,5 +162,25 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_panels(lesson):
+    """The Properties editor in the steps is what Blender has after them. Returns a summary line."""
+
+    def at(bone, mode="POSE", **options):
+        def build():
+            common.reset_scene()
+            rigging.on_bone(scene(**options), bone, mode)
+
+        return build
+
+    return panels.assert_panels(lesson, {
+        "s8": at("Foot IK.L", "EDIT", controls=1, ik=False),
+        "s13": at("Knee Pole.L", "EDIT", ik=False),
+        "s17": at("Lower Leg.L", angle=None, flat=False),
+        "s18": at("Lower Leg.L", angle=0, flat=False),
+        "s19": at("Lower Leg.L", flat=False),
+        "s21": at("Foot.L"),
+    })
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_panels(lesson)], {}, limits=(900_000, 0), near=0.02)
