@@ -135,7 +135,7 @@
     },
     {
       "id": "s9",
-      "text": "Set Focal Length to 85 mm. That is a long lens. It sees little of the room, so the brazier gets large, and straight lines stay calm. Photographers use it for people and products. Now the brazier does not fit any more: it is cut off at the top and at the bottom.",
+      "text": "Set Focal Length to 85 mm. That is a long lens. It sees little of the room, so the brazier gets large, and straight lines stay straight. Photographers use it for people and products. Now the brazier does not fit any more: it is cut off at the top and at the bottom.",
       "menu": "Data tab > Lens > Focal Length",
       "model": "long_lens",
       "mode": "object",
@@ -448,8 +448,8 @@
   ],
   "cards": [
     {
-      "q": "Which key looks through the camera?",
-      "a": "Numpad 0"
+      "q": "A tall model does not fit in the picture, and the lens is right. What do you change?",
+      "a": "The shape of the picture, with Resolution in the Output tab"
     },
     {
       "q": "Which key makes the selected camera the active one?",

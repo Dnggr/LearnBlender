@@ -41075,7 +41075,7 @@
             "main": true
           }
         ],
-        "how": "The fill light makes the shadows less black. It gives about a quarter of the light of the key. A very weak fill looks dark and exciting. A strong fill looks friendly and flat.",
+        "how": "The fill light makes the shadows less black. It gives about a quarter of the light of the key. A very weak fill looks dark and exciting. A strong fill looks friendly and flat. The distance counts too: from twice as far away, only a quarter of the light of a lamp arrives.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
         "step": "s12"
@@ -41622,7 +41622,7 @@
       },
       {
         "id": "s9",
-        "text": "Set Focal Length to 85 mm. That is a long lens. It sees little of the room, so the brazier gets large, and straight lines stay calm. Photographers use it for people and products. Now the brazier does not fit any more: it is cut off at the top and at the bottom.",
+        "text": "Set Focal Length to 85 mm. That is a long lens. It sees little of the room, so the brazier gets large, and straight lines stay straight. Photographers use it for people and products. Now the brazier does not fit any more: it is cut off at the top and at the bottom.",
         "menu": "Data tab > Lens > Focal Length",
         "model": "long_lens",
         "mode": "object",
@@ -42089,8 +42089,8 @@
     ],
     "cards": [
       {
-        "q": "Which key looks through the camera?",
-        "a": "Numpad 0"
+        "q": "A tall model does not fit in the picture, and the lens is right. What do you change?",
+        "a": "The shape of the picture, with Resolution in the Output tab"
       },
       {
         "q": "Which key makes the selected camera the active one?",
@@ -42215,7 +42215,7 @@
       },
       {
         "id": "s4",
-        "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but with short cuts. In it, a glowing surface gives no light to the things around it.",
+        "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but it takes shortcuts. In it, a glowing surface gives no light to the things around it.",
         "menu": "Render tab > Render Engine",
         "model": "start",
         "mode": "object",
@@ -43544,6 +43544,10 @@
     ],
     "mistakes": [
       {
+        "problem": "You moved a lamp, and its light no longer falls on the brazier.",
+        "fix": "Click the lamp in the Outliner. Put the mouse beside the brazier and press Shift + T. Move the mouse onto the brazier and click. The lamp turns to the place that you clicked."
+      },
+      {
         "problem": "The picture is nice, but you don't know where to look.",
         "fix": "Too many things are bright. Turn off all lamps with the eye in the Outliner. Then turn them on one after another, and make each only as strong as it must be. The subject stays the brightest."
       },
@@ -43763,7 +43767,7 @@
         "fix": "Turn down the lamp that burns out the white places. Move it further to the side for more shadow."
       },
       {
-        "ask": "Is the picture free of noise and of black spots?",
+        "ask": "Is the picture free of grain and of black spots?",
         "fix": "Render with more Max Samples. Black spots come from faces that point inward: select all in Edit Mode and press Shift + N."
       },
       {
