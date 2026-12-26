@@ -144,7 +144,15 @@
     },
     {
       "id": "s14",
-      "text": "Unity opens with a scene that has almost nothing in it. The Project window at the bottom shows the files of your game. Open the folder Assets there. Drag brazier.fbx from the folder on your computer into it. Then drag it from there into the Hierarchy window on the left. That is the list of all things in the scene, like the Outliner in Blender.",
+      "text": "Unity opens with a scene that has almost nothing in it. The Project window at the bottom shows the files of your game. Open the folder Assets there, and drag brazier.fbx from the folder on your computer into it.",
+      "model": "ready",
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
+    },
+    {
+      "id": "s14b",
+      "text": "Drag brazier.fbx from the folder Assets into the Hierarchy window on the left. That is the list of all things in the scene, like the Outliner in Blender.",
       "model": "unity",
       "mode": "unity"
     },
