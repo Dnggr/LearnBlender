@@ -16,17 +16,25 @@ from blearn import checker
 
 LESSONS = sorted(Path(__file__).resolve().parents[2].joinpath("lessons").glob("*-*.json"))
 # The keys of a check that hold the name of an object.
-OBJECTS = ("name", "names", "object", "objects", "on", "other", "rig", "light", "lights", "than", "source", "camera")
+MODELS = ("name", "names", "object", "objects", "on", "other", "source")
+LIGHTS = ("light", "lights", "than")
+RIGS = ("rig",)
+BONES = ("bone", "bones", "target", "pole", "look")
+
+
+def named_in(lesson: dict, keys: tuple) -> list[str]:
+    """What the checks of a lesson say under these keys, each name once."""
+    found = {}
+    for check in lesson["checks"]:
+        for key in keys:
+            value = check.get(key, [])
+            found.update(dict.fromkeys(name for name in ([value] if isinstance(value, str) else value) if isinstance(name, str)))
+    return list(found)
 
 
 def wanted(lesson: dict) -> list[str]:
     """The names of the objects that the checks of a lesson ask for."""
-    found = {}
-    for check in lesson["checks"]:
-        for key in OBJECTS:
-            value = check.get(key, [])
-            found.update(dict.fromkeys([value] if isinstance(value, str) else value))
-    return list(found)
+    return named_in(lesson, MODELS + LIGHTS + RIGS)
 
 
 def mesh(build=None):
@@ -94,6 +102,32 @@ THINGS = {
 }
 
 
+def fitting(lesson: dict) -> list:
+    """The right kind of object under each name: cubes, lights, and armatures that have the bones."""
+    objects = fill(lesson, cube)
+    for name in named_in(lesson, LIGHTS):
+        bpy.data.objects.remove(bpy.data.objects[name])
+        obj = bpy.data.objects.new(name, bpy.data.lights.new(name, "AREA"))
+        obj.location = (-2, -2, 2)
+        bpy.context.scene.collection.objects.link(obj)
+    for name in named_in(lesson, RIGS):
+        bpy.data.objects.remove(bpy.data.objects[name])
+        obj = bpy.data.objects.new(name, bpy.data.armatures.new(name))
+        bpy.context.scene.collection.objects.link(obj)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        for at, bone in enumerate(named_in(lesson, BONES)):
+            new = obj.data.edit_bones.new(bone)
+            new.head, new.tail = (at / 10, 0, 0), (at / 10, 0, 0.1)
+        bpy.ops.object.mode_set(mode="OBJECT")
+    names = wanted(lesson)
+    objects = [obj for obj in bpy.context.scene.objects if obj.name in names]
+    if objects:
+        bpy.context.view_layer.objects.active = objects[0]
+    bpy.context.view_layer.update()
+    return objects
+
+
 def fill(lesson: dict, thing) -> list:
     objects = []
     for name in wanted(lesson):
@@ -104,7 +138,7 @@ def fill(lesson: dict, thing) -> list:
         objects.append(obj)
     if objects:
         bpy.context.view_layer.objects.active = objects[0]
-        # An object and a bone or a clip without a single keyframe.
+        # Animation data without a clip.
         objects[0].animation_data_create()
     camera = bpy.data.objects.new("View", bpy.data.cameras.new("View"))
     camera.location, camera.rotation_euler = (0, -5, 0), (1.57, 0, 0)
@@ -144,7 +178,7 @@ class OddScenesTest(unittest.TestCase):
         return [result["ok"] for result in results]
 
     def clear(self):
-        bpy.data.batch_remove([*bpy.data.objects, *bpy.data.meshes, *bpy.data.materials, *bpy.data.images, *bpy.data.actions])
+        bpy.data.batch_remove([*bpy.data.objects, *bpy.data.meshes, *bpy.data.materials, *bpy.data.images, *bpy.data.actions, *bpy.data.armatures, *bpy.data.lights, *bpy.data.cameras])
 
     def test_an_empty_scene(self):
         for lesson in self.lessons:
@@ -159,25 +193,24 @@ class OddScenesTest(unittest.TestCase):
 
     def test_scale_zero_and_hidden(self):
         for lesson in self.lessons:
-            for scene in ("a cube", "an area light", "an armature without bones"):
-                objects = fill(lesson, THINGS[scene])
-                for size in ((0, 0, 0), (0, 1, 1), (1e-7, 1e-7, 1e-7), (1e6, 1e6, 1e6)):
-                    for obj in objects:
-                        obj.scale = size
-                    bpy.context.view_layer.update()
-                    self.check_all(lesson, f"{scene} with scale {size}")
+            objects = fitting(lesson)
+            for size in ((1, 1, 1), (0, 0, 0), (0, 1, 1), (1e-7, 1e-7, 1e-7), (1e6, 1e6, 1e6)):
                 for obj in objects:
-                    obj.hide_set(True)
-                self.check_all(lesson, f"{scene}, hidden")
-                self.clear()
+                    obj.scale = size
+                bpy.context.view_layer.update()
+                self.check_all(lesson, f"scale {size}")
+            for obj in objects:
+                obj.hide_set(True)
+            self.check_all(lesson, "hidden")
+            self.clear()
 
     def test_what_makes_no_difference(self):
         """Nothing selected, Edit Mode, another unit and an extra object give the same answers."""
         for lesson in self.lessons:
             if not wanted(lesson):
                 continue
-            objects = fill(lesson, cube)
-            before = self.check_all(lesson, "cubes")
+            objects = fitting(lesson)
+            before = self.check_all(lesson, "as it was")
             for obj in objects:
                 obj.select_set(True)
             self.assertEqual(self.check_all(lesson, "all selected"), before, lesson["id"])

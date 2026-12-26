@@ -557,6 +557,7 @@ What a tap does:
 
 ## Rules worth knowing
 
+- A rule never ends in a Python error, whatever the scene is, and never changes the file. `extension/tests/test_fairness.py` runs every check of every lesson in an empty scene, with other kinds of objects under the right names, with a scale of 0, with hidden objects and in Edit Mode. It finds new lessons by itself. A new key of a check that names an object belongs in one of the lists at its top.
 - `ground_contacts` counts the separate places an object rests on. The floor is the object's own lowest point, not the grid, so a table that was moved or lifted still passes. Its text must not promise more than that.
 - `top_coverage` looks at the faces that point up and measures how much of their area lies at the object's highest level. It passes when that share is `at_most` or less, with a slack of 0.1%. A flat table is 100%, the bench 12.5%. In 2-03 the limit is 0.2, because pulling up both long edges gives exactly 25%. Don't set a limit that a likely mistake lands on.
 - `top_parts` counts the separate parts at the object's highest level, the opposite of `ground_contacts`. With `min_height`, the parts must also rise that far above the next level that faces up.
