@@ -46,16 +46,20 @@ def fighter(plan=FIGHTER, name="Fighter"):
         return lambda at: at.x > wide * 0.6 and any(abs(at.z - level) < 0.01 for level in levels)
 
     grown.choose(range(len(grown.sides)), part="shirt")
-    for levels, by in (((lines[1], lines[2]), plan["waist"]), ((lines[0],), plan["hips"]), ((lines[3], lines[4]), plan["chest"])):
+    for name, levels, by in (("waist", (lines[1], lines[2]), plan["waist"]), ("hips", (lines[0],), plan["hips"]), ("shoulders", (lines[3], lines[4]), plan["chest"])):
         grown.choose(points=outer(*levels))
+        grown.mark(f"{name}_points")
         grown.move(by, 0, 0)
+        grown.keep(name)
     grown.choose(points=lambda at: at.x > wide * 0.6 and abs(at.y) > 0.05)
+    grown.mark("corner_points")
     grown.scale(1, plan["flat"], 1)
     grown.keep("torso")
 
     # The leg.
     grown.choose(bottom, part="thigh")
     grown.inset(plan["leg_gap"])
+    grown.keep("leg_inset")
     first, above, below, shin = plan["leg"]
     grown.extrude(first, "thigh")
     grown.scale(plan["knee"], plan["knee"], 1)
@@ -66,15 +70,19 @@ def fighter(plan=FIGHTER, name="Fighter"):
     grown.keep("leg")
     grown.extrude(plan["boot"], "boots")
     grown.scale(plan["sole"], plan["sole"], 1)
+    grown.mark("sole")
+    grown.keep("boot_plain")
     top_of_boot = min(place.z for place in grown.placed.values()) + plan["boot"]
     grown.choose(test=lambda at, normal: at.z < top_of_boot and normal.y < -0.5)
     grown.extrude(plan["foot"], "boots")
     grown.scale(1, 1, plan["toes"])
+    grown.mark("toes")
     grown.keep("boots")
 
     # The arm.
     grown.choose(shoulder)
     grown.extrude(plan["arm_out"], "sleeve")
+    grown.keep("shoulder_out")
     grown.turn(plan["arm_turn"])
     grown.scale(*[plan["arm_thick"]] * 3)
     grown.keep("shoulder")
@@ -86,20 +94,24 @@ def fighter(plan=FIGHTER, name="Fighter"):
         grown.extrude(bone, "gloves")
         if wide_by != 1:
             grown.scale(*[wide_by] * 3)
+    grown.mark("fist")
     grown.keep("hand")
 
     # The neck and the head.
     grown.choose(top)
     grown.inset(plan["neck_in"], boundary=False)
+    grown.keep("neck_in")
     grown.extrude(plan["neck"], "neck")
     grown.keep("neck")
     grown.extrude(plan["under"], "face")
     grown.scale(plan["jaw"], plan["jaw"], 1)
     grown.move(0, plan["chin"], 0)
+    grown.keep("jaw")
     grown.extrude(plan["cheek"], "face")
     grown.scale(plan["face"], plan["face"], 1)
     low = max(place.z for place in grown.placed.values())
     grown.extrude(plan["eyes"], "face")
+    grown.keep("cheeks")
     grown.extrude(plan["crown"], "hair")
     grown.scale(plan["skull"], plan["skull"], 1)
     grown.keep("head")
@@ -108,12 +120,15 @@ def fighter(plan=FIGHTER, name="Fighter"):
     grown.inset(plan["eye"])
     grown.move(0, plan["eye_in"], 0)
     grown.choose([face.index for face in grown.edit().faces if face.select], part="eyes")
+    grown.mark("eye")
     grown.keep("eyes")
     grown.choose(test=lambda at, normal: at.z > peak - 0.005 and normal.z > 0.7)
-    for bone, wide_by, back in zip(plan["flame"], plan["flame_wide"], plan["flame_back"]):
+    for number, (bone, wide_by, back) in enumerate(zip(plan["flame"], plan["flame_wide"], plan["flame_back"])):
         grown.extrude(bone, "flame")
         grown.scale(*[wide_by] * 3)
         grown.move(0, back, 0)
+        grown.keep(f"flame_{number + 1}")
+    grown.mark("top")
     grown.keep("flame")
     grown.finish()
     return grown

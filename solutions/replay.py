@@ -25,8 +25,8 @@ TYPED = re.compile(
 MODES = {"vertex": "VERT", "edge": "EDGE", "face": "FACE"}
 
 
-def press(key, axis, by):
-    """One key with its axis and its number, in Edit Mode or in Object Mode."""
+def press(key, axis, by, **inset):
+    """One key with its axis and its number, in Edit Mode or in Object Mode. `inset` are settings in the panel of Inset."""
     if key in ("G", "R", "Shift + D") and axis is None:
         common.fail(f"{key} with the number {by:g} needs an axis")
     along = [by if letter == axis else 0 for letter in "XYZ"]
@@ -38,7 +38,7 @@ def press(key, axis, by):
         # As when it is typed, a positive number turns an axis by the right-hand rule.
         bpy.ops.transform.rotate(value=math.radians(by), orient_axis=axis)
     elif key == "I":
-        bpy.ops.mesh.inset(thickness=by)
+        bpy.ops.mesh.inset(thickness=by, **inset)
     elif key == "Shift + Alt + S":
         bpy.ops.transform.tosphere(value=by)
     elif key == "Shift + D" and bpy.context.mode == "OBJECT":
@@ -68,14 +68,18 @@ def choose(test, kind="face"):
 
 
 def cut(lines: int, test):
-    """Ctrl + R with the mouse over an edge for which `test` is true, the wheel, a click and a right-click."""
+    """Ctrl + R with the mouse over an edge for which `test` is true, the wheel, a click and a right-click.
+
+    With a window, Blender writes the select mode of before into the tool. It decides which mode is on after the cut:
+    one line leaves vertex select on, and more than one, or a cut in face select, turns edge select on.
+    """
     mesh = bpy.context.object.data
     bm = bmesh.from_edit_mesh(mesh)
     bm.edges.index_update()
     edge = next(edge.index for edge in bm.edges if test(edge))
     with facts.in_viewport():
         bpy.ops.mesh.loopcut_slide(
-            MESH_OT_loopcut={"number_cuts": lines, "object_index": 0, "edge_index": edge},
+            MESH_OT_loopcut={"number_cuts": lines, "object_index": 0, "edge_index": edge, "mesh_select_mode_init": tuple(bpy.context.tool_settings.mesh_select_mode)},
             TRANSFORM_OT_edge_slide={"value": 0},
         )
 
@@ -90,10 +94,11 @@ class Replay:
         self.steps = {step["id"]: step for step in lesson["steps"]}
         self.build, self.leave, self.then, self.seen, self.rows = build, set(leave), then, [], 0
 
-    def step(self, number: int, before=None, after=None, doubled=False):
+    def step(self, number: int, before=None, after=None, doubled=False, inset=None):
         """Runs `before`, the typed keys of the text and `after`, and then compares the shape and the selection.
 
         `doubled` is for a moment in which two faces lie in one place and look like one.
+        `inset` are the settings of Inset that the text names.
         """
         step = self.steps[f"s{number}"]
         early = step.get("panel", {}).get("before")
@@ -105,7 +110,7 @@ class Replay:
             if found["cube"]:
                 bpy.ops.mesh.primitive_cube_add()
             else:
-                press(found["key"], found["axis"], float(found["by"]))
+                press(found["key"], found["axis"], float(found["by"]), **(inset if inset and found["key"] == "I" else {}))
         if after:
             after()
         if self.then:

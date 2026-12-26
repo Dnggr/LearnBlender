@@ -12,156 +12,392 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the grey cube, press F2 and name it Fighter. Press Tab. Press S, then X, 0.19. Press S, then Y, 0.115. Press S, then Z, 0.27. Press G, then Z, 1.19. Type each number and press Enter. This is the body from the shoulders to the hips. Stuck? Lesson 5-03, blockout.",
-      "key": "Tab, S",
-      "model": "block",
-      "mode": "edit",
-      "selectMode": "face",
-      "select": ["shirt", "copy_shirt", "thigh", "copy_thigh", "neck", "copy_neck", "sleeve", "copy_sleeve"]
+      "text": "Now you build a whole character for your game: a fighter of the fire element, 1.8 m high plus the flame on the head. All of it grows out of one cube. In a new file, click the grey cube, press F2, type Fighter and press Enter.",
+      "key": "F2",
+      "model": "start",
+      "mode": "object"
     },
     {
       "id": "s2",
-      "text": "Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines. Click, then right-click. Do the same over an upright edge, with 3 lines too. Then turn to the side and make 1 line over its upper edge. Stuck? Lesson 5-05, a hand from one cube.",
+      "text": "Press Tab for Edit Mode. Press S, then X, 0.19. Press S, then Y, 0.115. Press S, then Z, 0.27. Press G, then Z, 1.19. Type each number and press Enter. This is the body from the shoulders to the hips. Stuck? Lesson 5-03, blockout.",
+      "key": "Tab, S, G",
+      "model": "block",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["sole", "copy_sole", "toes", "copy_toes", "fist", "copy_fist", "top", "copy_top", "eye", "copy_eye", "shirt", "copy_shirt", "thigh", "copy_thigh", "shin", "copy_shin", "boots", "copy_boots", "sleeve", "copy_sleeve", "forearm", "copy_forearm", "gloves", "copy_gloves", "neck", "copy_neck", "face", "copy_face", "hair", "copy_hair", "flame", "copy_flame"]
+    },
+    {
+      "id": "s3",
+      "text": "Put the mouse over the upper edge of the front and press Ctrl + R. Make 3 lines with the mouse wheel. Click, then right-click. Do the same over an upright edge, with 3 lines too. Stuck? Lesson 5-05, a hand from one cube.",
+      "key": "Ctrl + R",
+      "menu": "Edge > Loop Cut and Slide",
+      "model": "rows",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["rows"]
+    },
+    {
+      "id": "s4",
+      "text": "Turn the view to the right side of the block. Put the mouse over its upper edge, press Ctrl + R and make 1 line. Click, then right-click.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "cuts",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["ring"]
+    },
+    {
+      "id": "s5",
+      "text": "Press 3 for face select and Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front. Press Alt + Z for X-ray, so that you see and select through the block. Drag a box over the left half. Press X and choose Faces.",
+      "key": "3, Alt + Z, X",
+      "menu": "Mesh > Delete > Faces",
+      "model": "half",
       "mode": "edit",
       "selectMode": "face",
       "select": [],
       "view": "front"
     },
     {
-      "id": "s3",
-      "text": "Press 3 for face select, Numpad 1 for the front and Alt + Z to see through. Drag a box over the left half. Press X and choose Faces. Then add a Mirror modifier and tick Clipping. From now on you build one half, and nothing can cross the middle. Stuck? Lesson 2-07, Mirror.",
-      "key": "Alt + Z, X",
+      "id": "s6",
+      "text": "In the Modifiers tab, press Add Modifier and choose Generate and Mirror. Tick Clipping, and leave Merge ticked. From now on you build only the right half, and nothing can cross the middle. Stuck? Lesson 2-07, Mirror.",
       "menu": "Add Modifier > Generate > Mirror",
       "model": "mirrored",
       "mode": "edit",
       "selectMode": "face",
       "select": [],
+      "view": "front",
+      "panel": {"tab": "Modifiers", "rows": [{"button": "Add Modifier", "point": true}, {"header": "Mirror"}, {"label": "Axis", "buttons": ["X", "Y", "Z"], "on": ["X"]}, {"more": true}, {"name": "Clipping", "tick": true, "point": true}, {"label": "Merge", "tick": true, "number": "0.001 m"}, {"more": true}]}
+    },
+    {
+      "id": "s7",
+      "text": "Leave X-ray on and press 1 for vertex select. The body has five lines of points. At the right border, drag a box over the second and the third line from below. Press G, then X, -0.045. Press Enter. That is the waist.",
+      "key": "1, G, X",
+      "menu": "Mesh > Transform > Move",
+      "model": "waist",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["waist_points"],
       "view": "front"
     },
     {
-      "id": "s4",
-      "text": "Press 1 for vertex select. Drag a box over the points at the right border: first over the second and the third line from below. Press G, then X, -0.045 for the waist. The lowest line: G, X, -0.01. The two upper lines: G, X, 0.02 for the shoulders. Type each number and press Enter. Press Numpad 7 to look from above. Select the front corner and the back corner of the border with two boxes, the second one with Shift. Press S, then Y, 0.7. The chest is round now.",
+      "id": "s8",
+      "text": "At the right border, drag a box over the lowest line. Press G, then X, -0.01 and press Enter. Those are the hips.",
       "key": "G, X",
       "menu": "Mesh > Transform > Move",
+      "model": "hips",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["hips_points"],
+      "view": "front"
+    },
+    {
+      "id": "s9",
+      "text": "At the right border, drag a box over the two upper lines. Press G, then X, 0.02 and press Enter. The shoulders are wider than the waist now.",
+      "key": "G, X",
+      "menu": "Mesh > Transform > Move",
+      "model": "shoulders",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["shoulders_points"],
+      "view": "front"
+    },
+    {
+      "id": "s10",
+      "text": "Press Numpad 7 to look from above. Drag a box over the front corner of the right border. Hold Shift and drag a box over its back corner. Press S, then Y, 0.7 and press Enter. The chest is round now.",
+      "key": "Numpad 7, S, Y",
+      "menu": "Mesh > Transform > Scale",
+      "model": "torso",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["corner_points"],
+      "view": "top"
+    },
+    {
+      "id": "s11",
+      "text": "Press 3 for face select. Press Alt + Z to turn X-ray off, so that a click takes only what you see. Press Ctrl + Numpad 7 to look from below. Click one of the four faces on the right, and the other three with Shift. The left ones are only the mirror.",
+      "key": "3, Alt + Z",
+      "menu": "View > Viewpoint > Bottom",
       "model": "torso",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["shirt"],
-      "view": "front"
+      "select": ["sole"],
+      "view": "below"
     },
     {
-      "id": "s5",
-      "text": "Press 3 and Alt + Z. Look from below and select the four faces there. Press Numpad 1 to look from the front again. Press I, 0.01. That leaves room between the legs. Press E, 0.36. Press S, 0.8. This is the upper leg. Type each number and press Enter.",
-      "key": "I, E, S",
+      "id": "s12",
+      "text": "Press I, 0.01 and press Enter. The new border leaves room between the legs.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "model": "leg_inset",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["sole"],
+      "view": "below"
+    },
+    {
+      "id": "s13",
+      "text": "Press Numpad 1 to look from the front. Press E, 0.36. Press S, 0.8. Type each number and press Enter. This is the upper leg.",
+      "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "thigh",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["thigh"],
+      "select": ["sole"],
       "view": "front"
     },
     {
-      "id": "s6",
+      "id": "s14",
       "text": "Go on down. Press E, 0.04. Press E, 0.04 again. Press E, 0.32. Press S, 0.85. Type each number and press Enter. The three rings close together are the knee, so the leg can bend there. Stuck? Lesson 5-04, retopology.",
       "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "leg",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["shin"],
+      "select": ["sole"],
       "view": "front"
     },
     {
-      "id": "s7",
-      "text": "The boot: press E, 0.16. Press S, 1.3. Then select the two faces at the front of the boot. Press E, 0.13. Press S, then Z, 0.6. Type each number and press Enter. Large boots make a small fighter stand firmly. In a game, they are easy to see from above too.",
+      "id": "s15",
+      "text": "The boot: press E, 0.16. Press S, 1.3. Type each number and press Enter.",
+      "key": "E, S",
+      "menu": "Mesh > Extrude > Extrude Faces",
+      "model": "boot_plain",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["sole"],
+      "view": "front"
+    },
+    {
+      "id": "s16",
+      "text": "At the front of the boot, click one of the two faces, and the other one with Shift. Press E, 0.13. Press S, then Z, 0.6. Type each number and press Enter. Large boots make a small fighter stand firmly. In a game, they are easy to see from above too.",
       "key": "E, S, Z",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "boots",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["boots"]
+      "select": ["toes"]
     },
     {
-      "id": "s8",
-      "text": "The shoulder: on the side of the chest, select the two faces of the highest row. Press E, 0.05. Press Numpad 1. Press R, hold Ctrl and turn the end until the header says 40 degrees and it looks down to the right. Press S, 0.85. Type each number and press Enter.",
-      "key": "E, R, S",
-      "menu": "Mesh > Extrude > Extrude Faces",
-      "model": "shoulder",
+      "id": "s17",
+      "text": "The shoulder: press Numpad 3 to look at the right side. Click one of the two faces in the highest row of the chest, and the other one with Shift.",
+      "key": "Numpad 3",
+      "menu": "View > Viewpoint > Right",
+      "model": "boots",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["sleeve"],
+      "select": ["fist"],
+      "view": "right"
+    },
+    {
+      "id": "s18",
+      "text": "Press Numpad 1. Press E, 0.05 and press Enter.",
+      "key": "E",
+      "menu": "Mesh > Extrude > Extrude Faces",
+      "model": "shoulder_out",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["fist"],
       "view": "front"
     },
     {
-      "id": "s9",
+      "id": "s19",
+      "text": "Press R, then Y, 40. The end looks down to the right. Press S, 0.85. Type each number and press Enter.",
+      "key": "R, Y, S",
+      "menu": "Mesh > Transform > Rotate",
+      "model": "shoulder",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["fist"],
+      "view": "front"
+    },
+    {
+      "id": "s20",
       "text": "The arm grows where the end looks. Press E, 0.2. Press E, 0.03. Press E, 0.03 again for the elbow. Press E, 0.18. Press S, 0.8. Type each number and press Enter. Stuck? Lesson 5-05 made a thumb in the same way.",
       "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "arm",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["sleeve", "forearm"],
+      "select": ["fist"],
       "view": "front"
     },
     {
-      "id": "s10",
+      "id": "s21",
       "text": "The glove: press E, 0.03. Press S, 1.5. Press E, 0.12. Press E, 0.05. Press S, 0.6. Type each number and press Enter. It is a fist without fingers. Many game characters are seen from so far away that nobody misses them. If you want fingers, build the hand from lesson 5-05 here.",
       "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "hand",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["gloves"],
+      "select": ["fist"],
       "view": "front"
     },
     {
-      "id": "s11",
-      "text": "The neck: look from above and select the two faces next to the middle. Press I, 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is. Press E, 0.05 and press Enter.",
-      "key": "I, E",
+      "id": "s22",
+      "text": "The neck: press Numpad 7 to look from above. On the right of the middle, click one of the two faces next to it, and the other one with Shift.",
+      "key": "Numpad 7",
+      "menu": "View > Viewpoint > Top",
+      "model": "hand",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"],
+      "view": "top"
+    },
+    {
+      "id": "s23",
+      "text": "Press I, 0.02 and press Enter. In the Inset Faces panel at the bottom left, untick Boundary. Now there is no border along the middle, where the mirror is.",
+      "key": "I",
       "menu": "Face > Inset Faces",
+      "model": "neck_in",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"],
+      "view": "top"
+    },
+    {
+      "id": "s24",
+      "text": "Press Numpad 1. Press E, 0.05 and press Enter.",
+      "key": "E",
+      "menu": "Mesh > Extrude > Extrude Faces",
       "model": "neck",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["neck"]
+      "select": ["top"],
+      "view": "front"
     },
     {
-      "id": "s12",
-      "text": "The head: press E, 0.02. Press S, 1.35. Press G, then Y, -0.02 for the chin. Press E, 0.07. Press S, 1.2. Press E, 0.07 for the row of the eyes. Press E, 0.08. Press S, 0.8. Type each number and press Enter. The head is a little larger than a real one. That helps, because people look at it first.",
+      "id": "s25",
+      "text": "The head: press E, 0.02. Press S, 1.35. Press G, then Y, -0.02 for the chin. Type each number and press Enter.",
+      "key": "E, S, G",
+      "menu": "Mesh > Extrude > Extrude Faces",
+      "model": "jaw",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s26",
+      "text": "Press E, 0.07. Press S, 1.2. Press E, 0.07 for the row of the eyes. Type each number and press Enter.",
+      "key": "E, S",
+      "menu": "Mesh > Extrude > Extrude Faces",
+      "model": "cheeks",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s27",
+      "text": "Press E, 0.08. Press S, 0.8. Type each number and press Enter. The head is a little larger than a real one. That helps, because people look at it first.",
       "key": "E, S",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "head",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["face", "hair"]
+      "select": ["top"]
     },
     {
-      "id": "s13",
-      "text": "The eye: select the face at the front in the row of the eyes. Press I, 0.018 and press Enter. If there is no border along the middle, tick Boundary again. Press G, then Y, 0.01 and press Enter. Stuck? Lesson 5-06, a face that can move.",
+      "id": "s28",
+      "text": "The eye: press Numpad 1. On the right half, click the face next to the middle in the row of the eyes. Press I, 0.018 and press Enter. If there is no border along the middle, tick Boundary again. Press G, then Y, 0.01 and press Enter. Stuck? Lesson 5-06, a face that can move.",
       "key": "I, G, Y",
       "menu": "Face > Inset Faces",
       "model": "eyes",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["eyes"],
+      "select": ["eye"],
       "view": "front"
     },
     {
-      "id": "s14",
-      "text": "The hair is a flame. Select the two faces on top of the head. Press E, 0.06. Press S, 1.15. Press G, then Y, 0.02. Press E, 0.08. Press S, 0.7. Press G, then Y, 0.04. Press E, 0.07. Press S, 0.1. Press G, then Y, 0.06. Type each number and press Enter. The flame blows back, as if the fighter runs toward you.",
+      "id": "s29",
+      "text": "The hair is a flame. Press Numpad 7. On the right half of the head, click one of the two faces on top, and the other one with Shift.",
+      "key": "Numpad 7",
+      "menu": "View > Viewpoint > Top",
+      "model": "eyes",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"],
+      "view": "top"
+    },
+    {
+      "id": "s30",
+      "text": "Turn the view, so that you see the head from the front and a little from the side. Press E, 0.06. Press S, 1.15. Press G, then Y, 0.02. Type each number and press Enter.",
+      "key": "E, S, G",
+      "menu": "Mesh > Extrude > Extrude Faces",
+      "model": "flame_1",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s31",
+      "text": "Press E, 0.08. Press S, 0.7. Press G, then Y, 0.04. Type each number and press Enter.",
+      "key": "E, S, G",
+      "menu": "Mesh > Extrude > Extrude Faces",
+      "model": "flame_2",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["top"]
+    },
+    {
+      "id": "s32",
+      "text": "Press E, 0.07. Press S, 0.1. Press G, then Y, 0.06. Type each number and press Enter. The flame blows back, as if the fighter runs toward you.",
       "key": "E, S, G",
       "menu": "Mesh > Extrude > Extrude Faces",
       "model": "flame",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["flame"]
+      "select": ["top"]
     },
     {
-      "id": "s15",
-      "text": "Press A, then Shift + N, then Tab. Now the colors. Give the fighter one material for each: shirt, trousers, leather, skin, fire and eyes. In Edit Mode, select the faces and press Assign. Give fire and eyes an Emission Strength of 1.2. Stuck? Lesson 3-02, material slots. Then open the Overlays menu and tick Statistics: 696 triangles. That is little, even for a phone.",
-      "key": "Shift + N, Tab",
+      "id": "s33",
+      "text": "Press A to select all, then Shift + N, so that all faces point outward.",
+      "key": "A, Shift + N",
+      "menu": "Mesh > Normals > Recalculate Outside",
+      "model": "flame",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
+    },
+    {
+      "id": "s34",
+      "text": "Now the colors. Open the Material tab. The cube brought one material with it. Double-click its name in the list, type Shirt and press Enter. Click the field of Base Color. At Hex, type 8C2A1E and press Enter. Set Roughness to 0.8, so that it is dull like cloth. The whole fighter is red now. Stuck? Lesson 3-02, material slots.",
+      "menu": "Material tab > Surface > Base Color",
+      "model": "red",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
+    },
+    {
+      "id": "s35",
+      "text": "Make five more materials. For each one, press the plus beside the list and then New. Name it, and give it its color at Hex and Roughness 0.8. Trousers: 2F3440. Leather: 4A2A1E. Skin: C98A63. Fire: F0641E. Eyes: FFD24A. You see no change yet.",
+      "menu": "Material tab > Add Material Slot",
+      "model": "red",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
+    },
+    {
+      "id": "s36",
+      "text": "Press Alt + A to select nothing. Click the faces of one color, with Shift. Click the slot of its material and press Assign. Then do the next color. Leather is for the boots and the gloves. Fire is for the flame and the row below it. Do the eyes last.",
+      "key": "Alt + A",
+      "menu": "Material tab > Assign",
+      "model": "dressed",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["eye"]
+    },
+    {
+      "id": "s37",
+      "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2. Do the same for the slot Eyes, with FFD24A.",
+      "menu": "Material tab > Emission",
+      "model": "dressed",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["eye"]
+    },
+    {
+      "id": "s38",
+      "text": "Press Tab for Object Mode. Open the Overlays menu and tick Statistics: 696 triangles. That is little, even for a phone.",
+      "key": "Tab",
       "menu": "Viewport Overlays > Statistics",
       "model": "finished",
       "mode": "object"
@@ -169,10 +405,18 @@
   ],
   "hotspots": [
     {
+      "id": "start",
+      "label": "First cube",
+      "at": [0.3, -1, 0.2],
+      "models": ["start"],
+      "faces": ["shirt"],
+      "how": "This is the cube of a new file. It is 2 m high, so you make it as small as a body first."
+    },
+    {
       "id": "block",
       "label": "Body",
       "at": [0.05, -0.115, 1.25],
-      "models": ["block", "cuts", "mirrored"],
+      "models": ["block", "rows", "cuts", "half", "mirrored", "waist", "hips", "shoulders"],
       "faces": ["shirt"],
       "how": "One block, cut into columns and rows. The columns in the middle become the neck and the legs, and the highest row becomes the shoulders."
     },
@@ -182,16 +426,26 @@
       "at": [0.0475, -0.115, 1.2575],
       "models": [
         "torso",
+        "leg_inset",
         "thigh",
         "leg",
+        "boot_plain",
         "boots",
+        "shoulder_out",
         "shoulder",
         "arm",
         "hand",
+        "neck_in",
         "neck",
+        "jaw",
+        "cheeks",
         "head",
         "eyes",
+        "flame_1",
+        "flame_2",
         "flame",
+        "red",
+        "dressed",
         "finished"
       ],
       "faces": ["shirt"],
@@ -210,21 +464,41 @@
           "keys": ["G", "X"],
           "model": "torso",
           "mode": "edit",
-          "selectMode": "face",
-          "select": ["shirt"],
+          "selectMode": "vertex",
+          "select": ["corner_points"],
           "view": "front",
           "main": true
         }
       ],
       "how": "Wide shoulders and a thin waist say fighter, even in a black shadow.",
       "key": "G, X",
-      "step": "s4"
+      "step": "s7"
     },
     {
       "id": "leg",
       "label": "Knee",
       "at": [0.0592, -0.084, 0.54],
-      "models": ["leg", "boots", "shoulder", "arm", "hand", "neck", "head", "eyes", "flame", "finished"],
+      "models": [
+        "leg",
+        "boot_plain",
+        "boots",
+        "shoulder_out",
+        "shoulder",
+        "arm",
+        "hand",
+        "neck_in",
+        "neck",
+        "jaw",
+        "cheeks",
+        "head",
+        "eyes",
+        "flame_1",
+        "flame_2",
+        "flame",
+        "red",
+        "dressed",
+        "finished"
+      ],
       "faces": ["shin"],
       "make": [
         {
@@ -233,7 +507,7 @@
           "model": "thigh",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["thigh"],
+          "select": ["sole"],
           "view": "front"
         },
         {
@@ -242,7 +516,7 @@
           "model": "leg",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["shin"],
+          "select": ["sole"],
           "view": "front",
           "main": true
         },
@@ -252,18 +526,32 @@
           "model": "boots",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["boots"]
+          "select": ["toes"]
         }
       ],
       "how": "Eight sides are enough for a leg. The three rings keep the knee round when it bends in level 6.",
       "key": "E",
-      "step": "s6"
+      "step": "s14"
     },
     {
       "id": "arm",
       "label": "Glove",
       "at": [0.666, -0.0821, 1.0518],
-      "models": ["hand", "neck", "head", "eyes", "flame", "finished"],
+      "models": [
+        "hand",
+        "neck_in",
+        "neck",
+        "jaw",
+        "cheeks",
+        "head",
+        "eyes",
+        "flame_1",
+        "flame_2",
+        "flame",
+        "red",
+        "dressed",
+        "finished"
+      ],
       "faces": ["gloves"],
       "make": [
         {
@@ -272,7 +560,7 @@
           "model": "shoulder",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["sleeve"],
+          "select": ["fist"],
           "view": "front"
         },
         {
@@ -281,7 +569,7 @@
           "model": "arm",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["sleeve", "forearm"],
+          "select": ["fist"],
           "view": "front",
           "main": true
         },
@@ -291,19 +579,28 @@
           "model": "hand",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["gloves"],
+          "select": ["fist"],
           "view": "front"
         }
       ],
       "how": "The gloves are larger than real hands. Hands tell what a fighter does, so games make them big.",
       "key": "E",
-      "step": "s10"
+      "step": "s21"
     },
     {
       "id": "head",
       "label": "Face",
       "at": [0.0485, -0.1689, 1.609],
-      "models": ["head", "eyes", "flame", "finished"],
+      "models": [
+        "head",
+        "eyes",
+        "flame_1",
+        "flame_2",
+        "flame",
+        "red",
+        "dressed",
+        "finished"
+      ],
       "faces": ["face"],
       "make": [
         {
@@ -312,7 +609,7 @@
           "model": "neck",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["neck"]
+          "select": ["top"]
         },
         {
           "text": "Extrude the head, ring by ring.",
@@ -320,7 +617,7 @@
           "model": "head",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["face", "hair"],
+          "select": ["top"],
           "main": true
         },
         {
@@ -329,18 +626,25 @@
           "model": "eyes",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["eyes"]
+          "select": ["eye"]
         }
       ],
       "how": "Two glowing eyes are the whole face. For close pictures you would use the head from lesson 5-06.",
       "key": "E",
-      "step": "s12"
+      "step": "s27"
     },
     {
       "id": "flame",
       "label": "Flame",
       "at": [0.0452, -0.1424, 1.78],
-      "models": ["flame", "finished"],
+      "models": [
+        "flame_1",
+        "flame_2",
+        "flame",
+        "red",
+        "dressed",
+        "finished"
+      ],
       "faces": ["flame"],
       "make": [
         {
@@ -349,13 +653,13 @@
           "model": "flame",
           "mode": "edit",
           "selectMode": "face",
-          "select": ["flame"],
+          "select": ["top"],
           "main": true
         }
       ],
       "how": "One strong idea makes a character easy to remember. For fire it is the flame. For ice it could be sharp crystals, for wind a scarf.",
       "key": "E",
-      "step": "s14"
+      "step": "s30"
     }
   ],
   "mistakes": [
@@ -368,6 +672,14 @@
       "fix": "Extrude makes a wall there if Clipping is off. Hide the modifier for a moment, select the faces that lie flat in the middle, press X and choose Faces."
     },
     {
+      "problem": "A click or a box takes faces that you don't see.",
+      "fix": "X-ray is still on. Press Alt + Z to turn it off, and select again."
+    },
+    {
+      "problem": "Fire and eyes glow white.",
+      "fix": "You only set the Strength. In the Material tab, open Emission and give Color the same Hex as the Base Color."
+    },
+    {
       "problem": "The legs grow together.",
       "fix": "The inset of the four lower faces is missing, or the boot is too wide. Move the inner points of the leg a little away from the middle."
     },
@@ -377,7 +689,7 @@
     },
     {
       "problem": "The size of the head jumps when you scale it.",
-      "fix": "The pivot point must be Median Point. Press the period key and choose it. With Clipping on, the middle stays where it is."
+      "fix": "The pivot point must be Median Point. Press the full stop key on the main keyboard, not the numpad, and choose it. With Clipping on, the middle stays where it is."
     },
     {
       "problem": "The fighter has black stripes or dark faces.",
@@ -388,7 +700,7 @@
       "fix": "At the top right of the viewport, click the small arrow beside the two circles. That is the Overlays menu. Tick Statistics there."
     }
   ],
-  "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file. These things must be true. The fighter is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet. It has two legs with a gap between them, and its arms stand away from the body. Three rings lie close together at the knee. It is one closed mesh of 1500 triangles or fewer, each face has four corners, and both sides are alike. It has at least four materials. Name it Fighter. The Mirror modifier may stay on. The rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists. When you are done, press Check my work, and then Send to site. Keep the file, because level 6 begins with it.",
+  "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file. These things must be true. The fighter is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet. It has two legs with a gap between them, and its arms stand away from the body. Three rings lie close together at the knee. It is one closed mesh of 1500 triangles or fewer, without double points, each face has four corners, and both sides are alike. It has at least four materials. Name it Fighter. The Mirror modifier may stay on. The rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists. When you are done, press Check my work, and then Send to site. Keep the file, because level 6 begins with it.",
   "exerciseModel": "own",
   "checks": [
     {
@@ -477,6 +789,13 @@
       "name": "Fighter",
       "modifiers": true,
       "hint": "Half a body needs its Mirror modifier. If the modifier is there, look in the middle: points that are not at the mirror make a gap, and faces that lie flat in the middle are hidden walls. Check in Object Mode."
+    },
+    {
+      "rule": "no_doubled_vertices",
+      "label": "The two halves are joined, without double points",
+      "name": "Fighter",
+      "modifiers": true,
+      "hint": "Click the wrench, open the Mirror modifier and tick Merge. If the modifier is already applied, press A in Edit Mode, then M, and choose By Distance."
     },
     {
       "rule": "faces_outward",

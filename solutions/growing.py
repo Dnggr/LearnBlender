@@ -34,7 +34,7 @@ class Grown:
         Clipping on, and then Blender's own Extrude makes no wall in the middle.
         """
         self.name, self.parents, self.stages = name, [], {}
-        self.places = []
+        self.places, self.marks, self.points = [], {}, {}
         counts = [number + 1 for number in cuts]
         known, faces, sides = {}, [], []
 
@@ -200,6 +200,38 @@ class Grown:
         bpy.ops.transform.rotate(value=math.radians(degrees), orient_axis=axis)
         self._follow()
 
+    def mark(self, name: str):
+        """Names what is selected now, for a step that shows exactly that selected. `finish` leaves it in `ends`.
+
+        Do this after the last tool on the part. At each earlier stage the same faces, or points, are the ones that
+        are selected then, because later points lie on the ones they grow from.
+        """
+        bm = self.edit()
+        layer = bm.verts.layers.int["number"]
+        if bpy.context.tool_settings.mesh_select_mode[2]:
+            self.marks[name] = {frozenset(vert[layer] for vert in face.verts) for face in bm.faces if face.select}
+        else:
+            self.points[name] = sorted(vert[layer] for vert in bm.verts if vert.select)
+
+    def split_groups(self, prefix="") -> dict:
+        """`groups`, with the marked faces taken out into groups of their own."""
+        marked = {number for faces in self.ends.values() for number in faces}
+        rest = {name: [number for number in faces if number not in marked] for name, faces in self.groups.items()}
+        return {prefix + name: faces for name, faces in (rest | self.ends).items() if faces}
+
+    def loops(self, on) -> set:
+        """Edges of the block for a step with Ctrl + R, as pairs of points: those with both ends on places that `on` takes."""
+        first = []
+        for number, parent in enumerate(self.parents):
+            first.append(number if parent is None else first[parent])
+        base, pairs = self.stages["cuts"], set()
+        for ring in self.faces:
+            for one, two in zip(ring, ring[1:] + ring[:1]):
+                a, b = Vector(base[first[one]]), Vector(base[first[two]])
+                if (a - b).length > 1e-6 and on(a) and on(b):
+                    pairs.add((min(one, two), max(one, two)))
+        return pairs
+
     def keep(self, stage: str):
         self.stages[stage] = [tuple(self.placed[number]) for number in range(len(self.parents))]
 
@@ -217,6 +249,8 @@ class Grown:
         self.groups = {}
         for number, face in enumerate(bm.faces):
             self.groups.setdefault(self.parts[face[parts]], []).append(number)
+        rings = {frozenset(ring): number for number, ring in enumerate(self.faces)}
+        self.ends = {name: sorted(rings[ring] for ring in faces) for name, faces in self.marks.items()}
         bpy.ops.object.mode_set(mode="OBJECT")
         for name in ("number", "part"):
             self.obj.data.attributes.remove(self.obj.data.attributes[name])
