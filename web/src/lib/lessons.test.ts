@@ -73,7 +73,7 @@ describe("lessons", () => {
     const lesson = getLesson("2-03-extrude")!;
     const extruded = lesson.hotspots.filter((h) => h.make?.at(-1)?.text.startsWith("Press E"));
     expect(extruded.map((h) => h.id)).toEqual(["leg", "foot", "corner"]);
-    for (const h of extruded) expect([h.key, h.step], h.id).toEqual(["E", "s6"]);
+    for (const h of extruded) expect([h.key, h.step], h.id).toEqual(["E", "s8"]);
   });
 
   // Only web/ is guaranteed to be there when the site is deployed.

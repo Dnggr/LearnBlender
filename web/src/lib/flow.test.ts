@@ -55,8 +55,8 @@ describe("screenAt", () => {
 describe("labelOf", () => {
   it("names each screen", () => {
     const screens = screensOf(extrude);
-    expect(labelOf(screens[5], screens)).toBe("Step 5 of 8");
-    expect([0, 9, 10, 11].map((i) => labelOf(screens[i], screens))).toEqual(["Start", "Common mistakes", "Your turn", "Review"]);
+    expect(labelOf(screens[5], screens)).toBe("Step 5 of 10");
+    expect([0, 11, 12, 13].map((i) => labelOf(screens[i], screens))).toEqual(["Start", "Common mistakes", "Your turn", "Review"]);
   });
 });
 

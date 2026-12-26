@@ -484,7 +484,7 @@ test("validateLessonBuild refuses to select what a modifier makes, in the shapes
   assert.deepEqual(validateLessonBuild(realLesson(), build()), []);
 
   const cases = [
-    ["a step", (lesson) => { lesson.steps[5].select = ["feet", "leg_sides"]; }, refused('step "s6": select')],
+    ["a step", (lesson) => { lesson.steps[7].select = ["feet", "leg_sides"]; }, refused('step "s8": select')],
     ["an action", (lesson) => { lesson.hotspots[1].make[4].select = ["leg_sides"]; }, refused('hotspot "leg": make\\[4\\]\\.select')],
     // The action before it selects them where they are still mesh, and this one only changes the shape.
     ["an action that keeps a selection", (lesson) => { lesson.hotspots[1].make[3].select = ["feet", "leg_sides"]; }, refused('hotspot "leg": make\\[4\\]\\.select')],
@@ -551,7 +551,7 @@ test("validateLessonBuild reports a selection that the select mode can't hold", 
     ["an action's select mode before Edit Mode", (lesson) => { delete lesson.hotspots[1].make[0].mode; lesson.hotspots[1].make[0].selectMode = "face"; }, /hotspot "leg": make\[0\]\.selectMode has no meaning in Object Mode/],
     ["edges as the faces of a part", (lesson) => { lesson.hotspots[1].faces = ["foot_edge"]; }, /hotspot "leg": faces.*"foot_edge".*not a group of faces/],
     ["a name in none of the three", (lesson) => { Object.assign(lesson.steps[4], { selectMode: "vertex", select: ["hands"] }); }, /step "s5".*"hands", which build\.json does not have/],
-    ["an Edit Mode step without a select mode", (lesson) => { delete lesson.steps[2].selectMode; }, /step "s3": selectMode is missing/],
+    ["an Edit Mode step without a select mode", (lesson) => { delete lesson.steps[3].selectMode; }, /step "s4": selectMode is missing/],
     ["a part that enters Edit Mode without one", (lesson) => { delete lesson.hotspots[1].make[0].selectMode; lesson.hotspots[1].make[1].selectMode = "face"; }, /hotspot "leg": make\[0\]\.selectMode is missing/],
   ];
   for (const [name, spoil, expected] of cases) {
@@ -644,16 +644,16 @@ const lessonOfObjects = () => {
 test("an Object Mode step and action can select the objects of a build that names them", () => {
   const lesson = lessonOfObjects();
   Object.assign(lesson.steps[0], { select: ["top", "feet"], active: "top" });
-  lesson.steps[6].select = ["feet"]; // selected, and none is active
-  lesson.steps[7].select = [];
-  assert.deepEqual([0, 6, 7].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
+  lesson.steps[8].select = ["feet"]; // selected, and none is active
+  lesson.steps[9].select = [];
+  assert.deepEqual([0, 8, 9].map((step) => lesson.steps[step].mode), ["object", "object", "object"]);
   assert.deepEqual([...validateLesson(lesson), ...validateLessonBuild(lesson, objectsBuild())], []);
   // In Edit Mode `active` is the object that is edited, and nothing of it has to be selected.
-  lesson.steps[4].active = "feet";
+  lesson.steps[6].active = "feet";
   assert.deepEqual(validateLessonBuild(lesson, objectsBuild()), []);
   // Edit Mode still selects groups of faces, whether they are objects or not.
-  assert.equal(lesson.steps[4].mode, "edit");
-  assert.deepEqual(lesson.steps[4].select, ["feet"]);
+  assert.equal(lesson.steps[6].mode, "edit");
+  assert.deepEqual(lesson.steps[6].select, ["feet"]);
 });
 
 test("validateLesson reports an active object that is not a name", () => {
