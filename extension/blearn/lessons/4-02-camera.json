@@ -39,7 +39,7 @@
     },
     {
       "id": "s2",
-      "text": "Add a camera. It appears in the middle of the floor and looks in the same direction as you do now. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
+      "text": "Add a camera. It appears in the middle of the floor and looks in the same direction as you do now. You see only an orange dot, because the foot of the brazier hides the camera.",
       "key": "Shift + A",
       "menu": "Add > Camera",
       "model": "new",
@@ -59,7 +59,7 @@
     },
     {
       "id": "s4",
-      "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher.",
+      "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
       "key": "N",
       "menu": "View > Sidebar > Item",
       "model": "placed",
@@ -92,9 +92,9 @@
     },
     {
       "id": "s7",
-      "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
+      "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under View Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
       "key": "N",
-      "menu": "View > Sidebar > View > Lock",
+      "menu": "View > Sidebar > View > View Lock",
       "model": "aimed",
       "mode": "object",
       "select": ["camera"],
