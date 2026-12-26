@@ -4970,8 +4970,20 @@ def _is_whole_square(corners: list, tolerance: float) -> bool:
 # A picture that the learner painted or baked, for lessons 3-05 to 3-08.
 
 
+def _is_copy(obj, other) -> bool:
+    """Whether two mesh objects have the same corners in the same places of their meshes, as after Shift + D or Alt + D."""
+    if obj.data == other.data:
+        return True
+    if len(obj.data.vertices) != len(other.data.vertices):
+        return False
+    one, two = (numpy.empty(3 * len(mesh.vertices), dtype=numpy.float32) for mesh in (obj.data, other.data))
+    obj.data.vertices.foreach_get("co", one)
+    other.data.vertices.foreach_get("co", two)
+    return bool((numpy.abs(one - two) <= _SAME_PLACE).all())
+
+
 def image_own(context, name: str, use: str = "color") -> Result:
-    """The picture on the object must not be on another object of the scene too.
+    """The picture on the object must not be on another object of the scene too. A copy of the object itself may have it.
 
     `use` is "color" for the picture of its color, or "normal" for its normal map.
     """
@@ -4982,7 +4994,7 @@ def image_own(context, name: str, use: str = "color") -> Result:
         if problem:
             return False, problem
         for other in context.scene.objects:
-            if other is obj or other.type != "MESH":
+            if other == obj or other.type != "MESH" or _is_copy(obj, other):
                 continue
             for slot in other.material_slots:
                 if slot.material and slot.material.node_tree and _uses_image(slot.material.node_tree, image):
@@ -5146,12 +5158,15 @@ def normal_map(context, name: str) -> Result:
         return (False, problem) if problem else OK
 
 
-def baked_normals(context, name: str, places: list, source: str, tolerance: float = 0.12) -> Result:
+def baked_normals(
+    context, name: str, places: list, source: str, tolerance: float = 0.12, box: list | None = None
+) -> Result:
     """The normal map must hold the details of the model `source`, as a bake with Selected to Active makes it.
 
     `places` are points on the object, each as [x, y, z, "#RRGGBB"] in its own coordinates: the picture must have
     this color there. A mean over a part of the surface would not do, because the two sides of a bump cancel out.
-    `normal_places(context, name, points)` gives them.
+    `normal_places(context, name, points)` gives them. `box` is the lowest and the highest corner of the mesh as it
+    was handed out: the places then go along when its location or its scale was applied.
     """
     with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
@@ -5159,7 +5174,15 @@ def baked_normals(context, name: str, places: list, source: str, tolerance: floa
         image, problem = _normals_on(obj, bm)
         if problem:
             return False, problem
-        found = _bytes_at(image, bm, uvs, [place[:3] for place in places])
+        points = [place[:3] for place in places]
+        if box:
+            low, size = _box([Vector(corner) for corner in box])
+            now, now_size = _box([vert.co for vert in bm.verts])
+            points = [
+                [start + (at - first) * new / old for at, first, old, start, new in zip(point, low, size, now, now_size)]
+                for point in points
+            ]
+        found = _bytes_at(image, bm, uvs, points)
         wanted = numpy.array([[int(place[3][start : start + 2], 16) / 255 for start in (1, 3, 5)] for place in places])
         wrong = numpy.abs(found - wanted).max(axis=1) > tolerance
         if not wrong.any():

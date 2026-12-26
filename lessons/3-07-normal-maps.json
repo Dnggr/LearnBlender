@@ -723,6 +723,7 @@
       "label": "The picture shows the frame, the star and the knobs",
       "name": "Stone low",
       "source": "Stone high",
+      "box": [[-0.397, -0.097, 0.003], [0.397, 0.097, 0.797]],
       "places": [
         [-0.391, -0.097, 0.4, "#1C80CF"],
         [0.391, -0.097, 0.4, "#E380CF"],

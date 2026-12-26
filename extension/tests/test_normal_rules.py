@@ -134,6 +134,14 @@ class BakedNormalsTests(NormalCase):
         image.scale(SIZE * 4, SIZE * 4)
         self.assertEqual(self.baked(), OK)
 
+    def test_applied_location_and_scale(self):
+        box = [[-0.4, -0.4, -0.4], [0.4, 0.4, 0.4]]
+        self.assertEqual(self.ask("baked_normals", places=self.places, source="Stone high", box=box), OK)
+        for vert in self.crate.data.vertices:
+            vert.co = (2 * vert.co.x + 3, 2 * vert.co.y, 2 * vert.co.z + 0.4)
+        self.fails(self.baked(), "at 2 of 4 places")
+        self.assertEqual(self.ask("baked_normals", places=self.places, source="Stone high", box=box), OK)
+
     def test_flat(self):
         self.wired(self.relief("Flat", FLAT, FLAT))
         self.assertEqual(self.baked(), (False, '"Flat" is blue everywhere, so nothing of "Stone high" is in it'))

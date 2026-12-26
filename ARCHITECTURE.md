@@ -257,7 +257,7 @@ Blender coordinates, in metres:
 
 - The starter has `Shield`, with loose parts for the board, the rim and the boss, and `Banner`, a flat cloth. Both have a UV map.
 - Blender can't draw a stroke without a window. `Canvas` in `solutions/painting.py` finds the place on the model of every point of the picture and colors the points a brush would reach. Slots, the mask and saving are Blender's own operators.
-- `painted_colors` reads the picture where the faces lie, spread evenly over the surface, and groups colors that look alike. `image_own` says when another object uses the same picture, and `image_kept` when it is not packed, has no file or was changed after that.
+- `painted_colors` reads the picture where the faces lie, spread evenly over the surface, and groups colors that look alike. `image_own` says when another object uses the same picture (a copy of the object itself may), and `image_kept` when it is not packed, has no file or was changed after that.
 
 ## Stool and milestone for 3-06
 
@@ -269,7 +269,7 @@ Blender coordinates, in metres:
 - The starter has `Door high`, `Door low`, `Stone high` and `Stone low`. `solutions/relief.py` builds them: a detailed model without a UV map, and a plain box with 6 faces and a UV map. The box is 3 mm smaller on every side, so it lies hidden inside the other one. The details stand out by 4 cm, and the lesson sets Extrusion to 5 cm.
 - The bakes are real. The solution script does every step in Blender's own new file and compares what is selected after each one.
 - `normal_map` follows the wires from Normal back to the picture: Normal Map node, Tangent Space, Strength, and Non-Color on the picture.
-- `baked_normals` compares the picture at given points of the model with the bake of the solution script. A mean over a part of the picture would not do, because the two sides of a bump cancel out. `normal_places` gives the points with their colors, and the script prints them when the stone changes.
+- `baked_normals` compares the picture at given points of the model with the bake of the solution script. A mean over a part of the picture would not do, because the two sides of a bump cancel out. `box` moves the points along when the location or the scale was applied. `normal_places` gives the points with their colors, and the script prints them when the stone changes.
 - `image_own` and `image_kept` look at the normal map with `use: "normal"`.
 - Seen in 5.2.6: a change of Color Space throws away a baked picture that is not saved. So the lesson sets Non-Color before the bake.
 - The detailed models are `clay` in the shapes `grey` and `iron`, so they have no lines there. The shape `faces` is the same door with its lines, for the step in Edit Mode.
