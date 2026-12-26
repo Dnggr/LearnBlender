@@ -106,6 +106,10 @@ class FbxRuleTests(unittest.TestCase):
         self.export(**CLEAN)
         self.check("fbx_scale", file="prop.fbx")
         self.check("fbx_straight", file="prop.fbx")
+        # A camera in the file is always turned. That says nothing about the chest.
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera")))
+        self.export(**CLEAN)
+        self.check("fbx_straight", file="prop.fbx")
         self.export(**CLEAN | {"global_scale": 0.01})
         self.check("fbx_scale", '"prop.fbx" makes everything 0.01 times as big as it is in Blender', file="prop.fbx")
 
@@ -115,6 +119,14 @@ class FbxRuleTests(unittest.TestCase):
         for options in ({}, CLEAN, {"apply_scale_options": "FBX_SCALE_UNITS"}):
             self.export(**options)
             self.check("fbx_same_size", file="prop.fbx", name="Chest")
+        bevel = obj.modifiers.new("Bevel", "BEVEL")
+        bevel.width = 0.02
+        bpy.context.view_layer.update()
+        self.check("fbx_same_size", '"Chest" has 12 triangles in "prop.fbx", and 44 now. Export it again with Apply Modifiers on', file="prop.fbx", name="Chest")
+        self.export()
+        self.check("fbx_same_size", file="prop.fbx", name="Chest")
+        obj.modifiers.remove(bevel)
+        self.export()
         shortest = min(range(3), key=lambda axis: obj.dimensions[axis])
         obj.scale[shortest] = 0.5
         bpy.context.view_layer.update()

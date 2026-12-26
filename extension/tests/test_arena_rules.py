@@ -362,15 +362,20 @@ class ArenaRuleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="blearn-") as folder:
             path = Path(folder)
 
-            def export(names):
+            def export(names, **options):
                 (path / "arena.fbx").unlink(missing_ok=True)
                 bpy.ops.wm.save_as_mainfile(filepath=str(path / "arena.blend"))
                 for obj in bpy.context.scene.objects:
                     obj.select_set(obj.name in names)
-                bpy.ops.export_scene.fbx(filepath=str(path / "arena.fbx"), use_selection=True, apply_scale_options="FBX_SCALE_ALL", bake_space_transform=True)
+                bpy.ops.export_scene.fbx(filepath=str(path / "arena.fbx"), use_selection=True, apply_scale_options="FBX_SCALE_ALL", bake_space_transform=True, **options)
 
             every = [obj.name for obj in bpy.context.scene.objects]
             export(every)
+            self.check("arena_fbx", modes=modes, **rule)
+            beam = bpy.data.objects["Beam"]
+            beam.location.x += 0.5
+            self.check("arena_fbx", '"Beam" was moved after the export. Export "arena.fbx" again', shows=["Beam"], modes=modes, **rule)
+            export(every, global_scale=2)
             self.check("arena_fbx", modes=modes, **rule)
             export([name for name in every if name != "Beam"])
             self.check("arena_fbx", '"Beam" is not in "arena.fbx"', modes=modes, **rule)

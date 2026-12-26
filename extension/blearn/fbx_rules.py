@@ -156,6 +156,9 @@ def fbx_straight(context, file: str) -> Result:
     if problem:
         return problem
     for name, thing in found.objects.items():
+        # As with their scale: cameras and lights are always turned in the file, and the learner would look at the model.
+        if thing["kind"] in ("Camera", "Light"):
+            continue
         wrong = [(axis, by) for axis, by in zip("XYZ", thing["turn"]) if abs(by) > 0.05]
         if wrong:
             axis, by = wrong[0]
@@ -178,7 +181,7 @@ def _box(context, name: str) -> tuple[Vector, Vector, Result | None]:
 
 
 def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02) -> Result:
-    """The object is as big in the file as it is now. If not, it was changed after the export."""
+    """The object is as big in the file as it is now, and has as many triangles. If not, it was changed after the export."""
     found, problem = _file(context, file)
     if problem:
         return problem
@@ -191,7 +194,11 @@ def fbx_same_size(context, file: str, name: str, tolerance: float = 0.02) -> Res
     # Sorted, because the axes in the file are others.
     there, here = sorted(thing["size"]), sorted(high - low)
     if all(abs(one - other) <= max(tolerance * other, 0.001) for one, other in zip(there, here)):
-        return OK
+        with rules._open_shown(context, name) as (_obj, bm, _failure):
+            now = rules._triangles(bm)
+        if thing["triangles"] == now:
+            return OK
+        return False, f'"{name}" has {thing["triangles"]} triangles in "{file}", and {now} now. Export it again with Apply Modifiers on'
     if abs(there[-1] - here[-1]) > max(tolerance * here[-1], 0.001):
         return False, f'"{name}" is {_plain(there[-1])} m long in "{file}", and {_plain(here[-1])} m now. Export it again'
     return False, f'"{name}" is as long as in "{file}", but wider or narrower now. Export it again'

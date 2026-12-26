@@ -142,6 +142,12 @@ def prove_checks(lesson):
         bpy.data.objects["Brazier"].data.update()
         bad("changed after the export", "The file holds", "The file is up to date")
         common.reset_scene()
+        obj = own()
+        ship(FILE, ["Brazier"])
+        obj.modifiers.new("Bevel", "BEVEL").width = 0.005
+        bpy.context.view_layer.update()
+        bad("a bevel after the export", "The file is up to date")
+        common.reset_scene()
         scale_applied()
         ship(FILE, ["Brazier"])
         bad("the origin in the middle", "It stands on its origin")
