@@ -38,6 +38,8 @@ export interface Build {
   cage?: Record<string, string[]>;
   /** Nothing hides the lines and points of the cage in Edit Mode, as with the points and handles of a curve in Blender. */
   cageInFront?: true;
+  /** The groups of faces of the objects that show only their lines, as with Display As on Wire, by the name of each shape in which they do. */
+  wire?: Record<string, string[]>;
   /** The shapes that are shaded smooth, as after Shade Smooth: the light blends from face to face. */
   smooth?: string[];
   /** The shapes with a dense mesh, as a sculpt has. They have lines only in Edit Mode, and no dashes or arrows lead to them. */
@@ -155,7 +157,7 @@ export function parseBuild(value: unknown): Build {
     }
   }
 
-  for (const key of ["byModifier", "cage"] as const) {
+  for (const key of ["byModifier", "cage", "wire"] as const) {
     const made = value[key];
     if (made === undefined) continue;
     if (!isObject(made)) return fail(`its ${key} is not an object`);
@@ -434,6 +436,12 @@ export function cageFaces(build: Build, shape: string): Set<number> {
   return cage && Object.hasOwn(cage, shape) ? groupFaces(build, cage[shape]) : NO_FACES;
 }
 
+/** The numbers of the faces that show only their lines in a shape. */
+export function wireFaces(build: Build, shape: string): Set<number> {
+  const wire = build.wire;
+  return wire && Object.hasOwn(wire, shape) ? groupFaces(build, wire[shape]) : NO_FACES;
+}
+
 const everyFace = new WeakMap<Build, Set<number>>();
 const someFaces = new WeakMap<Build, Set<number>>();
 
@@ -491,14 +499,58 @@ export function silhouette(build: Build, positions: Positions, sides: EdgeSides[
   return sides.filter((side) => side.faces.length === 1 || (side.faces.some(facesEye) && !side.faces.every(facesEye))).map(({ edge }) => edge);
 }
 
-/** Splits faces into triangles. `face` holds, for each triangle, the number of the face it came from. */
-export function triangles(build: Build, faces: number[]): { index: number[]; face: number[] } {
+/** Twice the area of the triangle of three vertices as seen along `normal`: above 0 when they turn to the left. */
+function turn(positions: Positions, a: number, b: number, c: number, normal: number[]): number {
+  const [one, other] = [difference(positions, a, b), difference(positions, a, c)];
+  return (one[1] * other[2] - one[2] * other[1]) * normal[0] + (one[2] * other[0] - one[0] * other[2]) * normal[1] + (one[0] * other[1] - one[1] * other[0]) * normal[2];
+}
+
+/**
+ * The triangles of a face with a corner that points inwards, such as the front of a wall round a gate. A fan from one
+ * corner would cover the gate. It takes away one corner after another whose triangle has no other corner in it.
+ * Null for a face that a fan covers well.
+ */
+function cutConcave(face: number[], positions: Positions): number[] | null {
+  const whole = faceNormal(face, positions);
+  const length = Math.hypot(...whole);
+  if (length === 0) return null;
+  const normal = whole.map((value) => value / length);
+  const least = 1e-9;
+  if (!face.some((corner, i) => turn(positions, face.at(i - 1)!, corner, face[(i + 1) % face.length], normal) < -least)) return null;
+  const left = [...face];
+  const index: number[] = [];
+  while (left.length > 3) {
+    const isEar = (i: number) => {
+      const [a, b, c] = [left.at(i - 1)!, left[i], left[(i + 1) % left.length]];
+      const area = turn(positions, a, b, c, normal);
+      if (area < -least) return false;
+      // Three corners in a line, or two in one place: nothing is lost with the middle one.
+      if (area <= least) return true;
+      const places = [a, b, c].map((vertex) => placeOf(positions, vertex));
+      return left.every((vertex) => places.includes(placeOf(positions, vertex))
+        || ![[a, b], [b, c], [c, a]].every(([from, to]) => turn(positions, from, to, vertex, normal) >= -least));
+    };
+    // A face that crosses itself may have no ear. Then any corner goes, so that this always ends.
+    const at = Math.max(0, left.findIndex((_, i) => isEar(i)));
+    index.push(left.at(at - 1)!, left[at], left[(at + 1) % left.length]);
+    left.splice(at, 1);
+  }
+  return [...index, ...left];
+}
+
+/**
+ * Splits faces into triangles. `face` holds, for each triangle, the number of the face it came from. With `positions` a
+ * face with more than 4 corners may also have some that point inwards.
+ */
+export function triangles(build: Build, faces: number[], positions?: Positions): { index: number[]; face: number[] } {
   const index: number[] = [];
   const from: number[] = [];
   for (const number of faces) {
     const face = build.faces[number];
+    const cut = positions && face.length > 4 ? cutConcave(face, positions) : null;
+    if (cut) for (const vertex of cut) index.push(vertex);
     for (let i = 1; i + 1 < face.length; i++) {
-      index.push(face[0], face[i], face[i + 1]);
+      if (!cut) index.push(face[0], face[i], face[i + 1]);
       from.push(number);
     }
   }

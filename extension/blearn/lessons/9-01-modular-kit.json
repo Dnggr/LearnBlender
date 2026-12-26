@@ -1,0 +1,552 @@
+{
+  "id": "9-01-modular-kit",
+  "level": 9,
+  "order": 1,
+  "title": "A modular kit: pieces that fit",
+  "manual": "https://docs.blender.org/manual/en/5.2/editors/3dview/controls/snapping.html",
+  "why": "A modular kit is a small set of pieces that fit together in every order, so three pieces can become a whole castle. Games build their houses, dungeons and arenas this way. It is fast to build, and the game only has to load a few small models.",
+  "goal": { "model": "room", "caption": "The corner of a room, built from three pieces: a wall, a floor and a post." },
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new Blender file. This kit has a grid of 2 m: a wall is 2 m long and a floor is 2 m wide, so they always fit. The gray cube is 2 m along each side, which is just right. Click it, press F2, type Wall and press Enter.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "cube",
+      "mode": "object",
+      "select": ["wall"],
+      "active": "wall",
+      "closeup": ["wall_sides", "panel"]
+    },
+    {
+      "id": "s2",
+      "text": "With the mouse over the cube, press Tab, then A. The orange dot in the middle of the cube is its origin. Blender puts a piece in place by this dot. Press G, then Z, type 1 and press Enter. The cube moves up, and the dot is now at its underside.",
+      "key": "G",
+      "menu": "Mesh > Transform > Move",
+      "model": "up",
+      "mode": "edit",
+      "active": "wall",
+      "selectMode": "vertex",
+      "select": ["wall_sides", "panel"],
+      "closeup": ["wall_sides", "panel"]
+    },
+    {
+      "id": "s3",
+      "text": "Press G, then X, type 1 and press Enter. The cube moves along the red line. In Edit Mode only the mesh moves and the origin stays, so the dot is at the end of the cube now.",
+      "key": "G",
+      "menu": "Mesh > Transform > Move",
+      "model": "side",
+      "mode": "edit",
+      "active": "wall",
+      "selectMode": "vertex",
+      "select": ["wall_sides", "panel"],
+      "closeup": ["wall_sides", "panel"]
+    },
+    {
+      "id": "s4",
+      "text": "Make it as thin as a wall, and bring the corner to the dot:\n- Press S, then Y, type 0.25 and press Enter. Now it is 0.5 m thick.\n- Press G, then Y, type 0.25 and press Enter.\nThe origin is in a bottom corner of the wall.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "model": "thin",
+      "mode": "edit",
+      "active": "wall",
+      "selectMode": "vertex",
+      "select": ["wall_sides", "panel"],
+      "closeup": ["wall_sides", "panel"]
+    },
+    {
+      "id": "s5",
+      "text": "Press 3 on the number row, not the numpad, for face select. Then click the wide side of the wall that you see.",
+      "key": "3",
+      "model": "thin",
+      "mode": "edit",
+      "active": "wall",
+      "selectMode": "face",
+      "select": ["panel"],
+      "closeup": ["wall_sides", "panel"]
+    },
+    {
+      "id": "s6",
+      "text": "Give the wall a sunken panel:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nIn a kit, detail goes inwards. Then the wall still fills exactly 2 x 0.5 x 2 m, and nothing sticks out into the piece beside it.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "model": "panel",
+      "mode": "edit",
+      "active": "wall",
+      "selectMode": "face",
+      "select": ["panel"],
+      "closeup": ["wall_sides", "panel"]
+    },
+    {
+      "id": "s7",
+      "text": "Press Tab. Look at the tab Object in the Properties editor at the bottom right, the one with the orange square. Scale is 1 along each axis, because you changed the size in Edit Mode. Location is 0. That is where the corner of the wall stands.",
+      "key": "Tab",
+      "model": "panel",
+      "mode": "object",
+      "select": ["wall"],
+      "active": "wall",
+      "closeup": ["wall_sides", "panel"],
+      "panel": {
+        "tab": "Object",
+        "point": true,
+        "rows": [
+          { "header": "Transform" },
+          { "label": "Location X", "number": "0 m" },
+          { "name": "Y", "number": "0 m" },
+          { "name": "Z", "number": "0 m" },
+          { "more": true },
+          { "label": "Scale X", "number": "1.000" },
+          { "name": "Y", "number": "1.000" },
+          { "name": "Z", "number": "1.000" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Now the floor. Move the mouse over the viewport, press Shift + A, then choose Mesh > Cube. Press F2, type Floor and press Enter. The new cube stands in the same place as the wall. That is fine for now.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Cube",
+      "model": "floor_cube",
+      "mode": "object",
+      "select": ["floor"],
+      "active": "floor",
+      "closeup": ["wall_sides", "panel", "floor_sides", "floor_edge", "floor_top"]
+    },
+    {
+      "id": "s9",
+      "text": "Press Tab, then A. Make it flat, and move it in front of the wall:\n- Press S, then Z, type 0.1 and press Enter.\n- Press G, then Z, type 0.1 and press Enter.\n- Press G, then X, type 1 and press Enter.\n- Press G, then Y, type -1 and press Enter.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "model": "floor_flat",
+      "mode": "edit",
+      "active": "floor",
+      "selectMode": "face",
+      "select": ["floor_sides", "floor_edge", "floor_top"],
+      "closeup": ["wall_sides", "panel", "floor_sides", "floor_edge", "floor_top"]
+    },
+    {
+      "id": "s10",
+      "text": "Click the top of the floor. Press Ctrl + B, type 0.05 and press Enter. That bevels the edges round the top. Where two floors meet, the bevels make a groove, so they look like slabs of stone.",
+      "key": "Ctrl + B",
+      "menu": "Edge > Bevel Edges",
+      "model": "floor_done",
+      "mode": "edit",
+      "active": "floor",
+      "selectMode": "face",
+      "select": ["floor_edge"],
+      "closeup": ["wall_sides", "panel", "floor_sides", "floor_edge", "floor_top"]
+    },
+    {
+      "id": "s11",
+      "text": "Press Tab. The third piece is a post for the corners of a room. Press Shift + A, then choose Mesh > Cube. Press F2, type Post and press Enter. Press G, then X, type 5 and press Enter. Now it stands beside the others.",
+      "key": "Shift + A",
+      "menu": "Add > Mesh > Cube",
+      "model": "post_cube",
+      "mode": "object",
+      "select": ["post"],
+      "active": "post"
+    },
+    {
+      "id": "s12",
+      "text": "Press Tab, then A. Make it a thin post with its origin in a corner:\n- Press S, then Shift + Z, type 0.25 and press Enter. The height stays.\n- Press G, then X, type 0.25 and press Enter.\n- Press G, then Y, type 0.25 and press Enter.\n- Press G, then Z, type 1 and press Enter.",
+      "key": "S",
+      "menu": "Mesh > Transform > Scale",
+      "model": "post",
+      "mode": "edit",
+      "active": "post",
+      "selectMode": "face",
+      "select": ["post"]
+    },
+    {
+      "id": "s13",
+      "text": "Press Tab. The three pieces are ready. In the middle of the bar at the top of the viewport, click the magnet. It turns blue: snapping is on. Click the small arrow right beside it. Under Snap Target, Increment must be blue. Then a piece moves in steps of 1 m. Press Esc to close the list.",
+      "key": "Shift + Tab",
+      "menu": "Magnet > Snap Target > Increment",
+      "model": "post",
+      "mode": "object",
+      "select": ["post"],
+      "active": "post"
+    },
+    {
+      "id": "s14",
+      "text": "Click the floor. Press Alt + D, then X, and move the mouse along the red line. When D: 2.0000 m stands at the top of the viewport, click. The new floor lies right beside the first one. Alt + D makes a linked copy: both share one mesh.",
+      "key": "Alt + D",
+      "menu": "Object > Duplicate Linked",
+      "model": "floors_two",
+      "mode": "object",
+      "select": ["floor_b"],
+      "active": "floor_b"
+    },
+    {
+      "id": "s15",
+      "text": "Hold Shift and click the first floor. Both are selected now. Press Alt + D, then Y, and move the mouse to the left along the green line. Click when it says D: -2.0000 m. Four slabs make a floor of 4 x 4 m.",
+      "key": "Alt + D",
+      "menu": "Object > Duplicate Linked",
+      "model": "floors_four",
+      "mode": "object",
+      "select": ["floor_c", "floor_d"],
+      "active": "floor_c"
+    },
+    {
+      "id": "s16",
+      "text": "Click the wall. Press Alt + D, then X, and move the mouse along the red line again. Click when it says D: 2.0000 m. The two walls meet without a gap, because each is exactly 2 m long.",
+      "key": "Alt + D",
+      "menu": "Object > Duplicate Linked",
+      "model": "walls_two",
+      "mode": "object",
+      "select": ["wall_b"],
+      "active": "wall_b"
+    },
+    {
+      "id": "s17",
+      "text": "The left side needs walls that are turned. Click the first wall. Press Alt + D, then Enter. The copy is in the same place as the wall. Press R, then Z, type 90 and press Enter. A piece turns round its origin, so its corner stays where it is.",
+      "key": "R",
+      "menu": "Object > Transform > Rotate",
+      "model": "turned",
+      "mode": "object",
+      "select": ["wall_c"],
+      "active": "wall_c"
+    },
+    {
+      "id": "s18",
+      "text": "Press G, then Y, and move the mouse to the left. Click when it says D: -2.0000 m. The wall stands beside the floor now. Good to know: without the magnet, hold Ctrl while you move a piece. It then snaps for that one move.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "model": "moved",
+      "mode": "object",
+      "select": ["wall_c"],
+      "active": "wall_c"
+    },
+    {
+      "id": "s19",
+      "text": "Press Alt + D, then Y, and move the mouse to the left. Click when it says D: -2.0000 m. Both sides have their walls. Look at the corner behind the first wall: a square hole is left there. The post fills it.",
+      "key": "Alt + D",
+      "menu": "Object > Duplicate Linked",
+      "model": "walls_four",
+      "mode": "object",
+      "select": ["wall_d"],
+      "active": "wall_d"
+    },
+    {
+      "id": "s20",
+      "text": "The hole is only 0.5 m wide, so it does not lie on whole meters. Click the small arrow beside the magnet and choose Vertex under Snap Target. Then press Esc. A corner of a piece now snaps to the corners of other pieces.",
+      "menu": "Magnet > Snap Target > Vertex",
+      "model": "walls_four",
+      "mode": "object",
+      "select": ["wall_d"],
+      "active": "wall_d"
+    },
+    {
+      "id": "s21",
+      "text": "Click the post. Press G, then B, and click the corner of its top that is nearest to you. That corner now hangs on the mouse. Move it to the top of the hole, to the corner where the two walls touch. An orange square shows the place. Click.",
+      "key": "G, B",
+      "menu": "Object > Transform > Move",
+      "model": "corner",
+      "mode": "object",
+      "select": ["post"],
+      "active": "post"
+    },
+    {
+      "id": "s22",
+      "text": "Click the first wall, press Tab and click its sunken face. Then:\n- Press I, type 0.15 and press Enter.\n- Press E, type 0.05 and press Enter.\nA plate rises in all four walls at once. That is why you made linked copies: change one, and all change.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "model": "room",
+      "mode": "edit",
+      "active": "wall",
+      "selectMode": "face",
+      "select": ["panel"]
+    },
+    {
+      "id": "s23",
+      "text": "Press Tab. Your first kit is done. Choose File > Save As and save it as kit.blend. With these three pieces you can build a room of any size. In Your turn you make two pieces of your own.",
+      "key": "Tab",
+      "menu": "File > Save As",
+      "model": "room",
+      "mode": "object",
+      "select": ["wall"],
+      "active": "wall"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "size",
+      "label": "Size of 2 m",
+      "at": [1, -1, 0.5],
+      "also": [[0.5, -1, 0.5], [0.8, -1, 0.9], [0.2, -1, 0.2]],
+      "models": ["cube", "up", "side"],
+      "how": "A cube that you add in Blender is 2 m along each side. That is the grid of this kit, so length and height are right from the start. Choose the grid before the first piece. A fighter is about 1.8 m tall, so a wall of 2 m hides him, and two on top of each other look like a castle.",
+      "step": "s1"
+    },
+    {
+      "id": "origin",
+      "label": "Origin",
+      "at": [0, 0, 0],
+      "also": [[0.06, -0.02, 0.02], [0, -0.05, 0]],
+      "models": ["thin", "panel"],
+      "make": [
+        { "text": "Press Tab, then A: everything is selected in Edit Mode.", "keys": ["Tab", "A"], "mode": "edit", "selectMode": "vertex", "active": "wall", "select": ["wall_sides", "panel"], "closeup": ["wall_sides", "panel"] },
+        { "text": "Press G, then Z, and type 1. The origin is at the underside.", "keys": ["G", "Z", "1", "Enter"], "model": "up" },
+        { "text": "Press G, then X, and type 1. The origin is at the end.", "keys": ["G", "X", "1", "Enter"], "model": "side", "main": true },
+        { "text": "Press S, then Y, and type 0.25. Press G, then Y, and type 0.25. The origin is in the corner.", "keys": ["S", "G"], "model": "thin" }
+      ],
+      "how": "Location, turning and snapping all go by this one point. With the origin in a corner, whole meters at Location mean that the ends of the wall are on the grid as well. With the origin in the middle, the ends of a piece that is 1 m or 3 m long would lie between the lines.",
+      "key": "G",
+      "menu": "Mesh > Transform > Move",
+      "step": "s4"
+    },
+    {
+      "id": "sunken",
+      "label": "Sunken panel",
+      "at": [1, 0.1, 1],
+      "also": [[0.5, 0.1, 0.5], [1.5, 0.1, 1.5]],
+      "models": ["panel", "floor_cube", "floor_flat", "floor_done", "post_cube", "post", "floors_two", "floors_four", "walls_two", "turned", "moved", "walls_four", "corner"],
+      "faces": ["panel"],
+      "from": "s8",
+      "make": [
+        { "text": "Click the wall and press Tab, then 3 for face select.", "keys": ["Tab", "3"], "mode": "edit", "model": "thin", "selectMode": "face", "active": "wall", "select": [], "closeup": ["wall_sides", "panel"] },
+        { "text": "Click the wide side of the wall.", "keys": ["Click"], "select": ["panel"] },
+        { "text": "Press I and type 0.2, then press E and type -0.1.", "keys": ["I", "0.2", "E", "-0.1"], "model": "panel", "main": true }
+      ],
+      "how": "The number after E is below 0, so the face goes into the wall. The outer edges stay where they are, and the wall still meets its neighbors.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "step": "s6"
+    },
+    {
+      "id": "slab",
+      "label": "Floor",
+      "at": [1, -1, 0.2],
+      "also": [[0.4, -1.5, 0.2], [1.6, -0.5, 0.2]],
+      "models": ["floor_flat", "floor_done", "post_cube", "post", "floors_two", "floors_four", "walls_two", "turned", "moved", "walls_four", "corner", "room"],
+      "faces": ["floor_top"],
+      "from": "s8",
+      "make": [
+        { "text": "Click the floor. Press Tab, then 3 for face select, then A.", "keys": ["Tab", "3", "A"], "mode": "edit", "selectMode": "face", "active": "floor", "select": ["floor_sides", "floor_edge", "floor_top"], "closeup": ["wall_sides", "panel", "floor_sides", "floor_edge", "floor_top"] },
+        { "text": "Press S, then Z, and type 0.1. Then move the slab with G in front of the wall.", "keys": ["S", "Z", "0.1"], "model": "floor_flat" },
+        { "text": "Click the top of the floor.", "keys": ["Click"], "select": ["floor_top"] },
+        { "text": "Press Ctrl + B, type 0.05 and press Enter.", "keys": ["Ctrl", "B", "0.05"], "model": "floor_done", "select": ["floor_edge"], "main": true }
+      ],
+      "how": "The bevel takes a little away at the top, and the sides below it still reach the full 2 m. So two floors touch, and the groove between them has a bottom.",
+      "key": "Ctrl + B",
+      "menu": "Edge > Bevel Edges",
+      "step": "s10"
+    },
+    {
+      "id": "beside",
+      "label": "Linked copy",
+      "at": [3, -1, 0.2],
+      "also": [[2.5, -0.5, 0.2], [3.5, -1.5, 0.2]],
+      "models": ["floors_two", "floors_four", "walls_two", "turned", "moved", "walls_four", "corner", "room"],
+      "faces": ["floor_b"],
+      "from": "s13",
+      "make": [
+        { "text": "Turn the magnet on. Click the floor.", "keys": ["Click"], "select": ["floor"], "active": "floor" },
+        { "text": "Press Alt + D, then X. Move the mouse until it says D: 2.0000 m, and click.", "keys": ["Alt", "D", "X", "Click"], "model": "floors_two", "select": ["floor_b"], "active": "floor_b", "main": true }
+      ],
+      "how": "Shift + D makes a copy with a mesh of its own. Alt + D makes one that uses the same mesh again. The file stays small, and a change to one piece shows on all. A game does the same: it loads the floor once and draws it many times.",
+      "key": "Alt + D",
+      "menu": "Object > Duplicate Linked",
+      "step": "s14"
+    },
+    {
+      "id": "side_wall",
+      "label": "Turned wall",
+      "at": [-0.1, -1, 1],
+      "also": [[-0.1, -0.5, 0.6], [-0.1, -1.5, 1.4], [-0.25, -1, 2]],
+      "models": ["moved", "walls_four", "corner"],
+      "faces": ["wall_c"],
+      "from": "s16",
+      "make": [
+        { "text": "Click the first wall. Press Alt + D, then Enter.", "keys": ["Alt", "D", "Enter"], "select": ["wall"], "active": "wall" },
+        { "text": "Press R, then Z, type 90 and press Enter.", "keys": ["R", "Z", "90", "Enter"], "model": "turned", "select": ["wall_c"], "active": "wall_c", "main": true },
+        { "text": "Press G, then Y. Move the mouse until it says D: -2.0000 m, and click.", "keys": ["G", "Y", "Click"], "model": "moved" }
+      ],
+      "how": "The wall turns round the dot in its corner. Quarter turns keep a piece on the grid. Any other angle needs pieces that are made for it.",
+      "key": "R",
+      "menu": "Object > Transform > Rotate",
+      "step": "s18"
+    },
+    {
+      "id": "post_piece",
+      "label": "Post",
+      "at": [5.25, 0, 1],
+      "also": [[5.5, 0.25, 1], [5.25, 0.25, 2], [5.25, 0, 0.4]],
+      "models": ["post", "floors_two", "floors_four", "walls_two", "turned", "moved", "walls_four"],
+      "faces": ["post"],
+      "how": "At a corner two walls meet with their ends, and a square of 0.5 x 0.5 m stays open. Longer walls would close it, but they would no longer fit anywhere else. So most kits have a piece for the corner.",
+      "step": "s12"
+    },
+    {
+      "id": "snapped",
+      "label": "Corner to corner",
+      "at": [0, 0, 2],
+      "also": [[-0.25, 0.25, 2], [-0.1, 0.1, 2]],
+      "models": ["corner", "room"],
+      "faces": ["post"],
+      "from": "s20",
+      "make": [
+        { "text": "Choose Vertex in the list beside the magnet. Click the post.", "keys": ["Click"], "select": ["post"], "active": "post" },
+        { "text": "Press G, then B, and click the corner of the post that is nearest to you.", "keys": ["G", "B", "Click"] },
+        { "text": "Move the mouse to the corner where the two walls touch, and click.", "keys": ["Click"], "model": "corner", "main": true }
+      ],
+      "how": "With B you say which point of the piece is held. Vertex looks for corners of other models near the mouse. So the post lands exactly in the hole, and you never need to know the numbers.",
+      "key": "G, B",
+      "menu": "Object > Transform > Move",
+      "step": "s21"
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "at": [1, 0.05, 1],
+      "also": [[0.6, 0.05, 0.6], [1.4, 0.05, 1.4], [3, 0.05, 1], [-0.05, -1, 1], [-0.05, -3, 1]],
+      "models": ["room"],
+      "faces": ["panel"],
+      "from": "s21",
+      "make": [
+        { "text": "Click the first wall. Press Tab, then 3, and click its sunken face.", "keys": ["Tab", "3", "Click"], "mode": "edit", "selectMode": "face", "active": "wall", "select": ["panel"] },
+        { "text": "Press I and type 0.15, then press E and type 0.05.", "keys": ["I", "0.15", "E", "0.05"], "model": "room", "main": true }
+      ],
+      "how": "The four walls are four objects with one mesh. You edit the mesh, so you edit all four. In a level with 200 walls that saves you 199 changes.",
+      "key": "I",
+      "menu": "Face > Inset Faces",
+      "step": "s22"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The piece moves smoothly, or in small steps such as 0.1 m, and never stops at 2.0000 m.",
+      "fix": "If it moves smoothly, the magnet is off: press Shift + Tab. If the steps are small, you look straight from the front, the side or the top. There the steps get smaller when you go closer. Turn the view with the middle mouse button and move the piece again."
+    },
+    {
+      "problem": "A piece stands a little beside the grid, and moving it does not help.",
+      "fix": "Increment counts from the place where the piece was, so an old error stays. Click the piece and open the tab Object in the Properties editor. Click the middle of the number beside Location X, type a whole number and press Enter. Do the same for Y and Z."
+    },
+    {
+      "problem": "The orange dot is still in the middle of the piece.",
+      "fix": "You moved the piece in Object Mode, and then its origin comes along. Press Ctrl + Z until the piece is back. Press Tab, then A, and move it with the same numbers again."
+    },
+    {
+      "problem": "You changed one wall, and another one stayed as it was.",
+      "fix": "You made that one with Shift + D, so it has a mesh of its own. Click it in Object Mode and press Delete. Then copy a wall again with Alt + D."
+    },
+    {
+      "problem": "You pressed Esc after Alt + D, and now two pieces are in the same place.",
+      "fix": "Esc only ends the move, and the copy stays. It is still selected, so press Delete. Or press G and move it to its place."
+    },
+    {
+      "problem": "In Edit Mode, points jump to other places when you press G.",
+      "fix": "The magnet is still on, and Snap Target is Vertex. Press Ctrl + Z, then Shift + Tab to turn the magnet off. Numbers that you type work with and without the magnet."
+    }
+  ],
+  "exercise": "Now make two other pieces and build a longer run, without step-by-step help. Start a new Blender file. The grid is 1 m this time.\n- LowWall is 3 m long, 1 m wide and 1 m high.\n- Pillar is 1 m long, 1 m wide and 3 m high.\n- Both have some detail, such as a sunken panel, a foot or a cap. It goes inwards, so the sizes stay.\n- The origin is in a bottom corner, and the scale is 1.\n- Build a run with at least 3 pillars and 2 low walls. A pillar stands at both ends of every low wall. The run may turn a corner.\n- Make every copy with Alt + D. The pieces touch without a gap, and none overlap.",
+  "exerciseModel": "run",
+  "checks": [
+    {
+      "rule": "objects_named",
+      "label": "Your pieces are named LowWall and Pillar",
+      "wanted": ["LowWall", "Pillar"],
+      "hint": "In Object Mode, click a low wall, press F2, type LowWall in one word and press Enter. Do the same with a pillar and the name Pillar. The copies can keep names such as Pillar.001."
+    },
+    {
+      "rule": "kit_scale",
+      "label": "Every piece has a scale of 1",
+      "names": ["LowWall", "Pillar"],
+      "hint": "You changed the size in Object Mode. Click the piece and press Alt + S, which sets the scale back to 1. Then press Tab, then A, and make the size with S in Edit Mode."
+    },
+    {
+      "rule": "kit_size",
+      "label": "LowWall is 3 x 1 x 1 m",
+      "name": "LowWall",
+      "size": [3, 1, 1],
+      "hint": "Start from a new cube, which is 2 m along each side. In Edit Mode, S, X, 1.5 makes it 3 m long, S, Y, 0.5 makes it 1 m wide and S, Z, 0.5 makes it 1 m high. If the size is only a little off, some detail sticks out. Move it inwards."
+    },
+    {
+      "rule": "kit_size",
+      "label": "Pillar is 1 x 1 x 3 m",
+      "name": "Pillar",
+      "size": [1, 1, 3],
+      "hint": "Start from a new cube, which is 2 m along each side. In Edit Mode, S, then Shift + Z, and 0.5 makes it 1 m long and wide. S, Z, 1.5 makes it 3 m high. If the size is only a little off, some detail sticks out. Move it inwards."
+    },
+    {
+      "rule": "each",
+      "label": "The origin of both is in a bottom corner",
+      "names": ["LowWall", "Pillar"],
+      "check": "kit_origin",
+      "hint": "Click the piece and press Tab, then A. Move the mesh with G until a bottom corner is at the orange dot. A new cube has the dot in its middle, so move the mesh by half of its length along X, half of its width along Y and half of its height along Z."
+    },
+    {
+      "rule": "each",
+      "label": "Both have some detail",
+      "names": ["LowWall", "Pillar"],
+      "check": "kit_detail",
+      "hint": "Click the piece, press Tab and 3, and click one of its sides. Press I, type 0.2 and press Enter, then press E, type -0.1 and press Enter. One sunken panel is enough."
+    },
+    {
+      "rule": "each",
+      "label": "Both are light: at most 200 triangles",
+      "names": ["LowWall", "Pillar"],
+      "check": "triangles_at_most",
+      "count": 200,
+      "hint": "A kit piece is in a level many times, so it must be light. Use one or two loop cuts and insets, and a bevel with 1 or 2 segments. Remove modifiers such as Subdivision Surface."
+    },
+    {
+      "rule": "each",
+      "label": "All faces look outwards",
+      "names": ["LowWall", "Pillar"],
+      "check": "faces_outward",
+      "hint": "Click the piece, press Tab, then A, and press Shift + N."
+    },
+    {
+      "rule": "kit_copies",
+      "label": "At least 3 pillars that share one mesh",
+      "name": "Pillar",
+      "count": 3,
+      "hint": "Click the pillar in Object Mode and press Alt + D for each copy. A copy made with Shift + D has a mesh of its own. Delete it and copy again."
+    },
+    {
+      "rule": "kit_copies",
+      "label": "At least 2 low walls that share one mesh",
+      "name": "LowWall",
+      "count": 2,
+      "hint": "Click the low wall in Object Mode and press Alt + D for each copy. A copy made with Shift + D has a mesh of its own. Delete it and copy again."
+    },
+    {
+      "rule": "kit_on_grid",
+      "label": "Every piece stands on the 1 m grid",
+      "names": ["LowWall", "Pillar"],
+      "step": 1,
+      "hint": "Click the piece and open the tab Object in the Properties editor. Click the middle of the number beside Location X, type a whole number and press Enter. Do the same for Y and Z. Rotation is 0, 90, 180 or -90 along Z, and 0 along X and Y."
+    },
+    {
+      "rule": "kit_fits",
+      "label": "The pieces touch, without a gap and without an overlap",
+      "names": ["LowWall", "Pillar"],
+      "hint": "Fix the size and the origin first, if those checks fail. Then turn the magnet on with Increment, press G, then X or Y, and move the piece until it stands right beside its neighbor. A pillar takes 1 m and a low wall 3 m, so in a straight run the next pillar is 4 m further."
+    },
+    {
+      "rule": "kit_between",
+      "label": "A pillar stands at both ends of every low wall",
+      "name": "LowWall",
+      "other": "Pillar",
+      "hint": "The order is pillar, low wall, pillar, low wall, pillar. Click the low wall that is named above and look at both of its ends. Copy a pillar with Alt + D to the empty one."
+    }
+  ],
+  "hints": [
+    "Each piece is a cube with other sizes. Shape it in Edit Mode, so that the scale stays 1 and you can choose where the origin is. When the sizes are whole meters and the origin is in a corner, the magnet does the rest.",
+    "For each piece: in Edit Mode, set the three sizes with S and an axis. Then move the mesh with G by half of each size, so that a bottom corner is at the orange dot. Add a sunken panel with I and E. Back in Object Mode, turn the magnet on with Increment and copy with Alt + D. A pillar and a low wall together are 4 m long.",
+    "Pillar: name the gray cube Pillar. Press Tab, then A. S, Shift + Z, 0.5. S, Z, 1.5. G, X, 0.5. G, Y, 0.5. G, Z, 1.5. Press 3, click a side, then I, 0.2 and E, -0.1. Press Tab.\nLowWall: add a cube and name it LowWall. Press Tab, then A. S, X, 1.5. S, Y, 0.5. S, Z, 0.5. G, X, 1.5. G, Y, 0.5. G, Z, 0.5. Add a panel in the same way. Press Tab, then G, X, 1.\nRun: click the pillar and press Alt + D, X, 4. Do that once more with the copy. Click the low wall and press Alt + D, X, 4."
+  ],
+  "cards": [
+    { "q": "What is a modular kit?", "a": "A small set of pieces with sizes on one grid, so they fit together in every order" },
+    { "q": "Turn snapping on or off", "a": "The magnet at the top of the viewport, or Shift + Tab" },
+    { "q": "Snap for one move only", "a": "Hold Ctrl while you move the piece" },
+    { "q": "Snap Target: what does Increment do?", "a": "The piece moves in steps of 1 m, counted from where it was" },
+    { "q": "Snap Target: what does Vertex do?", "a": "A corner of the piece jumps to a corner of another model near the mouse" },
+    { "q": "G, then B while snapping", "a": "You click the point of the piece that snaps" },
+    { "q": "What is the difference between Shift + D and Alt + D?", "a": "Shift + D makes a copy with its own mesh. Alt + D makes a linked copy that shares the mesh, so a change shows on both." },
+    { "q": "Where is the origin of a kit piece?", "a": "In a bottom corner. Then whole meters at Location put its ends on the grid." },
+    { "q": "Why does detail on a kit piece go inwards?", "a": "What sticks out runs into the piece beside it" }
+  ]
+}

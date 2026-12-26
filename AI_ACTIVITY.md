@@ -697,3 +697,4 @@ Tested:
 - 14 lessons of levels 1 and 2 were played a second time with their corrected texts. All exercises pass. Small changes: a view that hides the door, a barrel that starts inside the crates, a file name used twice, the sidebar that closes with a new file, and US spelling. The check for the panels in 2-04 let 0.05 m pass as 0.06 m; it no longer does.
 - The Blearn tab now says under the button Show me what was selected, not only the thin bar at the bottom.
 - Lesson 9-03 teaches curves: an iron bracket for a torch, then a rope between two hooks. Lesson 9-04 teaches proportional editing: a hill and a ridge, then the ground of the arena.
+- Lesson 9-01 teaches a modular kit: wall, floor and post on a 2 m grid, put together with snapping. Lesson 9-02 teaches the Boolean modifier: an arched gate, then a tower wall with arrow slits. The page draws an object that shows only its lines, and flat faces that bend inwards.

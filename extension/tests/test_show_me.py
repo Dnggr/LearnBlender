@@ -881,6 +881,7 @@ WITH_A_PLACE = {
     "scatter_on_ground", "scatter_keeps_off", "scatter_upright",
     "tube_thickness", "hangs_down", "touches", "triangle_budget", "ends_closed", "size_applied",
     "ground_size", "one_sheet", "flat_middle", "hills_round", "way_in", "soft_slopes",
+    "kit_scale", "kit_on_grid", "kit_between", "openings", "opening_shape", "cutters_hidden",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (

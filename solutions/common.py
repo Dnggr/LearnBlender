@@ -67,6 +67,7 @@ def export_build(
     smooth: list | None = None,
     clay: list | None = None,
     clay_groups: list | None = None,
+    wire: dict | None = None,
     seams: dict | None = None,
     between: dict | None = None,
     images: dict | None = None,
@@ -108,7 +109,8 @@ def export_build(
 
     `smooth` lists the shapes that are shaded smooth, as after Shade Smooth. `clay` lists those with a mesh so dense
     that its lines would hide the form. `clay_groups` names groups of faces that are so in every shape, such as a
-    sculpt under a light mesh.
+    sculpt under a light mesh. `wire` maps the name of a shape to the groups of faces of objects that show only their
+    lines in it, as with Display As on Wire.
     `seams` maps the name of a shape to the edge groups that are marked as a seam in it. The
     site draws them in red in Edit Mode. Prove each shape with `assert_seams`.
 
@@ -200,6 +202,10 @@ def export_build(
         if not cage:
             fail("cage_in_front is for a build with a cage")
         build["cageInFront"] = True
+    for shape, names in (wire or {}).items():
+        if shape not in shapes or not names or set(names) - set(groups):
+            fail(f"wire of {shape} is {list(names)}, expected groups of faces, for a shape that is exported")
+        build.setdefault("wire", {})[shape] = sorted(names)
     if clay_groups:
         if any(name not in groups for name in clay_groups):
             fail(f"clay_groups is {list(clay_groups)}, expected groups of faces")

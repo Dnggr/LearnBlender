@@ -4,6 +4,7 @@ from . import ground_rules  # noqa: F401  it only adds its rules to RULES
 from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge
+from . import kit_rules  # noqa: F401  its rules add themselves to RULES
 from .places import Place, place_of
 from .rig_rules import no_armature
 from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not_a_mesh

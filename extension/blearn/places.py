@@ -139,6 +139,7 @@ WHOLE = {
     **dict.fromkeys(("scale_applied", "round_shape", "box_shape", "box_size", "height_and_width", "proportion"), "name"),
     **dict.fromkeys(("stands_on", "stands_beside", "stands_on_grid", "stands_on_ground", "turned_from"), "name"),
     **dict.fromkeys(("pivot_below", "origin_below", "looks_front", "hidden_in_render", "material_on_faces"), "name"),
+    **dict.fromkeys(("kit_size", "kit_origin", "kit_detail"), "name"),
     **dict.fromkeys(("hangs_on_bone", "only_modifiers", "follows_rig"), "name"),
     **dict.fromkeys(("light_aimed", "light_from", "light_bright", "light_weaker", "light_tone"), "light"),
     **dict.fromkeys(("camera_frames", "camera_lens", "camera_raised", "camera_focus"), "camera"),

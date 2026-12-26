@@ -66,14 +66,14 @@ def press(key, axis, by, **inset):
         bpy.ops.mesh.extrude_region_move(TRANSFORM_OT_translate={"value": along})
 
 
-def press_plain(found):
-    """One match of PLAIN."""
+def press_plain(found, **bevel):
+    """One match of PLAIN. `bevel` are settings of Bevel, such as the number of its segments."""
     if found["level"]:
         bpy.ops.object.subdivision_set(level=int(found["level"]), relative=False)
     elif found["name"]:
         bpy.context.object.name = found["name"]
     elif found["bevel"]:
-        bpy.ops.mesh.bevel(offset=float(found["bevel"]), affect="EDGES")
+        bpy.ops.mesh.bevel(offset=float(found["bevel"]), affect="EDGES", **bevel)
     for key in (found["plain"], found["then"]):
         if key == "Tab":
             bpy.ops.object.mode_set(mode="EDIT", toggle=True)
@@ -154,13 +154,13 @@ class Replay:
             # Without a window Blender keeps nothing for Ctrl + Z by itself.
             bpy.ops.ed.undo_push(message="Before")
 
-    def step(self, number: int | str, before=None, after=None, doubled=False, inset=None, shown=None):
+    def step(self, number: int | str, before=None, after=None, doubled=False, inset=None, shown=None, bevel=None):
         """Runs `before`, the typed keys of the text and `after`, and then compares the shape and the selection.
 
         `shown` runs after that and before the panel is compared, for a setting that the picture of the model leaves out.
 
         `doubled` is for a moment in which two faces lie in one place and look like one.
-        `inset` are the settings of Inset that the text names.
+        `inset` are the settings of Inset that the text names, and `bevel` those of Bevel.
         """
         step = self.steps[f"s{number}"]
         early = step.get("panel", {}).get("before")
@@ -173,7 +173,7 @@ class Replay:
         for found in sorted(pressed, key=lambda found: found.start()):
             if found.re is PLAIN:
                 here = bpy.context.object.name
-                press_plain(found)
+                press_plain(found, **(bevel or {}))
                 if self.objects:
                     self.objects = {part: found["name"] if found["name"] and name == here else name for part, name in self.objects.items()}
             elif found["cube"]:

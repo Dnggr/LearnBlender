@@ -128,6 +128,8 @@ describe("parseBuild", () => {
     ["a smooth shape twice", { ...small(), smooth: ["open", "open"] }, /smooth/],
     ["a smooth shape it does not have", { ...small(), smooth: ["shut"] }, /smooth.*"shut"/],
     ["a group of clay it does not have", { ...small(), clayGroups: ["shut"] }, /clayGroups.*"shut"/],
+    ["wire of a shape it does not have", { ...small(), wire: { shut: ["right"] } }, /wire.*"shut"/],
+    ["wire in an unknown group", { ...small(), wire: { open: ["middle"] } }, /wire.*"middle"/],
     ["no groups of clay in the list", { ...small(), clayGroups: [] }, /clayGroups/],
     ["no clay shapes in the list", { ...small(), clay: [] }, /clay/],
     ["a clay shape it does not have", { ...small(), clay: ["shut"] }, /clay.*"shut"/],
@@ -336,6 +338,40 @@ describe("triangles", () => {
     expect(face).toHaveLength(index.length / 3);
     expect(Math.min(...index)).toBeGreaterThanOrEqual(0);
     expect(Math.max(...index)).toBeLessThan(bench.length / 3);
+  });
+});
+
+describe("triangles of a face with a corner that points inwards", () => {
+  /** The front of a wall with a gate that starts at the ground: 4 x 4 m, the gate is 2 m wide and 3 m high. */
+  const gate = [[0, 0], [1, 0], [1, 3], [3, 3], [3, 0], [4, 0], [4, 4], [0, 4]];
+  const wall = (outline: number[][]) => ({ build: { v: 1, faces: [outline.map((_, i) => i)], groups: { front: [0] }, shapes: {} } as Build, at: outline.flatMap(([x, z]) => [x, 0, z]) });
+  const middles = ({ index }: { index: number[] }, at: number[]) =>
+    Array.from({ length: index.length / 3 }, (_, i) => [0, 2].map((axis) => index.slice(i * 3, i * 3 + 3).reduce((sum, vertex) => sum + at[vertex * 3 + axis], 0) / 3));
+  const area = ({ index }: { index: number[] }, at: number[]) =>
+    Array.from({ length: index.length / 3 }, (_, i) => index.slice(i * 3, i * 3 + 3).map((vertex) => [at[vertex * 3], at[vertex * 3 + 2]]))
+      .reduce((sum, [a, b, c]) => sum + Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2, 0);
+
+  it("leaves the gate open", () => {
+    for (const outline of [gate, [...gate].reverse()]) {
+      const { build, at } = wall(outline);
+      const split = triangles(build, [0], at);
+      expect(split.face).toHaveLength(6);
+      expect(area(split, at)).toBeCloseTo(4 * 4 - 2 * 3);
+      for (const [x, z] of middles(split, at)) expect(x > 1 && x < 3 && z < 3).toBe(false);
+    }
+  });
+
+  it("keeps the number of triangles when the gate is folded, and ends for a face that crosses itself", () => {
+    const folded = wall(gate.map(([x, z], i) => (i > 0 && i < 5 ? [0, 0] : [x, z])));
+    expect(triangles(folded.build, [0], folded.at).face).toHaveLength(6);
+    expect(area(triangles(folded.build, [0], folded.at), folded.at)).toBeCloseTo(16);
+    const crossed = wall([[0, 0], [2, 2], [2, 0], [0, 2], [1, 3]]);
+    expect(triangles(crossed.build, [0], crossed.at).index).toHaveLength(9);
+  });
+
+  it("splits a face without such a corner into the same fan", () => {
+    const { build, at } = wall([[0, 0], [2, 0], [3, 1], [2, 2], [0, 2]]);
+    expect(triangles(build, [0], at)).toEqual(triangles(build, [0]));
   });
 });
 

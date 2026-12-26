@@ -767,16 +767,19 @@ export function validateBuild(build) {
     if (keys.length > 1) problems.push(`the name "${name}" is in ${keys.join(" and ")}, but a name can be used only once`);
   }
 
-  if (build.byModifier !== undefined && !isObject(build.byModifier)) problems.push("byModifier must be an object of lists, by shape name");
-  for (const [shape, made] of namedGroups("byModifier")) {
-    const where = `byModifier.${shape}`;
-    if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
-      problems.push(`${where} is for a shape that build.json does not have`);
-    } else if (!Array.isArray(made) || made.length === 0) {
-      problems.push(`${where} must be a non-empty list of groups of faces`);
-    } else {
-      for (const name of made.filter((name) => !isText(name) || !isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
-        problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of faces`);
+  // `wire` names the objects that show only their lines.
+  for (const key of ["byModifier", "wire"]) {
+    if (build[key] !== undefined && !isObject(build[key])) problems.push(`${key} must be an object of lists, by shape name`);
+    for (const [shape, made] of namedGroups(key)) {
+      const where = `${key}.${shape}`;
+      if (!isObject(build.shapes) || !Object.hasOwn(build.shapes, shape)) {
+        problems.push(`${where} is for a shape that build.json does not have`);
+      } else if (!Array.isArray(made) || made.length === 0) {
+        problems.push(`${where} must be a non-empty list of groups of faces`);
+      } else {
+        for (const name of made.filter((name) => !isText(name) || !isObject(build.groups) || !Object.hasOwn(build.groups, name))) {
+          problems.push(`${where} names ${JSON.stringify(name)}, which is not a group of faces`);
+        }
       }
     }
   }
