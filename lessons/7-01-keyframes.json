@@ -7,14 +7,14 @@
   "why": "Everything that moves in a game is made of keyframes: a floating pickup, a door, a sword strike. You save a few important moments, and Blender makes all the pictures between them.",
   "goal": {
     "model": "rest",
-    "caption": "Three keyframes make the crystal float for ever. Drag the bar under the picture to look at each frame.",
+    "caption": "Three keyframes make the crystal float forever. Drag the bar under the picture to look at each frame.",
     "clip": "float_high"
   },
   "starter": "starter.blend",
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab: a fire crystal and its pedestal. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). The strip at the bottom is the Timeline. Drag the line above it up a bit. Then turn the mouse wheel back over the viewport: the crystal needs room above it.",
+      "text": "In a new file, delete the gray cube. Load the starter file: a crystal and its pedestal. Over the viewport, press the period key on the numpad (View > Frame Selected). The strip at the bottom is the Timeline. Drag its upper edge up a bit. Then turn the mouse wheel back over the viewport: the crystal needs room above it.",
       "model": "rest",
       "mode": "object",
       "select": ["crystal", "pedestal"],

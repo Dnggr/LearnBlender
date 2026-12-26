@@ -42,6 +42,7 @@ class _File:
             elif kind in OBJECT_KINDS:
                 settings = _settings(thing)
                 self.objects[name] = {
+                    "kind": kind,
                     "place": settings.get("Lcl Translation", [0.0] * 3),
                     "turn": settings.get("Lcl Rotation", [0.0] * 3),
                     "scale": settings.get("Lcl Scaling", [1.0] * 3),
@@ -108,7 +109,7 @@ def _listed(names) -> str:
 
 
 def fbx_holds(context, file: str, objects: list[str], others: bool = False) -> Result:
-    """The file holds these objects. It may hold more only with `others`."""
+    """The file holds these objects. It may hold more only with `others`, and never a camera or a light then."""
     found, problem = _file(context, file)
     if problem:
         return problem
@@ -116,7 +117,9 @@ def fbx_holds(context, file: str, objects: list[str], others: bool = False) -> R
     if missing:
         return False, f'{_listed(missing)} {"is" if len(missing) == 1 else "are"} not in "{file}"'
     more = sorted(set(found.objects) - set(objects))
-    if more and not others:
+    if others:
+        more = [name for name in more if found.objects[name]["kind"] in ("Camera", "Light")]
+    if more:
         return False, f'"{file}" holds {_listed(more)} too'
     return OK
 

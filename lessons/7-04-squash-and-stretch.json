@@ -25,7 +25,7 @@
     },
     {
       "id": "s2",
-      "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks smaller now, and that is wrong.",
+      "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks too small now.",
       "key": "S, Z",
       "menu": "Object > Transform > Scale",
       "model": "low",
@@ -69,7 +69,7 @@
     },
     {
       "id": "s6",
-      "text": "On the way down it gets long again. You have this pose already. Drag the line above the Timeline up. There, choose View > Frame Scene Range. Click the diamond at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor.",
+      "text": "On the way down it gets long again, as before. Drag the line above the Timeline up. There, choose View > Frame Scene Range. Click the diamond at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor.",
       "key": "Shift + D",
       "model": "stretch",
       "mode": "object",

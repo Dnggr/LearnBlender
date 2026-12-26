@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. You get a treasure chest. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
+      "text": "In a new file, delete the gray cube. Load the starter file: a treasure chest. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
       "key": "Space",
       "model": "closed",
       "mode": "object",
@@ -69,7 +69,7 @@
     },
     {
       "id": "s6",
-      "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. There is a copy at frame 61. Between two equal keyframes nothing moves. That is a hold. The Timeline draws a bar there.",
+      "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. The copy is at frame 61. Between two equal keyframes nothing moves: a hold. The Timeline draws a bar there.",
       "key": "Shift + D",
       "model": "closed",
       "mode": "object",
