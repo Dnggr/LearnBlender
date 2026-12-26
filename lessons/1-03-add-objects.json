@@ -78,7 +78,15 @@
       "model": "post",
       "mode": "object",
       "select": ["post"],
-      "active": "post"
+      "active": "post",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Cube", "kind": "mesh", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Post", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" }
+      ]
     },
     {
       "id": "s9",
@@ -106,7 +114,16 @@
       "model": "pair",
       "mode": "object",
       "select": ["post_copy"],
-      "active": "post_copy"
+      "active": "post_copy",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Cube", "kind": "mesh", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Post", "kind": "mesh", "depth": 2 },
+        { "name": "Post 2", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" }
+      ]
     },
     {
       "id": "s12",

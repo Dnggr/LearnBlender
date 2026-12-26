@@ -2185,7 +2185,42 @@
         "select": [
           "post"
         ],
-        "active": "post"
+        "active": "post",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Cube",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Post",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          }
+        ]
       },
       {
         "id": "s9",
@@ -2219,7 +2254,47 @@
         "select": [
           "post_copy"
         ],
-        "active": "post_copy"
+        "active": "post_copy",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Cube",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Post",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Post 2",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          }
+        ]
       },
       {
         "id": "s12",
@@ -3467,7 +3542,7 @@
       },
       {
         "id": "s5",
-        "text": "Now look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. The first line says Scene Collection. Under it is a line named Collection. Under that are the names of the six new objects, of a camera and of a light. If you can't see all the names, move the mouse over the list and turn the mouse wheel.",
+        "text": "Now look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. The first line says Scene Collection. Under it is a line named Collection. Under that are the names of the six new objects, of a camera and of a light. If you can't see all the names, move the mouse over the list and turn the mouse wheel. This page shows the list under the text. A blue frame in it marks the place to click.",
         "model": "yard",
         "mode": "object",
         "select": [
@@ -3478,7 +3553,66 @@
           "yellow_crate",
           "yellow_barrel"
         ],
-        "active": "blue_barrel"
+        "active": "blue_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          }
+        ]
       },
       {
         "id": "s6",
@@ -3494,7 +3628,67 @@
           "yellow_crate",
           "yellow_barrel"
         ],
-        "active": "blue_barrel"
+        "active": "blue_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1,
+            "point": "arrow"
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          }
+        ]
       },
       {
         "id": "s7",
@@ -3505,7 +3699,61 @@
         "select": [
           "red_crate"
         ],
-        "active": "red_crate"
+        "active": "red_crate",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
       },
       {
         "id": "s8",
@@ -3545,7 +3793,68 @@
           "blue_crate",
           "yellow_crate"
         ],
-        "active": "yellow_crate"
+        "active": "yellow_crate",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s11",
@@ -3557,7 +3866,69 @@
           "blue_crate",
           "yellow_crate"
         ],
-        "active": "yellow_crate"
+        "active": "yellow_crate",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1,
+            "point": "name"
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s12",
@@ -3570,7 +3941,74 @@
           "blue_crate",
           "yellow_crate"
         ],
-        "active": "yellow_crate"
+        "active": "yellow_crate",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0,
+            "point": "name"
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          },
+          {
+            "name": "Collection 3",
+            "kind": "collection",
+            "depth": 1
+          }
+        ]
       },
       {
         "id": "s13",
@@ -3583,7 +4021,74 @@
           "blue_crate",
           "yellow_crate"
         ],
-        "active": "yellow_crate"
+        "active": "yellow_crate",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1,
+            "point": "name"
+          }
+        ]
       },
       {
         "id": "s14",
@@ -3594,7 +4099,72 @@
         "select": [
           "red_barrel"
         ],
-        "active": "red_barrel"
+        "active": "red_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          }
+        ]
       },
       {
         "id": "s15",
@@ -3605,7 +4175,72 @@
         "select": [
           "red_barrel"
         ],
-        "active": "red_barrel"
+        "active": "red_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1,
+            "point": "name"
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s16",
@@ -3630,7 +4265,72 @@
           "blue_barrel",
           "yellow_barrel"
         ],
-        "active": "yellow_barrel"
+        "active": "yellow_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s18",
@@ -3642,7 +4342,74 @@
           "blue_barrel",
           "yellow_barrel"
         ],
-        "active": "yellow_barrel"
+        "active": "yellow_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1,
+            "hidden": "eye",
+            "point": "eye"
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s19",
@@ -3654,7 +4421,73 @@
           "blue_barrel",
           "yellow_barrel"
         ],
-        "active": "yellow_barrel"
+        "active": "yellow_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1,
+            "point": "eye"
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s20",
@@ -3666,7 +4499,59 @@
           "blue_barrel",
           "yellow_barrel"
         ],
-        "active": "yellow_barrel"
+        "active": "yellow_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1,
+            "hidden": "tick",
+            "point": "tick"
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s21",
@@ -3678,7 +4563,73 @@
           "blue_barrel",
           "yellow_barrel"
         ],
-        "active": "yellow_barrel"
+        "active": "yellow_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1,
+            "point": "tick"
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
       },
       {
         "id": "s22",
@@ -3697,6 +4648,72 @@
           "red_crate",
           "blue_crate",
           "yellow_crate"
+        ],
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1,
+            "point": "name"
+          },
+          {
+            "name": "Blue Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Red Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Yellow Crate",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Blue Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Red Barrel",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Yellow Barrel",
+            "kind": "mesh",
+            "depth": 2
+          }
         ]
       }
     ],
@@ -26508,7 +27525,52 @@
         "select": [
           "door_high"
         ],
-        "active": "door_high"
+        "active": "door_high",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Door high",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          },
+          {
+            "name": "Door low",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Stone high",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Stone low",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
       },
       {
         "id": "s4",
@@ -26560,7 +27622,52 @@
         "select": [
           "door_low"
         ],
-        "active": "door_low"
+        "active": "door_low",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Door high",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Door low",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Stone high",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Stone low",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
       },
       {
         "id": "s9",
@@ -26683,7 +27790,52 @@
         "select": [
           "door_high"
         ],
-        "active": "door_high"
+        "active": "door_high",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Door high",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          },
+          {
+            "name": "Door low",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Stone high",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Stone low",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
       },
       {
         "id": "s20",
@@ -26695,7 +27847,53 @@
           "door_high",
           "door_low"
         ],
-        "active": "door_low"
+        "active": "door_low",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Door high",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Door low",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Stone high",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Stone low",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
       },
       {
         "id": "s21",
@@ -26731,7 +27929,52 @@
         "select": [
           "door_high"
         ],
-        "active": "door_high"
+        "active": "door_high",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Door high",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          },
+          {
+            "name": "Door low",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Stone high",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Stone low",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
       },
       {
         "id": "s24",
@@ -26751,7 +27994,53 @@
         "select": [
           "door_low"
         ],
-        "active": "door_low"
+        "active": "door_low",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Door high",
+            "kind": "mesh",
+            "depth": 2,
+            "hidden": "eye"
+          },
+          {
+            "name": "Door low",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true,
+            "point": "name"
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Stone high",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Stone low",
+            "kind": "mesh",
+            "depth": 2
+          }
+        ]
       },
       {
         "id": "s26",

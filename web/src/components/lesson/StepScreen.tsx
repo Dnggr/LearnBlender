@@ -1,6 +1,7 @@
 import type { Step } from "@/lib/lessons";
 import { Shortcut } from "../LessonParts";
 import { Icon } from "../ui";
+import Outliner from "./Outliner";
 
 interface StepScreenProps {
   step: Step;
@@ -18,6 +19,7 @@ export default function StepScreen({ step, number, downloadUrl, onWatchAgain }: 
       <h1 className="sr-only">Step {number}</h1>
       <p className="text-lg leading-normal">{step.text}</p>
       <Shortcut keys={step.key} menu={step.menu} />
+      {step.outliner && <Outliner rows={step.outliner} />}
       {downloadUrl && (
         <div className="mt-4">
           <a href={downloadUrl} download={step.download} className="btn btn-ghost min-h-11 px-5">

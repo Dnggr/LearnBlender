@@ -44,6 +44,32 @@ const OBJECT_NAME = "the name of an object, made of a-z, 0-9 and _";
 const isPoint = (value) =>
   Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
+const OUTLINER_KINDS = ["scene", "collection", "mesh", "camera", "light", "armature", "empty"];
+const OUTLINER_KEYS = ["name", "kind", "depth", "selected", "active", "folded", "hidden", "point"];
+
+/** The problems in the lines of an Outliner. That they are what Blender shows is proven by the solution script. */
+function outlinerProblems(rows, where) {
+  if (!Array.isArray(rows) || rows.length === 0) return [`${where}outliner must be a list of lines`];
+  const problems = [];
+  rows.forEach((row, index) => {
+    const line = `${where}outliner[${index}]`;
+    if (!isText(row?.name)) return problems.push(`${line}.name must be non-empty text`);
+    if (rows.findIndex((other) => other?.name === row.name) !== index) problems.push(`${line}.name is there twice`);
+    if (!OUTLINER_KINDS.includes(row.kind)) problems.push(`${line}.kind must be one of: ${OUTLINER_KINDS.join(", ")}`);
+    if ((row.kind === "scene") !== (index === 0)) problems.push(`${line}: the first line, and no other, must be the scene`);
+    const deepest = index === 0 ? 0 : rows[index - 1]?.depth + 1;
+    if (!Number.isInteger(row.depth) || row.depth < Math.min(index, 1) || row.depth > deepest) problems.push(`${line}.depth must be a whole number that fits the line above`);
+    for (const key of ["selected", "active", "folded"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    if (row.active && !row.selected) problems.push(`${line} is active and not selected`);
+    if ((row.folded || row.hidden === "tick" || ["arrow", "tick"].includes(row.point)) && row.kind !== "collection") problems.push(`${line}: only a collection has an arrow or a tick box here`);
+    if (row.folded && rows[index + 1]?.depth > row.depth) problems.push(`${line} is folded, so no line can be under it`);
+    if (row.hidden !== undefined && !["eye", "tick"].includes(row.hidden)) problems.push(`${line}.hidden must be one of: eye, tick`);
+    if (row.point !== undefined && !["name", "arrow", "eye", "tick"].includes(row.point)) problems.push(`${line}.point must be one of: name, arrow, eye, tick`);
+    for (const key of Object.keys(row)) if (!OUTLINER_KEYS.includes(key)) problems.push(`${line} has a ${key}, which no line has`);
+  });
+  return problems;
+}
+
 /** The problems in the actions that make a part. `validateLessonBuild` checks the shapes and groups they name. */
 function makeProblems(make) {
   if (!Array.isArray(make) || make.length < 1 || make.length > MAX_ACTIONS) {
@@ -154,6 +180,7 @@ export function validateLesson(lesson) {
     if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
     if (step?.download !== undefined && ![".png", ".cs"].some((kind) => isFileName(step.download, kind))) problems.push(`${where}download must be a .png or .cs file name`);
     optionalRender(step?.render, `${where}render`);
+    if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
     optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);

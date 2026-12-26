@@ -145,11 +145,12 @@ def follow_steps(lesson):
     loaded = facts.load_starter(lesson)
     high, low = named("Door high"), named("Door low")
     steps = {step["id"]: step for step in lesson["steps"]}
-    seen = {}
+    seen, lines = {}, []
 
     def shows(*ids):
         for key in ids:
             seen[key] = common.assert_objects_selected(steps[key], DOORS, f"step {key}")
+            lines.append(common.assert_outliner(steps[key], f"step {key}"))
             shown = "done" if low.active_material.node_tree.nodes["Principled BSDF"].inputs["Normal"].is_linked else None
             want = steps[key]["model"]
             if high.hide_get() != (want in ("plain_grey", "plain", "done")) or (want == "done") > (shown == "done"):
@@ -190,7 +191,7 @@ def follow_steps(lesson):
         if steps[key]["select"] or named(DOORS[steps[key]["active"]]) != obj or any(face.select for face in obj.data.polygons):
             common.fail(f"step {key} selects {steps[key]['select']} on {steps[key]['active']}")
     names = [obj.name for obj in loaded]
-    return f"{len(seen)} steps select what Blender has selected. The starter gives {names}"
+    return f"{len(seen)} steps select what Blender has selected, and {sum(lines)} lines of the Outliner are Blender's. The starter gives {names}"
 
 
 # The shapes for the picture.

@@ -43,11 +43,23 @@
     },
     {
       "id": "s5",
-      "text": "Now look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. The first line says Scene Collection. Under it is a line named Collection. Under that are the names of the six new objects, of a camera and of a light. If you can't see all the names, move the mouse over the list and turn the mouse wheel.",
+      "text": "Now look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. The first line says Scene Collection. Under it is a line named Collection. Under that are the names of the six new objects, of a camera and of a light. If you can't see all the names, move the mouse over the list and turn the mouse wheel. This page shows the list under the text. A blue frame in it marks the place to click.",
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "red_barrel", "blue_crate", "blue_barrel", "yellow_crate", "yellow_barrel"],
-      "active": "blue_barrel"
+      "active": "blue_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true }
+      ]
     },
     {
       "id": "s6",
@@ -56,7 +68,19 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "red_barrel", "blue_crate", "blue_barrel", "yellow_crate", "yellow_barrel"],
-      "active": "blue_barrel"
+      "active": "blue_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1, "point": "arrow" },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true }
+      ]
     },
     {
       "id": "s7",
@@ -65,7 +89,19 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_crate"],
-      "active": "red_crate"
+      "active": "red_crate",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true, "active": true },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2 }
+      ]
     },
     {
       "id": "s8",
@@ -93,7 +129,20 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "blue_crate", "yellow_crate"],
-      "active": "yellow_crate"
+      "active": "yellow_crate",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s11",
@@ -101,7 +150,20 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "blue_crate", "yellow_crate"],
-      "active": "yellow_crate"
+      "active": "yellow_crate",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1, "point": "name" },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s12",
@@ -110,7 +172,21 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "blue_crate", "yellow_crate"],
-      "active": "yellow_crate"
+      "active": "yellow_crate",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0, "point": "name" },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true, "active": true },
+        { "name": "Collection 3", "kind": "collection", "depth": 1 }
+      ]
     },
     {
       "id": "s13",
@@ -119,7 +195,21 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_crate", "blue_crate", "yellow_crate"],
-      "active": "yellow_crate"
+      "active": "yellow_crate",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true, "active": true },
+        { "name": "Barrels", "kind": "collection", "depth": 1, "point": "name" }
+      ]
     },
     {
       "id": "s14",
@@ -128,7 +218,21 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_barrel"],
-      "active": "red_barrel"
+      "active": "red_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Barrels", "kind": "collection", "depth": 1 }
+      ]
     },
     {
       "id": "s15",
@@ -137,7 +241,21 @@
       "model": "yard",
       "mode": "object",
       "select": ["red_barrel"],
-      "active": "red_barrel"
+      "active": "red_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Barrels", "kind": "collection", "depth": 1, "point": "name" },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s16",
@@ -156,7 +274,21 @@
       "model": "yard",
       "mode": "object",
       "select": ["blue_barrel", "yellow_barrel"],
-      "active": "yellow_barrel"
+      "active": "yellow_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1 },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s18",
@@ -165,7 +297,21 @@
       "model": "barrels_only",
       "mode": "object",
       "select": ["blue_barrel", "yellow_barrel"],
-      "active": "yellow_barrel"
+      "active": "yellow_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1, "hidden": "eye", "point": "eye" },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s19",
@@ -174,7 +320,21 @@
       "model": "yard",
       "mode": "object",
       "select": ["blue_barrel", "yellow_barrel"],
-      "active": "yellow_barrel"
+      "active": "yellow_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1, "point": "eye" },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s20",
@@ -183,7 +343,18 @@
       "model": "barrels_only",
       "mode": "object",
       "select": ["blue_barrel", "yellow_barrel"],
-      "active": "yellow_barrel"
+      "active": "yellow_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1, "hidden": "tick", "point": "tick" },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s21",
@@ -192,7 +363,21 @@
       "model": "yard",
       "mode": "object",
       "select": ["blue_barrel", "yellow_barrel"],
-      "active": "yellow_barrel"
+      "active": "yellow_barrel",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1, "point": "tick" },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2 },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2, "selected": true, "active": true }
+      ]
     },
     {
       "id": "s22",
@@ -207,7 +392,21 @@
       "key": "Right Click",
       "model": "yard",
       "mode": "object",
-      "select": ["red_crate", "blue_crate", "yellow_crate"]
+      "select": ["red_crate", "blue_crate", "yellow_crate"],
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Crates", "kind": "collection", "depth": 1, "point": "name" },
+        { "name": "Blue Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Red Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Yellow Crate", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Barrels", "kind": "collection", "depth": 1 },
+        { "name": "Blue Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Red Barrel", "kind": "mesh", "depth": 2 },
+        { "name": "Yellow Barrel", "kind": "mesh", "depth": 2 }
+      ]
     }
   ],
   "hotspots": [

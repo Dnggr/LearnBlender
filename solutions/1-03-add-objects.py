@@ -550,9 +550,11 @@ def prove_selection(lesson):
         early = {"Post": "Cylinder"} if step < 8 else {"Post 2": "Post.001"} if step < 11 else {}
         return {part: early.get(name, name) for part, name in OBJECTS[model].items()}
 
+    lines = 0
     for number, step in enumerate(lesson["steps"], 1):
         follow(number)
         common.assert_objects_selected(step, named(step["model"], number), f"step {number}")
+        lines += common.assert_outliner(step, f"step {number}")
     actions = 0
     for hotspot in lesson["hotspots"]:
         # An action that gives no selection keeps the one before it. The first starts with none.
@@ -564,7 +566,7 @@ def prove_selection(lesson):
             names = named(action["model"], AFTER[action["model"]])
             common.assert_objects_selected(shown, names, f"action {number} of {hotspot['id']}")
             actions += 1
-    return [f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender"]
+    return [f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender. {lines} lines of the Outliner are Blender's"]
 
 
 def failures(lesson, what, wanted):

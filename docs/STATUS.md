@@ -111,6 +111,7 @@ Viewer:
 
 - [x] A picture on a model, laid by its UV map (`images`, `uvs`; used from 3-04 on)
 - [x] A step can offer a picture to download (`download`)
+- [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -130,7 +131,7 @@ Extension:
 Lesson screen and viewer:
 
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
-- [ ] The viewer can go close for a step (`closeup`) but not pan, so 1-01 teaches panning in text only; it has no picture of the Outliner (1-04)
+- [ ] The viewer can go close for a step (`closeup`) but not pan, so 1-01 teaches panning in text only
 - [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
 - [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone
 
@@ -319,6 +320,7 @@ Lesson 3-06, baking:
 Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender's own, the clicks are not:
 
 - [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
+- [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 20)
 - [ ] Color Space is on the Image Texture node after New; Extrusion is inside Selected to Active
 - [ ] The rivets show in Material Preview after the last wire, and Solid view has none
 

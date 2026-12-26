@@ -417,6 +417,7 @@ A paint can also be a picture laid on the model with a UV map:
 - Between two paints with the same picture and different maps the picture glides over the model. Another picture fades in.
 - The pictures that lessons use are drawn by `solutions/pictures.py`, so they are the project's own. `write_png` writes a file for the learner, and leaves the file alone when it has the same pixels.
 - `steps[].download` is the name of a `.png`, or of a `.cs` script for Unity, in `lessons/assets/<id>/`. The step then has a button that saves the file, and the sync copies it to the site.
+- `steps[].outliner` is the list at the top right of the Blender window when the step is done, for a step that is about it. Each line has a `name`, a `kind` and a `depth`, and may be `selected`, `active`, `folded` or `hidden` (`"eye"` or `"tick"`). `point` puts a blue ring round what the learner uses: the `name`, the `arrow`, the `eye` or the `tick`. `Outliner.tsx` draws it under the text. `outliner_rows()` in `common.py` reads the lines from Blender, and `assert_outliner` proves that those of a step are the same.
 
 ### Several objects
 

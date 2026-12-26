@@ -397,6 +397,46 @@ class ObjectsTests(unittest.TestCase):
         self.assertEqual(self.export(["right"], halves)["objects"], ["right"])
         self.refuses(r"objects \['left'\] share vertices", self.export, ["left", "right"], halves)
 
+    def test_reads_and_proves_the_outliner(self):
+        add_cubes()
+        scene, layer = bpy.context.scene.collection, bpy.context.view_layer
+        for title in ("Sorted", "Away"):
+            scene.children.link(bpy.data.collections.new(title))
+        for name, title in (("Red", "Sorted"), ("Yellow", "Away")):
+            scene.objects.unlink(bpy.data.objects[name])
+            bpy.data.collections[title].objects.link(bpy.data.objects[name])
+        others = [obj for obj in scene.objects]
+        bpy.data.objects["Red"].select_set(True)
+        layer.objects.active = bpy.data.objects["Red"]
+        first = {"name": "Scene Collection", "kind": "scene", "depth": 0}
+        red = {"name": "Red", "kind": "mesh", "depth": 2, "selected": True, "active": True}
+        plain = [{"name": obj.name, "kind": "mesh", "depth": 1} for obj in others]
+
+        def line(name, **more):
+            return {"name": name, "kind": "collection", "depth": 1, **more}
+
+        yellow = {"name": "Yellow", "kind": "mesh", "depth": 2}
+        self.assertEqual(common.outliner_rows(), [first, line("Sorted"), red, line("Away"), yellow, *plain])
+        # An eye leaves the names in the list, and a tick that is gone takes them out of it.
+        away = layer.layer_collection.children["Away"]
+        away.hide_viewport = True
+        self.assertEqual(common.outliner_rows()[3:5], [line("Away", hidden="eye"), yellow])
+        away.hide_viewport, away.exclude = False, True
+        rows = [first, line("Sorted"), red, line("Away", hidden="tick"), *plain]
+        self.assertEqual(common.outliner_rows(), rows)
+        self.assertEqual(common.assert_outliner({"id": "s1"}), 0)
+        self.assertEqual(common.assert_outliner({"outliner": [first, {**rows[1], "point": "eye"}, *rows[2:]]}), len(rows))
+        folded = [first, line("Sorted", folded=True), *rows[3:]]
+        self.assertEqual(common.assert_outliner({"outliner": folded}), len(folded))
+        self.refuses("the Outliner of step s2 has", common.assert_outliner, {"outliner": rows[:-1]}, "step s2")
+        self.refuses("The first that differs", common.assert_outliner, {"outliner": [first, line("Crates"), *rows[2:]]})
+        # A child is under its parent, and an object hidden with H has a closed eye.
+        away.exclude = False
+        bpy.data.objects["Yellow"].parent = bpy.data.objects["Red"]
+        bpy.data.objects["Red"].hide_set(True)
+        found = {row["name"]: row for row in common.outliner_rows()}
+        self.assertEqual((found["Yellow"]["depth"], found["Red"]["hidden"]), (3, "eye"))
+
     def test_proves_what_a_step_selects(self):
         names = add_cubes()
         self.assertIn("[]", common.assert_objects_selected({"id": "s1"}, names))

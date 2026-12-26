@@ -785,6 +785,59 @@ def assert_objects_selected(shown: dict, names: dict, what: str = "it") -> str:
     return f"{what} selects what is selected in Blender: {sorted(selected)}, active {active}"
 
 
+def outliner_rows(folded=()) -> list[dict]:
+    """The lines of the Outliner for the scene as it is now, as a step's `outliner` has them.
+
+    Blender puts the collections inside a collection first and then its objects by name, with
+    the children of an object under it. A collection without its tick shows no objects. Which
+    lines are folded belongs to the window, so `folded` names those collections.
+    """
+    layer = bpy.context.view_layer
+    rows = [{"name": bpy.context.scene.collection.name, "kind": "scene", "depth": 0}]
+
+    def add_objects(objects, depth):
+        for obj in sorted(objects, key=lambda obj: obj.name.casefold()):
+            row = {"name": obj.name, "kind": obj.type.lower(), "depth": depth}
+            if obj.select_get():
+                row["selected"] = True
+                if obj == layer.objects.active:
+                    row["active"] = True
+            if obj.hide_get():
+                row["hidden"] = "eye"
+            rows.append(row)
+            add_objects(obj.children, depth + 1)
+
+    def add_collections(line, depth):
+        for child in line.children:
+            row = {"name": child.collection.name, "kind": "collection", "depth": depth}
+            rows.append(row)
+            if child.exclude or child.hide_viewport:
+                row["hidden"] = "tick" if child.exclude else "eye"
+            if child.collection.name in folded:
+                row["folded"] = True
+                continue
+            add_collections(child, depth + 1)
+            if not child.exclude:
+                add_objects([obj for obj in child.collection.objects if obj.parent is None], depth + 1)
+
+    add_collections(layer.layer_collection, 1)
+    add_objects([obj for obj in bpy.context.scene.collection.objects if obj.parent is None], 1)
+    return rows
+
+
+def assert_outliner(step: dict, what: str = "it") -> int:
+    """A step with an `outliner` must show the lines that Blender has now. Returns how many there are."""
+    said = step.get("outliner")
+    if said is None:
+        return 0
+    found = outliner_rows([row["name"] for row in said if row.get("folded")])
+    plain = [{key: value for key, value in row.items() if key != "point"} for row in said]
+    if plain != found:
+        wrong = next((pair for pair in zip(plain, found) if pair[0] != pair[1]), None)
+        fail(f"the Outliner of {what} has {len(plain)} lines and Blender has {len(found)}. The first that differs: {wrong}")
+    return len(found)
+
+
 def _selected(mesh) -> list[int]:
     """How many vertices, edges and faces are selected."""
     return [

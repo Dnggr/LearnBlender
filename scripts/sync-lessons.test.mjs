@@ -867,6 +867,38 @@ test("syncLessons copies a picture that a step lets the learner download, and sa
   assert.throws(() => syncLessons({ root }), /steps\[0\]\.download must be a \.png or \.cs file name/);
 });
 
+test("syncLessons refuses an Outliner that Blender could not show", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const rows = [
+    { name: "Scene Collection", kind: "scene", depth: 0 },
+    { name: "Crates", kind: "collection", depth: 1, hidden: "tick", point: "tick" },
+    { name: "Collection", kind: "collection", depth: 1 },
+    { name: "Table", kind: "mesh", depth: 2, selected: true, active: true, point: "name" },
+  ];
+  const sync = (outliner) => {
+    writeLesson(root, { steps: [{ ...first, outliner }, ...rest] });
+    syncLessons({ root });
+  };
+  const change = (index, values) => rows.map((row, i) => (i === index ? { ...row, ...values } : row));
+  sync(rows);
+  for (const [wrong, message] of [
+    [[], /steps\[0\]\.outliner must be a list of lines/],
+    [rows.slice(1), /the first line, and no other, must be the scene/],
+    [change(3, { name: "Crates" }), /outliner\[3\]\.name is there twice/],
+    [change(3, { kind: "cube" }), /outliner\[3\]\.kind must be one of: scene/],
+    [change(3, { depth: 3 }), /outliner\[3\]\.depth must be a whole number that fits/],
+    [change(3, { selected: undefined }), /outliner\[3\] is active and not selected/],
+    [change(3, { point: "tick" }), /outliner\[3\]: only a collection has an arrow or a tick box/],
+    [change(2, { folded: true }), /outliner\[2\] is folded, so no line can be under it/],
+    [change(1, { hidden: "camera" }), /outliner\[1\]\.hidden must be one of: eye, tick/],
+    [change(1, { point: "row" }), /outliner\[1\]\.point must be one of: name/],
+    [change(1, { color: "red" }), /outliner\[1\] has a color, which no line has/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+});
+
 test("syncLessons copies the renders that a lesson shows, and says when one is not there", (t) => {
   const root = tempRoot(t);
   const { goal, steps } = realLesson();

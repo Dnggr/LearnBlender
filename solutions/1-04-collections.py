@@ -760,9 +760,11 @@ MAKING = {
 
 
 def prove_selection(lesson):
-    """Every step and action outlines the objects that are selected in Blender then. Returns summary lines."""
+    """Every step and action outlines the objects that are selected in Blender then, and its Outliner is Blender's. Returns summary lines."""
+    lines = 0
     for number, step in enumerate(lesson["steps"], 1):
         follow(number)
+        lines += common.assert_outliner(step, f"step {number}")
         if number < 4:
             common.reset_scene()  # the objects are loaded in step 4
         common.assert_objects_selected(step, GROUPS, f"step {number}")
@@ -789,7 +791,10 @@ def prove_selection(lesson):
             common.assert_objects_selected(said, GROUPS, f"action {number} of {hotspot['id']}")
             expect(f"in the 3D viewport in action {number} of {hotspot['id']}", shown(), sorted(BARRELS) if model == "barrels_only" else sorted(GOODS))
             actions += 1
-    return [f"{len(lesson['steps'])} steps and {actions} actions select and show what Blender does"]
+    return [
+        f"{len(lesson['steps'])} steps and {actions} actions select and show what Blender does",
+        f"{sum('outliner' in step for step in lesson['steps'])} steps show the Outliner, and its {lines} lines are those of Blender",
+    ]
 
 
 def failures(lesson, what, wanted):

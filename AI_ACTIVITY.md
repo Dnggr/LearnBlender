@@ -625,3 +625,9 @@ Tested:
 - Pillar (2-02): a ring that is turned, a thin oval, and wider lines above and below no longer pass.
 - Saving (1-05): a cylinder saved in the first file before it had its name no longer passes.
 - Level 1 project (1-06): the stack must be saved in a file. The text asked for it, but nothing checked it.
+
+## 2026-12-26: The Outliner on the page
+
+- Lesson 1-04 teaches the Outliner, but the page never showed it. Now 15 of its 23 steps show the list as it is in Blender after the step, with a blue ring round what to click.
+- Lessons 1-03 and 3-07 show it too, where a step sends you there.
+- The lines are read from Blender by the solution scripts, so they can't be wrong without a script failing.

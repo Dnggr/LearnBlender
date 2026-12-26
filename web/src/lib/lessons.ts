@@ -9,6 +9,23 @@ export interface Render {
   label: string;
 }
 
+/** One line of the Outliner, the list at the top right of the Blender window. */
+export interface OutlinerRow {
+  name: string;
+  kind: "scene" | "collection" | "mesh" | "camera" | "light" | "armature" | "empty";
+  /** how far it is indented: 0 for the Scene Collection */
+  depth: number;
+  selected?: true;
+  /** the active one of the selected objects */
+  active?: true;
+  /** a collection whose lines are folded away */
+  folded?: true;
+  /** it is not shown: its eye is closed, or the tick of the collection is gone */
+  hidden?: "eye" | "tick";
+  /** what the learner uses on this line in the step */
+  point?: "name" | "arrow" | "eye" | "tick";
+}
+
 export interface Step {
   id: string;
   text: string;
@@ -38,6 +55,8 @@ export interface Step {
   clip?: string;
   /** shows the curves of the clip too, as the Graph Editor does */
   graph?: true;
+  /** the lines of the Outliner when the step is done, for a step that is about them */
+  outliner?: OutlinerRow[];
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */

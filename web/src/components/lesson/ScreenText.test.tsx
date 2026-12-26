@@ -35,7 +35,7 @@ const partHtml = (lesson: Lesson, hotspot: Hotspot, status: PlayerStatus = "play
 const SHOWN = {
   lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "starter", "manual", "checks", "selfCheck", "tickList", "hints", "cards"],
   goal: ["caption"],
-  step: ["text", "key", "menu", "download"],
+  step: ["text", "key", "menu", "download", "outliner"],
   hotspot: ["label", "how", "key", "menu", "make"],
   action: ["text", "keys"],
   mistake: ["problem", "fix"],
@@ -97,6 +97,8 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
       const html = htmlOf(lesson, screens[i + 1]);
       shows(html, [step.text, step.menu]);
       showsKeys(html, step.key?.split(/ \+ |, /));
+      shows(html, step.outliner?.map(({ name }) => name) ?? []);
+      expect(html.includes("<figure")).toBe(step.outliner !== undefined);
       if (step.download) expect(html).toContain(`href="/lessons/${lesson.id}/${step.download}" download="${step.download}"`);
       else expect(html).not.toContain("<a ");
     }

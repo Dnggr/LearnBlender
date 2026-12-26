@@ -35,7 +35,17 @@
       "model": "grey",
       "mode": "object",
       "select": ["door_high"],
-      "active": "door_high"
+      "active": "door_high",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Door high", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" },
+        { "name": "Door low", "kind": "mesh", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Stone high", "kind": "mesh", "depth": 2 },
+        { "name": "Stone low", "kind": "mesh", "depth": 2 }
+      ]
     },
     {
       "id": "s4",
@@ -81,7 +91,17 @@
       "model": "grey",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Door high", "kind": "mesh", "depth": 2 },
+        { "name": "Door low", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Stone high", "kind": "mesh", "depth": 2 },
+        { "name": "Stone low", "kind": "mesh", "depth": 2 }
+      ]
     },
     {
       "id": "s9",
@@ -182,7 +202,17 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_high"],
-      "active": "door_high"
+      "active": "door_high",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Door high", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" },
+        { "name": "Door low", "kind": "mesh", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Stone high", "kind": "mesh", "depth": 2 },
+        { "name": "Stone low", "kind": "mesh", "depth": 2 }
+      ]
     },
     {
       "id": "s20",
@@ -191,7 +221,17 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_high", "door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Door high", "kind": "mesh", "depth": 2, "selected": true },
+        { "name": "Door low", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Stone high", "kind": "mesh", "depth": 2 },
+        { "name": "Stone low", "kind": "mesh", "depth": 2 }
+      ]
     },
     {
       "id": "s21",
@@ -219,7 +259,17 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_high"],
-      "active": "door_high"
+      "active": "door_high",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Door high", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" },
+        { "name": "Door low", "kind": "mesh", "depth": 2 },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Stone high", "kind": "mesh", "depth": 2 },
+        { "name": "Stone low", "kind": "mesh", "depth": 2 }
+      ]
     },
     {
       "id": "s24",
@@ -237,7 +287,17 @@
       "model": "plain",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "outliner": [
+        { "name": "Scene Collection", "kind": "scene", "depth": 0 },
+        { "name": "Collection", "kind": "collection", "depth": 1 },
+        { "name": "Camera", "kind": "camera", "depth": 2 },
+        { "name": "Door high", "kind": "mesh", "depth": 2, "hidden": "eye" },
+        { "name": "Door low", "kind": "mesh", "depth": 2, "selected": true, "active": true, "point": "name" },
+        { "name": "Light", "kind": "light", "depth": 2 },
+        { "name": "Stone high", "kind": "mesh", "depth": 2 },
+        { "name": "Stone low", "kind": "mesh", "depth": 2 }
+      ]
     },
     {
       "id": "s26",
