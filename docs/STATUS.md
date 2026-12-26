@@ -92,7 +92,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 19 steps, 5 checks
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
-- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
+- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 31 steps, 7 checks
 - [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 9 steps, 4 checks
 - [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
@@ -442,10 +442,11 @@ Lesson 6-05, Inverse Kinematics:
 Lesson 6-06, Rigify:
 
 - [ ] Rigify is in the list under Edit > Preferences > Add-ons
-- [ ] Generate Rig is in the panel Rigify of the green Data tab
+- [ ] In Edit Mode, the Item tab has the fields Head and Tail of the active bone, and a number typed there moves the other side too when X is on
+- [ ] A file with a Rigify rig opens with a question that has Allow Execution, and after that Rig Layers is back
 - [ ] Rig Layers is in the Item tab, with the buttons (FK) and (Tweak)
 - [ ] With the X beside the butterfly on, the right bones of the meta-rig follow the left ones
-- [ ] The rig looks like the picture of step 7 with (FK) and (Tweak) off
+- [ ] The rig looks like the picture of step 24 with (FK) and (Tweak) off
 - [ ] A pose made by hand passes 7 of 7
 
 Lesson 6-07, a rigged fire fighter:

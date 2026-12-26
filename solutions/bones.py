@@ -185,11 +185,12 @@ class Walk:
     `stages` makes the scene of each shape, as `export_rig` gets them. `objects` maps a group of the page to the name of
     a mesh, the body first. `roots` are the bones that the page draws with a ball at the root too. `new` maps
     the name that Blender gives a new bone to the one that the page draws it as from the start.
-    `weights` maps a shape to the bone whose weights it shows.
+    `weights` maps a shape to the bone whose weights it shows. `controls` are the bones of a rig of Rigify that the page draws.
     """
 
-    def __init__(self, lesson: dict, stages: dict, objects: dict, rig="Rig", roots=(rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES), new=None, weights=None):
+    def __init__(self, lesson: dict, stages: dict, objects: dict, rig="Rig", roots=(rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES), new=None, weights=None, controls=()):
         self.lesson, self.objects, self.rig, self.roots, self.new, self.weights = lesson, objects, rig, roots, new or {}, weights or {}
+        self.controls = controls
         self.pictures, self.colors = {}, {}
         for shape in dict.fromkeys(step["model"] for step in lesson["steps"]):
             common.reset_scene()
@@ -241,6 +242,8 @@ class Walk:
         self._compare(step, "places", {name: round(value, 4) for name, value in far.items() if value > near}, {})
 
     def _bones(self, armature) -> list[str]:
+        if armature.mode == "POSE" and self.controls:
+            return sorted(f"ctrl_{rigging.slug(bone.name)}" for bone in armature.pose.bones if bone.select and bone.name in self.controls)
         names = {rigging.slug(old): rigging.slug(name) for old, name in self.new.items()}
         found = selected_bones(armature, (*self.roots, *self.new))
         return sorted(next((name + group[len(old):] for old, name in names.items() if group in (old, f"{old}_tip", f"{old}_root")), group) for group in found)

@@ -13,133 +13,333 @@
   "steps": [
     {
       "id": "s1",
-      "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off. Choose Edit > Preferences, click Add-ons, type Rigify in the search field and tick it. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab.",
+      "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off. Choose Edit > Preferences and click Add-ons. Type Rigify in the search field and tick it. Then close the window.",
       "menu": "Edit > Preferences",
       "model": "body",
       "mode": "object",
       "select": ["fighter", "sword"],
-      "active": "fighter"
+      "active": "fighter",
+      "closeup": ["fire", "leather"]
     },
     {
       "id": "s2",
-      "text": "Press Shift + A and choose Armature > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits. In the green Data tab, under Viewport Display, turn on In Front.",
+      "text": "In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab.",
+      "model": "body",
+      "mode": "object",
+      "select": ["fighter", "sword"],
+      "active": "fighter",
+      "closeup": ["fire", "leather"]
+    },
+    {
+      "id": "s3",
+      "text": "Press Shift + A and choose Armature > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits.",
       "key": "Shift + A",
       "menu": "Add > Armature > Basic > Basic Human",
       "model": "meta",
       "mode": "object",
       "select": ["rig"],
-      "active": "rig"
-    },
-    {
-      "id": "s3",
-      "text": "Press Tab for Edit Mode. The breast and pelvis bones have no use here. Click breast.L, hold Shift and click breast.R, pelvis.L and pelvis.R. Press X and choose Bones. Then turn on the X beside the butterfly at the top right. Now the right side does what the left side does.",
-      "key": "X",
-      "menu": "Armature > Delete > Bones",
-      "model": "meta",
-      "mode": "edit",
-      "select": [],
-      "view": "front"
+      "active": "rig",
+      "closeup": ["fire", "leather"]
     },
     {
       "id": "s4",
-      "text": "Move each ball into its joint, as in lesson 6-01. Press Numpad 1. Start with the seven bones of the spine, from below: 0.95, 1.08, 1.24, 1.34, 1.44, 1.49, 1.54 and 1.75 m high. Click a ball and press N: in the Item tab, you can type its place. X and Y are 0 for all of them.",
-      "key": "N",
-      "model": "fit",
-      "mode": "edit",
-      "select": [
-        "spine",
-        "spine_tip",
-        "spine_001",
-        "spine_001_tip",
-        "spine_002",
-        "spine_002_tip",
-        "spine_003",
-        "spine_003_tip",
-        "spine_004",
-        "spine_004_tip",
-        "spine_005",
-        "spine_005_tip",
-        "spine_006",
-        "spine_006_tip"
-      ],
-      "view": "front"
+      "text": "In the Properties editor, click the green tab Data with the small figure. Under Viewport Display, tick In Front and Names.",
+      "model": "meta",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "closeup": ["fire", "leather"],
+      "panel": {
+        "tab": "Data",
+        "point": true,
+        "rows": [
+          { "header": "Viewport Display" },
+          { "more": true },
+          { "label": "Show", "tick": true, "name": "Names", "point": true },
+          { "tick": true, "name": "Shapes" },
+          { "tick": true, "name": "Bone Colors" },
+          { "tick": true, "name": "In Front", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s5",
-      "text": "Now the left arm and the left leg: shoulder, elbow, wrist, hip, knee, ankle, ball of the foot and tip of the toe. The knee must be a little to the front and the elbow a little to the back. Rigify sees from this bend how a joint works. heel.02.L lies on the floor under the heel.",
-      "key": "G",
-      "menu": "Armature > Transform > Move",
-      "model": "fit",
+      "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
+      "key": "Tab, Numpad 1",
+      "model": "meta",
       "mode": "edit",
-      "select": [
-        "upper_arm_l",
-        "upper_arm_l_tip",
-        "forearm_l",
-        "forearm_l_tip",
-        "hand_l",
-        "hand_l_tip",
-        "thigh_l",
-        "thigh_l_tip",
-        "shin_l",
-        "shin_l_tip",
-        "foot_l",
-        "foot_l_tip",
-        "toe_l",
-        "toe_l_tip"
-      ]
+      "select": ["spine", "spine_tip", "spine_root", "spine_001", "spine_001_tip", "spine_002", "spine_002_tip", "spine_003", "spine_003_tip", "spine_004", "spine_004_tip", "spine_004_root", "spine_005", "spine_005_tip", "spine_006", "spine_006_tip", "shoulder_l", "shoulder_l_tip", "shoulder_l_root", "upper_arm_l", "upper_arm_l_tip", "upper_arm_l_root", "forearm_l", "forearm_l_tip", "hand_l", "hand_l_tip", "thigh_l", "thigh_l_tip", "thigh_l_root", "shin_l", "shin_l_tip", "foot_l", "foot_l_tip", "toe_l", "toe_l_tip", "heel_02_l", "heel_02_l_tip", "heel_02_l_root", "breast_l", "breast_l_tip", "breast_l_root", "pelvis_l", "pelvis_l_tip", "pelvis_l_root", "shoulder_r", "shoulder_r_tip", "shoulder_r_root", "upper_arm_r", "upper_arm_r_tip", "upper_arm_r_root", "forearm_r", "forearm_r_tip", "hand_r", "hand_r_tip", "thigh_r", "thigh_r_tip", "thigh_r_root", "shin_r", "shin_r_tip", "foot_r", "foot_r_tip", "toe_r", "toe_r_tip", "heel_02_r", "heel_02_r_tip", "heel_02_r_root", "breast_r", "breast_r_tip", "breast_r_root", "pelvis_r", "pelvis_r_tip", "pelvis_r_root"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
     },
     {
       "id": "s6",
-      "text": "Press Tab for Object Mode. In the green Data tab, open the panel Rigify and press Generate Rig. After a moment there is a second armature with the name rig. Click the meta-rig in the Outliner and press H to hide it. Keep it: if a joint is wrong, you change it there and generate again.",
-      "model": "rig",
-      "mode": "object",
-      "select": ["rig"],
-      "active": "rig"
+      "text": "The breast and pelvis bones have no use here. Click breast.L. Hold Shift and click breast.R, pelvis.L and pelvis.R.",
+      "key": "Shift + Left Click",
+      "model": "meta",
+      "mode": "edit",
+      "select": ["breast_l", "breast_l_tip", "breast_l_root", "breast_r", "breast_r_tip", "breast_r_root", "pelvis_l", "pelvis_l_tip", "pelvis_l_root", "pelvis_r", "pelvis_r_tip", "pelvis_r_root"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
     },
     {
       "id": "s7",
-      "text": "The new rig has more than 200 bones, but you see only its handles. Click one and press Ctrl + Tab for Pose Mode. Press N. In the Item tab, under Rig Layers, turn off each (FK) and each (Tweak). Now it looks like the picture. A box or a ring is one control for a hand, a foot or the body.",
-      "key": "Ctrl + Tab",
-      "model": "rig",
-      "mode": "pose",
-      "select": ["ctrl_torso"]
+      "text": "Press X and choose Bones.",
+      "key": "X",
+      "menu": "Armature > Delete > Bones",
+      "model": "clean",
+      "mode": "edit",
+      "select": [],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
     },
     {
       "id": "s8",
-      "text": "Bind the body as in lesson 6-02. Press Ctrl + Tab for Object Mode. Click the body, hold Shift and click the rig. Press Ctrl + P and choose With Automatic Weights. Only the bones whose names start with DEF get weights. You don't have to know them.",
+      "text": "Turn on the X beside the butterfly at the top right of the viewport. Now the right side does what the left side does.",
+      "model": "clean",
+      "mode": "edit",
+      "select": [],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s9",
+      "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab. Head is the lower ball of this bone, and Tail is the upper one. At Head, type 0, 0 and 0.95. At Tail, type 0, 0 and 1.08.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "low",
+      "mode": "edit",
+      "select": ["spine", "spine_tip", "spine_root"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s10",
+      "text": "The next bone starts where the last one ends, so it needs only its Tail. Click spine.001 and type 0, 0 and 1.24. Click spine.002 and type 0, 0 and 1.34. Click spine.003 and type 0, 0 and 1.44.",
+      "model": "back",
+      "mode": "edit",
+      "select": ["spine_003", "spine_003_tip", "spine_002_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s11",
+      "text": "spine.004 is the neck. It does not hang on the bone below it, so it needs both ends. Click it. At Head, type 0, 0 and 1.44. At Tail, type 0, 0 and 1.49.",
+      "model": "neck",
+      "mode": "edit",
+      "select": ["spine_004", "spine_004_tip", "spine_004_root"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s12",
+      "text": "Click spine.005. At Tail, type 0, 0 and 1.54. Click spine.006, the head. At Tail, type 0, 0 and 1.75.",
+      "model": "head",
+      "mode": "edit",
+      "select": ["spine_006", "spine_006_tip", "spine_005_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s13",
+      "text": "Now the arm on the right side of the picture. It is the left arm of the fighter. Click shoulder.L. At Head, type 0.03, 0 and 1.44. At Tail, type 0.2, 0 and 1.43.",
+      "model": "shoulder",
+      "mode": "edit",
+      "select": ["shoulder_l", "shoulder_l_tip", "shoulder_l_root"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s14",
+      "text": "Click upper_arm.L. At Head, type 0.22, 0 and 1.42. At Tail, type 0.44, 0.02 and 1.24. So the elbow is a little to the back. Rigify sees from this bend how a joint works.",
+      "model": "upper",
+      "mode": "edit",
+      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_l_root"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s15",
+      "text": "Click forearm.L. At Tail, type 0.61, 0 and 1.1. Click hand.L. At Tail, type 0.75, 0 and 0.98.",
+      "model": "arm",
+      "mode": "edit",
+      "select": ["hand_l", "hand_l_tip", "forearm_l_tip"],
+      "view": "front",
+      "closeup": ["shirt", "skin"]
+    },
+    {
+      "id": "s16",
+      "text": "Now the left leg. Click thigh.L. At Head, type 0.09, 0 and 0.9. At Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front.",
+      "model": "thigh",
+      "mode": "edit",
+      "select": ["thigh_l", "thigh_l_tip", "thigh_l_root"],
+      "view": "front",
+      "closeup": ["trousers", "leather"]
+    },
+    {
+      "id": "s17",
+      "text": "Click shin.L. At Tail, type 0.09, 0 and 0.12. This is the ankle.",
+      "model": "shin",
+      "mode": "edit",
+      "select": ["shin_l", "shin_l_tip", "thigh_l_tip"],
+      "view": "front",
+      "closeup": ["trousers", "leather"]
+    },
+    {
+      "id": "s18",
+      "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Click foot.L. At Tail, type 0.1, -0.12 and 0.03. Click toe.L. At Tail, type 0.11, -0.21 and 0.03.",
+      "model": "toe",
+      "mode": "edit",
+      "select": ["toe_l", "toe_l_tip", "foot_l_tip"],
+      "closeup": ["foot_l", "heel_02_l", "shin_l"]
+    },
+    {
+      "id": "s19",
+      "text": "Click heel.02.L, the small bone on the floor under the heel. At Head, type 0.04, 0.07 and 0. At Tail, type 0.14, 0.07 and 0. Now every joint is in its place.",
+      "model": "fit",
+      "mode": "edit",
+      "select": ["heel_02_l", "heel_02_l_tip", "heel_02_l_root"],
+      "closeup": ["foot_l", "heel_02_l", "shin_l"]
+    },
+    {
+      "id": "s20",
+      "text": "Press Tab for Object Mode. In the green Data tab, find the panel Rigify. It has the button for the next step.",
+      "key": "Tab",
+      "model": "fit",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "closeup": ["fire", "leather"],
+      "panel": {
+        "tab": "Data",
+        "point": true,
+        "rows": [
+          { "more": true },
+          { "header": "Rigify" },
+          { "button": "Generate Rig", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s21",
+      "text": "Press Generate Rig. After a moment there is a second armature with the name rig. It has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
+      "model": "both",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "closeup": ["fire", "leather"]
+    },
+    {
+      "id": "s22",
+      "text": "In the Outliner, click metarig and press H to hide it. Keep it: if a joint is wrong, you change it there and generate again.",
+      "key": "H",
+      "model": "rig",
+      "mode": "object",
+      "select": [],
+      "closeup": ["fire", "leather"]
+    },
+    {
+      "id": "s23",
+      "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, tick In Front for this armature too.",
+      "model": "rig",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "closeup": ["fire", "leather"],
+      "panel": {
+        "tab": "Data",
+        "point": true,
+        "rows": [
+          { "header": "Viewport Display" },
+          { "more": true },
+          { "label": "Show", "tick": false, "name": "Names" },
+          { "tick": true, "name": "Shapes" },
+          { "tick": true, "name": "Bone Colors" },
+          { "tick": true, "name": "In Front", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s24",
+      "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N. Turn off each (FK) and each (Tweak). Now it looks like the picture, with a few small handles more. A box or a ring is one control for a hand, a foot or the body.",
+      "key": "Ctrl + Tab",
+      "model": "rig",
+      "mode": "pose",
+      "select": [],
+      "closeup": ["fire", "leather"]
+    },
+    {
+      "id": "s25",
+      "text": "Now bind the body. Press Ctrl + Tab for Object Mode. Click the body, hold Shift and click a handle of the rig. The rig comes last, as in lesson 6-02.",
+      "key": "Ctrl + Tab, Shift + Left Click",
+      "model": "rig",
+      "mode": "object",
+      "select": ["fighter", "rig"],
+      "active": "rig",
+      "closeup": ["fire", "leather"]
+    },
+    {
+      "id": "s26",
+      "text": "Press Ctrl + P and choose With Automatic Weights. Only the bones whose names start with DEF get weights. They are hidden, and you don't have to know them.",
       "key": "Ctrl + P",
       "menu": "Object > Parent > With Automatic Weights",
       "model": "rig",
       "mode": "object",
       "select": ["fighter", "rig"],
-      "active": "rig"
+      "active": "rig",
+      "closeup": ["fire", "leather"]
     },
     {
-      "id": "s9",
-      "text": "Click the rig and press Ctrl + Tab. Click the frame around the left foot: foot_ik.L. Press G, then Z, 0.16 and Enter. Press G, then Y, -0.3 and Enter. The knee bends to the front by itself. This is the IK of lesson 6-05, and you did not have to build it.",
+      "id": "s27",
+      "text": "Click a handle and press Ctrl + Tab for Pose Mode. Click the frame around the left foot. At the top left of the viewport you read its name: foot_ik.L.",
+      "key": "Ctrl + Tab",
+      "model": "rig",
+      "mode": "pose",
+      "select": ["ctrl_foot_ik_l"],
+      "closeup": ["fire", "leather"]
+    },
+    {
+      "id": "s28",
+      "text": "Press G, then Z, type 0.16 and press Enter. The foot goes up, and the knee bends to the front by itself. This is the IK of lesson 6-05, and you did not have to build it.",
       "key": "G, Z",
+      "menu": "Pose > Transform > Move",
+      "model": "lift",
+      "mode": "pose",
+      "select": ["ctrl_foot_ik_l"],
+      "closeup": ["fire", "leather"]
+    },
+    {
+      "id": "s29",
+      "text": "Press G, then Y, type -0.3 and press Enter. Now the fighter makes a step to the front.",
+      "key": "G, Y",
       "menu": "Pose > Transform > Move",
       "model": "step",
       "mode": "pose",
-      "select": ["ctrl_foot_ik_l"]
+      "select": ["ctrl_foot_ik_l"],
+      "closeup": ["fire", "leather"]
     },
     {
-      "id": "s10",
-      "text": "Click the box around the belly: torso. Press G, then Z, -0.14 and Enter. The body goes down, and both feet stay where they are. torso moves everything but the hands and feet. root is the large ring on the floor: it moves the whole fighter.",
+      "id": "s30",
+      "text": "Click the box around the belly: torso. Press G, then Z, type -0.14 and press Enter. The body goes down, and both feet stay where they are. torso moves everything but the hands and feet. root is the large ring on the floor: it moves the whole fighter.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "crouch",
       "mode": "pose",
-      "select": ["ctrl_torso"]
+      "select": ["ctrl_torso"],
+      "closeup": ["fire", "leather"]
     },
     {
-      "id": "s11",
-      "text": "Click hand_ik.L at the left glove. Press G and lift the hand over the head. The arm follows. Compare the work: you made one step, one crouch and one greeting with three controls.",
-      "key": "G",
+      "id": "s31",
+      "text": "Click hand_ik.L at the left glove. Press G, then Z, type 0.45 and press Enter. The arm follows. You made one step, one crouch and one greeting with three controls.",
+      "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "wave",
       "mode": "pose",
-      "select": ["ctrl_hand_ik_l"]
+      "select": ["ctrl_hand_ik_l"],
+      "closeup": ["fire", "leather"]
     }
   ],
   "hotspots": [
@@ -147,7 +347,7 @@
       "id": "body",
       "label": "Body",
       "at": [0.0475, -0.115, 1.2575],
-      "models": ["body", "meta", "fit", "rig"],
+      "models": ["body", "meta", "clean", "low", "back", "neck", "head", "shoulder", "upper", "arm", "thigh", "shin", "toe", "fit", "both", "rig"],
       "faces": ["shirt"],
       "make": [
         {
@@ -182,35 +382,35 @@
         }
       ],
       "how": "Rigify asks one thing of you: joints in the right place. What it builds after that is always correct. So take your time for the meta-rig and not for the rest.",
-      "step": "s6"
+      "step": "s21"
     },
     {
       "id": "knee",
       "label": "Knee",
       "at": [0.0592, -0.084, 0.5],
-      "models": ["body", "fit", "rig", "meta"],
+      "models": ["body", "meta", "clean", "low", "back", "neck", "head", "shoulder", "upper", "arm", "thigh", "shin", "toe", "fit", "both", "rig"],
       "faces": ["trousers"],
       "how": "If the knee of the meta-rig is quite straight, Rigify can't know where the front is. Then the leg bends to the side. Pull the ball of the knee 2 cm to the front and generate again.",
-      "step": "s5"
+      "step": "s16"
     },
     {
       "id": "chest",
       "label": "Chest",
-      "at": [0.0491, -0.1652, 1.251],
+      "at": [0.0491, -0.1152, 1.251],
       "models": ["crouch", "wave"],
       "faces": ["shirt"],
       "how": "There are two more controls in the body: chest and hips. Turn them with R. The spine between them bends, as with the Copy Rotation of lesson 6-04.",
       "key": "R",
-      "step": "s10"
+      "step": "s30"
     },
     {
       "id": "boot",
       "label": "Standing leg",
-      "at": [0.0445, -0.3246, 0.4763],
-      "models": ["step"],
+      "at": [-0.0592, -0.084, 0.5],
+      "models": ["lift", "step"],
       "faces": ["trousers"],
       "how": "Is Rigify better than your own rig? For a film or a picture, yes. For a game, often not: some of its DEF bones hang on hidden helpers, and a game engine wants one clean tree. Your 20 bones from lesson 6-01 are such a tree. That is why the project uses them.",
-      "step": "s9"
+      "step": "s29"
     }
   ],
   "mistakes": [
@@ -229,6 +429,10 @@
     {
       "problem": "A leg or an arm turns away at once when you move its control.",
       "fix": "The joint has no bend or a bend in the wrong direction. Correct the ball in the meta-rig and press Re-Generate Rig."
+    },
+    {
+      "problem": "You opened your file again, and Rig Layers is gone.",
+      "fix": "Its buttons come from a small script in the file. Blender asks before it runs the script of a file. This one is from Rigify, in a file that you made yourself. So open the file again and choose Allow Execution."
     },
     {
       "problem": "The body follows the wrong armature.",
