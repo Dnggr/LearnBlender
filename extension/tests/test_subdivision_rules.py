@@ -255,6 +255,21 @@ class SubdivisionRuleTests(unittest.TestCase):
                 self.round(axis), (False, f'Seen from {where}, "Stone" has corners, but it should be round all the way round')
             )
 
+    def test_a_line_that_holds_one_end_makes_corners_there(self):
+        # Seen from above it is a bullet: round at one end, square at the other.
+        for at in (0.55, -0.5):
+            with self.subTest(at=at):
+                scenes.reset()
+                make_block(((X, at), (Z, 0.05), (Z, 0.35)))
+                self.assertFalse(self.round()[0])
+
+    def test_a_line_in_the_middle_leaves_the_stone_round(self):
+        for cut in ((X, 0.0), (X, 0.2), (Y, 0.0), (Y, 0.05)):
+            with self.subTest(cut=cut):
+                scenes.reset()
+                make_block((cut, (Z, 0.05), (Z, 0.35)))
+                self.assertEqual(self.round(), OK)
+
     def test_a_plain_box_has_corners(self):
         make_block(levels=None)
         self.assertEqual(self.tight(), OK)

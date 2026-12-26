@@ -4587,12 +4587,14 @@ def tight_ends(context, name: str, axis: str = "Z", at: float = 0.1, at_least: f
         return False, f'The {round_ends[0]} of "{name}" is still round, without a tight edge'
 
 
-def round_sides(context, name: str, axis: str = "Z", at_most: float = 0.9) -> Result:
+def round_sides(context, name: str, axis: str = "Z", at_most: float = 0.9, quarter_at_most: float = 0.94) -> Result:
     """Seen along `axis`, the shape must be round, without corners.
 
     The outline of the shape that is shown, seen along the axis, is compared with the
     smallest rectangle round it. A circle or an oval fills 79% of it and a box with tight
-    edges nearly all, so the outline may fill the share `at_most` and no more.
+    edges nearly all, so the outline may fill the share `at_most` and no more. No quarter
+    of the rectangle may be filled more than `quarter_at_most` either: a stone that is
+    round at one end and square at the other has two corners.
     """
     with _open_result(context, name) as (_obj, bm, failure):
         if failure:
@@ -4604,10 +4606,28 @@ def round_sides(context, name: str, axis: str = "Z", at_most: float = 0.9) -> Re
             return False, f'"{name}" is flat, so it has no sides to look at'
         turn = Matrix.Rotation(box_fit_2d(outline), 2)
         turned = [turn @ corner for corner in outline]
-        box = math.prod(max(corner[n] for corner in turned) - min(corner[n] for corner in turned) for n in range(2))
-        if _outline_area(outline) <= at_most * box:
+        low, high = (Vector((pick(corner[n] for corner in turned) for n in range(2))) for pick in (min, max))
+        box = (high.x - low.x) * (high.y - low.y)
+        around = [corner - (low + high) / 2 for corner in turned]
+        if _outline_area(outline) <= at_most * box and all(
+            _outline_area(_half_of(_half_of(around, Vector((x, 0))), Vector((0, y)))) <= quarter_at_most * box / 4
+            for x in (-1, 1)
+            for y in (-1, 1)
+        ):
             return OK
         return False, f'Seen from {_ENDS[axis.upper()][2]}, "{name}" has corners, but it should be round all the way round'
+
+
+def _half_of(outline: list[Vector], way: Vector) -> list[Vector]:
+    """The part of an outline that lies on the side of the origin that `way` points to."""
+    part = []
+    for a, b in zip(outline, [*outline[1:], *outline[:1]]):
+        from_a, from_b = a.dot(way), b.dot(way)
+        if from_a >= 0:
+            part.append(a)
+        if from_a * from_b < 0:
+            part.append(a.lerp(b, from_a / (from_a - from_b)))
+    return part
 
 
 def _flat_outline(points: list[Vector], across: list[int]) -> list[Vector] | None:
