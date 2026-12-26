@@ -50953,7 +50953,7 @@
       },
       {
         "id": "s8",
-        "text": "Click Lower Arm.L. Press R, move the mouse up and click. The elbow bends, and the skin stays in one piece.",
+        "text": "Click Lower Arm.L. Press R, move the mouse in a curve around the elbow and click. The elbow bends, and the skin stays in one piece.",
         "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "wave",
@@ -51054,7 +51054,7 @@
       },
       {
         "id": "s17",
-        "text": "Click Lower Arm.R. Press R, move the mouse up and click. Each bone between the chest and the hand moves the sword.",
+        "text": "Click Lower Arm.R. Press R, move the mouse in a curve around the elbow and click. Each bone between the chest and the hand moves the sword.",
         "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "strike",
@@ -51396,7 +51396,7 @@
     ],
     "hints": [
       "Place the shield before you hang it on the bone. The arm should be in its rest pose for that, so press A and Alt + R in Pose Mode first.",
-      "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
+      "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Press the period key on the numpad to see it. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
       "For the stance in the picture, turn with R, an axis and a number: Spine Z 12, Chest Z 10, Head Z -22. Upper Arm.R Y 45, then Z 35. Lower Arm.R Y 50. Upper Arm.L Y 10, then Z -55. Lower Arm.L Z -60. Upper Leg.L X -28, Lower Leg.L X 32. Upper Leg.R X 16, Lower Leg.R X 14."
     ],
     "cards": [
@@ -52096,7 +52096,7 @@
       },
       {
         "id": "s9",
-        "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
+        "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track, in the column Tracking. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "fallen",
@@ -52158,7 +52158,7 @@
       },
       {
         "id": "s11",
-        "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
+        "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it. From the side you see little of that, but step 12 shows it from the front.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
         "key": "G, X",
         "menu": "Pose > Transform > Move",
         "model": "aside",
@@ -52205,7 +52205,7 @@
       },
       {
         "id": "s15",
-        "text": "Press Shift + Ctrl + C and choose Limit Rotation. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
+        "text": "Press Shift + Ctrl + C and choose Limit Rotation, in the column Transform. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "aside",
@@ -53741,7 +53741,7 @@
       },
       {
         "id": "s6",
-        "text": "The breast and pelvis bones have no use here. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
+        "text": "The breast and pelvis bones have no use here. Zoom in by four clicks of the mouse wheel, or you hit a thigh. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
         "key": "Shift + Left Click",
         "model": "meta",
         "mode": "edit",
@@ -53759,7 +53759,7 @@
       },
       {
         "id": "s7",
-        "text": "Press X and choose Bones.",
+        "text": "Press X and choose Bones. Is a thigh gone too? Press Ctrl + Z, come closer and select again.\nThen turn the mouse wheel back until you see the whole fighter.",
         "key": "X",
         "menu": "Armature > Delete > Bones",
         "model": "clean",
@@ -53799,7 +53799,7 @@
       },
       {
         "id": "s10",
-        "text": "The next bone starts where the last one ends, so it needs only its Tail:\n- Click spine.001 and type 0, 0 and 1.24.\n- Click spine.002 and type 0, 0 and 1.34.\n- Click spine.003 and type 0, 0 and 1.44.",
+        "text": "The next bone starts where the last one ends, so it needs only its Tail. At the top left you read the name of the bone that you clicked:\n- Click spine.001 and type 0, 0 and 1.24.\n- Click spine.002 and type 0, 0 and 1.34.\n- Click spine.003 and type 0, 0 and 1.44.",
         "model": "back",
         "mode": "edit",
         "select": [
@@ -53828,7 +53828,7 @@
       },
       {
         "id": "s12",
-        "text": "The head needs only Tails again:\n- Click spine.005 and type 0, 0 and 1.54.\n- Click spine.006 and type 0, 0 and 1.75.",
+        "text": "The head needs only Tails again:\n- Click spine.005 in its upper half and type 0, 0 and 1.54.\n- Click spine.006 and type 0, 0 and 1.75.",
         "model": "head",
         "mode": "edit",
         "select": [
@@ -53930,7 +53930,7 @@
       },
       {
         "id": "s19",
-        "text": "Click heel.02.L, the small bone on the floor under the heel.\n- At Head, type 0.04, 0.07 and 0.\n- At Tail, type 0.14, 0.07 and 0.\nNow every joint is in its place.",
+        "text": "Click heel.02.L, the small bone on the floor under the heel. You don't see it? Turn the mouse wheel back a little.\n- At Head, type 0.04, 0.07 and 0.\n- At Tail, type 0.14, 0.07 and 0.\nNow every joint is in its place.",
         "model": "fit",
         "mode": "edit",
         "select": [
@@ -54005,7 +54005,7 @@
       },
       {
         "id": "s23",
-        "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, under Viewport Display, tick In Front for this armature too.",
+        "text": "Click one of the handles, on its thin line. Some of them are inside the body. In the green Data tab, under Viewport Display, tick In Front for this armature too.",
         "model": "rig",
         "mode": "object",
         "select": [
@@ -55783,14 +55783,14 @@
     "why": "Everything that moves in a game is made of keyframes: a floating pickup, a door, a sword strike. You save a few important moments, and Blender makes all the pictures between them.",
     "goal": {
       "model": "rest",
-      "caption": "Three keyframes make the crystal float for ever. Drag the bar under the picture to look at each frame.",
+      "caption": "Three keyframes make the crystal float forever. Drag the bar under the picture to look at each frame.",
       "clip": "float_high"
     },
     "starter": "starter.blend",
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. You get a fire crystal and its pedestal. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected) to come close. The strip at the bottom is the Timeline. Drag the line above it up a bit.",
+        "text": "In a new file, delete the gray cube. Load the starter file: a crystal and its pedestal. Over the viewport, press the period key on the numpad (View > Frame Selected). The strip at the bottom is the Timeline. Drag its upper edge up a bit. Then turn the mouse wheel back over the viewport: the crystal needs room above it.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -56303,7 +56303,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. You get a treasure chest. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
+        "text": "In a new file, delete the gray cube. Load the starter file: a treasure chest. Move the mouse over the viewport and press the period key on the numpad (View > Frame Selected). Set End to 96 in the Timeline. Press Space over the viewport. The lid opens in two seconds, like a heavy gate.",
         "key": "Space",
         "model": "closed",
         "mode": "object",
@@ -56333,7 +56333,7 @@
       },
       {
         "id": "s2",
-        "text": "Press Space again to stop. Give the Timeline more room: drag the line between it and the viewport up. In its menu, choose View > Frame Scene Range, so that the 96 frames fill it. Click the lid. Its two diamonds show in the Timeline.",
+        "text": "Press Space again to stop. Give the Timeline more room: drag the line between it and the viewport up. In its menu, choose View > Frame Scene Range, so that the 96 frames fill it. Turn the mouse wheel back over the viewport, so that the open lid has room. Click the lid. Its two diamonds show in the Timeline.",
         "model": "closed",
         "mode": "object",
         "select": [
@@ -56437,7 +56437,7 @@
       },
       {
         "id": "s6",
-        "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. There is a copy at frame 61. Between two equal keyframes nothing moves. That is a hold.",
+        "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. The copy is at frame 61. Between two equal keyframes nothing moves: a hold. The Timeline draws a bar there.",
         "key": "Shift + D",
         "model": "closed",
         "mode": "object",
@@ -58152,7 +58152,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the slime. Press the period key on the numpad (View > Frame Selected). Then roll the mouse wheel toward you a few times, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
+        "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the slime. Press the period key on the numpad (View > Frame Selected). Then turn the mouse wheel back by eight clicks, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
         "key": "I",
         "menu": "Object > Animation > Insert Keyframe",
         "model": "rest",
@@ -58178,7 +58178,7 @@
       },
       {
         "id": "s2",
-        "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks smaller now, and that is wrong.",
+        "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks too small now.",
         "key": "S, Z",
         "menu": "Object > Transform > Scale",
         "model": "low",
@@ -58285,7 +58285,7 @@
       },
       {
         "id": "s6",
-        "text": "On the way down it gets long again. You have this pose already. Drag the line above the Timeline up, until you see the diamonds. Click the one at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor.",
+        "text": "On the way down it gets long again, as before. Drag the line above the Timeline up. There, choose View > Frame Scene Range. Click the diamond at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor.",
         "key": "Shift + D",
         "model": "stretch",
         "mode": "object",
@@ -59000,7 +59000,8 @@
         "object": "Pumpkin",
         "frame": 26,
         "at_most": 0.75,
-        "hint": "At frame 26: Scale Z 0.6, Scale X and Y 1.3. Then press I."
+        "floor": 24,
+        "hint": "At frame 26: Scale Z 0.6, Scale X and Y 1.3, and the same Location Z as at frame 24. Then press I."
       },
       {
         "rule": "loops",
@@ -59025,7 +59026,7 @@
       }
     ],
     "hints": [
-      "Do it in the order of the lesson: first all poses with I, then the copies in the Timeline, and at last the two sharp corners in the Graph Editor.",
+      "Do it in the order of the lesson: the poses at 1, 7, 10 and 17, then the copy at 24, and only then the pose at 26. If not, the pumpkin still hangs in the air there. The two sharp corners in the Graph Editor come last.",
       "For the pumpkin, add a UV sphere. Press S, Z, 0.8 and Enter. Press Ctrl + A and choose Scale. Press Tab for Edit Mode, press A, then G, Z, 0.8 and Enter. Press Tab again. The body moved up, but its origin stayed on the floor. Now the origin is at its bottom.",
       "Press N and open the Item tab. There you can type all numbers. For each pose: Scale X and Y, Scale Z, and at frame 17 Location Z. Hold the mouse over the viewport and press I."
     ],
@@ -62506,7 +62507,7 @@
       },
       {
         "id": "s4",
-        "text": "Press Tab for Edit Mode and 3 for faces. Press Ctrl + Numpad 7 to look from below. Click one face of the underside. Hold Shift and click the other two.",
+        "text": "Press Tab for Edit Mode and 3 for faces. Press Ctrl + Numpad 7 to look from below. The underside is the light area in the middle, and it has three faces. Click one, then hold Shift and click the other two.",
         "key": "Tab, 3, Ctrl + Numpad 7",
         "menu": "View > Viewpoint > Bottom",
         "model": "start",
@@ -62545,7 +62546,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Alt + G. The brazier goes to the center of the world, and it stands exactly on the floor. In Unity, every distance from the center would be in the file too.",
+        "text": "Press Alt + G. The brazier goes to the center of the world, and it stands exactly on the floor. Press the period key on the numpad to see all of it again. In Unity, every distance from the center would be in the file too.",
         "key": "Alt + G",
         "menu": "Object > Clear > Location",
         "model": "ready",
@@ -62962,7 +62963,7 @@
     "hints": [
       "Make the brazier ready first, then save, then export. If a check about the file fails, repair it in Blender and export again with the same name.",
       "If the foot of your brazier is one face with many corners, one click is enough to select the underside.",
-      "The .fbx must lie beside the .blend, because the extension looks only there. Copy it to Unity afterwards."
+      "The .fbx must lie beside the .blend, because the extension looks only there. Copy it to Unity later."
     ],
     "cards": [
       {
@@ -63730,7 +63731,7 @@
       },
       {
         "id": "s5",
-        "text": "Open the panel Armature with its small arrow. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs.",
+        "text": "Open the panel Armature with its small arrow, and turn the mouse wheel to see what is in it. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs.",
         "menu": "Armature > Only Deform Bones",
         "model": "guard",
         "mode": "object",
@@ -63793,7 +63794,7 @@
       },
       {
         "id": "s7",
-        "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file.",
+        "text": "Open the panel Animation, and turn the mouse wheel again. All Actions is ticked, and it must stay so: it puts every clip into the same file.",
         "menu": "Animation > All Actions",
         "model": "guard",
         "mode": "object",
@@ -64159,14 +64160,14 @@
       },
       {
         "rule": "fbx_holds",
-        "label": "The body and the rig are in the file",
+        "label": "The body and the rig are in the file, and no camera or light",
         "file": "fighter.fbx",
         "objects": [
           "Fighter",
           "Rig"
         ],
         "others": true,
-        "hint": "In the panel Include, Object Types must have Armature and Mesh. If Selected Objects is ticked, press A over the viewport before you export. The body is named Fighter and the armature Rig."
+        "hint": "In the panel Include, only Armature and Mesh must be on: click Armature, hold Shift and click Mesh. If Selected Objects is ticked, press A over the viewport before you export. The body is named Fighter and the armature Rig."
       },
       {
         "rule": "fbx_scale",
@@ -65231,11 +65232,11 @@
         "fix": "Has Exit Time is still on for the arrow from Idle to Walk. Click the arrow and turn it off."
       },
       {
-        "problem": "The fighter walks backwards or to the side.",
+        "problem": "The fighter walks backward or to the side.",
         "fix": "Its front is wrong. In Blender, you must see its face with Numpad 1. Turn it there, apply the rotation and export again."
       },
       {
-        "problem": "After the attack the fighter stands still for ever.",
+        "problem": "After the attack the fighter stands still forever.",
         "fix": "The arrow from Attack to Idle is missing. Make it without a condition and with Has Exit Time on."
       }
     ],
@@ -65345,7 +65346,7 @@
       },
       {
         "q": "The feet slide over the floor in Unity. What do you change?",
-        "a": "Speed in the script, until it fits to the steps of the walk clip"
+        "a": "Speed in the script, until it fits the steps of the walk clip"
       }
     ]
   },

@@ -408,11 +408,11 @@
       "fix": "Has Exit Time is still on for the arrow from Idle to Walk. Click the arrow and turn it off."
     },
     {
-      "problem": "The fighter walks backwards or to the side.",
+      "problem": "The fighter walks backward or to the side.",
       "fix": "Its front is wrong. In Blender, you must see its face with Numpad 1. Turn it there, apply the rotation and export again."
     },
     {
-      "problem": "After the attack the fighter stands still for ever.",
+      "problem": "After the attack the fighter stands still forever.",
       "fix": "The arrow from Attack to Idle is missing. Make it without a condition and with Has Exit Time on."
     }
   ],
@@ -517,7 +517,7 @@
     },
     {
       "q": "The feet slide over the floor in Unity. What do you change?",
-      "a": "Speed in the script, until it fits to the steps of the walk clip"
+      "a": "Speed in the script, until it fits the steps of the walk clip"
     }
   ]
 }

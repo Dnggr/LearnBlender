@@ -184,6 +184,19 @@ class AnimationRuleTests(unittest.TestCase):
         key(obj, 7, scale=(1.2, 1.2, 1.2))
         self.check("squash", "At frame 7 it is larger than before, because Scale X and Y are 1.20 and 1.20", object=NAME, frame=7, at_least=1.1)
 
+    def test_squash_on_the_floor(self):
+        """Who makes the pose at 26 before the copy at 24 has it at the height of the top of the jump."""
+        obj = platform()
+        flat = {"object": NAME, "frame": 26, "at_most": 0.75, "floor": 24}
+        for frame, scale in ((24, (0.9, 0.9, 1.25)), (26, (1.3, 1.3, 0.6))):
+            key(obj, frame, scale=scale)
+        self.check("squash", **flat)
+        for frame, height in ((17, 1.5), (24, 0), (26, 1.5)):
+            key(obj, frame, location=(0, 0, height))
+        self.check("squash", "It is 1.50 m above the floor at frame 26", **flat)
+        key(obj, 26, location=(0, 0, 0))
+        self.check("squash", **flat)
+
     def test_squash_of_an_object_with_a_scale_of_its_own(self):
         obj = platform()
         for size in ((1, 1, 0.8), (2, 2, 2), (1, 1, 1.4)):

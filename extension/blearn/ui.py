@@ -248,7 +248,7 @@ def _draw_results(layout, results: list[dict], room: float):
             button.label(text="", icon="BLANK1")
             button.operator(BLEARN_OT_show_me.bl_idname, icon="VIEWZOOM").number = number
             if show_me.last_shown and show_me.last_shown[0] == number:
-                first, *rest = _wrap(show_me.last_shown[1], room)
+                first, *rest = _wrap(show_me.last_shown[1] + ". Press Home to see everything again.", room)
                 column.label(text=first, icon="RESTRICT_SELECT_OFF")
                 for line in rest:
                     column.label(text=line, icon="BLANK1")

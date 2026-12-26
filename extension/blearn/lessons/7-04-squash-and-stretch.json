@@ -14,7 +14,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the slime. Press the period key on the numpad (View > Frame Selected). Then roll the mouse wheel toward you a few times, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
+      "text": "In a new file, delete the gray cube. Load the starter file in the Blearn tab. Click the slime. Press the period key on the numpad (View > Frame Selected). Then turn the mouse wheel back by eight clicks, because it needs room to jump. Set End to 36. At frame 1, press I over the viewport.",
       "key": "I",
       "menu": "Object > Animation > Insert Keyframe",
       "model": "rest",
@@ -25,7 +25,7 @@
     },
     {
       "id": "s2",
-      "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks smaller now, and that is wrong.",
+      "text": "A crouch tells the player that a jump comes. Go to frame 7: click the middle of the number to the left of Start, type 7 and press Enter. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. Its origin is at the bottom, so its feet stay on the floor. But it looks too small now.",
       "key": "S, Z",
       "menu": "Object > Transform > Scale",
       "model": "low",
@@ -69,7 +69,7 @@
     },
     {
       "id": "s6",
-      "text": "On the way down it gets long again. You have this pose already. Drag the line above the Timeline up, until you see the diamonds. Click the one at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor.",
+      "text": "On the way down it gets long again, as before. Drag the line above the Timeline up. There, choose View > Frame Scene Range. Click the diamond at frame 10. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. The slime touches the floor.",
       "key": "Shift + D",
       "model": "stretch",
       "mode": "object",
@@ -387,7 +387,8 @@
       "object": "Pumpkin",
       "frame": 26,
       "at_most": 0.75,
-      "hint": "At frame 26: Scale Z 0.6, Scale X and Y 1.3. Then press I."
+      "floor": 24,
+      "hint": "At frame 26: Scale Z 0.6, Scale X and Y 1.3, and the same Location Z as at frame 24. Then press I."
     },
     {
       "rule": "loops",
@@ -412,7 +413,7 @@
     }
   ],
   "hints": [
-    "Do it in the order of the lesson: first all poses with I, then the copies in the Timeline, and at last the two sharp corners in the Graph Editor.",
+    "Do it in the order of the lesson: the poses at 1, 7, 10 and 17, then the copy at 24, and only then the pose at 26. If not, the pumpkin still hangs in the air there. The two sharp corners in the Graph Editor come last.",
     "For the pumpkin, add a UV sphere. Press S, Z, 0.8 and Enter. Press Ctrl + A and choose Scale. Press Tab for Edit Mode, press A, then G, Z, 0.8 and Enter. Press Tab again. The body moved up, but its origin stayed on the floor. Now the origin is at its bottom.",
     "Press N and open the Item tab. There you can type all numbers. For each pose: Scale X and Y, Scale Z, and at frame 17 Location Z. Hold the mouse over the viewport and press I."
   ],

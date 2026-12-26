@@ -699,3 +699,5 @@ Tested:
 - Lesson 9-03 teaches curves: an iron bracket for a torch, then a rope between two hooks. Lesson 9-04 teaches proportional editing: a hill and a ridge, then the ground of the arena.
 - Lesson 9-01 teaches a modular kit: wall, floor and post on a 2 m grid, put together with snapping. Lesson 9-02 teaches the Boolean modifier: an arched gate, then a tower wall with arrow slits. The page draws an object that shows only its lines, and flat faces that bend inwards.
 - Lesson 9-06 colors a whole kit with one small picture. Lesson 9-07 makes light copies of a rock for far away and a simple shape to bump into, ready for the LOD Group of Unity.
+- Nine lessons of levels 6 to 8 were played a second time. Two checks passed wrong work and no longer do: in 7-04 a pumpkin that is flat in the air, in 8-03 a file that also holds the camera and the light. Several steps now say how far to zoom, because the model left the view.
+- Under Show me, the Blearn tab says that Home shows everything again.

@@ -93,7 +93,7 @@
     },
     {
       "id": "s8",
-      "text": "Click Lower Arm.L. Press R, move the mouse up and click. The elbow bends, and the skin stays in one piece.",
+      "text": "Click Lower Arm.L. Press R, move the mouse in a curve around the elbow and click. The elbow bends, and the skin stays in one piece.",
       "key": "R",
       "menu": "Pose > Transform > Rotate",
       "model": "wave",
@@ -176,7 +176,7 @@
     },
     {
       "id": "s17",
-      "text": "Click Lower Arm.R. Press R, move the mouse up and click. Each bone between the chest and the hand moves the sword.",
+      "text": "Click Lower Arm.R. Press R, move the mouse in a curve around the elbow and click. Each bone between the chest and the hand moves the sword.",
       "key": "R",
       "menu": "Pose > Transform > Rotate",
       "model": "strike",
@@ -417,7 +417,7 @@
   ],
   "hints": [
     "Place the shield before you hang it on the bone. The arm should be in its rest pose for that, so press A and Alt + R in Pose Mode first.",
-    "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
+    "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Press the period key on the numpad to see it. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
     "For the stance in the picture, turn with R, an axis and a number: Spine Z 12, Chest Z 10, Head Z -22. Upper Arm.R Y 45, then Z 35. Lower Arm.R Y 50. Upper Arm.L Y 10, then Z -55. Lower Arm.L Z -60. Upper Leg.L X -28, Lower Leg.L X 32. Upper Leg.R X 16, Lower Leg.R X 14."
   ],
   "cards": [

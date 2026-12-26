@@ -94,7 +94,7 @@
     },
     {
       "id": "s5",
-      "text": "Open the panel Armature with its small arrow. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs.",
+      "text": "Open the panel Armature with its small arrow, and turn the mouse wheel to see what is in it. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs.",
       "menu": "Armature > Only Deform Bones",
       "model": "guard",
       "mode": "object",
@@ -130,7 +130,7 @@
     },
     {
       "id": "s7",
-      "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file.",
+      "text": "Open the panel Animation, and turn the mouse wheel again. All Actions is ticked, and it must stay so: it puts every clip into the same file.",
       "menu": "Animation > All Actions",
       "model": "guard",
       "mode": "object",
@@ -335,11 +335,11 @@
     },
     {
       "rule": "fbx_holds",
-      "label": "The body and the rig are in the file",
+      "label": "The body and the rig are in the file, and no camera or light",
       "file": "fighter.fbx",
       "objects": ["Fighter", "Rig"],
       "others": true,
-      "hint": "In the panel Include, Object Types must have Armature and Mesh. If Selected Objects is ticked, press A over the viewport before you export. The body is named Fighter and the armature Rig."
+      "hint": "In the panel Include, only Armature and Mesh must be on: click Armature, hold Shift and click Mesh. If Selected Objects is ticked, press A over the viewport before you export. The body is named Fighter and the armature Rig."
     },
     {
       "rule": "fbx_scale",

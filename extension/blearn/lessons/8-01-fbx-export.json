@@ -40,7 +40,7 @@
     },
     {
       "id": "s4",
-      "text": "Press Tab for Edit Mode and 3 for faces. Press Ctrl + Numpad 7 to look from below. Click one face of the underside. Hold Shift and click the other two.",
+      "text": "Press Tab for Edit Mode and 3 for faces. Press Ctrl + Numpad 7 to look from below. The underside is the light area in the middle, and it has three faces. Click one, then hold Shift and click the other two.",
       "key": "Tab, 3, Ctrl + Numpad 7",
       "menu": "View > Viewpoint > Bottom",
       "model": "start",
@@ -73,7 +73,7 @@
     },
     {
       "id": "s7",
-      "text": "Press Alt + G. The brazier goes to the center of the world, and it stands exactly on the floor. In Unity, every distance from the center would be in the file too.",
+      "text": "Press Alt + G. The brazier goes to the center of the world, and it stands exactly on the floor. Press the period key on the numpad to see all of it again. In Unity, every distance from the center would be in the file too.",
       "key": "Alt + G",
       "menu": "Object > Clear > Location",
       "model": "ready",
@@ -364,7 +364,7 @@
   "hints": [
     "Make the brazier ready first, then save, then export. If a check about the file fails, repair it in Blender and export again with the same name.",
     "If the foot of your brazier is one face with many corners, one click is enough to select the underside.",
-    "The .fbx must lie beside the .blend, because the extension looks only there. Copy it to Unity afterwards."
+    "The .fbx must lie beside the .blend, because the extension looks only there. Copy it to Unity later."
   ],
   "cards": [
     {
