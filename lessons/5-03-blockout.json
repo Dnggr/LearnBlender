@@ -240,7 +240,22 @@
       "mode": "edit",
       "active": "person",
       "selectMode": "face",
-      "select": ["foot"]
+      "select": ["foot"],
+      "panel": {
+        "tab": "Modifiers",
+        "point": true,
+        "rows": [
+          { "button": "Add Modifier", "point": true },
+          { "header": "Mirror" },
+          { "label": "Axis", "buttons": ["X", "Y", "Z"], "on": ["X"] },
+          { "label": "Bisect", "buttons": ["X", "Y", "Z"], "on": [] },
+          { "label": "Flip", "buttons": ["X", "Y", "Z"], "on": [] },
+          { "more": true },
+          { "name": "Clipping", "tick": false },
+          { "label": "Merge", "tick": true, "number": "0.001 m" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s22",
@@ -250,7 +265,20 @@
       "mode": "edit",
       "active": "person",
       "selectMode": "face",
-      "select": ["foot"]
+      "select": ["foot"],
+      "panel": {
+        "tab": "Modifiers",
+        "rows": [
+          { "header": "Mirror" },
+          { "label": "Axis", "buttons": ["X", "Y", "Z"], "on": ["X"] },
+          { "label": "Bisect", "buttons": ["X", "Y", "Z"], "on": ["X"], "point": "X" },
+          { "label": "Flip", "buttons": ["X", "Y", "Z"], "on": [] },
+          { "more": true },
+          { "name": "Clipping", "tick": false },
+          { "label": "Merge", "tick": true, "number": "0.001 m" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s23",

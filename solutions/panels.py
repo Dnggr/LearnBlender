@@ -414,14 +414,17 @@ def _scripted(tab, open_panels, rows):
         material_slot=obj.material_slots[obj.active_material_index] if obj and obj.material_slots else None,
         mesh=data if obj and obj.type == "MESH" else None,
     )
-    panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES" and getattr(panel, "bl_context", "") == TABS[tab]), key=_place)
+    panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES"), key=_place)
 
     def shows(panel):
         return seen.engine in getattr(panel, "COMPAT_ENGINES", {seen.engine}) and (not hasattr(panel, "poll") or panel.poll(seen))
 
     def add(parent, inside):
         for panel in panels:
-            if getattr(panel, "bl_parent_id", "") != parent or not shows(panel):
+            if getattr(panel, "bl_parent_id", "") != parent:
+                continue
+            # A part of a panel is where its panel is, whatever tab it names itself: Cycles' Aperture says "render" (area.cc).
+            if (not parent and getattr(panel, "bl_context", "") != TABS[tab]) or not shows(panel):
                 continue
             options = getattr(panel, "bl_options", set())
             if "HIDE_HEADER" in options:

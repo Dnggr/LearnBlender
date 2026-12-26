@@ -127,15 +127,18 @@ function Ball({ color }: { color?: string }) {
   return <span aria-hidden className="mx-0.5 size-3 shrink-0 rounded-full" style={{ background: `radial-gradient(circle at 35% 30%, #fff6, transparent 45%), ${color}` }} />;
 }
 
-/** The slots of an object. Blender leaves room for 3, and for 5 when there are more than one. */
+/** The slots of an object. Blender leaves room for 3, and for 5 when there are more than one. A longer list has a scroll bar. */
 function Slots({ row }: { row: PanelRow }) {
   const slots = row.slots ?? [];
-  const room = Math.max(slots.length > 1 ? 5 : 3, slots.length);
+  const room = slots.length > 1 ? 5 : 3;
+  // Slots are added at the end, so the list stands there as long as the chosen one is in sight.
+  const first = Math.max(0, Math.min(Number(row.chosen), slots.length - room));
   return (
     <div className="flex gap-1.5 px-3 py-0.5">
-      <div className="min-w-0 flex-1 rounded-[3px] bg-field p-0.5" style={{ minHeight: room * 20 + 4 }}>
+      <div className="relative min-w-0 flex-1 rounded-[3px] bg-field p-0.5" style={{ height: room * 20 + 4 }}>
+        {slots.length > room && <span aria-hidden className="absolute right-0.5 w-1 rounded-full bg-white/30" style={{ height: `${(room / slots.length) * 100 - 4}%`, top: `${(first / slots.length) * 100 + 2}%` }} />}
         {slots.map((slot, i) => (
-          <div key={i} className={`flex h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20" : ""}`}>
+          <div key={i} className={`${i < first || i >= first + room ? "hidden" : "flex"} h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20" : ""}`}>
             <Ball color={slot.color} />
             {slot.name ? <span className={`truncate px-0.5 ${partRing(row.point === slot.name)}`}>{slot.name}</span> : <span className="sr-only">empty slot</span>}
             {i === row.chosen && <span className="sr-only">, selected</span>}

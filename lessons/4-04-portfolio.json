@@ -20,7 +20,15 @@
       "key": "N",
       "menu": "World tab > Surface > Strength",
       "model": "start",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "World",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Strength", "number": "0.000", "point": true }
+        ]
+      }
     },
     {
       "id": "s2",
@@ -40,12 +48,42 @@
     },
     {
       "id": "s4",
-      "text": "The camera is still selected. In the Data tab, set Focal Length to 85 mm. In the Output tab, set Resolution X to 1080 and Y to 1350. That is a long lens and a tall picture, as in lesson 4-02.",
+      "text": "The camera is still selected. In the Data tab, set Focal Length to 85 mm. That is a long lens, as in lesson 4-02.",
       "menu": "Data tab > Lens > Focal Length",
+      "model": "lens",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera",
+      "panel": {
+        "tab": "Data",
+        "kind": "camera",
+        "rows": [
+          { "header": "Lens" },
+          { "label": "Type", "menu": "Perspective" },
+          { "label": "Focal Length", "number": "85 mm", "point": true },
+          { "label": "Lens Unit", "menu": "Millimeters" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s4b",
+      "text": "In the Output tab, set Resolution X to 1080 and Y to 1350. That is a tall picture. The brazier fits in it, with some air around it.",
+      "menu": "Output tab > Format > Resolution",
       "model": "camera",
       "mode": "object",
       "select": ["camera"],
-      "active": "camera"
+      "active": "camera",
+      "panel": {
+        "tab": "Output",
+        "rows": [
+          { "header": "Format" },
+          { "label": "Resolution X", "number": "1080 px", "point": true },
+          { "label": "Y", "number": "1350 px", "point": true },
+          { "label": "%", "number": "100%" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s5",
@@ -57,6 +95,22 @@
       "render": {
         "file": "fire.webp",
         "label": "A black picture. Only the coals glow, and they light the bowl from inside"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "label": "Render Engine", "menu": "Cycles", "point": true },
+          { "more": true },
+          { "header": "Sampling" },
+          { "header": "Viewport", "inside": true },
+          { "more": true },
+          { "header": "Render", "inside": true },
+          { "more": true },
+          { "label": "Max Samples", "number": "128", "point": true },
+          { "more": true },
+          { "header": "Denoise", "inside": true, "closed": true, "tick": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -71,6 +125,20 @@
       "render": {
         "file": "key.webp",
         "label": "Cold light from the left shows the brazier and the crate"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Temperature", "tick": true, "number": "9000 K", "point": true },
+          { "more": true },
+          { "label": "Power", "number": "50.000", "point": true },
+          { "more": true },
+          { "label": "Size", "number": "1 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -85,6 +153,20 @@
       "render": {
         "file": "fill.webp",
         "label": "The right side of the brazier is not black any more"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Temperature", "tick": true, "number": "4000 K", "point": true },
+          { "more": true },
+          { "label": "Power", "number": "8.000", "point": true },
+          { "more": true },
+          { "label": "Size", "number": "2 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -99,6 +181,20 @@
       "render": {
         "file": "rim.webp",
         "label": "Blue light on the edges of the bowl, the stem and the foot"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Temperature", "tick": true, "number": "9000 K", "point": true },
+          { "more": true },
+          { "label": "Power", "number": "200.000", "point": true },
+          { "more": true },
+          { "label": "Size", "number": "0.5 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -112,6 +208,18 @@
       "render": {
         "file": "blur.webp",
         "label": "The brazier is sharp, and the crate behind it is a little blurry"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "camera",
+        "rows": [
+          { "header": "Depth of Field", "tick": true, "point": true },
+          { "label": "Focus on Object", "object": "Brazier", "point": true },
+          { "more": true },
+          { "header": "Aperture", "inside": true },
+          { "label": "F-Stop", "number": "2.0", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -123,6 +231,18 @@
       "render": {
         "file": "final.webp",
         "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Color Management" },
+          { "label": "Display", "menu": "sRGB" },
+          { "label": "View", "menu": "AgX" },
+          { "label": "Look", "menu": "Medium High Contrast", "point": true },
+          { "label": "Exposure", "number": "0.000" },
+          { "label": "Gamma", "number": "1.000" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -135,6 +255,16 @@
       "render": {
         "file": "final.webp",
         "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+      },
+      "panel": {
+        "tab": "Output",
+        "rows": [
+          { "header": "Format" },
+          { "label": "Resolution X", "number": "1080 px" },
+          { "label": "Y", "number": "1350 px" },
+          { "label": "%", "number": "50%", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -147,6 +277,16 @@
       "render": {
         "file": "final.webp",
         "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+      },
+      "panel": {
+        "tab": "Output",
+        "rows": [
+          { "header": "Format" },
+          { "label": "Resolution X", "number": "1080 px" },
+          { "label": "Y", "number": "1350 px" },
+          { "label": "%", "number": "100%", "point": true },
+          { "more": true }
+        ]
       }
     }
   ],
@@ -155,7 +295,7 @@
       "id": "coals",
       "label": "Coals",
       "at": [-0.1199, 0.0256, 1.1409],
-      "models": ["start", "aimed", "camera", "key", "fill", "lit"],
+      "models": ["start", "aimed", "lens", "camera", "key", "fill", "lit"],
       "faces": ["embers"],
       "how": "The coals are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
       "menu": "Material tab > Emission",
@@ -165,7 +305,7 @@
       "id": "camera",
       "label": "Camera",
       "at": [2.3427, -4.0471, 2.2927],
-      "models": ["aimed", "camera", "key", "fill", "lit"],
+      "models": ["aimed", "lens", "camera", "key", "fill", "lit"],
       "faces": ["camera"],
       "make": [
         {
@@ -253,7 +393,7 @@
       "id": "crate",
       "label": "Crate",
       "at": [-0.931, 0.8375, 0.75],
-      "models": ["start", "aimed", "camera", "key", "fill", "lit"],
+      "models": ["start", "aimed", "lens", "camera", "key", "fill", "lit"],
       "faces": ["crate"],
       "how": "One simple thing behind the subject tells a small story: somebody uses this place. It stays dark and blurry, so it does not become the subject."
     }

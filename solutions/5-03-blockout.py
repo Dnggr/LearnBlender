@@ -237,7 +237,9 @@ def follow(lesson):
     mirror.use_bisect_axis[0] = False
     # Bisect cuts the head and the chest in two along the middle. That changes no outline, so the page draws them whole,
     # and here the modifier is compared without it.
-    for number in range(22, 30):
+    replay.step(22, doubled=True, shown=bisect)
+    mirror.use_bisect_axis[0] = False
+    for number in range(23, 30):
         replay.step(number, doubled=True)
     replay.step(30, lambda: bpy.ops.mesh.select_all(action="DESELECT"), doubled=True)
     bisect()

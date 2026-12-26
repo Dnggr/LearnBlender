@@ -251,9 +251,12 @@ def prove_steps(lesson):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=typed(27, r"Radius to ([\d.]*\d)"), location=where)
 
     def dark():
-        bpy.context.object.data.materials.append(bpy.data.materials.new("Eye"))
+        material = bpy.data.materials.new("Eye")
+        bpy.context.object.data.materials.append(material)
         if f"type {BLACK[1:]} at Hex" not in replay.steps["s28"]["text"]:
             common.fail(f"the eyes on the page are {BLACK}, and step 28 types something else")
+        inputs = material.node_tree.nodes["Principled BSDF"].inputs
+        inputs["Base Color"].default_value, inputs["Roughness"].default_value = common.linear_of(BLACK), typed(28, r"Roughness to ([\d.]*\d)")
 
     def copied():
         if bpy.context.object.data.materials[0].name != "Eye":

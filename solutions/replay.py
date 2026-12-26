@@ -96,8 +96,10 @@ class Replay:
         self.steps = {step["id"]: step for step in lesson["steps"]}
         self.build, self.leave, self.then, self.seen, self.rows = build, set(leave), then, [], 0
 
-    def step(self, number: int, before=None, after=None, doubled=False, inset=None):
+    def step(self, number: int | str, before=None, after=None, doubled=False, inset=None, shown=None):
         """Runs `before`, the typed keys of the text and `after`, and then compares the shape and the selection.
+
+        `shown` runs after that and before the panel is compared, for a setting that the picture of the model leaves out.
 
         `doubled` is for a moment in which two faces lie in one place and look like one.
         `inset` are the settings of Inset that the text names.
@@ -120,6 +122,8 @@ class Replay:
             self.then(step)
         if self.build:
             self.compare(step, doubled)
+            if shown:
+                shown()
             self.rows += 0 if early else panels.assert_panel(step, step["id"])
         self.seen.append(number)
         return self

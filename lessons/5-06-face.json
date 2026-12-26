@@ -289,7 +289,19 @@
       "mode": "object",
       "active": "eye_first",
       "select": ["eye_first"],
-      "view": "front"
+      "view": "front",
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#16181D", "point": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.200", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s29",

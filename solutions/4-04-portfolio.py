@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "4-04-portfolio"
@@ -131,12 +132,12 @@ def scene(lamps=(), blur=False, look=False, camera=True, engine="CYCLES"):
     bpy.context.view_layer.update()
 
 
-def camera_added():
-    """The camera at its place, still with the lens and the size of picture that a new file has."""
+def camera_added(lens=NEW_LENS):
+    """The camera at its place, still with the size of picture that a new file has, and at first with its lens."""
     scene(camera=False)
     now = bpy.context.scene
     now.render.resolution_x, now.render.resolution_y = NEW_SIZE
-    studio.add_camera(PLACE, TURN, NEW_LENS)
+    studio.add_camera(PLACE, TURN, lens)
     bpy.context.view_layer.update()
 
 
@@ -164,6 +165,7 @@ def own():
 STAGES = {
     "start": lambda: scene(camera=False),
     "aimed": camera_added,
+    "lens": lambda: camera_added(LENS),
     "camera": scene,
     "key": lambda: scene(["Key"]),
     "fill": lambda: scene(["Key", "Fill"]),
@@ -260,6 +262,38 @@ def prove_checks(lesson):
     return proofs
 
 
+def prove_panels(lesson) -> str:
+    """The Properties editor in the steps is what Blender has after them, with the camera or the lamp of the step clicked."""
+
+    def clicked(name, make):
+        def build():
+            make()
+            facts.click(bpy.data.objects[name])
+
+        return build
+
+    def quick_test():
+        finished()
+        bpy.context.scene.render.resolution_percentage = 50
+
+    return panels.assert_panels(
+        lesson,
+        {
+            "s1": STAGES["start"],
+            "s4": clicked("Camera", STAGES["lens"]),
+            "s4b": clicked("Camera", STAGES["camera"]),
+            "s5": scene,
+            "s6": clicked("Key", STAGES["key"]),
+            "s7": clicked("Fill", STAGES["fill"]),
+            "s8": clicked("Rim", STAGES["lit"]),
+            "s9": clicked("Camera", lambda: scene(LAMPS, blur=True)),
+            "s10": finished,
+            "s11": quick_test,
+            "s12": finished,
+        },
+    )
+
+
 def prove_facts():
     code = (facts.SCRIPTS / "startup/bl_ui/properties_render.py").read_text()
     output = (facts.SCRIPTS / "startup/bl_ui/properties_output.py").read_text()
@@ -291,7 +325,7 @@ if __name__ == "__main__":
             extra={"crate": "Crate"},
             slots={"embers": 1},
         ),
-        lambda lesson: [assert_text(lesson), *prove_checks(lesson), *prove_facts()],
+        lambda lesson: [assert_text(lesson), prove_panels(lesson), *prove_checks(lesson), *prove_facts()],
         RENDERS,
         limits=(200_000, 110_000),
     )

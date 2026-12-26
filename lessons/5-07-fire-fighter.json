@@ -381,7 +381,22 @@
       "model": "red",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
+      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"],
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "rows": [
+          { "slots": [{ "name": "Shirt", "color": "#8C2A1E" }], "chosen": 0, "point": "Shirt" },
+          { "material": "Shirt" },
+          { "more": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#8C2A1E", "point": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.800", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s36",
@@ -390,7 +405,17 @@
       "model": "red",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"]
+      "select": ["sole", "toes", "fist", "top", "eye", "shirt", "thigh", "shin", "boots", "sleeve", "forearm", "gloves", "neck", "face", "hair", "flame"],
+      "panel": {
+        "tab": "Material",
+        "before": true,
+        "rows": [
+          { "slots": [{ "name": "Shirt", "color": "#8C2A1E" }], "chosen": 0, "point": "plus" },
+          { "material": "Shirt" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [] },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s37",
@@ -400,16 +425,64 @@
       "model": "dressed",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["eye"]
+      "select": ["eye"],
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Shirt", "color": "#8C2A1E" }, { "name": "Trousers", "color": "#2F3440" }, { "name": "Leather", "color": "#4A2A1E" }, { "name": "Skin", "color": "#C98A63" }, { "name": "Fire", "color": "#F0641E" }, { "name": "Eyes", "color": "#FFD24A" }], "chosen": 5 },
+          { "material": "Eyes" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [], "point": "Assign" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s38",
-      "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2. Do the same for the slot Eyes, with FFD24A.",
+      "text": "Fire and eyes glow. Click the slot Fire and open Emission. Click the field of Color, type F0641E at Hex and press Enter. A new material glows white, so this color is needed too. Set Strength to 1.2.",
       "menu": "Material tab > Emission",
       "model": "dressed",
       "mode": "edit",
       "selectMode": "face",
-      "select": ["eye"]
+      "select": ["eye"],
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Shirt", "color": "#8C2A1E" }, { "name": "Trousers", "color": "#2F3440" }, { "name": "Leather", "color": "#4A2A1E" }, { "name": "Skin", "color": "#C98A63" }, { "name": "Fire", "color": "#F0641E" }, { "name": "Eyes", "color": "#FFD24A" }], "chosen": 4, "point": "Fire" },
+          { "material": "Fire" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [] },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "header": "Emission", "inside": true },
+          { "label": "Color", "color": "#F0641E", "point": true },
+          { "label": "Strength", "number": "1.200", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s38b",
+      "text": "Do the same for the eyes. Click the slot Eyes and open Emission. Click the field of Color, type FFD24A at Hex and press Enter. Set Strength to 1.2.",
+      "menu": "Material tab > Emission",
+      "model": "dressed",
+      "mode": "edit",
+      "selectMode": "face",
+      "select": ["eye"],
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Shirt", "color": "#8C2A1E" }, { "name": "Trousers", "color": "#2F3440" }, { "name": "Leather", "color": "#4A2A1E" }, { "name": "Skin", "color": "#C98A63" }, { "name": "Fire", "color": "#F0641E" }, { "name": "Eyes", "color": "#FFD24A" }], "chosen": 5, "point": "Eyes" },
+          { "material": "Eyes" },
+          { "buttons": ["Assign", "Select", "Deselect"], "on": [] },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "header": "Emission", "inside": true },
+          { "label": "Color", "color": "#FFD24A", "point": true },
+          { "label": "Strength", "number": "1.200", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s39",
