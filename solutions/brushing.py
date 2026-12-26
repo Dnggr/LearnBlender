@@ -18,6 +18,8 @@ VIEWS = {
     "right": ((0, 1, 0), (0, 0, 1), (1, 0, 0)),
     "left": ((0, -1, 0), (0, 0, 1), (-1, 0, 0)),
     "top": ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+    # From the front, without Occlude, Backface Culling and Normal Falloff: right through the model.
+    "through": ((1, 0, 0), (0, 0, 1), (0, -1, 0)),
 }
 # Strength of Paint Soft in the lesson. Paint Hard has 1.
 STRENGTH = 0.7
@@ -28,10 +30,11 @@ FINE = 0.002
 
 
 class Brush(Canvas):
-    """A canvas that takes strokes. `color` is the color of the new picture."""
+    """A canvas that takes strokes. `color` is the color of the new picture, `falloff` the tick Normal Falloff."""
 
-    def __init__(self, obj, size: int, color: str):
+    def __init__(self, obj, size: int, color: str, falloff=True):
         super().__init__(obj, size, color)
+        self.normal_falloff = falloff
         self.on = np.flatnonzero(self.face.ravel() >= 0)
         self.at = self.place.reshape(-1, 3)[self.on]
         self.of = self.face.ravel()[self.on]
@@ -90,6 +93,8 @@ class Brush(Canvas):
         """Where each point lies on the screen, and how much of a brush reaches it from there."""
         right, up, eye = (np.array(axis, dtype=float) for axis in VIEWS[view])
         flat, depth = np.stack([self.at @ right, self.at @ up], axis=1), self.at @ eye
+        if view == "through":
+            return flat, np.ones(len(flat))
         mesh = self.obj.data
         corners = np.array([vertex.co[:] for vertex in mesh.vertices])
         screen, near = np.stack([corners @ right, corners @ up], axis=1), corners @ eye
@@ -117,7 +122,8 @@ class Brush(Canvas):
         # A steep face changes its depth within one point of the screen.
         slack = 0.004 + FINE * np.sqrt(np.clip(1 - facing**2, 0, 1)) / np.maximum(facing, 0.05)
         shown = depth >= front[row, column] - slack
-        return flat, np.where(shown, np.clip((facing - EDGE) / (STEEP - EDGE), 0, 1), 0)
+        reached = np.clip((facing - EDGE) / (STEEP - EDGE), 0, 1) if self.normal_falloff else facing > 0
+        return flat, np.where(shown, reached, 0)
 
 
 def _falloff(far, soft: bool):

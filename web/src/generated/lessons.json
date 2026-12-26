@@ -80376,7 +80376,7 @@
     "order": 4,
     "title": "Paint a whole fighter",
     "manual": "https://docs.blender.org/manual/en/5.2/sculpt_paint/texture_paint/tool_settings/mask.html",
-    "why": "A fighter with six plain colors looks like a toy from a box. A few painted tones make him a character: darker under the arms, lighter on the shoulders, a belt, a sign on the chest. You need no talent for drawing. You need three tones of each color and an order to put them on.",
+    "why": "A fighter with six plain colors looks like a toy from a box. A few painted tones make it a character: darker under the arms, lighter on the shoulders, a belt, a sign on the chest. You need no talent for drawing. You need three tones of each color and an order to put them on.",
     "goal": {
       "model": "done",
       "caption": "One picture for the whole fighter: a flat color for each part, one darker and one lighter tone, a few sharp lines and a simple face.",
@@ -80388,7 +80388,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, click the gray cube and press Delete. It would stand in the way. The picture here already shows the fighter. You load him in step 2.",
+        "text": "In a new file, click the gray cube and press Delete. It would stand in the way. The picture here already shows the fighter. You load it in step 2.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "bare",
@@ -80396,7 +80396,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. This is the fighter with the finished map of lesson 10-03. He still has six materials with plain colors.",
+        "text": "Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. This is the fighter with the finished map of lesson 10-03. It still has six materials with plain colors.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "bare",
@@ -80404,14 +80404,14 @@
       },
       {
         "id": "s3",
-        "text": "Click the fighter. Then click Texture Paint in the row of names at the very top of the window. You paint on him in the right half. He is pink there, because there is no picture yet. Need more about this window? Lesson 3-05.",
+        "text": "Click the fighter. Then click Texture Paint in the row of names at the very top of the window. You paint on it in the right half. It is pink there, because there is no picture yet. Need more about this window? Lesson 3-05.",
         "menu": "Texture Paint, in the row at the top of the window",
         "model": "bare",
         "mode": "paint"
       },
       {
         "id": "s4",
-        "text": "Click Texture Slots in the bar at the top of the right half. Beside Mode, choose Single Image. Now one picture covers all of him, whatever material a face has. Then press New.",
+        "text": "Click Texture Slots in the bar at the top of the right half. Beside Mode, choose Single Image. Now one picture covers all of it, whatever material a face has. Then press New.",
         "menu": "Texture Slots > Mode > Single Image",
         "model": "bare",
         "mode": "paint"
@@ -80425,7 +80425,7 @@
       },
       {
         "id": "s6",
-        "text": "All of him has the red of his shirt now. Save him before you paint.\n- Press Ctrl + S, make a new folder, go into it, type fighter and save.\n- In the left half, choose Image > Save As. In the same folder, press Save As Image.\nThe two files stay together when you copy the folder.",
+        "text": "The whole fighter has the red of its shirt now. Save it before you paint.\n- Press Ctrl + S, make a new folder, go into it, type fighter and save.\n- In the left half, choose Image > Save As. In the same folder, press Save As Image.\nThe two files stay together when you copy the folder.",
         "key": "Ctrl + S",
         "menu": "File > Save, then Image > Save As in the left half",
         "model": "red",
@@ -80433,14 +80433,14 @@
       },
       {
         "id": "s7",
-        "text": "Make room. Put the mouse on the line between the two halves and drag it far to the left. Then click the small arrow at the right end of the top bar, beside the four balls, and choose Flat under Lighting. Now you see your colors as they are, without shadows.",
+        "text": "Make room. Put the mouse on the line between the two halves and drag it far to the left. Click the small arrow at the right end of the top bar, beside the four balls, and choose Flat under Lighting. Now you see your colors as they are, without shadows. Press Esc to close the panel.",
         "menu": "Viewport Shading > Lighting > Flat",
         "model": "red",
         "mode": "paint"
       },
       {
         "id": "s8",
-        "text": "Bring him close. With the mouse over him, press Tab for Edit Mode and 3 for face select. Press A, then the period key on the numpad, then Numpad 1. At the end press Alt + A, so nothing is selected. No numpad? Choose View > Frame Selected and View > Viewpoint > Front.",
+        "text": "Bring the fighter close. With the mouse over it, press Tab for Edit Mode and 3 for face select. Press A, then the period key on the numpad, then Numpad 1. At the end press Alt + A, so nothing is selected. No numpad? Choose View > Frame Selected and View > Viewpoint > Front.",
         "key": "Tab, 3",
         "menu": "View > Frame Selected",
         "model": "red",
@@ -80513,7 +80513,7 @@
       },
       {
         "id": "s10",
-        "text": "Put the mouse over him and press Tab to go back. Press 1 on the number row, not on the numpad. This is the paint mask: only the trousers take paint now, and the rest looks pale.",
+        "text": "Put the mouse over the fighter and press Tab to go back. Press 1 on the number row, not on the numpad. This is the paint mask: only the trousers take paint now, and the rest looks pale.",
         "key": "1",
         "menu": "Paint Mask, in the top bar",
         "model": "red",
@@ -80539,7 +80539,7 @@
       },
       {
         "id": "s13",
-        "text": "Select Shirt in the same way and go back with Tab. In the second bar, click X beside the small butterfly at the right end. Each stroke is on both his sides now. Click Paint Soft in the row of brushes at the bottom: rest the mouse on it to see its name. Set Strength to 0.7.",
+        "text": "Select Shirt in the same way and go back with Tab. In the second bar, click X beside the small butterfly at the right end. Each stroke is on both sides of the body now. Click Paint Soft in the row of brushes at the bottom: rest the mouse on it to see its name. Set Strength to 0.7.",
         "menu": "Brushes at the bottom > Paint Soft",
         "model": "base",
         "mode": "paint",
@@ -80547,7 +80547,15 @@
       },
       {
         "id": "s14",
-        "text": "Set the color to 5C1518 and press F. Make the circle a little wider than his arm and click. Hold the left mouse button and draw one stroke:\n- along the lower side of the sleeve to the armpit,\n- down the side of the body,\n- along the lower edge to the middle.\nThat is where little light comes.",
+        "text": "Now let the paint go right through the fighter. Then each stroke reaches the front, the back and the sides at once.\n- In the second bar, click Falloff, untick Normal Falloff and press Esc.\n- At the right edge of the window, click the top icon, Tool. Scroll down, open Options and untick Occlude and Backface Culling.",
+        "menu": "Tool tab > Options",
+        "model": "base",
+        "mode": "paint",
+        "view": "front"
+      },
+      {
+        "id": "s15",
+        "text": "Set the color to 5C1518 and press F. Make the circle a little wider than the arm and click. Hold the left mouse button and draw one stroke:\n- along the lower side of the sleeve to the armpit,\n- down the side of the body,\n- along the lower edge to the middle.\nThat is where little light comes.",
         "key": "F",
         "menu": "Drag",
         "model": "shirt_dark",
@@ -80558,7 +80566,7 @@
         "view": "front"
       },
       {
-        "id": "s15",
+        "id": "s16",
         "text": "Set the color to DB5E38 and make the brush a little smaller. Draw from the middle of the chest, just under the neck, over the shoulder and down the upper side of the sleeve. Light falls from above, so everything that looks up is lighter.",
         "key": "Drag",
         "model": "shirt_light",
@@ -80569,28 +80577,16 @@
         "view": "front"
       },
       {
-        "id": "s16",
-        "text": "Take the dark red again. Make the brush very small, as thin as his mouth would be. Draw two short, bent lines on each side: one from the armpit inward, one at the waist. These are folds. Two are enough.",
+        "id": "s17",
+        "text": "Take the dark red again. Make the brush very small, as thin as a mouth would be. Draw two short, bent lines on each side: one from the armpit inward, one at the waist. These are folds. Two are enough. Hold the middle mouse button and turn the fighter: the back has it all too.",
         "key": "Drag",
         "model": "shirt_folds",
-        "mode": "paint",
-        "closeup": [
-          "shirt"
-        ],
-        "view": "front"
-      },
-      {
-        "id": "s17",
-        "text": "Press Ctrl + Numpad 1 to see his back, and paint the same tones and folds there. Then press Numpad 3 and pull a wide dark stroke up the side, under the arm. No numpad? View > Viewpoint > Back and Right.",
-        "key": "Ctrl + Numpad 1",
-        "menu": "View > Viewpoint > Back",
-        "model": "shirt_back",
         "mode": "paint",
         "turn": 150
       },
       {
         "id": "s18",
-        "text": "Press Numpad 1 and select Trousers in the same way. Set the color to 1B2338 and paint with a brush nearly as wide as a leg: the inner side of the leg, the top under the shirt and the end above the boot. Do the back too.",
+        "text": "Press Numpad 1. Click the Material icon again, scroll up and select Trousers in the same way. Set the color to 1B2338 and paint with a brush nearly as wide as a leg: the inner side of the leg, the top under the shirt and the end above the boot.",
         "key": "Numpad 1",
         "menu": "View > Viewpoint > Front",
         "model": "trousers_dark",
@@ -80602,7 +80598,7 @@
       },
       {
         "id": "s19",
-        "text": "Set the color to 5F7497 and make the brush half as wide as a leg. Paint one stroke on the thigh and one on the shin, not on the knee. Then take 1B2338 and a very small brush: two bent folds at the knee, one above the boot. Do the back too.",
+        "text": "Set the color to 5F7497 and make the brush half as wide as a leg. Paint one stroke on the thigh and one on the shin, not on the knee. Then take 1B2338 and a very small brush: two bent folds at the knee, one above the boot.",
         "key": "Drag",
         "model": "trousers_done",
         "mode": "paint",
@@ -80613,7 +80609,7 @@
       },
       {
         "id": "s20",
-        "text": "The belt needs a straight, sharp line. Select Shirt again and click the brush Paint Hard. Press Alt + E and choose Line. Set the color to 2E1A13 and drag straight across him, a little above the lower edge. Do the same from the side and from the back.",
+        "text": "The belt needs a straight, sharp line. Select Shirt and click the brush Paint Hard. With the mouse over the fighter, press Alt + E and choose Line.\n- With 2E1A13 drag straight across the body, a little above the lower edge.\n- With F2B53C and a very small brush, drag along the edges of shirt and sleeve.",
         "key": "Alt + E",
         "menu": "Stroke > Stroke Method > Line",
         "model": "belt",
@@ -80625,18 +80621,7 @@
       },
       {
         "id": "s21",
-        "text": "Set the color to F2B53C for the gold.\n- A thin line along the edge of shirt and sleeve, on all sides.\n- Click the belt for the buckle, then smaller in 2E1A13 for its hole.\n- On the chest a drop: from the tip down and out, then in. Fill it. A short A33324 line goes in it.",
-        "key": "Drag",
-        "model": "gold",
-        "mode": "paint",
-        "closeup": [
-          "shirt"
-        ],
-        "view": "front"
-      },
-      {
-        "id": "s22",
-        "text": "Select Skin. Take Paint Soft and set the color to 9A5A3C for the lower side of the arm. Then take Paint Hard and E8DAB8 and draw three short lines across the arm above the glove. They look like wrapped cloth. Do the back too.",
+        "text": "Select Skin. Take Paint Soft and set the color to 9A5A3C for the lower side of the arm. Then take Paint Hard and E8DAB8 and draw three short lines across the arm above the glove. They look like wrapped cloth.",
         "key": "Drag",
         "model": "arms",
         "mode": "paint",
@@ -80647,23 +80632,35 @@
         "view": "front"
       },
       {
-        "id": "s23",
-        "text": "Select Leather.\n- Paint Hard with 2E1A13 for the soles: a line along the bottom of the boots.\n- Paint Soft with B4763F in a small size: along the top edge and over the toes of the boots, along the cuff and over the knuckles of the gloves.\nLeather gets light where it rubs. Do the side and the back too.",
+        "id": "s22",
+        "text": "Select Leather.\n- Paint Hard with 2E1A13 for the soles: a line along the bottom of the boots.\n- Paint Soft with B4763F in a small size: along the top edge and over the toes of the boots, along the cuff and over the knuckles of the gloves.\nLeather gets light where it rubs.",
         "key": "Drag",
-        "model": "body",
+        "model": "leather",
         "mode": "paint",
         "view": "front"
       },
       {
+        "id": "s23",
+        "text": "The sign belongs only on the front. Select Shirt, then tick Occlude and Backface Culling again in the Tool tab. Take F2B53C and Paint Hard.\n- On the chest a drop: from the tip down and out, then in. Fill it.\n- Click the belt for the buckle, then smaller in 2E1A13 for its hole.",
+        "key": "Drag",
+        "menu": "Tool tab > Options",
+        "model": "body",
+        "mode": "paint",
+        "closeup": [
+          "shirt"
+        ],
+        "view": "front"
+      },
+      {
         "id": "s24",
-        "text": "Now one material is enough. Below the + beside the list of materials, press the minus until one is left. Double-click its name below the list and type Fighter. Click the yellow dot beside Base Color and choose Image Texture. Click the picture icon left of New and choose Fighter paint.",
+        "text": "Now one material is enough. In the Material tab, press the minus beside the list of materials until one is left. Click its name below the list, type Fighter and press Enter. Click the yellow dot beside Base Color and choose Image Texture. Click the picture icon left of New and choose Fighter paint.",
         "menu": "Material tab > Base Color > Image Texture",
         "model": "body",
         "mode": "paint"
       },
       {
         "id": "s25",
-        "text": "Press 1 on the number row to switch the mask off. Press Z and choose Material Preview, to see him in light. Then press Ctrl + S. Blender tells you that images are not saved with the file. Leave the tick at Save 1 modified image(s) and press Save. Now both files are saved. Go on to Your turn.",
+        "text": "Press 1 on the number row to switch the mask off. Press Z and choose Material Preview, to see the fighter in light. Then press Ctrl + S. Blender tells you that images are not saved with the file. Leave the tick at Save 1 modified image(s) and press Save. Now both files are saved. Go on to Your turn.",
         "key": "Z",
         "menu": "Viewport Shading > Material Preview",
         "model": "body",
@@ -80781,8 +80778,8 @@
         ],
         "models": [
           "shirt_folds",
-          "shirt_back",
           "trousers_dark",
+          "leather",
           "body",
           "done"
         ],
@@ -80825,7 +80822,7 @@
           }
         ],
         "how": "Real light changes all the time, so why paint it? These tones are soft and lie where light almost never comes, under the arms and at the lower edge. So they fit in every arena. Paint no hard shadow to one side.",
-        "step": "s14"
+        "step": "s15"
       },
       {
         "id": "trousers",
@@ -80855,6 +80852,7 @@
         "models": [
           "trousers_done",
           "belt",
+          "leather",
           "body",
           "done"
         ],
@@ -80867,7 +80865,7 @@
             "keys": [
               "Tab"
             ],
-            "model": "shirt_back",
+            "model": "shirt_folds",
             "mode": "paint",
             "view": "front"
           },
@@ -80911,8 +80909,9 @@
           ]
         ],
         "models": [
-          "gold",
+          "belt",
           "arms",
+          "leather",
           "body",
           "done"
         ],
@@ -80930,23 +80929,22 @@
             "view": "front"
           },
           {
-            "text": "Drag straight across him in dark brown.",
+            "text": "Drag straight across the body in dark brown, then along the edges in gold.",
             "keys": [
               "Drag"
             ],
             "model": "belt"
           },
           {
-            "text": "Gold for the edge and the buckle. One click makes a round dot.",
+            "text": "Gold for the buckle. One click makes a round dot.",
             "keys": [
-              "Drag",
               "Click"
             ],
-            "model": "gold",
+            "model": "body",
             "main": true
           }
         ],
-        "how": "There is no belt in the mesh. It is three lines and two clicks. On a small screen a painted belt looks like a real one and costs no triangle. It also parts the shirt from the trousers, so the body gets a clear middle.",
+        "how": "There is no belt in the mesh. It is one line and two clicks. On a small screen a painted belt looks like a real one and costs no triangle. It also parts the shirt from the trousers, so the body gets a clear middle.",
         "step": "s20"
       },
       {
@@ -80975,16 +80973,14 @@
           ]
         ],
         "models": [
-          "gold",
-          "arms",
           "body",
           "done"
         ],
         "faces": [
           "shirt"
         ],
-        "how": "Give a fighter one sign that players remember. It is the lightest and strongest color on his chest, so the eye goes there first. That works because the shirt round it is calm. Two such signs would fight each other.",
-        "step": "s21"
+        "how": "Give a fighter one sign that players remember. It is the lightest and strongest color on its chest, so the eye goes there first. That works because the shirt round it is calm. Two such signs would fight each other.",
+        "step": "s23"
       },
       {
         "id": "wrap",
@@ -81013,14 +81009,15 @@
         ],
         "models": [
           "arms",
+          "leather",
           "body",
           "done"
         ],
         "faces": [
           "skin"
         ],
-        "how": "Three light lines tell a story: this man trains. They also make the arm easy to follow when he hits. Put your strongest contrast on the parts that move in a fight, the arms and the feet.",
-        "step": "s22"
+        "how": "Three light lines tell a story: this fighter trains. They also make the arm easy to follow when it hits. Put your strongest contrast on the parts that move in a fight, the arms and the feet.",
+        "step": "s21"
       },
       {
         "id": "boot",
@@ -81048,6 +81045,7 @@
           ]
         ],
         "models": [
+          "leather",
           "body",
           "done"
         ],
@@ -81073,12 +81071,12 @@
             "keys": [
               "Drag"
             ],
-            "model": "body",
+            "model": "leather",
             "main": true
           }
         ],
-        "how": "Edges rub on everything, so they lose their dark color first. A light line on an edge makes it easy to see even on a low-poly model. The dark sole puts him on the ground.",
-        "step": "s23"
+        "how": "Edges rub on everything, so they lose their dark color first. A light line on an edge makes it easy to see even on a low-poly model. The dark sole puts the fighter on the ground.",
+        "step": "s22"
       },
       {
         "id": "face",
@@ -81108,13 +81106,13 @@
           "skin",
           "eyes"
         ],
-        "how": "With X on, three strokes make a face: a pupil, a brow and the mouth. The brows do most of it. When they fall toward the nose, he looks angry. Raise them, and he looks afraid. Try it, one Ctrl + Z brings the old ones back.",
+        "how": "With X on, three strokes make a face: a pupil, a brow and the mouth. The brows do most of it. When they fall toward the nose, it looks angry. Raise them, and it looks afraid. Try it, one Ctrl + Z brings the old ones back.",
         "step": "s25"
       }
     ],
     "mistakes": [
       {
-        "problem": "No paint appears on him.",
+        "problem": "No paint appears on the fighter.",
         "fix": "The paint mask is on, and the part under your mouse is not selected. Pale parts take no paint. Select the part in Edit Mode, or press 1 on the number row to switch the mask off."
       },
       {
@@ -81126,19 +81124,23 @@
         "fix": "X is off. Click X beside the butterfly at the right end of the second bar. You can't see it when the left half is wide: drag the line between the halves to the left."
       },
       {
-        "problem": "In Material Preview he has one flat color.",
-        "fix": "The picture is not in his material yet. In the Material tab, click the yellow dot beside Base Color, choose Image Texture and pick Fighter paint with the picture icon."
+        "problem": "A stroke stays on the front, or the sign is on the back too.",
+        "fix": "Press Ctrl + Z and look at Occlude and Backface Culling in the Tool tab under Options. Without the ticks, paint goes right through. With them, it stays where you see it. Step 14 has the way."
+      },
+      {
+        "problem": "In Material Preview the fighter has one flat color.",
+        "fix": "The picture is not in its material yet. In the Material tab, click the yellow dot beside Base Color, choose Image Texture and pick Fighter paint with the picture icon."
       },
       {
         "problem": "After Show me I can't paint.",
-        "fix": "Show me goes to Edit Mode to select the place. In the bar above him, click Edit Mode and choose Texture Paint."
+        "fix": "Show me goes to Edit Mode to select the place. Press Ctrl + Z twice. Or, in the bar above the fighter, click Edit Mode and choose Texture Paint."
       },
       {
         "problem": "The next day the paint is gone.",
         "fix": "Only the Blender file was saved. Press Ctrl + S after each part, and leave the tick at Save 1 modified image(s) in the small window."
       }
     ],
-    "exercise": "Now paint his head, without step-by-step help. Go on in the same file, in Texture Paint. The mask stays off, and X stays on.\n- The face: dark pupils, brows and a mouth. A little shade under the chin is good too.\n- The hair: strokes in a darker and in a lighter tone, so that it looks like fire.\n- Save the file with the picture.\nYou can choose other colors, even for the whole fighter. Each part needs tones that you can tell apart.",
+    "exercise": "Now paint its head, without step-by-step help. Go on in the same file, in Texture Paint. The mask stays off, and X stays on.\n- The face: dark pupils, brows and a mouth. A little shade under the chin is good too.\n- The hair: strokes in a darker and in a lighter tone, so that it looks like fire.\n- Save the file with the picture.\nYou can choose other colors, even for the whole fighter. Each part needs tones that you can tell apart.",
     "exerciseModel": "done",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -81148,7 +81150,7 @@
         "label": "An object named Fighter exists",
         "name": "Fighter",
         "mesh": true,
-        "hint": "In Object Mode, click your fighter, press F2, type Fighter with a capital F and press Enter. If he is gone, load the starter file again."
+        "hint": "In Object Mode, click your fighter, press F2, type Fighter with a capital F and press Enter. If it is gone, load the starter file again."
       },
       {
         "rule": "corners_in_place",
@@ -81355,21 +81357,21 @@
       },
       {
         "rule": "one_painted_material",
-        "label": "One material with a picture covers all of him",
+        "label": "One material with a picture covers all of it",
         "name": "Fighter",
         "hint": "Go to the Material tab and press the minus beside the list until one material is left. Click the yellow dot beside Base Color, choose Image Texture and pick Fighter paint with the picture icon left of New."
       },
       {
         "rule": "uv_inside",
-        "label": "He still has his map",
+        "label": "It still has its map",
         "name": "Fighter",
-        "hint": "The picture lies on the UV map of lesson 10-03. If you unwrapped him again, press Ctrl + Z, or name him Old fighter and load the starter file again."
+        "hint": "The picture lies on the UV map of lesson 10-03. If you unwrapped it again, press Ctrl + Z, or name it Old fighter and load the starter file again."
       },
       {
         "rule": "no_bare_paint",
-        "label": "Paint covers all of him",
+        "label": "Paint covers all of it",
         "name": "Fighter",
-        "hint": "Some of him is still plain black, as a new picture is. Select that part with its faces, press 1 for the paint mask and click it with Fill. Do you want black clothes? Take a very dark gray, such as 141414."
+        "hint": "Some of it is still plain black, as a new picture is. Select that part with its faces, press 1 for the paint mask and click it with Fill. Do you want black clothes? Take a very dark gray, such as 141414."
       },
       {
         "rule": "painted_parts",
@@ -81447,7 +81449,7 @@
             "tones": 2
           }
         ],
-        "hint": "This part has one flat color. Take Paint Soft with Strength 0.7 and a clearly darker tone of the same color, and paint where little light comes. Steps 13 to 23 do it part by part."
+        "hint": "This part has one flat color. Take Paint Soft with Strength 0.7 and a clearly darker tone of the same color, and paint where little light comes. Steps 15 to 22 do it part by part."
       },
       {
         "rule": "painted_parts",
@@ -81494,15 +81496,15 @@
     ],
     "selfCheck": [
       {
-        "ask": "Make him small with the mouse wheel. Can you still tell head, chest, arms and legs apart?",
+        "ask": "Make the fighter small with the mouse wheel. Can you still tell head, chest, arms and legs apart?",
         "fix": "Two parts that touch have colors that are equally dark. Make one of them clearly lighter."
       },
       {
-        "ask": "Can you see where he looks?",
+        "ask": "Can you see where it looks?",
         "fix": "Make the pupils larger, and let some yellow show on both sides of them."
       },
       {
-        "ask": "Turn him round once. Is every side painted?",
+        "ask": "Turn it round once. Is every side painted?",
         "fix": "The sides are easy to forget. Press Numpad 3 and take the lines and tones round the body."
       },
       {
@@ -81513,7 +81515,7 @@
     "hints": [
       "It is the work of the body on a smaller place: first the large tones, then thin lines. Look at the head from the front, from the side and from the back.",
       "Go close with the mouse wheel. Hold Shift and the middle mouse button to slide the head into view. With Z > Solid you see the flat colors again. Did you open the file again? Then set Line for Paint Hard and Strength 0.7 for Paint Soft once more. Paint Hard with Line is good for brows and mouth, and one click makes a pupil. Paint Soft draws the strands of the hair from the forehead up. Hair on the back of the head hides the skin there. Save at the end, with the picture.",
-      "Press Numpad 1. Turn the wheel, hold Shift and the middle mouse button and drag, until his head fills the view. Press Z and choose Solid. Click X in the bar at the top if it is off. Click Paint Hard, set the color to 2E1A13 and click once in the middle of an eye, with a brush a bit smaller than the eye is high. Make the brush thin and drag from the middle of the face to one side for the mouth. Set the color to B5310F and drag from above the outer end of an eye down to the nose. Click Paint Soft and paint four strands of the hair from the forehead up. Set the color to FFC23A and paint between them. Set it to 9A5A3C and paint along the chin and the neck. Do hair and neck from the side with Numpad 3 and from the back with Ctrl + Numpad 1. Then press Ctrl + S, leave the tick at Save 1 modified image(s) and press Save."
+      "Press Numpad 1. Turn the wheel, hold Shift and the middle mouse button and drag, until the head fills the view. Press Z and choose Solid. Click X in the bar at the top if it is off. Click Paint Hard, set the color to 2E1A13 and click once in the middle of an eye, with a brush a bit smaller than the eye is high. Make the brush thin and drag from the middle of the face to one side for the mouth. Set the color to B5310F and drag from above the outer end of an eye down to the nose. Click Paint Soft and paint four strands of the hair from the forehead up. Set the color to FFC23A and paint between them. Set it to 9A5A3C and paint along the chin and the neck. Do hair and neck from the side with Numpad 3 and from the back with Ctrl + Numpad 1. Then press Ctrl + S, leave the tick at Save 1 modified image(s) and press Save."
     ],
     "cards": [
       {
