@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Pull a long neck out of a ball, and its faces get long and thin. So sculptors build from parts and melt them into one.\nIn a new file, delete the gray cube. Load the starter file with the button in the Blearn tab. You get a duck of six parts.",
+      "text": "Pull a long neck out of a ball, and its faces get long and thin. So sculptors build from parts and melt them into one.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. It is a duck of six parts. Numpad . or View > Frame Selected brings it close.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "parts",
@@ -30,7 +30,7 @@
     },
     {
       "id": "s3",
-      "text": "Press A to select all parts.",
+      "text": "Press A to select all parts. The camera and the light are selected too, and that does no harm.",
       "key": "A",
       "menu": "Select > All",
       "model": "parts",
@@ -83,7 +83,7 @@
     },
     {
       "id": "s9",
-      "text": "Press the Remesh button in the panel. With the mouse over the duck, Ctrl + R does the same.",
+      "text": "Press the Remesh button at the bottom of the panel. The panel stays open. Click once anywhere beside it to close it.\nWith the mouse over the duck, Ctrl + R does the same.",
       "key": "Ctrl + R",
       "menu": "Remesh > Remesh",
       "model": "coarse",
@@ -105,14 +105,14 @@
     },
     {
       "id": "s12",
-      "text": "Click Remesh at the top right again. Set Voxel Size to 0.05 and press Enter.\nNever type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
+      "text": "Click Remesh at the top right again. Click the middle of the number beside Voxel Size, type 0.05 and press Enter.\nNever type a very small number: 0.005 would make this duck so heavy that Blender stops for minutes.",
       "menu": "Remesh > Voxel Size",
       "model": "parts",
       "mode": "sculpt"
     },
     {
       "id": "s13",
-      "text": "Move the mouse back over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
+      "text": "Click beside the panel to close it. Then hold the mouse over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
       "key": "Ctrl + R",
       "menu": "Remesh > Remesh",
       "model": "skin",
@@ -120,7 +120,7 @@
     },
     {
       "id": "s14",
-      "text": "Press Tab for Edit Mode, then 2 for edge select, and look at the new mesh. All faces are squares of about the same size, on the whole duck. That is what clay needs.",
+      "text": "Press Tab for Edit Mode, then 2 for edge select, and look at the new mesh. The faces are small squares of about the same size, on the whole duck. That is what clay needs.",
       "key": "Tab, 2",
       "menu": "Mode menu > Edit Mode",
       "model": "skin",
@@ -251,6 +251,10 @@
       "fix": "Remesh works on one object. Join the parts first with Ctrl + J. It also refuses an object with a Multiresolution modifier."
     },
     {
+      "problem": "Ctrl + R or Ctrl + Z does nothing.",
+      "fix": "The Remesh panel is still open, and it catches the keys. Click once anywhere beside it. Then hold the mouse over the model and press the keys again."
+    },
+    {
       "problem": "Thin parts are gone or full of holes.",
       "fix": "They are thinner than the voxels. Press Ctrl + Z, make Voxel Size smaller, or make the part thicker before you remesh."
     },
@@ -323,7 +327,7 @@
   "hints": [
     "Do it in this order: all parts, then Ctrl + J, then the scale, then Remesh. After Remesh you can't move a single part any more, so look at the shape from all sides before.",
     "For a part, press Shift + A, then Mesh, then UV Sphere. Press S, then Z, to make it long, and S, then Shift + Z, to make it thin. An arm is one ball that lies and one that stands, and their ends must run into each other. Shift + D makes a copy for the other side.",
-    "Make the trunk 1.6 m high. Add both arms, each from two balls. Press A, then hold Shift and click the trunk, and press Ctrl + J. Press Ctrl + A and choose Scale. Press F2 and type Cactus. Press Ctrl + Tab and choose Sculpt Mode. Click Remesh at the top right, set Voxel Size to 0.06 and press the Remesh button. Hold Shift and smooth the places where the arms begin. Go back to Object Mode and check."
+    "Make the trunk 1.6 m high. Add both arms, each from two balls. Press A, then hold Shift and click the trunk, and press Ctrl + J. Press Ctrl + A and choose Scale. Press F2 and type Cactus. Press Ctrl + Tab and choose Sculpt Mode. Click Remesh at the top right, set Voxel Size to 0.06 and press the Remesh button. Click beside the panel to close it. Hold Shift and smooth the places where the arms begin. Go back to Object Mode and check."
   ],
   "cards": [
     {
