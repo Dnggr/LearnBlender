@@ -445,6 +445,18 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 - The models of the page are lighter than the scene, to keep `build.json` below 120 kB: fewer stones, a simple front of the tower and fewer cuts in the rope. The renders and the starter show the real pieces.
 - The stones come from a vertex group that starts 5.8 m from the center. So they stay out of the free 4 m with every seed.
 
+## The map of the fighter: 10-03
+
+`solutions/unwrapping.py` has the seams of the fighter: one place on each line that the learner clicks, and the operators behind the clicks. Lesson 10-04 takes its map from there. The export splits the mesh at wrists and ankles, so that gloves and boots fold away while they are hidden (`H`). `assert_uv` compares with a copy without the hidden faces.
+
+`extension/blearn/unwrap_rules.py` has three rules for a character, besides those of 3-03:
+
+- `uv_shared_only_by_twins`: no overlap, except a piece that lies on its mirror image, each face on its twin. Both ways are honest work.
+- `uv_even_density`: no piece below 0.7 or above 1.6 times the density that half of the surface has.
+- `uv_margin`: 0.002 of the picture between two pieces. Unwrap alone leaves less, Pack Islands with 0.01 leaves more.
+
+Faces without room are left to `uv_area`, so the state after the steps fails one check and not three. `uv_stretch` allows 2.4 here: each Unwrap method stays below that with good seams, and a forgotten line on a glove or boot goes to 2.8 or more.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

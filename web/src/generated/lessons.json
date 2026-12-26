@@ -77348,5 +77348,1052 @@
         "a": "A flat, free middle and a way in that is wide and high enough"
       }
     ]
+  },
+  {
+    "id": "10-03-unwrap-character",
+    "level": 10,
+    "order": 3,
+    "title": "Unwrap a whole fighter",
+    "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/editing.html",
+    "why": "A crate has six flat sides. A fighter has a face, arms and legs, and all of them must fit into one picture. Where you cut him decides how easy he is to paint and whether players see the cuts. Good cuts hide under the arms, along the sides and where the clothes end.",
+    "goal": {
+      "model": "packed",
+      "caption": "The fighter with his seams, and the map of his body: front and back of shirt and head, both arms and the trousers.",
+      "uv": {
+        "map": "tidy"
+      }
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, click the gray cube and press Delete. It would stand in the way. The picture here already shows the fighter. You load him in step 2.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "whole",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. This is the fighter of level 5, both halves in one mesh. He has six plain colors and no UV map yet. Without a map you can't paint him.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "whole",
+        "mode": "object"
+      },
+      {
+        "id": "s3",
+        "text": "Click UV Editing in the row of names at the very top of the window. The left half is the UV Editor, and it is empty. The right half is a 3D viewport. Blender goes into Edit Mode for you. He looks small, but you go closer soon.",
+        "menu": "UV Editing, in the row at the top of the window",
+        "model": "whole",
+        "mode": "edit",
+        "selectMode": "vertex",
+        "select": [],
+        "uv": {}
+      },
+      {
+        "id": "s4",
+        "text": "Gloves and boots are for Your turn, so hide them now.\n- With the mouse over the right half, press 3 for face select.\n- At the right edge of the window, click the Material icon, the small ball.\n- Click Leather in the list, then the button Select.",
+        "key": "3",
+        "menu": "Material tab > Select",
+        "model": "whole",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [
+          "leather"
+        ],
+        "uv": {},
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Leather",
+                  "color": "#4A2A1E"
+                },
+                {
+                  "name": "Skin",
+                  "color": "#C98A63"
+                },
+                {
+                  "name": "Shirt",
+                  "color": "#8C2A1E"
+                },
+                {
+                  "name": "Trousers",
+                  "color": "#2F3440"
+                },
+                {
+                  "name": "Fire",
+                  "color": "#F0641E"
+                },
+                {
+                  "name": "Eyes",
+                  "color": "#FFD24A"
+                }
+              ],
+              "chosen": 0,
+              "point": "Leather"
+            },
+            {
+              "material": "Leather"
+            },
+            {
+              "buttons": [
+                "Assign",
+                "Select",
+                "Deselect"
+              ],
+              "on": [],
+              "point": "Select"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Move the mouse back over the right half and press H. Gloves and boots are hidden, not deleted. What is hidden can't be selected by accident, and Unwrap leaves it out.",
+        "key": "H",
+        "menu": "Mesh > Show/Hide > Hide Selected",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "face",
+        "select": [],
+        "uv": {}
+      },
+      {
+        "id": "s6",
+        "text": "Press 2 for edge select. Then bring him close: press A, then the period key on the numpad, then Alt + A so that nothing is selected.\nNo numpad? Choose View > Frame Selected in place of the period key.",
+        "key": "2, A, Numpad ., Alt + A",
+        "menu": "View > Frame Selected",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [],
+        "uv": {}
+      },
+      {
+        "id": "s7",
+        "text": "Press Numpad 3 to look from his side. No numpad? Choose View > Viewpoint > Right.\nPut the mouse on his head and turn the wheel three notches away from you.",
+        "key": "Numpad 3, Mouse Wheel",
+        "menu": "View > Viewpoint > Right",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [],
+        "view": "right",
+        "closeup": [
+          "fire",
+          "skin"
+        ],
+        "uv": {}
+      },
+      {
+        "id": "s8",
+        "text": "Hold Alt and click the upright line in the middle of the side of his face. The whole line gets selected. It goes up over his head, down the other side, and along both shoulders and arms to the wrists. That cut parts his front from his back.",
+        "key": "Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "head_line"
+        ],
+        "view": "right",
+        "closeup": [
+          "fire",
+          "skin"
+        ],
+        "uv": {}
+      },
+      {
+        "id": "s9",
+        "text": "Hold Shift and Alt and click the line where his neck meets his chin. Shift keeps the first line. The ring round the neck lies in the shadow of the chin, so nobody sees the cut.\nWrong line? The same click on it takes it away again.",
+        "key": "Shift + Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "head_line",
+          "chin_ring"
+        ],
+        "view": "right",
+        "closeup": [
+          "fire",
+          "skin"
+        ],
+        "uv": {}
+      },
+      {
+        "id": "s10",
+        "text": "Turn the wheel three notches toward you. Hold Shift and Alt and click the upright line in the middle of his leg. It runs from the ankle up the outside of the leg and the side of the body, and under the arm to the wrist.",
+        "key": "Shift + Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "head_line",
+          "chin_ring",
+          "leg_line"
+        ],
+        "view": "right",
+        "uv": {}
+      },
+      {
+        "id": "s11",
+        "text": "Press Ctrl + Numpad 3 to look from his other side. No numpad? Choose View > Viewpoint > Left.\nHold Shift and Alt and click the same line on this leg.",
+        "key": "Ctrl + Numpad 3, Shift + Alt + Left Click",
+        "menu": "View > Viewpoint > Left",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "head_line",
+          "chin_ring",
+          "leg_line",
+          "other_leg_line"
+        ],
+        "turn": -130,
+        "uv": {}
+      },
+      {
+        "id": "s12",
+        "text": "Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.\nHold Shift and Alt and click the lower edge of his shirt, left of the middle. Then click it right of the middle too. Click between two upright lines, or you get one of those.",
+        "key": "Numpad 1, Shift + Alt + Left Click",
+        "menu": "View > Viewpoint > Front",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "head_line",
+          "chin_ring",
+          "leg_line",
+          "other_leg_line",
+          "hem"
+        ],
+        "view": "front",
+        "uv": {}
+      },
+      {
+        "id": "s13",
+        "text": "Now take off the sleeves. Each arm has a line straight across it, where it leaves the shoulder. Hold Shift and Alt and click that line on one arm, then on the other.",
+        "key": "Shift + Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "model": "body",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "head_line",
+          "chin_ring",
+          "leg_line",
+          "other_leg_line",
+          "hem",
+          "sleeves"
+        ],
+        "view": "front",
+        "uv": {}
+      },
+      {
+        "id": "s14",
+        "text": "Press Ctrl + E and choose Mark Seam. All the lines are seams now. A seam is red as soon as nothing covers it with orange. Look at him: the cuts run along his sides, under his arms, in the shadow of the chin and where the cloth ends. Nobody looks there long.",
+        "key": "Ctrl + E",
+        "menu": "Edge > Mark Seam",
+        "model": "body_marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "head_line",
+          "chin_ring",
+          "leg_line",
+          "other_leg_line",
+          "hem",
+          "sleeves"
+        ],
+        "view": "front",
+        "uv": {}
+      },
+      {
+        "id": "s15",
+        "text": "Now the ends at wrists and ankles, where the hidden parts begin. Press A. Then choose Select > Select Loops > Boundary of Selected at the top of the right half. Only the four open ends stay selected.",
+        "key": "A",
+        "menu": "Select > Select Loops > Boundary of Selected",
+        "model": "body_marked",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ends"
+        ],
+        "view": "front",
+        "uv": {}
+      },
+      {
+        "id": "s16",
+        "text": "Press Ctrl + E and choose Mark Seam again. The gloves and boots will be pieces of their own.",
+        "key": "Ctrl + E",
+        "menu": "Edge > Mark Seam",
+        "model": "body_cut",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "ends"
+        ],
+        "view": "front",
+        "uv": {}
+      },
+      {
+        "id": "s17",
+        "text": "Press A to select everything that shows. Then press U and choose Unwrap Angle Based. The left half shows nine pieces: the trousers, two for the shirt, two for the head and two for each arm.",
+        "key": "A, U",
+        "menu": "UV > Unwrap Angle Based",
+        "model": "body_flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "skin",
+          "shirt",
+          "trousers",
+          "fire",
+          "eyes"
+        ],
+        "view": "front",
+        "uv": {
+          "map": "first"
+        },
+        "seconds": 4
+      },
+      {
+        "id": "s18",
+        "text": "Move the mouse over the left half and press Home to see the whole square. Find his eyes. Around them is the front of his head. Each piece is large and simple, so you know what you paint. That is worth more than a map without any stretch.",
+        "key": "Home",
+        "menu": "View > Frame All",
+        "model": "body_flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "skin",
+          "shirt",
+          "trousers",
+          "fire",
+          "eyes"
+        ],
+        "view": "front",
+        "uv": {
+          "map": "first"
+        }
+      },
+      {
+        "id": "s19",
+        "text": "In the menu row of the left half, choose UV > Average Islands Scale. Each piece gets as much picture as its size on the body asks for. Nothing changes now, because all were unwrapped together. You need this row when you unwrap parts one after the other.",
+        "menu": "UV > Average Islands Scale",
+        "model": "body_flat",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "skin",
+          "shirt",
+          "trousers",
+          "fire",
+          "eyes"
+        ],
+        "view": "front",
+        "uv": {
+          "map": "first"
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Choose UV > Pack Islands. In the window that opens:\n- Turn off Rotate, so every piece stays upright.\n- Click the middle of the number beside Margin, type 0.01 and press Enter.\n- Press Pack.\nNow there is a gap between the pieces. Paint may run over an edge a little and not land on the next piece.",
+        "menu": "UV > Pack Islands",
+        "model": "body_packed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "skin",
+          "shirt",
+          "trousers",
+          "fire",
+          "eyes"
+        ],
+        "view": "front",
+        "uv": {
+          "map": "tidy"
+        }
+      },
+      {
+        "id": "s21",
+        "text": "Move the mouse over the right half and press Alt + H. Gloves and boots are back, and selected. On the map they are only a point in the lower left corner, because they were hidden when you unwrapped.",
+        "key": "Alt + H",
+        "menu": "Mesh > Show/Hide > Reveal Hidden",
+        "model": "packed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "skin",
+          "shirt",
+          "trousers",
+          "fire",
+          "eyes",
+          "leather"
+        ],
+        "view": "front",
+        "uv": {
+          "map": "tidy"
+        }
+      },
+      {
+        "id": "s22",
+        "text": "Press Ctrl + S and save the file. Stay in Edit Mode and go on to Your turn. Gloves and boots need a place on the map too.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "packed",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "skin",
+          "shirt",
+          "trousers",
+          "fire",
+          "eyes",
+          "leather"
+        ],
+        "uv": {
+          "map": "tidy"
+        }
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "shoulder",
+        "label": "Cut over head and shoulders",
+        "at": [
+          0.2,
+          0,
+          1.46
+        ],
+        "also": [
+          [
+            -0.2,
+            0,
+            1.46
+          ],
+          [
+            0.336,
+            0,
+            1.403
+          ],
+          [
+            0.091,
+            -0.02,
+            1.719
+          ]
+        ],
+        "models": [
+          "body",
+          "body_marked",
+          "body_cut",
+          "packed"
+        ],
+        "make": [
+          {
+            "text": "Go to UV Editing. Hide gloves and boots, then press 2 for edge select.",
+            "keys": [
+              "H",
+              "2"
+            ],
+            "model": "body",
+            "mode": "edit",
+            "selectMode": "edge",
+            "select": [],
+            "uv": {}
+          },
+          {
+            "text": "Press Numpad 3. Hold Alt and click the upright line on the side of his face.",
+            "keys": [
+              "Numpad 3",
+              "Alt + Click"
+            ],
+            "view": "right",
+            "select": [
+              "head_line"
+            ],
+            "together": true
+          },
+          {
+            "text": "Press Ctrl + E and choose Mark Seam. The other cuts are made in the same way.",
+            "keys": [
+              "Ctrl + E"
+            ],
+            "model": "body_marked",
+            "main": true
+          }
+        ],
+        "how": "This line parts the front from the back, like the seam at the side of a real shirt. In a fighting game you see him from the side, so it does show a little there. On the hair a cut disappears between the strands.",
+        "key": "Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "step": "s8"
+      },
+      {
+        "id": "chin",
+        "label": "Ring under the chin",
+        "at": [
+          0,
+          -0.099,
+          1.512
+        ],
+        "also": [
+          [
+            0.05,
+            -0.099,
+            1.512
+          ],
+          [
+            -0.05,
+            -0.099,
+            1.512
+          ]
+        ],
+        "models": [
+          "body",
+          "body_marked",
+          "body_cut",
+          "packed"
+        ],
+        "how": "A head deserves pieces of its own. So the face lies flat and in one piece, and you can paint both eyes without a cut between them. The chin throws a shadow on this ring. Skin goes on below it, so use the same skin color on both sides.",
+        "key": "Shift + Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "step": "s9"
+      },
+      {
+        "id": "side",
+        "label": "Cut down the side",
+        "at": [
+          0.145,
+          0,
+          1.12
+        ],
+        "also": [
+          [
+            -0.145,
+            0,
+            1.12
+          ],
+          [
+            0.156,
+            0,
+            0.599
+          ],
+          [
+            -0.156,
+            0,
+            0.599
+          ],
+          [
+            0.15,
+            0,
+            0.35
+          ]
+        ],
+        "models": [
+          "body",
+          "body_marked",
+          "body_cut",
+          "packed"
+        ],
+        "how": "The leg is a tube, and a tube needs one cut along its length to lie flat. On the outside, real trousers have their seam too. So you can paint a stripe or stitches over it, and the cut is part of the clothes.",
+        "key": "Shift + Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "step": "s10"
+      },
+      {
+        "id": "hem",
+        "label": "Lower edge of the shirt",
+        "at": [
+          0.05,
+          -0.115,
+          0.92
+        ],
+        "also": [
+          [
+            -0.05,
+            -0.115,
+            0.92
+          ],
+          [
+            0.02,
+            -0.115,
+            0.92
+          ]
+        ],
+        "models": [
+          "body",
+          "body_marked",
+          "body_cut",
+          "packed"
+        ],
+        "how": "The color changes here anyway. So a cut costs nothing, and the trousers come off as one piece. Look for such places first: where cloth meets skin, leather meets cloth, or metal begins.",
+        "key": "Shift + Alt + Left Click",
+        "menu": "Select > Select Loops > Edge Loops",
+        "step": "s12"
+      },
+      {
+        "id": "chest",
+        "label": "The front in one piece",
+        "at": [
+          0,
+          -0.115,
+          1.25
+        ],
+        "also": [
+          [
+            0.05,
+            -0.115,
+            1.1
+          ],
+          [
+            -0.05,
+            -0.115,
+            1.1
+          ],
+          [
+            0.06,
+            -0.115,
+            1.3
+          ]
+        ],
+        "models": [
+          "body_flat",
+          "body_packed",
+          "packed"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "make": [
+          {
+            "text": "Go to UV Editing. Hide gloves and boots, then press 2 for edge select.",
+            "keys": [
+              "H",
+              "2"
+            ],
+            "model": "body_cut",
+            "mode": "edit",
+            "selectMode": "edge",
+            "select": [],
+            "uv": {}
+          },
+          {
+            "text": "Press A, then U, and choose Unwrap Angle Based.",
+            "keys": [
+              "A",
+              "U"
+            ],
+            "select": [
+              "skin",
+              "shirt",
+              "trousers",
+              "fire",
+              "eyes"
+            ],
+            "model": "body_flat",
+            "uv": {
+              "map": "first"
+            },
+            "together": true
+          },
+          {
+            "text": "Over the left half, choose UV > Pack Islands. Turn off Rotate, set Margin to 0.01 and press Pack.",
+            "model": "body_packed",
+            "uv": {
+              "map": "tidy"
+            },
+            "main": true
+          }
+        ],
+        "how": "The camera looks at chest and face most of the time. So no cut runs through them. A badge or a stripe on the chest stays whole.",
+        "menu": "UV > Pack Islands",
+        "step": "s20"
+      },
+      {
+        "id": "glove",
+        "label": "Left and right glove",
+        "at": [
+          0.7,
+          -0.082,
+          1.02
+        ],
+        "also": [
+          [
+            -0.7,
+            -0.082,
+            1.02
+          ]
+        ],
+        "models": [
+          "whole",
+          "packed"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "Left and right look the same. Many games lay both gloves on one place of the map: you paint one and get two, and all other pieces can be larger. The price: a scar, a letter or dirt is then on both. This lesson gives each its own place, because that is easier to paint on.",
+        "step": "s21"
+      },
+      {
+        "id": "boot",
+        "label": "A boot from the front",
+        "at": [
+          0.117,
+          -0.208,
+          0.1
+        ],
+        "also": [
+          [
+            -0.117,
+            -0.208,
+            0.1
+          ]
+        ],
+        "models": [
+          "whole",
+          "packed"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "A boot is a closed bag with one opening. The ring at the ankle alone does not let it lie flat. It needs one more cut, and the sole is a good place to hide a part of it.",
+        "step": "s21"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "Alt + Click selects the wrong line.",
+        "fix": "Blender takes the line whose edge is nearest to the mouse. Put the mouse on the middle of an edge, far from the crossings. Go closer with the wheel. With Shift + Alt, the same click takes a wrong line away again."
+      },
+      {
+        "problem": "A line stops halfway and does not reach the wrist or the ankle.",
+        "fix": "A line of edges ends where the edges no longer cross in fours. Hold Shift and Alt and click the part that is missing. Or press Shift and click single edges."
+      },
+      {
+        "problem": "Some faces of the arms vanished together with the gloves.",
+        "fix": "You pressed H in vertex or edge select. Then neighbors go away too. Press Alt + H, press 3, press Alt + A, click Select in the Material tab again and press H."
+      },
+      {
+        "problem": "The map did not change after a new seam.",
+        "fix": "A seam is only a mark. Press A, then U, and choose Unwrap Angle Based again. After that, pack again too."
+      },
+      {
+        "problem": "One piece on the map is long, bent or folded onto itself.",
+        "fix": "A cut is missing, so Blender had to stretch the piece. At the top of the left half, open the arrow beside the overlay icon, the two circles, and turn on UV Stretch. Blue is good, and green is fine. Yellow and red show where a cut is missing."
+      },
+      {
+        "problem": "The painted gloves would be sharp and the body a blur.",
+        "fix": "The gloves were unwrapped alone and got the whole square for themselves. Select everything with A over the right half. Then choose UV > Average Islands Scale and after it UV > Pack Islands in the left half."
+      }
+    ],
+    "exercise": "Now unwrap the gloves and the boots, without step-by-step help. Go on with the same fighter. The rings at wrists and ankles are seams already.\n- Show only the leather: do the same as in step 4, and press Shift + H in place of H.\n- Think where each glove and each boot must be cut so that it lies flat. Two halves are fine.\n- In the end, all of the fighter is on one map, gloves and boots too. All pieces have the same density, with a gap between them.\nA left and a right part may share one place if they fit exactly. The head may be up to one and a half times larger than the rest.",
+    "exerciseModel": "leather",
+    "starter": "starter.blend",
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "object_exists",
+        "label": "An object named Fighter exists",
+        "name": "Fighter",
+        "mesh": true,
+        "hint": "In Object Mode, click your fighter, press F2, type Fighter with a capital F and press Enter. If he is gone, load the starter file again."
+      },
+      {
+        "rule": "corners_in_place",
+        "label": "It is still the fighter with gloves and boots",
+        "name": "Fighter",
+        "places": [
+          [
+            -0.777,
+            -0.049,
+            1.013
+          ],
+          [
+            -0.777,
+            0,
+            1.013
+          ],
+          [
+            -0.777,
+            0.049,
+            1.013
+          ],
+          [
+            -0.756,
+            -0.082,
+            1.066
+          ],
+          [
+            -0.756,
+            0,
+            1.066
+          ],
+          [
+            -0.756,
+            0.082,
+            1.066
+          ],
+          [
+            -0.161,
+            -0.065,
+            0
+          ],
+          [
+            -0.161,
+            0,
+            0
+          ],
+          [
+            -0.161,
+            0.065,
+            0
+          ],
+          [
+            -0.094,
+            0,
+            0
+          ],
+          [
+            -0.093,
+            -0.093,
+            0
+          ],
+          [
+            -0.093,
+            0.093,
+            0
+          ],
+          [
+            -0.044,
+            0.09,
+            1.96
+          ],
+          [
+            -0.044,
+            0.1,
+            1.96
+          ],
+          [
+            -0.044,
+            0.11,
+            1.96
+          ],
+          [
+            -0.019,
+            -0.093,
+            0
+          ],
+          [
+            -0.019,
+            0,
+            0
+          ],
+          [
+            -0.019,
+            0.093,
+            0
+          ],
+          [
+            0,
+            0.09,
+            1.96
+          ],
+          [
+            0,
+            0.1,
+            1.96
+          ],
+          [
+            0,
+            0.11,
+            1.96
+          ],
+          [
+            0.019,
+            -0.093,
+            0
+          ],
+          [
+            0.019,
+            0,
+            0
+          ],
+          [
+            0.019,
+            0.093,
+            0
+          ],
+          [
+            0.044,
+            0.09,
+            1.96
+          ],
+          [
+            0.044,
+            0.1,
+            1.96
+          ],
+          [
+            0.044,
+            0.11,
+            1.96
+          ],
+          [
+            0.093,
+            -0.093,
+            0
+          ],
+          [
+            0.093,
+            0.093,
+            0
+          ],
+          [
+            0.094,
+            0,
+            0
+          ],
+          [
+            0.161,
+            -0.065,
+            0
+          ],
+          [
+            0.161,
+            0,
+            0
+          ],
+          [
+            0.161,
+            0.065,
+            0
+          ],
+          [
+            0.756,
+            -0.082,
+            1.066
+          ],
+          [
+            0.756,
+            0,
+            1.066
+          ],
+          [
+            0.756,
+            0.082,
+            1.066
+          ],
+          [
+            0.777,
+            -0.049,
+            1.013
+          ],
+          [
+            0.777,
+            0,
+            1.013
+          ],
+          [
+            0.777,
+            0.049,
+            1.013
+          ]
+        ],
+        "hint": "Unwrapping never moves or deletes a corner. If you deleted something in place of hiding it, press Ctrl + Z until it is back. Or name this object Old fighter and load the starter file again."
+      },
+      {
+        "rule": "uv_seams",
+        "label": "Cut open along seams",
+        "name": "Fighter",
+        "at_most": 40,
+        "hint": "The map must come from your seams. Mark the lines first with Ctrl + E > Mark Seam. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01. Smart UV Project cuts without your seams, so it does not count."
+      },
+      {
+        "rule": "uv_area",
+        "label": "Every face has room on the map",
+        "name": "Fighter",
+        "at_least": 0.35,
+        "hint": "Gloves and boots need a seam all the way round first. Then unwrap everything together. If the whole map is small, Pack Islands makes it larger. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+      },
+      {
+        "rule": "uv_stretch",
+        "label": "Nothing is stretched much",
+        "name": "Fighter",
+        "at_most": 2.4,
+        "hint": "A cut is missing there. A glove needs a line all the way round between palm and back of the hand. A boot needs a line from the ankle over the toes and under the sole to the heel. Mark it. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+      },
+      {
+        "rule": "uv_shared_only_by_twins",
+        "label": "No faces share a place by mistake",
+        "name": "Fighter",
+        "hint": "Pieces lie on each other. That is only fine for a left and a right part that fit exactly. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+      },
+      {
+        "rule": "uv_even_density",
+        "label": "All pieces have about the same density",
+        "name": "Fighter",
+        "hint": "With the mouse over the right half, press Alt + H, then A. In the left half, choose UV > Average Islands Scale. Then choose UV > Pack Islands with Rotate off and Margin 0.01."
+      },
+      {
+        "rule": "uv_margin",
+        "label": "There is a gap between the pieces",
+        "name": "Fighter",
+        "hint": "With the mouse over the right half, press A. In the left half, choose UV > Pack Islands. Click the middle of the number beside Margin, type 0.01, press Enter and press Pack."
+      },
+      {
+        "rule": "uv_inside",
+        "label": "The map lies inside the square",
+        "name": "Fighter",
+        "hint": "With the mouse over the right half, press A. In the left half, choose UV > Pack Islands and press Pack. That puts every piece back into the square."
+      }
+    ],
+    "hints": [
+      "Think of a glove cut from two pieces of leather, one for the palm and one for the back of the hand. One line all the way round does that. A boot can open the same way, into an inner and an outer half.",
+      "Alt + Click takes the whole line. For the gloves, look from the side: the line runs through the middle. For the boots, look from the front and go close: it is the upright line on the toes. When you unwrap only the gloves, they fill the whole square and lie on the body. So bring everything back with Alt + H before you unwrap or pack.",
+      "In UV Editing, press Alt + H over the right half, then 3 and Alt + A. In the Material tab, click Leather and Select. Press Shift + H, then 2, A, the period key on the numpad and Alt + A. Press Numpad 1, put the mouse on the boots and turn the wheel four notches away from you. Shift + Alt + click the upright line on the toes of both boots. Press Numpad 3 and Shift + Alt + click the line down the middle of the glove. Do the same after Ctrl + Numpad 3. Press Ctrl + E and choose Mark Seam. Press Alt + H, A, then U, and choose Unwrap Angle Based. In the left half, choose UV > Pack Islands with Rotate off and Margin 0.01."
+    ],
+    "cards": [
+      {
+        "q": "Where do you put the seams on a character?",
+        "a": "Where nobody looks: under the arms, along the sides, under the chin, where clothes end"
+      },
+      {
+        "q": "Why keep the face in one piece on the map?",
+        "a": "A cut through it would show, and both eyes are easier to paint together"
+      },
+      {
+        "q": "What does Average Islands Scale do?",
+        "a": "Every piece gets as much picture as its size on the model asks for"
+      },
+      {
+        "q": "Why leave a gap between the pieces?",
+        "a": "Paint and blur run over an edge a little. Without a gap they land on the next piece"
+      },
+      {
+        "q": "How do you set that gap?",
+        "a": "UV > Pack Islands, with a Margin such as 0.01"
+      },
+      {
+        "q": "How do you show only what is selected in Edit Mode?",
+        "a": "Shift + H. Alt + H brings everything back"
+      },
+      {
+        "q": "Which row selects the open ends of the selected faces?",
+        "a": "Select > Select Loops > Boundary of Selected"
+      },
+      {
+        "q": "What do you win when both gloves share one place on the map, and what does it cost?",
+        "a": "Less to paint and more room. But every mark is on both gloves"
+      }
+    ]
   }
 ]
