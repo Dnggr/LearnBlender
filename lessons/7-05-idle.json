@@ -299,7 +299,7 @@
       "bones": ["Foot IK.L", "Foot IK.R"],
       "first": 1,
       "last": 61,
-      "hint": "Copy the keyframes of Foot IK.L and Foot IK.R from frame 1 to frame 31: select both, click the diamond at 1, press Shift + D and type 30. Delete the old ones first."
+      "hint": "Select Foot IK.L and Foot IK.R. Click the diamond at frame 1, press Shift + D over the Timeline, type 30 and press Enter. The copy replaces the wrong keyframe at 31."
     },
     {
       "rule": "own_time",

@@ -145,7 +145,7 @@
     },
     {
       "id": "s7",
-      "text": "Drag the line above the Timeline up, until you see the diamond. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
+      "text": "Drag the line above the Timeline up, until you see the diamond. The blue line hides the middle of it. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
       "key": "Shift + D",
       "model": "guard",
       "mode": "pose",

@@ -42,7 +42,7 @@
     },
     {
       "id": "s3",
-      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it. Drag the line above the Timeline up, until you see the diamond.",
+      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it. Drag the line above the Timeline up, until you see the diamond. The blue line hides the middle of it.",
       "key": "Ctrl + Tab, A, I",
       "menu": "Pose > Animation > Insert Keyframe",
       "model": "guard",
@@ -264,7 +264,7 @@
   "exerciseModel": "own",
   "exerciseClip": "answer",
   "exerciseFromNothing": true,
-  "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file.\n- Frame 1: the first pose of your Idle.\n- Frame 13: the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1.\n- Frame 16: it hits. The arm turns by at least 40 degrees between 13 and 16.\n- Frame 19: it goes on. The hips go at least 10 cm with the blow.\n- Frame 19 to 27: the body holds.\n- Frame 41: the first pose of your Idle again.\n- At each of these six frames, all bones have keyframes.\n- The clip is named Attack and has Fake User on.\n- Start is 1 and End is 41.\nFrom which side the blow comes is your choice.\nKeep the file for the project.",
+  "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file.\n- Frame 1: the first pose of your Idle.\n- Frame 13: the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1.\n- Frame 16: it hits. Between 13 and 16, the arm turns by at least 40 degrees and the hips go at least 10 cm.\n- Frame 19: the blow goes on, past the enemy.\n- Frame 19 to 27: the body holds.\n- Frame 41: the first pose of your Idle again.\n- At each of these six frames, all bones have keyframes.\n- The clip is named Attack and has Fake User on.\n- Start is 1 and End is 41.\nFrom which side the blow comes is your choice.\nKeep the file for the project.",
   "mistakes": [
     {
       "problem": "You click a bone, and another one is selected.",
