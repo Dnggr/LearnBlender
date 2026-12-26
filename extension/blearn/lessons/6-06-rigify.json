@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off:\n- Choose Edit > Preferences and click Add-ons.\n- Type Rigify in the search field and tick it.\n- Close the window.",
+      "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off:\n- Choose Edit > Preferences and click Add-ons.\n- Tick Rigify in the list. If the list is long, type Rigify in the field Search Add-ons.\n- Close the window.",
       "menu": "Edit > Preferences",
       "model": "body",
       "mode": "object",
@@ -23,7 +23,7 @@
     },
     {
       "id": "s2",
-      "text": "In a new file, delete the gray cube. Load the starter file with the button in the Blearn tab.",
+      "text": "In a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file.\nThen move the mouse back over the fighter and press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.",
       "model": "body",
       "mode": "object",
       "select": ["fighter", "sword"],
@@ -32,9 +32,9 @@
     },
     {
       "id": "s3",
-      "text": "Press Shift + A and choose Armature > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits.",
+      "text": "Press Shift + A and choose Armature > Rigify Meta-Rigs > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits.",
       "key": "Shift + A",
-      "menu": "Add > Armature > Basic > Basic Human",
+      "menu": "Add > Armature > Rigify Meta-Rigs > Basic > Basic Human",
       "model": "meta",
       "mode": "object",
       "select": ["rig"],
@@ -43,7 +43,7 @@
     },
     {
       "id": "s4",
-      "text": "In the Properties editor, click the green tab Data with the small figure. Under Viewport Display, tick In Front and Names.",
+      "text": "In the Properties editor, click the green tab Data with the small figure. Open Viewport Display and tick In Front and Names.",
       "model": "meta",
       "mode": "object",
       "select": ["rig"],
@@ -66,7 +66,7 @@
     },
     {
       "id": "s5",
-      "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
+      "text": "Move the mouse back over the fighter and press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
       "key": "Tab, Numpad 1",
       "model": "meta",
       "mode": "edit",
@@ -76,7 +76,7 @@
     },
     {
       "id": "s6",
-      "text": "The breast and pelvis bones have no use here. Click breast.L. Hold Shift and click breast.R, pelvis.L and pelvis.R.",
+      "text": "The breast and pelvis bones have no use here. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
       "key": "Shift + Left Click",
       "model": "meta",
       "mode": "edit",
@@ -106,9 +106,7 @@
     },
     {
       "id": "s9",
-      "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab:\n- At Head, the lower ball, type 0, 0 and 0.95.\n- At Tail, the upper ball, type 0, 0 and 1.08.",
-      "key": "N",
-      "menu": "View > Sidebar",
+      "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Click the Item tab in the sidebar.\n- At Head, the lower ball, type 0, 0 and 0.95.\n- At Tail, the upper ball, type 0, 0 and 1.08.\nFor that, click the middle of each number, type and press Enter.",
       "model": "low",
       "mode": "edit",
       "select": ["spine"],
@@ -189,7 +187,7 @@
     },
     {
       "id": "s18",
-      "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Then type the Tails:\n- Click foot.L and type 0.1, -0.12 and 0.03.\n- Click toe.L and type 0.11, -0.21 and 0.03.",
+      "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to look a little from the side.\n- Click foot.L. Press the period key on the numpad to bring it close.\n- At Tail, type 0.1, -0.12 and 0.03.\n- Click toe.L. At Tail, type 0.11, -0.21 and 0.03.",
       "model": "toe",
       "mode": "edit",
       "select": ["toe_l", "foot_l_tip"],
@@ -205,7 +203,7 @@
     },
     {
       "id": "s20",
-      "text": "Press Tab for Object Mode. In the green Data tab, find the panel Rigify. It has the button for the next step.",
+      "text": "Move the mouse back over the viewport and press Tab for Object Mode. In the green Data tab, turn the mouse wheel until you see the panel Rigify. It has the button for the next step.",
       "key": "Tab",
       "model": "fit",
       "mode": "object",
@@ -226,7 +224,7 @@
     },
     {
       "id": "s21",
-      "text": "Press Generate Rig. After a moment there is a second armature with the name rig.\nIt has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
+      "text": "Press Generate Rig. After a moment there is a second armature with the name rig. Move the mouse over the viewport and press the period key on the numpad to see all of it.\nIt has over 200 bones, but you see only its handles. This picture shows fewer of them. You turn the others off soon.",
       "model": "both",
       "mode": "object",
       "select": ["rig"],
@@ -235,7 +233,7 @@
     },
     {
       "id": "s22",
-      "text": "In the Outliner, click metarig and press H to hide it. Keep it: if a joint is wrong, you change it there and generate again.",
+      "text": "In the Outliner, click metarig and press H to hide it. You don't see the name? Turn the mouse wheel there.\nDo not delete the meta-rig: if a joint is wrong, you change it there and generate again.",
       "key": "H",
       "model": "rig",
       "mode": "object",
@@ -244,7 +242,7 @@
     },
     {
       "id": "s23",
-      "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, tick In Front for this armature too.",
+      "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, under Viewport Display, tick In Front for this armature too.",
       "model": "rig",
       "mode": "object",
       "select": ["rig"],
@@ -267,7 +265,7 @@
     },
     {
       "id": "s24",
-      "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each is a control for a hand, a foot or the body.",
+      "text": "Move the mouse back over the viewport and press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N.\n- Turn off each (FK).\n- Turn off each (Tweak).\nNow it looks like the picture, with a few small handles more. Each handle is a control.",
       "key": "Ctrl + Tab",
       "model": "rig",
       "mode": "pose",
@@ -276,7 +274,7 @@
     },
     {
       "id": "s25",
-      "text": "Now bind the body. Press Ctrl + Tab for Object Mode. Click the body, hold Shift and click a handle of the rig. The rig comes last, as in lesson 6-02.",
+      "text": "Now bind the body. Move the mouse back over the fighter and press Ctrl + Tab for Object Mode. Click the body, hold Shift and click a handle of the rig. The rig comes last, as in lesson 6-02.",
       "key": "Ctrl + Tab, Shift + Left Click",
       "model": "rig",
       "mode": "object",
@@ -297,7 +295,7 @@
     },
     {
       "id": "s27",
-      "text": "Click a handle and press Ctrl + Tab for Pose Mode. Click the frame around the left foot. At the top left of the viewport you read its name: foot_ik.L.",
+      "text": "Click a handle and press Ctrl + Tab for Pose Mode. Drag with the middle mouse button to look a little from above. Click the frame around the left foot, on its line. At the top left of the viewport you read its name: foot_ik.L.",
       "key": "Ctrl + Tab",
       "model": "rig",
       "mode": "pose",
@@ -418,7 +416,7 @@
   ],
   "mistakes": [
     {
-      "problem": "There is no Basic in the menu Armature.",
+      "problem": "There is no Rigify Meta-Rigs in the menu Armature.",
       "fix": "Rigify is off. Choose Edit > Preferences > Add-ons, search for Rigify and tick it."
     },
     {

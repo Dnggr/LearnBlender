@@ -169,12 +169,16 @@ def by_hand(lesson):
     walk.step()
     bpy.ops.object.armature_basic_human_metarig_add()
     meta = bpy.context.object
-    walk.step("Armature > Basic > Basic Human")
+    walk.step("Armature > Rigify Meta-Rigs > Basic > Basic Human")
     meta.show_in_front = meta.data.show_names = True
     walk.step("In Front", "Names")
     hand.tab("EDIT")
     walk.step()
-    hand.click_bone(meta, *EXTRA)
+    # A box around each breast bone: from the front they point at you, and a click takes only the tip.
+    boxed, clicked = EXTRA[:2], EXTRA[2:]
+    rigging._select_ends(meta.data.edit_bones, {bone.name: [bone.name in boxed] * 2 for bone in meta.data.edit_bones})
+    for name in clicked:
+        rigging.click_bone(meta, name, shift=True)
     walk.step(*EXTRA)
     bpy.ops.armature.delete()
     walk.step()
@@ -239,14 +243,15 @@ def by_hand(lesson):
 def prove_facts(_lesson):
     common.reset_scene()
     addon_utils.enable("rigify", default_set=True)
-    basic = facts.menu_rows("ARMATURE_MT_Basic_class")
+    basic, armature = facts.menu_rows("ARMATURE_MT_Basic_class"), facts.menu_rows("VIEW3D_MT_armature_add")
     scene()
     rig = bpy.data.objects[RIG]
     deform = [bone for bone in rig.data.bones if bone.use_deform]
     titles = {item.rigify_ui_title or item.name for item in rig.data.collections_all if item.rigify_ui_row > 0}
     apart = [bone.name for bone in deform if bone.parent and not bone.parent.use_deform and bone.parent.name != "root"]
     return [
-        facts.expect("Add > Armature > Basic has", [row for row in basic if row == "Basic Human"], ["Basic Human"]),
+        facts.expect("Add > Armature has", armature, ["Single Bone", "Rigify Meta-Rigs"]),
+        facts.expect("Add > Armature > Rigify Meta-Rigs > Basic has", [row for row in basic if row == "Basic Human"], ["Basic Human"]),
         f"the finished rig has {len(rig.data.bones)} bones, and {len(deform)} of them move the body",
         facts.expect("rows with these buttons under Rig Layers", {"(FK)", "(Tweak)"} <= titles, True),
         facts.expect("the first letters of the bones that deform", {bone.name[:4] for bone in deform}, {"DEF-"}),
