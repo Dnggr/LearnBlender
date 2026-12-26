@@ -66,7 +66,33 @@ export interface NodePicture {
   point?: [string, string?][];
 }
 
-/** One row of a panel in the Properties editor. It has one control, or a box with a number behind it. */
+/** An arrow in Unity's Animator window, a transition. It has a condition or an exit time, or both. */
+export interface AnimatorArrow {
+  /** the name of a state, or "Any State" */
+  from: string;
+  to: string;
+  /** the parameter in its condition */
+  when?: string;
+  /** what the parameter must be, when that is a Bool */
+  is?: boolean;
+  /** Has Exit Time is on */
+  exit?: true;
+  /** the learner makes or clicks it in the step */
+  point?: true;
+}
+
+/** Unity's Animator window. Entry, Any State and Exit are always in it. */
+export interface AnimatorPicture {
+  /** the first one is the default state, with an arrow from Entry */
+  states: { name: string; point?: true }[];
+  /** the list at the left; left out while the tab Layers is open there */
+  parameters?: { name: string; kind: "Bool" | "Trigger"; point?: true }[];
+  arrows?: AnimatorArrow[];
+  /** what else the learner uses in the step: the tab, the plus under it, or the box */
+  point?: ("Parameters" | "plus" | "Any State")[];
+}
+
+/** One row of a panel in the Properties editor, or in Unity's Inspector. It has one control, or a box with a number behind it. */
 export interface PanelRow {
   /** the title of a panel; the rows after it are in it */
   header?: string;
@@ -74,6 +100,8 @@ export interface PanelRow {
   inside?: true;
   /** with `header`: it is folded, so its rows don't show */
   closed?: true;
+  /** with `header`: it is the title of a list, which can't be folded */
+  list?: true;
   /** what stands left of the control; left out when nothing does */
   label?: string;
   /** what stands behind a box or before a number */
@@ -86,6 +114,15 @@ export interface PanelRow {
   on?: string[];
   /** the choice that a menu shows */
   menu?: string;
+  /** the choice in a second menu beside it, as in a condition in Unity */
+  is?: string;
+  /** what is typed in a field */
+  typed?: string;
+  /** a line of a list, which may be the one that is chosen */
+  item?: string;
+  chosen?: true;
+  /** the plus and the minus under a list; `point` is about the plus */
+  plus?: true;
   /** the name in a field for an object or a bone; empty when nothing is chosen */
   object?: string;
   bone?: string;
@@ -96,10 +133,12 @@ export interface PanelRow {
   point?: true | string;
 }
 
-/** One tab of the Properties editor. */
+/** One tab of the Properties editor, or Unity's Inspector. */
 export interface PanelPicture {
-  /** as Blender calls it when the mouse is over it */
-  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output";
+  /** as Blender calls it when the mouse is over it, or "Inspector" */
+  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector";
+  /** what the Inspector is about, as its top line says it */
+  of?: string;
   /** the learner clicks the tab itself in the step */
   point?: true;
   /** the step takes the panel away, so it is shown as it was before */
@@ -192,10 +231,12 @@ export interface Step {
   graph?: true;
   /** the lines of the Outliner when the step is done, for a step that is about them */
   outliner?: OutlinerRow[];
-  /** the panel of the Properties editor when the step is done, for a step that sets something in it */
+  /** the panel of the Properties editor or of Unity's Inspector when the step is done, for a step that sets something in it */
   panel?: PanelPicture;
   /** the Shader Editor when the step is done, for a step in the Shading workspace */
   nodes?: NodePicture;
+  /** Unity's Animator window when the step is done; a clip then plays without its bar */
+  animator?: AnimatorPicture;
   /** the UV Editor when the step is done, for a step in the UV Editing workspace */
   uv?: UvPicture;
   /** how long its change plays, when that needs more time than others */

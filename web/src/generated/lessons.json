@@ -54887,7 +54887,50 @@
         "id": "s9",
         "text": "Open the tab Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Leave Root node at None, because your clips walk on the spot. Click Apply.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "fighter Import Settings",
+          "rows": [
+            {
+              "buttons": [
+                "Model",
+                "Rig",
+                "Animation",
+                "Materials"
+              ],
+              "on": [
+                "Rig"
+              ],
+              "point": "Rig"
+            },
+            {
+              "label": "Animation Type",
+              "menu": "Generic",
+              "point": true
+            },
+            {
+              "label": "Avatar Definition",
+              "menu": "Create From This Model",
+              "point": true
+            },
+            {
+              "label": "Root node",
+              "menu": "None"
+            },
+            {
+              "more": true
+            },
+            {
+              "buttons": [
+                "Revert",
+                "Apply"
+              ],
+              "on": [],
+              "point": "Apply"
+            }
+          ]
+        }
       },
       {
         "id": "s10",
@@ -54895,7 +54938,50 @@
         "model": "stride",
         "mode": "unity",
         "view": "right",
-        "clip": "walk"
+        "clip": "walk",
+        "panel": {
+          "tab": "Inspector",
+          "of": "fighter Import Settings",
+          "rows": [
+            {
+              "buttons": [
+                "Model",
+                "Rig",
+                "Animation",
+                "Materials"
+              ],
+              "on": [
+                "Animation"
+              ],
+              "point": "Animation"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Clips",
+              "list": true
+            },
+            {
+              "item": "Rig|Attack"
+            },
+            {
+              "item": "Rig|Hit"
+            },
+            {
+              "item": "Rig|Idle"
+            },
+            {
+              "item": "Rig|Walk"
+            },
+            {
+              "plus": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s11",
@@ -54903,7 +54989,68 @@
         "model": "stride",
         "mode": "unity",
         "view": "right",
-        "clip": "walk"
+        "clip": "walk",
+        "panel": {
+          "tab": "Inspector",
+          "of": "fighter Import Settings",
+          "rows": [
+            {
+              "buttons": [
+                "Model",
+                "Rig",
+                "Animation",
+                "Materials"
+              ],
+              "on": [
+                "Animation"
+              ]
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Clips",
+              "list": true
+            },
+            {
+              "item": "Rig|Attack"
+            },
+            {
+              "item": "Rig|Hit"
+            },
+            {
+              "item": "Rig|Idle",
+              "point": true
+            },
+            {
+              "item": "Rig|Walk",
+              "chosen": true,
+              "point": true
+            },
+            {
+              "plus": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Loop Time",
+              "tick": true,
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "buttons": [
+                "Revert",
+                "Apply"
+              ],
+              "on": [],
+              "point": "Apply"
+            }
+          ]
+        }
       },
       {
         "id": "s12",
@@ -55152,31 +55299,156 @@
         "id": "s2",
         "text": "In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "animator": {
+          "states": []
+        }
       },
       {
         "id": "s3",
-        "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window first. It gets another color, because the game begins with it. Then drag Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state.",
+        "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window first. It turns orange, because the game begins with it. Then drag Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state. Drag the boxes apart, as in the picture.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "animator": {
+          "states": [
+            {
+              "name": "Rig|Idle",
+              "point": true
+            },
+            {
+              "name": "Rig|Walk",
+              "point": true
+            },
+            {
+              "name": "Rig|Attack",
+              "point": true
+            },
+            {
+              "name": "Rig|Hit",
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s4",
         "text": "Click each box and type a short name at the top of the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle",
+              "point": true
+            },
+            {
+              "name": "Walk",
+              "point": true
+            },
+            {
+              "name": "Attack",
+              "point": true
+            },
+            {
+              "name": "Hit",
+              "point": true
+            }
+          ]
+        },
+        "panel": {
+          "tab": "Inspector",
+          "rows": [
+            {
+              "typed": "Idle",
+              "point": true
+            },
+            {
+              "label": "Tag",
+              "typed": ""
+            },
+            {
+              "label": "Motion",
+              "object": "Rig|Idle"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s5",
         "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. A Bool stays on until somebody turns it off.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool",
+              "point": true
+            }
+          ],
+          "point": [
+            "Parameters",
+            "plus"
+          ]
+        }
       },
       {
         "id": "s6",
         "text": "Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Trigger goes off by itself as soon as it was used.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool"
+            },
+            {
+              "name": "Attack",
+              "kind": "Trigger",
+              "point": true
+            },
+            {
+              "name": "Hit",
+              "kind": "Trigger",
+              "point": true
+            }
+          ],
+          "point": [
+            "plus"
+          ]
+        }
       },
       {
         "id": "s7",
@@ -55184,7 +55456,45 @@
         "model": "stride",
         "mode": "unity",
         "view": "right",
-        "clip": "walk"
+        "clip": "walk",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool"
+            },
+            {
+              "name": "Attack",
+              "kind": "Trigger"
+            },
+            {
+              "name": "Hit",
+              "kind": "Trigger"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "Idle",
+              "to": "Walk",
+              "exit": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s8",
@@ -55192,7 +55502,85 @@
         "model": "stride",
         "mode": "unity",
         "view": "right",
-        "clip": "walk"
+        "clip": "walk",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool"
+            },
+            {
+              "name": "Attack",
+              "kind": "Trigger"
+            },
+            {
+              "name": "Hit",
+              "kind": "Trigger"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "Idle",
+              "to": "Walk",
+              "when": "Walking",
+              "is": true,
+              "point": true
+            }
+          ]
+        },
+        "panel": {
+          "tab": "Inspector",
+          "of": "Idle -> Walk",
+          "rows": [
+            {
+              "label": "Has Exit Time",
+              "tick": false,
+              "point": true
+            },
+            {
+              "header": "Settings",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Transition Duration (s)",
+              "number": "0.1",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Conditions",
+              "list": true
+            },
+            {
+              "menu": "Walking",
+              "is": "true",
+              "point": true
+            },
+            {
+              "plus": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s9",
@@ -55200,34 +55588,430 @@
         "model": "stride",
         "mode": "unity",
         "view": "right",
-        "clip": "walk"
+        "clip": "walk",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool"
+            },
+            {
+              "name": "Attack",
+              "kind": "Trigger"
+            },
+            {
+              "name": "Hit",
+              "kind": "Trigger"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "Idle",
+              "to": "Walk",
+              "when": "Walking",
+              "is": true
+            },
+            {
+              "from": "Walk",
+              "to": "Idle",
+              "when": "Walking",
+              "is": false,
+              "point": true
+            }
+          ]
+        },
+        "panel": {
+          "tab": "Inspector",
+          "of": "Walk -> Idle",
+          "rows": [
+            {
+              "label": "Has Exit Time",
+              "tick": false,
+              "point": true
+            },
+            {
+              "header": "Settings",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Transition Duration (s)",
+              "number": "0.1",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Conditions",
+              "list": true
+            },
+            {
+              "menu": "Walking",
+              "is": "false",
+              "point": true
+            },
+            {
+              "plus": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s10",
         "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow. Under Conditions, click the plus and choose Attack. Open Settings and set Transition Duration to 0.1.",
         "model": "guard",
         "mode": "unity",
-        "clip": "fight"
+        "clip": "fight",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool"
+            },
+            {
+              "name": "Attack",
+              "kind": "Trigger"
+            },
+            {
+              "name": "Hit",
+              "kind": "Trigger"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "Idle",
+              "to": "Walk",
+              "when": "Walking",
+              "is": true
+            },
+            {
+              "from": "Walk",
+              "to": "Idle",
+              "when": "Walking",
+              "is": false
+            },
+            {
+              "from": "Any State",
+              "to": "Attack",
+              "when": "Attack",
+              "point": true
+            }
+          ],
+          "point": [
+            "Any State"
+          ]
+        },
+        "panel": {
+          "tab": "Inspector",
+          "of": "AnyState -> Attack",
+          "rows": [
+            {
+              "label": "Has Exit Time",
+              "tick": false
+            },
+            {
+              "header": "Settings",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Transition Duration (s)",
+              "number": "0.1",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Conditions",
+              "list": true
+            },
+            {
+              "menu": "Attack",
+              "point": true
+            },
+            {
+              "plus": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s11",
         "text": "Do the same for Hit. Make an arrow from Any State to Hit, with the condition Hit and Transition Duration 0.1.",
         "model": "guard",
         "mode": "unity",
-        "clip": "fight"
+        "clip": "fight",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool"
+            },
+            {
+              "name": "Attack",
+              "kind": "Trigger"
+            },
+            {
+              "name": "Hit",
+              "kind": "Trigger"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "Idle",
+              "to": "Walk",
+              "when": "Walking",
+              "is": true
+            },
+            {
+              "from": "Walk",
+              "to": "Idle",
+              "when": "Walking",
+              "is": false
+            },
+            {
+              "from": "Any State",
+              "to": "Attack",
+              "when": "Attack"
+            },
+            {
+              "from": "Any State",
+              "to": "Hit",
+              "when": "Hit",
+              "point": true
+            }
+          ],
+          "point": [
+            "Any State"
+          ]
+        },
+        "panel": {
+          "tab": "Inspector",
+          "of": "AnyState -> Hit",
+          "rows": [
+            {
+              "label": "Has Exit Time",
+              "tick": false
+            },
+            {
+              "header": "Settings",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Transition Duration (s)",
+              "number": "0.1",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Conditions",
+              "list": true
+            },
+            {
+              "menu": "Hit",
+              "point": true
+            },
+            {
+              "plus": true,
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s12",
         "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. Open Settings and set Transition Duration to 0.1 for both. There is no jump, because your clips end in the first pose of the Idle.",
         "model": "guard",
         "mode": "unity",
-        "clip": "fight"
+        "clip": "fight",
+        "animator": {
+          "states": [
+            {
+              "name": "Idle"
+            },
+            {
+              "name": "Walk"
+            },
+            {
+              "name": "Attack"
+            },
+            {
+              "name": "Hit"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Walking",
+              "kind": "Bool"
+            },
+            {
+              "name": "Attack",
+              "kind": "Trigger"
+            },
+            {
+              "name": "Hit",
+              "kind": "Trigger"
+            }
+          ],
+          "arrows": [
+            {
+              "from": "Idle",
+              "to": "Walk",
+              "when": "Walking",
+              "is": true
+            },
+            {
+              "from": "Walk",
+              "to": "Idle",
+              "when": "Walking",
+              "is": false
+            },
+            {
+              "from": "Any State",
+              "to": "Attack",
+              "when": "Attack"
+            },
+            {
+              "from": "Any State",
+              "to": "Hit",
+              "when": "Hit"
+            },
+            {
+              "from": "Attack",
+              "to": "Idle",
+              "exit": true,
+              "point": true
+            },
+            {
+              "from": "Hit",
+              "to": "Idle",
+              "exit": true,
+              "point": true
+            }
+          ]
+        },
+        "panel": {
+          "tab": "Inspector",
+          "of": "Attack -> Idle",
+          "rows": [
+            {
+              "label": "Has Exit Time",
+              "tick": true
+            },
+            {
+              "header": "Settings",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Transition Duration (s)",
+              "number": "0.1",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Conditions",
+              "list": true
+            },
+            {
+              "item": "List is Empty"
+            },
+            {
+              "plus": true
+            }
+          ]
+        }
       },
       {
         "id": "s13",
         "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "fighter",
+          "rows": [
+            {
+              "header": "Animator",
+              "tick": true
+            },
+            {
+              "label": "Controller",
+              "object": "Fighter",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Apply Root Motion",
+              "tick": false,
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s14",
@@ -55253,7 +56037,34 @@
         "id": "s17",
         "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
         "model": "guard",
-        "mode": "unity"
+        "mode": "unity",
+        "panel": {
+          "tab": "Inspector",
+          "of": "fighter",
+          "rows": [
+            {
+              "header": "Animator",
+              "tick": true,
+              "closed": true
+            },
+            {
+              "header": "Fighter Move (Script)",
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Speed",
+              "number": "1.2",
+              "point": true
+            },
+            {
+              "label": "Turn Speed",
+              "number": "540"
+            }
+          ]
+        }
       },
       {
         "id": "s18",

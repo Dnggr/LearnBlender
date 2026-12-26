@@ -114,6 +114,7 @@ Viewer:
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
 - [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04, 6-04 and 6-05. Not yet where 4-01 sets a light
+- [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in 8-03 and 8-04. Steps 14 and 15 of 8-04 set Position and Rotation and show no panel yet
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
 - [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
 - [x] The mode "Texture Paint" (`mode: "paint"`)
@@ -546,6 +547,7 @@ Lesson 8-03, Animation clips:
 
 - [ ] Object Types, Only Deform Bones, Add Leaf Bones and All Actions are where the steps say
 - [ ] Unity shows the four clips with names such as Rig|Idle
+- [ ] The tabs Rig and Animation in the Inspector have the rows that steps 9 to 11 show, in that order
 - [ ] Loop Time makes Idle and Walk go on
 - [ ] No arm or leg is twisted in Unity
 - [ ] Your own fighter passes 6 of 6
@@ -554,7 +556,10 @@ Lesson 8-04, project: the fighter in Unity:
 
 - [ ] Create > Animator Controller is where step 2 says
 - [ ] The four clips become states, and their names can be changed
-- [ ] In the Inspector: Has Exit Time, Settings > Transition Duration and Conditions, also for an arrow from Any State
+- [ ] The Animator window looks as the page draws it: Entry, Any State and Exit in a new one, the first clip orange with an arrow from Entry, the tab Layers open at first, a box behind a Bool and a round button behind a Trigger, two arrows between Idle and Walk
+- [ ] In the Inspector: Has Exit Time, Settings > Transition Duration and Conditions, also for an arrow from Any State, in the order that steps 8 to 12 show
+- [ ] Has Exit Time is off for a new arrow from Any State, and on for one from a state
+- [ ] The component Animator and the script in the Inspector have the rows of steps 13 and 17
 - [ ] With Main Camera at 0, 2, -4 and Rotation 15, 0, 0 the Game window shows the whole fighter from behind, standing on the plane
 - [ ] Window > Package Management > Package Manager shows Input System as installed in a project from the template Universal 3D
 - [ ] FighterMove.cs has no error in Unity 6
