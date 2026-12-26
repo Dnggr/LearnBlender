@@ -138,7 +138,7 @@ class _Scene:
     def __init__(self, context, ground: _Ground, things: list[_Thing]):
         self.ground, self.things = ground, things
         self.middle = ground.middle
-        levels = [found[0] for found in (self.stand(self.middle.x + x, self.middle.y + y) for x, y in _rings(1.5)) if found]
+        levels = [found[0] for found in (self.stand(self.middle.x + x, self.middle.y + y) for x, y in _disk(4)) if found]
         self.level = median(levels) if levels else None
         # A stone is measured as a box. A low one is only a step.
         self.stones = [(low, high) for low, high in map(_box, ground.copies)]
@@ -158,9 +158,11 @@ class _Scene:
         return height, below
 
 
-def _rings(radius: float, step: float = 0.4) -> list[tuple]:
-    count = max(1, round(radius / step))
-    return [(0, 0), *((radius * ring / count * math.cos(turn * math.pi / 16), radius * ring / count * math.sin(turn * math.pi / 16)) for ring in range(1, count + 1) for turn in range(32))]
+def _disk(radius: float, step: float = 0.4) -> list[tuple]:
+    """Places in a circle round the middle, evenly apart, and close together along its edge."""
+    count = math.ceil(radius / step)
+    inside = [(x * step, y * step) for x in range(-count, count + 1) for y in range(-count, count + 1) if math.hypot(x, y) * step < radius]
+    return inside + [(radius * math.cos(turn * math.pi / 32), radius * math.sin(turn * math.pi / 32)) for turn in range(64)]
 
 
 def _open_scene(context, ground: str) -> tuple[_Scene | None, Result | None]:
@@ -206,8 +208,10 @@ def arena_pieces(context, collection: str, at_least: int, kinds: int) -> Result:
                 return Fault(f'"{other.name}" and "{obj.name}" are in the same place, so you see only one', objects_at(obj))
     if len(pieces) < at_least:
         return False, f'"{collection}" holds {len(pieces)} {"piece" if len(pieces) == 1 else "pieces"}, needs {at_least}'
-    if len(signs) < kinds:
-        return False, f'"{collection}" holds {len(signs)} different {"piece" if len(signs) == 1 else "pieces"}, needs {kinds}'
+    # A rope that is still a curve is a kind of its own.
+    found = len(signs) + len({obj.data for obj in pieces if obj.type == "CURVE"})
+    if found < kinds:
+        return False, f'"{collection}" holds {found} different {"piece" if found == 1 else "pieces"}, needs {kinds}'
     return OK
 
 
@@ -310,7 +314,7 @@ def arena_free(context, ground: str, radius: float) -> Result:
     scene, failure = _open_scene(context, ground)
     if failure:
         return failure
-    spots = [scene.stand(scene.middle.x + x, scene.middle.y + y) for x, y in _rings(radius)]
+    spots = [scene.stand(scene.middle.x + x, scene.middle.y + y) for x, y in _disk(radius)]
     if not all(spots):
         return Fault("There is no ground in a part of the middle", objects_at(scene.ground.obj))
     level = median(height for height, _obj in spots)
@@ -461,22 +465,21 @@ def arena_scale(context, collection: str, names: list[str], tolerance: float = 0
 
 def _triangles_now(context) -> dict[str, int]:
     """How many triangles each object shows, with its instances."""
-    found = {}
-    counts = {}
+    found, counts = {}, {}
     for one in context.evaluated_depsgraph_get().object_instances:
         obj = one.object
-        owner = one.parent if one.is_instance else obj
-        if obj.type not in {"MESH", "CURVE"} or owner is None:
+        owner = (one.parent if one.is_instance else obj).original
+        # A curve comes twice: once as a curve and once as the mesh that it shows.
+        if obj.type != "MESH" or (owner.type == "CURVE" and owner.name in found):
             continue
-        mesh = obj.data if obj.type == "MESH" else obj.to_mesh()
-        if mesh is None:
-            continue
-        key = mesh.as_pointer()
-        if key not in counts or obj.type == "CURVE":
+        key = obj.data.as_pointer()
+        if key not in counts:
+            # A mesh that is open in Edit Mode shows no faces here.
+            mesh = obj.data if obj.data.polygons else obj.to_mesh()
             counts[key] = sum(face.loop_total - 2 for face in mesh.polygons)
-        if obj.type == "CURVE":
-            obj.to_mesh_clear()
-        found[owner.original.name] = found.get(owner.original.name, 0) + counts[key]
+            if mesh != obj.data:
+                obj.to_mesh_clear()
+        found[owner.name] = found.get(owner.name, 0) + counts[key]
     return found
 
 

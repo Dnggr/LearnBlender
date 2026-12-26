@@ -28,7 +28,7 @@ PICTURE = common.repo_root() / "lessons" / "assets" / "9-06-color-palette" / "pa
 KIT = ("Wall", "BrokenWall", "Floor", "GateWall", "TowerWall", "Pillar", "Banner")
 RUINS = "Ruins"
 # The free middle for the fight, and the ring in which the rubble may lie.
-FREE, RUBBLE = 4.0, 5.0
+FREE, RUBBLE = 4.0, 5.8
 # The top of the broken wall, from its right end to its left one, along X and Z.
 BREAK = [(2, 0.7), (1.7, 0.85), (1.45, 0.75), (1.2, 1.15), (0.85, 1.3), (0.6, 1.25), (0.35, 1.7), (0, 1.8)]
 
@@ -186,15 +186,14 @@ FLOORS = [(x, y, 0) for y in (4, 2, 0, -2) for x in (-4, -2, 0, 2) if (x, y) not
 LAYOUT = {
     "floor": [("Floor", at, 0) for at in FLOORS],
     "gate": [("GateWall", (-2, 6, 0), 0), ("Floor", (-2, 6, 0), 0), ("Floor", (0, 6, 0), 0)],
-    "top": [("TowerWall", (-6, 6, 0), 0), ("Wall", (-2, 6, 4), 0), ("BrokenWall", (0, 6, 4), 0)],
-    "right": [("Wall", (2, 6, 0), 0), ("Wall", (4, 6, 0), 0), ("Wall", (2, 6, 2), 0), ("BrokenWall", (4, 6, 2), 0)],
+    "back": [("TowerWall", (-6, 6, 0), 0), ("Wall", (-2, 6, 4), 0), ("BrokenWall", (0, 6, 4), 0), ("Wall", (2, 6, 0), 0), ("Wall", (4, 6, 0), 0), ("Wall", (2, 6, 2), 0), ("BrokenWall", (4, 6, 2), 0)],
     "high": [*(("Wall", (-6, y, 0), 90) for y in (4, 2, 0, -2)), *(("Wall", (-6, y, 2), 90) for y in (4, 2))],
     "ends": [("BrokenWall", (-6.5, 2, 2), -90), ("BrokenWall", (-6.5, -2, 0), -90)],
     "low": [("BrokenWall", (6, 6, 0), -90), ("Pillar", (6, 1, 0), 0), ("Pillar", (6, -3, 0), 0), ("Pillar", (-5.5, -4, 0), (90, 0, 60))],
     "banners": [("Banner", (-4, 6.1, 3.6), 0), ("Banner", (3, 6, 3.6), 0)],
 }
-# The rope over the gate: half its length, the middle between its ends, and how far the ends of its handles are under it.
-ROPE, ROPE_AT, PULL, ROPE_DEPTH = 2.1, (0, 5.96, 3.9), 1, 0.05
+# The rope over the gate: half its length, the middle between its ends, and how far the two inner handles go down.
+ROPE, ROPE_AT, PULLS, ROPE_DEPTH = 2.1, (0, 5.96, 3.9), (2, 1), 0.05
 # The rubble: how far two stones are apart, the seed, and the smallest and largest size.
 DISTANCE, SEED, SIZES, TURN = 1.7, 3, (0.5, 1.7), 6.28
 SUN, SUN_TURN, SUN_WARM, SUN_ANGLE = 6.0, (68, 0, 56), 4000, 1.5
@@ -262,10 +261,9 @@ def line():
     obj = curves.bracket()
     curves.opened()
     curves.click(0, "right_handle")
-    curves.move("Z", -(PULL + ROPE / 2))
+    curves.move("Z", -PULLS[0])
     curves.click(1, "left_handle")
-    curves.move("X", ROPE / 2)
-    curves.move("Z", -PULL)
+    curves.move("Z", -PULLS[1])
     bpy.ops.object.mode_set(mode="OBJECT")
     return obj
 
@@ -304,6 +302,13 @@ def scatter(realize=True, distance=DISTANCE, seed=SEED, sizes=SIZES, model="Ston
     if realize:
         it.realize()
     return it
+
+
+def count_stones() -> int:
+    """How many stones lie on the ground, from the triangles that they add to it."""
+    shown = bpy.data.objects["Ground"].evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    of = lambda mesh: sum(face.loop_total - 2 for face in mesh.polygons)  # noqa: E731
+    return round((of(shown) - of(bpy.data.objects["Ground"].data)) / of(bpy.data.objects["Stone"].data))
 
 
 def lesson(name):
@@ -348,8 +353,8 @@ def plan(until="light"):
     starter()
     for stage, do in STAGES.items():
         do()
-        # The figure stands on the floor as soon as there is one.
-        if stage == "floor":
+        # The figure stands on the floor from the stage after it.
+        if stage == "gate":
             bpy.data.objects["Figure"].location = (0, 0, 0.2)
         if stage == until:
             break
