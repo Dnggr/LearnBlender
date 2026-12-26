@@ -55011,7 +55011,7 @@
       },
       {
         "id": "s18",
-        "text": "Click another bone, hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and the X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you get the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
+        "text": "Click a bone, but not at the same spot as before. Hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Press Numpad 3.\n- Turn on Auto Normalize and the X at the top right.\n- Hold Alt and click Head. Paint the face red.\n- Hold Alt and click Foot.L, twice if you get the handle. Paint the boot red below the ankle.\nStuck? Lesson 6-03.",
         "key": "Ctrl + Tab",
         "model": "red",
         "mode": "weight",
