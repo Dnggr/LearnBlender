@@ -138,7 +138,7 @@ export interface PanelRow {
 /** One tab of the Properties editor, or Unity's Inspector. */
 export interface PanelPicture {
   /** as Blender calls it when the mouse is over it, or "Inspector" */
-  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector";
+  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World";
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
