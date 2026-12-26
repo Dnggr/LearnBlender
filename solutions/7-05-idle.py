@@ -39,7 +39,13 @@ def low():
     acting.change(rig, **acting.BREATH)
 
 
-STAGES = {"stance": lambda: rigging.complete(**rigging.STANCE), "low": low, "own": lambda: rigging.complete(plan=fighter.BRUTE, **rigging.LUNGE)}
+def half_low():
+    """Before the arms sink."""
+    rig = rigging.complete(**rigging.STANCE)
+    acting.change(rig, acting.BREATH["moves"], acting.BREATH["turns"][:1])
+
+
+STAGES = {"stance": lambda: rigging.complete(**rigging.STANCE), "breath_body": half_low, "low": low, "own": lambda: rigging.complete(plan=fighter.BRUTE, **rigging.LUNGE)}
 CLIPS = {
     "breath": ("stance", lambda: play(flame=None, sword=None), 1, 49, 48),
     "fire": ("stance", lambda: play(sword=None), 1, 49, 48),
@@ -132,5 +138,17 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_timeline(lesson):
+    def show(name):
+        """What the last two steps do in the Timeline itself."""
+        with animating.over_timeline() as timeline:
+            if name in ("s11", "s12"):
+                acting.pick_bones(bpy.data.objects["Rig"], "Hips", "Flame", "Hand.R")
+                timeline.show_region_channels = True
+            timeline.dopesheet.show_expanded_summary = name == "s12"
+
+    return acting.prove_steps(lesson, show)
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(900_000, 0), near=0.02)

@@ -21,22 +21,67 @@
       "mode": "object",
       "select": ["coin"],
       "active": "coin",
-      "clip": "stutter"
+      "clip": "stutter",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [1, 25, 49], "point": ["end"] }
     },
     {
       "id": "s2",
-      "text": "The Graph Editor can. Drag the top edge of the Timeline up, so that it has half of the window. Hold the mouse over it and press Ctrl + Tab. The Timeline turns into the Graph Editor. It shows the same keyframes, but now with the way between them. Press Ctrl + Tab again if you want the other one back.",
+      "text": "The Graph Editor can. First make room: drag the top edge of the Timeline up, so that it has half of the window.",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "stutter",
+      "timeline": { "start": 1, "end": 48, "keys": [1, 25, 49], "selected": [1, 25, 49] }
+    },
+    {
+      "id": "s3",
+      "text": "Hold the mouse over the Timeline and press Ctrl + Tab. It turns into the Graph Editor. You see the same keyframes, but now with the way between them. Press Ctrl + Tab again if you want the Timeline back.",
       "key": "Ctrl + Tab",
       "model": "low",
       "mode": "object",
       "select": ["coin"],
       "active": "coin",
       "clip": "stutter",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 25, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": false }
+        ]
+      }
     },
     {
-      "id": "s3",
-      "text": "At the left is a list with all values that have keyframes. Click the small arrow in front of Object Transforms to open it. Then click Z Euler Rotation. Now hold the mouse over the curves and press Shift + H: all other curves are hidden. Press Home to see the whole curve. To the right is time, and up is the value, here in degrees. Steep means fast. Flat means still. The coin is still at both ends.",
+      "id": "s4",
+      "text": "At the left is a list with all values that have keyframes. Click the small arrow in front of Object Transforms to open it. Then click Z Euler Rotation.",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "stutter",
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 25, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true, "point": "arrow" },
+          { "name": "X Location", "depth": 3, "axis": "x" },
+          { "name": "Y Location", "depth": 3, "axis": "y" },
+          { "name": "Z Location", "depth": 3, "axis": "z" },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x" },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y" },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true, "point": "name" }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "text": "Hold the mouse over the curves and press Shift + H. All other curves are hidden. Press Home to see the whole curve.",
       "key": "Shift + H, Home",
       "menu": "Channel > Hide Unselected Curves",
       "model": "low",
@@ -44,10 +89,50 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "stutter",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true }
+        ]
+      }
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "text": "To the right is time. Up is the value, here in degrees. Steep means fast, and flat means still. This curve is flat at both ends, so the coin stands still there.",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "stutter",
+      "graph": true,
+      "timeline": {
+        "keys": [1, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true }
+        ]
+      }
+    },
+    {
+      "id": "s7",
       "text": "A spin must have the same speed all the time. In a curve, that is a straight line. Press A to select both keyframes. Press T and choose Linear. The soft ends are gone. Play it: the coin spins and spins, and nobody can tell where the loop begins.",
       "key": "A, T",
       "menu": "Key > Interpolation Mode > Linear",
@@ -56,23 +141,158 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "even",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true }
+        ]
+      }
     },
     {
-      "id": "s5",
-      "text": "Now the hop. Press Alt + H to show all curves. Click Z Location in the list, press Shift + H over the curves, and press Home. You see a hill. The coin goes up and comes down, with a soft turn at the top and a soft turn at the bottom. It looks as if it hangs in water.",
-      "key": "Alt + H",
+      "id": "s8",
+      "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Hold the mouse over the viewport, press N and open the Item tab. Under Rotation, Z is 360. That is one full turn.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "even",
+      "graph": true,
+      "timeline": {
+        "keys": [1, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true }
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Double-click that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
+      "key": "I",
+      "menu": "Object > Animation > Insert Keyframe",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "even",
+      "graph": true,
+      "timeline": {
+        "keys": [1, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "hidden": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "lit": true }
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Now the hop. Hold the mouse over the curves and press Alt + H to show all curves. Click Z Location in the list. Hold the mouse over the curves again and press Shift + H, then Home.",
+      "key": "Alt + H, Shift + H, Home",
       "menu": "Channel > Reveal Curves",
       "model": "low",
       "mode": "object",
       "select": ["coin"],
       "active": "coin",
       "clip": "hill",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 25, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true, "point": "name" },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     },
     {
-      "id": "s6",
-      "text": "Something that jumps leaves the ground fast. So the curve needs a sharp corner there. Click the keyframe at frame 1. Hold Shift and click the one at frame 49. Press V and choose Vector. The two small arms of a keyframe are its handles. They say how the curve comes in and goes out. Now they point straight to the next keyframe.",
+      "id": "s11",
+      "text": "You see a hill. The coin goes up and comes down, with a soft turn at the top and at the bottom. It looks as if it hangs in water.",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "hill",
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 25, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "text": "Something that jumps leaves the ground fast. So the curve needs a sharp corner there. Click the keyframe at frame 1. Hold Shift and click the one at frame 49.",
+      "model": "low",
+      "mode": "object",
+      "select": ["coin"],
+      "active": "coin",
+      "clip": "hill",
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 49],
+        "point": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "text": "Press V and choose Vector. The two small arms of a keyframe are its handles. They say how the curve comes in and goes out. Now they point straight to the next keyframe.",
       "key": "V",
       "menu": "Key > Handle Type > Vector",
       "model": "low",
@@ -80,10 +300,25 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "bounce",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [1, 49],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     },
     {
-      "id": "s7",
+      "id": "s14",
       "text": "You can change a value right here, without the viewport. Click the keyframe at frame 25. Press G, then Y, 0.3 and Enter. In this editor, Y is the value and X is the time. The hill is higher, and so is the hop.",
       "key": "G, Y",
       "menu": "Key > Transform > Move",
@@ -92,10 +327,26 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "high",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [25],
+        "point": [25],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     },
     {
-      "id": "s8",
+      "id": "s15",
       "text": "A hero in a game often hangs in the air for a moment. That gives the player time. With the keyframe at frame 25 still selected, press S, then X, 1.5 and Enter. Its handles are longer now, and the top of the hill is wider. Play it. The coin takes the same time, but it feels lighter.",
       "key": "S, X",
       "menu": "Key > Transform > Scale",
@@ -104,7 +355,22 @@
       "select": ["coin"],
       "active": "coin",
       "clip": "hang",
-      "graph": true
+      "graph": true,
+      "timeline": {
+        "keys": [1, 25, 49],
+        "selected": [25],
+        "rows": [
+          { "name": "Coin", "depth": 0, "open": true },
+          { "name": "CoinAction", "depth": 1, "open": true },
+          { "name": "Object Transforms", "depth": 2, "open": true },
+          { "name": "X Location", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Location", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Location", "depth": 3, "axis": "z", "lit": true },
+          { "name": "X Euler Rotation", "depth": 3, "axis": "x", "hidden": true },
+          { "name": "Y Euler Rotation", "depth": 3, "axis": "y", "hidden": true },
+          { "name": "Z Euler Rotation", "depth": 3, "axis": "z", "hidden": true }
+        ]
+      }
     }
   ],
   "hotspots": [
@@ -144,7 +410,7 @@
       "key": "T",
       "menu": "Key > Interpolation Mode > Linear",
       "faces": ["coin"],
-      "step": "s4"
+      "step": "s7"
     },
     {
       "id": "pedestal",
@@ -155,7 +421,7 @@
       "key": "V",
       "menu": "Key > Handle Type > Vector",
       "faces": ["pedestal"],
-      "step": "s6"
+      "step": "s12"
     }
   ],
   "exerciseModel": "saw",

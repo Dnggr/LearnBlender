@@ -988,6 +988,37 @@ test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
   }
 });
 
+test("syncLessons refuses a picture of the Timeline that can't be true", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const good = { frame: 19, start: 1, end: 48, keys: [1, 19, 61], selected: [61], holds: [[19, 61]], point: [19, "end"] };
+  const row = { name: "Rig", depth: 0, open: true, keys: [1], point: "arrow" };
+  const sync = (timeline, more) => {
+    writeLesson(root, { steps: [{ ...first, timeline, ...more }, ...rest] });
+    syncLessons({ root });
+  };
+  sync(good);
+  sync({ ...good, rows: [row, { name: "Z Location", depth: 1, axis: "z", lit: true }] });
+  for (const [wrong, message] of [
+    [[], /timeline must be an object/],
+    [{ ...good, keys: undefined }, /timeline\.keys must be a list/],
+    [{ ...good, keys: [19, 1, 61] }, /timeline\.keys must be whole frames in order/],
+    [{ ...good, selected: [20] }, /timeline\.selected must be some of its keys/],
+    [{ ...good, holds: [[1, 61]] }, /timeline\.holds must each go from a key to the next one/],
+    [{ ...good, end: undefined }, /timeline needs a start and an end after it/],
+    [{ ...good, frame: undefined }, /timeline\.frame must be a whole frame/],
+    [{ ...good, point: [20] }, /timeline\.point is not in the picture/],
+    [{ ...good, rows: [] }, /timeline\.rows must be a list of lines/],
+    [{ ...good, rows: [{ name: "Rig", depth: 0 }] }, /timeline\.rows\[0\] needs an axis, or open/],
+    [{ ...good, rows: [{ ...row, open: undefined, axis: "x" }] }, /timeline\.rows\[0\]\.point must be its arrow, if it has one/],
+    [{ ...good, rows: [{ ...row, selected: [2] }] }, /timeline\.rows\[0\]\.selected must be/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+  assert.throws(() => sync(good, { clip: "hop" }), /with a clip it must be left out/);
+  assert.throws(() => sync(good, { clip: "hop", graph: true }), /the Graph Editor has no fields for the frames[^]*rows is missing/);
+});
+
 test("syncLessons copies the renders that a lesson shows, and says when one is not there", (t) => {
   const root = tempRoot(t);
   const { goal, steps } = realLesson();
@@ -1174,6 +1205,21 @@ test("a lesson can show a clip, with its curves", () => {
   build.clips.hop.end = 23;
   build.apart = [Object.keys(build.shapes)[1]];
   assert.deepEqual(movingProblems(lesson, build), []);
+});
+
+test("the picture of the Timeline goes with its clip", () => {
+  const [lesson, build] = moving();
+  const rows = [{ name: "Z Location", depth: 0, axis: "z" }, { name: "X Location", depth: 0, axis: "x", hidden: true }];
+  const step = lesson.steps[0];
+  step.timeline = { keys: [1, 12, 24], rows };
+  assert.deepEqual(movingProblems(lesson, build), []);
+  delete rows[1].hidden;
+  assert.match(movingProblems(lesson, build).join(), /shows X Location, and its clip has no such curve/);
+  delete step.graph;
+  step.timeline = { keys: [1], start: 1, end: 24 };
+  assert.deepEqual(movingProblems(lesson, build), []);
+  build.clips.hop.end = 23;
+  assert.match(movingProblems(lesson, build).join(), /timeline goes from 1 to 24, and its clip from 1 to 23/);
 });
 
 test("what is wrong with a clip is reported", () => {

@@ -107,10 +107,13 @@ def load_starter(lesson: dict) -> list:
     file = common.repo_root() / "lessons" / "assets" / lesson["id"] / lesson["starter"]
     with bpy.data.libraries.load(str(file)) as (there, here):
         here.objects = there.objects
+        here.actions = there.actions
     for obj in here.objects:
         bpy.context.collection.objects.link(obj)
         obj.select_set(True)
         bpy.context.view_layer.objects.active = obj
+    for action in here.actions:
+        action.use_fake_user = True
     return here.objects
 
 

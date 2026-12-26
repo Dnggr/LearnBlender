@@ -14,103 +14,153 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Go to frame 1. Click the rig and press Ctrl + Tab for Pose Mode. In the Object tab, in the panel Animation, click the X beside the name Idle. The fighter stays in its guard. Set End to 33. Press A, then I. Name the new action Attack and click the shield.",
-      "key": "A, I",
-      "menu": "Pose > Animation > Insert Keyframe",
+      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Set End to 33 and go to frame 1.",
       "model": "guard",
-      "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "mode": "object",
+      "select": ["fighter", "rig", "sword", "shield"],
+      "active": "fighter",
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] }
     },
     {
       "id": "s2",
-      "text": "An attack is no loop. It begins in the guard and ends in the guard, because the idle begins there too. So the game can go from one clip to the other, and nobody sees a jump. Press A over the viewport. Click the diamond at frame 1, press Shift + D over the Timeline, type 32 and press Enter.",
-      "key": "Shift + D",
+      "text": "Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the X beside the name Idle. The fighter stays in its guard.",
       "model": "guard",
-      "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [] }
     },
     {
       "id": "s3",
-      "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9. Move Hips back with G, Y, 0.06. Turn Spine and Chest away from the enemy with R, Z, -10. Lift Upper Arm.R with R, Y, 15 and turn Hand.R with R, X, -45, so that the sword points to the back. Press A, then I.",
-      "key": "R, Z",
-      "menu": "Pose > Transform > Rotate",
-      "model": "wind",
+      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, double-click the name RigAction, type Attack and press Enter. Click the shield beside it.",
+      "key": "Ctrl + Tab, A, I",
+      "menu": "Pose > Animation > Insert Keyframe",
+      "model": "guard",
       "mode": "pose",
-      "select": [
-        "hips",
-        "hips_tip",
-        "spine",
-        "spine_tip",
-        "chest",
-        "chest_tip",
-        "upper_arm_r",
-        "upper_arm_r_tip",
-        "hand_r",
-        "hand_r_tip"
-      ]
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1], "selected": [1] }
     },
     {
       "id": "s4",
-      "text": "Only three frames later, the sword has hit. Go to frame 12. Move Foot IK.L 20 cm and Hips 28 cm to the front with G, Y. Turn Spine and Chest with R, Z, 35. Turn Upper Arm.R and Lower Arm.R until the arm points at the enemy, and turn Hand.R until the sword points there too. Look from the right with Numpad 3 and from above with Numpad 7. Press A, then I.",
-      "key": "G, Y",
-      "menu": "Pose > Transform > Move",
-      "model": "strike",
+      "text": "An attack is no loop. It begins in the guard and ends in the guard, because the idle begins there too. So the game can go from one clip to the other, and nobody sees a jump. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 32 and press Enter.",
+      "key": "Shift + D",
+      "model": "guard",
       "mode": "pose",
-      "select": [
-        "hips",
-        "hips_tip",
-        "foot_ik_l",
-        "foot_ik_l_tip",
-        "spine",
-        "spine_tip",
-        "chest",
-        "chest_tip",
-        "upper_arm_r",
-        "upper_arm_r_tip",
-        "lower_arm_r",
-        "lower_arm_r_tip",
-        "hand_r",
-        "hand_r_tip"
-      ],
-      "view": "right"
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1, 33], "selected": [33], "holds": [[1, 33]], "point": [1] }
     },
     {
       "id": "s5",
+      "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9. Click Hips. Press G, Y, 0.06 and Enter. Click Spine. Press R, Z, -10 and Enter. Click Chest. Press R, Z, -15 and Enter. Then press R, X, -10 and Enter.",
+      "key": "R, Z",
+      "menu": "Pose > Transform > Rotate",
+      "model": "wind_body",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "spine", "spine_tip", "chest", "chest_tip"],
+      "timeline": { "frame": 9, "start": 1, "end": 33, "keys": [1, 33], "selected": [33], "holds": [[1, 33]], "point": ["playhead"] }
+    },
+    {
+      "id": "s6",
+      "text": "Now the arm with the sword goes back. Click Upper Arm.R. Press R, X, -15 and Enter, then R, Y, 15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, 15 and Enter. Click Hand.R. Press R, Y, -40 and Enter, then R, X, -40 and Enter. The sword points to the back. Press A, then I.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "wind",
+      "mode": "pose",
+      "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip"],
+      "timeline": { "frame": 9, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9] }
+    },
+    {
+      "id": "s7",
+      "text": "Only three frames later, the sword has hit. Go to frame 12. Press Numpad 3 to look from the side. Click Foot IK.L. Press G, Y, -0.2 and Enter. Click Hips. Press G, Y, -0.28 and Enter. Click Foot IK.R. Press R, X, 20 and Enter. Its heel goes up. Click Knee Pole.L. Press G, Y, -0.15 and Enter. Click Look. Press G, Y, -0.2 and Enter.",
+      "key": "G, Y",
+      "menu": "Pose > Transform > Move",
+      "model": "strike_legs",
+      "mode": "pose",
+      "select": ["foot_ik_l", "foot_ik_l_tip", "hips", "hips_tip", "foot_ik_r", "foot_ik_r_tip", "knee_pole_l", "knee_pole_l_tip", "look", "look_tip"],
+      "view": "right",
+      "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9], "holds": [[1, 9], [9, 33]], "point": ["playhead"] }
+    },
+    {
+      "id": "s8",
+      "text": "The body turns into the blow. Click Spine. Press R, Z, 35 and Enter. Click Chest. Press R, Z, 35 and Enter, then R, X, 15 and Enter.",
+      "key": "R, Z",
+      "menu": "Pose > Transform > Rotate",
+      "model": "strike_body",
+      "mode": "pose",
+      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "view": "right",
+      "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9] }
+    },
+    {
+      "id": "s9",
+      "text": "Now the arm with the sword. Click Upper Arm.R. Press R, Z, 60 and Enter, then R, Y, 55 and Enter. Click Lower Arm.R. Press R, Y, 45 and Enter, then R, Z, -45 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, 45 and Enter. The sword points at the enemy. Look from above with Numpad 7 too.",
+      "key": "R, Z",
+      "menu": "Pose > Transform > Rotate",
+      "model": "strike_arm",
+      "mode": "pose",
+      "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip"],
+      "view": "right",
+      "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9] }
+    },
+    {
+      "id": "s10",
+      "text": "The shield goes to the back. Click Upper Arm.L. Press R, Z, 50 and Enter, then R, Y, 15 and Enter. Click Lower Arm.L. Press R, Y, -20 and Enter. Press A, then I.",
+      "key": "R, Z",
+      "menu": "Pose > Transform > Rotate",
+      "model": "strike",
+      "mode": "pose",
+      "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+      "view": "right",
+      "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12] }
+    },
+    {
+      "id": "s11",
       "text": "Play it. The strike is fast, but it has no force. The sword stops in the air at the point where it hits, as if there were a wall, and then it goes home at once.",
       "key": "Space",
       "model": "guard",
       "mode": "pose",
       "select": [],
-      "clip": "stiff"
+      "clip": "stiff",
+      "timeline": { "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12] }
     },
     {
-      "id": "s6",
-      "text": "A heavy sword goes on. Go to frame 15. Turn Spine and Chest by 10 degrees more with R, Z, 10. Turn Upper Arm.R further to the left and down, and turn Hand.R until the sword points past the enemy. Move Hips down by 3 cm. Press A, then I. This is called follow-through.",
+      "id": "s12",
+      "text": "A heavy sword goes on. Go to frame 15. Click Hips. Press G, Z, -0.03 and Enter. Click Spine. Press R, Z, 10 and Enter. Click Chest. Press R, Z, 10 and Enter.",
       "key": "R, Z",
+      "menu": "Pose > Transform > Rotate",
+      "model": "follow_body",
+      "mode": "pose",
+      "select": ["hips", "hips_tip", "spine", "spine_tip", "chest", "chest_tip"],
+      "timeline": { "frame": 15, "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12], "point": ["playhead"] }
+    },
+    {
+      "id": "s13",
+      "text": "The arm swings further to the left and down. Click Upper Arm.R. Press R, X, 30 and Enter, then R, Z, 20 and Enter. Click Lower Arm.R. Press R, Z, 20 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, -55 and Enter. The sword points past the enemy. Press A, then I. This is called follow-through.",
+      "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "follow",
       "mode": "pose",
-      "select": [
-        "hips",
-        "hips_tip",
-        "spine",
-        "spine_tip",
-        "chest",
-        "chest_tip",
-        "upper_arm_r",
-        "upper_arm_r_tip",
-        "hand_r",
-        "hand_r_tip"
-      ]
+      "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip"],
+      "timeline": { "frame": 15, "start": 1, "end": 33, "keys": [1, 9, 12, 15, 33], "selected": [15] }
     },
     {
-      "id": "s7",
-      "text": "Now hold this pose, so that the player can see the hit. Click the diamond at frame 15, press Shift + D over the Timeline, type 6 and press Enter. From frame 21 to 33 the fighter goes back to its guard. This time is important for the game: here the enemy can strike back. Play it and count: 8 frames of warning, 3 frames of strike, 21 frames to recover.",
+      "id": "s14",
+      "text": "Now hold this pose, so that the player can see the hit. Click the diamond at frame 15. Hold the mouse over the Timeline and press Shift + D. Type 6 and press Enter.",
       "key": "Shift + D",
+      "model": "follow",
+      "mode": "pose",
+      "select": [],
+      "timeline": { "frame": 15, "start": 1, "end": 33, "keys": [1, 9, 12, 15, 21, 33], "selected": [21], "holds": [[15, 21]], "point": [15] }
+    },
+    {
+      "id": "s15",
+      "text": "From frame 21 to 33 the fighter goes back to its guard. This time is important for the game: here the enemy can strike back. Press Space and count: 8 frames of warning, 3 frames of strike, 21 frames to recover.",
+      "key": "Space",
       "model": "guard",
       "mode": "pose",
       "select": [],
-      "clip": "attack"
+      "clip": "attack",
+      "timeline": { "start": 1, "end": 33, "keys": [1, 9, 12, 15, 21, 33], "selected": [21], "holds": [[15, 21]] }
     }
   ],
   "hotspots": [
@@ -177,35 +227,35 @@
     {
       "id": "back",
       "label": "Turned chest",
-      "at": [0.131, -0.1817, 1.22],
-      "models": ["wind"],
+      "at": [0.1218, -0.2116, 1.2493],
+      "models": ["wind_body", "wind"],
       "faces": ["shirt"],
       "how": "The force comes from the hips and the chest, not from the arm. Turn the body first, and then the arm.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
-      "step": "s3"
+      "step": "s5"
     },
     {
       "id": "foot",
       "label": "Front foot",
-      "at": [0.1646, -0.6586, 0.097],
-      "models": ["strike"],
+      "at": [0.1546, -0.6686, 0.097],
+      "models": ["strike_legs", "strike_body", "strike_arm", "strike", "follow_body"],
       "faces": ["leather"],
       "how": "The whole body goes into the blow. A fighter that stands still and waves an arm hurts nobody.",
       "key": "G, Y",
       "menu": "Pose > Transform > Move",
-      "step": "s4"
+      "step": "s7"
     },
     {
       "id": "through",
       "label": "Shoulder",
-      "at": [0.043, -0.5631, 1.1131],
+      "at": [-0.0576, -0.4908, 1.137],
       "models": ["follow"],
       "faces": ["shirt"],
       "how": "The body turns further than it wants to, because the sword pulls it.",
       "key": "R, Z",
       "menu": "Pose > Transform > Rotate",
-      "step": "s6"
+      "step": "s13"
     },
     {
       "id": "stand",
@@ -214,7 +264,7 @@
       "models": ["guard"],
       "faces": ["leather"],
       "how": "The feet stand at the end where they stood at the start. The game takes the fighter to its enemy.",
-      "step": "s2"
+      "step": "s4"
     }
   ],
   "exerciseModel": "own",

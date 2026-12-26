@@ -94,14 +94,14 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
 - [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
 - [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
-- [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 9 steps, 4 checks
-- [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
-- [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
-- [x] Lesson 7-04, squash and stretch: a slime that hops, 9 steps, 8 checks
-- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 7 steps, 7 checks
-- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
-- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
-- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 8 steps, 12 checks
+- [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 12 steps, 4 checks
+- [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 10 steps, 6 checks
+- [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 15 steps, 7 checks
+- [x] Lesson 7-04, squash and stretch: a slime that hops, 13 steps, 8 checks
+- [x] Lesson 7-05, idle: the first clip of the fighter, with a name, Fake User and overlap, 12 steps, 7 checks
+- [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, each move with its key and number, 22 steps, 10 checks
+- [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, each move with its key and number, 15 steps, 10 checks
+- [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 12 steps, 12 checks
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, and the first Unity project, 17 steps, 6 checks, 4 ticks for Unity
 - [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 12 steps, 9 checks, 4 ticks for Unity
 - [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 13 steps, 6 checks, 5 ticks for Unity
@@ -113,8 +113,9 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 5-04, 6-04 and 6-05. Not yet where 4-01 and 4-02 set a light or the camera
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04, 6-04 and 6-05. Not yet where 4-01 sets a light
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
+- [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -465,14 +466,16 @@ Lesson 6-07, a rigged fire fighter:
 Lesson 7-01, keyframes:
 
 - [ ] The current frame, Start and End are in the Timeline under the viewport
+- [ ] The Timeline looks as in the pictures: one line, orange for selected diamonds, a dark part before Start and after End
 - [ ] I over the viewport makes a diamond for the selected object, without a menu
-- [ ] The fields in the Item tab are yellow, green and orange as step 9 says
+- [ ] The fields in the Item tab are yellow, green and orange as step 12 says
 - [ ] A platform made by hand passes 4 of 4
 
 Lesson 7-02, timing:
 
 - [ ] A click on a diamond in the Timeline selects only that one
 - [ ] G and a number over the Timeline move a diamond by that many frames, and Shift + D copies it
+- [ ] A bar joins the two diamonds of a hold
 - [ ] S over the Timeline changes the time around the playhead
 - [ ] A trap made by hand passes 6 of 6
 
@@ -481,6 +484,7 @@ Lesson 7-03, Graph Editor:
 - [ ] Ctrl + Tab over the Timeline shows the Graph Editor with the list at the left
 - [ ] The arrow in front of Object Transforms opens the list, and Shift + H hides the other curves
 - [ ] V > Vector at frame 1 and 49 gives the sharp corners of the picture
+- [ ] In the Item tab at frame 49, Rotation Z is 360. With 720 and I the coin makes two turns
 - [ ] A saw made by hand passes 7 of 7
 
 Lesson 7-04, squash and stretch:
@@ -492,8 +496,9 @@ Lesson 7-04, squash and stretch:
 
 Lesson 7-05, idle:
 
-- [ ] The Object tab in Pose Mode has the panel Animation with the name of the clip and the shield
+- [ ] The Object tab in Pose Mode has the panel Animation. It is closed, and has the name of the clip and the shield
 - [ ] The Timeline shows only the diamonds of the selected bones
+- [ ] View > Channels in the Timeline opens the list at the left, and after the arrow at Summary it has the lines Rig, Idle, Hips, Flame and Hand.R, as in the picture
 - [ ] Only Flame gets keyframes at 13 and 37 when only Flame is selected
 - [ ] The fighter from lesson 6-07 passes 7 of 7 with an idle made by hand
 
@@ -501,20 +506,21 @@ Lesson 7-06, walk:
 
 - [ ] The X beside the name Idle ends that clip, and Idle stays in the list
 - [ ] Shift + Ctrl + V over the viewport flips the pose, with all bones selected
-- [ ] The numbers of the steps give the poses of the pictures
+- [ ] The bones named in the steps can be clicked in the side view
 - [ ] A walk made by hand on the own fighter passes 10 of 10
 
 Lesson 7-07, attack:
 
 - [ ] After Load starter file, the list of actions has Idle and Walk
 - [ ] The X beside the name Idle leaves the fighter in its guard
+- [ ] The panel Animation has the name RigAction after the first I with no clip
 - [ ] The sword goes no strange way between frame 9 and 12
 - [ ] A blow made by hand passes 10 of 10
 
 Lesson 7-08, project:
 
 - [ ] The icon beside the name Idle opens a list with four clips
-- [ ] Purge Unused Data removes RigAction after its shield is off
+- [ ] Purge Unused Data opens a small window, and removes RigAction after its shield is off
 - [ ] A file with four own clips passes 12 of 12
 
 Lesson 8-01, FBX export:

@@ -19,7 +19,6 @@ import rigging  # noqa: E402
 import studio  # noqa: E402
 
 LESSON_ID = "7-06-walk"
-ROUGH = (acting.STEP[0], acting.STEP[2])
 
 
 def heavy(spec: dict) -> dict:
@@ -30,10 +29,10 @@ def heavy(spec: dict) -> dict:
 HEAVY = tuple((frame, heavy(spec)) for frame, (_old, spec) in zip((1, 5, 9, 13), acting.STEP))
 
 
-def posed(spec: dict, only_feet=False):
-    if only_feet:
-        spec = {"moves": spec["moves"], "turns": [turn for turn in spec["turns"] if turn[0].startswith("Foot")]}
-    acting.pose(rigging.complete(), **spec)
+def at_step(name: str):
+    """The fighter when the step with this shape is done."""
+    rig = rigging.complete()
+    acting.make(rig, "Walk", acting.WALK, name)
 
 
 def play(**options):
@@ -49,16 +48,11 @@ def own(**options):
 
 
 STAGES = {
-    "rest": rigging.complete,
-    "feet": lambda: posed(acting.CONTACT, only_feet=True),
-    "contact": lambda: posed(acting.CONTACT),
-    "passing": lambda: posed(acting.PASSING),
-    "other": lambda: posed(acting.flipped(acting.CONTACT)),
-    "down": lambda: posed(acting.DOWN),
-    "up": lambda: posed(acting.UP),
+    "guard": lambda: acting.pose(rigging.complete(), **acting.GUARD),
+    **{name: lambda name=name: at_step(name) for name, *_ in acting.WALK if name != "rough"},
     "own": lambda: acting.pose(rigging.complete(plan=fighter.BRUTE), **HEAVY[0][1]),
 }
-CLIPS = {"rough": ("contact", lambda: play(step=ROUGH), 1, 25, 24), "walk": ("contact", play, 1, 25, 24), "answer": ("own", own, 1, 33, 32)}
+CLIPS = {"rough": ("contact", lambda: play(until="rough"), 1, 25, 24), "walk": ("contact", play, 1, 25, 24), "answer": ("own", own, 1, 33, 32)}
 
 
 def export(path):
@@ -148,4 +142,4 @@ def prove_facts(_lesson):
 
 
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(1_100_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), acting.prove_steps(lesson)], {}, limits=(1_100_000, 0), near=0.02)

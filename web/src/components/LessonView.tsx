@@ -6,6 +6,7 @@ import type { Build } from "@/lib/build";
 import { isSecondTap, labelOf, placeOf, screenAt, screensOf } from "@/lib/flow";
 import { buildUrl, exerciseFrame, frameForStep, ghostForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
+import { layoutOf } from "@/lib/keyframes";
 import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { hasTapped, saveTapped } from "@/lib/tapped";
@@ -70,6 +71,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
   const nodeBounds = useMemo(() => boundsOf(lesson), [lesson]);
+  const layout = useMemo(() => layoutOf(lesson), [lesson]);
   const part = open?.part;
   /** An open part that is not played lights up on the map too. */
   const uvLook = useMemo(() => ({ ...frame, highlight: part && !open.timeline ? part.faces : undefined }), [frame, open, part]);
@@ -197,6 +199,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
               onSelect={openPart}
               onTap={playing ? (isRunning(player) ? player.pause : player.play) : undefined}
               playback={timeline && { timeline, player, of: open ? "part" : "step" }}
+              // While a part is made, the Timeline of the step has nothing to say about it.
+              strip={layout && { picture: step?.timeline, layout, graph: stepFrame.graph === true, hidden: open?.timeline != null }}
               onReady={setBuild}
               numbers={numbers}
               label={

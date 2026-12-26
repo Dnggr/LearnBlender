@@ -16,6 +16,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "solutions"))
 
+import animating  # noqa: E402
 import common  # noqa: E402
 import panels  # noqa: E402
 
@@ -536,6 +537,43 @@ class ObjectsTests(unittest.TestCase):
         nodes.active = ramp
         ramp.color_ramp.elements[1].position = 0.5
         self.refuses("shows the node", common.assert_nodes, {"nodes": said()}, material)
+
+    def test_reads_the_timeline(self):
+        common.reset_scene()
+        scene = bpy.context.scene
+        bpy.ops.mesh.primitive_cube_add()
+        cube = bpy.context.active_object
+        scene.frame_end = 48
+        step = {"timeline": {}}
+        self.assertEqual(animating.timeline_of(step), {"frame": 1, "start": 1, "end": 48, "keys": []})
+        for frame, height in ((1, 0), (13, 1)):
+            scene.frame_set(frame)
+            cube.location.z = height
+            animating.insert_key()
+        self.assertEqual(animating.timeline_of(step), {"frame": 13, "start": 1, "end": 48, "keys": [1, 13], "selected": [13]})
+        # A copy stands still until it, and a clip has no playhead of its own.
+        animating.copy_diamond(13, 10)
+        found = {"start": 1, "end": 48, "keys": [1, 13, 23], "selected": [23], "holds": [[13, 23]]}
+        self.assertEqual(animating.timeline_of({**step, "clip": "lift"}), found)
+        animating.pick(1, 13)
+        animating.slide(2)
+        self.assertEqual(animating.timeline_of({**step, "clip": "lift"}), {**found, "keys": [3, 15, 23], "selected": [3, 15], "holds": [[15, 23]]})
+        self.refuses("the other way round", animating.timeline_of, {"timeline": {"rows": [{"name": "Summary"}]}})
+        # In the Graph Editor, the group is closed at first, and Shift + H leaves what is selected.
+        with animating.graph_editor():
+            closed = animating.timeline_of({"graph": True})
+            self.assertEqual([row["name"] for row in closed["rows"]], ["Cube", "CubeAction", "Object Transforms"])
+            height = animating.curve_of(cube, "location", "Z")
+            height.group.show_expanded_graph = True
+            for curve in animating.curves_of(cube):
+                curve.select = curve == height
+            bpy.ops.graph.hide(unselected=True)
+            rows = animating.timeline_of({"graph": True})["rows"]
+        self.assertEqual([row["name"] for row in rows if row.get("lit")], ["Z Location"])
+        self.assertEqual(sum(row.get("hidden", False) for row in rows), 8)
+        # What is not selected has no diamonds, as with Only Show Selected.
+        cube.select_set(False)
+        self.assertEqual(animating.timeline_of(step)["keys"], [])
 
     def test_reads_and_proves_the_outliner(self):
         add_cubes()

@@ -48,7 +48,7 @@ const SHOWN = {
 const NOT_TEXT = {
   lesson: ["id", "level", "order", "exerciseModel", "exerciseClip", "exerciseRender", "exerciseContinues", "exerciseFromNothing"],
   goal: ["model", "render", "clip", "graph", "uv"],
-  step: ["render", "clip", "graph", "id", "model", "mode", "selectMode", "select", "active", "view", "turn", "pan", "closeup", "inwards", "nodes", "uv", "seconds"],
+  step: ["render", "clip", "graph", "id", "model", "mode", "selectMode", "select", "active", "view", "turn", "pan", "closeup", "inwards", "nodes", "timeline", "uv", "seconds"],
   hotspot: ["id", "at", "also", "models", "faces", "from", "step"],
   action: ["model", "mode", "selectMode", "select", "active", "together", "view", "closeup", "inwards", "uv", "seconds", "main"],
   mistake: [],

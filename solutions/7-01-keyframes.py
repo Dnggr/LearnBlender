@@ -97,7 +97,7 @@ def export(path):
     show.shape("rest", starter)
     show.shape("up", lambda: lifted(LOW + LIFT))
     show.shape("higher", lambda: lifted(LOW + LIFT + MORE))
-    show.clip("rise", "rest", lambda: floating(2), FIRST, TOP, obj="Crystal")
+    show.clip("rise", "rest", lambda: floating(2), FIRST, END, obj="Crystal")
     show.clip("float", "rest", floating, FIRST, LAST, end=END, obj="Crystal")
     show.clip("float_high", "rest", lambda: floating(more=True), FIRST, LAST, end=END, obj="Crystal")
     with show.second_scene():
@@ -153,5 +153,37 @@ def prove_facts(_lesson):
     return lines
 
 
+def prove_timeline(lesson):
+    """Does the steps with Blender's own keys and compares the Timeline of each."""
+    step = animating.Following(lesson, {"crystal": "Crystal", "pedestal": "Pedestal"})
+    scene, crystal = bpy.context.scene, bpy.data.objects["Crystal"]
+    step.at("s1")
+    scene.frame_end = END
+    step.at("s2")
+    facts.click(crystal)
+    animating.insert_key(FIRST)
+    step.at("s3")
+    for name, frame, lift in (("s4", TOP, LIFT), ("s7", LAST, -LIFT)):
+        scene.frame_set(frame)
+        if name == "s4":
+            step.at("s4")
+        crystal.location.z += lift
+        animating.insert_key()
+        if name == "s4":
+            step.at("s5")
+            step.at("s6")
+    step.at("s7")
+    step.at("s8")
+    step.at("s9")
+    scene.frame_set(FIRST)
+    bpy.ops.screen.keyframe_jump(next=True)
+    step.at("s10")
+    crystal.location.z += MORE
+    animating.insert_key()
+    step.at("s11")
+    step.at("s12")
+    return step.done()
+
+
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson)], {}, limits=(80_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_timeline(lesson)], {}, limits=(80_000, 0), near=0.02)

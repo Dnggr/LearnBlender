@@ -46898,7 +46898,13 @@
           "crystal",
           "pedestal"
         ],
-        "active": "crystal"
+        "active": "crystal",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 250,
+          "keys": []
+        }
       },
       {
         "id": "s2",
@@ -46909,7 +46915,16 @@
           "crystal",
           "pedestal"
         ],
-        "active": "crystal"
+        "active": "crystal",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [],
+          "point": [
+            "end"
+          ]
+        }
       },
       {
         "id": "s3",
@@ -46921,11 +46936,46 @@
         "select": [
           "crystal"
         ],
-        "active": "crystal"
+        "active": "crystal",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
       },
       {
         "id": "s4",
-        "text": "One second later is frame 25. Drag the playhead there. You can also double-click the number field to the left of Start and type 25. Now lift the crystal: press G, then Z, 0.5 and Enter. It is up, but Blender does not remember that yet. Press I to save it.",
+        "text": "One second later is frame 25. Drag the playhead there. You can also double-click the number field to the left of Start, type 25 and press Enter.",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "crystal"
+        ],
+        "active": "crystal",
+        "timeline": {
+          "frame": 25,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Hold the mouse over the viewport. Press G, then Z, 0.5 and Enter. The crystal is up, but Blender does not remember that yet. Press I to save it.",
         "key": "G, Z, I",
         "menu": "Object > Transform > Move",
         "model": "up",
@@ -46933,22 +46983,48 @@
         "select": [
           "crystal"
         ],
-        "active": "crystal"
+        "active": "crystal",
+        "timeline": {
+          "frame": 25,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25
+          ],
+          "selected": [
+            25
+          ]
+        }
       },
       {
-        "id": "s5",
-        "text": "Drag the playhead slowly from 1 to 25 and back. The crystal goes along. You made only two keyframes, and Blender filled in the 23 frames between them. It even starts slowly and stops slowly. After frame 25 the crystal would jump down, because there is no way back yet.",
+        "id": "s6",
+        "text": "Drag the playhead slowly from 1 to 25 and back. The crystal goes along. You made only two keyframes, and Blender filled in the 23 frames between them. It even starts slowly and stops slowly. After frame 25 the crystal stays up. It would jump down when the animation starts again, because there is no way back yet.",
         "model": "rest",
         "mode": "object",
         "select": [
           "crystal"
         ],
         "active": "crystal",
-        "clip": "rise"
+        "clip": "rise",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25
+          ],
+          "selected": [
+            25
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s6",
-        "text": "Make the way back. Drag the playhead to frame 49. Press G, then Z, -0.5 and Enter. Press I. Frame 49 is now the same as frame 1. End is 48, one frame earlier, because the same picture must not show twice. That is the whole secret of a clean loop.",
+        "id": "s7",
+        "text": "Make the way back. Drag the playhead to frame 49. Hold the mouse over the viewport. Press G, then Z, -0.5 and Enter. Press I.",
         "key": "G, Z, I",
         "menu": "Object > Transform > Move",
         "model": "rest",
@@ -46957,10 +47033,48 @@
           "crystal"
         ],
         "active": "crystal",
-        "clip": "float"
+        "timeline": {
+          "frame": 49,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            49
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s7",
+        "id": "s8",
+        "text": "Frame 49 is now the same as frame 1. End is 48, one frame earlier, because the same picture must not show twice. That is the whole secret of a clean loop.",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "crystal"
+        ],
+        "active": "crystal",
+        "clip": "float",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            49
+          ]
+        }
+      },
+      {
+        "id": "s9",
         "text": "Hold the mouse over the viewport and press Space. The crystal floats, again and again. Press Space once more to stop. Watch the turn at the bottom: there must be no jump and no stop.",
         "key": "Space",
         "model": "rest",
@@ -46969,21 +47083,71 @@
           "crystal"
         ],
         "active": "crystal",
-        "clip": "float"
+        "clip": "float",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            49
+          ]
+        }
       },
       {
-        "id": "s8",
-        "text": "A keyframe can be changed. Press Shift + Left Arrow, then Down Arrow. The playhead jumps from keyframe to keyframe, and now it stands on frame 25. Press G, then Z, 0.3 and Enter. Then press I again. The new place replaces the old one, and there is still only one diamond.",
-        "key": "Down Arrow",
+        "id": "s10",
+        "text": "A keyframe can be changed. Hold the mouse over the viewport. Press Shift + Left Arrow, then Down Arrow. Down Arrow jumps to the next keyframe. Now the playhead stands on frame 25.",
+        "key": "Shift + Left Arrow, Down Arrow",
+        "model": "up",
+        "mode": "object",
+        "select": [
+          "crystal"
+        ],
+        "active": "crystal",
+        "timeline": {
+          "frame": 25,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            49
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Press G, then Z, 0.3 and Enter. Press I again. The new place replaces the old one, and there is still only one diamond.",
+        "key": "G, Z, I",
+        "menu": "Object > Transform > Move",
         "model": "higher",
         "mode": "object",
         "select": [
           "crystal"
         ],
-        "active": "crystal"
+        "active": "crystal",
+        "timeline": {
+          "frame": 25,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            25
+          ]
+        }
       },
       {
-        "id": "s9",
+        "id": "s12",
         "text": "Press N and open the Item tab. The fields have a color now. Yellow means: there is a keyframe on this frame. Green means: this moves, but the keyframes are on other frames. Orange means: you changed it and did not save it with I. Press Space and watch your work.",
         "key": "N",
         "menu": "View > Sidebar",
@@ -46993,7 +47157,19 @@
           "crystal"
         ],
         "active": "crystal",
-        "clip": "float_high"
+        "clip": "float_high",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            25
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -47073,7 +47249,7 @@
         "faces": [
           "crystal"
         ],
-        "step": "s4"
+        "step": "s6"
       },
       {
         "id": "pedestal",
@@ -47238,11 +47414,49 @@
           "gold"
         ],
         "active": "chest",
-        "clip": "slow"
+        "clip": "slow",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "point": [
+            "end"
+          ]
+        }
       },
       {
         "id": "s2",
-        "text": "Give the Timeline more room: drag the line between it and the viewport up. Click the lid, so that its two diamonds show. Now click the diamond at frame 49. It has another color than the first one now, because it is selected. Hold the mouse there, press G, type -36 and press Enter. It is at frame 13. Play it: the same two poses, but now it is quick.",
+        "text": "Give the Timeline more room: drag the line between it and the viewport up. Click the lid. Its two diamonds show in the Timeline.",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "slow",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "text": "Click the diamond at frame 49. The one at frame 1 has another color now, because it is not selected. Hold the mouse over the Timeline and press G, type -36 and press Enter. The diamond is at frame 13. Press Space to play it: the same two poses, but now it is quick.",
         "key": "G",
         "model": "closed",
         "mode": "object",
@@ -47250,10 +47464,24 @@
           "lid"
         ],
         "active": "lid",
-        "clip": "fast"
+        "clip": "fast",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            13
+          ],
+          "selected": [
+            13
+          ],
+          "point": [
+            13
+          ]
+        }
       },
       {
-        "id": "s3",
+        "id": "s4",
         "text": "A thing with weight does not stop at once. It goes too far and swings back. Drag the playhead to frame 13. With the mouse over the viewport press R, then X, -20 and Enter. Press I. The lid opens too far now.",
         "key": "R, X, I",
         "menu": "Object > Transform > Rotate",
@@ -47262,10 +47490,25 @@
         "select": [
           "lid"
         ],
-        "active": "lid"
+        "active": "lid",
+        "timeline": {
+          "frame": 13,
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            13
+          ],
+          "selected": [
+            13
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s4",
+        "id": "s5",
         "text": "Now the way back. Drag the playhead to frame 19. Press R, then X, 20 and Enter. Press I. Play it. Six frames are only a quarter of a second, but you feel that the lid is heavy. This is called an overshoot.",
         "key": "R, X, I",
         "menu": "Object > Transform > Rotate",
@@ -47275,10 +47518,25 @@
           "lid"
         ],
         "active": "lid",
-        "clip": "heavy"
+        "clip": "heavy",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            13,
+            19
+          ],
+          "selected": [
+            19
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s5",
+        "id": "s6",
         "text": "The player needs time to look into the chest. For that, the lid must stand still. Click the diamond at frame 19. Hold the mouse over the Timeline and press Shift + D. Type 42 and press Enter. There is a copy at frame 61. Between two equal keyframes nothing moves. That is a hold.",
         "key": "Shift + D",
         "model": "closed",
@@ -47287,10 +47545,32 @@
           "lid"
         ],
         "active": "lid",
-        "clip": "held"
+        "clip": "held",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            13,
+            19,
+            61
+          ],
+          "selected": [
+            61
+          ],
+          "holds": [
+            [
+              19,
+              61
+            ]
+          ],
+          "point": [
+            19
+          ]
+        }
       },
       {
-        "id": "s6",
+        "id": "s7",
         "text": "Close the lid with a bang. The closed pose is there already, at frame 1. Click that diamond, press Shift + D, type 68 and press Enter. The copy is at frame 69. The lid shuts in only 8 frames.",
         "key": "Shift + D",
         "model": "closed",
@@ -47299,22 +47579,105 @@
           "lid"
         ],
         "active": "lid",
-        "clip": "shut"
+        "clip": "shut",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            13,
+            19,
+            61,
+            69
+          ],
+          "selected": [
+            69
+          ],
+          "holds": [
+            [
+              19,
+              61
+            ]
+          ],
+          "point": [
+            1
+          ]
+        }
       },
       {
-        "id": "s7",
-        "text": "You can change the speed of everything at once. Hold the mouse over the Timeline. Press Shift + Left Arrow, so that the playhead is at frame 1. Press A to select all diamonds. Press S, type 0.5 and press Enter. All of it is twice as fast, because S works around the playhead.",
-        "key": "A, S",
+        "id": "s8",
+        "text": "You can change the speed of everything at once. Hold the mouse over the Timeline. Press Shift + Left Arrow, so that the playhead is at frame 1. Press A to select all diamonds.",
+        "key": "Shift + Left Arrow, A",
         "model": "closed",
         "mode": "object",
         "select": [
           "lid"
         ],
         "active": "lid",
-        "clip": "twice"
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            13,
+            19,
+            61,
+            69
+          ],
+          "selected": [
+            1,
+            13,
+            19,
+            61,
+            69
+          ],
+          "holds": [
+            [
+              19,
+              61
+            ]
+          ]
+        }
       },
       {
-        "id": "s8",
+        "id": "s9",
+        "text": "Press S, type 0.5 and press Enter. All of it is twice as fast. S works around the playhead, so the diamond at frame 1 stays where it is.",
+        "key": "S",
+        "model": "closed",
+        "mode": "object",
+        "select": [
+          "lid"
+        ],
+        "active": "lid",
+        "clip": "twice",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            7,
+            10,
+            31,
+            35
+          ],
+          "selected": [
+            1,
+            7,
+            10,
+            31,
+            35
+          ],
+          "holds": [
+            [
+              10,
+              31
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s10",
         "text": "That is too fast to enjoy. Press Ctrl + Z until the diamonds are at 1, 13, 19, 61 and 69 again. Remember some numbers for your game. A hit takes 2 to 4 frames. A quick move takes 6 to 12. A calm one takes 24 or more. And after a quick move, let it rest.",
         "key": "Ctrl + Z",
         "menu": "Edit > Undo",
@@ -47324,7 +47687,31 @@
           "lid"
         ],
         "active": "lid",
-        "clip": "shut"
+        "clip": "shut",
+        "timeline": {
+          "start": 1,
+          "end": 96,
+          "keys": [
+            1,
+            13,
+            19,
+            61,
+            69
+          ],
+          "selected": [
+            1,
+            13,
+            19,
+            61,
+            69
+          ],
+          "holds": [
+            [
+              19,
+              61
+            ]
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -47344,7 +47731,7 @@
         "faces": [
           "lid"
         ],
-        "step": "s3",
+        "step": "s4",
         "make": [
           {
             "text": "Go to frame 13 and turn the lid further than it should stand.",
@@ -47423,7 +47810,7 @@
         "faces": [
           "gold"
         ],
-        "step": "s5"
+        "step": "s6"
       },
       {
         "id": "chest",
@@ -47606,11 +47993,53 @@
           "coin"
         ],
         "active": "coin",
-        "clip": "stutter"
+        "clip": "stutter",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            25,
+            49
+          ],
+          "point": [
+            "end"
+          ]
+        }
       },
       {
         "id": "s2",
-        "text": "The Graph Editor can. Drag the top edge of the Timeline up, so that it has half of the window. Hold the mouse over it and press Ctrl + Tab. The Timeline turns into the Graph Editor. It shows the same keyframes, but now with the way between them. Press Ctrl + Tab again if you want the other one back.",
+        "text": "The Graph Editor can. First make room: drag the top edge of the Timeline up, so that it has half of the window.",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "coin"
+        ],
+        "active": "coin",
+        "clip": "stutter",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            25,
+            49
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "text": "Hold the mouse over the Timeline and press Ctrl + Tab. It turns into the Graph Editor. You see the same keyframes, but now with the way between them. Press Ctrl + Tab again if you want the Timeline back.",
         "key": "Ctrl + Tab",
         "model": "low",
         "mode": "object",
@@ -47619,11 +48048,114 @@
         ],
         "active": "coin",
         "clip": "stutter",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            25,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": false
+            }
+          ]
+        }
       },
       {
-        "id": "s3",
-        "text": "At the left is a list with all values that have keyframes. Click the small arrow in front of Object Transforms to open it. Then click Z Euler Rotation. Now hold the mouse over the curves and press Shift + H: all other curves are hidden. Press Home to see the whole curve. To the right is time, and up is the value, here in degrees. Steep means fast. Flat means still. The coin is still at both ends.",
+        "id": "s4",
+        "text": "At the left is a list with all values that have keyframes. Click the small arrow in front of Object Transforms to open it. Then click Z Euler Rotation.",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "coin"
+        ],
+        "active": "coin",
+        "clip": "stutter",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            25,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true,
+              "point": "arrow"
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x"
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y"
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z"
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x"
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y"
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "lit": true,
+              "point": "name"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Hold the mouse over the curves and press Shift + H. All other curves are hidden. Press Home to see the whole curve.",
         "key": "Shift + H, Home",
         "menu": "Channel > Hide Unselected Curves",
         "model": "low",
@@ -47633,10 +48165,148 @@
         ],
         "active": "coin",
         "clip": "stutter",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            }
+          ]
+        }
       },
       {
-        "id": "s4",
+        "id": "s6",
+        "text": "To the right is time. Up is the value, here in degrees. Steep means fast, and flat means still. This curve is flat at both ends, so the coin stands still there.",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "coin"
+        ],
+        "active": "coin",
+        "clip": "stutter",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
         "text": "A spin must have the same speed all the time. In a curve, that is a straight line. Press A to select both keyframes. Press T and choose Linear. The soft ends are gone. Play it: the coin spins and spins, and nobody can tell where the loop begins.",
         "key": "A, T",
         "menu": "Key > Interpolation Mode > Linear",
@@ -47647,12 +48317,229 @@
         ],
         "active": "coin",
         "clip": "even",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            }
+          ]
+        }
       },
       {
-        "id": "s5",
-        "text": "Now the hop. Press Alt + H to show all curves. Click Z Location in the list, press Shift + H over the curves, and press Home. You see a hill. The coin goes up and comes down, with a soft turn at the top and a soft turn at the bottom. It looks as if it hangs in water.",
-        "key": "Alt + H",
+        "id": "s8",
+        "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Hold the mouse over the viewport, press N and open the Item tab. Under Rotation, Z is 360. That is one full turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "coin"
+        ],
+        "active": "coin",
+        "clip": "even",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "Double-click that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
+        "key": "I",
+        "menu": "Object > Animation > Insert Keyframe",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "coin"
+        ],
+        "active": "coin",
+        "clip": "even",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Now the hop. Hold the mouse over the curves and press Alt + H to show all curves. Click Z Location in the list. Hold the mouse over the curves again and press Shift + H, then Home.",
+        "key": "Alt + H, Shift + H, Home",
         "menu": "Channel > Reveal Curves",
         "model": "low",
         "mode": "object",
@@ -47661,11 +48548,234 @@
         ],
         "active": "coin",
         "clip": "hill",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            25,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true,
+              "point": "name"
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
       },
       {
-        "id": "s6",
-        "text": "Something that jumps leaves the ground fast. So the curve needs a sharp corner there. Click the keyframe at frame 1. Hold Shift and click the one at frame 49. Press V and choose Vector. The two small arms of a keyframe are its handles. They say how the curve comes in and goes out. Now they point straight to the next keyframe.",
+        "id": "s11",
+        "text": "You see a hill. The coin goes up and comes down, with a soft turn at the top and at the bottom. It looks as if it hangs in water.",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "coin"
+        ],
+        "active": "coin",
+        "clip": "hill",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            25,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Something that jumps leaves the ground fast. So the curve needs a sharp corner there. Click the keyframe at frame 1. Hold Shift and click the one at frame 49.",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "coin"
+        ],
+        "active": "coin",
+        "clip": "hill",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "point": [
+            1,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "Press V and choose Vector. The two small arms of a keyframe are its handles. They say how the curve comes in and goes out. Now they point straight to the next keyframe.",
         "key": "V",
         "menu": "Key > Handle Type > Vector",
         "model": "low",
@@ -47675,10 +48785,74 @@
         ],
         "active": "coin",
         "clip": "bounce",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            1,
+            49
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
       },
       {
-        "id": "s7",
+        "id": "s14",
         "text": "You can change a value right here, without the viewport. Click the keyframe at frame 25. Press G, then Y, 0.3 and Enter. In this editor, Y is the value and X is the time. The hill is higher, and so is the hop.",
         "key": "G, Y",
         "menu": "Key > Transform > Move",
@@ -47689,10 +48863,76 @@
         ],
         "active": "coin",
         "clip": "high",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            25
+          ],
+          "point": [
+            25
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
       },
       {
-        "id": "s8",
+        "id": "s15",
         "text": "A hero in a game often hangs in the air for a moment. That gives the player time. With the keyframe at frame 25 still selected, press S, then X, 1.5 and Enter. Its handles are longer now, and the top of the hill is wider. Play it. The coin takes the same time, but it feels lighter.",
         "key": "S, X",
         "menu": "Key > Transform > Scale",
@@ -47703,7 +48943,70 @@
         ],
         "active": "coin",
         "clip": "hang",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            25
+          ],
+          "rows": [
+            {
+              "name": "Coin",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "CoinAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -47768,7 +49071,7 @@
         "faces": [
           "coin"
         ],
-        "step": "s4"
+        "step": "s7"
       },
       {
         "id": "pedestal",
@@ -47788,7 +49091,7 @@
         "faces": [
           "pedestal"
         ],
-        "step": "s6"
+        "step": "s12"
       }
     ],
     "exerciseModel": "saw",
@@ -47961,22 +49264,74 @@
         "select": [
           "slime"
         ],
-        "active": "slime"
+        "active": "slime",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ],
+          "point": [
+            "end"
+          ]
+        }
       },
       {
         "id": "s2",
-        "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Press S, then Z, 0.7 and Enter. Now the slime is smaller, and that looks wrong: a soft body keeps its size, so it gets wider when it gets flat. Press S, then Shift + Z, 1.2 and Enter. Shift + Z means all directions but Z. Press I.",
-        "key": "S, Shift + Z",
+        "text": "Before a jump comes a crouch. It tells the player what will happen. Go to frame 7. Hold the mouse over the viewport. Press S, then Z, 0.7 and Enter. The slime is lower, but it looks smaller, and that is wrong.",
+        "key": "S, Z",
+        "menu": "Object > Transform > Scale",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "slime"
+        ],
+        "active": "slime",
+        "timeline": {
+          "frame": 7,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "text": "A soft body keeps its size, so it gets wider when it gets flat. Press S, then Shift + Z, 1.2 and Enter. Shift + Z means all directions but Z. Press I.",
+        "key": "S, Shift + Z, I",
         "menu": "Object > Transform > Scale",
         "model": "crouch",
         "mode": "object",
         "select": [
           "slime"
         ],
-        "active": "slime"
+        "active": "slime",
+        "timeline": {
+          "frame": 7,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7
+          ],
+          "selected": [
+            7
+          ]
+        }
       },
       {
-        "id": "s3",
+        "id": "s4",
         "text": "At frame 10 it leaves the floor. It is long now, because it is fast. Go to frame 10. Press Alt + S, and it has its real size again. Press S, Z, 1.25 and Enter. Then press S, Shift + Z, 0.9 and Enter. Press I. This is called stretch, and the crouch was squash.",
         "key": "Alt + S, S",
         "menu": "Object > Clear > Scale",
@@ -47985,10 +49340,26 @@
         "select": [
           "slime"
         ],
-        "active": "slime"
+        "active": "slime",
+        "timeline": {
+          "frame": 10,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7,
+            10
+          ],
+          "selected": [
+            10
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s4",
+        "id": "s5",
         "text": "At the top it is slow, so it has its normal form. Go to frame 17. Press Alt + S. Press G, Z, 1.5 and Enter. Press I. Now drag the playhead from frame 1 to 17. You see the whole jump.",
         "key": "G, Z",
         "menu": "Object > Transform > Move",
@@ -47997,21 +49368,57 @@
         "select": [
           "slime"
         ],
-        "active": "slime"
+        "active": "slime",
+        "timeline": {
+          "frame": 17,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7,
+            10,
+            17
+          ],
+          "selected": [
+            17
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s5",
-        "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. That is the moment when the slime touches the floor.",
+        "id": "s6",
+        "text": "On the way down it gets long again. You have this pose already. In the Timeline, click the diamond at frame 10, so that only this one is selected. Hold the mouse there and press Shift + D. Type 14 and press Enter. The copy is at frame 24. Drag the playhead there. This is the moment when the slime touches the floor.",
         "key": "Shift + D",
         "model": "stretch",
         "mode": "object",
         "select": [
           "slime"
         ],
-        "active": "slime"
+        "active": "slime",
+        "timeline": {
+          "frame": 24,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24
+          ],
+          "selected": [
+            24
+          ],
+          "point": [
+            10,
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s6",
+        "id": "s7",
         "text": "Two frames later the floor has stopped it, and it gets really flat. Go to frame 26. Press Alt + S. Press S, Z, 0.6 and Enter. Then press S, Shift + Z, 1.3 and Enter. Press I. The harder the landing, the flatter the pose.",
         "key": "S, Shift + Z",
         "menu": "Object > Transform > Scale",
@@ -48020,11 +49427,30 @@
         "select": [
           "slime"
         ],
-        "active": "slime"
+        "active": "slime",
+        "timeline": {
+          "frame": 26,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24,
+            26
+          ],
+          "selected": [
+            26
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s7",
-        "text": "Jelly swings back. Go to frame 31. Press Alt + S. Press S, Z, 1.1 and Enter. Then press S, Shift + Z, 0.95 and Enter. Press I. For the end, copy the diamond at frame 1 with Shift + D, 36 and Enter. It lands at frame 37, and the loop is closed.",
+        "id": "s8",
+        "text": "Jelly swings back. Go to frame 31. Press Alt + S. Press S, Z, 1.1 and Enter. Then press S, Shift + Z, 0.95 and Enter. Press I.",
         "key": "Alt + S, S",
         "menu": "Object > Clear > Scale",
         "model": "over",
@@ -48032,12 +49458,64 @@
         "select": [
           "slime"
         ],
-        "active": "slime"
+        "active": "slime",
+        "timeline": {
+          "frame": 31,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24,
+            26,
+            31
+          ],
+          "selected": [
+            31
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s8",
-        "text": "Play it. The slime hops, but it is slow at the floor, as if it were in water. You know why from the last lesson. Hold the mouse over the Timeline and press Ctrl + Tab. Open Object Transforms in the list with its small arrow, and click Z Location. Press Shift + H with the mouse over the curves, then Home. The curve is flat at frame 10 and at frame 24.",
-        "key": "Ctrl + Tab, Shift + H",
+        "id": "s9",
+        "text": "Close the loop. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 36 and press Enter. The copy is at frame 37. Drag the playhead there: the slime is as it was in frame 1.",
+        "key": "Shift + D",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "slime"
+        ],
+        "active": "slime",
+        "timeline": {
+          "frame": 37,
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24,
+            26,
+            31,
+            37
+          ],
+          "selected": [
+            37
+          ],
+          "point": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Hold the mouse over the viewport and press Space. The slime hops, but it is slow at the floor, as if it were in water. You know why from the last lesson. Press Space to stop.",
+        "key": "Space",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -48045,10 +49523,219 @@
         ],
         "active": "slime",
         "clip": "hop",
-        "graph": true
+        "timeline": {
+          "start": 1,
+          "end": 36,
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24,
+            26,
+            31,
+            37
+          ],
+          "selected": [
+            37
+          ]
+        }
       },
       {
-        "id": "s9",
+        "id": "s11",
+        "text": "Drag the top edge of the Timeline up, so that it has half of the window. Hold the mouse over it and press Ctrl + Tab. Open Object Transforms in the list with its small arrow, and click Z Location.",
+        "key": "Ctrl + Tab",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "slime"
+        ],
+        "active": "slime",
+        "clip": "hop",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24,
+            26,
+            31,
+            37
+          ],
+          "selected": [
+            37
+          ],
+          "rows": [
+            {
+              "name": "Slime",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "SlimeAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true,
+              "point": "arrow"
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x"
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y"
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true,
+              "point": "name"
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x"
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y"
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z"
+            },
+            {
+              "name": "X Scale",
+              "depth": 3,
+              "axis": "x"
+            },
+            {
+              "name": "Y Scale",
+              "depth": 3,
+              "axis": "y"
+            },
+            {
+              "name": "Z Scale",
+              "depth": 3,
+              "axis": "z"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Hold the mouse over the curves. Press Shift + H, then Home. The curve is flat at frame 10 and at frame 24. That is why the slime is slow there.",
+        "key": "Shift + H, Home",
+        "menu": "Channel > Hide Unselected Curves",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "slime"
+        ],
+        "active": "slime",
+        "clip": "hop",
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24,
+            26,
+            31,
+            37
+          ],
+          "selected": [
+            37
+          ],
+          "rows": [
+            {
+              "name": "Slime",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "SlimeAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            },
+            {
+              "name": "X Scale",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Scale",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Scale",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s13",
         "text": "Click the keyframe at frame 10. Hold Shift and click the one at frame 24. Press V and choose Vector. Now the curve has two sharp corners. The slime leaves the floor at once, hangs at the top for a moment, and comes down faster and faster.",
         "key": "V",
         "menu": "Key > Handle Type > Vector",
@@ -48059,7 +49746,94 @@
         ],
         "active": "slime",
         "clip": "sharp",
-        "graph": true
+        "graph": true,
+        "timeline": {
+          "keys": [
+            1,
+            7,
+            10,
+            17,
+            24,
+            26,
+            31,
+            37
+          ],
+          "selected": [
+            10,
+            24
+          ],
+          "rows": [
+            {
+              "name": "Slime",
+              "depth": 0,
+              "open": true
+            },
+            {
+              "name": "SlimeAction",
+              "depth": 1,
+              "open": true
+            },
+            {
+              "name": "Object Transforms",
+              "depth": 2,
+              "open": true
+            },
+            {
+              "name": "X Location",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Location",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Location",
+              "depth": 3,
+              "axis": "z",
+              "lit": true
+            },
+            {
+              "name": "X Euler Rotation",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Euler Rotation",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Euler Rotation",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            },
+            {
+              "name": "X Scale",
+              "depth": 3,
+              "axis": "x",
+              "hidden": true
+            },
+            {
+              "name": "Y Scale",
+              "depth": 3,
+              "axis": "y",
+              "hidden": true
+            },
+            {
+              "name": "Z Scale",
+              "depth": 3,
+              "axis": "z",
+              "hidden": true
+            }
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -48078,7 +49852,7 @@
         "faces": [
           "slime"
         ],
-        "step": "s2",
+        "step": "s3",
         "make": [
           {
             "text": "At frame 7, make it lower. Now it looks smaller.",
@@ -48147,7 +49921,7 @@
         "faces": [
           "slime"
         ],
-        "step": "s6"
+        "step": "s7"
       },
       {
         "id": "crouched",
@@ -48166,6 +49940,25 @@
         "faces": [
           "slime"
         ],
+        "step": "s3"
+      },
+      {
+        "id": "small",
+        "label": "Too small",
+        "at": [
+          0.2825,
+          -0.4894,
+          0.28
+        ],
+        "models": [
+          "low"
+        ],
+        "faces": [
+          "slime"
+        ],
+        "how": "It is lower and not wider, so it lost almost a third of its size. A soft body does not do that.",
+        "key": "S, Z",
+        "menu": "Object > Transform > Scale",
         "step": "s2"
       },
       {
@@ -48185,7 +49978,7 @@
         "faces": [
           "slime"
         ],
-        "step": "s3"
+        "step": "s4"
       },
       {
         "id": "top",
@@ -48204,7 +49997,7 @@
         "faces": [
           "slime"
         ],
-        "step": "s4"
+        "step": "s5"
       },
       {
         "id": "swing",
@@ -48223,13 +50016,13 @@
         "faces": [
           "slime"
         ],
-        "step": "s7"
+        "step": "s8"
       }
     ],
     "exerciseModel": "pumpkin",
     "exerciseClip": "pumpkin",
     "exerciseFromNothing": true,
-    "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough, but its origin must be at the bottom. Give it the name Pumpkin. Use the frames of the slime: it crouches at 7, leaves the floor at 10, is at least 0.5 m high at 17, touches the floor at 24 and is flat at 26. At 37 it is as in frame 1. Between 26 and 37 you decide. It must leave the floor fast and land fast. Set End so that the loop has no double picture. When you are done, press Check my work.",
+    "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough, but its origin must be at the bottom, on the floor. Move the shape up in Edit Mode, and the origin stays where it is. Give it the name Pumpkin. Use the frames of the slime: it crouches at 7, leaves the floor at 10, is at least 0.5 m high at 17, touches the floor at 24 and is flat at 26. At 37 it is as in frame 1. Between 26 and 37 you decide. It must leave the floor fast and land fast. Set End so that the loop has no double picture. When you are done, press Check my work.",
     "mistakes": [
       {
         "problem": "It gets flat from both sides, and its feet leave the floor.",
@@ -48330,7 +50123,7 @@
     ],
     "hints": [
       "Do it in the order of the lesson: first all poses with I, then the copies in the Timeline, and at last the two sharp corners in the Graph Editor.",
-      "For the pumpkin, add a UV sphere and press S, Z, 0.8. Put its lowest point on the floor. Set the origin there with the 3D cursor, and press Ctrl + A > Scale. Now its scale is 1.",
+      "For the pumpkin, add a UV sphere. Press S, Z, 0.8 and Enter. Press Ctrl + A and choose Scale. Press Tab for Edit Mode, press A, then G, Z, 0.8 and Enter. Press Tab again. The body moved up, but its origin stayed on the floor. Now the origin is at its bottom.",
       "Press N and open the Item tab. There you can type all numbers. For each pose: Scale X and Y, Scale Z, and at frame 17 Location Z. Hold the mouse over the viewport and press I."
     ],
     "selfCheck": [
@@ -48398,7 +50191,16 @@
         "key": "Ctrl + Tab",
         "model": "stance",
         "mode": "pose",
-        "select": []
+        "select": [],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [],
+          "point": [
+            "end"
+          ]
+        }
       },
       {
         "id": "s2",
@@ -48466,11 +50268,22 @@
           "upper_leg_r",
           "upper_leg_r_root",
           "upper_leg_r_tip"
-        ]
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
       },
       {
         "id": "s3",
-        "text": "All these keyframes together are an action. That is one clip for the game. Blender named it RigAction. In the Properties editor, open the Object tab with the orange square. In the panel Animation, double-click the name and type Idle. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
+        "text": "All these keyframes together are an action. That is one clip for the game. In the Properties editor, open the Object tab with the orange square. Find the panel Animation. It is closed: click the small arrow in front of its name. Blender named the action RigAction.",
         "model": "stance",
         "mode": "pose",
         "select": [
@@ -48532,37 +50345,197 @@
           "upper_leg_r",
           "upper_leg_r_root",
           "upper_leg_r_tip"
-        ]
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
       },
       {
         "id": "s4",
-        "text": "Go to frame 25, in the middle. The fighter breathes out. Click Hips and press G, Z, -0.04 and Enter. The feet stay, because their handles hold them. Click Chest and press R, X, 5 and Enter. Turn Upper Arm.L with R, Y, 4 and Upper Arm.R with R, Y, -4. Press A, then I.",
+        "text": "Double-click the name RigAction, type Idle and press Enter. Then click the small shield beside it. That is Fake User. Without it, Blender throws the clip away when nothing plays it.",
+        "model": "stance",
+        "mode": "pose",
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Go to frame 25, in the middle. The fighter breathes out. Click Hips. Press G, Z, -0.04 and Enter. The feet stay, because their handles hold them. Click Chest. Press R, X, 5 and Enter.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
-        "model": "low",
+        "model": "breath_body",
         "mode": "pose",
         "select": [
           "hips",
           "hips_tip",
           "chest",
-          "chest_tip",
+          "chest_tip"
+        ],
+        "timeline": {
+          "frame": 25,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "The arms sink a little. Click Upper Arm.L. Press R, Y, 4 and Enter. Click Upper Arm.R. Press R, Y, -4 and Enter. Press A to select all bones, and then I.",
+        "key": "R, Y",
+        "menu": "Pose > Transform > Rotate",
+        "model": "low",
+        "mode": "pose",
+        "select": [
           "upper_arm_l",
           "upper_arm_l_tip",
           "upper_arm_r",
           "upper_arm_r_tip"
-        ]
+        ],
+        "timeline": {
+          "frame": 25,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25
+          ],
+          "selected": [
+            25
+          ]
+        }
       },
       {
-        "id": "s5",
-        "text": "Close the loop. Press A over the viewport first, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse there and press Shift + D. Type 48 and press Enter. Play it. The fighter breathes, but all parts turn back at the same time. It looks like a machine.",
-        "key": "Shift + D",
+        "id": "s7",
+        "text": "Close the loop. Hold the mouse over the viewport and press A, because the Timeline shows only the keyframes of selected bones. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 48 and press Enter.",
+        "key": "A, Shift + D",
+        "model": "low",
+        "mode": "pose",
+        "select": [],
+        "timeline": {
+          "frame": 25,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            49
+          ],
+          "point": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Press Space. The fighter breathes, but all parts turn back at the same time. It looks like a machine.",
+        "key": "Space",
         "model": "stance",
         "mode": "pose",
         "select": [],
-        "clip": "breath"
+        "clip": "breath",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            49
+          ],
+          "selected": [
+            49
+          ]
+        }
       },
       {
-        "id": "s6",
+        "id": "s9",
         "text": "Small parts need their own time. Go to frame 13 and click Flame. Press R, Y, 14 and Enter, then I. Go to frame 37 and press R, Y, -14 and Enter, then I. Only Flame gets these keyframes, because only Flame is selected. The body needs two seconds, and the fire goes left and right in between.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
@@ -48572,11 +50545,28 @@
           "flame",
           "flame_tip"
         ],
-        "clip": "fire"
+        "clip": "fire",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            13,
+            25,
+            37,
+            49
+          ],
+          "selected": [
+            37
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s7",
-        "text": "The sword is heavy, so it comes last. Go to frame 31, a little after the middle. Click Hand.R and press R, X, 10 and Enter, then I. Play it and look at one part after the other: hips, fire, sword. Nothing is large, and still the fighter is alive. Save the file.",
+        "id": "s10",
+        "text": "The sword is heavy, so it comes last. Go to frame 31, a little after the middle. Click Hand.R and press R, X, 10 and Enter, then I. Play it and look at one part after the other: hips, fire, sword. Nothing is large, and still the fighter is alive.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "stance",
@@ -48585,7 +50575,204 @@
           "hand_r",
           "hand_r_tip"
         ],
-        "clip": "idle"
+        "clip": "idle",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            25,
+            31,
+            49
+          ],
+          "selected": [
+            31
+          ],
+          "holds": [
+            [
+              1,
+              25
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Look at all three in the Timeline. Click Hips, hold Shift, and click Flame and Hand.R. In the header of the Timeline, open the menu View and tick Channels. A list opens at the left.",
+        "menu": "View > Channels",
+        "model": "stance",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "flame",
+          "flame_tip",
+          "hand_r",
+          "hand_r_tip"
+        ],
+        "clip": "idle",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            31
+          ],
+          "point": [
+            "view"
+          ],
+          "rows": [
+            {
+              "name": "Summary",
+              "depth": 0,
+              "open": false,
+              "keys": [
+                1,
+                13,
+                25,
+                31,
+                37,
+                49
+              ],
+              "selected": [
+                31
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Drag the top edge of the Timeline up. Click the small arrow in front of Summary. Each bone has its own line now. The diamonds are not all under each other, and that is why it looks alive. Save the file.",
+        "model": "stance",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "flame",
+          "flame_tip",
+          "hand_r",
+          "hand_r_tip"
+        ],
+        "clip": "idle",
+        "timeline": {
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            31
+          ],
+          "rows": [
+            {
+              "name": "Summary",
+              "depth": 0,
+              "open": true,
+              "keys": [
+                1,
+                13,
+                25,
+                31,
+                37,
+                49
+              ],
+              "selected": [
+                31
+              ],
+              "point": "arrow"
+            },
+            {
+              "name": "Rig",
+              "depth": 1,
+              "open": true,
+              "keys": [
+                1,
+                13,
+                25,
+                31,
+                37,
+                49
+              ],
+              "selected": [
+                31
+              ]
+            },
+            {
+              "name": "Idle",
+              "depth": 2,
+              "open": true,
+              "keys": [
+                1,
+                13,
+                25,
+                31,
+                37,
+                49
+              ],
+              "selected": [
+                31
+              ]
+            },
+            {
+              "name": "Hips",
+              "depth": 3,
+              "open": false,
+              "keys": [
+                1,
+                25,
+                49
+              ]
+            },
+            {
+              "name": "Flame",
+              "depth": 3,
+              "open": false,
+              "keys": [
+                1,
+                13,
+                25,
+                37,
+                49
+              ]
+            },
+            {
+              "name": "Hand.R",
+              "depth": 3,
+              "open": false,
+              "keys": [
+                1,
+                25,
+                31,
+                49
+              ],
+              "selected": [
+                31
+              ],
+              "holds": [
+                [
+                  1,
+                  25
+                ]
+              ]
+            }
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -48604,7 +50791,7 @@
           "shirt"
         ],
         "how": "The chest carries the breath. It leans a little to the front when the hips go down. A few degrees are enough: an idle runs for minutes, and large movements get on the nerves of the player.",
-        "step": "s4",
+        "step": "s5",
         "make": [
           {
             "text": "At frame 25, lower the hips and lean the chest to the front. Then press A and I.",
@@ -48636,13 +50823,14 @@
         ],
         "models": [
           "stance",
+          "breath_body",
           "low"
         ],
         "faces": [
           "leather"
         ],
         "how": "The feet do not move at all. Their handles have the same values in all keyframes. A foot that slides over the floor is the first thing that players see.",
-        "step": "s4"
+        "step": "s5"
       },
       {
         "id": "fire",
@@ -48661,7 +50849,7 @@
         "how": "It leans left at frame 13 and right at frame 37. The body has no keyframes there. This is called overlap.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
-        "step": "s6"
+        "step": "s9"
       },
       {
         "id": "sword",
@@ -48680,7 +50868,7 @@
         "how": "A long weapon shows each small turn of the hand. At frame 31 the hand turns by 10 degrees, when the body is on its way up again.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
-        "step": "s7"
+        "step": "s10"
       },
       {
         "id": "hips",
@@ -48691,6 +50879,7 @@
           0.6771
         ],
         "models": [
+          "breath_body",
           "low"
         ],
         "faces": [
@@ -48699,13 +50888,13 @@
         "how": "Go 4 cm down with the hips, and the knees bend on their own. That is why you made the handles of the legs.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
-        "step": "s4"
+        "step": "s5"
       }
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 1 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
+    "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 2 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
     "mistakes": [
       {
         "problem": "You press I, and one arm jumps to another place in the loop.",
@@ -48755,7 +50944,7 @@
       },
       {
         "rule": "travels",
-        "label": "The hips move by at least 1 cm",
+        "label": "The hips move by at least 2 cm",
         "object": "Rig",
         "action": "Idle",
         "bone": "Hips",
@@ -48763,7 +50952,7 @@
           1,
           31
         ],
-        "least": 0.01,
+        "least": 0.02,
         "hint": "At frame 31, click Hips and press G, Z, -0.04 and Enter. Then press I."
       },
       {
@@ -48873,34 +51062,158 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Click the rig and press Ctrl + Tab for Pose Mode. Set End to 24. A walk needs a clip of its own: open the Object tab in the Properties editor, and in the panel Animation click the X beside the name Idle. The idle stays in the file, because it has Fake User. Press A, Alt + G and Alt + R for the rest pose.",
-        "key": "A, Alt + G, Alt + R",
-        "menu": "Pose > Clear Transform > All",
-        "model": "rest",
-        "mode": "pose",
-        "select": []
+        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "rig",
+          "sword",
+          "shield"
+        ],
+        "active": "fighter",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "point": [
+            "end"
+          ]
+        }
       },
       {
         "id": "s2",
-        "text": "A walk begins with the longest step. This pose is called contact: the heel touches the floor. Go to frame 1. Move Foot IK.L with G, Y, -0.28 and turn it with R, X, -20, so that the toes point up. Move Foot IK.R with G, Y, 0.28, lift it with G, Z, 0.06 and turn it with R, X, 35. Then lower Hips with G, Z, -0.07. Without that, the legs are too short.",
+        "text": "A walk needs a clip of its own. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the X beside the name Idle. The idle stays in the file, because it has Fake User.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": []
+        }
+      },
+      {
+        "id": "s3",
+        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then Alt + G and Alt + R. The fighter stands in its rest pose.",
+        "key": "Ctrl + Tab, A, Alt + G, Alt + R",
+        "menu": "Pose > Clear Transform > All",
+        "model": "rest",
+        "mode": "pose",
+        "select": [],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": []
+        }
+      },
+      {
+        "id": "s4",
+        "text": "A walk begins with the longest step. This pose is called contact: the heel touches the floor. Go to frame 1. Press Numpad 3 to look from the side. Click Foot IK.L. Press G, Y, -0.28 and Enter. Press R, X, -20 and Enter, then G, Z, 0.02 and Enter. The toes point up, and the heel is not in the floor.",
+        "key": "G, Y",
+        "menu": "Pose > Transform > Move",
+        "model": "front_foot",
+        "mode": "pose",
+        "select": [
+          "foot_ik_l",
+          "foot_ik_l_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": []
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Now the back foot. Click Foot IK.R. Press G, Y, 0.28 and Enter. Press G, Z, 0.06 and Enter. Press R, X, 35 and Enter. Click Hips. Press G, Z, -0.07 and Enter. Without that, the legs are too short.",
         "key": "G, Y",
         "menu": "Pose > Transform > Move",
         "model": "feet",
         "mode": "pose",
         "select": [
-          "foot_ik_l",
-          "foot_ik_l_tip",
           "foot_ik_r",
           "foot_ik_r_tip",
           "hips",
           "hips_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": []
+        }
       },
       {
-        "id": "s3",
-        "text": "The arms go against the legs. The left foot is in front, so the right arm is in front too. Bring both arms down: Upper Arm.L with R, Y, 30 and Upper Arm.R with R, Y, -30. Then swing them: Upper Arm.R with R, X, -28 and Upper Arm.L with R, X, 28. Bend Lower Arm.R with R, X, -24. Turn Spine with R, Z, 5 and Chest with R, Z, 7. Press A, then I.",
+        "id": "s6",
+        "text": "Bring both arms down. Click Upper Arm.L. Press R, Y, 30 and Enter. Click Upper Arm.R. Press R, Y, -30 and Enter.",
+        "key": "R, Y",
+        "menu": "Pose > Transform > Rotate",
+        "model": "arms_down",
+        "mode": "pose",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip"
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": []
+        }
+      },
+      {
+        "id": "s7",
+        "text": "The arms go against the legs. The left foot is in front, so the right arm is in front too. With Upper Arm.R selected, press R, X, -28 and Enter. Click Upper Arm.L. Press R, X, 28 and Enter. Click Lower Arm.R. Press R, X, -24 and Enter.",
         "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "arms",
+        "mode": "pose",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip"
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": []
+        }
+      },
+      {
+        "id": "s8",
+        "text": "Turn the body with the arms. Click Spine. Press R, Z, 5 and Enter. Click Chest. Press R, Z, 7 and Enter. Press A, then I.",
+        "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "contact",
         "mode": "pose",
@@ -48908,21 +51221,44 @@
           "spine",
           "spine_tip",
           "chest",
-          "chest_tip",
-          "upper_arm_l",
-          "upper_arm_l_tip",
-          "upper_arm_r",
-          "upper_arm_r_tip",
-          "lower_arm_r",
-          "lower_arm_r_tip"
-        ]
+          "chest_tip"
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
       },
       {
-        "id": "s4",
-        "text": "Blender has made a new action, RigAction. Name it Walk in the panel Animation and click the shield. Now go to frame 7. This pose is called passing: one leg carries the body, and the other one swings past it. Click Foot IK.L and press Alt + G and Alt + R. Click Foot IK.R, press Alt + G, then G, Z, 0.15. Its toes point down a little. Lift Hips a little, by 4 cm. Bring both arms to the middle, beside the body. Press A, then I.",
+        "id": "s9",
+        "text": "Blender has made a new action, RigAction. In the panel Animation, double-click its name, type Walk and press Enter. Click the shield beside it.",
+        "model": "contact",
+        "mode": "pose",
+        "select": [],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Go to frame 7. This pose is called passing: one leg carries the body, and the other one swings past it. Click Foot IK.L. Press Alt + G and Alt + R. Click Foot IK.R. Press Alt + G and Alt + R. Press G, Z, 0.15 and Enter. Press R, X, 20 and Enter. Its toes point down. Click Hips. Press G, Z, 0.04 and Enter.",
         "key": "Alt + G, Alt + R",
         "menu": "Pose > Clear Transform > All",
-        "model": "passing",
+        "model": "passing_feet",
         "mode": "pose",
         "select": [
           "foot_ik_l",
@@ -48932,11 +51268,82 @@
           "hips",
           "hips_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "timeline": {
+          "frame": 7,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s5",
-        "text": "You have one step. The other one is the same, with left and right changed. Go to frame 1, press A and then Ctrl + C. Go to frame 13, press Shift + Ctrl + V and then I. The right foot is in front now. Do the same with the pose at frame 7: copy it, and paste it flipped at frame 19. This works only because the names of the bones end with .L and .R.",
+        "id": "s11",
+        "text": "Bring the arms beside the body. Click Upper Arm.R. Press R, X, 30 and Enter. Click Upper Arm.L. Press R, X, -30 and Enter. Click Lower Arm.R. Press R, X, 12 and Enter. Click Lower Arm.L. Press R, X, -12 and Enter.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "passing_arms",
+        "mode": "pose",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 7,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Turn the body back to the front. Click Spine. Press R, Z, -5 and Enter. Click Chest. Press R, Z, -7 and Enter. Press A, then I.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "passing",
+        "mode": "pose",
+        "select": [
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 7,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            7
+          ],
+          "selected": [
+            7
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "You have one step. The other one is the same, with left and right changed. Go to frame 1, press A and then Ctrl + C. Go to frame 13, press Shift + Ctrl + V and then I. The right foot is in front now. This works only because the names of the bones end with .L and .R.",
         "key": "Ctrl + C, Shift + Ctrl + V",
         "menu": "Pose > Paste Pose Flipped",
         "model": "other",
@@ -49000,23 +51407,165 @@
           "upper_leg_r",
           "upper_leg_r_root",
           "upper_leg_r_tip"
-        ]
+        ],
+        "timeline": {
+          "frame": 13,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            7,
+            13
+          ],
+          "selected": [
+            13
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s6",
-        "text": "Close the loop. Press A over the viewport, click the diamond at frame 1, and press Shift + D, 24 and Enter over the Timeline. Play it. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
+        "id": "s14",
+        "text": "Do the same with the other pose. Go to frame 7, press A and then Ctrl + C. Go to frame 19, press Shift + Ctrl + V and then I. Now the right leg carries the body, and the left one swings past it.",
+        "key": "Ctrl + C, Shift + Ctrl + V",
+        "menu": "Pose > Paste Pose Flipped",
+        "model": "other_passing",
+        "mode": "pose",
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 19,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "selected": [
+            19
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "Close the loop. Press A over the viewport. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 24 and press Enter. The copy is at frame 25, one frame after the end.",
         "key": "Shift + D",
+        "model": "other_passing",
+        "mode": "pose",
+        "select": [],
+        "timeline": {
+          "frame": 19,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            7,
+            13,
+            19,
+            25
+          ],
+          "selected": [
+            25
+          ],
+          "point": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Press Space. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
+        "key": "Space",
         "model": "contact",
         "mode": "pose",
         "select": [],
-        "clip": "rough"
+        "clip": "rough",
+        "timeline": {
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            7,
+            13,
+            19,
+            25
+          ],
+          "selected": [
+            25
+          ]
+        }
       },
       {
-        "id": "s7",
-        "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg. Move Hips down by 6 cm with G, Z, -0.06, and the knee bends. The front foot lies flat: click Foot IK.L and press Alt + R. The heel of the back foot goes up more. Press A, then I. This pose is called down.",
+        "id": "s17",
+        "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg. Click Hips. Press G, Z, -0.06 and Enter. The knee bends. Click Foot IK.L and press Alt + R. The front foot lies flat.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
-        "model": "down",
+        "model": "down_front",
         "mode": "pose",
         "select": [
           "hips",
@@ -49024,11 +51573,58 @@
           "foot_ik_l",
           "foot_ik_l_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "timeline": {
+          "frame": 4,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            7,
+            13,
+            19,
+            25
+          ],
+          "selected": [
+            25
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s8",
-        "text": "Go to frame 10. Now the back leg pushes the body up. Move Hips up by 3 cm. Swing Foot IK.R to the front, about 20 cm in front of the body and 12 cm high. Press A, then I. This pose is called up. Then paste both poses flipped for the other step: the one from frame 4 at frame 16, and the one from frame 10 at frame 22.",
+        "id": "s18",
+        "text": "Now the back foot. It stays behind, and its heel goes up. Click Foot IK.R. Press G, Y, 0.1 and Enter. Press R, X, 20 and Enter. Press A, then I. This pose is called down.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "down",
+        "mode": "pose",
+        "select": [
+          "foot_ik_r",
+          "foot_ik_r_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 4,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            4,
+            7,
+            13,
+            19,
+            25
+          ],
+          "selected": [
+            4
+          ]
+        }
+      },
+      {
+        "id": "s19",
+        "text": "Go to frame 10. Now the back leg pushes the body up. Click Hips. Press G, Z, 0.03 and Enter. Click Foot IK.R. Press G, Y, -0.06 and Enter. Press G, Z, 0.04 and Enter. Press A, then I. This pose is called up.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "up",
@@ -49039,19 +51635,255 @@
           "foot_ik_r",
           "foot_ik_r_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "timeline": {
+          "frame": 10,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            4,
+            7,
+            10,
+            13,
+            19,
+            25
+          ],
+          "selected": [
+            10
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s9",
+        "id": "s20",
+        "text": "The other step needs both poses too. Go to frame 4, press A and then Ctrl + C. Go to frame 16, press Shift + Ctrl + V and then I.",
+        "key": "Ctrl + C, Shift + Ctrl + V",
+        "menu": "Pose > Paste Pose Flipped",
+        "model": "other_down",
+        "mode": "pose",
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 16,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            4,
+            7,
+            10,
+            13,
+            16,
+            19,
+            25
+          ],
+          "selected": [
+            16
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s21",
+        "text": "Go to frame 10, press A and then Ctrl + C. Go to frame 22, press Shift + Ctrl + V and then I. Now both steps have all four poses.",
+        "key": "Ctrl + C, Shift + Ctrl + V",
+        "menu": "Pose > Paste Pose Flipped",
+        "model": "other_up",
+        "mode": "pose",
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 22,
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            4,
+            7,
+            10,
+            13,
+            16,
+            19,
+            22,
+            25
+          ],
+          "selected": [
+            22
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s22",
         "text": "Play it. The body goes down and up two times in each loop, once for each step. That gives it weight. Look at one thing at a time: first the hips, then one foot, then the arms. Drag the playhead slowly if something jumps. Save the file.",
         "key": "Space",
         "model": "contact",
         "mode": "pose",
         "select": [],
-        "clip": "walk"
+        "clip": "walk",
+        "timeline": {
+          "start": 1,
+          "end": 24,
+          "keys": [
+            1,
+            4,
+            7,
+            10,
+            13,
+            16,
+            19,
+            22,
+            25
+          ],
+          "selected": [
+            22
+          ]
+        }
       }
     ],
     "hotspots": [
+      {
+        "id": "guard",
+        "label": "Guard",
+        "at": [
+          -0.0752,
+          -0.0858,
+          1.1045
+        ],
+        "models": [
+          "guard"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "This is the first pose of the Idle. A new clip begins only when the rig plays nothing, so the Idle must go from the rig first.",
+        "step": "s2"
+      },
       {
         "id": "heel",
         "label": "Heel",
@@ -49062,6 +51894,8 @@
         ],
         "models": [
           "feet",
+          "arms_down",
+          "arms",
           "contact"
         ],
         "faces": [
@@ -49070,15 +51904,15 @@
         "how": "The heel comes first, and the toes point up. A foot that comes down flat looks like a robot.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
-        "step": "s2"
+        "step": "s4"
       },
       {
         "id": "chest",
         "label": "Chest",
         "at": [
-          -0.03,
-          -0.1201,
-          1.1905
+          -0.0304,
+          -0.1179,
+          1.1907
         ],
         "models": [
           "contact"
@@ -49087,7 +51921,7 @@
           "shirt"
         ],
         "how": "The chest turns against the hips. The shoulder goes to the front with its arm.",
-        "step": "s3",
+        "step": "s8",
         "make": [
           {
             "text": "Flip the pose: copy it with Ctrl + C and paste it with Shift + Ctrl + V.",
@@ -49107,10 +51941,12 @@
         "label": "Lifted foot",
         "at": [
           -0.1472,
-          -0.1367,
+          -0.1767,
           0.1812
         ],
         "models": [
+          "passing_feet",
+          "passing_arms",
           "passing"
         ],
         "faces": [
@@ -49119,7 +51955,7 @@
         "how": "The foot must clear the floor. 15 cm are enough. If you lift it too low, the player sees it scratch.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
-        "step": "s4"
+        "step": "s10"
       },
       {
         "id": "stand",
@@ -49130,6 +51966,8 @@
           0.097
         ],
         "models": [
+          "passing_feet",
+          "passing_arms",
           "passing"
         ],
         "faces": [
@@ -49138,7 +51976,7 @@
         "how": "This foot carries everything. It lies flat, right under the body.",
         "key": "Alt + G, Alt + R",
         "menu": "Pose > Clear Transform > All",
-        "step": "s4"
+        "step": "s10"
       },
       {
         "id": "front",
@@ -49157,17 +51995,37 @@
         "how": "You never posed this foot in front. Blender took the values of the left one.",
         "key": "Shift + Ctrl + V",
         "menu": "Pose > Paste Pose Flipped",
-        "step": "s5"
+        "step": "s13"
+      },
+      {
+        "id": "swing_left",
+        "label": "Lifted left foot",
+        "at": [
+          0.1472,
+          -0.1767,
+          0.1812
+        ],
+        "models": [
+          "other_passing"
+        ],
+        "faces": [
+          "leather"
+        ],
+        "how": "The same pose as at frame 7, for the other leg. You did not have to move a single bone.",
+        "key": "Shift + Ctrl + V",
+        "menu": "Pose > Paste Pose Flipped",
+        "step": "s14"
       },
       {
         "id": "knee",
         "label": "Bent knee",
         "at": [
-          0.1232,
-          -0.2957,
-          0.4863
+          0.1235,
+          -0.3142,
+          0.5054
         ],
         "models": [
+          "down_front",
           "down"
         ],
         "faces": [
@@ -49176,15 +52034,34 @@
         "how": "The lowest point of the walk. The knee works like a spring. A deep one looks heavy, and a small one looks light.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
-        "step": "s7"
+        "step": "s17"
+      },
+      {
+        "id": "knee_right",
+        "label": "Bent right knee",
+        "at": [
+          -0.1235,
+          -0.3142,
+          0.5054
+        ],
+        "models": [
+          "other_down"
+        ],
+        "faces": [
+          "trousers"
+        ],
+        "how": "The same pose as at frame 4, for the other leg. The weight falls on the right leg now.",
+        "key": "Shift + Ctrl + V",
+        "menu": "Pose > Paste Pose Flipped",
+        "step": "s20"
       },
       {
         "id": "push",
         "label": "Hips",
         "at": [
-          -0.0592,
-          -0.3242,
-          0.6749
+          -0.0582,
+          -0.3127,
+          0.6628
         ],
         "models": [
           "up"
@@ -49195,24 +52072,44 @@
         "how": "The highest point of the walk. From here the body falls to the front, onto the next foot.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
-        "step": "s8"
+        "step": "s19"
+      },
+      {
+        "id": "push_left",
+        "label": "Hips in the other step",
+        "at": [
+          0.0583,
+          -0.3127,
+          0.6626
+        ],
+        "models": [
+          "other_up"
+        ],
+        "faces": [
+          "trousers"
+        ],
+        "how": "As high as at frame 10. Both steps must rise and fall by the same amount, or the fighter limps.",
+        "key": "Shift + Ctrl + V",
+        "menu": "Pose > Paste Pose Flipped",
+        "step": "s21"
       },
       {
         "id": "boot",
         "label": "Boot",
         "at": [
-          0.1472,
+          -0.1472,
           -0.1964,
           0.097
         ],
         "models": [
-          "rest"
+          "rest",
+          "front_foot"
         ],
         "faces": [
           "leather"
         ],
         "how": "You will move only the handles Foot IK.L and Foot IK.R. The legs follow.",
-        "step": "s1"
+        "step": "s3"
       }
     ],
     "exerciseModel": "own",
@@ -49419,8 +52316,61 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Go to frame 1. Click the rig and press Ctrl + Tab for Pose Mode. In the Object tab, in the panel Animation, click the X beside the name Idle. The fighter stays in its guard. Set End to 33. Press A, then I. Name the new action Attack and click the shield.",
-        "key": "A, I",
+        "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has two clips, Idle and Walk. Set End to 33 and go to frame 1.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "rig",
+          "sword",
+          "shield"
+        ],
+        "active": "fighter",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "point": [
+            "end"
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "text": "Click the rig. In the Object tab, open the panel Animation with its small arrow. Click the X beside the name Idle. The fighter stays in its guard.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 33,
+          "keys": []
+        }
+      },
+      {
+        "id": "s3",
+        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, double-click the name RigAction, type Attack and press Enter. Click the shield beside it.",
+        "key": "Ctrl + Tab, A, I",
         "menu": "Pose > Animation > Insert Keyframe",
         "model": "guard",
         "mode": "pose",
@@ -49483,11 +52433,22 @@
           "upper_leg_r",
           "upper_leg_r_root",
           "upper_leg_r_tip"
-        ]
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
       },
       {
-        "id": "s2",
-        "text": "An attack is no loop. It begins in the guard and ends in the guard, because the idle begins there too. So the game can go from one clip to the other, and nobody sees a jump. Press A over the viewport. Click the diamond at frame 1, press Shift + D over the Timeline, type 32 and press Enter.",
+        "id": "s4",
+        "text": "An attack is no loop. It begins in the guard and ends in the guard, because the idle begins there too. So the game can go from one clip to the other, and nobody sees a jump. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 32 and press Enter.",
         "key": "Shift + D",
         "model": "guard",
         "mode": "pose",
@@ -49550,44 +52511,74 @@
           "upper_leg_r",
           "upper_leg_r_root",
           "upper_leg_r_tip"
-        ]
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            33
+          ],
+          "selected": [
+            33
+          ],
+          "holds": [
+            [
+              1,
+              33
+            ]
+          ],
+          "point": [
+            1
+          ]
+        }
       },
       {
-        "id": "s3",
-        "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9. Move Hips back with G, Y, 0.06. Turn Spine and Chest away from the enemy with R, Z, -10. Lift Upper Arm.R with R, Y, 15 and turn Hand.R with R, X, -45, so that the sword points to the back. Press A, then I.",
+        "id": "s5",
+        "text": "First the fighter goes in the wrong direction. That is anticipation: it tells the player that something is coming. Go to frame 9. Click Hips. Press G, Y, 0.06 and Enter. Click Spine. Press R, Z, -10 and Enter. Click Chest. Press R, Z, -15 and Enter. Then press R, X, -10 and Enter.",
         "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "wind_body",
+        "mode": "pose",
+        "select": [
+          "hips",
+          "hips_tip",
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip"
+        ],
+        "timeline": {
+          "frame": 9,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            33
+          ],
+          "selected": [
+            33
+          ],
+          "holds": [
+            [
+              1,
+              33
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Now the arm with the sword goes back. Click Upper Arm.R. Press R, X, -15 and Enter, then R, Y, 15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, 15 and Enter. Click Hand.R. Press R, Y, -40 and Enter, then R, X, -40 and Enter. The sword points to the back. Press A, then I.",
+        "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "wind",
         "mode": "pose",
         "select": [
-          "hips",
-          "hips_tip",
-          "spine",
-          "spine_tip",
-          "chest",
-          "chest_tip",
-          "upper_arm_r",
-          "upper_arm_r_tip",
-          "hand_r",
-          "hand_r_tip"
-        ]
-      },
-      {
-        "id": "s4",
-        "text": "Only three frames later, the sword has hit. Go to frame 12. Move Foot IK.L 20 cm and Hips 28 cm to the front with G, Y. Turn Spine and Chest with R, Z, 35. Turn Upper Arm.R and Lower Arm.R until the arm points at the enemy, and turn Hand.R until the sword points there too. Look from the right with Numpad 3 and from above with Numpad 7. Press A, then I.",
-        "key": "G, Y",
-        "menu": "Pose > Transform > Move",
-        "model": "strike",
-        "mode": "pose",
-        "select": [
-          "hips",
-          "hips_tip",
-          "foot_ik_l",
-          "foot_ik_l_tip",
-          "spine",
-          "spine_tip",
-          "chest",
-          "chest_tip",
           "upper_arm_r",
           "upper_arm_r_tip",
           "lower_arm_r",
@@ -49595,23 +52586,182 @@
           "hand_r",
           "hand_r_tip"
         ],
-        "view": "right"
+        "timeline": {
+          "frame": 9,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            33
+          ],
+          "selected": [
+            9
+          ]
+        }
       },
       {
-        "id": "s5",
+        "id": "s7",
+        "text": "Only three frames later, the sword has hit. Go to frame 12. Press Numpad 3 to look from the side. Click Foot IK.L. Press G, Y, -0.2 and Enter. Click Hips. Press G, Y, -0.28 and Enter. Click Foot IK.R. Press R, X, 20 and Enter. Its heel goes up. Click Knee Pole.L. Press G, Y, -0.15 and Enter. Click Look. Press G, Y, -0.2 and Enter.",
+        "key": "G, Y",
+        "menu": "Pose > Transform > Move",
+        "model": "strike_legs",
+        "mode": "pose",
+        "select": [
+          "foot_ik_l",
+          "foot_ik_l_tip",
+          "hips",
+          "hips_tip",
+          "foot_ik_r",
+          "foot_ik_r_tip",
+          "knee_pole_l",
+          "knee_pole_l_tip",
+          "look",
+          "look_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            33
+          ],
+          "selected": [
+            9
+          ],
+          "holds": [
+            [
+              1,
+              9
+            ],
+            [
+              9,
+              33
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "The body turns into the blow. Click Spine. Press R, Z, 35 and Enter. Click Chest. Press R, Z, 35 and Enter, then R, X, 15 and Enter.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "strike_body",
+        "mode": "pose",
+        "select": [
+          "spine",
+          "spine_tip",
+          "chest",
+          "chest_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            33
+          ],
+          "selected": [
+            9
+          ]
+        }
+      },
+      {
+        "id": "s9",
+        "text": "Now the arm with the sword. Click Upper Arm.R. Press R, Z, 60 and Enter, then R, Y, 55 and Enter. Click Lower Arm.R. Press R, Y, 45 and Enter, then R, Z, -45 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, 45 and Enter. The sword points at the enemy. Look from above with Numpad 7 too.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "strike_arm",
+        "mode": "pose",
+        "select": [
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "hand_r",
+          "hand_r_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            33
+          ],
+          "selected": [
+            9
+          ]
+        }
+      },
+      {
+        "id": "s10",
+        "text": "The shield goes to the back. Click Upper Arm.L. Press R, Z, 50 and Enter, then R, Y, 15 and Enter. Click Lower Arm.L. Press R, Y, -20 and Enter. Press A, then I.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "strike",
+        "mode": "pose",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 12,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            33
+          ],
+          "selected": [
+            12
+          ]
+        }
+      },
+      {
+        "id": "s11",
         "text": "Play it. The strike is fast, but it has no force. The sword stops in the air at the point where it hits, as if there were a wall, and then it goes home at once.",
         "key": "Space",
         "model": "guard",
         "mode": "pose",
         "select": [],
-        "clip": "stiff"
+        "clip": "stiff",
+        "timeline": {
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            33
+          ],
+          "selected": [
+            12
+          ]
+        }
       },
       {
-        "id": "s6",
-        "text": "A heavy sword goes on. Go to frame 15. Turn Spine and Chest by 10 degrees more with R, Z, 10. Turn Upper Arm.R further to the left and down, and turn Hand.R until the sword points past the enemy. Move Hips down by 3 cm. Press A, then I. This is called follow-through.",
+        "id": "s12",
+        "text": "A heavy sword goes on. Go to frame 15. Click Hips. Press G, Z, -0.03 and Enter. Click Spine. Press R, Z, 10 and Enter. Click Chest. Press R, Z, 10 and Enter.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
-        "model": "follow",
+        "model": "follow_body",
         "mode": "pose",
         "select": [
           "hips",
@@ -49619,21 +52769,119 @@
           "spine",
           "spine_tip",
           "chest",
-          "chest_tip",
-          "upper_arm_r",
-          "upper_arm_r_tip",
-          "hand_r",
-          "hand_r_tip"
-        ]
+          "chest_tip"
+        ],
+        "timeline": {
+          "frame": 15,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            33
+          ],
+          "selected": [
+            12
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s7",
-        "text": "Now hold this pose, so that the player can see the hit. Click the diamond at frame 15, press Shift + D over the Timeline, type 6 and press Enter. From frame 21 to 33 the fighter goes back to its guard. This time is important for the game: here the enemy can strike back. Play it and count: 8 frames of warning, 3 frames of strike, 21 frames to recover.",
+        "id": "s13",
+        "text": "The arm swings further to the left and down. Click Upper Arm.R. Press R, X, 30 and Enter, then R, Z, 20 and Enter. Click Lower Arm.R. Press R, Z, 20 and Enter. Click Hand.R. Press R, X, 45 and Enter, then R, Z, -55 and Enter. The sword points past the enemy. Press A, then I. This is called follow-through.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "follow",
+        "mode": "pose",
+        "select": [
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "hand_r",
+          "hand_r_tip"
+        ],
+        "timeline": {
+          "frame": 15,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            15,
+            33
+          ],
+          "selected": [
+            15
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "Now hold this pose, so that the player can see the hit. Click the diamond at frame 15. Hold the mouse over the Timeline and press Shift + D. Type 6 and press Enter.",
         "key": "Shift + D",
+        "model": "follow",
+        "mode": "pose",
+        "select": [],
+        "timeline": {
+          "frame": 15,
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "selected": [
+            21
+          ],
+          "holds": [
+            [
+              15,
+              21
+            ]
+          ],
+          "point": [
+            15
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "From frame 21 to 33 the fighter goes back to its guard. This time is important for the game: here the enemy can strike back. Press Space and count: 8 frames of warning, 3 frames of strike, 21 frames to recover.",
+        "key": "Space",
         "model": "guard",
         "mode": "pose",
         "select": [],
-        "clip": "attack"
+        "clip": "attack",
+        "timeline": {
+          "start": 1,
+          "end": 33,
+          "keys": [
+            1,
+            9,
+            12,
+            15,
+            21,
+            33
+          ],
+          "selected": [
+            21
+          ],
+          "holds": [
+            [
+              15,
+              21
+            ]
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -49714,11 +52962,12 @@
         "id": "back",
         "label": "Turned chest",
         "at": [
-          0.131,
-          -0.1817,
-          1.22
+          0.1218,
+          -0.2116,
+          1.2493
         ],
         "models": [
+          "wind_body",
           "wind"
         ],
         "faces": [
@@ -49727,18 +52976,22 @@
         "how": "The force comes from the hips and the chest, not from the arm. Turn the body first, and then the arm.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
-        "step": "s3"
+        "step": "s5"
       },
       {
         "id": "foot",
         "label": "Front foot",
         "at": [
-          0.1646,
-          -0.6586,
+          0.1546,
+          -0.6686,
           0.097
         ],
         "models": [
-          "strike"
+          "strike_legs",
+          "strike_body",
+          "strike_arm",
+          "strike",
+          "follow_body"
         ],
         "faces": [
           "leather"
@@ -49746,15 +52999,15 @@
         "how": "The whole body goes into the blow. A fighter that stands still and waves an arm hurts nobody.",
         "key": "G, Y",
         "menu": "Pose > Transform > Move",
-        "step": "s4"
+        "step": "s7"
       },
       {
         "id": "through",
         "label": "Shoulder",
         "at": [
-          0.043,
-          -0.5631,
-          1.1131
+          -0.0576,
+          -0.4908,
+          1.137
         ],
         "models": [
           "follow"
@@ -49765,7 +53018,7 @@
         "how": "The body turns further than it wants to, because the sword pulls it.",
         "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
-        "step": "s6"
+        "step": "s13"
       },
       {
         "id": "stand",
@@ -49782,7 +53035,7 @@
           "leather"
         ],
         "how": "The feet stand at the end where they stood at the start. The game takes the fighter to its enemy.",
-        "step": "s2"
+        "step": "s4"
       }
     ],
     "exerciseModel": "own",
@@ -49993,40 +53246,156 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab and its panel Animation. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
+        "text": "In a new file, delete the grey cube and load the starter file. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the icon on the left of the name Idle. A list opens with all clips in the file: Attack, Idle, RigAction and Walk.",
         "model": "guard",
         "mode": "object",
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 250,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ]
+        }
       },
       {
         "id": "s2",
-        "text": "Choose Walk and play it, then Attack. Blender does not know how long a clip is, so set End yourself each time: 24 for Walk, 33 for Attack and 48 for Idle. Unity reads the length later from the first and the last keyframe.",
+        "text": "Play each clip. Choose Walk, set End to 24 and press Space over the viewport. Then choose Attack and set End to 33. At last choose Idle and set End to 48. Blender does not know how long a clip is, so you say it each time. Unity reads the length later from the first and the last keyframe.",
         "key": "Space",
         "model": "guard",
         "mode": "object",
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "point": [
+            "end"
+          ]
+        }
       },
       {
         "id": "s3",
-        "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction. Click File > Clean Up > Purge Unused Data... and confirm. Open the list again: three clips are left.",
+        "text": "RigAction is a test that somebody forgot. Unity would take it too, and then nobody knows what it is for. Choose RigAction in the list and click the shield, so that it is off. Then choose Idle again. Now nothing uses RigAction.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "text": "Choose File > Clean Up > Purge Unused Data... A small window opens. Confirm it. Open the list with the clips again: three are left.",
         "menu": "File > Clean Up > Purge Unused Data...",
         "model": "guard",
         "mode": "object",
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ]
+        }
       },
       {
-        "id": "s4",
-        "text": "One clip is missing: what happens when an enemy hits the fighter. With Idle chosen, go to frame 1. Press Ctrl + Tab for Pose Mode, and click the X beside the name Idle. Press A, then I. Name the new action Hit and click the shield. Copy the diamond at frame 1 to frame 16: click it, press Shift + D over the Timeline, type 15 and press Enter. Set End to 16.",
-        "key": "A, I",
+        "id": "s5",
+        "text": "One clip is missing: what happens when an enemy hits the fighter. With Idle chosen, go to frame 1. Click the X beside the name Idle. The fighter stays in its guard. Set End to 16.",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 16,
+          "keys": [],
+          "point": [
+            "end"
+          ]
+        }
+      },
+      {
+        "id": "s6",
+        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, double-click the name RigAction, type Hit and press Enter. Click the shield beside it.",
+        "key": "Ctrl + Tab, A, I",
         "menu": "Pose > Animation > Insert Keyframe",
         "model": "guard",
         "mode": "pose",
@@ -50089,14 +53458,113 @@
           "upper_leg_r",
           "upper_leg_r_root",
           "upper_leg_r_tip"
-        ]
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 16,
+          "keys": [
+            1
+          ],
+          "selected": [
+            1
+          ]
+        }
       },
       {
-        "id": "s5",
-        "text": "A hit gives no warning, so there is no wind-up. Go to frame 4. Move Hips 14 cm back with G, Y, 0.14. Bend Spine and Chest back with R, X, -12, and turn both away with R, Z, -15. The arms fly to the outside. If your fighter has a flame, it comes later than the head: turn Flame with R, X, -30. Press A, then I.",
+        "id": "s7",
+        "text": "Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
+        "key": "Shift + D",
+        "model": "guard",
+        "mode": "pose",
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_ik_l",
+          "foot_ik_l_root",
+          "foot_ik_l_tip",
+          "foot_ik_r",
+          "foot_ik_r_root",
+          "foot_ik_r_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "knee_pole_l",
+          "knee_pole_l_root",
+          "knee_pole_l_tip",
+          "knee_pole_r",
+          "knee_pole_r_root",
+          "knee_pole_r_tip",
+          "look",
+          "look_root",
+          "look_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 16,
+          "keys": [
+            1,
+            16
+          ],
+          "selected": [
+            16
+          ],
+          "holds": [
+            [
+              1,
+              16
+            ]
+          ],
+          "point": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "s8",
+        "text": "A hit gives no warning, so there is no wind-up. Go to frame 4. Press Numpad 3 to look from the side. Click Hips. Press G, Y, 0.14 and Enter. Click Spine. Press R, X, -12 and Enter. Click Chest. Press R, X, -20 and Enter, then R, Z, -10 and Enter. If your fighter has a flame, it comes later than the head. Click Flame. Press R, X, -45 and Enter.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
-        "model": "hit",
+        "model": "hit_body",
         "mode": "pose",
         "select": [
           "hips",
@@ -50106,26 +53574,87 @@
           "chest",
           "chest_tip",
           "flame",
-          "flame_tip",
-          "upper_arm_r",
-          "upper_arm_r_tip",
-          "upper_arm_l",
-          "upper_arm_l_tip"
+          "flame_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "timeline": {
+          "frame": 4,
+          "start": 1,
+          "end": 16,
+          "keys": [
+            1,
+            16
+          ],
+          "selected": [
+            16
+          ],
+          "holds": [
+            [
+              1,
+              16
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
       },
       {
-        "id": "s6",
+        "id": "s9",
+        "text": "The arms fly to the outside. Click Upper Arm.R. Press R, Y, -15 and Enter. Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter. Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter. Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter. Press A, then I.",
+        "key": "R, Y",
+        "menu": "Pose > Transform > Rotate",
+        "model": "hit",
+        "mode": "pose",
+        "select": [
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "hand_r",
+          "hand_r_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip"
+        ],
+        "view": "right",
+        "timeline": {
+          "frame": 4,
+          "start": 1,
+          "end": 16,
+          "keys": [
+            1,
+            4,
+            16
+          ],
+          "selected": [
+            4
+          ]
+        }
+      },
+      {
+        "id": "s10",
         "text": "Play it. Three frames to the back, twelve frames to the guard again. A hit that is slow looks as if the fighter leans back on purpose.",
         "key": "Space",
         "model": "guard",
         "mode": "pose",
         "select": [],
         "view": "right",
-        "clip": "reaction"
+        "clip": "reaction",
+        "timeline": {
+          "start": 1,
+          "end": 16,
+          "keys": [
+            1,
+            4,
+            16
+          ],
+          "selected": [
+            4
+          ]
+        }
       },
       {
-        "id": "s7",
+        "id": "s11",
         "text": "A game plays one clip after another. Here is what it will look like: the attack ends, and then the enemy hits. Attack and Hit begin and end in the first pose of the Idle, so there is no jump. In level 8 you do this in Unity.",
         "model": "guard",
         "mode": "pose",
@@ -50133,13 +53662,37 @@
         "clip": "fight"
       },
       {
-        "id": "s8",
-        "text": "Save the file under a new name, for example fighter_animated. Choose Idle first, so that the file opens with it.",
+        "id": "s12",
+        "text": "In the panel Animation, choose Idle and set End to 48, so that the file opens with it. Then press Shift + Ctrl + S and save the file under a new name, for example fighter_animated.",
         "key": "Shift + Ctrl + S",
         "menu": "File > Save As...",
         "model": "guard",
         "mode": "pose",
-        "select": []
+        "select": [],
+        "timeline": {
+          "frame": 1,
+          "start": 1,
+          "end": 48,
+          "keys": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "selected": [
+            1,
+            13,
+            25,
+            31,
+            37,
+            49
+          ],
+          "point": [
+            "end"
+          ]
+        }
       }
     ],
     "hotspots": [
@@ -50147,9 +53700,9 @@
         "id": "guard",
         "label": "Guard",
         "at": [
-          0.2433,
-          -0.2105,
-          1.1938
+          0.2445,
+          -0.2131,
+          1.1964
         ],
         "models": [
           "guard"
@@ -50158,7 +53711,7 @@
           "shirt"
         ],
         "how": "This pose is the first one of the Idle. Attack and Hit begin in it and end in it. If you change it in one clip, you must change it in all of them.",
-        "step": "s4",
+        "step": "s6",
         "make": [
           {
             "text": "Frame 1: the guard.",
@@ -50196,11 +53749,12 @@
         "id": "chest",
         "label": "Chest",
         "at": [
-          0.2327,
-          0.0155,
-          1.2007
+          0.1722,
+          0.0188,
+          1.2517
         ],
         "models": [
+          "hit_body",
           "hit"
         ],
         "faces": [
@@ -50209,7 +53763,7 @@
         "how": "The chest takes the hit. Hips, arms and head only follow it.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
-        "step": "s5"
+        "step": "s8"
       },
       {
         "id": "boot",
@@ -50221,13 +53775,14 @@
         ],
         "models": [
           "guard",
+          "hit_body",
           "hit"
         ],
         "faces": [
           "leather"
         ],
         "how": "The feet hold the floor. IK keeps them there while the hips move.",
-        "step": "s5"
+        "step": "s8"
       }
     ],
     "exerciseModel": "own",
@@ -50248,7 +53803,7 @@
       },
       {
         "problem": "There is a clip with the name Walk.001.",
-        "fix": "The name Walk was taken. Play both, delete the bad one as in step 3, and then rename the good one."
+        "fix": "The name Walk was taken. Play both, delete the bad one as you did with RigAction, and then rename the good one."
       },
       {
         "problem": "The fighter jumps between Attack and Idle.",
