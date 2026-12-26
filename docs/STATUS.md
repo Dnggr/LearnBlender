@@ -28,7 +28,7 @@ Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 e
 Lessons (20 in all at that time; levels 1 and 2 are complete):
 
 - [x] Lesson 1-01, look around the 3D viewport, 26 steps
-- [x] Lesson 1-04, collections and the Outliner, 24 steps
+- [x] Lesson 1-04, collections and the Outliner, 25 steps
 - [x] Lesson 1-05, saving and versions, 23 steps
 - [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 20 checks
 - [x] Lesson 2-08, the Array modifier, 21 steps
@@ -260,7 +260,9 @@ Lesson 1-04, collections:
 - [ ] The M menu: title "Move to Collection", New Collection, the Name field and the "Create" button
 - [ ] Dragging a name onto a collection moves it; onto an object parents it
 - [ ] The eye and the tick box, and their order at the right end of the line
-- [ ] Right-click on a collection > Select Objects; whether the red barrel stays selected after the drag (step 16 assumes it does)
+- [ ] Step 6: a click on the arrow of Collection folds the names away and leaves everything selected
+- [ ] Step 12: Enter in the Name field keeps the box open, and Create closes it
+- [ ] Right-click on a collection > Select Objects; whether the red barrel stays selected after the drag (step 17 assumes it does)
 
 Lesson 1-05, saving. The first point decides whether the exercise can pass at all:
 
@@ -334,7 +336,7 @@ Lesson 3-06, baking:
 Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender's own, the clicks are not:
 
 - [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
-- [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 21)
+- [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 22)
 - [ ] The nodes under the picture look like those in Blender, and the title of an Image Texture node is the name of its picture (3-06, 3-07)
 - [ ] The panels of the Properties editor on the page look like those in Blender: Mirror (2-07), Array with the box of Merge in a folded panel (2-08), Subdivision (2-09), Deform in the Bone tab (6-04), Limit Rotation with Min and Max beside the box (6-04), IK (6-05)
 - [ ] The arrow with Apply is beside the X in the top row of a modifier (2-07, 2-08, 5-04)
