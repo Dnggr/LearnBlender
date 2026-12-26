@@ -27,13 +27,13 @@ Merged and tested together on 2026-12-25: 62 root tests, 710 web tests and 656 e
 
 Lessons (20 in all at that time; levels 1 and 2 are complete):
 
-- [x] Lesson 1-01, look around the 3D viewport, 22 steps
-- [x] Lesson 1-04, collections and the Outliner, 23 steps
-- [x] Lesson 1-05, saving and versions, 22 steps
+- [x] Lesson 1-01, look around the 3D viewport, 23 steps
+- [x] Lesson 1-04, collections and the Outliner, 24 steps
+- [x] Lesson 1-05, saving and versions, 23 steps
 - [x] Lesson 1-06, the level 1 project: a stack of crates and barrels, 20 checks
-- [x] Lesson 2-08, the Array modifier, 19 steps
-- [x] Lesson 2-09, the Subdivision Surface modifier, 16 steps
-- [x] Lesson 2-11, the level 2 project: a fire brazier, 14 steps, 15 checks
+- [x] Lesson 2-08, the Array modifier, 21 steps
+- [x] Lesson 2-09, the Subdivision Surface modifier, 17 steps
+- [x] Lesson 2-11, the level 2 project: a fire brazier, 15 steps, 15 checks
 - [x] Lesson 3-02, material slots, 31 steps
 - [x] Lesson 3-03, seams and UV unwrap, 31 steps
 
@@ -226,13 +226,13 @@ Lesson 1-03, add objects:
 
 Lesson 2-10, clean topology:
 
-- [ ] Step 1: both models appear, both selected, the bowl to the right of the stand
-- [ ] Step 3: Numpad . frames the stand without turning the view
-- [ ] Step 10: M opens "Merge" with By Distance last; the status bar says "Removed 6 vertices"
-- [ ] Steps 12 and 13: the arrow right of the two circles opens "Viewport Overlays"; with Face Orientation on, two faces are red and the good faces are not blue
-- [ ] Step 15: no red left after A, Shift + N
-- [ ] Steps 18 and 19: the "Select Faces by Sides" panel; Greater Than leaves only the top
-- [ ] Steps 21 to 23: the leftmost and rightmost corners are easy to pick, and J cuts the top
+- [ ] Step 2: both models appear, both selected, the bowl to the right of the stand
+- [ ] Step 4: Numpad . frames the stand without turning the view
+- [ ] Step 11: M opens "Merge" with By Distance last; the status bar says "Removed 6 vertices"
+- [ ] Steps 13 and 14: the arrow right of the two circles opens "Viewport Overlays"; with Face Orientation on, two faces are red and the good faces are not blue
+- [ ] Step 16: no red left after A, Shift + N
+- [ ] Steps 19 and 20: the "Select Faces by Sides" panel; Greater Than leaves only the top
+- [ ] Steps 22 to 24: the leftmost and rightmost corners are easy to pick, and J cuts the top
 - [ ] What the M menu in Object Mode is called (the text says "a menu about collections")
 - [ ] The exercise by the last hint gives 8 of 8, and the long hints are readable in the panel
 
@@ -250,14 +250,14 @@ Lesson 1-01, look around:
 - [ ] The splash closes on a click beside it; the Blearn tab is visible and 1-01 is preselected
 - [ ] Dragging the gizmo orbits; clicking the red X ball gives the Right view; "Front Orthographic" shows at the top left
 - [ ] A drag orbit returns from orthographic to perspective; wheel directions; touchpad gestures
-- [ ] The Install from Disk dialog; the white cross is visible in Solid shading; Quad View makes the check say so
+- [ ] The Install from Disk window: folders in the list on the left, a click only marks the file, the button is at the bottom right; the white cross is visible in Solid shading; Quad View makes the check say so
 
 Lesson 1-04, collections:
 
 - [ ] The M menu: title "Move to Collection", New Collection, the Name field and the "Create" button
 - [ ] Dragging a name onto a collection moves it; onto an object parents it
 - [ ] The eye and the tick box, and their order at the right end of the line
-- [ ] Right-click on a collection > Select Objects; whether the red barrel stays selected after the drag (step 15 assumes it does)
+- [ ] Right-click on a collection > Select Objects; whether the red barrel stays selected after the drag (step 16 assumes it does)
 
 Lesson 1-05, saving. The first point decides whether the exercise can pass at all:
 
@@ -273,11 +273,15 @@ Lesson 1-06, the level 1 project:
 - [ ] S 0.75 on the grey cube; Shift + D then Enter; typing in the Item tab; the M > New Collection box
 - [ ] How the longer hints fit in the narrow panel; the pile built from the third hint gives 18 of 18
 
+Lessons 2-01 to 2-11, going close:
+
+- [ ] Four notches of the wheel away from you in 2-01 leave the finished crystal in the view; six towards you in 2-11 leave the whole brazier in it. A script proves both for a viewport of 1574 x 954 pixels; a touchpad and a smaller window are not tried
+
 Lesson 2-08, array:
 
 - [ ] Add Modifier > Generate > Array adds the modifier in one click, with the panel as described (5.2 has a new Array and "Array (Legacy)")
 - [ ] The Offset Method buttons and the Shape field; the Merge tick box on the closed panel title
-- [ ] Ctrl + A applies with the mouse over the panel; Home frames the fence
+- [ ] Ctrl + A applies with the mouse over the panel; the full stop key on the numpad frames the fence
 - [ ] The Check button on a column built by hand
 
 Lesson 2-09, subdivision:
@@ -327,7 +331,7 @@ Lesson 3-06, baking:
 Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender's own, the clicks are not:
 
 - [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
-- [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 20)
+- [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 21)
 - [ ] The nodes under the picture look like those in Blender, and the title of an Image Texture node is the name of its picture (3-06, 3-07)
 - [ ] The panels of the Properties editor on the page look like those in Blender: Mirror (2-07), Array with the box of Merge in a folded panel (2-08), Subdivision (2-09), Deform in the Bone tab (6-04), Limit Rotation with Min and Max beside the box (6-04), IK (6-05)
 - [ ] The arrow with Apply is beside the X in the top row of a modifier (2-07, 2-08, 5-04)
