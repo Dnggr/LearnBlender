@@ -194,7 +194,7 @@
     },
     {
       "id": "s16",
-      "text": "Move the mouse over the right half and press Alt + A. Put the mouse on the ring round the middle of the pillar and press L.",
+      "text": "Move the mouse over the right half and press Alt + A. Put the mouse on the ring around the middle of the pillar and press L.",
       "key": "Alt + A, L",
       "menu": "Select > Select Linked",
       "model": "dark",

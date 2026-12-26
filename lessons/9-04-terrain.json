@@ -367,8 +367,8 @@
     }
   ],
   "hints": [
-    "The hills are one long ridge that goes round three sides. So one move is enough, if you select the right points on the edge first.",
-    "Look from the top with Numpad 7, or View > Viewpoint > Top. Click a point on the lower edge near the left corner. Hold Ctrl and click one corner after the other, round the ground, and end near the right corner of the lower edge.",
+    "The hills are one long ridge that goes around three sides. So one move is enough, if you select the right points on the edge first.",
+    "Look from the top with Numpad 7, or View > Viewpoint > Top. Click a point on the lower edge near the left corner. Hold Ctrl and click one corner after the other, around the ground, and end near the right corner of the lower edge.",
     "Grid with 20, 20 and Size 20. Start 2 squares from the lower left corner and end 2 squares from the lower right corner. O, then G, Z, 3, Enter. Proportional Size 5, Proportional Falloff Smooth. O, Tab, Object > Shade Smooth, F2, Arena."
   ],
   "cards": [

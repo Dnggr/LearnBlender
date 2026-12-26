@@ -261,7 +261,7 @@ class KitRuleTests(unittest.TestCase):
         gate = cutter((2, 0.5, 1), (2, 2, 4))
         cut_wall(gate)
         self.check("openings", modes=["OBJECT"], name="Wall", count=1)
-        gate.scale.x = 3  # as wide as the wall and more: then there is no wall round it
+        gate.scale.x = 3  # as wide as the wall and more: then there is no wall around it
         self.check("openings", modes=["OBJECT"], detail='"Wall" has 0 openings all the way through, needs 1', shows={"Wall"}, name="Wall", count=1)
 
     def test_why_an_opening_is_missing(self):

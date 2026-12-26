@@ -24,7 +24,7 @@ export interface Frame {
   /** in an animation: the parts that are new here are selected all at once, not one after another */
   together?: true;
   view: View;
-  /** degrees the camera went round the model from `view`, against the clock seen from above */
+  /** degrees the camera went around the model from `view`, against the clock seen from above */
   turn?: number;
   /** how far the picture has slid to the right and up, in heights of the picture */
   pan?: [number, number];

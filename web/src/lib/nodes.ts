@@ -46,7 +46,7 @@ export function boundsOf(lesson: Lesson): Box | null {
   };
 }
 
-/** Where the ring lies round what the learner uses. Without a row it is the title of the node. */
+/** Where the ring lies around what the learner uses. Without a row it is the title of the node. */
 export function ringAt(picture: NodePicture, [name, what]: [string, string?]): Box {
   const node = find(picture, name);
   const [left, top] = node.at;

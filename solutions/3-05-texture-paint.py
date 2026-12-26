@@ -54,7 +54,7 @@ class Builder:
         self.corners, self.faces, self.places, self.groups = [], [], [], {}
 
     def lathe(self, group, rings, place):
-        """Turns a line round the Y axis. `place`(ring, angle, side) says where a corner lies in the UV map."""
+        """Turns a line around the Y axis. `place`(ring, angle, side) says where a corner lies in the UV map."""
         rows = []
         for ring, (radius, y) in enumerate(rings):
             known = next((rows[other] for other in range(ring) if rings[other] == (radius, y)), None)

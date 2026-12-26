@@ -127,7 +127,7 @@
     },
     {
       "id": "s10",
-      "text": "Click the top of the floor. Press Ctrl + B, type 0.05 and press Enter. That bevels the edges round the top. Where two floors meet, the bevels make a groove, so they look like slabs of stone.",
+      "text": "Click the top of the floor. Press Ctrl + B, type 0.05 and press Enter. That bevels the edges around the top. Where two floors meet, the bevels make a groove, so they look like slabs of stone.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "model": "floor_done",
@@ -200,7 +200,7 @@
     },
     {
       "id": "s17",
-      "text": "The left side needs walls that are turned. Click the first wall. Press Alt + D, then Enter. The copy is in the same place as the wall. Press R, then Z, type 90 and press Enter. A piece turns round its origin, so its corner stays where it is.",
+      "text": "The left side needs walls that are turned. Click the first wall. Press Alt + D, then Enter. The copy is in the same place as the wall. Press R, then Z, type 90 and press Enter. A piece turns around its origin, so its corner stays where it is.",
       "key": "R",
       "menu": "Object > Transform > Rotate",
       "model": "turned",
@@ -363,7 +363,7 @@
         { "text": "Press R, then Z, type 90 and press Enter.", "keys": ["R", "Z", "90", "Enter"], "model": "turned", "select": ["wall_c"], "active": "wall_c", "main": true },
         { "text": "Press G, then Y. Move the mouse until it says D: -2.0000 m, and click.", "keys": ["G", "Y", "Click"], "model": "moved" }
       ],
-      "how": "The wall turns round the dot in its corner. Quarter turns keep a piece on the grid. Any other angle needs pieces that are made for it.",
+      "how": "The wall turns around the dot in its corner. Quarter turns keep a piece on the grid. Any other angle needs pieces that are made for it.",
       "key": "R",
       "menu": "Object > Transform > Rotate",
       "step": "s18"

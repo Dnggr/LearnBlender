@@ -434,7 +434,7 @@ def timeline_of(step: dict) -> dict:
     if (space.mode, scene.show_keys_from_selected_only) != ("TIMELINE", True):
         common.fail(f"the editor under the viewport is {space.mode}")
     if bool(listed) != space.show_region_channels:
-        common.fail("the step shows a list of channels, or none, and Blender's Timeline has it the other way round")
+        common.fail("the step shows a list of channels, or none, and Blender's Timeline has it the other way around")
     row = row_of(shown_curves())
     if row["keys"] != _jumps():
         common.fail(f"the keyframes are {row['keys']}, and Up Arrow goes to {_jumps()}")

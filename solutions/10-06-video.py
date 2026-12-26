@@ -284,7 +284,7 @@ def prove_checks(lesson):
         bpy.ops.object.select_all(action="DESELECT")
         good("with nothing selected")
         answer(turn=-360)
-        good("the other way round")
+        good("the other way around")
         answer(first=90)
         good("from another side")
         own(frames=119)

@@ -113,7 +113,7 @@ def make(rig, name: str, clip: tuple, until: str | None = None):
             return
 
 
-# What each of these words in a step uses of the panel with the action. The panel of the step has a ring round it, and round nothing else.
+# What each of these words in a step uses of the panel with the action. The panel of the step has a ring around it, and round nothing else.
 RINGS = {"tab": "Object", "arrow": "arrow of Animation", "list": "list", "choose": "list", "name": "name", "shield": "shield", "x": "X"}
 
 
@@ -184,7 +184,7 @@ def follow(rig, text: str, before_x=lambda: None) -> set:
 
 
 def selected_wrong(step: dict) -> list[str]:
-    """What is selected in Blender and not on the page after a step, or the other way round. The active bone is not on the page."""
+    """What is selected in Blender and not on the page after a step, or the other way around. The active bone is not on the page."""
     rig, active = bpy.data.objects["Rig"], bpy.context.view_layer.objects.active
     if rig.mode == "POSE":
         balls = rigging.root_balls(rig, rig.data.bones.keys(), (rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES))

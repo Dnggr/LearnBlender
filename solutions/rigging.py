@@ -501,7 +501,7 @@ def clean_weights(body, rig, most: int = 4):
 
 
 def turn(rig, bone: str, axis: str, degrees: float):
-    """R, X or Y or Z, a number: turns a bone in Pose Mode round an axis of the world."""
+    """R, X or Y or Z, a number: turns a bone in Pose Mode around an axis of the world."""
     posed = rig.pose.bones[bone]
     bpy.context.view_layer.update()
     matrix = rig.matrix_world @ posed.matrix

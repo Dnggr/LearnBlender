@@ -109,7 +109,7 @@ HALF, HIGH, DEEP, ARC = 0.17, 0.5, 0.2, 10
 
 
 def add_milestone():
-    """A road stone with a round top: a front, a back, and a strip round its edge that is cut in two."""
+    """A road stone with a round top: a front, a back, and a strip around its edge that is cut in two."""
     outline = [(-HALF, 0.0), (HALF, 0.0), (HALF, HIGH / 2)]
     outline += [(HALF * math.cos(math.pi * i / ARC), HIGH + HALF * math.sin(math.pi * i / ARC)) for i in range(ARC + 1)]
     outline += [(-HALF, HIGH / 2)]

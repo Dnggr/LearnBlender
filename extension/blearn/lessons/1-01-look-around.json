@@ -7,7 +7,7 @@
   "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. In a game, a prop such as a crate or a barrel is seen from every side, and you can only fix the side that you have looked at.",
   "goal": {
     "model": "yard",
-    "caption": "A small house with four boxes round it. Its front, its right side and its top look different, so you can always tell from where you are looking."
+    "caption": "A small house with four boxes around it. Its front, its right side and its top look different, so you can always tell from where you are looking."
   },
   "steps": [
     {
@@ -93,7 +93,7 @@
     },
     {
       "id": "s10",
-      "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The camera and the light stay. No orange line? Click the cube first.",
+      "text": "The orange line around the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The camera and the light stay. No orange line? Click the cube first.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "empty",
@@ -120,7 +120,7 @@
     },
     {
       "id": "s13",
-      "text": "At the top right of the viewport is a circle with colored balls, the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house, and the house stays where it is. This is called orbiting. Go on until you see the back.",
+      "text": "At the top right of the viewport is a circle with colored balls, the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns around the house, and the house stays where it is. This is called orbiting. Go on until you see the back.",
       "key": "Drag",
       "model": "yard",
       "mode": "object",
@@ -236,7 +236,7 @@
     },
     {
       "id": "s24",
-      "text": "Now orbit. The view turns round the box, and no longer round the house. So Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit.",
+      "text": "Now orbit. The view turns around the box, and no longer around the house. So Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit.",
       "key": "Middle Mouse",
       "model": "yard",
       "mode": "object",
@@ -318,13 +318,13 @@
     },
     {
       "id": "house",
-      "label": "Orbit round the house",
+      "label": "Orbit around the house",
       "at": [0, -0.525, 1.85],
       "also": [[-0.9, -0.525, 1.85], [0.9, -0.525, 1.85], [-0.8, 0.9, 0.5], [0, 0.9, 0.5], [0.8, 0.9, 0.5], [-0.8, 0.9, 1.1], [0.8, 0.9, 1.1], [-1.2, -0.5, 0.5], [-1.2, 0.5, 0.5], [-1.2, 0, 1.1], [-1.35, 0, 1.8]],
       "make": [
-        { "text": "Drag the navigation gizmo, or hold the middle mouse button and move the mouse to the side. The view turns round the house.", "keys": ["Middle Mouse"], "view": "right", "seconds": 3, "main": true }
+        { "text": "Drag the navigation gizmo, or hold the middle mouse button and move the mouse to the side. The view turns around the house.", "keys": ["Middle Mouse"], "view": "right", "seconds": 3, "main": true }
       ],
-      "how": "Orbiting moves your eye round one point and keeps looking at it. The house does not move. That point is the middle of what you framed last.",
+      "how": "Orbiting moves your eye around one point and keeps looking at it. The house does not move. That point is the middle of what you framed last.",
       "key": "Middle Mouse",
       "step": "s14"
     },
@@ -356,8 +356,8 @@
       "fix": "Click View, then Frame All, or press Home with the mouse over the viewport. Everything in the scene comes back into the view. Then click the house and choose View > Frame Selected to get close to it."
     },
     {
-      "problem": "Zooming gets slower and slower and then stops, or the view orbits round a point far from your object.",
-      "fix": "The view has reached the point that it turns round, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the period key. The object is now the middle of the view, and zooming works again."
+      "problem": "Zooming gets slower and slower and then stops, or the view orbits around a point far from your object.",
+      "fix": "The view has reached the point that it turns around, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the period key. The object is now the middle of the view, and zooming works again."
     },
     {
       "problem": "A key does nothing.",
@@ -388,7 +388,7 @@
       "fix": "The view is orthographic. Click View, then Perspective/Orthographic to switch back. Numpad 5 does the same."
     },
     {
-      "problem": "Everything has an orange line, or the line is round the wrong object.",
+      "problem": "Everything has an orange line, or the line is around the wrong object.",
       "fix": "Click the one object you want. A click selects it and lets go of all the others. Click an empty place to select nothing."
     },
     {
@@ -447,14 +447,14 @@
   ],
   "cards": [
     { "q": "What is the 3D viewport?", "a": "The large area with the grid, where you see and change your models" },
-    { "q": "Orbit: turn the view round your model", "a": "Hold the middle mouse button and move the mouse, or drag the navigation gizmo at the top right" },
+    { "q": "Orbit: turn the view around your model", "a": "Hold the middle mouse button and move the mouse, or drag the navigation gizmo at the top right" },
     { "q": "Pan: slide the view without turning it", "a": "Shift + middle mouse button, or drag the hand button under the gizmo" },
     { "q": "Zoom: go closer and back", "a": "Roll the mouse wheel, or drag the magnifying glass under the gizmo" },
     { "q": "Look straight from the front, the right side and the top", "a": "Numpad 1, 3 and 7, or View > Viewpoint" },
     { "q": "Look from the back", "a": "Ctrl + Numpad 1, or View > Viewpoint > Back" },
     { "q": "Bring the selected object close and make it the middle of the view", "a": "Numpad . (View > Frame Selected)" },
     { "q": "You are lost in the viewport. What brings everything back into view?", "a": "Home (View > Frame All)" },
-    { "q": "What does the orange line round an object mean?", "a": "The object is selected. What you do next happens to it." },
+    { "q": "What does the orange line around an object mean?", "a": "The object is selected. What you do next happens to it." },
     { "q": "Select one object, and select nothing", "a": "Click the object. Click an empty place to select nothing." },
     { "q": "Which colors and letters do the three axes have?", "a": "X is red, Y is green and Z is blue. Z points up." },
     { "q": "Perspective and orthographic: what is the difference?", "a": "In perspective, far things are drawn smaller. In orthographic they are not. Numpad 5 switches." },

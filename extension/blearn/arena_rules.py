@@ -159,7 +159,7 @@ class _Scene:
 
 
 def _disk(radius: float, step: float = 0.4) -> list[tuple]:
-    """Places in a circle round the middle, evenly apart, and close together along its edge."""
+    """Places in a circle around the middle, evenly apart, and close together along its edge."""
     count = math.ceil(radius / step)
     inside = [(x * step, y * step) for x in range(-count, count + 1) for y in range(-count, count + 1) if math.hypot(x, y) * step < radius]
     return inside + [(radius * math.cos(turn * math.pi / 32), radius * math.sin(turn * math.pi / 32)) for turn in range(64)]
@@ -310,7 +310,7 @@ def arena_stands(context, collection: str, ground: str, seen: float = 0.4) -> Re
 
 
 def arena_free(context, ground: str, radius: float) -> Result:
-    """In a circle round the middle the floor is nearly level, and nothing stands or lies on it."""
+    """In a circle around the middle the floor is nearly level, and nothing stands or lies on it."""
     scene, failure = _open_scene(context, ground)
     if failure:
         return failure
@@ -358,7 +358,7 @@ def arena_rubble(context, ground: str, other: str, at_least: int, at_most: int, 
 
 
 def arena_closed(context, ground: str, high: float = 1.5, share: float = 0.5) -> Result:
-    """On at least this share of the way round, a wall or a hill of this height stands between the middle and the edge."""
+    """On at least this share of the way around, a wall or a hill of this height stands between the middle and the edge."""
     scene, failure = _open_scene(context, ground)
     if failure:
         return failure
@@ -375,7 +375,7 @@ def arena_closed(context, ground: str, high: float = 1.5, share: float = 0.5) ->
                 break
     if shut >= share * 72:
         return OK
-    return Fault(f"Walls and hills of {high:g} m stand on {round(shut / 0.72)}% of the way round, needs {share * 100:.0f}%", objects_at(scene.ground.obj))
+    return Fault(f"Walls and hills of {high:g} m stand on {round(shut / 0.72)}% of the way around, needs {share * 100:.0f}%", objects_at(scene.ground.obj))
 
 
 def arena_way(context, ground: str, width: float, height: float) -> Result:

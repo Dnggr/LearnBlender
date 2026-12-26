@@ -4,7 +4,7 @@ import type { Build, Positions } from "./build";
 const LEAST_TURN = 20;
 /** How far a point may be from where the turn brings it, as a part of the size of its part. */
 const TRUE_TO = 0.01;
-/** Where the line round which a part turns is further away than this, in sizes of the part, the part travels. */
+/** Where the line around which a part turns is further away than this, in sizes of the part, the part travels. */
 const HINGE = 1.5;
 
 type Vec = [number, number, number];
@@ -31,7 +31,7 @@ const size = (a: Vec) => Math.hypot(...a);
 const pointOf = (positions: Positions, vertex: number): Vec => [positions[vertex * 3], positions[vertex * 3 + 1], positions[vertex * 3 + 2]];
 const middleOf = (points: Vec[]): Vec => points.reduce((sum, point) => add(sum, point, 1 / points.length), [0, 0, 0] as Vec);
 
-/** Turns a direction round an axis of length 1. */
+/** Turns a direction around an axis of length 1. */
 function turn(point: Vec, axis: Vec, angle: number): Vec {
   const [sin, cos] = [Math.sin(angle), Math.cos(angle)];
   const [side, along] = [cross(axis, point), dot(axis, point) * (1 - cos)];
@@ -63,7 +63,7 @@ function largest(matrix: number[][]): Quat {
   return v.map((row) => row[best]) as Quat;
 }
 
-/** The turn that brings points nearest to others round their middles (Horn, 1987), or null when they do not turn enough. */
+/** The turn that brings points nearest to others around their middles (Horn, 1987), or null when they do not turn enough. */
 function turnOf(from: Vec[], to: Vec[]): Pick<Turn, "axis" | "angle"> | null {
   const s = [0, 1, 2].map((i) => [0, 1, 2].map((j) => from.reduce((sum, point, k) => sum + point[i] * to[k][j], 0)));
   const [w, ...xyz] = largest([
@@ -78,7 +78,7 @@ function turnOf(from: Vec[], to: Vec[]): Pick<Turn, "axis" | "angle"> | null {
   return { axis: xyz.map((value) => ((w < 0 ? -1 : 1) * value) / length) as Vec, angle };
 }
 
-/** Whether points lie in one plane. Such a part has two turns that fit it, so it takes the one of what is round it. */
+/** Whether points lie in one plane. Such a part has two turns that fit it, so it takes the one of what is around it. */
 function isFlat(points: Vec[], radius: number): boolean {
   const far = points.reduce((best, point) => (size(point) > size(best) ? point : best));
   const normal = points.map((point) => cross(far, point)).reduce((best, each) => (size(each) > size(best) ? each : best));
@@ -150,7 +150,7 @@ export function turnsBetween(build: Build, from: string, to: string): Turn[] {
     const way = add(goal, middle, -1);
     const along = dot(way, axis);
     const across = add(way, axis, -along);
-    // The point of the axis that is nearest to the middle, when the thing turns round a line that stays.
+    // The point of the axis that is nearest to the middle, when the thing turns around a line that stays.
     const hinge = add(add(middle, across, 0.5), cross(axis, across), 1 / (2 * Math.tan(angle / 2)));
     const stays = Math.abs(scale - 1) < TRUE_TO && Math.abs(along) < TRUE_TO * radius && size(add(hinge, middle, -1)) <= HINGE * radius;
     return { vertices, axis, angle, scale, pivot: stays ? hinge : middle, goal: stays ? hinge : goal };

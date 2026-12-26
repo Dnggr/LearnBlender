@@ -93,8 +93,8 @@ def export_build(
     Apply. Prove each shape with assert_modifier_faces.
 
     `objects` is for a model of several objects, joined into `mesh`: the names of the groups
-    that are one object each, or a dict from the name of an object to its groups. In Object Mode the site then draws the outline round the
-    objects a step selects, and not round the whole model. An object shares no vertex with
+    that are one object each, or a dict from the name of an object to its groups. In Object Mode the site then draws the outline around the
+    objects a step selects, and not around the whole model. An object shares no vertex with
     faces outside it. Prove what a step selects with `assert_objects_selected`.
 
     `paints` maps the name of a shape to what its faces look like: a paint from `paint_of`
@@ -439,7 +439,7 @@ def _paint_problem(paint) -> str | None:
 
 
 def _check_paint_boxes(build: dict, shape: str):
-    """The box of every pattern must go round the faces that wear it, or the pattern is taken from a wrong place."""
+    """The box of every pattern must go around the faces that wear it, or the pattern is taken from a wrong place."""
     flat, coats = build["shapes"][shape], build["paints"][shape]
     for name, paint in coats.items():
         if "box" not in paint:
@@ -497,7 +497,7 @@ def _wire_into(socket, what: str):
 def _texture_box(obj, what: str, local: bool) -> list:
     """Where a texture without a wire into Vector lies on an object: the lowest corner of its box and its size.
 
-    Blender lays such a texture across the box round the mesh, from 0 to 1 on each side.
+    Blender lays such a texture across the box around the mesh, from 0 to 1 on each side.
     The box has to be in the coordinates of the shapes that wear the paint. Most are in those of
     the world. `local` is for a shape in the object's own.
     """

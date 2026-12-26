@@ -127,7 +127,7 @@
     },
     {
       "id": "s12",
-      "text": "You don't need the cube any more. Click it in the viewport. The orange outline is round the cube now, and no longer round the copy. Always look at the outline before you delete, because everything that is selected goes.",
+      "text": "You don't need the cube any more. Click it in the viewport. The orange outline is around the cube now, and no longer around the copy. Always look at the outline before you delete, because everything that is selected goes.",
       "key": "Left Click",
       "model": "pair",
       "mode": "object",
@@ -345,7 +345,7 @@
     },
     {
       "problem": "You deleted the wrong object.",
-      "fix": "Press Ctrl + Z with the mouse over the 3D viewport until the object is back. Then click the object that you want to delete, and check that the orange outline is round it."
+      "fix": "Press Ctrl + Z with the mouse over the 3D viewport until the object is back. Then click the object that you want to delete, and check that the orange outline is around it."
     },
     {
       "problem": "Blender put .001 behind the name you typed.",

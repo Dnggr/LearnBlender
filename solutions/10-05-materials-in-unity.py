@@ -323,7 +323,7 @@ def prove_checks(lesson):
         bad("without 32-bit Float", METAL, crate_metal=metal("metal_dark", image={"deep": False}))
         bad("Metallic alone, so alpha is 1", METAL, crate_metal=picture("metal_alone", lambda: show(crate, "Metallic"), image={"deep": True, "data": True}))
         bad("saved with Color at RGB", METAL, crate_metal=without_alpha("metal_rgb", right["crate_metal"]))
-        bad("the two inputs Shader the wrong way round", METAL, crate_metal=metal("metal_swapped", swapped=True))
+        bad("the two inputs Shader the wrong way around", METAL, crate_metal=metal("metal_swapped", swapped=True))
         bad("Color where Metallic belongs", METAL, crate_metal=metal("metal_color", metallic="Color"))
         bad("Metallic in Factor too", METAL, crate_metal=metal("metal_factor", roughness="Metallic"))
         bad("Roughness in alpha", METAL, crate_metal=edited("metal_rough", right["crate_metal"], lambda numbers: np.dstack([numbers[:, :, :3], np.where(numbers[:, :, 3:] > 0, 1 - numbers[:, :, 3:], 0)])))

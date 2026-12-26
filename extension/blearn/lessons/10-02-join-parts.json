@@ -186,7 +186,7 @@
     },
     {
       "id": "s16",
-      "text": "In the menu Edge at the top, choose Bridge Edge Loops. Eight faces close the gap, one for each pair of edges.\nTurn the view and look all round. Are the faces twisted like a rope? Click Bridge Edge Loops at the bottom left to open its panel, and change Twist by 1 until they stand straight.",
+      "text": "In the menu Edge at the top, choose Bridge Edge Loops. Eight faces close the gap, one for each pair of edges.\nTurn the view and look all around. Are the faces twisted like a rope? Click Bridge Edge Loops at the bottom left to open its panel, and change Twist by 1 until they stand straight.",
       "menu": "Edge > Bridge Edge Loops",
       "model": "bridged",
       "mode": "edit",
@@ -437,7 +437,7 @@
   ],
   "hints": [
     "The order is the same as for the head: open the glove at its wrist, make the number of points equal, size, turn, apply, place, join, bridge.",
-    "The wrist is the flat underside of the glove: three faces in a row, with the orange dot on the middle one. Delete them. The palm side and the back of the hand have 4 points each at the border, and the arm has 3. So click the middle edge of each side and press M > At Center. In Object Mode, turn the glove first round Z, so that the thumb points to the front, and then round Y, so that the fingers follow the arm.",
+    "The wrist is the flat underside of the glove: three faces in a row, with the orange dot on the middle one. Delete them. The palm side and the back of the hand have 4 points each at the border, and the arm has 3. So click the middle edge of each side and press M > At Center. In Object Mode, turn the glove first around Z, so that the thumb points to the front, and then around Y, so that the fingers follow the arm.",
     "Click the glove. In Edit Mode, press Ctrl + Numpad 7 and 3, click the 3 faces and press X > Faces. Press 2 and merge the two middle edges with M > At Center. Press Tab, then S, 0.12 and Enter, R, Z, -90 and Enter, R, Y, -130 and Enter. Press Ctrl + A > Rotation & Scale, then Alt + G. Press G, X, -0.61 and Enter, G, Z, 1.1 and Enter. Click the fighter with Shift and press Ctrl + J. Select both borders in Edit Mode, 6 edges each, and choose Edge > Bridge Edge Loops."
   ],
   "cards": [

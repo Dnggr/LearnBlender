@@ -260,7 +260,7 @@ def top_parts(
     lower than the highest one does not count. The opposite of ground_contacts.
 
     With `min_height` the parts must also rise that many metres above the next
-    level that faces up. Lines cut round a part add no such level, and neither
+    level that faces up. Lines cut around a part add no such level, and neither
     does a slanted tip. See _top_rise.
 
     With `modifiers` the parts are counted on the mesh as the object's modifiers
@@ -470,7 +470,7 @@ def mirror_joined(context, name: str, axis: str = "X", tolerance: float = 0.0005
     """The open side of the half must lie in the mirror plane, where the mirror closes it.
 
     An open side is a loop of edges with a face on one side only. A loop that
-    touches the plane must lie in it all the way round, and at least one must
+    touches the plane must lie in it all the way around, and at least one must
     touch it. A hole next to the open side is part of the same loop. Other holes in the mesh are not judged. See mirror_one_side for
     the plane and `tolerance`.
     """
@@ -565,10 +565,10 @@ def top_slope(
     which tells a ramp from a block whose edge went up instead of down.
 
     Heights are measured in the world, so the object can stand anywhere and be
-    turned round the Z axis. Faces without area are ignored.
+    turned around the Z axis. Faces without area are ignored.
 
     Which way the faces point is not what this rule is about, so a mesh that is
-    inside out is read the other way round: then its bottom is what points up.
+    inside out is read the other way around: then its bottom is what points up.
     A top that was pushed down through the bottom also holds less than no
     space, so the first reading stands when it found a slope to talk about.
 
@@ -664,7 +664,7 @@ def no_sharp_edges(
 def narrow_rings(
     context, name: str, count: int, at_most: float = 0.9, tolerance: float = 0.01, ends_widest: bool = False
 ) -> Result:
-    """Count the rings round the object that are narrower than what is above and below them.
+    """Count the rings around the object that are narrower than what is above and below them.
 
     A post with a waist has 1. A bottle has none, because nothing above its neck is
     wider. A ring is two or more levels next to each other that each reach at most
@@ -680,7 +680,7 @@ def narrow_rings(
     Widths can't tell a ring that was scaled with -0.5 from one scaled with 0.5: its
     points are as far from the middle, on the other side. The faces above and below
     it then cross in the middle. So an edge that crosses over fails the whole model.
-    A ring that was turned more than an eighth of the way round fails it too.
+    A ring that was turned more than an eighth of the way around fails it too.
 
     With `ends_widest` no level may be wider than the top and the bottom. Without it, a
     ring also counts when the lines above and below it were made wider instead.
@@ -694,7 +694,7 @@ def narrow_rings(
         if profiles is None:
             return False, (
                 "Some points are not level with the points next to them, so the rings can't "
-                "be measured. Press Ctrl + Z until the lines round the model are level again"
+                "be measured. Press Ctrl + Z until the lines around the model are level again"
             )
         if crossed:
             return False, (
@@ -739,7 +739,7 @@ def narrow_rings(
         if found == count:
             if ends_widest and bulging:
                 return False, (
-                    "A line round the model is wider than the top and the bottom. "
+                    "A line around the model is wider than the top and the bottom. "
                     "Press Ctrl + Z until it is as wide as before, then make a ring narrower instead"
                 )
             return OK
@@ -768,7 +768,7 @@ def narrow_rings(
             )
         if lines:
             return False, (
-                "Only one line round the model is narrower than the parts above and below it. "
+                "Only one line around the model is narrower than the parts above and below it. "
                 "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
                 "then scale one whole ring of faces"
             )
@@ -927,9 +927,9 @@ def corners_in_place(context, name: str, places: list, tolerance: float = 0.002)
 def _fits(found: list, places: list, tolerance: float = 0.002):
     """The ways in which all of `places` lie on points of `found`: each a function from a place to its point.
 
-    First the places are fitted to the box round the points, so a mesh that was moved or resized
+    First the places are fitted to the box around the points, so a mesh that was moved or resized
     along its axes fits. Then they are turned: the two places that are furthest apart are laid on
-    each two points that are as far apart, and a third place says how to turn round that line. At
+    each two points that are as far apart, and a third place says how to turn around that line. At
     last come the ways that turn it and also resize it along one axis. See `_fits_stretched`.
     """
     if not found:
@@ -1002,7 +1002,7 @@ def _fits_stretched(found: list, wanted: list, tree, tolerance: float):
     """The ways to turn `wanted` and resize it along one axis or more, before or after the turn, that lay it on `found`.
 
     Both clouds are first pressed into a shape that is equally wide on all sides, which leaves
-    only a turn between them. How wide they are is measured on the solid round each, so more
+    only a turn between them. How wide they are is measured on the solid around each, so more
     points on the same surface change nothing. So `wanted` must have the outer corners of the
     model, or nothing is found.
     """
@@ -1043,7 +1043,7 @@ def _is_square_to_itself(matrix) -> bool:
 
 
 def _evened(points: list):
-    """The middle of the solid round some points, and what makes that solid equally wide on all sides, or None when it is flat."""
+    """The middle of the solid around some points, and what makes that solid equally wide on all sides, or None when it is flat."""
     bm = bmesh.new()
     try:
         for point in points:
@@ -1102,7 +1102,7 @@ def round_shape(
             return False, f'"{name}" is not an even cylinder with two flat ends'
         found_sides, found_radius, found_depth = found
         if found_sides != sides:
-            return False, f'"{name}" has {found_sides} sides round it, needs {sides}'
+            return False, f'"{name}" has {found_sides} sides around it, needs {sides}'
         for what, measured, wanted in (("radius", found_radius, radius), ("depth", found_depth, depth)):
             # The small extra keeps a rounding error from failing a size exactly at the limit.
             if abs(measured - wanted) > tolerance + 1e-5:
@@ -1875,7 +1875,7 @@ def _crossing_faces(points: list[Vector], faces: dict) -> list:
 def _sharp_edges(faces: dict, normals: dict, max_angle: float) -> list:
     """The edges between two faces where the surface turns more than `max_angle` degrees, as pairs of points."""
     # At each edge, the normal of every face there. It is reversed for a face that goes
-    # round the other way, so two faces that agree on what is outside give opposite ones.
+    # around the other way, so two faces that agree on what is outside give opposite ones.
     # That makes the turn the same when one of the two faces is inside out.
     beside = {}
     for face, ring in faces.items():
@@ -1919,7 +1919,7 @@ def _turns_within(
                 turning.add(number)
     at_a_turn = [index for index, ring in enumerate(rings) if not turning.isdisjoint(ring)]
 
-    middles, edges = [], []  # and the edges round each middle
+    middles, edges = [], []  # and the edges around each middle
     short = {}
     for ring in rings:
         corners = [points[number] for number in ring]
@@ -1993,7 +1993,7 @@ def _modifiers_change_shape(context, obj, bm) -> bool:
 
 
 def _box(points: list[Vector]) -> tuple[Vector, Vector]:
-    """The lowest corner and the size of the box round some points."""
+    """The lowest corner and the size of the box around some points."""
     low = Vector(min(point[axis] for point in points) for axis in range(3))
     high = Vector(max(point[axis] for point in points) for axis in range(3))
     return low, high - low
@@ -2064,7 +2064,7 @@ SHUT_WIDTH = 0.05
 FLAT = 0.35
 # A level with more than this share of another one's width looks as wide as that one.
 SAME_WIDTH = 0.99
-# An edge crosses over when it ends more than a third of a turn round its level from where
+# An edge crosses over when it ends more than a third of a turn around its level from where
 # it starts on its own. The diagonal of a square post's side goes a quarter of a turn.
 CROSSED_OVER = -0.5
 # A ring is turned when even the straightest edge to it goes further round than this, an eighth of a turn.
@@ -2094,7 +2094,7 @@ def _profiles(
     neighbours at its own height. That is what moving one side of a ring leaves
     behind, and such a shape has no width that means anything. A single vertex,
     such as the tip of a roof, is a level of its own. This is made for shapes that
-    are stacked from lines round them, such as a post, a vase or a tower.
+    are stacked from lines around them, such as a post, a vase or a tower.
 
     An edge crosses over when it goes up from one side of its level to the other side
     of a higher one, each seen from the middle of the level's own vertices. Scaling a
@@ -2251,7 +2251,7 @@ def _why_no_ring(profiles: list[list[tuple[list[Vector], int]]]) -> str:
     if lopsided:
         return (
             "A ring goes in further on some sides than on others. "
-            "It must be narrower all the way round"
+            "It must be narrower all the way around"
         )
     if hardly:
         return (
@@ -2690,7 +2690,7 @@ def _ramp_problem(ramp, groups: tuple, colors: int, look: str | None = None) -> 
         return "The stops of the Color Ramp have almost the same color, so the texture hardly shows"
     if look == "wood" and sum(map(_is_brown, different)) < colors:
         return f"The Color Ramp needs {colors} browns, a dark one and a light one, and it has another color instead"
-    # Textures give values round the middle, and few of them reach far to the ends.
+    # Textures give values around the middle, and few of them reach far to the ends.
     shown = [_seen_color(ramp.color_ramp.evaluate(0.2 + 0.03 * step)) for step in range(21)]
     if all(_color_distance(shown[0], color) < 0.05 for color in shown):
         return "The stops of the Color Ramp are so far to one side that only one color shows"
@@ -2950,7 +2950,7 @@ def _solid_of(context, obj, margin: float) -> tuple[list[Vector], BVHTree] | Non
 
 
 def _boxes_meet(one, other) -> bool:
-    """Whether the boxes round two objects touch, so that a closer look is worth the time."""
+    """Whether the boxes around two objects touch, so that a closer look is worth the time."""
     if one.data.is_editmode or other.data.is_editmode:
         return True  # the box may be from before the last change
     a, b = ([obj.matrix_world @ Vector(corner) for corner in obj.bound_box] for obj in (one, other))
@@ -3017,7 +3017,7 @@ def _leaves_through(point: Vector, direction: Vector, tree: BVHTree) -> bool:
 def box_size(context, name: str, size: list[float], tolerance: float = 0.02) -> Result:
     """The object must be `size` metres big: its two sides on the ground, in any order, and its height.
 
-    The sides are measured along the object itself, so it can be turned round the Z axis.
+    The sides are measured along the object itself, so it can be turned around the Z axis.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -3128,7 +3128,7 @@ RULES |= {
 
 
 class _StandingBox(NamedTuple):
-    """The box round an object, in the world. It stands upright and is turned to fit the object."""
+    """The box around an object, in the world. It stands upright and is turned to fit the object."""
 
     tilted: bool  # the object does not rest on a flat side
     low: float
@@ -3140,7 +3140,7 @@ class _StandingBox(NamedTuple):
 
 
 def _standing_box(obj, bm, flat: float = 0.01) -> _StandingBox:
-    """Fit the smallest upright box round an object. Vertices without a face are ignored.
+    """Fit the smallest upright box around an object. Vertices without a face are ignored.
 
     A tilted box rests on a corner or an edge. So the points at the lowest level,
     which may differ by `flat` metres, must cover half of what is seen from above.
@@ -3185,7 +3185,7 @@ def _two_boxes(context, name: str, other: str) -> tuple:
 
 
 def _hull_outline(points: list[Vector]) -> list[Vector]:
-    """The corners of the line round points that are seen from above."""
+    """The corners of the line around points that are seen from above."""
     flat = [point.to_2d() for point in points]
     return [flat[index] for index in convex_hull_2d(flat)]
 
@@ -3295,7 +3295,7 @@ def file_objects(context, file: str, has: list[str] | None = None, lacks: list[s
 
 
 def _bare_name(name: str) -> str:
-    """The name without the number Blender adds, its capital letters and the spaces round it: "barrel.001 " is a barrel too."""
+    """The name without the number Blender adds, its capital letters and the spaces around it: "barrel.001 " is a barrel too."""
     return re.sub(r"\.\d{3,}$", "", name.strip()).casefold()
 
 
@@ -3457,7 +3457,7 @@ def _selected(context) -> list:
 
 
 def _world_corners(obj) -> list[Vector]:
-    """The corners of the box round the object, in the world."""
+    """The corners of the box around the object, in the world."""
     return [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
 
 
@@ -3489,7 +3489,7 @@ def only_selected(context, name: str) -> Result:
 def objects_in_place(context, places: dict, tolerance: float = 0.01) -> Result:
     """Every named object must still fill the box it filled at the start.
 
-    `places` maps a name to the lowest and the highest corner of the box round the object, in the
+    `places` maps a name to the lowest and the highest corner of the box around the object, in the
     world: {"Box": [[0, 0, 0], [1, 1, 1]]}. Moving, turning and resizing all change that box, in
     Object Mode and in Edit Mode. While an object is missing, this says only that.
     """
@@ -3536,7 +3536,7 @@ def view_from(context, side: str, tolerance: float = 10.0) -> Result:
 def selection_fills_view(context, at_least: float = 0.25) -> Result:
     """What is selected must be in the middle of the 3D viewport and large in it, as after Frame Selected.
 
-    The point the view turns round must lie inside the ball round the selection. That ball must
+    The point the view turns around must lie inside the ball around the selection. That ball must
     take up `at_least` of the view's longer side. Frame Selected leaves it at about 0.75, so
     the default allows a view that is three times as far away.
     """
@@ -3871,7 +3871,7 @@ def material_look(context, name: str, part: str, at: list, look: str, places: li
     """Every face of one part of the object must have a material that looks like `look`: "iron" or "wood".
 
     A part is a piece of the mesh that no edge joins to the rest, as L selects it. It is the
-    one whose middle lies at `at`, in the box round the whole mesh, from 0 to 1 along each
+    one whose middle lies at `at`, in the box around the whole mesh, from 0 to 1 along each
     axis. So moving, turning and resizing the object change nothing, and neither do cuts.
     `part` is what the message calls it. With `places`, the corners of the model as `corners_in_place`
     takes them, turning the mesh changes nothing either, as Apply > Rotation does.
@@ -3937,7 +3937,7 @@ def _faces_of_part(bm, at: list, places: list | None = None, reach: float = 0.04
     fit = next(_fits(corners, places), None) if places else None
     at_rest = Matrix()
     if fit:
-        # Lay the mesh back as it was handed out, so the boxes round its parts are the same again.
+        # Lay the mesh back as it was handed out, so the boxes around its parts are the same again.
         start = fit((0, 0, 0))
         at_rest = Matrix([fit(axis) - start for axis in Matrix.Identity(3)]).transposed().to_4x4()
         at_rest.translation = start
@@ -3966,7 +3966,7 @@ def _colors_behind(socket) -> list[tuple] | None:
         if node.bl_idname in ("ShaderNodeTexImage", "ShaderNodeTexEnvironment"):
             return None
         if node.bl_idname == _RAMP:
-            # Textures give values round the middle, and few of them reach far to the ends.
+            # Textures give values around the middle, and few of them reach far to the ends.
             colors += [_seen_color(node.color_ramp.evaluate(0.2 + 0.06 * step)) for step in range(11)]
         elif node.bl_idname == "ShaderNodeRGB":
             colors.append(_seen_color(node.outputs[0].default_value))
@@ -4314,7 +4314,7 @@ def _in_world(obj, bm) -> dict:
 
 
 def _hull(points: list) -> list[Vector]:
-    """The corners of the line round some points, seen from above. Empty when they have no area."""
+    """The corners of the line around some points, seen from above. Empty when they have no area."""
     flat = [Vector((point.x, point.y)) for point in points]
     if len(flat) < 3:
         return []
@@ -4325,7 +4325,7 @@ def _hull(points: list) -> list[Vector]:
 def stands_on_ground(context, name: str, tolerance: float = 0.01) -> Result:
     """The object must stand on the grid, at height 0, without falling over.
 
-    The places it rests on must reach round its middle, seen from above. One flat foot does
+    The places it rests on must reach around its middle, seen from above. One flat foot does
     that and so do three legs. An edge or a corner does not. The middle is that of its surface.
     """
     with _open_shown(context, name) as (obj, bm, failure):
@@ -4386,7 +4386,7 @@ def slim_stem(
 
     The narrow part may be `of_bowl` times as wide as the widest part above it at most, and
     `of_foot` times as wide as the widest below it, for `length` metres of its height. The
-    width at a height is that of a circle with the area inside the line round the object there,
+    width at a height is that of a circle with the area inside the line around the object there,
     so round, square, turned and leaning models, and three legs, are all measured alike.
     """
     with _open_shown(context, name) as (obj, bm, failure):
@@ -4435,7 +4435,7 @@ def hollow_bowl(context, name: str, depth: float = 0.1, at_least: float = 0.15) 
     """The top must be a hollow that is open upward and `depth` metres deep, so that it can hold a fire.
 
     Looks straight down at many places. A place is in the hollow when, `depth` above what is
-    seen there, the model is all the way round it. The hollow must take up the share
+    seen there, the model is all the way around it. The hollow must take up the share
     `at_least` of the model seen from above, and lie in its upper part. Its form is free, and
     points or bars that rise from the rim change nothing.
     """
@@ -4696,7 +4696,7 @@ def round_sides(context, name: str, axis: str = "Z", at_most: float = 0.9, quart
     """Seen along `axis`, the shape must be round, without corners.
 
     The outline of the shape that is shown, seen along the axis, is compared with the
-    smallest rectangle round it. A circle or an oval fills 79% of it and a box with tight
+    smallest rectangle around it. A circle or an oval fills 79% of it and a box with tight
     edges nearly all, so the outline may fill the share `at_most` and no more. No quarter
     of the rectangle may be filled more than `quarter_at_most` either: a stone that is
     round at one end and square at the other has two corners.
@@ -4720,7 +4720,7 @@ def round_sides(context, name: str, axis: str = "Z", at_most: float = 0.9, quart
             for y in (-1, 1)
         ):
             return OK
-        return False, f'Seen from {_ENDS[axis.upper()][2]}, "{name}" has corners, but it should be round all the way round'
+        return False, f'Seen from {_ENDS[axis.upper()][2]}, "{name}" has corners, but it should be round all the way around'
 
 
 def _half_of(outline: list[Vector], way: Vector) -> list[Vector]:
@@ -4736,7 +4736,7 @@ def _half_of(outline: list[Vector], way: Vector) -> list[Vector]:
 
 
 def _flat_outline(points: list[Vector], across: list[int]) -> list[Vector] | None:
-    """The corners of the line round the points, seen along the axis that `across` leaves out. None without an area."""
+    """The corners of the line around the points, seen along the axis that `across` leaves out. None without an area."""
     flat = [Vector((point[across[0]], point[across[1]])) for point in points]
     if len(flat) < 3:
         return None
@@ -4995,7 +4995,7 @@ def _cut_ends(bm, pieces: list[list]) -> list:
     """The faces of the flat ends that are cut into two or more pieces of their own.
 
     An end is faces in one plane without a hole. So a rim that two upright seams halve is not one,
-    and neither is a flat part of a side, whose pieces go on round the corner.
+    and neither is a flat part of a side, whose pieces go on around the corner.
     """
     cut = []
     flat = {edge for edge in bm.edges if len(edge.link_faces) == 2 and edge.calc_face_angle(math.pi) < 0.01}
@@ -5708,7 +5708,7 @@ def _lit(context, light: str, on: str) -> tuple:
 
 
 def _middle_of(obj) -> tuple[Vector, float]:
-    """The middle of the box round an object in the world, and how far its corners are from there."""
+    """The middle of the box around an object in the world, and how far its corners are from there."""
     corners = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
     low, size = _box(corners)
     middle = low + size / 2
@@ -5728,7 +5728,7 @@ def _way_to(obj, middle: Vector) -> Vector:
 
 
 def light_aimed(context, light: str, on: str) -> Result:
-    """The light must point at the object: the line out of it must pass through the ball round the object.
+    """The light must point at the object: the line out of it must pass through the ball around the object.
 
     A point light shines all round, so it always does. A sun only has to shine down.
     """
@@ -5750,7 +5750,7 @@ def light_aimed(context, light: str, on: str) -> Result:
 
 
 def _from_camera(context, middle: Vector, way: Vector) -> float | None:
-    """How far round the model a direction is, in degrees: 0 at the camera, 90 to its right, -90 to its left, 180 behind."""
+    """How far around the model a direction is, in degrees: 0 at the camera, 90 to its right, -90 to its left, 180 behind."""
     camera = context.scene.camera
     if camera is None:
         return None
@@ -5768,7 +5768,7 @@ def light_from(
 ) -> Result:
     """The light must come from one side of the object as the camera sees it.
 
-    `side` is "left", "right" or "either". `around` is how far round the object it may be, in degrees from the
+    `side` is "left", "right" or "either". `around` is how far around the object it may be, in degrees from the
     camera: 45 is half way to the side and 180 is straight behind. `raised` is how high, as an angle over the
     middle of the object.
     """
@@ -5787,8 +5787,8 @@ def light_from(
     if side != "either" and side != hand and 5 < abs(turn) < 175:
         return False, f'"{light}" is on the {hand} as the camera sees it, needs the {side}{help_sun}'
     if not low - 0.5 <= abs(turn) <= high + 0.5:
-        wanted = "behind the model" if low >= 100 else f"about {(low + high) / 2:.0f} degrees round it, seen from the camera"
-        return False, f'"{light}" is {where}, {abs(turn):.0f} degrees round it, needs a place {wanted}{help_sun}'
+        wanted = "behind the model" if low >= 100 else f"about {(low + high) / 2:.0f} degrees around it, seen from the camera"
+        return False, f'"{light}" is {where}, {abs(turn):.0f} degrees around it, needs a place {wanted}{help_sun}'
     height = math.degrees(math.asin(max(-1.0, min(1.0, way.z))))
     if raised and not raised[0] - 0.5 <= height <= raised[1] + 0.5:
         return False, f'"{light}" is too {"low" if height < raised[0] else "high"}: it shines from {_height_words(height)}{help_sun}'
@@ -6532,7 +6532,7 @@ def only_quads(context, name: str) -> Result:
 
 
 def hugs(context, name: str, target: str, within: float, covers: float) -> Result:
-    """A light mesh must lie on a sculpt, and go round most of it.
+    """A light mesh must lie on a sculpt, and go around most of it.
 
     Each of its points may be `within` meters off the surface of `target`. At least the share `covers` of the points of
     `target` must have the light mesh within twice that.
@@ -6629,7 +6629,7 @@ def faces_between(context, name: str, at_least: int, at_most: int) -> Result:
 
 
 def rings_round(context, name: str, across: list[float], up: list[float], count: int) -> Result:
-    """Seen from the front, closed rings of faces must run round a place, as they do round an eye or a mouth.
+    """Seen from the front, closed rings of faces must run around a place, as they do around an eye or a mouth.
 
     `across` is measured from the middle of the object and `up` from its lowest point, in shares of its height. What
     lies in the rings may be one face or a row of them. A plain grid has no such ring: there the four faces beside a
@@ -6684,7 +6684,7 @@ def _rows(face):
 
 
 def _rings(inside: set) -> int:
-    """How many closed rings of faces with four corners lie round these faces, one round the other."""
+    """How many closed rings of faces with four corners lie around these faces, one around the other."""
     inside, rings = set(inside), 0
     while rings < 10:
         rim = [edge for face in inside for edge in face.edges if sum(other in inside for other in edge.link_faces) == 1]

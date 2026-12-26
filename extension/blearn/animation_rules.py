@@ -293,7 +293,7 @@ def _as_a_wheel(context, animation: _Animation, object: str, frames: list[int]) 
         looks.append(around @ Euler(angles, order).to_quaternion() @ flat)
     # A hub in the middle of a saw may lean a little.
     if min(abs(looks[0].dot(look)) for look in looks) < math.cos(math.radians(15)):
-        return False, f'"{object}" turns over its edge like a coin, not like a wheel. Turn it round the axis that goes through its flat sides'
+        return False, f'"{object}" turns over its edge like a coin, not like a wheel. Turn it around the axis that goes through its flat sides'
     if abs(looks[0].z) > math.cos(math.radians(45)):
         return False, f'"{object}" lies flat. It must stand on its edge'
     return OK
@@ -320,7 +320,7 @@ def soft_ends(context, object: str, frames: list[int], action: str | None = None
 
 
 def squash(context, object: str, frame: int, at_most: float | None = None, at_least: float | None = None, floor: int | None = None, action: str | None = None) -> Result:
-    """How high the object is at a frame, in parts of its real height. What it loses in height it must gain in width, and the other way round. `floor` is a frame where it stands on the floor: then it must stand there at this frame too."""
+    """How high the object is at a frame, in parts of its real height. What it loses in height it must gain in width, and the other way around. `floor` is a frame where it stands on the floor: then it must stand there at this frame too."""
     animation, problem = _animation(context, object, action)
     if problem:
         return problem

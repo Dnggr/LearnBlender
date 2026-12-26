@@ -58,7 +58,7 @@ describe("objectOutlines", () => {
 });
 
 describe("objectSides", () => {
-  it("draws one outline round an object of several groups, and none between them", () => {
+  it("draws one outline around an object of several groups, and none between them", () => {
     const { red, ...others } = threeBoxes().groups;
     const build = parseBuild({ ...threeBoxes(), groups: { ...others, lid: [red[1]], rest: red.filter((face) => face !== red[1]) }, objects: ["crate", "blue"], objectGroups: { crate: ["lid", "rest"] } });
     expect(objectFaces(build, "crate").toSorted((a, b) => a - b)).toEqual(red);

@@ -27,7 +27,7 @@
     },
     {
       "id": "s3",
-      "text": "Both models are selected now. Move the mouse back over them and click the shield. The outline round the banner goes away. You paint on the model you clicked last.",
+      "text": "Both models are selected now. Move the mouse back over them and click the shield. The outline around the banner goes away. You paint on the model you clicked last.",
       "key": "Left Click",
       "model": "bare",
       "mode": "object"

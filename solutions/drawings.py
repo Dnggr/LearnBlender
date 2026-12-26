@@ -102,7 +102,7 @@ def both_sides(right) -> list:
 
 
 # The helmet: how wide each row of points is, and how far it reaches to the front and to the back. In meters, with the
-# rim on the ground. It fits round the head of the fighter of 5-07, whose chin is 0.03 above the rim.
+# rim on the ground. It fits around the head of the fighter of 5-07, whose chin is 0.03 above the rim.
 HELMET = {
     "sheet": 0.6, "ground": 0.15,
     "rows": [0, 0.04, 0.11, 0.18, 0.25, 0.3],

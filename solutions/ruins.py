@@ -6,7 +6,7 @@ exactly the box that its size says, and nothing sticks out into the piece beside
 
     wall = ruins.wall()                               a new object at the origin, that runs along X
     ruins.copy(wall, (2, 0, 0))                       a linked copy, as Alt + D makes it
-    ruins.copy(wall, (0, -2, 0), turn=90)             the same, turned round Z
+    ruins.copy(wall, (0, -2, 0), turn=90)             the same, turned around Z
 
 `room` is the corner that the steps of 9-01 build, and `run` is what its exercise asks for. `gate_wall` is the wall with an
 arch of 9-02, and `tower_wall` the one with two arrow slits and a round window that its exercise asks for.
@@ -60,7 +60,7 @@ def new(name: str, bm, color: str = STONE, look: str = "Stone", turned: bool = T
 
 
 def copy(obj, at=(0, 0, 0), turn: float = 0, name: str | None = None):
-    """A linked copy at another place, turned round Z by some degrees."""
+    """A linked copy at another place, turned around Z by some degrees."""
     other = bpy.data.objects.new(name or obj.name, obj.data)
     other.location, other.rotation_euler.z = at, math.radians(turn)
     bpy.context.scene.collection.objects.link(other)
@@ -93,7 +93,7 @@ def paneled(low, high, panels=()):
 
 
 def slab(low, high, bevel: float = 0.0):
-    """A box with a bevel round its top. The slots: 0 for the sides and below, 1 for the bevel, 2 for the top."""
+    """A box with a bevel around its top. The slots: 0 for the sides and below, 1 for the bevel, 2 for the top."""
     bm = bmesh.new()
     rings = [[bm.verts.new((x, y, z)) for x, y in ((low[0] + by, low[1] + by), (high[0] - by, low[1] + by), (high[0] - by, high[1] - by), (low[0] + by, high[1] - by))] for by, z in ((0, low[2]), (0, high[2] - bevel), (bevel, high[2]))]
     bm.faces.new(rings[0][::-1])
@@ -128,7 +128,7 @@ def prism(outline: list, front: float, back: float, slots: dict | None = None, p
     """An outline along X and Z that goes from `front` to `back` along Y. It runs against the clock, as seen from the front.
 
     `slots` maps the number of a side of the outline to its slot. `panels` are nested in the front, as in `paneled`. The
-    front has the slot 1, and what a panel adds round it the slot 2.
+    front has the slot 1, and what a panel adds around it the slot 2.
     """
     bm = bmesh.new()
     count = len(outline)
@@ -212,7 +212,7 @@ def pillar(name: str = "Pillar"):
 
 
 def gate_wall(name: str = "GateWall"):
-    """4 m long and high, with a gate of 2 x 3 m. Its panel runs round the arch too. The front is one flat face with 20 corners."""
+    """4 m long and high, with a gate of 2 x 3 m. Its panel runs around the arch too. The front is one flat face with 20 corners."""
     return new(name, _plain(gate()), turned=False)
 
 

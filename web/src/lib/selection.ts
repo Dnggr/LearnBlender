@@ -27,7 +27,7 @@ export interface Joints {
   cornerOf: (number | undefined)[];
   /** the corners at the two ends of each side */
   ends: [number, number][];
-  /** the sides round each drawn face, by face number */
+  /** the sides around each drawn face, by face number */
   around: Map<number, number[]>;
 }
 

@@ -1,7 +1,7 @@
 """Proves the pictures of Unity's Animator window in lesson 8-04, without Unity.
 
 `Controller` is a small stand-in for an Animator Controller. It reads the text of each step and does what it says, and the
-picture of the step must be what comes out, with a ring round what the step made. Then the last one must do what the
+picture of the step must be what comes out, with a ring around what the step made. Then the last one must do what the
 script asks of it. How the window looks is from Unity's manual, and nothing here proves it.
 """
 

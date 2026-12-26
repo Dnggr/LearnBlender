@@ -13,7 +13,7 @@ NAME = "Pair"
 
 
 def make_pair():
-    """A body of 4 faces round the middle and a glove of 2 faces on each side of it, all flat and one tenth as large in the UV map."""
+    """A body of 4 faces around the middle and a glove of 2 faces on each side of it, all flat and one tenth as large in the UV map."""
     bm = bmesh.new()
     layer = bm.loops.layers.uv.new("UVMap")
     squares = [(x, y) for x in (-1, 0) for y in (0, 1)] + [(x, y) for x in (3, -4) for y in (0, 1)]
@@ -74,7 +74,7 @@ class UnwrapRuleTests(unittest.TestCase):
 
     def test_the_left_glove_moved_onto_the_right_one_but_not_mirrored(self):
         self.change((6, 7), lambda u, v: (u + 0.7, v))
-        self.all_pass()  # each square on its twin, only turned round, and that is a picture that fits both
+        self.all_pass()  # each square on its twin, only turned around, and that is a picture that fits both
 
     def test_the_gloves_lie_askew(self):
         self.lay_left_on_right((0.05, 0.0))

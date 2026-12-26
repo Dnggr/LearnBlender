@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Both models are selected now. Move the mouse back over them and click the crate. The outline round the barrel goes away. The next steps must change only the crate.",
+      "text": "Both models are selected now. Move the mouse back over them and click the crate. The outline around the barrel goes away. The next steps must change only the crate.",
       "key": "Left Click",
       "model": "crate",
       "mode": "object"
@@ -240,7 +240,7 @@
     },
     {
       "id": "s23",
-      "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island, so that both have more room. An island comes loose only when seams run all the way round it.",
+      "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island, so that both have more room. An island comes loose only when seams run all the way around it.",
       "key": "U",
       "menu": "UV > Unwrap Angle Based",
       "model": "apart",
@@ -516,7 +516,7 @@
           "main": true
         }
       ],
-      "how": "The top has no seam round it, so all four sides stay joined to it on the map. Every square of the cross is one side of the crate. Nothing was stretched, because a box is made of flat sides and needs only to be folded open.",
+      "how": "The top has no seam around it, so all four sides stay joined to it on the map. Every square of the cross is one side of the crate. Nothing was stretched, because a box is made of flat sides and needs only to be folded open.",
       "key": "U",
       "menu": "UV > Unwrap Angle Based",
       "step": "s15"
@@ -562,7 +562,7 @@
       "models": ["apart"],
       "make": [
         {
-          "text": "Start with a seam all the way round the underside. Press Tab for Edit Mode.",
+          "text": "Start with a seam all the way around the underside. Press Tab for Edit Mode.",
           "keys": ["Tab"],
           "mode": "edit",
           "selectMode": "vertex",
@@ -589,7 +589,7 @@
           "main": true
         }
       ],
-      "how": "Seams run all the way round the underside now, so it came loose. Fewer islands mean fewer places where a picture is cut. More islands mean less stretch. A good map is somewhere in between.",
+      "how": "Seams run all the way around the underside now, so it came loose. Fewer islands mean fewer places where a picture is cut. More islands mean less stretch. A good map is somewhere in between.",
       "key": "U",
       "menu": "UV > Unwrap Angle Based",
       "step": "s23"
@@ -630,7 +630,7 @@
       "fix": "A seam is only a mark. The map changes when you unwrap. Press A, then U, and choose Unwrap Angle Based. Do this again after every change to the seams."
     },
     {
-      "problem": "A part did not come loose, although you marked seams round it.",
+      "problem": "A part did not come loose, although you marked seams around it.",
       "fix": "The ring of seams has a gap. One edge is enough to hold the part. Turn the model and look for an edge of the ring that is not red. Press 2, click it, press Ctrl + E and choose Mark Seam. Then press A, then U, and unwrap again."
     },
     {
@@ -721,7 +721,7 @@
       "rule": "uv_stretch",
       "label": "Nothing is stretched",
       "name": "Barrel",
-      "hint": "Click the barrel, go to UV Editing and look at the seams. The upper rim and the lower rim must be red all the way round, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based. If all three are red, the barrel may have been scaled: in Object Mode, press Ctrl + A, choose Scale and unwrap again."
+      "hint": "Click the barrel, go to UV Editing and look at the seams. The upper rim and the lower rim must be red all the way around, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based. If all three are red, the barrel may have been scaled: in Object Mode, press Ctrl + A, choose Scale and unwrap again."
     },
     {
       "rule": "uv_no_overlap",
@@ -737,7 +737,7 @@
     }
   ],
   "hints": [
-    "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way round. The side is still a closed tube then. It needs one more cut before it can lie flat.",
+    "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way around. The side is still a closed tube then. It needs one more cut before it can lie flat.",
     "Work in UV Editing, in the right half, with edge select. Alt + Click selects a whole line. The upper rim and the lower rim are one line each. The third seam is one upright line from rim to rim, best at the back where nobody looks. Mark all three with Ctrl + E, and don't forget to select everything before you unwrap.",
     "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the period key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
   ],
@@ -772,7 +772,7 @@
     },
     {
       "q": "What is an island?",
-      "a": "One piece of a UV map. Seams run all the way round it."
+      "a": "One piece of a UV map. Seams run all the way around it."
     },
     {
       "q": "Which seams does a cylinder need?",
@@ -791,7 +791,7 @@
       "a": "A new image with Generated Type set to Color Grid or UV Grid. Its squares must stay square."
     },
     {
-      "q": "Select all the edges that stand side by side round a crate",
+      "q": "Select all the edges that stand side by side around a crate",
       "a": "Ctrl + Alt + Left Click on one of them, in edge select"
     },
     {

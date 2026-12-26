@@ -41,7 +41,7 @@ export interface Look {
   passed?: SelectMode[];
   /** new parts are selected all at once, as in `Frame` */
   together?: true;
-  /** the orange line round a selected object: round the whole model, or round each selected object of a build that names them */
+  /** the orange line around a selected object: around the whole model, or around each selected object of a build that names them */
   outline: boolean;
   /**
    * Groups of faces to show in orange on the solid look, in place of `select`. In a build that names its objects they
@@ -393,7 +393,7 @@ export function createModel(pixelRatio: number, bones = false) {
         line.material.color.lerpColors(selectedColor, activeColor, active);
       }
     });
-    // With objects, the line is round the selected ones and never round the whole model.
+    // With objects, the line is around the selected ones and never around the whole model.
     outlined = build.objects ? 0 : THREE.MathUtils.lerp(look.outline ? 1 : 0, to.outline ? 1 : 0, mix);
     outline.material.linewidth = OUTLINE_WIDTH * 2 * outlined; // the solid faces cover its inner half
     outline.visible = false;

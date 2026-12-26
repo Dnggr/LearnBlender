@@ -93,7 +93,7 @@ describe("createModel", () => {
       camera.position.set(2, -20, 20);
       model.updateOutline(camera);
       const [faces, , , , , whole, , , , , ...rest] = model.group.children as THREE.Mesh[];
-      expect(whole.visible, "the line round the whole model").toBe(false);
+      expect(whole.visible, "the line around the whole model").toBe(false);
       expect(Array.from(faces.geometry.getAttribute("selected").array).every((amount) => amount === 0), "no face is orange").toBe(true);
       return of.objects!.map((_, i) => {
         const [mask, line, behind] = rest.slice(i * 3, i * 3 + 3);
@@ -107,7 +107,7 @@ describe("createModel", () => {
       });
     };
 
-    it("draws a line round each selected object, lighter round the active one", () => {
+    it("draws a line around each selected object, lighter around the active one", () => {
       // From a corner the rim of a box has six edges.
       expect(rings(look({ select: ["red", "yellow"], active: "yellow" }))).toEqual([[5, "#ed5700", 6], null, [5, "#ff9a2e", 6]]);
       expect(rings(look({ select: ["blue"] }))).toEqual([null, [5, "#ed5700", 6], null]);
@@ -154,7 +154,7 @@ describe("createModel", () => {
       const [faces] = model.group.children as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[];
       model.show({ ...look({ select: ["red"], active: "red" }), highlight: ["blue"] });
       expect(faces.material.uniforms.mark.value).toBe(1);
-      // The part is filled, and the line stays round the selected object.
+      // The part is filled, and the line stays around the selected object.
       expect(Array.from(faces.geometry.getAttribute("selected").array).filter((amount) => amount === 1)).toHaveLength(36);
       model.show(look({ select: ["red"], active: "red" }));
       expect(faces.material.uniforms.mark.value).toBe(0);
@@ -191,7 +191,7 @@ describe("createModel", () => {
   });
 
   describe("with groups of edges and vertices", () => {
-    // 2-03 with the edges round one foot, one of them, and two of its corners.
+    // 2-03 with the edges around one foot, one of them, and two of its corners.
     const plain = load(getLesson("2-03-extrude")!);
     const foot = plain.faces[plain.groups.feet[0]];
     const loop = foot.map((vertex, i): [number, number] => [vertex, foot[(i + 1) % foot.length]]);
@@ -586,7 +586,7 @@ describe("createModel", () => {
       camera.position.set(-50, 2, 0.5);
       model.updateOutline(camera);
       // Seen from the side: the ridge of the roof, where a face that looks at the eye meets one that does not, and the
-      // six edges round the roof, which is open below.
+      // six edges around the roof, which is open below.
       expect(drawn(model)[5]![0]).toBe(7);
     });
 

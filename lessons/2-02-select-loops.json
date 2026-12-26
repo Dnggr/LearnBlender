@@ -4,7 +4,7 @@
   "order": 2,
   "title": "Select loops and linked parts",
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/loops.html",
-  "why": "A real model has hundreds of points, and half of them are on the side you can't see. Clicking them one by one is slow, and you always miss a few. A loop is a whole band round a shape, and one click selects all of it, the back included. In a game, this is how you shape pillars, barrels, bottles, arms and legs: select a ring, then scale or move it.",
+  "why": "A real model has hundreds of points, and half of them are on the side you can't see. Clicking them one by one is slow, and you always miss a few. A loop is a whole band around a shape, and one click selects all of it, the back included. In a game, this is how you shape pillars, barrels, bottles, arms and legs: select a ring, then scale or move it.",
   "goal": {
     "model": "urn",
     "caption": "A tall urn with a lid, shaped from a plain round post by selecting loops and scaling them."
@@ -36,7 +36,7 @@
     },
     {
       "id": "s4",
-      "text": "Press Tab for Edit Mode. A new file starts in vertex select, so every corner shows as a dot. Four lines run round the post, between the bottom and the top. No dots? Press 1 on the number row.",
+      "text": "Press Tab for Edit Mode. A new file starts in vertex select, so every corner shows as a dot. Four lines run around the post, between the bottom and the top. No dots? Press 1 on the number row.",
       "key": "Tab",
       "model": "post",
       "mode": "edit",
@@ -180,7 +180,7 @@
       "also": [[0.125, -0.4666, 0.2], [0.4666, -0.125, 0.2]],
       "models": ["post"],
       "faces": ["foot", "low_ring", "mid_ring", "high_ring", "neck", "post_ends"],
-      "how": "This is the starter post, 2 m tall and 1 m wide, with 12 flat sides. Four lines run round it. They were made for you, and you will cut your own in the loop cut lesson. The lines split the side into five rings of faces. Each line is an edge loop, and each ring is a face loop.",
+      "how": "This is the starter post, 2 m tall and 1 m wide, with 12 flat sides. Four lines run around it. They were made for you, and you will cut your own in the loop cut lesson. The lines split the side into five rings of faces. Each line is an edge loop, and each ring is a face loop.",
       "step": "s2"
     },
     {
@@ -251,7 +251,7 @@
           "together": true
         }
       ],
-      "how": "An edge loop is a chain of edges that runs on from one edge to the next, here right round the post. Alt + Click takes the edge nearest the mouse and selects the whole chain it belongs to. So click on the line itself, halfway between two upright lines. Shift + Alt + Click adds another loop, or takes away one that is already selected.",
+      "how": "An edge loop is a chain of edges that runs on from one edge to the next, here right around the post. Alt + Click takes the edge nearest the mouse and selects the whole chain it belongs to. So click on the line itself, halfway between two upright lines. Shift + Alt + Click adds another loop, or takes away one that is already selected.",
       "key": "Alt + Left Click",
       "step": "s7"
     },
@@ -282,7 +282,7 @@
           "main": true
         }
       ],
-      "how": "In face select, Alt + Click selects a ring of faces. The ring runs across the edge nearest the mouse. So for a ring round the post you click an upright line, about halfway up the ring. Click a flat line instead and you get a strip from the floor to the top.",
+      "how": "In face select, Alt + Click selects a ring of faces. The ring runs across the edge nearest the mouse. So for a ring around the post you click an upright line, about halfway up the ring. Click a flat line instead and you get a strip from the floor to the top.",
       "key": "Alt + Left Click",
       "step": "s11"
     },
@@ -431,7 +431,7 @@
   ],
   "mistakes": [
     {
-      "problem": "The wrong loop is highlighted: a line or a strip from the floor to the top, not one that runs round the post.",
+      "problem": "The wrong loop is highlighted: a line or a strip from the floor to the top, not one that runs around the post.",
       "fix": "Blender goes by the edge nearest the mouse. In edge select the loop runs along that edge, so click on the flat line itself, halfway between two upright lines. In face select the ring runs across that edge, so click on an upright line, about halfway up the ring. Hold Alt and click again. The new loop replaces the wrong one."
     },
     {
@@ -479,7 +479,7 @@
       "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
     }
   ],
-  "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. The new file has closed the sidebar, so press N again. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
+  "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. The new file has closed the sidebar, so press N again. Load a fresh starter post.\n- Select the middle ring of faces, all the way around, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
   "exerciseModel": "pillar",
   "starter": "starter.blend",
   "checks": [
@@ -502,18 +502,18 @@
       "count": 1,
       "at_most": 0.75,
       "ends_widest": true,
-      "hint": "If the ring is only a little narrower, select all of it again and scale it in further. If not, start the shape again. Is the selection still following the mouse? Then press Esc first. Press Ctrl + Z until the post is straight again. In Edit Mode, press 3 for face select. Pick the middle ring, not the one under the cap. Hold Alt and click one of its upright lines, about halfway up the ring. The whole ring must be highlighted, all the way round, and nothing else. Press S, then Shift + Z, type 0.5 and press Enter. A number above 1 makes the ring wider, and 0 squeezes it shut. Ctrl + Z can also take back the name, so look at it again before you check."
+      "hint": "If the ring is only a little narrower, select all of it again and scale it in further. If not, start the shape again. Is the selection still following the mouse? Then press Esc first. Press Ctrl + Z until the post is straight again. In Edit Mode, press 3 for face select. Pick the middle ring, not the one under the cap. Hold Alt and click one of its upright lines, about halfway up the ring. The whole ring must be highlighted, all the way around, and nothing else. Press S, then Shift + Z, type 0.5 and press Enter. A number above 1 makes the ring wider, and 0 squeezes it shut. Ctrl + Z can also take back the name, so look at it again before you check."
     }
   ],
   "hints": [
     "The middle of the post is one ring of 12 faces, and half of them are at the back. You don't have to click them one by one. One click with Alt held selects the whole ring.",
-    "Work in Edit Mode with face select on. Alt + Click selects the ring that runs across the edge nearest the mouse. For a ring round the post, that is an upright line, so click one about halfway up the middle ring. Then S changes its size, and a number below 1 makes it narrower.",
+    "Work in Edit Mode with face select on. Alt + Click selects the ring that runs across the edge nearest the mouse. For a ring around the post, that is an upright line, so click one about halfway up the middle ring. Then S changes its size, and a number below 1 makes it narrower.",
     "Move the mouse over the post. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Hold Alt and click an upright line of the middle ring, about halfway up the ring. Press S, then Shift + Z, type 0.5 and press Enter. Press Tab, then press F2 and name it Pillar."
   ],
   "cards": [
     { "q": "Select a whole edge loop, or in face select a whole ring of faces", "a": "Alt + Left Click" },
     { "q": "Add another loop to the selection", "a": "Shift + Alt + Left Click. On a loop that is already selected, it takes the loop away." },
-    { "q": "In face select, which line do you Alt-click to get a ring round a post?", "a": "An upright one. The ring runs across the edge nearest the mouse." },
+    { "q": "In face select, which line do you Alt-click to get a ring around a post?", "a": "An upright one. The ring runs across the edge nearest the mouse." },
     { "q": "Select everything that is joined to the part under the mouse", "a": "L, without clicking" },
     { "q": "What is the difference between L and Ctrl + L?", "a": "L goes by the mouse. Ctrl + L grows what is already selected to the whole part." },
     { "q": "Select all, and select nothing", "a": "A, and Alt + A" },

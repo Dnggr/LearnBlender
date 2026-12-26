@@ -87,7 +87,7 @@
     },
     {
       "id": "s8",
-      "text": "Press Tab for Edit Mode. Black lines appear round the pebble, with a dot on each of the eight corners. This is your block, and it is all you can select and move. It is called the cage. The pebble inside it is what the modifier makes.",
+      "text": "Press Tab for Edit Mode. Black lines appear around the pebble, with a dot on each of the eight corners. This is your block, and it is all you can select and move. It is called the cage. The pebble inside it is what the modifier makes.",
       "key": "Tab",
       "model": "smooth",
       "mode": "edit",
@@ -96,7 +96,7 @@
     },
     {
       "id": "s9",
-      "text": "A log needs flat ends, so you have to hold them. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line runs round the middle of the block. Does it run along the block? Move the mouse closer to a long edge.",
+      "text": "A log needs flat ends, so you have to hold them. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line runs around the middle of the block. Does it run along the block? Move the mouse closer to a long edge.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "smooth",
@@ -362,8 +362,8 @@
       "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, click the middle of the number beside Render, type 3 and press Enter, so that both are the same."
     },
     {
-      "problem": "The yellow line of Ctrl + R runs along the block, from end to end, and not round it.",
-      "fix": "A loop cut runs across the edge under the mouse. Nothing is cut yet, so move the mouse over one of the long edges until the yellow line runs round the block, and then click. If you already clicked, press Ctrl + Z until the line is gone and start the cut again."
+      "problem": "The yellow line of Ctrl + R runs along the block, from end to end, and not around it.",
+      "fix": "A loop cut runs across the edge under the mouse. Nothing is cut yet, so move the mouse over one of the long edges until the yellow line runs around the block, and then click. If you already clicked, press Ctrl + Z until the line is gone and start the cut again."
     },
     {
       "problem": "You clicked the right mouse button while the new line was sliding, and it jumped back to the middle.",
@@ -386,7 +386,7 @@
       "fix": "The small faces have become your mesh. Press Ctrl + Z until the Subdivision panel is back and the mesh is simple again. If that is too far back, delete the object and load a fresh starter block."
     }
   ],
-  "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
+  "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way around.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
   "exerciseModel": "stone",
   "starter": "starter.blend",
   "checks": [
@@ -426,7 +426,7 @@
       "label": "Top and underside are flat, each with a tight edge",
       "name": "Stone",
       "axis": "Z",
-      "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level round the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. Close means at most a sixth of the height of the block. A line you made before that is too far from the edge can stay. Press Tab when you are done."
+      "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level around the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. Close means at most a sixth of the height of the block. A line you made before that is too far from the edge can stay. Press Tab when you are done."
     },
     {
       "rule": "round_sides",
@@ -436,7 +436,7 @@
       "hint": "If the check for the modifier fails, fix that first, because a block without it has corners. If it passes, a line runs up one side, across the top and down the other side, and holds the upright edges. In Edit Mode, press 2 on the number row, hold Alt and click that line, then press X and choose Edge Loops. Do the same for every line that crosses the top. Only the level lines close to the top and the underside stay."
     }
   ],
-  "hints": ["The modifier rounds every edge that nothing holds. The stone needs tight edges round its top and round its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.", "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside. The strip that is left there must be narrow: at most a sixth of the height of the block.", "Move the mouse over the block. Press the period key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."],
+  "hints": ["The modifier rounds every edge that nothing holds. The stone needs tight edges around its top and around its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.", "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside. The strip that is left there must be narrow: at most a sixth of the height of the block.", "Move the mouse over the block. Press the period key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."],
   "cards": [
     {
       "q": "What does a Subdivision Surface modifier do?",
@@ -464,7 +464,7 @@
     },
     {
       "q": "What is the cage?",
-      "a": "Your own mesh, shown as lines round the smooth surface in Edit Mode"
+      "a": "Your own mesh, shown as lines around the smooth surface in Edit Mode"
     },
     {
       "q": "What is a support loop?",

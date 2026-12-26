@@ -305,7 +305,7 @@ function picture(build: Build, frame: Frame): string {
   // The colors of Weight Paint, and the outlines of the body and of the bones.
   if (frame.mode === "weight") drawn.push(build.weights?.[frame.model] ?? null);
   if (build.rig && frame.mode === "object") drawn.push([...frame.select].sort(), frame.select.length > 1 ? frame.active : null);
-  else if (frame.mode === "object") drawn.push(build.objects ? objectOutlines(build, frame, frame, 0) : "one line round the model");
+  else if (frame.mode === "object") drawn.push(build.objects ? objectOutlines(build, frame, frame, 0) : "one line around the model");
   else {
     const plain = modifierFaces(build, frame.model);
     const mesh = surface(build, positions, plain);

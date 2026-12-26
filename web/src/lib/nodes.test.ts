@@ -22,7 +22,7 @@ describe("the picture of the nodes", () => {
     expect(into.y).toBeLessThan(10 + nodeHeight(picture.nodes[0]));
   });
 
-  it("puts the ring round a title, a row, a field of the strip or a stop", () => {
+  it("puts the ring around a title, a row, a field of the strip or a stop", () => {
     expect(ringAt(picture, ["Color Ramp"])).toMatchObject({ x: 2, y: 12 });
     const [pos, color] = [ringAt(picture, ["Color Ramp", "Pos"]), ringAt(picture, ["Color Ramp", "Stop color"])];
     expect(color.y).toBeGreaterThan(pos.y);

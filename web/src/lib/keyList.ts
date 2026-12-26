@@ -114,8 +114,8 @@ export const KEY_GROUPS: KeyGroup[] = [
     rows: [
       row("E", "Extrude: pull new faces out", "2-03"),
       row("I", "Inset: a smaller face inside the face", "2-04"),
-      row("Ctrl + R", "Loop cut: a new line round the model", "2-05"),
-      row("Ctrl + B", "Bevel: round the selected edges", "2-06"),
+      row("Ctrl + R", "Loop cut: a new line around the model", "2-05"),
+      row("Ctrl + B", "Bevel: around the selected edges", "2-06"),
       row("J", "Connect two points through a face", "2-10"),
       row("Ctrl + T", "Cut the selected faces into triangles", "9-02", "triangulate"),
       row("O", "Proportional editing on or off: the neighbors come along", "9-04"),

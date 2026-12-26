@@ -205,7 +205,7 @@
     },
     {
       "id": "s16",
-      "text": "Press Numpad 3. From this side each row has its height already, so you only set how deep it is. Drag a box over the highest row, press S, then Y, move the mouse until its ends lie on the line round the gray dome, and click.\nThe four rows below it work the same way.",
+      "text": "Press Numpad 3. From this side each row has its height already, so you only set how deep it is. Drag a box over the highest row, press S, then Y, move the mouse until its ends lie on the line around the gray dome, and click.\nThe four rows below it work the same way.",
       "key": "Numpad 3, S, Y",
       "menu": "Mesh > Transform > Scale",
       "model": "side_rows",
@@ -244,7 +244,7 @@
     },
     {
       "id": "s19",
-      "text": "Press 3 for face select. The new strip stays selected, all the way round. The crest only needs its upper part. Press Numpad 3, then Alt + Z for X-ray. Hold Ctrl and drag a box over everything below the crest. Ctrl takes faces out of the selection.",
+      "text": "Press 3 for face select. The new strip stays selected, all the way around. The crest only needs its upper part. Press Numpad 3, then Alt + Z for X-ray. Hold Ctrl and drag a box over everything below the crest. Ctrl takes faces out of the selection.",
       "key": "3, Alt + Z, Ctrl + Drag",
       "model": "strip",
       "mode": "edit",

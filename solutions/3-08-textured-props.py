@@ -864,8 +864,8 @@ def prove_facts(lesson):
     proofs.append(f"Alt + Click takes 8 edges at {GOOD_LINES} degrees. At {WRONG_LINES} it runs on across the floor and the underside and takes 18")
     for name, part in (("under_ring", "under"), ("floor_ring", "floor")):
         alt_click(brazier, on_ring(*RINGS_OF[name]))
-        expect(f"Alt + Click goes round the {part}", edges_of(brazier) == planned(on_ring(*RINGS_OF[name])), False)
-    proofs.append("Alt + Click does not go round the floor or the underside")
+        expect(f"Alt + Click goes around the {part}", edges_of(brazier) == planned(on_ring(*RINGS_OF[name])), False)
+    proofs.append("Alt + Click does not go around the floor or the underside")
     expect("the menu has it", "Boundary of Selected" in facts.menu_rows("VIEW3D_MT_edit_mesh_select_loops"), True)
     expect("the menu of Ctrl + E", {"Mark Seam", "Clear Seam"} <= set(facts.menu_rows("VIEW3D_MT_edit_mesh_edges")), True)
     mode("OBJECT")

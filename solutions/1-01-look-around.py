@@ -522,7 +522,7 @@ def prove_screen():
     proofs.append(expect("orbiting keeps the view upright (Turntable), and Auto Perspective is on", (inputs.view_rotate_method, inputs.use_auto_perspective), ("TURNTABLE", True)))
     expect("what Auto Perspective says", names["use_auto_perspective"].description, "Automatically switch between orthographic and perspective when changing from top/front/side views")
     theme = bpy.context.preferences.themes[0].view_3d
-    proofs.append(expect("the line round the object that was added last is lighter", sum(theme.object_active) > sum(theme.object_selected), True))
+    proofs.append(expect("the line around the object that was added last is lighter", sum(theme.object_active) > sum(theme.object_selected), True))
 
     # The words of this site and of the extension that the lesson repeats.
     web = common.repo_root() / "web" / "src"
@@ -587,7 +587,7 @@ def prove_views(lesson, starter):
     click(BOX_A)
     frame_selected()
     box = get(BOX_A)
-    proofs.append(expect("Frame Selected on the box in front of the door turns the view round its middle", rounded(view().view_location), rounded(box.matrix_world @ Vector((0, 0, BOX_SIZE / 2)))))
+    proofs.append(expect("Frame Selected on the box in front of the door turns the view around its middle", rounded(view().view_location), rounded(box.matrix_world @ Vector((0, 0, BOX_SIZE / 2)))))
     middle = rounded(view().view_location)
     orbit(60)
     proofs.append(expect("  and an orbit after that keeps this middle", rounded(view().view_location) == middle, True))

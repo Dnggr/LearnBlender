@@ -437,7 +437,7 @@
   ],
   "selfCheck": [
     { "ask": "Does the brazier look tall, like a tower?", "fix": "Bring the camera lower and closer. A lens of 24 mm does more than one of 40." },
-    { "ask": "Is there more space on the side where the picture needs it, and no edge that cuts the brazier?", "fix": "Move the camera a little and keep some space round the model. A foot that is cut off looks like a mistake." },
+    { "ask": "Is there more space on the side where the picture needs it, and no edge that cuts the brazier?", "fix": "Move the camera a little and keep some space around the model. A foot that is cut off looks like a mistake." },
     { "ask": "Is the front of the brazier sharp, and the back soft?", "fix": "Check the Focus Object. Then lower F-Stop for a softer back." },
     { "ask": "Would you stop at this picture on a page with twenty others?", "fix": "Change one thing by a lot: the height, the distance or the lens. Small changes make no new picture." }
   ],

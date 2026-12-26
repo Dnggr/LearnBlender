@@ -77,7 +77,7 @@ def tube_whole(context, name: str, ends: int = 2) -> Result:
 
 
 def rings_round_one(context, name: str, across: list[float], up: list[float], count: int) -> Result:
-    """As `rings_round`, and the rings run round one place. Inset faces with a border each are places of their own."""
+    """As `rings_round`, and the rings run around one place. Inset faces with a border each are places of their own."""
     result = rules.rings_round(context, name, across, up, count)
     if not result[0]:
         return result
@@ -99,7 +99,7 @@ def rings_round_one(context, name: str, across: list[float], up: list[float], co
 
 
 def _with_rings(face, count: int) -> set:
-    """The points of a face and of this many rings round it."""
+    """The points of a face and of this many rings around it."""
     verts = set(face.verts)
     for _ in range(count):
         verts |= {vert for one in verts for other in one.link_faces for vert in other.verts}

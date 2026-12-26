@@ -4,7 +4,7 @@
   "order": 5,
   "title": "Loop cut: a bookshelf",
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/loopcut_slide.html",
-  "why": "A loop cut adds new lines all the way round a mesh, so you get more faces to work with exactly where you want them. In a game, bookshelves, castle walls and the bending parts of a character all need extra lines like these.",
+  "why": "A loop cut adds new lines all the way around a mesh, so you get more faces to work with exactly where you want them. In a game, bookshelves, castle walls and the bending parts of a character all need extra lines like these.",
   "goal": {
     "model": "bookshelf",
     "caption": "A low bookshelf with three evenly spaced shelves, cut and pulled out of one plain board."
@@ -179,7 +179,7 @@
         { "text": "Left-click to make the cuts.", "keys": ["Left Click"], "model": "strips", "main": true },
         { "text": "Right-click to end the slide.", "keys": ["Right Click"] }
       ],
-      "how": "Each line runs all the way round the board, over the front, the sides and the back. That is why it is called a loop. Eight lines make nine strips, always one strip more than the number of cuts. In Blender the lines appear evenly spaced at once. The animation only spreads them out to show where the strips come from.",
+      "how": "Each line runs all the way around the board, over the front, the sides and the back. That is why it is called a loop. Eight lines make nine strips, always one strip more than the number of cuts. In Blender the lines appear evenly spaced at once. The animation only spreads them out to show where the strips come from.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "step": "s7"
@@ -268,7 +268,7 @@
       ],
       "models": ["bookshelf"],
       "faces": ["top", "ends", "end_rims", "back", "back_rims"],
-      "how": "This is what is left of the starter board. Extruding only moves the strips you selected, so the board stays where it was and holds the shelves together. The cut lines still run round it, and they don't change its shape.",
+      "how": "This is what is left of the starter board. Extruding only moves the strips you selected, so the board stays where it was and holds the shelves together. The cut lines still run around it, and they don't change its shape.",
       "step": "s11"
     }
   ],
@@ -294,7 +294,7 @@
       "fix": "Press 3 on the number row and click the strip again. A loop cut takes Blender out of face select, so press 3 after each one. If the lines jump when you press 3, the slide was still running. Right-click to end it, then press 3 again."
     },
     {
-      "problem": "The yellow line stops partway instead of running all the way round the mesh.",
+      "problem": "The yellow line stops partway instead of running all the way around the mesh.",
       "fix": "A loop cut only runs through faces with four sides. It stops at a triangle and at a face with more than four sides, such as the round end of a cylinder. Press Esc, because you can't turn the view while the line is yellow. Then turn the view and look for the face where the line ended. The starter board has only four-sided faces, so load a fresh one if yours stops."
     },
     {

@@ -1,7 +1,7 @@
 """The rules of level 9 about a modular kit: pieces with sizes on a grid that meet without a gap, and openings in a wall.
 
 A piece is a mesh object, and its linked copies are the visible objects with the same mesh. A piece is measured as the
-box round what is shown of it, because the pieces of a kit meet at their boxes: detail that goes inward changes nothing.
+box around what is shown of it, because the pieces of a kit meet at their boxes: detail that goes inward changes nothing.
 """
 
 import itertools
@@ -30,7 +30,7 @@ class _Piece(NamedTuple):
 
 
 def _box(points) -> tuple[Vector, Vector]:
-    """The lowest and the highest corner of the box round some points."""
+    """The lowest and the highest corner of the box around some points."""
     low, size = rules._box(points)
     return low, low + size
 

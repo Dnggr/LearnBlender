@@ -244,7 +244,7 @@ def twin_at(bevels, face, corner, along):
 
 
 def strip_faces(edge):
-    """The two faces beside an edge. The first one is the top for the edges round the top."""
+    """The two faces beside an edge. The first one is the top for the edges around the top."""
     first, second = sorted({X, Y, Z} - {edge[0]}, reverse=True)
     return (first, edge[1][first]), (second, edge[1][second])
 
@@ -264,7 +264,7 @@ def row_at(bevels, edge, end, row):
     start, finish = (twin_at(bevels, face, corner, edge[0]) for face in strip_faces(edge))
     if width == 0 or segments == 1:
         return start if row == 1 else finish
-    # A quarter circle from one side of the strip to the other. It bends round this point.
+    # A quarter circle from one side of the strip to the other. It bends around this point.
     at = corner_point(corner)
     sharp = Vector([min(start[axis], finish[axis], key=lambda value: abs(value - at[axis])) for axis in (X, Y, Z)])
     angle = math.radians(90 * row / segments)
@@ -277,7 +277,7 @@ def position(bevels, part):
 
 
 def face_ring(face):
-    """The eight corners round a main face: two at each corner of the stone."""
+    """The eight corners around a main face: two at each corner of the stone."""
     axis, side = face
     first, second = (axis + 1) % 3, (axis + 2) % 3
 

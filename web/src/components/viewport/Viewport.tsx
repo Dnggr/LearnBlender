@@ -24,7 +24,7 @@ interface ViewportProps {
   buildUrl: string;
   /** what to show; must be memoised or constant, because the picture is drawn again when it changes */
   frame: Frame;
-  /** the orange line round a selected object */
+  /** the orange line around a selected object */
   outline: boolean;
   /** the shape of what comes next, drawn in dashes where it differs from the frame; null when there is none */
   ghost: string | null;

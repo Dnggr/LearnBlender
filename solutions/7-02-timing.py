@@ -224,7 +224,7 @@ def prove_timeline(lesson):
     with animating.over_timeline():
         bpy.ops.transform.transform(mode="TIME_SCALE", value=(0.5, 0, 0, 0))
     step.at("s9")
-    # Without a window there is no Ctrl + Z, so the other way round.
+    # Without a window there is no Ctrl + Z, so the other way around.
     with animating.over_timeline():
         bpy.ops.transform.transform(mode="TIME_SCALE", value=(2, 0, 0, 0))
     step.at("s10")

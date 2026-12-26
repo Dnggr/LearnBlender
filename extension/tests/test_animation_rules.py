@@ -161,7 +161,7 @@ class AnimationRuleTests(unittest.TestCase):
 
     def test_a_wheel_and_a_coin(self):
         wheel = {"object": NAME, "frames": [1, 49], "turns": 1, "wheel": True}
-        coin = '"Platform" turns over its edge like a coin, not like a wheel. Turn it round the axis that goes through its flat sides'
+        coin = '"Platform" turns over its edge like a coin, not like a wheel. Turn it around the axis that goes through its flat sides'
         flat = '"Platform" lies flat. It must stand on its edge'
         upright = math.pi / 2
         # Which way the disc was turned, whether that was applied, the axis of the spin, and what is said.

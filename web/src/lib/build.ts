@@ -136,7 +136,7 @@ export function parseBuild(value: unknown): Build {
     }
   }
 
-  // Two vertices have an edge when they are next to each other round a face.
+  // Two vertices have an edge when they are next to each other around a face.
   const edgeKey = ([a, b]: number[]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
   const known = new Set((faces as number[][]).flatMap((face) => face.map((vertex, i) => edgeKey([vertex, face[(i + 1) % face.length]]))));
   const isEdge = (edge: unknown) =>
@@ -302,7 +302,7 @@ export function shapePositions(build: Build, shape: string): Float32Array {
   return new Float32Array(build.shapes[shape]);
 }
 
-/** The corners of the box round some groups of faces in a shape, or without those round every shape of the same scene (`apart`). */
+/** The corners of the box around some groups of faces in a shape, or without those around every shape of the same scene (`apart`). */
 export function boxRound(build: Build, near?: { shape: string; groups: string[] }, apart = false): { min: [number, number, number]; max: [number, number, number] } | null {
   const [min, max]: [number, number, number][] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
   const include = (positions: Positions, vertex: number) => {
@@ -490,7 +490,7 @@ export function edgeLines(sides: EdgeSides[], plainFrom: Set<number>, plainTo: S
 export const drawnEdges = (build: Build, positions: Positions): Edge[] => edgeSides(build, positions).map(({ edge }) => edge);
 
 /**
- * The edges between a face that faces the eye and one that does not, and the edges round an opening, which have one
+ * The edges between a face that faces the eye and one that does not, and the edges around an opening, which have one
  * face. An edge that is not on the rim of the model in the picture has the model on both sides, and the viewer draws the
  * outline only outside the model. `eye` is in Blender coordinates.
  */
@@ -516,7 +516,7 @@ function turn(positions: Positions, a: number, b: number, c: number, normal: num
 }
 
 /**
- * The triangles of a face with a corner that points inwards, such as the front of a wall round a gate. A fan from one
+ * The triangles of a face with a corner that points inwards, such as the front of a wall around a gate. A fan from one
  * corner would cover the gate. It takes away one corner after another whose triangle has no other corner in it.
  * Null for a face that a fan covers well.
  */
@@ -595,7 +595,7 @@ export function movedEdges(build: Build, from: Positions, to: Positions, without
   const moved = (vertex: number) =>
     Math.hypot(...[0, 1, 2].map((axis) => to[vertex * 3 + axis] - from[vertex * 3 + axis])) > MIN_MOVE;
   const lines = surface(build, from, lineless).sides.map(({ edge }) => edge);
-  // The box round each line, a little larger. Most lines are far from an edge, and a sculpt has thousands of both.
+  // The box around each line, a little larger. Most lines are far from an edge, and a sculpt has thousands of both.
   const boxes = new Float64Array(lines.length * 6);
   lines.forEach(([a, b], i) => {
     for (let axis = 0; axis < 3; axis++) {

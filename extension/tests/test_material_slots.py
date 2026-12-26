@@ -14,7 +14,7 @@ TOOL = "Hammer"
 BROWN = (0.254, 0.102, 0.024, 1)
 GRAY = (0.112, 0.125, 0.141, 1)
 GREEN = (0.05, 0.147, 0.078, 1)
-# Where the middle of each part lies in the box round the tool, from 0 to 1.
+# Where the middle of each part lies in the box around the tool, from 0 to 1.
 HEAD, HANDLE, RING = [0.5, 0.5, 0.9], [0.5, 0.5, 0.5], [0.5, 0.5, 0.05]
 BOXES = {"head": ((-0.5, -0.2, 1.6), (0.5, 0.2, 2.0)), "handle": ((-0.05, -0.05, 0.1), (0.05, 0.05, 1.9)), "ring": ((-0.1, -0.1, 0), (0.1, 0.1, 0.2))}
 

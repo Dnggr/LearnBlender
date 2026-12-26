@@ -64,7 +64,7 @@
     },
     {
       "id": "s6",
-      "text": "In the Properties editor on the right, click the Material icon. The list at the top has one row, called Wood. A row in this list is a material slot. The crate has two raised bands round it, but they are brown too, because every face uses this one slot.",
+      "text": "In the Properties editor on the right, click the Material icon. The list at the top has one row, called Wood. A row in this list is a material slot. The crate has two raised bands around it, but they are brown too, because every face uses this one slot.",
       "menu": "Properties editor > Material tab",
       "model": "wooden",
       "mode": "object",
@@ -229,7 +229,7 @@
     },
     {
       "id": "s15",
-      "text": "Find the lower band. At a corner of the crate, a short upright line crosses the band. Hold Alt and click the middle of that line. The four wide faces of the band are highlighted, all the way round the crate.",
+      "text": "Find the lower band. At a corner of the crate, a short upright line crosses the band. Hold Alt and click the middle of that line. The four wide faces of the band are highlighted, all the way around the crate.",
       "key": "Alt + Click",
       "model": "wooden",
       "mode": "edit",
@@ -298,7 +298,7 @@
     },
     {
       "id": "s20",
-      "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands round a wooden crate. The iron looks darker than the gray you chose, because metal mirrors what is around it.",
+      "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands around a wooden crate. The iron looks darker than the gray you chose, because metal mirrors what is around it.",
       "key": "Alt + A",
       "model": "banded",
       "mode": "edit",
@@ -687,7 +687,7 @@
     },
     {
       "problem": "Part of the wood beside the bands turned to iron too.",
-      "fix": "The selection grew twice. Press Alt + A. Pick the wide faces of both bands again. Press Ctrl and the plus key on the numpad once, and look. Then press Ctrl + I to turn the selection round, click the row Wood and press Assign."
+      "fix": "The selection grew twice. Press Alt + A. Pick the wide faces of both bands again. Press Ctrl and the plus key on the numpad once, and look. Then press Ctrl + I to turn the selection around, click the row Wood and press Assign."
     },
     {
       "problem": "The thin edges of the bands are still wood.",

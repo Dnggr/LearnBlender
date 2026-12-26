@@ -28,7 +28,7 @@ LESSON_ID = "3-02-material-slots"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
 MAX_BUILD_BYTES = 40_000
 
-# Half the width of the crate and the height of each line round it, from the floor up and into the lid.
+# Half the width of the crate and the height of each line around it, from the floor up and into the lid.
 CRATE_LINES = (
     (0.40, 0.0),
     (0.40, 0.12),
@@ -128,7 +128,7 @@ def add_box(wood, paint):
 
 
 def add_hammer():
-    """Three parts that share no corner: the head, the handle through it and a ring round the foot of the handle."""
+    """Three parts that share no corner: the head, the handle through it and a ring around the foot of the handle."""
 
     def round_part(radius, *heights):
         turns = [math.radians(22.5 + 45 * turn) for turn in range(8)]
@@ -954,7 +954,7 @@ def prove_facts(lesson, starter) -> list[str]:
     note("  with Shift it adds", bound("mesh.loop_select", "LEFTMOUSE", ["alt", "shift"], "CLICK", toggle=True))
     note("L is Select Linked", bound("mesh.select_linked_pick", "L", deselect=False))
     note("Alt + A selects nothing", bound("mesh.select_all", "A", ["alt"], action="DESELECT"))
-    note("Ctrl + I turns the selection round", bound("mesh.select_all", "I", ["ctrl"], action="INVERT"))
+    note("Ctrl + I turns the selection around", bound("mesh.select_all", "I", ["ctrl"], action="INVERT"))
 
     # The tooltips of the two buttons that only Blender's own code draws.
     with open(bpy.app.binary_path, "rb") as program, mmap.mmap(program.fileno(), 0, access=mmap.ACCESS_READ) as code:
@@ -973,7 +973,7 @@ def prove_facts(lesson, starter) -> list[str]:
     own = [vert.co for vert in hammer.data.vertices]
     far = [place for place in shape["places"] if min((Vector(place) - corner).length for corner in own) > 1e-3]
     note("the corners in the check that the hammer does not have", far, [])
-    # The middle of each part, in the box round the hammer.
+    # The middle of each part, in the box around the hammer.
     low = Vector(map(min, zip(*own)))
     size = Vector(map(max, zip(*own))) - low
     middles = {}

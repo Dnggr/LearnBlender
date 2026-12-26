@@ -513,7 +513,7 @@
         },
         { "text": "Choose the material Iron.", "model": "iron", "view": "above" }
       ],
-      "how": "Bevel lays a ring round the line, again and again. Depth says how far the ring is from the line, and Resolution how many corners it has. 1 gives 6 corners.",
+      "how": "Bevel lays a ring around the line, again and again. Depth says how far the ring is from the line, and Resolution how many corners it has. 1 gives 6 corners.",
       "step": "s16"
     },
     {

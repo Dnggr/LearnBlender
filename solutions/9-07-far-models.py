@@ -422,7 +422,7 @@ def prove_checks(lesson):
         animating.box(bm, (-0.3, -0.3, 0), (0.3, 0.3, 1.9))
         replaced("Pillar_Collider", bm)
         sent()
-        bad("a box round the shaft only", wraps)
+        bad("a box around the shaft only", wraps)
     return proofs
 
 

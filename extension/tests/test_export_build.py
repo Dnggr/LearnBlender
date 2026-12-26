@@ -575,7 +575,7 @@ class ObjectsTests(unittest.TestCase):
         animating.pick(1, 13)
         animating.slide(2)
         self.assertEqual(animating.timeline_of({**step, "clip": "lift"}), {**found, "keys": [3, 15, 23], "selected": [3, 15], "holds": [[15, 23]]})
-        self.refuses("the other way round", animating.timeline_of, {"timeline": {"rows": [{"name": "Summary"}]}})
+        self.refuses("the other way around", animating.timeline_of, {"timeline": {"rows": [{"name": "Summary"}]}})
         # In the Graph Editor, the action and then its group are closed at first, and Shift + H leaves what is selected.
         step = {"graph": True, "timeline": {"rows": [{"name": "Cube", "depth": 0, "open": True}, {"name": "CubeAction", "depth": 1, "open": True}]}}
         with animating.graph_editor():
@@ -672,7 +672,7 @@ class ObjectsTests(unittest.TestCase):
         obj = bpy.data.objects["Red"]
         bpy.context.view_layer.objects.active = obj
         obj.hide_render = True
-        # The box is the other way round than hide_render: no tick is not in the render.
+        # The box is the other way around than hide_render: no tick is not in the render.
         shown = [{"label": "Show In", "tick": True, "name": "Viewports"}, {"tick": False, "name": "Renders"}]
         found = panels.rows_of("Object", ["Visibility"])
         at = found.index(shown[0])

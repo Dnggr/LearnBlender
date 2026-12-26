@@ -7,7 +7,7 @@
   "why": "A bevel cuts a sharp edge away and puts a narrow face or a rounding in its place. No real object has perfectly sharp edges, so a beveled edge catches the light the way a real one does, while a sharp edge makes a game model look fake.",
   "goal": {
     "model": "seat",
-    "caption": "A stone seat with a round edge all the way round its top, beveled out of a plain block."
+    "caption": "A stone seat with a round edge all the way around its top, beveled out of a plain block."
   },
   "steps": [
     {
@@ -91,7 +91,7 @@
     },
     {
       "id": "s10",
-      "text": "Hold Shift and click the other three edges round the top, one after another. The top face is selected along with them, because all its edges are. A wrong edge? Press Ctrl + Z and go on.",
+      "text": "Hold Shift and click the other three edges around the top, one after another. The top face is selected along with them, because all its edges are. A wrong edge? Press Ctrl + Z and go on.",
       "key": "Shift + Left Click",
       "model": "stone",
       "mode": "edit",
@@ -100,7 +100,7 @@
     },
     {
       "id": "s11",
-      "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips. No face has five corners this time, because the bevel runs all the way round the top.",
+      "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips. No face has five corners this time, because the bevel runs all the way around the top.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "model": "chamfer",
@@ -213,7 +213,7 @@
       ],
       "models": ["one"],
       "faces": ["ends"],
-      "how": "Before the bevel this end had four corners. The bevel cut one off, so now it has five. Many tools stop at a face with more than four sides, as the loop cut does. A bevel that stops at a corner of the model always leaves one. A bevel that runs all the way round, like the one you make next, does not.",
+      "how": "Before the bevel this end had four corners. The bevel cut one off, so now it has five. Many tools stop at a face with more than four sides, as the loop cut does. A bevel that stops at a corner of the model always leaves one. A bevel that runs all the way around, like the one you make next, does not.",
       "step": "s8"
     },
     {
@@ -252,7 +252,7 @@
         { "text": "Turn the mouse wheel away from you until the top of the viewport says Segments: 3.", "keys": ["Mouse Wheel"], "model": "rounded", "main": true },
         { "text": "Press Enter to keep the bevel.", "keys": ["Enter"] }
       ],
-      "how": "The mouse wheel split each flat strip into three narrow faces that bend round the edge. More segments make the edge rounder, but every segment adds faces all the way round the model. Use as few as look round enough from where the player stands.",
+      "how": "The mouse wheel split each flat strip into three narrow faces that bend around the edge. More segments make the edge rounder, but every segment adds faces all the way around the model. Use as few as look round enough from where the player stands.",
       "key": "Mouse Wheel",
       "step": "s12"
     },
@@ -394,7 +394,7 @@
     { "q": "You typed 0.1 for a bevel. What is 0.1 m long?", "a": "The distance from the old edge to each new edge" },
     { "q": "Where can you change a bevel just after you made it?", "a": "In the Bevel panel at the bottom left of the viewport, or with F9" },
     { "q": "Why do you bevel the edges of a model?", "a": "Real edges are never perfectly sharp. A bevel catches the light, and a sharp edge looks fake." },
-    { "q": "What does a bevel leave when it stops at a corner?", "a": "A face with five corners. Bevel edges that go all the way round, or all edges at once." },
+    { "q": "What does a bevel leave when it stops at a corner?", "a": "A face with five corners. Bevel edges that go all the way around, or all edges at once." },
     { "q": "Which key selects everything in Edit Mode?", "a": "A" },
     { "q": "What does Ctrl + Shift + B bevel?", "a": "The vertices. It cuts off the corners and leaves the edges sharp." },
     { "q": "Which keys cancel a running bevel?", "a": "Esc or the right mouse button" }

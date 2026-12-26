@@ -107,7 +107,7 @@ FLAT = 1e-6
 def convex(context, name: str, at_most: int = 255, tolerance: float = 0.01, bent: float = 0.05) -> Result:
     """The model is closed, has no dents and has few triangles, so a Mesh Collider with Convex in Unity takes it as it is.
 
-    Every corner must lie on the tightest shape round all of them, up to `tolerance`, a share of the size. Edges may run a
+    Every corner must lie on the tightest shape around all of them, up to `tolerance`, a share of the size. Edges may run a
     little inside it, by `bent`: Convex Hull in Blender joins two triangles to a face with a bend.
     """
     ok, detail = result = rules.no_holes(context, name, modifiers=True)
@@ -171,7 +171,7 @@ def wraps(context, name: str, target: str, within: float = 0.06, larger: float =
 
 @contextmanager
 def _hull(points: list):
-    """The tightest shape without dents round some points."""
+    """The tightest shape without dents around some points."""
     bm = bmesh.new()
     try:
         for point in points:

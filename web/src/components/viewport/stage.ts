@@ -30,7 +30,7 @@ export interface Stage {
    * reduced motion it jumps. Null ends the animation.
    */
   turn(from: Shot | null, to?: Shot, mix?: number, fromHere?: boolean): void;
-  /** Turns the camera slowly round the model, until the learner turns it. */
+  /** Turns the camera slowly around the model, until the learner turns it. */
   setSpin(on: boolean): void;
   /** Whether the learner has turned or zoomed the model since the camera last went to a view by itself. */
   isTurned(): boolean;

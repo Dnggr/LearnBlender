@@ -1,4 +1,4 @@
-"""The rules of 10-06: a camera that goes round a model, and the video that comes out of it.
+"""The rules of 10-06: a camera that goes around a model, and the video that comes out of it.
 
 Where the camera is in another frame is worked out from the keyframes, so the scene stays on the frame of the learner.
 All that counts is how the camera and the model move to each other. So a model that turns in front of a still camera
@@ -127,7 +127,7 @@ def _family(context, name: str) -> list:
 
 
 class _Turntable:
-    """The way of the active camera round a model, in all frames of the video."""
+    """The way of the active camera around a model, in all frames of the video."""
 
     def __init__(self, context, name: str):
         scene = context.scene
@@ -192,7 +192,7 @@ def _steps(table: _Turntable) -> tuple[list[float], float]:
 
 
 def turntable_round(context, name: str) -> Result:
-    """In the frames of the video the camera must go all the way round the model, once or more, in one direction."""
+    """In the frames of the video the camera must go all the way around the model, once or more, in one direction."""
     table, problem = _turntable(context, name)
     if problem:
         return problem
@@ -334,7 +334,7 @@ def turntable_sees(context, name: str, least: float, most: float = 1.0, without:
 
 
 def _free_sight(context, table: _Turntable, parts: dict, by: int) -> Result:
-    """Lines from the camera to the model. The model stands still here and the camera goes round it."""
+    """Lines from the camera to the model. The model stands still here and the camera goes around it."""
     scene, graph = context.scene, context.evaluated_depsgraph_get()
     body = next(iter(parts))
     points = parts[body]

@@ -7,7 +7,7 @@
   "why": "Geometry Nodes put hundreds of copies of a small model on a surface, and you can change all of them with one number. In a game, the stones, grass, leaves and trees of a level are scattered this way.",
   "goal": {
     "model": "rubble",
-    "caption": "A piece of the arena with 17 stones round a free middle. There is only one model of a stone, and the nodes do the rest."
+    "caption": "A piece of the arena with 17 stones around a free middle. There is only one model of a stone, and the nodes do the rest."
   },
   "steps": [
     {
@@ -190,7 +190,7 @@
     },
     {
       "id": "s18",
-      "text": "For the turns, add a second Random Value in the same way. Drop it below Distribute Points on Faces and set:\n- the menu that says Float: Vector\n- the three numbers under Max: 6.28 each\nThese are the turns round X, Y and Z. They count in radians here, and 6.28 is one full turn.",
+      "text": "For the turns, add a second Random Value in the same way. Drop it below Distribute Points on Faces and set:\n- the menu that says Float: Vector\n- the three numbers under Max: 6.28 each\nThese are the turns around X, Y and Z. They count in radians here, and 6.28 is one full turn.",
       "key": "Shift + A",
       "menu": "Add > Utilities > Random Value",
       "model": "sizes",
@@ -326,7 +326,7 @@
       "also": [[-1.716, -1.949, 0.153], [1.428, -1.086, 0.157], [-1.636, 0.673, 0.15], [1.93, 0.797, 0.191]],
       "models": ["sizes"],
       "faces": ["stones"],
-      "make": [{"text": "Scatter stones with Poisson Disk, round a free middle.", "model": "ring", "closeup": ["sand", "stones", "stone"]}, {"text": "Add Random Value with Min 0.6 and Max 1.4, and wire Value to Scale.", "keys": ["Shift + A"], "model": "sizes", "main": true}],
+      "make": [{"text": "Scatter stones with Poisson Disk, around a free middle.", "model": "ring", "closeup": ["sand", "stones", "stone"]}, {"text": "Add Random Value with Min 0.6 and Max 1.4, and wire Value to Scale.", "keys": ["Shift + A"], "model": "sizes", "main": true}],
       "how": "A dashed wire brings another number to each stone. In nature few things have the same size, so this step does more for the look than a finer model.",
       "key": "Shift + A",
       "menu": "Add > Utilities > Random Value",
@@ -340,7 +340,7 @@
       "models": ["rubble"],
       "faces": ["stones"],
       "make": [{"text": "Scatter stones of different sizes.", "model": "sizes", "closeup": ["sand", "stones", "stone"]}, {"text": "Add a second Random Value, set it to Vector and Max to 6.28 three times. Wire Value to Rotation.", "keys": ["Shift + A"], "model": "rubble", "main": true}],
-      "how": "A stone may lie any way round, so all three numbers go up to a full turn. A tuft of grass or a tree has to stay upright. There only the third number, round Z, may be more than 0.",
+      "how": "A stone may lie any way round, so all three numbers go up to a full turn. A tuft of grass or a tree has to stay upright. There only the third number, around Z, may be more than 0.",
       "key": "Shift + A",
       "menu": "Add > Utilities > Random Value",
       "step": "s19"
@@ -365,7 +365,7 @@
     },
     {
       "problem": "The tufts of grass lie on their side or hang upside down.",
-      "fix": "On the Random Value for Rotation, set the first two numbers under Max to 0. Then a tuft turns only round Z, like a plant that grows up."
+      "fix": "On the Random Value for Rotation, set the first two numbers under Max to 0. Then a tuft turns only around Z, like a plant that grows up."
     },
     {
       "problem": "You made your own vertex group, and copies still stand outside of it.",
@@ -431,7 +431,7 @@
       "name": "Yard",
       "other": "Tuft",
       "what": "turns",
-      "hint": "Add Random Value and set its menu to Vector. Set the three numbers under Max to 0, 0 and 6.28, which is one full turn round Z. Then drag from Value to Rotation on Instance on Points."
+      "hint": "Add Random Value and set its menu to Vector. Set the three numbers under Max to 0, 0 and 6.28, which is one full turn around Z. Then drag from Value to Rotation on Instance on Points."
     },
     {
       "rule": "scatter_varied",
@@ -451,7 +451,7 @@
   ],
   "hints": [
     "The yard needs the same row of nodes as the sand: points on its faces, a model on each point, and the ground joined in at the end. Three things are different: the model, the vertex group, and how a plant may turn.",
-    "Click the yard and press New, then build the row again. Drag Tuft into the editor in place of Stone, and use the vertex group Grass in place of Rubble. A stone may lie any way round, but grass grows up. So let only the third number of the turn be random, the one round Z.",
+    "Click the yard and press New, then build the row again. Drag Tuft into the editor in place of Stone, and use the vertex group Grass in place of Rubble. A stone may lie any way around, but grass grows up. So let only the third number of the turn be random, the one around Z.",
     "Click the yard and press New. Drop Distribute Points on Faces, Instance on Points and Join Geometry on the wire. Wire Group Input to Join Geometry too. Drag Tuft from the Outliner into the editor and wire Geometry to Instance. Choose Poisson Disk and set Distance Min to 0.65. Wire a Named Attribute with Grass to Selection. Wire a Random Value from 0.7 to 1.3 to Scale. Wire a second one, set to Vector with 0, 0 and 6.28 under Max, to Rotation."
   ],
   "cards": [

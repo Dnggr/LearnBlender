@@ -108,7 +108,7 @@
     },
     {
       "id": "s11",
-      "text": "Soften two edges. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
+      "text": "Soften two edges. In edge select, select the edge loop around the top of the foot and add the one around the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "model": "bevelled",
@@ -513,7 +513,7 @@
           "main": true
         }
       ],
-      "how": "A narrow bevel catches the light, so the edge looks like heavy iron and not like paper. Both loops run all the way round, so the bevel leaves no face with five corners.",
+      "how": "A narrow bevel catches the light, so the edge looks like heavy iron and not like paper. Both loops run all the way around, so the bevel leaves no face with five corners.",
       "key": "Ctrl + B",
       "menu": "Edge > Bevel Edges",
       "step": "s11"
@@ -597,12 +597,12 @@
       "fix": "The floor is too low or too wide. Press 3, click the floor, and scale it with S or move it up with G, then Z."
     },
     {
-      "problem": "The loop cut runs up and down the stem, not round it.",
+      "problem": "The loop cut runs up and down the stem, not around it.",
       "fix": "The mouse was over an edge that lies flat. Press Esc before you click. Then put the mouse over an upright edge of the stem and press Ctrl + R again."
     },
     {
       "problem": "The bevel changed only one short edge.",
-      "fix": "You clicked without Alt, so only one edge was selected. Press Ctrl + Z until the bevel is gone. Hold Alt and click the edge, so that the whole loop round the brazier is selected."
+      "fix": "You clicked without Alt, so only one edge was selected. Press Ctrl + Z until the bevel is gone. Hold Alt and click the edge, so that the whole loop around the brazier is selected."
     },
     {
       "problem": "The brazier looks round and smooth now, but the checker counts far too many faces.",

@@ -164,7 +164,7 @@ def make_board(
 ):
     """A tall board, 0.9 by 0.1 by 2, with the front faces inset and pushed in, from the top down.
 
-    `thickness` is the width of the border round each panel. `depth` is one
+    `thickness` is the width of the border around each panel. `depth` is one
     number, or one for each panel. A negative one makes a panel stick out.
     """
     bm = bmesh.new()
@@ -338,12 +338,12 @@ def bevel(bm, edges, width, segments=1, affect="EDGES"):
     bm.normal_update()
 
 
-# The heights of the lines round the post that make_post makes, from the floor up.
+# The heights of the lines around the post that make_post makes, from the floor up.
 POST_LOOPS = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
 
 
 def add_tube(bm, radius, heights, sides=12):
-    """A closed tube round the Z axis with a loop of `sides` edges at each height.
+    """A closed tube around the Z axis with a loop of `sides` edges at each height.
 
     Each item of `heights` is a height, or a height and a radius of its own. Returns the loops.
     """
@@ -370,7 +370,7 @@ def make_post(
 
     It is the 2-02 starter file at half its size.
 
-    Six lines run round the post, counted from 0 at the floor. `loops` maps a line to how
+    Six lines run around the post, counted from 0 at the floor. `loops` maps a line to how
     many times wider it is, or to that and a new height. `cap` is how many times wider the
     cap is, or None for a post without one. The cap is a separate part of the same mesh.
     """
@@ -435,7 +435,7 @@ def bake(obj, matrix):
 
 
 def cut(obj, at, normal):
-    """Cut a line round the object."""
+    """Cut a line around the object."""
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=at, plane_no=normal)

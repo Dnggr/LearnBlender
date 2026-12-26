@@ -125,7 +125,7 @@ def click_flat(z):
     """A click on the flat face in the middle at a height."""
     bm, matrix = mesh_of()
     flat = [f for f in bm.faces if all(abs((matrix @ v.co).z - z) < 1e-4 for v in f.verts)]
-    if len(flat) > 1:  # the middle one, inside the border round it
+    if len(flat) > 1:  # the middle one, inside the border around it
         flat = [f for f in flat if (matrix @ f.calc_center_median()).to_2d().length < 1e-3]
     if len(flat) != 1:
         common.fail(f"{len(flat)} flat faces lie in the middle at {z}")
@@ -873,7 +873,7 @@ def prove_wrong(lesson):
     wrong("  the same, applied", "no_doubled_vertices", then=hint_merge)
     obj = add_mirror(follow(done=True))
     obj.modifiers.clear()
-    # Half a bowl has nothing on its open side, and half a foot does not reach round the middle.
+    # Half a bowl has nothing on its open side, and half a foot does not reach around the middle.
     results = report(lesson)
     if next(r for r in results if r["rule"] == "no_holes")["ok"]:
         common.fail("half a brazier without its mirror should have a hole")

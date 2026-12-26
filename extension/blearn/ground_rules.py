@@ -1,4 +1,4 @@
-"""The rules of lesson 9-04: the ground of an arena, one sheet with hills round a flat middle and a way in.
+"""The rules of lesson 9-04: the ground of an arena, one sheet with hills around a flat middle and a way in.
 
 All of them measure in the world, straight down from above. "The middle" is the middle of the ground as seen from above,
 and heights count from the flat place there. So the ground may stand anywhere and at any height.
@@ -45,7 +45,7 @@ def _slope(normal: Vector) -> float:
 
 
 def _round(radius: float) -> list[Vector]:
-    """Places on rings round the middle, and the middle."""
+    """Places on rings around the middle, and the middle."""
     rings = max(1, round(radius / 0.4))
     return [Vector((0, 0)), *(Vector((math.cos(turn * math.pi / 12), math.sin(turn * math.pi / 12))) * radius * ring / rings for ring in range(1, rings + 1) for turn in range(24))]
 
@@ -104,7 +104,7 @@ def one_sheet(context, name: str) -> Result:
 
 
 def flat_middle(context, name: str, radius: float, tolerance: float = 0.1) -> Result:
-    """In a circle round the middle the ground may go up and down by `tolerance` in all."""
+    """In a circle around the middle the ground may go up and down by `tolerance` in all."""
     with rules._open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure

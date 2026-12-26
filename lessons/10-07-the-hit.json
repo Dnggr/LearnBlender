@@ -5,7 +5,7 @@
   "title": "The attack hits",
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/empties.html",
   "why": "Until now, your sword goes through everybody like air. A game must know two things: which point of the sword hits, and in which frame. You decide both in Blender, because only there you see the blow. Then one short script does the rest.",
-  "goal": { "model": "facing", "caption": "The last of three blows. The ball round the blade reaches the enemy in frame 12, and the enemy falls. The enemy is gray here, so that you can tell them apart.", "clip": "fight" },
+  "goal": { "model": "facing", "caption": "The last of three blows. The ball around the blade reaches the enemy in frame 12, and the enemy falls. The enemy is gray here, so that you can tell them apart.", "clip": "fight" },
   "starter": "starter.blend",
   "steps": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "id": "s8",
-      "text": "Click one of the lines of the ball, so that only the ball is selected. Press G, then Z two times, type 0.5 and press Enter. One Z means up. The second Z means the ball's own Z, and that goes along the blade. Now the ball is round the front half of the blade.",
+      "text": "Click one of the lines of the ball, so that only the ball is selected. Press G, then Z two times, type 0.5 and press Enter. One Z means up. The second Z means the ball's own Z, and that goes along the blade. Now the ball is around the front half of the blade.",
       "key": "G, Z, Z",
       "model": "blade",
       "mode": "object",
@@ -186,7 +186,7 @@
     },
     {
       "id": "s15",
-      "text": "Click the fighter and find Fighter Hit in the Inspector. Hit Frame is 12, the frame of your marker. Reach is 0.3, the Size of your ball. In the Scene window you see a red ball round the blade. If not, turn on Gizmos at the top right of that window.",
+      "text": "Click the fighter and find Fighter Hit in the Inspector. Hit Frame is 12, the frame of your marker. Reach is 0.3, the Size of your ball. In the Scene window you see a red ball around the blade. If not, turn on Gizmos at the top right of that window.",
       "model": "ready",
       "mode": "unity",
       "view": "right",
@@ -243,7 +243,7 @@
     },
     {
       "id": "s18",
-      "text": "Unity can't find a body without a collider. Click Enemy, click Add Component at the lower end of the Inspector, type Capsule Collider and choose it.\n- Set Center to 0, 0.9, 0.\n- Set Radius to 0.3.\n- Set Height to 1.8.\nThin green lines stand round the body now, from the floor to the head.",
+      "text": "Unity can't find a body without a collider. Click Enemy, click Add Component at the lower end of the Inspector, type Capsule Collider and choose it.\n- Set Center to 0, 0.9, 0.\n- Set Radius to 0.3.\n- Set Height to 1.8.\nThin green lines stand around the body now, from the floor to the head.",
       "model": "facing",
       "mode": "unity",
       "view": "right",
@@ -473,7 +473,7 @@
   ],
   "tickList": [
     {
-      "see": "Hit Point is in the Hierarchy window, and a red ball is round the weapon.",
+      "see": "Hit Point is in the Hierarchy window, and a red ball is around the weapon.",
       "fix": "Export again with Empty on at Object Types, and replace fighter.fbx. Then turn on Gizmos in the Scene window and click the fighter."
     },
     {

@@ -237,7 +237,7 @@ STAGES = {
     "top_copy": copy_again,
     "pile": finish_top_barrel,
 }
-# The parts of the site's mesh in the order they are made, how many sides each has round it
+# The parts of the site's mesh in the order they are made, how many sides each has around it
 # (0 is a box), and the stage it is there from.
 PARTS = {
     "big": (0, "cube"),

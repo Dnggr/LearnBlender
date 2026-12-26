@@ -36,7 +36,7 @@ START = {BLUE: (0, 0, 0), RED: (0, -2, 0), YELLOW: (0, 2, 0)}
 COLORS = {BLUE: (0.05, 0.20, 0.70, 1.0), RED: (0.70, 0.05, 0.03, 1.0), YELLOW: (0.85, 0.50, 0.02, 1.0)}
 
 SIZE = 1.0
-FRAME, SUNK = 0.1, 0.04  # the frame round each side of a crate, and how deep the boards lie in it
+FRAME, SUNK = 0.1, 0.04  # the frame around each side of a crate, and how deep the boards lie in it
 ROUND = ((-1, -1), (1, -1), (1, 1), (-1, 1))  # the corners of a crate, counterclockwise from above
 
 # How Blender's first view looks at the scene, for a turn without an axis key.
@@ -135,7 +135,7 @@ def press_g(amount, axis="X"):
 
 
 def press_r(angle, axis=None):
-    """R, an axis key, the number and Enter. Without an axis key it turns round the line of sight."""
+    """R, an axis key, the number and Enter. Without an axis key it turns around the line of sight."""
     matrix = Matrix.Identity(3) if axis else FIRST_VIEW
     done = bpy.ops.transform.rotate(
         value=radians(angle),
@@ -397,7 +397,7 @@ def prove_facts():
     scene = bpy.context.scene
     facts = [
         expect("moves follow the world's axes in a new file", scene.transform_orientation_slots[0].type, "GLOBAL"),
-        expect("several objects are resized round the middle between them", scene.tool_settings.transform_pivot_point, "MEDIAN_POINT"),
+        expect("several objects are resized around the middle between them", scene.tool_settings.transform_pivot_point, "MEDIAN_POINT"),
         expect("the gray cube is selected in a new file", [obj.name for obj in bpy.context.selected_objects], ["Cube"]),
     ]
     one, half = (1.0,) * 3, (0.5,) * 3
@@ -576,7 +576,7 @@ def prove_screen():
     proofs.append(expect("a new file measures in", (units.system, units.length_unit, units.system_rotation), ("METRIC", "METERS", "DEGREES")))
     theme = bpy.context.preferences.themes[0].view_3d
     lighter = sum(theme.object_active) > sum(theme.object_selected)
-    proofs.append(expect("the line round the crate that was added last is lighter", lighter, True))
+    proofs.append(expect("the line around the crate that was added last is lighter", lighter, True))
 
     area = next(area for area in bpy.data.screens["Layout"].areas if area.type == "VIEW_3D")
     view = area.spaces.active

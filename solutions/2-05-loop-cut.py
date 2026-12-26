@@ -231,7 +231,7 @@ def build_shapes():
     bm.verts.sort(key=lambda vert: vert.co.dot(weights))
     bm.faces.sort(key=lambda face: face.calc_center_median().dot(weights))
 
-    # The eight lines round the board. The edges of a shelf that lie on them are copies.
+    # The eight lines around the board. The edges of a shelf that lie on them are copies.
     bm.verts.index_update()
     lines = [
         tuple(vert.index for vert in edge.verts)

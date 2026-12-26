@@ -17,7 +17,7 @@ X, Y, Z = 0, 1, 2
 
 
 def make_block(cuts=(), levels=2, name=NAME, smooth=True):
-    """A block of 1.2 by 0.4 by 0.4 m that stands on the grid, with lines cut round it and the modifier on it.
+    """A block of 1.2 by 0.4 by 0.4 m that stands on the grid, with lines cut around it and the modifier on it.
 
     `cuts` holds an axis and a place for each line. Without `levels` there is no modifier.
     """
@@ -244,7 +244,7 @@ class SubdivisionRuleTests(unittest.TestCase):
         self.assertEqual(self.tight("X"), OK)
         self.assertEqual(self.round("X"), OK)
         self.assertEqual(
-            self.round(), (False, 'Seen from above, "Stone" has corners, but it should be round all the way round')
+            self.round(), (False, 'Seen from above, "Stone" has corners, but it should be round all the way around')
         )
 
     def test_lines_round_every_axis_make_a_box_with_corners(self):
@@ -252,7 +252,7 @@ class SubdivisionRuleTests(unittest.TestCase):
         for axis, where in (("X", "the side"), ("Y", "the front"), ("Z", "above")):
             self.assertEqual(self.tight(axis), OK)
             self.assertEqual(
-                self.round(axis), (False, f'Seen from {where}, "Stone" has corners, but it should be round all the way round')
+                self.round(axis), (False, f'Seen from {where}, "Stone" has corners, but it should be round all the way around')
             )
 
     def test_a_line_that_holds_one_end_makes_corners_there(self):

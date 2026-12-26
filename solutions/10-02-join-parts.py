@@ -108,7 +108,7 @@ def export(path):
 
     # The four faces that are taken away get points of their own.
     kept = {name: [face for face in faces if face not in under] for name, faces in groups_of(head, OF_HEAD).items()}
-    # The faces round the hole are a group too, because the page comes close to them.
+    # The faces around the hole are a group too, because the page comes close to them.
     touching = {face.index for face in head.data.polygons if set(face.vertices) & set(ring)}
     kept |= {"chin": [face for face in kept["face"] if face in touching], "face": [face for face in kept["face"] if face not in touching]}
     skin = part_of("Skin of the head", coords(head), [list(face.vertices) for face in head.data.polygons if face.index not in under])
@@ -369,7 +369,7 @@ def prove_checks(lesson):
     scene(turns=(("Z", 90), ("Y", -130)))
     bad("a thumb at the back", like)
     scene(turns=(("Y", -130),))
-    bad("a hand that is not turned round its own axis", like)
+    bad("a hand that is not turned around its own axis", like)
     scene(turns=(("Z", -90), ("Y", 180)))
     bad("a hand that points straight down", like, through)
     scene(gap=-0.05)

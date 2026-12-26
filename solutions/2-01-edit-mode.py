@@ -681,7 +681,7 @@ def prove_checks(lesson, starter):
         bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(0, 0, 0.1), plane_no=(0, 0, 1))
 
     change_mesh(build_ramp(), cut_round)
-    proofs.append(only_failures(lesson, "ramp with a cut round it", {"face_count": MORE_FACES}))
+    proofs.append(only_failures(lesson, "ramp with a cut around it", {"face_count": MORE_FACES}))
 
     def delete_under(bm):
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z < -0.99], context="FACES_ONLY")
@@ -707,7 +707,7 @@ def prove_checks(lesson, starter):
         )
     )
 
-    # A on the finished ramp, then E and Esc: every face is there twice, one of them turned round.
+    # A on the finished ramp, then E and Esc: every face is there twice, one of them turned around.
     ramp = build_ramp()
     tab(ramp)
     bpy.ops.mesh.select_all(action="SELECT")

@@ -903,7 +903,7 @@ def prove_facts():
     bpy.ops.image.new(name="Test", generated_type="COLOR_GRID")
     facts.append(expect("the test picture", (bpy.data.images["Test"].generated_type, tuple(bpy.data.images["Test"].size)), ("COLOR_GRID", (1024, 1024))))
 
-    # A line that does not go all the way round leaves the piece whole.
+    # A line that does not go all the way around leaves the piece whole.
     _crate, barrel = build_starter()
     cut(barrel, *GOOD)
     edit(barrel, "EDGE")

@@ -27,7 +27,7 @@ LESSON_ID = "2-07-mirror"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
 MAX_BUILD_BYTES = 60_000
 
-# The starter: the right half of a grip, open where x is 0, with a band round its top.
+# The starter: the right half of a grip, open where x is 0, with a band around its top.
 HALF_WIDTH, HALF_DEPTH = 0.05, 0.02
 GRIP, BAND = 0.4, 0.06
 BAND_TOP = GRIP + BAND
@@ -339,7 +339,7 @@ def build_shapes():
     for vert in (item for item in copied if isinstance(item, bmesh.types.BMVert)):
         vert[is_copy] = 1
         vert.co.x = -vert.co.x
-    # A mirrored face goes round the other way.
+    # A mirrored face goes around the other way.
     bmesh.ops.reverse_faces(bm, faces=[item for item in copied if isinstance(item, bmesh.types.BMFace)])
     bm.normal_update()
 

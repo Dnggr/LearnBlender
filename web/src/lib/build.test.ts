@@ -227,7 +227,7 @@ describe("shapePositions", () => {
 describe("boxRound", () => {
   const rounded = (box: ReturnType<typeof boxRound>) => box && [box.min, box.max].map((corner) => corner.map((value) => Math.round(value * 1000) / 1000));
 
-  it("goes round every shape, or round groups of faces as they are in one", () => {
+  it("goes around every shape, or round groups of faces as they are in one", () => {
     expect(rounded(boxRound(real))).toEqual([[-1, -0.6, 0], [1, 0.6, 1.4]]);
     expect(rounded(boxRound(real, { shape: "slab", groups: ["feet"] }))).toEqual([[-1, -0.6, 0.7], [1, 0.6, 0.7]]);
     expect(rounded(boxRound(real, { shape: "table", groups: ["feet", "slab_sides"] }))).toEqual([[-1, -0.6, 0], [1, 0.6, 0.8]]);
@@ -311,14 +311,14 @@ describe("silhouette", () => {
     expect(heights(below)).toEqual(new Set(["0.7"]));
   });
 
-  it("runs round the far side of the top and the near side of the underside from a corner", () => {
+  it("runs around the far side of the top and the near side of the underside from a corner", () => {
     const edges = outline(slab, [5, -5, 5]);
     expect(edges).toHaveLength(14); // 6 on top, 6 underneath and the 2 corners that join them
     expect(heights(edges)).toEqual(new Set(["0.7", "0.8"]));
   });
 
   it("has every edge with one face, because a mesh with an open side ends there", () => {
-    // The slab without its top: 12 edges round the hole, wherever the eye is.
+    // The slab without its top: 12 edges around the hole, wherever the eye is.
     const open = drawnFaces(real, slab).filter((face) => faceNormal(real.faces[face], slab)[2] <= 0);
     const sides = edgeSides(real, slab, open);
     const rim = sides.filter(({ faces }) => faces.length === 1).map(({ edge }) => edge);

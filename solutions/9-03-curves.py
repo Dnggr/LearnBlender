@@ -2,7 +2,7 @@
 
 Run it with `node scripts/run-blender.mjs solutions/9-03-curves.py`, then `npm run sync`.
 
-The site draws meshes. So a curve without thickness is a tube of 1.5 mm there, round the line that Blender draws. Its
+The site draws meshes. So a curve without thickness is a tube of 1.5 mm there, around the line that Blender draws. Its
 points and handles are a cage: thin triangles that show only as lines and dots. See "Curves for 9-03" in ARCHITECTURE.md.
 """
 
@@ -266,7 +266,7 @@ def solid_of(obj) -> tuple[list, list]:
 
 
 def rings_of(obj) -> list[list]:
-    """The rings of the tube round a curve, from its start to its end. One without thickness gets a very thin one, for this moment."""
+    """The rings of the tube around a curve, from its start to its end. One without thickness gets a very thin one, for this moment."""
     data = obj.data
     before = data.bevel_depth, data.bevel_resolution, data.use_fill_caps
     line = [tuple(point) for point in solid_of(obj)[0]] if not data.bevel_depth else None

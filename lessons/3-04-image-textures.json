@@ -41,7 +41,7 @@
     },
     {
       "id": "s5",
-      "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline round the crate goes away. The next steps must change only the wall. Now press the period key on the numpad. The wall comes close. No numpad? Choose View > Frame Selected.",
+      "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline around the crate goes away. The next steps must change only the wall. Now press the period key on the numpad. The wall comes close. No numpad? Choose View > Frame Selected.",
       "key": "Left Click",
       "model": "bare",
       "mode": "object"

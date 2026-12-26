@@ -159,7 +159,7 @@
     },
     {
       "id": "s12",
-      "text": "Near the top of your half, a line runs round it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle.",
+      "text": "Near the top of your half, a line runs around it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle.",
       "key": "Left Click",
       "model": "mirrored",
       "mode": "edit",
@@ -211,7 +211,7 @@
     },
     {
       "id": "s17",
-      "text": "Press 2 on the number row for edge select. All four edges round the top face are selected now. You need only one of them.",
+      "text": "Press 2 on the number row for edge select. All four edges around the top face are selected now. You need only one of them.",
       "key": "2",
       "model": "blade",
       "mode": "edit",

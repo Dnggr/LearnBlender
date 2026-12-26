@@ -74,7 +74,7 @@ class _File:
         self.clips = {_name(thing): _settings(thing).get("LocalStop", [0])[0] / SECOND for thing in things if thing.id == b"AnimationStack"}
 
     def _size(self, shape, scale) -> list[float]:
-        """The lengths of the box round a mesh along its own axes."""
+        """The lengths of the box around a mesh along its own axes."""
         points = next(part.props[0] for part in shape.elems if part.id == b"Vertices")
         return [(max(points[axis::3]) - min(points[axis::3])) * abs(scale[axis]) * self.unit / 100 for axis in range(3)]
 
@@ -207,7 +207,7 @@ def fbx_straight(context, file: str) -> Result:
         wrong = [(axis, by) for axis, by in zip("XYZ", thing["turn"]) if abs(by) > 0.05]
         if wrong:
             axis, by = wrong[0]
-            return False, f'"{name}" is turned by {_plain(by)}° round {axis} in "{file}", needs 0'
+            return False, f'"{name}" is turned by {_plain(by)}° around {axis} in "{file}", needs 0'
     return OK
 
 

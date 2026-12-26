@@ -555,7 +555,7 @@
       "fix": "The copies were not in one place. In Blender, select all of them, press Alt + G and export again."
     }
   ],
-  "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes round the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity and go through the list below.",
+  "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes around the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity and go through the list below.",
   "exerciseModel": "pillar",
   "starter": "starter.blend",
   "exerciseContinues": true,
@@ -613,7 +613,7 @@
     },
     {
       "rule": "wraps",
-      "label": "The collision model fits round the pillar",
+      "label": "The collision model fits around the pillar",
       "name": "Pillar_Collider",
       "target": "Pillar_LOD0",
       "within": 0.1,
@@ -690,11 +690,11 @@
       "fix": "If it jumps, the levels were not in one place in Blender. Select all four, press Alt + G and export again."
     },
     {
-      "see": "You see only the pillar and no second shape round it.",
+      "see": "You see only the pillar and no second shape around it.",
       "fix": "Click Pillar_Collider in the Hierarchy window and untick the box before Mesh Renderer."
     },
     {
-      "see": "Pillar_Collider has a Mesh Collider with Convex ticked, and thin green lines go round the pillar.",
+      "see": "Pillar_Collider has a Mesh Collider with Convex ticked, and thin green lines go around the pillar.",
       "fix": "Click Pillar_Collider, then Add Component > Mesh Collider, and tick Convex."
     }
   ],
@@ -726,7 +726,7 @@
     },
     {
       "q": "What does Mesh > Convex Hull make?",
-      "a": "The tightest shape round the model that has no dents"
+      "a": "The tightest shape around the model that has no dents"
     },
     {
       "q": "Why does a game use a simple collision model?",

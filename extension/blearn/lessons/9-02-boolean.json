@@ -241,7 +241,7 @@
     },
     {
       "id": "s17",
-      "text": "Click the wall and press Tab, then 3 for face select. Click the front of the wall. All of it lights up, round the arch too: it is one face with 20 corners. A face with more than 4 corners is called an n-gon. The Boolean leaves one at the front and one at the back.",
+      "text": "Click the wall and press Tab, then 3 for face select. Click the front of the wall. All of it lights up, around the arch too: it is one face with 20 corners. A face with more than 4 corners is called an n-gon. The Boolean leaves one at the front and one at the back.",
       "key": "3",
       "model": "cut",
       "mode": "edit",
@@ -252,7 +252,7 @@
     },
     {
       "id": "s18",
-      "text": "One face round the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and round the arch. It goes inward, so the wall keeps its size.",
+      "text": "One face around the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and around the arch. It goes inward, so the wall keeps its size.",
       "key": "I",
       "menu": "Face > Inset Faces",
       "model": "gate",
@@ -369,13 +369,13 @@
         { "text": "Click the cutter. In the tab Object, open Viewport Display.", "keys": ["Click"], "select": ["cutter"], "active": "cutter" },
         { "text": "Set Display As to Wire.", "keys": ["Click"], "model": "seen", "main": true }
       ],
-      "how": "Wire shows only the lines. Bounds shows only a box round the object, which is calmer with many cutters. Both are only for the viewport. For renders there is the small camera in the Outliner.",
+      "how": "Wire shows only the lines. Bounds shows only a box around the object, which is calmer with many cutters. Both are only for the viewport. For renders there is the small camera in the Outliner.",
       "menu": "Object tab > Viewport Display > Display As",
       "step": "s11"
     },
     {
       "id": "frame",
-      "label": "Frame round the arch",
+      "label": "Frame around the arch",
       "at": [2.78, 0, 2.78],
       "also": [[2, 0, 3.1], [3.1, 0, 1], [0.1, 0, 2], [2, 0, 3.9]],
       "models": ["gate"],
@@ -493,7 +493,7 @@
       "label": "The wall is closed, with no missing faces",
       "name": "TowerWall",
       "modifiers": true,
-      "hint": "An opening has faces inside it, all round. If they are missing, a cutter has a missing face itself, or you deleted faces of the wall. Make that cutter again from a new cube or cylinder. A new cylinder has both of its ends closed."
+      "hint": "An opening has faces inside it, all around. If they are missing, a cutter has a missing face itself, or you deleted faces of the wall. Make that cutter again from a new cube or cylinder. A new cylinder has both of its ends closed."
     },
     {
       "rule": "faces_outward",
@@ -522,7 +522,7 @@
     { "q": "See through the cutter in the viewport", "a": "Object tab > Viewport Display > Display As: Wire or Bounds" },
     { "q": "Keep an object out of renders", "a": "Click the small camera at the right end of its line in the Outliner" },
     { "q": "Which Solver is the safe choice for a Boolean?", "a": "Exact, also when two sides lie in one plane" },
-    { "q": "When do you apply a Boolean?", "a": "When you want to edit the mesh round the hole. Delete the cutter only after that." },
+    { "q": "When do you apply a Boolean?", "a": "When you want to edit the mesh around the hole. Delete the cutter only after that." },
     { "q": "Union, Difference and Intersect: what does each one keep?", "a": "Union joins both shapes, Difference takes one out of the other, Intersect keeps what they share" },
     { "q": "When is an n-gon no problem?", "a": "On a flat side that does not bend. The game makes triangles of it." }
   ]

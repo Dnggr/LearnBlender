@@ -475,7 +475,7 @@
       ],
       "models": ["stand", "repaired"],
       "faces": ["under"],
-      "how": "The underside has six corners round it as well. But it was already cut into two faces with four corners each, so Faces by Sides did not find it. Drag the picture to look at the stand from below.",
+      "how": "The underside has six corners around it as well. But it was already cut into two faces with four corners each, so Faces by Sides did not find it. Drag the picture to look at the stand from below.",
       "step": "s22"
     }
   ],

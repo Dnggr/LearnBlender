@@ -386,7 +386,7 @@
   ],
   "mistakes": [
     {
-      "problem": "You click Foot.L and not the handle, or the other way round.",
+      "problem": "You click Foot.L and not the handle, or the other way around.",
       "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. If you get the wrong bone, click again: Blender takes the next one."
     },
     {

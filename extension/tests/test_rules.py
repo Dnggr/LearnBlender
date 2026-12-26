@@ -1930,7 +1930,7 @@ class BevelTests(unittest.TestCase):
         self.assertEqual(self.sharp(max_angle=85), (False, SHARP))
 
     def test_bevels_that_meet_at_a_corner_are_not_sharp(self):
-        # The four flat strips round the top meet at 60 degrees. The rest of the stone is cut off.
+        # The four flat strips around the top meet at 60 degrees. The rest of the stone is cut off.
         def keep_the_top(bm):
             low = [vert for vert in bm.verts if vert.co.z < 0.25]
             bmesh.ops.delete(bm, geom=low, context="VERTS")
@@ -2430,13 +2430,13 @@ HARDLY_NARROWER = (
     "A ring is only a little narrower than the parts above and below it. "
     "Select all of it and scale it in further"
 )
-LOPSIDED = "A ring goes in further on some sides than on others. It must be narrower all the way round"
+LOPSIDED = "A ring goes in further on some sides than on others. It must be narrower all the way around"
 AT_AN_END = (
     "The narrow part reaches the very top or the very bottom. It needs a wider part above it and "
     "below it, in one piece with it"
 )
 ONE_LINE = (
-    "Only one line round the model is narrower than the parts above and below it. "
+    "Only one line around the model is narrower than the parts above and below it. "
     "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
     "then scale one whole ring of faces"
 )
@@ -2447,14 +2447,14 @@ LINES_APART = (
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
     "Some points are not level with the points next to them, so the rings can't be measured. "
-    "Press Ctrl + Z until the lines round the model are level again"
+    "Press Ctrl + Z until the lines around the model are level again"
 )
 TWISTED = (
     "A ring was turned, so the faces above and below it are twisted. "
     "Press Ctrl + Z until they are straight again, and scale the ring without turning it"
 )
 BULGING = (
-    "A line round the model is wider than the top and the bottom. "
+    "A line around the model is wider than the top and the bottom. "
     "Press Ctrl + Z until it is as wide as before, then make a ring narrower instead"
 )
 TURNED = (
@@ -2601,7 +2601,7 @@ class NarrowRingTests(unittest.TestCase):
         self.assertEqual(self.rings(), (True, ""))
 
     def make_tube(self, levels):
-        """A tube named Post with a line round it at each height and radius."""
+        """A tube named Post with a line around it at each height and radius."""
         bm = bmesh.new()
         scenes.add_tube(bm, 0.25, levels)
         mesh = bpy.data.meshes.new("Post")
@@ -2816,7 +2816,7 @@ class NarrowRingTests(unittest.TestCase):
         self.assertEqual(self.rings(), (False, LINES_APART))
 
     def test_ring_pushed_through_the_line_under_it(self):
-        # S with 0.4 round the 3D cursor on the floor. The ring's lower line is inside the foot.
+        # S with 0.4 around the 3D cursor on the floor. The ring's lower line is inside the foot.
         scenes.make_post({2: (0.4, 0.16), 3: (0.4, 0.24)})
         self.assertEqual(self.rings(), (False, ONE_LINE))
 
@@ -2939,7 +2939,7 @@ class NarrowRingTests(unittest.TestCase):
                 self.assertEqual(self.rings(at_most=0.75, ends_widest=True), (True, ""))
 
     def test_post_cut_into_triangles_ok(self):
-        # The new edges run to the next upright line, a quarter of the way round a square post.
+        # The new edges run to the next upright line, a quarter of the way around a square post.
         for sides in (4, 12):
             with self.subTest(sides=sides):
                 scenes.reset()
@@ -2969,7 +2969,7 @@ class NarrowRingTests(unittest.TestCase):
         self.assertEqual(self.rings(), (True, ""))
 
     def test_a_thin_post_is_not_squeezed_flat(self):
-        # A plank with a waist: every line round it is thin, so the ring is no thinner than the rest.
+        # A plank with a waist: every line around it is thin, so the ring is no thinner than the rest.
         scenes.make_post(WAIST, scale=(1, 0.02, 1))
         self.assertEqual(self.rings(), (True, ""))
 
@@ -3372,7 +3372,7 @@ class SimpleShapeTests(unittest.TestCase):
     def test_cylinder(self):
         scenes.make_cylinder()
         self.assertEqual(self.round(), (True, ""))
-        self.assertEqual(self.round(sides=8), (False, '"Thing" has 12 sides round it, needs 8'))
+        self.assertEqual(self.round(sides=8), (False, '"Thing" has 12 sides around it, needs 8'))
         self.assertEqual(self.round(radius=0.5), (False, '"Thing" has a radius of 0.40 m, needs 0.50 m'))
         self.assertEqual(self.round(depth=2), (False, '"Thing" has a depth of 1.00 m, needs 2.00 m'))
         self.assertEqual(self.box(), (False, NOT_A_BOX))
@@ -3525,7 +3525,7 @@ class SimpleShapeTests(unittest.TestCase):
 
     def test_an_open_mesh_beside_a_crate_does_not_overlap_it(self):
         scenes.make_box()
-        # Two walls of a room and its ceiling, or its floor: the box round them holds the crate too.
+        # Two walls of a room and its ceiling, or its floor: the box around them holds the crate too.
         for kept in ((1, 1, 1), (-1, 1, 1), (1, -1, 1), (-1, -1, 1), (1, 1, -1), (-1, -1, -1)):
             with self.subTest(kept=kept):
                 room = scenes.make_box(name="Room", size=(3, 3, 3))

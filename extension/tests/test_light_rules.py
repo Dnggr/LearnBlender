@@ -106,11 +106,11 @@ class LightTests(unittest.TestCase):
         self.assertEqual(self.side(), OK)
         self.assertEqual(self.side("either"), OK)
         self.assertEqual(self.side("right"), (False, '"Key" is on the left as the camera sees it, needs the right'))
-        self.assertEqual(self.side(around=(120, 180))[1], '"Key" is in front of the model, 45 degrees round it, needs a place behind the model')
+        self.assertEqual(self.side(around=(120, 180))[1], '"Key" is in front of the model, 45 degrees around it, needs a place behind the model')
         self.assertIn('"Key" is too high: it shines from 35 degrees above', self.side(raised=(0, 20))[1])
 
     def test_side_goes_with_the_camera(self):
-        # The camera walks round the model, and the light with it.
+        # The camera walks around the model, and the light with it.
         for degrees in range(0, 360, 30):
             with self.subTest(degrees=degrees):
                 turn = math.radians(degrees)

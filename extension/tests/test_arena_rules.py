@@ -253,7 +253,7 @@ class ArenaRuleTests(unittest.TestCase):
         self.check("arena_closed", ground=GROUND)
         scenes.reset()
         ground()
-        self.check("arena_closed", "Walls and hills of 1.5 m stand on 0% of the way round, needs 50%", {GROUND}, ground=GROUND)
+        self.check("arena_closed", "Walls and hills of 1.5 m stand on 0% of the way around, needs 50%", {GROUND}, ground=GROUND)
         scenes.reset()
         # A hill does it as well as a wall.
         ground(lambda x, y: 3 if max(abs(x), abs(y)) > 7.5 and y > -5 else 0)

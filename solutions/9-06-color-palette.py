@@ -42,7 +42,7 @@ class Parts:
         self.names += [name] * len(faces)
 
     def box(self, name, low, high, turn=0.0):
-        """A box from corner to corner, turned about the Y axis round its middle."""
+        """A box from corner to corner, turned about the Y axis around its middle."""
         middle = (Vector(low) + Vector(high)) / 2
         corners = []
         for z in (low[2], high[2]):
@@ -52,7 +52,7 @@ class Parts:
         self.add(name, corners, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
 
     def lathe(self, name, rings, sides=SIDES, low=None, high=None, lift=None):
-        """Rings of corners round the Z axis with faces between them, from the first to the last. `low` and `high` close the ends."""
+        """Rings of corners around the Z axis with faces between them, from the first to the last. `low` and `high` close the ends."""
         corners = [(round(r * math.cos(math.tau * (i + 0.5) / sides), 3), round(r * math.sin(math.tau * (i + 0.5) / sides), 3), z) for r, z in rings for i in range(sides)]
         if lift:
             last = len(corners) - sides

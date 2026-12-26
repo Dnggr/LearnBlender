@@ -51,7 +51,7 @@ class _Scatter(NamedTuple):
 
 
 def _width(points) -> float:
-    """The area of the box round some points, seen from above."""
+    """The area of the box around some points, seen from above."""
     size = points.max(axis=0) - points.min(axis=0)
     return float(size[0] * size[1])
 

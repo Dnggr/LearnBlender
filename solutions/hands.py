@@ -99,7 +99,7 @@ class Hand:
         self.keep("cuts")
 
     def grow(self, face, group, places):
-        """Put new points at `places` on a face, with a band of faces round it, as Inset and Extrude both do."""
+        """Put new points at `places` on a face, with a band of faces around it, as Inset and Extrude both do."""
         old = self.faces[face]
         new = [self._point(place, parent) for place, parent in zip(places, old)]
         self.faces[face] = tuple(new)

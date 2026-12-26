@@ -728,7 +728,7 @@
         [-0.444, -0.047, 1.4]
       ],
       "models": ["done"],
-      "how": "On the detailed door, a narrow slope runs round the frame. In the normal map it is pink on the right side, blue-green on the left side, green at the top and purple at the bottom. Each color is one direction.",
+      "how": "On the detailed door, a narrow slope runs around the frame. In the normal map it is pink on the right side, blue-green on the left side, green at the top and purple at the bottom. Each color is one direction.",
       "step": "s22"
     }
   ],

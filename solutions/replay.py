@@ -33,7 +33,7 @@ PLAIN = re.compile(
     r"|[Pp]ress Ctrl \+ B(?: again)?(?:,| and) type (?P<bevel>\d+(?:\.\d+)?)"
     r"|[Pp]ress (?P<plain>Tab|Ctrl \+ Z|Alt \+ A|Shift \+ N|A|J|[123])\b(?! \+)(?:, then (?P<then>[A123])\b)?"
 )
-# "No dots? Press 1." and "If one border runs round both, press I": only for a learner to whom that happened.
+# "No dots? Press 1." and "If one border runs around both, press I": only for a learner to whom that happened.
 ONLY_IF = re.compile(r"(?<=\?) [A-Z][^.?]*(?:\.|$)|(?:^|(?<=[.?] ))If [^.]*\.")
 MODES = {"vertex": "VERT", "edge": "EDGE", "face": "FACE"}
 

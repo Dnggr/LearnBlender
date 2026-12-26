@@ -23,7 +23,7 @@ export default function EditorStrip({ bounds, words, hidden = false, children }:
   );
 }
 
-/** The blue ring round what the learner uses in the step. */
+/** The blue ring around what the learner uses in the step. */
 export function Ring({ x, y, width, height }: Box) {
   return <rect x={x} y={y} width={width} height={height} rx="4" fill="none" className="stroke-accent-text" strokeWidth="2" />;
 }

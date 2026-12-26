@@ -111,7 +111,7 @@
     },
     {
       "id": "s9",
-      "text": "Hold Shift and Alt and click the line where the neck meets the chin. Shift keeps the first line. The ring round the neck lies in the shadow of the chin, so nobody sees the cut.\nWrong line? The same click on it takes it away again.",
+      "text": "Hold Shift and Alt and click the line where the neck meets the chin. Shift keeps the first line. The ring around the neck lies in the shadow of the chin, so nobody sees the cut.\nWrong line? The same click on it takes it away again.",
       "key": "Shift + Alt + Left Click",
       "menu": "Select > Select Loops > Edge Loops",
       "model": "body",
@@ -527,14 +527,14 @@
       "label": "Every face has room on the map",
       "name": "Fighter",
       "at_least": 0.35,
-      "hint": "Gloves and boots need a seam all the way round first. Press 2, show only the leather as in Your turn, and mark the lines. Then unwrap everything together. If the whole map is small, Pack Islands makes it larger. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+      "hint": "Gloves and boots need a seam all the way around first. Press 2, show only the leather as in Your turn, and mark the lines. Then unwrap everything together. If the whole map is small, Pack Islands makes it larger. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
     },
     {
       "rule": "uv_stretch",
       "label": "Nothing is stretched much",
       "name": "Fighter",
       "at_most": 2.4,
-      "hint": "A cut is missing there. A glove needs a line all the way round between palm and back of the hand. A boot needs a line from the ankle over the toes and under the sole to the heel. Press 2, show only the leather as in Your turn, and mark it. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+      "hint": "A cut is missing there. A glove needs a line all the way around between palm and back of the hand. A boot needs a line from the ankle over the toes and under the sole to the heel. Press 2, show only the leather as in Your turn, and mark it. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
     },
     {
       "rule": "uv_shared_only_by_twins",
@@ -562,7 +562,7 @@
     }
   ],
   "hints": [
-    "Think of a glove cut from two pieces of leather, one for the palm and one for the back of the hand. One line all the way round does that. A boot can open the same way, into an inner and an outer half.",
+    "Think of a glove cut from two pieces of leather, one for the palm and one for the back of the hand. One line all the way around does that. A boot can open the same way, into an inner and an outer half.",
     "Alt + Click takes the whole line. For the gloves, look from the side: the line runs through the middle. For the boots, look from the front and go close: it is the upright line on the toes. When you unwrap only the gloves, they fill the whole square and lie on the body. So bring everything back with Alt + H before you unwrap or pack.",
     "In UV Editing, press Alt + H over the right half, then 3 and Alt + A. In the Material tab, click Leather and Select. Press Shift + H, then 2, A, the period key on the numpad and Alt + A. Press Numpad 1, put the mouse on the boots and turn the wheel four notches away from you. Shift + Alt + click the upright line on the toes of both boots. Press Numpad 3 and Shift + Alt + click the line down the middle of the glove. Do the same after Ctrl + Numpad 3. Press Ctrl + E and choose Mark Seam. Press Alt + H, A, then U, and choose Unwrap Angle Based. In the left half, choose UV > Pack Islands with Rotate off and Margin 0.01."
   ],

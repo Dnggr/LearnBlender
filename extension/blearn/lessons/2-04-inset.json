@@ -36,7 +36,7 @@
     },
     {
       "id": "s4",
-      "text": "Press Tab for Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
+      "text": "Press Tab for Edit Mode. Two lines run around the board. They were cut for you, and they split the front into three faces.",
       "key": "Tab",
       "model": "board",
       "mode": "edit",
@@ -71,7 +71,7 @@
     },
     {
       "id": "s8",
-      "text": "Each face needs a border of its own, as in the picture. If one border runs round both faces together, press I once more. Then type 0.1 and press Enter. The borders are 0.1 m wide, and the two inner faces stay selected.",
+      "text": "Each face needs a border of its own, as in the picture. If one border runs around both faces together, press I once more. Then type 0.1 and press Enter. The borders are 0.1 m wide, and the two inner faces stay selected.",
       "key": "0.1, Enter",
       "model": "inset",
       "mode": "edit",
@@ -126,7 +126,7 @@
         { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"] },
-        { "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset" },
+        { "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs around both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset" },
         { "text": "Press E, type -0.04 with the minus sign and press Enter.", "keys": ["E", "-0.04", "Enter"], "model": "door", "main": true }
       ],
       "how": "The inset makes the smaller face, and the extrude pushes it in. A minus number moves a face against the way it points, so these go into the board.",
@@ -146,7 +146,7 @@
         { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"] },
-        { "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset" },
+        { "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs around both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset" },
         { "text": "Press E, type -0.04 with the minus sign and press Enter.", "keys": ["E", "-0.04", "Enter"], "model": "door", "main": true }
       ],
       "how": "The extrude builds these narrow faces. They join the border to the panel, so there is no gap. They are as wide as the number you typed.",
@@ -167,7 +167,7 @@
         { "text": "If you are in Object Mode, move the mouse over the model and press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
         { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the large top face on the front, then Shift-click the face below it.", "keys": ["Click", "Shift + Click"], "select": ["panels"] },
-        { "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset", "main": true }
+        { "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs around both faces together, press I once more. Type 0.1 and press Enter.", "keys": ["I", "I if needed", "0.1", "Enter"], "model": "inset", "main": true }
       ],
       "how": "The number you type is the width of the border. It is the same on every side, whatever the shape of the face.",
       "key": "I",
@@ -240,7 +240,7 @@
   ],
   "mistakes": [
     {
-      "problem": "One border runs round both faces together, so your door has one tall panel instead of two.",
+      "problem": "One border runs around both faces together, so your door has one tall panel instead of two.",
       "fix": "If the inset is still running, press I once more. If you have just pressed Enter, click the name Inset Faces at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
     },
     {
@@ -305,7 +305,7 @@
       "label": "Has 3 separate sunken panels",
       "name": "Cupboard",
       "count": 3,
-      "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If there is no border yet, press Ctrl + Z until the front is flat and inset the faces first. If one border runs round all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, press Ctrl + Z once, then press E and type the number with a minus sign."
+      "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If there is no border yet, press Ctrl + Z until the front is flat and inset the faces first. If one border runs around all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, press Ctrl + Z once, then press E and type the number with a minus sign."
     },
     {
       "rule": "panel_depth",
@@ -319,7 +319,7 @@
   "hints": [
     "A cupboard door is the practice door with one more panel. You need two moves for all of it: inset makes the borders, and extrude pushes the faces inside them into the board.",
     "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterward the three inner faces are still selected, ready to be pushed in together.",
-    "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it toward the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
+    "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it toward the middle face. If you see one border around all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
   ],
   "cards": [
     { "q": "Inset Faces hotkey in Edit Mode", "a": "I" },

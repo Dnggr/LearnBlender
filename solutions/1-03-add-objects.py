@@ -686,7 +686,7 @@ def prove_checks(lesson):
     fails(
         "the two posts renamed",
         {
-            BARREL_SHAPE: '"Barrel" has 8 sides round it, needs 12',
+            BARREL_SHAPE: '"Barrel" has 8 sides around it, needs 12',
             CRATE_SHAPE: '"Crate" is not a plain box',
         },
     )
@@ -806,7 +806,7 @@ def prove_checks(lesson):
 
     goods(keep_cube=True)
     fails(
-        "the gray cube still there, round the barrel",
+        "the gray cube still there, around the barrel",
         {BARREL_FREE: '"Barrel" and "Cube" are in the same place or overlap', NOTHING_ELSE: EXTRA.format('"Cube"')},
     )
     delete("Cube")
@@ -817,8 +817,8 @@ def prove_checks(lesson):
     fails("the gray cube moved aside", {NOTHING_ELSE: EXTRA.format('"Cube"')})
 
     for what, settings, detail in (
-        ("barrel with 32 sides", {"vertices": 32}, '"Barrel" has 32 sides round it, needs 12'),
-        ("barrel with 13 sides", {"vertices": 13}, '"Barrel" has 13 sides round it, needs 12'),
+        ("barrel with 32 sides", {"vertices": 32}, '"Barrel" has 32 sides around it, needs 12'),
+        ("barrel with 13 sides", {"vertices": 13}, '"Barrel" has 13 sides around it, needs 12'),
         ("barrel with 0.4 as its width", {"radius": 0.2}, '"Barrel" has a radius of 0.20 m, needs 0.40 m'),
         ("barrel with Depth left at 2", {"depth": 2}, '"Barrel" has a depth of 2.00 m, needs 1.00 m'),
         ("barrel without ends", {"end_fill_type": "NOTHING"}, '"Barrel" is not an even cylinder with two flat ends'),
@@ -838,7 +838,7 @@ def prove_checks(lesson):
     goods(barrel=False)
     add("cube", size=1)
     rename("Barrel")
-    fails("a cube of 1 m named Barrel", {BARREL_SHAPE: '"Barrel" has 4 sides round it, needs 12'})
+    fails("a cube of 1 m named Barrel", {BARREL_SHAPE: '"Barrel" has 4 sides around it, needs 12'})
     goods()
     click("Barrel").scale = (1.5, 1, 1)
     update()
@@ -885,7 +885,7 @@ def prove_checks(lesson):
 
     goods(crate={"location": (0, 0, 0)})
     fails(
-        "the crate left where it appeared, round the barrel",
+        "the crate left where it appeared, around the barrel",
         {
             CRATE_FREE: '"Crate" and "Barrel" are in the same place or overlap',
             BARREL_FREE: '"Barrel" and "Crate" are in the same place or overlap',

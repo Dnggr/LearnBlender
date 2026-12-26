@@ -122,7 +122,7 @@ def big_head(plan=heads.HEAD):
         bpy.ops.transform.resize(value=[wide] * 3)
         bpy.ops.transform.translate(value=(0, back * LARGE, 0))
     bpy.ops.object.mode_set(mode="OBJECT")
-    # The sides of an extrusion have the material of the skin round it.
+    # The sides of an extrusion have the material of the skin around it.
     for face in obj.data.polygons:
         if any(vert >= first_new for vert in face.vertices):
             face.material_index = 2
@@ -260,7 +260,7 @@ def parts():
 
 
 def scale_edges(by):
-    """S as in a window: round the median of the points. Without a window Blender takes the middle of their box."""
+    """S as in a window: around the median of the points. Without a window Blender takes the middle of their box."""
     with facts.in_viewport():
         bpy.ops.transform.resize(value=[by] * 3)
 

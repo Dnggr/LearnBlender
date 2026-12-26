@@ -98,7 +98,7 @@ class OnlySelectedTests(unittest.TestCase):
         self.assertEqual(self.selected(), OK)
 
     def test_it_need_not_be_the_active_one(self):
-        # As after a box select round it.
+        # As after a box select around it.
         click("Box")
         bpy.context.view_layer.objects.active = None
         self.assertEqual(self.selected(), OK)
@@ -216,7 +216,7 @@ class ViewSideTests(unittest.TestCase):
     """The side a view looks from, worked out from made-up rotations. No viewport is needed for these."""
 
     def side(self, x, y, z, **options):
-        """A view that was turned like Blender's own: first round Z, then tilted. (0, 0, 0) looks straight down."""
+        """A view that was turned like Blender's own: first around Z, then tilted. (0, 0, 0) looks straight down."""
         return rules.side_seen(Euler((radians(x), radians(y), radians(z))).to_quaternion(), **options)
 
     def test_the_six_sides(self):

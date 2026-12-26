@@ -695,7 +695,7 @@ export function validateBuild(build) {
   for (const key of ["edgeGroups", "vertexGroups"]) {
     if (build[key] !== undefined && !isObject(build[key])) problems.push(`${key} must be an object of lists`);
   }
-  // Two vertices have an edge when they are next to each other round a face.
+  // Two vertices have an edge when they are next to each other around a face.
   const edgeKey = ([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
   const edges = new Set(faces.filter(Array.isArray).flatMap((face) => face.map((vertex, i) => edgeKey([vertex, face[(i + 1) % face.length]]))));
   for (const [name, group] of namedGroups("edgeGroups")) {
@@ -1081,7 +1081,7 @@ export function validateLessonBuild(lesson, build) {
     let toldMissing = false;
     let selected = select.length > 0;
     (hotspot.make ?? []).forEach((action, index) => {
-      // The names of objects would carry over as groups of faces, or the other way round.
+      // The names of objects would carry over as groups of faces, or the other way around.
       if (objects.length > 0 && selected && [action.mode ?? mode, mode].filter((one) => one === "object").length === 1 && action.select === undefined) {
         problems.push(`${where}make[${index}] changes the mode, so it must give select: what is selected in the new mode`);
       }

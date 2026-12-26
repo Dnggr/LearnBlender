@@ -204,7 +204,7 @@
       "at": [0.9109, 0.6666, 0.5433],
       "models": ["start"],
       "faces": ["origin"],
-      "how": "The game puts this point on the ground, turns the object round it and makes it bigger from there. For things that stand, it belongs in the middle of the underside. For a door it belongs at the hinge, and for a sword in the grip.",
+      "how": "The game puts this point on the ground, turns the object around it and makes it bigger from there. For things that stand, it belongs in the middle of the underside. For a door it belongs at the hinge, and for a sword in the grip.",
       "menu": "Object > Set Origin",
       "step": "s6",
       "make": [
@@ -369,7 +369,7 @@
   "cards": [
     {
       "q": "What does Unity do with the origin of an object?",
-      "a": "It puts that point where the object is, and turns and scales the object round it"
+      "a": "It puts that point where the object is, and turns and scales the object around it"
     },
     {
       "q": "Where does the origin of a thing that stands belong?",

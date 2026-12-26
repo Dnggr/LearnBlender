@@ -113,7 +113,7 @@
     },
     {
       "id": "s3",
-      "text": "Two rings are left: round the floor of the bowl and round the underside. Alt + Click does not go round them, because three faces meet in their corners. So press 3 for face select. Click the three faces of the floor, with Shift held.",
+      "text": "Two rings are left: around the floor of the bowl and around the underside. Alt + Click does not go around them, because three faces meet in their corners. So press 3 for face select. Click the three faces of the floor, with Shift held.",
       "key": "3, Shift + Click",
       "model": "cut",
       "mode": "edit",
@@ -126,7 +126,7 @@
     },
     {
       "id": "s3b",
-      "text": "Choose Select > Select Loops > Boundary of Selected at the top of the right half. Now only the edges round the floor are selected. Blender is in edge select again.",
+      "text": "Choose Select > Select Loops > Boundary of Selected at the top of the right half. Now only the edges around the floor are selected. Blender is in edge select again.",
       "menu": "Select > Select Loops > Boundary of Selected",
       "model": "cut",
       "mode": "edit",
@@ -1072,7 +1072,7 @@
       "rule": "uv_stretch",
       "label": "Nothing on the brazier is stretched",
       "name": "Brazier",
-      "hint": "A cut is missing. There must be a seam where the foot ends, where the stem ends, at both edges of the rim and round the floor of the bowl, and one upright line through all of them. Was the brazier scaled? In Object Mode, press Ctrl + A and choose Scale. Then select everything in Edit Mode and unwrap again."
+      "hint": "A cut is missing. There must be a seam where the foot ends, where the stem ends, at both edges of the rim and around the floor of the bowl, and one upright line through all of them. Was the brazier scaled? In Object Mode, press Ctrl + A and choose Scale. Then select everything in Edit Mode and unwrap again."
     },
     {
       "rule": "uv_no_overlap",
@@ -1192,7 +1192,7 @@
       "a": "A ring wherever the shape changes direction, and one upright line through all of them"
     },
     {
-      "q": "Alt + Click does not go round a surface. How do you select its edge?",
+      "q": "Alt + Click does not go around a surface. How do you select its edge?",
       "a": "Select its faces, then Select > Select Loops > Boundary of Selected"
     },
     {

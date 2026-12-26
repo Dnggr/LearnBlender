@@ -334,7 +334,7 @@ def prove_checks(lesson):
         answer(heavy=slowed(acting.HEAVY_BLOW, 1.5), marks=(("Attack", 12), ("Heavy", 24)))
         good("a slower Heavy, with its hit at 24")
         answer(heavy=slowed(OWN_BLOW, 1.8), blow=acting.HEAVY_BLOW, marks=(("Attack", 16), ("Heavy", 21)))
-        good("the two attacks the other way round")
+        good("the two attacks the other way around")
         answer(lambda: setattr(bpy.context.scene.render, "fps", 30))
         good("30 frames in a second")
         answer(marks=(("Attack", 13), ("Heavy", 17)))

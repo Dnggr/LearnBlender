@@ -292,7 +292,7 @@ class Layout:
                 self._node_input(put, panel)
 
     def template_list(self, kind, _id, owner, *_place, **_rest):
-        """The slots of an object, as `MATERIAL_UL_matslots` draws each and interface_template_list.cc the list round them.
+        """The slots of an object, as `MATERIAL_UL_matslots` draws each and interface_template_list.cc the list around them.
 
         The icon before a name is a small render of the material on a ball (`icon_from_rnaptr` in interface_icons.cc). The page
         gives it the Base Color, and an empty slot the plain icon.

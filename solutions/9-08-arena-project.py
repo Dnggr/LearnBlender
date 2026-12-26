@@ -125,7 +125,7 @@ def _light_ground():
 
 
 def _rope_tube(points: list, radius: float) -> list:
-    """Three corners round each point of a line that runs along X."""
+    """Three corners around each point of a line that runs along X."""
     return [(round(x, 2), round(y + radius * math.sin(turn), 2), round(z + radius * math.cos(turn), 2)) for x, y, z in points for turn in (0, 2.1, 4.2)]
 
 
@@ -174,7 +174,7 @@ def last_of(stage: str) -> str:
     return arena.placed_last()
 
 
-# What is selected on the page. All else is drawn, and never gets a line round it.
+# What is selected on the page. All else is drawn, and never gets a line around it.
 def selected_at_the_ends() -> list:
     return list(dict.fromkeys(last_of(stage) for stage in arena.LAYOUT))
 
@@ -356,7 +356,7 @@ def yard():
 
 
 def fort():
-    """The fight is on a hill of 2 m. A slope at the front leads up, and walls stand round the edge of the top."""
+    """The fight is on a hill of 2 m. A slope at the front leads up, and walls stand around the edge of the top."""
 
     def height(x, y):
         top = _soft((9.4 - max(abs(x), abs(y))) / 2)

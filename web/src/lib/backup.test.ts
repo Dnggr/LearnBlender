@@ -52,7 +52,7 @@ describe("a backup", () => {
     saveDeck({ "2-03-extrude:0": forgotten }, to);
     restoreBackup(makeBackup(LATE, from), to);
     expect(loadDeck(to)["2-03-extrude:0"]).toEqual(forgotten);
-    // and the other way round: a file from after that brings the short gap
+    // and the other way around: a file from after that brings the short gap
     restoreBackup(makeBackup(LATE, to), from);
     expect(loadDeck(from)["2-03-extrude:0"]).toEqual(forgotten);
   });

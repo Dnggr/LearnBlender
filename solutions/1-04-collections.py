@@ -55,7 +55,7 @@ BARRELS = [f"{colour} Barrel" for colour in COLOURS]
 GROUPS = {name.lower().replace(" ", "_"): name for name in GOODS}
 
 SIZE = 1.0
-FRAME, SUNK = 0.1, 0.04  # the frame round each side of a crate, and how deep the boards lie in it
+FRAME, SUNK = 0.1, 0.04  # the frame around each side of a crate, and how deep the boards lie in it
 ROUND = ((-1, -1), (1, -1), (1, 1), (-1, 1))  # the corners of a crate, counterclockwise from above
 SIDES, RADIUS, HEIGHT = 12, 0.4, 1.0  # the barrel of lesson 1-03
 

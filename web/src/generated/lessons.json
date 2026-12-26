@@ -8,7 +8,7 @@
     "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. In a game, a prop such as a crate or a barrel is seen from every side, and you can only fix the side that you have looked at.",
     "goal": {
       "model": "yard",
-      "caption": "A small house with four boxes round it. Its front, its right side and its top look different, so you can always tell from where you are looking."
+      "caption": "A small house with four boxes around it. Its front, its right side and its top look different, so you can always tell from where you are looking."
     },
     "steps": [
       {
@@ -112,7 +112,7 @@
       },
       {
         "id": "s10",
-        "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The camera and the light stay. No orange line? Click the cube first.",
+        "text": "The orange line around the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The camera and the light stay. No orange line? Click the cube first.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "empty",
@@ -151,7 +151,7 @@
       },
       {
         "id": "s13",
-        "text": "At the top right of the viewport is a circle with colored balls, the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house, and the house stays where it is. This is called orbiting. Go on until you see the back.",
+        "text": "At the top right of the viewport is a circle with colored balls, the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns around the house, and the house stays where it is. This is called orbiting. Go on until you see the back.",
         "key": "Drag",
         "model": "yard",
         "mode": "object",
@@ -334,7 +334,7 @@
       },
       {
         "id": "s24",
-        "text": "Now orbit. The view turns round the box, and no longer round the house. So Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit.",
+        "text": "Now orbit. The view turns around the box, and no longer around the house. So Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit.",
         "key": "Middle Mouse",
         "model": "yard",
         "mode": "object",
@@ -695,7 +695,7 @@
       },
       {
         "id": "house",
-        "label": "Orbit round the house",
+        "label": "Orbit around the house",
         "at": [
           0,
           -0.525,
@@ -760,7 +760,7 @@
         ],
         "make": [
           {
-            "text": "Drag the navigation gizmo, or hold the middle mouse button and move the mouse to the side. The view turns round the house.",
+            "text": "Drag the navigation gizmo, or hold the middle mouse button and move the mouse to the side. The view turns around the house.",
             "keys": [
               "Middle Mouse"
             ],
@@ -769,7 +769,7 @@
             "main": true
           }
         ],
-        "how": "Orbiting moves your eye round one point and keeps looking at it. The house does not move. That point is the middle of what you framed last.",
+        "how": "Orbiting moves your eye around one point and keeps looking at it. The house does not move. That point is the middle of what you framed last.",
         "key": "Middle Mouse",
         "step": "s14"
       },
@@ -919,8 +919,8 @@
         "fix": "Click View, then Frame All, or press Home with the mouse over the viewport. Everything in the scene comes back into the view. Then click the house and choose View > Frame Selected to get close to it."
       },
       {
-        "problem": "Zooming gets slower and slower and then stops, or the view orbits round a point far from your object.",
-        "fix": "The view has reached the point that it turns round, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the period key. The object is now the middle of the view, and zooming works again."
+        "problem": "Zooming gets slower and slower and then stops, or the view orbits around a point far from your object.",
+        "fix": "The view has reached the point that it turns around, and it can't go past that point. Click the object you want to see and choose View > Frame Selected. With a numpad, press the period key. The object is now the middle of the view, and zooming works again."
       },
       {
         "problem": "A key does nothing.",
@@ -951,7 +951,7 @@
         "fix": "The view is orthographic. Click View, then Perspective/Orthographic to switch back. Numpad 5 does the same."
       },
       {
-        "problem": "Everything has an orange line, or the line is round the wrong object.",
+        "problem": "Everything has an orange line, or the line is around the wrong object.",
         "fix": "Click the one object you want. A click selects it and lets go of all the others. Click an empty place to select nothing."
       },
       {
@@ -1069,7 +1069,7 @@
         "a": "The large area with the grid, where you see and change your models"
       },
       {
-        "q": "Orbit: turn the view round your model",
+        "q": "Orbit: turn the view around your model",
         "a": "Hold the middle mouse button and move the mouse, or drag the navigation gizmo at the top right"
       },
       {
@@ -1097,7 +1097,7 @@
         "a": "Home (View > Frame All)"
       },
       {
-        "q": "What does the orange line round an object mean?",
+        "q": "What does the orange line around an object mean?",
         "a": "The object is selected. What you do next happens to it."
       },
       {
@@ -1945,7 +1945,7 @@
             "main": true
           }
         ],
-        "how": "R rotates, and Z is the line it turns around: straight up through the crate. That is why the crate stays flat. The number is in degrees. 90 is a quarter turn and 360 is all the way round.",
+        "how": "R rotates, and Z is the line it turns around: straight up through the crate. That is why the crate stays flat. The number is in degrees. 90 is a quarter turn and 360 is all the way around.",
         "key": "R",
         "menu": "Object > Transform > Rotate",
         "step": "s13"
@@ -2556,7 +2556,7 @@
       },
       {
         "id": "s12",
-        "text": "You don't need the cube any more. Click it in the viewport. The orange outline is round the cube now, and no longer round the copy. Always look at the outline before you delete, because everything that is selected goes.",
+        "text": "You don't need the cube any more. Click it in the viewport. The orange outline is around the cube now, and no longer around the copy. Always look at the outline before you delete, because everything that is selected goes.",
         "key": "Left Click",
         "model": "pair",
         "mode": "object",
@@ -3612,7 +3612,7 @@
       },
       {
         "problem": "You deleted the wrong object.",
-        "fix": "Press Ctrl + Z with the mouse over the 3D viewport until the object is back. Then click the object that you want to delete, and check that the orange outline is round it."
+        "fix": "Press Ctrl + Z with the mouse over the 3D viewport until the object is back. Then click the object that you want to delete, and check that the orange outline is around it."
       },
       {
         "problem": "Blender put .001 behind the name you typed.",
@@ -10104,7 +10104,7 @@
     "order": 2,
     "title": "Select loops and linked parts",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/loops.html",
-    "why": "A real model has hundreds of points, and half of them are on the side you can't see. Clicking them one by one is slow, and you always miss a few. A loop is a whole band round a shape, and one click selects all of it, the back included. In a game, this is how you shape pillars, barrels, bottles, arms and legs: select a ring, then scale or move it.",
+    "why": "A real model has hundreds of points, and half of them are on the side you can't see. Clicking them one by one is slow, and you always miss a few. A loop is a whole band around a shape, and one click selects all of it, the back included. In a game, this is how you shape pillars, barrels, bottles, arms and legs: select a ring, then scale or move it.",
     "goal": {
       "model": "urn",
       "caption": "A tall urn with a lid, shaped from a plain round post by selecting loops and scaling them."
@@ -10136,7 +10136,7 @@
       },
       {
         "id": "s4",
-        "text": "Press Tab for Edit Mode. A new file starts in vertex select, so every corner shows as a dot. Four lines run round the post, between the bottom and the top. No dots? Press 1 on the number row.",
+        "text": "Press Tab for Edit Mode. A new file starts in vertex select, so every corner shows as a dot. Four lines run around the post, between the bottom and the top. No dots? Press 1 on the number row.",
         "key": "Tab",
         "model": "post",
         "mode": "edit",
@@ -10330,7 +10330,7 @@
           "neck",
           "post_ends"
         ],
-        "how": "This is the starter post, 2 m tall and 1 m wide, with 12 flat sides. Four lines run round it. They were made for you, and you will cut your own in the loop cut lesson. The lines split the side into five rings of faces. Each line is an edge loop, and each ring is a face loop.",
+        "how": "This is the starter post, 2 m tall and 1 m wide, with 12 flat sides. Four lines run around it. They were made for you, and you will cut your own in the loop cut lesson. The lines split the side into five rings of faces. Each line is an edge loop, and each ring is a face loop.",
         "step": "s2"
       },
       {
@@ -10497,7 +10497,7 @@
             "together": true
           }
         ],
-        "how": "An edge loop is a chain of edges that runs on from one edge to the next, here right round the post. Alt + Click takes the edge nearest the mouse and selects the whole chain it belongs to. So click on the line itself, halfway between two upright lines. Shift + Alt + Click adds another loop, or takes away one that is already selected.",
+        "how": "An edge loop is a chain of edges that runs on from one edge to the next, here right around the post. Alt + Click takes the edge nearest the mouse and selects the whole chain it belongs to. So click on the line itself, halfway between two upright lines. Shift + Alt + Click adds another loop, or takes away one that is already selected.",
         "key": "Alt + Left Click",
         "step": "s7"
       },
@@ -10556,7 +10556,7 @@
             "main": true
           }
         ],
-        "how": "In face select, Alt + Click selects a ring of faces. The ring runs across the edge nearest the mouse. So for a ring round the post you click an upright line, about halfway up the ring. Click a flat line instead and you get a strip from the floor to the top.",
+        "how": "In face select, Alt + Click selects a ring of faces. The ring runs across the edge nearest the mouse. So for a ring around the post you click an upright line, about halfway up the ring. Click a flat line instead and you get a strip from the floor to the top.",
         "key": "Alt + Left Click",
         "step": "s11"
       },
@@ -10863,7 +10863,7 @@
     ],
     "mistakes": [
       {
-        "problem": "The wrong loop is highlighted: a line or a strip from the floor to the top, not one that runs round the post.",
+        "problem": "The wrong loop is highlighted: a line or a strip from the floor to the top, not one that runs around the post.",
         "fix": "Blender goes by the edge nearest the mouse. In edge select the loop runs along that edge, so click on the flat line itself, halfway between two upright lines. In face select the ring runs across that edge, so click on an upright line, about halfway up the ring. Hold Alt and click again. The new loop replaces the wrong one."
       },
       {
@@ -10911,7 +10911,7 @@
         "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
       }
     ],
-    "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. The new file has closed the sidebar, so press N again. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
+    "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. The new file has closed the sidebar, so press N again. Load a fresh starter post.\n- Select the middle ring of faces, all the way around, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
     "exerciseModel": "pillar",
     "starter": "starter.blend",
     "checks": [
@@ -10934,12 +10934,12 @@
         "count": 1,
         "at_most": 0.75,
         "ends_widest": true,
-        "hint": "If the ring is only a little narrower, select all of it again and scale it in further. If not, start the shape again. Is the selection still following the mouse? Then press Esc first. Press Ctrl + Z until the post is straight again. In Edit Mode, press 3 for face select. Pick the middle ring, not the one under the cap. Hold Alt and click one of its upright lines, about halfway up the ring. The whole ring must be highlighted, all the way round, and nothing else. Press S, then Shift + Z, type 0.5 and press Enter. A number above 1 makes the ring wider, and 0 squeezes it shut. Ctrl + Z can also take back the name, so look at it again before you check."
+        "hint": "If the ring is only a little narrower, select all of it again and scale it in further. If not, start the shape again. Is the selection still following the mouse? Then press Esc first. Press Ctrl + Z until the post is straight again. In Edit Mode, press 3 for face select. Pick the middle ring, not the one under the cap. Hold Alt and click one of its upright lines, about halfway up the ring. The whole ring must be highlighted, all the way around, and nothing else. Press S, then Shift + Z, type 0.5 and press Enter. A number above 1 makes the ring wider, and 0 squeezes it shut. Ctrl + Z can also take back the name, so look at it again before you check."
       }
     ],
     "hints": [
       "The middle of the post is one ring of 12 faces, and half of them are at the back. You don't have to click them one by one. One click with Alt held selects the whole ring.",
-      "Work in Edit Mode with face select on. Alt + Click selects the ring that runs across the edge nearest the mouse. For a ring round the post, that is an upright line, so click one about halfway up the middle ring. Then S changes its size, and a number below 1 makes it narrower.",
+      "Work in Edit Mode with face select on. Alt + Click selects the ring that runs across the edge nearest the mouse. For a ring around the post, that is an upright line, so click one about halfway up the middle ring. Then S changes its size, and a number below 1 makes it narrower.",
       "Move the mouse over the post. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Hold Alt and click an upright line of the middle ring, about halfway up the ring. Press S, then Shift + Z, type 0.5 and press Enter. Press Tab, then press F2 and name it Pillar."
     ],
     "cards": [
@@ -10952,7 +10952,7 @@
         "a": "Shift + Alt + Left Click. On a loop that is already selected, it takes the loop away."
       },
       {
-        "q": "In face select, which line do you Alt-click to get a ring round a post?",
+        "q": "In face select, which line do you Alt-click to get a ring around a post?",
         "a": "An upright one. The ring runs across the edge nearest the mouse."
       },
       {
@@ -11887,7 +11887,7 @@
       },
       {
         "id": "s4",
-        "text": "Press Tab for Edit Mode. Two lines run round the board. They were cut for you, and they split the front into three faces.",
+        "text": "Press Tab for Edit Mode. Two lines run around the board. They were cut for you, and they split the front into three faces.",
         "key": "Tab",
         "model": "board",
         "mode": "edit",
@@ -11926,7 +11926,7 @@
       },
       {
         "id": "s8",
-        "text": "Each face needs a border of its own, as in the picture. If one border runs round both faces together, press I once more. Then type 0.1 and press Enter. The borders are 0.1 m wide, and the two inner faces stay selected.",
+        "text": "Each face needs a border of its own, as in the picture. If one border runs around both faces together, press I once more. Then type 0.1 and press Enter. The borders are 0.1 m wide, and the two inner faces stay selected.",
         "key": "0.1, Enter",
         "model": "inset",
         "mode": "edit",
@@ -12103,7 +12103,7 @@
             ]
           },
           {
-            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs around both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
               "I if needed",
@@ -12288,7 +12288,7 @@
             ]
           },
           {
-            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs around both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
               "I if needed",
@@ -12468,7 +12468,7 @@
             ]
           },
           {
-            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs round both faces together, press I once more. Type 0.1 and press Enter.",
+            "text": "Put the mouse near the outer edge of the board and press I. Move it toward the middle of the selected faces until a border appears. If one border runs around both faces together, press I once more. Type 0.1 and press Enter.",
             "keys": [
               "I",
               "I if needed",
@@ -12901,7 +12901,7 @@
     ],
     "mistakes": [
       {
-        "problem": "One border runs round both faces together, so your door has one tall panel instead of two.",
+        "problem": "One border runs around both faces together, so your door has one tall panel instead of two.",
         "fix": "If the inset is still running, press I once more. If you have just pressed Enter, click the name Inset Faces at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
       },
       {
@@ -12966,7 +12966,7 @@
         "label": "Has 3 separate sunken panels",
         "name": "Cupboard",
         "count": 3,
-        "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If there is no border yet, press Ctrl + Z until the front is flat and inset the faces first. If one border runs round all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, press Ctrl + Z once, then press E and type the number with a minus sign."
+        "hint": "Each of the three faces on the front needs its own border, and the face inside it must go into the board. If there is no border yet, press Ctrl + Z until the front is flat and inset the faces first. If one border runs around all three, press Ctrl + Z until it is gone, then press I a second time during the inset. If the panels stick out, press Ctrl + Z once, then press E and type the number with a minus sign."
       },
       {
         "rule": "panel_depth",
@@ -12980,7 +12980,7 @@
     "hints": [
       "A cupboard door is the practice door with one more panel. You need two moves for all of it: inset makes the borders, and extrude pushes the faces inside them into the board.",
       "Work in Edit Mode with face select on, and select all three faces on the front before you start. They touch each other, so the inset must give each face its own border. Afterward the three inner faces are still selected, ready to be pushed in together.",
-      "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it toward the middle face. If you see one border round all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
+      "Move the mouse over the board. Press the period key on the numpad (View > Frame Selected). Press Tab, then 3. Click one face on the front and Shift-click the other two. Put the mouse near the outer edge of the board, press I and move it toward the middle face. If you see one border around all three, press I again. Type 0.1 and press Enter. Press E, type -0.06 and press Enter. Press Tab, then press F2 and name it Cupboard."
     ],
     "cards": [
       {
@@ -13015,7 +13015,7 @@
     "order": 5,
     "title": "Loop cut: a bookshelf",
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/loopcut_slide.html",
-    "why": "A loop cut adds new lines all the way round a mesh, so you get more faces to work with exactly where you want them. In a game, bookshelves, castle walls and the bending parts of a character all need extra lines like these.",
+    "why": "A loop cut adds new lines all the way around a mesh, so you get more faces to work with exactly where you want them. In a game, bookshelves, castle walls and the bending parts of a character all need extra lines like these.",
     "goal": {
       "model": "bookshelf",
       "caption": "A low bookshelf with three evenly spaced shelves, cut and pulled out of one plain board."
@@ -13448,7 +13448,7 @@
             ]
           }
         ],
-        "how": "Each line runs all the way round the board, over the front, the sides and the back. That is why it is called a loop. Eight lines make nine strips, always one strip more than the number of cuts. In Blender the lines appear evenly spaced at once. The animation only spreads them out to show where the strips come from.",
+        "how": "Each line runs all the way around the board, over the front, the sides and the back. That is why it is called a loop. Eight lines make nine strips, always one strip more than the number of cuts. In Blender the lines appear evenly spaced at once. The animation only spreads them out to show where the strips come from.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "step": "s7"
@@ -13951,7 +13951,7 @@
           "back",
           "back_rims"
         ],
-        "how": "This is what is left of the starter board. Extruding only moves the strips you selected, so the board stays where it was and holds the shelves together. The cut lines still run round it, and they don't change its shape.",
+        "how": "This is what is left of the starter board. Extruding only moves the strips you selected, so the board stays where it was and holds the shelves together. The cut lines still run around it, and they don't change its shape.",
         "step": "s11"
       }
     ],
@@ -13977,7 +13977,7 @@
         "fix": "Press 3 on the number row and click the strip again. A loop cut takes Blender out of face select, so press 3 after each one. If the lines jump when you press 3, the slide was still running. Right-click to end it, then press 3 again."
       },
       {
-        "problem": "The yellow line stops partway instead of running all the way round the mesh.",
+        "problem": "The yellow line stops partway instead of running all the way around the mesh.",
         "fix": "A loop cut only runs through faces with four sides. It stops at a triangle and at a face with more than four sides, such as the round end of a cylinder. Press Esc, because you can't turn the view while the line is yellow. Then turn the view and look for the face where the line ended. The starter board has only four-sided faces, so load a fresh one if yours stops."
       },
       {
@@ -14082,7 +14082,7 @@
     "why": "A bevel cuts a sharp edge away and puts a narrow face or a rounding in its place. No real object has perfectly sharp edges, so a beveled edge catches the light the way a real one does, while a sharp edge makes a game model look fake.",
     "goal": {
       "model": "seat",
-      "caption": "A stone seat with a round edge all the way round its top, beveled out of a plain block."
+      "caption": "A stone seat with a round edge all the way around its top, beveled out of a plain block."
     },
     "steps": [
       {
@@ -14174,7 +14174,7 @@
       },
       {
         "id": "s10",
-        "text": "Hold Shift and click the other three edges round the top, one after another. The top face is selected along with them, because all its edges are. A wrong edge? Press Ctrl + Z and go on.",
+        "text": "Hold Shift and click the other three edges around the top, one after another. The top face is selected along with them, because all its edges are. A wrong edge? Press Ctrl + Z and go on.",
         "key": "Shift + Left Click",
         "model": "stone",
         "mode": "edit",
@@ -14185,7 +14185,7 @@
       },
       {
         "id": "s11",
-        "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips. No face has five corners this time, because the bevel runs all the way round the top.",
+        "text": "Press Ctrl + B again and type 0.05, but don't press Enter yet. All four edges turn into flat strips. No face has five corners this time, because the bevel runs all the way around the top.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "model": "chamfer",
@@ -14488,7 +14488,7 @@
         "faces": [
           "ends"
         ],
-        "how": "Before the bevel this end had four corners. The bevel cut one off, so now it has five. Many tools stop at a face with more than four sides, as the loop cut does. A bevel that stops at a corner of the model always leaves one. A bevel that runs all the way round, like the one you make next, does not.",
+        "how": "Before the bevel this end had four corners. The bevel cut one off, so now it has five. Many tools stop at a face with more than four sides, as the loop cut does. A bevel that stops at a corner of the model always leaves one. A bevel that runs all the way around, like the one you make next, does not.",
         "step": "s8"
       },
       {
@@ -14655,7 +14655,7 @@
             ]
           }
         ],
-        "how": "The mouse wheel split each flat strip into three narrow faces that bend round the edge. More segments make the edge rounder, but every segment adds faces all the way round the model. Use as few as look round enough from where the player stands.",
+        "how": "The mouse wheel split each flat strip into three narrow faces that bend around the edge. More segments make the edge rounder, but every segment adds faces all the way around the model. Use as few as look round enough from where the player stands.",
         "key": "Mouse Wheel",
         "step": "s12"
       },
@@ -14954,7 +14954,7 @@
       },
       {
         "q": "What does a bevel leave when it stops at a corner?",
-        "a": "A face with five corners. Bevel edges that go all the way round, or all edges at once."
+        "a": "A face with five corners. Bevel edges that go all the way around, or all edges at once."
       },
       {
         "q": "Which key selects everything in Edit Mode?",
@@ -15340,7 +15340,7 @@
       },
       {
         "id": "s12",
-        "text": "Near the top of your half, a line runs round it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle.",
+        "text": "Near the top of your half, a line runs around it. The part above that line is a narrow band. Click the right end of the band, the small face that looks away from the middle.",
         "key": "Left Click",
         "model": "mirrored",
         "mode": "edit",
@@ -15430,7 +15430,7 @@
       },
       {
         "id": "s17",
-        "text": "Press 2 on the number row for edge select. All four edges round the top face are selected now. You need only one of them.",
+        "text": "Press 2 on the number row for edge select. All four edges around the top face are selected now. You need only one of them.",
         "key": "2",
         "model": "blade",
         "mode": "edit",
@@ -17824,7 +17824,7 @@
       },
       {
         "id": "s8",
-        "text": "Press Tab for Edit Mode. Black lines appear round the pebble, with a dot on each of the eight corners. This is your block, and it is all you can select and move. It is called the cage. The pebble inside it is what the modifier makes.",
+        "text": "Press Tab for Edit Mode. Black lines appear around the pebble, with a dot on each of the eight corners. This is your block, and it is all you can select and move. It is called the cage. The pebble inside it is what the modifier makes.",
         "key": "Tab",
         "model": "smooth",
         "mode": "edit",
@@ -17833,7 +17833,7 @@
       },
       {
         "id": "s9",
-        "text": "A log needs flat ends, so you have to hold them. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line runs round the middle of the block. Does it run along the block? Move the mouse closer to a long edge.",
+        "text": "A log needs flat ends, so you have to hold them. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line runs around the middle of the block. Does it run along the block? Move the mouse closer to a long edge.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "smooth",
@@ -18335,8 +18335,8 @@
         "fix": "A finished picture would be rougher than what you see while you work. Press Ctrl + 2 with the mouse over the model to go back to 2. If you really want 3, click the middle of the number beside Render, type 3 and press Enter, so that both are the same."
       },
       {
-        "problem": "The yellow line of Ctrl + R runs along the block, from end to end, and not round it.",
-        "fix": "A loop cut runs across the edge under the mouse. Nothing is cut yet, so move the mouse over one of the long edges until the yellow line runs round the block, and then click. If you already clicked, press Ctrl + Z until the line is gone and start the cut again."
+        "problem": "The yellow line of Ctrl + R runs along the block, from end to end, and not around it.",
+        "fix": "A loop cut runs across the edge under the mouse. Nothing is cut yet, so move the mouse over one of the long edges until the yellow line runs around the block, and then click. If you already clicked, press Ctrl + Z until the line is gone and start the cut again."
       },
       {
         "problem": "You clicked the right mouse button while the new line was sliding, and it jumped back to the middle.",
@@ -18359,7 +18359,7 @@
         "fix": "The small faces have become your mesh. Press Ctrl + Z until the Subdivision panel is back and the mesh is simple again. If that is too far back, delete the object and load a fresh starter block."
       }
     ],
-    "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
+    "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. The new file has closed the sidebar, so press N again. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way around.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
     "exerciseModel": "stone",
     "starter": "starter.blend",
     "checks": [
@@ -18399,7 +18399,7 @@
         "label": "Top and underside are flat, each with a tight edge",
         "name": "Stone",
         "axis": "Z",
-        "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level round the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. Close means at most a sixth of the height of the block. A line you made before that is too far from the edge can stay. Press Tab when you are done."
+        "hint": "If the check for the modifier fails, fix that first. Then press Tab to enter Edit Mode. Put the mouse over one of the four short upright edges at the corners and press Ctrl + R, so that the yellow line lies level around the block. Click once, move the mouse up until the line is close to the top, and click again. Make a second cut the same way and move it down, close to the underside. Close means at most a sixth of the height of the block. A line you made before that is too far from the edge can stay. Press Tab when you are done."
       },
       {
         "rule": "round_sides",
@@ -18410,7 +18410,7 @@
       }
     ],
     "hints": [
-      "The modifier rounds every edge that nothing holds. The stone needs tight edges round its top and round its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.",
+      "The modifier rounds every edge that nothing holds. The stone needs tight edges around its top and around its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.",
       "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside. The strip that is left there must be narrow: at most a sixth of the height of the block.",
       "Move the mouse over the block. Press the period key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."
     ],
@@ -18441,7 +18441,7 @@
       },
       {
         "q": "What is the cage?",
-        "a": "Your own mesh, shown as lines round the smooth surface in Edit Mode"
+        "a": "Your own mesh, shown as lines around the smooth surface in Edit Mode"
       },
       {
         "q": "What is a support loop?",
@@ -19602,7 +19602,7 @@
         "faces": [
           "under"
         ],
-        "how": "The underside has six corners round it as well. But it was already cut into two faces with four corners each, so Faces by Sides did not find it. Drag the picture to look at the stand from below.",
+        "how": "The underside has six corners around it as well. But it was already cut into two faces with four corners each, so Faces by Sides did not find it. Drag the picture to look at the stand from below.",
         "step": "s22"
       }
     ],
@@ -20087,7 +20087,7 @@
       },
       {
         "id": "s11",
-        "text": "Soften two edges. In edge select, select the edge loop round the top of the foot and add the one round the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
+        "text": "Soften two edges. In edge select, select the edge loop around the top of the foot and add the one around the outside of the rim. Bevel both by 0.02. Stuck? Lesson 2-02 for the loops and lesson 2-06, bevel.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "model": "bevelled",
@@ -20952,7 +20952,7 @@
             "main": true
           }
         ],
-        "how": "A narrow bevel catches the light, so the edge looks like heavy iron and not like paper. Both loops run all the way round, so the bevel leaves no face with five corners.",
+        "how": "A narrow bevel catches the light, so the edge looks like heavy iron and not like paper. Both loops run all the way around, so the bevel leaves no face with five corners.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "step": "s11"
@@ -21100,12 +21100,12 @@
         "fix": "The floor is too low or too wide. Press 3, click the floor, and scale it with S or move it up with G, then Z."
       },
       {
-        "problem": "The loop cut runs up and down the stem, not round it.",
+        "problem": "The loop cut runs up and down the stem, not around it.",
         "fix": "The mouse was over an edge that lies flat. Press Esc before you click. Then put the mouse over an upright edge of the stem and press Ctrl + R again."
       },
       {
         "problem": "The bevel changed only one short edge.",
-        "fix": "You clicked without Alt, so only one edge was selected. Press Ctrl + Z until the bevel is gone. Hold Alt and click the edge, so that the whole loop round the brazier is selected."
+        "fix": "You clicked without Alt, so only one edge was selected. Press Ctrl + Z until the bevel is gone. Hold Alt and click the edge, so that the whole loop around the brazier is selected."
       },
       {
         "problem": "The brazier looks round and smooth now, but the checker counts far too many faces.",
@@ -21384,7 +21384,7 @@
       },
       {
         "id": "s3",
-        "text": "In Blender, both models are selected now. Move the mouse back over the models and click the brazier. The outline round the crate goes away, and only the brazier has one, as in the picture here. A new material goes on the model you clicked last, so this click matters.",
+        "text": "In Blender, both models are selected now. Move the mouse back over the models and click the brazier. The outline around the crate goes away, and only the brazier has one, as in the picture here. A new material goes on the model you clicked last, so this click matters.",
         "key": "Left Click",
         "model": "bare",
         "mode": "object"
@@ -25918,7 +25918,7 @@
       },
       {
         "id": "s6",
-        "text": "In the Properties editor on the right, click the Material icon. The list at the top has one row, called Wood. A row in this list is a material slot. The crate has two raised bands round it, but they are brown too, because every face uses this one slot.",
+        "text": "In the Properties editor on the right, click the Material icon. The list at the top has one row, called Wood. A row in this list is a material slot. The crate has two raised bands around it, but they are brown too, because every face uses this one slot.",
         "menu": "Properties editor > Material tab",
         "model": "wooden",
         "mode": "object",
@@ -26231,7 +26231,7 @@
       },
       {
         "id": "s15",
-        "text": "Find the lower band. At a corner of the crate, a short upright line crosses the band. Hold Alt and click the middle of that line. The four wide faces of the band are highlighted, all the way round the crate.",
+        "text": "Find the lower band. At a corner of the crate, a short upright line crosses the band. Hold Alt and click the middle of that line. The four wide faces of the band are highlighted, all the way around the crate.",
         "key": "Alt + Click",
         "model": "wooden",
         "mode": "edit",
@@ -26365,7 +26365,7 @@
       },
       {
         "id": "s20",
-        "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands round a wooden crate. The iron looks darker than the gray you chose, because metal mirrors what is around it.",
+        "text": "Move the mouse over the viewport and press Alt + A. Nothing is highlighted now, and you see the result: two iron bands around a wooden crate. The iron looks darker than the gray you chose, because metal mirrors what is around it.",
         "key": "Alt + A",
         "model": "banded",
         "mode": "edit",
@@ -27538,7 +27538,7 @@
       },
       {
         "problem": "Part of the wood beside the bands turned to iron too.",
-        "fix": "The selection grew twice. Press Alt + A. Pick the wide faces of both bands again. Press Ctrl and the plus key on the numpad once, and look. Then press Ctrl + I to turn the selection round, click the row Wood and press Assign."
+        "fix": "The selection grew twice. Press Alt + A. Pick the wide faces of both bands again. Press Ctrl and the plus key on the numpad once, and look. Then press Ctrl + I to turn the selection around, click the row Wood and press Assign."
       },
       {
         "problem": "The thin edges of the bands are still wood.",
@@ -28376,7 +28376,7 @@
       },
       {
         "id": "s3",
-        "text": "Both models are selected now. Move the mouse back over them and click the crate. The outline round the barrel goes away. The next steps must change only the crate.",
+        "text": "Both models are selected now. Move the mouse back over them and click the crate. The outline around the barrel goes away. The next steps must change only the crate.",
         "key": "Left Click",
         "model": "crate",
         "mode": "object"
@@ -28680,7 +28680,7 @@
       },
       {
         "id": "s23",
-        "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island, so that both have more room. An island comes loose only when seams run all the way round it.",
+        "text": "Press U and choose Unwrap Angle Based. Now the map has two pieces. A piece of a UV map is called an island. Blender turned the large island, so that both have more room. An island comes loose only when seams run all the way around it.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
         "model": "apart",
@@ -29229,7 +29229,7 @@
             "main": true
           }
         ],
-        "how": "The top has no seam round it, so all four sides stay joined to it on the map. Every square of the cross is one side of the crate. Nothing was stretched, because a box is made of flat sides and needs only to be folded open.",
+        "how": "The top has no seam around it, so all four sides stay joined to it on the map. Every square of the cross is one side of the crate. Nothing was stretched, because a box is made of flat sides and needs only to be folded open.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
         "step": "s15"
@@ -29339,7 +29339,7 @@
         ],
         "make": [
           {
-            "text": "Start with a seam all the way round the underside. Press Tab for Edit Mode.",
+            "text": "Start with a seam all the way around the underside. Press Tab for Edit Mode.",
             "keys": [
               "Tab"
             ],
@@ -29385,7 +29385,7 @@
             "main": true
           }
         ],
-        "how": "Seams run all the way round the underside now, so it came loose. Fewer islands mean fewer places where a picture is cut. More islands mean less stretch. A good map is somewhere in between.",
+        "how": "Seams run all the way around the underside now, so it came loose. Fewer islands mean fewer places where a picture is cut. More islands mean less stretch. A good map is somewhere in between.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
         "step": "s23"
@@ -29462,7 +29462,7 @@
         "fix": "A seam is only a mark. The map changes when you unwrap. Press A, then U, and choose Unwrap Angle Based. Do this again after every change to the seams."
       },
       {
-        "problem": "A part did not come loose, although you marked seams round it.",
+        "problem": "A part did not come loose, although you marked seams around it.",
         "fix": "The ring of seams has a gap. One edge is enough to hold the part. Turn the model and look for an edge of the ring that is not red. Press 2, click it, press Ctrl + E and choose Mark Seam. Then press A, then U, and unwrap again."
       },
       {
@@ -29617,7 +29617,7 @@
         "rule": "uv_stretch",
         "label": "Nothing is stretched",
         "name": "Barrel",
-        "hint": "Click the barrel, go to UV Editing and look at the seams. The upper rim and the lower rim must be red all the way round, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based. If all three are red, the barrel may have been scaled: in Object Mode, press Ctrl + A, choose Scale and unwrap again."
+        "hint": "Click the barrel, go to UV Editing and look at the seams. The upper rim and the lower rim must be red all the way around, and one upright line must be red from rim to rim. Without that line the side can't open. Mark what is missing with Ctrl + E. Press A, then U, and choose Unwrap Angle Based. If all three are red, the barrel may have been scaled: in Object Mode, press Ctrl + A, choose Scale and unwrap again."
       },
       {
         "rule": "uv_no_overlap",
@@ -29633,7 +29633,7 @@
       }
     ],
     "hints": [
-      "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way round. The side is still a closed tube then. It needs one more cut before it can lie flat.",
+      "A tin can comes apart in three pieces: two round ends, and one side. The two ends come off with a cut all the way around. The side is still a closed tube then. It needs one more cut before it can lie flat.",
       "Work in UV Editing, in the right half, with edge select. Alt + Click selects a whole line. The upper rim and the lower rim are one line each. The third seam is one upright line from rim to rim, best at the back where nobody looks. Mark all three with Ctrl + E, and don't forget to select everything before you unwrap.",
       "Click the barrel and click UV Editing at the top of the window. Move the mouse over the right half. Press A and then the period key on the numpad, to see the barrel up close. Press 2. Hold Alt and click an edge of the upper rim. Press Ctrl + E and choose Mark Seam. Hold Alt and click an edge of the lower rim, press Ctrl + E and choose Mark Seam. Hold Alt and click an upright line, about halfway up the barrel. It is selected from rim to rim. Press Ctrl + E and choose Mark Seam. Press A, then U, and choose Unwrap Angle Based."
     ],
@@ -29668,7 +29668,7 @@
       },
       {
         "q": "What is an island?",
-        "a": "One piece of a UV map. Seams run all the way round it."
+        "a": "One piece of a UV map. Seams run all the way around it."
       },
       {
         "q": "Which seams does a cylinder need?",
@@ -29687,7 +29687,7 @@
         "a": "A new image with Generated Type set to Color Grid or UV Grid. Its squares must stay square."
       },
       {
-        "q": "Select all the edges that stand side by side round a crate",
+        "q": "Select all the edges that stand side by side around a crate",
         "a": "Ctrl + Alt + Left Click on one of them, in edge select"
       },
       {
@@ -29739,7 +29739,7 @@
       },
       {
         "id": "s5",
-        "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline round the crate goes away. The next steps must change only the wall. Now press the period key on the numpad. The wall comes close. No numpad? Choose View > Frame Selected.",
+        "text": "Both models are selected now. Move the mouse back over them and click the wall. The outline around the crate goes away. The next steps must change only the wall. Now press the period key on the numpad. The wall comes close. No numpad? Choose View > Frame Selected.",
         "key": "Left Click",
         "model": "bare",
         "mode": "object"
@@ -30846,7 +30846,7 @@
       },
       {
         "id": "s3",
-        "text": "Both models are selected now. Move the mouse back over them and click the shield. The outline round the banner goes away. You paint on the model you clicked last.",
+        "text": "Both models are selected now. Move the mouse back over them and click the shield. The outline around the banner goes away. You paint on the model you clicked last.",
         "key": "Left Click",
         "model": "bare",
         "mode": "object"
@@ -37090,7 +37090,7 @@
         "models": [
           "done"
         ],
-        "how": "On the detailed door, a narrow slope runs round the frame. In the normal map it is pink on the right side, blue-green on the left side, green at the top and purple at the bottom. Each color is one direction.",
+        "how": "On the detailed door, a narrow slope runs around the frame. In the normal map it is pink on the right side, blue-green on the left side, green at the top and purple at the bottom. Each color is one direction.",
         "step": "s22"
       }
     ],
@@ -37669,7 +37669,7 @@
       },
       {
         "id": "s3",
-        "text": "Two rings are left: round the floor of the bowl and round the underside. Alt + Click does not go round them, because three faces meet in their corners. So press 3 for face select. Click the three faces of the floor, with Shift held.",
+        "text": "Two rings are left: around the floor of the bowl and around the underside. Alt + Click does not go around them, because three faces meet in their corners. So press 3 for face select. Click the three faces of the floor, with Shift held.",
         "key": "3, Shift + Click",
         "model": "cut",
         "mode": "edit",
@@ -37692,7 +37692,7 @@
       },
       {
         "id": "s3b",
-        "text": "Choose Select > Select Loops > Boundary of Selected at the top of the right half. Now only the edges round the floor are selected. Blender is in edge select again.",
+        "text": "Choose Select > Select Loops > Boundary of Selected at the top of the right half. Now only the edges around the floor are selected. Blender is in edge select again.",
         "menu": "Select > Select Loops > Boundary of Selected",
         "model": "cut",
         "mode": "edit",
@@ -40352,7 +40352,7 @@
         "rule": "uv_stretch",
         "label": "Nothing on the brazier is stretched",
         "name": "Brazier",
-        "hint": "A cut is missing. There must be a seam where the foot ends, where the stem ends, at both edges of the rim and round the floor of the bowl, and one upright line through all of them. Was the brazier scaled? In Object Mode, press Ctrl + A and choose Scale. Then select everything in Edit Mode and unwrap again."
+        "hint": "A cut is missing. There must be a seam where the foot ends, where the stem ends, at both edges of the rim and around the floor of the bowl, and one upright line through all of them. Was the brazier scaled? In Object Mode, press Ctrl + A and choose Scale. Then select everything in Edit Mode and unwrap again."
       },
       {
         "rule": "uv_no_overlap",
@@ -40484,7 +40484,7 @@
         "a": "A ring wherever the shape changes direction, and one upright line through all of them"
       },
       {
-        "q": "Alt + Click does not go round a surface. How do you select its edge?",
+        "q": "Alt + Click does not go around a surface. How do you select its edge?",
         "a": "Select its faces, then Select > Select Loops > Boundary of Selected"
       },
       {
@@ -42101,7 +42101,7 @@
       },
       {
         "ask": "Is there more space on the side where the picture needs it, and no edge that cuts the brazier?",
-        "fix": "Move the camera a little and keep some space round the model. A foot that is cut off looks like a mistake."
+        "fix": "Move the camera a little and keep some space around the model. A foot that is cut off looks like a mistake."
       },
       {
         "ask": "Is the front of the brazier sharp, and the back soft?",
@@ -53531,7 +53531,7 @@
     ],
     "mistakes": [
       {
-        "problem": "You click Foot.L and not the handle, or the other way round.",
+        "problem": "You click Foot.L and not the handle, or the other way around.",
         "fix": "They lie in the same place. Click the part of the handle that sticks out in front of the boot. If you get the wrong bone, click again: Blender takes the next one."
       },
       {
@@ -58103,7 +58103,7 @@
     "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge.\n- Frame 1: it begins on one side.\n- Frame 49: it is on the other side, at least 2 m further.\n- Frame 97: it is again as in frame 1.\n- It slows down softly on both sides.\n- In the same 96 frames it makes at least 2 full turns, always with the same speed.\n- End is set so that the loop has no double picture.\nTeeth and rail are only for the look.",
     "mistakes": [
       {
-        "problem": "You turn the object all the way round, and it does not spin.",
+        "problem": "You turn the object all the way around, and it does not spin.",
         "fix": "Look at Rotation in the Item tab of the sidebar. It must say 360 or more. If it says 0, Blender did not count the turn: type the number there. Then press I."
       },
       {
@@ -62898,7 +62898,7 @@
         "faces": [
           "origin"
         ],
-        "how": "The game puts this point on the ground, turns the object round it and makes it bigger from there. For things that stand, it belongs in the middle of the underside. For a door it belongs at the hinge, and for a sword in the grip.",
+        "how": "The game puts this point on the ground, turns the object around it and makes it bigger from there. For things that stand, it belongs in the middle of the underside. For a door it belongs at the hinge, and for a sword in the grip.",
         "menu": "Object > Set Origin",
         "step": "s6",
         "make": [
@@ -63111,7 +63111,7 @@
     "cards": [
       {
         "q": "What does Unity do with the origin of an object?",
-        "a": "It puts that point where the object is, and turns and scales the object round it"
+        "a": "It puts that point where the object is, and turns and scales the object around it"
       },
       {
         "q": "Where does the origin of a thing that stands belong?",
@@ -65719,7 +65719,7 @@
       },
       {
         "id": "s10",
-        "text": "Click the top of the floor. Press Ctrl + B, type 0.05 and press Enter. That bevels the edges round the top. Where two floors meet, the bevels make a groove, so they look like slabs of stone.",
+        "text": "Click the top of the floor. Press Ctrl + B, type 0.05 and press Enter. That bevels the edges around the top. Where two floors meet, the bevels make a groove, so they look like slabs of stone.",
         "key": "Ctrl + B",
         "menu": "Edge > Bevel Edges",
         "model": "floor_done",
@@ -65813,7 +65813,7 @@
       },
       {
         "id": "s17",
-        "text": "The left side needs walls that are turned. Click the first wall. Press Alt + D, then Enter. The copy is in the same place as the wall. Press R, then Z, type 90 and press Enter. A piece turns round its origin, so its corner stays where it is.",
+        "text": "The left side needs walls that are turned. Click the first wall. Press Alt + D, then Enter. The copy is in the same place as the wall. Press R, then Z, type 90 and press Enter. A piece turns around its origin, so its corner stays where it is.",
         "key": "R",
         "menu": "Object > Transform > Rotate",
         "model": "turned",
@@ -66327,7 +66327,7 @@
             "model": "moved"
           }
         ],
-        "how": "The wall turns round the dot in its corner. Quarter turns keep a piece on the grid. Any other angle needs pieces that are made for it.",
+        "how": "The wall turns around the dot in its corner. Quarter turns keep a piece on the grid. Any other angle needs pieces that are made for it.",
         "key": "R",
         "menu": "Object > Transform > Rotate",
         "step": "s18"
@@ -67199,7 +67199,7 @@
       },
       {
         "id": "s17",
-        "text": "Click the wall and press Tab, then 3 for face select. Click the front of the wall. All of it lights up, round the arch too: it is one face with 20 corners. A face with more than 4 corners is called an n-gon. The Boolean leaves one at the front and one at the back.",
+        "text": "Click the wall and press Tab, then 3 for face select. Click the front of the wall. All of it lights up, around the arch too: it is one face with 20 corners. A face with more than 4 corners is called an n-gon. The Boolean leaves one at the front and one at the back.",
         "key": "3",
         "model": "cut",
         "mode": "edit",
@@ -67215,7 +67215,7 @@
       },
       {
         "id": "s18",
-        "text": "One face round the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and round the arch. It goes inward, so the wall keeps its size.",
+        "text": "One face around the whole arch is handy now. Give it a frame:\n- Press I, type 0.2 and press Enter.\n- Press E, type -0.1 and press Enter.\nThe panel runs along the edges of the wall and around the arch. It goes inward, so the wall keeps its size.",
         "key": "I",
         "menu": "Face > Inset Faces",
         "model": "gate",
@@ -67607,13 +67607,13 @@
             "main": true
           }
         ],
-        "how": "Wire shows only the lines. Bounds shows only a box round the object, which is calmer with many cutters. Both are only for the viewport. For renders there is the small camera in the Outliner.",
+        "how": "Wire shows only the lines. Bounds shows only a box around the object, which is calmer with many cutters. Both are only for the viewport. For renders there is the small camera in the Outliner.",
         "menu": "Object tab > Viewport Display > Display As",
         "step": "s11"
       },
       {
         "id": "frame",
-        "label": "Frame round the arch",
+        "label": "Frame around the arch",
         "at": [
           2.78,
           0,
@@ -67822,7 +67822,7 @@
         "label": "The wall is closed, with no missing faces",
         "name": "TowerWall",
         "modifiers": true,
-        "hint": "An opening has faces inside it, all round. If they are missing, a cutter has a missing face itself, or you deleted faces of the wall. Make that cutter again from a new cube or cylinder. A new cylinder has both of its ends closed."
+        "hint": "An opening has faces inside it, all around. If they are missing, a cutter has a missing face itself, or you deleted faces of the wall. Make that cutter again from a new cube or cylinder. A new cylinder has both of its ends closed."
       },
       {
         "rule": "faces_outward",
@@ -67871,7 +67871,7 @@
       },
       {
         "q": "When do you apply a Boolean?",
-        "a": "When you want to edit the mesh round the hole. Delete the cutter only after that."
+        "a": "When you want to edit the mesh around the hole. Delete the cutter only after that."
       },
       {
         "q": "Union, Difference and Intersect: what does each one keep?",
@@ -68747,7 +68747,7 @@
             "view": "above"
           }
         ],
-        "how": "Bevel lays a ring round the line, again and again. Depth says how far the ring is from the line, and Resolution how many corners it has. 1 gives 6 corners.",
+        "how": "Bevel lays a ring around the line, again and again. Depth says how far the ring is from the line, and Resolution how many corners it has. 1 gives 6 corners.",
         "step": "s16"
       },
       {
@@ -69369,8 +69369,8 @@
       }
     ],
     "hints": [
-      "The hills are one long ridge that goes round three sides. So one move is enough, if you select the right points on the edge first.",
-      "Look from the top with Numpad 7, or View > Viewpoint > Top. Click a point on the lower edge near the left corner. Hold Ctrl and click one corner after the other, round the ground, and end near the right corner of the lower edge.",
+      "The hills are one long ridge that goes around three sides. So one move is enough, if you select the right points on the edge first.",
+      "Look from the top with Numpad 7, or View > Viewpoint > Top. Click a point on the lower edge near the left corner. Hold Ctrl and click one corner after the other, around the ground, and end near the right corner of the lower edge.",
       "Grid with 20, 20 and Size 20. Start 2 squares from the lower left corner and end 2 squares from the lower right corner. O, then G, Z, 3, Enter. Proportional Size 5, Proportional Falloff Smooth. O, Tab, Object > Shade Smooth, F2, Arena."
     ],
     "cards": [
@@ -69413,7 +69413,7 @@
     "why": "Geometry Nodes put hundreds of copies of a small model on a surface, and you can change all of them with one number. In a game, the stones, grass, leaves and trees of a level are scattered this way.",
     "goal": {
       "model": "rubble",
-      "caption": "A piece of the arena with 17 stones round a free middle. There is only one model of a stone, and the nodes do the rest."
+      "caption": "A piece of the arena with 17 stones around a free middle. There is only one model of a stone, and the nodes do the rest."
     },
     "steps": [
       {
@@ -71930,7 +71930,7 @@
       },
       {
         "id": "s18",
-        "text": "For the turns, add a second Random Value in the same way. Drop it below Distribute Points on Faces and set:\n- the menu that says Float: Vector\n- the three numbers under Max: 6.28 each\nThese are the turns round X, Y and Z. They count in radians here, and 6.28 is one full turn.",
+        "text": "For the turns, add a second Random Value in the same way. Drop it below Distribute Points on Faces and set:\n- the menu that says Float: Vector\n- the three numbers under Max: 6.28 each\nThese are the turns around X, Y and Z. They count in radians here, and 6.28 is one full turn.",
         "key": "Shift + A",
         "menu": "Add > Utilities > Random Value",
         "model": "sizes",
@@ -73825,7 +73825,7 @@
         ],
         "make": [
           {
-            "text": "Scatter stones with Poisson Disk, round a free middle.",
+            "text": "Scatter stones with Poisson Disk, around a free middle.",
             "model": "ring",
             "closeup": [
               "sand",
@@ -73902,7 +73902,7 @@
             "main": true
           }
         ],
-        "how": "A stone may lie any way round, so all three numbers go up to a full turn. A tuft of grass or a tree has to stay upright. There only the third number, round Z, may be more than 0.",
+        "how": "A stone may lie any way round, so all three numbers go up to a full turn. A tuft of grass or a tree has to stay upright. There only the third number, around Z, may be more than 0.",
         "key": "Shift + A",
         "menu": "Add > Utilities > Random Value",
         "step": "s19"
@@ -73927,7 +73927,7 @@
       },
       {
         "problem": "The tufts of grass lie on their side or hang upside down.",
-        "fix": "On the Random Value for Rotation, set the first two numbers under Max to 0. Then a tuft turns only round Z, like a plant that grows up."
+        "fix": "On the Random Value for Rotation, set the first two numbers under Max to 0. Then a tuft turns only around Z, like a plant that grows up."
       },
       {
         "problem": "You made your own vertex group, and copies still stand outside of it.",
@@ -73993,7 +73993,7 @@
         "name": "Yard",
         "other": "Tuft",
         "what": "turns",
-        "hint": "Add Random Value and set its menu to Vector. Set the three numbers under Max to 0, 0 and 6.28, which is one full turn round Z. Then drag from Value to Rotation on Instance on Points."
+        "hint": "Add Random Value and set its menu to Vector. Set the three numbers under Max to 0, 0 and 6.28, which is one full turn around Z. Then drag from Value to Rotation on Instance on Points."
       },
       {
         "rule": "scatter_varied",
@@ -74013,7 +74013,7 @@
     ],
     "hints": [
       "The yard needs the same row of nodes as the sand: points on its faces, a model on each point, and the ground joined in at the end. Three things are different: the model, the vertex group, and how a plant may turn.",
-      "Click the yard and press New, then build the row again. Drag Tuft into the editor in place of Stone, and use the vertex group Grass in place of Rubble. A stone may lie any way round, but grass grows up. So let only the third number of the turn be random, the one round Z.",
+      "Click the yard and press New, then build the row again. Drag Tuft into the editor in place of Stone, and use the vertex group Grass in place of Rubble. A stone may lie any way around, but grass grows up. So let only the third number of the turn be random, the one around Z.",
       "Click the yard and press New. Drop Distribute Points on Faces, Instance on Points and Join Geometry on the wire. Wire Group Input to Join Geometry too. Drag Tuft from the Outliner into the editor and wire Geometry to Instance. Choose Poisson Disk and set Distance Min to 0.65. Wire a Named Attribute with Grass to Selection. Wire a Random Value from 0.7 to 1.3 to Scale. Wire a second one, set to Vector with 0, 0 and 6.28 under Max, to Rotation."
     ],
     "cards": [
@@ -74355,7 +74355,7 @@
       },
       {
         "id": "s16",
-        "text": "Move the mouse over the right half and press Alt + A. Put the mouse on the ring round the middle of the pillar and press L.",
+        "text": "Move the mouse over the right half and press Alt + A. Put the mouse on the ring around the middle of the pillar and press L.",
         "key": "Alt + A, L",
         "menu": "Select > Select Linked",
         "model": "dark",
@@ -76065,7 +76065,7 @@
         "fix": "The copies were not in one place. In Blender, select all of them, press Alt + G and export again."
       }
     ],
-    "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes round the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity and go through the list below.",
+    "exercise": "Now make the broken pillar ready for far away. In Object Mode, select the four rocks and press H first, so that they are not in your way.\n- Pillar_LOD0 is the pillar itself, unchanged.\n- Pillar_LOD1 has at most 60% of its triangles, and Pillar_LOD2 at most 25%.\n- Both keep the outline of the pillar.\n- Pillar_Collider is convex and goes around the pillar.\n- All four stand at 0, 0, 0.\n- Export only these four as pillar.fbx into the folder of your .blend. Blender suggests rock.fbx, so type the new name.\nThen bring the pillar into Unity and go through the list below.",
     "exerciseModel": "pillar",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -76197,7 +76197,7 @@
       },
       {
         "rule": "wraps",
-        "label": "The collision model fits round the pillar",
+        "label": "The collision model fits around the pillar",
         "name": "Pillar_Collider",
         "target": "Pillar_LOD0",
         "within": 0.1,
@@ -76274,11 +76274,11 @@
         "fix": "If it jumps, the levels were not in one place in Blender. Select all four, press Alt + G and export again."
       },
       {
-        "see": "You see only the pillar and no second shape round it.",
+        "see": "You see only the pillar and no second shape around it.",
         "fix": "Click Pillar_Collider in the Hierarchy window and untick the box before Mesh Renderer."
       },
       {
-        "see": "Pillar_Collider has a Mesh Collider with Convex ticked, and thin green lines go round the pillar.",
+        "see": "Pillar_Collider has a Mesh Collider with Convex ticked, and thin green lines go around the pillar.",
         "fix": "Click Pillar_Collider, then Add Component > Mesh Collider, and tick Convex."
       }
     ],
@@ -76310,7 +76310,7 @@
       },
       {
         "q": "What does Mesh > Convex Hull make?",
-        "a": "The tightest shape round the model that has no dents"
+        "a": "The tightest shape around the model that has no dents"
       },
       {
         "q": "Why does a game use a simple collision model?",
@@ -77257,7 +77257,7 @@
       },
       {
         "problem": "A wall is one step too far to the side after you turned it.",
-        "fix": "A piece turns round its origin, and the origin is in a corner. That is why the numbers for turned walls look odd. Move the wall by 2 m, or take the numbers of the plan."
+        "fix": "A piece turns around its origin, and the origin is in a corner. That is why the numbers for turned walls look odd. Move the wall by 2 m, or take the numbers of the plan."
       },
       {
         "problem": "The new nodes put no stones on the ground.",
@@ -77272,7 +77272,7 @@
         "fix": "The sun shines where its line points. Click it and look at the thin line: it must point down into the arena. Set its Rotation again."
       }
     ],
-    "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m round the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way round, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie round the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
+    "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m around the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way around, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie around the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
     "exerciseModel": "rubble",
     "exerciseRender": {
       "file": "own.webp",
@@ -77321,9 +77321,9 @@
       },
       {
         "rule": "arena_closed",
-        "label": "Walls or hills close half of the way round",
+        "label": "Walls or hills close half of the way around",
         "ground": "Ground",
-        "hint": "Stand in the middle and turn round: on half of the way you should see a wall or a hill of 1.5 m or more. Add walls where it is open."
+        "hint": "Stand in the middle and turn around: on half of the way you should see a wall or a hill of 1.5 m or more. Add walls where it is open."
       },
       {
         "rule": "arena_way",
@@ -77434,7 +77434,7 @@
     "cards": [
       {
         "q": "You turned a wall, and now it stands one step too far to the side. Why?",
-        "a": "A piece turns round its origin, and the origin is in a corner"
+        "a": "A piece turns around its origin, and the origin is in a corner"
       },
       {
         "q": "Why does a scene from linked copies stay small?",
@@ -77819,7 +77819,7 @@
       },
       {
         "id": "s16",
-        "text": "Press Numpad 3. From this side each row has its height already, so you only set how deep it is. Drag a box over the highest row, press S, then Y, move the mouse until its ends lie on the line round the gray dome, and click.\nThe four rows below it work the same way.",
+        "text": "Press Numpad 3. From this side each row has its height already, so you only set how deep it is. Drag a box over the highest row, press S, then Y, move the mouse until its ends lie on the line around the gray dome, and click.\nThe four rows below it work the same way.",
         "key": "Numpad 3, S, Y",
         "menu": "Mesh > Transform > Scale",
         "model": "side_rows",
@@ -77891,7 +77891,7 @@
       },
       {
         "id": "s19",
-        "text": "Press 3 for face select. The new strip stays selected, all the way round. The crest only needs its upper part. Press Numpad 3, then Alt + Z for X-ray. Hold Ctrl and drag a box over everything below the crest. Ctrl takes faces out of the selection.",
+        "text": "Press 3 for face select. The new strip stays selected, all the way around. The crest only needs its upper part. Press Numpad 3, then Alt + Z for X-ray. Hold Ctrl and drag a box over everything below the crest. Ctrl takes faces out of the selection.",
         "key": "3, Alt + Z, Ctrl + Drag",
         "model": "strip",
         "mode": "edit",
@@ -78889,7 +78889,7 @@
       },
       {
         "id": "s16",
-        "text": "In the menu Edge at the top, choose Bridge Edge Loops. Eight faces close the gap, one for each pair of edges.\nTurn the view and look all round. Are the faces twisted like a rope? Click Bridge Edge Loops at the bottom left to open its panel, and change Twist by 1 until they stand straight.",
+        "text": "In the menu Edge at the top, choose Bridge Edge Loops. Eight faces close the gap, one for each pair of edges.\nTurn the view and look all around. Are the faces twisted like a rope? Click Bridge Edge Loops at the bottom left to open its panel, and change Twist by 1 until they stand straight.",
         "menu": "Edge > Bridge Edge Loops",
         "model": "bridged",
         "mode": "edit",
@@ -79277,7 +79277,7 @@
     ],
     "hints": [
       "The order is the same as for the head: open the glove at its wrist, make the number of points equal, size, turn, apply, place, join, bridge.",
-      "The wrist is the flat underside of the glove: three faces in a row, with the orange dot on the middle one. Delete them. The palm side and the back of the hand have 4 points each at the border, and the arm has 3. So click the middle edge of each side and press M > At Center. In Object Mode, turn the glove first round Z, so that the thumb points to the front, and then round Y, so that the fingers follow the arm.",
+      "The wrist is the flat underside of the glove: three faces in a row, with the orange dot on the middle one. Delete them. The palm side and the back of the hand have 4 points each at the border, and the arm has 3. So click the middle edge of each side and press M > At Center. In Object Mode, turn the glove first around Z, so that the thumb points to the front, and then around Y, so that the fingers follow the arm.",
       "Click the glove. In Edit Mode, press Ctrl + Numpad 7 and 3, click the 3 faces and press X > Faces. Press 2 and merge the two middle edges with M > At Center. Press Tab, then S, 0.12 and Enter, R, Z, -90 and Enter, R, Y, -130 and Enter. Press Ctrl + A > Rotation & Scale, then Alt + G. Press G, X, -0.61 and Enter, G, Z, 1.1 and Enter. Click the fighter with Shift and press Ctrl + J. Select both borders in Edit Mode, 6 edges each, and choose Edge > Bridge Edge Loops."
     ],
     "cards": [
@@ -79481,7 +79481,7 @@
       },
       {
         "id": "s9",
-        "text": "Hold Shift and Alt and click the line where the neck meets the chin. Shift keeps the first line. The ring round the neck lies in the shadow of the chin, so nobody sees the cut.\nWrong line? The same click on it takes it away again.",
+        "text": "Hold Shift and Alt and click the line where the neck meets the chin. Shift keeps the first line. The ring around the neck lies in the shadow of the chin, so nobody sees the cut.\nWrong line? The same click on it takes it away again.",
         "key": "Shift + Alt + Left Click",
         "menu": "Select > Select Loops > Edge Loops",
         "model": "body",
@@ -80296,14 +80296,14 @@
         "label": "Every face has room on the map",
         "name": "Fighter",
         "at_least": 0.35,
-        "hint": "Gloves and boots need a seam all the way round first. Press 2, show only the leather as in Your turn, and mark the lines. Then unwrap everything together. If the whole map is small, Pack Islands makes it larger. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+        "hint": "Gloves and boots need a seam all the way around first. Press 2, show only the leather as in Your turn, and mark the lines. Then unwrap everything together. If the whole map is small, Pack Islands makes it larger. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
       },
       {
         "rule": "uv_stretch",
         "label": "Nothing is stretched much",
         "name": "Fighter",
         "at_most": 2.4,
-        "hint": "A cut is missing there. A glove needs a line all the way round between palm and back of the hand. A boot needs a line from the ankle over the toes and under the sole to the heel. Press 2, show only the leather as in Your turn, and mark it. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
+        "hint": "A cut is missing there. A glove needs a line all the way around between palm and back of the hand. A boot needs a line from the ankle over the toes and under the sole to the heel. Press 2, show only the leather as in Your turn, and mark it. In UV Editing with the mouse over the right half, press Alt + H, A, then U, and choose Unwrap Angle Based. Then choose UV > Pack Islands in the left half, with Rotate off and Margin 0.01."
       },
       {
         "rule": "uv_shared_only_by_twins",
@@ -80331,7 +80331,7 @@
       }
     ],
     "hints": [
-      "Think of a glove cut from two pieces of leather, one for the palm and one for the back of the hand. One line all the way round does that. A boot can open the same way, into an inner and an outer half.",
+      "Think of a glove cut from two pieces of leather, one for the palm and one for the back of the hand. One line all the way around does that. A boot can open the same way, into an inner and an outer half.",
       "Alt + Click takes the whole line. For the gloves, look from the side: the line runs through the middle. For the boots, look from the front and go close: it is the upright line on the toes. When you unwrap only the gloves, they fill the whole square and lie on the body. So bring everything back with Alt + H before you unwrap or pack.",
       "In UV Editing, press Alt + H over the right half, then 3 and Alt + A. In the Material tab, click Leather and Select. Press Shift + H, then 2, A, the period key on the numpad and Alt + A. Press Numpad 1, put the mouse on the boots and turn the wheel four notches away from you. Shift + Alt + click the upright line on the toes of both boots. Press Numpad 3 and Shift + Alt + click the line down the middle of the glove. Do the same after Ctrl + Numpad 3. Press Ctrl + E and choose Mark Seam. Press Alt + H, A, then U, and choose Unwrap Angle Based. In the left half, choose UV > Pack Islands with Rotate off and Margin 0.01."
     ],
@@ -85602,7 +85602,7 @@
     "why": "Until now, your sword goes through everybody like air. A game must know two things: which point of the sword hits, and in which frame. You decide both in Blender, because only there you see the blow. Then one short script does the rest.",
     "goal": {
       "model": "facing",
-      "caption": "The last of three blows. The ball round the blade reaches the enemy in frame 12, and the enemy falls. The enemy is gray here, so that you can tell them apart.",
+      "caption": "The last of three blows. The ball around the blade reaches the enemy in frame 12, and the enemy falls. The enemy is gray here, so that you can tell them apart.",
       "clip": "fight"
     },
     "starter": "starter.blend",
@@ -85883,7 +85883,7 @@
       },
       {
         "id": "s8",
-        "text": "Click one of the lines of the ball, so that only the ball is selected. Press G, then Z two times, type 0.5 and press Enter. One Z means up. The second Z means the ball's own Z, and that goes along the blade. Now the ball is round the front half of the blade.",
+        "text": "Click one of the lines of the ball, so that only the ball is selected. Press G, then Z two times, type 0.5 and press Enter. One Z means up. The second Z means the ball's own Z, and that goes along the blade. Now the ball is around the front half of the blade.",
         "key": "G, Z, Z",
         "model": "blade",
         "mode": "object",
@@ -86026,7 +86026,7 @@
       },
       {
         "id": "s15",
-        "text": "Click the fighter and find Fighter Hit in the Inspector. Hit Frame is 12, the frame of your marker. Reach is 0.3, the Size of your ball. In the Scene window you see a red ball round the blade. If not, turn on Gizmos at the top right of that window.",
+        "text": "Click the fighter and find Fighter Hit in the Inspector. Hit Frame is 12, the frame of your marker. Reach is 0.3, the Size of your ball. In the Scene window you see a red ball around the blade. If not, turn on Gizmos at the top right of that window.",
         "model": "ready",
         "mode": "unity",
         "view": "right",
@@ -86150,7 +86150,7 @@
       },
       {
         "id": "s18",
-        "text": "Unity can't find a body without a collider. Click Enemy, click Add Component at the lower end of the Inspector, type Capsule Collider and choose it.\n- Set Center to 0, 0.9, 0.\n- Set Radius to 0.3.\n- Set Height to 1.8.\nThin green lines stand round the body now, from the floor to the head.",
+        "text": "Unity can't find a body without a collider. Click Enemy, click Add Component at the lower end of the Inspector, type Capsule Collider and choose it.\n- Set Center to 0, 0.9, 0.\n- Set Radius to 0.3.\n- Set Height to 1.8.\nThin green lines stand around the body now, from the floor to the head.",
         "model": "facing",
         "mode": "unity",
         "view": "right",
@@ -86476,7 +86476,7 @@
     ],
     "tickList": [
       {
-        "see": "Hit Point is in the Hierarchy window, and a red ball is round the weapon.",
+        "see": "Hit Point is in the Hierarchy window, and a red ball is around the weapon.",
         "fix": "Export again with Empty on at Object Types, and replace fighter.fbx. Then turn on Gizmos in the Scene window and click the fighter."
       },
       {

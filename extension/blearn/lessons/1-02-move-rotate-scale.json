@@ -381,7 +381,7 @@
         { "text": "Press G, then Y, type -2 and press Enter.", "keys": ["G", "Y", "-2", "Enter"], "model": "over" },
         { "text": "Press R, then Z, type 30 and press Enter.", "keys": ["R", "Z", "30", "Enter"], "model": "turned", "main": true }
       ],
-      "how": "R rotates, and Z is the line it turns around: straight up through the crate. That is why the crate stays flat. The number is in degrees. 90 is a quarter turn and 360 is all the way round.",
+      "how": "R rotates, and Z is the line it turns around: straight up through the crate. That is why the crate stays flat. The number is in degrees. 90 is a quarter turn and 360 is all the way around.",
       "key": "R",
       "menu": "Object > Transform > Rotate",
       "step": "s13"

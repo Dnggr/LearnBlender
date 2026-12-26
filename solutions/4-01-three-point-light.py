@@ -147,7 +147,7 @@ def prove_checks(lesson):
     night()
     good("the exercise as the last hint does it")
     facts.click(bpy.data.objects["Key"])
-    # Look at Surface leaves a lamp turned round its own axis, which makes no difference.
+    # Look at Surface leaves a lamp turned around its own axis, which makes no difference.
     bpy.data.objects["Key"].rotation_euler.y = 0.4
     bpy.data.objects["Key"].rotation_euler.y = 0
     for kind in ("SPOT", "POINT"):

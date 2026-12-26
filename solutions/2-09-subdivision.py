@@ -33,7 +33,7 @@ MAX_BUILD_BYTES = 60_000
 # The starter: a block that lies along x and stands on the grid.
 LENGTH, WIDTH, HEIGHT = 1.2, 0.4, 0.4
 HALF = LENGTH / 2
-# The log of the steps: a line round the block at this distance from each end. The first is cut at the
+# The log of the steps: a line around the block at this distance from each end. The first is cut at the
 # right end, which faces the learner in the first view of a new Blender file and of the lesson's model.
 END_GAP = 0.06
 # The stone of the exercise: a level line at this distance from the top and from the underside.
@@ -50,7 +50,7 @@ WOOD = (0.35, 0.2, 0.1, 1.0)
 NAME = "Stone"
 NO_MODIFIER = f'"{NAME}" has no Subdivision Surface modifier'
 BOTH_ROUND = f'The underside and the top of "{NAME}" are still round, without a tight edge'
-CORNERS = f'Seen from above, "{NAME}" has corners, but it should be round all the way round'
+CORNERS = f'Seen from above, "{NAME}" has corners, but it should be round all the way around'
 MANY_FACES = f'The mesh of "{NAME}" has more than 54 faces. Under a Subdivision Surface modifier a mesh needs only a few'
 FLAT = f'"{NAME}" is shaded flat, so each small face of its surface shows'
 
@@ -244,8 +244,8 @@ CAGE_GROUPS = ("cage_ends", "cage_sides")
 def cage_place(shape, line, side, level):
     """Where a corner of the cage is in a shape: on which of the four lines, and on which corner of that line.
 
-    The cage is a block with two lines round it. In the log they run round x. The stone is
-    the same mesh with the lines round z: each point keeps its number, and x, y and z change
+    The cage is a block with two lines around it. In the log they run around x. The stone is
+    the same mesh with the lines around z: each point keeps its number, and x, y and z change
     places in a circle, so no face is turned inside out.
     """
     along = LINES[shape][line]
@@ -615,14 +615,14 @@ def edit(obj, select, act, mode="EDGE"):
 
 
 def level_edge(edge):
-    """An edge round the top or round the underside of the block."""
+    """An edge around the top or around the underside of the block."""
     return abs(edge.verts[0].co.z - edge.verts[1].co.z) < EPS and all(
         min(vert.co.z, HEIGHT - vert.co.z) < EPS for vert in edge.verts
     )
 
 
 def line_round(axis, at):
-    """The edges of a line round the block, at `at` along `axis`."""
+    """The edges of a line around the block, at `at` along `axis`."""
     return lambda edge: all(abs(vert.co[axis] - at) < 1e-5 for vert in edge.verts)
 
 
@@ -684,7 +684,7 @@ def prove_checks(lesson):
     loop_cut(stone, Z, HEIGHT - 0.08)
     proofs.append(passes(lesson, "stone with two lines close to the top and two close to the underside"))
     loop_cut(build_stone(), Z, HEIGHT / 2)
-    proofs.append(passes(lesson, "stone with one more level line, round its middle"))
+    proofs.append(passes(lesson, "stone with one more level line, around its middle"))
     # The cuts first and the modifier afterward.
     stone = build_stone(levels=None, smooth=False)
     shade_smooth(press_ctrl(stone, 2))
@@ -696,7 +696,7 @@ def prove_checks(lesson):
     bpy.context.view_layer.update()
     kinds = [modifier.type for modifier in stone.modifiers]
     proofs.append(passes(lesson, f"stone with Shade Auto Smooth in place of Shade Smooth (modifiers: {', '.join(kinds)})"))
-    # Other ways to hold an edge: a bevel round the top and the underside, or a crease.
+    # Other ways to hold an edge: a bevel around the top and the underside, or a crease.
     stone = build_stone(gaps=(None, None))
     edit(stone, level_edge, lambda: bpy.ops.mesh.bevel(offset=0.03, segments=1, affect="EDGES"))
     proofs.append(passes(lesson, f"stone with a bevel of 0.03 m in place of the lines ({len(stone.data.polygons)} faces)"))
@@ -763,7 +763,7 @@ def prove_checks(lesson):
         bpy.ops.object.shade_flat()
     proofs.append(fails(lesson, "stone with Shade Flat chosen afterward", ["shaded_smooth"], shaded_smooth=FLAT))
 
-    # The shape: no lines, too few, too far from the edge, or round the wrong way.
+    # The shape: no lines, too few, too far from the edge, or around the wrong way.
     stone = build_stone(gaps=(None, None))
     proofs.append(fails(lesson, "stone without any line: a pebble", ["tight_ends"], tight_ends=BOTH_ROUND))
     loop_cut(stone, Z, HEIGHT - 0.04)

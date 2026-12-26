@@ -125,7 +125,7 @@ class StackRuleTests(unittest.TestCase):
         size = {"sides": 12, "radius": 0.4, "depth": 1}
         self.assertEqual(self.each("round_shape", BARRELS, **size), OK)
         found = self.each("round_shape", ["Barrel 1", "Big"], **size)
-        self.assertEqual(found, (False, '"Big" has 4 sides round it, needs 12'))
+        self.assertEqual(found, (False, '"Big" has 4 sides around it, needs 12'))
 
     def test_own_meshes(self):
         self.get("Barrel 3").data = self.get("Barrel 1").data

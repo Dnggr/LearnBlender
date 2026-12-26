@@ -439,7 +439,7 @@ def prove_checks(lesson):
 
 
 def prove_close(lesson):
-    """Frame Selected in step 3 makes the borders of step 8 wide enough to see round which faces they run."""
+    """Frame Selected in step 3 makes the borders of step 8 wide enough to see around which faces they run."""
     facts.load_starter(lesson)
     border = [(x, -0.05, z) for x in (-0.45, -0.45 + BORDER) for z in (0.5, 1.2)]
     board = [(x, y, z) for x in (-0.45, 0.45) for y in (-0.05, 0.05) for z in (0, 2)]

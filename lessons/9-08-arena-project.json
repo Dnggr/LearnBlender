@@ -463,7 +463,7 @@
     },
     {
       "problem": "A wall is one step too far to the side after you turned it.",
-      "fix": "A piece turns round its origin, and the origin is in a corner. That is why the numbers for turned walls look odd. Move the wall by 2 m, or take the numbers of the plan."
+      "fix": "A piece turns around its origin, and the origin is in a corner. That is why the numbers for turned walls look odd. Move the wall by 2 m, or take the numbers of the plan."
     },
     {
       "problem": "The new nodes put no stones on the ground.",
@@ -478,7 +478,7 @@
       "fix": "The sun shines where its line points. Click it and look at the thin line: it must point down into the arena. Set its Rotation again."
     }
   ],
-  "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m round the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way round, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie round the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
+  "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m around the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way around, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie around the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it. Then you have a fighter and an arena, and both are yours.",
   "exerciseModel": "rubble",
   "exerciseRender": {
     "file": "own.webp",
@@ -524,9 +524,9 @@
     },
     {
       "rule": "arena_closed",
-      "label": "Walls or hills close half of the way round",
+      "label": "Walls or hills close half of the way around",
       "ground": "Ground",
-      "hint": "Stand in the middle and turn round: on half of the way you should see a wall or a hill of 1.5 m or more. Add walls where it is open."
+      "hint": "Stand in the middle and turn around: on half of the way you should see a wall or a hill of 1.5 m or more. Add walls where it is open."
     },
     {
       "rule": "arena_way",
@@ -633,7 +633,7 @@
   "cards": [
     {
       "q": "You turned a wall, and now it stands one step too far to the side. Why?",
-      "a": "A piece turns round its origin, and the origin is in a corner"
+      "a": "A piece turns around its origin, and the origin is in a corner"
     },
     {
       "q": "Why does a scene from linked copies stay small?",

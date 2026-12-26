@@ -29,7 +29,7 @@ MAX_BUILD_BYTES = 60_000
 
 SIDES = 12
 RADIUS = 0.5
-# The heights of the lines round the post. The four in the middle were cut for the learner.
+# The heights of the lines around the post. The four in the middle were cut for the learner.
 LOOPS = (0.0, 0.4, 0.8, 1.2, 1.6, 2.0)
 CAP_RADIUS = 0.56
 CAP_LOOPS = (2.0, 2.12)
@@ -53,13 +53,13 @@ HARDLY_NARROWER = (
     "A ring is only a little narrower than the parts above and below it. "
     "Select all of it and scale it in further"
 )
-LOPSIDED = "A ring goes in further on some sides than on others. It must be narrower all the way round"
+LOPSIDED = "A ring goes in further on some sides than on others. It must be narrower all the way around"
 AT_AN_END = (
     "The narrow part reaches the very top or the very bottom. It needs a wider part above it and "
     "below it, in one piece with it"
 )
 ONE_LINE = (
-    "Only one line round the model is narrower than the parts above and below it. "
+    "Only one line around the model is narrower than the parts above and below it. "
     "A ring of faces has two. Press Ctrl + Z until that line is as wide as before, "
     "then scale one whole ring of faces"
 )
@@ -81,13 +81,13 @@ TWISTED = (
     "Press Ctrl + Z until they are straight again, and scale the ring without turning it"
 )
 BULGING = (
-    "A line round the model is wider than the top and the bottom. "
+    "A line around the model is wider than the top and the bottom. "
     "Press Ctrl + Z until it is as wide as before, then make a ring narrower instead"
 )
 SHUT = "A ring is squeezed shut or almost shut, so hardly anything is left of its width"
 UNEVEN = (
     "Some points are not level with the points next to them, so the rings can't be measured. "
-    "Press Ctrl + Z until the lines round the model are level again"
+    "Press Ctrl + Z until the lines around the model are level again"
 )
 
 
@@ -112,7 +112,7 @@ def cap_vert(loop, side):
 
 
 def add_tube(bm, radius, heights):
-    """A closed tube with a line of SIDES edges round it at each height."""
+    """A closed tube with a line of SIDES edges around it at each height."""
     loops = [
         [
             bm.verts.new(
@@ -199,7 +199,7 @@ def edge_between(obj, a, b):
 
 
 def flat_edge(obj, loop, side=FRONT):
-    """An edge of the line round the post, the one between two upright lines at the front."""
+    """An edge of the line around the post, the one between two upright lines at the front."""
     return edge_between(obj, post_vert(loop, side), post_vert(loop, side + 1))
 
 
@@ -299,7 +299,7 @@ def selected(obj):
 
 
 def rings_of(obj, world=False):
-    """The height and the radius of every line round the post, from the floor up."""
+    """The height and the radius of every line around the post, from the floor up."""
     obj.update_from_editmode()
     matrix = obj.matrix_world
     lines = []
@@ -317,7 +317,7 @@ def profile(obj):
     """The height and radius of each line when every point of it has the same ones."""
     lines = rings_of(obj)
     if any(len(heights) != 1 or len(radii) != 1 for heights, radii in lines):
-        common.fail(f"a line round the post is not a level circle any more: {lines}")
+        common.fail(f"a line around the post is not a level circle any more: {lines}")
     return [(heights[0], radii[0]) for heights, radii in lines]
 
 
@@ -439,7 +439,7 @@ def build_shapes():
         groups[group_of(face)].append(face.index)
 
     def edges_round(loop):
-        """The numbers of the edges of a line round the post."""
+        """The numbers of the edges of a line around the post."""
         wanted = {
             frozenset((post_vert(loop, side), post_vert(loop, side + 1))) for side in range(SIDES)
         }
@@ -732,7 +732,7 @@ def prove_facts(new_file):
     )
 
     def lines_selected(obj):
-        """The lines round the post that have every edge selected, and how many upright edges are."""
+        """The lines around the post that have every edge selected, and how many upright edges are."""
         bm = edit_mesh(obj)
         whole = [
             loop
@@ -752,7 +752,7 @@ def prove_facts(new_file):
         press_alt_a()
         alt_click(flat_edge(post, LOW_LOOP))
         expect(
-            f"{mode}: Alt + Click on a line round the post",
+            f"{mode}: Alt + Click on a line around the post",
             (selected(post), lines_selected(post)),
             (one_loop, ([LOW_LOOP], 0)),
         )
@@ -858,7 +858,7 @@ def prove_facts(new_file):
         "menus: Edge Loops takes the loop of a selected edge, and Edge Rings with Ctrl + 3 a ring of faces"
     )
 
-    # S scales round the middle of what is selected.
+    # S scales around the middle of what is selected.
     straight = [(height, RADIUS) for height in LOOPS]
     post = build_post()
     edit(post, "EDGE")
@@ -901,7 +901,7 @@ def prove_facts(new_file):
     expect("S with nothing selected", (result, profile(post)), ({"CANCELLED"}, straight))
     leave(post)
     facts.append(
-        "S scales round the middle of the selection: a flat loop keeps its height, and Shift + Z keeps every height"
+        "S scales around the middle of the selection: a flat loop keeps its height, and Shift + Z keeps every height"
     )
     return facts
 
@@ -955,7 +955,7 @@ def undo_all():
 
 
 def wrong_one_line(obj, mode):
-    """Alt + Click in edge or vertex select: one line round the post instead of a ring of faces."""
+    """Alt + Click in edge or vertex select: one line around the post instead of a ring of faces."""
     edit(obj, mode)
     alt_click(flat_edge(obj, LOW_LOOP))
     scale(WAIST)
