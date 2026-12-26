@@ -150,6 +150,17 @@ function panelProblems(panel, where) {
   return problems;
 }
 
+/** The problems in what the UV Editor shows. `validateLessonBuild` checks that the build has the map and the image. */
+function uvProblems(uv, where) {
+  if (uv === undefined) return [];
+  if (uv === null || typeof uv !== "object" || Array.isArray(uv)) return [`${where}uv must be an object, empty for an empty UV Editor`];
+  const problems = [];
+  for (const key of ["map", "image"]) if (uv[key] !== undefined && !isShapeName(uv[key])) problems.push(`${where}uv.${key} must be a name made of a-z, 0-9 and _`);
+  if (uv.stretch !== undefined && (uv.stretch !== true || uv.map === undefined)) problems.push(`${where}uv.stretch must be true, together with a map, or left out`);
+  for (const key of Object.keys(uv)) if (!["map", "image", "stretch"].includes(key)) problems.push(`${where}uv has a ${key}, which the UV Editor does not show`);
+  return problems;
+}
+
 /** The problems in the actions that make a part. `validateLessonBuild` checks the shapes and groups they name. */
 function makeProblems(make) {
   if (!Array.isArray(make) || make.length < 1 || make.length > MAX_ACTIONS) {
@@ -172,6 +183,7 @@ function makeProblems(make) {
     if (action?.seconds !== undefined && !(Number.isFinite(action.seconds) && action.seconds > 0)) {
       problems.push(`${where}seconds must be a number above 0`);
     }
+    problems.push(...uvProblems(action?.uv, where));
   });
   if (make.filter((action) => action?.main === true).length !== 1) {
     problems.push("make must have exactly one action with main: true");
@@ -229,6 +241,7 @@ export function validateLesson(lesson) {
     requireText(render, `${where}.`, ["label"]);
   };
   optionalRender(lesson.goal?.render, "goal.render");
+  problems.push(...uvProblems(lesson.goal?.uv, "goal."));
   optionalRender(lesson.exerciseRender, "exerciseRender");
   if (lesson.starter !== undefined && !isFileName(lesson.starter, ".blend")) {
     problems.push("starter must be a .blend file name");
@@ -265,6 +278,8 @@ export function validateLesson(lesson) {
     if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
     if (step?.nodes !== undefined) problems.push(...nodeProblems(step.nodes, where));
     if (step?.panel !== undefined) problems.push(...panelProblems(step.panel, where));
+    problems.push(...uvProblems(step?.uv, where));
+    if (step?.seconds !== undefined && !(Number.isFinite(step.seconds) && step.seconds > 0)) problems.push(`${where}seconds must be a number above 0`);
     optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);
@@ -790,7 +805,17 @@ export function validateLessonBuild(lesson, build) {
     else if (graph && !clip.curves) problems.push(`${where} is ${JSON.stringify(name)}, which has no curves for a graph`);
   };
 
+  /** The UV Editor belongs to Edit Mode and Object Mode, and takes its map and its picture from the build. */
+  const requireUv = (uv, mode, where) => {
+    if (uv === undefined) return;
+    if (!["object", "edit"].includes(mode)) problems.push(`${where}uv has no meaning in ${MODE_NAMES[mode]}`);
+    for (const [key, kind] of [["map", "uvs"], ["image", "images"]]) {
+      if (uv[key] !== undefined && !Object.hasOwn(build[kind] ?? {}, uv[key])) problems.push(`${where}uv.${key} names ${JSON.stringify(uv[key])}, which the ${kind} of build.json do not have`);
+    }
+  };
+
   requireShape(lesson.goal.model, "goal.model");
+  requireUv(lesson.goal.uv, "object", "goal.");
   requireClip(lesson.goal.clip, lesson.goal.model, "goal.clip", lesson.goal.graph);
   requireClip(lesson.exerciseClip, lesson.exerciseModel, "exerciseClip");
   if (lesson.exerciseModel !== undefined) requireShape(lesson.exerciseModel, "exerciseModel");
@@ -801,6 +826,7 @@ export function validateLessonBuild(lesson, build) {
     if (!MODES.includes(step.mode)) problems.push(`${where}mode must be one of: ${MODES.join(", ")}`);
     requireCloseup(step.closeup, where, false);
     requireInwards(step.inwards, where, false);
+    requireUv(step.uv, step.mode, where);
     if (step.selectMode !== undefined && ["object", ...BARE_MODES, ...RIG_MODES].includes(step.mode)) problems.push(`${where}selectMode has no meaning in ${MODE_NAMES[step.mode]}`);
     if (usesSelectModes && step.selectMode === undefined && step.mode === "edit") problems.push(`${where}${missing}`);
     if (step.mode === "edit") requireEdited(step, where, "");
@@ -854,6 +880,7 @@ export function validateLessonBuild(lesson, build) {
       if (action.model !== undefined) requireShape(action.model, `${where}make[${index}].model`);
       requireCloseup(action.closeup, `${where}make[${index}].`, true);
       requireInwards(action.inwards, `${where}make[${index}].`, true);
+      requireUv(action.uv, mode, `${where}make[${index}].`);
       if (mode === "edit") requireEdited(action, `${where}make[${index}]`, ".");
       if (!["object", "edit"].includes(mode) && action.active !== undefined) problems.push(`${where}make[${index}].active has no meaning in ${MODE_NAMES[mode]}`);
       if (mode === "object") requireObjects(action, `${where}make[${index}]`, ".");

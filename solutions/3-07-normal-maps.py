@@ -145,7 +145,7 @@ def baked_stone(**settings):
     return bake("Stone", **settings)
 
 
-def follow_steps(lesson):
+def follow_steps(lesson, build):
     """Every step of the lesson in Blender's own new file, with a look at what is selected after each. Returns a proof."""
     loaded = facts.load_starter(lesson)
     high, low = named("Door high"), named("Door low")
@@ -212,8 +212,12 @@ def follow_steps(lesson):
     for key, obj in (("s4", high), ("s30", low), ("s31", low)):
         if steps[key]["select"] or named(DOORS[steps[key]["active"]]) != obj or any(face.select for face in obj.data.polygons):
             common.fail(f"step {key} selects {steps[key]['select']} on {steps[key]['active']}")
+    # `shows` has made the door with 6 faces the active object. UV Editing goes into Edit Mode with it.
+    bpy.ops.object.mode_set(mode="EDIT")
+    on_map = [common.assert_uv(build, steps[key], low, f"step {key}") for key in ("s30", "s31")]
+    bpy.ops.object.mode_set(mode="OBJECT")
     names = [obj.name for obj in loaded]
-    return f"{len(seen)} steps select what Blender has selected, and {sum(lines)} lines of the Outliner are Blender's. {len(compared)} steps show the nodes that Blender has. The starter gives {names}"
+    return f"{len(seen)} steps select what Blender has selected, and {sum(lines)} lines of the Outliner are Blender's. {len(compared)} steps show the nodes that Blender has, and {len(on_map)} the UV Editor. The starter gives {names}"
 
 
 # The shapes for the picture.
@@ -501,7 +505,7 @@ def main():
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
     build, proofs = export_shapes(build_file, lesson)
-    proofs += [follow_steps(lesson), *prove_correct(lesson), *prove_wrong(lesson), *prove_facts(lesson)]
+    proofs += [follow_steps(lesson, build), *prove_correct(lesson), *prove_wrong(lesson), *prove_facts(lesson)]
     common.reset_scene()
     on_surface = facts.check_hotspots(lesson, build)
 

@@ -53,6 +53,10 @@ export function objectOutlines(build: Build, from: Picking, to: Picking, mix: nu
 export const objectFaces = (build: Build, name: string): number[] =>
   build.objectGroups && Object.hasOwn(build.objectGroups, name) ? build.objectGroups[name].flatMap((group) => build.groups[group]) : build.groups[name];
 
+/** The faces of the one object that is edited in Edit Mode, or undefined when that is the whole mesh. */
+export const editedFaces = (build: Build, { active }: Pick<Picking, "active">): number[] | undefined =>
+  active && build.objects?.includes(active) ? objectFaces(build, active) : undefined;
+
 /** The drawn edges of one object, each with only the faces of that object. Another object may lie against it. */
 export function objectSides(build: Build, sides: EdgeSides[], name: string): EdgeSides[] {
   const own = new Set(objectFaces(build, name));

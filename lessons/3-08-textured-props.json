@@ -29,7 +29,8 @@
       "mode": "edit",
       "active": "brazier",
       "selectMode": "edge",
-      "select": ["upright", "rings"]
+      "select": ["upright", "rings"],
+      "uv": {}
     },
     {
       "id": "s3",
@@ -39,18 +40,20 @@
       "mode": "edit",
       "active": "brazier",
       "selectMode": "edge",
-      "select": ["ends"]
+      "select": ["ends"],
+      "uv": {}
     },
     {
       "id": "s4",
-      "text": "Lay it flat. Select everything and unwrap. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Turn on UV Stretch and look for blue. Is a piece green or red? Then a ring is missing. Stuck? Lesson 3-03, UV unwrap.",
+      "text": "Lay it flat. Select everything and unwrap. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Turn on UV Stretch and look for blue. Is a piece green or red? Then a ring is missing. Turn UV Stretch off again. Stuck? Lesson 3-03, UV unwrap.",
       "key": "U",
       "menu": "UV > Unwrap Angle Based",
       "model": "marked",
       "mode": "edit",
       "active": "brazier",
       "selectMode": "edge",
-      "select": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
+      "select": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"],
+      "uv": { "map": "map" }
     },
     {
       "id": "s5",
@@ -85,7 +88,8 @@
       "mode": "edit",
       "active": "crate",
       "selectMode": "edge",
-      "select": ["crate_seams"]
+      "select": ["crate_faces"],
+      "uv": { "map": "map" }
     },
     {
       "id": "s9",
@@ -112,9 +116,11 @@
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
       "model": "baked",
-      "mode": "object",
-      "select": ["crate"],
-      "active": "crate"
+      "mode": "edit",
+      "active": "crate",
+      "selectMode": "edge",
+      "select": ["crate_faces"],
+      "uv": { "map": "map", "image": "crate" }
     }
   ],
   "hotspots": [
@@ -140,7 +146,8 @@
           "mode": "edit",
           "active": "brazier",
           "selectMode": "edge",
-          "select": []
+          "select": [],
+          "uv": {}
         },
         {
           "text": "Hold Alt and click an upright edge.",

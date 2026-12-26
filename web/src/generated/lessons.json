@@ -26677,8 +26677,11 @@
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/unwrapping/seams.html",
     "why": "A picture is flat, and a model is not. Before you can put a picture of planks or bricks on a model, Blender must know which part of the picture goes where. So you cut the model open and lay it flat, like a cardboard box. Every crate, weapon and character with a painted surface in a game has such a flat map.",
     "goal": {
-      "model": "apart",
-      "caption": "A crate, cut open along its seams and laid flat. Each square is one side of the crate."
+      "model": "tested",
+      "caption": "A crate with a test picture. On the left is its flat map: each square there is one side of the crate.",
+      "uv": {
+        "map": "islands"
+      }
     },
     "steps": [
       {
@@ -26710,7 +26713,8 @@
         "model": "crate",
         "mode": "edit",
         "selectMode": "vertex",
-        "select": []
+        "select": [],
+        "uv": {}
       },
       {
         "id": "s5",
@@ -26727,7 +26731,8 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s6",
@@ -26744,7 +26749,8 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s7",
@@ -26760,7 +26766,8 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s8",
@@ -26772,7 +26779,8 @@
         "selectMode": "edge",
         "select": [
           "uprights"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s9",
@@ -26784,7 +26792,8 @@
         "selectMode": "edge",
         "select": [
           "uprights"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s10",
@@ -26797,7 +26806,8 @@
         "select": [
           "uprights"
         ],
-        "view": "below"
+        "view": "below",
+        "uv": {}
       },
       {
         "id": "s11",
@@ -26809,7 +26819,8 @@
         "select": [
           "bottom_three"
         ],
-        "view": "below"
+        "view": "below",
+        "uv": {}
       },
       {
         "id": "s12",
@@ -26822,7 +26833,8 @@
         "select": [
           "bottom_three"
         ],
-        "view": "below"
+        "view": "below",
+        "uv": {}
       },
       {
         "id": "s13",
@@ -26833,7 +26845,8 @@
         "selectMode": "edge",
         "select": [
           "bottom_three"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s14",
@@ -26850,14 +26863,15 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s15",
-        "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based. To unwrap is to cut the model open at its seams and lay it flat. The left half now shows the crate as a flat cross. This page plays how the sides fold out. In Blender the crate on the right stays closed. Only its flat map is new. The two rows below it in the menu do the same job in another way.",
+        "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based. To unwrap is to cut the model open at its seams and lay it flat. The left half now shows the crate as a flat cross. To show where the cross comes from, this page folds the crate open for a moment. In Blender the crate in the right half stays closed. The two rows below it in the menu do the same job in another way.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
-        "model": "flat",
+        "model": "unwrapped",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -26867,14 +26881,18 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        },
+        "seconds": 6
       },
       {
         "id": "s16",
         "text": "Move the mouse over the left half and press Home. You see the whole flat map in its square. It is called a UV map. U and V are only names: U says how far to the right a corner lies, and V how far up. The letters X, Y and Z were already taken.",
         "key": "Home",
         "menu": "View > Frame All",
-        "model": "flat",
+        "model": "unwrapped",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -26884,13 +26902,16 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        }
       },
       {
         "id": "s17",
         "text": "Move the mouse back over the right half and press 3 on the number row for face select.",
         "key": "3",
-        "model": "flat",
+        "model": "unwrapped",
         "mode": "edit",
         "selectMode": "face",
         "select": [
@@ -26900,59 +26921,74 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        }
       },
       {
         "id": "s18",
         "text": "Click the top of the crate in the right half. In the left half one square lights up too, the one in the middle of the four arms. The two are the same face, once on the model and once on the map. Click the other sides as well, if you like. The numbers on this page help you find them.",
         "key": "Left Click",
-        "model": "flat",
+        "model": "unwrapped",
         "mode": "edit",
         "selectMode": "face",
         "select": [
           "top"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        }
       },
       {
         "id": "s19",
         "text": "The map is one piece now. You can also cut the underside off. Press 2 for edge select.",
         "key": "2",
-        "model": "flat",
+        "model": "unwrapped",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
           "top"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        }
       },
       {
         "id": "s20",
-        "text": "In the right half, click the lower front edge of the crate. It is the one edge of the underside that you left alone. On this page the crate stays open, and you see the edge where the last square hangs on the cross.",
+        "text": "In the right half, click the lower front edge of the crate. It is the one edge of the underside that you left alone. On the map the same edge lights up. There the lowest square hangs on the cross.",
         "key": "Left Click",
-        "model": "flat",
+        "model": "unwrapped",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
           "front_low"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        }
       },
       {
         "id": "s21",
         "text": "Press Ctrl + E and choose Mark Seam. The edge turns red, but the map in the left half did not change. A new seam does nothing until you unwrap again.",
         "key": "Ctrl + E",
         "menu": "Edge > Mark Seam",
-        "model": "flat_marked",
+        "model": "cut_off",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
           "front_low"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        }
       },
       {
         "id": "s22",
         "text": "Press A to select the whole crate again.",
         "key": "A",
         "menu": "Select > All",
-        "model": "flat_marked",
+        "model": "cut_off",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -26962,7 +26998,10 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "cross"
+        }
       },
       {
         "id": "s23",
@@ -26979,11 +27018,14 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "islands"
+        }
       },
       {
         "id": "s24",
-        "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it. Find UV Stretch in the list and tick its box. All faces turn blue. Blue means that a face has the same shape on the map as on the model. Green, yellow and red would mean that a picture gets stretched there. Click the box again to switch it off.",
+        "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it. Find UV Stretch in the list and tick its box. All faces turn blue. Blue means that a face has the same shape on the map as on the model. Green, yellow and red would mean that a picture gets stretched there.",
         "menu": "UV Editor > Overlays > UV Stretch",
         "model": "apart",
         "mode": "edit",
@@ -26995,13 +27037,17 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "islands",
+          "stretch": true
+        }
       },
       {
         "id": "s25",
-        "text": "Now test the map with a picture. In the Properties editor at the right edge of the window, click the Material icon, the small ball. Then press New. The page shows the crate closed again, as it is in Blender.",
+        "text": "Click the box of UV Stretch again to switch the colors off. Now test the map with a picture. In the Properties editor at the right edge of the window, click the Material icon, the small ball. Then press New.",
         "menu": "Properties editor > Material tab > New",
-        "model": "closed",
+        "model": "apart",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -27011,13 +27057,16 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "islands"
+        }
       },
       {
         "id": "s26",
         "text": "Find Base Color under Surface. Click the small dot between its name and its color field, and choose Image Texture in the list that opens.",
         "menu": "Material tab > Surface > Base Color > Image Texture",
-        "model": "closed",
+        "model": "apart",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -27027,13 +27076,16 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "islands"
+        }
       },
       {
         "id": "s27",
         "text": "Below Base Color there are two buttons now, New and Open. Press New. A small window opens, where you set up an empty picture.",
         "menu": "Material tab > Surface > Base Color > New",
-        "model": "closed",
+        "model": "apart",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -27043,13 +27095,16 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "islands"
+        }
       },
       {
         "id": "s28",
-        "text": "In that small window, click the word Blank beside Generated Type and choose Color Grid. Then press the button New Image. Blender makes a test picture of colored squares, each with a letter and a number.",
+        "text": "In that small window, click the word Blank beside Generated Type and choose Color Grid. Then press the button New Image. Blender makes a test picture of colored squares, each with a letter and a number. The left half shows it behind the map, so you see which part of the picture goes on which side. No picture there? Click the picture icon at the top of the left half and choose Untitled.",
         "menu": "Generated Type > Color Grid",
-        "model": "closed",
+        "model": "apart",
         "mode": "edit",
         "selectMode": "edge",
         "select": [
@@ -27059,7 +27114,11 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "islands",
+          "image": "grid"
+        }
       },
       {
         "id": "s29",
@@ -27075,14 +27134,22 @@
           "back",
           "left",
           "bottom"
-        ]
+        ],
+        "uv": {
+          "map": "islands",
+          "image": "grid"
+        }
       },
       {
         "id": "s30",
         "text": "Press Tab to leave Edit Mode, so that you see the picture without lines on it. Look at the crate from all sides. The squares must be square, and about the same size everywhere. Long or crooked squares would mean that the map is stretched there. Letters may be turned or cut off at a seam. A real picture would be cut there too. So put seams where nobody looks: underneath, at the back, or along a sharp edge.",
         "key": "Tab",
         "model": "tested",
-        "mode": "object"
+        "mode": "object",
+        "uv": {
+          "map": "islands",
+          "image": "grid"
+        }
       },
       {
         "id": "s31",
@@ -27137,7 +27204,6 @@
           "crate",
           "sides_marked",
           "marked",
-          "closed",
           "tested"
         ],
         "make": [
@@ -27148,7 +27214,8 @@
               "Tab"
             ],
             "mode": "edit",
-            "selectMode": "vertex"
+            "selectMode": "vertex",
+            "uv": {}
           },
           {
             "text": "Press 2 for edge select.",
@@ -27220,7 +27287,6 @@
           "crate",
           "sides_marked",
           "marked",
-          "closed",
           "tested"
         ],
         "make": [
@@ -27232,7 +27298,8 @@
             ],
             "model": "sides_marked",
             "mode": "edit",
-            "selectMode": "vertex"
+            "selectMode": "vertex",
+            "uv": {}
           },
           {
             "text": "Press 2 for edge select.",
@@ -27304,7 +27371,6 @@
           ]
         ],
         "models": [
-          "closed",
           "tested"
         ],
         "how": "The colored squares show in one look what the map does. Square squares: no stretch. Squares of the same size: every side gets the same amount of picture. In a game, one stretched side on a crate looks like a mistake at once.",
@@ -27314,35 +27380,35 @@
         "id": "cross",
         "label": "Top",
         "at": [
-          -0.25,
-          0.25,
-          0.01
+          0,
+          0,
+          0.8
         ],
         "also": [
           [
-            -0.1,
-            0.4,
-            0.01
+            0.2,
+            -0.2,
+            0.8
           ],
           [
-            -0.4,
-            0.4,
-            0.01
+            -0.2,
+            0.2,
+            0.8
           ],
           [
-            -0.1,
-            0.1,
-            0.01
+            0.2,
+            0.2,
+            0.8
           ],
           [
-            -0.4,
-            0.1,
-            0.01
+            -0.2,
+            -0.2,
+            0.8
           ]
         ],
         "models": [
-          "flat",
-          "flat_marked"
+          "unwrapped",
+          "cut_off"
         ],
         "make": [
           {
@@ -27352,7 +27418,8 @@
             ],
             "mode": "edit",
             "selectMode": "vertex",
-            "model": "marked"
+            "model": "marked",
+            "uv": {}
           },
           {
             "text": "Press 2 for edge select.",
@@ -27381,12 +27448,15 @@
             "keys": [
               "U"
             ],
-            "model": "flat",
-            "seconds": 4,
+            "model": "unwrapped",
+            "uv": {
+              "map": "cross"
+            },
+            "seconds": 6,
             "main": true
           }
         ],
-        "how": "The top has no seam round it, so all four sides stay joined to it. Every square of the cross is one side of the crate. Nothing was stretched, because a box is made of flat sides and needs only to be folded open.",
+        "how": "The top has no seam round it, so all four sides stay joined to it on the map. Every square of the cross is one side of the crate. Nothing was stretched, because a box is made of flat sides and needs only to be folded open.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
         "step": "s15"
@@ -27395,99 +27465,100 @@
         "id": "hanging",
         "label": "Underside",
         "at": [
-          -0.25,
-          -0.75,
-          0.01
+          0,
+          -0.4,
+          0
         ],
         "also": [
           [
-            -0.1,
-            -0.6,
-            0.01
-          ],
-          [
+            -0.2,
             -0.4,
-            -0.6,
-            0.01
+            0
           ],
           [
-            -0.1,
-            -0.9,
-            0.01
-          ],
-          [
+            0.2,
             -0.4,
-            -0.9,
-            0.01
+            0
+          ],
+          [
+            0,
+            0,
+            0
           ]
         ],
         "models": [
-          "flat",
-          "flat_marked"
+          "unwrapped",
+          "cut_off"
         ],
-        "how": "This square is the underside of the crate. It still hangs on the front, at the one edge that is not a seam. You could leave it so. One large piece is fine when nothing on it is stretched.",
+        "faces": [
+          "bottom"
+        ],
+        "how": "On the map, the underside is the lowest square. It still hangs on the front, at the one edge that is not a seam. You could leave it so. One large piece is fine when nothing on it is stretched.",
         "step": "s20"
       },
       {
         "id": "sides",
         "label": "Front",
         "at": [
-          -0.25,
-          -0.25,
-          0.01
+          0,
+          -0.4,
+          0.4
         ],
         "also": [
           [
-            0.25,
-            0.25,
-            0.01
+            -0.2,
+            -0.4,
+            0.6
           ],
           [
-            -0.25,
-            0.75,
-            0.01
+            0.2,
+            -0.4,
+            0.6
           ],
           [
-            -0.75,
-            0.25,
-            0.01
+            -0.2,
+            -0.4,
+            0.2
+          ],
+          [
+            0.2,
+            -0.4,
+            0.2
           ]
         ],
         "models": [
-          "flat",
-          "flat_marked"
+          "unwrapped",
+          "cut_off"
         ],
-        "how": "This arm is the front of the crate. The arm on the right is its right side, the arm on the left is its left side, and the one above the middle is its back. If you paint on this square of a picture, the paint shows on the front of the crate.",
+        "faces": [
+          "front"
+        ],
+        "how": "On the map, the front is the arm below the middle. The arm on the right is the right side, the arm on the left is the left side, and the one above the middle is the back. If you paint on this square of a picture, the paint shows on the front of the crate.",
         "step": "s18"
       },
       {
         "id": "island",
         "label": "Small island",
         "at": [
-          -0.739,
-          0.739,
-          0.01
+          0,
+          -0.4,
+          0
         ],
         "also": [
           [
-            -0.589,
-            0.889,
-            0.01
+            -0.2,
+            -0.4,
+            0
           ],
           [
-            -0.889,
-            0.889,
-            0.01
+            0.2,
+            -0.4,
+            0
           ],
           [
-            -0.589,
-            0.589,
-            0.01
-          ],
-          [
-            -0.889,
-            0.589,
-            0.01
+            0,
+            0,
+            0
           ]
         ],
         "models": [
@@ -27501,7 +27572,10 @@
             ],
             "mode": "edit",
             "selectMode": "vertex",
-            "model": "flat_marked"
+            "model": "cut_off",
+            "uv": {
+              "map": "cross"
+            }
           },
           {
             "text": "Press 2 for edge select.",
@@ -27531,7 +27605,10 @@
               "U"
             ],
             "model": "apart",
-            "seconds": 4,
+            "uv": {
+              "map": "islands"
+            },
+            "seconds": 3,
             "main": true
           }
         ],
@@ -27544,34 +27621,51 @@
         "id": "plus",
         "label": "Large island",
         "at": [
-          -0.261,
-          -0.261,
-          0.01
+          0,
+          0,
+          0.8
         ],
         "also": [
           [
-            0.108,
-            -0.631,
-            0.01
+            0.2,
+            -0.2,
+            0.8
           ],
           [
-            0.108,
-            0.108,
-            0.01
+            -0.2,
+            0.2,
+            0.8
           ],
           [
-            -0.631,
-            0.108,
-            0.01
+            0.2,
+            0.2,
+            0.8
           ],
           [
-            -0.631,
-            -0.631,
-            0.01
+            -0.2,
+            -0.2,
+            0.8
+          ],
+          [
+            0,
+            -0.4,
+            0.4
+          ],
+          [
+            0.4,
+            0,
+            0.4
           ]
         ],
         "models": [
           "apart"
+        ],
+        "faces": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left"
         ],
         "how": "The top and the four sides are still one island. Blender puts the islands into the square so that they fill it well and do not touch. For that it may turn them or change their size, always all of them by the same amount.",
         "step": "s23"
@@ -27993,7 +28087,11 @@
         "selectMode": "vertex",
         "select": [
           "wall"
-        ]
+        ],
+        "uv": {
+          "map": "map_3",
+          "image": "bricks"
+        }
       },
       {
         "id": "s19",
@@ -31695,7 +31793,11 @@
         "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "baked",
-        "mode": "edit"
+        "mode": "edit",
+        "uv": {
+          "map": "map",
+          "image": "stool"
+        }
       },
       {
         "id": "s19",
@@ -31703,7 +31805,11 @@
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "baked",
-        "mode": "edit"
+        "mode": "edit",
+        "uv": {
+          "map": "map",
+          "image": "stool"
+        }
       },
       {
         "id": "s20",
@@ -34438,7 +34544,11 @@
         "model": "done",
         "mode": "edit",
         "select": [],
-        "active": "door_low"
+        "active": "door_low",
+        "uv": {
+          "map": "map",
+          "image": "door"
+        }
       },
       {
         "id": "s31",
@@ -34448,7 +34558,11 @@
         "model": "done",
         "mode": "edit",
         "select": [],
-        "active": "door_low"
+        "active": "door_low",
+        "uv": {
+          "map": "map",
+          "image": "door"
+        }
       },
       {
         "id": "s32",
@@ -35039,7 +35153,8 @@
         "select": [
           "upright",
           "rings"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s3",
@@ -35051,11 +35166,12 @@
         "selectMode": "edge",
         "select": [
           "ends"
-        ]
+        ],
+        "uv": {}
       },
       {
         "id": "s4",
-        "text": "Lay it flat. Select everything and unwrap. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Turn on UV Stretch and look for blue. Is a piece green or red? Then a ring is missing. Stuck? Lesson 3-03, UV unwrap.",
+        "text": "Lay it flat. Select everything and unwrap. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Turn on UV Stretch and look for blue. Is a piece green or red? Then a ring is missing. Turn UV Stretch off again. Stuck? Lesson 3-03, UV unwrap.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
         "model": "marked",
@@ -35070,7 +35186,10 @@
           "inside",
           "under",
           "floor"
-        ]
+        ],
+        "uv": {
+          "map": "map"
+        }
       },
       {
         "id": "s5",
@@ -35108,8 +35227,11 @@
         "active": "crate",
         "selectMode": "edge",
         "select": [
-          "crate_seams"
-        ]
+          "crate_faces"
+        ],
+        "uv": {
+          "map": "map"
+        }
       },
       {
         "id": "s9",
@@ -35140,11 +35262,16 @@
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "baked",
-        "mode": "object",
+        "mode": "edit",
+        "active": "crate",
+        "selectMode": "edge",
         "select": [
-          "crate"
+          "crate_faces"
         ],
-        "active": "crate"
+        "uv": {
+          "map": "map",
+          "image": "crate"
+        }
       }
     ],
     "hotspots": [
@@ -35208,7 +35335,8 @@
             "mode": "edit",
             "active": "brazier",
             "selectMode": "edge",
-            "select": []
+            "select": [],
+            "uv": {}
           },
           {
             "text": "Hold Alt and click an upright edge.",

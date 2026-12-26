@@ -351,6 +351,107 @@ def click(*names):
         bpy.context.view_layer.objects.active = bpy.data.objects[name]
 
 
+class UvTests(unittest.TestCase):
+    """The proof of the UV Editor, on a cube of the Add menu, which has a UV map."""
+
+    refuses = ExportBuildTests.refuses
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        common.reset_scene()
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(3, 0, 0))
+        self.cube = bpy.context.object
+        bpy.context.view_layer.update()
+        mesh = self.cube.data
+        corners = [tuple(self.cube.matrix_world @ vert.co) for vert in mesh.vertices]
+        self.top = next(face.index for face in mesh.polygons if face.center.z > 0.4)
+        side = next(edge.index for edge in mesh.edges if all(mesh.vertices[vertex].co.x > 0 and mesh.vertices[vertex].co.y > 0 for vertex in edge.vertices))
+        material = bpy.data.materials.new("Material")
+        mesh.materials.append(material)
+        self.nodes = material.node_tree.nodes
+        self.picture = bpy.data.images.new("Red", 4, 4)
+        self.picture.pixels[:] = [1, 0, 0, 1] * 16
+        path = Path(folder.name) / "build.json"
+        groups = {"top": [self.top], "rest": [face.index for face in mesh.polygons if face.index != self.top]}
+        images = {"red": common.picture_of(common.pixels_of(self.picture), 4)}
+        common.export_build(path, mesh, {"cube": corners}, groups, edge_groups={"side": [side]}, uvs={"map": common.uvs_of(mesh)}, images=images)
+        self.build = json.loads(path.read_bytes())
+
+    def step(self, select=("top", "rest"), uv=None, mode="edit"):
+        return {"mode": mode, "model": "cube", "select": list(select), "uv": {"map": "map"} if uv is None else uv}
+
+    def edit(self, select_mode, wanted):
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_mode(type=select_mode)
+        bm = bmesh.from_edit_mesh(self.cube.data)
+        for item in (bm.faces if select_mode == "FACE" else bm.edges):
+            item.select_set(item.index in wanted)
+        bm.select_flush_mode()
+        bmesh.update_edit_mesh(self.cube.data)
+
+    def proves(self, step):
+        return common.assert_uv(self.build, step, self.cube)
+
+    def test_proves_the_map_and_the_selection(self):
+        self.assertEqual(self.proves({"mode": "edit"}), 0)
+        self.edit("FACE", [self.top])
+        self.assertEqual(self.proves(self.step(["top"])), 6)
+        self.refuses("Blender has \\[4, 4, 1\\]", self.proves, self.step(["rest"]))
+        self.edit("EDGE", [self.build_edge()])
+        self.assertEqual(self.proves(self.step(["side"])), 6)
+        self.refuses("and Blender has", self.proves, self.step(["top"]))
+        self.refuses("in Blender Cube is in EDIT", self.proves, self.step(["side"], mode="object"))
+        bpy.ops.object.mode_set(mode="OBJECT")
+        self.assertEqual(self.proves(self.step(mode="object")), 6)
+
+    def build_edge(self):
+        wanted = set(self.build["edgeGroups"]["side"][0])
+        return next(edge.index for edge in self.cube.data.edges if set(edge.vertices) == wanted)
+
+    def test_refuses_another_map_or_none(self):
+        self.edit("FACE", range(6))
+        self.refuses("shows no UV map", self.proves, self.step(uv={}))
+        bpy.ops.uv.cube_project(cube_size=5)
+        self.refuses("on the UV map, and Blender has it at", self.proves, self.step())
+        bpy.ops.object.mode_set(mode="OBJECT")
+        self.cube.data.uv_layers.remove(self.cube.data.uv_layers[0])
+        self.refuses("shows a UV map", self.proves, self.step(mode="object"))
+        self.assertEqual(self.proves(self.step(mode="object", uv={})), 0)
+
+    def test_needs_uv_sync_selection_because_the_page_shows_all_faces(self):
+        self.edit("FACE", [self.top])
+        bpy.context.scene.tool_settings.use_uv_select_sync = False
+        self.refuses("while UV Sync Selection is off", self.proves, self.step(["top"]))
+        bpy.context.scene.tool_settings.use_uv_select_sync = True
+        self.assertEqual(self.proves(self.step(["top"])), 6)
+
+    def test_proves_the_picture_and_the_stretch(self):
+        self.edit("FACE", range(6))
+        with_picture = self.step(uv={"map": "map", "image": "red"})
+        self.refuses("has the picture red", self.proves, with_picture)
+        node = self.nodes.new("ShaderNodeTexImage")
+        node.image = self.picture
+        self.nodes.active = node
+        self.assertEqual(self.proves(with_picture), 6)
+        self.refuses("has no picture in the UV Editor", self.proves, self.step())
+        # Another kind of node that is active changes nothing.
+        self.nodes.active = self.nodes["Principled BSDF"]
+        self.assertEqual(self.proves(with_picture), 6)
+        self.picture.pixels[:] = [0, 1, 0, 1] * 16
+        self.refuses("has the picture red", self.proves, with_picture)
+        self.nodes.remove(node)
+        flat = self.step(uv={"map": "map", "stretch": True})
+        self.assertEqual(self.proves(flat), 6)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        for loop in self.cube.data.uv_layers.active.data:
+            loop.uv.x = loop.uv.x + loop.uv.y * 0.5
+        for places in self.build["uvs"]["map"]:
+            places[::2] = [u + v * 0.5 for u, v in zip(places[::2], places[1::2])]
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.refuses("nothing is stretched", self.proves, flat)
+
+
 class ObjectsTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()

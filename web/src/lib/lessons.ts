@@ -107,6 +107,16 @@ export interface PanelPicture {
   rows: PanelRow[];
 }
 
+/** The UV Editor, at the left of the 3D view in the UV Editing workspace. Empty when it has neither. */
+export interface UvPicture {
+  /** one of the `uvs` of build.json; left out while the model has no UV map */
+  map?: string;
+  /** one of the `images` of build.json, when a picture is open behind the map */
+  image?: string;
+  /** UV Stretch is on, and no face is stretched: all are blue */
+  stretch?: true;
+}
+
 export interface Step {
   id: string;
   text: string;
@@ -146,6 +156,10 @@ export interface Step {
   panel?: PanelPicture;
   /** the Shader Editor when the step is done, for a step in the Shading workspace */
   nodes?: NodePicture;
+  /** the UV Editor when the step is done, for a step in the UV Editing workspace */
+  uv?: UvPicture;
+  /** how long its change plays, when that needs more time than others */
+  seconds?: number;
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */
@@ -168,6 +182,8 @@ export interface MakeAction {
   closeup?: string[];
   /** as in a step, at the end of the action; an empty list takes the red away */
   inwards?: string[];
+  /** as in a step, at the end of the action */
+  uv?: UvPicture;
   /** how long the action plays */
   seconds?: number;
   /** the one action that matters most, which repeats at the end */
@@ -223,7 +239,7 @@ export interface Lesson {
   title: string;
   manual: string;
   why: string;
-  goal: { model: string; caption: string; render?: Render; clip?: string; graph?: true };
+  goal: { model: string; caption: string; render?: Render; clip?: string; graph?: true; uv?: UvPicture };
   steps: Step[];
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];

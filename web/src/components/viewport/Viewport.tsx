@@ -49,8 +49,8 @@ interface ViewportProps {
    * place of `frame`, and the dots are hidden: not seen, not tapped and not reached with Tab.
    */
   playback?: { timeline: Timeline; player: Player; of: "part" | "step" } | null;
-  /** says whether there is a picture; must be constant */
-  onReady?(ready: boolean): void;
+  /** gives the build when there is a picture, and null while there is none; must be constant */
+  onReady?(build: Build | null): void;
   /** describes the picture for screen readers */
   label: string;
   /** the number on each dot, by hotspot id; without it dots count from 1 */
@@ -286,7 +286,7 @@ export default function Viewport({
   }, [build, repeated, attempt]);
 
   const ready = status === "ready";
-  useEffect(() => onReady?.(ready), [onReady, ready]);
+  useEffect(() => onReady?.(ready ? build : null), [onReady, ready, build]);
 
   const resetView = () => {
     stage.current?.look(frame);

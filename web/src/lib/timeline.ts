@@ -38,11 +38,11 @@ export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null
   const begin = frameForStep(lesson, hotspot.from ?? lesson.steps[0].id);
   let from: Frame = { ...begin, mode: "object", selectMode: undefined, select: hotspot.from ? begin.select : [], view: "above", closeup: hotspot.make[0].closeup };
   let start = 0;
-  const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, together, view, closeup, inwards, seconds, main = false, active }): Action => {
+  const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, together, view, closeup, inwards, uv, seconds, main = false, active }): Action => {
     // In a new mode the selection keeps only what that mode can hold, and does not get the rest back later.
     const isSwitch = from.selectMode !== undefined && selectMode !== undefined && selectMode !== from.selectMode;
     const passed = select ? undefined : isSwitch ? [...(from.passed ?? []), from.selectMode!] : from.passed;
-    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, active: active ?? (select && (mode ?? from.mode) !== "edit" ? undefined : from.active), passed, together, view: view ?? from.view, closeup: closeup ?? from.closeup, ...((inwards ?? from.inwards) && { inwards: inwards ?? from.inwards }) };
+    const to: Frame = { model: model ?? from.model, mode: mode ?? from.mode, selectMode: selectMode ?? from.selectMode, select: select ?? from.select, active: active ?? (select && (mode ?? from.mode) !== "edit" ? undefined : from.active), passed, together, view: view ?? from.view, closeup: closeup ?? from.closeup, ...((inwards ?? from.inwards) && { inwards: inwards ?? from.inwards }), ...((uv ?? from.uv) && { uv: uv ?? from.uv }) };
     const end = start + (seconds ?? (main ? MAIN_SECONDS : ACTION_SECONDS));
     const action = { text, keys, from, to, start, end, main };
     from = to;
@@ -66,8 +66,9 @@ export function stepChange(lesson: Lesson, stepId: string, arriving?: Frame): Ti
   if (index < 1) return null;
   const [from, to] = [index - 1, index].map((i) => frameForStep(lesson, lesson.steps[i].id));
   if (looksSame(from, to) && (sameAim(from, to) || (arriving && !sameAim(arriving, from)))) return null;
-  const action: Action = { text: lesson.steps[index].text, keys: [], from, to, start: 0, end: ACTION_SECONDS, main: true, ...(arriving && { fromHere: true }) };
-  return { actions: [action], duration: ACTION_SECONDS, main: 0 };
+  const { text, seconds = ACTION_SECONDS } = lesson.steps[index];
+  const action: Action = { text, keys: [], from, to, start: 0, end: seconds, main: true, ...(arriving && { fromHere: true }) };
+  return { actions: [action], duration: seconds, main: 0 };
 }
 
 /**

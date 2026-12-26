@@ -42,7 +42,7 @@ Viewer:
 - [x] A step can look straight at the front, the right side or the top
 - [x] A step or a part can bring the camera close to some faces (`closeup`; used in 2-07 and 1-02, where the model was too small)
 - [x] The learner's mesh as lines over the smooth surface a modifier makes of it, and smooth shading (`cage`, `smooth`; used by 2-09)
-- [x] Seams in red, and a model that folds open into its UV map (`seams`, `between`; used by 3-03)
+- [x] Seams in red, and a model that folds open into its UV map while Unwrap plays (`seams`, `between`; used by 3-03)
 - [x] The crates of lesson 1-02 are blue, red and yellow
 
 Lesson screen:
@@ -114,6 +114,7 @@ Viewer:
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
 - [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 5-04, 6-04 and 6-05. Not yet where 4-01 and 4-02 set a light or the camera
+- [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
 - [x] The mode "Texture Paint" (`mode: "paint"`)
 - [x] A step can show a picture that Blender rendered, with a switch to the 3D model (`render`; used in level 4)
 - [x] The self-check of `PLAN.md`: the learner's own picture beside the one of the lesson, with 4 or 5 yes/no questions (`selfCheck`; in 3-05, 3-08, 4-01, 4-02, 4-04 and 5-01)
@@ -133,7 +134,6 @@ Extension:
 Lesson screen and viewer:
 
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
-- [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
 - [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone
 
 Checkers, wrong results that still pass:
@@ -302,6 +302,8 @@ Lesson 3-03, UV unwrap:
 - [ ] Clicking UV Editing switches to Edit Mode; the stretch overlay is where the text says and all faces turn blue
 - [ ] The dot beside Base Color leads to Image Texture, then New, and the button reads "New Image"
 - [ ] The squares of the Color Grid look right in Material Preview
+- [ ] The UV Editor on the page looks like the one in Blender: dots, lines, orange, and the blue of UV Stretch
+- [ ] The UV Editor opens the Color Grid by itself after New Image (step 28), and keeps it in Object Mode (step 30)
 
 Lesson 3-04, image textures:
 

@@ -1,8 +1,8 @@
 """Builds the crate and the barrel of lesson 3-03, unwraps both, proves the checks and exports the shapes.
 
 The steps mark seams on the crate and unwrap it. The exercise asks for the barrel, so the crate must fail
-it. Seams and UV maps are made with the operators that the lesson's keys start. The picture of the crate
-laid flat is the UV map that Blender made, drawn on the floor.
+it. Seams and UV maps are made with the operators that the lesson's keys start. The crate folds open once,
+into the UV map that Blender made, drawn on the floor.
 
 Run it with `node scripts/run-blender.mjs solutions/3-03-uv-unwrap.py`, then `npm run sync`.
 """
@@ -36,7 +36,7 @@ CRATE_FACES = ("bottom", "top", "front", "right", "back", "left")
 SMALL = 256
 
 # How large the square of the UV map is on the floor of the picture, in metres, and how high above the grid it lies.
-SQUARE = 2.0
+SQUARE = 1.4
 LIFT = 0.01
 # The shapes the crate passes through while it opens.
 OPENING = tuple(f"open_{number}" for number in range(1, 9))
@@ -241,25 +241,30 @@ def follow_steps(seen=lambda step, crate: None):
     seen("s22", crate)
     unwrap()
     seen("s23", crate)
-    lay_test_picture(crate)
+    seen("s24", crate)
+    lay_test_picture(crate, lambda step: seen(step, crate))
     seen("s29", crate)
     leave()
     return crate
 
 
-def lay_test_picture(obj):
+def lay_test_picture(obj, seen=lambda step: None):
     """New in the Material tab, Image Texture below Base Color, and New with Color Grid."""
     material = bpy.data.materials.new("Material")
     obj.data.materials.append(material)
+    seen("s25")
     tree = material.node_tree
     node = tree.nodes.new("ShaderNodeTexImage")
     tree.links.new(node.outputs["Color"], tree.nodes["Principled BSDF"].inputs["Base Color"])
+    tree.nodes.active = node  # as the list of Base Color does
+    seen("s26")
     bpy.ops.image.new(name="Untitled", generated_type="COLOR_GRID")
     node.image = bpy.data.images["Untitled"]
+    seen("s28")
 
 
 # The shape of the crate after each step that changes it.
-SHAPE_AFTER = {"s4": "crate", "s9": "sides_marked", "s12": "marked", "s15": "flat", "s21": "flat_marked", "s23": "apart", "s25": "closed", "s29": "tested"}
+SHAPE_AFTER = {"s4": "crate", "s9": "sides_marked", "s12": "marked", "s15": "unwrapped", "s21": "cut_off", "s23": "apart", "s29": "tested"}
 
 
 def uvs_of(mesh):
@@ -320,9 +325,8 @@ def build_shapes():
     """The crate, cut along all its seams, and the barrel in one mesh. A shape shows one and folds the other to a point."""
     maps = {}
     crate = follow_steps(lambda step, crate: maps.update({step: read_edit(crate)}) if step in ("s15", "s23") else None)
-    paint = common.paint_of(crate.active_material, crate, image="grid", uv="map")
+    paint = common.paint_of(crate.active_material, crate, image="grid", uv="islands")
     picture = common.picture_of(common.pixels_of(bpy.data.images["Untitled"]), SMALL)
-    crate_map = common.uvs_of(crate.data)
     crate, barrel = build_starter()
     one_piece, two_pieces = maps["s15"], maps["s23"]
 
@@ -343,7 +347,8 @@ def build_shapes():
         return found
 
     closed = [crate.data.vertices[vertex].co.copy() for vertex in vertex_of]
-    shapes = dict.fromkeys(("crate", "sides_marked", "marked", "closed", "tested"), closed)
+    # Unwrap never moves a corner of the model, so in Blender the crate stays closed in every step.
+    shapes = dict.fromkeys(("crate", "sides_marked", "marked", "unwrapped", "cut_off", "apart", "tested"), closed)
     for step, name in enumerate(OPENING, start=1):
         shapes[name] = by_corner(opened(crate.data.polygons, one_piece, step / (len(OPENING) + 1)))
     flat = by_corner([[on_floor(uv) for uv in face] for face in one_piece])
@@ -351,8 +356,7 @@ def build_shapes():
         off = max((a - b).length for a, b in zip(wanted, by_corner(opened(crate.data.polygons, one_piece, share))))
         if off > 1e-3:
             common.fail(f"the crate opens to {share} {off:.4f} m away from where it should")
-    shapes["flat"] = shapes["flat_marked"] = flat
-    shapes["apart"] = by_corner([[on_floor(uv) for uv in face] for face in two_pieces])
+    shapes["flat"] = flat
 
     barrel_corners = [vert.co.copy() for vert in barrel.data.vertices]
     point = Vector((0, 0, 0))
@@ -381,14 +385,16 @@ def build_shapes():
     eight = [*seven, "front_low"]
     seams = {
         "sides_marked": ["uprights"],
-        **dict.fromkeys(("marked", *OPENING, "flat"), seven),
-        **dict.fromkeys(("flat_marked", "apart", "closed", "tested"), eight),
+        **dict.fromkeys(("marked", *OPENING, "flat", "unwrapped"), seven),
+        **dict.fromkeys(("cut_off", "apart", "tested"), eight),
     }
-    between = {"marked": {"flat": list(OPENING)}, "apart": {"closed": ["flat", *OPENING[::-1]]}}
-    # The picture lies on the crate only. The barrel has no map, so its corners all get the same place.
-    uvs = {"map": [*crate_map, *[[(0.0, 0.0)] * len(face.vertices) for face in barrel.data.polygons]]}
+    # While Unwrap plays, the crate folds open, lies flat for a moment and closes again.
+    between = {"marked": {"unwrapped": [*OPENING, *["flat"] * 4, *OPENING[::-1]]}}
+    # The barrel has no map, so its corners all get the same place.
+    no_map = [[(0.0, 0.0)] * len(face.vertices) for face in barrel.data.polygons]
+    uvs = {name: [*([tuple(uv) for uv in face] for face in places), *no_map] for name, places in (("cross", one_piece), ("islands", two_pieces))}
     paints = {"tested": {"*": paint}}
-    return (mesh, shapes, groups, edge_groups), {"seams": seams, "between": between, "paints": paints, "images": {"grid": picture}, "uvs": uvs}
+    return (mesh, shapes, groups, edge_groups), {"seams": seams, "between": between, "paints": paints, "images": {"grid": picture}, "uvs": uvs, "apart": ["barrel"]}
 
 
 def read_edit(obj):
@@ -423,7 +429,7 @@ def export_shapes(path, lesson):
     build = json.loads(written)
     steps = {step["id"]: step for step in lesson["steps"]}
     order = [step["id"] for step in lesson["steps"]]
-    proofs, checked = [], []
+    proofs, checked, on_map = [], [], []
 
     def shape_at(step):
         return next(SHAPE_AFTER[one] for one in reversed(order[: order.index(step) + 1]) if one in SHAPE_AFTER)
@@ -440,7 +446,6 @@ def export_shapes(path, lesson):
         crate.update_from_editmode()
         mesh = crate.data.copy()
         selected = steps[step].get("select", [])
-        # The groups name parts of the crate, wherever the shape puts them. So compare on the closed one.
         parts = [name for name in selected if name in build["edgeGroups"]]
         if len(parts) == 1:
             common.assert_group_selected(build, parts[0], "crate", mesh)
@@ -448,26 +453,24 @@ def export_shapes(path, lesson):
             faces = sorted(CRATE_FACES[face.index] for face in mesh.polygons if face.select)
             if sorted(selected) != faces:
                 common.fail(f"step {step} selects {selected}, and in Blender {faces} are selected")
-        # The seams are at the same edges on every shape, and on the closed ones they are compared by position.
-        closed = {"flat": "marked", "flat_marked": "closed", "apart": "closed"}.get(shape, shape)
-        if build["seams"].get(shape) != build["seams"].get(closed):
-            common.fail(f"{shape} has other seams than {closed}")
-        common.assert_seams(build, closed, mesh)
-        if shape in ("crate", "sides_marked", "marked", "tested"):
-            common.assert_shape_matches(build, shape, mesh)
-        else:
-            common.assert_shape_matches(build, shape, floor_mesh(uvs_of(mesh)))
+        common.assert_seams(build, shape, mesh)
+        common.assert_shape_matches(build, shape, mesh)
+        if step == "s15":
+            common.assert_shape_matches(build, "flat", floor_mesh(uvs_of(mesh)))
+        if common.assert_uv(build, steps[step], crate, f"step {step}"):
+            on_map.append(step)
         checked.append(step)
 
-    follow_steps(seen)
+    crate = follow_steps(seen)
+    common.assert_uv(build, steps["s30"], crate, "step s30")
     for step in lesson["steps"]:
         if step["model"] != shape_at_or_first(shape_at, step["id"], order):
             common.fail(f"step {step['id']} shows {step['model']}")
-    crate, barrel = build_starter()
-    common.assert_shape_matches(build, "closed", crate.data)
+    _crate, barrel = build_starter()
     proofs.append(f"shape barrel equals Blender's: {common.assert_shape_matches(build, 'barrel', barrel.data)} faces")
     proofs.append(f"shape, seams, select mode and selection are Blender's after steps {', '.join(checked)}")
-    proofs.append("flat, flat_marked and apart are the UV maps that Unwrap made")
+    proofs.append("flat is the UV map that Unwrap made")
+    proofs.append(f"the UV Editor has the map, the selection and the picture of Blender's after steps {', '.join(on_map)}, s30")
     proofs.append(f"two exports of {path.name} are the same {len(written)} bytes")
     return build, proofs
 
@@ -834,6 +837,21 @@ def prove_facts():
     expect("the first select mode", tuple(bpy.context.scene.tool_settings.mesh_select_mode), (True, False, False))
     cube = bpy.data.objects["Cube"]
     facts.append(expect("the grey cube of a new file has the UV map", [layer.name for layer in cube.data.uv_layers], ["UVMap"]))
+    # Without that, the UV Editor would have only the faces that are selected. Select All in it shows which it has.
+    edit(cube, "FACE")
+    reached = {}
+    region = next(region for region in left.regions if region.type == "WINDOW")
+    with bpy.context.temp_override(screen=workspace.screens[0], area=left, region=region):
+        for sync in (False, True):
+            bpy.context.scene.tool_settings.use_uv_select_sync = sync
+            press_a()
+            bpy.ops.uv.select_all(action="DESELECT")
+            click_faces(cube, lambda face: face.calc_center_median().z > 0.9)
+            bpy.ops.uv.select_all(action="SELECT")
+            faces = bmesh.from_edit_mesh(cube.data).faces
+            reached[sync] = sum(face.select if sync else all(loop.uv_select_vert for loop in face.loops) for face in faces)
+    leave()
+    facts.append(expect("faces in the UV Editor with the top selected, without and with UV Sync Selection", reached, {False: 1, True: 6}))
     seam = [round(value * 255) for value in bpy.context.preferences.themes[0].view_3d.seam]
     facts.append(expect("the colour of a seam", "#" + "".join(f"{value:02x}" for value in seam), "#db2512"))
 
