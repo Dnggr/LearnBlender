@@ -21,7 +21,7 @@ function filled() {
 describe("a backup", () => {
   it("brings everything to an empty browser", () => {
     const [from, to] = [filled(), fakeStorage()];
-    expect(restoreBackup(makeBackup(LATE, from), to)).toEqual({ ok: true, lessons: 1 });
+    expect(restoreBackup(makeBackup(LATE, from), to)).toEqual({ ok: true, passed: new Set(["2-03-extrude"]) });
     expect(loadProgress(to)).toEqual(loadProgress(from));
     expect(loadDeck(to)).toEqual(loadDeck(from));
     expect(loadSteps(to)).toEqual({ "2-04-inset": "s5" });
@@ -36,12 +36,25 @@ describe("a backup", () => {
     saveDeck({ "2-03-extrude:0": further, "1-01-look-around:0": newCard(0) }, to);
     saveStep("2-04-inset", "s9", to);
     saveTicks("8-01-fbx-export", ["Its front looks at you."], to);
-    expect(restoreBackup(makeBackup(LATE, filled()), to)).toEqual({ ok: true, lessons: 2 });
+    expect(restoreBackup(makeBackup(LATE, filled()), to)).toEqual({ ok: true, passed: new Set(["2-03-extrude", "1-01-look-around"]) });
     expect(loadProgress(to)["2-03-extrude"].passedAt).toBe(EARLY.toISOString());
     expect(loadDeck(to)["2-03-extrude:0"]).toEqual(further);
     expect(Object.keys(loadDeck(to))).toHaveLength(2);
     expect(loadSteps(to)).toEqual({ "2-04-inset": "s9" });
     expect(loadTicks("8-01-fbx-export", to)).toEqual(["Its front looks at you.", "It stands upright."]);
+  });
+
+  it("does not bring back the long gap of a card that was forgotten after the file was saved", () => {
+    const known = review(review(review(newCard(0), "good", 0), "good", 0), "good", 0);
+    const [from, to] = [fakeStorage(), fakeStorage()];
+    saveDeck({ "2-03-extrude:0": known }, from);
+    const forgotten = review(known, "again", 1);
+    saveDeck({ "2-03-extrude:0": forgotten }, to);
+    restoreBackup(makeBackup(LATE, from), to);
+    expect(loadDeck(to)["2-03-extrude:0"]).toEqual(forgotten);
+    // and the other way round: a file from after that brings the short gap
+    restoreBackup(makeBackup(LATE, to), from);
+    expect(loadDeck(from)["2-03-extrude:0"]).toEqual(forgotten);
   });
 
   it("refuses a file that is no backup, and changes nothing", () => {
@@ -58,7 +71,7 @@ describe("a backup", () => {
     const to = filled();
     const stores = { "blearn:progress:v1": { "1-02": { passedAt: 5 } }, "blearn:srs:v1": { "1-02:0": { due: 0, ease: 2 } }, "blearn:step:v1": [], "blearn:ticks:v1": { a: [1] } };
     const before = makeBackup(LATE, to);
-    expect(restoreBackup(JSON.stringify({ blearn: 1, stores }), to)).toEqual({ ok: true, lessons: 1 });
+    expect(restoreBackup(JSON.stringify({ blearn: 1, stores }), to)).toEqual({ ok: true, passed: new Set(["2-03-extrude"]) });
     expect(makeBackup(LATE, to)).toBe(before);
   });
 

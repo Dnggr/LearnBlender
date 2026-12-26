@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BackupPanel from "@/components/BackupPanel";
 import LessonList from "@/components/LessonList";
 import SiteNav from "@/components/SiteNav";
-import { LESSON_ROWS_WITH_WORDS } from "@/lib/allLessons";
+import { LESSON_ROWS, LESSON_ROWS_WITH_WORDS } from "@/lib/allLessons";
 
 export const metadata: Metadata = {
   title: "Lessons",
@@ -17,7 +17,7 @@ export default function LessonsPage() {
         <h1 className="font-display text-4xl md:text-5xl font-semibold">Lessons</h1>
         <p className="mt-4 text-muted leading-relaxed">Nine levels, from your first steps in Blender to a character that moves in Unity and an arena for it to stand in. Go from top to bottom, or open any lesson you like.</p>
         <LessonList lessons={LESSON_ROWS_WITH_WORDS} />
-        <BackupPanel />
+        <BackupPanel lessons={LESSON_ROWS} />
       </main>
     </>
   );

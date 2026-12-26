@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { cardId, dueCards, formatGap, gradeCard, review, type Deck, type Grade } from "@/lib/srs";
+import { cardId, dueCards, formatGap, gradeCard, refreshQueue, review, type Deck, type Grade } from "@/lib/srs";
 import { unbroken } from "@/lib/unbroken";
 import { useDeck } from "./useDeck";
 
@@ -29,15 +29,15 @@ export default function ReviewApp({ groups }: { groups: CardGroup[] }) {
   const [now, setNow] = useState(0);
   const deck = answered ?? read;
   if (read && now !== readAt) {
-    // Read for the first time, or another tab changed the deck: cards that are new here join at the end.
+    // Read for the first time, another tab changed the deck, or the learner came back to this tab.
     setNow(readAt);
     setAnswered(null);
     const due = dueCards(read, groups.map(({ id, cards }) => ({ id, cards: cards.length })), readAt);
-    setQueue([...(queue ?? []), ...due.filter((id) => !queue?.includes(id))]);
+    setQueue(refreshQueue(queue ?? [], read, due, readAt));
   }
 
   if (!deck || !queue) return <p className="mt-6 text-muted">Reading your cards…</p>;
-  if (queue.length === 0) return <Nothing deck={deck} groups={groups} />;
+  if (queue.length === 0) return <Nothing key={now} deck={deck} groups={groups} />;
 
   const id = queue[0];
   const answer = (grade: Grade) => {

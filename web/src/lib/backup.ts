@@ -1,6 +1,6 @@
 import { loadSteps, STEP_STORE } from "./lessonStep";
 import { loadProgress, PROGRESS_STORE, type Progress } from "./progress";
-import { loadDeck, SRS_STORE, type Deck } from "./srs";
+import { loadDeck, SRS_STORE, type Card, type Deck } from "./srs";
 import { loadAllTicks, TICKS_STORE, type Ticks } from "./ticks";
 
 /** The number of the file format. A file with a higher one comes from a newer Blearn. */
@@ -17,7 +17,14 @@ export function makeBackup(now = new Date(), storage?: Storage): string {
   return JSON.stringify({ blearn: FORMAT, saved: now.toISOString(), stores }, null, 1);
 }
 
-export type Restored = { ok: true; lessons: number } | { ok: false; why: "not a backup" | "newer" | "blocked" };
+export type Restored = { ok: true; /** the ids of all lessons that are passed now */ passed: ReadonlySet<string> } | { ok: false; why: "not a backup" | "newer" | "blocked" };
+
+/**
+ * Whether a schedule has come further than another one of the same card. A card that was forgotten starts again with
+ * more lapses and fewer good answers in a row, so the lapses come first: an older file must not bring back the long gap
+ * from before that.
+ */
+const further = (a: Card, b: Card): boolean => (a.lapses === b.lapses ? a.reps > b.reps : a.lapses > b.lapses);
 
 /**
  * Adds what is in the file to what this browser has. Nothing is lost: a lesson that is passed in one of them stays
@@ -39,7 +46,7 @@ export function restoreBackup(text: string, storage?: Storage): Restored {
   const progress: Progress = { ...loadProgress(storage) };
   for (const [id, theirs] of Object.entries(loadProgress(from))) if (!progress[id] || theirs.passedAt < progress[id].passedAt) progress[id] = theirs;
   const deck: Deck = { ...loadDeck(storage) };
-  for (const [id, theirs] of Object.entries(loadDeck(from))) if (!deck[id] || theirs.reps > deck[id].reps) deck[id] = theirs;
+  for (const [id, theirs] of Object.entries(loadDeck(from))) if (!deck[id] || further(theirs, deck[id])) deck[id] = theirs;
   const ticks: Ticks = { ...loadAllTicks(storage) };
   for (const [id, theirs] of Object.entries(loadAllTicks(from))) ticks[id] = [...new Set([...(ticks[id] ?? []), ...theirs])];
   const steps = { ...loadSteps(from), ...loadSteps(storage) };
@@ -49,5 +56,5 @@ export function restoreBackup(text: string, storage?: Storage): Restored {
   } catch {
     return { ok: false, why: "blocked" };
   }
-  return { ok: true, lessons: Object.keys(progress).length };
+  return { ok: true, passed: new Set(Object.keys(progress)) };
 }

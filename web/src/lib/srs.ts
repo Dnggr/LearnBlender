@@ -48,6 +48,16 @@ export const cardId = (lessonId: string, index: number) => `${lessonId}:${index}
 export const dueCards = (deck: Deck, lessons: { id: string; cards: number }[], now = Date.now()): string[] =>
   lessons.flatMap(({ id, cards }) => Array.from({ length: cards }, (_, i) => cardId(id, i))).filter((id) => isDue(deck[id], now));
 
+/**
+ * The cards still to ask, after the deck was read again. A card that was answered somewhere else since, such as in
+ * another tab, leaves: asked twice in a row it would count as known for longer than it is. One that was not known stays
+ * until it is. Cards that became due join at the end.
+ */
+export function refreshQueue(queue: string[], deck: Deck, due: string[], now = Date.now()): string[] {
+  const open = queue.filter((id) => isDue(deck[id], now) || deck[id]?.reps === 0);
+  return [...open, ...due.filter((id) => !open.includes(id))];
+}
+
 /** Saves one answer and returns the deck with it. It reads the deck again, because another tab may have added cards. */
 export function gradeCard(id: string, grade: Grade, now = Date.now(), storage?: Storage): Deck {
   const deck = loadDeck(storage);
