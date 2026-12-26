@@ -26,8 +26,11 @@ export function Mark({ children, className = "" }: { children?: React.ReactNode;
 /** What the learner uses in this step has a blue ring, as the control you are on has everywhere here. */
 export const ring = (on: boolean) => (on ? "rounded-[3px] ring-2 ring-accent-text" : "");
 
-/** `hasMore`: something is under this line, and `off`: it or what it is in is not shown in the 3D viewport. */
-function Row({ row, hasMore, off }: { row: OutlinerRow; hasMore: boolean; off: boolean }) {
+/**
+ * `hasMore`: something is under this line, `off`: it or what it is in is not shown in the 3D viewport,
+ * and `unticked`: that is because of a tick that is gone. Then the eye and the camera do nothing, and Blender grays them.
+ */
+function Row({ row, hasMore, off, unticked }: { row: OutlinerRow; hasMore: boolean; off: boolean; unticked: boolean }) {
   const states = [row.kind, row.active ? "selected last" : row.selected && "selected", row.folded && "folded", row.hidden === "eye" && "eye closed", row.hidden === "tick" && "no tick"];
   return (
     <li className={`flex h-6 items-center gap-1.5 pr-2 even:bg-white/[0.03] ${row.active ? "bg-white/[0.13]!" : row.selected ? "bg-white/10!" : ""}`} style={{ paddingLeft: `${0.5 + row.depth * 1.1}rem` }}>
@@ -49,20 +52,20 @@ function Row({ row, hasMore, off }: { row: OutlinerRow; hasMore: boolean; off: b
               </Mark>
             </span>
           )}
-          <span className={ring(row.point === "eye")}>
+          <span className={`${ring(row.point === "eye")} ${unticked ? "opacity-40" : ""}`}>
             <Mark>{row.hidden === "eye" ? CLOSED_EYE : EYE}</Mark>
           </span>
-          <Mark>{PHOTO}</Mark>
+          <Mark className={unticked ? "opacity-40" : ""}>{PHOTO}</Mark>
         </span>
       )}
     </li>
   );
 }
 
-/** Whether a line, or a collection it is in, is hidden. */
-function isOff(rows: OutlinerRow[], index: number): boolean {
-  if (rows[index].hidden) return true;
-  for (let i = index - 1; i > 0; i--) if (rows[i].depth < rows[index].depth) return isOff(rows, i);
+/** Whether a line, or a collection it is in, is hidden in one of these ways. */
+function isOff(rows: OutlinerRow[], index: number, ways: OutlinerRow["hidden"][]): boolean {
+  if (rows[index].hidden && ways.includes(rows[index].hidden)) return true;
+  for (let i = index - 1; i > 0; i--) if (rows[i].depth < rows[index].depth) return isOff(rows, i, ways);
   return false;
 }
 
@@ -74,7 +77,7 @@ export default function Outliner({ rows }: { rows: OutlinerRow[] }) {
       <ul className="py-1">
         {rows.map((row, i) => (
           // Blender lists every object with a closed arrow, because its mesh or its light is under it.
-          <Row key={row.name} row={row} hasMore={row.kind !== "scene" && (row.kind !== "collection" || row.folded === true || (rows[i + 1]?.depth ?? 0) > row.depth)} off={isOff(rows, i)} />
+          <Row key={row.name} row={row} hasMore={row.kind !== "scene" && (row.kind !== "collection" || row.folded === true || (rows[i + 1]?.depth ?? 0) > row.depth)} off={isOff(rows, i, ["eye", "tick"])} unticked={isOff(rows, i, ["tick"])} />
         ))}
       </ul>
     </figure>

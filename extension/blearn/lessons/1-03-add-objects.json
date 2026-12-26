@@ -31,7 +31,7 @@
     },
     {
       "id": "s3",
-      "text": "In the menu, go to Mesh and click Cylinder. A new object appears at the 3D cursor, the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside it, and you see little of it. Nothing is wrong.",
+      "text": "In the menu, go to Mesh and click Cylinder. A new object appears at the 3D cursor, the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside it. You see little more than its orange outline. Nothing is wrong.",
       "menu": "Add > Mesh > Cylinder",
       "model": "inside",
       "mode": "object",
@@ -40,7 +40,7 @@
     },
     {
       "id": "s4",
-      "text": "Look at the bottom left corner of the viewport. A small panel named Add Cylinder shows the settings of the new object. If you see only its name, click the name. The panel is there only until you do something else, so set the numbers now.",
+      "text": "In the bottom left corner of the viewport is a small dark bar with the name Add Cylinder. Click the name. The bar opens into a panel with the settings of the new object. It is there only until you do something else, so set the numbers now.",
       "model": "inside",
       "mode": "object",
       "select": ["post"],
@@ -48,7 +48,7 @@
     },
     {
       "id": "s5",
-      "text": "In the panel, double-click the number next to Location X. Type 3 and press Enter. The cylinder moves 3 m along the red line and comes out of the cube.",
+      "text": "In the panel, click the middle of the number next to Location X. Click only once: the whole number turns blue. Type 3 and press Enter. The cylinder moves 3 m along the red line and comes out of the cube.",
       "model": "beside",
       "mode": "object",
       "select": ["post"],
@@ -56,7 +56,7 @@
     },
     {
       "id": "s6",
-      "text": "Vertices in the same panel is the number of sides. Double-click its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
+      "text": "Vertices in the same panel is the number of sides. Click the middle of its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
       "model": "eight",
       "mode": "object",
       "select": ["post"],
@@ -64,7 +64,7 @@
     },
     {
       "id": "s7",
-      "text": "Double-click the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m.",
+      "text": "Click the middle of the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m.",
       "model": "post",
       "mode": "object",
       "select": ["post"],
@@ -109,7 +109,7 @@
     },
     {
       "id": "s11",
-      "text": "Two objects can't have the same name, so Blender named the copy Post.001. Double-click that name in the Outliner, type Post 2 and press Enter. This does the same as F2.",
+      "text": "Two objects can't have the same name, so Blender named the copy Post.001. Double-click that name in the Outliner, type Post 2 and press Enter. This does the same as F2. Is the name not in the list? Put the mouse on the list and roll the wheel.",
       "key": "Double Click",
       "model": "pair",
       "mode": "object",
@@ -209,7 +209,7 @@
           "active": "post"
         },
         {
-          "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+          "text": "Click the name Add Cylinder in the bottom left corner, and a panel opens. Click the middle of the number next to Location X. Type 3 and press Enter.",
           "keys": ["Location X", "3", "Enter"],
           "model": "beside",
           "main": true
@@ -234,12 +234,12 @@
           "active": "post"
         },
         {
-          "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+          "text": "Click the name Add Cylinder in the bottom left corner, and a panel opens. Click the middle of the number next to Location X. Type 3 and press Enter.",
           "keys": ["Location X", "3", "Enter"],
           "model": "beside"
         },
         {
-          "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+          "text": "Click the middle of the number next to Vertices, type 8 and press Enter.",
           "keys": ["Vertices", "8", "Enter"],
           "model": "eight",
           "main": true
@@ -264,17 +264,17 @@
           "active": "post"
         },
         {
-          "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+          "text": "Click the name Add Cylinder in the bottom left corner, and a panel opens. Click the middle of the number next to Location X. Type 3 and press Enter.",
           "keys": ["Location X", "3", "Enter"],
           "model": "beside"
         },
         {
-          "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+          "text": "Click the middle of the number next to Vertices, type 8 and press Enter.",
           "keys": ["Vertices", "8", "Enter"],
           "model": "eight"
         },
         {
-          "text": "Double-click the number next to Radius, type 0.5 and press Enter.",
+          "text": "Click the middle of the number next to Radius, type 0.5 and press Enter.",
           "keys": ["Radius", "0.5", "Enter"],
           "model": "post",
           "main": true
@@ -292,7 +292,7 @@
       "faces": ["post_copy"],
       "make": [
         {
-          "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Location X to 3, Vertices to 8 and Radius to 0.5.",
+          "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Location X to 3, Vertices to 8 and Radius to 0.5.",
           "keys": ["Shift + A", "Mesh", "Cylinder"],
           "model": "post",
           "select": ["post"],
@@ -325,7 +325,7 @@
     },
     {
       "problem": "There is no panel in the bottom left corner, or it shows something else.",
-      "fix": "If you just added the object and did nothing after it, press F9 with the mouse over the 3D viewport. The same settings open at the mouse. If you did something else after it, the settings can't be changed this way any more. Click the object, press Delete and add it again."
+      "fix": "If there is a dark bar with the name of what you just did, click the name, and the panel opens. If you just added the object and did nothing after it, press F9 with the mouse over the 3D viewport. The same settings open at the mouse. If you did something else after it, the settings can't be changed this way any more. Click the object, press Delete and add it again."
     },
     {
       "problem": "The new object is not in the middle, or you can't find it.",
@@ -333,7 +333,7 @@
     },
     {
       "problem": "You add an object and see almost nothing of it.",
-      "fix": "The new object is inside another one, because both are at the 3D cursor. Set Location X in the panel in the bottom left corner. If the panel shows something else, press G, then X, type 3 and press Enter."
+      "fix": "The new object is inside another one, because both are at the 3D cursor. Click the name of the panel in the bottom left corner and set Location X there. If the panel shows something else, press G, then X, type 3 and press Enter."
     },
     {
       "problem": "You pressed Shift + D and then Esc, and it looks as if there is no copy.",
@@ -380,14 +380,14 @@
       "sides": 12,
       "radius": 0.4,
       "depth": 1,
-      "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, look at the panel in the bottom left corner. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
+      "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
     },
     {
       "rule": "box_shape",
       "label": "The crate is a cube of 1 m",
       "name": "Crate",
       "size": [1, 1, 1],
-      "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, look at the panel in the bottom left corner. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
+      "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
     },
     {
       "rule": "alike_objects",
@@ -416,7 +416,7 @@
       "hint": "Only the barrel, the crate and one copy of the crate belong here. Click the name of the other object in the Outliner and press Delete, with the mouse still over the Outliner. The gray cube of a new file is such an object. A hidden object is still in the file, so delete it too. The camera and the light can stay."
     }
   ],
-  "hints": ["You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.", "Delete the gray cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.", "Click the gray cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."],
+  "hints": ["You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.", "Delete the gray cube first. Then press Shift + A, go to Mesh and add a cylinder. Click the name of the panel in the bottom left corner, and set Vertices, Radius and Depth in it. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.", "Click the gray cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Click the name Add Cylinder in the bottom left corner, and set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."],
   "cards": [
     {
       "q": "Open the menu that adds an object",

@@ -66,7 +66,7 @@ UNPROVEN = (
     "a click on the arrow in front of a collection folds its lines",
     "M shows a menu with New Collection and the names of the collections, and its New Collection asks for a name in a box with a Create button",
     "a right click on the line Scene Collection shows New Collection",
-    "a drag of a name onto a collection moves the object, and onto an object makes it a child",
+    "a drag of a name onto a collection moves the object, and onto an object with Shift makes it a child",
     "a click on the eye or the tick box of a line (done here on the line's own settings)",
     "a right click on a collection and Select Objects (done here by selecting its objects)",
 )
@@ -223,7 +223,11 @@ def in_area(kind):
 
 
 def outliner_new():
-    """A right click on Scene Collection in the Outliner, and New Collection. Returns the name it gets."""
+    """A right click on Scene Collection in the Outliner, and New Collection. Returns the name it gets.
+
+    The right click also selects that line, and so it lets go of every object (seen in the window of 5.2.6).
+    """
+    click_nothing()
     before = set(bpy.data.collections.keys())
     with in_area("OUTLINER"):
         bpy.ops.outliner.collection_new(nested=True)
@@ -242,7 +246,7 @@ def drag(name, onto):
 
 
 def drag_onto_object(name, onto):
-    """A drag of a name in the Outliner onto another object, which makes it a child. Ctrl + P does the same."""
+    """A drag of a name in the Outliner onto another object with Shift, which makes it a child. Ctrl + P does the same."""
     click(name)
     shift_click(onto)
     bpy.ops.object.parent_set(type="OBJECT", keep_transform=True)

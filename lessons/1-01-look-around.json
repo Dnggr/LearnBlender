@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a gray cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
+      "text": "Open Blender. A welcome picture covers the middle of the window. The first time, there are settings under it. Leave them as they are. Click beside the picture, and it goes away. Now you see a gray cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
       "key": "Left Click",
       "model": "cube",
       "mode": "object",
@@ -38,7 +38,7 @@
     },
     {
       "id": "s4",
-      "text": "In Blender, click Edit at the top of the window, then Preferences. A new window opens. Click Get Extensions in the list on its left side.",
+      "text": "In Blender, click Edit at the top of the window, then Preferences. A new window opens. Click Get Extensions in the list on its left side. If Blender asks about Internet access, you don't need to answer.",
       "menu": "Edit > Preferences",
       "model": "cube",
       "mode": "object",
@@ -47,7 +47,7 @@
     },
     {
       "id": "s5",
-      "text": "At the top right of the Preferences window is the word Repositories. Click the small arrow right of it, and choose Install from Disk. A window with your folders opens.",
+      "text": "At the top right of the Preferences window is a box with the word Repositories. Right of that box, at the very edge, is a small button that shows only an arrow. Click that button, and choose Install from Disk. A window with your folders opens.",
       "menu": "Install from Disk",
       "model": "cube",
       "mode": "object",
@@ -56,7 +56,7 @@
     },
     {
       "id": "s6",
-      "text": "In the list on the left of that window, click the folder with your downloads. Then click the file you downloaded. Its name starts with blearn.",
+      "text": "In the list on the left of that window, click Downloads, or the folder where you saved the file. Then click the file once. Its name starts with blearn.",
       "key": "Left Click",
       "model": "cube",
       "mode": "object",
@@ -65,7 +65,7 @@
     },
     {
       "id": "s7",
-      "text": "Click the button Install from Disk at the bottom right of the same window. Blender now has the extension, and you do this only once. Close the Preferences window.",
+      "text": "Click the button Install from Disk at the bottom right of the same window. You see the Preferences again, with Blearn under Installed. You do this only once. Close the Preferences window.",
       "key": "Left Click",
       "model": "cube",
       "mode": "object",
@@ -84,7 +84,7 @@
     },
     {
       "id": "s9",
-      "text": "The sidebar has a few tabs on its edge. Click the tab Blearn. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it.",
+      "text": "The sidebar has a few tabs on its right edge, with their names written sideways. Click the tab Blearn. A second click on it folds the sidebar away, and one more brings it back. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it.",
       "key": "Left Click",
       "model": "cube",
       "mode": "object",
@@ -93,7 +93,7 @@
     },
     {
       "id": "s10",
-      "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the grid is empty. Now the house has room. No orange line? Click the cube first.",
+      "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The camera and the light stay. No orange line? Click the cube first.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "empty",
@@ -152,7 +152,7 @@
     },
     {
       "id": "s16",
-      "text": "Hold Shift, press the wheel down and move the mouse. The view slides and does not turn. This is called panning. No wheel? Put the mouse on the hand under the gizmo, hold the left mouse button and move the mouse.",
+      "text": "Hold Shift, press the wheel down and move the mouse. The view slides and does not turn. This is called panning. No wheel? Put the mouse on the hand under the gizmo, hold the left mouse button and move the mouse. Now click View, then Frame Selected, and everything is back in the middle.",
       "key": "Shift + Middle Mouse",
       "model": "yard",
       "mode": "object",
@@ -216,7 +216,7 @@
     },
     {
       "id": "s22",
-      "text": "Click the box that stands in front of the door. From here it is the one on the left. Now only this box has the orange line. A click selects one object and lets go of all the others.",
+      "text": "Orbit until you see the door of the house. Click the box that stands in front of it. Now only this box has the orange line. A click selects one object and lets go of all the others.",
       "key": "Left Click",
       "model": "yard",
       "mode": "object",
@@ -392,7 +392,7 @@
       "fix": "Click the one object you want. A click selects it and lets go of all the others. Click an empty place to select nothing."
     },
     {
-      "problem": "The house stands inside a gray cube.",
+      "problem": "A gray cube sticks out under the house.",
       "fix": "The cube of the new file was still there when you loaded the starter file. Click the cube and press Delete with the mouse over the viewport. The house and the boxes stay."
     },
     {

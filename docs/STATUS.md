@@ -81,42 +81,14 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-The button Show me, in any lesson with a mistake in it:
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and lessons 1-01 to 1-06 and 2-01 to 2-05. All their exercises pass. What did not match was corrected.
 
-- [ ] The whole panel looks as it did in a window of Blender 4.0, where it was tried on 2026-12-26: no line is cut, the three buttons stay above the results, and Show me stands between the problem and the advice
-- [ ] Its tooltip says "Select the problem in your scene and bring it into view"
-- [ ] A press moves the view to a bone in Pose Mode and to a light. For faces at the back of a model the view turns, and most of the model stays in the picture (tried in 4.0)
-- [ ] The report in the bar at the bottom can be read. A hidden object gives a yellow one
-- [ ] From the camera view it leaves the camera view, and with Lock Camera to View on the camera stays where it is
-- [ ] One Ctrl + Z leaves Edit Mode again
-- [ ] After a press in Sculpt Mode, the learner finds the way back from Edit Mode
+Left there:
 
-Lesson 1-02, move, rotate and scale:
-
-- [ ] Clicking beside the welcome picture closes it; the cube can then be clicked and deleted
-- [ ] Load starter file: three crates, all outlined, the blue one lighter
-- [ ] Ctrl + Z in step 10 brings the lifted crate back, and it is still selected
-- [ ] R, Z, 30, Enter shows Rotation Z as 30° and the crate stays flat
-- [ ] Typing -2 and 0.5 during G and S works as written
-- [ ] One click in the middle of Location Y lets you type; -1.5 and Enter moves the red crate
-- [ ] Move tool: three arrows on the red crate; the green one slides along Y only
-- [ ] Select Box is the top toolbar button in a new file
-- [ ] File > New > General shows "Don't Save" and closes the sidebar
-- [ ] The orange origin dot is visible under the small crate
-- [ ] The exercise done by the third hint gives 12 of 12
-
-Lesson 1-03, add objects:
-
-- [ ] Step 3: what the cylinder inside the cube looks like, and whether its outline shows through the cube
-- [ ] Step 4: the Add Cylinder panel is open, and the field reads "Location X"
-- [ ] Steps 5 to 7: a double click on a number selects it all, so typing replaces it
-- [ ] Step 8: F2 with the mouse over the panel in the corner
-- [ ] Step 9: Shift + D with the mouse over that panel does nothing
-- [ ] Step 10: the copy is partly behind the cube in the default view
-- [ ] Step 11: after the rename in the Outliner the copy is still selected
-- [ ] Step 13: the box says "Delete selected objects?" with a Delete button
-- [ ] Mistakes: F9 opens the settings; Esc closes the delete box; one Ctrl + Z removes a copy
-- [ ] Your turn: File > New asks "Save changes before closing?" with Don't Save
+- [ ] A touchpad, and a mouse without a wheel button (Emulate 3 Button Mouse)
+- [ ] Windows and macOS: the window with folders in 1-01 and 1-05, and keys that macOS keeps for itself
+- [ ] Auto Save after a real crash (1-05)
+- [ ] After Show me in Sculpt Mode, Tab leads to Object Mode. Ctrl + Z leads back to Sculpt Mode, and nothing tells the learner
 
 Lesson 2-10, clean topology:
 

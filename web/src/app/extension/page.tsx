@@ -22,7 +22,7 @@ const STEPS: { title: string; body: React.ReactNode; picture?: { src: StaticImag
     title: "Open the extension settings",
     body: (
       <>
-        In Blender, open <Menu>Edit &gt; Preferences</Menu> and choose <Menu>Get Extensions</Menu> on the left.
+        In Blender, open <Menu>Edit &gt; Preferences</Menu> and choose <Menu>Get Extensions</Menu> on the left. You don&apos;t need to answer the question about Internet access.
       </>
     ),
   },
@@ -31,7 +31,7 @@ const STEPS: { title: string; body: React.ReactNode; picture?: { src: StaticImag
     picture: { src: install, alt: "The top right of the Preferences window. The button with only an arrow is clicked, and its menu ends with Install from Disk." },
     body: (
       <>
-        Click the small down arrow after <Menu>Repositories</Menu> at the top right, choose <Menu>Install from Disk</Menu> and pick the zip you downloaded.
+        At the top right, beside the box <Menu>Repositories</Menu>, is a small button that shows only an arrow. Click it and choose <Menu>Install from Disk</Menu>. Click <Menu>Downloads</Menu> on the left, then the zip, then the button <Menu>Install from Disk</Menu> at the bottom right.
       </>
     ),
   },

@@ -180,6 +180,8 @@ def _bring_into_view(context, obj, place: Place) -> bool:
     with context.temp_override(area=area, region=region):
         if bpy.ops.view3d.view_selected.poll():
             bpy.ops.view3d.view_selected()
+            # An object that fills the view hides what is wrong with its place: the gap beside it, or what it stands in.
+            space.region_3d.view_distance *= _ROOM_ROUND_OBJECT
     return False
 
 
@@ -212,6 +214,7 @@ def _look_at_parts(space, obj, place: Place) -> bool:
     return _covered(bm, obj, parts, toward_eye, size)
 
 
+_ROOM_ROUND_OBJECT = 2.5  # how much further away than View > Frame Selected
 _ROOM_ROUND = 0.7  # how much of the model shows around a small part
 _SLANT = 0.35  # a face that looks further away than this is hard to see
 

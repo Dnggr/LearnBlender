@@ -97,7 +97,7 @@
     },
     {
       "id": "s11",
-      "text": "Hold the middle mouse button and drag to look at the door from the side. Now you see how deep the panels are.",
+      "text": "Hold the middle mouse button and drag a little to each side. Keep the front of the door in view. Now you see how deep the panels are.",
       "key": "Middle Mouse",
       "model": "door",
       "mode": "object",
@@ -241,7 +241,7 @@
   "mistakes": [
     {
       "problem": "One border runs round both faces together, so your door has one tall panel instead of two.",
-      "fix": "If the inset is still running, press I once more. If you have just pressed Enter, open the Inset Faces panel at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
+      "fix": "If the inset is still running, press I once more. If you have just pressed Enter, click the name Inset Faces at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
     },
     {
       "problem": "The number was too large, so the new edges cross each other and the faces look folded.",
@@ -272,7 +272,7 @@
       "fix": "In Object Mode, click the old one and press Delete. Then click the new one, press F2 and name it Cupboard."
     }
   ],
-  "exercise": "Now build a tall cupboard door, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would cover part of the board. Load a fresh starter board, then move the mouse back over the model.\n- The door has three panels, one in each face on the front.\n- Every panel has its own border, 0.1 m wide.\n- Every panel is pushed in 0.06 m.\n- If you resize the door in Object Mode, apply the scale.\n- Name the object Cupboard.\nThe checker measures the depth, but it only looks whether each panel has a border, not how wide it is.",
+  "exercise": "Now build a tall cupboard door, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would cover part of the board. The new file has closed the sidebar, so press N again. Load a fresh starter board, then move the mouse back over the model.\n- The door has three panels, one in each face on the front.\n- Every panel has its own border, 0.1 m wide.\n- Every panel is pushed in 0.06 m.\n- If you resize the door in Object Mode, apply the scale.\n- Name the object Cupboard.\nThe checker measures the depth, but it only looks whether each panel has a border, not how wide it is.",
   "exerciseModel": "cupboard",
   "starter": "starter.blend",
   "checks": [

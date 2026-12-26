@@ -111,7 +111,7 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
         added = _added_message(names, target.objects)
         covering = _overlapping_meshes(context, target.objects)
         if covering:
-            self.report({"WARNING"}, f"{added}, {_covered_message(covering)}")
+            self.report({"WARNING"}, f"{added}, {_covered_message(covering, len(names) > 1)}")
         else:
             self.report({"INFO"}, added)
         return {"FINISHED"}
@@ -119,6 +119,11 @@ class BLEARN_OT_load_starter(bpy.types.Operator):
 
 def _added_message(names: list[str], objects) -> str:
     """Say what was added. Blender renames an object whose name is taken."""
+    if len(names) > 2:
+        # The bar at the bottom cuts a long text in the middle, and that is where the warning begins.
+        taken = [name for name, obj in zip(names, objects, strict=True) if obj.name != name]
+        note = f' ({len(taken)} names were already taken, such as "{taken[0]}")' if len(taken) > 1 else f' (the name "{taken[0]}" was already taken)' if taken else ""
+        return f"Added {len(names)} objects{note}"
     parts = []
     for name, obj in zip(names, objects, strict=True):
         renamed = f' (the name "{name}" was already taken)' if obj.name != name else ""
@@ -126,11 +131,11 @@ def _added_message(names: list[str], objects) -> str:
     return "Added " + ", ".join(parts)
 
 
-def _covered_message(covering: list[str]) -> str:
+def _covered_message(covering: list[str], many: bool) -> str:
     names = " or ".join(f'"{name}"' for name in covering)
     return (
-        f"but it may be hidden inside {names}. To delete an object you don't need, "
-        "click it in the viewport and press Delete"
+        f"but {'one' if many else 'it'} may be hidden inside {names}. "
+        "Click what you don't need and press Delete"
     )
 
 

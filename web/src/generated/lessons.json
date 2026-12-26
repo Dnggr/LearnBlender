@@ -13,7 +13,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a gray cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
+        "text": "Open Blender. A welcome picture covers the middle of the window. The first time, there are settings under it. Leave them as they are. Click beside the picture, and it goes away. Now you see a gray cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
         "key": "Left Click",
         "model": "cube",
         "mode": "object",
@@ -45,7 +45,7 @@
       },
       {
         "id": "s4",
-        "text": "In Blender, click Edit at the top of the window, then Preferences. A new window opens. Click Get Extensions in the list on its left side.",
+        "text": "In Blender, click Edit at the top of the window, then Preferences. A new window opens. Click Get Extensions in the list on its left side. If Blender asks about Internet access, you don't need to answer.",
         "menu": "Edit > Preferences",
         "model": "cube",
         "mode": "object",
@@ -56,7 +56,7 @@
       },
       {
         "id": "s5",
-        "text": "At the top right of the Preferences window is the word Repositories. Click the small arrow right of it, and choose Install from Disk. A window with your folders opens.",
+        "text": "At the top right of the Preferences window is a box with the word Repositories. Right of that box, at the very edge, is a small button that shows only an arrow. Click that button, and choose Install from Disk. A window with your folders opens.",
         "menu": "Install from Disk",
         "model": "cube",
         "mode": "object",
@@ -67,7 +67,7 @@
       },
       {
         "id": "s6",
-        "text": "In the list on the left of that window, click the folder with your downloads. Then click the file you downloaded. Its name starts with blearn.",
+        "text": "In the list on the left of that window, click Downloads, or the folder where you saved the file. Then click the file once. Its name starts with blearn.",
         "key": "Left Click",
         "model": "cube",
         "mode": "object",
@@ -78,7 +78,7 @@
       },
       {
         "id": "s7",
-        "text": "Click the button Install from Disk at the bottom right of the same window. Blender now has the extension, and you do this only once. Close the Preferences window.",
+        "text": "Click the button Install from Disk at the bottom right of the same window. You see the Preferences again, with Blearn under Installed. You do this only once. Close the Preferences window.",
         "key": "Left Click",
         "model": "cube",
         "mode": "object",
@@ -101,7 +101,7 @@
       },
       {
         "id": "s9",
-        "text": "The sidebar has a few tabs on its edge. Click the tab Blearn. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it.",
+        "text": "The sidebar has a few tabs on its right edge, with their names written sideways. Click the tab Blearn. A second click on it folds the sidebar away, and one more brings it back. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it.",
         "key": "Left Click",
         "model": "cube",
         "mode": "object",
@@ -112,7 +112,7 @@
       },
       {
         "id": "s10",
-        "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the grid is empty. Now the house has room. No orange line? Click the cube first.",
+        "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the house has room. The camera and the light stay. No orange line? Click the cube first.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "empty",
@@ -203,7 +203,7 @@
       },
       {
         "id": "s16",
-        "text": "Hold Shift, press the wheel down and move the mouse. The view slides and does not turn. This is called panning. No wheel? Put the mouse on the hand under the gizmo, hold the left mouse button and move the mouse.",
+        "text": "Hold Shift, press the wheel down and move the mouse. The view slides and does not turn. This is called panning. No wheel? Put the mouse on the hand under the gizmo, hold the left mouse button and move the mouse. Now click View, then Frame Selected, and everything is back in the middle.",
         "key": "Shift + Middle Mouse",
         "model": "yard",
         "mode": "object",
@@ -308,7 +308,7 @@
       },
       {
         "id": "s22",
-        "text": "Click the box that stands in front of the door. From here it is the one on the left. Now only this box has the orange line. A click selects one object and lets go of all the others.",
+        "text": "Orbit until you see the door of the house. Click the box that stands in front of it. Now only this box has the orange line. A click selects one object and lets go of all the others.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -955,7 +955,7 @@
         "fix": "Click the one object you want. A click selects it and lets go of all the others. Click an empty place to select nothing."
       },
       {
-        "problem": "The house stands inside a gray cube.",
+        "problem": "A gray cube sticks out under the house.",
         "fix": "The cube of the new file was still there when you loaded the starter file. Click the cube and press Delete with the mouse over the viewport. The house and the boxes stay."
       },
       {
@@ -1155,7 +1155,7 @@
       },
       {
         "id": "s4",
-        "text": "Pick this lesson from the list, then press Load starter file. A red, a blue and a yellow crate stand in a row. All three are selected, so each has an orange line. The line of the blue crate is lighter. That makes no difference here.",
+        "text": "Pick this lesson, 1-02, from the list at the top of the tab. Then press Load starter file. A red, a blue and a yellow crate stand in a row. All three are selected, so each has an orange line. The line of the blue crate is lighter. That makes no difference here.",
         "key": "Left Click",
         "model": "start",
         "mode": "object",
@@ -2196,7 +2196,7 @@
         "fix": "The Blearn extension is not installed yet. Open the Extension page of this site and follow the steps there."
       }
     ],
-    "exercise": "Now build another pile, without step-by-step help.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. Then load a fresh starter.\n- Red crate: 1.5 m wide, deep and high. This time it is the base.\n- Blue crate: on top of the red one, in the middle, turned 45 degrees. It keeps its size of 1 m.\n- Yellow crate: 0.5 m wide, deep and high. It stands on the grid with one side flat against a side of the red crate, so that the two touch. Any side of the red crate will do.\n- Apply the scale of each crate you resized.",
+    "exercise": "Now build another pile, without step-by-step help.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. The new file has closed the sidebar, so press N again. Then load a fresh starter in the Blearn tab.\n- Red crate: 1.5 m wide, deep and high. This time it is the base.\n- Blue crate: on top of the red one, in the middle, turned 45 degrees. It keeps its size of 1 m.\n- Yellow crate: 0.5 m wide, deep and high. It stands on the grid with one side flat against a side of the red crate, so that the two touch. Any side of the red crate will do.\n- Apply the scale of each crate you resized.",
     "exerciseModel": "pile",
     "starter": "starter.blend",
     "checks": [
@@ -2384,7 +2384,7 @@
       },
       {
         "id": "s3",
-        "text": "In the menu, go to Mesh and click Cylinder. A new object appears at the 3D cursor, the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside it, and you see little of it. Nothing is wrong.",
+        "text": "In the menu, go to Mesh and click Cylinder. A new object appears at the 3D cursor, the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside it. You see little more than its orange outline. Nothing is wrong.",
         "menu": "Add > Mesh > Cylinder",
         "model": "inside",
         "mode": "object",
@@ -2395,7 +2395,7 @@
       },
       {
         "id": "s4",
-        "text": "Look at the bottom left corner of the viewport. A small panel named Add Cylinder shows the settings of the new object. If you see only its name, click the name. The panel is there only until you do something else, so set the numbers now.",
+        "text": "In the bottom left corner of the viewport is a small dark bar with the name Add Cylinder. Click the name. The bar opens into a panel with the settings of the new object. It is there only until you do something else, so set the numbers now.",
         "model": "inside",
         "mode": "object",
         "select": [
@@ -2405,7 +2405,7 @@
       },
       {
         "id": "s5",
-        "text": "In the panel, double-click the number next to Location X. Type 3 and press Enter. The cylinder moves 3 m along the red line and comes out of the cube.",
+        "text": "In the panel, click the middle of the number next to Location X. Click only once: the whole number turns blue. Type 3 and press Enter. The cylinder moves 3 m along the red line and comes out of the cube.",
         "model": "beside",
         "mode": "object",
         "select": [
@@ -2415,7 +2415,7 @@
       },
       {
         "id": "s6",
-        "text": "Vertices in the same panel is the number of sides. Double-click its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
+        "text": "Vertices in the same panel is the number of sides. Click the middle of its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
         "model": "eight",
         "mode": "object",
         "select": [
@@ -2425,7 +2425,7 @@
       },
       {
         "id": "s7",
-        "text": "Double-click the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m.",
+        "text": "Click the middle of the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m.",
         "model": "post",
         "mode": "object",
         "select": [
@@ -2505,7 +2505,7 @@
       },
       {
         "id": "s11",
-        "text": "Two objects can't have the same name, so Blender named the copy Post.001. Double-click that name in the Outliner, type Post 2 and press Enter. This does the same as F2.",
+        "text": "Two objects can't have the same name, so Blender named the copy Post.001. Double-click that name in the Outliner, type Post 2 and press Enter. This does the same as F2. Is the name not in the list? Put the mouse on the list and roll the wheel.",
         "key": "Double Click",
         "model": "pair",
         "mode": "object",
@@ -3000,7 +3000,7 @@
             "active": "post"
           },
           {
-            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "text": "Click the name Add Cylinder in the bottom left corner, and a panel opens. Click the middle of the number next to Location X. Type 3 and press Enter.",
             "keys": [
               "Location X",
               "3",
@@ -3189,7 +3189,7 @@
             "active": "post"
           },
           {
-            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "text": "Click the name Add Cylinder in the bottom left corner, and a panel opens. Click the middle of the number next to Location X. Type 3 and press Enter.",
             "keys": [
               "Location X",
               "3",
@@ -3198,7 +3198,7 @@
             "model": "beside"
           },
           {
-            "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+            "text": "Click the middle of the number next to Vertices, type 8 and press Enter.",
             "keys": [
               "Vertices",
               "8",
@@ -3370,7 +3370,7 @@
             "active": "post"
           },
           {
-            "text": "In the Add Cylinder panel in the bottom left corner, double-click the number next to Location X. Type 3 and press Enter.",
+            "text": "Click the name Add Cylinder in the bottom left corner, and a panel opens. Click the middle of the number next to Location X. Type 3 and press Enter.",
             "keys": [
               "Location X",
               "3",
@@ -3379,7 +3379,7 @@
             "model": "beside"
           },
           {
-            "text": "Double-click the number next to Vertices, type 8 and press Enter.",
+            "text": "Click the middle of the number next to Vertices, type 8 and press Enter.",
             "keys": [
               "Vertices",
               "8",
@@ -3388,7 +3388,7 @@
             "model": "eight"
           },
           {
-            "text": "Double-click the number next to Radius, type 0.5 and press Enter.",
+            "text": "Click the middle of the number next to Radius, type 0.5 and press Enter.",
             "keys": [
               "Radius",
               "0.5",
@@ -3545,7 +3545,7 @@
         ],
         "make": [
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Location X to 3, Vertices to 8 and Radius to 0.5.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Location X to 3, Vertices to 8 and Radius to 0.5.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -3592,7 +3592,7 @@
       },
       {
         "problem": "There is no panel in the bottom left corner, or it shows something else.",
-        "fix": "If you just added the object and did nothing after it, press F9 with the mouse over the 3D viewport. The same settings open at the mouse. If you did something else after it, the settings can't be changed this way any more. Click the object, press Delete and add it again."
+        "fix": "If there is a dark bar with the name of what you just did, click the name, and the panel opens. If you just added the object and did nothing after it, press F9 with the mouse over the 3D viewport. The same settings open at the mouse. If you did something else after it, the settings can't be changed this way any more. Click the object, press Delete and add it again."
       },
       {
         "problem": "The new object is not in the middle, or you can't find it.",
@@ -3600,7 +3600,7 @@
       },
       {
         "problem": "You add an object and see almost nothing of it.",
-        "fix": "The new object is inside another one, because both are at the 3D cursor. Set Location X in the panel in the bottom left corner. If the panel shows something else, press G, then X, type 3 and press Enter."
+        "fix": "The new object is inside another one, because both are at the 3D cursor. Click the name of the panel in the bottom left corner and set Location X there. If the panel shows something else, press G, then X, type 3 and press Enter."
       },
       {
         "problem": "You pressed Shift + D and then Esc, and it looks as if there is no copy.",
@@ -3647,7 +3647,7 @@
         "sides": 12,
         "radius": 0.4,
         "depth": 1,
-        "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, look at the panel in the bottom left corner. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
+        "hint": "The safe way is to make it again. Click this object and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m there. If the cylinder is inside another object, change Location X too. Then press F2 and name it Barrel."
       },
       {
         "rule": "box_shape",
@@ -3658,7 +3658,7 @@
           1,
           1
         ],
-        "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, look at the panel in the bottom left corner. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
+        "hint": "The safe way is to make it again. Click this object and press Delete. Delete its copy too. Press Shift + A, go to Mesh and click Cube. Before you do anything else, click the name of the panel in the bottom left corner, so that it opens. Set Size to 1 m there. Change Location X too, so that the cube stands next to the barrel. Press F2 and name it Crate. Then copy it with Shift + D."
       },
       {
         "rule": "alike_objects",
@@ -3694,8 +3694,8 @@
     ],
     "hints": [
       "You need three objects and only two different shapes. Think about which shape in the Add menu looks like a barrel and which looks like a crate. You set the size right after you add an object. A copy already has the right size.",
-      "Delete the gray cube first. Then press Shift + A, go to Mesh and add a cylinder. Set Vertices, Radius and Depth in the panel in the bottom left corner. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.",
-      "Click the gray cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."
+      "Delete the gray cube first. Then press Shift + A, go to Mesh and add a cylinder. Click the name of the panel in the bottom left corner, and set Vertices, Radius and Depth in it. The cube in the same menu has Size there. The next object also appears in the middle, so give it another Location X. Copy the crate with Shift + D.",
+      "Click the gray cube and press Delete. Press Shift + A, choose Mesh, then Cylinder. Click the name Add Cylinder in the bottom left corner, and set Vertices to 12, Radius to 0.4 m and Depth to 1 m. Press F2 and name it Barrel. Press Shift + A, choose Mesh, then Cube. Set Size to 1 m and Location X to 1.5 m. Press F2 and name it Crate. Press Shift + D, then X, type 1.5 and press Enter. Keep the mouse over the 3D viewport for every key."
     ],
     "cards": [
       {
@@ -3800,7 +3800,7 @@
       },
       {
         "id": "s5",
-        "text": "Look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. Can't you see all the names? Move the mouse over the list and turn the mouse wheel.",
+        "text": "Look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. Can't you see all the names? Move the mouse over the list and turn the mouse wheel. Or drag the lower edge of the list down, so that it gets taller.",
         "model": "yard",
         "mode": "object",
         "select": [
@@ -4085,7 +4085,7 @@
       },
       {
         "id": "s12",
-        "text": "Click the Name field. Press Ctrl + A, so that the whole old name is marked. Type Crates and press Enter. The field now says Crates, and the box is still open.",
+        "text": "The old name in the field is already marked, so you don't need to click it. Type Crates and press Enter. The field now says Crates, and the box is still open.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -4177,12 +4177,6 @@
         "key": "Right Click",
         "model": "yard",
         "mode": "object",
-        "select": [
-          "red_crate",
-          "blue_crate",
-          "yellow_crate"
-        ],
-        "active": "yellow_crate",
         "outliner": [
           {
             "name": "Scene Collection",
@@ -4228,21 +4222,17 @@
           {
             "name": "Blue Crate",
             "kind": "mesh",
-            "depth": 2,
-            "selected": true
+            "depth": 2
           },
           {
             "name": "Red Crate",
             "kind": "mesh",
-            "depth": 2,
-            "selected": true
+            "depth": 2
           },
           {
             "name": "Yellow Crate",
             "kind": "mesh",
-            "depth": 2,
-            "selected": true,
-            "active": true
+            "depth": 2
           },
           {
             "name": "Collection 3",
@@ -4257,12 +4247,6 @@
         "key": "Double Click",
         "model": "yard",
         "mode": "object",
-        "select": [
-          "red_crate",
-          "blue_crate",
-          "yellow_crate"
-        ],
-        "active": "yellow_crate",
         "outliner": [
           {
             "name": "Scene Collection",
@@ -4307,21 +4291,17 @@
           {
             "name": "Blue Crate",
             "kind": "mesh",
-            "depth": 2,
-            "selected": true
+            "depth": 2
           },
           {
             "name": "Red Crate",
             "kind": "mesh",
-            "depth": 2,
-            "selected": true
+            "depth": 2
           },
           {
             "name": "Yellow Crate",
             "kind": "mesh",
-            "depth": 2,
-            "selected": true,
-            "active": true
+            "depth": 2
           },
           {
             "name": "Barrels",
@@ -4409,7 +4389,7 @@
       },
       {
         "id": "s17",
-        "text": "Now drag that name. Hold the left mouse button on Red Barrel, move the mouse onto the name Barrels and let go. Red Barrel is now under Barrels. Let go on the collection, and not on the name of another object.",
+        "text": "Now drag that name. Hold the left mouse button on Red Barrel, move the mouse onto the name Barrels and let go. Red Barrel is now under Barrels. Don't hold Shift while you drag. That would tie the barrel to another object.",
         "key": "Drag",
         "model": "yard",
         "mode": "object",
@@ -5134,9 +5114,8 @@
             ]
           },
           {
-            "text": "Click the Name field, press Ctrl + A and type Crates. Press Enter and click Create.",
+            "text": "Type Crates over the old name. Press Enter and click Create.",
             "keys": [
-              "Ctrl + A",
               "Crates",
               "Enter",
               "Create"
@@ -5838,8 +5817,8 @@
     ],
     "mistakes": [
       {
-        "problem": "You dropped a name on another object in the Outliner. Now it is under that object, or you can't see it any more.",
-        "fix": "The object is now a child of the other one. It moves when the other one moves. Its name is under the other object. Click the small arrow in front of that object to see it. Click the child in the 3D viewport. Keep the mouse there, press Alt + P and click Clear and Keep Transformation. Then drag its name again, and let go on the name of the collection."
+        "problem": "You held Shift when you dropped a name on another object in the Outliner. Now a dashed line joins the two objects in the viewport.",
+        "fix": "The object is now a child of the other one. It moves when the other one moves. Click the child in the 3D viewport. Keep the mouse there, press Alt + P and click Clear and Keep Transformation. Then drag its name again, without Shift, and let go on the name of the collection."
       },
       {
         "problem": "The new collection is inside another collection.",
@@ -5858,8 +5837,8 @@
         "fix": "A collection that you make in the Outliner is always empty at first. With M, only the selected objects move, so nothing moves when nothing is selected. Select the objects, press M over the 3D viewport and click the name of the collection."
       },
       {
-        "problem": "You pressed Ctrl + G, and a box named Create New Collection opened.",
-        "fix": "Press Esc to close the box. This key makes a collection that the Outliner does not list, and the objects stay where they were. In this lesson, always use M."
+        "problem": "You pressed Ctrl + G, and the bottom left corner says Create New Collection.",
+        "fix": "Move the mouse over the 3D viewport and press Ctrl + Z once. This key makes a collection that the Outliner does not list, and the objects stay where they were. In this lesson, always use M."
       },
       {
         "problem": "A new object is in the wrong collection.",
@@ -5870,7 +5849,7 @@
         "fix": "Another collection already has that name. Give the other one a new name first: double-click its name in the Outliner and type another one. Then double-click the name with .001 and type the name you want."
       }
     ],
-    "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are.",
+    "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. The new file has closed the sidebar, so press N again. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are.",
     "exerciseModel": "yard",
     "starter": "starter.blend",
     "checks": [
@@ -5966,13 +5945,13 @@
           "Yellow Crate",
           "Yellow Barrel"
         ],
-        "hint": "This happens when you drop a name on another object in the Outliner. Click the object that the message names first, in the 3D viewport. Keep the mouse there, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named. Then check again: the object may still have to go into its collection."
+        "hint": "This happens when you hold Shift and drop a name on another object in the Outliner. Click the object that the message names first, in the 3D viewport. Keep the mouse there, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named. Then check again: the object may still have to go into its collection."
       }
     ],
     "hints": [
       "The crates and the barrels stay where they are. You only change the list in the Outliner. You need three new collections, and each one gets two objects: the crate and the barrel of one color.",
       "Select the two objects of one color: click one, then hold Shift and click the other. Press M over the 3D viewport and click New Collection. Give the collection the name of the color. Do the same for the other two colors, and look at the Outliner after each one.",
-      "Click the red crate, hold Shift and click the red barrel. Press M and click New Collection. Click the Name field, press Ctrl + A, type Red, press Enter and click Create. Do the same with the blue crate and the blue barrel and the name Blue, and then with the yellow two and the name Yellow. Keep the mouse over the 3D viewport every time you press M. In the Outliner, the lines Red, Blue and Yellow must be straight under Scene Collection, each with its tick and an open eye."
+      "Click the red crate, hold Shift and click the red barrel. Press M and click New Collection. Type Red over the old name, press Enter and click Create. Do the same with the blue crate and the blue barrel and the name Blue, and then with the yellow two and the name Yellow. Keep the mouse over the 3D viewport every time you press M. In the Outliner, the lines Red, Blue and Yellow must be straight under Scene Collection, each with its tick and an open eye."
     ],
     "cards": [
       {
@@ -6013,7 +5992,7 @@
       },
       {
         "q": "You drop a name on another object in the Outliner. What happens?",
-        "a": "It becomes a child of that object. Take it back with Alt + P, Clear and Keep Transformation."
+        "a": "It goes into the collection of that object. If you hold Shift, it becomes a child of that object. Take that back with Alt + P, Clear and Keep Transformation."
       },
       {
         "q": "Into which collection does a new object go?",
@@ -6135,7 +6114,7 @@
       },
       {
         "id": "s10",
-        "text": "Go back to Blender and add a barrel. Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel in the bottom left corner, set Location X to 3 m. The star is back in the title bar.",
+        "text": "Go back to Blender and add a barrel. Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel. The star is back in the title bar.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cylinder",
         "model": "three",
@@ -6277,7 +6256,7 @@
       },
       {
         "id": "s23",
-        "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Blender keeps the scene of the moment it closes, also after Don't Save. But the next closing replaces it, so use this rescue before you do anything else.",
+        "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back, and the title bar says (Recovered). Blender keeps the scene of the moment it closes, also after Don't Save. But the next closing replaces it, so use this rescue before you do anything else.",
         "menu": "File > Recover > Last Session",
         "model": "tall",
         "mode": "object",
@@ -6288,7 +6267,7 @@
       },
       {
         "id": "s24",
-        "text": "Press Ctrl + S, so that the third crate is in a file of yours. The star in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
+        "text": "Press Ctrl + S, so that the third crate is in a file of yours. The word (Recovered) in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "tall",
@@ -6900,7 +6879,7 @@
             "active": "top"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. In the panel in the bottom left corner, set Location X to 3 m.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -7126,7 +7105,7 @@
             "active": "top"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. In the panel in the bottom left corner, set Location X to 3 m.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -7165,11 +7144,11 @@
         "fix": "In Blender, click File, then Open Recent. The list shows the files you saved or opened last. Click your file. The title bar then shows the folder it is in. Next time, read the line at the top of the Blender File View window before you save."
       },
       {
-        "problem": "The file was saved as untitled.blend and not with your name.",
-        "fix": "The name you typed was not taken over. That happens when you press Esc in the name field, or when you don't press Enter. Press Shift + Ctrl + S. Click the name field, press Ctrl + A, type the name and press Enter. Check that the field shows your name. Then click Save As. You can delete untitled.blend later in the file manager of your computer."
+        "problem": "The file was saved as Untitled.blend and not with your name.",
+        "fix": "The name you typed was not taken over. That happens when you press Esc in the name field, or when you don't press Enter. Press Shift + Ctrl + S. Click the name field, press Ctrl + A, type the name and press Enter. Check that the field shows your name. Then click Save As. You can delete Untitled.blend later in the file manager of your computer."
       },
       {
-        "problem": "The name field in the Blender File View window turns red.",
+        "problem": "The name field in the Blender File View window turns red, and the button says Overwrite.",
         "fix": "The folder already has a file with that name. If you save now, the new file takes the place of the old one. If you want to keep the old file, type another name, for example with a number at the end."
       },
       {
@@ -7224,7 +7203,7 @@
           "Barrel",
           "Cylinder"
         ],
-        "hint": "Open the first version: click File, then Open Recent, then stack.blend. If a barrel is in it, also one that is still named Cylinder, click the barrel and press Delete. If the cube has another name than Crate, click the cube, press F2, type Crate and press Enter. Press Ctrl + S. Then click File, then Open Recent, and open your second version again. Press Check my work."
+        "hint": "Open the first version: click File, then Open Recent, then stack.blend. If a barrel is in it, also one that is still named Cylinder, click the barrel and press Delete. If the cube has another name than Crate, click the cube, press F2, type Crate and press Enter. Press Ctrl + S. Then click File, then Open Recent, and open your second version again. If the sidebar is closed, press N and click the Blearn tab. Press Check my work."
       },
       {
         "rule": "object_exists",
@@ -7238,7 +7217,7 @@
         "label": "An object named Barrel exists",
         "name": "Barrel",
         "mesh": true,
-        "hint": "If there is no cylinder yet, press Shift + A, go to Mesh and click Cylinder, and set Location Z to 2 m in the panel in the bottom left corner. Then press F2 with the mouse over the 3D viewport, type Barrel with a capital B and press Enter. Press Ctrl + S and Check my work again."
+        "hint": "If there is no cylinder yet, press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location Z to 2 m in its panel. Then press F2 with the mouse over the 3D viewport, type Barrel with a capital B and press Enter. Press Ctrl + S and Check my work again."
       },
       {
         "rule": "stands_free",
@@ -7255,7 +7234,7 @@
     "hints": [
       "You need two files in one folder. The first holds the scene before the barrel, the second holds the scene with it. So the order matters: save, then change the scene, then save under a new name. Think about which of the three ways of saving makes a new file and which one writes into the old file.",
       "Name the cube and save with Ctrl + S as stack.blend before you add anything. Then add the cylinder and name it. Don't press Ctrl + S now, because that would put the barrel into stack.blend. Use File > Save Incremental. It leaves stack.blend alone and makes stack1.blend. Check right after that.",
-      "File > New > General. Click the cube, press F2, type Crate, press Enter. Press Ctrl + S, click a folder, type stack.blend as the name, press Enter and click Save Blender File. Press Shift + A, choose Mesh, then Cylinder, and set Location Z to 2 m. Press F2, type Barrel, press Enter. Click File, then Save Incremental. Press N, click the Blearn tab and press Check my work."
+      "File > New > General. Click the cube, press F2, type Crate, press Enter. Press Ctrl + S, click a folder, type stack.blend as the name, press Enter and click Save Blender File. Press Shift + A, choose Mesh, then Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location Z to 2 m in its panel. Press F2, type Barrel, press Enter. Click File, then Save Incremental. Press N, click the Blearn tab and press Check my work."
     ],
     "cards": [
       {
@@ -7870,7 +7849,7 @@
             "active": "big"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cube. In the Add Cube panel in the bottom left corner, set Size to 1 m, Location X to 1.25 m and Location Z to 0.5 m.",
+            "text": "Press Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner. In its panel, set Size to 1 m, Location X to 1.25 m and Location Z to 0.5 m.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -8189,7 +8168,7 @@
             "active": "small"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you see only its orange outline.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -8634,7 +8613,7 @@
           1.5,
           1.5
         ],
-        "hint": "Click the Big Crate and open the Item tab in the sidebar. Type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1.5 m in the panel in the bottom left corner, and name the cube Big Crate with F2. The lines below then tell you where it belongs."
+        "hint": "Click the Big Crate and open the Item tab in the sidebar. Type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 1.5 m, and name the cube Big Crate with F2. The lines below then tell you where it belongs."
       },
       {
         "rule": "box_shape",
@@ -8645,7 +8624,7 @@
           1,
           1
         ],
-        "hint": "Click the Crate and open the Item tab in the sidebar. Type 1 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1 m in the panel in the bottom left corner, and name the cube Crate with F2. The lines below then tell you where it belongs."
+        "hint": "Click the Crate and open the Item tab in the sidebar. Type 1 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 1 m, and name the cube Crate with F2. The lines below then tell you where it belongs."
       },
       {
         "rule": "box_shape",
@@ -8656,7 +8635,7 @@
           0.5,
           0.5
         ],
-        "hint": "Click the Small Crate and open the Item tab in the sidebar. Type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 0.5 m in the panel in the bottom left corner, and name the cube Small Crate with F2. The lines below then tell you where it belongs."
+        "hint": "Click the Small Crate and open the Item tab in the sidebar. Type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 0.5 m, and name the cube Small Crate with F2. The lines below then tell you where it belongs."
       },
       {
         "rule": "each",
@@ -8670,7 +8649,7 @@
         "sides": 12,
         "radius": 0.4,
         "depth": 1,
-        "hint": "The safe way is to make the barrel again. Click the barrel that the line above names and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, set Vertices to 12, Radius to 0.4 m and Depth to 1 m in the panel in the bottom left corner. Then press F2 over the 3D viewport and give it the same name. The lines below tell you where it belongs."
+        "hint": "The safe way is to make the barrel again. Click the barrel that the line above names and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, click the name Add Cylinder in the bottom left corner. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m in its panel. Then press F2 over the 3D viewport and give it the same name. The lines below tell you where it belongs."
       },
       {
         "rule": "each",
@@ -8772,7 +8751,7 @@
           "Barrel 2",
           "Top Barrel"
         ],
-        "hint": "This happens when you drop a name on another object in the Outliner. Click the object that the line above names first. Move the mouse over the 3D viewport, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named, and check again."
+        "hint": "This happens when you hold Shift and drop a name on another object in the Outliner. Click the object that the line above names first. Move the mouse over the 3D viewport, press Alt + P and click Clear and Keep Transformation. Do this for each object that is named, and check again."
       },
       {
         "rule": "all_shown",
@@ -10025,7 +10004,7 @@
         "fix": "In Object Mode, click the old ramp and press Delete. Then click the new one, press F2 and name it Ramp."
       }
     ],
-    "exercise": "Now make a ramp, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because the block would be hidden inside it. Load a fresh starter block, then move the mouse back over the model.\nTurn the block into a ramp by moving one edge of its top.\n- The top becomes one flat slope.\n- Its high side stays where it is, 1 m above the grid.\n- Its low side ends 0.2 m above the grid.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Ramp.",
+    "exercise": "Now make a ramp, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because the block would be hidden inside it. The new file has closed the sidebar, so press N again. Load a fresh starter block in the Blearn tab, then move the mouse back over the model.\nTurn the block into a ramp by moving one edge of its top.\n- The top becomes one flat slope.\n- Its high side stays where it is, 1 m above the grid.\n- Its low side ends 0.2 m above the grid.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Ramp.",
     "exerciseModel": "ramp",
     "starter": "starter.blend",
     "checks": [
@@ -10060,7 +10039,7 @@
         "name": "Ramp",
         "drop": 0.8,
         "low": 0.2,
-        "hint": "A level top means no edge of the top went down: the whole block or the whole top moved, the edge went sideways because Z was not pressed, an edge of the bottom moved instead, or nothing was selected. A bent top usually means that a single corner or an upright edge moved instead of one edge of the top. A low side that is too high above the lowest point means that the edge went up, because the minus sign was missing, or that a whole side moved and took the bottom with it. The safe way is to start again: in Object Mode, click this ramp and press Delete, then load a fresh starter block. With the mouse over the block, press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left, press G, then Z, type -0.8 and press Enter. Press Tab and name the object Ramp."
+        "hint": "The safe way is to start again. In Object Mode, click this ramp and press Delete, then load a fresh starter block. With the mouse over the block, press Tab, then 2 on the number row. Click one edge of the top, for example the top edge of the side on the left. Press G, then Z, type -0.8 and press Enter. Press Tab, press F2 and name the object Ramp. What went wrong? If the top is level, the whole block or the whole top moved, or you did not press Z. If the top is bent, a single corner moved. If the low side is too high, you typed another number, or the minus sign was missing."
       }
     ],
     "hints": [
@@ -10904,6 +10883,10 @@
         "fix": "Proportional Editing is on, a tool that drags the neighbours along. If S is still running, press Esc. If you already pressed Enter, press Ctrl + Z once. Then press O once to switch the tool off, and scale the ring again."
       },
       {
+        "problem": "After S and Shift + Z you see only thin lines, and you can look through the post.",
+        "fix": "Nothing was selected, so S did not start. Then Shift + Z switches to a view that shows only the lines. Press Shift + Z once more to switch back. The period in the number may have changed the pivot too. Press the period key on the main keyboard, not the numpad, and choose Median Point. Then select the ring or the cap, and scale it again."
+      },
+      {
         "problem": "When you scale, the loop slides to one side or sinks toward the floor.",
         "fix": "The pivot was changed. That is the point from which S makes things larger or smaller. Press Esc or Ctrl + Z first. Then press the period key on the main keyboard, not the numpad, and choose Median Point. The same choice is in the Transform Pivot Point menu in the middle of the row of menus at the top of the viewport. S then scales from the middle of what is selected again."
       },
@@ -10924,7 +10907,7 @@
         "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
       }
     ],
-    "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
+    "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. The new file has closed the sidebar, so press N again. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
     "exerciseModel": "pillar",
     "starter": "starter.blend",
     "checks": [
@@ -11118,7 +11101,7 @@
       },
       {
         "id": "s9",
-        "text": "Hold the middle mouse button and drag, until you see all four legs from the side. If they don't fit in the view, roll the mouse wheel toward you.",
+        "text": "Hold the middle mouse button and drag down, until you see all four legs from the side. Does the table stand on its head? Then you dragged up: drag down again. If the legs don't fit in the view, roll the mouse wheel toward you.",
         "key": "Middle Mouse",
         "model": "table",
         "mode": "edit",
@@ -11780,7 +11763,7 @@
         "fix": "In Object Mode, click the old bench and press Delete. Then click the new one, press F2 and name it Bench."
       }
     ],
-    "exercise": "Now build a bench, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the slab. Load a fresh starter slab. The slab is the seat.\n- Give it four legs, 0.7 m long.\n- Give it a backrest along one long edge, 0.6 m tall.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Bench.",
+    "exercise": "Now build a bench, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the slab. The new file has closed the sidebar, so press N again. Load a fresh starter slab. The slab is the seat.\n- Give it four legs, 0.7 m long.\n- Give it a backrest along one long edge, 0.6 m tall.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Bench.",
     "exerciseModel": "bench",
     "starter": "starter.blend",
     "checks": [
@@ -11960,7 +11943,7 @@
       },
       {
         "id": "s11",
-        "text": "Hold the middle mouse button and drag to look at the door from the side. Now you see how deep the panels are.",
+        "text": "Hold the middle mouse button and drag a little to each side. Keep the front of the door in view. Now you see how deep the panels are.",
         "key": "Middle Mouse",
         "model": "door",
         "mode": "object",
@@ -12906,7 +12889,7 @@
     "mistakes": [
       {
         "problem": "One border runs round both faces together, so your door has one tall panel instead of two.",
-        "fix": "If the inset is still running, press I once more. If you have just pressed Enter, open the Inset Faces panel at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
+        "fix": "If the inset is still running, press I once more. If you have just pressed Enter, click the name Inset Faces at the bottom left of the viewport and tick Individual. If you noticed later, press Ctrl + Z until the border is gone and inset the faces again."
       },
       {
         "problem": "The number was too large, so the new edges cross each other and the faces look folded.",
@@ -12937,7 +12920,7 @@
         "fix": "In Object Mode, click the old one and press Delete. Then click the new one, press F2 and name it Cupboard."
       }
     ],
-    "exercise": "Now build a tall cupboard door, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would cover part of the board. Load a fresh starter board, then move the mouse back over the model.\n- The door has three panels, one in each face on the front.\n- Every panel has its own border, 0.1 m wide.\n- Every panel is pushed in 0.06 m.\n- If you resize the door in Object Mode, apply the scale.\n- Name the object Cupboard.\nThe checker measures the depth, but it only looks whether each panel has a border, not how wide it is.",
+    "exercise": "Now build a tall cupboard door, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would cover part of the board. The new file has closed the sidebar, so press N again. Load a fresh starter board, then move the mouse back over the model.\n- The door has three panels, one in each face on the front.\n- Every panel has its own border, 0.1 m wide.\n- Every panel is pushed in 0.06 m.\n- If you resize the door in Object Mode, apply the scale.\n- Name the object Cupboard.\nThe checker measures the depth, but it only looks whether each panel has a border, not how wide it is.",
     "exerciseModel": "cupboard",
     "starter": "starter.blend",
     "checks": [
@@ -13969,7 +13952,7 @@
         "fix": "Press Ctrl + Z and make the cuts again. Click left once to cut, then click right. The right-click keeps the cuts and puts them back in the middle."
       },
       {
-        "problem": "You typed the number after the left click. There is only one cut, and it jumped to the end of the board.",
+        "problem": "You typed the number after the left click. There is only one cut, and it jumped far away and pulled the board along.",
         "fix": "After the click, a number means how far to slide. Press Enter first to end the slide, because Ctrl + Z does nothing before that. Then press Ctrl + Z, press Ctrl + R again and type the number while the line is still yellow."
       },
       {
@@ -13993,7 +13976,7 @@
         "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
       }
     ],
-    "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
+    "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. The new file has closed the sidebar, so press N again. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
     "exerciseModel": "wall",
     "starter": "starter.blend",
     "checks": [

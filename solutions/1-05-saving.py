@@ -910,10 +910,10 @@ def prove_checks(lesson):
     # 8. Saved with the name Blender offers.
     empty_folder()
     tower_scene()
-    save_as("untitled.blend")
+    save_as("Untitled.blend")
     fails(
-        "saved as untitled.blend",
-        {SECOND: OTHER_NAME.format("untitled.blend"), BESIDE: NOT_BESIDE.format("Documents"), INSIDE: NOT_BESIDE.format("Documents")},
+        "saved as Untitled.blend",
+        {SECOND: OTHER_NAME.format("Untitled.blend"), BESIDE: NOT_BESIDE.format("Documents"), INSIDE: NOT_BESIDE.format("Documents")},
     )
     hint_save_as_second()
     fails("  then Save As stack1.blend", {BESIDE: NOT_BESIDE.format("Documents"), INSIDE: NOT_BESIDE.format("Documents")})
@@ -921,9 +921,9 @@ def prove_checks(lesson):
     passes("  then the first version made as the hint says")
     empty_folder()
     tower_scene()
-    save_as("untitled.blend")
+    save_as("Untitled.blend")
     hint_make_first()
-    passes("saved as untitled.blend, then the hint for the first version alone")
+    passes("saved as Untitled.blend, then the hint for the first version alone")
 
     # 9. The scene is not as asked.
     tower(name_cube=False)
