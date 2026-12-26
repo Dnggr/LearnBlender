@@ -870,6 +870,18 @@ SOCKET_TYPES |= {"GEOMETRY": "geometry", "ROTATION": "rotation", "BOOLEAN": "boo
 SOCKET_SHAPES = {"LINE": "bar", "DIAMOND": "diamond"}
 
 
+def _names_of(sockets) -> dict:
+    """The sockets of a node that show, by name. Mix Shader has Shader twice, and the second one gets a blank more, which nobody sees."""
+    found = {}
+    for socket in sockets:
+        if socket.enabled:
+            name = socket.name
+            while name in found:
+                name += "\u00a0"
+            found[name] = socket
+    return found
+
+
 def _node_row(node, row: dict) -> dict:
     """A row of a node as it is in Blender now. `row` says which one: its name and side, or the stops of a ramp."""
     if "stops" in row:
@@ -880,10 +892,10 @@ def _node_row(node, row: dict) -> dict:
             fail(f"no way is known to read the setting {row['name']} of {node.bl_label}")
         return {"name": row["name"], "value": node.image.colorspace_settings.name}
     sockets = node.outputs if row["side"] == "out" else node.inputs
-    socket = next((one for one in sockets if one.enabled and one.name == row["name"]), None)
+    socket = _names_of(sockets).get(row["name"])
     if socket is None:
         fail(f"{node.bl_label} has no {row['name']} on the side {row['side']}")
-    found = {"name": socket.name, "side": row["side"], "type": SOCKET_TYPES[socket.type]}
+    found = {"name": row["name"], "side": row["side"], "type": SOCKET_TYPES[socket.type]}
     if row["side"] == "in" and not socket.is_linked:
         if socket.type == "VALUE":
             found["value"] = f"{socket.default_value:.3f}"
@@ -960,7 +972,7 @@ def nodes_of(material, shown: list[dict]) -> dict:
 
     `shown` has for each node its `name`, where it is drawn (`at`) and which rows the picture
     shows. The names, the values, the wires and whether there is more come from Blender. An
-    Image Texture has the name of its picture as its title.
+    Image Texture has the name of its picture as its title, and a group that of its nodes.
     """
     tree = material.node_tree
     found = {node.bl_label: node for node in tree.nodes}
@@ -972,11 +984,14 @@ def nodes_of(material, shown: list[dict]) -> dict:
         made = {"name": plan["name"], "at": plan["at"], "rows": [_node_row(node, row) for row in plan["rows"]]}
         if getattr(node, "image", None):
             made["title"] = node.image.name
+        elif node.bl_idname == "ShaderNodeGroup":
+            made["title"] = node.node_tree.name
         sockets = [("in", one.name) for one in node.inputs if one.enabled] + [("out", one.name) for one in node.outputs if one.enabled]
         if len(sockets) > sum("side" in row for row in plan["rows"]):
             made["more"] = True
         nodes.append(made)
-    wires = [[one.from_node.bl_label, one.from_socket.name, one.to_node.bl_label, one.to_socket.name] for one in tree.links]
+    names = {socket: name for node in tree.nodes for sockets in (node.inputs, node.outputs) for name, socket in _names_of(sockets).items()}
+    wires = [[one.from_node.bl_label, names[one.from_socket], one.to_node.bl_label, names[one.to_socket]] for one in tree.links]
     return {"nodes": nodes, "wires": sorted(wires)}
 
 

@@ -6,7 +6,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 ## What works
 
-Lessons: all 63 lessons of levels 1 to 9 in `PLAN.md`, and 10-01, 10-02, 10-03, 10-06 and 10-07 of level 10. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
+Lessons: all 63 lessons of levels 1 to 9 in `PLAN.md`, and 10-01, 10-02, 10-03, 10-05, 10-06 and 10-07 of level 10. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
 
 - [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
 - [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check
@@ -90,7 +90,14 @@ Left there:
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind on purpose: a cactus with long spikes and a small difference between left and right pass. The exercises do not forbid them. Look whether that is too kind
 
-Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, and steps 12 to 20 of 10-07. No Unity was available here, so these screens come from its manual:
+Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, steps 21 to 25 of 10-05, and steps 12 to 20 of 10-07. No Unity was available here, so these screens come from its manual:
+
+Lesson 10-05, painted materials:
+
+- [ ] Create > Material: Unity 6 may keep it under Rendering
+- [ ] The names Normal map, sRGB (Color Texture) and Source with Metallic Alpha
+- [ ] Emission stays black until you make its color white
+- [ ] With Smoothness at 1 the iron shines and the rust is dull, and the bumps stand out and do not go in
 
 Lesson 10-07, the attack hits:
 

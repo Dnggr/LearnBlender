@@ -716,3 +716,4 @@ Tested:
 - Level 10, "Your fighter, finished", has begun with lesson 10-07: a hit point on the sword, a marker at the frame that hits, and a script for Unity that lets an enemy be hit and fall. The script was compiled and tested against stand-ins, not in Unity itself.
 - Lessons 10-01 (work from drawings), 10-02 (join a head and a hand), 10-03 (unwrap a whole fighter) and 10-06 (a turntable as a video) were written, each played in a real window of Blender 5.2.6.
 - Seven lessons of levels 3 and 6 were played a second time. A face bone that ends in the wrong place (6-01) and a thigh that was pulled off the hips (6-05, 6-07) now fail. Show me no longer costs brush strokes when you undo it.
+- Lesson 10-05 bakes the rusty brazier into four pictures for Unity. Metallic and Smoothness come into one picture with a Mix Shader and a Transparent BSDF, because the Compositor changes the numbers on the way.
