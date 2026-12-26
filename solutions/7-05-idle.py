@@ -143,7 +143,6 @@ def prove_timeline(lesson):
         """What the last two steps do in the Timeline itself."""
         with animating.over_timeline() as timeline:
             if name in ("s11", "s12"):
-                acting.pick_bones(bpy.data.objects["Rig"], "Hips", "Flame", "Hand.R")
                 timeline.show_region_channels = True
             timeline.dopesheet.show_expanded_summary = name == "s12"
 

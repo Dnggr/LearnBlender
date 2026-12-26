@@ -65,10 +65,10 @@ def enter_pose_mode(rig):
     bpy.ops.object.mode_set(mode="POSE")
 
 
-def pick_bones(rig, *names):
-    """A click on a bone, and Shift + clicks on more. Without names it is A: all of them."""
+def select_all(rig):
+    """A in Pose Mode: all bones are selected, and the active one stays the active one."""
     for bone in rig.pose.bones:
-        bone.select = not names or bone.name in names
+        bone.select = True
 
 
 def type_in(rig, typed):
@@ -124,9 +124,10 @@ def follow(rig, text: str, before_x=lambda: None) -> set:
     """
     scene, data, diamond = bpy.context.scene, rig.animation_data_create(), 0
     bones = "|".join(re.escape(name) for name in sorted(rig.pose.bones.keys(), key=len, reverse=True))
+    one = rf"(?:{bones})(?!\w|\.\w)"
     known = {
         "frame": r"(?:go to|playhead to) frame (\d+)", "end": r"set End to (\d+)", "mode": r"Ctrl \+ Tab", "rig": "click the rig", "x": r"the X beside the name \w+",
-        "bone": rf"click ({bones})(?!\w|\.\w)", "typed": r"\b([GR]), ([XYZ]), (-?[\d.]+) and Enter", "clear": r"Alt \+ ([GR])", "all": r"press A\b",
+        "bone": rf"(?:hold Shift,? and )?click (?:{one}(?:, | and ))*{one}", "typed": r"\b([GR]), ([XYZ]), (-?[\d.]+) and Enter", "clear": r"Alt \+ ([GR])", "all": r"press A\b",
         "paste": r"Shift \+ Ctrl \+ V", "copy": r"Ctrl \+ C", "save": r"\b(?:press|then|and) I\b", "diamond": r"diamond at frame (\d+)", "double": r"Shift \+ D[.,]? type (\d+)",
         "name": r"double-click [^.]*type (\w+) and press Enter", "shield": "click the (?:small )?shield", "choose": r"choose (Walk|Attack|Idle|RigAction)\b", "purge": "Purge Unused Data",
         "tab": "Object tab", "arrow": "open the panel Animation|click the small arrow in front of its name", "list": r"the icon on the left of the name \w+|open the list with the clips",
@@ -152,14 +153,15 @@ def follow(rig, text: str, before_x=lambda: None) -> set:
                 before_x()
                 data.action = None
             case "bone":
-                pick_bones(rig, said[0])
+                for bone in re.findall(one, match[0]):
+                    rigging.click_bone(rig, bone, shift=match[0].lower().startswith("hold shift"))
             case "typed":
                 (bone,) = (bone.name for bone in rig.pose.bones if bone.select)
                 type_in(rig, [(bone, said[0], said[1], float(said[2]))])
             case "clear":
                 type_in(rig, [(bone.name, f"Alt + {said[0]}") for bone in rig.pose.bones if bone.select])
             case "all":
-                pick_bones(rig)
+                select_all(rig)
             case "save":
                 animating.insert_key()
             case "copy" | "paste":
@@ -181,10 +183,24 @@ def follow(rig, text: str, before_x=lambda: None) -> set:
     return used
 
 
+def selected_wrong(step: dict) -> list[str]:
+    """What is selected in Blender and not on the page after a step, or the other way round. The active bone is not on the page."""
+    rig, active = bpy.data.objects["Rig"], bpy.context.view_layer.objects.active
+    if rig.mode == "POSE":
+        balls = rigging.root_balls(rig, rig.data.bones.keys(), (rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES))
+        found, wanted = rigging.selected_bones(rig), rigging.shown_bones(step.get("select", []), balls, step["mode"])
+    else:
+        found = sorted(obj.name.lower() for obj in bpy.context.selected_objects), active.name.lower()
+        wanted = sorted(step.get("select", [])), step.get("active")
+    mode = {"POSE": "pose", "OBJECT": "object"}[rig.mode]
+    return [f"has {theirs} in Blender, and {ours} on the page" for theirs, ours in ((mode, step["mode"]), (found, wanted)) if theirs != ours]
+
+
 def prove_steps(lesson, done=lambda name: None) -> str:
-    """Types what the texts of a lesson say, step by step, and compares the fighter, the Timeline and the panel with the action with the page. `done` is for what no text can say to a script."""
+    """Types what the texts of a lesson say, step by step, and compares the fighter, what is selected, the Timeline and the panel with the action with the page. `done` is for what no text can say to a script."""
     step = animating.Following(lesson, meshes=("Fighter", "Sword", "Shield"))
     clips = json.loads((common.repo_root() / "lessons" / "assets" / lesson["id"] / "build.json").read_text())["clips"]
+    wrong = []
     for name, said in step.steps.items():
         panel = said.get("panel", {"tab": None, "rows": []})
         look = lambda: panels.assert_panel(said, name)  # noqa: B023, E731
@@ -192,6 +208,7 @@ def prove_steps(lesson, done=lambda name: None) -> str:
         if used != rings:
             common.fail(f"{name} uses {sorted(used)} of the panel with the action, and the page has a ring round {sorted(rings)}")
         done(name)
+        wrong += [f"{name} {line}" for line in selected_wrong(said)]
         if "before" not in panel:
             look()
         if "timeline" in said:
@@ -201,6 +218,8 @@ def prove_steps(lesson, done=lambda name: None) -> str:
             keys = sorted({round(key.co.x) for layer in action.layers for strip in layer.strips for bag in strip.channelbags for curve in bag.fcurves for key in curve.keyframe_points})
             if keys != clips[said["clip"]]["keys"]:
                 common.fail(f"{name} plays {said['clip']} with keyframes at {clips[said['clip']]['keys']}, and the steps make them at {keys}")
+    if wrong:
+        common.fail("what is selected differs\n  " + "\n  ".join(wrong))
     shown = sum("panel" in said for said in step.steps.values())
     return f"{step.done()}. In {shown} steps the panel with the action is Blender's"
 
@@ -244,7 +263,7 @@ def idle(rig, stance=rigging.STANCE, breath=BREATH, middle=25, last=49, flame=(1
 
 def kit() -> list:
     """What a starter file needs: the body, its rig and what hangs on it. All bones are selected, because the Timeline shows the keyframes of no others, even in Object Mode."""
-    pick_bones(bpy.data.objects["Rig"])
+    select_all(bpy.data.objects["Rig"])
     return [bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield")]
 
 

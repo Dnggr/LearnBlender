@@ -47,7 +47,7 @@
       "menu": "Pose > Clear Transform > All",
       "model": "rest",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
     {
@@ -57,7 +57,7 @@
       "menu": "Pose > Transform > Move",
       "model": "front_foot",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip"],
+      "select": ["foot_ik_l"],
       "view": "right",
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
@@ -68,7 +68,7 @@
       "menu": "Pose > Transform > Move",
       "model": "feet",
       "mode": "pose",
-      "select": ["foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
+      "select": ["hips"],
       "view": "right",
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
@@ -79,7 +79,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "arms_down",
       "mode": "pose",
-      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip"],
+      "select": ["upper_arm_r"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
     {
@@ -89,7 +89,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "arms",
       "mode": "pose",
-      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip"],
+      "select": ["lower_arm_r"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
     {
@@ -99,7 +99,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "contact",
       "mode": "pose",
-      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "select": ["rig"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] }
     },
     {
@@ -107,7 +107,7 @@
       "text": "Blender has made a new action, RigAction. In the panel Animation, double-click its name, type Walk and press Enter. Click the shield beside it.",
       "model": "contact",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] },
       "panel": {
         "tab": "Object",
@@ -125,7 +125,7 @@
       "menu": "Pose > Clear Transform > All",
       "model": "passing_feet",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
+      "select": ["hips"],
       "view": "right",
       "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1], "selected": [1], "point": ["playhead"] }
     },
@@ -136,7 +136,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "passing_arms",
       "mode": "pose",
-      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip"],
+      "select": ["lower_arm_l"],
       "view": "right",
       "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1], "selected": [1] }
     },
@@ -147,7 +147,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "passing",
       "mode": "pose",
-      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "select": ["rig"],
       "view": "right",
       "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1, 7], "selected": [7] }
     },
@@ -158,7 +158,7 @@
       "menu": "Pose > Paste Pose Flipped",
       "model": "other",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "select": ["rig"],
       "timeline": { "frame": 13, "start": 1, "end": 24, "keys": [1, 7, 13], "selected": [13], "point": ["playhead"] }
     },
     {
@@ -168,7 +168,7 @@
       "menu": "Pose > Paste Pose Flipped",
       "model": "other_passing",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "select": ["rig"],
       "view": "right",
       "timeline": { "frame": 19, "start": 1, "end": 24, "keys": [1, 7, 13, 19], "selected": [19], "point": ["playhead"] }
     },
@@ -178,7 +178,7 @@
       "key": "Shift + D",
       "model": "other_passing",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "timeline": { "frame": 19, "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25], "point": [1] }
     },
     {
@@ -187,7 +187,7 @@
       "key": "Space",
       "model": "contact",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "clip": "rough",
       "timeline": { "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25] }
     },
@@ -198,7 +198,7 @@
       "menu": "Pose > Transform > Move",
       "model": "down_front",
       "mode": "pose",
-      "select": ["hips", "hips_tip", "foot_ik_l", "foot_ik_l_tip"],
+      "select": ["foot_ik_l"],
       "view": "right",
       "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25], "point": ["playhead"] }
     },
@@ -209,7 +209,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "down",
       "mode": "pose",
-      "select": ["foot_ik_r", "foot_ik_r_tip"],
+      "select": ["rig"],
       "view": "right",
       "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 4, 7, 13, 19, 25], "selected": [4] }
     },
@@ -220,7 +220,7 @@
       "menu": "Pose > Transform > Move",
       "model": "up",
       "mode": "pose",
-      "select": ["hips", "hips_tip", "foot_ik_r", "foot_ik_r_tip"],
+      "select": ["rig"],
       "view": "right",
       "timeline": { "frame": 10, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 19, 25], "selected": [10], "point": ["playhead"] }
     },
@@ -231,7 +231,7 @@
       "menu": "Pose > Paste Pose Flipped",
       "model": "other_down",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "select": ["rig"],
       "view": "right",
       "timeline": { "frame": 16, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 25], "selected": [16], "point": ["playhead"] }
     },
@@ -242,7 +242,7 @@
       "menu": "Pose > Paste Pose Flipped",
       "model": "other_up",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "select": ["rig"],
       "view": "right",
       "timeline": { "frame": 22, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22], "point": ["playhead"] }
     },
@@ -252,7 +252,7 @@
       "key": "Space",
       "model": "contact",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "clip": "walk",
       "timeline": { "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22] }
     }
@@ -292,7 +292,7 @@
           "keys": ["Ctrl + C", "Shift + Ctrl + V"],
           "model": "other",
           "mode": "pose",
-          "select": [],
+          "select": ["rig"],
           "main": true
         }
       ]
