@@ -978,7 +978,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature, mesh/],
     [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
-    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, and only the Data tab has it/],
+    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, empty, and only the Data tab has it/],
     [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point must be one of: arrow/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
@@ -1120,6 +1120,7 @@ test("syncLessons refuses a picture of the Timeline that can't be true", (t) => 
   };
   sync(good);
   sync({ ...good, rows: [row, { name: "Z Location", depth: 1, axis: "z", lit: true }] });
+  sync({ ...good, markers: [{ frame: 12, name: "Attack" }], point: ["marker"] });
   for (const [wrong, message] of [
     [[], /timeline must be an object/],
     [{ ...good, keys: undefined }, /timeline\.keys must be a list/],
@@ -1129,6 +1130,9 @@ test("syncLessons refuses a picture of the Timeline that can't be true", (t) => 
     [{ ...good, end: undefined }, /timeline needs a start and an end after it/],
     [{ ...good, frame: undefined }, /timeline\.frame must be a whole frame/],
     [{ ...good, point: [20] }, /timeline\.point is not in the picture/],
+    [{ ...good, point: ["marker"] }, /timeline\.point is not in the picture/],
+    [{ ...good, markers: [] }, /timeline\.markers must be a list of names with a whole frame/],
+    [{ ...good, markers: [{ frame: 1.5, name: "Attack" }] }, /timeline\.markers must be a list of names with a whole frame/],
     [{ ...good, rows: [] }, /timeline\.rows must be a list of lines/],
     [{ ...good, rows: [{ name: "Rig", depth: 0 }] }, /timeline\.rows\[0\] needs an axis, or open/],
     [{ ...good, rows: [{ ...row, open: undefined, axis: "x" }] }, /timeline\.rows\[0\]\.point must be its arrow, if it has one/],

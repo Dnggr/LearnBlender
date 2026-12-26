@@ -12,8 +12,8 @@ const many = [lesson(3, 1), lesson(2, 10), lesson(1, 2), lesson(2, 9), lesson(1,
 const manyInOrder = ["1-1", "1-2", "2-9", "2-10", "3-1"];
 
 describe("LEVELS", () => {
-  it("has the nine levels in order, each with a name and what you learn", () => {
-    expect(LEVELS.map((l) => l.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  it("has the ten levels in order, each with a name and what you learn", () => {
+    expect(LEVELS.map((l) => l.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     for (const level of LEVELS) expect(level.name && level.learn, `level ${level.number}`).toBeTruthy();
   });
 
@@ -30,7 +30,7 @@ describe("groupByLevel", () => {
   });
 
   it("puts one lesson under its level", () => {
-    expect(groupByLevel(one).map((l) => l.lessons.length)).toEqual([0, 1, 0, 0, 0, 0, 0, 0, 0]);
+    expect(groupByLevel(one).map((l) => l.lessons.length)).toEqual([0, 1, 0, 0, 0, 0, 0, 0, 0, 0]);
   });
 
   it("sorts lessons by their order as a number and leaves the list it got alone", () => {
@@ -70,6 +70,6 @@ describe("countPassed", () => {
 
   it("counts per level", () => {
     const levels = groupByLevel(many);
-    expect(levels.map((l) => countPassed(l.lessons, passed("1-1", "2-9", "2-10", "9-9")))).toEqual([1, 2, 0, 0, 0, 0, 0, 0, 0]);
+    expect(levels.map((l) => countPassed(l.lessons, passed("1-1", "2-9", "2-10", "9-9")))).toEqual([1, 2, 0, 0, 0, 0, 0, 0, 0, 0]);
   });
 });

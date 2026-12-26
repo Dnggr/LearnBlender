@@ -62,6 +62,19 @@ There are 9 levels and 63 lessons (the first plan had 8 levels and 53 lessons). 
 | 9-07 | Models for far away | A rock with three levels of detail and a simple collision model | Names for Unity, fewer triangles each time, the same outline |
 | 9-08 | Project | An arena of ruins for your fighter | All of the above, in one scene |
 
+**Added on 2026-12-26: level 10, "Your fighter, finished".** A reader went through the 63 lessons in order and listed what a learner still can't do at the end. This level closes those gaps with the parts that the learner already has.
+
+| Lesson | Skill | You build | What the extension checks |
+| --- | --- | --- | --- |
+| 10-01 | Reference pictures | A helmet from two drawings | Pictures at right angles and of one size, and a model that fits their outline |
+| 10-02 | Joining parts | A head and a hand on the body | One closed mesh, no doubled points, sensible proportions |
+| 10-03 | Unwrapping a character | The UV map of the fighter | No overlap that is not wanted, one density, little stretch |
+| 10-04 | Painting a character | Cloth, leather, skin and a face in one picture | One picture, saved and linked, no part without paint |
+| 10-05 | Painted materials in Unity | The rusty brazier with metal and glow | Metallic and smoothness in one picture, color spaces, names |
+| 10-06 | A video | A turntable for the portfolio | A full turn without a jump, frame rate, a video file |
+| 10-07 | The attack hits | A sword that finds the enemy | The hit point at the hit frame, clips, the .fbx |
+| 10-08 | Project | The learner's own finished fighter | All of the above that fits |
+
 Level 8 finishes inside Unity. The extension checks the Blender side, and you tick a short checklist for the Unity side.
 
 ## Lesson format

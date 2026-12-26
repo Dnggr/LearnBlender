@@ -438,7 +438,8 @@ def timeline_of(step: dict) -> dict:
     row = row_of(shown_curves())
     if row["keys"] != _jumps():
         common.fail(f"the keyframes are {row['keys']}, and Up Arrow goes to {_jumps()}")
-    found = {"start": scene.frame_start, "end": scene.frame_end, **row, **({"rows": rows_of(False, _action_row(step).get("open", False))} if listed else {})}
+    marks = [{"frame": marker.frame, "name": marker.name} for marker in sorted(scene.timeline_markers, key=lambda marker: marker.frame)]
+    found = {"start": scene.frame_start, "end": scene.frame_end, **row, **({"markers": marks} if marks else {}), **({"rows": rows_of(False, _action_row(step).get("open", False))} if listed else {})}
     # While a clip plays, the playhead is where that is.
     return found if step.get("clip") else {"frame": scene.frame_current, **found}
 

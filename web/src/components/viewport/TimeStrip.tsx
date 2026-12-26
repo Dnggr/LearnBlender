@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { endFrame, frameNumbers, valueNumbers, valueRange, type Clip, type Curve } from "@/lib/clip";
-import { GRAPH_LINE, type Layout, LINE, NUMBERS, pictureOf, spanOf, timelineInWords } from "@/lib/keyframes";
+import { GRAPH_LINE, type Layout, LINE, MARKERS, NUMBERS, pictureOf, spanOf, timelineInWords } from "@/lib/keyframes";
 import type { ChannelRow, Diamonds, TimelinePicture } from "@/lib/lessons";
 import { CLOSED_EYE, EYE, Mark, ring } from "../lesson/Outliner";
 import { Icon } from "../ui";
@@ -154,7 +154,7 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
             <>
               <span className="font-semibold">{graph ? "Graph Editor" : "Timeline"}</span>
               {(graph ? ["View", "Select", "Marker", "Channel", "Key"] : ["View", "Marker"]).map((menu) => (
-                <span key={menu} className={`px-0.5 text-muted ${ring(menu === "View" && point.includes("view"))}`}>
+                <span key={menu} className={`px-0.5 text-muted ${ring((menu === "View" && point.includes("view")) || (menu === "Marker" && point.includes("marker")))}`}>
                   {menu}
                 </span>
               ))}
@@ -204,6 +204,12 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
             ) : (
               shown && <Line row={shown} top={4} part={part} point={point} />
             )}
+            {picture?.markers?.map(({ frame, name }) => (
+              <span key={name} data-marker={frame} className="absolute bottom-0 flex items-center gap-1 leading-none" style={{ left: across(part(frame)), height: MARKERS }}>
+                <span className="-ml-[5px] border-x-[5px] border-b-[8px] border-x-transparent border-b-fg" />
+                {name}
+              </span>
+            ))}
           </div>
           {shown && (!graph || clip) && (
             <span aria-hidden className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-accent" style={{ left: across("var(--at, 0)") }}>

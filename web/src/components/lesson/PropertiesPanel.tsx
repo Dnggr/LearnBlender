@@ -21,6 +21,7 @@ const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
   camera: <path d="M2.5 7h7.5v5.5H2.5zM10 9l3.5-2v5.5L10 10.8M4.3 7a1.7 1.7 0 1 1 .1 0M8 7a1.4 1.4 0 1 1 .1 0" />,
   light: <path d="M8 2.2a4 4 0 0 1 2.2 7.3v1.7H5.8V9.5A4 4 0 0 1 8 2.2zM6.3 13.6h3.4" />,
   armature: <path d="M8 4.6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM3 6h10M8 6v4M8 10l-2.6 4.4M8 10l2.6 4.4" />,
+  empty: <path d="M6 2v8.5h8M6 10.5L2.5 14" />,
   curve: <path d="M3.2 12.6C3.2 5.5 12.8 12 12.8 4.2M2.2 11.6h2v2h-2zM11.8 2.4h2v2h-2z" />,
   mesh: <path d="M8 3.5L2.8 12.5h10.4zM8 2.2v2.6M1.6 12.5h2.6M11.8 12.5h2.6" />,
 };
