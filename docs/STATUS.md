@@ -6,7 +6,7 @@ The site is for PC only (decided by the owner on 2026-12-25). Phone layouts are 
 
 ## What works
 
-Lessons: all 55 lessons of the 8 levels in `PLAN.md`. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
+Lessons: all 63 lessons of the 9 levels in `PLAN.md`. Each has steps with a 3D model, an exercise with checks, three hints, common mistakes and review cards.
 
 - [x] Every step gives one action, or a short list of them, in about 60 words or fewer. "Your turn" is a list too
 - [x] A script in `solutions/` does each lesson in Blender 5.2.6, proves that the numbers in the text give the picture, and passes every check
@@ -64,7 +64,7 @@ Nothing of the plan is left to build. New lessons are the owner's choice.
 
 Checks nobody has done:
 
-- [ ] A person who is new to Blender follows the lessons. All 55 were played with real clicks in a real Blender window, but by an AI on Linux, in a window of one size. A learner may stumble elsewhere
+- [ ] A person who is new to Blender follows the lessons. All 63 were played with real clicks in a real Blender window, but by an AI on Linux, in a window of one size. A learner may stumble elsewhere
 - [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 and 6.2 (Make Transition and Install Editor in the Hub only with search results, and some versions of Unity 6 may group menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari, Firefox and a screen reader
 
@@ -80,7 +80,7 @@ For the owner to decide:
 
 Background mode cannot show these. Each takes a few minutes.
 
-Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and all 55 lessons, up to the export to Unity. All their exercises pass. What did not match was corrected.
+Done on 2026-12-26 with real mouse and keys in Blender 5.2.6 on Linux: installing the extension, the panel, the button Show me, and all 63 lessons, up to the export to Unity. Most lessons that had been corrected were then played a second time with the final texts. All their exercises pass. What did not match was corrected.
 
 Left there:
 
@@ -90,7 +90,22 @@ Left there:
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
 - [ ] The checks of 5-02 to 5-07 are kind on purpose: a cactus with long spikes and a small difference between left and right pass. The exercises do not forbid them. Look whether that is too kind
 
-Everything in Unity. No Unity was available here, so these screens come from its manual:
+Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, and the end of 9-08. No Unity was available here, so these screens come from its manual:
+
+Lesson 9-07, far models:
+
+- [ ] rock.fbx in the Hierarchy window gets the component LOD Group by itself, with three levels
+- [ ] The small camera on the bar of the LOD Group shows the lighter copies in the Scene window
+- [ ] Mesh Collider with Convex on Rock_Collider shows a thin green shape, and the hidden collider stays hidden
+
+Lesson 9-08, the arena:
+
+- [ ] arena.fbx stands in the scene with scale 1, its ruins and stones at their places, and one material Palette
+- [ ] A Mesh Collider on all parts at once stops the fighter at the walls
+
+Lesson 9-04, hills:
+
+- [ ] A Character Controller with its first settings walks up the slopes of the arena (the lesson says up to 45 degrees)
 
 Lesson 8-01, FBX export:
 

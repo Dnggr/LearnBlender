@@ -36,7 +36,7 @@ The lesson text and its checks can’t drift apart, because both come from the s
 
 ## Curriculum
 
-There are 8 levels and 53 lessons. Each level ends in a project, and passing the project unlocks the next level.
+There are 9 levels and 63 lessons (the first plan had 8 levels and 53 lessons). Each level ends in a project, and passing the project unlocks the next level.
 
 | Level | Lessons | You learn | Project | What the extension checks |
 | --- | --- | --- | --- | --- |

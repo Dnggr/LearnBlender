@@ -705,3 +705,4 @@ Tested:
 - A color code in a lesson shows its color and is copied with one click, so nobody types six signs by hand.
 - A push no longer deploys the site: `web/vercel.json` turns that off for every branch. The owner wants the code in `main`, but the site not live yet.
 - Nine lessons of levels 3 and 4 were played a second time. A render that does not fit its window needs Home, and the lessons say so. After Show me, the Blearn tab says to leave out the first Tab of a hint, because Blender is in Edit Mode already.
+- Lesson 9-08, the project of level 9: a ruined arena from linked pieces, with a rope, scattered stones, evening sun, a picture and an export to Unity. 13 checks, and seven different arenas pass them. With it level 9 is complete, and the course has 63 lessons.

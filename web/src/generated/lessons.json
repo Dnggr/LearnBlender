@@ -76102,5 +76102,1145 @@
         "a": "Apply Modifiers in the panel Geometry"
       }
     ]
+  },
+  {
+    "id": "9-08-arena-project",
+    "level": 9,
+    "order": 8,
+    "title": "Project: an arena for your fighter",
+    "manual": "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/duplicate_linked.html",
+    "why": "You can build pieces, hang ropes, scatter stones and color a kit with one picture. Now all of it becomes one place: the arena where your fighter fights. It is your largest scene, the last picture for your portfolio, and a level that runs in Unity.",
+    "goal": {
+      "model": "rubble",
+      "caption": "An arena of 20 x 20 m, from seven pieces, one stone, one rope and one picture.",
+      "render": {
+        "file": "final.webp",
+        "label": "A ruined arena in evening sun: a high gate with a tower and red banners at the back, a broken wall on the left, two pillars on the right, and a fighter in the middle"
+      }
+    },
+    "starter": "starter.blend",
+    "steps": [
+      {
+        "id": "s1",
+        "text": "Each screen is one stage of the plan, with the lesson to go back to. In a new file, press A, then Delete. Press N, open the Blearn tab and press Load starter file. You get ground of 20 x 20 m, seven pieces in a row, a stone, and a gray figure, 1.8 m tall.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front. Click the wall at the left end of the row. Hold Shift and click the other six pieces. Press M, choose New Collection, type Ruins and click Create. Stuck? Lesson 1-04.",
+        "key": "M",
+        "menu": "Object > Collection > Move to Collection",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "wall",
+          "broken_wall",
+          "floor",
+          "gate_wall",
+          "tower_wall",
+          "pillar",
+          "banner"
+        ],
+        "active": "banner",
+        "view": "front"
+      },
+      {
+        "id": "s3",
+        "text": "The seven pieces are still selected. Hold Shift and click the ground last. Press Ctrl + L and choose Link Materials. Press Z and choose Material Preview. Now one material with one picture colors the whole arena. Stuck? Lesson 9-06.",
+        "key": "Ctrl + L",
+        "menu": "Object > Link/Transfer Data > Link Materials",
+        "model": "colored",
+        "mode": "object",
+        "select": [
+          "wall",
+          "broken_wall",
+          "floor",
+          "gate_wall",
+          "tower_wall",
+          "pillar",
+          "banner",
+          "ground"
+        ],
+        "active": "ground"
+      },
+      {
+        "id": "s4",
+        "text": "Press Numpad 7, then Home. Click Floor. In the Object tab, set Location to X -4, Y 4, Z 0.\n- Alt + D, X, type 2, Enter. Three times.\n- Shift + click all four. Alt + D, Y, type -2, Enter. Three times.\nDelete the slabs at the back right and front left. Stuck? Lesson 9-01.",
+        "key": "Alt + D",
+        "menu": "Object > Duplicate Linked",
+        "model": "floor",
+        "mode": "object"
+      },
+      {
+        "id": "s5",
+        "text": "Three numbers are Location X, Y and Z. First move the piece from the row. For each copy, press Alt + D, then Enter, and type the new numbers.\n- GateWall: -2, 6, 0\n- Floor: -2, 6, 0 and 0, 6, 0\n- Figure: 0, 0, 0.2\nThe figure fits through the gate. Stuck? Lesson 9-01.",
+        "key": "Alt + D",
+        "menu": "Properties editor > Object tab > Location",
+        "model": "gate",
+        "mode": "object",
+        "select": [
+          "figure"
+        ],
+        "active": "figure"
+      },
+      {
+        "id": "s6",
+        "text": "The back is the tallest part, so everybody looks there first.\n- TowerWall: -6, 6, 0\n- Wall: -2, 6, 4 and 2, 6, 0 and 4, 6, 0 and 2, 6, 2\n- BrokenWall: 0, 6, 4 and 4, 6, 2\nTurn the view and look: it is high on the left and breaks down to the right.",
+        "key": "Alt + D",
+        "menu": "Properties editor > Object tab > Location",
+        "model": "back",
+        "mode": "object",
+        "select": [
+          "broken_wall_001"
+        ],
+        "active": "broken_wall_001"
+      },
+      {
+        "id": "s7",
+        "text": "Now the high side. Copy a wall and set its Rotation Z to 90. Copies of this one are turned too.\n- Below: -6, 4, 0 and -6, 2, 0 and -6, 0, 0 and -6, -2, 0\n- On top: -6, 4, 2 and -6, 2, 2\nStuck? Lesson 9-01.",
+        "key": "Alt + D",
+        "menu": "Properties editor > Object tab > Rotation Z",
+        "model": "high",
+        "mode": "object",
+        "select": [
+          "wall_009"
+        ],
+        "active": "wall_009"
+      },
+      {
+        "id": "s8",
+        "text": "The high side must not end like a cut cake. Copy a BrokenWall and set its Rotation Z to -90. Put one on each step of the wall:\n- -6.5, 2, 2\n- -6.5, -2, 0\nNow the edge of the wall goes down like stairs.",
+        "key": "Alt + D",
+        "menu": "Properties editor > Object tab > Rotation Z",
+        "model": "ends",
+        "mode": "object",
+        "select": [
+          "broken_wall_003"
+        ],
+        "active": "broken_wall_003"
+      },
+      {
+        "id": "s9",
+        "text": "The right side stays low, so that light and camera get in.\n- BrokenWall, Rotation Z -90: 6, 6, 0\n- Pillar: 6, 1, 0 and 6, -3, 0\n- A fallen pillar: -5.5, -4, 0 with Rotation X 90, Y 0, Z 60\nIt lies on the ground and points at the fight.",
+        "key": "Alt + D",
+        "menu": "Properties editor > Object tab > Rotation",
+        "model": "low",
+        "mode": "object",
+        "select": [
+          "pillar_002"
+        ],
+        "active": "pillar_002"
+      },
+      {
+        "id": "s10",
+        "text": "Two red banners hang beside the gate. Nothing else is red, so the eye finds the gate. From above it is a thin line, so click it in the Outliner.\n- Banner: -4, 6.1, 3.6 and 3, 6, 3.6\nThe tower wall is set back by 10 cm, so the first banner is too. Save your file as arena.blend.",
+        "key": "Alt + D",
+        "menu": "File > Save As",
+        "model": "banners",
+        "mode": "object",
+        "select": [
+          "banner_001"
+        ],
+        "active": "banner_001"
+      },
+      {
+        "id": "s11",
+        "text": "Now a rope over the gate. Press Shift + A and choose Curve > Bézier. Set in the panel Add Bézier at the lower left:\n- Radius: 2.1\n- Location: X 0, Y 5.96, Z 3.9\n- Rotation: X 90\nStuck? Lesson 9-03.",
+        "key": "Shift + A",
+        "menu": "Add > Curve > Bézier",
+        "model": "bow",
+        "mode": "object",
+        "select": [
+          "rope"
+        ],
+        "active": "rope",
+        "closeup": [
+          "gate_wall_stone",
+          "gate_wall_light_stone",
+          "rope_bone"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s12",
+        "text": "Press Numpad 1, Tab and the period key on the numpad. Two handles have an end between the two points. Pull these ends down:\n- the one at the upper left: G, Z, type -2, Enter\n- click the right point, then the handle in the middle: G, Z, type -1, Enter\nPress Tab. Stuck? Lesson 9-03.",
+        "key": "G",
+        "menu": "Curve > Transform > Move",
+        "model": "line",
+        "mode": "object",
+        "select": [
+          "rope"
+        ],
+        "active": "rope",
+        "closeup": [
+          "gate_wall_stone",
+          "gate_wall_light_stone",
+          "rope_bone"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s13",
+        "text": "In the Data tab, set Resolution Preview U to 10. Open Geometry. Under Bevel, set Depth to 0.05 and Resolution to 1, and tick Fill Caps. Press F2 and name it Rope. Press M and choose Ruins. Then choose Object > Convert > Mesh. Stuck? Lesson 9-03.",
+        "key": "F2, M",
+        "menu": "Object > Convert > Mesh",
+        "model": "rope",
+        "mode": "object",
+        "select": [
+          "rope"
+        ],
+        "active": "rope",
+        "closeup": [
+          "gate_wall_stone",
+          "gate_wall_light_stone",
+          "rope_bone"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s14",
+        "text": "Shift + click a wall. Press Ctrl + L and choose Link Materials. Then click only the rope and open UV Editing.\n- Over the right half: 3, then A.\n- Over the left half: S, type 0, Enter. Press G and click on the light square at the right end of the second row.\nClick Layout. Stuck? Lesson 9-06.",
+        "key": "S, G",
+        "menu": "UV > Transform",
+        "model": "rope",
+        "mode": "object",
+        "select": [
+          "rope"
+        ],
+        "active": "rope",
+        "closeup": [
+          "gate_wall_stone",
+          "gate_wall_light_stone",
+          "rope_bone"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s15",
+        "text": "Click Ground, open Geometry Nodes and press New. Build these nodes. The numbers in the blue frames are for this arena. The stones stay out of the middle, because the ground has the vertex group Rubble. Realize Instances comes last, or Unity gets no stones. Stuck? Lesson 9-05.",
+        "key": "Shift + A",
+        "menu": "Geometry Nodes, in the row at the top of the window",
+        "model": "rubble",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "active": "ground",
+        "nodes": {
+          "path": [
+            "Ground",
+            "GeometryNodes",
+            "Scatter stones"
+          ],
+          "nodes": [
+            {
+              "name": "Group Input",
+              "at": [
+                0,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Group Output",
+              "at": [
+                860,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ]
+            },
+            {
+              "name": "Distribute Points on Faces",
+              "at": [
+                180,
+                40
+              ],
+              "rows": [
+                {
+                  "name": "Points",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Distribution Method",
+                  "value": "Poisson Disk",
+                  "bare": true
+                },
+                {
+                  "name": "Mesh",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Selection",
+                  "side": "in",
+                  "type": "boolean",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Distance Min",
+                  "side": "in",
+                  "type": "value",
+                  "shape": "bar",
+                  "value": "1.7 m"
+                },
+                {
+                  "name": "Seed",
+                  "side": "in",
+                  "type": "integer",
+                  "shape": "bar",
+                  "value": "3"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Instance on Points",
+              "at": [
+                385,
+                40
+              ],
+              "rows": [
+                {
+                  "name": "Instances",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Points",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Instance",
+                  "side": "in",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Rotation",
+                  "side": "in",
+                  "type": "rotation",
+                  "shape": "diamond"
+                },
+                {
+                  "name": "Scale",
+                  "side": "in",
+                  "type": "vector",
+                  "shape": "diamond"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            },
+            {
+              "name": "Object Info",
+              "at": [
+                0,
+                190
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "out",
+                  "type": "geometry",
+                  "shape": "bar"
+                },
+                {
+                  "name": "Object",
+                  "side": "in",
+                  "type": "object",
+                  "shape": "bar",
+                  "value": "Stone",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Join Geometry",
+              "at": [
+                550,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar",
+                  "many": true
+                }
+              ],
+              "tint": "geometry"
+            },
+            {
+              "name": "Named Attribute",
+              "at": [
+                0,
+                66
+              ],
+              "rows": [
+                {
+                  "name": "Attribute",
+                  "side": "out",
+                  "type": "value",
+                  "shape": "diamond",
+                  "field": true
+                },
+                {
+                  "name": "Name",
+                  "side": "in",
+                  "type": "text",
+                  "shape": "bar",
+                  "value": "Rubble",
+                  "bare": true
+                }
+              ],
+              "tint": "input",
+              "more": true
+            },
+            {
+              "name": "Random Value",
+              "at": [
+                385,
+                214
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "value",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Float",
+                  "bare": true
+                },
+                {
+                  "name": "Min",
+                  "side": "in",
+                  "type": "value",
+                  "value": "0.500"
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "value",
+                  "value": "1.700"
+                }
+              ],
+              "tint": "converter",
+              "more": true
+            },
+            {
+              "name": "Random Value.001",
+              "at": [
+                180,
+                214
+              ],
+              "rows": [
+                {
+                  "name": "Value",
+                  "side": "out",
+                  "type": "vector",
+                  "field": true
+                },
+                {
+                  "name": "Data Type",
+                  "value": "Vector",
+                  "bare": true
+                },
+                {
+                  "name": "Max",
+                  "side": "in",
+                  "type": "vector",
+                  "numbers": [
+                    "6.280",
+                    "6.280",
+                    "6.280"
+                  ]
+                }
+              ],
+              "title": "Random Value",
+              "tint": "converter",
+              "more": true
+            },
+            {
+              "name": "Realize Instances",
+              "at": [
+                705,
+                0
+              ],
+              "rows": [
+                {
+                  "name": "Geometry",
+                  "side": "both",
+                  "type": "geometry",
+                  "shape": "bar"
+                }
+              ],
+              "tint": "geometry",
+              "more": true
+            }
+          ],
+          "wires": [
+            [
+              "Distribute Points on Faces",
+              "Points",
+              "Instance on Points",
+              "Points"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Distribute Points on Faces",
+              "Mesh"
+            ],
+            [
+              "Group Input",
+              "Geometry",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Instance on Points",
+              "Instances",
+              "Join Geometry",
+              "Geometry"
+            ],
+            [
+              "Join Geometry",
+              "Geometry",
+              "Realize Instances",
+              "Geometry"
+            ],
+            [
+              "Named Attribute",
+              "Attribute",
+              "Distribute Points on Faces",
+              "Selection"
+            ],
+            [
+              "Object Info",
+              "Geometry",
+              "Instance on Points",
+              "Instance"
+            ],
+            [
+              "Random Value",
+              "Value",
+              "Instance on Points",
+              "Scale"
+            ],
+            [
+              "Random Value.001",
+              "Value",
+              "Instance on Points",
+              "Rotation"
+            ],
+            [
+              "Realize Instances",
+              "Geometry",
+              "Group Output",
+              "Geometry"
+            ]
+          ],
+          "point": [
+            [
+              "Distribute Points on Faces",
+              "Distance Min"
+            ],
+            [
+              "Distribute Points on Faces",
+              "Seed"
+            ],
+            [
+              "Named Attribute",
+              "Name"
+            ],
+            [
+              "Random Value",
+              "Min"
+            ],
+            [
+              "Random Value",
+              "Max"
+            ],
+            [
+              "Random Value.001",
+              "Max"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Add a camera and set:\n- Location: X 4, Y -15, Z 3.4\n- Rotation: X 85, Y 0, Z 14\n- Data tab, Focal Length: 35 mm\nPress Numpad 0. The camera is as high as the top of a pillar. So it sees the whole floor, and looks past the low side to the gate. Stuck? Lesson 4-02.",
+        "key": "Shift + A",
+        "menu": "Add > Camera",
+        "model": "rubble",
+        "mode": "object",
+        "render": {
+          "file": "camera.webp",
+          "label": "The arena through the camera, in plain gray light: it looks flat"
+        }
+      },
+      {
+        "id": "s17",
+        "text": "Choose Add > Light > Sun. A sun shines on everything from one direction, so only its Rotation counts: X 68, Y 0, Z 56. In the Data tab, set:\n- Temperature: tick it, then 4000\n- Strength: 6\n- Angle: 1.5\nAngle is how soft the shadows are. Press Z and choose Rendered: a low evening sun.",
+        "key": "Shift + A",
+        "menu": "Add > Light > Sun",
+        "model": "rubble",
+        "mode": "object",
+        "render": {
+          "file": "sun.webp",
+          "label": "Warm sun from the right. The pillars and walls throw long shadows, and the sky is gray"
+        }
+      },
+      {
+        "id": "s18",
+        "text": "Now the sky. In the World tab, click Color, type 94B4D8 beside Hex and press Enter. Set Strength to 0.5. The shadows turn blue. Warm light and cold shadows, as in lesson 4-01. In the Render tab, choose Cycles. Under Render, set Max Samples to 128. Stuck? Lesson 4-03.",
+        "menu": "World tab > Surface > Color",
+        "model": "rubble",
+        "mode": "object",
+        "render": {
+          "file": "sky.webp",
+          "label": "The finished arena in evening sun, with a blue sky behind the gate"
+        }
+      },
+      {
+        "id": "s19",
+        "text": "In the Render tab, open Color Management and set Look to Medium High Contrast. Press F12. In the window with the picture, choose Image > Save As and save it as arena.png. This picture goes into your portfolio. Then save the file with Ctrl + S. Stuck? Lesson 4-04.",
+        "key": "F12",
+        "menu": "Render > Render Image",
+        "model": "rubble",
+        "mode": "object",
+        "render": {
+          "file": "final.webp",
+          "label": "The finished arena in evening sun, with a blue sky behind the gate"
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Right-click Ruins in the Outliner and choose Select Objects. Scroll up in the Outliner, hold Ctrl and click Ground. Export both as arena.fbx with the preset Unity Prop. The file keeps every linked copy at its place and each shape only once. Drag arena.fbx and palette.png into Unity. Stuck? Lessons 8-01 and 8-02.",
+        "menu": "File > Export > FBX (.fbx)",
+        "model": "rubble",
+        "mode": "object",
+        "select": [
+          "ground"
+        ],
+        "download": "palette.png"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "gate",
+        "label": "Gate",
+        "at": [
+          1.5,
+          6,
+          1.5
+        ],
+        "models": [
+          "gate",
+          "back",
+          "high",
+          "ends",
+          "low",
+          "banners",
+          "bow",
+          "line",
+          "rope",
+          "rubble"
+        ],
+        "faces": [
+          "gate_wall_stone"
+        ],
+        "how": "It is 2 m wide and 3 m high, so a fighter of 1.8 m gets through with a raised sword. Leave out nothing that the player must pass.",
+        "step": "s5",
+        "menu": "Object > Duplicate Linked"
+      },
+      {
+        "id": "tower",
+        "label": "Tower",
+        "at": [
+          -5.2,
+          6.1,
+          3.6
+        ],
+        "models": [
+          "back",
+          "high",
+          "ends",
+          "low",
+          "banners",
+          "bow",
+          "line",
+          "rope",
+          "rubble"
+        ],
+        "faces": [
+          "tower_wall_stone"
+        ],
+        "how": "The tallest piece stands beside the gate and not in the middle. The arena has a high and a low side, and that looks more alive than two equal ones.",
+        "step": "s6"
+      },
+      {
+        "id": "high",
+        "label": "High side",
+        "at": [
+          -6,
+          -0.5,
+          1.2
+        ],
+        "models": [
+          "high",
+          "ends",
+          "low",
+          "banners",
+          "bow",
+          "line",
+          "rope",
+          "rubble"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "how": "These are all linked copies of one wall. Change its mesh, and every wall of the arena changes.",
+        "step": "s7",
+        "key": "Alt + D",
+        "menu": "Object > Duplicate Linked",
+        "make": [
+          {
+            "text": "One wall, copied and turned by 90 degrees.",
+            "keys": [
+              "Alt",
+              "D"
+            ],
+            "model": "back",
+            "mode": "object",
+            "select": [
+              "broken_wall_001"
+            ],
+            "active": "broken_wall_001"
+          },
+          {
+            "text": "The same wall five times more, each by its numbers.",
+            "keys": [
+              "Alt",
+              "D"
+            ],
+            "model": "high",
+            "mode": "object",
+            "select": [
+              "wall_009"
+            ],
+            "active": "wall_009",
+            "main": true
+          },
+          {
+            "text": "A broken piece at each end.",
+            "model": "ends",
+            "mode": "object",
+            "select": [
+              "broken_wall_003"
+            ],
+            "active": "broken_wall_003"
+          }
+        ]
+      },
+      {
+        "id": "floor",
+        "label": "Free middle",
+        "at": [
+          1,
+          1,
+          0.2
+        ],
+        "models": [
+          "floor",
+          "gate",
+          "back",
+          "high",
+          "ends",
+          "low",
+          "banners",
+          "bow",
+          "line",
+          "rope",
+          "rubble"
+        ],
+        "faces": [
+          "stone"
+        ],
+        "how": "8 m across, flat and empty. The fight happens here. A fighter steps over 30 cm at most, so the edge of the slabs with 20 cm is no problem.",
+        "step": "s4"
+      },
+      {
+        "id": "rope",
+        "label": "Rope",
+        "at": [
+          0,
+          5.96,
+          3.17
+        ],
+        "models": [
+          "rope",
+          "rubble"
+        ],
+        "faces": [
+          "rope_bone"
+        ],
+        "how": "A curve with two points. The ends of two handles pull its middle down.",
+        "step": "s12",
+        "menu": "Add > Curve > Bézier",
+        "make": [
+          {
+            "text": "A curve with Radius 2.1 over the gate, its handles pulled down.",
+            "keys": [
+              "G",
+              "Z"
+            ],
+            "model": "line",
+            "mode": "object",
+            "select": [
+              "rope"
+            ],
+            "active": "rope"
+          },
+          {
+            "text": "Bevel Depth 0.05, then Object > Convert > Mesh.",
+            "model": "rope",
+            "mode": "object",
+            "select": [
+              "rope"
+            ],
+            "active": "rope",
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "low",
+        "label": "Low side",
+        "at": [
+          6.5,
+          1.12,
+          1.5
+        ],
+        "models": [
+          "low",
+          "banners",
+          "bow",
+          "line",
+          "rope",
+          "rubble"
+        ],
+        "faces": [
+          "pillar_stone",
+          "stone"
+        ],
+        "how": "Two pillars and one low wall. The sun comes in between them and draws long shadows over the floor.",
+        "step": "s9"
+      },
+      {
+        "id": "rubble",
+        "label": "Rubble",
+        "at": [
+          4.5,
+          -7,
+          0.1
+        ],
+        "models": [
+          "rubble"
+        ],
+        "faces": [
+          "rubble_stone",
+          "rubble_light_stone"
+        ],
+        "how": "One stone, many times, from Geometry Nodes. No two lie the same way, and none lies in the middle.",
+        "step": "s15",
+        "menu": "Geometry Nodes workspace"
+      },
+      {
+        "id": "row",
+        "label": "The row of pieces",
+        "at": [
+          6,
+          -12.9,
+          3.6
+        ],
+        "models": [
+          "start",
+          "colored",
+          "floor",
+          "gate"
+        ],
+        "faces": [
+          "tower_wall_stone"
+        ],
+        "how": "Seven pieces, each with its origin in a corner and a scale of 1. A banner has its origin at the top. In the plan, each one moves to its first place, and all others are linked copies of it.",
+        "step": "s1"
+      },
+      {
+        "id": "hill",
+        "label": "Hill",
+        "at": [
+          -9,
+          2,
+          2.5
+        ],
+        "models": [
+          "start",
+          "colored",
+          "rubble"
+        ],
+        "faces": [
+          "ground_moss"
+        ],
+        "how": "The hill closes the arena where no wall stands. It costs far fewer triangles than more walls.",
+        "step": "s1"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You typed a number, and all copies of the piece moved.",
+        "fix": "More than one piece was selected. Press Ctrl + Z, click only the one you want, and type the number again."
+      },
+      {
+        "problem": "A piece seems to be missing, or a wall flickers.",
+        "fix": "Two copies stand in the same place. Press Alt + D and Enter, and then type the new numbers before you copy again. Click the wall, press G and move it: the second one is behind it. Delete one of them."
+      },
+      {
+        "problem": "A wall is one step too far to the side after you turned it.",
+        "fix": "A piece turns round its origin, and the origin is in a corner. That is why the numbers for turned walls look odd. Move the wall by 2 m, or take the numbers of the plan."
+      },
+      {
+        "problem": "The new nodes put no stones on the ground.",
+        "fix": "Look at the node Named Attribute: Name must be Rubble. Then look at Object Info: its field must hold Stone. Did you drop a node on a line? Then it sits between two others, so compare every line with the picture. Home shows all nodes."
+      },
+      {
+        "problem": "In Unity there are no stones, or the rope is missing.",
+        "fix": "The stones need Realize Instances as the last node. The rope must be in the collection Ruins, or it was not selected. Export again and copy the file over the old one."
+      },
+      {
+        "problem": "The picture is dark, although there is a sun.",
+        "fix": "The sun shines where its line points. Click it and look at the thin line: it must point down into the arena. Set its Rotation again."
+      }
+    ],
+    "exercise": "Now make the arena your own. Keep what you have and change it, or load the starter file in a new file and begin again. A round ring of pillars, a narrow yard, a fort on a hill: all of it can pass.\n- Ground is about 20 x 20 m.\n- All pieces are in the collection Ruins: at least 25, of at least 4 kinds. Copies are linked.\n- At least 4 m round the center are flat and free. Nothing hangs in the air or is buried.\n- Walls or hills close half of the way round, and a way in is left, 1.5 m wide and 2 m high.\n- Something bent hangs in it that you made as a curve: Rope.\n- All ruins share one material with a picture. 20 to 300 copies of Stone lie round the middle.\n- The whole scene has 20,000 triangles or fewer, without the fighter.\nSave as arena.blend and export arena.fbx beside it.",
+    "exerciseModel": "rubble",
+    "exerciseRender": {
+      "file": "own.webp",
+      "label": "Another arena from the same pieces: a ring of pillars and low walls in cold morning light"
+    },
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "ground_size",
+        "label": "Ground is about 20 x 20 m",
+        "name": "Ground",
+        "size": [
+          20,
+          20
+        ],
+        "tolerance": 2,
+        "hint": "Press N and look at Dimensions in the Item tab. If it is too small, scale it with S in Edit Mode, not in Object Mode."
+      },
+      {
+        "rule": "arena_pieces",
+        "label": "Ruins holds at least 25 pieces of 4 kinds, and copies are linked",
+        "collection": "Ruins",
+        "at_least": 25,
+        "kinds": 4,
+        "hint": "Copy pieces with Alt + D. A copy from Shift + D has a mesh of its own: delete it and copy again. If a piece is not in the collection, click it, press M and choose Ruins."
+      },
+      {
+        "rule": "arena_on_grid",
+        "label": "Most pieces stand on the grid",
+        "collection": "Ruins",
+        "hint": "Click the piece and look at the Object tab. Location must be in steps of 0.5, and Rotation Z in steps of 90. One piece in four may lie as it likes, such as a fallen pillar."
+      },
+      {
+        "rule": "arena_stands",
+        "label": "No piece hangs in the air or is buried",
+        "collection": "Ruins",
+        "ground": "Ground",
+        "hint": "Every piece stands on the ground or on another piece. Banners and the rope touch a wall. Set Location Z to 0, or to the height of the piece below. Delete the pieces of the row that you did not use."
+      },
+      {
+        "rule": "arena_free",
+        "label": "The middle is flat and free, 4 m on all sides",
+        "ground": "Ground",
+        "radius": 4,
+        "hint": "The center of the ground is where the fight is. Move pieces out of it. Stones in the middle? Set the Name of Named Attribute to Rubble."
+      },
+      {
+        "rule": "arena_closed",
+        "label": "Walls or hills close half of the way round",
+        "ground": "Ground",
+        "hint": "Stand in the middle and turn round: on half of the way you should see a wall or a hill of 1.5 m or more. Add walls where it is open."
+      },
+      {
+        "rule": "arena_way",
+        "label": "A fighter can walk in",
+        "ground": "Ground",
+        "width": 1.5,
+        "height": 2,
+        "hint": "Leave a way from the edge of the ground to the middle that is 1.5 m wide. Nothing on it is higher than a step of 30 cm, and nothing hangs lower than 2 m over it."
+      },
+      {
+        "rule": "arena_material",
+        "label": "All ruins share one material with a picture",
+        "collection": "Ruins",
+        "hint": "Select the pieces without color. Shift + click the ground last. Press Ctrl + L and choose Link Materials."
+      },
+      {
+        "rule": "arena_rubble",
+        "label": "20 to 300 stones lie on the ground",
+        "ground": "Ground",
+        "other": "Stone",
+        "at_least": 20,
+        "at_most": 300,
+        "hint": "Click Ground and open the Geometry Nodes workspace. For more stones, make Distance Min smaller. For fewer, make it larger."
+      },
+      {
+        "rule": "tube_thickness",
+        "label": "Rope is 2 to 20 cm thick",
+        "name": "Rope",
+        "low": 0.02,
+        "high": 0.2,
+        "hint": "In the Data tab of the curve, open Geometry. Under Bevel, Depth is half of the thickness. Name the object Rope, also when it is a root or a pipe."
+      },
+      {
+        "rule": "arena_scale",
+        "label": "Every piece has a scale of 1",
+        "collection": "Ruins",
+        "names": [
+          "Ground"
+        ],
+        "hint": "Click the piece and press Alt + S, which sets the scale back to 1. Change sizes in Edit Mode only."
+      },
+      {
+        "rule": "arena_triangles",
+        "label": "The scene has 20,000 triangles or fewer",
+        "at_most": 20000,
+        "hint": "Turn on Statistics in Viewport Overlays. Click single pieces to find the heavy one. Fewer stones, a rope with a lower Resolution, or a Decimate modifier help."
+      },
+      {
+        "rule": "arena_fbx",
+        "label": "arena.fbx holds the ground and all ruins",
+        "file": "arena.fbx",
+        "collection": "Ruins",
+        "names": [
+          "Ground"
+        ],
+        "hint": "Save your file as arena.blend first. Right-click Ruins in the Outliner, choose Select Objects, then Ctrl + click Ground. Export as arena.fbx into the same folder. Stones missing? Add Realize Instances as the last node."
+      }
+    ],
+    "selfCheck": [
+      {
+        "ask": "Make the picture as small as a stamp. Do you still see where the gate is?",
+        "fix": "Make the gate taller than everything beside it, or give it the only strong color."
+      },
+      {
+        "ask": "Is one side higher than the other?",
+        "fix": "Take away two or three pieces on one side. Ruins that are equal on both sides look like a new building."
+      },
+      {
+        "ask": "Does the figure stand out from what is behind it?",
+        "fix": "Move the camera until a light wall is behind a dark figure, or a dark one behind a light figure."
+      },
+      {
+        "ask": "Can you tell a story about the place in one sentence?",
+        "fix": "Choose one thing that happened, such as a siege or a flood. Then add or break one piece that shows it."
+      },
+      {
+        "ask": "Would you want to fight here?",
+        "fix": "Go through it at eye level, 1.6 m high. Where it is boring, put something to hide behind, outside the free middle."
+      }
+    ],
+    "tickList": [
+      {
+        "see": "The arena stands in the scene, and under Transform its Scale is 1, 1, 1.",
+        "fix": "Export again with the preset Unity Prop from lesson 8-02 and copy the file over the old one."
+      },
+      {
+        "see": "The stones lie on the ground, and the rope hangs over the gate.",
+        "fix": "Realize Instances must be the last node. The rope must be selected when you export."
+      },
+      {
+        "see": "The ruins have their colors.",
+        "fix": "Copy palette.png into Assets. Click arena.fbx, open the tab Materials, click Extract Materials, and give the picture to the material Palette. One material is enough for all."
+      },
+      {
+        "see": "The fighter from level 8 stands on the floor and not in it.",
+        "fix": "The slabs are 20 cm high. Set his Position Y to 0.2."
+      },
+      {
+        "see": "The arena has green lines when you click a piece with a Mesh Collider, so nobody walks through a wall.",
+        "fix": "In the Hierarchy window, open arena and select all its parts with Shift. Click Add Component and choose Mesh Collider. Leave Convex off, because nothing here moves."
+      }
+    ],
+    "hints": [
+      "Begin with the free middle and the way in. Then close the back with the tallest pieces, and make one side lower than the other. Details such as banners, rope and stones come last.",
+      "Work with numbers: Alt + D, Enter, then the Location in the Object tab. If you keep to steps of 2 m along the walls, everything fits. After each side, press Check my work and read what is still open.",
+      "The shortest way: keep the arena of the plan. Turn or move four or five pieces, and leave the free middle and the gate as they are. Set another Seed for the stones. Add a third banner. Then save, export arena.fbx again and press Check my work."
+    ],
+    "cards": [
+      {
+        "q": "Which key makes a copy that shares its mesh with the first one?",
+        "a": "Alt + D. Shift + D makes a copy with a mesh of its own"
+      },
+      {
+        "q": "Why does a scene from linked copies stay small?",
+        "a": "Each mesh is stored once. A copy is only a place, a turn and a scale"
+      },
+      {
+        "q": "What must be the last node, so that scattered stones reach Unity?",
+        "a": "Realize Instances"
+      },
+      {
+        "q": "How do you select everything in a collection?",
+        "a": "Right-click it in the Outliner and choose Select Objects"
+      },
+      {
+        "q": "Which light shines on a whole scene from one direction?",
+        "a": "Sun. Only its Rotation counts, not its Location"
+      },
+      {
+        "q": "Why does an arena have a high and a low side?",
+        "a": "It looks more alive, and light and camera get in over the low side"
+      },
+      {
+        "q": "What does a fighter need in an arena?",
+        "a": "A flat, free middle and a way in that is wide and high enough"
+      }
+    ]
   }
 ]
