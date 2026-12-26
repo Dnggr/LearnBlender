@@ -23,7 +23,7 @@ import common  # noqa: E402
 
 LESSON_ID = "3-03-uv-unwrap"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
-MAX_BUILD_BYTES = 60_000
+MAX_BUILD_BYTES = 110_000  # most of it is the test picture
 
 CRATE = 0.8
 SIDES = 12
@@ -31,6 +31,9 @@ SIDES = 12
 RINGS = ((0.3, 0.0), (0.36, 0.3), (0.36, 0.7), (0.3, 1.0))
 BARREL_AT = (1.0, 0.9, 0.0)  # beside the crate, on the right in Blender's first view
 CRATE_FACES = ("bottom", "top", "front", "right", "back", "left")
+
+# How many pixels the test picture has each way on the site. With fewer you can't read its letters.
+SMALL = 256
 
 # How large the square of the UV map is on the floor of the picture, in metres, and how high above the grid it lies.
 SQUARE = 2.0
@@ -238,12 +241,25 @@ def follow_steps(seen=lambda step, crate: None):
     seen("s22", crate)
     unwrap()
     seen("s23", crate)
+    lay_test_picture(crate)
+    seen("s29", crate)
     leave()
     return crate
 
 
+def lay_test_picture(obj):
+    """New in the Material tab, Image Texture below Base Color, and New with Color Grid."""
+    material = bpy.data.materials.new("Material")
+    obj.data.materials.append(material)
+    tree = material.node_tree
+    node = tree.nodes.new("ShaderNodeTexImage")
+    tree.links.new(node.outputs["Color"], tree.nodes["Principled BSDF"].inputs["Base Color"])
+    bpy.ops.image.new(name="Untitled", generated_type="COLOR_GRID")
+    node.image = bpy.data.images["Untitled"]
+
+
 # The shape of the crate after each step that changes it.
-SHAPE_AFTER = {"s4": "crate", "s9": "sides_marked", "s12": "marked", "s15": "flat", "s21": "flat_marked", "s23": "apart", "s25": "closed"}
+SHAPE_AFTER = {"s4": "crate", "s9": "sides_marked", "s12": "marked", "s15": "flat", "s21": "flat_marked", "s23": "apart", "s25": "closed", "s29": "tested"}
 
 
 def uvs_of(mesh):
@@ -303,7 +319,10 @@ def opened(crate_faces, uvs, share):
 def build_shapes():
     """The crate, cut along all its seams, and the barrel in one mesh. A shape shows one and folds the other to a point."""
     maps = {}
-    follow_steps(lambda step, crate: maps.update({step: read_edit(crate)}) if step in ("s15", "s23") else None)
+    crate = follow_steps(lambda step, crate: maps.update({step: read_edit(crate)}) if step in ("s15", "s23") else None)
+    paint = common.paint_of(crate.active_material, crate, image="grid", uv="map")
+    picture = common.picture_of(common.pixels_of(bpy.data.images["Untitled"]), SMALL)
+    crate_map = common.uvs_of(crate.data)
     crate, barrel = build_starter()
     one_piece, two_pieces = maps["s15"], maps["s23"]
 
@@ -324,7 +343,7 @@ def build_shapes():
         return found
 
     closed = [crate.data.vertices[vertex].co.copy() for vertex in vertex_of]
-    shapes = dict.fromkeys(("crate", "sides_marked", "marked", "closed"), closed)
+    shapes = dict.fromkeys(("crate", "sides_marked", "marked", "closed", "tested"), closed)
     for step, name in enumerate(OPENING, start=1):
         shapes[name] = by_corner(opened(crate.data.polygons, one_piece, step / (len(OPENING) + 1)))
     flat = by_corner([[on_floor(uv) for uv in face] for face in one_piece])
@@ -363,10 +382,13 @@ def build_shapes():
     seams = {
         "sides_marked": ["uprights"],
         **dict.fromkeys(("marked", *OPENING, "flat"), seven),
-        **dict.fromkeys(("flat_marked", "apart", "closed"), eight),
+        **dict.fromkeys(("flat_marked", "apart", "closed", "tested"), eight),
     }
     between = {"marked": {"flat": list(OPENING)}, "apart": {"closed": ["flat", *OPENING[::-1]]}}
-    return (mesh, shapes, groups, edge_groups), {"seams": seams, "between": between}
+    # The picture lies on the crate only. The barrel has no map, so its corners all get the same place.
+    uvs = {"map": [*crate_map, *[[(0.0, 0.0)] * len(face.vertices) for face in barrel.data.polygons]]}
+    paints = {"tested": {"*": paint}}
+    return (mesh, shapes, groups, edge_groups), {"seams": seams, "between": between, "paints": paints, "images": {"grid": picture}, "uvs": uvs}
 
 
 def read_edit(obj):
@@ -431,7 +453,7 @@ def export_shapes(path, lesson):
         if build["seams"].get(shape) != build["seams"].get(closed):
             common.fail(f"{shape} has other seams than {closed}")
         common.assert_seams(build, closed, mesh)
-        if shape in ("crate", "sides_marked", "marked"):
+        if shape in ("crate", "sides_marked", "marked", "tested"):
             common.assert_shape_matches(build, shape, mesh)
         else:
             common.assert_shape_matches(build, shape, floor_mesh(uvs_of(mesh)))

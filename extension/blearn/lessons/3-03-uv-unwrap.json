@@ -274,9 +274,9 @@
     },
     {
       "id": "s29",
-      "text": "Move the mouse over the right half, press Z and click Material Preview. The squares are on the crate. This page can't show them, so look at your Blender window.",
+      "text": "Move the mouse over the right half, press Z and click Material Preview. Now the colored squares are on the crate. The orange highlight still lies over them.",
       "key": "Z",
-      "model": "closed",
+      "model": "tested",
       "mode": "edit",
       "selectMode": "edge",
       "select": ["top", "front", "right", "back", "left", "bottom"]
@@ -285,14 +285,14 @@
       "id": "s30",
       "text": "Press Tab to leave Edit Mode, so that you see the picture without lines on it. Look at the crate from all sides. The squares must be square, and about the same size everywhere. Long or crooked squares would mean that the map is stretched there. Letters may be turned or cut off at a seam. A real picture would be cut there too. So put seams where nobody looks: underneath, at the back, or along a sharp edge.",
       "key": "Tab",
-      "model": "closed",
+      "model": "tested",
       "mode": "object"
     },
     {
       "id": "s31",
       "text": "Click Layout in the row at the top of the window. You are back in the view you know. Now go on to Your turn and unwrap the barrel.",
       "menu": "Layout, in the row at the top of the window",
-      "model": "closed",
+      "model": "tested",
       "mode": "object"
     }
   ],
@@ -309,7 +309,7 @@
         [0, -0.4, 0.5],
         [0.4, 0, 0.5]
       ],
-      "models": ["crate", "sides_marked", "marked", "closed"],
+      "models": ["crate", "sides_marked", "marked", "closed", "tested"],
       "make": [
         {
           "text": "Click the crate and press Tab for Edit Mode.",
@@ -351,7 +351,7 @@
         [0.4, 0.25, 0],
         [0.4, -0.25, 0]
       ],
-      "models": ["crate", "sides_marked", "marked", "closed"],
+      "models": ["crate", "sides_marked", "marked", "closed", "tested"],
       "make": [
         {
           "text": "Start with the four upright seams on the crate. Click it and press Tab for Edit Mode.",
@@ -397,7 +397,7 @@
         [0.2, 0.2, 0.8],
         [-0.2, -0.2, 0.8]
       ],
-      "models": ["closed"],
+      "models": ["closed", "tested"],
       "how": "The colored squares show in one look what the map does. Square squares: no stretch. Squares of the same size: every side gets the same amount of picture. In a game, one stretched side on a crate looks like a mistake at once.",
       "step": "s30"
     },

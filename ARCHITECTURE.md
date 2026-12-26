@@ -243,7 +243,7 @@ Blender coordinates, in metres:
 
 - The starter has two meshes without a UV map and without a seam: `Crate`, a plain box of 0.8 m on the floor at the origin, and `Barrel` at (1.0, 0.9, 0), four rings of 12 corners with one face at each end.
 - The crate is cut along all its seams in `build.json`, so a corner is there once for each island it is on. Closed, the copies lie in one place and look like one corner.
-- `flat`, `flat_marked` and `apart` are the UV maps that Unwrap made, as squares of 2 m on the floor: U runs along X and V along Y. `open_1` to `open_8` turn each face about the edge it hangs on. The viewer has no UV Editor, no picture on a model and no stretch overlay, and the lesson says so.
+- `flat`, `flat_marked` and `apart` are the UV maps that Unwrap made, as squares of 2 m on the floor: U runs along X and V along Y. `open_1` to `open_8` turn each face about the edge it hangs on. The viewer has no UV Editor and no stretch overlay, and the lesson says so. `tested` is the closed crate with the Color Grid picture on it (see Paints), 256 pixels each way so that its letters can be read. That picture is most of the file.
 - The rules `uv_map`, `uv_seams`, `uv_area`, `uv_stretch`, `uv_no_overlap` and `uv_inside` judge the active UV map. `uv_seams` counts the pieces from the map itself and compares them with the seams, so a map from Smart UV Project fails. The limit of `uv_stretch` was found by unwrapping barrels with good and bad seams. See its docstring.
 
 ## Wall and crate for 3-04
