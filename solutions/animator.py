@@ -73,8 +73,8 @@ class Controller:
         (r"Right-click (?:the box )?(Any State|\w+), choose Make Transition and click (\w+)", arrow),
         (r"Make (?:an arrow|the arrow back,) from (Any State|\w+) to (\w+)(?=[:,])", arrow),
         (r"Make an arrow from (\w+) to (\w+) and one from (\w+) to (\w+)\.", two_arrows),
-        (r"^In the Inspector, turn Has Exit Time off", lambda self: (self.click(), self.exit_off())),
-        (r": Has Exit Time off", exit_off),
+        (r"^In the Inspector, set three things:", click),
+        (r"Turn Has Exit Time off", exit_off),
         (r"Under Conditions, click the plus and choose (\w+)(?: and (true|false))?", condition),
         (r"the condition (\w+)(?: is (true|false))?", condition),
     ]

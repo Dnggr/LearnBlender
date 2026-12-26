@@ -74,7 +74,7 @@ def ground_speed(plan) -> float:
 def camera_view(lesson) -> str:
     """The camera of the steps must have the whole fighter on its picture. In Unity it sees 60 degrees from top to bottom at first."""
     text = " ".join(step["text"] for step in lesson["steps"])
-    studio.said(text, f"Position to 0, {CAMERA_HIGH}, {-CAMERA_AWAY} and its Rotation to {CAMERA_DOWN}, 0, 0")
+    studio.said(text, f"Position to 0, {CAMERA_HIGH}, {-CAMERA_AWAY}.\n- Set its Rotation to {CAMERA_DOWN}, 0, 0")
     common.reset_scene()
     rigging.complete()
     tall = bpy.data.objects["Fighter"].dimensions.z
