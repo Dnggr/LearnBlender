@@ -55,13 +55,14 @@ def _by_side(face) -> str:
 
 
 def _light_tower():
-    corners, faces = _faces(ruins.prism([(0, 0), (4, 0), (4, 6), (0, 6)], 0, 1), _by_side)
+    """Its front is where the sunken panel of the real one is, or the banner would be inside it."""
+    corners, faces = _faces(ruins.prism([(0, 0), (4, 0), (4, 6), (0, 6)], 0.1, 1), _by_side)
     turns = [math.tau * (number + 0.5) / 6 for number in range(6)]
     round_ = [(2 + 0.6 * math.cos(turn), 4.4 + 0.6 * math.sin(turn)) for turn in turns]
     slits = [[(x - 0.1, 1.2), (x + 0.1, 1.2), (x + 0.1, 2.8), (x - 0.1, 2.8)] for x in (1, 3)]
     for outline in (round_, *slits):
         first = len(corners)
-        corners += [(round(x, 2), -0.01, round(z, 2)) for x, z in outline]
+        corners += [(round(x, 2), 0.09, round(z, 2)) for x, z in outline]
         faces.append((tuple(range(first, len(corners))), "iron"))
     return corners, faces
 
@@ -130,15 +131,15 @@ def _rope_tube(points: list, radius: float) -> list:
 
 ROPE_CUTS = 8
 # The page draws one stone out of this many.
-STONES = 2
+STONES = 3
 TUBE = [(3 * cut + side, 3 * cut + (side + 1) % 3, 3 * cut + 3 + (side + 1) % 3, 3 * cut + 3 + side) for cut in range(ROPE_CUTS) for side in range(3)]
 
 
-def _on_rope() -> list:
+def _on_rope(pulls=arena.PULLS) -> list:
     """Places on the rope, from its left end to its right one, by the numbers of the plan."""
     half, (x, y, z) = arena.ROPE, arena.ROPE_AT
     # The two ends and between them the ends of the two handles, as (along, up).
-    corners = ((-half, 0), (-half / 2, half / 2 - arena.PULLS[0]), (0, -arena.PULLS[1]), (half, 0))
+    corners = ((-half, 0), (-half / 2, half / 2 - pulls[0]), (0, -pulls[1]), (half, 0))
     found = []
     for cut in range(ROPE_CUTS + 1):
         part = cut / ROPE_CUTS
@@ -223,9 +224,9 @@ def export(path):
                 points += [tuple(round(value) for value in spot)] * len(corners)
             else:
                 points += [tuple(round(value, 2) for value in place @ Vector(corner)) for corner in corners]
-        spots = _on_rope()
-        if stage in ("line", "rope", "rubble"):
-            points += _rope_tube(spots, 0.02 if stage == "line" else arena.ROPE_DEPTH + 0.01)
+        spots = _on_rope((0, 0) if stage == "bow" else arena.PULLS)
+        if stage in ("bow", "line", "rope", "rubble"):
+            points += _rope_tube(spots, 0.02 if stage in ("bow", "line") else arena.ROPE_DEPTH + 0.01)
         else:
             points += [tuple(round(value) for value in spots[4])] * (3 * len(spots))
         for matrix in stones:
@@ -240,7 +241,7 @@ def export(path):
             for key in keys:
                 color = key.removeprefix(f"{owner}_") if owner else key
                 bare = stage == "start" and owner not in ("ground", "rope", "rubble")
-                code = "#101010" if stage == "line" and owner == "rope" else "#A9ACB0" if color == GRAY else "#BFBFBF" if bare else _code(color)
+                code = "#101010" if stage in ("bow", "line") and owner == "rope" else "#A9ACB0" if color == GRAY else "#BFBFBF" if bare else _code(color)
                 if code != looks["*"]["color"]:
                     looks[key] = _paint(code)
         paints[stage] = looks
@@ -679,7 +680,7 @@ def prove_text(lesson) -> str:
                 common.fail(f"{step} does not name {name}")
         count += len(wanted)
     said = studio.said
-    said(texts["s4"], "-4, 4, 0", "type 2", "type -2", "back right", "front left")
+    said(texts["s4"], "X -4, Y 4, Z 0", "type 2", "type -2", "back right", "front left")
     said(texts["s7"], "Rotation Z to 90")
     said(texts["s8"], "Rotation Z to -90")
     said(texts["s9"], "Rotation Z -90", "Rotation X 90, Y 0, Z 60")
@@ -740,6 +741,11 @@ def _sunny():
     bpy.context.scene.view_settings.look = "None"
 
 
+def _no_look():
+    arena.plan()
+    bpy.context.scene.view_settings.look = "None"
+
+
 def _own():
     """The ring in a cold morning."""
     ring()
@@ -751,7 +757,7 @@ def _own():
     bpy.context.scene.view_settings.look = arena.LOOK
 
 
-RENDERS = {"camera": _picture(_preview, 12), "sun": _picture(_sunny, 12), "final": _picture(arena.plan), "own": _picture(_own)}
+RENDERS = {"camera": _picture(_preview, 12), "sun": _picture(_sunny, 12), "sky": _picture(_no_look, 16), "final": _picture(arena.plan), "own": _picture(_own)}
 
 
 def starter():

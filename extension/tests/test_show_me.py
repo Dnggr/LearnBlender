@@ -891,6 +891,7 @@ NOTHING_THERE = (
     "are not in this scene any more", "has no UV map yet", "has no surface there", "is not where it was", "there is nothing of it", "There are 0 closed rings",
     "has no points where", "is a mesh, not a light", "All faces lie on one point",
     "There is no copy", "so no copy stands on it",
+    "No collection named", "has no piece that is shown", "There is no surface to walk on",
 )  # fmt: skip
 
 

@@ -253,11 +253,18 @@ def placed_last() -> str:
     return max((obj for obj in bpy.context.scene.objects if "placed" in obj), key=lambda obj: obj["placed"]).name
 
 
-def line():
-    """The rope as a line, with the keys of lesson 9-03: Add > Curve > Bezier with the numbers of the plan, then the two inner handles go down."""
+def bow():
+    """Add > Curve > Bezier with the numbers of the plan in its panel (lesson 9-03)."""
     curves = lesson("9-03-curves")
     curves.added()
     curves.placed(ROPE, ROPE_AT)
+
+
+def line(begin=True):
+    """The rope as a line: the two inner handles go down. Without `begin` the bow is there already."""
+    if begin:
+        bow()
+    curves = lesson("9-03-curves")
     obj = curves.bracket()
     curves.opened()
     curves.click(0, "right_handle")
@@ -339,7 +346,8 @@ STAGES = {
     "sorted": sort,
     "colored": color,
     **{stage: lambda stage=stage: [place(*one) for one in LAYOUT[stage]] for stage in LAYOUT},
-    "line": line,
+    "bow": bow,
+    "line": lambda: line(begin=False),
     "thick": thick,
     "rope": rope,
     "rubble": scatter,
