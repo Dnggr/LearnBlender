@@ -36,7 +36,7 @@
     },
     {
       "id": "s2",
-      "text": "Set up each clip, then press Space over the viewport to play it.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it later from the first and the last keyframe.",
+      "text": "Set up each clip. Play it and stop it with Space over the viewport.\n- Choose Walk and set End to 24.\n- Choose Attack and set End to 33.\n- Choose Idle and set End to 48.\nBlender does not know how long a clip is, so you say it each time. Unity reads it later from the first and the last keyframe.",
       "key": "Space",
       "model": "guard",
       "mode": "object",
@@ -88,7 +88,7 @@
     },
     {
       "id": "s4",
-      "text": "Choose File > Clean Up > Purge Unused Data... A small window opens. Confirm it. Open the list with the clips again: three are left.",
+      "text": "Choose File > Clean Up > Purge Unused Data... A small window opens. Click Delete. Open the list with the clips again: three are left.",
       "menu": "File > Clean Up > Purge Unused Data...",
       "model": "guard",
       "mode": "object",
@@ -127,7 +127,7 @@
     },
     {
       "id": "s6",
-      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, double-click the name RigAction, type Hit and press Enter. Click the shield beside it.",
+      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Hit and press Enter. Click the shield beside it.",
       "key": "Ctrl + Tab, A, I",
       "menu": "Pose > Animation > Insert Keyframe",
       "model": "guard",
@@ -165,13 +165,13 @@
     },
     {
       "id": "s9",
-      "text": "The arms fly to the outside.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.\n- Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nPress A, then I.",
+      "text": "The arms fly to the outside. Press Numpad 1 for the front.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.\n- Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nPress A, then I.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "model": "hit",
       "mode": "pose",
       "select": ["rig"],
-      "view": "right",
+      "view": "front",
       "timeline": { "frame": 4, "start": 1, "end": 16, "keys": [1, 4, 16], "selected": [4] }
     },
     {
@@ -285,6 +285,10 @@
     {
       "problem": "A clip is gone after you opened the file again.",
       "fix": "It had no Fake User. Make it again, and click the shield as soon as you name it."
+    },
+    {
+      "problem": "You click a bone, and another one is selected.",
+      "fix": "One bone is in front of the other. Click once more in the same place: Blender takes the next one."
     },
     {
       "problem": "You changed the wrong clip.",
