@@ -229,6 +229,14 @@ class NodeRuleTests(unittest.TestCase):
         self.fails("almost the same way", "scatter_varied", other="Tuft", what="turns")
         self.fails("almost the same size", "scatter_varied", other="Tuft", what="sizes")
 
+    def test_a_smallest_size_of_nothing_makes_specks(self):
+        Nodes(self.yard, self.tuft, sizes=(0, 1))
+        self.fails("so small that nobody sees", "scatter_varied", other="Tuft", what="sizes")
+
+    def test_a_wide_range_of_sizes_is_fine(self):
+        Nodes(self.yard, self.tuft, sizes=(0.3, 1.8))
+        self.assertTrue(self.check("scatter_varied", other="Tuft", what="sizes")[0])
+
     def test_triangles_count_the_copies_too(self):
         Nodes(self.yard, self.tuft)
         self.assertTrue(self.check("scatter_triangles", at_most=300)[0])
