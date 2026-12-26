@@ -50953,7 +50953,7 @@
       },
       {
         "id": "s8",
-        "text": "Click Lower Arm.L. Press R, move the mouse up and click. The elbow bends, and the skin stays in one piece.",
+        "text": "Click Lower Arm.L. Press R, move the mouse in a curve around the elbow and click. The elbow bends, and the skin stays in one piece.",
         "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "wave",
@@ -51054,7 +51054,7 @@
       },
       {
         "id": "s17",
-        "text": "Click Lower Arm.R. Press R, move the mouse up and click. Each bone between the chest and the hand moves the sword.",
+        "text": "Click Lower Arm.R. Press R, move the mouse in a curve around the elbow and click. Each bone between the chest and the hand moves the sword.",
         "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "strike",
@@ -51396,7 +51396,7 @@
     ],
     "hints": [
       "Place the shield before you hang it on the bone. The arm should be in its rest pose for that, so press A and Alt + R in Pose Mode first.",
-      "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
+      "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Press the period key on the numpad to see it. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
       "For the stance in the picture, turn with R, an axis and a number: Spine Z 12, Chest Z 10, Head Z -22. Upper Arm.R Y 45, then Z 35. Lower Arm.R Y 50. Upper Arm.L Y 10, then Z -55. Lower Arm.L Z -60. Upper Leg.L X -28, Lower Leg.L X 32. Upper Leg.R X 16, Lower Leg.R X 14."
     ],
     "cards": [
@@ -52096,7 +52096,7 @@
       },
       {
         "id": "s9",
-        "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
+        "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track, in the column Tracking. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "fallen",
@@ -52158,7 +52158,7 @@
       },
       {
         "id": "s11",
-        "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
+        "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it. From the side you see little of that, but step 12 shows it from the front.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
         "key": "G, X",
         "menu": "Pose > Transform > Move",
         "model": "aside",
@@ -52205,7 +52205,7 @@
       },
       {
         "id": "s15",
-        "text": "Press Shift + Ctrl + C and choose Limit Rotation. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
+        "text": "Press Shift + Ctrl + C and choose Limit Rotation, in the column Transform. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "aside",
@@ -53741,7 +53741,7 @@
       },
       {
         "id": "s6",
-        "text": "The breast and pelvis bones have no use here. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
+        "text": "The breast and pelvis bones have no use here. Turn the mouse wheel by four clicks to come closer. If not, you hit a thigh by mistake. From the front, breast.L is only a dot:\n- Drag a small box around breast.L.\n- Hold Shift and drag a small box around breast.R.\n- Hold Shift and click pelvis.L and pelvis.R, each in its lower half.",
         "key": "Shift + Left Click",
         "model": "meta",
         "mode": "edit",
@@ -53759,7 +53759,7 @@
       },
       {
         "id": "s7",
-        "text": "Press X and choose Bones.",
+        "text": "Press X and choose Bones. Is a thigh gone too? Press Ctrl + Z, come closer and select again.\nThen turn the mouse wheel back until you see the whole fighter.",
         "key": "X",
         "menu": "Armature > Delete > Bones",
         "model": "clean",
@@ -53799,7 +53799,7 @@
       },
       {
         "id": "s10",
-        "text": "The next bone starts where the last one ends, so it needs only its Tail:\n- Click spine.001 and type 0, 0 and 1.24.\n- Click spine.002 and type 0, 0 and 1.34.\n- Click spine.003 and type 0, 0 and 1.44.",
+        "text": "The next bone starts where the last one ends, so it needs only its Tail. At the top left you read the name of the bone that you clicked:\n- Click spine.001 and type 0, 0 and 1.24.\n- Click spine.002 and type 0, 0 and 1.34.\n- Click spine.003 and type 0, 0 and 1.44.",
         "model": "back",
         "mode": "edit",
         "select": [
@@ -53828,7 +53828,7 @@
       },
       {
         "id": "s12",
-        "text": "The head needs only Tails again:\n- Click spine.005 and type 0, 0 and 1.54.\n- Click spine.006 and type 0, 0 and 1.75.",
+        "text": "The head needs only Tails again:\n- Click spine.005 in its upper half and type 0, 0 and 1.54.\n- Click spine.006 and type 0, 0 and 1.75.",
         "model": "head",
         "mode": "edit",
         "select": [
@@ -53930,7 +53930,7 @@
       },
       {
         "id": "s19",
-        "text": "Click heel.02.L, the small bone on the floor under the heel.\n- At Head, type 0.04, 0.07 and 0.\n- At Tail, type 0.14, 0.07 and 0.\nNow every joint is in its place.",
+        "text": "Click heel.02.L, the small bone on the floor under the heel. You don't see it? Turn the mouse wheel back a little.\n- At Head, type 0.04, 0.07 and 0.\n- At Tail, type 0.14, 0.07 and 0.\nNow every joint is in its place.",
         "model": "fit",
         "mode": "edit",
         "select": [
@@ -54005,7 +54005,7 @@
       },
       {
         "id": "s23",
-        "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, under Viewport Display, tick In Front for this armature too.",
+        "text": "Click one of the handles, on its thin line. Some of them are inside the body. In the green Data tab, under Viewport Display, tick In Front for this armature too.",
         "model": "rig",
         "mode": "object",
         "select": [

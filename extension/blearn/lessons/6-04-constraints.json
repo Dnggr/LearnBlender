@@ -98,7 +98,7 @@
     },
     {
       "id": "s9",
-      "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
+      "text": "Click Look, then hold Shift and click Head. The bone that gets the rule comes last.\nPress Shift + Ctrl + C and choose Damped Track, in the column Tracking. Oh no: the head falls over. The rule works, but it turns the top of the head to Look.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "fallen",
@@ -128,7 +128,7 @@
     },
     {
       "id": "s11",
-      "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
+      "text": "Click only Look. Press G, then X, type -0.4 and press Enter. The head turns to it. From the side you see little of that, but step 12 shows it from the front.\nFrom now on, one small bone says where the fighter looks. Head has a rule, so R on Head does nothing useful any more.",
       "key": "G, X",
       "menu": "Pose > Transform > Move",
       "model": "aside",
@@ -167,7 +167,7 @@
     },
     {
       "id": "s15",
-      "text": "Press Shift + Ctrl + C and choose Limit Rotation. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
+      "text": "Press Shift + Ctrl + C and choose Limit Rotation, in the column Transform. In its panel, set Owner to Local Space. Then the angle counts from the upper leg and not from the floor.",
       "key": "Shift + Ctrl + C",
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "aside",
