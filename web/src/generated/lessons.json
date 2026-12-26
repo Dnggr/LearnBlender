@@ -58149,7 +58149,7 @@
     "order": 4,
     "title": "Squash and stretch: things that feel alive",
     "manual": "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/scale.html",
-    "why": "A stiff thing that goes up and down looks like a lift. A thing that crouches, gets long and lands flat looks alive. Slimes, coins, balls and buttons in games all use this, and it needs only one object and its scale.",
+    "why": "A stiff thing that goes up and down looks like an elevator. A thing that crouches, gets long and lands flat looks alive. Slimes, coins, balls and buttons in games all use this, and it needs only one object and its scale.",
     "goal": {
       "model": "rest",
       "caption": "A slime that hops in place, 36 frames long. It crouches, flies and lands flat.",
