@@ -672,3 +672,4 @@ Tested:
 - In that window, real mouse clicks showed what a loop cut leaves selected, and the lessons have it right. One bug on the list was already fixed.
 - Levels 3 and 4: no step has more than 60 words, and the values of a lamp, a camera or a tab are a list. The steps that use the Material tab, the Render tab for baking and the Object tab show them. In 4-04 each lamp has two steps: first its place, then its light.
 - The last button of a lesson leads to the next lesson, and so does the main button after "Lesson passed". Both led back before.
+- The switch "Render" had black text on blue, which was hard to read. It is white now, as on the other blue buttons. The production build was walked from the first to the last screen of all 55 lessons without an error.

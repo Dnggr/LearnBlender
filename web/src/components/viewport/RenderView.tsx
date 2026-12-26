@@ -32,7 +32,7 @@ export default function RenderView({ src, label, onChange }: RenderViewProps) {
               type="button"
               aria-pressed={pressed}
               onClick={() => onChange(shown)}
-              className={`min-h-11 rounded-sm px-3 text-sm ${pressed ? "bg-accent font-semibold text-black" : "text-fg hover:bg-white/5"} focus-visible:-outline-offset-2`}
+              className={`min-h-11 rounded-sm px-3 text-sm ${pressed ? "bg-accent font-semibold text-white" : "text-fg hover:bg-white/5"} focus-visible:-outline-offset-2`}
             >
               {name}
             </button>
