@@ -168,11 +168,12 @@ const PANEL_ROWS = {
   number: ["label", "name", "tick"],
   tick: ["label", "name"],
   typed: ["label"],
+  xyz: ["label"],
   item: ["chosen"],
   plus: [],
 };
 /** What only Unity's Inspector has. */
-const INSPECTOR_KEYS = ["list", "is", "typed", "item", "plus"];
+const INSPECTOR_KEYS = ["list", "is", "typed", "xyz", "item", "plus"];
 
 /** The problems in a panel of the Properties editor or of Unity's Inspector. That the first is what Blender has is proven by the solution script. */
 function panelProblems(panel, where) {
@@ -194,6 +195,7 @@ function panelProblems(panel, where) {
     // These fields can be empty.
     for (const key of ["object", "bone", "typed"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
     for (const key of ["more", "inside", "closed", "list", "chosen", "plus"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    if (row.xyz !== undefined && !(Array.isArray(row.xyz) && row.xyz.length === 3 && row.xyz.every(isText))) problems.push(`${line}.xyz must be three numbers, each as text`);
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
     // The title of a modifier or a constraint has small buttons in it. Another title has only its box. In Unity a click on a title opens it.

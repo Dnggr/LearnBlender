@@ -90,6 +90,12 @@ function Controls({ row }: { row: PanelRow }) {
       {row.menu !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.menu}</span><Mark>{DOWN}</Mark></span>}
       {row.is !== undefined && <span className={`${FIELD} justify-between`}><span className="truncate">{row.is}</span><Mark>{DOWN}</Mark></span>}
       {row.typed !== undefined && <span className={FIELD}><span className="truncate">{row.typed}</span></span>}
+      {row.xyz?.map((number, i) => (
+        <span key={i} className="flex min-w-0 flex-1 items-center gap-1 first:pl-1">
+          <span className="text-muted">{"XYZ"[i]}</span>
+          <span className={FIELD}>{number}</span>
+        </span>
+      ))}
       {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object || <span className="sr-only">empty</span>}</span></span>}
       {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone || <span className="sr-only">empty</span>}</span></span>}
     </>
@@ -117,7 +123,7 @@ function Row({ row, tools, unity }: { row: PanelRow; tools: boolean; unity: bool
     );
   }
   // Blender has the labels at the right, beside the controls, and Unity at the left. A condition in Unity has none.
-  const label = unity ? (row.label ? "w-[44%] pl-1" : "w-0") : "w-[36%] text-right";
+  const label = unity ? (row.xyz ? "w-[24%] pl-1" : row.label ? "w-[44%] pl-1" : "w-0") : "w-[36%] text-right";
   return (
     <div className="flex h-6 items-center gap-2 pr-3 pl-2">
       <span className={`shrink-0 truncate ${label}`}>{row.label}</span>

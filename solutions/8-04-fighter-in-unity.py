@@ -94,6 +94,7 @@ def prove_facts(lesson):
         facts.expect("the speed in the script fits the walk of both fighters", [abs(speed - walk) < 0.1 for walk in walks], [True, True]),
         f"the feet go {walks} m in one second, and the script {speed} m",
         pictures,
+        animator.assert_transforms(lesson),
         animator.assert_plays(controller, text),
         facts.expect("the script in the Inspector", {"title": rows[1]["header"], **{row["label"]: row["number"] for row in rows if "number" in row}}, animator.script_rows(text)),
     ]

@@ -152,6 +152,28 @@ def assert_animator(lesson: dict) -> tuple[Controller, str]:
     return controller, f"{count} pictures of the Animator window and {panels} of the Inspector are what the texts make"
 
 
+def assert_transforms(lesson: dict) -> str:
+    """The numbers under Transform in the Inspector must be those that the text of the step says, and no line that it names may be left out."""
+    count = 0
+    for step in lesson["steps"]:
+        rows = {row["label"]: row for row in step.get("panel", {}).get("rows", ()) if "xyz" in row}
+        said = {}
+        for label in ("Position", "Rotation", "Scale") if step["mode"] == "unity" else ():
+            number = r"(-?\d+(?:\.\d+)?)"
+            all_three = re.search(rf"{label}\b[^.]*? (?:to|be|is) {number}, {number}, {number}", step["text"])
+            one = re.search(rf"{label}(?: ([XYZ]))? (?:to|is)(?: about)? {number}(?!, )", step["text"])
+            if all_three:
+                said[label] = list(all_three.groups())
+            elif one:
+                said[label] = [one[2] if one[1] in (None, axis) else "0" for axis in "XYZ"]
+        shown = {label: row["xyz"] for label, row in rows.items() if row.get("point")}
+        _expect(f"step {step['id']}: the numbers with a ring under Transform", shown, said)
+        count += len(said)
+    if not count:
+        common.fail("no step has numbers for Transform")
+    return f"{count} lines under Transform in the Inspector are what the texts say"
+
+
 def assert_plays(controller: Controller, script: str) -> str:
     """The states and the parameters are those of the script, and each state is reached and left as the script needs it."""
     code = re.sub(r"//.*", "", script)

@@ -938,7 +938,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   sync(good);
   sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
   sync({ tab: "Data", kind: "camera", rows: [{ header: "Depth of Field", tick: true, point: true }] });
-  sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
+  sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { label: "Position", xyz: ["0", "2", "-4"], point: true }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
     [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone, Data/],
@@ -958,6 +958,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
     [change(1, { menu: "Walking", is: "true", point: true }), /rows\[1\]\.is is only in the Inspector/],
+    [{ tab: "Inspector", rows: [{ label: "Position", xyz: ["0", "2"], point: true }] }, /rows\[0\]\.xyz must be three numbers/],
     [{ ...good, of: "Cube" }, /panel\.of must be text, and only the Inspector has it/],
     [{ tab: "Inspector", rows: [{ item: "Rig|Idle", chosen: false, point: true }] }, /rows\[0\]\.chosen must be true or left out/],
     [{ tab: "Inspector", rows: [{ header: "Clips", list: true, point: true }] }, /rows\[0\]\.point has nothing to point at/],

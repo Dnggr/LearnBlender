@@ -118,6 +118,8 @@ export interface PanelRow {
   is?: string;
   /** what is typed in a field */
   typed?: string;
+  /** the X, the Y and the Z of a line under Transform in Unity */
+  xyz?: [string, string, string];
   /** a line of a list, which may be the one that is chosen */
   item?: string;
   chosen?: true;

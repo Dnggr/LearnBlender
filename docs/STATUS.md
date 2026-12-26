@@ -105,7 +105,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, and the first Unity project, 17 steps, 6 checks, 4 ticks for Unity
 - [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 12 steps, 9 checks, 4 ticks for Unity
 - [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 13 steps, 6 checks, 5 ticks for Unity
-- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 18 steps, 4 checks, 7 ticks for Unity
+- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 20 steps, 4 checks, 7 ticks for Unity
 
 Viewer:
 
@@ -114,7 +114,7 @@ Viewer:
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
 - [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04 and level 6. Not yet where 4-01 sets a light
-- [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in 8-03 and 8-04. Steps 14 and 15 of 8-04 set Position and Rotation and show no panel yet
+- [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in all of level 8
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
 - [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
 - [x] The mode "Texture Paint" (`mode: "paint"`)
@@ -564,7 +564,7 @@ Lesson 8-04, project: the fighter in Unity:
 - [ ] The Animator window looks as the page draws it: Entry, Any State and Exit in a new one, the first clip orange with an arrow from Entry, the tab Layers open at first, a box behind a Bool and a round button behind a Trigger, two arrows between Idle and Walk
 - [ ] In the Inspector: Has Exit Time, Settings > Transition Duration and Conditions, also for an arrow from Any State, in the order that steps 8 to 12 show
 - [ ] Has Exit Time is off for a new arrow from Any State, and on for one from a state
-- [ ] The component Animator and the script in the Inspector have the rows of steps 13 and 17
+- [ ] The component Animator and the script in the Inspector have the rows of steps 13 and 19
 - [ ] With Main Camera at 0, 2, -4 and Rotation 15, 0, 0 the Game window shows the whole fighter from behind, standing on the plane
 - [ ] Window > Package Management > Package Manager shows Input System as installed in a project from the template Universal 3D
 - [ ] FighterMove.cs has no error in Unity 6
