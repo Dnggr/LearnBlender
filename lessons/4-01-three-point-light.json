@@ -59,13 +59,39 @@
       "render": {
         "file": "dark.webp",
         "label": "A black picture"
+      },
+      "panel": {
+        "tab": "World",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Strength", "number": "0.000", "point": true }
+        ]
       }
     },
     {
       "id": "s6",
-      "text": "Press Numpad 0 to leave the camera. Then add your first lamp. An area light is a flat, square lamp, like a window. It appears in the middle of the floor, inside the brazier. Press F2, type Key and press Enter.",
+      "text": "Press Numpad 0 to leave the camera. The view is still black, because there is no light. You only see lines. That is right.",
+      "key": "Numpad 0",
+      "menu": "View > Cameras > Active Camera",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s6b",
+      "text": "Add your first lamp. An area light is a flat, square lamp, like a window. It appears in the middle of the floor, inside the brazier.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
+      "model": "key_new",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key"
+    },
+    {
+      "id": "s6c",
+      "text": "Give the lamp a name. Press F2, type Key and press Enter.",
+      "key": "F2",
+      "menu": "Edit > Rename Active Item",
       "model": "key_new",
       "mode": "object",
       "select": ["key"],
@@ -83,8 +109,7 @@
     },
     {
       "id": "s8",
-      "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150 W. Look through the camera: most of the light falls on the floor under the lamp, and the paper behind the brazier stays dark.",
-      "key": "Numpad 0",
+      "text": "Make it brighter. In the Properties editor, click the Data tab, the green lamp. Set Power to 150. That is 150 W, but the field leaves the W out. Press Numpad 0 to look through the camera: most of the light falls on the floor under the lamp, and the paper behind the brazier stays dark.",
       "menu": "Data tab > Light > Power",
       "model": "key_placed",
       "mode": "object",
@@ -93,11 +118,23 @@
       "render": {
         "file": "key_down.webp",
         "label": "A pool of light on the floor at the left. The brazier is almost black"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Power", "number": "150.000", "point": true },
+          { "more": true },
+          { "label": "Size", "number": "1 m" },
+          { "more": true }
+        ]
       }
     },
     {
       "id": "s9",
-      "text": "Turn the lamp to the brazier. In the Item tab, set Rotation X to 55, Y to 0 and Z to -45. The line that comes out of the lamp shows where it points. Look at the brazier: one side is light and one side is black. That difference shows its shape.",
+      "text": "Turn the lamp to the brazier. In the Item tab, set Rotation X to 55, Y to 0 and Z to -45. Look at the brazier: one side is light and one side is black. That difference shows its shape. To see the lamp itself, press Numpad 0. The line that comes out of it shows where it points. Press Numpad 0 again to go back.",
       "menu": "View > Sidebar > Item",
       "model": "key",
       "mode": "object",
@@ -119,6 +156,18 @@
       "render": {
         "file": "key_small.webp",
         "label": "The same light, but the shadow on the floor has a sharp edge"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Power", "number": "150.000" },
+          { "more": true },
+          { "label": "Size", "number": "0.1 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -132,6 +181,18 @@
       "render": {
         "file": "key.webp",
         "label": "The shadow on the floor has a soft edge again"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Power", "number": "150.000" },
+          { "more": true },
+          { "label": "Size", "number": "1 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -164,6 +225,18 @@
       "render": {
         "file": "fill.webp",
         "label": "The right side of the brazier is still darker, but you can see its faces"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Power", "number": "40.000", "point": true },
+          { "more": true },
+          { "label": "Size", "number": "2 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -196,6 +269,18 @@
       "render": {
         "file": "rim.webp",
         "label": "The brazier with light from three sides. The top of the rim and the foot have bright edges"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Power", "number": "100.000", "point": true },
+          { "more": true },
+          { "label": "Size", "number": "0.5 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -209,6 +294,16 @@
       "render": {
         "file": "key_warm.webp",
         "label": "The left side of the brazier and the floor have a warm, yellow light"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Temperature", "tick": true, "number": "4000 K", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -222,6 +317,16 @@
       "render": {
         "file": "final.webp",
         "label": "The left side of the brazier is warm and the right side is cold and blue"
+      },
+      "panel": {
+        "tab": "Data",
+        "kind": "light",
+        "rows": [
+          { "header": "Light" },
+          { "more": true },
+          { "label": "Temperature", "tick": true, "number": "9000 K", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -272,7 +377,7 @@
       "how": "The key light is the strongest one, and it makes the shadows. In front, to one side and above is where the sun or a lamp usually is, so it looks normal to us. Straight in front, there would be no shadows and the model would look flat.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
-      "step": "s6"
+      "step": "s6b"
     },
     {
       "id": "fill",
@@ -398,7 +503,7 @@
       "fix": "A lamp can be off for renders only. In the Outliner, look for a small camera icon with a cross on the line of the lamp and click it. If there are no camera icons, open the funnel at the top right of the Outliner and click the camera there."
     }
   ],
-  "exercise": "Now make it night. Go on in the same file. The moon is the key light now: it stands on the right side of the camera and it is cold and blue. A fire is the fill light: it stands on the left, it is warm, and it is much weaker than the moon. The rim light stays behind the brazier. Use the same three lamps, with the names Key, Fill and Rim. If the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0.",
+  "exercise": "Now make it night. Go on in the same file. The moon is the key light now: it stands on the right side of the camera and it is cold and blue. A fire is the fill light: it stands on the left, it is warm, and it is much weaker than the moon. The rim light stays behind the brazier. Use the same three lamps, with the names Key, Fill and Rim. If the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
   "exerciseModel": "night",
   "exerciseRender": {
     "file": "night.webp",
