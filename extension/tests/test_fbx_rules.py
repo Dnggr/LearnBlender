@@ -110,6 +110,10 @@ class FbxRuleTests(unittest.TestCase):
         for options in ({}, CLEAN, {"apply_scale_options": "FBX_SCALE_UNITS"}):
             self.export(**options)
             self.check("fbx_same_size", file="prop.fbx", name="Chest")
+        shortest = min(range(3), key=lambda axis: obj.dimensions[axis])
+        obj.scale[shortest] = 0.5
+        bpy.context.view_layer.update()
+        self.check("fbx_same_size", '"Chest" is as long as in "prop.fbx", but wider or narrower now. Export it again', file="prop.fbx", name="Chest")
         obj.scale = (2, 2, 2)
         bpy.context.view_layer.update()
         self.check("fbx_same_size", '"Chest" is 0.9 m long in "prop.fbx", and 1.8 m now. Export it again', file="prop.fbx", name="Chest")
@@ -193,7 +197,21 @@ class FbxRuleTests(unittest.TestCase):
         bpy.context.scene.render.fps = 30
         self.save()
         self.export(**RIGGED)
-        self.check("fbx_clips", file="prop.fbx", rig="Rig", actions=["Idle", "Walk"])
+        both = {"file": "prop.fbx", "rig": "Rig", "actions": ["Idle", "Walk"]}
+        self.check("fbx_clips", **both)
+        bpy.context.scene.render.fps = 24
+        self.check("fbx_clips", 'All clips are faster in "prop.fbx" than now. Frame Rate was changed after the export. Export it again', **both)
+
+    def test_the_origin_is_as_low_as_the_object(self):
+        obj = chest()
+        obj.location, obj.scale = (3, 0, 2), (1, 1, 0.6)
+        bpy.context.view_layer.update()
+        self.check("origin_below", name="Chest")
+        for vert in obj.data.vertices:
+            vert.co.z -= 0.2
+        obj.scale.z = 1
+        bpy.context.view_layer.update()
+        self.check("origin_below", 'The origin of "Chest" is 0.20 m above its underside', name="Chest")
 
     def test_the_front(self):
         obj = chest()

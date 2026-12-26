@@ -86,6 +86,9 @@ def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
             return failure
         if all(abs(axis - 1.0) <= tolerance for axis in obj.scale):
             return OK
+        if min(abs(axis) for axis in obj.scale) < 0.0005:
+            # Applying this would leave the mesh flat for good.
+            return False, f'The scale of "{name}" is 0, so it has no size. Press Alt + S in Object Mode'
         x, y, z = obj.scale
         return False, (
             f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl + A > Scale"
@@ -523,7 +526,7 @@ def no_intersecting_faces(context, name: str, modifiers: bool = False) -> Result
 
 
 def no_sharp_edges(
-    context, name: str, max_angle: float = 80.0, min_width: float = 0.0
+    context, name: str, max_angle: float = 80.0, min_width: float = 0.0, closed: bool = False
 ) -> Result:
     """No edge may be sharp: where two faces meet, the surface turns `max_angle` degrees at most.
 
@@ -538,7 +541,7 @@ def no_sharp_edges(
     The rule reads the mesh. A modifier that is not applied changes what is shown
     and not the mesh, and the message says so. Edges where more than two faces meet
     are skipped, and so are edges with a face on one side only: a model that misses
-    a face can pass.
+    a face can pass, unless `closed` is on.
     """
     with _open_mesh(context, name) as (obj, bm, failure):
         if failure:
@@ -559,6 +562,8 @@ def no_sharp_edges(
                 "Some edges still look sharp, because the bevel is too narrow to see "
                 "or leaves only a thin strip of a side"
             )
+        if closed and any(len(beside) == 1 for beside in _faces_beside(faces).values()):
+            return False, "A face is missing, so the surface has a hole"
         return OK
 def narrow_rings(
     context, name: str, count: int, at_most: float = 0.9, tolerance: float = 0.01, ends_widest: bool = False
@@ -1070,6 +1075,19 @@ def stands_free(context, name: str) -> Result:
 _NOT_COUNTED = {"CAMERA", "LIGHT"}
 
 
+def only_shades(modifier) -> bool:
+    """Whether a modifier changes only the shading, as the one that Shade Auto Smooth adds."""
+    return modifier.type in ("WEIGHTED_NORMAL", "NORMAL_EDIT") or modifier.name.startswith("Smooth by Angle")
+
+
+def _shown_with_more(context, obj) -> bool:
+    """Whether modifiers give the object another shape in the viewport, or only in the final picture."""
+    if any(modifier.show_render and not modifier.show_viewport for modifier in obj.modifiers):
+        return True
+    with _open_mesh(context, obj.name) as (_obj, bm, failure):
+        return not failure and _modifiers_change_shape(context, obj, bm)
+
+
 def nothing_else(context, names: list[str], copies: dict[str, int] | None = None, plain: bool = False) -> Result:
     """The scene may hold only the objects with these names, and no camera or light counts.
 
@@ -1079,7 +1097,8 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
     show it. With no copy of the crate, one of another named object counts: two names are
     swapped then, which other rules say. While one of the names is missing or not a mesh, this says only that:
     nobody can tell yet which objects are too many. With `plain`, none of the named objects
-    may have a modifier, because an Array shows more objects than the scene has.
+    may have a modifier that changes its shape, because an Array shows more objects than the
+    scene has. One for the shading, like Smooth by Angle, may stay, and so may one that is off.
     """
     for name in names:
         problem = not_a_mesh(context, name)
@@ -1098,10 +1117,11 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
         for obj in context.scene.objects
         if obj.type not in _NOT_COUNTED and obj not in kept
     ]
-    changed = next((obj for obj in kept if plain and obj.modifiers), None)
+    changed = next((obj for obj in kept if plain and _shown_with_more(context, obj)), None)
     if not extra and changed:
+        culprit = next((modifier for modifier in changed.modifiers if not only_shades(modifier)), changed.modifiers[0])
         return False, (
-            f'"{changed.name}" has a modifier, {changed.modifiers[0].name}, which can add more shapes. '
+            f'"{changed.name}" has a modifier, {culprit.name}, which can add more shapes. '
             "Click the object, open the Modifiers tab with the wrench icon and click the X on the modifier"
         )
     if not extra:
@@ -4309,6 +4329,8 @@ def one_piece(context, name: str) -> Result:
                 stack.extend(near)
         if pieces == 1:
             return OK
+        if not pieces:
+            return False, "It is so small or so flat that no face is left to look at"
         return False, f"It is made of {pieces} separate pieces that are not joined"
 
 
@@ -4975,8 +4997,20 @@ def _is_whole_square(corners: list, tolerance: float) -> bool:
 # A picture that the learner painted or baked, for lessons 3-05 to 3-08.
 
 
+def _is_copy(obj, other) -> bool:
+    """Whether two mesh objects have the same corners in the same places of their meshes, as after Shift + D or Alt + D."""
+    if obj.data == other.data:
+        return True
+    if len(obj.data.vertices) != len(other.data.vertices):
+        return False
+    one, two = (numpy.empty(3 * len(mesh.vertices), dtype=numpy.float32) for mesh in (obj.data, other.data))
+    obj.data.vertices.foreach_get("co", one)
+    other.data.vertices.foreach_get("co", two)
+    return bool((numpy.abs(one - two) <= _SAME_PLACE).all())
+
+
 def image_own(context, name: str, use: str = "color") -> Result:
-    """The picture on the object must not be on another object of the scene too.
+    """The picture on the object must not be on another object of the scene too. A copy of the object itself may have it.
 
     `use` is "color" for the picture of its color, or "normal" for its normal map.
     """
@@ -4987,7 +5021,7 @@ def image_own(context, name: str, use: str = "color") -> Result:
         if problem:
             return False, problem
         for other in context.scene.objects:
-            if other is obj or other.type != "MESH":
+            if other == obj or other.type != "MESH" or _is_copy(obj, other):
                 continue
             for slot in other.material_slots:
                 if slot.material and slot.material.node_tree and _uses_image(slot.material.node_tree, image):
@@ -5151,12 +5185,40 @@ def normal_map(context, name: str) -> Result:
         return (False, problem) if problem else OK
 
 
-def baked_normals(context, name: str, places: list, source: str, tolerance: float = 0.12) -> Result:
+def _box_fits(bm, box: list) -> list:
+    """The ways in which a box from corner to corner can have become the box of this mesh: see `_fits`.
+
+    A box looks the same from more than one side, so there can be more than one way.
+    """
+    low, size = _box([Vector(corner) for corner in box])
+    now, now_size = _box([vert.co for vert in bm.verts])
+
+    def moved(place):
+        return Vector(start + (at - first) * new / old for at, first, old, start, new in zip(place, low, size, now, now_size))
+
+    found = [vert.co for vert in bm.verts if vert.link_faces]
+    corners = [Vector(corner) for corner in itertools.product(*zip(low, low + size))]
+    tree = KDTree(len(found))
+    for number, point in enumerate(found):
+        tree.insert(point, number)
+    tree.balance()
+    turned = [
+        fit
+        for fit in _fits_turned(found, corners, 0.002)
+        if all(tree.find(fit(corner))[2] <= 0.004 * fit.scale for corner in corners)
+    ]
+    return [moved, *turned]
+
+
+def baked_normals(
+    context, name: str, places: list, source: str, tolerance: float = 0.12, box: list | None = None
+) -> Result:
     """The normal map must hold the details of the model `source`, as a bake with Selected to Active makes it.
 
     `places` are points on the object, each as [x, y, z, "#RRGGBB"] in its own coordinates: the picture must have
     this color there. A mean over a part of the surface would not do, because the two sides of a bump cancel out.
-    `normal_places(context, name, points)` gives them.
+    `normal_places(context, name, points)` gives them. `box` is the lowest and the highest corner of the mesh as it
+    was handed out: the places then go along when its location, rotation or scale was applied.
     """
     with _open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
@@ -5164,9 +5226,15 @@ def baked_normals(context, name: str, places: list, source: str, tolerance: floa
         image, problem = _normals_on(obj, bm)
         if problem:
             return False, problem
-        found = _bytes_at(image, bm, uvs, [place[:3] for place in places])
+        points = [place[:3] for place in places]
         wanted = numpy.array([[int(place[3][start : start + 2], 16) / 255 for start in (1, 3, 5)] for place in places])
-        wrong = numpy.abs(found - wanted).max(axis=1) > tolerance
+        best = None
+        for fit in _box_fits(bm, box) if box else [Vector]:
+            seen = _bytes_at(image, bm, uvs, [fit(point) for point in points])
+            off = numpy.abs(seen - wanted).max(axis=1) > tolerance
+            if best is None or off.sum() < best[1].sum():
+                best = seen, off
+        found, wrong = best
         if not wrong.any():
             return OK
         if found.max() < 0.02:
@@ -5310,8 +5378,11 @@ def _lit(context, light: str, on: str) -> tuple:
     problem = no_light(context, light) or not_a_mesh(context, on)
     if problem:
         return None, None, 0.0, problem
+    lamp = context.scene.objects[light]
+    if lamp.data.type in ("AREA", "SPOT") and _shines_to(lamp).length < 0.5:
+        return None, None, 0.0, f'The scale of "{light}" is 0, so it points nowhere. Press Alt + S in Object Mode'
     middle, reach = _middle_of(context.scene.objects[on])
-    return context.scene.objects[light], middle, reach, ""
+    return lamp, middle, reach, ""
 
 
 def _middle_of(obj) -> tuple[Vector, float]:
@@ -5384,19 +5455,21 @@ def light_from(
         return False, problem
     way = _way_to(obj, middle)
     turn = _from_camera(context, middle, way)
+    # Moving a sun changes nothing, so its messages say what does.
+    help_sun = ". A sun shines everywhere from the same side. Turn it with R" if obj.data.type == "SUN" else ""
     if turn is None:
         return False, f"{_NO_CAMERA}, so there is no left or right to compare with"
     where = "behind the model" if abs(turn) > 110 else "beside the model" if abs(turn) > 70 else "in front of the model"
     hand = "right" if turn > 0 else "left"
     low, high = around
     if side != "either" and side != hand and 5 < abs(turn) < 175:
-        return False, f'"{light}" is on the {hand} as the camera sees it, needs the {side}'
+        return False, f'"{light}" is on the {hand} as the camera sees it, needs the {side}{help_sun}'
     if not low - 0.5 <= abs(turn) <= high + 0.5:
         wanted = "behind the model" if low >= 100 else f"about {(low + high) / 2:.0f} degrees round it, seen from the camera"
-        return False, f'"{light}" is {where}, {abs(turn):.0f} degrees round it, needs a place {wanted}'
+        return False, f'"{light}" is {where}, {abs(turn):.0f} degrees round it, needs a place {wanted}{help_sun}'
     height = math.degrees(math.asin(max(-1.0, min(1.0, way.z))))
     if raised and not raised[0] - 0.5 <= height <= raised[1] + 0.5:
-        return False, f'"{light}" is too {"low" if height < raised[0] else "high"}: it shines from {_height_words(height)}'
+        return False, f'"{light}" is too {"low" if height < raised[0] else "high"}: it shines from {_height_words(height)}{help_sun}'
     return OK
 
 
@@ -5443,9 +5516,9 @@ def light_bright(context, light: str, on: str, at_least: float, at_most: float) 
         return OK
     if found <= 0:
         return False, f'No light of "{light}" reaches "{on}"'
-    unit = "Strength" if obj.data.type == "SUN" else "Power"
+    needs = "Strength" if obj.data.type == "SUN" else "At this distance, Power"
     better = _round_number(obj.data.energy * math.sqrt(at_least * at_most) / found)
-    return False, f'"{light}" is too {"weak" if found < at_least else "strong"}. At this distance, {unit} should be about {better}'
+    return False, f'"{light}" is too {"weak" if found < at_least else "strong"}. {needs} should be about {better}'
 
 
 def _round_number(value: float) -> str:
@@ -5561,8 +5634,11 @@ def _on_picture(context, camera, obj) -> tuple[Vector, Vector] | None:
     depth = -corners[0].z
     to_camera = camera.matrix_world.normalized().inverted() @ obj.matrix_world
     points = []
-    for vert in obj.data.vertices if obj.type == "MESH" and obj.mode != "EDIT" else [_Corner(Vector(co)) for co in obj.bound_box]:
-        place = to_camera @ vert.co
+    # As it is shown, also in Edit Mode and with a Mirror that is not applied.
+    with _open_shown(context, obj.name) as (_obj, bm, failure):
+        places = [vert.co.copy() for vert in bm.verts] if not failure else [Vector(co) for co in obj.bound_box]
+    for co in places:
+        place = to_camera @ co
         if place.z >= -1e-4:
             return None
         scale = depth / -place.z if camera.data.type == "PERSP" else 1.0
@@ -5572,10 +5648,6 @@ def _on_picture(context, camera, obj) -> tuple[Vector, Vector] | None:
     first = Vector(min(point[axis] for point in points) for axis in range(2))
     last = Vector(max(point[axis] for point in points) for axis in range(2))
     return first, last - first
-
-
-class _Corner(NamedTuple):
-    co: Vector
 
 
 def camera_frames(context, name: str, fills: list[float], off_center: float = 0.15) -> Result:
@@ -5627,7 +5699,10 @@ def camera_raised(context, name: str, at_least: float, at_most: float) -> Result
 
 
 def camera_focus(context, name: str, f_stop: float) -> Result:
-    """Depth of Field must be on and sharp at the object, with an F-Stop of at most `f_stop`."""
+    """Depth of Field must be on and sharp at the object, with an F-Stop of at most `f_stop`.
+
+    It may focus on another object that is as far away, such as an empty in the middle of this one.
+    """
     camera, problem = _active_camera(context)
     problem = problem or not_a_mesh(context, name)
     if problem:
@@ -5636,11 +5711,14 @@ def camera_focus(context, name: str, f_stop: float) -> Result:
     if not focus.use_dof:
         return False, "Depth of Field is off, so everything is sharp"
     middle, reach = _middle_of(context.scene.objects[name])
+    to_camera = camera.matrix_world.normalized().inverted()
+    ahead = -(to_camera @ middle).z
     if focus.focus_object is not None:
-        if focus.focus_object != context.scene.objects[name]:
+        # An empty that stands in the object is as good as the object itself.
+        sharp = -(to_camera @ focus.focus_object.matrix_world.translation).z
+        if focus.focus_object != context.scene.objects[name] and abs(sharp - ahead) > reach:
             return False, f'The camera focuses on "{focus.focus_object.name}", not on "{name}"'
     else:
-        ahead = (camera.matrix_world.normalized().inverted() @ middle).z * -1
         if abs(focus.focus_distance - ahead) > reach:
             return False, f'The camera is sharp at {_number(focus.focus_distance)} m, and "{name}" is {ahead:.1f} m away'
     if focus.aperture_fstop > f_stop + 0.005:
@@ -5710,7 +5788,11 @@ def picture_saved(context, width: int, height: int, transparent: bool = False) -
         return False, _NEVER_SAVED
     folder = os.path.dirname(path)
     others = []
-    for file in sorted(os.listdir(folder)):
+    try:
+        files = sorted(os.listdir(folder))
+    except OSError:
+        return False, f'The folder "{os.path.basename(folder) or folder}" of this file is not there any more. Save the file again'
+    for file in files:
         size = _png_size(os.path.join(folder, file)) if file.casefold().endswith(".png") else None
         if size is None:
             continue
@@ -5790,13 +5872,19 @@ def camera_clear(context, name: str) -> Result:
     return False, f'"{max(covered, key=covered.get)}" is in front of "{name}" as the camera sees it'
 
 
-def hidden_in_render(context, name: str) -> Result:
-    """The object must be there, and must not come out in a render."""
+def hidden_in_render(context, name: str, or_gone: bool = False) -> Result:
+    """The object must be there, and must not come out in a render. With `or_gone` it may also be deleted.
+
+    An object that the camera does not see, or that cuts a hole in the picture, does not come out either: Camera
+    and Holdout, in the panel Visibility of its Object tab.
+    """
+    if or_gone and name not in context.scene.objects:
+        return OK
     problem = not_a_mesh(context, name)
     if problem:
         return False, problem
     obj = context.scene.objects[name]
-    if obj.hide_render or any(line.collection.hide_render for line in _lines_of(context, obj)):
+    if obj.hide_render or not obj.visible_camera or obj.is_holdout or any(line.collection.hide_render for line in _lines_of(context, obj)):
         return OK
     return False, f'"{name}" comes out in the render'
 
@@ -5966,6 +6054,17 @@ def even_faces(context, name: str, size: float) -> Result:
 RULES |= {"even_faces": even_faces}
 
 
+def _side_by_side(cuts: list, way: Vector, gap: float) -> list:
+    """Where the pieces of a level cut begin and end along `way`. Pieces that are less than `gap` apart are one."""
+    parts = []
+    for start, end in sorted((min(along), max(along)) for along in ([point.dot(way) for point in cut] for cut in cuts)):
+        if parts and start <= parts[-1][1] + gap:
+            parts[-1][1] = max(parts[-1][1], end)
+        else:
+            parts.append([start, end])
+    return parts
+
+
 def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, at_most: float = 10.0) -> Result:
     """Cut level at `up`, a share of its height, the object must be `count` parts side by side, seen from the front.
 
@@ -5976,7 +6075,7 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
         if failure:
             return failure
         points = {vert: obj.matrix_world @ vert.co for vert in bm.verts}
-        spans = []
+        cuts = []
         lowest, highest = (pick(point.z for point in points.values()) for pick in (min, max))
         height = highest - lowest
         if height < 1e-6:
@@ -5985,17 +6084,15 @@ def parts_at(context, name: str, up: float, count: int, at_least: float = 0.0, a
         level = lowest + (up + 1e-5) * height
         for face in bm.faces:
             corners = [points[vert] for vert in face.verts]
-            cuts = [a.x + (b.x - a.x) * (level - a.z) / (b.z - a.z) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)]
-            if cuts:
-                spans.append((min(cuts), max(cuts)))
-    parts = []
-    for start, end in sorted(spans):
-        if parts and start <= parts[-1][1] + 0.005 * height:
-            parts[-1][1] = max(parts[-1][1], end)
-        else:
-            parts.append([start, end])
+            cut = [a.lerp(b, (level - a.z) / (b.z - a.z)) for a, b in zip(corners, corners[1:] + corners[:1]) if (a.z > level) != (b.z > level)]
+            if cut:
+                cuts.append(cut)
+    parts = _side_by_side(cuts, Vector((1, 0, 0)), 0.005 * height)
     where = f"At {100 * up:.0f}% of its height"
     if len(parts) != count:
+        ways = [Vector((math.cos(turn), math.sin(turn), 0)) for turn in (math.radians(15 * step) for step in range(1, 12))]
+        if len(parts) < count and any(len(_side_by_side(cuts, way, 0.005 * height)) == count for way in ways):
+            return False, f'"{name}" does not look to the front, so from there its parts hide each other. Press Numpad 1, then R and Z, and turn it until it looks at you'
         return False, f"{where} it has {len(parts)} part{'' if len(parts) == 1 else 's'} side by side, needs {count}"
     widest = max(end - start for start, end in parts) / height
     if at_least - 0.002 <= widest <= at_most + 0.002:

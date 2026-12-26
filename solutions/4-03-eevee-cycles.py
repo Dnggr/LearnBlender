@@ -124,6 +124,12 @@ def prove_checks(lesson):
         studio_part.objects.link(backdrop)
         studio_part.hide_render = True
         good("with the backdrop in a collection that does not render")
+        again()
+        backdrop = bpy.data.objects["Backdrop"]
+        backdrop.hide_render, backdrop.visible_camera = False, False
+        good("with the backdrop out of sight of the camera only")
+        bpy.data.objects.remove(backdrop)
+        good("with the backdrop deleted")
 
         again()
         bpy.context.scene.render.engine = "BLENDER_EEVEE"

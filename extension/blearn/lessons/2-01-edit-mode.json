@@ -383,7 +383,7 @@
       "fix": "In Object Mode, click the old ramp and press Delete. Then click the new one, press F2 and name it Ramp."
     }
   ],
-  "exercise": "Now make a ramp, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because the block would be hidden inside it. Load a fresh starter block from the Blearn tab, then move the mouse back over the model. Turn the block into a ramp by moving one edge of its top. The top must become one flat slope. Its high side stays where it is, 1 m above the grid, and its low side ends 0.2 m above the grid. Name the object Ramp. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now make a ramp, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because the block would be hidden inside it. Load a fresh starter block from the Blearn tab, then move the mouse back over the model. Turn the block into a ramp by moving one edge of its top. The top must become one flat slope. Its high side stays where it is, 1 m above the grid, and its low side ends 0.2 m above the grid. If you resize it in Object Mode, apply the scale. Name the object Ramp. Then press Check my work, and press Send to site when every check passes.",
   "exerciseModel": "ramp",
   "starter": "starter.blend",
   "checks": [

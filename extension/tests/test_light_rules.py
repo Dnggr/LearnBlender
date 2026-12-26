@@ -72,6 +72,13 @@ class LightTests(unittest.TestCase):
         self.key.hide_set(True)
         self.assertFalse(rules.light_exists(bpy.context, "Key")[0])
 
+    def test_a_light_without_a_size(self):
+        self.key.scale = (0, 0, 0)
+        update()
+        self.assertEqual(rules.light_aimed(bpy.context, "Key", THING), (False, 'The scale of "Key" is 0, so it points nowhere. Press Alt + S in Object Mode'))
+        self.key.data.type = "POINT"
+        self.assertEqual(rules.light_aimed(bpy.context, "Key", THING), OK)
+
     def test_aimed(self):
         self.assertEqual(rules.light_aimed(bpy.context, "Key", THING), OK)
         self.key.rotation_euler = (0, 0, 0)
@@ -119,6 +126,9 @@ class LightTests(unittest.TestCase):
     def test_a_sun_comes_from_where_it_is_turned(self):
         add_light("Sun", (0, 0, 0), kind="SUN", at=(2, 2, -2))
         self.assertEqual(self.side(light="Sun"), OK)
+        ok, detail = self.side("right", light="Sun")
+        self.assertFalse(ok)
+        self.assertEqual(detail, '"Sun" is on the left as the camera sees it, needs the right. A sun shines everywhere from the same side. Turn it with R')
 
     def test_no_camera(self):
         bpy.context.scene.camera = None
@@ -255,6 +265,24 @@ class CameraTests(unittest.TestCase):
             with self.subTest(wide=wide):
                 self.assertEqual(self.frames(2 * share - 0.01, 2 * share + 0.01), OK)
 
+    def test_the_shape_as_it_is_shown(self):
+        # A ball fills less than its box, also in Edit Mode, and a Mirror that is not applied counts.
+        bpy.data.objects.remove(bpy.context.scene.objects[THING])
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, location=(0, 0, 0.5))
+        ball = bpy.context.object
+        ball.name = THING
+        self.camera.location, self.camera.data.lens = (0, -0.8, 0.5), 19
+        found = self.frames()
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.assertEqual(self.frames(), found, "differs in Edit Mode")
+        bpy.ops.object.mode_set(mode="OBJECT")
+        self.camera.location, self.camera.data.lens = (0, -5, 0.5), 50
+        for vert in ball.data.vertices:
+            vert.co.x += 0.5
+        self.assertEqual(self.frames(off_center=0.05), (False, '"Thing" is too far to the right of the picture'))
+        ball.modifiers.new("Mirror", "MIRROR")
+        self.assertEqual(self.frames(off_center=0.05), OK)
+
     def test_agrees_with_blender(self):
         from bpy_extras.object_utils import world_to_camera_view
 
@@ -325,6 +353,15 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(focus(), (False, 'The camera is sharp at 10 m, and "Thing" is 5.0 m away'))
         blur.focus_object = self.camera
         self.assertEqual(focus(), (False, 'The camera focuses on "Camera", not on "Thing"'))
+        empty = bpy.data.objects.new("Focus", None)
+        bpy.context.scene.collection.objects.link(empty)
+        empty.location = (0.3, 0.2, 0.5)
+        update()
+        blur.focus_object = empty
+        self.assertEqual(focus(), OK)
+        empty.location.y = 2
+        update()
+        self.assertEqual(focus(), (False, 'The camera focuses on "Focus", not on "Thing"'))
         blur.focus_object = bpy.context.scene.objects[THING]
         self.assertEqual(focus(), OK)
         blur.aperture_fstop = 8
@@ -366,6 +403,12 @@ class RenderTests(unittest.TestCase):
         thing.hide_render = True
         self.assertEqual(rules.hidden_in_render(bpy.context, THING), OK)
         thing.hide_render = False
+        for setting, value in (("visible_camera", False), ("is_holdout", True)):
+            setattr(thing, setting, value)
+            self.assertEqual(rules.hidden_in_render(bpy.context, THING), OK, setting)
+            setattr(thing, setting, not value)
+        self.assertFalse(rules.hidden_in_render(bpy.context, "Wall")[0])
+        self.assertEqual(rules.hidden_in_render(bpy.context, "Wall", or_gone=True), OK)
         box = bpy.data.collections.new("Box")
         self.scene.collection.children.link(box)
         self.scene.collection.objects.unlink(thing)
@@ -394,6 +437,9 @@ class RenderTests(unittest.TestCase):
                 self.assertEqual(saved(), OK)
                 self.assertEqual(saved(transparent=True)[0], alpha)
             self.assertEqual(saved(10, 6), (False, '"final.png" is 8 x 6, needs 10 x 6'))
+            os.rename(folder, folder + "-moved")
+            self.assertIn("is not there any more. Save the file again", saved()[1])
+            os.rename(folder + "-moved", folder)
         scenes.reset()
 
 

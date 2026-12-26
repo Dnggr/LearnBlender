@@ -403,6 +403,12 @@
       "start": 1,
       "end": 36,
       "hint": "Frame 37 is the same picture as frame 1. Set Start to 1 and End to 36."
+    },
+    {
+      "rule": "origin_below",
+      "label": "Its origin is at the bottom",
+      "name": "Pumpkin",
+      "hint": "The origin is the small orange dot. Go to frame 1 and press Tab for Edit Mode. Press A, then G and Z, and move the shape up until its underside is at the dot."
     }
   ],
   "hints": [

@@ -412,7 +412,7 @@
       "fix": "IK turns this bone now. Move the handle of the foot instead. The Limit Rotation from lesson 6-04 does not count inside an IK chain either: the pole keeps the knee right."
     }
   ],
-  "exercise": "Now the right leg. Go on in the same file, with the left leg from the steps. Give the right side the same: Foot IK.R, Knee Pole.R, Inverse Kinematics on Lower Leg.R and Copy Rotation on Foot.R. You can do it by hand or with Symmetrize. Then make a fighting stance: lower the hips by at least 0.1 m, put one foot to the front and one to the back, and turn the arms and the chest. When you are done, press Check my work.",
+  "exercise": "Now the right leg. Go on in the same file, with the left leg from the steps. Give the right side the same: Foot IK.R, Knee Pole.R, Inverse Kinematics on Lower Leg.R and Copy Rotation on Foot.R. You can do it by hand or with Symmetrize. Then make a fighting stance: lower the hips by at least 0.1 m, put one foot at least 0.2 m in front of the other, and turn the chest and both arms by 10 degrees or more. Which foot is in front is your choice. When you are done, press Check my work.",
   "exerciseModel": "own",
   "checks": [
     {
@@ -468,6 +468,23 @@
       "direction": [0, 0, -1],
       "least": 0.1,
       "hint": "In Pose Mode, click Hips, press G, then Z, -0.15 and Enter. Both feet should stay on the floor."
+    },
+    {
+      "rule": "bones_front_back",
+      "label": "One foot is at least 0.2 m in front of the other",
+      "rig": "Rig",
+      "bones": ["Foot IK.L", "Foot IK.R"],
+      "least": 0.2,
+      "hint": "In Pose Mode, click Foot IK.L, press G, then Y, -0.2 and Enter. Then click Foot IK.R, press G, then Y, 0.15 and Enter."
+    },
+    {
+      "rule": "bones_posed",
+      "label": "The chest and both arms are turned for the stance",
+      "rig": "Rig",
+      "bones": ["Chest", "Upper Arm.L", "Upper Arm.R"],
+      "count": 3,
+      "degrees": 10,
+      "hint": "In Pose Mode, click Chest and turn it with R, then Z. Then turn Upper Arm.L and Upper Arm.R in the same way. Each needs 10 degrees or more."
     }
   ],
   "selfCheck": [

@@ -250,6 +250,13 @@ class RuleTests(unittest.TestCase):
             (False, "Scale is (2.000, 1.000, 1.000). Apply it with Ctrl + A > Scale"),
         )
 
+    def test_scale_zero_must_not_be_applied(self):
+        scenes.make_table(scale=(1, 0, 1))
+        self.assertEqual(
+            rules.scale_applied(bpy.context, NAME),
+            (False, f'The scale of "{NAME}" is 0, so it has no size. Press Alt + S in Object Mode'),
+        )
+
     def test_scale_message_shows_a_small_difference(self):
         scenes.make_table(scale=(1.002, 1, 1))
         self.assertEqual(
@@ -1790,6 +1797,14 @@ class BevelTests(unittest.TestCase):
 
         self.edit(scenes.make_block("none"), bevel_all_but_one)
         self.assertEqual(self.sharp(), (False, SHARP))
+
+    def test_a_missing_face_counts_only_when_asked(self):
+        scenes.delete_faces(scenes.make_block(), lambda face: face.normal.z > 0.9)
+        self.assertEqual(self.sharp(), (True, ""))
+        self.assertEqual(self.sharp(closed=True), (False, "A face is missing, so the surface has a hole"))
+        scenes.reset()
+        scenes.make_block()
+        self.assertEqual(self.sharp(closed=True), (True, ""))
 
     def test_bevelled_vertices_leave_every_edge_sharp(self):
         scenes.make_block(affect="VERTICES")

@@ -9689,7 +9689,7 @@
         "fix": "In Object Mode, click the old ramp and press Delete. Then click the new one, press F2 and name it Ramp."
       }
     ],
-    "exercise": "Now make a ramp, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because the block would be hidden inside it. Load a fresh starter block from the Blearn tab, then move the mouse back over the model. Turn the block into a ramp by moving one edge of its top. The top must become one flat slope. Its high side stays where it is, 1 m above the grid, and its low side ends 0.2 m above the grid. Name the object Ramp. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now make a ramp, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because the block would be hidden inside it. Load a fresh starter block from the Blearn tab, then move the mouse back over the model. Turn the block into a ramp by moving one edge of its top. The top must become one flat slope. Its high side stays where it is, 1 m above the grid, and its low side ends 0.2 m above the grid. If you resize it in Object Mode, apply the scale. Name the object Ramp. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "ramp",
     "starter": "starter.blend",
     "checks": [
@@ -10588,7 +10588,7 @@
         "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
       }
     ],
-    "exercise": "Now shape a pillar, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the lower half of the post. Load a fresh starter post from the Blearn tab. Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it will slope in to meet it. Leave the top and the bottom of the post as wide as they are. The narrow part needs a wider part above it and below it, so the top ring and the bottom ring don't count. Any other single ring does. Name the object Pillar. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now shape a pillar, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the lower half of the post. Load a fresh starter post from the Blearn tab. Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it will slope in to meet it. Leave the top and the bottom of the post as wide as they are. The narrow part needs a wider part above it and below it, so the top ring and the bottom ring don't count. Any other single ring does. If you resize the post in Object Mode, apply the scale. Name the object Pillar. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "pillar",
     "starter": "starter.blend",
     "checks": [
@@ -11432,7 +11432,7 @@
         "fix": "In Object Mode, click the old bench and press Delete. Then click the new one, press F2 and name it Bench."
       }
     ],
-    "exercise": "Now build a bench, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the slab. Load a fresh starter slab from the Blearn tab. The slab is the seat. Give it four legs 0.7 m long and, along one long edge, a backrest 0.6 m tall. Name the object Bench. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a bench, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the slab. Load a fresh starter slab from the Blearn tab. The slab is the seat. Give it four legs 0.7 m long and, along one long edge, a backrest 0.6 m tall. If you resize it in Object Mode, apply the scale. Name the object Bench. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "bench",
     "starter": "starter.blend",
     "checks": [
@@ -12580,7 +12580,7 @@
         "fix": "In Object Mode, click the old one and press Delete. Then click the new one, press F2 and name it Cupboard."
       }
     ],
-    "exercise": "Now build a tall cupboard door, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would cover part of the board. Load a fresh starter board from the Blearn tab, then move the mouse back over the model. This door has three panels, one in each face on the front. Give every panel its own border 0.1 m wide and push it in 0.06 m. The checker measures the depth, but it only looks whether each panel has a border, not how wide it is. Name the object Cupboard. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a tall cupboard door, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would cover part of the board. Load a fresh starter board from the Blearn tab, then move the mouse back over the model. This door has three panels, one in each face on the front. Give every panel its own border 0.1 m wide and push it in 0.06 m. The checker measures the depth, but it only looks whether each panel has a border, not how wide it is. If you resize the door in Object Mode, apply the scale. Name the object Cupboard. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "cupboard",
     "starter": "starter.blend",
     "checks": [
@@ -13609,7 +13609,7 @@
         "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
       }
     ],
-    "exercise": "Now build a piece of castle wall, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the board. Load a fresh starter board from the Blearn tab. The board is the wall. Give it four battlements, the blocks along the top that archers hide behind. They are 0.2 m high and all equally wide, with three equal gaps between them, and the wall starts and ends with a battlement. Name the object Wall. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a piece of castle wall, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the board. Load a fresh starter board from the Blearn tab. The board is the wall. Give it four battlements, the blocks along the top that archers hide behind. They are 0.2 m high and all equally wide, with three equal gaps between them, and the wall starts and ends with a battlement. If you resize it in Object Mode, apply the scale. Name the object Wall. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "wall",
     "starter": "starter.blend",
     "checks": [
@@ -14478,7 +14478,7 @@
         "fix": "In Object Mode, click the old block and press Delete. Then click the new one, press F2 and name it Block."
       }
     ],
-    "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine, but no face may end up with more than four corners. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine, but no face may end up with more than four corners. No face may be missing. Bevel the mesh itself, without a modifier. If you resize the stone in Object Mode, apply the scale. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "block",
     "starter": "starter.blend",
     "checks": [
@@ -14511,7 +14511,8 @@
         "label": "Every edge has a bevel that is wide enough to see",
         "name": "Block",
         "min_width": 0.03,
-        "hint": "A bevel can be there and still be too narrow to see, so start again from a plain stone: delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A so that all twelve edges are selected, then press Ctrl + B, type 0.1 and press Enter. Name the stone Block when you are done. A width of 0.2 or more leaves nothing of the sides of the stone. A modifier does not count, so bevel the mesh itself."
+        "closed": true,
+        "hint": "A bevel can be there and still be too narrow to see, so start again from a plain stone: delete the block in Object Mode and load a fresh starter stone. In Edit Mode, press A so that all twelve edges are selected, then press Ctrl + B, type 0.1 and press Enter. Name the stone Block when you are done. A width of 0.2 or more leaves nothing of the sides of the stone. A modifier does not count, so bevel the mesh itself. If a face is missing, start again from a plain stone, too."
       }
     ],
     "hints": [
@@ -19079,7 +19080,7 @@
         "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
       }
     ],
-    "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. For that, you can turn the view in Blender again, with the middle mouse button. Repair all three. Don't delete or move any part of the bowl. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. For that, you can turn the view in Blender again, with the middle mouse button. Repair all three. Don't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
     "exerciseModel": "bowl",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -20543,7 +20544,7 @@
         "fix": "You don't need one here, because a cylinder is already the same on all sides. If you want to add something to one side and have it on the other too, you can use a Mirror modifier as in lesson 2-07. You may leave it on or apply it."
       }
     ],
-    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way. These things must be true. It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide. It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep. It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09. The mesh is clean, as in lesson 2-10. The rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim. A Mirror modifier may stay on. Name the object Brazier. Then move the mouse over the viewport, press N, open the Blearn tab, pick this lesson and press Check my work. Keep the file, because you can use this brazier again in level 3.",
+    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way. These things must be true. It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide. It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep. It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09. The mesh is clean, as in lesson 2-10. The rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim. A Mirror modifier may stay on. If you resize it in Object Mode, apply the scale. Name the object Brazier. Then move the mouse over the viewport, press N, open the Blearn tab, pick this lesson and press Check my work. Keep the file, because you can use this brazier again in level 3.",
     "exerciseModel": "brazier",
     "checks": [
       {
@@ -36130,6 +36131,18 @@
         "label": "The picture shows the frame, the star and the knobs",
         "name": "Stone low",
         "source": "Stone high",
+        "box": [
+          [
+            -0.397,
+            -0.097,
+            0.003
+          ],
+          [
+            0.397,
+            0.097,
+            0.797
+          ]
+        ],
         "places": [
           [
             -0.391,
@@ -41392,9 +41405,10 @@
       },
       {
         "rule": "hidden_in_render",
+        "or_gone": true,
         "label": "The backdrop is not in the render",
         "name": "Backdrop",
-        "hint": "Click Backdrop in the Outliner. In the Object tab, the orange square, open Visibility and take the tick away from Renders. If you deleted it, load the starter file in a new file."
+        "hint": "Click Backdrop in the Outliner. In the Object tab, the orange square, open Visibility and take the tick away from Renders. Or delete it: this picture does not need it."
       },
       {
         "rule": "render_transparent",
@@ -42249,11 +42263,6 @@
         "rule": "light_exists",
         "label": "There is a light named Key",
         "light": "Key",
-        "kinds": [
-          "AREA",
-          "SPOT",
-          "POINT"
-        ],
         "hint": "Press Shift + A, choose Light > Area, press F2, type Key and press Enter. If it is hidden, click the eye on its line in the Outliner."
       },
       {
@@ -42270,7 +42279,7 @@
           10,
           70
         ],
-        "hint": "Look at the scene from above with Numpad 7. The key light belongs on the side of the camera, but not right beside it. Move it to the left or to the right, and up."
+        "hint": "Look at the scene from above with Numpad 7. The key light belongs on the side of the camera, but not right beside it. Move it to the left or to the right, and up. A sun is different: turn it with R."
       },
       {
         "rule": "light_aimed",
@@ -42292,11 +42301,6 @@
         "rule": "light_exists",
         "label": "There is a light named Fill",
         "light": "Fill",
-        "kinds": [
-          "AREA",
-          "SPOT",
-          "POINT"
-        ],
         "hint": "Press Shift + A, choose Light > Area, press F2, type Fill and press Enter. If it is hidden, click the eye on its line in the Outliner."
       },
       {
@@ -42320,11 +42324,6 @@
         "rule": "light_exists",
         "label": "There is a light named Rim",
         "light": "Rim",
-        "kinds": [
-          "AREA",
-          "SPOT",
-          "POINT"
-        ],
         "hint": "Press Shift + A, choose Light > Area, press F2, type Rim and press Enter. If it is hidden, click the eye on its line in the Outliner."
       },
       {
@@ -44458,7 +44457,7 @@
         "fix": "Good. It is a blockout. Check only three things: the hips are at half of the height, the hands reach to the middle of the upper leg, and the feet point forward."
       }
     ],
-    "exercise": "Now block out a dwarf who fights with a hammer. Start with a new file and delete the cube. It is 1.2 to 1.4 m high and only about four heads. So the head is large, the legs are short, and the chest and the arms are thick. From hand to hand it is nearly as wide as it is high. It stands with both feet on the ground, with a gap between its legs and between its arms and its body. Both sides are alike. All parts are one object with the name Dwarf. The rest is up to you: a belly, a beard, a helmet, all from boxes.",
+    "exercise": "Now block out a dwarf who fights with a hammer. Start with a new file and delete the cube. It is 1.2 to 1.4 m high and only about four heads. So the head is large, the legs are short, and the chest and the arms are thick. From hand to hand it is nearly as wide as it is high. It stands with both feet on the ground, with a gap between its legs and between its arms and its body. It looks to the front, the side you see with Numpad 1. Both sides are alike. All parts are one object with the name Dwarf. If you resize it in Object Mode, apply the scale. You don't need the hammer yet. The rest is up to you: a belly, a beard, a helmet, all from boxes.",
     "exerciseModel": "dwarf",
     "exerciseFromNothing": true,
     "starter": "starter.blend",
@@ -45853,7 +45852,7 @@
         "fix": "That is Subdivision Surface with too few rings. Add a loop cut near each joint, or use only one level with Ctrl + 1."
       }
     ],
-    "exercise": "Now make a glove for the dwarf from the blockout. Start with a new file. It has only three fingers and a thumb, and all of them are thick. Many cartoon and game characters have hands like this, because they read well from far away. The glove is 1.4 to 2.2 m high, so ten times too large, as in the steps. It stands upright with the fingers up. Each finger has two joints, and one finger is the longest. The thumb stands off at the side. All of it is one closed mesh with the name Glove.",
+    "exercise": "Now make a glove for the dwarf from the blockout. Start with a new file. It has only three fingers and a thumb, and all of them are thick. Many cartoon and game characters have hands like this, because they read well from far away. The glove is 1.4 to 2.2 m high, so ten times too large, as in the steps. It stands upright with the fingers up, and with Numpad 1 you see them side by side. Each finger has two joints, and one finger is the longest. The thumb stands off at the side. All of it is one closed mesh with the name Glove.",
     "exerciseModel": "glove",
     "checks": [
       {
@@ -46722,7 +46721,7 @@
         "fix": "Check the height of the eyes first. Then turn the head and look from the side. In most cases, the face is too flat."
       }
     ],
-    "exercise": "Now make the head of an ogre. Start with a new file. An ogre is not only a green human: its head is broader than it is high, its jaw is wide and comes far forward, and its eyes are small. The nose sticks out. Build it ten times too large, 1.6 to 3 m high, as in the steps. Two rings go round each eye and two round the mouth. Both sides are alike. The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners. Eyeballs, tusks and horns can be objects of their own.",
+    "exercise": "Now make the head of an ogre. Start with a new file. The ogre looks to the front, the side you see with Numpad 1. An ogre is not only a green human: its head is broader than it is high, its jaw is wide and comes far forward, and its eyes are small. The nose sticks out. Build it ten times too large, 1.6 to 3 m high, as in the steps. Two rings go round each eye and two round the mouth. Both sides are alike. The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners. Eyeballs, tusks and horns can be objects of their own.",
     "exerciseModel": "ogre",
     "checks": [
       {
@@ -48235,7 +48234,7 @@
         "fix": "At the top right of the viewport, click the small arrow beside the two circles. That is the Overlays menu. Tick Statistics there."
       }
     ],
-    "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file. These things must be true. The fighter is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet. It has two legs with a gap between them, and its arms stand away from the body. Three rings lie close together at the knee. It is one closed mesh of 1500 triangles or fewer, without double points, each face has four corners, and both sides are alike. It has at least four materials. Name it Fighter. The Mirror modifier may stay on. The rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists. When you are done, press Check my work, and then Send to site. Keep the file, because level 6 begins with it.",
+    "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file. These things must be true. The fighter is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet. It looks to the front, the side you see with Numpad 1. It has two legs with a gap between them, and its arms stand away from the body. Three rings lie close together at the knee. It is one closed mesh of 1500 triangles or fewer, without double points, each face has four corners, and both sides are alike. It has at least four materials. If you resize it in Object Mode, apply the scale. Name it Fighter. The Mirror modifier may stay on. The rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists. When you are done, press Check my work, and then Send to site. Keep the file, because level 6 begins with it.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -51994,7 +51993,7 @@
         "fix": "IK turns this bone now. Move the handle of the foot instead. The Limit Rotation from lesson 6-04 does not count inside an IK chain either: the pole keeps the knee right."
       }
     ],
-    "exercise": "Now the right leg. Go on in the same file, with the left leg from the steps. Give the right side the same: Foot IK.R, Knee Pole.R, Inverse Kinematics on Lower Leg.R and Copy Rotation on Foot.R. You can do it by hand or with Symmetrize. Then make a fighting stance: lower the hips by at least 0.1 m, put one foot to the front and one to the back, and turn the arms and the chest. When you are done, press Check my work.",
+    "exercise": "Now the right leg. Go on in the same file, with the left leg from the steps. Give the right side the same: Foot IK.R, Knee Pole.R, Inverse Kinematics on Lower Leg.R and Copy Rotation on Foot.R. You can do it by hand or with Symmetrize. Then make a fighting stance: lower the hips by at least 0.1 m, put one foot at least 0.2 m in front of the other, and turn the chest and both arms by 10 degrees or more. Which foot is in front is your choice. When you are done, press Check my work.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -52059,6 +52058,30 @@
         ],
         "least": 0.1,
         "hint": "In Pose Mode, click Hips, press G, then Z, -0.15 and Enter. Both feet should stay on the floor."
+      },
+      {
+        "rule": "bones_front_back",
+        "label": "One foot is at least 0.2 m in front of the other",
+        "rig": "Rig",
+        "bones": [
+          "Foot IK.L",
+          "Foot IK.R"
+        ],
+        "least": 0.2,
+        "hint": "In Pose Mode, click Foot IK.L, press G, then Y, -0.2 and Enter. Then click Foot IK.R, press G, then Y, 0.15 and Enter."
+      },
+      {
+        "rule": "bones_posed",
+        "label": "The chest and both arms are turned for the stance",
+        "rig": "Rig",
+        "bones": [
+          "Chest",
+          "Upper Arm.L",
+          "Upper Arm.R"
+        ],
+        "count": 3,
+        "degrees": 10,
+        "hint": "In Pose Mode, click Chest and turn it with R, then Z. Then turn Upper Arm.L and Upper Arm.R in the same way. Each needs 10 degrees or more."
       }
     ],
     "selfCheck": [
@@ -53877,7 +53900,7 @@
         "fix": "The Mirror modifier is still on it. Press Ctrl + Z to a time before you bound it. In Object Mode, open the menu of the modifier and choose Apply."
       }
     ],
-    "exercise": "Now rig your own fighter from lesson 5-07. Open your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter, which is named Fighter.001 now. The joints are in other places than in the steps, so look for each one. These things must be true: all names are as in the steps, but without a flame you need no bone Flame. Both legs have IK, the face looks at Look, the boots are stiff and the weights are clean. The sword hangs on Hand.R and the shield on Lower Arm.L. At the end, make a stance of your own. If you have no fighter, use the one from the steps. When you are done, press Check my work, and then Send to site. Keep the file for level 7.",
+    "exercise": "Now rig your own fighter from lesson 5-07. Open your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter, which is named Fighter.001 now. The joints are in other places than in the steps, so look for each one. These things must be true: all names are as in the steps, but without a flame you need no bone Flame. Both legs have IK, the face looks at Look, the boots are stiff and the weights are clean. The sword hangs on Hand.R and the shield on Lower Arm.L. At the end, make a stance of your own: the hips at least 5 cm lower, and at least five bones turned by 10 degrees or more. If you have no fighter, use the one from the steps. When you are done, press Check my work, and then Send to site. Keep the file for level 7.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -55156,7 +55179,7 @@
     "exerciseModel": "spikes",
     "exerciseClip": "trap",
     "exerciseFromNothing": true,
-    "exercise": "Build a trap. Start with a new file. Make spikes, one cone is enough, and give them the name Spikes. For one second they wait in the floor, from frame 1 to 25. Then they shoot up in only 3 frames, at least 0.5 m. They stay up for one second, from frame 28 to 52. Then they sink back slowly, until frame 76. Set End so that the loop has no double picture. The floor in the picture is only for the look. When you are done, press Check my work.",
+    "exercise": "Build a trap. Start with a new file. Make spikes, one cone is enough, and give them the name Spikes. For one second they wait in the floor, from frame 1 to 25. Then they shoot up in only 3 frames, at least 0.5 m. They stay up for one second, from frame 28 to 52. Then they sink back slowly, until frame 76. Move the spikes for this, and don't change their size. Set End so that the loop has no double picture. The floor in the picture is only for the look. When you are done, press Check my work.",
     "mistakes": [
       {
         "problem": "G in the Timeline moves the lid and not the diamond.",
@@ -57440,6 +57463,12 @@
         "start": 1,
         "end": 36,
         "hint": "Frame 37 is the same picture as frame 1. Set Start to 1 and End to 36."
+      },
+      {
+        "rule": "origin_below",
+        "label": "Its origin is at the bottom",
+        "name": "Pumpkin",
+        "hint": "The origin is the small orange dot. Go to frame 1 and press Tab for Edit Mode. Press A, then G and Z, and move the shape up until its underside is at the dot."
       }
     ],
     "hints": [
@@ -58069,7 +58098,7 @@
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 2 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
+    "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 2 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At these three frames, all bones have keyframes. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
     "mistakes": [
       {
         "problem": "You press I, and one arm jumps to another place in the loop.",
@@ -59075,7 +59104,7 @@
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter a walk. Open your file from lesson 7-05, with the Idle in it. If you have none, load the starter file again in a new file. This walk is heavy and slow: 32 frames. Contact is at frame 1 with the left foot in front, at least 30 cm in front of the right one. Passing is at 9, the other contact at 17, the other passing at 25, and frame 33 is as frame 1. The feet are lifted when they swing. Down at 5 and up at 13 make it better, but they are not checked. Name the clip Walk and turn on Fake User. The Idle must still be there. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file.",
+    "exercise": "Give your own fighter a walk. Open your file from lesson 7-05, with the Idle in it. If you have none, load the starter file again in a new file. This walk is heavy and slow: 32 frames. Contact is at frame 1 with the left foot in front, at least 30 cm in front of the right one. Passing is at 9, the other contact at 17, the other passing at 25, and frame 33 is as frame 1. At each of these five frames, all bones have keyframes. At 9, the right foot is at least 6 cm higher than at 17, and the hips are at least 2 cm higher than at 1. At 25, the left foot is at least 6 cm higher than at 1. The pose at 17 is the pose at 1, flipped. Down at 5 and up at 13 make it better, but they are not checked. Name the clip Walk and turn on Fake User. The Idle must still be there. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file.",
     "mistakes": [
       {
         "problem": "Your Idle has changed, and it walks now.",
@@ -59868,7 +59897,7 @@
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file. It begins at frame 1 in the first pose of your Idle. At 13 the arm with the weapon is far back, at 16 it hits, at 19 it goes on. From 19 to 27 the body holds, and at 41 the fighter is in the first pose of its Idle again. The arm turns by at least 40 degrees between 13 and 16, and the hips go at least 10 cm with the blow. From which side it comes is your choice. Name the clip Attack and turn on Fake User. Set Start to 1 and End to 41. When you are done, press Check my work. Keep the file for the project.",
+    "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file. It begins at frame 1 in the first pose of your Idle. At 13 the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1, at 16 it hits, at 19 it goes on. From 19 to 27 the body holds, and at 41 the fighter is in the first pose of its Idle again. The arm turns by at least 40 degrees between 13 and 16, and the hips go at least 10 cm with the blow. At each of these six frames, all bones have keyframes. From which side the blow comes is your choice. Name the clip Attack and turn on Fake User. Set Start to 1 and End to 41. When you are done, press Check my work. Keep the file for the project.",
     "mistakes": [
       {
         "problem": "The arm goes through the head or the chest on its way.",
@@ -61786,7 +61815,7 @@
     ],
     "exerciseModel": "own",
     "exerciseFromNothing": true,
-    "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file. One object with the name Signpost: a post with a board, 1.5 to 2.5 meters high and at most 1.5 meters wide, standing on the floor. The side of the board with the writing has a material with the name Front, and it looks to the front. Export it as signpost.fbx beside your .blend, with FBX All and Apply Transform. Press Check my work, and then look at it in Unity.",
+    "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file. One object with the name Signpost: a post with a board, 1.5 to 2.5 meters high and at most 1.5 meters wide, standing on the floor. Apply its scale. The side of the board with the writing has a material with the name Front, and it looks to the front. Export it as signpost.fbx beside your .blend, with FBX All and Apply Transform. Press Check my work, and then look at it in Unity.",
     "mistakes": [
       {
         "problem": "Scale is still 100 in Unity.",

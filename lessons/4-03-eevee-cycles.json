@@ -391,9 +391,10 @@
     },
     {
       "rule": "hidden_in_render",
+      "or_gone": true,
       "label": "The backdrop is not in the render",
       "name": "Backdrop",
-      "hint": "Click Backdrop in the Outliner. In the Object tab, the orange square, open Visibility and take the tick away from Renders. If you deleted it, load the starter file in a new file."
+      "hint": "Click Backdrop in the Outliner. In the Object tab, the orange square, open Visibility and take the tick away from Renders. Or delete it: this picture does not need it."
     },
     {
       "rule": "render_transparent",

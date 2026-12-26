@@ -291,11 +291,11 @@ def below_follows(context, rig: str, name: str, bone: str, least: float = 0.9) -
 
 
 def only_modifiers(context, name: str, types: list[str]) -> Result:
-    """The mesh must have no modifiers but these. For a rig, a Mirror has to be applied first."""
+    """The mesh must have no modifiers but these. For a rig, a Mirror has to be applied first. One for the shading may stay."""
     problem = rules.not_a_mesh(context, name)
     if problem:
         return False, problem
-    others = [modifier.name for modifier in context.scene.objects[name].modifiers if modifier.type not in types]
+    others = [modifier.name for modifier in context.scene.objects[name].modifiers if modifier.type not in types and not rules.only_shades(modifier)]
     return (False, f'"{name}" still has {_listed(others)}') if others else OK
 
 
@@ -375,15 +375,18 @@ def hangs_on_bone(context, rig: str, name: str, bone: str, within: float | None 
     return OK
 
 
-def bones_posed(context, rig: str, count: int, degrees: float = 10) -> Result:
-    """At least `count` bones must be turned away from their rest pose by `degrees` or more."""
-    _found, problem = _bones(context, rig)
+def bones_posed(context, rig: str, count: int, degrees: float = 10, bones: list[str] | None = None) -> Result:
+    """At least `count` bones must be turned away from their rest pose by `degrees` or more. With `bones`, each of those."""
+    problem = _no(_bones_with_a_pose(context, rig, bones)) if bones else _bones(context, rig)[1]
     if problem:
         return problem
     obj = context.scene.objects[rig]
     turned = [bone.name for bone in obj.pose.bones if math.degrees(bone.matrix_basis.to_quaternion().angle) % 360 >= degrees - DEGREES_OFF]
     if obj.data.pose_position == "REST":
         return False, f'"{rig}" shows its rest position, so nobody sees the pose'
+    still = [bone for bone in bones or [] if bone not in turned]
+    if still:
+        return False, f"{_listed(still)} {'is' if len(still) == 1 else 'are'} not turned by {degrees:g} degrees or more"
     if len(turned) >= count:
         return OK
     return False, f"{len(turned) or 'No'} bone{' is' if len(turned) == 1 else 's are'} turned by {degrees:g} degrees or more, needs {count}"
@@ -418,6 +421,10 @@ def _constraint(context, rig: str, bone: str, kinds: dict, target: str | None = 
         return None, (False, f'"{bone}" has no {shown} constraint')
     right = [limit for limit in found if not target or (limit.target is armature and limit.subtarget == target)]
     if not right:
+        if found[0].subtarget == target:
+            # The bone is right, but it is a bone of nothing, or of another armature.
+            has = f'"{found[0].target.name}"' if found[0].target else "nothing"
+            return None, (False, f'The {shown} of "{bone}" has {has} as its target, needs "{rig}" and then the bone "{target}"')
         aim = found[0].subtarget or (found[0].target.name if found[0].target else None)
         return None, (False, f'The {shown} of "{bone}" has {_listed([aim]) if aim else "nothing"} as its target, needs "{target}"')
     right.sort(key=lambda limit: (bool(best) and not best(limit), limit.mute or not limit.is_valid, limit.influence < 0.99))
@@ -507,14 +514,30 @@ def bone_has_ik(context, rig: str, bone: str, target: str, pole: str, chain: int
     return OK
 
 
+def bones_front_back(context, rig: str, bones: list[str], least: float) -> Result:
+    """In the pose, the first and the second bone must be at least this many meters apart, seen from the side. Either may be in front."""
+    problem = _no(_bones_with_a_pose(context, rig, bones))
+    if problem:
+        return problem
+    armature = context.scene.objects[rig]
+    if armature.data.pose_position == "REST":
+        return False, f'"{rig}" shows its rest position, so nobody sees the pose'
+    one, two = (armature.pose.bones[bone].head.y for bone in bones)
+    if abs(one - two) < least - 0.005:
+        return False, f'"{bones[0]}" and "{bones[1]}" are {abs(one - two):.2f} m apart from front to back, needs {least:g} m or more'
+    return OK
+
+
 def bone_moved(context, rig: str, bone: str, direction: list, least: float) -> Result:
     """In the pose, the root of a bone must be at least this many meters from its rest place, in one direction."""
     problem = _no(_bones_with_a_pose(context, rig, [bone]))
     if problem:
         return problem
     armature = context.scene.objects[rig]
+    if armature.data.pose_position == "REST":
+        return False, f'"{rig}" shows its rest position, so nobody sees the pose'
     moved = (armature.pose.bones[bone].head - armature.data.bones[bone].head_local).dot(Vector(direction).normalized())
-    if armature.data.pose_position == "REST" or moved < least - 0.005:
+    if moved < least - 0.005:
         return False, f'"{bone}" is moved by {max(moved, 0):.2f} m, needs {least:g} m or more'
     return OK
 
@@ -577,6 +600,7 @@ RIG_RULES = {
     "bone_limited": bone_limited,
     "bone_has_ik": bone_has_ik,
     "bone_moved": bone_moved,
+    "bones_front_back": bones_front_back,
     "joints_at": joints_at,
 }
 rules.RULES |= RIG_RULES

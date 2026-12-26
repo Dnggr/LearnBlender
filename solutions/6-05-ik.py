@@ -49,6 +49,8 @@ def making(**done):
 
 UP = [("Foot IK.L", (0, -0.25, 0.3))]
 DOWN = [("Hips", (0, 0, -0.15))]
+APART = [("Foot IK.L", (0, -0.2, 0)), ("Foot IK.R", (0, 0.15, 0))]
+TURNED = [("Chest", "Z", 15), ("Upper Arm.L", "Z", -20), ("Upper Arm.R", "Z", 20)]
 STAGES = {
     "rest": lambda: scene(controls=0),
     "sunk": lambda: scene(controls=0, moves=DOWN),
@@ -78,7 +80,7 @@ def starter():
 
 def exercise(change=None, **options):
     common.reset_scene()
-    rig = scene(**{"right": True, "moves": DOWN, **options})
+    rig = scene(**{"right": True, "moves": [*DOWN, *APART], "turns": TURNED, **options})
     if change:
         change(rig)
     bpy.context.view_layer.update()
@@ -89,18 +91,24 @@ def prove_checks(lesson):
     proofs = studio.Proofs(lesson)
     good, bad = proofs.good, proofs.bad
     rig = exercise()
-    good("both legs, the hips low")
+    good("both legs, the hips low, a foot in front, the arms and the chest turned")
     facts.click(rig)
     bpy.ops.object.mode_set(mode="POSE")
     good("in Pose Mode")
     bpy.ops.object.mode_set(mode="OBJECT")
+    exercise(moves=[*DOWN, ("Foot IK.L", (0, 0.1, 0)), ("Foot IK.R", (0, -0.1, 0))])
+    good("the other foot in front, in two small steps")
+    exercise(moves=DOWN)
+    bad("only the hips low", "One foot is")
+    exercise(turns=TURNED[:2])
+    bad("an arm that was forgotten", "The chest and both arms")
     exercise(chain=0)
     bad("Chain Length 0 on both sides", "The left leg", "The right leg")
     exercise(angle=0)
     bad("knees that point to the side", "The left leg", "The right leg")
     exercise(moves=())
-    bad("the fighter stands straight", "The hips")
-    exercise(moves=[("Hips", (0, 0, -0.15)), ("Foot IK.L", (0.6, -0.6, 0))])
+    bad("the fighter stands straight", "The hips", "One foot is")
+    exercise(moves=[*DOWN, ("Foot IK.L", (0.6, -0.6, 0))])
     bad("a foot too far away", "The left leg")
     exercise(lambda rig: rig.pose.bones["Foot.R"].constraints.remove(rig.pose.bones["Foot.R"].constraints[0]))
     bad("the right foot copies nothing", "The right foot")

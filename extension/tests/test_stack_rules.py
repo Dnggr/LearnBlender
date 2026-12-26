@@ -68,6 +68,16 @@ class StackRuleTests(unittest.TestCase):
         ok, detail = rules.nothing_else(bpy.context, names, plain=True)
         self.assertFalse(ok)
         self.assertIn('"Small" has a modifier, Array', detail)
+        self.small.modifiers["Array"].show_viewport = False
+        self.assertFalse(rules.nothing_else(bpy.context, names, plain=True)[0], "the final picture has it still")
+        self.small.modifiers["Array"].show_render = False
+        self.assertEqual(rules.nothing_else(bpy.context, names, plain=True), (True, ""))
+
+    def test_a_modifier_for_the_shading_adds_nothing(self):
+        self.small.modifiers.new("Normals", "WEIGHTED_NORMAL")
+        self.assertEqual(rules.nothing_else(bpy.context, [*CRATES, *BARRELS], plain=True), (True, ""))
+        self.small.modifiers.new("Array", "ARRAY")
+        self.assertIn("a modifier, Array,", rules.nothing_else(bpy.context, [*CRATES, *BARRELS], plain=True)[1])
 
     def test_hidden_object_exists_but_is_not_shown(self):
         self.small.hide_set(True)

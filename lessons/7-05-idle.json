@@ -233,7 +233,7 @@
   "exerciseModel": "own",
   "exerciseClip": "answer",
   "exerciseFromNothing": true,
-  "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 2 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
+  "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 2 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At these three frames, all bones have keyframes. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
   "mistakes": [
     {
       "problem": "You press I, and one arm jumps to another place in the loop.",

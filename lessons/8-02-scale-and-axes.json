@@ -245,7 +245,7 @@
   ],
   "exerciseModel": "own",
   "exerciseFromNothing": true,
-  "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file. One object with the name Signpost: a post with a board, 1.5 to 2.5 meters high and at most 1.5 meters wide, standing on the floor. The side of the board with the writing has a material with the name Front, and it looks to the front. Export it as signpost.fbx beside your .blend, with FBX All and Apply Transform. Press Check my work, and then look at it in Unity.",
+  "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file. One object with the name Signpost: a post with a board, 1.5 to 2.5 meters high and at most 1.5 meters wide, standing on the floor. Apply its scale. The side of the board with the writing has a material with the name Front, and it looks to the front. Export it as signpost.fbx beside your .blend, with FBX All and Apply Transform. Press Check my work, and then look at it in Unity.",
   "mistakes": [
     {
       "problem": "Scale is still 100 in Unity.",

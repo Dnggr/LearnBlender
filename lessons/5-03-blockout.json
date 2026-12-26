@@ -565,7 +565,7 @@
       "fix": "Good. It is a blockout. Check only three things: the hips are at half of the height, the hands reach to the middle of the upper leg, and the feet point forward."
     }
   ],
-  "exercise": "Now block out a dwarf who fights with a hammer. Start with a new file and delete the cube. It is 1.2 to 1.4 m high and only about four heads. So the head is large, the legs are short, and the chest and the arms are thick. From hand to hand it is nearly as wide as it is high. It stands with both feet on the ground, with a gap between its legs and between its arms and its body. Both sides are alike. All parts are one object with the name Dwarf. The rest is up to you: a belly, a beard, a helmet, all from boxes.",
+  "exercise": "Now block out a dwarf who fights with a hammer. Start with a new file and delete the cube. It is 1.2 to 1.4 m high and only about four heads. So the head is large, the legs are short, and the chest and the arms are thick. From hand to hand it is nearly as wide as it is high. It stands with both feet on the ground, with a gap between its legs and between its arms and its body. It looks to the front, the side you see with Numpad 1. Both sides are alike. All parts are one object with the name Dwarf. If you resize it in Object Mode, apply the scale. You don't need the hammer yet. The rest is up to you: a belly, a beard, a helmet, all from boxes.",
   "exerciseModel": "dwarf",
   "exerciseFromNothing": true,
   "starter": "starter.blend",

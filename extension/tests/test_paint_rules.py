@@ -119,6 +119,15 @@ class ImageOwnTests(PaintCase):
         bpy.data.objects["Box"].data.materials.append(other)
         self.fails(self.ask("image_own"), '"Box" uses')
 
+    def test_a_copy_of_the_object_may_have_it(self):
+        self.new()
+        for mesh in (self.crate.data, self.crate.data.copy()):
+            copy = self.crate.copy()
+            copy.data = mesh
+            copy.location.x += 3
+            bpy.context.scene.collection.objects.link(copy)
+        self.assertEqual(self.ask("image_own"), OK)
+
 
 class ImageKeptTests(PaintCase):
     def test_painted_then_packed_then_painted(self):

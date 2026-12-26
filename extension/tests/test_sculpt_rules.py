@@ -207,6 +207,16 @@ class SculptRules(unittest.TestCase):
         self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.25, 3), (False, "At 25% of its height it has 2 parts side by side, needs 3"))
         self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.75, 2), (False, "At 75% of its height it has 1 part side by side, needs 2"))
 
+    def test_parts_at_says_when_the_model_looks_to_the_side(self):
+        obj = trousers()
+        for turn in (60, 90, 240):
+            obj.rotation_euler.z = math.radians(turn)
+            bpy.context.view_layer.update()
+            ok, detail = rules.parts_at(bpy.context, CLAY, 0.25, 2)
+            self.assertFalse(ok)
+            self.assertIn("does not look to the front", detail, turn)
+            self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.25, 3)[1][:6], "At 25%")
+
     def test_parts_at_measures_the_widest_part(self):
         trousers()
         self.assertEqual(rules.parts_at(bpy.context, CLAY, 0.75, 1, 0.45, 0.55), rules.OK)
