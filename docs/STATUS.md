@@ -35,7 +35,7 @@ Lessons (20 in all at that time; levels 1 and 2 are complete):
 - [x] Lesson 2-09, the Subdivision Surface modifier, 18 steps
 - [x] Lesson 2-11, the level 2 project: a fire brazier, 15 steps, 15 checks
 - [x] Lesson 3-02, material slots, 31 steps
-- [x] Lesson 3-03, seams and UV unwrap, 31 steps
+- [x] Lesson 3-03, seams and UV unwrap, 32 steps
 
 Viewer:
 
@@ -76,11 +76,11 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 3-05, texture painting: a shield, 27 steps
 - [x] Lesson 3-06, baking: a stool, 22 steps
 - [x] Lesson 3-07, normal maps: an iron door and a carved stone, 35 steps, 7 checks
-- [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 49 steps, 18 checks
-- [x] Lesson 4-01, three-point lighting, 22 steps, 17 checks
-- [x] Lesson 4-02, the camera, 14 steps, 8 checks
+- [x] Lesson 3-08, the level 3 project: a textured brazier and crate, 50 steps, 18 checks
+- [x] Lesson 4-01, three-point lighting, 23 steps, 17 checks
+- [x] Lesson 4-02, the camera, 16 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 17 steps, 10 checks
-- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 13 steps, 22 checks
+- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 19 steps, 22 checks
 - [x] Lesson 5-01, sculpt brushes: a head from clay, 24 steps, 9 checks
 - [x] Lesson 5-02, Remesh: a duck from six parts, 20 steps, 6 checks
 - [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 31 steps, 9 checks
