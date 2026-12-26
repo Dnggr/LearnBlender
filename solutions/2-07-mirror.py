@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
-import panels  # noqa: E402
+from replay import choose, from_starter  # noqa: E402
 
 LESSON_ID = "2-07-mirror"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -1107,6 +1107,30 @@ def expect(what, found, wanted):
     return f"{what}: {found}"
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture and its panel. Returns a summary line."""
+    lines = from_starter(lesson)
+
+    def sword():
+        return bpy.data.objects["Half"]
+
+    def try_clipping():
+        """G, X and the mouse far to the left, and then the right-click that takes the move back."""
+        bpy.ops.transform.translate(value=(-1, 0, 0), constraint_axis=(True, False, False))
+        ends = [vert.co.x for vert in bmesh.from_edit_mesh(sword().data).verts if vert.select]
+        expect("the edge stops at the middle, at x", ends, [0, 0])
+        bpy.ops.ed.undo_push(message="Move")
+        bpy.ops.ed.undo()
+
+    lines.step(3).step(4).step(5, lambda: add_mirror(sword(), clipping=False)).step(6)
+    lines.step(7, lambda: setattr(sword().modifiers["Mirror"], "use_clip", True)).step(8).step(9).step(10)
+    lines.step(11, lambda: bpy.ops.mesh.select_all(action="DESELECT")).step(12, lambda: choose(band_end)).step(13)
+    lines.step(14, lambda: choose(top_face("grip"))).step(15).step(16).step(17)
+    lines.step(18, lambda: choose(lambda edge: all(tip_edge(vert.co) for vert in edge.verts), "edge")).step(19).step(20)
+    lines.step(21, try_clipping).step(22).step(23).step(24, lambda: apply_mirror(sword())).step(25).step(26).step(27)
+    return lines.all_after(2).line()
+
+
 def prove_facts():
     """What the lesson says about the Mirror modifier, tried in this Blender. Returns summary lines."""
     half = build_half()
@@ -1220,12 +1244,6 @@ def prove_facts():
     return facts
 
 
-def prove_panels(lesson):
-    """The Properties editor in the steps is what Blender has after them, and before Apply. Returns a summary line."""
-    new = lambda: build_mirrored(clipping=False)  # noqa: E731
-    return panels.assert_panels(lesson, {"s4": build_half, "s5": new, "s6": new, "s7": build_mirrored, "s22": build_sword})
-
-
 def time_checks(lesson):
     """How long the checks take on a trident with many faces. Returns a summary line."""
     trident = build_trident()
@@ -1253,7 +1271,7 @@ def main():
     common.save_starter(starter, [build_half()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), prove_panels(lesson), time_checks(lesson), facts.opens_with_starter(lesson)]
+    proofs = [*export_shapes(build_file), prove_steps(lesson), *prove_checks(lesson), *prove_fixes(lesson), *prove_facts(), time_checks(lesson), facts.opens_with_starter(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")
