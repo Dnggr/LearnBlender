@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import scenes
-from blearn import animation_rules, curve_rules, fbx_rules, ground_rules, kit_rules, node_rules, rig_rules, rules
+from blearn import animation_rules, curve_rules, fbx_rules, ground_rules, kit_rules, lod_rules, node_rules, palette_rules, rig_rules, rules
 
 NAME = "Table"
 MISSING = 'No object named "Table" in this scene'
@@ -223,7 +223,9 @@ class RuleTests(unittest.TestCase):
             | node_rules.SCATTER_RULES
             | curve_rules.CURVE_RULES
             | ground_rules.GROUND_RULES
-            | kit_rules.KIT_RULES,
+            | kit_rules.KIT_RULES
+            | palette_rules.PALETTE_RULES
+            | lod_rules.LOD_RULES,
         )
 
     def test_object_exists_ok(self):

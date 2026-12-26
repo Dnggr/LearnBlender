@@ -415,6 +415,24 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 - There is no check on n-gons. A flat face with many corners is fine in a game, and the text says when it is not: a wall that bends, or Subdivision Surface.
 - The pipette of the modifier misses when you click the side of a cutter close to the wall ("Failed to set value"). The text sends the mouse to the front end.
 
+## One palette for a whole kit: 9-06
+
+- The rules are in `extension/blearn/palette_rules.py`: `one_palette` (all the objects have one and the same material, with the picture on Base Color), `palette_squares` (each face lies inside one square) and `palette_colors` (how many squares are used, by area, so a tiny face is no color). A face over several squares has no color, and says so in `palette_squares`.
+- `PALETTE` in `solutions/pictures.py` has the 16 colors. The picture has 512 pixels a side, because the UV Editor shows a small one tiny. It is packed in the starter and also a download.
+- `Sticky Selection Mode` must be Disabled (step 9). With Shared Location, which Blender starts with, moving some faces drags the corners of their neighbors. `prove_facts` counts the faces that move in both.
+- In a window the UV Editor's operators run on what is selected in the viewport. `over_uv_editor` in the solution script does the same without a window.
+- The well may have any colors. `corners_in_place` knows it by its foot and its roof, so the pillar of the steps does not pass with another name.
+
+## Light models for far away: 9-07
+
+- The rock has 300 triangles, its copies 150 and 44 (Decimate, Collapse, Ratio 0.5 and 0.15), and the collision model 34 (the lightest copy, applied, then Mesh > Convex Hull). They stand 2.5 apart while they are made and end in one place (Alt + G). The exercise is a broken pillar in the same starter file.
+- `extension/blearn/lod_rules.py` has the rules. `levels_lighter` counts the triangles that are shown, each level as a share of the first one. `same_outline` measures how far the surface of a copy is from the first one, both ways, as a share of its size. `convex` wants a closed shape with every corner on its hull. It does not test the planes of the faces, because Convex Hull joins triangles to faces with four corners that are slightly bent. `wraps` wants the target inside the shape and limits the volume to a multiple of the target's hull.
+- `fbx_levels` in `fbx_rules.py` compares the triangles in the .fbx with those in Blender, and how the models lie to each other. So an export without Apply Modifiers, or from before Alt + G, fails.
+- Decimate does nothing in Edit Mode. `_open_shown` in `rules.py` says so when a model that is open there has a visible Decimate, instead of a number of triangles that nobody can explain.
+- `build.json` keeps a copy before and after Decimate as two parts, since they have different faces. A part that is not there yet is folded to a point at its own place (`fold` in the solution script), so it grows there and does not fly in from the center.
+- `movedFaces` in `web/src/lib/build.ts` gives one arrow for more than 24 faces that go the same way.
+- The Unity steps were written without Unity. Unity's manual says that a name with `_LOD0`, `_LOD1` and so on makes a LOD Group (`importing-lod-meshes`) and that a convex Mesh Collider has 255 triangles at most (`class-MeshCollider`).
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

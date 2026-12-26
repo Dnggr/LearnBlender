@@ -46,18 +46,27 @@ class _File:
                     "turn": settings.get("Lcl Rotation", [0.0] * 3),
                     "scale": settings.get("Lcl Scaling", [1.0] * 3),
                     "size": None,
+                    "triangles": None,
                 }
         shapes = {thing.props[0]: thing for thing in things if thing.id == b"Geometry"}
         for link in parts[b"Connections"].elems:
             child, parent = link.props[1:3]
             if child in shapes and names.get(parent) in self.objects:
-                self.objects[names[parent]]["size"] = self._size(shapes[child], self.objects[names[parent]]["scale"])
+                thing = self.objects[names[parent]]
+                thing["size"] = self._size(shapes[child], thing["scale"])
+                thing["triangles"] = _triangles(shapes[child])
         self.clips = {_name(thing): _settings(thing).get("LocalStop", [0])[0] / SECOND for thing in things if thing.id == b"AnimationStack"}
 
     def _size(self, shape, scale) -> list[float]:
         """The lengths of the box round a mesh along its own axes."""
         points = next(part.props[0] for part in shape.elems if part.id == b"Vertices")
         return [(max(points[axis::3]) - min(points[axis::3])) * abs(scale[axis]) * self.unit / 100 for axis in range(3)]
+
+
+def _triangles(shape) -> int:
+    """How many triangles the faces of a mesh make. The last corner of each face is written as a number below 0."""
+    corners = next(part.props[0] for part in shape.elems if part.id == b"PolygonVertexIndex")
+    return len(corners) - 2 * sum(corner < 0 for corner in corners)
 
 
 def _name(thing) -> str:
@@ -288,11 +297,39 @@ def looks_front(context, name: str, material: str) -> Result:
     return False, f'The faces with "{material}" look {nearest}, seen with Numpad 1'
 
 
+def fbx_levels(context, file: str, names: list[str]) -> Result:
+    """In the file each of these has as many triangles as it has now, and they are as far from each other as now."""
+    found, problem = _file(context, file)
+    if problem:
+        return problem
+    missing = [name for name in names if name not in found.objects or found.objects[name]["triangles"] is None]
+    if missing:
+        return False, f'"{missing[0]}" is not in "{file}"'
+    for name in names:
+        with rules._open_shown(context, name) as (_obj, bm, failure):
+            if failure:
+                return failure
+            now = rules._triangles(bm)
+        there = found.objects[name]["triangles"]
+        if there != now:
+            return False, f'"{name}" has {there} triangles in "{file}", and {now} now. Export it again with Apply Modifiers on'
+    first, *others = names
+    objects = context.scene.objects
+    for name in others:
+        # Lengths, because the axes in the file are others.
+        there = (Vector(found.objects[name]["place"]) - Vector(found.objects[first]["place"])).length * found.unit / 100
+        now = (objects[name].matrix_world.translation - objects[first].matrix_world.translation).length
+        if abs(there - now) > 0.001:
+            return False, f'"{name}" is {_plain(there)} m away from "{first}" in "{file}", and {_plain(now)} m now. Export it again'
+    return OK
+
+
 FBX_RULES = {
     "fbx_holds": fbx_holds,
     "fbx_scale": fbx_scale,
     "fbx_straight": fbx_straight,
     "fbx_same_size": fbx_same_size,
+    "fbx_levels": fbx_levels,
     "fbx_bones": fbx_bones,
     "fbx_clips": fbx_clips,
     "pivot_below": pivot_below,

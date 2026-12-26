@@ -4185,6 +4185,9 @@ def _open_shown(context, name: str):
         with _open_mesh(context, name) as opened:
             yield opened
         return
+    if obj.data.is_editmode and any(modifier.type == "DECIMATE" and modifier.show_viewport for modifier in obj.modifiers):
+        yield None, None, (False, f'"{name}" is in Edit Mode, and Decimate does nothing there. Press Tab over the viewport')
+        return
     shown = obj.evaluated_get(context.evaluated_depsgraph_get())
     problem = _no_modifiers_now(context, shown)
     if problem:
@@ -6478,12 +6481,16 @@ def _rings(inside: set) -> int:
     return rings
 
 
+def _triangles(bm) -> int:
+    return sum(len(face.verts) - 2 for face in bm.faces)
+
+
 def triangles_at_most(context, name: str, count: int) -> Result:
     """A graphics card draws triangles, so a budget counts them: a face with 4 corners is two. Modifiers count too."""
     with _open_shown(context, name) as (_obj, bm, failure):
         if failure:
             return failure
-        found = sum(len(face.verts) - 2 for face in bm.faces)
+        found = _triangles(bm)
     if found <= count:
         return OK
     return False, f"It has {found} triangles, needs at most {count}"

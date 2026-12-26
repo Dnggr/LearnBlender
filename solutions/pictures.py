@@ -86,3 +86,26 @@ def crate_side() -> np.ndarray:
             far = np.hypot(x - at_x, y - at_y)
             picture = np.where((far < 7)[:, :, None], np.array([70.0, 70, 74]) + 60 * (far < 3)[:, :, None], picture)
     return _bytes(picture)
+
+
+# The colors of the palette, 4 by 4 squares, as you see them: the top row first, each from left to right.
+PALETTE = (
+    (("light stone", "#B7B3A7"), ("stone", "#8C8A84"), ("dark stone", "#5F5E5B"), ("sand", "#B49A6C")),
+    (("dry moss", "#93A05C"), ("moss", "#5E7345"), ("brick", "#9A5238"), ("bone", "#DDD3B8")),
+    (("light wood", "#A8763F"), ("wood", "#7A5230"), ("dark wood", "#4B3220"), ("gold", "#C9973A")),
+    (("iron", "#3C3F45"), ("steel", "#838A91"), ("red cloth", "#8E2A2A"), ("water", "#2F5673")),
+)
+PALETTE_SIZE = 512
+
+
+def palette() -> np.ndarray:
+    """One picture with all colors of a kit, in large squares of one color each."""
+    side = PALETTE_SIZE // len(PALETTE)
+    rows = [[[int(code[start : start + 2], 16) for start in (1, 3, 5)] for _name, code in row] for row in PALETTE[::-1]]
+    return np.array(rows, dtype=np.uint8).repeat(side, axis=0).repeat(side, axis=1)
+
+
+def palette_place(name: str) -> tuple:
+    """The U and V of the middle of a color's square."""
+    count = len(PALETTE)
+    return next(((column + 0.5) / count, 1 - (row + 0.5) / count) for row, line in enumerate(PALETTE) for column, (color, _code) in enumerate(line) if color == name)
