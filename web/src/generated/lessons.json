@@ -57350,7 +57350,7 @@
       },
       {
         "id": "s8",
-        "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
+        "text": "Do you want more turns? After a full turn the coin stands as before, so you can't see how many it made. Only the numbers say it. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "low",
@@ -57427,7 +57427,7 @@
       },
       {
         "id": "s9",
-        "text": "Click the middle of that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
+        "text": "Click the middle of that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. Press it again to stop. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
         "key": "I",
         "menu": "Object > Animation > Insert Keyframe",
         "model": "low",
@@ -58066,8 +58066,8 @@
     "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge.\n- Frame 1: it begins on one side.\n- Frame 49: it is on the other side, at least 2 m further.\n- Frame 97: it is again as in frame 1.\n- It slows down softly on both sides.\n- In the same 96 frames it makes at least 2 full turns, always with the same speed.\n- End is set so that the loop has no double picture.\nTeeth and rail are only for the look.",
     "mistakes": [
       {
-        "problem": "You type R and 360, and the object does not turn.",
-        "fix": "After a full turn it stands as before, so Blender saves no change. Open the Item tab in the sidebar and type 360 or more in the Rotation field. Then press I."
+        "problem": "You turn the object all the way round, and it does not spin.",
+        "fix": "Look at Rotation in the Item tab of the sidebar. It must say 360 or more. If it says 0, Blender did not count the turn: type the number there. Then press I."
       },
       {
         "problem": "You don't find Z Location in the list.",
@@ -58138,7 +58138,8 @@
           97
         ],
         "turns": 2,
-        "hint": "Type the turn in the Item tab: 0 at frame 1, and 720 at frame 97. Delete rotation keyframes between them. Then select both in the Graph Editor, press T and choose Linear."
+        "wheel": true,
+        "hint": "Turn it around the axis that goes through its flat sides, as a wheel turns. Type the turn in the Item tab: 0 at frame 1, and 720 at frame 97. Delete rotation keyframes between them. Then select both in the Graph Editor, press T and choose Linear."
       },
       {
         "rule": "loops",
@@ -59803,7 +59804,7 @@
         ],
         "first": 1,
         "last": 61,
-        "hint": "Copy the keyframes of Foot IK.L and Foot IK.R from frame 1 to frame 31: select both, click the diamond at 1, press Shift + D and type 30. Delete the old ones first."
+        "hint": "Select Foot IK.L and Foot IK.R. Click the diamond at frame 1, press Shift + D over the Timeline, type 30 and press Enter. The copy replaces the wrong keyframe at 31."
       },
       {
         "rule": "own_time",
@@ -61017,7 +61018,7 @@
       },
       {
         "id": "s3",
-        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it. Drag the line above the Timeline up, until you see the diamond.",
+        "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then I. In the panel Animation, click the name RigAction, type Attack and press Enter. Click the shield beside it. Drag the line above the Timeline up, until you see the diamond. The blue line hides the middle of it.",
         "key": "Ctrl + Tab, A, I",
         "menu": "Pose > Animation > Insert Keyframe",
         "model": "guard",
@@ -61542,7 +61543,7 @@
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file.\n- Frame 1: the first pose of your Idle.\n- Frame 13: the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1.\n- Frame 16: it hits. The arm turns by at least 40 degrees between 13 and 16.\n- Frame 19: it goes on. The hips go at least 10 cm with the blow.\n- Frame 19 to 27: the body holds.\n- Frame 41: the first pose of your Idle again.\n- At each of these six frames, all bones have keyframes.\n- The clip is named Attack and has Fake User on.\n- Start is 1 and End is 41.\nFrom which side the blow comes is your choice.\nKeep the file for the project.",
+    "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file.\n- Frame 1: the first pose of your Idle.\n- Frame 13: the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1.\n- Frame 16: it hits. Between 13 and 16, the arm turns by at least 40 degrees and the hips go at least 10 cm.\n- Frame 19: the blow goes on, past the enemy.\n- Frame 19 to 27: the body holds.\n- Frame 41: the first pose of your Idle again.\n- At each of these six frames, all bones have keyframes.\n- The clip is named Attack and has Fake User on.\n- Start is 1 and End is 41.\nFrom which side the blow comes is your choice.\nKeep the file for the project.",
     "mistakes": [
       {
         "problem": "You click a bone, and another one is selected.",
@@ -62086,7 +62087,7 @@
       },
       {
         "id": "s7",
-        "text": "Drag the line above the Timeline up, until you see the diamond. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
+        "text": "Drag the line above the Timeline up, until you see the diamond. The blue line hides the middle of it. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
         "key": "Shift + D",
         "model": "guard",
         "mode": "pose",
@@ -62150,7 +62151,40 @@
       },
       {
         "id": "s9",
-        "text": "The arms fly to the outside. Press Numpad 1 for the front.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.\n- Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nPress A, then I.",
+        "text": "The arms fly to the outside. Press Numpad 1 for the front.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.",
+        "key": "R, Y",
+        "menu": "Pose > Transform > Rotate",
+        "model": "hit_arm",
+        "mode": "pose",
+        "select": [
+          "hand_r"
+        ],
+        "view": "front",
+        "timeline": {
+          "frame": 4,
+          "start": 1,
+          "end": 16,
+          "keys": [
+            1,
+            16
+          ],
+          "selected": [
+            16
+          ],
+          "holds": [
+            [
+              1,
+              16
+            ]
+          ],
+          "point": [
+            "playhead"
+          ]
+        }
+      },
+      {
+        "id": "s9b",
+        "text": "Now the other arm. Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nThe pose is done. Press A, then I.",
         "key": "R, Y",
         "menu": "Pose > Transform > Rotate",
         "model": "hit",
@@ -62314,6 +62348,7 @@
         ],
         "models": [
           "hit_body",
+          "hit_arm",
           "hit"
         ],
         "faces": [
@@ -62335,6 +62370,7 @@
         "models": [
           "guard",
           "hit_body",
+          "hit_arm",
           "hit"
         ],
         "faces": [
@@ -62508,8 +62544,8 @@
     ],
     "cards": [
       {
-        "q": "What does the shield beside the name of an action do?",
-        "a": "It gives the action Fake User, so Blender saves it even when nothing plays it"
+        "q": "Why do Attack and Hit begin and end in the first pose of the Idle?",
+        "a": "So that nothing jumps when the game goes from one clip to another"
       },
       {
         "q": "How do you get rid of an action?",
@@ -63369,7 +63405,7 @@
       },
       {
         "id": "s13",
-        "text": "Your brazier from the last lesson still has the old numbers. Make it clean too:\n- Open its file in Blender and export it again with Unity Prop, under the same name.\n- Copy the new file over the old one in the folder Assets.\n- In Unity, delete the brazier in the Hierarchy window and drag the new one in.",
+        "text": "Your brazier from the last lesson still has the old numbers. Make it clean too:\n- Open its file in Blender and export it again with Unity Prop, under the same name.\n- Copy the new file over the old one in Assets.\n- In Unity, delete the brazier in the Hierarchy window and drag the new one in.",
         "model": "unity",
         "mode": "unity"
       }
@@ -63484,7 +63520,7 @@
     ],
     "exerciseModel": "own",
     "exerciseFromNothing": true,
-    "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file.\n- It is one object with the name Signpost: a post with a board, standing on the floor.\n- It is 1.5 to 2.5 meters high and at most 1.5 meters wide.\n- Its scale is applied.\n- The side of the board with the writing has a material with the name Front, and it looks to the front.\n- It is exported as signpost.fbx beside your .blend, with FBX All and Apply Transform.\nPress Check my work, and then look at it in Unity.",
+    "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file.\n- It is one object with the name Signpost: a post with a board, standing on the floor.\n- It is 1.5 to 2.5 meters high and at most 1.5 meters wide.\n- Its scale is applied.\n- The side of the board with the writing has a material with the name Front, and it looks to the front.\n- Only it is exported, as signpost.fbx beside your .blend, with FBX All and Apply Transform.\nPress Check my work, and then look at it in Unity.",
     "mistakes": [
       {
         "problem": "Scale is still 100 in Unity.",
@@ -63554,11 +63590,21 @@
         "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder, type signpost.fbx and click Export FBX."
       },
       {
+        "rule": "fbx_holds",
+        "label": "The file holds the signpost and nothing else",
+        "file": "signpost.fbx",
+        "objects": [
+          "Signpost"
+        ],
+        "hint": "Click the signpost, so that only it is selected. Export again, and tick Selected Objects on the right side of the window."
+      },
+      {
         "rule": "fbx_same_size",
         "label": "The file is up to date",
         "file": "signpost.fbx",
         "name": "Signpost",
-        "hint": "The size in the file is another one. In the export window, Scale must be 1. If you changed the signpost after the export, export it again."
+        "material": "Front",
+        "hint": "The file has another size or another front than your signpost now. In the export window, Scale must be 1 and Apply Modifiers must be on. If you changed or turned the signpost after the export, export it again."
       },
       {
         "rule": "fbx_scale",

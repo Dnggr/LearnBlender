@@ -159,7 +159,7 @@
     },
     {
       "id": "s8",
-      "text": "Do you want more turns? R can't make them, because after a full turn the coin stands as before. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
+      "text": "Do you want more turns? After a full turn the coin stands as before, so you can't see how many it made. Only the numbers say it. Drag the playhead to frame 49. Open the Item tab in the sidebar of the viewport. N over the viewport opens and closes this sidebar. Under Rotation, Z is 360. That is one full turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "low",
@@ -186,7 +186,7 @@
     },
     {
       "id": "s9",
-      "text": "Click the middle of that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
+      "text": "Click the middle of that number, type 720 and press Enter. Hold the mouse over the viewport and press I. Press Space: the coin makes two turns now. Press it again to stop. You need this in the exercise. For this coin one turn is enough, so press Ctrl + Z until Z is 360 again.",
       "key": "I",
       "menu": "Object > Animation > Insert Keyframe",
       "model": "low",
@@ -429,8 +429,8 @@
   "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge.\n- Frame 1: it begins on one side.\n- Frame 49: it is on the other side, at least 2 m further.\n- Frame 97: it is again as in frame 1.\n- It slows down softly on both sides.\n- In the same 96 frames it makes at least 2 full turns, always with the same speed.\n- End is set so that the loop has no double picture.\nTeeth and rail are only for the look.",
   "mistakes": [
     {
-      "problem": "You type R and 360, and the object does not turn.",
-      "fix": "After a full turn it stands as before, so Blender saves no change. Open the Item tab in the sidebar and type 360 or more in the Rotation field. Then press I."
+      "problem": "You turn the object all the way round, and it does not spin.",
+      "fix": "Look at Rotation in the Item tab of the sidebar. It must say 360 or more. If it says 0, Blender did not count the turn: type the number there. Then press I."
     },
     {
       "problem": "You don't find Z Location in the list.",
@@ -485,7 +485,8 @@
       "object": "Saw",
       "frames": [1, 97],
       "turns": 2,
-      "hint": "Type the turn in the Item tab: 0 at frame 1, and 720 at frame 97. Delete rotation keyframes between them. Then select both in the Graph Editor, press T and choose Linear."
+      "wheel": true,
+      "hint": "Turn it around the axis that goes through its flat sides, as a wheel turns. Type the turn in the Item tab: 0 at frame 1, and 720 at frame 97. Delete rotation keyframes between them. Then select both in the Graph Editor, press T and choose Linear."
     },
     {
       "rule": "loops",

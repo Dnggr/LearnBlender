@@ -145,7 +145,7 @@
     },
     {
       "id": "s7",
-      "text": "Drag the line above the Timeline up, until you see the diamond. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
+      "text": "Drag the line above the Timeline up, until you see the diamond. The blue line hides the middle of it. Click the diamond at frame 1. Hold the mouse over the Timeline and press Shift + D. Type 15 and press Enter. The copy is at frame 16.",
       "key": "Shift + D",
       "model": "guard",
       "mode": "pose",
@@ -165,7 +165,18 @@
     },
     {
       "id": "s9",
-      "text": "The arms fly to the outside. Press Numpad 1 for the front.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.\n- Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nPress A, then I.",
+      "text": "The arms fly to the outside. Press Numpad 1 for the front.\n- Click Upper Arm.R. Press R, Y, -15 and Enter.\n- Click Lower Arm.R. Press R, Z, 30 and Enter, then R, Y, -25 and Enter.\n- Click Hand.R. Press R, X, 35 and Enter, then R, Z, -30 and Enter.",
+      "key": "R, Y",
+      "menu": "Pose > Transform > Rotate",
+      "model": "hit_arm",
+      "mode": "pose",
+      "select": ["hand_r"],
+      "view": "front",
+      "timeline": { "frame": 4, "start": 1, "end": 16, "keys": [1, 16], "selected": [16], "holds": [[1, 16]], "point": ["playhead"] }
+    },
+    {
+      "id": "s9b",
+      "text": "Now the other arm. Click Lower Arm.L. Press R, Y, 25 and Enter, then R, X, 35 and Enter.\nThe pose is done. Press A, then I.",
       "key": "R, Y",
       "menu": "Pose > Transform > Rotate",
       "model": "hit",
@@ -249,7 +260,7 @@
       "id": "chest",
       "label": "Chest",
       "at": [0.1722, 0.0188, 1.2517],
-      "models": ["hit_body", "hit"],
+      "models": ["hit_body", "hit_arm", "hit"],
       "faces": [
         "shirt"
       ],
@@ -266,7 +277,7 @@
         -0.4686,
         0.097
       ],
-      "models": ["guard", "hit_body", "hit"],
+      "models": ["guard", "hit_body", "hit_arm", "hit"],
       "faces": [
         "leather"
       ],
@@ -438,8 +449,8 @@
   ],
   "cards": [
     {
-      "q": "What does the shield beside the name of an action do?",
-      "a": "It gives the action Fake User, so Blender saves it even when nothing plays it"
+      "q": "Why do Attack and Hit begin and end in the first pose of the Idle?",
+      "a": "So that nothing jumps when the game goes from one clip to another"
     },
     {
       "q": "How do you get rid of an action?",
