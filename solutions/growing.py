@@ -222,16 +222,16 @@ class Grown:
         bpy.ops.transform.rotate(value=math.radians(degrees), orient_axis=axis)
         self._follow()
 
-    def mark(self, name: str):
+    def mark(self, name: str, where=lambda at: True):
         """Names what is selected now, for a step that shows exactly that selected. `finish` leaves it in `ends`.
 
         Do this after the last tool on the part. At each earlier stage the same faces, or points, are the ones that
-        are selected then, because later points lie on the ones they grow from.
+        are selected then, because later points lie on the ones they grow from. `where` takes only some of the faces.
         """
         bm = self.edit()
         layer = bm.verts.layers.int["number"]
         if bpy.context.tool_settings.mesh_select_mode[2]:
-            self.marks[name] = {frozenset(vert[layer] for vert in face.verts) for face in bm.faces if face.select}
+            self.marks[name] = {frozenset(vert[layer] for vert in face.verts) for face in bm.faces if face.select and where(face.calc_center_median())}
         else:
             self.points[name] = sorted(vert[layer] for vert in bm.verts if vert.select)
 
