@@ -696,3 +696,4 @@ Tested:
 - Lesson 9-05 teaches Geometry Nodes: stones scattered over sand, then grass in a yard. The site draws the Geometry Node Editor.
 - 14 lessons of levels 1 and 2 were played a second time with their corrected texts. All exercises pass. Small changes: a view that hides the door, a barrel that starts inside the crates, a file name used twice, the sidebar that closes with a new file, and US spelling. The check for the panels in 2-04 let 0.05 m pass as 0.06 m; it no longer does.
 - The Blearn tab now says under the button Show me what was selected, not only the thin bar at the bottom.
+- Lesson 9-03 teaches curves: an iron bracket for a torch, then a rope between two hooks. Lesson 9-04 teaches proportional editing: a hill and a ridge, then the ground of the arena.

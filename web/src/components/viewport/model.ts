@@ -348,6 +348,10 @@ export function createModel(pixelRatio: number, bones = false) {
     faces.material.uniforms.blend.value = coat?.blend ?? 0;
     faces.material.uniforms.mark.value = marksParts(build) && (look.highlight ?? to.highlight) ? 1 : 0;
 
+    // Blender draws the points and handles of a curve over everything. In Edit Mode only the edited object has lines.
+    const inFront = build.cageInFront === true && ends.every((style) => style.mode === "edit" && cageFaces(build!, style.model).size > 0);
+    for (const { material } of [edges, leavingEdges, arrivingEdges, pickedEdges, points]) material.depthTest = !inFront;
+
     const lines = edgeLines(skin.sides, plainFrom, plainTo);
     setLines(edges, endPoints(lines.steady, positions));
     setLines(leavingEdges, endPoints(lines.leaving, positions));

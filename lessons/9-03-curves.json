@@ -1,0 +1,649 @@
+{
+  "id": "9-03-curves",
+  "level": 9,
+  "order": 3,
+  "title": "Curves: a bent bracket and a rope",
+  "manual": "https://docs.blender.org/manual/en/5.2/modeling/curves/index.html",
+  "why": "A curve is a line that you bend with a few points. Blender then makes a bar, a pipe or a rope from it. In a game, brackets, cables, chains, railings and roads begin this way, because moving three points is faster than moving a hundred.",
+  "goal": {
+    "model": "mesh",
+    "caption": "An iron bracket that holds a torch. Three points bend all of it."
+  },
+  "starter": "starter.blend",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Start a new file. Click the gray cube and press Delete. The picture here already shows what you load in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Press N over the viewport, open the tab Blearn, pick this lesson and press Load starter file. You get a piece of wall with an iron plate, and a torch that hangs in the air. It needs a bracket. The two posts are for Your turn. The next pictures leave them out.",
+      "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object",
+      "select": ["wall", "torch", "posts", "left_hook", "right_hook"]
+    },
+    {
+      "id": "s3",
+      "text": "Hold the mouse over the viewport and press Shift + A. Choose Curve > Bézier. A thin orange line lies on the floor. The wall and a post hide most of it. It is no mesh: it has no faces, and a game would not show it.",
+      "key": "Shift + A",
+      "menu": "Add > Curve > Bézier",
+      "model": "added",
+      "mode": "object",
+      "select": ["bracket"],
+      "active": "bracket"
+    },
+    {
+      "id": "s4",
+      "text": "Find the panel Add Bézier at the lower left of the viewport. Click its small arrow if it is closed. Click the middle of a number, type the new one and press Enter:\n- Radius: 0.1\n- Location: X 0.1 and Z 1.3\n- Rotation: X 90\nThe line is a small bow now. It starts at the iron plate.",
+      "model": "placed",
+      "mode": "object",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "select": ["bracket"],
+      "active": "bracket"
+    },
+    {
+      "id": "s5",
+      "text": "Keep the mouse over the viewport. Press Numpad 1 to look from the front, Tab for Edit Mode, then the period key on the numpad. No numpad? Choose View > Viewpoint > Front and View > Frame Selected. Roll the wheel one notch toward you.",
+      "key": "Numpad 1, Tab, Numpad .",
+      "menu": "View > Frame Selected",
+      "model": "opened",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["all_points"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s6",
+      "text": "Click an empty place. Now only two dots are left on the line. These are its points: the line goes through both. The orange dot between them is only the origin of the object. The straight lines from before were the handles. They show again when you select a point.",
+      "key": "Left Click",
+      "model": "placed",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": [],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s7",
+      "text": "Click the right point. Its two handles show. Press G, then Z, type -0.1 and press Enter. The point goes down and takes its handles along. The line follows in a soft curve.",
+      "key": "G",
+      "menu": "Curve > Transform > Move",
+      "model": "down",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["point_2"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s8",
+      "text": "Click the left point, on the plate. One handle goes up to the right. Click the dot at the end of that handle. Press G, then Z, type -0.05 and press Enter. The handle lies flat now, and the line leaves the wall straight. A handle says in which direction the line goes.",
+      "key": "G",
+      "model": "level",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["handle_1"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s9",
+      "text": "The end of the handle is still selected. Press G, then X, type 0.05 and press Enter. The handle is longer, and the line stays flat for longer before it turns down. So the length of a handle says how strongly it pulls.",
+      "key": "G",
+      "model": "long",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["handle_1"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s10",
+      "text": "Click the lower point. Press E to extrude, as in lesson 2-03. Press X, type 0.1 and press Enter. The line goes on to a third point, exactly under the torch.",
+      "key": "E",
+      "menu": "Control Points > Extrude Curve and Move",
+      "model": "grown",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["point_3"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s11",
+      "text": "The new point is selected. Press G, then Z, type 0.1 and press Enter. It touches the torch, but the line comes in from the side. Its handles still lie flat, like those of the point it came from.",
+      "key": "G",
+      "model": "up",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["point_3"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s12",
+      "text": "A point can turn its handles. Press R, type 90 and press Enter: the handles stand upright. Then press S, type 0.5 and press Enter: they are half as long. The line comes to the torch from below now.",
+      "key": "R, S",
+      "model": "short",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["point_3"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s13",
+      "text": "Click the point in the middle, at the bottom of the curve. Press V. This menu has the kinds of handles. Choose Vector. Each handle now looks straight at the next point, and the line has a sharp corner. Use this for iron that is folded, not bent.",
+      "key": "V",
+      "menu": "Control Points > Set Handle Type",
+      "model": "corner",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["point_2"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s14",
+      "text": "We want a bend. Press V again and choose Automatic. Blender now works out both handles for the softest way through the point. When you are not sure, take this one.",
+      "key": "V",
+      "menu": "Control Points > Set Handle Type",
+      "model": "auto",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["point_2"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front"
+    },
+    {
+      "id": "s15",
+      "text": "Press Tab for Object Mode. In the Properties editor click the tab Data, the green curve. In the panel Shape, click the middle of the first number. It is Resolution Preview U, and Blender cuts off its name. Type 6 and press Enter. Each stretch between two points now has 6 straight pieces and not 12.",
+      "key": "Tab",
+      "model": "line",
+      "mode": "object",
+      "select": ["bracket"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front",
+      "panel": {
+        "tab": "Data",
+        "kind": "curve",
+        "point": true,
+        "rows": [
+          { "header": "Shape" },
+          { "more": true },
+          { "label": "Resolution Preview U", "number": "6", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "text": "In the same tab, click Geometry to open it and scroll down. Under Bevel, set these:\n- Depth: 0.01\n- Resolution: 1\n- Fill Caps: click its box\nThe line is a bar now. Depth is half of its thickness, so it is 2 cm thick. Fill Caps closes its two ends.",
+      "model": "thick",
+      "mode": "object",
+      "select": ["bracket"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "view": "front",
+      "panel": {
+        "tab": "Data",
+        "kind": "curve",
+        "rows": [
+          { "header": "Geometry", "point": "arrow" },
+          { "more": true },
+          { "header": "Bevel", "inside": true },
+          { "more": true },
+          { "label": "Depth", "number": "0.01 m", "point": true },
+          { "label": "Resolution", "number": "1", "point": true },
+          { "tick": true, "name": "Fill Caps", "point": true },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s17",
+      "text": "Turn the view and look at your bar. It has 6 sides and 152 triangles. With the numbers that Blender gives you, 12 and 4, it would have 596. Nobody sees the difference on so thin a bar, but a game with fifty brackets feels it. Blender shades the bar smooth. The page shows each side.",
+      "model": "thick",
+      "mode": "object",
+      "select": ["bracket"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"]
+    },
+    {
+      "id": "s18",
+      "text": "Click the tab Material, the small ball. Click the button with the ball and the arrow, left of New, and choose Iron. That material came with the starter file. The list can take a moment to open.",
+      "model": "iron",
+      "mode": "object",
+      "select": ["bracket"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"],
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "rows": [
+          { "slots": [{"name": "Iron", "color": "#3C3F45"}], "chosen": 0 },
+          { "material": "Iron", "users": 5, "point": "name" },
+          { "more": true }
+        ]
+      }
+    },
+    {
+      "id": "s19",
+      "text": "You can still bend everything with three points. So save your file now, and keep it. Then turn the curve into a mesh, which Unity can use: choose Object > Convert > Mesh. It looks the same.",
+      "menu": "Object > Convert > Mesh",
+      "model": "mesh",
+      "mode": "object",
+      "select": ["bracket"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"]
+    },
+    {
+      "id": "s20",
+      "text": "Press Tab and look: ordinary points, edges and faces, all where the bar had them. The points and handles of the curve are gone. That is why converting comes last.",
+      "key": "Tab",
+      "model": "mesh",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": [],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"]
+    },
+    {
+      "id": "s21",
+      "text": "Press Tab for Object Mode. With the mouse over the viewport, press F2, type Bracket and press Enter. The torch has its bracket. In Your turn you make something soft with the same tool.",
+      "key": "Tab, F2",
+      "menu": "Edit > Rename Active Item",
+      "model": "mesh",
+      "mode": "object",
+      "select": ["bracket"],
+      "active": "bracket",
+      "closeup": ["plate", "torch_iron", "tube"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "wall",
+      "label": "Wall",
+      "at": [-0.15, -0.5, 1.0],
+      "models": ["start", "added"],
+      "faces": ["stone", "plate"],
+      "how": "A small piece of the arena. The bracket starts at its iron plate.",
+      "step": "s2"
+    },
+    {
+      "id": "posts",
+      "label": "Posts",
+      "at": [1.3, -0.1, 1.0],
+      "also": [[4.7, -0.1, 1.0]],
+      "models": ["start", "added"],
+      "faces": ["posts", "left_hook", "right_hook"],
+      "how": "The rope of Your turn hangs between their hooks, 1.6 m above the floor.",
+      "step": "s2"
+    },
+    {
+      "id": "line",
+      "label": "New curve",
+      "at": [0.5, 0.043, 0.0],
+      "models": ["added"],
+      "key": "Shift + A",
+      "menu": "Add > Curve > Bézier",
+      "how": "Blender puts it where the 3D cursor is, 2 m long and flat on the floor. Radius is half of that length.",
+      "step": "s3"
+    },
+    {
+      "id": "plate",
+      "label": "Iron plate",
+      "at": [0, -0.05, 1.15],
+      "models": [
+        "placed",
+        "opened",
+        "down",
+        "level",
+        "long",
+        "grown",
+        "up",
+        "short",
+        "corner",
+        "auto",
+        "line",
+        "thick",
+        "iron",
+        "mesh"
+      ],
+      "faces": ["plate"],
+      "how": "The bracket is fixed to this plate. The plate stands at X 0, so the first point of the curve is there too.",
+      "step": "s4"
+    },
+    {
+      "id": "first",
+      "label": "First point",
+      "at": [0, 0, 1.3],
+      "models": ["placed", "opened", "down", "grown", "up", "short", "corner", "auto", "line"],
+      "how": "A curve goes through its points. Between them you decide with the handles.",
+      "step": "s6"
+    },
+    {
+      "id": "middle",
+      "label": "Middle point",
+      "at": [0.2, 0, 1.2],
+      "models": ["down", "level", "long", "grown", "up", "short", "auto"],
+      "from": "s4",
+      "make": [
+        {
+          "text": "Press Tab for Edit Mode, then click an empty place.",
+          "keys": ["Tab"],
+          "model": "placed",
+          "select": [],
+          "closeup": ["plate", "torch_iron", "tube"],
+          "mode": "edit",
+          "selectMode": "vertex",
+          "view": "front",
+          "active": "bracket"
+        },
+        {
+          "text": "Click the right point, press G, then Z, type -0.1 and press Enter.",
+          "keys": ["G", "Z", "-0.1", "Enter"],
+          "model": "down",
+          "select": ["point_2"],
+          "main": true
+        }
+      ],
+      "key": "G",
+      "how": "When a point moves, only the stretches beside it change. Everything else stays.",
+      "step": "s7"
+    },
+    {
+      "id": "handle",
+      "label": "Handle",
+      "at": [0.045, 0, 1.3],
+      "models": ["level", "long"],
+      "from": "s4",
+      "make": [
+        {
+          "text": "Press Tab for Edit Mode, then click an empty place.",
+          "keys": ["Tab"],
+          "model": "placed",
+          "select": [],
+          "closeup": ["plate", "torch_iron", "tube"],
+          "mode": "edit",
+          "selectMode": "vertex",
+          "view": "front",
+          "active": "bracket"
+        },
+        {
+          "text": "Click the left point, then the end of its right handle. Press G, Z, -0.05 and Enter.",
+          "keys": ["G", "Z", "-0.05", "Enter"],
+          "model": "level",
+          "select": ["handle_1"]
+        },
+        {
+          "text": "Press G, X, 0.05 and Enter. The handle is longer and pulls more.",
+          "keys": ["G", "X", "0.05", "Enter"],
+          "model": "long",
+          "main": true
+        }
+      ],
+      "key": "G",
+      "how": "The two handles of a point lie on one straight line, so the curve has no corner there. Blender calls this kind Aligned.",
+      "step": "s8"
+    },
+    {
+      "id": "third",
+      "label": "Third point",
+      "at": [0.3, 0, 1.2],
+      "models": ["grown"],
+      "key": "E",
+      "from": "s4",
+      "make": [
+        {
+          "text": "Bend the first stretch.",
+          "model": "long",
+          "select": ["handle_1"],
+          "closeup": ["plate", "torch_iron", "tube"],
+          "mode": "edit",
+          "selectMode": "vertex",
+          "view": "front",
+          "active": "bracket"
+        },
+        {
+          "text": "Click the lower point. Press E, X, 0.1 and Enter.",
+          "keys": ["E", "X", "0.1", "Enter"],
+          "model": "grown",
+          "select": ["point_3"],
+          "main": true
+        }
+      ],
+      "how": "E makes a new point and joins it to the end of the curve. Then you move it, as after every extrude.",
+      "step": "s10"
+    },
+    {
+      "id": "end",
+      "label": "End point",
+      "at": [0.3, 0, 1.3],
+      "models": ["up", "short", "corner", "auto", "line"],
+      "key": "R, S",
+      "from": "s4",
+      "make": [
+        {
+          "text": "Extrude the third point and move it up to the torch.",
+          "model": "up",
+          "select": ["point_3"],
+          "closeup": ["plate", "torch_iron", "tube"],
+          "mode": "edit",
+          "selectMode": "vertex",
+          "view": "front",
+          "active": "bracket"
+        },
+        {
+          "text": "Press R, 90, Enter. Then S, 0.5, Enter.",
+          "keys": ["R", "90", "Enter"],
+          "model": "short",
+          "main": true
+        }
+      ],
+      "how": "R turns the handles of the selected point, and S makes them longer or shorter. The point itself stays.",
+      "step": "s12"
+    },
+    {
+      "id": "corner",
+      "label": "Corner",
+      "at": [0.2, 0, 1.2],
+      "models": ["corner"],
+      "key": "V",
+      "menu": "Control Points > Set Handle Type",
+      "from": "s4",
+      "make": [
+        {
+          "text": "Make the three points of the curve.",
+          "model": "short",
+          "select": ["point_3"],
+          "closeup": ["plate", "torch_iron", "tube"],
+          "mode": "edit",
+          "selectMode": "vertex",
+          "view": "front",
+          "active": "bracket"
+        },
+        {
+          "text": "Click the middle point, press V and choose Vector.",
+          "keys": ["V"],
+          "model": "corner",
+          "select": ["point_2"],
+          "main": true
+        }
+      ],
+      "how": "With Vector the line runs straight to the next point. When both ends of a stretch are Vector, it is a straight line.",
+      "step": "s13"
+    },
+    {
+      "id": "bar",
+      "label": "Bar",
+      "at": [0.2, -0.0087, 1.2],
+      "also": [[0.1, -0.0087, 1.254], [0.27, -0.0087, 1.243]],
+      "models": ["thick", "iron", "mesh"],
+      "faces": ["tube"],
+      "menu": "Data > Geometry > Bevel",
+      "from": "s15",
+      "make": [
+        {
+          "text": "In the tab Data, open Geometry. Under Bevel set Depth to 0.01 and Resolution to 1.",
+          "model": "thick",
+          "view": "front",
+          "select": ["bracket"],
+          "active": "bracket",
+          "closeup": ["plate", "torch_iron", "tube"],
+          "main": true
+        },
+        { "text": "Choose the material Iron.", "model": "iron", "view": "above" }
+      ],
+      "how": "Bevel lays a ring round the line, again and again. Depth says how far the ring is from the line, and Resolution how many corners it has. 1 gives 6 corners.",
+      "step": "s16"
+    },
+    {
+      "id": "torch",
+      "label": "Torch",
+      "at": [0.3, -0.034, 1.37],
+      "models": [
+        "placed",
+        "opened",
+        "down",
+        "level",
+        "long",
+        "grown",
+        "up",
+        "short",
+        "corner",
+        "auto",
+        "line",
+        "thick",
+        "iron",
+        "mesh"
+      ],
+      "faces": ["torch_wood", "torch_iron", "torch_fire"],
+      "how": "It came with the starter file. Its lower end is at X 0.3 and Z 1.3, and the last point of the curve is exactly there.",
+      "step": "s11"
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The line is gone, or it lies flat on the floor.",
+      "fix": "The panel Add Bézier only works right after you added the curve. If you clicked somewhere else, delete the curve, add it again and type all numbers first."
+    },
+    {
+      "problem": "The whole curve moves, not one point.",
+      "fix": "All points are selected. Click an empty place first, then the one point. Look at the upper left of the viewport: it must say Edit Mode."
+    },
+    {
+      "problem": "You can't see the handles.",
+      "fix": "Blender shows only those of selected points. Click the point. If they still don't show, find the button with a square and four dots at the top right of the viewport. Click the small arrow beside it. Handles must be Selected."
+    },
+    {
+      "problem": "The bar is thin at one end, or twisted.",
+      "fix": "Alt + S in Edit Mode changes the thickness at a point, and Ctrl + T twists the bar there. Press A, then Alt + T to take the twist away. For the thickness, press Ctrl + Z until it is even."
+    },
+    {
+      "problem": "After Convert there is nothing to see in Edit Mode, or only a line.",
+      "fix": "The curve had no Depth yet, so the mesh has no faces. Press Ctrl + Z, set Depth, and convert again."
+    }
+  ],
+  "exerciseModel": "rope",
+  "exerciseContinues": true,
+  "exercise": "Hang a rope between the two posts that came with the starter file.\n- It is one object with the name Rope.\n- Each end touches the iron hook of a post.\n- It hangs in one soft curve. Its middle is at least 20 cm lower than its ends.\n- It is from 3 to 6 cm thick, and both ends are closed.\n- It has 200 triangles or fewer.\nIt can stay a curve, or you can turn it into a mesh. Both pass.",
+  "checks": [
+    {
+      "rule": "object_exists",
+      "label": "There is an object named Rope",
+      "name": "Rope",
+      "hint": "In Object Mode, click your rope, press F2, type Rope and press Enter."
+    },
+    {
+      "rule": "size_applied",
+      "label": "Its scale is 1",
+      "name": "Rope",
+      "hint": "In Object Mode, click the rope, press Ctrl + A and choose Scale."
+    },
+    {
+      "rule": "touches",
+      "label": "It touches both hooks",
+      "name": "Rope",
+      "names": ["Left Hook", "Right Hook"],
+      "hint": "Look from the front with Numpad 1. In Edit Mode, move the two end points onto the hooks with G. Look from the top with Numpad 7 too: it can hang in front of the hooks or behind them."
+    },
+    {
+      "rule": "hangs_down",
+      "label": "It hangs down in one soft curve",
+      "name": "Rope",
+      "sag": 0.2,
+      "hint": "In Edit Mode, take the ends of the two inner handles and move them down with G, Z. If the bend is sharp, select all with A, press V and choose Automatic."
+    },
+    {
+      "rule": "tube_thickness",
+      "label": "It is from 3 to 6 cm thick",
+      "name": "Rope",
+      "low": 0.03,
+      "high": 0.06,
+      "hint": "In the tab Data, open Geometry and set Depth under Bevel. Depth is half of the thickness, so 0.02 gives 4 cm."
+    },
+    {
+      "rule": "ends_closed",
+      "label": "Both ends are closed",
+      "name": "Rope",
+      "hint": "In the tab Data, open Geometry and tick Fill Caps under Bevel. In a mesh, use Mesh > Clean Up > Fill Holes."
+    },
+    {
+      "rule": "triangle_budget",
+      "label": "It has 200 triangles or fewer",
+      "name": "Rope",
+      "at_most": 200,
+      "hint": "In the tab Data, set Resolution Preview U to 8, and Resolution under Bevel to 1. In a mesh, press Ctrl + Z until it is a curve again."
+    }
+  ],
+  "hints": [
+    "Two points are enough, one at each hook. Nothing has to be in the middle: the handles pull the rope down.",
+    "The hooks are 3 m apart and 1.6 m high, and the middle between them is at X 3. In the panel Add Bézier, Radius is half of the length. For the rest, do steps 5 to 9 and 15 to 16 again with other numbers.",
+    "Add Bézier: Radius 1.5, Location X 3 and Z 1.6, Rotation X 90. In Edit Mode, take the right handle of the left point: G, Z, -1.5. Take the left handle of the right point: G, X, 0.75, then G, Z, -0.75. Tab. Resolution Preview U 8, Depth 0.02, Resolution 1, Fill Caps. Then F2, Rope."
+  ],
+  "cards": [
+    {
+      "q": "What does a handle of a curve do?",
+      "a": "Its direction says where the line goes at the point, its length how strongly it pulls"
+    },
+    {
+      "q": "How do you get a sharp corner in a curve?",
+      "a": "Select the point, press V and choose Vector"
+    },
+    {
+      "q": "Which key adds a point at the end of a curve?",
+      "a": "E, with the last point selected"
+    },
+    {
+      "q": "How does a curve get thickness?",
+      "a": "Tab Data > Geometry > Bevel > Depth. Depth is half of the thickness"
+    },
+    {
+      "q": "Which two numbers make a bar from a curve light?",
+      "a": "Resolution Preview U for its length, and Resolution under Bevel for its sides"
+    },
+    {
+      "q": "How does a curve become a mesh?",
+      "a": "Object > Convert > Mesh, as the last thing you do"
+    }
+  ]
+}

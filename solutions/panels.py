@@ -493,6 +493,7 @@ def _scripted(tab, open_panels, rows):
         material=obj.active_material if obj else None,
         material_slot=obj.material_slots[obj.active_material_index] if obj and obj.material_slots else None,
         mesh=data if obj and obj.type == "MESH" else None,
+        curve=data if obj and obj.type == "CURVE" else None,
     )
     seen.path_resolve = lambda path: getattr(seen, path)  # how Custom Properties finds what it is about
     panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES"), key=_place)

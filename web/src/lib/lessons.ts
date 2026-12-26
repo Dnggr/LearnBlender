@@ -176,7 +176,7 @@ export interface PanelPicture {
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
-  kind?: "camera" | "light" | "armature" | "mesh";
+  kind?: "camera" | "light" | "armature" | "mesh" | "curve";
   /** the learner clicks the tab itself in the step */
   point?: true;
   /** the step takes away what the learner clicks, so the panel is shown as it was before */

@@ -374,6 +374,26 @@ Blender coordinates, in meters:
 - `studio.py` and Blender's Recalculate Outside can't know the outside of an open sheet, so `sheet()` turns it up. The page and Unity show a face only from its front.
 - What is in Blender's menus and where a node hangs at the mouse was checked by hand in the window, not by the script.
 
+## Curves (9-03)
+
+The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what is already there:
+
+- The line is a tube of 1.5 mm in `byModifier`. Its rings are Blender's own, from the evaluated curve with a very small Depth, and their middles are compared with the points of the line. With Depth it is the real bar, compared face by face with what Blender makes.
+- The points and handles are thin faces in `cage`, so they show only in Edit Mode. A handle has a length only in the shapes in which Blender shows it, which is while its point is selected.
+- `cageInFront: true` in `build.json` draws the lines and points of the cage over everything in Edit Mode, as Blender does with a curve. It has no effect in Object Mode.
+- The panel pictures have `kind: "curve"` for the Data tab.
+
+`extension/blearn/curve_rules.py` measures a curve as the mesh that Blender makes of it. So a curve, a path, the converted mesh and a modeled tube all pass.
+
+## Ground (9-04)
+
+`solutions/ground.py` builds the ground with the operators of the keys: `sheet`, `pick` (select points by X and Y) and `pull` (G, Z with proportional editing). `arena()` is the ground that the exercise asks for, 20 x 20 m, flat to 5 m from the middle and open at -Y. The project 9-08 stands on it.
+
+- The falloff Random gives other heights each time. The script proves what Blender makes, and then keeps the heights that are already in `build.json`, so the file does not change with each run.
+- The last shape is in `clay` and `smooth`, because lines on the squares would hide what Shade Smooth does.
+
+`extension/blearn/ground_rules.py` measures from above, in the world: `ground_size`, `one_sheet`, `flat_middle`, `hills_round` (hills on three of the four sides, whichever they are), `way_in` (a search over cells of 0.5 m for a low way of the wanted width from the middle to the edge, nowhere steeper than 45 degrees) and `soft_slopes`.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

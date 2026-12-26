@@ -172,7 +172,7 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
 
 const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Object", "Export FBX", "Material"];
 /** Blender gives the Data tab another picture for each kind of object. */
-const DATA_KINDS = ["camera", "light", "armature", "mesh"];
+const DATA_KINDS = ["camera", "light", "armature", "mesh", "curve"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -783,6 +783,7 @@ export function validateBuild(build) {
 
   // The mesh under a surface that a modifier makes of it, by shape. `parseBuild` in web/src/lib/build.ts has the same rules.
   if (build.cage !== undefined && !isObject(build.cage)) problems.push("cage must be an object of lists, by shape name");
+  if (build.cageInFront !== undefined && (build.cageInFront !== true || !isObject(build.cage))) problems.push("cageInFront must be true, in a build with a cage");
   for (const [shape, cage] of namedGroups("cage")) {
     const where = `cage.${shape}`;
     const made = isObject(build.byModifier) && Object.hasOwn(build.byModifier, shape) && Array.isArray(build.byModifier[shape]) ? build.byModifier[shape] : [];

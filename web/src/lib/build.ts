@@ -36,6 +36,8 @@ export interface Build {
    * is never filled: Edit Mode draws its lines and points over the surface, and Object Mode draws nothing of it.
    */
   cage?: Record<string, string[]>;
+  /** Nothing hides the lines and points of the cage in Edit Mode, as with the points and handles of a curve in Blender. */
+  cageInFront?: true;
   /** The shapes that are shaded smooth, as after Shade Smooth: the light blends from face to face. */
   smooth?: string[];
   /** The shapes with a dense mesh, as a sculpt has. They have lines only in Edit Mode, and no dashes or arrows lead to them. */
@@ -170,6 +172,7 @@ export function parseBuild(value: unknown): Build {
       }
     }
   }
+  if (value.cageInFront !== undefined && (value.cageInFront !== true || value.cage === undefined)) return fail("its cageInFront is not true, or it has no cage");
   const { clayGroups } = value;
   if (clayGroups !== undefined) {
     if (!Array.isArray(clayGroups) || clayGroups.length === 0) return fail("its clayGroups is not a list of groups");

@@ -429,11 +429,14 @@ test("validateBuild reports one problem in what a modifier makes", () => {
 test("validateBuild accepts a cage under what a modifier makes, and smooth shapes, and reports one problem in them", () => {
   const cagedBuild = () => ({ ...mirroredBuild(), cage: { open: ["left"] }, smooth: ["open"], clay: ["open"] });
   assert.deepEqual(validateBuild(cagedBuild()), []);
+  assert.deepEqual(validateBuild({ ...cagedBuild(), cageInFront: true }), []);
   const cases = [
     ["a cage that is a list", (build) => { build.cage = []; }, /^cage must be an object/],
     ["a cage of a shape the build does not have", (build) => { build.cage = { shut: ["left"] }; }, /^cage\.shut.*shape/],
     ["a cage without groups", (build) => { build.cage.open = []; }, /^cage\.open must be a non-empty list/],
     ["a cage in an unknown group", (build) => { build.cage.open = ["middle"]; }, /^cage\.open.*"middle".*not a group of faces/],
+    ["a cage in front that is not true", (build) => { build.cageInFront = 1; }, /^cageInFront must be true/],
+    ["a cage in front without a cage", (build) => { delete build.cage; build.cageInFront = true; }, /^cageInFront must be true, in a build with a cage/],
     ["a cage where no modifier makes anything", (build) => { delete build.byModifier; }, /^cage\.open needs other groups in byModifier\.open/],
     ["a cage that the modifier also makes", (build) => { build.cage.open = ["right"]; }, /^cage\.open needs other groups in byModifier\.open/],
     ["smooth that is an object", (build) => { build.smooth = { open: true }; }, /^smooth must be a non-empty list/],
@@ -974,7 +977,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature, mesh/],
     [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
-    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, and only the Data tab has it/],
+    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, and only the Data tab has it/],
     [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point must be one of: arrow/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],

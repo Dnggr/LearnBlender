@@ -63,6 +63,7 @@ def export_build(
     objects: list | dict | None = None,
     paints: dict | None = None,
     cage: dict | None = None,
+    cage_in_front: bool = False,
     smooth: list | None = None,
     clay: list | None = None,
     clay_groups: list | None = None,
@@ -103,6 +104,7 @@ def export_build(
     modifier makes a whole new surface of it, as Subdivision Surface does. `by_modifier`
     names that surface for the same shape. The site fills only the surface, and draws the
     cage as lines and points over it in Edit Mode. Prove each shape with assert_cage_faces.
+    With `cage_in_front` nothing hides these lines and points, as with the points of a curve.
 
     `smooth` lists the shapes that are shaded smooth, as after Shade Smooth. `clay` lists those with a mesh so dense
     that its lines would hide the form. `clay_groups` names groups of faces that are so in every shape, such as a
@@ -194,6 +196,10 @@ def export_build(
                 "that is exported and that has other groups in by_modifier"
             )
         build.setdefault("cage", {})[shape] = sorted(names)
+    if cage_in_front:
+        if not cage:
+            fail("cage_in_front is for a build with a cage")
+        build["cageInFront"] = True
     if clay_groups:
         if any(name not in groups for name in clay_groups):
             fail(f"clay_groups is {list(clay_groups)}, expected groups of faces")

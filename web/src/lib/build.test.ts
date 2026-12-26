@@ -120,6 +120,8 @@ describe("parseBuild", () => {
     ["a cage without a group", { ...smallMirrored(), cage: { open: [] } }, /cage.*"open"/],
     ["a cage in an unknown group", { ...smallMirrored(), cage: { open: ["middle"] } }, /cage.*"middle"/],
     ["a cage in a shape where no modifier makes anything", { ...small(), cage: { open: ["left"] } }, /cage.*"open".*byModifier/],
+    ["a cage in front that is not true", { ...smallMirrored(), cage: { open: ["left"] }, cageInFront: false }, /cageInFront/],
+    ["a cage in front without a cage", { ...smallMirrored(), cageInFront: true }, /cageInFront/],
     ["a cage that the modifier also makes", { ...smallMirrored(), cage: { open: ["right"] } }, /cage.*"open".*byModifier/],
     ["smooth that is an object", { ...small(), smooth: { open: true } }, /smooth/],
     ["no smooth shapes in the list", { ...small(), smooth: [] }, /smooth/],

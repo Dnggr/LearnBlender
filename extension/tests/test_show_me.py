@@ -879,6 +879,8 @@ WITH_A_PLACE = {
     "follows_rig", "region_follows", "below_follows", "none_above_follow", "bones_per_point", "weights_add_up", "bone_parents", "bones_inside",
     "bone_ends", "bones_mirrored", "free_controls", "joints_at", "keys_at", "loops", "holds_still", "same_pose", "mirrored", "stride",
     "scatter_on_ground", "scatter_keeps_off", "scatter_upright",
+    "tube_thickness", "hangs_down", "touches", "triangle_budget", "ends_closed", "size_applied",
+    "ground_size", "one_sheet", "flat_middle", "hills_round", "way_in", "soft_slopes",
 }  # fmt: skip
 # What such a rule says when the thing that it is about is not there, so that there is nothing to select.
 NOTHING_THERE = (
