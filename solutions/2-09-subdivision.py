@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
-import panels  # noqa: E402
+from replay import from_starter  # noqa: E402
 
 LESSON_ID = "2-09-subdivision"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -482,6 +482,40 @@ def prove_groups(build):
     return proofs
 
 
+def prove_steps(lesson):
+    """Every step after the starter file, done in Blender and compared with its picture and its panel. Returns a summary line."""
+
+    def shape(build, name, obj):
+        # These proofs read the mesh, which is only up to date in Object Mode.
+        mode = obj.mode
+        bpy.ops.object.mode_set(mode="OBJECT")
+        common.assert_cage_faces(build, name, obj)
+        if not obj.modifiers:
+            common.assert_shape_matches(build, name, obj.data)
+        elif obj.modifiers[0].levels == 1:
+            quarters(build, name, obj)
+        else:
+            common.assert_modifier_faces(build, name, obj)
+        bpy.ops.object.mode_set(mode=mode)
+
+    lines = from_starter(lesson, shape=shape)
+
+    def cut(at, slides=False):
+        """The cut with its line at `at`. When it `slides`, Blender does the cut of the step before again."""
+
+        def run():
+            if slides:
+                bpy.ops.ed.undo()
+            loop_cut(bpy.data.objects["Block"], X, at, stay=True)
+
+        return run
+
+    lines.step(3).step(4).step(5).step(6).step(7, lambda: shade_smooth(bpy.data.objects["Block"])).step(8).step(9)
+    lines.step(10, cut(0.0)).step(11, cut(HALF - END_GAP, slides=True)).step(12)
+    lines.step(13, cut(-END_GAP / 2)).step(14, cut(-HALF + END_GAP, slides=True)).step(15).step(16).step(17).step(18)
+    return lines.all_after(2).line()
+
+
 def export_shapes(path):
     """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
 
@@ -500,7 +534,7 @@ def export_shapes(path):
         common.fail(f"{path.name} is {len(written)} bytes, the limit is {MAX_BUILD_BYTES}")
 
     build = json.loads(written)
-    proofs = []
+    proofs = [prove_steps(common.load_lesson(LESSON_ID))]
     for shape, build_model in MODELS.items():
         obj = build_model()
         cage = common.assert_cage_faces(build, shape, obj)
@@ -1078,7 +1112,7 @@ def main():
     common.save_starter(starter, [build_block()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_apply(lesson), *prove_keys(), *prove_facts(), panels.assert_panels(lesson, {"s5": build_sub1, "s6": build_sub2, "s16": build_log}), time_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
+    proofs = [*export_shapes(build_file), *prove_checks(lesson), *prove_apply(lesson), *prove_keys(), *prove_facts(), time_checks(lesson), facts.opens_with_starter(lesson), prove_close(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")

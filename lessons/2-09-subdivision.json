@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the block. The picture on this page already shows the block, with the outline it gets when you load it in step 2.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. It would hide the block. The picture here already shows the block, as it looks after you load it in step 2.",
       "key": "Delete",
       "menu": "Object > Delete",
       "model": "block",
@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A long block called Block appears, already selected and lying on the grid. It has six flat faces and eight corners.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A long block called Block lies on the grid, already selected. It has six flat faces and eight corners.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "block",
@@ -28,7 +28,7 @@
     },
     {
       "id": "s3",
-      "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block, then press the full stop key on the numpad to fill the view with the block. No numpad? Choose View > Frame Selected at the top of the viewport.",
+      "text": "Most keys do nothing while the mouse is over the sidebar. Move it back over the block and press the full stop key on the numpad. The block fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "block",
@@ -36,7 +36,7 @@
     },
     {
       "id": "s4",
-      "text": "Keep the mouse over the block. Hold Ctrl and press 1 on the number row, not on the numpad. The block loses its sharp corners. Blender has added a Subdivision Surface modifier. It cuts every face of the block into four smaller faces and pulls them inwards, into a rounder shape. Your block is still there and has not changed. You only see what the modifier makes of it.",
+      "text": "Hold Ctrl and press 1 on the number row, not on the numpad. The block loses its sharp corners. Blender has added a Subdivision Surface modifier. It cuts every face in four and pulls the new faces into a rounder shape. Your own mesh has not changed.",
       "key": "Ctrl + 1",
       "menu": "Add Modifier > Generate > Subdivision Surface",
       "model": "sub1",
@@ -44,7 +44,7 @@
     },
     {
       "id": "s5",
-      "text": "Find the Properties editor, the tall area at the bottom right of the Blender window. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. The tab now shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more. You only have to look here, not change anything.",
+      "text": "In the Properties editor at the bottom right of the window, click the wrench. The tab shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more.",
       "key": "Left Click",
       "model": "sub1",
       "mode": "object",
@@ -62,7 +62,7 @@
     },
     {
       "id": "s6",
-      "text": "Move the mouse back over the block. Hold Ctrl and press 2 on the number row. In the panel, Levels Viewport is now 2. The six faces of your block have become 96 small ones, and the shape is rounder again. You can still see each small face, because each one is flat.",
+      "text": "Move the mouse back over the block. Hold Ctrl and press 2 on the number row. Levels Viewport is 2 now. The six faces of your block have become 96 small ones. You still see each of them, because each one is flat.",
       "key": "Ctrl + 2",
       "model": "sub2",
       "mode": "object",
@@ -79,7 +79,7 @@
     },
     {
       "id": "s7",
-      "text": "Click the shape with the right mouse button and choose Shade Smooth in the menu. The small faces are still there, but Blender now blends the light from one face into the next, so you no longer see where they meet. The shape looks like a smooth pebble.",
+      "text": "Click the shape with the right mouse button and choose Shade Smooth. The small faces are still there, but Blender blends the light from one into the next. The shape looks like a smooth pebble.",
       "key": "Right Click",
       "menu": "Object > Shade Smooth",
       "model": "smooth",
@@ -87,24 +87,26 @@
     },
     {
       "id": "s8",
-      "text": "Keep the mouse over the shape and press Tab to enter Edit Mode. Black lines appear round the pebble, with a dot on each of the eight corners. This is your block. It is still the mesh, and it is all you can select and move. Under a Subdivision Surface modifier it is called the cage. The pebble inside it is what the modifier makes.",
+      "text": "Press Tab for Edit Mode. Black lines appear round the pebble, with a dot on each of the eight corners. This is your block, and it is all you can select and move. It is called the cage. The pebble inside it is what the modifier makes.",
       "key": "Tab",
       "model": "smooth",
       "mode": "edit",
-      "selectMode": "vertex"
+      "selectMode": "vertex",
+      "select": []
     },
     {
       "id": "s9",
-      "text": "A log is round along its length and has flat ends. The modifier rounds everything, so you have to hold the ends. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line appears that runs round the middle of the block. It shows where a cut would go, and nothing is cut yet. If the yellow line runs along the block instead, move the mouse closer to a long edge.",
+      "text": "A log needs flat ends, so you have to hold them. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line runs round the middle of the block. Does it run along the block? Move the mouse closer to a long edge.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
       "model": "smooth",
       "mode": "edit",
-      "selectMode": "vertex"
+      "selectMode": "vertex",
+      "select": []
     },
     {
       "id": "s10",
-      "text": "Click once with the left button. The cut is made in the middle of the block, and the pebble changes at once, because the modifier now works with more lines. The new line is highlighted and follows your mouse. Don't click again yet.",
+      "text": "Click once with the left button. The cut is made in the middle, and the pebble changes at once. The new line is selected and follows your mouse. Don't click again yet.",
       "key": "Left Click",
       "model": "mid",
       "mode": "edit",
@@ -113,7 +115,7 @@
     },
     {
       "id": "s11",
-      "text": "Move the mouse slowly to the right and watch the shape. The line slides towards the right end of the block, the end that faces you. The closer it comes, the flatter that end gets and the tighter its edge. Stop when the line is close to the end, but not on it, and click with the left button to keep it there. A line like this, close to an edge to hold it, is called a support loop.",
+      "text": "Move the mouse slowly to the right, until the line is close to the end that faces you, but not on it. The end gets flatter and its edge tighter. Click with the left button. A line that holds an edge like this is called a support loop.",
       "key": "Left Click",
       "model": "one",
       "mode": "edit",
@@ -132,7 +134,7 @@
     },
     {
       "id": "s13",
-      "text": "Click once with the left button to make the second cut. Again the new line is highlighted and follows your mouse.",
+      "text": "Click once with the left button to make the second cut. Again the new line is selected and follows your mouse.",
       "key": "Left Click",
       "model": "second",
       "mode": "edit",
@@ -141,7 +143,7 @@
     },
     {
       "id": "s14",
-      "text": "Move the mouse to the left until the line is close to the left end, and click to keep it there. Both ends are flat now. To see the left end, hold the middle mouse button and drag to turn the view. The sides are still fully round, because no line runs along the block to hold the four long edges.",
+      "text": "Move the mouse to the left until the line is close to the left end, and click. Both ends are flat now. The sides stay round, because no line runs along the block to hold the four long edges.",
       "key": "Left Click",
       "model": "log",
       "mode": "edit",
@@ -150,14 +152,24 @@
     },
     {
       "id": "s15",
+      "text": "Hold the middle mouse button and drag to look at the left end. It is as flat as the right one.",
+      "key": "Middle Mouse",
+      "model": "log",
+      "mode": "edit",
+      "selectMode": "vertex",
+      "select": ["loop_b"],
+      "turn": -110
+    },
+    {
+      "id": "s16",
       "text": "Press Tab to go back to Object Mode. The cage is hidden, and you see the log: round along its length, with two flat ends. Your mesh is still simple, with only sixteen corners.",
       "key": "Tab",
       "model": "log",
       "mode": "object"
     },
     {
-      "id": "s16",
-      "text": "Look at the Subdivision panel once more. Under Levels Viewport there is a second number, Render. Levels Viewport is what you see while you work. Render is used when Blender makes a finished picture. Both are 2, and that is enough for most models. Keep the two the same, so the picture shows what you saw. You only have to look here.",
+      "id": "s17",
+      "text": "Look at the Subdivision panel once more. Under Levels Viewport is the number Render. Blender uses it when it makes a finished picture. Both are 2. Keep them the same, so that the picture shows what you saw.",
       "menu": "Subdivision panel > Render",
       "model": "log",
       "mode": "object",
@@ -173,8 +185,8 @@
       }
     },
     {
-      "id": "s17",
-      "text": "With the mouse over the viewport, press F2, type Log and press Enter. Your practice log is finished. Leave the modifier on. If you applied it, the 224 small faces would become your mesh, and every later change would mean moving hundreds of points. You apply it only at the very end, if another program needs the small faces. Now go to Your turn on this page.",
+      "id": "s18",
+      "text": "With the mouse over the viewport, press F2, type Log and press Enter. Leave the modifier on. You apply it only at the very end, if another program needs the 224 small faces. After that, every change means moving hundreds of points. Now go on to Your turn.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "log",
