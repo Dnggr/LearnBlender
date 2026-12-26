@@ -24,7 +24,7 @@
     },
     {
       "id": "s2",
-      "text": "Add a camera. It appears in the middle of the floor and looks straight down. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
+      "text": "Add a camera. It appears in the middle of the floor and looks in the same direction as you do now. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
       "key": "Shift + A",
       "menu": "Add > Camera",
       "model": "new",
@@ -34,7 +34,7 @@
     },
     {
       "id": "s3",
-      "text": "Look through it. This also makes it the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
+      "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
       "key": "Numpad 0",
       "menu": "View > Cameras > Active Camera",
       "model": "new",
@@ -54,7 +54,7 @@
     },
     {
       "id": "s5",
-      "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. A camera at 0, 0, 0 looks down. X tips it up, and Z turns it to the side.",
+      "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. With 0, 0, 0 it would look straight down. X tips it up, and Z turns it to the side.",
       "menu": "View > Sidebar > Item",
       "model": "aimed",
       "mode": "object",
@@ -185,7 +185,7 @@
       "faces": ["camera"],
       "make": [
         {
-          "text": "Add a camera. It looks straight down.",
+          "text": "Add a camera. It looks in the same direction as you.",
           "keys": ["Shift", "A"],
           "model": "new",
           "mode": "object",

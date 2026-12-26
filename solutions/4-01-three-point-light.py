@@ -206,7 +206,8 @@ def prove_facts():
     background = bpy.context.scene.world.node_tree.nodes["Background"]
     proofs.append(facts.expect("a new file", sorted(obj.name for obj in bpy.context.scene.objects), ["Camera", "Cube", "Light"]))
     proofs.append(facts.expect("Strength of its world", background.inputs["Strength"].default_value, 1))
-    bpy.ops.object.light_add(type="AREA")
+    with facts.in_viewport():  # a new camera is turned like the view, a new lamp is not
+        bpy.ops.object.light_add(type="AREA")
     lamp = bpy.context.object
     found = tuple(lamp.location), tuple(lamp.rotation_euler), lamp.data.energy, lamp.data.size, lamp.data.temperature
     proofs.append(facts.expect("a new area light", found, ((0, 0, 0), (0, 0, 0), 10, 1, 6500)))
