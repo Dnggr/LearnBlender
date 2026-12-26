@@ -30,7 +30,7 @@
     },
     {
       "id": "s3",
-      "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list in this lesson, because in the viewport you can't click a box that is inside another model.",
+      "text": "Find the Outliner, the list of names at the top right of the window. Click Door high in it. You use the list here, because you can't click a box that is inside another model. Then move the mouse over the viewport and press the period key on the numpad, to see the door up close. No numpad? Choose View > Frame Selected.",
       "key": "Left Click",
       "model": "gray",
       "mode": "object",
@@ -115,7 +115,7 @@
     },
     {
       "id": "s9b",
-      "text": "Move the mouse over the Shader Editor below and press Home. It shows the material of the box.",
+      "text": "Move the mouse over the Shader Editor below and press Home. It shows the material of the box. Turn the mouse wheel toward you a few notches, because you need room for two more nodes.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "iron",
@@ -782,7 +782,7 @@
       "fix": "The new stone is called Stone low.001, and the check looks for Stone low. Click Stone low in the Outliner and press Delete with the mouse over the viewport. Do the same with Stone high. Then double-click Stone low.001, type Stone low and press Enter."
     }
   ],
-  "exercise": "Now carve the stone, without step-by-step help. In Layout, find both stones in the Outliner.\nStone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one.\n- Give Stone low a normal map with all these details, 1024 by 1024 pixels.\n- The picture has a name of its own, and it goes into the material of Stone low.\n- Do not change the shape of the box, and leave its color as it is.\n- Save the picture at the end.\nClick Layout at the top before you check.",
+  "exercise": "Now carve the stone, without step-by-step help. In Layout, find both stones in the Outliner. Scroll down in that list if you don't see them.\nStone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one.\n- Give Stone low a normal map with all these details, 1024 by 1024 pixels.\n- The picture has a name of its own, and it goes into the material of Stone low.\n- Do not change the shape of the box, and leave its color as it is.\n- Save the picture at the end.\nClick Layout at the top before you check.",
   "exerciseModel": "stone",
   "starter": "starter.blend",
   "exerciseContinues": true,
