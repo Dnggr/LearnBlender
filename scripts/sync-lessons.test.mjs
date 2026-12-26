@@ -939,6 +939,9 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
   sync({ tab: "Data", kind: "camera", rows: [{ header: "Depth of Field", tick: true, point: true }] });
   sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { label: "Position", xyz: ["0", "2", "-4"], point: true }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
+  sync({ tab: "Object", point: true, rows: [{ header: "Animation", point: "arrow" }, { action: "Idle", shield: true, point: ["name", "shield"] }, { item: "F Idle" }, { slot: "Rig" }] });
+  sync({ tab: "Object", rows: [{ header: "Animation", point: "arrow" }, { action: "" }] });
+  sync({ tab: "Export FBX", rows: [{ menu: "Operator Presets", plus: true, point: "plus" }, { more: true }, { label: "Object Types", buttons: ["Armature", "Mesh"], on: ["Mesh"], stacked: true, point: ["Mesh", "Armature"] }, { name: "Apply Transform", tick: false, warning: true }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
     [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone, Data/],
@@ -950,11 +953,11 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(3, { name: "Clipping", tick: "yes" }), /rows\[3\]\.tick must be true or false/],
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: ["Z"] }), /rows\[1\] needs a list of buttons, and a list of those that are on/],
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: [], point: "Z" }), /rows\[1\]\.point must be one of: true, X, Y/],
-    [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage/],
-    [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point has nothing to point at/],
+    [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage, arrow/],
+    [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature/],
     [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, and only the Data tab has it/],
-    [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point has nothing to point at/],
+    [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point must be one of: arrow/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
     [change(1, { menu: "Walking", is: "true", point: true }), /rows\[1\]\.is is only in the Inspector/],
@@ -962,6 +965,15 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [{ ...good, of: "Cube" }, /panel\.of must be text, and only the Inspector has it/],
     [{ tab: "Inspector", rows: [{ item: "Rig|Idle", chosen: false, point: true }] }, /rows\[0\]\.chosen must be true or left out/],
     [{ tab: "Inspector", rows: [{ header: "Clips", list: true, point: true }] }, /rows\[0\]\.point has nothing to point at/],
+    [{ tab: "Object", rows: [{ action: "Idle", point: "name" }] }, /rows\[0\]\.shield must be true or false/],
+    [{ tab: "Object", rows: [{ action: "", shield: true, point: "list" }] }, /rows\[0\]\.shield must be .* left out when there is no action/],
+    [{ tab: "Object", rows: [{ action: "", point: "X" }] }, /rows\[0\]\.point must be one of: list/],
+    [{ tab: "Object", rows: [{ action: "Idle", shield: true, point: ["name", "eye"] }] }, /rows\[0\]\.point must be one of: list, name, shield, X/],
+    [{ tab: "Object", rows: [{ action: "Idle", shield: true, point: [] }] }, /rows\[0\]\.point must be one of/],
+    [{ tab: "Object", rows: [{ slot: "Rig", point: true }] }, /rows\[0\]\.point has nothing to point at/],
+    [change(1, { action: "Idle", shield: true }), /rows\[1\]\.action is only in the Object/],
+    [change(1, { menu: "Operator Presets", plus: true }), /rows\[1\]\.plus is only in the Inspector or the Export FBX/],
+    [{ tab: "Export FBX", rows: [{ item: "F Idle", point: true }] }, /rows\[0\]\.item is only in the Inspector or the Object/],
   ]) {
     assert.throws(() => sync(wrong), message);
   }

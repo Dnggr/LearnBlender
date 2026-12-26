@@ -92,7 +92,7 @@ export interface AnimatorPicture {
   point?: ("Parameters" | "plus" | "Any State")[];
 }
 
-/** One row of a panel in the Properties editor, or in Unity's Inspector. It has one control, or a box with a number behind it. */
+/** One row of a panel in the Properties editor, in the export window, or in Unity's Inspector. It has one control, or a box with a number behind it. */
 export interface PanelRow {
   /** the title of a panel; the rows after it are in it */
   header?: string;
@@ -112,6 +112,10 @@ export interface PanelRow {
   /** a row of buttons of which one or more are `on` */
   buttons?: string[];
   on?: string[];
+  /** the buttons stand under each other */
+  stacked?: true;
+  /** a warning sign behind the box */
+  warning?: true;
   /** the choice that a menu shows */
   menu?: string;
   /** the choice in a second menu beside it, as in a condition in Unity */
@@ -120,10 +124,16 @@ export interface PanelRow {
   typed?: string;
   /** the X, the Y and the Z of a line under Transform in Unity */
   xyz?: [string, string, string];
-  /** a line of a list, which may be the one that is chosen */
+  /** the action of an object; empty when it has none, and then Blender has the button New */
+  action?: string;
+  /** with `action`: its shield, Fake User, is on */
+  shield?: boolean;
+  /** the slot of the action, in the row under it */
+  slot?: string;
+  /** a line of a list, which may be the one that is chosen; under an action it is the open list of all actions */
   item?: string;
   chosen?: true;
-  /** the plus and the minus under a list; `point` is about the plus */
+  /** the plus and the minus under a list, or behind a menu; `point` is about the plus */
   plus?: true;
   /** the name in a field for an object or a bone; empty when nothing is chosen */
   object?: string;
@@ -131,14 +141,14 @@ export interface PanelRow {
   button?: string;
   /** a sign that Blender has more rows here */
   more?: true;
-  /** what the learner uses in the step: the control of the row, or the name of one of its `buttons`; in the title of a modifier "menu" or "cage", its On Cage button */
-  point?: true | string;
+  /** what the learner uses in the step, or a list of that: the control of the row, or the name of one of its `buttons`; in a title "arrow", and in that of a modifier "menu" or "cage", its On Cage button; in an action "list", "name", "shield" or "X"; behind a menu "plus" */
+  point?: true | string | string[];
 }
 
-/** One tab of the Properties editor, or Unity's Inspector. */
+/** One tab of the Properties editor, the settings at the right side of an export window, or Unity's Inspector. */
 export interface PanelPicture {
-  /** as Blender calls it when the mouse is over it, or "Inspector" */
-  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector";
+  /** as Blender calls it when the mouse is over it, the name of the button that exports, or "Inspector" */
+  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Object" | "Export FBX";
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
