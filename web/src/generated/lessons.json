@@ -65354,7 +65354,7 @@
     "why": "Geometry Nodes put hundreds of copies of a small model on a surface, and you can change all of them with one number. In a game, the stones, grass, leaves and trees of a level are scattered this way.",
     "goal": {
       "model": "rubble",
-      "caption": "A piece of the arena with 17 stones round a free middle. You model one stone, and the nodes do the rest."
+      "caption": "A piece of the arena with 17 stones round a free middle. There is only one model of a stone, and the nodes do the rest."
     },
     "steps": [
       {
@@ -68205,7 +68205,7 @@
       },
       {
         "id": "s19",
-        "text": "Drag from Value on this second Random Value to Rotation on Instance on Points. Each stone now lies another way. They look like different stones, and you modeled only one. When you change Stone, all of them follow.",
+        "text": "Drag from Value on this second Random Value to Rotation on Instance on Points. Each stone now lies another way. They look like different stones, and there is only one model. When you change Stone, all of them follow.",
         "key": "Left Drag",
         "model": "rubble",
         "mode": "object",
