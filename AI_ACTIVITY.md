@@ -674,3 +674,4 @@ Tested:
 - The last button of a lesson leads to the next lesson, and so does the main button after "Lesson passed". Both led back before.
 - The switch "Render" had black text on blue, which was hard to read. It is white now, as on the other blue buttons. The production build was walked from the first to the last screen of all 55 lessons without an error.
 - Opened all 49 manual links for the first time. The links of 4-03 (Cycles) and 6-06 (Rigify) had moved, and now lead to the right pages.
+- The page Extension shows two pictures taken in Blender 5.2.6: where Install from Disk is, and the Blearn tab with a mistake in it. In the panel, a key combination such as Ctrl + Z no longer breaks over two lines.

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image, { type StaticImageData } from "next/image";
 import SiteNav from "@/components/SiteNav";
+import install from "./install.webp";
+import panel from "./panel.webp";
 
 export const metadata: Metadata = {
   title: "Install the extension",
@@ -10,7 +13,10 @@ const VERSION = "0.1.0";
 
 const Menu = ({ children }: { children: React.ReactNode }) => <strong className="font-semibold text-fg">{children}</strong>;
 
-const STEPS: { title: string; body: React.ReactNode }[] = [
+/** A picture taken in Blender 5.2, at most at its own size so the text in it stays sharp. */
+const Shot = ({ src, alt }: { src: StaticImageData; alt: string }) => <Image src={src} alt={alt} unoptimized className="mt-4 h-auto max-w-full rounded-md border-2 border-gap" />;
+
+const STEPS: { title: string; body: React.ReactNode; picture?: { src: StaticImageData; alt: string } }[] = [
   { title: "Download the zip", body: "Use the button above, and don't unpack the file. If your browser unpacks it for you, download it again with that setting off." },
   {
     title: "Open the extension settings",
@@ -22,6 +28,7 @@ const STEPS: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: "Install the file",
+    picture: { src: install, alt: "The top right of the Preferences window. The button with only an arrow is clicked, and its menu ends with Install from Disk." },
     body: (
       <>
         Click the small down arrow after <Menu>Repositories</Menu> at the top right, choose <Menu>Install from Disk</Menu> and pick the zip you downloaded.
@@ -65,6 +72,7 @@ export default function ExtensionPage() {
               <div>
                 <h3 className="pt-1 font-semibold">{step.title}</h3>
                 <p className="mt-1 text-muted leading-relaxed">{step.body}</p>
+                {step.picture && <Shot {...step.picture} />}
               </div>
             </li>
           ))}
@@ -74,6 +82,7 @@ export default function ExtensionPage() {
         <p className="mt-3 text-muted leading-relaxed">
           In a new Blender file, first click the gray cube in the middle and press <Menu>Delete</Menu>, because it can hide the starter object. Pick a lesson in the Blearn tab and press <Menu>Load starter file</Menu>. When you finish the exercise, press <Menu>Check my work</Menu>. <Menu>Show me</Menu> beside a mistake selects it in your scene. When every check passes, press <Menu>Send to site</Menu> to tick the lesson off here.
         </p>
+        <Shot src={panel} alt="A bench with one short leg in Blender. The Blearn tab beside it says 4 of 5 checks pass, that the bench rests on 3 places and needs 4, and how to repair it, with the button Show me." />
         <p className="mt-3 text-muted leading-relaxed">
           If Send to site opens the wrong address, open <Menu>Edit &gt; Preferences &gt; Add-ons</Menu>, expand Blearn and type the address of this site into <Menu>Site address</Menu>. Leave it empty to use the address built into the extension.
         </p>

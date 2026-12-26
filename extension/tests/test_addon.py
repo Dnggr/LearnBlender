@@ -401,6 +401,14 @@ class AddonTests(unittest.TestCase):
             f"Rests on 3 places, needs 4 {checks[3]['hint']}",
         )
 
+    def test_a_key_combination_stays_on_one_line(self):
+        text = "Press Ctrl + Z until the legs are gone, or Ctrl + Shift + Z to get them back."
+        for room in range(60, 400, 7):
+            lines = ui._wrap(text, room)
+            self.assertEqual(" ".join(lines), text)
+            for line in lines:
+                self.assertFalse(line.startswith("+") or line.endswith("+"), lines)
+
     def test_bundled_lessons_match_source(self):
         name = f"{LESSON_ID}.json"
         source = json.loads((ROOT / "lessons" / name).read_text(encoding="utf-8"))
