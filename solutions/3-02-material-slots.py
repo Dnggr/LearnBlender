@@ -21,6 +21,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import panels  # noqa: E402
 from blearn.rules import RULES  # noqa: E402
 
 LESSON_ID = "3-02-material-slots"
@@ -301,11 +302,15 @@ def follow_steps(crate, box, seen=lambda step: None):
     click(crate)  # s3
     seen("s3")
     expect("the slots of the crate at step s6", rows(crate), ["Wood"])
+    seen("s6")
     press_plus(crate)  # s7
+    seen("s7")
     iron = press_new(crate)  # s8
     expect("the name of the new material in a file with the default cube's", iron.name, "Material.001")
     iron.name = "Iron"  # s9
-    set_look(iron, IRON)  # s10, s11
+    seen("s9")
+    seen("s10")
+    set_look(iron, IRON)  # s11
     set_look(iron, metallic=1)  # s12
     seen("s12")
     tab(crate, "EDIT")  # s13
@@ -318,7 +323,9 @@ def follow_steps(crate, box, seen=lambda step: None):
     seen("s16")
     grow()  # s17
     seen("s17")
-    assign(crate, 1)  # s18, s19
+    crate.active_material_index = 1  # s18
+    seen("s18")
+    assign(crate, 1)  # s19
     seen("s19")
     select_all("DESELECT")  # s20
     seen("s20")
@@ -330,15 +337,20 @@ def follow_steps(crate, box, seen=lambda step: None):
     expect("the slots of the box at step s23", rows(box), ["Wood", "Old paint"])
     expect("the chosen row, and the number beside Wood", (box.active_material_index, box.active_material.users), (0, 2))
     seen("s23")
-    set_look(box.active_material, DARK_WOOD)  # s24, s25
+    seen("s24")
+    set_look(box.active_material, DARK_WOOD)  # s25
     seen("s25")
     paint = press_number(box)  # s26
     expect("the copy", (paint.name, paint.users, crate.material_slots[0].material.name, crate.material_slots[0].material.users), ("Wood.001", 1, "Wood", 1))
     seen("s26")
     paint.name = "Green paint"  # s27
-    set_look(paint, GREEN)  # s28, s29
+    seen("s27")
+    seen("s28")
+    set_look(paint, GREEN)  # s29
     seen("s29")
-    press_minus(box, 1)  # s30, s31
+    box.active_material_index = 1  # s30
+    seen("s30")
+    press_minus(box, 1)  # s31
     seen("s31")
 
 
@@ -491,7 +503,10 @@ def prove_steps(lesson, starter, build) -> list[str]:
     expect("Load starter file selects", sorted(obj.name for obj in bpy.context.selected_objects), ["Box", "Crate", "Hammer"])
     proofs = []
 
+    panel = panels.Follow(lesson)
+
     def seen(name):
+        panel.seen(name)
         step = steps[name]
         editing = crate.mode == "EDIT"
         expect(f"the mode at step {name}", step["mode"], "edit" if editing else "object")
@@ -515,7 +530,7 @@ def prove_steps(lesson, starter, build) -> list[str]:
     for step, words in typed.items():
         if words not in steps[step]["text"]:
             common.fail(f"step {step} does not say {words!r}")
-    return [*proofs, f"the steps leave the crate with {rows(crate)} and the box with {rows(box)}"]
+    return [*proofs, panel.done(), f"the steps leave the crate with {rows(crate)} and the box with {rows(box)}"]
 
 
 # The exercise.

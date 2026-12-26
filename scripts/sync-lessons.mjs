@@ -153,9 +153,9 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
   return problems;
 }
 
-const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World"];
+const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector", "Render", "World", "Material"];
 /** Blender gives the Data tab another picture for each kind of object. */
-const DATA_KINDS = ["camera", "light", "armature"];
+const DATA_KINDS = ["camera", "light", "armature", "mesh"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -171,9 +171,34 @@ const PANEL_ROWS = {
   xyz: ["label"],
   item: ["chosen"],
   plus: [],
+  slots: ["chosen"],
+  material: ["users"],
+  color: ["label"],
+  node: ["label"],
 };
 /** What only Unity's Inspector has. */
 const INSPECTOR_KEYS = ["list", "is", "typed", "xyz", "item", "plus"];
+
+/** What is wrong with a row that the Material tab has, and what can have a ring in it. The other rows have no such list. */
+function materialRow(row, tab, line) {
+  const problems = [];
+  if (row.color !== undefined && !isHex(row.color)) problems.push(`${line}.color must be a color such as #C94B32`);
+  if (row.node !== undefined && !isText(row.node)) problems.push(`${line}.node must be non-empty text`);
+  if (row.color !== undefined || row.node !== undefined) return { problems, points: [true, "dot"] };
+  if (row.slots === undefined && row.material === undefined) return { problems };
+  if (tab !== "Material") problems.push(`${line}.${row.slots ? "slots" : "material"} is only in the Material tab`);
+  if (row.slots === undefined) {
+    if (typeof row.material !== "string") problems.push(`${line}.material must be text`);
+    if (row.users !== undefined && !(row.material && Number.isInteger(row.users) && row.users > 1)) problems.push(`${line}.users must be a whole number above 1, and only a material has it`);
+    return { problems, points: row.material ? ["name", ...(row.users ? ["users"] : [])] : ["New"] };
+  }
+  if (!Array.isArray(row.slots) || !row.slots.every((slot) => typeof slot?.name === "string" && (slot.color === undefined || isHex(slot.color)))) {
+    problems.push(`${line}.slots must be a list, and each needs a name and may have a color such as #C94B32`);
+    return { problems, points: [] };
+  }
+  if (row.slots.length ? !(Number.isInteger(row.chosen) && row.slots[row.chosen]) : row.chosen !== undefined) problems.push(`${line}.chosen must be the place of one of the slots, counted from 0`);
+  return { problems, points: ["plus", "minus", ...row.slots.map((slot) => slot.name).filter(Boolean)] };
+}
 
 /** The problems in a panel of the Properties editor or of Unity's Inspector. That the first is what Blender has is proven by the solution script. */
 function panelProblems(panel, where) {
@@ -194,13 +219,15 @@ function panelProblems(panel, where) {
     for (const key of ["header", "button", "label", "name", "menu", "number", "is", "item"]) if (row[key] !== undefined && !isText(row[key])) problems.push(`${line}.${key} must be non-empty text`);
     // These fields can be empty.
     for (const key of ["object", "bone", "typed"]) if (row[key] !== undefined && typeof row[key] !== "string") problems.push(`${line}.${key} must be text`);
-    for (const key of ["more", "inside", "closed", "list", "chosen", "plus"]) if (row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
+    const material = materialRow(row, panel.tab, line);
+    problems.push(...material.problems);
+    for (const key of ["more", "inside", "closed", "list", "chosen", "plus"]) if (!(key === "chosen" && kind === "slots") && row[key] !== undefined && row[key] !== true) problems.push(`${line}.${key} must be true or left out`);
     if (row.xyz !== undefined && !(Array.isArray(row.xyz) && row.xyz.length === 3 && row.xyz.every(isText))) problems.push(`${line}.xyz must be three numbers, each as text`);
     if (row.tick !== undefined && typeof row.tick !== "boolean") problems.push(`${line}.tick must be true or false`);
     if (kind === "buttons" && !(Array.isArray(row.buttons) && row.buttons.every(isText) && Array.isArray(row.on) && row.on.every((name) => row.buttons.includes(name)))) problems.push(`${line} needs a list of buttons, and a list of those that are on`);
     // The title of a modifier or a constraint has small buttons in it. Another title has only its box. In Unity a click on a title opens it.
     const small = kind === "header" && !row.inside && ["Modifiers", "Bone Constraints"].includes(panel.tab);
-    const points = kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined || (inspector && !row.list) ? [true] : small ? ["menu", "cage"] : [];
+    const points = material.points ? material.points : kind === "more" ? [] : kind !== "header" ? [true, ...(Array.isArray(row.buttons) ? row.buttons : [])] : row.tick !== undefined || (inspector && !row.list) ? [true] : small ? ["menu", "cage"] : [];
     if (row.point !== undefined && !points.includes(row.point)) problems.push(`${line}.point ${points.length ? `must be one of: ${points.join(", ")}` : "has nothing to point at"}`);
     if (kind === "more" && panel.rows[index + 1]?.more) problems.push(`${line} is there twice in a row`);
   });

@@ -121,7 +121,6 @@ export interface PanelRow {
   xyz?: [string, string, string];
   /** a line of a list, which may be the one that is chosen */
   item?: string;
-  chosen?: true;
   /** the plus and the minus under a list; `point` is about the plus */
   plus?: true;
   /** the name in a field for an object or a bone; empty when nothing is chosen */
@@ -130,21 +129,33 @@ export interface PanelRow {
   button?: string;
   /** a sign that Blender has more rows here */
   more?: true;
-  /** what the learner uses in the step: the control of the row, or the name of one of its `buttons`; in the title of a modifier "menu" or "cage", its On Cage button */
+  /** the list of material slots, with the plus and the minus beside it; an empty slot has an empty name */
+  slots?: { name: string; color?: string }[];
+  /** with `slots`: which of them is chosen, counted from 0 */
+  chosen?: true | number;
+  /** the material of the chosen slot; empty when it has none, and then Blender has the button New */
+  material?: string;
+  /** with `material`: how many use it, when it is more than one */
+  users?: number;
+  /** a field with a color, as a Hex code */
+  color?: string;
+  /** the node that an input of a material is connected to */
+  node?: string;
+  /** what the learner uses in the step: the control of the row, or the name of one of its `buttons`; in the title of a modifier "menu" or "cage", its On Cage button; in `slots` "plus", "minus" or a name; in a `material` "name", "users" or "New"; before a color or a node "dot" */
   point?: true | string;
 }
 
 /** One tab of the Properties editor, or Unity's Inspector. */
 export interface PanelPicture {
   /** as Blender calls it when the mouse is over it, or "Inspector" */
-  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World";
+  tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector" | "Render" | "World" | "Material";
   /** what the Inspector is about, as its top line says it */
   of?: string;
   /** for the Data tab: what the active object is, which gives the tab its picture */
-  kind?: "camera" | "light" | "armature";
+  kind?: "camera" | "light" | "armature" | "mesh";
   /** the learner clicks the tab itself in the step */
   point?: true;
-  /** the step takes the panel away, so it is shown as it was before */
+  /** the step takes away what the learner clicks, so the panel is shown as it was before */
   before?: true;
   rows: PanelRow[];
 }

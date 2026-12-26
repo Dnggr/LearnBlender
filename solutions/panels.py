@@ -6,9 +6,11 @@ Blender draws no panel without a window. Three things take the place of that:
   it is told to draw. So the labels, their order and what is left out are the script's own.
 - The panel of a node group, as the new Array is one, lists the inputs of the group. The modifier says which show.
 - The panels of the older modifiers are drawn in C++. Their rows are copied into `DRAWN_IN_C` from the source of
-  5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc and MOD_shrinkwrap.cc).
+  5.2.6 (source/blender/modifiers/intern/MOD_mirror.cc, MOD_subsurf.cc, MOD_shrinkwrap.cc and MOD_armature.cc).
 
-The Surface of a world is a list of the inputs of its nodes, drawn in C++ too: `template_node_view`.
+The Surface of a world and of a material is a list of the inputs of its nodes, drawn in C++ too: `template_node_view`.
+In the Material tab the script only asks for a list of slots and for the row with the name. What stands in them is drawn in
+C++: `template_list` and `template_ID` say what they copy.
 
 Every value is read from the property that the row belongs to.
 """
@@ -51,6 +53,19 @@ DRAWN_IN_C = {
         lambda out, mod: out.prop(mod, "offset"),
         lambda out, mod: out.prop(mod, "vertex_group"),
     ),
+    "ARMATURE": (
+        lambda out, mod: out.prop(mod, "object"),
+        lambda out, mod: out.prop(mod, "vertex_group"),
+        lambda out, mod: out.prop(mod, "use_deform_preserve_volume"),
+        lambda out, mod: out.prop(mod, "use_multi_modifier"),
+        lambda out, mod: out.ticks("Bind To", mod, use_vertex_groups="Vertex Groups", use_bone_envelopes="Bone Envelopes"),
+    ),
+}
+# The panels inside Principled BSDF, each with its first input. All start closed. Python can't read them, so they are copied
+# from node_shader_bsdf_principled.cc.
+PRINCIPLED = {
+    "Diffuse Roughness": "Diffuse", "Subsurface Weight": "Subsurface", "Specular IOR Level": "Specular", "Transmission Weight": "Transmission",
+    "Coat Weight": "Coat", "Sheen Weight": "Sheen", "Emission Color": "Emission", "Thin Film Thickness": "Thin Film",
 }
 # The scripts of the constraint panels are named after the C struct.
 CONSTRAINTS = {"DAMPED_TRACK": "bDampTrack", "LIMIT_ROTATION": "bRotLimit", "COPY_ROTATION": "bRotateLike", "IK": "bKinematic"}
@@ -96,8 +111,9 @@ class Layout:
     `label` is in the left half of the panel and `name` in the right half, beside a box or before a number.
     """
 
-    def __init__(self, rows: list, outer: "Layout | None" = None, across: bool = False, heading: str = ""):
+    def __init__(self, rows: list, outer: "Layout | None" = None, across: bool = False, heading: str = "", opened=()):
         self.rows, self._outer, self._across, self._heading, self._now = rows, outer, across, heading, None
+        self._opened = outer._opened if outer else opened
 
     def row(self, align=False, heading="", **_rest):
         return Layout(self.rows, self, True, heading)
@@ -143,11 +159,11 @@ class Layout:
         if line:
             line._now = row
 
-    def prop(self, owner, name, text=None, icon="NONE", expand=False, toggle=False, **_rest):
+    def prop(self, owner, name, text=None, icon="NONE", expand=False, toggle=False, icon_only=False, **_rest):
         prop = owner.bl_rna.properties[name]
         value = getattr(owner, name)
         label = prop.name if text is None else text
-        if icon != "NONE" and not label:
+        if icon_only or (icon != "NONE" and not label):
             return  # only a small icon at the end of a row
         if prop.type == "ENUM" and not expand:
             # Not from the list in `prop`: it is empty when a script makes it, as for the render engines.
@@ -169,7 +185,7 @@ class Layout:
         elif prop.type == "STRING":
             self._add(label, text=value)
         elif prop.subtype == "COLOR":
-            self._add(label, other="color")
+            self._add(label, color=common.hex_of(value))
         elif getattr(prop, "is_array", False):
             for index, (letter, part) in enumerate(zip("XYZ", value)):
                 self._add(f"{label} {letter}" if index == 0 else letter, number=number_text(prop, part))
@@ -184,28 +200,103 @@ class Layout:
         line.prop(owner, box, text="")
         line.prop(owner, number, text="")
 
+    def ticks(self, heading, owner, **names):
+        column = self.column(heading=heading)
+        for name, text in names.items():
+            column.prop(owner, name, text=text)
+
     def prop_search(self, owner, name, _place, collection, text=None, **_rest):
         label = owner.bl_rna.properties[name].name if text is None else text
         self._add(label, **{"bone" if collection == "bones" else "text": getattr(owner, name)})
 
     def template_node_view(self, _tree, _node, socket):
-        """The node that a socket is connected to, and its inputs, as `ui_node_draw_input` in node_templates.cc draws them."""
-        self._add(socket.name, other="node")
-        node = socket.links[0].from_node if socket.is_linked else None
-        if not node or node.bl_idname != "ShaderNodeBackground" or any(put.is_linked for put in node.inputs):
+        """An input and what is connected to it, as `ui_node_draw_input` in node_templates.cc draws them. Each has a small dot before its field, which the page adds."""
+        self._node_input(socket, always_open=True)
+
+    def _node_input(self, put, panel="", always_open=False):
+        label = put.name.removeprefix(f"{panel} ")  # node_socket_get_label in node_draw.cc
+        if put.is_unavailable:
+            return
+        node = put.links[0].from_node if put.is_linked else None
+        if node:
+            # A node with a picture has the name of the picture (`node_image_label` in node_util.cc).
+            picture = getattr(node, "image", None)
+            self._add(label, node=node.label or (picture.name if picture else node.bl_label))
+            if always_open or put.show_expanded:
+                self._node_rows(node)
+        elif put.hide_value or not hasattr(put, "default_value"):
+            self._add(label, other="nothing to set")
+        elif put.type == "BOOLEAN":
+            self._add(label, tick=put.default_value)
+        else:
+            self.value(label, put.bl_rna.properties["default_value"], put.default_value)
+
+    def _node_rows(self, node):
+        """The settings of a node and its inputs. Python can read the inputs. The rest is copied from the source, for the nodes that lessons use."""
+        if node.bl_idname == "ShaderNodeTexImage" and not node.image:
+            # node_shader_buts_tex_image in drawnode.cc. The first row also has a small button with a list of pictures.
+            self._add(None, buttons=["New", "Open"], on=[])
+            for name in ("interpolation", "projection", "extension"):
+                self.prop(node, name, text="")
+        elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled"):
             self._add(None, other="rows that are not known here")
             return
+        panel, closed = "", False
         for put in node.inputs:
-            if not put.is_unavailable:
-                self.value(put.name, put.bl_rna.properties["default_value"], put.default_value)
+            if node.bl_idname == "ShaderNodeBsdfPrincipled" and put.name in PRINCIPLED:
+                panel = PRINCIPLED[put.name]
+                closed = panel not in self._opened
+                if not closed and panel != "Emission":
+                    common.fail(f"the rows of {panel} in Principled BSDF are not known here")
+                self.header(panel, inside=True, closed=closed)
+            if not closed:
+                self._node_input(put, panel)
+
+    def template_list(self, kind, _id, owner, *_place, **_rest):
+        """The slots of an object, as `MATERIAL_UL_matslots` draws each and interface_template_list.cc the list round them.
+
+        The icon before a name is a small render of the material on a ball (`icon_from_rnaptr` in interface_icons.cc). The page
+        gives it the Base Color, and an empty slot the plain icon.
+        """
+        if kind != "MATERIAL_UL_matslots":
+            self._add(None, other="template_list")
+            return
+        slots = [{"name": slot.material.name, **_ball(slot.material)} if slot.material else {"name": ""} for slot in owner.material_slots]
+        self.rows.append({"slots": slots, **({"chosen": owner.active_material_index} if slots else {})})
+
+    def template_ID(self, owner, name, **_operators):
+        """The material of the chosen slot, as `template_ID` in interface_template_id.cc draws it.
+
+        It is a button with a list, the name, the number of users when there is more than one, the shield, New as a small sign
+        for a copy, and X. Without a material it is the button with the list, and New.
+        """
+        if name != "active_material":
+            self._add(None, other="template_ID")
+            return
+        material = owner.active_material
+        users = material.users - material.use_fake_user if material else 0
+        self.rows.append({"material": material.name if material else "", **({"users": users} if users > 1 else {})})
 
     def header(self, title, inside=False, closed=False, tick=None):
         self.rows.append({"header": title, **({"inside": True} if inside else {}), **({"closed": True} if closed else {}), **({} if tick is None else {"tick": tick})})
 
-    def operator(self, _name, text=None, **_rest):
-        if text:
+    def operator(self, name, text=None, **_rest):
+        if text is None:
+            place, name = name.split(".")
+            text = getattr(getattr(bpy.ops, place), name).get_rna_type().name
+        line = next((layout for layout in self._around() if layout._across), None)
+        before = line._now if line and text else None
+        if before and "button" in before:
+            before["buttons"], before["on"] = [before.pop("button"), text], []
+        elif before and before.get("on") == [] and "buttons" in before:
+            before["buttons"].append(text)
+        elif text:
             self._add(None, button=text)
         return SimpleNamespace()
+
+    def menu(self, _name, text=None, **_rest):
+        if text != "":
+            self._add(None, other="menu")
 
     operator_menu_enum = lambda self, _name, _prop, text="", **_rest: self._add(None, button=text)
 
@@ -231,11 +322,18 @@ class _Seen(SimpleNamespace):
         return None
 
 
-def _draw(panel, seen, rows, method="draw", **more):
+def _ball(material) -> dict:
+    """The color of the ball before the name of a material. It has none when the color comes from a node."""
+    shader = next((node for node in material.node_tree.nodes if node.bl_idname == "ShaderNodeBsdfPrincipled"), None)
+    color = shader.inputs["Base Color"] if shader else None
+    return {"color": common.hex_of(color.default_value)} if color and not color.is_linked else {}
+
+
+def _draw(panel, seen, rows, method="draw", opened=(), **more):
     """Run one of a panel's own functions, with everything the panel has to help it."""
     helpers = {name: item for base in reversed(panel.__mro__) if base.__module__ != "builtins" for name, item in vars(base).items() if callable(item) or isinstance(item, (staticmethod, classmethod))}
     helpers = {name: item for name, item in helpers.items() if not name.startswith("__")}
-    getattr(type("Panel", (), {**helpers, "bl_space_type": "PROPERTIES", "layout": Layout(rows), **more})(), method)(seen)
+    getattr(type("Panel", (), {**helpers, "bl_space_type": "PROPERTIES", "layout": Layout(rows, opened=opened), **more})(), method)(seen)
 
 
 def _modifiers(obj, rows):
@@ -290,9 +388,9 @@ def _bone_constraints(bone, rows):
 
 
 def _place(panel) -> tuple:
-    """Where a panel stands among those of its tab: by its number, then in the order that its script registers them."""
+    """Where a panel stands among those of its tab: those without a title first, then by its number, then in the order that its script registers them (`rna_Panel_register` in rna_ui.cc)."""
     classes = getattr(sys.modules[panel.__module__], "classes", ())
-    return getattr(panel, "bl_order", 0), classes.index(panel) if panel in classes else len(classes)
+    return "HIDE_HEADER" not in getattr(panel, "bl_options", ()), getattr(panel, "bl_order", 0), classes.index(panel) if panel in classes else len(classes)
 
 
 def _scripted(tab, open_panels, rows):
@@ -312,6 +410,9 @@ def _scripted(tab, open_panels, rows):
         armature=data if obj and obj.type == "ARMATURE" else None,
         edit_bone=bones.active if bones else None,
         bone=data.bones.active if obj and obj.type == "ARMATURE" and not bones else None,
+        material=obj.active_material if obj else None,
+        material_slot=obj.material_slots[obj.active_material_index] if obj and obj.material_slots else None,
+        mesh=data if obj and obj.type == "MESH" else None,
     )
     panels = sorted((panel for panel in bpy.types.Panel.__subclasses__() if getattr(panel, "bl_space_type", "") == "PROPERTIES" and getattr(panel, "bl_context", "") == TABS[tab]), key=_place)
 
@@ -332,7 +433,7 @@ def _scripted(tab, open_panels, rows):
                 _draw(panel, seen, head, "draw_header")
             Layout(rows).header(panel.bl_label, inside, closed, next((row["tick"] for row in head if "tick" in row), None))
             if not closed:
-                _draw(panel, seen, rows)
+                _draw(panel, seen, rows, opened=open_panels)
                 add(panel.__name__, True)
 
     add("", False)
@@ -400,3 +501,23 @@ def assert_panels(lesson: dict, scenes: dict) -> str:
         build()
         count += assert_panel(shown[key], f"step {key}")
     return f"{len(shown)} steps show a panel of the Properties editor, and its {count} rows are Blender's"
+
+
+class Follow:
+    """The panels of a lesson whose script does the steps one after another. `seen` is called after each step that has a panel, and before one with `before`."""
+
+    def __init__(self, lesson: dict):
+        self._steps, self._left, self._rows = lesson["steps"], {step["id"] for step in lesson["steps"] if "panel" in step}, 0
+        self._shown = len(self._left)
+
+    def seen(self, name: str):
+        at = next(index for index, step in enumerate(self._steps) if step["id"] == name)
+        for step, before in ((self._steps[at], False), *((step, True) for step in self._steps[at + 1 : at + 2])):
+            if step["id"] in self._left and before == ("before" in step["panel"]):
+                self._rows += assert_panel(step, f"step {step['id']}")
+                self._left.remove(step["id"])
+
+    def done(self) -> str:
+        if self._left:
+            common.fail(f"nothing was compared with the panels of the steps {sorted(self._left)}")
+        return f"{self._shown} steps show a panel of the Properties editor, and its {self._rows} rows are Blender's"

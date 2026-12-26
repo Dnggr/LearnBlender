@@ -1,4 +1,5 @@
 import type { PanelPicture, PanelRow } from "@/lib/lessons";
+import { DOTS } from "./NodeStrip";
 
 /** The picture on a tab, on a square of 16. */
 const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
@@ -10,12 +11,15 @@ const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   // the back of a camera, with its screen and two buttons
   Render: <path d="M2 5h3.3l1-1.8h3.4l1 1.8H14v7.8H2zM4 7.2h5.6v3.6H4zM11.9 7.4v.1M11.9 10.3v.1" />,
   World: <path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2zM2.2 8h11.6M8 2.2c-3.4 3.4-3.4 8.2 0 11.6M8 2.2c3.4 3.4 3.4 8.2 0 11.6" />,
+  // a ball of which one quarter is dark
+  Material: <><path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2z" /><path d="M8 8V2.2A5.8 5.8 0 0 1 13.8 8zM8 8v5.8A5.8 5.8 0 0 1 2.2 8z" fill="currentColor" /></>,
 };
 /** The Data tab has another picture for each kind of object. */
 const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
   camera: <path d="M2.5 7h7.5v5.5H2.5zM10 9l3.5-2v5.5L10 10.8M4.3 7a1.7 1.7 0 1 1 .1 0M8 7a1.4 1.4 0 1 1 .1 0" />,
   light: <path d="M8 2.2a4 4 0 0 1 2.2 7.3v1.7H5.8V9.5A4 4 0 0 1 8 2.2zM6.3 13.6h3.4" />,
   armature: <path d="M8 4.6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM3 6h10M8 6v4M8 10l-2.6 4.4M8 10l2.6 4.4" />,
+  mesh: <path d="M8 3.5L2.8 12.5h10.4zM8 2.2v2.6M1.6 12.5h2.6M11.8 12.5h2.6" />,
 };
 const OBJECT = <path d="M3 3h10v10H3z" />;
 const DOWN = <path d="M4.5 6.5L8 10l3.5-3.5" />;
@@ -99,13 +103,85 @@ function Controls({ row }: { row: PanelRow }) {
           <span className={FIELD}>{number}</span>
         </span>
       ))}
+      {row.color !== undefined && <span className="h-5 min-w-0 flex-1 rounded-[3px]" style={{ background: row.color }}><span className="sr-only">{row.color}</span></span>}
+      {row.node !== undefined && <span className={FIELD}><span className="truncate">{row.node}</span></span>}
       {row.object !== undefined && <span className={FIELD}><Mark>{OBJECT}</Mark><span className="truncate">{row.object || <span className="sr-only">empty</span>}</span></span>}
       {row.bone !== undefined && <span className={FIELD}><Mark>{TABS.Bone}</Mark><span className="truncate">{row.bone || <span className="sr-only">empty</span>}</span></span>}
     </>
   );
 }
 
-function Row({ row, tools, unity }: { row: PanelRow; tools: boolean; unity: boolean }) {
+/** The small signs in the list of slots and in the row of a material. */
+const SIGNS = {
+  plus: <path d="M8 3.5v9M3.5 8h9" />,
+  minus: <path d="M3.5 8h9" />,
+  up: <path d="M4.5 9.5L8 6l3.5 3.5" />,
+  shield: <path d="M8 2.2l5 1.7v4c0 3-2 4.8-5 6-3-1.2-5-3-5-6v-4z" />,
+  copy: <path d="M2.8 2.8h7v7h-7zM6.2 12.8h6.6V6.2" />,
+};
+const partRing = (on: boolean) => (on ? "relative z-1 rounded-[3px] ring-2 ring-accent-text" : "");
+
+/** The material on a ball. An empty slot has only the sign for a material. */
+function Ball({ color }: { color?: string }) {
+  if (!color) return <span className="text-muted"><Mark>{TABS.Material}</Mark></span>;
+  return <span aria-hidden className="mx-0.5 size-3 shrink-0 rounded-full" style={{ background: `radial-gradient(circle at 35% 30%, #fff6, transparent 45%), ${color}` }} />;
+}
+
+/** The slots of an object. Blender leaves room for 3, and for 5 when there are more than one. */
+function Slots({ row }: { row: PanelRow }) {
+  const slots = row.slots ?? [];
+  const room = Math.max(slots.length > 1 ? 5 : 3, slots.length);
+  return (
+    <div className="flex gap-1.5 px-3 py-0.5">
+      <div className="min-w-0 flex-1 rounded-[3px] bg-field p-0.5" style={{ minHeight: room * 20 + 4 }}>
+        {slots.map((slot, i) => (
+          <div key={i} className={`flex h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20" : ""}`}>
+            <Ball color={slot.color} />
+            {slot.name ? <span className={`truncate px-0.5 ${partRing(row.point === slot.name)}`}>{slot.name}</span> : <span className="sr-only">empty slot</span>}
+            {i === row.chosen && <span className="sr-only">, selected</span>}
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-col gap-0.5 text-muted">
+        <span className={row.point === "plus" ? `text-fg ${partRing(true)}` : ""}><Mark>{SIGNS.plus}</Mark><span className="sr-only">Add</span></span>
+        <span className={row.point === "minus" ? `text-fg ${partRing(true)}` : ""}><Mark>{SIGNS.minus}</Mark><span className="sr-only">Remove</span></span>
+        <span aria-hidden><Mark>{DOWN}</Mark></span>
+        {slots.length > 1 && <span aria-hidden><Mark>{SIGNS.up}</Mark><Mark>{DOWN}</Mark></span>}
+      </div>
+    </div>
+  );
+}
+
+/** The material of the chosen slot: a button with a list, the name, how many use it, and small buttons. */
+function Material({ row }: { row: PanelRow }) {
+  const part = "flex h-5 shrink-0 items-center bg-field px-0.5";
+  return (
+    <div className="flex h-6 items-center gap-px px-3">
+      <span className={`${part} rounded-l-[3px]`}><Mark>{TABS.Material}</Mark><Mark>{DOWN}</Mark></span>
+      {row.material ? (
+        <>
+          <span className={`${part} min-w-0 flex-1 px-1.5 ${partRing(row.point === "name")}`}><span className="truncate">{row.material}</span></span>
+          {row.users && <span className={`${part} px-2 ${partRing(row.point === "users")}`}>{row.users}<span className="sr-only"> users</span></span>}
+          <span className={part}><Mark>{SIGNS.shield}</Mark></span>
+          <span className={part}><Mark>{SIGNS.copy}</Mark></span>
+          <span className={`${part} rounded-r-[3px]`}><Mark>{CROSS}</Mark></span>
+        </>
+      ) : (
+        <span className={`${part} flex-1 justify-center gap-1 rounded-r-[3px] ${partRing(row.point === "New")}`}><Mark>{SIGNS.plus}</Mark>New</span>
+      )}
+    </div>
+  );
+}
+
+/** The dot of an input in a material has the color of what goes in. */
+function Dot({ row }: { row: PanelRow }) {
+  const color = row.label === "Surface" ? DOTS.shader : row.number === undefined ? DOTS.color : DOTS.value;
+  return <span aria-hidden className={`grid size-4 shrink-0 place-items-center ${partRing(row.point === "dot")}`}><span className="size-2 rounded-full" style={{ background: color }} /></span>;
+}
+
+function Row({ row, tools, unity, dots }: { row: PanelRow; tools: boolean; unity: boolean; dots: boolean }) {
+  if (row.slots) return <Slots row={row} />;
+  if (row.material !== undefined) return <Material row={row} />;
   if (row.more) return <div className="h-4 text-center leading-3 text-muted"><span aria-hidden>…</span><span className="sr-only">More rows that this step does not need</span></div>;
   if (row.header) return <Header row={row} tools={tools} />;
   if (row.button) return <div className="px-3 py-0.5"><div className={`h-5 rounded-[3px] bg-field text-center ${ring(row.point === true)}`}>{row.button}</div></div>;
@@ -126,10 +202,13 @@ function Row({ row, tools, unity }: { row: PanelRow; tools: boolean; unity: bool
     );
   }
   // Blender has the labels at the right, beside the controls, and Unity at the left. A condition in Unity has none.
+  const wide = dots && row.buttons && !row.label;
   const label = unity ? (row.xyz ? "w-[24%] pl-1" : row.label ? "w-[44%] pl-1" : "w-0") : "w-[36%] text-right";
   return (
-    <div className="flex h-6 items-center gap-2 pr-3 pl-2">
-      <span className={`shrink-0 truncate ${label}`}>{row.label}</span>
+    <div className={`flex h-6 items-center gap-2 pr-3 ${wide ? "pl-3" : "pl-2"}`}>
+      {/* In the Material tab, buttons without a label take the whole row. */}
+      {!wide && <span className={`shrink-0 truncate ${label}`}>{row.label}</span>}
+      {dots && row.label && (row.number !== undefined || row.color !== undefined || row.node !== undefined) && <Dot row={row} />}
       <span className={`flex min-w-0 flex-1 items-center gap-0.5 ${row.tick === undefined ? "" : "gap-1.5"}`}>
         <span className={`flex min-w-0 items-center ${row.buttons ? "gap-px" : "gap-1.5"} ${row.tick !== undefined && row.number === undefined ? "pr-1" : "flex-1"} ${ring(row.point === true)}`}>
           <Controls row={row} />
@@ -156,7 +235,7 @@ export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
       </figcaption>
       <div className="py-1">
         {panel.rows.map((row, i) => (
-          <Row key={i} row={row} tools={tools} unity={unity} />
+          <Row key={i} row={row} tools={tools} unity={unity} dots={panel.tab === "Material"} />
         ))}
       </div>
     </figure>

@@ -697,6 +697,66 @@ class ObjectsTests(unittest.TestCase):
         self.assertIn({"label": "Max Samples", "number": "128"}, rows[at:])
         self.assertIn({"header": "Denoise", "inside": True, "closed": True, "tick": True}, rows[at:])
 
+    def test_reads_the_rows_of_the_material_tab(self):
+        add_cubes()
+        obj = bpy.data.objects["Red"]
+        bpy.context.view_layer.objects.active = obj
+        obj.data.materials.clear()
+        # An object without a material has an empty list and the button New.
+        self.assertEqual(panels.rows_of("Material"), [{"slots": []}, {"material": ""}])
+        wood, iron = bpy.data.materials.new("Wood"), bpy.data.materials.new("Iron")
+        wood.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = common.linear_of("#8A5A2B")
+        for material in (wood, None):
+            obj.data.materials.append(material)
+        slots = {"slots": [{"name": "Wood", "color": "#8A5A2B"}, {"name": ""}], "chosen": 1}
+        obj.active_material_index = 1
+        self.assertEqual(panels.rows_of("Material"), [slots, {"material": ""}])
+        obj.active_material_index = 0
+        bpy.data.objects["Blue"].data.materials.append(wood)
+        wood.use_fake_user = True  # it does not count in the number beside the name
+        rows = panels.rows_of("Material")
+        self.assertEqual(rows[:4], [{**slots, "chosen": 0}, {"material": "Wood", "users": 2}, {"header": "Preview", "closed": True}, {"header": "Surface"}])
+        self.assertEqual(rows[4:8], [{"label": "Surface", "node": "Principled BSDF"}, {"label": "Base Color", "color": "#8A5A2B"}, {"label": "Metallic", "number": "0.000"}, {"label": "Roughness", "number": "0.500"}])
+        # The panels in a node start closed.
+        emission = {"header": "Emission", "inside": True}
+        self.assertIn({**emission, "closed": True}, rows)
+        rows = panels.rows_of("Material", ["Emission"])
+        at = rows.index(emission)
+        self.assertEqual(rows[at + 1 : at + 3], [{"label": "Color", "color": "#FFFFFF"}, {"label": "Strength", "number": "0.000"}])
+        self.refuses("Coat in Principled BSDF are not known", panels.rows_of, "Material", ["Coat"])
+
+        # An Image Texture on Base Color, as the list behind the dot connects it.
+        shader = wood.node_tree.nodes["Principled BSDF"]
+        wood.node_tree.links.new(wood.node_tree.nodes.new("ShaderNodeTexImage").outputs["Color"], shader.inputs["Base Color"])
+        linked = {"label": "Base Color", "node": "Image Texture"}
+        rows = panels.rows_of("Material")
+        self.assertEqual(rows[rows.index(linked) + 1], {"label": "Metallic", "number": "0.000"})
+        shader.inputs["Base Color"].show_expanded = True
+        rows = panels.rows_of("Material")
+        self.assertEqual(rows[rows.index(linked) + 1], {"buttons": ["New", "Open"], "on": []})
+        self.assertEqual(rows[0]["slots"][0], {"name": "Wood"})  # no single color
+
+        bpy.ops.object.mode_set(mode="EDIT")
+        self.assertEqual(panels.rows_of("Material")[2], {"buttons": ["Assign", "Select", "Deselect"], "on": []})
+
+    def test_follows_the_panels_of_steps(self):
+        add_cubes()
+        obj = bpy.data.objects["Red"]
+        bpy.context.view_layer.objects.active = obj
+        obj.data.materials.clear()
+        obj.data.materials.append(None)
+        empty = {"tab": "Material", "before": True, "rows": [{"slots": [{"name": ""}], "chosen": 0}, {"material": "", "point": "New"}]}
+        named = {"tab": "Material", "rows": [{"slots": [{"name": "Iron", "color": "#E7E7E7"}], "chosen": 0, "point": "Iron"}]}
+        lesson = {"steps": [{"id": "s1"}, {"id": "s2", "panel": empty}, {"id": "s3", "panel": named}]}
+        follow = panels.Follow(lesson)
+        follow.seen("s1")  # the scene before s2
+        obj.data.materials[0] = bpy.data.materials.new("Iron")
+        self.refuses("nothing was compared with the panels of the steps .'s3'", follow.done)
+        follow.seen("s2")
+        follow.seen("s3")
+        self.assertIn("2 steps show a panel", follow.done())
+        self.refuses("step s2 shows the row", panels.Follow(lesson).seen, "s1")
+
     def test_proves_what_a_step_selects(self):
         names = add_cubes()
         self.assertIn("[]", common.assert_objects_selected({"id": "s1"}, names))
