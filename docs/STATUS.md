@@ -93,7 +93,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
 - [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 31 steps, 7 checks
-- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
+- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 32 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 9 steps, 4 checks
 - [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 8 steps, 6 checks
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 8 steps, 7 checks
@@ -418,7 +418,9 @@ Lesson 6-02, parenting:
 
 Lesson 6-03, weight painting:
 
-- [ ] Alt + Left Click selects a bone in Weight Paint
+- [ ] Alt + Left Click selects a bone in Weight Paint, and the body shows its colors
+- [ ] Weight Paint opens with the group of points that was the active one, so the left boot is blue until Foot.L is clicked
+- [ ] R and Alt + R turn the selected bone in Weight Paint
 - [ ] Painting with Auto Normalize and the X beside the butterfly makes both boots red, and takes weight from the lower legs
 - [ ] Limit Total and Normalize All use All Groups for their Subset at once
 - [ ] A face painted by hand passes 5 of 5
@@ -451,7 +453,9 @@ Lesson 6-06, Rigify:
 
 Lesson 6-07, a rigged fire fighter:
 
-- [ ] A click on Lower Leg.L, then A and Symmetrize, gives the right leg its rules
+- [ ] Shift + N in Edit Mode of an armature opens a menu with Global +Y Axis
+- [ ] Tab from Pose Mode goes to Edit Mode, and Ctrl + Tab there opens a ring that has Object Mode in it
+- [ ] A number typed under Head moves the first ball of a new leg, and the next E starts at the ball that was clicked
 - [ ] The starter file in a file that has a Fighter adds Fighter.001
 - [ ] A fighter of your own from lesson 5-07 passes 23 of 23
 
