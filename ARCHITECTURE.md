@@ -375,6 +375,15 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 
 `extension/blearn/curve_rules.py` measures a curve as the mesh that Blender makes of it. So a curve, a path, the converted mesh and a modeled tube all pass.
 
+## Ground (9-04)
+
+`solutions/ground.py` builds the ground with the operators of the keys: `sheet`, `pick` (select points by X and Y) and `pull` (G, Z with proportional editing). `arena()` is the ground that the exercise asks for, 20 x 20 m, flat to 5 m from the middle and open at -Y. The project 9-08 stands on it.
+
+- The falloff Random gives other heights each time. The script proves what Blender makes, and then keeps the heights that are already in `build.json`, so the file does not change with each run.
+- The last shape is in `clay` and `smooth`, because lines on the squares would hide what Shade Smooth does.
+
+`extension/blearn/ground_rules.py` measures from above, in the world: `ground_size`, `one_sheet`, `flat_middle`, `hills_round` (hills on three of the four sides, whichever they are), `way_in` (a search over cells of 0.5 m for a low way of the wanted width from the middle to the edge, nowhere steeper than 45 degrees) and `soft_slopes`.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.
