@@ -309,6 +309,24 @@ def constrain(rig, kind: str, owner: str, target: str | None = None, **settings)
     return made
 
 
+def with_names(rig):
+    """The rig as a starter that is about its bones: each shows its name, and none is selected yet."""
+    rig.data.show_names = True
+    facts.click(rig)
+    for mode, select in (("POSE", bpy.ops.pose.select_all), ("EDIT", bpy.ops.armature.select_all)):
+        bpy.ops.object.mode_set(mode=mode)
+        select(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def on_bone(rig, name: str, mode: str = "POSE"):
+    """A click on a bone, in Pose Mode or in Edit Mode. The Bone tabs show the active one."""
+    facts.click(rig)
+    bpy.ops.object.mode_set(mode=mode)
+    bones = rig.data.edit_bones if mode == "EDIT" else rig.data.bones
+    bones.active = bones[name]
+
+
 # The handles that lessons 6-04 and 6-05 add. They bend nothing themselves.
 LOOK = "Look"
 LEG_CONTROLS = ("Foot IK.L", "Knee Pole.L", "Foot IK.R", "Knee Pole.R")

@@ -1012,7 +1012,7 @@ def _describe_starter(path: Path) -> list:
         if obj.type == "ARMATURE":
             bones = [(bone.name, bone.parent.name if bone.parent else None, rounded((*bone.head_local, *bone.tail_local)), bone.use_deform) for bone in data.bones]
             bound = [(bone.name, limit.type, getattr(limit, "subtarget", "")) for bone in obj.pose.bones for limit in bone.constraints]
-            return [bones, bound, obj.show_in_front]
+            return [bones, bound, obj.show_in_front, data.show_names, [bone.name for bone in obj.pose.bones if bone.select]]
         if obj.type == "CAMERA":
             return [rounded([data.lens, data.sensor_width, data.clip_end, data.dof.aperture_fstop]), data.type, data.dof.use_dof]
         return [data.type, rounded([data.energy, getattr(data, "size", 0), data.temperature]), rounded(data.color), data.use_temperature]

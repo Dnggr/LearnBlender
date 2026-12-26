@@ -35,7 +35,7 @@ const partHtml = (lesson: Lesson, hotspot: Hotspot, status: PlayerStatus = "play
 const SHOWN = {
   lesson: ["title", "why", "goal", "steps", "hotspots", "mistakes", "exercise", "starter", "manual", "checks", "selfCheck", "tickList", "hints", "cards"],
   goal: ["caption"],
-  step: ["text", "key", "menu", "download", "outliner"],
+  step: ["text", "key", "menu", "download", "outliner", "panel"],
   hotspot: ["label", "how", "key", "menu", "make"],
   action: ["text", "keys"],
   mistake: ["problem", "fix"],
@@ -98,7 +98,12 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
       shows(html, [step.text, step.menu]);
       showsKeys(html, step.key?.split(/ \+ |, /));
       shows(html, step.outliner?.map(({ name }) => name) ?? []);
-      expect(html.includes("<figure")).toBe(step.outliner !== undefined);
+      shows(html, (step.panel?.rows ?? []).flatMap((row) => [row.header, row.label, row.name, row.number, row.menu, row.object, row.bone, row.button, ...(row.buttons ?? [])]));
+      shows(html, [step.panel?.tab]);
+      expect(html.split("<figure").length - 1).toBe(Number(step.outliner !== undefined) + Number(step.panel !== undefined));
+      // As many blue rings in the panel as the lesson asks for.
+      const pointed = [step.panel, ...(step.panel?.rows ?? [])].filter((part) => part?.point).length;
+      if (step.panel) expect(html.slice(html.lastIndexOf("<figure")).split("ring-accent-text").length - 1).toBe(pointed);
       if (step.download) expect(html).toContain(`href="/lessons/${lesson.id}/${step.download}" download="${step.download}"`);
       else expect(html).not.toContain("<a ");
     }
