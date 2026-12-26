@@ -25721,6 +25721,10 @@
         "fix": "The wire did not light up when you clicked. If you don't see the wire, put the mouse over the Shader Editor and press Home. Drag the node by its title onto the middle of the wire, and let go when the wire lights up. You can also draw the wires yourself: from Color on the Noise Texture to Factor on the Color Ramp, and from Color on the Color Ramp to Base Color."
       },
       {
+        "problem": "You click a brown in the color wheel and the color stays black. The whole wheel is black.",
+        "fix": "The left color of a new Color Ramp is black, and black has no brightness. The bar right of the wheel sets the brightness. Drag the small handle at its lower end up a little. The wheel gets its colors. Then click the one you want."
+      },
+      {
         "problem": "The brazier is completely black, without any light or shadow on it.",
         "fix": "No shader is wired to the Material Output, for example because Principled BSDF was deleted. Put the mouse over the Shader Editor, press Shift + A and choose Shader > Principled BSDF. Click to put it down. Drag from its BSDF dot to Surface on the Material Output. Drag from Color on the Color Ramp to its Base Color. Then set Metallic and Roughness again."
       },
@@ -25787,7 +25791,7 @@
     ],
     "hints": [
       "Wood is two browns in a pattern. You already made two colors in a pattern on the brazier, with a texture, a Color Ramp and Principled BSDF in a row. Here only the pattern, the colors and the shine are different.",
-      "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
+      "Click the crate and work in the Shading layout. Press New at the top of the Shader Editor and give the material its own name. Set Roughness first. Then add a texture and wire it to Base Color. Drop a Color Ramp on the wire. Is the color wheel all black? Drag the handle in the bar beside it up first. Wave Texture draws stripes, and its Distortion makes them wavy, as in real wood.",
       "Click the crate. Click Shading at the top of the window and press New at the top of the Shader Editor. Set Roughness to 0.8 and leave Metallic at 0. Put the mouse over the Shader Editor, press Shift + A and add Texture > Wave Texture. In the node, change the menu that says X to Z and set Distortion to 5. Drag from its Color to Base Color. Press Shift + A, choose Color > Color Ramp and click when the wire lights up. Click the left handle, click the color field, type 5A3417 beside Hex and press Enter. Click outside the picker to close it. Click the right handle, where it touches the strip, and type A86F3C in the same way."
     ],
     "cards": [
@@ -30905,7 +30909,7 @@
       },
       {
         "id": "s9",
-        "text": "Put the mouse on the outer ring of the shield, the rim, and press L. The whole rim is selected, because L takes everything that hangs together.",
+        "text": "The rim is a narrow ring at the edge of the shield. You can hardly see it. Put the mouse just inside the edge and press L. The whole rim is selected, because L takes everything that hangs together. Is the wide part inside it selected? That is the wood. Press Alt + A and try closer to the edge.",
         "key": "L",
         "model": "wood",
         "mode": "paint",
@@ -37805,7 +37809,7 @@
       },
       {
         "id": "s3g",
-        "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until the brazier stands upright again and you see it from the side.",
+        "text": "Now lay it flat. Hold the middle mouse button and move the mouse down, until the brazier stands upright again and you see it from the side.",
         "key": "Drag with the middle mouse button",
         "model": "marked",
         "mode": "edit",
@@ -50864,6 +50868,19 @@
           "Flame": "Head"
         },
         "hint": "In Edit Mode, click the upper ball of Head and press E. Press F2 and name the new bone Flame. If it hangs on another bone, click it, hold Shift, click Head and press Ctrl + P."
+      },
+      {
+        "rule": "bone_ends",
+        "label": "Flame reaches up into the flame",
+        "rig": "Rig",
+        "name": "Fighter",
+        "ends": {
+          "Flame": [
+            0.92,
+            1
+          ]
+        },
+        "hint": "Press Numpad 3. In Edit Mode, click the ball at the tip of Flame, press G and move it up to the end of the flame."
       }
     ],
     "hints": [
@@ -51934,7 +51951,7 @@
           0.155
         ],
         "least": 0.9,
-        "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "In Weight Paint, hold Alt and click Foot.L. Set Weight and Strength to 1 and turn on Auto Normalize. Paint the boot below the ankle red, also from behind and from below. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "region_follows",
@@ -51953,7 +51970,7 @@
           0.155
         ],
         "least": 0.9,
-        "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "region_follows",
@@ -51972,7 +51989,7 @@
           1.7
         ],
         "least": 0.9,
-        "hint": "Hold Alt and click Head. Paint red all around the head, from the mouth to the edge right above the eyes. Auto Normalize must be on, so that Flame gets less. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "Hold Alt and click Head. Paint red all around the head, from the mouth to the edge right above the eyes. Auto Normalize must be on, so that Flame gets less. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "none_above_follow",
@@ -51984,7 +52001,7 @@
           "Foot.R"
         ],
         "above": "Lower Leg.L",
-        "hint": "The brush slipped off the boot and painted the body behind it. In Weight Paint, hold Alt and click Foot.L, then Foot.R. Do you see a color high up, such as between the legs? Hold Alt and click the bone that belongs there, such as Hips. With Weight 1 and Auto Normalize on, paint the place red. Painting with Weight 0 does not help. If Show me opened Edit Mode, press Ctrl + Z first to come back."
+        "hint": "The brush slipped off the boot and painted the body behind it. In Weight Paint, hold Alt and click Foot.L, then Foot.R. Do you see a color high up, such as between the legs? Hold Alt and click the bone that belongs there, such as Hips. With Weight 1 and Auto Normalize on, paint the place red. Painting with Weight 0 does not help. If Show me opened Edit Mode, press Ctrl + Z twice to come back."
       },
       {
         "rule": "bones_per_point",
@@ -53531,7 +53548,7 @@
       },
       {
         "problem": "After Symmetrize, the left leg has lost its rules.",
-        "fix": "The empty right side was copied over your work. Press Ctrl + Z. Select only bones of the left side, with a box around the left leg, and choose Symmetrize again."
+        "fix": "The empty right side was copied over your work. Press Ctrl + Z until you are in Pose Mode again, because in Edit Mode it brings back no rules. Press Tab. Drag a box around the left leg only and choose Symmetrize again."
       },
       {
         "problem": "The knee shakes or jumps in a pose.",
@@ -53594,6 +53611,16 @@
         "source": "Foot IK.R",
         "space": "WORLD",
         "hint": "Click Foot IK.R, hold Shift and click Foot.R. Press Shift + Ctrl + C and choose Copy Rotation. Leave Target and Owner in World Space."
+      },
+      {
+        "rule": "bones_in_place",
+        "label": "Both legs still hang on the hips",
+        "rig": "Rig",
+        "bones": [
+          "Upper Leg.L",
+          "Upper Leg.R"
+        ],
+        "hint": "You moved the leg and not its pole or its handle. In Pose Mode, click that upper leg and press Alt + G. Then click the small pole in front of the knee. If you get the wrong bone, click again."
       },
       {
         "rule": "bone_moved",
@@ -55110,7 +55137,7 @@
       },
       {
         "id": "s19",
-        "text": "Clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All. In the panel in the bottom left corner, turn off Lock Active. Leave Subset at Deform Pose Bones.",
+        "text": "The shield hides the heel. Turn the view and paint the back and the sole of the boot red too.\nThen clean the weights:\n- Choose Weights > Limit Total with All Groups and 4.\n- Choose Weights > Normalize All. In the panel in the bottom left corner, turn off Lock Active. Leave Subset at Deform Pose Bones.",
         "menu": "Weights > Limit Total",
         "model": "red",
         "mode": "weight",
@@ -55504,11 +55531,11 @@
       },
       {
         "problem": "The sword jumps away when you hang it on the hand.",
-        "fix": "The rig was not in the rest pose, or the sword hung on something before. Press Alt + P and choose Clear and Keep Transformation, press A, Alt + G and Alt + R in Pose Mode, and hang it again."
+        "fix": "It hung on a bone before, so it goes back to its old place. Press Ctrl + Z. In Object Mode, click the sword, press Alt + P and choose Clear and Keep Transformation. Then hang it on the hand again."
       },
       {
-        "problem": "Only half of your own fighter follows the bones.",
-        "fix": "The Mirror modifier is still on it. Press Ctrl + Z to a time before you bound it. In Object Mode, open the menu of the modifier and choose Apply."
+        "problem": "The body is bound already, and the Mirror modifier is still on it.",
+        "fix": "You don't have to bind it again. In Object Mode, click the body. In the tab with the blue wrench, open the menu of the Mirror modifier and choose Apply. The right side gets the same weights as the left."
       }
     ],
     "exercise": "Now rig your own fighter from lesson 5-07. If you have none, use the one from the steps.\nOpen your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter: click Fighter.001 in the Outliner and press Delete. The joints are in other places than in the steps, so look for each one.\nThese things must be true:\n- All bones have the names from the steps. Without a flame you need no bone Flame.\n- Both legs have IK, and the face looks at Look.\n- The boots are stiff, and the weights are clean.\n- The sword hangs on Hand.R, and the shield on Lower Arm.L.\n- The fighter has a stance of your own: the hips are at least 5 cm lower, and at least five bones are turned by 10 degrees or more.\nKeep the file for level 7.",
@@ -55527,7 +55554,7 @@
         "types": [
           "ARMATURE"
         ],
-        "hint": "In Object Mode, open the tab with the blue wrench. Open the menu of the Mirror modifier with the small arrow and choose Apply. Do it before you bind the body."
+        "hint": "In Object Mode, open the tab with the blue wrench. Open the menu of the Mirror modifier with the small arrow and choose Apply. You can do it after you bound the body too."
       },
       {
         "rule": "armature_exists",
@@ -55769,6 +55796,16 @@
         ],
         "degrees": 5,
         "hint": "Head needs a Damped Track with the bone Look as its target. If the top of the head points at it, change Track Axis to -Z in the Bone Constraints tab. If the back of the head points at it, press A and Shift + N in Edit Mode and choose Global +Y Axis."
+      },
+      {
+        "rule": "bones_in_place",
+        "label": "Both legs still hang on the hips",
+        "rig": "Rig",
+        "bones": [
+          "Upper Leg.L",
+          "Upper Leg.R"
+        ],
+        "hint": "You moved the leg and not its pole or its handle. In Pose Mode, click that upper leg and press Alt + G. Then click the small pole in front of the knee. If you get the wrong bone, click again."
       },
       {
         "rule": "bone_moved",

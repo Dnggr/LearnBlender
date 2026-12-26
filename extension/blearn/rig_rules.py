@@ -581,6 +581,19 @@ def bone_moved(context, rig: str, bone: str, direction: list, least: float) -> R
     return OK
 
 
+def bones_in_place(context, rig: str, bones: list[str], within: float = 0.02) -> Result:
+    """In the pose, none of these bones may be moved off the parent it hangs on. A bone that is connected can't be."""
+    problem = _no(_bones_with_a_pose(context, rig, bones))
+    if problem:
+        return problem
+    obj = context.scene.objects[rig]
+    moved = {bone.name: bone.matrix_basis.to_translation().length for bone in obj.pose.bones if bone.name in bones and not bone.bone.use_connect}
+    off = [name for name in bones if moved.get(name, 0) > within + METERS_OFF]
+    if off:
+        return Fault(f"{_listed(off)} {'was' if len(off) == 1 else 'were'} moved by {max(moved.values()):.2f} m, away from the body", bones_at(obj, off))
+    return OK
+
+
 def bone_limited(context, rig: str, bone: str, axis: str, low: list, high: list) -> Result:
     """A Limit Rotation in Local Space must hold one axis of a bone. `low` and `high` are the least and the most degrees for Min and for Max."""
     letter = axis.lower()
@@ -643,6 +656,7 @@ RIG_RULES = {
     "bone_limited": bone_limited,
     "bone_has_ik": bone_has_ik,
     "bone_moved": bone_moved,
+    "bones_in_place": bones_in_place,
     "bones_front_back": bones_front_back,
     "joints_at": joints_at,
 }

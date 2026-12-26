@@ -93,7 +93,12 @@ def prove_checks(lesson):
         good(f"in {mode.title()} Mode")
     bpy.ops.object.mode_set(mode="OBJECT")
     exercise(names=[name for name in ENDS if name != FLAME])
-    bad("without the bone for the flame", "A bone named Flame")
+    bad("without the bone for the flame", "A bone named Flame", "Flame reaches up")
+    ends = {name: tuple(end.copy() for end in pair) for name, pair in ENDS.items()}
+    ends["Head"][1].z = ends[FLAME][0].z = ends[FLAME][1].z - 0.25
+    ends[FLAME][1].z -= 0.3
+    exercise(ends)
+    bad("a bone for the flame that ends in the face", "Flame reaches up")
     exercise(parents={**rigging.PARENTS, FLAME: "Neck"})
     bad("the flame hangs on the neck", "A bone named Flame")
     exercise(names=[name for name in ENDS if not name.endswith(".R")])
@@ -111,7 +116,7 @@ def prove_checks(lesson):
     bad("knees that are too high", "Knees and elbows")
     common.reset_scene()
     rigging.add_body()
-    bad("no rig", "An armature named Rig", "All 19 bones", "The bones hang", "Both sides", "Every bone is inside", "Knees and elbows", "A bone named Flame", silent="No object named")
+    bad("no rig", "An armature named Rig", "All 19 bones", "The bones hang", "Both sides", "Every bone is inside", "Knees and elbows", "A bone named Flame", "Flame reaches up", silent="No object named")
     return proofs
 
 

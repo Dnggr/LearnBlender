@@ -992,7 +992,7 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point must be one of: arrow/],
     [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature, mesh/],
     [{ tab: "World", kind: "light", rows: [{ label: "Strength", number: "0.000", point: true }] }, /and only the Data tab has it/],
-    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, empty, and only the Data tab has it/],
+    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, mesh, curve, empty, image, and only the Data tab has it/],
     [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point must be one of: arrow/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],

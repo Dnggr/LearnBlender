@@ -607,8 +607,12 @@ def assert_panel(step: dict, what: str = "it", settings=None) -> int:
         return 0
     if said["tab"] not in (*TABS, EXPORT_WINDOW):
         common.fail(f"{what} shows the tab {said['tab']}. Blender has {', '.join(TABS)}")
-    if said["tab"] == "Data" and said["kind"] != bpy.context.object.type.lower():
-        common.fail(f"{what} shows the Data tab of a {said['kind']}, and in Blender the active object is a {bpy.context.object.type.lower()}")
+    if said["tab"] == "Data":
+        active = bpy.context.object
+        # An empty with a picture has a sign of its own.
+        kind = "image" if active.type == "EMPTY" and active.empty_display_type == "IMAGE" else active.type.lower()
+        if said["kind"] != kind:
+            common.fail(f"{what} shows the Data tab of kind {said['kind']}, and in Blender the active object is of kind {kind}")
     rows = [{key: value for key, value in row.items() if key != "point"} for row in said["rows"]]
     found = rows_of(said["tab"], [row["header"] for row in rows if "header" in row and not row.get("closed")], settings)
     if not any("item" in row for row in rows):

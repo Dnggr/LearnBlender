@@ -67,12 +67,14 @@ def show(context, check: dict) -> tuple[str, str, bool]:
         hidden = _select_bones(shown[0], place.parts)
     elif place.kind != "OBJECT":
         hidden = place.hidden
+        if before:
+            _keep_step(before)
         _select_parts(context, shown[0], place)
     else:
         hidden = len(place.objects) - len(shown)
     covered = _bring_into_view(context, shown[0], place)
     more = f". {hidden} more {'is' if hidden == 1 else 'are'} hidden" if hidden else ""
-    more += f". Ctrl + Z brings you back to {before}" if before else ""
+    more += f". Ctrl + Z{' twice' if place.kind in _PARTS else ''} brings you back to {before}" if before else ""
     more += ". The model covers what is selected: press Alt + Z to see through it" if covered else ""
     return "INFO", f"{_what(place, shown, hidden)} selected in {_MODES.get(place.kind, 'Edit Mode')}{more}", True
 
@@ -126,6 +128,11 @@ def _leave_modes(context, objects: list):
         if obj.mode != "OBJECT":  # leaving takes along the others that are in the same mode
             context.view_layer.objects.active = obj
             bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def _keep_step(mode: str):
+    """A step for Ctrl + Z between a brush and Edit Mode. Without it, Ctrl + Z does not switch the brush on again, and pressed once more it takes strokes away."""
+    bpy.ops.ed.undo_push(message=f"Leave {mode}")
 
 
 def _select_parts(context, obj, place: Place):
