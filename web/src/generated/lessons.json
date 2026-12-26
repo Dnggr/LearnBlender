@@ -51944,7 +51944,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A constraint is a rule for a bone, such as: look at this point, or never bend more than this. It works in each pose.\nIn a new file, delete the gray cube and load the starter file with the button in the Blearn tab. You get the fighter with clean weights. Each bone shows its name.",
+        "text": "A constraint is a rule for a bone, such as: look at this point, or never bend more than this. It works in each pose.\nIn a new file, delete the gray cube. Press N, click the Blearn tab, pick this lesson and press Load starter file. You get the fighter with clean weights. Each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -51955,7 +51955,7 @@
       },
       {
         "id": "s2",
-        "text": "First you need something to look at. Click a bone and press Tab for Edit Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
+        "text": "First you need something to look at.\nMove the mouse back over the fighter and press the period key on the numpad to bring it close. No numpad? Choose View > Frame Selected.\nClick a bone and press Tab for Edit Mode. Then press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right.",
         "key": "Tab, Numpad 3",
         "model": "rest",
         "mode": "edit",
@@ -52048,7 +52048,7 @@
       },
       {
         "id": "s8",
-        "text": "Press Ctrl + Tab. In Edit Mode, this opens a ring of modes. Choose Pose Mode.",
+        "text": "Move the mouse back over the fighter and press Ctrl + Tab. In Edit Mode, this opens a ring of modes. Choose Pose Mode.",
         "key": "Ctrl + Tab",
         "model": "look",
         "mode": "pose",
@@ -52216,7 +52216,7 @@
       },
       {
         "id": "s16",
-        "text": "Set the limit:\n- Turn on Limit X, with Min 0 and Max 150.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
+        "text": "Set the limit:\n- Turn on Limit X. Leave Min at 0. Click the middle of the number beside Max, type 150 and press Enter.\n- Turn on Affect Transform, so that the key R itself stops at the limit.\nYou see no change yet, because the knee is straight.",
         "model": "aside",
         "mode": "pose",
         "select": [
@@ -52264,7 +52264,7 @@
       },
       {
         "id": "s17",
-        "text": "Test it. Press R, then X, type 75 and press Enter. The knee bends to the back, as it should.",
+        "text": "Test it. Move the mouse back over the fighter. Press R, then X, type 75 and press Enter. The knee bends to the back, as it should.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "knee",
@@ -52300,7 +52300,7 @@
       },
       {
         "id": "s20",
-        "text": "A back has many bones, but you want to bend it with one. Click Spine, hold Shift and click Chest.\nPress Shift + Ctrl + C and choose Copy Rotation.",
+        "text": "A back has many bones, but you want to bend it with one.\nPress Numpad 1, because from the side the arms are in front of these bones. Click Spine, hold Shift and click Chest.\nPress Shift + Ctrl + C and choose Copy Rotation.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "knee",
@@ -52309,7 +52309,7 @@
           "spine",
           "chest"
         ],
-        "view": "right"
+        "view": "front"
       },
       {
         "id": "s21",
@@ -52320,7 +52320,7 @@
           "spine",
           "chest"
         ],
-        "view": "right",
+        "view": "front",
         "panel": {
           "tab": "Bone Constraints",
           "rows": [
@@ -52356,7 +52356,7 @@
       },
       {
         "id": "s22",
-        "text": "Click only Spine. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve, and the head still looks at Look. Three simple rules already work together.",
+        "text": "Click only Spine. Press Numpad 3 for the side. Press R, then X, type 18 and press Enter. The fighter leans forward in a round curve, and the head still looks at Look. Three simple rules already work together.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "bow",
@@ -52615,8 +52615,8 @@
         "fix": "There is one with a similar name: Object Constraints is for the whole armature. You see Bone Constraints only when a bone is active, best in Pose Mode."
       },
       {
-        "problem": "A line from the target to the bone is red and the constraint does nothing.",
-        "fix": "Its target is missing. In the panel, choose Rig at Target, and the name of the bone in the field below."
+        "problem": "The icon beside the name of the constraint is red, and the constraint does nothing.",
+        "fix": "Its target is missing. In the panel, choose Rig at Target. Then a field for the bone appears below it. Choose the name of the bone there."
       },
       {
         "problem": "The leg turns away when you switch on the limit.",
