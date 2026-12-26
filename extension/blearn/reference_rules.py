@@ -5,15 +5,13 @@ width and height, from the lower left corner. So a rule knows where in the world
 learner did to the picture.
 """
 
-import itertools
 import re
-from bisect import bisect_left, bisect_right
 from math import cos, radians
 
+import numpy
 from mathutils import Vector
-from mathutils.bvhtree import BVHTree
 
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at, objects_at
 from .rules import OK, Result
 
@@ -101,13 +99,14 @@ def reference_pictures(context, front: str, side: str, behind: str = "") -> Resu
     with rules._open_shown(context, behind) as (model, bm, failure):
         if failure:  # the checks about the model itself say so
             return OK
-        points = rules._in_world(model, bm).values()
+        points = arrays.world(model, bm)[arrays.of(bm).used].astype(float)
         # Numpad 1 looks along +Y, and Numpad 3 looks along -X.
         for view, away, place in (("front", Vector((0, 1, 0)), "a larger Location Y"), ("side", Vector((-1, 0, 0)), "a smaller Location X")):
             obj = found[view]
             if obj.empty_image_depth == "BACK":  # Blender draws it behind everything, wherever it is
                 continue
-            near, far = (pick(point.dot(away) for point in points) for pick in (min, max))
+            along = points @ away
+            near, far = float(along.min()), float(along.max())
             if _place(obj, 0.5, 0.5).dot(away) < far - (far - near) / 4:
                 return Fault(f'"{obj.name}" is not behind "{behind}" in the view of {VIEWS[view][2]}. In the tab Object, give it {place}', objects_at(obj))
     return OK
@@ -180,27 +179,39 @@ def reference_locked(context, front: str, side: str) -> Result:
     return Fault(f"A click still selects {names}", objects_at(*loose))
 
 
-def _crossings(flat: dict, axis: int, levels: list) -> dict:
-    """For each level along one axis, from low to high, the lowest and the highest place on the other, each with the edge that is there."""
-    found = {}
-    for edge, (one, two) in flat.items():
-        low, high = sorted((one[axis], two[axis]))
-        for number in range(bisect_left(levels, low), bisect_right(levels, high)):
-            level = levels[number]
-            part = 0.5 if high - low < 1e-9 else (level - one[axis]) / (two[axis] - one[axis])
-            spots = (one[1 - axis], two[1 - axis]) if high - low < 1e-9 else (one[1 - axis] + (two[1 - axis] - one[1 - axis]) * part,)
-            for spot in spots:
-                least, most = found.get(number, ((spot, edge), (spot, edge)))
-                found[number] = (min(least, (spot, edge), key=lambda end: end[0]), max(most, (spot, edge), key=lambda end: end[0]))
-    return found
+def _crossings(flat: numpy.ndarray, axis: int, levels: list) -> dict:
+    """For each level along one axis, from low to high, the lowest and the highest place on the other, each with the number of the edge that is there.
+
+    `flat` has the two ends of every edge, each as how far right and how high.
+    """
+    one, two = flat[:, 0], flat[:, 1]
+    low, high = flat[:, :, axis].min(axis=1), flat[:, :, axis].max(axis=1)
+    begin = numpy.searchsorted(levels, low)
+    many = numpy.searchsorted(levels, high, "right") - begin
+    edge = numpy.repeat(numpy.arange(len(flat)), many)
+    number = begin[edge] + numpy.arange(len(edge)) - numpy.repeat(numpy.cumsum(many) - many, many)
+    if not len(edge):
+        return {}
+    # An edge along the level has both of its ends there.
+    level = (high - low < 1e-9)[edge]
+    part = (numpy.array(levels)[number] - one[edge, axis]) / numpy.where(level, 1, two[edge, axis] - one[edge, axis])
+    start, end = one[edge, 1 - axis], two[edge, 1 - axis]
+    across = start + (end - start) * part
+    spots = numpy.stack((numpy.where(level, start, across), numpy.where(level, end, across)), axis=1).ravel()
+    number, edge = numpy.repeat(number, 2), numpy.repeat(edge, 2)
+    found, first = numpy.unique(number, return_index=True)
+    ends = []
+    for way in (1, -1):
+        order = numpy.lexsort((way * spots, number))
+        ends.append(order[numpy.searchsorted(number[order], found)])
+    return {int(found[place]): tuple((float(spots[end[place]]), int(edge[end[place]])) for end in ends) for place in numpy.argsort(first)}
 
 
-def _border(flat: dict, steps: int = 80) -> list:
+def _border(flat: numpy.ndarray, steps: int = 80) -> list:
     """Points on the outer line of a flat picture of edges, each with its edge: the ends of every row and column."""
-    points = [point for ends in flat.values() for point in ends]
     border = []
     for axis in (0, 1):
-        low, high = min(point[axis] for point in points), max(point[axis] for point in points)
+        low, high = float(flat[:, :, axis].min()), float(flat[:, :, axis].max())
         levels = [low + (high - low) * (step + 0.5) / steps for step in range(steps)]
         for number, ends in _crossings(flat, axis, levels).items():
             for spot, edge in ends:
@@ -227,19 +238,20 @@ def _inside(point: Vector, line: list) -> bool:
     return odd
 
 
-def _drop(flat: list) -> float:
-    """How far the front of the model lies further back near its left and right rim than in its middle, in the mean of 9 heights.
-
-    `flat` holds the corners of every face: how far right, how high, and how far back.
-    """
-    tree = BVHTree.FromPolygons([place for face in flat for place in face], _numbers(flat))
-    heights = [place.y for face in flat for place in face]
-    low, high = min(heights), max(heights)
+def _drop(obj, bm) -> float:
+    """How far the front of the model lies further back near its left and right rim than in its middle, in the mean of 9 heights."""
+    mesh, world = arrays.of(bm), arrays.world(obj, bm)
+    # How far right, how high, and how far back.
+    tree = rules._tree_of(world[:, (0, 2, 1)], mesh.corners, mesh.count)
+    one, two = (world[ends].astype(float) for ends in (mesh.corners, mesh.corners[mesh.following]))
+    low, high = float(one[:, 2].min()), float(one[:, 2].max())
     drops = []
     for step in range(1, 10):
         level = low + (high - low) * step / 10
-        across = [one.x + (two.x - one.x) * (level - one.y) / (two.y - one.y) for face in flat for one, two in zip(face, [*face[1:], face[0]]) if (one.y > level) != (two.y > level)]
-        left, right = min(across), max(across)
+        over = (one[:, 2] > level) != (two[:, 2] > level)
+        start, end = one[over], two[over]
+        across = start[:, 0] + (end[:, 0] - start[:, 0]) * (level - start[:, 2]) / (end[:, 2] - start[:, 2])
+        left, right = float(across.min()), float(across.max())
         middle, half = (left + right) / 2, (right - left) / 2
         hits = [tree.ray_cast(Vector((middle + half * share, level, -1e4)), Vector((0, 0, 1)))[0] for share in (-0.85, 0, 0.85)]
         if all(hits):
@@ -247,10 +259,7 @@ def _drop(flat: list) -> float:
     return sum(drops) / len(drops) if drops else 0.0
 
 
-def _numbers(faces: list) -> list:
-    """The corners of every face as numbers, when no two faces share one."""
-    ends = [0, *itertools.accumulate(len(face) for face in faces)]
-    return [range(one, two) for one, two in zip(ends, ends[1:])]
+
 
 
 def outline_fits(context, name: str, picture: str, view: str, outline: list, within: float, bulge: float = 0) -> Result:
@@ -274,8 +283,12 @@ def outline_fits(context, name: str, picture: str, view: str, outline: list, wit
             return Vector((point.dot(right), point.z))
 
         line = [flatten(_place(paper, *corner)) for corner in outline]
-        world = rules._in_world(obj, bm)
-        flat = {edge: tuple(flatten(world[vert]) for vert in edge.verts) for edge in bm.edges if edge.link_faces}
+        # The two points of each edge that a face has.
+        ends = arrays.edges(bm)[numpy.sort(arrays.edge_numbers(bm))]
+        # Every point as `flatten` has it.
+        world = arrays.world(obj, bm)
+        seen = numpy.stack((world @ numpy.array(right, dtype=numpy.float32), world[:, 2]), axis=1).astype(float)
+        flat = seen[ends]
         border = _border(flat)
         # The model has points on every row and column, so between two of them is a small gap.
         size = max(max(place[axis] for place, _edge in border) - min(place[axis] for place, _edge in border) for axis in (0, 1))
@@ -286,7 +299,7 @@ def outline_fits(context, name: str, picture: str, view: str, outline: list, wit
         short, spot = max(gaps, key=lambda gap: gap[0])
         short -= size / 80
         if max(far, short) <= within:
-            if bulge and _drop([[Vector((world[vert].x, world[vert].z, world[vert].y)) for vert in face.verts] for face in bm.faces]) < bulge:
+            if bulge and _drop(obj, bm) < bulge:
                 return Fault("The outline fits, but the front is flat. Only the middle comes forward, and the left and the right rim lie as far back as the thin line of the drawing", objects_at(obj))
             return OK
         if far >= short:
@@ -297,18 +310,17 @@ def outline_fits(context, name: str, picture: str, view: str, outline: list, wit
             # The drawn line is inside the model where the model is too large.
             what = "outside" if _within(flat, spot) else "inside"
         near = sorted(border, key=lambda one: (one[0] - spot).length)
-        edges = {edge for place, edge in near[:3]}
-        verts = {min(edge.verts, key=lambda vert: (flatten(world[vert]) - spot).length) for edge in edges}
+        verts = {min(ends[edge].tolist(), key=lambda vert: (Vector(seen[vert]) - spot).length) for _place, edge in near[:3]}
         # From this side the points behind one another are one. Those move together, as a box with X-ray takes them.
-        ends = [flatten(world[vert]) for vert in verts]
-        verts |= {vert for edge in flat for vert in edge.verts if any((flatten(world[vert]) - end).length < 1e-3 for end in ends)}
+        behind = arrays.of(bm).used & numpy.any([numpy.linalg.norm(seen - seen[vert], axis=1) < 1e-3 for vert in verts], axis=0)
+        verts = arrays.picked(bm.verts, behind)
         low = min(point.y for point in line)
         side = _side(spot, line, view)
         up = (spot.y - low) * 100
         return Fault(f"From the {view}, the model is {_centimeters(off)} {what} the drawn line {abs(up):.0f} cm {'above' if up > -0.5 else 'below'} its lower end, {side}", mesh_at(obj, bm, verts, shown=True))
 
 
-def _within(flat: dict, spot: Vector) -> bool:
+def _within(flat: numpy.ndarray, spot: Vector) -> bool:
     """Whether the model lies on all four sides of a place, as seen in this view."""
     for axis in (0, 1):
         ends = _crossings(flat, axis, [spot[axis]]).get(0)

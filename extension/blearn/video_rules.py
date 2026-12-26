@@ -12,9 +12,10 @@ from functools import lru_cache
 import numpy
 from mathutils import Euler, Matrix, Quaternion, Vector
 
-from . import node_rules, rules
+from . import arrays, node_rules, rules
 from .animation_rules import ROTATIONS, _Animation
 from .places import Fault, objects_at
+from .press import kept
 from .rules import OK, Result
 
 # How much faster or slower than on average a step may be.
@@ -161,14 +162,16 @@ class _Turntable:
 
 def _box_of(context, obj) -> tuple[Vector, Vector]:
     places = _points(context, obj)
-    return tuple(Vector(pick(place[axis] for place in places) for axis in range(3)) for pick in (min, max))
+    return Vector(places.min(axis=0)), Vector(places.max(axis=0))
 
 
-def _points(context, obj) -> list[Vector]:
+@kept
+def _points(context, obj) -> numpy.ndarray:
     """Where the corners of a mesh are now in the world, with what its modifiers do."""
     with rules._open_shown(context, obj.name) as (_obj, bm, failure):
-        places = [] if failure else [obj.matrix_world @ vert.co for vert in bm.verts]
-    return places or [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+        if not failure:
+            return arrays.world(obj, bm).astype(float)
+    return numpy.array([obj.matrix_world @ Vector(corner) for corner in obj.bound_box])
 
 
 def _turntable(context, name: str) -> tuple[_Turntable | None, Result | None]:
@@ -302,8 +305,8 @@ def turntable_sees(context, name: str, least: float, most: float = 1.0, without:
         beside = f'"{missing.name}"' if missing.hide_render else "its collection"
         return Fault(f'"{missing.name}" is not in the render, so the video does not show it. In the Outliner, click the camera icon beside {beside}, and render again', objects_at(missing))
     parts = {part: _points(context, part) for part in (body, *things)}
-    # As arrays, because each point of a sculpt is looked at in each frame.
-    places = {part: numpy.array(points) for part, points in parts.items()}
+    # Each of them is looked at in each frame, and only those on the outside can be at the edge of the picture.
+    places = {part: arrays.outermost(points) for part, points in parts.items()}
     rig = body.parent if body.parent and body.parent.type == "ARMATURE" else None
     hands = _Hands(rig) if rig else None
     frame_of = table.camera.data.view_frame(scene=scene)
@@ -341,7 +344,7 @@ def _free_sight(context, table: _Turntable, parts: dict, by: int) -> Result:
     scene, graph = context.scene, context.evaluated_depsgraph_get()
     body = next(iter(parts))
     points = parts[body]
-    aims = [points[number * (len(points) - 1) // 11] for number in range(12)]
+    aims = [Vector(points[number * (len(points) - 1) // 11]) for number in range(12)]
     # What the camera brings along can't be tested in this way, and nobody hangs a wall on it.
     for frame in table.frames()[::by]:
         eye = (table.moved(frame).inverted_safe() @ table.eye.at(frame)).translation

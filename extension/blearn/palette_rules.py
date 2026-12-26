@@ -1,10 +1,8 @@
 """The rules of lesson 9-06: many objects that take all their colors from one picture of colored squares."""
 
-from math import floor
+import numpy
 
-from mathutils import Vector
-
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at, objects_at
 from .rules import OK, Result
 
@@ -52,7 +50,7 @@ def palette_squares(context, name: str, across: int = 4) -> Result:
     with rules._open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        wrong = [face for face, corners in uvs.items() if not _in_one_square(corners, across)]
+        wrong = arrays.picked(bm.faces, _squares(bm, uvs, across) < 0)
         if not wrong:
             return OK
         some = "1 face" if len(wrong) == 1 else f"{len(wrong)} of {len(uvs)} faces"
@@ -65,16 +63,12 @@ def palette_colors(context, name: str, at_least: int, across: int = 4, share: fl
     with rules._open_uvs(context, name) as (_obj, bm, uvs, failure):
         if failure:
             return failure
-        areas = {}
-        for face, corners in uvs.items():
-            if not _in_one_square(corners, across):
-                continue  # it shows several, and palette_squares says so
-            square = _square(corners, across)
-            areas[square] = areas.get(square, 0.0) + face.calc_area()
-        whole = sum(face.calc_area() for face in bm.faces)
-        if sum(areas.values()) < whole / 2:
+        squares = _squares(bm, uvs, across)
+        plain = squares >= 0  # the others show several, and palette_squares says so
+        areas, whole = numpy.bincount(squares[plain], arrays.areas(bm)[plain]), arrays.areas(bm).sum()
+        if areas.sum() < whole / 2:
             return False, f'Most of "{name}" lies on several squares at once, so its colors can\'t be counted yet'
-        count = sum(area > share * whole for area in areas.values())
+        count = int((areas > share * whole).sum())
         if count >= at_least:
             return OK
         return False, f'"{name}" shows {count} {"color" if count == 1 else "colors"} of the palette, needs {at_least}'
@@ -89,52 +83,33 @@ def palette_apart(context, name: str, parts: dict[str, list], across: int = 4) -
     with rules._open_uvs(context, name) as (obj, bm, uvs, failure):
         if failure:
             return failure
-        found = {}
+        found, mesh, squares = {}, arrays.of(bm), _squares(bm, uvs, across)
+        # All faces that hang together, as L selects them.
+        loose = arrays.pieces(len(mesh.points), mesh.corners, mesh.corners[mesh.following])[mesh.corners[mesh.first]]
         for part, (kind, place) in parts.items():
-            nearest = min(bm.faces, key=lambda face: (face.calc_center_median() - Vector(place)).length)
-            if (nearest.calc_center_median() - Vector(place)).length > 0.1:
+            away = numpy.linalg.norm(arrays.middles(bm) - numpy.array(place), axis=1)
+            if away.min() > 0.1:
                 return False, f'"{name}" is another model: it has no part where {part} should be'
-            faces = _loose_part(nearest)
-            areas = {}
-            for face in faces:
-                if _in_one_square(uvs[face], across):
-                    square = _square(uvs[face], across)
-                    areas[square] = areas.get(square, 0.0) + face.calc_area()
-            if not areas:  # with only some faces on a border, palette_squares says so
+            faces = loose == loose[away.argmin()]
+            plain = faces & (squares >= 0)
+            if not plain.any():  # with only some faces on a border, palette_squares says so
                 return False, f'{part[0].upper()}{part[1:]} of "{name}" lies on several squares at once, so its color can\'t be compared yet'
-            found[part] = kind, max(areas, key=areas.get), faces
+            found[part] = kind, numpy.bincount(squares[plain], arrays.areas(bm)[plain]).argmax(), faces
         for one, (kind, color, _faces) in found.items():
             same = {other: faces for other, (another, its, faces) in found.items() if another != kind and its == color}
             if same:
                 other = next(iter(same))
-                return Fault(f'"{name}": {other} has the same color as {one}', mesh_at(obj, bm, same[other]))
+                return Fault(f'"{name}": {other} has the same color as {one}', mesh_at(obj, bm, arrays.picked(bm.faces, same[other])))
     return OK
 
 
-def _loose_part(face) -> set:
-    """All faces that hang together with this one, as L selects them."""
-    faces, stack = {face}, [face]
-    while stack:
-        for vert in stack.pop().verts:
-            new = set(vert.link_faces) - faces
-            faces |= new
-            stack += new
-    return faces
-
-
-def _square(corners: list, across: int) -> tuple:
-    """The square of the palette that the middle of these corners is in."""
-    middle = sum((corner for corner in corners[1:]), corners[0]) / len(corners)
-    return tuple(floor(value * across) % across for value in middle)
-
-
-def _in_one_square(corners: list, across: int) -> bool:
-    for axis in (0, 1):
-        low, high = (pick(corner[axis] for corner in corners) for pick in (min, max))
-        square = floor(low * across) / across
-        if low < square + BORDER or high > square + 1 / across - BORDER:
-            return False
-    return True
+def _squares(bm, uvs, across: int) -> numpy.ndarray:
+    """The square of the palette that each face lies in, as one number, or -1 for a face that lies on several."""
+    first = arrays.of(bm).first
+    low, high = (pick.reduceat(uvs.flat, first) for pick in (numpy.minimum, numpy.maximum))
+    square = numpy.floor(low * across)
+    inside = (low >= square / across + BORDER) & (high <= square / across + 1 / across - BORDER)
+    return numpy.where(inside.all(axis=1), square.astype(int) % across @ (across, 1), -1)
 
 
 PALETTE_RULES = {"one_palette": one_palette, "palette_squares": palette_squares, "palette_colors": palette_colors, "palette_apart": palette_apart}

@@ -749,6 +749,9 @@ What a tap does:
 
 ## Rules worth knowing
 
+- One press of Check my work is one `one_press()` (`extension/blearn/press.py`). In it a mesh that a rule opened stays open for the next rule, and what a function marked `@kept` worked out is not worked out again. So a rule must never change a mesh it got from `_open_mesh` or `_open_shown`, must not move the timeline, and must copy what it needs from `to_mesh()` before the next call. Outside a press nothing is kept.
+- `extension/blearn/arrays.py` has a mesh as numpy arrays. Use it for whatever looks at every face or edge: a loop in Python takes seconds on a sculpt. With a model of 200,000 to 400,000 faces most lessons answer in 1 to 3 seconds, 10-03 in about 6 and 10-08 in about 8.
+
 - A rule never ends in a Python error, whatever the scene is, and never changes the file. `extension/tests/test_fairness.py` runs every check of every lesson in an empty scene, with other kinds of objects under the right names, with a scale of 0, with hidden objects and in Edit Mode. It finds new lessons by itself. A new key of a check that names an object belongs in one of the lists at its top.
 - The rules of lights and camera judge what a render shows. Something hidden with H still renders, and something switched off with the camera icon does not.
 - `material_slots` counts different materials: one material in four slots is one.

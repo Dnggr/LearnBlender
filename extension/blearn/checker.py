@@ -7,6 +7,7 @@ from .animation_rules import nothing_to_judge
 from .curve_rules import is_a_curve
 from .fbx_rules import no_fbx_to_judge
 from .places import Place, place_of
+from .press import one_press
 from .rig_rules import no_armature
 from .rules import RULES, Result, no_collection, no_file_to_judge, no_light, not_a_mesh
 
@@ -18,21 +19,21 @@ ABOUT_A_NAME = {"object_exists", "collection_exists", "light_exists", "armature_
 
 def run_checks(context, lesson: dict) -> list[dict]:
     """Return one result per check, in lesson order."""
-    results = []
-    for check in lesson["checks"]:
-        ok, detail, place = check_now(context, check)
-        results.append(
-            {
-                "rule": check["rule"],
-                "label": check["label"],
-                "ok": ok,
-                "detail": detail,
-                "hint": "" if ok else _hint(context, check, lesson["checks"]),
-                # Only whether there is one. Show me looks for it again, because the scene can change.
-                "has_place": place is not None,
-            }
-        )
-    return results
+    with one_press():
+        return [_answer(context, check, lesson["checks"]) for check in lesson["checks"]]
+
+
+def _answer(context, check: dict, checks: list[dict]) -> dict:
+    ok, detail, place = check_now(context, check)
+    return {
+        "rule": check["rule"],
+        "label": check["label"],
+        "ok": ok,
+        "detail": detail,
+        "hint": "" if ok else _hint(context, check, checks),
+        # Only whether there is one. Show me looks for it again, because the scene can change.
+        "has_place": place is not None,
+    }
 
 
 def check_now(context, check: dict) -> tuple[bool, str, Place | None]:

@@ -5,9 +5,8 @@ from array import array
 
 import bpy
 import numpy
-from mathutils import Vector
 
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at, objects_at
 from .rules import OK, Result
 
@@ -78,7 +77,8 @@ def painted_parts(context, name: str, parts: list[dict], share: float = 0.004) -
             return False, f"The picture is {image.size[0]} by {image.size[1]} pixels. 2048 by 2048 is enough"
         read = _Read(image)
         for wanted in parts:
-            faces = [face for face in bm.faces if _in_box(face.calc_center_median(), wanted["low"], wanted["high"])]
+            middles = numpy.abs(arrays.middles(bm).astype(float) * (1, 0, 0)) + arrays.middles(bm) * (0, 1, 1)
+            faces = arrays.picked(bm.faces, ((middles >= wanted["low"]) & (middles <= wanted["high"])).all(axis=1))
             if not faces:
                 return False, f'"{name}" is another model: it has nothing in the place of {wanted["part"].lower()}'
             colors = rules._colors_on(read, _Some(bm, faces), uvs)
@@ -129,15 +129,11 @@ class _Some:
     """Some faces of a mesh, for a rule that reads the picture on them."""
 
     def __init__(self, bm, faces):
-        chosen = set(faces)
-        self.loops = [loops for loops in bm.calc_loop_triangles() if loops[0].face in chosen]
-
-    def calc_loop_triangles(self):
-        return self.loops
-
-
-def _in_box(place: Vector, low: list, high: list) -> bool:
-    return all(start <= at <= end for start, at, end in zip(low, (abs(place.x), place.y, place.z), high))
+        bm.faces.index_update()
+        chosen = numpy.zeros(len(bm.faces), dtype=bool)
+        chosen[[face.index for face in faces]] = True
+        corners, face = arrays.triangles(bm)
+        self.triangles = corners[chosen[face]]
 
 
 FIGHTER_PAINT_RULES = {

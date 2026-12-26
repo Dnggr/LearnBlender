@@ -5,10 +5,12 @@ Front is the side that Numpad 1 shows. Lengths are measured in the world, as sha
 
 from statistics import median
 
+import numpy
 from mathutils import Vector
 
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at, objects_at
+from .press import kept
 from .rules import OK, Result
 
 
@@ -20,8 +22,9 @@ def sticks_out_both(context, name: str, by: float) -> Result:
     with rules._open_shown(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        _tree, low, high = rules._world_tree(obj, bm)
-        foot = [point.x for point in _points(obj, bm) if point.z <= low.z + (high.z - low.z) / 10]
+        low, high = rules._world_box(obj, bm)
+        points = _points(obj, bm)
+        foot = points[points[:, 2] <= low.z + (high.z - low.z) / 10, 0].tolist()
     middle, deep = (min(foot) + max(foot)) / 2, (high.y - low.y) / 2
     if deep < 1e-6:
         return False, f'"{name}" is flat'
@@ -33,19 +36,17 @@ def sticks_out_both(context, name: str, by: float) -> Result:
     return Fault(f"Nothing sticks out clearly to {where}, seen with Numpad 1", objects_at(obj))
 
 
-def _points(obj, bm) -> list[Vector]:
-    """The points of a mesh in the world, and more along its long edges, for a box has none between its ends."""
-    places = rules._in_world(obj, bm)
-    points = list(places.values())
+@kept
+def _points(obj, bm) -> numpy.ndarray:
+    """The points of a mesh in the world, and more along its long edges, for a box has none between its ends. Some come twice."""
+    mesh, world = arrays.of(bm), arrays.world(obj, bm)
+    points = world[mesh.used]
+    # Two faces share an edge, so its points come twice.
+    one, other = world[mesh.corners], world[mesh.corners[mesh.following]]
     # A sculpt has a million edges, and none of them is longer than this.
-    short = 0.01 * max(max(point[axis] for point in points) - min(point[axis] for point in points) for axis in range(3))
-    for edge in bm.edges:
-        if not edge.link_faces:
-            continue
-        one, other = (places[vert] for vert in edge.verts)
-        if (other - one).length > short:
-            points += [one.lerp(other, step / 8) for step in range(1, 8)]
-    return points
+    long = numpy.linalg.norm((other - one).astype(float), axis=1) > 0.01 * float(numpy.ptp(points, axis=0).max())
+    steps = numpy.arange(1, 8, dtype=numpy.float32)[:, None, None] / 8
+    return numpy.concatenate((points, (one[long] * (1 - steps) + other[long] * steps).reshape(-1, 3))).astype(float)
 
 
 def feet_to_front(context, name: str) -> Result:
@@ -54,15 +55,16 @@ def feet_to_front(context, name: str) -> Result:
         if failure:
             return failure
         points = _points(obj, bm)
-    low, high = (pick(point.z for point in points) for pick in (min, max))
+    y, z = points[:, 1], points[:, 2]
+    low, high = float(z.min()), float(z.max())
     height = high - low
     if height < 1e-6:
         return False, f'"{name}" is flat'
-    foot = [point.y for point in points if point.z <= low + 0.08 * height]
-    leg = [point.y for point in points if low + 0.15 * height <= point.z <= low + 0.22 * height]
-    if not leg:
+    foot = y[z <= low + 0.08 * height]
+    leg = y[(low + 0.15 * height <= z) & (z <= low + 0.22 * height)]
+    if not len(leg):
         return OK  # it has no legs, and the check of the legs says so
-    front, back = (min(leg) - min(foot)) / height, (max(foot) - max(leg)) / height
+    front, back = (leg.min() - foot.min()) / height, (foot.max() - leg.max()) / height
     if back <= max(front, 0) + 0.02:
         return OK
     return Fault("Its feet point to the back. The front is the side you see with Numpad 1", objects_at(obj))
@@ -89,12 +91,12 @@ def rings_round_one(context, name: str, across: list[float], up: list[float], co
     with rules._open_mesh(context, name) as (obj, bm, failure):
         if failure:
             return failure
-        _tree, low, high = rules._world_tree(obj, bm)
+        low, high = rules._world_box(obj, bm)
         height, turn = high.z - low.z, obj.matrix_world.to_3x3().inverted_safe().transposed()
         near = {}
-        for face in bm.faces:
-            share = ((obj.matrix_world @ face.calc_center_median()).z - low.z) / height
-            if up[0] <= share <= up[1] and (turn @ face.normal).normalized().y < -0.3 and rules._rings({face}) >= count:
+        shares = (arrays.moved(obj.matrix_world, arrays.middles(bm))[:, 2].astype(float) - low.z) / height
+        for face in arrays.picked(bm.faces, (up[0] <= shares) & (shares <= up[1])):
+            if (turn @ face.normal).normalized().y < -0.3 and rules._rings({face}) >= count:
                 near[face] = _with_rings(face, count)
         # Two nostrils can have rings of their own too, but those of one row share their points.
         beside = [one for one in near if any(one is not other and near[one] & near[other] for other in near)]

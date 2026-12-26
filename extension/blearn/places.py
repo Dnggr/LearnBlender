@@ -8,13 +8,14 @@ A place counts only for the scene as it is at that moment. Show me runs the rule
 """
 
 from collections.abc import Iterable
-from contextlib import contextmanager
 from typing import NamedTuple
 
 import bmesh
 import bpy
 from bmesh.types import BMEdge, BMFace, BMVert
 from mathutils.kdtree import KDTree
+
+from .press import kept_open
 
 
 class Place(NamedTuple):
@@ -84,7 +85,7 @@ def _place(obj, kind: str, hidden: dict[int, bool]) -> Place | None:
     return Place((obj.name,), kind, tuple(number for number, hides in hidden.items() if not hides), sum(hidden.values()))
 
 
-@contextmanager
+@kept_open
 def _own_mesh(obj):
     """The mesh of the object without its modifiers, to read."""
     if obj.data.is_editmode:

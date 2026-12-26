@@ -8,19 +8,21 @@ import math
 from statistics import median
 from typing import NamedTuple
 
+import numpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at, objects_at
+from .press import kept
 from .rules import OK, Result
 
 DOWN = Vector((0, 0, -1))
 
 
 class _Ground(NamedTuple):
-    corners: list
-    normals: dict
+    corners: numpy.ndarray  # the place of each point in the world
+    normals: numpy.ndarray  # one for each face, 1 long
     tree: BVHTree
     low: Vector
     high: Vector
@@ -44,24 +46,23 @@ def _slope(normal: Vector) -> float:
     return math.degrees(math.acos(min(1, abs(normal.normalized().z))))
 
 
+def _slopes(normals) -> numpy.ndarray:
+    return numpy.degrees(numpy.arccos(numpy.minimum(1, abs(normals[:, 2]))))
+
+
 def _round(radius: float) -> list[Vector]:
     """Places on rings around the middle, and the middle."""
     rings = max(1, round(radius / 0.4))
     return [Vector((0, 0)), *(Vector((math.cos(turn * math.pi / 12), math.sin(turn * math.pi / 12))) * radius * ring / rings for ring in range(1, rings + 1) for turn in range(24))]
 
 
+@kept
 def _ground_of(obj, bm) -> _Ground:
-    corners = [obj.matrix_world @ vert.co for vert in bm.verts]
-    # The numbers in bm itself can be old in Edit Mode.
-    numbers = {vert: number for number, vert in enumerate(bm.verts)}
-    faces = [[numbers[vert] for vert in face.verts] for face in bm.faces]
-    used = [corners[number] for number in {number for face in faces for number in face}]
-    low, high = (Vector(pick(point[axis] for point in used) for axis in range(3)) for pick in (min, max))
-    normals = {}
-    for part, face in zip(bm.faces, faces):
-        area = sum((corners[one].cross(corners[other]) for one, other in zip(face, face[1:] + face[:1])), Vector())
-        normals[part] = area.normalized()
-    return _Ground(corners, normals, BVHTree.FromPolygons(corners, faces), low, high)
+    mesh, corners = arrays.of(bm), arrays.world(obj, bm)
+    normals = numpy.add.reduceat(numpy.cross(corners[mesh.corners], corners[mesh.corners[mesh.following]]), mesh.first).astype(float)
+    normals /= numpy.maximum(numpy.linalg.norm(normals, axis=1), 1e-30)[:, None]
+    used = corners[mesh.used]
+    return _Ground(corners, normals, rules._world_tree(obj, bm)[0], Vector(used.min(axis=0)), Vector(used.max(axis=0)))
 
 
 def _meters(length: float) -> str:
@@ -86,11 +87,11 @@ def one_sheet(context, name: str) -> Result:
         if failure:
             return failure
         ground = _ground_of(obj, bm)
-        down = [face for face, normal in ground.normals.items() if normal.z < -0.01]
+        down = arrays.picked(bm.faces, ground.normals[:, 2] < -0.01)
         if down:
             words = "All faces show" if len(down) == len(bm.faces) else "1 face shows" if len(down) == 1 else f"{len(down)} faces show"
             return Fault(f"{words} the back to the sky. A game shows only the front, so you would look through the ground", mesh_at(obj, bm, down, shown=True))
-        upright = [face for face, normal in ground.normals.items() if normal.z <= 0.01]
+        upright = arrays.picked(bm.faces, ground.normals[:, 2] <= 0.01)
         if upright:
             return Fault(f"{len(upright)} faces stand upright like a wall, or have no size" if len(upright) > 1 else "1 face stands upright like a wall, or has no size", mesh_at(obj, bm, upright, shown=True))
         rims = sorted(rules._open_loops(bm), key=len)
@@ -113,13 +114,14 @@ def flat_middle(context, name: str, radius: float, tolerance: float = 0.1) -> Re
         if not all(spots):
             return Fault("There is no ground in a part of the middle", objects_at(obj))
         # A single point can stand up between two of the places that were measured.
-        inside = [corner.z for corner in ground.corners if (corner.xy - ground.middle.xy).length <= radius + 0.01]
+        near = numpy.linalg.norm(ground.corners[:, :2].astype(float) - ground.middle.xy, axis=1) <= radius + 0.01
+        inside = ground.corners[near, 2].tolist()
         heights = [spot[0] for spot in spots]
         rise = max(heights + inside) - min(heights + inside)
         if rise <= tolerance + 0.0005:
             return OK
         level = median(heights)
-        off = [vert for vert, corner in zip(bm.verts, ground.corners) if (corner.xy - ground.middle.xy).length <= radius + 0.01 and abs(corner.z - level) > tolerance / 2]
+        off = arrays.picked(bm.verts, near & (abs(ground.corners[:, 2] - level) > tolerance / 2))
         words = f"{rise * 100:.0f} cm" if rise < 1 else _meters(rise)
         return Fault(f"Within {radius:g} m of the middle it goes up and down by {words}. It may be {tolerance * 100:g} cm", mesh_at(obj, bm, off, shown=True) or objects_at(obj))
 
@@ -197,8 +199,8 @@ def way_in(context, name: str, width: float, slope: float = 45.0, rise: float = 
         if leads_out(easy):
             return OK
         if leads_out(low):
-            heights = {face: (obj.matrix_world @ face.calc_center_median()).z for face in bm.faces}
-            steep = [face for face, normal in ground.normals.items() if _slope(normal) > slope + 0.1 and abs(heights[face] - level) <= rise]
+            heights = arrays.moved(obj.matrix_world, arrays.middles(bm))[:, 2]
+            steep = arrays.picked(bm.faces, (_slopes(ground.normals) > slope + 0.1) & (abs(heights - level) <= rise))
             return Fault(f"The way in is steeper than {slope:g} degrees in a place. The fighter can't walk up there", mesh_at(obj, bm, steep, shown=True) or objects_at(obj))
         rim = [(i, 0) for i in range(across)] + [(across - 1, j) for j in range(along)] + [(i, along - 1) for i in reversed(range(across))] + [(0, j) for j in reversed(range(along))]
         longest = run = 0
@@ -218,17 +220,17 @@ def soft_slopes(context, name: str, steepest: float = 60.0, bend: float = 60.0) 
         if failure:
             return failure
         ground = _ground_of(obj, bm)
-        steep = [face for face, normal in ground.normals.items() if _slope(normal) > steepest + 0.1]
+        slopes = _slopes(ground.normals)
+        steep = arrays.picked(bm.faces, slopes > steepest + 0.1)
         if steep:
-            top = max(_slope(ground.normals[face]) for face in steep)
+            top = slopes.max()
             words = "1 face is" if len(steep) == 1 else f"{len(steep)} faces are"
             return Fault(f"{words} steeper than {steepest:g} degrees, up to {top:.0f}. That is a spike or a wall, not a hill", mesh_at(obj, bm, steep, shown=True))
-        sharp = []
-        for edge in bm.edges:
-            if len(edge.link_faces) == 2:
-                one, other = (ground.normals[face] for face in edge.link_faces)
-                if one.angle(other, 0) > math.radians(bend + 0.1):
-                    sharp.append(edge)
+        mesh = arrays.of(bm)
+        sides = arrays.sides(mesh)
+        one, other = (ground.normals[faces] for faces in mesh.owner[sides.pairs].T)
+        sharp = (one * other).sum(axis=1) < math.cos(math.radians(bend + 0.1))
+        sharp = arrays.picked(bm.edges, arrays.edge_numbers(bm)[sides.edge[sides.pairs[sharp, 0]]]) if sharp.any() else []
         if sharp:
             words = "At 1 edge" if len(sharp) == 1 else f"At {len(sharp)} edges"
             return Fault(f"{words} the ground turns by more than {bend:g} degrees, as at a step", mesh_at(obj, bm, sharp, shown=True))

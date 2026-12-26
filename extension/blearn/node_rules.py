@@ -4,7 +4,6 @@ They judge what an object shows and not how its nodes are wired. A copy can be a
 Instances or Apply. The ground is the widest piece of all that is shown. Every other piece is a copy.
 """
 
-from contextlib import contextmanager
 from typing import NamedTuple
 
 import bmesh
@@ -12,8 +11,9 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import rules
+from . import arrays, rules
 from .places import Fault, mesh_at
+from .press import kept_open
 from .rules import OK, Result
 
 # More copies than this are counted and not measured, so a slip such as Density 5000 doesn't hold Blender up.
@@ -72,12 +72,17 @@ def _places(mesh):
     return local.reshape(-1, 3)
 
 
-def _cut(mesh) -> list[tuple]:
+def _cut(mesh) -> tuple:
     """The points, the face and the material of each triangle. A face that is not flat can be cut two ways, and the points of
     Distribute Points on Faces lie on the triangles that Blender chose."""
     names = _names(mesh)
     mesh.calc_loop_triangles()
-    return [(tuple(one.vertices), one.polygon_index, names[min(one.material_index, len(names) - 1)]) for one in mesh.loop_triangles]
+    numbers = {}
+    for what, wide in (("vertices", 3), ("polygon_index", 1), ("material_index", 1)):
+        numbers[what] = np.empty(len(mesh.loop_triangles) * wide, dtype=np.int32)
+        mesh.loop_triangles.foreach_get(what, numbers[what])
+    looks = np.array(names, dtype=object)[np.minimum(numbers["material_index"], len(names) - 1)]
+    return numbers["vertices"].reshape(-1, 3), numbers["polygon_index"], looks
 
 
 def _instances(context, obj) -> list[_Piece]:
@@ -88,32 +93,37 @@ def _instances(context, obj) -> list[_Piece]:
         mesh = one.object.data
         key = mesh.as_pointer()
         if key not in meshes:
-            cut = _cut(mesh)
-            meshes[key] = _places(mesh), [points for points, _face, _look in cut], [look for _points, _face, look in cut]
+            triangles, _faces, looks = _cut(mesh)
+            meshes[key] = _places(mesh), triangles.tolist(), looks.tolist()
         local, triangles, looks = meshes[key]
         if triangles:
             found.append(_Piece(_world(one.matrix_world, local) if len(found) < MOST else None, triangles, looks, []))
     return found
 
 
-def _in_mesh(obj, bm, cut: list) -> list[_Piece]:
+def _in_mesh(obj, bm, cut: tuple) -> list[_Piece]:
     """The pieces of a mesh that no edge joins, each with its points in the order of the mesh."""
-    bm.verts.ensure_lookup_table()
-    bm.faces.ensure_lookup_table()
-    pieces, home = [], {}
-    for verts in rules._groups({vert for vert in bm.verts if vert.link_faces}):
-        numbers = sorted(vert.index for vert in verts)
-        home |= {number: (len(pieces), place) for place, number in enumerate(numbers)}
-        pieces.append(_Piece(_world(obj.matrix_world, np.array([bm.verts[number].co for number in numbers])), [], [], []))
-    for points, face, look in cut:
-        piece = pieces[home[points[0]][0]]
-        piece.triangles.append(tuple(home[point][1] for point in points))
-        piece.looks.append(look)
-        piece.own.append(bm.faces[face])
-    return pieces
+    mesh, ends, faces = arrays.of(bm), arrays.edges(bm), list(bm.faces)
+    joined = arrays.pieces(len(mesh.points), *ends[mesh.used[ends].all(axis=1)].T)
+    numbers = np.flatnonzero(mesh.used)
+    _lowest, home, sizes = np.unique(joined[numbers], return_inverse=True, return_counts=True)
+    numbers = numbers[np.argsort(home, kind="stable")]
+    # The place of each point in its own piece.
+    first = np.cumsum(sizes) - sizes
+    place = np.zeros(len(mesh.points), dtype=int)
+    place[numbers] = np.arange(len(numbers)) - np.repeat(first, sizes)
+
+    triangles, face, looks = cut
+    piece_of = np.zeros(len(mesh.points), dtype=int)
+    piece_of[numbers] = np.repeat(np.arange(len(sizes)), sizes)
+    order = np.argsort(piece_of[triangles[:, 0]], kind="stable")
+    ends = np.cumsum(np.bincount(piece_of[triangles[:, 0]], minlength=len(sizes))).tolist()
+    triangles, looks, own = place[triangles[order]].tolist(), looks[order].tolist(), [faces[number] for number in face[order].tolist()]
+    points = np.split(_world(obj.matrix_world, mesh.points[numbers]), first[1:])
+    return [_Piece(some, triangles[start:end], looks[start:end], own[start:end]) for some, start, end in zip(points, [0, *ends], ends)]
 
 
-@contextmanager
+@kept_open
 def _open_scatter(context, name: str):
     """Yield (scatter, None), or (None, failure) when the object can't be looked at."""
     problem = rules.not_a_mesh(context, name)
@@ -143,7 +153,7 @@ def _open_scatter(context, name: str):
                 obj,
                 bm,
                 ground,
-                BVHTree.FromPolygons([Vector(point) for point in ground.points], ground.triangles) if ground else None,
+                BVHTree.FromPolygons(ground.points.tolist(), ground.triangles) if ground else None,
                 [piece for piece in measured if piece is not ground],
                 len(pieces) - bool(ground),
                 sum(len(piece.triangles) for piece in pieces),

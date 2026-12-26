@@ -12,6 +12,7 @@ from mathutils.bvhtree import BVHTree
 
 from . import rules
 from .places import Fault, bones_at, objects_at, points_at
+from .press import kept
 from .rules import OK, Result
 
 
@@ -241,6 +242,7 @@ def follows_rig(context, rig: str, name: str) -> Result:
     return OK
 
 
+@kept
 def _weights(context, obj, rig: str, least: float = 0.001) -> list[dict]:
     """For each point of a mesh, how much it follows each bone, by name."""
     bones = _deforming(context, rig)
@@ -248,6 +250,7 @@ def _weights(context, obj, rig: str, least: float = 0.001) -> list[dict]:
     return [{names[group]: weight for group, weight in groups.items() if group in names and weight > least} for _place, groups in _points(obj)]
 
 
+@kept
 def _points(obj) -> list[tuple]:
     """The place of each point of a mesh in its own axes, and its weights by the number of the group."""
     if not obj.data.is_editmode:
