@@ -14,59 +14,127 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Click the rig and press Ctrl + Tab for Pose Mode. Set End to 24. A walk needs a clip of its own: open the Object tab in the Properties editor, and in the panel Animation click the X beside the name Idle. The idle stays in the file, because it has Fake User. Press A, Alt + G and Alt + R for the rest pose.",
-      "key": "A, Alt + G, Alt + R",
-      "menu": "Pose > Clear Transform > All",
-      "model": "rest",
-      "mode": "pose",
-      "select": [],
-      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [], "point": ["end"] }
+      "text": "In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter has its idle already. Set End to 24.",
+      "model": "guard",
+      "mode": "object",
+      "select": ["fighter", "rig", "sword", "shield"],
+      "active": "fighter",
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1, 13, 25, 31, 37, 49], "selected": [1, 13, 25, 31, 37, 49], "point": ["end"] }
     },
     {
       "id": "s2",
-      "text": "A walk begins with the longest step. This pose is called contact: the heel touches the floor. Go to frame 1. Move Foot IK.L with G, Y, -0.28 and turn it with R, X, -20, so that the toes point up. Move Foot IK.R with G, Y, 0.28, lift it with G, Z, 0.06 and turn it with R, X, 35. Then lower Hips with G, Z, -0.07. Without that, the legs are too short.",
-      "key": "G, Y",
-      "menu": "Pose > Transform > Move",
-      "model": "feet",
-      "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
-      "view": "right",
+      "text": "A walk needs a clip of its own. Click the rig. In the Properties editor, open the Object tab, and open the panel Animation with its small arrow. Click the X beside the name Idle. The idle stays in the file, because it has Fake User.",
+      "model": "guard",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
       "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
     {
       "id": "s3",
-      "text": "The arms go against the legs. The left foot is in front, so the right arm is in front too. Bring both arms down: Upper Arm.L with R, Y, 30 and Upper Arm.R with R, Y, -30. Then swing them: Upper Arm.R with R, X, -28 and Upper Arm.L with R, X, 28. Bend Lower Arm.R with R, X, -24. Turn Spine with R, Z, 5 and Chest with R, Z, 7. Press A, then I.",
-      "key": "R, X",
-      "menu": "Pose > Transform > Rotate",
-      "model": "contact",
+      "text": "Hold the mouse over the viewport and press Ctrl + Tab for Pose Mode. Press A, then Alt + G and Alt + R. The fighter stands in its rest pose.",
+      "key": "Ctrl + Tab, A, Alt + G, Alt + R",
+      "menu": "Pose > Clear Transform > All",
+      "model": "rest",
       "mode": "pose",
-      "select": [
-        "spine",
-        "spine_tip",
-        "chest",
-        "chest_tip",
-        "upper_arm_l",
-        "upper_arm_l_tip",
-        "upper_arm_r",
-        "upper_arm_r_tip",
-        "lower_arm_r",
-        "lower_arm_r_tip"
-      ],
-      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] }
+      "select": [],
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
     {
       "id": "s4",
-      "text": "Blender has made a new action, RigAction. Name it Walk in the panel Animation and click the shield. Now go to frame 7. This pose is called passing: one leg carries the body, and the other one swings past it. Click Foot IK.L and press Alt + G and Alt + R. Click Foot IK.R, press Alt + G, then G, Z, 0.15. Its toes point down a little. Lift Hips a little, by 4 cm. Bring both arms to the middle, beside the body. Press A, then I.",
-      "key": "Alt + G, Alt + R",
-      "menu": "Pose > Clear Transform > All",
-      "model": "passing",
+      "text": "A walk begins with the longest step. This pose is called contact: the heel touches the floor. Go to frame 1. Press Numpad 3 to look from the side. Click Foot IK.L. Press G, Y, -0.28 and Enter. Press R, X, -20 and Enter, then G, Z, 0.02 and Enter. The toes point up, and the heel is not in the floor.",
+      "key": "G, Y",
+      "menu": "Pose > Transform > Move",
+      "model": "front_foot",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
+      "select": ["foot_ik_l", "foot_ik_l_tip"],
       "view": "right",
-      "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1, 7], "selected": [7], "point": ["playhead"] }
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
     },
     {
       "id": "s5",
+      "text": "Now the back foot. Click Foot IK.R. Press G, Y, 0.28 and Enter. Press G, Z, 0.06 and Enter. Press R, X, 35 and Enter. Click Hips. Press G, Z, -0.07 and Enter. Without that, the legs are too short.",
+      "key": "G, Y",
+      "menu": "Pose > Transform > Move",
+      "model": "feet",
+      "mode": "pose",
+      "select": ["foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
+      "view": "right",
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
+    },
+    {
+      "id": "s6",
+      "text": "Bring both arms down. Click Upper Arm.L. Press R, Y, 30 and Enter. Click Upper Arm.R. Press R, Y, -30 and Enter.",
+      "key": "R, Y",
+      "menu": "Pose > Transform > Rotate",
+      "model": "arms_down",
+      "mode": "pose",
+      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
+    },
+    {
+      "id": "s7",
+      "text": "The arms go against the legs. The left foot is in front, so the right arm is in front too. With Upper Arm.R selected, press R, X, -28 and Enter. Click Upper Arm.L. Press R, X, 28 and Enter. Click Lower Arm.R. Press R, X, -24 and Enter.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "arms",
+      "mode": "pose",
+      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [] }
+    },
+    {
+      "id": "s8",
+      "text": "Turn the body with the arms. Click Spine. Press R, Z, 5 and Enter. Click Chest. Press R, Z, 7 and Enter. Press A, then I.",
+      "key": "R, Z",
+      "menu": "Pose > Transform > Rotate",
+      "model": "contact",
+      "mode": "pose",
+      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] }
+    },
+    {
+      "id": "s9",
+      "text": "Blender has made a new action, RigAction. In the panel Animation, double-click its name, type Walk and press Enter. Click the shield beside it.",
+      "model": "contact",
+      "mode": "pose",
+      "select": [],
+      "timeline": { "frame": 1, "start": 1, "end": 24, "keys": [1], "selected": [1] }
+    },
+    {
+      "id": "s10",
+      "text": "Go to frame 7. This pose is called passing: one leg carries the body, and the other one swings past it. Click Foot IK.L. Press Alt + G and Alt + R. Click Foot IK.R. Press Alt + G and Alt + R. Press G, Z, 0.15 and Enter. Press R, X, 20 and Enter. Its toes point down. Click Hips. Press G, Z, 0.04 and Enter.",
+      "key": "Alt + G, Alt + R",
+      "menu": "Pose > Clear Transform > All",
+      "model": "passing_feet",
+      "mode": "pose",
+      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_tip", "hips", "hips_tip"],
+      "view": "right",
+      "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1], "selected": [1], "point": ["playhead"] }
+    },
+    {
+      "id": "s11",
+      "text": "Bring the arms beside the body. Click Upper Arm.R. Press R, X, 30 and Enter. Click Upper Arm.L. Press R, X, -30 and Enter. Click Lower Arm.R. Press R, X, 12 and Enter. Click Lower Arm.L. Press R, X, -12 and Enter.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "passing_arms",
+      "mode": "pose",
+      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip"],
+      "view": "right",
+      "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1], "selected": [1] }
+    },
+    {
+      "id": "s12",
+      "text": "Turn the body back to the front. Click Spine. Press R, Z, -5 and Enter. Click Chest. Press R, Z, -7 and Enter. Press A, then I.",
+      "key": "R, Z",
+      "menu": "Pose > Transform > Rotate",
+      "model": "passing",
+      "mode": "pose",
+      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "view": "right",
+      "timeline": { "frame": 7, "start": 1, "end": 24, "keys": [1, 7], "selected": [7] }
+    },
+    {
+      "id": "s13",
       "text": "You have one step. The other one is the same, with left and right changed. Go to frame 1, press A and then Ctrl + C. Go to frame 13, press Shift + Ctrl + V and then I. The right foot is in front now. This works only because the names of the bones end with .L and .R.",
       "key": "Ctrl + C, Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
@@ -76,7 +144,7 @@
       "timeline": { "frame": 13, "start": 1, "end": 24, "keys": [1, 7, 13], "selected": [13], "point": ["playhead"] }
     },
     {
-      "id": "s5b",
+      "id": "s14",
       "text": "Do the same with the other pose. Go to frame 7, press A and then Ctrl + C. Go to frame 19, press Shift + Ctrl + V and then I. Now the right leg carries the body, and the left one swings past it.",
       "key": "Ctrl + C, Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
@@ -87,57 +155,79 @@
       "timeline": { "frame": 19, "start": 1, "end": 24, "keys": [1, 7, 13, 19], "selected": [19], "point": ["playhead"] }
     },
     {
-      "id": "s6",
+      "id": "s15",
       "text": "Close the loop. Press A over the viewport, click the diamond at frame 1, and press Shift + D, 24 and Enter over the Timeline. Play it. The fighter walks in place. In a game that is right, because the game moves it over the floor. But it has no weight yet. It glides like a ghost.",
       "key": "Shift + D",
       "model": "contact",
       "mode": "pose",
       "select": [],
       "clip": "rough",
-      "timeline": { "start": 1, "end": 24, "keys": [1, 7, 13, 19, 25], "selected": [25], "point": [1] }
+      "timeline": { "start": 1, "end": 24, "keys": [1, 7, 13, 19], "selected": [1], "point": [1] }
     },
     {
-      "id": "s7",
-      "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg. Move Hips down by 6 cm with G, Z, -0.06, and the knee bends. The front foot lies flat: click Foot IK.L and press Alt + R. The heel of the back foot goes up more. Press A, then I. This pose is called down.",
+      "id": "s16",
+      "text": "Weight comes from the hips. Go to frame 4. Here the whole weight falls on the front leg. Click Hips. Press G, Z, -0.06 and Enter. The knee bends. Click Foot IK.L and press Alt + R. The front foot lies flat.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
-      "model": "down",
+      "model": "down_front",
       "mode": "pose",
       "select": ["hips", "hips_tip", "foot_ik_l", "foot_ik_l_tip"],
       "view": "right",
-      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 4, 7, 13, 19, 25], "selected": [4], "point": ["playhead"] }
+      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 7, 13, 19], "selected": [1], "point": ["playhead"] }
     },
     {
-      "id": "s8",
-      "text": "Go to frame 10. Now the back leg pushes the body up. Move Hips up by 3 cm. Swing Foot IK.R to the front, about 20 cm in front of the body and 12 cm high. Press A, then I. This pose is called up.",
+      "id": "s17",
+      "text": "Now the back foot. It stays behind, and its heel goes up. Click Foot IK.R. Press G, Y, 0.1 and Enter. Press R, X, 20 and Enter. Press A, then I. This pose is called down.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "down",
+      "mode": "pose",
+      "select": ["foot_ik_r", "foot_ik_r_tip"],
+      "view": "right",
+      "timeline": { "frame": 4, "start": 1, "end": 24, "keys": [1, 4, 7, 13, 19], "selected": [4] }
+    },
+    {
+      "id": "s18",
+      "text": "Go to frame 10. Now the back leg pushes the body up. Click Hips. Press G, Z, 0.03 and Enter. Click Foot IK.R. Press G, Y, -0.06 and Enter. Press G, Z, 0.04 and Enter. Press A, then I. This pose is called up.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
       "model": "up",
       "mode": "pose",
       "select": ["hips", "hips_tip", "foot_ik_r", "foot_ik_r_tip"],
       "view": "right",
-      "timeline": { "frame": 10, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 19, 25], "selected": [10], "point": ["playhead"] }
+      "timeline": { "frame": 10, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 19], "selected": [10], "point": ["playhead"] }
     },
     {
-      "id": "s8b",
-      "text": "The other step needs both poses too. Go to frame 4, press A and then Ctrl + C. Go to frame 16, press Shift + Ctrl + V and then I. Then go to frame 10, press Ctrl + C, and paste that pose flipped at frame 22. Press I.",
+      "id": "s19",
+      "text": "The other step needs both poses too. Go to frame 4, press A and then Ctrl + C. Go to frame 16, press Shift + Ctrl + V and then I.",
+      "key": "Ctrl + C, Shift + Ctrl + V",
+      "menu": "Pose > Paste Pose Flipped",
+      "model": "other_down",
+      "mode": "pose",
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "view": "right",
+      "timeline": { "frame": 16, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19], "selected": [16], "point": ["playhead"] }
+    },
+    {
+      "id": "s20",
+      "text": "Go to frame 10, press A and then Ctrl + C. Go to frame 22, press Shift + Ctrl + V and then I. Now both steps have all four poses.",
       "key": "Ctrl + C, Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
       "model": "other_up",
       "mode": "pose",
       "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
       "view": "right",
-      "timeline": { "frame": 22, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22], "point": ["playhead"] }
+      "timeline": { "frame": 22, "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22], "selected": [22], "point": ["playhead"] }
     },
     {
-      "id": "s9",
+      "id": "s21",
       "text": "Play it. The body goes down and up two times in each loop, once for each step. That gives it weight. Look at one thing at a time: first the hips, then one foot, then the arms. Drag the playhead slowly if something jumps. Save the file.",
       "key": "Space",
       "model": "contact",
       "mode": "pose",
       "select": [],
       "clip": "walk",
-      "timeline": { "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22, 25], "selected": [22] }
+      "timeline": { "start": 1, "end": 24, "keys": [1, 4, 7, 10, 13, 16, 19, 22], "selected": [22] }
     }
   ],
   "hotspots": [
@@ -145,21 +235,21 @@
       "id": "heel",
       "label": "Heel",
       "at": [0.1472, -0.4724, 0.1856],
-      "models": ["feet", "contact"],
+      "models": ["feet", "arms_down", "arms", "contact"],
       "faces": ["leather"],
       "how": "The heel comes first, and the toes point up. A foot that comes down flat looks like a robot.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
-      "step": "s2"
+      "step": "s4"
     },
     {
       "id": "chest",
       "label": "Chest",
-      "at": [-0.03, -0.1201, 1.1905],
+      "at": [-0.0304, -0.1179, 1.1907],
       "models": ["contact"],
       "faces": ["shirt"],
       "how": "The chest turns against the hips. The shoulder goes to the front with its arm.",
-      "step": "s3",
+      "step": "s8",
       "make": [
         {
           "text": "Flip the pose: copy it with Ctrl + C and paste it with Shift + Ctrl + V.",
@@ -174,24 +264,24 @@
     {
       "id": "swing",
       "label": "Lifted foot",
-      "at": [-0.1472, -0.1367, 0.1812],
-      "models": ["passing"],
+      "at": [-0.1472, -0.1767, 0.1812],
+      "models": ["passing_feet", "passing_arms", "passing"],
       "faces": ["leather"],
       "how": "The foot must clear the floor. 15 cm are enough. If you lift it too low, the player sees it scratch.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
-      "step": "s4"
+      "step": "s10"
     },
     {
       "id": "stand",
       "label": "Leg that stands",
       "at": [0.0846, -0.2086, 0.097],
-      "models": ["passing"],
+      "models": ["passing_feet", "passing_arms", "passing"],
       "faces": ["leather"],
       "how": "This foot carries everything. It lies flat, right under the body.",
       "key": "Alt + G, Alt + R",
       "menu": "Pose > Clear Transform > All",
-      "step": "s4"
+      "step": "s10"
     },
     {
       "id": "front",
@@ -202,51 +292,51 @@
       "how": "You never posed this foot in front. Blender took the values of the left one.",
       "key": "Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
-      "step": "s5"
+      "step": "s13"
     },
     {
       "id": "swing_left",
       "label": "Lifted left foot",
-      "at": [0.1472, -0.1367, 0.1812],
+      "at": [0.1472, -0.1767, 0.1812],
       "models": ["other_passing"],
       "faces": ["leather"],
       "how": "The same pose as at frame 7, for the other leg. You did not have to move a single bone.",
       "key": "Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
-      "step": "s5b"
+      "step": "s14"
     },
     {
       "id": "knee",
       "label": "Bent knee",
-      "at": [0.1232, -0.2957, 0.4863],
-      "models": ["down"],
+      "at": [0.1235, -0.3142, 0.5054],
+      "models": ["down_front", "down"],
       "faces": ["trousers"],
       "how": "The lowest point of the walk. The knee works like a spring. A deep one looks heavy, and a small one looks light.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
-      "step": "s7"
+      "step": "s16"
     },
     {
       "id": "push",
       "label": "Hips",
-      "at": [-0.0592, -0.3242, 0.6749],
+      "at": [-0.0582, -0.3127, 0.6628],
       "models": ["up"],
       "faces": ["trousers"],
       "how": "The highest point of the walk. From here the body falls to the front, onto the next foot.",
       "key": "G, Z",
       "menu": "Pose > Transform > Move",
-      "step": "s8"
+      "step": "s18"
     },
     {
       "id": "push_left",
       "label": "Hips in the other step",
-      "at": [0.0592, -0.3242, 0.6749],
+      "at": [0.0583, -0.3127, 0.6626],
       "models": ["other_up"],
       "faces": ["trousers"],
       "how": "As high as at frame 10. Both steps must rise and fall by the same amount, or the fighter limps.",
       "key": "Shift + Ctrl + V",
       "menu": "Pose > Paste Pose Flipped",
-      "step": "s8b"
+      "step": "s20"
     },
     {
       "id": "boot",
@@ -255,7 +345,7 @@
       "models": ["rest"],
       "faces": ["leather"],
       "how": "You will move only the handles Foot IK.L and Foot IK.R. The legs follow.",
-      "step": "s1"
+      "step": "s3"
     }
   ],
   "exerciseModel": "own",
