@@ -276,7 +276,7 @@
   ],
   "exerciseModel": "own",
   "exerciseClip": "answer",
-  "exercise": "Finish the clips of your own fighter. Open your file from lesson 7-07 and save it under a new name. If you have none, load the starter file again in a new file. In the end the file has exactly four clips: Idle, Walk, Attack and Hit, each with Fake User. Each begins at frame 1. How long they are is your choice. Idle and Walk are loops. Attack and Hit begin and end in the first pose of the Idle. In Hit, the chest turns at least 15 degrees until frame 4. If you copied the clips of the lessons, change at least one so that it fits your fighter: a heavy one is slow, a small one is quick. When you are done, press Check my work, and then Send to site. Keep the file for level 8.",
+  "exercise": "Finish the clips of your own fighter. Open your file from lesson 7-07 and save it under a new name. If you have none, load the starter file again in a new file.\n- The file has exactly four clips: Idle, Walk, Attack and Hit, each with Fake User.\n- Each begins at frame 1. How long they are is your choice.\n- Idle and Walk are loops.\n- Attack and Hit begin and end in the first pose of the Idle.\n- In Hit, the chest turns at least 15 degrees until frame 4.\nIf you copied the clips of the lessons, change at least one so that it fits your fighter: a heavy one is slow, a small one is quick.\nKeep the file for level 8.",
   "mistakes": [
     {
       "problem": "RigAction is still in the list after the cleaning.",

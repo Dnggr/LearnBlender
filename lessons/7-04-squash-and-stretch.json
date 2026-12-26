@@ -318,7 +318,7 @@
   "exerciseModel": "pumpkin",
   "exerciseClip": "pumpkin",
   "exerciseFromNothing": true,
-  "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough, but its origin must be at the bottom, on the floor. Move the shape up in Edit Mode, and the origin stays where it is. Give it the name Pumpkin. Use the frames of the slime: it crouches at 7, leaves the floor at 10, is at least 0.5 m high at 17, touches the floor at 24 and is flat at 26. At 37 it is as in frame 1. Between 26 and 37 you decide. It must leave the floor fast and land fast. Set End so that the loop has no double picture. When you are done, press Check my work.",
+  "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough. Give it the name Pumpkin.\nIts origin must be at the bottom, on the floor. Move the shape up in Edit Mode, and the origin stays where it is.\nUse the frames of the slime:\n- Frame 7: it crouches.\n- Frame 10: it leaves the floor.\n- Frame 17: it is at least 0.5 m high.\n- Frame 24: it touches the floor.\n- Frame 26: it is flat.\n- Frame 37: it is as in frame 1. Between 26 and 37 you decide.\nIt must leave the floor fast and land fast. Set End so that the loop has no double picture.",
   "mistakes": [
     {
       "problem": "It gets flat from both sides, and its feet leave the floor.",

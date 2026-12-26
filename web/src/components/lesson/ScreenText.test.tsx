@@ -116,7 +116,7 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
 
   it("shows the exercise with the way to its starter, the manual, the checks and the hints", () => {
     const html = htmlOf(lesson, find("exercise"));
-    shows(html, [lesson.exercise, ...lesson.checks.map(({ label }) => label), ...lesson.hints, "Check my work", "Send to site"]);
+    shows(html, [...lines(lesson.exercise), ...lesson.checks.map(({ label }) => label), ...lesson.hints, "Check my work", "Send to site"]);
     // A lesson that starts from Blender's own new file has no starter to load.
     if (lesson.starter && !lesson.exerciseFromNothing) shows(html, ["Load starter file"]);
     else expect(words(html)).not.toContain("Load starter file");
@@ -179,6 +179,9 @@ describe.each(LESSONS.map((lesson) => [lesson.id, lesson] as const))("the screen
   });
 });
 
+/** The lines of an exercise as the page writes them: a dash only makes a line part of a list. */
+const lines = (text: string) => text.split("\n").map((line) => line.replace(/^- /, ""));
+
 describe("an open part", () => {
   const lesson = LESSONS.find(({ id }) => id === "2-03-extrude")!;
   const leg = lesson.hotspots.find(({ id }) => id === "leg")!;
@@ -203,7 +206,7 @@ describe("a lesson without a part of the content", () => {
 
   it("leaves out the parts of the exercise that are not there", () => {
     const html = htmlOf({ ...lesson, starter: undefined, checks: [], hints: [], exerciseModel: undefined }, { kind: "exercise" });
-    expect(words(html)).toContain(squash(lesson.exercise));
+    for (const line of lines(lesson.exercise)) expect(words(html)).toContain(squash(line));
     for (const title of ["Get the starter", "Go on in the same file", "What will be checked", "Hints"]) expect(html).not.toContain(title);
   });
 

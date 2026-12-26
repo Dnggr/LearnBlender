@@ -342,7 +342,7 @@
       "fix": "The Blearn extension is not in Blender yet. Do steps 3 to 6 of this lesson again."
     }
   ],
-  "exercise": "Now find something on your own. Go on in the same Blender file. One of the four boxes has a white cross on one of its sides. From where the view starts, you can't see the cross. The picture on this page does not show it either. Look around in Blender until you find it. Click the box with the cross, so that only this box is selected. Then look straight at the cross, from the side that it faces, and bring the box close with Frame Selected. Don't move anything. When the cross is in front of you and fills the view, press Check my work in the Blearn tab. Press Send to site when every check passes.",
+  "exercise": "Now find something on your own. Go on in the same Blender file.\nOne of the four boxes has a white cross on one of its sides. From where the view starts, you can't see it, and the picture on this page does not show it either.\n- Look around in Blender until you find the cross.\n- Click the box with the cross, so that only this box is selected.\n- Look straight at the cross, from the side that it faces.\n- Bring the box close with Frame Selected, so that it fills the view.\nDon't move anything.",
   "starter": "starter.blend",
   "checks": [
     {

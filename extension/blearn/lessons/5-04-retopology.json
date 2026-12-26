@@ -336,7 +336,7 @@
       "fix": "It makes triangles that run in all directions. That is fine for a stone, but an arm tears when it bends."
     }
   ],
-  "exercise": "Now do the leg. It stands beside the arm in the same file and is called LegSculpt. Make a new mesh with the name Leg that lies on it, from the hip down to the ankle. It has 40 to 120 faces, and each has four corners. Three rings lie close together at the knee, which is about 0.45 m above the ground. All faces point outward. Both ends can stay open, because the foot and the body come there later. Leave the modifier on or apply it, as you like. If the file is gone, load the starter file in a new file.",
+  "exercise": "Now do the leg. It stands beside the arm in the same file and is called LegSculpt.\n- Make a new mesh with the name Leg that lies on it, from the hip down to the ankle.\n- It has 40 to 120 faces, and each has four corners.\n- Three rings lie close together at the knee, which is about 0.45 m above the ground.\n- All faces point outward.\nBoth ends can stay open, because the foot and the body come there later. Leave the modifier on or apply it, as you like.",
   "exerciseModel": "leg",
   "starter": "starter.blend",
   "exerciseContinues": true,

@@ -350,6 +350,7 @@ export interface Lesson {
   steps: Step[];
   hotspots: Hotspot[];
   mistakes: { problem: string; fix: string }[];
+  /** each line is a paragraph, and lines that begin with "- " are a list */
   exercise: string;
   /** the shape of what the exercise asks for */
   exerciseModel?: string;

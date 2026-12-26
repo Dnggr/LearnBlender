@@ -378,6 +378,7 @@ export function validateLesson(lesson) {
   };
 
   requireText(lesson, "", ["title", "why", "exercise"]);
+  if (isText(lesson.exercise) && lesson.exercise.split("\n").some((line) => !isText(line) || line !== line.trim())) problems.push("exercise has an empty line, or a space at the end of one");
   if (!isText(lesson.id) || !/^[a-z0-9-]+$/.test(lesson.id)) {
     problems.push("id must use only a-z, 0-9 and -");
   }

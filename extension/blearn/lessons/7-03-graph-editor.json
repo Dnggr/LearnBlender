@@ -427,7 +427,7 @@
   "exerciseModel": "saw",
   "exerciseClip": "saw",
   "exerciseFromNothing": true,
-  "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge. In 96 frames it travels to the other side, at least 2 m, and back. It is on the other side at frame 49, and it slows down softly on both sides. In the same time it makes at least 2 full turns, always with the same speed. At frame 97 it is again as in frame 1. Set End so that the loop has no double picture. Teeth and rail are only for the look. When you are done, press Check my work.",
+  "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge.\n- Frame 1: it begins on one side.\n- Frame 49: it is on the other side, at least 2 m further.\n- Frame 97: it is again as in frame 1.\n- It slows down softly on both sides.\n- In the same 96 frames it makes at least 2 full turns, always with the same speed.\n- End is set so that the loop has no double picture.\nTeeth and rail are only for the look.",
   "mistakes": [
     {
       "problem": "You type R and 360, and the object does not turn.",

@@ -493,7 +493,7 @@
       "fix": "The second stone is called Milestone.001, and the check looks for Milestone. Click Layout. Look at the list of names at the top right of the window. Double-click Milestone there, type Old stone and press Enter. Then double-click Milestone.001, type Milestone and press Enter."
     }
   ],
-  "exercise": "Now bake the milestone, without step-by-step help. It is the stone that came with the stool. Its material is called Old stone: a Noise Texture and a Color Ramp make grey stone with green moss. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the stone first. Then go to Shading. Make a new picture for the stone and bake only its color into it, without light. A picture of 1024 by 1024 pixels is right. Do not change the colors of the stone. Put the baked picture on the stone and save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exercise": "Now bake the milestone, without step-by-step help. It is the stone that came with the stool. Its material is called Old stone: a Noise Texture and a Color Ramp make gray stone with green moss.\nIn Layout, click the stone first. Then go to Shading.\n- Make a new picture for the stone, 1024 by 1024 pixels.\n- Bake only its color into the picture, without light.\n- Do not change the colors of the stone.\n- Put the baked picture on the stone.\n- Save the picture.\nClick Layout at the top before you check.",
   "exerciseModel": "milestone",
   "starter": "starter.blend",
   "exerciseContinues": true,

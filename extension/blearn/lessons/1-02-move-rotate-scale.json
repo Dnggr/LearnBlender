@@ -465,7 +465,7 @@
       "fix": "The Blearn extension is not installed yet. Open the Extension page of this site and follow the steps there."
     }
   ],
-  "exercise": "Now build another pile, without step-by-step help. Choose File > New > General. If Blender asks about saving, choose Don't Save. Click the grey cube and press Delete. Then press N, pick this lesson in the Blearn tab and load a fresh starter. This time the red crate is the base. Make it 1.5 m wide, deep and high. Put the blue crate on top of it, in the middle, and turn it 45 degrees. The blue crate keeps its size of 1 m. Make the yellow crate 0.5 m wide, deep and high. Stand it on the grid with one side flat against a side of the red crate, so that the two touch. Any side of the red crate will do. Apply the scale of each crate you resized. Then press Check my work in the Blearn tab, and press Send to site when every check passes.",
+  "exercise": "Now build another pile, without step-by-step help.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. Then load a fresh starter.\n- Red crate: 1.5 m wide, deep and high. This time it is the base.\n- Blue crate: on top of the red one, in the middle, turned 45 degrees. It keeps its size of 1 m.\n- Yellow crate: 0.5 m wide, deep and high. It stands on the grid with one side flat against a side of the red crate, so that the two touch. Any side of the red crate will do.\n- Apply the scale of each crate you resized.",
   "exerciseModel": "pile",
   "starter": "starter.blend",
   "checks": [

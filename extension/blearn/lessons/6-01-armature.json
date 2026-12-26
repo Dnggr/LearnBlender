@@ -512,7 +512,7 @@
       "fix": "In Pose Mode, press A, then Alt + R and Alt + G. That is the rest pose again."
     }
   ],
-  "exercise": "Now give the flame a bone of its own. Then it can blow in the wind while the head stays still. Go on with the skeleton you just made. If something went wrong, start a new file, delete the cube, load the starter file and build it again: it goes much faster now. The skeleton has the 19 bones of this lesson, all inside the fighter, and both sides are alike. One more bone, named Flame, starts at the tip of Head, hangs on Head and reaches into the flame. When you are done, press Check my work.",
+  "exercise": "Now give the flame a bone of its own. Then it can blow in the wind while the head stays still. Go on with the skeleton you just made.\n- The skeleton has the 19 bones of this lesson, all inside the fighter, and both sides are alike.\n- One more bone, named Flame, starts at the tip of Head, hangs on Head and reaches into the flame.\nIf something went wrong, start a new file, delete the cube, load the starter file and build it again: it goes much faster now.",
   "exerciseModel": "own",
   "checks": [
     {

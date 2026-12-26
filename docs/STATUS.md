@@ -54,6 +54,7 @@ Lesson screen:
 - [x] A double tap on Next or Back moves one screen, and a held Enter too
 - [x] Going Back to a step that only changes the view no longer cuts to the earlier view
 - [x] Lessons 2-10 and 3-01 no longer tell the learner to load the starter a second time on "Your turn" (`exerciseContinues`)
+- [x] "Your turn" is a list in all 55 lessons, one thing a line, instead of one block of text
 - [x] The review screen no longer promises a review deck
 - [x] The opened hint gets the keyboard focus; the 404 page has a title
 

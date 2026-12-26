@@ -440,7 +440,7 @@
       "fix": "It still has a parent. In Edit Mode, click it, press Alt + P and choose Clear Parent."
     }
   ],
-  "exercise": "Now make the legs of the fighter safe. Go on in the same file, with Look, the left knee and the back from the steps. Give the right knee the same limit as the left one. Then give both feet a Limit Rotation: Limit X on, Min -40, Max 30, Owner in Local Space. A toe then goes up by 40 degrees at most, and down by 30. Test everything: move Look, bend Spine, and try to break a knee. When you are done, press Check my work.",
+  "exercise": "Now make the legs of the fighter safe. Go on in the same file, with Look, the left knee and the back from the steps.\n- The right knee has the same limit as the left one.\n- Both feet have a Limit Rotation: Limit X on, Min -40, Max 30, Owner in Local Space. A toe then goes up by 40 degrees at most, and down by 30.\nTest everything: move Look, bend Spine, and try to break a knee.",
   "exerciseModel": "own",
   "checks": [
     {

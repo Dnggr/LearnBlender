@@ -503,7 +503,7 @@
       "fix": "A lamp can be off for renders only. In the Outliner, look for a small camera icon with a cross on the line of the lamp and click it. If there are no camera icons, open the funnel at the top right of the Outliner and click the camera there."
     }
   ],
-  "exercise": "Now make it night. Go on in the same file. The moon is the key light now: it stands on the right side of the camera and it is cold and blue. A fire is the fill light: it stands on the left, it is warm, and it is much weaker than the moon. The rim light stays behind the brazier. Use the same three lamps, with the names Key, Fill and Rim. If the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
+  "exercise": "Now make it night. Go on in the same file, with the same three lamps and their names.\n- Key is the moon: it stands on the right side of the camera, and it is cold and blue.\n- Fill is a fire: it stands on the left, it is warm, and it is much weaker than the moon.\n- Rim stays behind the brazier.\nIf the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
   "exerciseModel": "night",
   "exerciseRender": {
     "file": "night.webp",

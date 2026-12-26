@@ -271,7 +271,7 @@
       "fix": "The skin is new, so the UV map is gone for good. Sculpt first, and make UVs and textures at the end."
     }
   ],
-  "exercise": "Now make a cactus for a desert level. Start with a new file and delete the cube. Build it from at least five parts: a trunk, and for each of the two arms one part that goes out and one that goes up. Press Shift + A, choose Mesh and take a UV Sphere for each part. Stretch each one with S and an axis, and push it into its neighbor. One arm goes to the left and one to the right, as you see them with Numpad 1. Then make one object of it, named Cactus, with one closed skin and small, even faces. Its scale is applied. How high it is and how the arms bend is up to you.",
+  "exercise": "Now make a cactus for a desert level. Start with a new file and delete the cube.\n- Build it from at least five parts: a trunk, and for each of the two arms one part that goes out and one that goes up.\n- One arm goes to the left and one to the right, as you see them with Numpad 1.\n- Make one object of it, named Cactus, with one closed skin and small, even faces.\n- Its scale is applied.\nFor each part, press Shift + A, choose Mesh and take a UV Sphere. Stretch it with S and an axis, and push it into its neighbor.\nHow high it is and how the arms bend is up to you.",
   "exerciseFromNothing": true,
   "exerciseModel": "cactus",
   "starter": "starter.blend",

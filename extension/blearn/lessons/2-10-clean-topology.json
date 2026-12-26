@@ -502,7 +502,7 @@
       "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
     }
   ],
-  "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. For that, you can turn the view in Blender again, with the middle mouse button. Repair all three. Don't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
   "exerciseModel": "bowl",
   "starter": "starter.blend",
   "exerciseContinues": true,

@@ -339,7 +339,7 @@
       "fix": "Transparent was off, or the file is a .jpg. Tick Transparent under Film, press F12 again and save it as a .png."
     }
   ],
-  "exercise": "A shop wants to sell your brazier. Make the picture for its page. Start with a new file: delete everything, load the starter file and set the Strength of the world to 0. The picture is 1200 x 1200, has no background and is made with Cycles, with 64 to 512 samples and Denoise. The lamps are too weak for a shop, so make the key light stronger. Save the Blender file. Then render, and save the picture as a .png in the same folder.",
+  "exercise": "A shop wants to sell your brazier. Make the picture for its page.\nStart with a new file: delete everything, load the starter file and set the Strength of the world to 0.\n- The picture is 1200 x 1200 and has no background.\n- It is made with Cycles, with 64 to 512 samples and Denoise.\n- The key light is stronger than before, because the lamps are too weak for a shop.\nSave the Blender file. Then render, and save the picture as a .png in the same folder.",
   "exerciseModel": "start",
   "exerciseRender": {
     "file": "shop.webp",

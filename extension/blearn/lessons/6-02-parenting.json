@@ -360,7 +360,7 @@
       "fix": "In the green Data tab of the armature, Rest Position is on. Click Pose Position."
     }
   ],
-  "exercise": "Now get the fighter ready for a fight. Go on in the same file, or load the starter file in a new one. The body is bound to the bones and the sword hangs on Hand.R, as in the steps. Put the shield at the outside of the left lower arm and hang it on Lower Arm.L. Then make a fighting stance: turn at least six bones by 10 degrees or more. The sword is ready to hit, the shield covers the body, and the legs stand apart. When you are done, press Check my work.",
+  "exercise": "Now get the fighter ready for a fight. Go on in the same file, or load the starter file in a new one.\n- The body is bound to the bones, and the sword hangs on Hand.R, as in the steps.\n- The shield is at the outside of the left lower arm and hangs on Lower Arm.L.\n- The fighter is in a fighting stance: at least six bones are turned by 10 degrees or more.\nIn a good stance the sword is ready to hit, the shield covers the body, and the legs stand apart.",
   "exerciseModel": "own",
   "checks": [
     {

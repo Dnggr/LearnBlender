@@ -389,7 +389,7 @@
   ],
   "exerciseModel": "own",
   "exerciseClip": "answer",
-  "exercise": "Build a small arena in Unity with your own work. Make the floor bigger: click Plane and set Scale to 3, 1, 3. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
+  "exercise": "Build a small arena in Unity with your own work.\n- Make the floor bigger: click Plane and set Scale to 3, 1, 3.\n- Put your own fighter on it, with the Animator Controller and the script.\n- Put your brazier, your signpost and other props around it.\n- Walk through your arena and attack.\nThe extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender.\nYou are done with Blearn, and you have a character that is yours.",
   "mistakes": [
     {
       "problem": "Unity shows a red error about InputSystem.",

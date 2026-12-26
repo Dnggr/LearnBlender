@@ -539,7 +539,7 @@
       "fix": "Check the height of the eyes first. Then turn the head and look from the side. In most cases, the face is too flat."
     }
   ],
-  "exercise": "Now make the head of an ogre. Start with a new file. The ogre looks to the front, the side you see with Numpad 1. An ogre is not only a green human: its head is broader than it is high, its jaw is wide and comes far forward, and its eyes are small. The nose sticks out. Build it ten times too large, 1.6 to 3 m high, as in the steps. Two rings go round each eye and two round the mouth. Both sides are alike. The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners. Eyeballs, tusks and horns can be objects of their own.",
+  "exercise": "Now make the head of an ogre. Start with a new file. An ogre is not only a green human.\n- It looks to the front, the side you see with Numpad 1.\n- The head is broader than it is high. Build it ten times too large, 1.6 to 3 m high, as in the steps.\n- The jaw is wide and comes far forward.\n- The eyes are small, and the nose sticks out.\n- Two rings go round each eye, and two round the mouth.\n- Both sides are alike.\n- The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners.\nEyeballs, tusks and horns can be objects of their own.",
   "exerciseModel": "ogre",
   "checks": [
     {

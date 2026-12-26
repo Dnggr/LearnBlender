@@ -368,7 +368,7 @@
       "fix": "Tab goes to Edit Mode. Press Tab again. The menu on Ctrl + Tab has all modes."
     }
   ],
-  "exercise": "Now sculpt a goblin. In a new file, delete the cube, load the starter file and begin with the ball again. The goblin looks to the front, the side you see with Numpad 1. It has deep eyes, a mouth and a long nose. It has two ears that stick out, so with its ears the head is wider than it is high. Both halves are alike. The rest is up to you: how angry it is, how large the chin is, and where the ears point. Go back to Object Mode before you check.",
+  "exercise": "Now sculpt a goblin. In a new file, delete the cube, load the starter file and begin with the ball again.\n- It looks to the front, the side you see with Numpad 1.\n- It has deep eyes, a mouth and a long nose.\n- It has two ears that stick out. With them, the head is wider than it is high.\n- Both halves are alike.\nThe rest is up to you: how angry it is, how large the chin is, and where the ears point.\nGo back to Object Mode before you check.",
   "exerciseModel": "goblin",
   "starter": "starter.blend",
   "checks": [

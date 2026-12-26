@@ -300,7 +300,7 @@
       "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
     }
   ],
-  "exercise": "Now build a piece of castle wall, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the board. Load a fresh starter board from the Blearn tab. The board is the wall. Give it four battlements, the blocks along the top that archers hide behind. They are 0.2 m high and all equally wide, with three equal gaps between them, and the wall starts and ends with a battlement. If you resize it in Object Mode, apply the scale. Name the object Wall. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
   "exerciseModel": "wall",
   "starter": "starter.blend",
   "checks": [

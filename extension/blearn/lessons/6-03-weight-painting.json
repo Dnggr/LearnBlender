@@ -287,7 +287,7 @@
       "fix": "It has no weight left. Select the right bone and paint the place red."
     }
   ],
-  "exercise": "Now repair the head. Go on in the same file, with the two stiff boots from the steps. In Pose Mode, turn the bone Flame: the forehead and the eyes go with it, because Flame is near. In Weight Paint, make the whole face follow Head, from the mouth to the edge of the flame, on all sides of the head. The flame itself may stay as it is. At the end, use Limit Total with 4 and then Normalize All without Lock Active. When you are done, press Check my work.",
+  "exercise": "Now repair the head. Go on in the same file, with the two stiff boots from the steps.\nIn Pose Mode, turn the bone Flame: the forehead and the eyes go with it, because Flame is near.\n- In Weight Paint, make the whole face follow Head, from the mouth to the edge of the flame, on all sides of the head.\n- The flame itself may stay as it is.\n- At the end, use Limit Total with 4 and then Normalize All without Lock Active.",
   "exerciseModel": "own",
   "checks": [
     {

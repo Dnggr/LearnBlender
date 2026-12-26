@@ -748,7 +748,7 @@
         "fix": "The Blearn extension is not in Blender yet. Do steps 3 to 6 of this lesson again."
       }
     ],
-    "exercise": "Now find something on your own. Go on in the same Blender file. One of the four boxes has a white cross on one of its sides. From where the view starts, you can't see the cross. The picture on this page does not show it either. Look around in Blender until you find it. Click the box with the cross, so that only this box is selected. Then look straight at the cross, from the side that it faces, and bring the box close with Frame Selected. Don't move anything. When the cross is in front of you and fills the view, press Check my work in the Blearn tab. Press Send to site when every check passes.",
+    "exercise": "Now find something on your own. Go on in the same Blender file.\nOne of the four boxes has a white cross on one of its sides. From where the view starts, you can't see it, and the picture on this page does not show it either.\n- Look around in Blender until you find the cross.\n- Click the box with the cross, so that only this box is selected.\n- Look straight at the cross, from the side that it faces.\n- Bring the box close with Frame Selected, so that it fills the view.\nDon't move anything.",
     "starter": "starter.blend",
     "checks": [
       {
@@ -1956,7 +1956,7 @@
         "fix": "The Blearn extension is not installed yet. Open the Extension page of this site and follow the steps there."
       }
     ],
-    "exercise": "Now build another pile, without step-by-step help. Choose File > New > General. If Blender asks about saving, choose Don't Save. Click the grey cube and press Delete. Then press N, pick this lesson in the Blearn tab and load a fresh starter. This time the red crate is the base. Make it 1.5 m wide, deep and high. Put the blue crate on top of it, in the middle, and turn it 45 degrees. The blue crate keeps its size of 1 m. Make the yellow crate 0.5 m wide, deep and high. Stand it on the grid with one side flat against a side of the red crate, so that the two touch. Any side of the red crate will do. Apply the scale of each crate you resized. Then press Check my work in the Blearn tab, and press Send to site when every check passes.",
+    "exercise": "Now build another pile, without step-by-step help.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. Then load a fresh starter.\n- Red crate: 1.5 m wide, deep and high. This time it is the base.\n- Blue crate: on top of the red one, in the middle, turned 45 degrees. It keeps its size of 1 m.\n- Yellow crate: 0.5 m wide, deep and high. It stands on the grid with one side flat against a side of the red crate, so that the two touch. Any side of the red crate will do.\n- Apply the scale of each crate you resized.",
     "exerciseModel": "pile",
     "starter": "starter.blend",
     "checks": [
@@ -3383,7 +3383,7 @@
         "fix": "You were in Edit Mode. There, a new shape becomes a part of the object you are editing. The box at the top left of the 3D viewport then says Edit Mode. Press Ctrl + Z until the shape is gone. If the box still says Edit Mode, press Tab. Then add the object again."
       }
     ],
-    "exercise": "Now make a barrel and two crates, without step-by-step help. Start a new file with File > New > General. If Blender asks about saving the posts, click Don't Save. The barrel is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Name it Barrel. The crate is a cube with a size of 1 m. Name it Crate. Then copy the crate with Shift + D. The copy can keep the name that Blender gives it. The three objects stand next to each other, and none is inside another. Nothing else may be left in the scene, so delete the grey cube of the new file. The camera and the light can stay. When you are done, move the mouse over the 3D viewport and press N to open the sidebar. Click the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes. This lesson has no starter file.",
+    "exercise": "Now make a barrel and two crates, without step-by-step help.\nStart a new file with File > New > General. If Blender asks about saving the posts, click Don't Save.\n- Barrel: a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Name it Barrel.\n- Crate: a cube with a size of 1 m. Name it Crate.\n- Second crate: a copy, made with Shift + D. It can keep the name that Blender gives it.\n- The three stand next to each other, and none is inside another.\n- Nothing else is in the scene, so delete the gray cube of the new file. The camera and the light can stay.\nThis lesson has no starter file.",
     "exerciseModel": "goods",
     "checks": [
       {
@@ -5660,7 +5660,7 @@
         "fix": "Another collection already has that name. Give the other one a new name first: double-click its name in the Outliner and type another one. Then double-click the name with .001 and type the name you want."
       }
     ],
-    "exercise": "Now sort the same objects another way, without step-by-step help: by color. Choose File > New > General. If Blender asks about saving, choose Don't Save. Click the grey cube and press Delete. Then press N, pick this lesson in the Blearn tab and load a fresh starter. Make three collections named Red, Blue and Yellow. Red holds the red crate and the red barrel. Blue holds the blue crate and the blue barrel. Yellow holds the yellow crate and the yellow barrel. Each object is in one collection only, and none of the three collections is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are. Then press Check my work in the Blearn tab, and press Send to site when every check passes.",
+    "exercise": "Now sort the same objects another way, without step-by-step help: by color.\nChoose File > New > General. If Blender asks about saving, choose Don't Save. Click the gray cube and press Delete. Then load a fresh starter.\nMake three collections:\n- Red holds the red crate and the red barrel.\n- Blue holds the blue crate and the blue barrel.\n- Yellow holds the yellow crate and the yellow barrel.\nEach object is in one collection only, and none of the three is inside another. Hide nothing: every tick box has its tick and every eye is open. The camera and the light stay where they are.",
     "exerciseModel": "yard",
     "starter": "starter.blend",
     "checks": [
@@ -6961,7 +6961,7 @@
         "fix": "Saving is not exporting. A .blend file is made for Blender. File, then Export writes a copy in a format for other programs, and that copy holds less than the .blend file. You learn it in a later level. Always keep the .blend file: it is the one you go on working in."
       }
     ],
-    "exercise": "Now save two versions of a small scene, without step-by-step help. Start a new file with File > New > General. Name the grey cube Crate. Save the file with the name stack.blend, in a folder that you will find again. Then add a cylinder and set its Location Z to 2 m, so that it stands on the crate. Name it Barrel. Save this as a second version with File > Save Incremental. Blender names it stack1.blend. In the end your folder has stack.blend with the crate alone, and stack1.blend with the crate and the barrel. Keep stack1.blend open. Move the mouse over the 3D viewport and press N to open the sidebar. Click the Blearn tab, pick this lesson and press Check my work. Do this right after saving: a click on an object counts as a change that is not saved. The check reads the names of your two files and the names of the objects in stack.blend. It changes no file. Press Send to site when every check passes. This lesson has no starter file.",
+    "exercise": "Now save two versions of a small scene, without step-by-step help. Start a new file with File > New > General.\n- Name the gray cube Crate. Save the file with the name stack.blend, in a folder that you will find again.\n- Add a cylinder and set its Location Z to 2 m, so that it stands on the crate. Name it Barrel.\n- Save this as a second version with File > Save Incremental. Blender names it stack1.blend.\nIn the end your folder has stack.blend with the crate alone, and stack1.blend with the crate and the barrel.\nKeep stack1.blend open and check right after saving: a click on an object counts as a change that is not saved. The check reads the names of your two files and of the objects in stack.blend. It changes no file.\nThis lesson has no starter file.",
     "exerciseModel": "tower",
     "checks": [
       {
@@ -8276,7 +8276,7 @@
         "fix": "It goes into the collection that you clicked last in the Outliner. Click the object, move the mouse over the 3D viewport, press M and click the right collection."
       }
     ],
-    "exercise": "Build the stack in your own file. If you built along with the plan, compare your stack with this list. Big Crate: a cube of 1.5 m, on the grid. Crate: a cube of 1 m, on the grid, flat against any side of the Big Crate. Small Crate: a cube of 0.5 m, on the middle of the Crate and turned 30 degrees. Barrel 1, Barrel 2 and Top Barrel: cylinders with 12 sides, a radius of 0.4 m and a depth of 1 m. Barrel 1 and Barrel 2 stand on the grid, and each touches a side of the Big Crate. The Top Barrel stands on the middle of the Big Crate. Use exactly these names, apply every scale, and make copies with Shift + D. Put the crates in a collection named Crates and the barrels in one named Barrels. No object may be a child of another object. The stack may stand anywhere on the grid. Nothing else may be in the scene, except the camera and the light. Save the file. Then move the mouse over the 3D viewport, press N, click the Blearn tab, pick this lesson and press Check my work. If something is wrong, repair the first line that is not right and check again. Press Send to site when every check passes. This project has no starter file.",
+    "exercise": "Build the stack in your own file. If you built along with the plan, compare your stack with this list.\n- Big Crate: a cube of 1.5 m, on the grid.\n- Crate: a cube of 1 m, on the grid, flat against any side of the Big Crate.\n- Small Crate: a cube of 0.5 m, on the middle of the Crate and turned 30 degrees.\n- Barrel 1, Barrel 2 and Top Barrel: cylinders with 12 sides, a radius of 0.4 m and a depth of 1 m.\n- Barrel 1 and Barrel 2 stand on the grid, and each touches a side of the Big Crate.\n- The Top Barrel stands on the middle of the Big Crate.\n- The crates are in a collection named Crates, and the barrels in one named Barrels.\nUse exactly these names, apply every scale, and make copies with Shift + D. No object may be a child of another object. Nothing else may be in the scene, except the camera and the light. The stack may stand anywhere on the grid.\nSave the file before you check. If something is wrong, repair the first line that is not right and check again.\nThis project has no starter file.",
     "exerciseModel": "pile",
     "checks": [
       {
@@ -9689,7 +9689,7 @@
         "fix": "In Object Mode, click the old ramp and press Delete. Then click the new one, press F2 and name it Ramp."
       }
     ],
-    "exercise": "Now make a ramp, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because the block would be hidden inside it. Load a fresh starter block from the Blearn tab, then move the mouse back over the model. Turn the block into a ramp by moving one edge of its top. The top must become one flat slope. Its high side stays where it is, 1 m above the grid, and its low side ends 0.2 m above the grid. If you resize it in Object Mode, apply the scale. Name the object Ramp. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now make a ramp, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because the block would be hidden inside it. Load a fresh starter block, then move the mouse back over the model.\nTurn the block into a ramp by moving one edge of its top.\n- The top becomes one flat slope.\n- Its high side stays where it is, 1 m above the grid.\n- Its low side ends 0.2 m above the grid.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Ramp.",
     "exerciseModel": "ramp",
     "starter": "starter.blend",
     "checks": [
@@ -10588,7 +10588,7 @@
         "fix": "In Object Mode, click the old pillar and press Delete. Then click the new one, press F2 and name it Pillar."
       }
     ],
-    "exercise": "Now shape a pillar, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the lower half of the post. Load a fresh starter post from the Blearn tab. Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it will slope in to meet it. Leave the top and the bottom of the post as wide as they are. The narrow part needs a wider part above it and below it, so the top ring and the bottom ring don't count. Any other single ring does. If you resize the post in Object Mode, apply the scale. Name the object Pillar. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now shape a pillar, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the lower half of the post. Load a fresh starter post.\n- Select the middle ring of faces, all the way round, and scale it in until it is about half as wide as the rest of the post. The rings above and below it slope in to meet it.\n- Leave the top and the bottom of the post as wide as they are.\n- If you resize the post in Object Mode, apply the scale.\n- Name the object Pillar.\nAnother ring than the middle one is fine too, but not the top or the bottom ring: the narrow part needs a wider part above it and below it.",
     "exerciseModel": "pillar",
     "starter": "starter.blend",
     "checks": [
@@ -11432,7 +11432,7 @@
         "fix": "In Object Mode, click the old bench and press Delete. Then click the new one, press F2 and name it Bench."
       }
     ],
-    "exercise": "Now build a bench, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the slab. Load a fresh starter slab from the Blearn tab. The slab is the seat. Give it four legs 0.7 m long and, along one long edge, a backrest 0.6 m tall. If you resize it in Object Mode, apply the scale. Name the object Bench. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a bench, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the slab. Load a fresh starter slab. The slab is the seat.\n- Give it four legs, 0.7 m long.\n- Give it a backrest along one long edge, 0.6 m tall.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Bench.",
     "exerciseModel": "bench",
     "starter": "starter.blend",
     "checks": [
@@ -12580,7 +12580,7 @@
         "fix": "In Object Mode, click the old one and press Delete. Then click the new one, press F2 and name it Cupboard."
       }
     ],
-    "exercise": "Now build a tall cupboard door, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would cover part of the board. Load a fresh starter board from the Blearn tab, then move the mouse back over the model. This door has three panels, one in each face on the front. Give every panel its own border 0.1 m wide and push it in 0.06 m. The checker measures the depth, but it only looks whether each panel has a border, not how wide it is. If you resize the door in Object Mode, apply the scale. Name the object Cupboard. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a tall cupboard door, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would cover part of the board. Load a fresh starter board, then move the mouse back over the model.\n- The door has three panels, one in each face on the front.\n- Every panel has its own border, 0.1 m wide.\n- Every panel is pushed in 0.06 m.\n- If you resize the door in Object Mode, apply the scale.\n- Name the object Cupboard.\nThe checker measures the depth, but it only looks whether each panel has a border, not how wide it is.",
     "exerciseModel": "cupboard",
     "starter": "starter.blend",
     "checks": [
@@ -13609,7 +13609,7 @@
         "fix": "In Object Mode, click the old wall and press Delete. Then click the new one, press F2 and name it Wall."
       }
     ],
-    "exercise": "Now build a piece of castle wall, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the board. Load a fresh starter board from the Blearn tab. The board is the wall. Give it four battlements, the blocks along the top that archers hide behind. They are 0.2 m high and all equally wide, with three equal gaps between them, and the wall starts and ends with a battlement. If you resize it in Object Mode, apply the scale. Name the object Wall. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a piece of castle wall, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the board. Load a fresh starter board. The board is the wall.\n- Give it four battlements, the blocks along the top that archers hide behind.\n- They are 0.2 m high and all equally wide.\n- Between them are three equal gaps, and the wall starts and ends with a battlement.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Wall.",
     "exerciseModel": "wall",
     "starter": "starter.blend",
     "checks": [
@@ -14478,7 +14478,7 @@
         "fix": "In Object Mode, click the old block and press Delete. Then click the new one, press F2 and name it Block."
       }
     ],
-    "exercise": "Now bevel a whole stone, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the stone. Load a fresh starter stone from the Blearn tab. Turn it into a block for an old wall: all twelve of its edges get a bevel, about 0.1 m wide. Flat or round, both are fine, but no face may end up with more than four corners. No face may be missing. Bevel the mesh itself, without a modifier. If you resize the stone in Object Mode, apply the scale. Name the object Block. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now bevel a whole stone, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the stone. Load a fresh starter stone. Turn it into a block for an old wall.\n- All twelve edges have a bevel, about 0.1 m wide. Flat or round, both are fine.\n- No face has more than four corners, and no face is missing.\n- Bevel the mesh itself, without a modifier.\n- If you resize the stone in Object Mode, apply the scale.\n- Name the object Block.",
     "exerciseModel": "block",
     "starter": "starter.blend",
     "checks": [
@@ -15724,7 +15724,7 @@
         "fix": "In Object Mode, click the old trident and press Delete. Then click the new one, press F2 and name it Trident."
       }
     ],
-    "exercise": "Now build a trident, a spear with three prongs, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the starter. Load a fresh starter half from the Blearn tab. Move the mouse back over it and press the full stop key on the numpad to see it from close by. Add a Mirror modifier and tick Clipping before you model anything. The grip is the trident's handle. Give it a cross bar that sticks out on both sides, and three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between the prongs. All three are equally high and at least 0.2 m tall. Model only the right half and let the mirror make the left. Leave the Mirror modifier on and don't apply it, because the checker looks at it. Name the object Trident. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a trident, a spear with three prongs, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. Load a fresh starter half. Move the mouse back over it and press the period key on the numpad to see it from close by. The grip is the trident's handle.\n- Add a Mirror modifier and tick Clipping before you model anything. Model only the right half and let the mirror make the left.\n- Give it a cross bar that sticks out on both sides.\n- Give it three prongs that point up: one in the middle, on top of the handle, and one on each end of the cross bar. Leave a gap between them.\n- All three prongs are equally high and at least 0.2 m tall.\n- Leave the Mirror modifier on and don't apply it, because the checker looks at it.\n- Name the object Trident.",
     "exerciseModel": "trident",
     "starter": "starter.blend",
     "checks": [
@@ -16936,7 +16936,7 @@
         "fix": "In Object Mode, click the old column and press Delete. Then click the new one, press F2 and name it Column."
       }
     ],
-    "exercise": "Now build a column for the arena, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete. Load the starter file from the Blearn tab. This time click the section and press Delete, then click the drum. The drum is one piece of a column. It is open at the top and at the bottom, because the next drum joins on there. Use an Array modifier to stand 4 drums on top of each other, yours and three copies. Each drum must stand exactly on the one below it, with no gap and no overlap, and the column must be one piece. Don't change the drum itself, and don't make copies by hand. Leave the Array modifier on and don't apply it, because the checker looks at it. So the top and the bottom of the column stay open, and that is fine here. Name the object Column. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now build a column for the arena, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete. Load the starter file. This time click the section and press Delete, then click the drum.\nThe drum is one piece of a column. It is open at the top and at the bottom, because the next drum joins on there.\n- Use an Array modifier to stand 4 drums on top of each other, yours and three copies.\n- Each drum stands exactly on the one below it, with no gap and no overlap.\n- The column is one piece.\n- Don't change the drum itself, and don't make copies by hand.\n- Leave the Array modifier on and don't apply it, because the checker looks at it.\n- Name the object Column.\nThe top and the bottom of the column stay open, and that is fine here.",
     "exerciseModel": "column",
     "starter": "starter.blend",
     "checks": [
@@ -17827,7 +17827,7 @@
         "fix": "The small faces have become your mesh. Press Ctrl + Z until the Subdivision panel is back and the mesh is simple again. If that is too far back, delete the object and load a fresh starter block."
       }
     ],
-    "exercise": "Now make a stone to sit on by the fire, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the starter. Load a fresh starter block from the Blearn tab. Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth. This time the top and the underside are flat, each with a tight edge all the way round. The sides stay round: seen from above, the stone is an oval without corners. Leave the modifier on and don't apply it, because the checker looks at it. Name the object Stone. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
     "exerciseModel": "stone",
     "starter": "starter.blend",
     "checks": [
@@ -19080,7 +19080,7 @@
         "fix": "That is a loose part. A tool or a delete often leaves one behind. Press A to select everything and choose Mesh > Clean Up > Delete Loose. It removes only points and edges that no face uses."
       }
     ],
-    "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode. If it is not there any more, start a new Blender file, click the grey cube and press Delete, load the starter file from the Blearn tab and click the bowl. The bowl has the same three kinds of fault, in other places: double points, faces that look inwards, and a face with more than four corners. Look inside the bowl too. For that, you can turn the view in Blender again, with the middle mouse button. Repair all three. Don't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl. Then press Check my work, and press Send to site when every check passes.",
+    "exercise": "Now repair the bowl, without step-by-step help. It still stands beside your stand, so click it in Object Mode.\nIt has the same three kinds of fault, in other places:\n- double points\n- faces that look inwards\n- a face with more than four corners\nRepair all three. Look inside the bowl too: you can turn the view in Blender again, with the middle mouse button.\nDon't delete or move any part of the bowl. If you resize it in Object Mode, apply the scale. Name the object Bowl.",
     "exerciseModel": "bowl",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -20544,7 +20544,7 @@
         "fix": "You don't need one here, because a cylinder is already the same on all sides. If you want to add something to one side and have it on the other too, you can use a Mirror modifier as in lesson 2-07. You may leave it on or apply it."
       }
     ],
-    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way. These things must be true. It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide. It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep. It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09. The mesh is clean, as in lesson 2-10. The rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim. A Mirror modifier may stay on. If you resize it in Object Mode, apply the scale. Name the object Brazier. Then move the mouse over the viewport, press N, open the Blearn tab, pick this lesson and press Check my work. Keep the file, because you can use this brazier again in level 3.",
+    "exercise": "Now make this brazier your own. You can keep the one you built with the plan and change it, or start again in a new file and shape it your way.\nThese things must be true:\n- It stands on the grid, 0.8 to 1.5 m high and 0.6 to 1.2 m wide.\n- It has a foot, a slim stem and a bowl that is open at the top and at least 0.1 m deep.\n- It is one piece with 500 faces or fewer, so that a game can show many of them. A Subdivision Surface goes over that fast, as you saw in lesson 2-09.\n- The mesh is clean, as in lesson 2-10. A Mirror modifier may stay on.\n- If you resize it in Object Mode, apply the scale.\n- Name the object Brazier.\nThe rest is up to you: how many sides it has, round or square, bevels, rings on the stem, or points that rise from the rim.\nKeep the file, because you can use this brazier again in level 3.",
     "exerciseModel": "brazier",
     "checks": [
       {
@@ -24947,7 +24947,7 @@
         "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
       }
     ],
-    "exercise": "Now turn the crate into wood, without step-by-step help. It is the crate that came with the brazier. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own, not Old iron. Wood is not a metal and it is dull, so Metallic stays at 0 and Roughness goes to 0.7 or more. The color must come from a texture that runs through a Color Ramp into Base Color. Give the Color Ramp two browns, a dark one and a light one. Any texture will do. One texture in the Texture menu draws stripes, which look like the grain of wood. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now turn the crate into wood, without step-by-step help. It is the crate that came with the brazier. Click it first, so that your work goes on the crate.\n- Give it a new material of its own, not Old iron.\n- Wood is not a metal and it is dull: Metallic stays at 0, and Roughness is 0.7 or more.\n- The color comes from a texture that runs through a Color Ramp into Base Color.\n- The Color Ramp has two browns, a dark one and a light one.\nAny texture will do. One texture in the Texture menu draws stripes, which look like the grain of wood.",
     "exerciseModel": "crate",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -26771,7 +26771,7 @@
         "fix": "You are in Solid view. It does not show a material as it really is. Move the mouse over the viewport, press Z and click Material Preview. If you are there already, click the row Iron and check that Metallic is 1."
       }
     ],
-    "exercise": "Now give the hammer its materials, without step-by-step help. It is the hammer that came with the crate, and it has no material yet. The head is iron. The small ring at the lower end of the handle is iron too. The handle is wood. So the hammer needs two material slots. Iron is a grey metal, with Metallic at 1. Wood is brown, with Metallic at 0. The crate already has both materials, and one material can be used by many objects. So you can pick them from the list behind the ball icon left of New. You can also make new ones. The head, the handle and the ring are three separate parts in one mesh, so there is a quick way to pick each. Leave no slot empty, and no slot that no face uses. If the hammer is gone, start a new Blender file, delete the grey cube and load the starter file again. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now give the hammer its materials, without step-by-step help. It is the hammer that came with the crate, and it has no material yet. It needs two slots.\n- Iron is a gray metal, with Metallic at 1. It is on the head, and on the small ring at the lower end of the handle.\n- Wood is brown, with Metallic at 0. It is on the handle.\n- No slot is empty, and there is no slot that no face uses.\nThe crate already has both materials, and many objects can use the same one. So you can pick them from the list behind the ball icon left of New, or make new ones.\nThe head, the handle and the ring are three separate parts in one mesh, so there is a quick way to pick each.",
     "exerciseModel": "hammer",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -28602,7 +28602,7 @@
         "fix": "The second barrel is called Barrel.001, and the check looks for Barrel. Look at the list of names at the top right of the window. Double-click Barrel there, type Old barrel and press Enter. Then double-click Barrel.001, type Barrel and press Enter."
       }
     ],
-    "exercise": "Now unwrap the barrel, without step-by-step help. It is the barrel that came with the crate. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the barrel first, so that only the barrel is selected. A barrel is round, so the seams of a crate don't fit. Think of a tin can with a paper label: which cuts take off its two round ends, and which cut lets the label roll out flat? Choose the edges yourself, mark them as seams and unwrap. Use no more than 6 pieces. Nothing may be stretched much, no pieces may lie on top of each other, and all of it must be inside the square. Smart UV Project does not count here, because it cuts without your seams. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now unwrap the barrel, without step-by-step help. It is the barrel that came with the crate. Click it first, so that only the barrel is selected.\nA barrel is round, so the seams of a crate don't fit. Think of a tin can with a paper label: which cuts take off its two round ends, and which cut lets the label roll out flat?\n- Choose the edges yourself, mark them as seams and unwrap.\n- Use no more than 6 pieces.\n- Nothing is stretched much, and no pieces lie on top of each other.\n- All of it is inside the square.\nSmart UV Project does not count here, because it cuts without your seams.\nClick Layout at the top before you check.",
     "exerciseModel": "barrel",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -29790,7 +29790,7 @@
         "fix": "The second crate is called Crate.001, and the check looks for Crate. Look at the list of names at the top right of the window. Double-click Crate there, type Old crate and press Enter. Then double-click Crate.001, type Crate and press Enter."
       }
     ],
-    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. Click the crate first, so that your work goes on the crate. Give it a new material of its own and put the picture crate.png on it. This picture is not like the bricks. It shows one whole side of a crate, with its frame. So every side of the crate must show the whole picture, once and from edge to edge. You know two rows of the U menu now. Which one does that? Wood is dull, so set Roughness to 0.7 or more. Then choose File > External Data > Pack Resources again, so that this picture is in the file too. When you are done, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now turn the crate into a wooden one, without step-by-step help. It is the crate that came with the wall. Click it first, so that your work goes on the crate.\n- Give it a new material of its own and put the picture crate.png on it.\n- Every side of the crate shows the whole picture, once and from edge to edge.\n- Wood is dull, so set Roughness to 0.7 or more.\n- Choose File > External Data > Pack Resources again, so that this picture is in the file too.\nThis picture is not like the bricks: it shows one whole side of a crate, with its frame. You know two rows of the U menu now. Which one does that?",
     "exerciseModel": "crate",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -30623,7 +30623,7 @@
         "fix": "The second banner is called Banner.001, and the check looks for Banner. Click Layout. Look at the list of names at the top right of the window. Double-click Banner there, type Old banner and press Enter. Then double-click Banner.001, type Banner and press Enter."
       }
     ],
-    "exercise": "Now paint the banner, without step-by-step help. It is the banner that came with the shield. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the banner first, so that you paint on the banner. In Texture Paint, the view is still close to the shield, and the banner stands to the right of it. Hold Shift and the middle mouse button and drag to the left until you see it. Give it a picture of its own, not the one of the shield. Choose a strong color for the cloth. Then paint a sign on it in a second color: a cross, a sun, a letter, whatever you like. The sign must be large enough to be seen from far away, so it must cover 5% of the banner or more. Two colors that look nearly the same do not count. Then save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now paint the banner, without step-by-step help. It is the banner that came with the shield. In Layout, click the banner first, so that you paint on the banner.\nIn Texture Paint, the view is still close to the shield, and the banner stands to the right of it. Hold Shift and the middle mouse button and drag to the left until you see it.\n- Give it a picture of its own, not the one of the shield.\n- Choose a strong color for the cloth.\n- Paint a sign on it in a second color: a cross, a sun, a letter, whatever you like. It covers 5% of the banner or more, so that you see it from far away.\n- Save the picture.\nTwo colors that look nearly the same do not count.\nClick Layout at the top before you check.",
     "exerciseModel": "banner",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -33254,7 +33254,7 @@
         "fix": "The second stone is called Milestone.001, and the check looks for Milestone. Click Layout. Look at the list of names at the top right of the window. Double-click Milestone there, type Old stone and press Enter. Then double-click Milestone.001, type Milestone and press Enter."
       }
     ],
-    "exercise": "Now bake the milestone, without step-by-step help. It is the stone that came with the stool. Its material is called Old stone: a Noise Texture and a Color Ramp make grey stone with green moss. If it is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, click the stone first. Then go to Shading. Make a new picture for the stone and bake only its color into it, without light. A picture of 1024 by 1024 pixels is right. Do not change the colors of the stone. Put the baked picture on the stone and save the picture. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now bake the milestone, without step-by-step help. It is the stone that came with the stool. Its material is called Old stone: a Noise Texture and a Color Ramp make gray stone with green moss.\nIn Layout, click the stone first. Then go to Shading.\n- Make a new picture for the stone, 1024 by 1024 pixels.\n- Bake only its color into the picture, without light.\n- Do not change the colors of the stone.\n- Put the baked picture on the stone.\n- Save the picture.\nClick Layout at the top before you check.",
     "exerciseModel": "milestone",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -36053,7 +36053,7 @@
         "fix": "The new stone is called Stone low.001, and the check looks for Stone low. Click Stone low in the Outliner and press Delete with the mouse over the viewport. Do the same with Stone high. Then double-click Stone low.001, type Stone low and press Enter."
       }
     ],
-    "exercise": "Now carve the stone, without step-by-step help. Stone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one. Give Stone low a normal map with all these details. If one of the stones is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, find both stones in the Outliner. The picture needs a name of its own, and it goes into the material of Stone low. A picture of 1024 by 1024 pixels is right. Do not change the shape of the box, and leave its color as it is. Save the picture at the end. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now carve the stone, without step-by-step help. In Layout, find both stones in the Outliner.\nStone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one.\n- Give Stone low a normal map with all these details, 1024 by 1024 pixels.\n- The picture has a name of its own, and it goes into the material of Stone low.\n- Do not change the shape of the box, and leave its color as it is.\n- Save the picture at the end.\nClick Layout at the top before you check.",
     "exerciseModel": "stone",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -39083,7 +39083,7 @@
         "fix": "A Blender file does not save new pictures by itself. Paint or bake it again. Then choose Image > Save As for each picture, before you save the Blender file."
       }
     ],
-    "exercise": "Now make these two props your own. You can keep what you made with the plan and change it. These things must be true. The brazier and the crate each have a UV map that is cut along seams, inside the square, without faces on top of each other. Nothing on the brazier is stretched. Each of the two gets its color from a picture of its own, and that picture shows at least two colors. The brazier has two materials, one for the metal and one for what burns in it. Both pictures are saved. The rest is up to you: the colors, rust, scratches, a sign on the crate, painted or baked. Do you want to use the brazier you built in lesson 2-11? Then open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and work on your own. It has more bends than this one, so it needs more rings: one wherever its shape changes direction. From the front it has only one upright line in the middle of the stem. Take that one. When you are done, click Layout, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes.",
+    "exercise": "Now make these two props your own. You can keep what you made with the plan and change it.\nThese things must be true:\n- The brazier and the crate each have a UV map that is cut along seams, inside the square, without faces on top of each other. Nothing on the brazier is stretched.\n- Each of the two gets its color from a picture of its own, and that picture shows at least two colors.\n- The brazier has two materials, one for the metal and one for what burns in it.\n- Both pictures are saved.\nThe rest is up to you: the colors, rust, scratches, a sign on the crate, painted or baked.\nDo you want to use the brazier you built in lesson 2-11? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and work on your own. It has more bends than this one, so it needs more rings: one wherever its shape changes direction. From the front it has only one upright line in the middle of the stem. Take that one.\nClick Layout at the top before you check.",
     "exerciseModel": "baked",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -39975,7 +39975,7 @@
         "fix": "A lamp can be off for renders only. In the Outliner, look for a small camera icon with a cross on the line of the lamp and click it. If there are no camera icons, open the funnel at the top right of the Outliner and click the camera there."
       }
     ],
-    "exercise": "Now make it night. Go on in the same file. The moon is the key light now: it stands on the right side of the camera and it is cold and blue. A fire is the fill light: it stands on the left, it is warm, and it is much weaker than the moon. The rim light stays behind the brazier. Use the same three lamps, with the names Key, Fill and Rim. If the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
+    "exercise": "Now make it night. Go on in the same file, with the same three lamps and their names.\n- Key is the moon: it stands on the right side of the camera, and it is cold and blue.\n- Fill is a fire: it stands on the left, it is warm, and it is much weaker than the moon.\n- Rim stays behind the brazier.\nIf the file is gone, make a new one, delete everything, load the starter file and set the Strength of the world to 0. Then add the three lamps again, as in the steps.",
     "exerciseModel": "night",
     "exerciseRender": {
       "file": "night.webp",
@@ -40734,7 +40734,7 @@
         "fix": "Check that Depth of Field has its tick. You also see the blur only while you look through the camera, not from outside."
       }
     ],
-    "exercise": "Now take a hero shot of the same brazier: a picture that makes it look tall and strong. Go on in the same file. The camera is just above the floor and looks up. Use a lens of 24 to 40 mm and go close. The picture stays 1080 x 1350. The whole brazier is on it and fills at least half of the height. It is sharp, and the crates are blurry. If the file is gone, load the starter file in a new file and add a camera.",
+    "exercise": "Now take a hero shot of the same brazier: a picture that makes it look tall and strong. Go on in the same file.\n- The camera is just above the floor and looks up.\n- The lens is 24 to 40 mm, so go close.\n- The picture stays 1080 x 1350.\n- The whole brazier is on it and fills at least half of the height.\n- The brazier is sharp, and the crates are blurry.\nIf the file is gone, load the starter file in a new file and add a camera.",
     "exerciseModel": "hero",
     "exerciseRender": {
       "file": "hero.webp",
@@ -41350,7 +41350,7 @@
         "fix": "Transparent was off, or the file is a .jpg. Tick Transparent under Film, press F12 again and save it as a .png."
       }
     ],
-    "exercise": "A shop wants to sell your brazier. Make the picture for its page. Start with a new file: delete everything, load the starter file and set the Strength of the world to 0. The picture is 1200 x 1200, has no background and is made with Cycles, with 64 to 512 samples and Denoise. The lamps are too weak for a shop, so make the key light stronger. Save the Blender file. Then render, and save the picture as a .png in the same folder.",
+    "exercise": "A shop wants to sell your brazier. Make the picture for its page.\nStart with a new file: delete everything, load the starter file and set the Strength of the world to 0.\n- The picture is 1200 x 1200 and has no background.\n- It is made with Cycles, with 64 to 512 samples and Denoise.\n- The key light is stronger than before, because the lamps are too weak for a shop.\nSave the Blender file. Then render, and save the picture as a .png in the same folder.",
     "exerciseModel": "start",
     "exerciseRender": {
       "file": "shop.webp",
@@ -42207,7 +42207,7 @@
         "fix": "The percentage under Resolution is still at 50 from the test. Set it to 100, press F12 and save again."
       }
     ],
-    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop. These things must be true. The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it. The lens is 50 to 135 mm. Three lamps named Key, Fill and Rim light it, and no other lamp does. The picture is 1080 x 1350, made with Cycles and Denoise, and saved as a .png beside the Blender file. The rest is up to you: the angle, the colors, how dark it is, and what else stands there. Do you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete one of the two crates, too.",
+    "exercise": "Now make a picture of your own. You can change the one you made with the plan. Choose another mood first: an evening sun, a cold morning, a blacksmith's shop.\nThese things must be true:\n- The brazier is the subject: all of it is on the picture, it is sharp, and nothing stands in front of it.\n- The lens is 50 to 135 mm.\n- Three lamps named Key, Fill and Rim light it, and no other lamp does.\n- The picture is 1080 x 1350, made with Cycles and Denoise.\n- It is saved as a .png beside the Blender file.\nThe rest is up to you: the angle, the colors, how dark it is, and what else stands there.\nDo you want to show the brazier you painted in lesson 3-08? Open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and keep yours. Delete one of the two crates, too.",
     "exerciseModel": "own",
     "exerciseRender": {
       "file": "own.webp",
@@ -42913,7 +42913,7 @@
         "fix": "Tab goes to Edit Mode. Press Tab again. The menu on Ctrl + Tab has all modes."
       }
     ],
-    "exercise": "Now sculpt a goblin. In a new file, delete the cube, load the starter file and begin with the ball again. The goblin looks to the front, the side you see with Numpad 1. It has deep eyes, a mouth and a long nose. It has two ears that stick out, so with its ears the head is wider than it is high. Both halves are alike. The rest is up to you: how angry it is, how large the chin is, and where the ears point. Go back to Object Mode before you check.",
+    "exercise": "Now sculpt a goblin. In a new file, delete the cube, load the starter file and begin with the ball again.\n- It looks to the front, the side you see with Numpad 1.\n- It has deep eyes, a mouth and a long nose.\n- It has two ears that stick out. With them, the head is wider than it is high.\n- Both halves are alike.\nThe rest is up to you: how angry it is, how large the chin is, and where the ears point.\nGo back to Object Mode before you check.",
     "exerciseModel": "goblin",
     "starter": "starter.blend",
     "checks": [
@@ -43487,7 +43487,7 @@
         "fix": "The skin is new, so the UV map is gone for good. Sculpt first, and make UVs and textures at the end."
       }
     ],
-    "exercise": "Now make a cactus for a desert level. Start with a new file and delete the cube. Build it from at least five parts: a trunk, and for each of the two arms one part that goes out and one that goes up. Press Shift + A, choose Mesh and take a UV Sphere for each part. Stretch each one with S and an axis, and push it into its neighbor. One arm goes to the left and one to the right, as you see them with Numpad 1. Then make one object of it, named Cactus, with one closed skin and small, even faces. Its scale is applied. How high it is and how the arms bend is up to you.",
+    "exercise": "Now make a cactus for a desert level. Start with a new file and delete the cube.\n- Build it from at least five parts: a trunk, and for each of the two arms one part that goes out and one that goes up.\n- One arm goes to the left and one to the right, as you see them with Numpad 1.\n- Make one object of it, named Cactus, with one closed skin and small, even faces.\n- Its scale is applied.\nFor each part, press Shift + A, choose Mesh and take a UV Sphere. Stretch it with S and an axis, and push it into its neighbor.\nHow high it is and how the arms bend is up to you.",
     "exerciseFromNothing": true,
     "exerciseModel": "cactus",
     "starter": "starter.blend",
@@ -44457,7 +44457,7 @@
         "fix": "Good. It is a blockout. Check only three things: the hips are at half of the height, the hands reach to the middle of the upper leg, and the feet point forward."
       }
     ],
-    "exercise": "Now block out a dwarf who fights with a hammer. Start with a new file and delete the cube. It is 1.2 to 1.4 m high and only about four heads. So the head is large, the legs are short, and the chest and the arms are thick. From hand to hand it is nearly as wide as it is high. It stands with both feet on the ground, with a gap between its legs and between its arms and its body. It looks to the front, the side you see with Numpad 1. Both sides are alike. All parts are one object with the name Dwarf. If you resize it in Object Mode, apply the scale. You don't need the hammer yet. The rest is up to you: a belly, a beard, a helmet, all from boxes.",
+    "exercise": "Now block out a dwarf who fights with a hammer. Start with a new file and delete the cube.\n- It is 1.2 to 1.4 m high and only about four heads. So the head is large and the legs are short.\n- The chest and the arms are thick. From hand to hand it is nearly as wide as it is high.\n- It stands with both feet on the ground, with a gap between its legs, and between its arms and its body.\n- It looks to the front, the side you see with Numpad 1.\n- Both sides are alike.\n- All parts are one object with the name Dwarf. If you resize it in Object Mode, apply the scale.\nYou don't need the hammer yet. The rest is up to you: a belly, a beard, a helmet, all from boxes.",
     "exerciseModel": "dwarf",
     "exerciseFromNothing": true,
     "starter": "starter.blend",
@@ -45204,7 +45204,7 @@
         "fix": "It makes triangles that run in all directions. That is fine for a stone, but an arm tears when it bends."
       }
     ],
-    "exercise": "Now do the leg. It stands beside the arm in the same file and is called LegSculpt. Make a new mesh with the name Leg that lies on it, from the hip down to the ankle. It has 40 to 120 faces, and each has four corners. Three rings lie close together at the knee, which is about 0.45 m above the ground. All faces point outward. Both ends can stay open, because the foot and the body come there later. Leave the modifier on or apply it, as you like. If the file is gone, load the starter file in a new file.",
+    "exercise": "Now do the leg. It stands beside the arm in the same file and is called LegSculpt.\n- Make a new mesh with the name Leg that lies on it, from the hip down to the ankle.\n- It has 40 to 120 faces, and each has four corners.\n- Three rings lie close together at the knee, which is about 0.45 m above the ground.\n- All faces point outward.\nBoth ends can stay open, because the foot and the body come there later. Leave the modifier on or apply it, as you like.",
     "exerciseModel": "leg",
     "starter": "starter.blend",
     "exerciseContinues": true,
@@ -45852,7 +45852,7 @@
         "fix": "That is Subdivision Surface with too few rings. Add a loop cut near each joint, or use only one level with Ctrl + 1."
       }
     ],
-    "exercise": "Now make a glove for the dwarf from the blockout. Start with a new file. It has only three fingers and a thumb, and all of them are thick. Many cartoon and game characters have hands like this, because they read well from far away. The glove is 1.4 to 2.2 m high, so ten times too large, as in the steps. It stands upright with the fingers up, and with Numpad 1 you see them side by side. Each finger has two joints, and one finger is the longest. The thumb stands off at the side. All of it is one closed mesh with the name Glove.",
+    "exercise": "Now make a glove for the dwarf from the blockout. Start with a new file.\n- It has three fingers and a thumb, and all of them are thick. Many cartoon and game characters have hands like this, because they read well from far away.\n- It is 1.4 to 2.2 m high, so ten times too large, as in the steps.\n- It stands upright with the fingers up, and with Numpad 1 you see them side by side.\n- Each finger has two joints, and one finger is the longest.\n- The thumb stands off at the side.\n- All of it is one closed mesh with the name Glove.",
     "exerciseModel": "glove",
     "checks": [
       {
@@ -46721,7 +46721,7 @@
         "fix": "Check the height of the eyes first. Then turn the head and look from the side. In most cases, the face is too flat."
       }
     ],
-    "exercise": "Now make the head of an ogre. Start with a new file. The ogre looks to the front, the side you see with Numpad 1. An ogre is not only a green human: its head is broader than it is high, its jaw is wide and comes far forward, and its eyes are small. The nose sticks out. Build it ten times too large, 1.6 to 3 m high, as in the steps. Two rings go round each eye and two round the mouth. Both sides are alike. The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners. Eyeballs, tusks and horns can be objects of their own.",
+    "exercise": "Now make the head of an ogre. Start with a new file. An ogre is not only a green human.\n- It looks to the front, the side you see with Numpad 1.\n- The head is broader than it is high. Build it ten times too large, 1.6 to 3 m high, as in the steps.\n- The jaw is wide and comes far forward.\n- The eyes are small, and the nose sticks out.\n- Two rings go round each eye, and two round the mouth.\n- Both sides are alike.\n- The head is one closed mesh of 120 to 600 faces with the name Ogre, and each face has four corners.\nEyeballs, tusks and horns can be objects of their own.",
     "exerciseModel": "ogre",
     "checks": [
       {
@@ -48234,7 +48234,7 @@
         "fix": "At the top right of the viewport, click the small arrow beside the two circles. That is the Overlays menu. Tick Statistics there."
       }
     ],
-    "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file. These things must be true. The fighter is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet. It looks to the front, the side you see with Numpad 1. It has two legs with a gap between them, and its arms stand away from the body. Three rings lie close together at the knee. It is one closed mesh of 1500 triangles or fewer, without double points, each face has four corners, and both sides are alike. It has at least four materials. If you resize it in Object Mode, apply the scale. Name it Fighter. The Mirror modifier may stay on. The rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists. When you are done, press Check my work, and then Send to site. Keep the file, because level 6 begins with it.",
+    "exercise": "Now make a fire fighter of your own. You can keep the one you built with the plan and change it, or start again in a new file.\nThese things must be true:\n- It is 1.6 to 2.05 m high, with everything on its head, and it stands on both feet.\n- It looks to the front, the side you see with Numpad 1.\n- It has two legs with a gap between them, and its arms stand away from the body.\n- Three rings lie close together at the knee.\n- It is one closed mesh of 1500 triangles or fewer, without double points, and each face has four corners.\n- Both sides are alike. The Mirror modifier may stay on.\n- It has at least four materials.\n- Its name is Fighter. If you resize it in Object Mode, apply the scale.\nThe rest is up to you: tall or small, a mask, armor on the shoulders, a belt, another flame. Here you see one that is broad, with short legs and large fists.\nKeep the file, because level 6 begins with it.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -49210,7 +49210,7 @@
         "fix": "In Pose Mode, press A, then Alt + R and Alt + G. That is the rest pose again."
       }
     ],
-    "exercise": "Now give the flame a bone of its own. Then it can blow in the wind while the head stays still. Go on with the skeleton you just made. If something went wrong, start a new file, delete the cube, load the starter file and build it again: it goes much faster now. The skeleton has the 19 bones of this lesson, all inside the fighter, and both sides are alike. One more bone, named Flame, starts at the tip of Head, hangs on Head and reaches into the flame. When you are done, press Check my work.",
+    "exercise": "Now give the flame a bone of its own. Then it can blow in the wind while the head stays still. Go on with the skeleton you just made.\n- The skeleton has the 19 bones of this lesson, all inside the fighter, and both sides are alike.\n- One more bone, named Flame, starts at the tip of Head, hangs on Head and reaches into the flame.\nIf something went wrong, start a new file, delete the cube, load the starter file and build it again: it goes much faster now.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -49870,7 +49870,7 @@
         "fix": "In the green Data tab of the armature, Rest Position is on. Click Pose Position."
       }
     ],
-    "exercise": "Now get the fighter ready for a fight. Go on in the same file, or load the starter file in a new one. The body is bound to the bones and the sword hangs on Hand.R, as in the steps. Put the shield at the outside of the left lower arm and hang it on Lower Arm.L. Then make a fighting stance: turn at least six bones by 10 degrees or more. The sword is ready to hit, the shield covers the body, and the legs stand apart. When you are done, press Check my work.",
+    "exercise": "Now get the fighter ready for a fight. Go on in the same file, or load the starter file in a new one.\n- The body is bound to the bones, and the sword hangs on Hand.R, as in the steps.\n- The shield is at the outside of the left lower arm and hangs on Lower Arm.L.\n- The fighter is in a fighting stance: at least six bones are turned by 10 degrees or more.\nIn a good stance the sword is ready to hit, the shield covers the body, and the legs stand apart.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -50379,7 +50379,7 @@
         "fix": "It has no weight left. Select the right bone and paint the place red."
       }
     ],
-    "exercise": "Now repair the head. Go on in the same file, with the two stiff boots from the steps. In Pose Mode, turn the bone Flame: the forehead and the eyes go with it, because Flame is near. In Weight Paint, make the whole face follow Head, from the mouth to the edge of the flame, on all sides of the head. The flame itself may stay as it is. At the end, use Limit Total with 4 and then Normalize All without Lock Active. When you are done, press Check my work.",
+    "exercise": "Now repair the head. Go on in the same file, with the two stiff boots from the steps.\nIn Pose Mode, turn the bone Flame: the forehead and the eyes go with it, because Flame is near.\n- In Weight Paint, make the whole face follow Head, from the mouth to the edge of the flame, on all sides of the head.\n- The flame itself may stay as it is.\n- At the end, use Limit Total with 4 and then Normalize All without Lock Active.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -51193,7 +51193,7 @@
         "fix": "It still has a parent. In Edit Mode, click it, press Alt + P and choose Clear Parent."
       }
     ],
-    "exercise": "Now make the legs of the fighter safe. Go on in the same file, with Look, the left knee and the back from the steps. Give the right knee the same limit as the left one. Then give both feet a Limit Rotation: Limit X on, Min -40, Max 30, Owner in Local Space. A toe then goes up by 40 degrees at most, and down by 30. Test everything: move Look, bend Spine, and try to break a knee. When you are done, press Check my work.",
+    "exercise": "Now make the legs of the fighter safe. Go on in the same file, with Look, the left knee and the back from the steps.\n- The right knee has the same limit as the left one.\n- Both feet have a Limit Rotation: Limit X on, Min -40, Max 30, Owner in Local Space. A toe then goes up by 40 degrees at most, and down by 30.\nTest everything: move Look, bend Spine, and try to break a knee.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -51993,7 +51993,7 @@
         "fix": "IK turns this bone now. Move the handle of the foot instead. The Limit Rotation from lesson 6-04 does not count inside an IK chain either: the pole keeps the knee right."
       }
     ],
-    "exercise": "Now the right leg. Go on in the same file, with the left leg from the steps. Give the right side the same: Foot IK.R, Knee Pole.R, Inverse Kinematics on Lower Leg.R and Copy Rotation on Foot.R. You can do it by hand or with Symmetrize. Then make a fighting stance: lower the hips by at least 0.1 m, put one foot at least 0.2 m in front of the other, and turn the chest and both arms by 10 degrees or more. Which foot is in front is your choice. When you are done, press Check my work.",
+    "exercise": "Now the right leg. Go on in the same file, with the left leg from the steps.\nGive the right side the same, by hand or with Symmetrize:\n- the bones Foot IK.R and Knee Pole.R\n- Inverse Kinematics on Lower Leg.R\n- Copy Rotation on Foot.R\nThen make a fighting stance:\n- The hips are at least 0.1 m lower.\n- One foot is at least 0.2 m in front of the other. Which one is your choice.\n- The chest and both arms are turned by 10 degrees or more.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -52872,7 +52872,7 @@
         "fix": "You took a tweak control. Turn off (Tweak) under Rig Layers and use the boxes and large rings."
       }
     ],
-    "exercise": "Now let the fighter attack. Go on in the same file, with the bound body and the rig from the steps. Press A and Alt + G in Pose Mode, so that all controls are in their place. Lift the sword by 1 m and put its grip into the right glove, then hang it on the control hand_ik.R, as in lesson 6-02. Now the pose: torso at least 0.1 m lower, the left foot at least 0.2 m in front, the right foot at least 0.15 m behind, and the right hand with the sword at least 0.4 m higher. When you are done, press Check my work.",
+    "exercise": "Now let the fighter attack. Go on in the same file, with the bound body and the rig from the steps.\nPress A and Alt + G in Pose Mode, so that all controls are in their place. Lift the sword by 1 m and put its grip into the right glove. Then hang it on the control hand_ik.R, as in lesson 6-02.\nNow the pose:\n- The torso is at least 0.1 m lower.\n- The left foot is at least 0.2 m in front.\n- The right foot is at least 0.15 m behind.\n- The right hand with the sword is at least 0.4 m higher.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -53900,7 +53900,7 @@
         "fix": "The Mirror modifier is still on it. Press Ctrl + Z to a time before you bound it. In Object Mode, open the menu of the modifier and choose Apply."
       }
     ],
-    "exercise": "Now rig your own fighter from lesson 5-07. Open your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter, which is named Fighter.001 now. The joints are in other places than in the steps, so look for each one. These things must be true: all names are as in the steps, but without a flame you need no bone Flame. Both legs have IK, the face looks at Look, the boots are stiff and the weights are clean. The sword hangs on Hand.R and the shield on Lower Arm.L. At the end, make a stance of your own: the hips at least 5 cm lower, and at least five bones turned by 10 degrees or more. If you have no fighter, use the one from the steps. When you are done, press Check my work, and then Send to site. Keep the file for level 7.",
+    "exercise": "Now rig your own fighter from lesson 5-07. If you have none, use the one from the steps.\nOpen your file and save it under a new name. Apply the Mirror modifier and the scale. Load the starter file for the sword and the shield, and delete its fighter, which is named Fighter.001 now. The joints are in other places than in the steps, so look for each one.\nThese things must be true:\n- All bones have the names from the steps. Without a flame you need no bone Flame.\n- Both legs have IK, and the face looks at Look.\n- The boots are stiff, and the weights are clean.\n- The sword hangs on Hand.R, and the shield on Lower Arm.L.\n- The fighter has a stance of your own: the hips are at least 5 cm lower, and at least five bones are turned by 10 degrees or more.\nKeep the file for level 7.",
     "exerciseModel": "own",
     "checks": [
       {
@@ -54618,7 +54618,7 @@
     "exerciseModel": "platform",
     "exerciseClip": "ride",
     "exerciseFromNothing": true,
-    "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file. Make a flat cube with the name Platform. At frame 1 it is on one side. At frame 49, two seconds later, it is at least 3 m further, on the other side. At frame 97 it is back where it began. Set End so that the loop has no double picture. The two blocks beside it are only for the look. When you are done, press Check my work.",
+    "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file.\n- The platform is a flat cube with the name Platform.\n- Frame 1: it is on one side.\n- Frame 49, two seconds later: it is at least 3 m further, on the other side.\n- Frame 97: it is back where it began.\n- End is set so that the loop has no double picture.\nThe two blocks beside it are only for the look.",
     "mistakes": [
       {
         "problem": "You moved the object, and after a change of the frame it is back at its old place.",
@@ -55179,7 +55179,7 @@
     "exerciseModel": "spikes",
     "exerciseClip": "trap",
     "exerciseFromNothing": true,
-    "exercise": "Build a trap. Start with a new file. Make spikes, one cone is enough, and give them the name Spikes. For one second they wait in the floor, from frame 1 to 25. Then they shoot up in only 3 frames, at least 0.5 m. They stay up for one second, from frame 28 to 52. Then they sink back slowly, until frame 76. Move the spikes for this, and don't change their size. Set End so that the loop has no double picture. The floor in the picture is only for the look. When you are done, press Check my work.",
+    "exercise": "Build a trap. Start with a new file. Make spikes, one cone is enough, and give them the name Spikes.\n- Frame 1 to 25: they wait in the floor for one second.\n- Frame 25 to 28: they shoot up in only 3 frames, at least 0.5 m.\n- Frame 28 to 52: they stay up for one second.\n- Frame 52 to 76: they sink back slowly.\n- End is set so that the loop has no double picture.\nMove the spikes for this, and don't change their size. The floor in the picture is only for the look.",
     "mistakes": [
       {
         "problem": "G in the Timeline moves the lid and not the diamond.",
@@ -56441,7 +56441,7 @@
     "exerciseModel": "saw",
     "exerciseClip": "saw",
     "exerciseFromNothing": true,
-    "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge. In 96 frames it travels to the other side, at least 2 m, and back. It is on the other side at frame 49, and it slows down softly on both sides. In the same time it makes at least 2 full turns, always with the same speed. At frame 97 it is again as in frame 1. Set End so that the loop has no double picture. Teeth and rail are only for the look. When you are done, press Check my work.",
+    "exercise": "Build a saw trap. Start with a new file. Make a flat disc with the name Saw that stands on its edge.\n- Frame 1: it begins on one side.\n- Frame 49: it is on the other side, at least 2 m further.\n- Frame 97: it is again as in frame 1.\n- It slows down softly on both sides.\n- In the same 96 frames it makes at least 2 full turns, always with the same speed.\n- End is set so that the loop has no double picture.\nTeeth and rail are only for the look.",
     "mistakes": [
       {
         "problem": "You type R and 360, and the object does not turn.",
@@ -57366,7 +57366,7 @@
     "exerciseModel": "pumpkin",
     "exerciseClip": "pumpkin",
     "exerciseFromNothing": true,
-    "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough, but its origin must be at the bottom, on the floor. Move the shape up in Edit Mode, and the origin stays where it is. Give it the name Pumpkin. Use the frames of the slime: it crouches at 7, leaves the floor at 10, is at least 0.5 m high at 17, touches the floor at 24 and is flat at 26. At 37 it is as in frame 1. Between 26 and 37 you decide. It must leave the floor fast and land fast. Set End so that the loop has no double picture. When you are done, press Check my work.",
+    "exercise": "Make a pumpkin that hops. Start with a new file. Any round shape is enough. Give it the name Pumpkin.\nIts origin must be at the bottom, on the floor. Move the shape up in Edit Mode, and the origin stays where it is.\nUse the frames of the slime:\n- Frame 7: it crouches.\n- Frame 10: it leaves the floor.\n- Frame 17: it is at least 0.5 m high.\n- Frame 24: it touches the floor.\n- Frame 26: it is flat.\n- Frame 37: it is as in frame 1. Between 26 and 37 you decide.\nIt must leave the floor fast and land fast. Set End so that the loop has no double picture.",
     "mistakes": [
       {
         "problem": "It gets flat from both sides, and its feet leave the floor.",
@@ -58098,7 +58098,7 @@
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have no fighter, load the starter file again in a new file and change its stance. This loop has 60 frames. Frame 1 is your stance, at frame 31 the hips are at least 2 cm away from it, and frame 61 is as frame 1. Both feet stay where they are. At these three frames, all bones have keyframes. At least one part of the body moves at other frames than the hips. Name the clip Idle and turn on Fake User. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file, because the next lessons need it.",
+    "exercise": "Give your own fighter from lesson 6-07 an idle. Open your file and save it under a new name. If you have none, load the starter file again in a new file and change its stance.\nThis loop has 60 frames:\n- Frame 1 is your stance.\n- At frame 31, the hips are at least 2 cm away from it.\n- Frame 61 is as frame 1.\n- At these three frames, all bones have keyframes.\n- At least one part of the body moves at other frames than the hips.\n- Both feet stay where they are.\n- The clip is named Idle and has Fake User on.\n- End is set so that the loop has no double picture.\nKeep the file, because the next lessons need it.",
     "mistakes": [
       {
         "problem": "You press I, and one arm jumps to another place in the loop.",
@@ -59104,7 +59104,7 @@
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter a walk. Open your file from lesson 7-05, with the Idle in it. If you have none, load the starter file again in a new file. This walk is heavy and slow: 32 frames. Contact is at frame 1 with the left foot in front, at least 30 cm in front of the right one. Passing is at 9, the other contact at 17, the other passing at 25, and frame 33 is as frame 1. At each of these five frames, all bones have keyframes. At 9, the right foot is at least 6 cm higher than at 17, and the hips are at least 2 cm higher than at 1. At 25, the left foot is at least 6 cm higher than at 1. The pose at 17 is the pose at 1, flipped. Down at 5 and up at 13 make it better, but they are not checked. Name the clip Walk and turn on Fake User. The Idle must still be there. Set End so that the loop has no double picture. When you are done, press Check my work. Keep the file.",
+    "exercise": "Give your own fighter a walk. Open your file from lesson 7-05, with the Idle in it. If you have none, load the starter file again in a new file.\nThis walk is heavy and slow, with 32 frames:\n- Frame 1, contact: the left foot is at least 30 cm in front of the right one.\n- Frame 9, passing: the right foot is at least 6 cm higher than at 17, and the hips are at least 2 cm higher than at 1.\n- Frame 17, the other contact: the pose of frame 1, flipped.\n- Frame 25, the other passing: the left foot is at least 6 cm higher than at 1.\n- Frame 33 is as frame 1.\n- At each of these five frames, all bones have keyframes.\n- The clip is named Walk and has Fake User on. The Idle is still there.\n- End is set so that the loop has no double picture.\nDown at 5 and up at 13 make it better, but they are not checked.\nKeep the file.",
     "mistakes": [
       {
         "problem": "Your Idle has changed, and it walks now.",
@@ -59897,7 +59897,7 @@
     "exerciseModel": "own",
     "exerciseClip": "answer",
     "exerciseFromNothing": true,
-    "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file. It begins at frame 1 in the first pose of your Idle. At 13 the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1, at 16 it hits, at 19 it goes on. From 19 to 27 the body holds, and at 41 the fighter is in the first pose of its Idle again. The arm turns by at least 40 degrees between 13 and 16, and the hips go at least 10 cm with the blow. At each of these six frames, all bones have keyframes. From which side the blow comes is your choice. Name the clip Attack and turn on Fake User. Set Start to 1 and End to 41. When you are done, press Check my work. Keep the file for the project.",
+    "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file.\n- Frame 1: the first pose of your Idle.\n- Frame 13: the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1.\n- Frame 16: it hits. The arm turns by at least 40 degrees between 13 and 16.\n- Frame 19: it goes on. The hips go at least 10 cm with the blow.\n- Frame 19 to 27: the body holds.\n- Frame 41: the first pose of your Idle again.\n- At each of these six frames, all bones have keyframes.\n- The clip is named Attack and has Fake User on.\n- Start is 1 and End is 41.\nFrom which side the blow comes is your choice.\nKeep the file for the project.",
     "mistakes": [
       {
         "problem": "The arm goes through the head or the chest on its way.",
@@ -60697,7 +60697,7 @@
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
-    "exercise": "Finish the clips of your own fighter. Open your file from lesson 7-07 and save it under a new name. If you have none, load the starter file again in a new file. In the end the file has exactly four clips: Idle, Walk, Attack and Hit, each with Fake User. Each begins at frame 1. How long they are is your choice. Idle and Walk are loops. Attack and Hit begin and end in the first pose of the Idle. In Hit, the chest turns at least 15 degrees until frame 4. If you copied the clips of the lessons, change at least one so that it fits your fighter: a heavy one is slow, a small one is quick. When you are done, press Check my work, and then Send to site. Keep the file for level 8.",
+    "exercise": "Finish the clips of your own fighter. Open your file from lesson 7-07 and save it under a new name. If you have none, load the starter file again in a new file.\n- The file has exactly four clips: Idle, Walk, Attack and Hit, each with Fake User.\n- Each begins at frame 1. How long they are is your choice.\n- Idle and Walk are loops.\n- Attack and Hit begin and end in the first pose of the Idle.\n- In Hit, the chest turns at least 15 degrees until frame 4.\nIf you copied the clips of the lessons, change at least one so that it fits your fighter: a heavy one is slow, a small one is quick.\nKeep the file for level 8.",
     "mistakes": [
       {
         "problem": "RigAction is still in the list after the cleaning.",
@@ -61284,7 +61284,7 @@
     ],
     "exerciseModel": "own",
     "exerciseFromNothing": true,
-    "exercise": "Bring your own brazier into Unity. Open your file from lesson 2-11 or 3-08. If you have none, load the starter file again in a new file. The object has the name Brazier. Its scale is applied, its origin is in the middle of the underside, and it stands at 0, 0, 0. Save the .blend. Export only the brazier as brazier.fbx into the same folder. Press Check my work: the extension opens your .fbx and looks inside. Then bring the file into Unity and go through the list below.",
+    "exercise": "Bring your own brazier into Unity. Open your file from lesson 2-11 or 3-08. If you have none, load the starter file again in a new file.\n- The object has the name Brazier.\n- Its scale is applied.\n- Its origin is in the middle of the underside, and it stands at 0, 0, 0.\n- Save the .blend. Then export only the brazier as brazier.fbx into the same folder.\nPress Check my work: the extension opens your .fbx and looks inside. Then bring the file into Unity and go through the list below.",
     "mistakes": [
       {
         "problem": "The window of the export does not show Selected Objects.",
@@ -61815,7 +61815,7 @@
     ],
     "exerciseModel": "own",
     "exerciseFromNothing": true,
-    "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file. One object with the name Signpost: a post with a board, 1.5 to 2.5 meters high and at most 1.5 meters wide, standing on the floor. Apply its scale. The side of the board with the writing has a material with the name Front, and it looks to the front. Export it as signpost.fbx beside your .blend, with FBX All and Apply Transform. Press Check my work, and then look at it in Unity.",
+    "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file.\n- It is one object with the name Signpost: a post with a board, standing on the floor.\n- It is 1.5 to 2.5 meters high and at most 1.5 meters wide.\n- Its scale is applied.\n- The side of the board with the writing has a material with the name Front, and it looks to the front.\n- It is exported as signpost.fbx beside your .blend, with FBX All and Apply Transform.\nPress Check my work, and then look at it in Unity.",
     "mistakes": [
       {
         "problem": "Scale is still 100 in Unity.",
@@ -62512,7 +62512,7 @@
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
-    "exercise": "Bring your own fighter into Unity with all its clips. Open your file from lesson 7-08. If you have none, load the starter file again in a new file. Save the .blend and export fighter.fbx into the same folder, with the settings of this lesson. The extension opens the file and looks at the scale, the bones and the length of each clip. Then set up the tabs Rig and Animation in Unity and go through the list below. Keep the Unity project for the last lesson.",
+    "exercise": "Bring your own fighter into Unity with all its clips. Open your file from lesson 7-08. If you have none, load the starter file again in a new file.\n- Save the .blend, and export fighter.fbx into the same folder, with the settings of this lesson.\n- Press Check my work. The extension opens the file and looks at the scale, the bones and the length of each clip.\n- Set up the tabs Rig and Animation in Unity, and go through the list below.\nKeep the Unity project for the last lesson.",
     "mistakes": [
       {
         "problem": "There are no clips in the tab Animation in Unity.",
@@ -63614,7 +63614,7 @@
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
-    "exercise": "Build a small arena in Unity with your own work. Make the floor bigger: click Plane and set Scale to 3, 1, 3. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
+    "exercise": "Build a small arena in Unity with your own work.\n- Make the floor bigger: click Plane and set Scale to 3, 1, 3.\n- Put your own fighter on it, with the Animator Controller and the script.\n- Put your brazier, your signpost and other props around it.\n- Walk through your arena and attack.\nThe extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender.\nYou are done with Blearn, and you have a character that is yours.",
     "mistakes": [
       {
         "problem": "Unity shows a red error about InputSystem.",

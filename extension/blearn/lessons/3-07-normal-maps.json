@@ -709,7 +709,7 @@
       "fix": "The new stone is called Stone low.001, and the check looks for Stone low. Click Stone low in the Outliner and press Delete with the mouse over the viewport. Do the same with Stone high. Then double-click Stone low.001, type Stone low and press Enter."
     }
   ],
-  "exercise": "Now carve the stone, without step-by-step help. Stone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one. Give Stone low a normal map with all these details. If one of the stones is gone, start a new Blender file, delete the grey cube and load the starter file again. In Layout, find both stones in the Outliner. The picture needs a name of its own, and it goes into the material of Stone low. A picture of 1024 by 1024 pixels is right. Do not change the shape of the box, and leave its color as it is. Save the picture at the end. When you are done, click Layout at the top, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab and press Check my work. Press Send to site when every check passes.",
+  "exercise": "Now carve the stone, without step-by-step help. In Layout, find both stones in the Outliner.\nStone high has a frame, a star and four round knobs. Stone low is a plain box with 6 faces, inside the other one.\n- Give Stone low a normal map with all these details, 1024 by 1024 pixels.\n- The picture has a name of its own, and it goes into the material of Stone low.\n- Do not change the shape of the box, and leave its color as it is.\n- Save the picture at the end.\nClick Layout at the top before you check.",
   "exerciseModel": "stone",
   "starter": "starter.blend",
   "exerciseContinues": true,

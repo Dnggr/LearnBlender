@@ -197,7 +197,7 @@
   "exerciseModel": "platform",
   "exerciseClip": "ride",
   "exerciseFromNothing": true,
-  "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file. Make a flat cube with the name Platform. At frame 1 it is on one side. At frame 49, two seconds later, it is at least 3 m further, on the other side. At frame 97 it is back where it began. Set End so that the loop has no double picture. The two blocks beside it are only for the look. When you are done, press Check my work.",
+  "exercise": "Every platform game has one: a platform that goes to the other side and comes back. Start with a new file.\n- The platform is a flat cube with the name Platform.\n- Frame 1: it is on one side.\n- Frame 49, two seconds later: it is at least 3 m further, on the other side.\n- Frame 97: it is back where it began.\n- End is set so that the loop has no double picture.\nThe two blocks beside it are only for the look.",
   "mistakes": [
     {
       "problem": "You moved the object, and after a change of the frame it is back at its old place.",

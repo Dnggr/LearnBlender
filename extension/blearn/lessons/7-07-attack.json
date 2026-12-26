@@ -259,7 +259,7 @@
   "exerciseModel": "own",
   "exerciseClip": "answer",
   "exerciseFromNothing": true,
-  "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file. It begins at frame 1 in the first pose of your Idle. At 13 the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1, at 16 it hits, at 19 it goes on. From 19 to 27 the body holds, and at 41 the fighter is in the first pose of its Idle again. The arm turns by at least 40 degrees between 13 and 16, and the hips go at least 10 cm with the blow. At each of these six frames, all bones have keyframes. From which side the blow comes is your choice. Name the clip Attack and turn on Fake User. Set Start to 1 and End to 41. When you are done, press Check my work. Keep the file for the project.",
+  "exercise": "Give your own fighter a blow with more weight. Open your file from lesson 7-06, with Idle and Walk in it. If you have none, load the starter file again in a new file.\n- Frame 1: the first pose of your Idle.\n- Frame 13: the right arm, with the weapon, is far back, at least 15 degrees from where it was at 1.\n- Frame 16: it hits. The arm turns by at least 40 degrees between 13 and 16.\n- Frame 19: it goes on. The hips go at least 10 cm with the blow.\n- Frame 19 to 27: the body holds.\n- Frame 41: the first pose of your Idle again.\n- At each of these six frames, all bones have keyframes.\n- The clip is named Attack and has Fake User on.\n- Start is 1 and End is 41.\nFrom which side the blow comes is your choice.\nKeep the file for the project.",
   "mistakes": [
     {
       "problem": "The arm goes through the head or the chest on its way.",

@@ -446,7 +446,7 @@
       "fix": "You took a tweak control. Turn off (Tweak) under Rig Layers and use the boxes and large rings."
     }
   ],
-  "exercise": "Now let the fighter attack. Go on in the same file, with the bound body and the rig from the steps. Press A and Alt + G in Pose Mode, so that all controls are in their place. Lift the sword by 1 m and put its grip into the right glove, then hang it on the control hand_ik.R, as in lesson 6-02. Now the pose: torso at least 0.1 m lower, the left foot at least 0.2 m in front, the right foot at least 0.15 m behind, and the right hand with the sword at least 0.4 m higher. When you are done, press Check my work.",
+  "exercise": "Now let the fighter attack. Go on in the same file, with the bound body and the rig from the steps.\nPress A and Alt + G in Pose Mode, so that all controls are in their place. Lift the sword by 1 m and put its grip into the right glove. Then hang it on the control hand_ik.R, as in lesson 6-02.\nNow the pose:\n- The torso is at least 0.1 m lower.\n- The left foot is at least 0.2 m in front.\n- The right foot is at least 0.15 m behind.\n- The right hand with the sword is at least 0.4 m higher.",
   "exerciseModel": "own",
   "checks": [
     {

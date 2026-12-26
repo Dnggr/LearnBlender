@@ -374,7 +374,7 @@
       "fix": "The small faces have become your mesh. Press Ctrl + Z until the Subdivision panel is back and the mesh is simple again. If that is too far back, delete the object and load a fresh starter block."
     }
   ],
-  "exercise": "Now make a stone to sit on by the fire, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would hide the starter. Load a fresh starter block from the Blearn tab. Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth. This time the top and the underside are flat, each with a tight edge all the way round. The sides stay round: seen from above, the stone is an oval without corners. Leave the modifier on and don't apply it, because the checker looks at it. Name the object Stone. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now make a stone to sit on by the fire, without step-by-step help.\nStart a new Blender file, click the gray cube and press Delete, because it would hide the starter. Load a fresh starter block.\n- Give it a Subdivision Surface modifier with Levels Viewport 2, and shade it smooth.\n- The top and the underside are flat this time, each with a tight edge all the way round.\n- The sides stay round: seen from above, the stone is an oval without corners.\n- Leave the modifier on and don't apply it, because the checker looks at it.\n- Name the object Stone.",
   "exerciseModel": "stone",
   "starter": "starter.blend",
   "checks": [

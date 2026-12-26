@@ -16,6 +16,32 @@ interface ExerciseScreenProps {
   onShowHint(): void;
 }
 
+/** The exercise: each line is a paragraph, and lines that begin with "- " are a list together. */
+function Task({ text }: { text: string }) {
+  const parts: (string | string[])[] = [];
+  for (const line of text.split("\n")) {
+    const last = parts.at(-1);
+    if (!line.startsWith("- ")) parts.push(line);
+    else if (Array.isArray(last)) last.push(line.slice(2));
+    else parts.push([line.slice(2)]);
+  }
+  return (
+    <div className="mt-3 grid gap-3 text-lg leading-normal">
+      {parts.map((part, i) =>
+        Array.isArray(part) ? (
+          <ul key={i} className="grid list-disc gap-2 pl-5 marker:text-muted">
+            {part.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>{part}</p>
+        ),
+      )}
+    </div>
+  );
+}
+
 /** What to build without steps, how it is checked, and help for it. */
 export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: ExerciseScreenProps) {
   const passed = usePassed()?.has(lesson.id);
@@ -42,13 +68,13 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
           Passed
         </p>
       )}
-      <p className="mt-3 text-lg leading-normal">{exercise}</p>
+      <Task text={exercise} />
       {starter && (
         <Section title={exerciseContinues ? "Go on in the same file" : "Get the starter"}>
           <p className="mt-2 leading-relaxed text-muted">
             {exerciseContinues
-              ? "What you need is already in the Blender file from the steps, so don't load the starter again. Only in a new file, open the Blearn tab, pick this lesson and press Load starter file."
-              : "The starter comes with the Blearn extension. In Blender, open the Blearn tab, pick this lesson and press Load starter file."}
+              ? "What you need is already in the Blender file from the steps, so don't load the starter again. If it is gone, start a new file, click the gray cube and press Delete. Then open the Blearn tab, pick this lesson and press Load starter file."
+              : "The starter comes with the Blearn extension. In Blender, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab, pick this lesson and press Load starter file."}
           </p>
           <Link href="/extension" className={LINK}>
             Get the extension
@@ -62,7 +88,7 @@ export default function ExerciseScreen({ lesson, hintsShown, onShowHint }: Exerc
               <li key={i}>{label}</li>
             ))}
           </ul>
-          <p className="mt-3 leading-relaxed text-muted">When you are done, press Check my work in the Blearn tab. It tells you what to fix. When every check passes, press Send to site.</p>
+          <p className="mt-3 leading-relaxed text-muted">When you are done, open the Blearn tab in the sidebar of the 3D viewport, pick this lesson and press Check my work. N opens the sidebar. The check tells you what to fix. When every check passes, press Send to site.</p>
           {/* A lesson with a starter has this link above, where the starter is. */}
           {!starter && (
             <Link href="/extension" className={LINK}>

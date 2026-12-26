@@ -346,7 +346,7 @@
       "fix": "Check that Depth of Field has its tick. You also see the blur only while you look through the camera, not from outside."
     }
   ],
-  "exercise": "Now take a hero shot of the same brazier: a picture that makes it look tall and strong. Go on in the same file. The camera is just above the floor and looks up. Use a lens of 24 to 40 mm and go close. The picture stays 1080 x 1350. The whole brazier is on it and fills at least half of the height. It is sharp, and the crates are blurry. If the file is gone, load the starter file in a new file and add a camera.",
+  "exercise": "Now take a hero shot of the same brazier: a picture that makes it look tall and strong. Go on in the same file.\n- The camera is just above the floor and looks up.\n- The lens is 24 to 40 mm, so go close.\n- The picture stays 1080 x 1350.\n- The whole brazier is on it and fills at least half of the height.\n- The brazier is sharp, and the crates are blurry.\nIf the file is gone, load the starter file in a new file and add a camera.",
   "exerciseModel": "hero",
   "exerciseRender": {
     "file": "hero.webp",
