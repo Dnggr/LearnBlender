@@ -937,11 +937,11 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
   const change = (index, row) => ({ ...good, rows: rows.map((old, i) => (i === index ? row : old)) });
   sync(good);
   sync({ tab: "Bone", point: true, rows: [{ header: "Deform", closed: true, tick: false }] });
-  sync({ tab: "Data", rows: [{ header: "Depth of Field", tick: true, point: true }] });
+  sync({ tab: "Data", kind: "camera", rows: [{ header: "Depth of Field", tick: true, point: true }] });
   sync({ tab: "Inspector", of: "Idle -> Walk", rows: [{ typed: "" }, { header: "Settings", point: true }, { header: "Conditions", list: true }, { menu: "Walking", is: "true" }, { item: "Rig|Idle", chosen: true }, { plus: true, point: true }] });
   for (const [wrong, message] of [
     [{ tab: "Modifiers" }, /panel needs a tab and a list of rows/],
-    [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone/],
+    [{ ...good, tab: "Wrench" }, /panel\.tab must be one of: Modifiers, Bone Constraints, Bone, Data/],
     [{ ...good, before: false }, /panel\.before must be true or left out/],
     [{ ...good, title: "Mirror" }, /panel has a title, which no panel has/],
     [change(0, { label: "Axis" }), /rows\[0\] must have one of: header, button/],
@@ -952,7 +952,9 @@ test("syncLessons refuses a panel that can't be drawn", (t) => {
     [change(1, { label: "Axis", buttons: ["X", "Y"], on: [], point: "Z" }), /rows\[1\]\.point must be one of: true, X, Y/],
     [change(0, { header: "Mirror", point: true }), /rows\[0\]\.point must be one of: menu, cage/],
     [change(6, { header: "Data", inside: true, point: "menu" }), /rows\[6\]\.point has nothing to point at/],
-    [{ tab: "Data", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point has nothing to point at/],
+    [{ tab: "Data", rows: [{ header: "Lens", tick: true, point: true }] }, /panel\.kind must be one of: camera, light, armature/],
+    [{ ...good, kind: "camera" }, /panel\.kind must be one of: camera, light, armature, and only the Data tab has it/],
+    [{ tab: "Data", kind: "camera", rows: [{ header: "Lens", point: "menu" }] }, /rows\[0\]\.point has nothing to point at/],
     [change(3, { more: true }), /rows\[2\] is there twice in a row/],
     [{ tab: "Modifiers", rows: [{ header: "Mirror" }] }, /panel points at nothing/],
     [change(1, { menu: "Walking", is: "true", point: true }), /rows\[1\]\.is is only in the Inspector/],

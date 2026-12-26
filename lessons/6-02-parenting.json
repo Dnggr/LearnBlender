@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. A sword and a shield lie on the ground beside it.",
+      "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter", "rig", "sword", "shield"],
@@ -40,7 +40,7 @@
     },
     {
       "id": "s4",
-      "text": "Look at what you got. Click only the body. In the Properties editor, open the tab with the blue wrench: there is a modifier named Armature, and its Object is Rig. Open the green Data tab: under Vertex Groups there is one group for each bone. The weights are in there.",
+      "text": "Look at what you got. Click only the body. In the Properties editor, open the tab with the blue wrench. There is a modifier named Armature, and its Object is Rig. This modifier bends the body.",
       "model": "rest",
       "mode": "object",
       "select": ["fighter"],
@@ -48,8 +48,35 @@
     },
     {
       "id": "s5",
-      "text": "Now the best moment. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 1. Click Upper Arm.L, press R, move the mouse up and click. Then click Lower Arm.L and turn it too. The body follows, and the elbow bends.",
-      "key": "Ctrl + Tab, R",
+      "text": "Now open the green Data tab. Under Vertex Groups there is one group for each bone, with the same name. The weights are in there. You will paint them in lesson 6-03.",
+      "model": "rest",
+      "mode": "object",
+      "select": ["fighter"],
+      "active": "fighter"
+    },
+    {
+      "id": "s6",
+      "text": "Now the best moment. Click a bone. Press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport.",
+      "key": "Ctrl + Tab, Numpad 1",
+      "model": "rest",
+      "mode": "pose",
+      "select": [],
+      "view": "front"
+    },
+    {
+      "id": "s7",
+      "text": "Click Upper Arm.L. It is on the right side of the picture. Press R, move the mouse up and click. The body follows, and the lower arm comes along.",
+      "key": "R",
+      "menu": "Pose > Transform > Rotate",
+      "model": "raised",
+      "mode": "pose",
+      "select": ["upper_arm_l", "upper_arm_l_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s8",
+      "text": "Click Lower Arm.L. Press R, move the mouse up and click. The elbow bends, and the skin stays in one piece.",
+      "key": "R",
       "menu": "Pose > Transform > Rotate",
       "model": "wave",
       "mode": "pose",
@@ -57,8 +84,17 @@
       "view": "front"
     },
     {
-      "id": "s6",
-      "text": "In the front view, R turns a bone to the left and right. A knee must bend forward, so you need another axis. Click Upper Leg.R. Press R, then X, -60 and Enter. Click Lower Leg.R. Press R, then X, 75 and Enter. Turn the view to look at the knee.",
+      "id": "s9",
+      "text": "In the front view, R turns a bone to the left and right. A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little. Click Upper Leg.R. Press R, then X, type -60 and press Enter.",
+      "key": "R, X",
+      "menu": "Pose > Transform > Rotate",
+      "model": "thigh",
+      "mode": "pose",
+      "select": ["upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+    },
+    {
+      "id": "s10",
+      "text": "Click Lower Leg.R. Press R, then X, type 75 and press Enter. The knee bends, and the foot is under the body again.",
       "key": "R, X",
       "menu": "Pose > Transform > Rotate",
       "model": "knee",
@@ -66,7 +102,7 @@
       "select": ["lower_leg_r", "lower_leg_r_tip"]
     },
     {
-      "id": "s7",
+      "id": "s11",
       "text": "Undo a pose without fear: the bones know their rest pose. Press A to select all bones. Press Alt + R, and every turn is gone. If you moved a bone with G, press Alt + G too. Remember these two keys, because you need them all the time.",
       "key": "A, Alt + R",
       "menu": "Pose > Clear Transform > Rotation",
@@ -75,8 +111,17 @@
       "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
     },
     {
-      "id": "s8",
-      "text": "A sword must not bend, so it needs no weights. It hangs on one single bone. Press Ctrl + Tab for Object Mode. Click the sword and press G, then Z, 1 and Enter. The right glove holds its grip now. When you make your own weapon, put its origin in the grip.",
+      "id": "s12",
+      "text": "A sword must not bend, so it needs no weights. It hangs on one single bone. First it has to be in the hand. Press Ctrl + Tab to go back to Object Mode.",
+      "key": "Ctrl + Tab",
+      "model": "rest",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig"
+    },
+    {
+      "id": "s13",
+      "text": "Click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now. When you make your own weapon, put its origin in the grip.",
       "key": "G, Z",
       "menu": "Object > Transform > Move",
       "model": "armed",
@@ -85,8 +130,16 @@
       "active": "sword"
     },
     {
-      "id": "s9",
-      "text": "With the sword selected, hold Shift and click a bone. Press Ctrl + Tab for Pose Mode. Click Hand.R, so that this bone is blue. Press Ctrl + P and choose Bone. The sword does not move now, and that is right.",
+      "id": "s14",
+      "text": "The sword is still selected. Hold Shift and click a bone, so that both are selected. Press Ctrl + Tab for Pose Mode.",
+      "key": "Ctrl + Tab",
+      "model": "armed",
+      "mode": "pose",
+      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+    },
+    {
+      "id": "s15",
+      "text": "Click Hand.R, so that only this bone is blue. Press Ctrl + P and choose Bone. The sword does not move now, and that is right.",
       "key": "Ctrl + P",
       "menu": "Pose > Parent > Bone",
       "model": "armed",
@@ -94,13 +147,34 @@
       "select": ["hand_r", "hand_r_tip"]
     },
     {
-      "id": "s10",
-      "text": "Test it. Press Numpad 1. Click Upper Arm.R, press R and swing it. Do the same with Lower Arm.R. The sword goes with the hand and stays stiff. From now on, move the fighter only by its bones. In Object Mode, click a bone and press G: body and sword come along.",
+      "id": "s16",
+      "text": "Test it. Press Numpad 1. Click Upper Arm.R on the left side of the picture. Press R, move the mouse up and click. The sword goes with the hand and stays stiff.",
+      "key": "R",
+      "menu": "Pose > Transform > Rotate",
+      "model": "swing",
+      "mode": "pose",
+      "select": ["upper_arm_r", "upper_arm_r_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s17",
+      "text": "Click Lower Arm.R. Press R, move the mouse up and click. Each bone between the chest and the hand moves the sword.",
       "key": "R",
       "menu": "Pose > Transform > Rotate",
       "model": "strike",
       "mode": "pose",
-      "select": ["lower_arm_r", "lower_arm_r_tip", "upper_arm_r", "upper_arm_r_tip"],
+      "select": ["lower_arm_r", "lower_arm_r_tip"],
+      "view": "front"
+    },
+    {
+      "id": "s18",
+      "text": "From now on, move the fighter only by its bones. Press Ctrl + Tab for Object Mode, click a bone and press G: body and sword come along. Press Esc, and they go back.",
+      "key": "G",
+      "menu": "Object > Transform > Move",
+      "model": "strike",
+      "mode": "object",
+      "select": ["rig"],
+      "active": "rig",
       "view": "front"
     }
   ],
@@ -109,7 +183,7 @@
       "id": "body",
       "label": "Fighter",
       "at": [-0.0475, -0.1089, 1.1232],
-      "models": ["rest", "wave", "knee", "armed", "strike"],
+      "models": ["rest", "raised", "wave", "thigh", "knee", "armed", "swing", "strike"],
       "faces": ["shirt", "trousers", "skin", "leather", "fire", "eyes"],
       "make": [
         {
@@ -133,7 +207,7 @@
           "keys": ["R"],
           "model": "wave",
           "mode": "pose",
-          "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+          "select": ["lower_arm_l", "lower_arm_l_tip"],
           "view": "front",
           "main": true
         }
@@ -146,30 +220,30 @@
       "id": "arm",
       "label": "Upper arm",
       "at": [0.3086, -0.0107, 1.3522],
-      "models": ["rest", "armed", "strike"],
+      "models": ["rest", "armed", "swing", "strike"],
       "faces": ["upper_arm_l"],
       "make": [
         {
           "text": "Turn the upper arm. All that hangs on it comes along.",
           "keys": ["R"],
-          "model": "wave",
+          "model": "raised",
           "mode": "pose",
-          "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+          "select": ["upper_arm_l", "upper_arm_l_tip"],
           "view": "front",
           "main": true
         },
         {
-          "text": "Clear all turns.",
+          "text": "Clear the turn.",
           "keys": ["Alt", "R"],
           "model": "rest",
           "mode": "pose",
-          "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+          "select": ["upper_arm_l", "upper_arm_l_tip"],
           "view": "front"
         }
       ],
       "how": "Pose from the body outward: first the upper arm, then the lower arm, then the hand. If you start with the hand, each later turn moves it away again.",
       "key": "R",
-      "step": "s5"
+      "step": "s7"
     },
     {
       "id": "leg",
@@ -179,18 +253,26 @@
       "faces": ["upper_leg_r", "lower_leg_r"],
       "make": [
         {
-          "text": "Turn the upper leg forward.",
+          "text": "Turn the upper leg to the front.",
+          "keys": ["R", "X"],
+          "model": "thigh",
+          "mode": "pose",
+          "select": ["upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+          "view": "above"
+        },
+        {
+          "text": "Turn the lower leg back.",
           "keys": ["R", "X"],
           "model": "knee",
           "mode": "pose",
-          "select": ["upper_leg_r", "upper_leg_r_tip", "lower_leg_r", "lower_leg_r_tip"],
+          "select": ["lower_leg_r", "lower_leg_r_tip"],
           "view": "above",
           "main": true
         }
       ],
       "how": "After R, press X, Y or Z to turn around that axis of the world. Press the same key twice, and it is the axis of the bone itself.",
       "key": "R, X",
-      "step": "s6"
+      "step": "s10"
     },
     {
       "id": "sword",
@@ -221,13 +303,13 @@
           "keys": ["R"],
           "model": "strike",
           "mode": "pose",
-          "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip"],
+          "select": ["lower_arm_r", "lower_arm_r_tip"],
           "view": "front"
         }
       ],
       "how": "What is hard hangs on one bone: weapons, helmets, armor. What bends gets weights. In a game engine you can then take the sword away and give the hand another one.",
       "key": "Ctrl + P",
-      "step": "s9"
+      "step": "s15"
     }
   ],
   "mistakes": [
@@ -317,7 +399,7 @@
   ],
   "hints": [
     "Place the shield before you hang it on the bone. The arm should be in its rest pose for that, so press A and Alt + R in Pose Mode first.",
-    "In Object Mode, click the shield. Turn it with R, then Y, 50, and move it with G until its back touches the outside of the left lower arm. Then select it, add the bones with Shift, go to Pose Mode, click Lower Arm.L and press Ctrl + P, then Bone.",
+    "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
     "For the stance in the picture, turn with R, an axis and a number: Spine Z 12, Chest Z 10, Head Z -22. Upper Arm.R Y 45, then Z 35. Lower Arm.R Y 50. Upper Arm.L Y 10, then Z -55. Lower Arm.L Z -60. Upper Leg.L X -28, Lower Leg.L X 32. Upper Leg.R X 16, Lower Leg.R X 14."
   ],
   "cards": [

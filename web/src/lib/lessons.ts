@@ -139,6 +139,8 @@ export interface PanelPicture {
   tab: "Modifiers" | "Bone Constraints" | "Bone" | "Data" | "Output" | "Inspector";
   /** what the Inspector is about, as its top line says it */
   of?: string;
+  /** for the Data tab: what the active object is, which gives the tab its picture */
+  kind?: "camera" | "light" | "armature";
   /** the learner clicks the tab itself in the step */
   point?: true;
   /** the step takes the panel away, so it is shown as it was before */

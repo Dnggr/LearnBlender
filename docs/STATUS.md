@@ -87,13 +87,13 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 5-05, a hand from one cube, 11 steps, 10 checks
 - [x] Lesson 5-06, a face that can move: rings round the eyes and the mouth, 13 steps, 11 checks
 - [x] Lesson 5-07, project: a low-poly fire fighter of 696 triangles, 15 steps, 15 checks
-- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 11 steps, 7 checks
-- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 10 steps, 4 checks
-- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 10 steps, 5 checks
+- [x] Lesson 6-01, armatures: 19 bones inside the fire fighter, 29 steps, 7 checks
+- [x] Lesson 6-02, parenting: the body follows the bones, a sword and a shield hang on bones, 18 steps, 4 checks
+- [x] Lesson 6-03, weight painting: stiff boots and a stiff face, four bones for each point, 19 steps, 5 checks
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
-- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 11 steps, 7 checks
-- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 12 steps, 23 checks, 5 questions to yourself
+- [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 31 steps, 7 checks
+- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 32 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 12 steps, 4 checks
 - [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 10 steps, 6 checks
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 15 steps, 7 checks
@@ -113,7 +113,7 @@ Viewer:
 - [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
-- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04, 6-04 and 6-05. Not yet where 4-01 sets a light
+- [x] A step can show a panel of the Properties editor under its text, with a ring round what to click or type (`panel`): in 2-07, 2-08, 2-09, 4-02, 5-04 and level 6. Not yet where 4-01 sets a light
 - [x] Unity's Animator window under the model, with states, arrows and parameters (`animator`): in 8-04, steps 2 to 12. Unity's Inspector as a panel: in 8-03 and 8-04. Steps 14 and 15 of 8-04 set Position and Rotation and show no panel yet
 - [x] The UV Editor at the left of the 3D view, with the map, the selection and the picture (`uv`), in every step in the UV Editing workspace: in 3-03, 3-04, 3-06, 3-07 and 3-08. The crate of 3-03 stays closed as in Blender and folds open only while Unwrap plays, with its sides filled from both sides
 - [x] A step can show Blender's Timeline or Graph Editor under the model (`timeline`): keyframes, selection, holds, playhead, Start and End, with a ring round what to use. In all steps of 7-01 to 7-08 but one, and the clip plays in the same strip
@@ -416,7 +416,7 @@ Lesson 5-07, project fire fighter:
 Lesson 6-01, armatures:
 
 - [ ] F2 renames the active bone in Edit Mode, and not the armature
-- [ ] In Front and Names are in the green Data tab, under Viewport Display
+- [ ] A click on the ball between two bones selects the ball, and F2 then names the bone that was made or clicked last
 - [ ] Ctrl + Tab goes from Object Mode to Pose Mode at once
 - [ ] A skeleton made by hand passes 7 of 7
 
@@ -428,7 +428,9 @@ Lesson 6-02, parenting:
 
 Lesson 6-03, weight painting:
 
-- [ ] Alt + Left Click selects a bone in Weight Paint
+- [ ] Alt + Left Click selects a bone in Weight Paint, and the body shows its colors
+- [ ] Weight Paint opens with the group of points that was the active one, so the left boot is blue until Foot.L is clicked
+- [ ] R and Alt + R turn the selected bone in Weight Paint
 - [ ] Painting with Auto Normalize and the X beside the butterfly makes both boots red, and takes weight from the lower legs
 - [ ] Limit Total and Normalize All use All Groups for their Subset at once
 - [ ] A face painted by hand passes 5 of 5
@@ -452,15 +454,18 @@ Lesson 6-05, Inverse Kinematics:
 Lesson 6-06, Rigify:
 
 - [ ] Rigify is in the list under Edit > Preferences > Add-ons
-- [ ] Generate Rig is in the panel Rigify of the green Data tab
+- [ ] In Edit Mode, the Item tab has the fields Head and Tail of the active bone, and a number typed there moves the other side too when X is on
+- [ ] A file with a Rigify rig opens with a question that has Allow Execution, and after that Rig Layers is back
 - [ ] Rig Layers is in the Item tab, with the buttons (FK) and (Tweak)
 - [ ] With the X beside the butterfly on, the right bones of the meta-rig follow the left ones
-- [ ] The rig looks like the picture of step 7 with (FK) and (Tweak) off
+- [ ] The rig looks like the picture of step 24 with (FK) and (Tweak) off
 - [ ] A pose made by hand passes 7 of 7
 
 Lesson 6-07, a rigged fire fighter:
 
-- [ ] A click on Lower Leg.L, then A and Symmetrize, gives the right leg its rules
+- [ ] Shift + N in Edit Mode of an armature opens a menu with Global +Y Axis
+- [ ] Tab from Pose Mode goes to Edit Mode, and Ctrl + Tab there opens a ring that has Object Mode in it
+- [ ] A number typed under Head moves the first ball of a new leg, and the next E starts at the ball that was clicked
 - [ ] The starter file in a file that has a Fighter adds Fighter.001
 - [ ] A fighter of your own from lesson 5-07 passes 23 of 23
 

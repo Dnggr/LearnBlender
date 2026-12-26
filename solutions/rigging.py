@@ -477,16 +477,19 @@ def symmetrize_all(rig):
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def complete(bones=LEFT_AND_MIDDLE, handles=True, both=True, bound=True, stiff=True, clean=True, look=True, armed=True, moves=(), turns=(), plan=fighter.FIGHTER):
-    """The fighter of lesson 6-07 after a number of steps, or its finished rig. Everything is built in the order of that lesson."""
+def complete(bones=LEFT_AND_MIDDLE, handles=True, both=True, bound=True, stiff=True, clean=True, look=True, armed=True, moves=(), turns=(), plan=fighter.FIGHTER, ends=None, held=None):
+    """The fighter of lesson 6-07 after a number of steps, or its finished rig. Everything is built in the order of that lesson.
+
+    `ends` and `held` are the places of the bones and of the weapons, if they are not those of the plan.
+    """
     body = add_body(plan)
-    held = in_hand(plan)
+    held = held or in_hand(plan)
     things = [add_sword(), add_shield()]
     for thing in things:
         thing.matrix_world = (held if armed else LYING)[thing.name]
     if not bones:
         return None
-    ends = skeleton(plan)
+    ends = ends or skeleton(plan)
     rig = add_rig({name: ends[name] for name in bones})
     if handles:
         add_leg_controls(rig)

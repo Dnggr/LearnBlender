@@ -333,6 +333,8 @@ def assert_panel(step: dict, what: str = "it") -> int:
         return 0
     if said["tab"] not in TABS:
         common.fail(f"{what} shows the tab {said['tab']}. Blender has {', '.join(TABS)}")
+    if said["tab"] == "Data" and said["kind"] != bpy.context.object.type.lower():
+        common.fail(f"{what} shows the Data tab of a {said['kind']}, and in Blender the active object is a {bpy.context.object.type.lower()}")
     rows = [{key: value for key, value in row.items() if key != "point"} for row in said["rows"]]
     found = rows_of(said["tab"], [row["header"] for row in rows if "header" in row and not row.get("closed")])
     for row in said["rows"]:

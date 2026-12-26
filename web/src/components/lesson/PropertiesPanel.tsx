@@ -1,14 +1,18 @@
 import type { PanelPicture, PanelRow } from "@/lib/lessons";
 
 /** The picture on a tab, on a square of 16. */
-const TABS: Record<PanelPicture["tab"], React.ReactNode> = {
+const TABS: Record<Exclude<PanelPicture["tab"], "Data">, React.ReactNode> = {
   Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
   Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
   "Bone Constraints": <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2zM4.4 4.4l7.2 7.2M3.2 5.6l7.2 7.2M4.4 4.4L3.2 5.6M11.6 11.6l-1.2 1.2" />,
-  // Data has another picture for each kind of object. Only a camera is shown so far.
-  Data: <path d="M2.5 7h7.5v5.5H2.5zM10 9l3.5-2v5.5L10 10.8M4.3 7a1.7 1.7 0 1 1 .1 0M8 7a1.4 1.4 0 1 1 .1 0" />,
   Output: <path d="M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7z" />,
   Inspector: <path d="M8 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2zM8 7.4v3.4M8 5v.4" />,
+};
+/** The Data tab has another picture for each kind of object. */
+const DATA: Record<NonNullable<PanelPicture["kind"]>, React.ReactNode> = {
+  camera: <path d="M2.5 7h7.5v5.5H2.5zM10 9l3.5-2v5.5L10 10.8M4.3 7a1.7 1.7 0 1 1 .1 0M8 7a1.4 1.4 0 1 1 .1 0" />,
+  light: <path d="M8 2.2a4 4 0 0 1 2.2 7.3v1.7H5.8V9.5A4 4 0 0 1 8 2.2zM6.3 13.6h3.4" />,
+  armature: <path d="M8 4.6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM3 6h10M8 6v4M8 10l-2.6 4.4M8 10l2.6 4.4" />,
 };
 const OBJECT = <path d="M3 3h10v10H3z" />;
 const DOWN = <path d="M4.5 6.5L8 10l3.5-3.5" />;
@@ -135,7 +139,7 @@ export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
       <figcaption className="flex items-center gap-2 bg-head px-3 py-1 text-muted">
         {!unity && "Properties"}
         <span className={`flex items-center gap-1.5 px-1 text-fg ${ring(panel.point === true)}`}>
-          <Mark>{TABS[panel.tab]}</Mark>
+          <Mark>{panel.tab === "Data" ? DATA[panel.kind!] : TABS[panel.tab]}</Mark>
           {panel.tab}
         </span>
         {panel.of && <span className="truncate">{panel.of}</span>}

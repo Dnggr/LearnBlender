@@ -37008,6 +37008,7 @@
         },
         "panel": {
           "tab": "Data",
+          "kind": "camera",
           "rows": [
             {
               "header": "Lens"
@@ -37047,6 +37048,7 @@
         },
         "panel": {
           "tab": "Data",
+          "kind": "camera",
           "rows": [
             {
               "header": "Lens"
@@ -37126,6 +37128,7 @@
         },
         "panel": {
           "tab": "Data",
+          "kind": "camera",
           "rows": [
             {
               "header": "Viewport Display"
@@ -37164,6 +37167,7 @@
         },
         "panel": {
           "tab": "Data",
+          "kind": "camera",
           "rows": [
             {
               "header": "Depth of Field",
@@ -37197,6 +37201,7 @@
         },
         "panel": {
           "tab": "Data",
+          "kind": "camera",
           "rows": [
             {
               "header": "Depth of Field",
@@ -42386,9 +42391,21 @@
       },
       {
         "id": "s2",
-        "text": "Press Shift + C, so that the 3D cursor is in the middle. Then press Shift + A and choose Armature, then Single Bone. Press F2 and name it Rig. The bone is hard to see inside the body. In the Properties editor, click the green tab Data with the small figure. Open Viewport Display and tick In Front and Names.",
+        "text": "Move the mouse over the 3D viewport and press Shift + C. The 3D cursor goes to the middle of the world. A new object always appears at the 3D cursor.",
+        "key": "Shift + C",
+        "menu": "View > Align View > Center Cursor and Frame All",
+        "model": "body",
+        "mode": "object",
+        "select": [
+          "fighter"
+        ],
+        "active": "fighter"
+      },
+      {
+        "id": "s3",
+        "text": "Press Shift + A and click Armature. If a small menu opens there, choose Single Bone. You get an armature with one bone, 1 m high. It stands inside the body, so you see little of it.",
         "key": "Shift + A",
-        "menu": "Add > Armature > Single Bone",
+        "menu": "Add > Armature",
         "model": "one",
         "mode": "object",
         "select": [
@@ -42397,118 +42414,322 @@
         "active": "rig"
       },
       {
-        "id": "s3",
-        "text": "Press Tab for Edit Mode and Numpad 1 for the front. A bone has a ball at each end: the thick end is the root, the thin end is the tip. Click the lower ball. Press G, then Z, 0.95. Click the upper ball. Press G, then Z, 0.08. Press Enter after each number. Press F2 and name the bone Hips. Everything else will hang on it.",
-        "key": "G, Z",
-        "menu": "Armature > Transform > Move",
-        "model": "hips",
-        "mode": "edit",
-        "select": [
-          "hips",
-          "hips_tip",
-          "hips_root"
-        ],
-        "view": "front",
-        "closeup": [
-          "shirt"
-        ]
-      },
-      {
         "id": "s4",
-        "text": "Click the upper ball of Hips. Press E, then Z, 0.16. A new bone grows out of the tip. Go on in the same way: E, Z, 0.2, then E, Z, 0.1, then E, Z, 0.21. Press Enter after each number. Click each new bone, press F2 and give it its name, from below: Spine, Chest, Neck and Head.",
-        "key": "E, Z",
-        "menu": "Armature > Extrude",
-        "model": "spine",
-        "mode": "edit",
+        "text": "Press F2, type Rig and press Enter. That is the name of the whole skeleton.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "one",
+        "mode": "object",
         "select": [
-          "spine",
-          "spine_tip",
-          "chest",
-          "chest_tip",
-          "neck",
-          "neck_tip",
-          "head",
-          "head_tip"
+          "rig"
         ],
-        "view": "front"
+        "active": "rig"
       },
       {
         "id": "s5",
-        "text": "Now the arm. Click the upper ball of Chest. Press E, move the mouse into the shoulder and click. Press E again and go to the elbow, then to the wrist, then to the end of the glove. A bone bends the body only at its balls, so each ball must be in the middle of a joint.",
-        "key": "E",
-        "menu": "Armature > Extrude",
-        "model": "arm",
-        "mode": "edit",
+        "text": "The bone is hard to see inside the body. In the Properties editor, click the green tab Data with the small figure. Open Viewport Display and tick In Front and Names. Now the bone shows through the body, with its name.",
+        "model": "one",
+        "mode": "object",
         "select": [
-          "shoulder_l",
-          "shoulder_l_tip",
-          "upper_arm_l",
-          "upper_arm_l_tip",
-          "lower_arm_l",
-          "lower_arm_l_tip",
-          "hand_l",
-          "hand_l_tip"
+          "rig"
         ],
-        "view": "front"
+        "active": "rig",
+        "panel": {
+          "tab": "Data",
+          "kind": "armature",
+          "point": true,
+          "rows": [
+            {
+              "header": "Viewport Display"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Show",
+              "tick": true,
+              "name": "Names",
+              "point": true
+            },
+            {
+              "tick": true,
+              "name": "Shapes"
+            },
+            {
+              "tick": true,
+              "name": "Bone Colors"
+            },
+            {
+              "tick": true,
+              "name": "In Front",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s6",
-        "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, then Z, -0.38 and press Enter. Click the middle of the new bone, so that all of it is selected. Press G and move it into the leg, with its tip in the knee. Then click its tip and press E to the ankle. Press Numpad 3 for the side view and press E once more, forward to the toes.",
-        "key": "E, Z",
-        "menu": "Armature > Extrude",
-        "model": "leg",
+        "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport. A bone has a ball at each end: the thick end is the root, the thin end is the tip.",
+        "key": "Tab, Numpad 1",
+        "menu": "View > Viewpoint > Front",
+        "model": "one",
         "mode": "edit",
         "select": [
-          "upper_leg_l",
-          "upper_leg_l_tip",
-          "lower_leg_l",
-          "lower_leg_l_tip",
-          "foot_l",
-          "foot_l_tip",
-          "upper_leg_l_root"
+          "hips_tip"
         ],
         "view": "front"
       },
       {
         "id": "s7",
-        "text": "A knee bends forward and an elbow bends back. Show the bones that way now, because lesson 6-05 needs it. In the side view, click the ball in the knee. Press G, then Y, -0.02. Click the ball in the elbow. Press G, then Y, 0.02. Press Enter after each number.",
+        "text": "The first bone belongs in the hips. Click its lower ball. Press G, then Z, type 0.95 and press Enter. The root goes up, and the tip stays where it is.",
+        "key": "G, Z",
+        "menu": "Armature > Transform > Move",
+        "model": "root",
+        "mode": "edit",
+        "select": [
+          "hips_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Click the upper ball. Press G, then Z, type 0.08 and press Enter. Now the bone fills the hips.",
+        "key": "G, Z",
+        "menu": "Armature > Transform > Move",
+        "model": "hips",
+        "mode": "edit",
+        "select": [
+          "hips_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Press F2, type Hips and press Enter. In Edit Mode, F2 names the bone and not the whole armature. Everything else will hang on this bone.",
+        "key": "F2",
+        "menu": "Edit > Rename Active Item",
+        "model": "hips",
+        "mode": "edit",
+        "select": [
+          "hips_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "The upper ball of Hips is still orange. Press E, then Z, type 0.16 and press Enter. A new bone grows out of the tip. Press F2, type Spine and press Enter.",
+        "key": "E, Z",
+        "menu": "Armature > Extrude",
+        "model": "waist",
+        "mode": "edit",
+        "select": [
+          "spine_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "Go on in the same way. Press E, then Z, type 0.2 and press Enter. Press F2 and name this bone Chest.",
+        "key": "E, Z",
+        "menu": "Armature > Extrude",
+        "model": "ribs",
+        "mode": "edit",
+        "select": [
+          "chest_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Two more bones. Press E, then Z, type 0.1 and press Enter. Name this one Neck. Press E, then Z, type 0.21 and press Enter. Name this one Head.",
+        "key": "E, Z",
+        "menu": "Armature > Extrude",
+        "model": "spine",
+        "mode": "edit",
+        "select": [
+          "head_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Now the arm on the right side of the picture. Click the upper ball of Chest. Press E, move the mouse into the shoulder and click. Press F2 and name the bone Shoulder.L. The L means left: it is the left side of the fighter, not yours. The fighter looks at you.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "shoulder",
+        "mode": "edit",
+        "select": [
+          "shoulder_l_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "A bone bends the body only at its balls, so each ball must be in the middle of a joint. Press N and open the Item tab. Under Tail you see the place of the tip. Type 0.22 at X, 0 at Y and 1.42 at Z.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "shoulder",
+        "mode": "edit",
+        "select": [
+          "shoulder_l_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Press E, move the mouse to the elbow and click. Press F2 and name the bone Upper Arm.L. Under Tail, type 0.44, 0 and 1.24.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "upper",
+        "mode": "edit",
+        "select": [
+          "upper_arm_l_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Press E, move the mouse to the wrist and click. Press F2 and name the bone Lower Arm.L. Under Tail, type 0.61, 0 and 1.1.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "fore",
+        "mode": "edit",
+        "select": [
+          "lower_arm_l_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Press E, move the mouse to the end of the glove and click. Press F2 and name the bone Hand.L. Under Tail, type 0.75, 0 and 0.98.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "arm",
+        "mode": "edit",
+        "select": [
+          "hand_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s18",
+        "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, then Z, type -0.38 and press Enter. Press F2 and name the bone Upper Leg.L.",
+        "key": "E, Z",
+        "menu": "Armature > Extrude",
+        "model": "thigh",
+        "mode": "edit",
+        "select": [
+          "upper_leg_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s19",
+        "text": "This bone hangs between the legs. Click its middle, so that all of it is selected. Press G, then X, type 0.09 and press Enter. Press G, then Z, type -0.05 and press Enter. Now its tip is in the knee.",
+        "key": "G, X",
+        "menu": "Armature > Transform > Move",
+        "model": "upper_leg",
+        "mode": "edit",
+        "select": [
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s20",
+        "text": "Click the lower ball of Upper Leg.L. Press E, then Z, type -0.4 and press Enter. Press F2 and name the new bone Lower Leg.L. It ends at the ankle.",
+        "key": "E, Z",
+        "menu": "Armature > Extrude",
+        "model": "shin",
+        "mode": "edit",
+        "select": [
+          "lower_leg_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s21",
+        "text": "Press Numpad 3 to look from the side. No numpad? Choose View > Viewpoint > Right. Press E, move the mouse to the left, to the toes, and click. Press F2 and name the bone Foot.L. Under Tail, type 0.11, -0.17 and 0.03.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "leg",
+        "mode": "edit",
+        "select": [
+          "foot_l_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s22",
+        "text": "A knee bends to the front, and an elbow bends to the back. Show the bones that way now, because lesson 6-05 needs it. Click the ball in the knee. Press G, then Y, type -0.02 and press Enter. The knee is 2 cm further to the front now.",
+        "key": "G, Y",
+        "menu": "Armature > Transform > Move",
+        "model": "knee",
+        "mode": "edit",
+        "select": [
+          "upper_leg_l_tip"
+        ],
+        "view": "right"
+      },
+      {
+        "id": "s23",
+        "text": "From the side, a ball of the back lies exactly over the elbow. So press Numpad 1 and click the ball in the elbow from the front. Press G, then Y, type 0.02 and press Enter. It goes to the back, so from here you see almost no change.",
         "key": "G, Y",
         "menu": "Armature > Transform > Move",
         "model": "bent",
         "mode": "edit",
         "select": [
-          "upper_leg_l_tip",
           "upper_arm_l_tip"
-        ],
-        "view": "right"
-      },
-      {
-        "id": "s8",
-        "text": "Names tell Blender what is left and right. Click each bone, press F2 and type its name. The arm: Shoulder.L, Upper Arm.L, Lower Arm.L and Hand.L. The leg: Upper Leg.L, Lower Leg.L and Foot.L. This is the left side of the fighter, not yours. The fighter looks at you.",
-        "key": "F2",
-        "menu": "Edit > Rename Active Object",
-        "model": "bent",
-        "mode": "edit",
-        "select": [
-          "shoulder_l",
-          "shoulder_l_tip",
-          "upper_arm_l",
-          "upper_arm_l_tip",
-          "lower_arm_l",
-          "lower_arm_l_tip",
-          "hand_l",
-          "hand_l_tip",
-          "upper_leg_l",
-          "upper_leg_l_tip",
-          "lower_leg_l",
-          "lower_leg_l_tip",
-          "foot_l",
-          "foot_l_tip"
         ],
         "view": "front"
       },
       {
-        "id": "s9",
+        "id": "s24",
         "text": "The leg does not hang on anything yet. Click Upper Leg.L. Hold Shift and click Hips, so that Hips is the last one. Press Ctrl + P and choose Keep Offset. A dashed line shows the connection. Now Hips is the parent: where it goes, the leg goes too.",
         "key": "Ctrl + P",
         "menu": "Armature > Parent > Make",
@@ -42516,18 +42737,58 @@
         "mode": "edit",
         "select": [
           "upper_leg_l",
+          "upper_leg_l_root",
           "upper_leg_l_tip",
           "hips",
+          "hips_root",
           "hips_tip"
         ],
         "view": "front"
       },
       {
-        "id": "s10",
+        "id": "s25",
         "text": "The other side is free. Press A to select all bones. Open the Armature menu and choose Symmetrize. Blender makes a mirror image of each bone with .L and gives it the end .R. Bones in the middle stay alone. Now there are 19 bones.",
         "menu": "Armature > Symmetrize",
         "model": "rest",
         "mode": "edit",
+        "select": [
+          "shoulder_r",
+          "shoulder_r_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "hand_r",
+          "hand_r_tip",
+          "upper_leg_r",
+          "upper_leg_r_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "foot_r",
+          "foot_r_tip",
+          "upper_leg_r_root",
+          "chest_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s26",
+        "text": "The skeleton is ready. Now test it. Press Tab for Object Mode.",
+        "key": "Tab",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "view": "front"
+      },
+      {
+        "id": "s27",
+        "text": "Press Ctrl + Tab for Pose Mode. Here you turn bones and don't change the skeleton. A selected bone is blue in this mode.",
+        "key": "Ctrl + Tab",
+        "model": "rest",
+        "mode": "pose",
         "select": [
           "shoulder_r",
           "shoulder_r_tip",
@@ -42548,11 +42809,24 @@
         "view": "front"
       },
       {
-        "id": "s11",
-        "text": "Test it. Press Tab, then Ctrl + Tab for Pose Mode. A selected bone is blue here. Click Upper Arm.L, press R and move the mouse. All bones behind it come along. That is what a parent does. Press Alt + R to turn it back. The body stays where it is, because nothing connects it yet. You do that in the next lesson.",
-        "key": "Ctrl + Tab, R",
+        "id": "s28",
+        "text": "Click Upper Arm.L. Press R, move the mouse up and click. All bones behind it come along. That is what a parent does. The body stays where it is, because nothing connects it to the bones yet. You do that in the next lesson.",
+        "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "posed",
+        "mode": "pose",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s29",
+        "text": "Press Alt + R to turn the bone back. This is the rest pose again, and your skeleton is done.",
+        "key": "Alt + R",
+        "menu": "Pose > Clear Transform > Rotation",
+        "model": "rest",
         "mode": "pose",
         "select": [
           "upper_arm_l",
@@ -42573,10 +42847,20 @@
         "models": [
           "body",
           "one",
+          "root",
           "hips",
+          "waist",
+          "ribs",
           "spine",
+          "shoulder",
+          "upper",
+          "fore",
           "arm",
+          "thigh",
+          "upper_leg",
+          "shin",
           "leg",
+          "knee",
           "bent",
           "rest",
           "posed"
@@ -42597,9 +42881,18 @@
         ],
         "models": [
           "hips",
+          "waist",
+          "ribs",
           "spine",
+          "shoulder",
+          "upper",
+          "fore",
           "arm",
+          "thigh",
+          "upper_leg",
+          "shin",
           "leg",
+          "knee",
           "bent",
           "rest",
           "posed"
@@ -42622,7 +42915,20 @@
             "view": "front"
           },
           {
-            "text": "Move its lower and its upper ball into the hips.",
+            "text": "Move its lower ball up, into the hips.",
+            "keys": [
+              "G",
+              "Z"
+            ],
+            "model": "root",
+            "mode": "edit",
+            "select": [
+              "hips_root"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Move its upper ball up too.",
             "keys": [
               "G",
               "Z"
@@ -42630,9 +42936,7 @@
             "model": "hips",
             "mode": "edit",
             "select": [
-              "hips",
-              "hips_tip",
-              "hips_root"
+              "hips_tip"
             ],
             "view": "front",
             "main": true
@@ -42640,7 +42944,7 @@
         ],
         "how": "Hips has no parent. When you move it, the whole fighter moves. It is the one bone that a walk or a jump moves up and down.",
         "key": "G, Z",
-        "step": "s3"
+        "step": "s8"
       },
       {
         "id": "spine",
@@ -42652,8 +42956,15 @@
         ],
         "models": [
           "spine",
+          "shoulder",
+          "upper",
+          "fore",
           "arm",
+          "thigh",
+          "upper_leg",
+          "shin",
           "leg",
+          "knee",
           "bent",
           "rest",
           "posed"
@@ -42674,13 +42985,6 @@
             "model": "spine",
             "mode": "edit",
             "select": [
-              "spine",
-              "spine_tip",
-              "chest",
-              "chest_tip",
-              "neck",
-              "neck_tip",
-              "head",
               "head_tip"
             ],
             "view": "front",
@@ -42689,7 +42993,7 @@
         ],
         "how": "Two bones are enough for the back of a game character. Each bone hangs on the one below, so a bent back takes the head with it.",
         "key": "E, Z",
-        "step": "s4"
+        "step": "s12"
       },
       {
         "id": "arm",
@@ -42716,13 +43020,6 @@
             "model": "arm",
             "mode": "edit",
             "select": [
-              "shoulder_l",
-              "shoulder_l_tip",
-              "upper_arm_l",
-              "upper_arm_l_tip",
-              "lower_arm_l",
-              "lower_arm_l_tip",
-              "hand_l",
               "hand_l_tip"
             ],
             "view": "front"
@@ -42743,8 +43040,8 @@
           }
         ],
         "how": "The ball is in the middle of the three rings of the elbow. If it is next to them, the arm bends in a wrong place.",
-        "key": "E",
-        "step": "s5"
+        "key": "G, Y",
+        "step": "s23"
       },
       {
         "id": "leg",
@@ -42764,24 +43061,45 @@
         ],
         "make": [
           {
-            "text": "Extrude the lower ball of the hips and move the new bone to the side.",
+            "text": "Extrude the lower ball of the hips, straight down.",
             "keys": [
               "E",
               "Z"
             ],
-            "model": "leg",
+            "model": "thigh",
+            "mode": "edit",
+            "select": [
+              "upper_leg_l_tip"
+            ],
+            "view": "front"
+          },
+          {
+            "text": "Move the new bone to the side, into the leg.",
+            "keys": [
+              "G",
+              "X"
+            ],
+            "model": "upper_leg",
             "mode": "edit",
             "select": [
               "upper_leg_l",
-              "upper_leg_l_tip",
-              "lower_leg_l",
-              "lower_leg_l_tip",
-              "foot_l",
-              "foot_l_tip",
-              "upper_leg_l_root"
+              "upper_leg_l_root",
+              "upper_leg_l_tip"
             ],
             "view": "front",
             "main": true
+          },
+          {
+            "text": "Extrude the lower leg and the foot, and bend the knee a little.",
+            "keys": [
+              "E"
+            ],
+            "model": "bent",
+            "mode": "edit",
+            "select": [
+              "upper_leg_l_tip"
+            ],
+            "view": "front"
           },
           {
             "text": "Make Hips its parent and keep the gap.",
@@ -42793,8 +43111,10 @@
             "mode": "edit",
             "select": [
               "upper_leg_l",
+              "upper_leg_l_root",
               "upper_leg_l_tip",
               "hips",
+              "hips_root",
               "hips_tip"
             ],
             "view": "front"
@@ -42802,7 +43122,7 @@
         ],
         "how": "This bone does not touch its parent. That is fine: Keep Offset connects them over the gap, as a thigh sits beside the hips.",
         "key": "Ctrl + P",
-        "step": "s9"
+        "step": "s24"
       },
       {
         "id": "other",
@@ -42847,7 +43167,7 @@
           }
         ],
         "how": "Symmetrize works with names. Without .L a bone gets no copy. Later you can also paste a pose from one side to the other because of these names.",
-        "step": "s10"
+        "step": "s25"
       }
     ],
     "mistakes": [
@@ -42914,7 +43234,7 @@
           "Lower Leg.R",
           "Foot.R"
         ],
-        "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 4 and 8. If the right side is missing, press A and choose Symmetrize in the Armature menu."
+        "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 9 to 21. If the right side is missing, press A and choose Symmetrize in the Armature menu."
       },
       {
         "rule": "bone_parents",
@@ -43002,7 +43322,7 @@
     "hints": [
       "The new bone grows out of the skeleton in the same way as Neck and Head did.",
       "In Edit Mode, click the ball at the tip of Head and press E. Look from the side, because the flame leans back. A bone that you extrude from a tip hangs on that bone at once.",
-      "Press Numpad 3. Click the upper ball of Head, press E, move the mouse up and a little to the back, to the end of the flame, and click. Press F2, type Flame and press Enter."
+      "Press Numpad 3. Click the upper ball of Head, press E, move the mouse up and a little to the back, to the end of the flame, and click. Press F2, type Flame and press Enter. You can also type the place of its tip in the Item tab, under Tail: 0, 0.09 and 1.93."
     ],
     "cards": [
       {
@@ -43046,7 +43366,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01. A sword and a shield lie on the ground beside it.",
+        "text": "The skeleton is ready, but the body does not know it yet. In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab. You get the fighter with the 20 bones of lesson 6-01, and each bone shows its name. A sword and a shield lie on the ground beside it.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -43084,7 +43404,7 @@
       },
       {
         "id": "s4",
-        "text": "Look at what you got. Click only the body. In the Properties editor, open the tab with the blue wrench: there is a modifier named Armature, and its Object is Rig. Open the green Data tab: under Vertex Groups there is one group for each bone. The weights are in there.",
+        "text": "Look at what you got. Click only the body. In the Properties editor, open the tab with the blue wrench. There is a modifier named Armature, and its Object is Rig. This modifier bends the body.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -43094,8 +43414,40 @@
       },
       {
         "id": "s5",
-        "text": "Now the best moment. Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 1. Click Upper Arm.L, press R, move the mouse up and click. Then click Lower Arm.L and turn it too. The body follows, and the elbow bends.",
-        "key": "Ctrl + Tab, R",
+        "text": "Now open the green Data tab. Under Vertex Groups there is one group for each bone, with the same name. The weights are in there. You will paint them in lesson 6-03.",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "fighter"
+        ],
+        "active": "fighter"
+      },
+      {
+        "id": "s6",
+        "text": "Now the best moment. Click a bone. Press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front at the top of the viewport.",
+        "key": "Ctrl + Tab, Numpad 1",
+        "model": "rest",
+        "mode": "pose",
+        "select": [],
+        "view": "front"
+      },
+      {
+        "id": "s7",
+        "text": "Click Upper Arm.L. It is on the right side of the picture. Press R, move the mouse up and click. The body follows, and the lower arm comes along.",
+        "key": "R",
+        "menu": "Pose > Transform > Rotate",
+        "model": "raised",
+        "mode": "pose",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "Click Lower Arm.L. Press R, move the mouse up and click. The elbow bends, and the skin stays in one piece.",
+        "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "wave",
         "mode": "pose",
@@ -43106,8 +43458,21 @@
         "view": "front"
       },
       {
-        "id": "s6",
-        "text": "In the front view, R turns a bone to the left and right. A knee must bend forward, so you need another axis. Click Upper Leg.R. Press R, then X, -60 and Enter. Click Lower Leg.R. Press R, then X, 75 and Enter. Turn the view to look at the knee.",
+        "id": "s9",
+        "text": "In the front view, R turns a bone to the left and right. A knee must bend to the front, so you need another axis. Drag with the middle mouse button until you see the fighter from the side a little. Click Upper Leg.R. Press R, then X, type -60 and press Enter.",
+        "key": "R, X",
+        "menu": "Pose > Transform > Rotate",
+        "model": "thigh",
+        "mode": "pose",
+        "select": [
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Click Lower Leg.R. Press R, then X, type 75 and press Enter. The knee bends, and the foot is under the body again.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "knee",
@@ -43118,7 +43483,7 @@
         ]
       },
       {
-        "id": "s7",
+        "id": "s11",
         "text": "Undo a pose without fear: the bones know their rest pose. Press A to select all bones. Press Alt + R, and every turn is gone. If you moved a bone with G, press Alt + G too. Remember these two keys, because you need them all the time.",
         "key": "A, Alt + R",
         "menu": "Pose > Clear Transform > Rotation",
@@ -43171,8 +43536,19 @@
         ]
       },
       {
-        "id": "s8",
-        "text": "A sword must not bend, so it needs no weights. It hangs on one single bone. Press Ctrl + Tab for Object Mode. Click the sword and press G, then Z, 1 and Enter. The right glove holds its grip now. When you make your own weapon, put its origin in the grip.",
+        "id": "s12",
+        "text": "A sword must not bend, so it needs no weights. It hangs on one single bone. First it has to be in the hand. Press Ctrl + Tab to go back to Object Mode.",
+        "key": "Ctrl + Tab",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s13",
+        "text": "Click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now. When you make your own weapon, put its origin in the grip.",
         "key": "G, Z",
         "menu": "Object > Transform > Move",
         "model": "armed",
@@ -43183,8 +43559,60 @@
         "active": "sword"
       },
       {
-        "id": "s9",
-        "text": "With the sword selected, hold Shift and click a bone. Press Ctrl + Tab for Pose Mode. Click Hand.R, so that this bone is blue. Press Ctrl + P and choose Bone. The sword does not move now, and that is right.",
+        "id": "s14",
+        "text": "The sword is still selected. Hold Shift and click a bone, so that both are selected. Press Ctrl + Tab for Pose Mode.",
+        "key": "Ctrl + Tab",
+        "model": "armed",
+        "mode": "pose",
+        "select": [
+          "chest",
+          "chest_tip",
+          "flame",
+          "flame_tip",
+          "foot_l",
+          "foot_l_tip",
+          "foot_r",
+          "foot_r_tip",
+          "hand_l",
+          "hand_l_tip",
+          "hand_r",
+          "hand_r_tip",
+          "head",
+          "head_tip",
+          "hips",
+          "hips_root",
+          "hips_tip",
+          "lower_arm_l",
+          "lower_arm_l_tip",
+          "lower_arm_r",
+          "lower_arm_r_tip",
+          "lower_leg_l",
+          "lower_leg_l_tip",
+          "lower_leg_r",
+          "lower_leg_r_tip",
+          "neck",
+          "neck_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "spine",
+          "spine_tip",
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "upper_leg_r",
+          "upper_leg_r_root",
+          "upper_leg_r_tip"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Click Hand.R, so that only this bone is blue. Press Ctrl + P and choose Bone. The sword does not move now, and that is right.",
         "key": "Ctrl + P",
         "menu": "Pose > Parent > Bone",
         "model": "armed",
@@ -43195,18 +43623,42 @@
         ]
       },
       {
-        "id": "s10",
-        "text": "Test it. Press Numpad 1. Click Upper Arm.R, press R and swing it. Do the same with Lower Arm.R. The sword goes with the hand and stays stiff. From now on, move the fighter only by its bones. In Object Mode, click a bone and press G: body and sword come along.",
+        "id": "s16",
+        "text": "Test it. Press Numpad 1. Click Upper Arm.R on the left side of the picture. Press R, move the mouse up and click. The sword goes with the hand and stays stiff.",
+        "key": "R",
+        "menu": "Pose > Transform > Rotate",
+        "model": "swing",
+        "mode": "pose",
+        "select": [
+          "upper_arm_r",
+          "upper_arm_r_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s17",
+        "text": "Click Lower Arm.R. Press R, move the mouse up and click. Each bone between the chest and the hand moves the sword.",
         "key": "R",
         "menu": "Pose > Transform > Rotate",
         "model": "strike",
         "mode": "pose",
         "select": [
           "lower_arm_r",
-          "lower_arm_r_tip",
-          "upper_arm_r",
-          "upper_arm_r_tip"
+          "lower_arm_r_tip"
         ],
+        "view": "front"
+      },
+      {
+        "id": "s18",
+        "text": "From now on, move the fighter only by its bones. Press Ctrl + Tab for Object Mode, click a bone and press G: body and sword come along. Press Esc, and they go back.",
+        "key": "G",
+        "menu": "Object > Transform > Move",
+        "model": "strike",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
         "view": "front"
       }
     ],
@@ -43221,9 +43673,12 @@
         ],
         "models": [
           "rest",
+          "raised",
           "wave",
+          "thigh",
           "knee",
           "armed",
+          "swing",
           "strike"
         ],
         "faces": [
@@ -43271,8 +43726,6 @@
             "model": "wave",
             "mode": "pose",
             "select": [
-              "upper_arm_l",
-              "upper_arm_l_tip",
               "lower_arm_l",
               "lower_arm_l_tip"
             ],
@@ -43295,6 +43748,7 @@
         "models": [
           "rest",
           "armed",
+          "swing",
           "strike"
         ],
         "faces": [
@@ -43306,19 +43760,17 @@
             "keys": [
               "R"
             ],
-            "model": "wave",
+            "model": "raised",
             "mode": "pose",
             "select": [
               "upper_arm_l",
-              "upper_arm_l_tip",
-              "lower_arm_l",
-              "lower_arm_l_tip"
+              "upper_arm_l_tip"
             ],
             "view": "front",
             "main": true
           },
           {
-            "text": "Clear all turns.",
+            "text": "Clear the turn.",
             "keys": [
               "Alt",
               "R"
@@ -43327,16 +43779,14 @@
             "mode": "pose",
             "select": [
               "upper_arm_l",
-              "upper_arm_l_tip",
-              "lower_arm_l",
-              "lower_arm_l_tip"
+              "upper_arm_l_tip"
             ],
             "view": "front"
           }
         ],
         "how": "Pose from the body outward: first the upper arm, then the lower arm, then the hand. If you start with the hand, each later turn moves it away again.",
         "key": "R",
-        "step": "s5"
+        "step": "s7"
       },
       {
         "id": "leg",
@@ -43355,7 +43805,22 @@
         ],
         "make": [
           {
-            "text": "Turn the upper leg forward.",
+            "text": "Turn the upper leg to the front.",
+            "keys": [
+              "R",
+              "X"
+            ],
+            "model": "thigh",
+            "mode": "pose",
+            "select": [
+              "upper_leg_r",
+              "upper_leg_r_root",
+              "upper_leg_r_tip"
+            ],
+            "view": "above"
+          },
+          {
+            "text": "Turn the lower leg back.",
             "keys": [
               "R",
               "X"
@@ -43363,8 +43828,6 @@
             "model": "knee",
             "mode": "pose",
             "select": [
-              "upper_leg_r",
-              "upper_leg_r_tip",
               "lower_leg_r",
               "lower_leg_r_tip"
             ],
@@ -43374,7 +43837,7 @@
         ],
         "how": "After R, press X, Y or Z to turn around that axis of the world. Press the same key twice, and it is the axis of the bone itself.",
         "key": "R, X",
-        "step": "s6"
+        "step": "s10"
       },
       {
         "id": "sword",
@@ -43427,8 +43890,6 @@
             "model": "strike",
             "mode": "pose",
             "select": [
-              "upper_arm_r",
-              "upper_arm_r_tip",
               "lower_arm_r",
               "lower_arm_r_tip"
             ],
@@ -43437,7 +43898,7 @@
         ],
         "how": "What is hard hangs on one bone: weapons, helmets, armor. What bends gets weights. In a game engine you can then take the sword away and give the hand another one.",
         "key": "Ctrl + P",
-        "step": "s9"
+        "step": "s15"
       }
     ],
     "mistakes": [
@@ -43527,7 +43988,7 @@
     ],
     "hints": [
       "Place the shield before you hang it on the bone. The arm should be in its rest pose for that, so press A and Alt + R in Pose Mode first.",
-      "In Object Mode, click the shield. Turn it with R, then Y, 50, and move it with G until its back touches the outside of the left lower arm. Then select it, add the bones with Shift, go to Pose Mode, click Lower Arm.L and press Ctrl + P, then Bone.",
+      "In Object Mode, click the shield. Press R, then Y, 50. Press G, then X, -0.205. Press G, then Y, -0.09. Press G, then Z, 1.215. Press Enter after each number. Its back touches the outside of the left lower arm now. Then hold Shift and click a bone. Press Ctrl + Tab for Pose Mode, click Lower Arm.L, press Ctrl + P and choose Bone.",
       "For the stance in the picture, turn with R, an axis and a number: Spine Z 12, Chest Z 10, Head Z -22. Upper Arm.R Y 45, then Z 35. Lower Arm.R Y 50. Upper Arm.L Y 10, then Z -55. Lower Arm.L Z -60. Upper Leg.L X -28, Lower Leg.L X 32. Upper Leg.R X 16, Lower Leg.R X 14."
     ],
     "cards": [
@@ -43572,7 +44033,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones.",
+        "text": "Automatic weights are a guess: near bones get much, far bones get little. A near bone is not always the right one. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab. The fighter is already bound to its bones, and each bone shows its name.",
         "model": "rest",
         "mode": "object",
         "select": [
@@ -43583,7 +44044,45 @@
       },
       {
         "id": "s2",
-        "text": "Click a bone and press Ctrl + Tab for Pose Mode. Press Numpad 3 to look from the side. Click Foot.L. Press R, then X, -35 and Enter. The toe goes up, but the heel stays behind. The sole bends like rubber. A boot should be stiff.",
+        "text": "Click a bone and press Ctrl + Tab for Pose Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
+        "key": "Ctrl + Tab, Numpad 1",
+        "model": "rest",
+        "mode": "pose",
+        "select": [],
+        "view": "front"
+      },
+      {
+        "id": "s3",
+        "text": "Click Foot.L, on the right side of the picture. Do this from the front, because from the side one foot hides the other.",
+        "key": "Left Click",
+        "model": "rest",
+        "mode": "pose",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s4",
+        "text": "Press Numpad 3 to look from the right side. No numpad? Choose View > Viewpoint > Right. Turn the mouse wheel until the boot is large.",
+        "key": "Numpad 3",
+        "menu": "View > Viewpoint > Right",
+        "model": "rest",
+        "mode": "pose",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "right",
+        "closeup": [
+          "foot_l",
+          "lower_leg_l"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "Press R, then X, type -35 and press Enter. The toe goes up, but the heel stays behind. The sole bends like rubber. A boot should be stiff.",
         "key": "R, X",
         "menu": "Pose > Transform > Rotate",
         "model": "toe",
@@ -43599,12 +44098,16 @@
         ]
       },
       {
-        "id": "s3",
-        "text": "Press Alt + R to turn the foot back. Now you want to see why. Press Ctrl + Tab for Object Mode. Click a bone first. Then hold Shift and click the body. This time the body comes last. Press Ctrl + Tab and choose Weight Paint in the ring of modes.",
-        "key": "Ctrl + Tab",
-        "model": "map",
-        "mode": "weight",
-        "select": [],
+        "id": "s6",
+        "text": "Press Alt + R to turn the foot back. Now you want to see why the heel stayed behind.",
+        "key": "Alt + R",
+        "menu": "Pose > Clear Transform > Rotation",
+        "model": "rest",
+        "mode": "pose",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
         "view": "right",
         "closeup": [
           "foot_l",
@@ -43612,8 +44115,41 @@
         ]
       },
       {
-        "id": "s4",
-        "text": "Hold Alt and click Foot.L. The body shows the weights of this bone in colors. Red is 1: the point follows only this bone. Blue is 0: not at all. The toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
+        "id": "s7",
+        "text": "Press Ctrl + Tab for Object Mode. Click a bone first. Then hold Shift and click the body. This time the body comes last.",
+        "key": "Ctrl + Tab, Shift + Left Click",
+        "model": "rest",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "rig"
+        ],
+        "active": "fighter",
+        "view": "right",
+        "closeup": [
+          "foot_l",
+          "lower_leg_l"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Press Ctrl + Tab. The body is active now, so this opens a ring of modes. Choose Weight Paint. The body turns blue here.",
+        "key": "Ctrl + Tab",
+        "model": "blue",
+        "mode": "weight",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "right",
+        "closeup": [
+          "foot_l",
+          "lower_leg_l"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "The body shows the weights of one bone in colors. Hold Alt and click Foot.L to see those of this foot. Red is 1: the point follows only this bone. Blue is 0: not at all. The toe is red, but the heel is yellow and green. Its other half follows Lower Leg.L.",
         "key": "Alt + Left Click",
         "model": "map",
         "mode": "weight",
@@ -43628,8 +44164,10 @@
         ]
       },
       {
-        "id": "s5",
-        "text": "Two settings first. Press N and open the Tool tab. Under Options, turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less. Then turn on the X beside the butterfly at the top right. Now the right boot gets the same paint for Foot.R.",
+        "id": "s10",
+        "text": "Two settings first. Press N and open the Tool tab. Open Options there and turn on Auto Normalize. Then the weights of a point always add up to 1: if you give Foot.L more, Lower Leg.L gets less.",
+        "key": "N",
+        "menu": "View > Sidebar",
         "model": "map",
         "mode": "weight",
         "select": [
@@ -43643,9 +44181,39 @@
         ]
       },
       {
-        "id": "s6",
-        "text": "At the top of the viewport, set Weight to 1 and Strength to 1. Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the back and the sole. F changes the size of the brush.",
+        "id": "s11",
+        "text": "Turn on the X beside the butterfly at the top right of the viewport. Now the right boot gets the same paint for Foot.R.",
+        "model": "map",
+        "mode": "weight",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "right",
+        "closeup": [
+          "foot_l",
+          "lower_leg_l"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "At the top of the viewport, set Weight to 1 and Strength to 1. Press F, move the mouse and click to change the size of the brush. Make it about as large as the boot is high.",
         "key": "F",
+        "model": "map",
+        "mode": "weight",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "right",
+        "closeup": [
+          "foot_l",
+          "lower_leg_l"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the other side, the back and the sole.",
         "model": "red",
         "mode": "weight",
         "select": [
@@ -43659,8 +44227,8 @@
         ]
       },
       {
-        "id": "s7",
-        "text": "Test it without leaving this mode. Foot.L is still selected, so press R, then X, -35 and Enter. Now the whole boot turns as one hard piece, and the bend is at the ankle. Press Alt + R to turn it back.",
+        "id": "s14",
+        "text": "Test it without leaving this mode. Foot.L is still selected. Press Numpad 3. Press R, then X, type -35 and press Enter. Now the whole boot turns as one hard piece, and the bend is at the ankle.",
         "key": "R, X",
         "model": "stiff",
         "mode": "weight",
@@ -43675,10 +44243,26 @@
         ]
       },
       {
-        "id": "s8",
-        "text": "Not everything has to be red. Hold Alt and click Lower Leg.L. The shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round. To soften a hard border, hold Shift while you paint: that blurs.",
+        "id": "s15",
+        "text": "Press Alt + R to turn the foot back.",
+        "key": "Alt + R",
+        "model": "red",
+        "mode": "weight",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "right",
+        "closeup": [
+          "foot_l",
+          "lower_leg_l"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Not everything has to be red. Press Numpad 1. Hold Alt and click Lower Leg.L. The shin is red, and at the knee the color goes over yellow and green to blue. This soft ring is what makes a joint bend round.",
         "key": "Alt + Left Click",
-        "model": "knee",
+        "model": "shin",
         "mode": "weight",
         "select": [
           "lower_leg_l",
@@ -43687,9 +44271,21 @@
         "view": "front"
       },
       {
-        "id": "s9",
-        "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, Limit is 4. The smallest weights are gone now. Nobody sees a difference, but the game gets what it needs.",
+        "id": "s17",
+        "text": "Unity uses at most four bones for each point by default. Some points here have five or six. In the header, open Weights and choose Limit Total. In the panel at the lower left, check that Subset is All Groups and Limit is 4.",
         "menu": "Weights > Limit Total",
+        "model": "shin",
+        "mode": "weight",
+        "select": [
+          "lower_leg_l",
+          "lower_leg_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s18",
+        "text": "The smallest weights are gone now. Nobody sees a difference, but the weights of these points don't add up to 1 any more. Open Weights again and choose Normalize All. In the panel at the lower left, choose All Groups for Subset and turn off Lock Active, so that no bone keeps a wrong number.",
+        "menu": "Weights > Normalize All",
         "model": "knee",
         "mode": "weight",
         "select": [
@@ -43699,9 +44295,8 @@
         "view": "front"
       },
       {
-        "id": "s10",
-        "text": "After you remove weights, the rest does not add up to 1 any more. Choose Weights > Normalize All. In the panel at the lower left, turn off Lock Active, so that no bone keeps a wrong number. Do these two at the end, each time: first Limit Total, then Normalize All.",
-        "menu": "Weights > Normalize All",
+        "id": "s19",
+        "text": "Do these two at the end, each time you painted: first Limit Total, then Normalize All. Then the weights are clean, and a game can use them.",
         "model": "knee",
         "mode": "weight",
         "select": [
@@ -43722,8 +44317,11 @@
         ],
         "models": [
           "rest",
+          "blue",
           "map",
-          "red"
+          "red",
+          "shin",
+          "knee"
         ],
         "faces": [
           "foot_l"
@@ -43770,7 +44368,7 @@
           }
         ],
         "how": "There is an exact way for hard pieces too. In Edit Mode, select the points of the boot. In the green Data tab, under Vertex Groups, click Foot.L. Set Weight to 1, turn on Auto Normalize and press Assign. Do the same with the other boot and Foot.R.",
-        "step": "s6"
+        "step": "s13"
       },
       {
         "id": "sole",
@@ -43789,7 +44387,7 @@
         ],
         "how": "Always test weights with a pose. A big turn shows each mistake at once. If a point stays behind, look which other bone has color there.",
         "key": "R, X",
-        "step": "s2"
+        "step": "s5"
       },
       {
         "id": "knee",
@@ -43800,6 +44398,7 @@
           0.3587
         ],
         "models": [
+          "shin",
           "knee",
           "rest",
           "map",
@@ -43808,8 +44407,8 @@
         "faces": [
           "lower_leg_l"
         ],
-        "how": "A joint needs a soft change over two or three rings of points. That is why you made three rings at each joint in lesson 5-03. With only one ring, no paint can make the bend round.",
-        "step": "s8"
+        "how": "A joint needs a soft change over two or three rings of points. That is why you made three rings at the knee in lesson 5-07. With only one ring, no paint can make the bend round. To soften a hard border, hold Shift while you paint: that blurs.",
+        "step": "s16"
       },
       {
         "id": "body",
@@ -43821,15 +44420,17 @@
         ],
         "models": [
           "rest",
+          "blue",
           "map",
           "red",
+          "shin",
           "knee"
         ],
         "faces": [
           "shirt"
         ],
         "how": "In Weight Paint, blue is not a problem. It says only that the selected bone does nothing here. Look for the wrong colors: green on the other leg, or yellow on a hard piece.",
-        "step": "s10"
+        "step": "s18"
       }
     ],
     "mistakes": [
@@ -43936,7 +44537,7 @@
     ],
     "hints": [
       "The colors always belong to the selected bone. Hold Alt and click Flame first, and look how far its color goes down over the face. That is what must go away.",
-      "You don't have to paint Flame blue. Select Head, set Weight to 1, turn on Auto Normalize, and paint the face red. What Head gets, Flame, Neck and the shoulders lose.",
+      "You don't have to paint Flame blue. Hold Alt and click Head. Set Weight to 1, turn on Auto Normalize under N > Tool > Options, and paint the face red. What Head gets, Flame, Neck and the shoulders lose.",
       "For the exact way, select the body in Object Mode and press Tab. Press Alt + Z, then Numpad 1. Drag a box around the points from the mouth to the last row below the flame. In the green Data tab, click Head under Vertex Groups, set Weight to 1, turn on Auto Normalize and press Assign."
     ],
     "cards": [
@@ -45660,7 +46261,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off. Choose Edit > Preferences, click Add-ons, type Rigify in the search field and tick it. In a new file, delete the grey cube and load the starter file with the button in the Blearn tab.",
+        "text": "You know now how a rig works, so you may let a program build one. Rigify comes with Blender, but it is off. Choose Edit > Preferences and click Add-ons. Type Rigify in the search field and tick it. Then close the window.",
         "menu": "Edit > Preferences",
         "model": "body",
         "mode": "object",
@@ -45668,11 +46269,30 @@
           "fighter",
           "sword"
         ],
-        "active": "fighter"
+        "active": "fighter",
+        "closeup": [
+          "fire",
+          "leather"
+        ]
       },
       {
         "id": "s2",
-        "text": "Press Shift + A and choose Armature > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits. In the green Data tab, under Viewport Display, turn on In Front.",
+        "text": "In a new file, delete the grey cube. Load the starter file with the button in the Blearn tab.",
+        "model": "body",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "sword"
+        ],
+        "active": "fighter",
+        "closeup": [
+          "fire",
+          "leather"
+        ]
+      },
+      {
+        "id": "s3",
+        "text": "Press Shift + A and choose Armature > Basic > Basic Human. This is the meta-rig: a plan of bones, not yet a rig. It was made for a taller person, so nothing fits.",
         "key": "Shift + A",
         "menu": "Add > Armature > Basic > Basic Human",
         "model": "meta",
@@ -45680,27 +46300,71 @@
         "select": [
           "rig"
         ],
-        "active": "rig"
-      },
-      {
-        "id": "s3",
-        "text": "Press Tab for Edit Mode. The breast and pelvis bones have no use here. Click breast.L, hold Shift and click breast.R, pelvis.L and pelvis.R. Press X and choose Bones. Then turn on the X beside the butterfly at the top right. Now the right side does what the left side does.",
-        "key": "X",
-        "menu": "Armature > Delete > Bones",
-        "model": "meta",
-        "mode": "edit",
-        "select": [],
-        "view": "front"
+        "active": "rig",
+        "closeup": [
+          "fire",
+          "leather"
+        ]
       },
       {
         "id": "s4",
-        "text": "Move each ball into its joint, as in lesson 6-01. Press Numpad 1. Start with the seven bones of the spine, from below: 0.95, 1.08, 1.24, 1.34, 1.44, 1.49, 1.54 and 1.75 m high. Click a ball and press N: in the Item tab, you can type its place. X and Y are 0 for all of them.",
-        "key": "N",
-        "model": "fit",
+        "text": "In the Properties editor, click the green tab Data with the small figure. Under Viewport Display, tick In Front and Names.",
+        "model": "meta",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "closeup": [
+          "fire",
+          "leather"
+        ],
+        "panel": {
+          "tab": "Data",
+          "kind": "armature",
+          "point": true,
+          "rows": [
+            {
+              "header": "Viewport Display"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Show",
+              "tick": true,
+              "name": "Names",
+              "point": true
+            },
+            {
+              "tick": true,
+              "name": "Shapes"
+            },
+            {
+              "tick": true,
+              "name": "Bone Colors"
+            },
+            {
+              "tick": true,
+              "name": "In Front",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "Press Tab for Edit Mode. Then press Numpad 1 to look from the front. No numpad? Choose View > Viewpoint > Front.",
+        "key": "Tab, Numpad 1",
+        "model": "meta",
         "mode": "edit",
         "select": [
           "spine",
           "spine_tip",
+          "spine_root",
           "spine_001",
           "spine_001_tip",
           "spine_002",
@@ -45709,60 +46373,444 @@
           "spine_003_tip",
           "spine_004",
           "spine_004_tip",
+          "spine_004_root",
           "spine_005",
           "spine_005_tip",
           "spine_006",
-          "spine_006_tip"
-        ],
-        "view": "front"
-      },
-      {
-        "id": "s5",
-        "text": "Now the left arm and the left leg: shoulder, elbow, wrist, hip, knee, ankle, ball of the foot and tip of the toe. The knee must be a little to the front and the elbow a little to the back. Rigify sees from this bend how a joint works. heel.02.L lies on the floor under the heel.",
-        "key": "G",
-        "menu": "Armature > Transform > Move",
-        "model": "fit",
-        "mode": "edit",
-        "select": [
+          "spine_006_tip",
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_l_root",
           "upper_arm_l",
           "upper_arm_l_tip",
+          "upper_arm_l_root",
           "forearm_l",
           "forearm_l_tip",
           "hand_l",
           "hand_l_tip",
           "thigh_l",
           "thigh_l_tip",
+          "thigh_l_root",
           "shin_l",
           "shin_l_tip",
           "foot_l",
           "foot_l_tip",
           "toe_l",
-          "toe_l_tip"
+          "toe_l_tip",
+          "heel_02_l",
+          "heel_02_l_tip",
+          "heel_02_l_root",
+          "breast_l",
+          "breast_l_tip",
+          "breast_l_root",
+          "pelvis_l",
+          "pelvis_l_tip",
+          "pelvis_l_root",
+          "shoulder_r",
+          "shoulder_r_tip",
+          "shoulder_r_root",
+          "upper_arm_r",
+          "upper_arm_r_tip",
+          "upper_arm_r_root",
+          "forearm_r",
+          "forearm_r_tip",
+          "hand_r",
+          "hand_r_tip",
+          "thigh_r",
+          "thigh_r_tip",
+          "thigh_r_root",
+          "shin_r",
+          "shin_r_tip",
+          "foot_r",
+          "foot_r_tip",
+          "toe_r",
+          "toe_r_tip",
+          "heel_02_r",
+          "heel_02_r_tip",
+          "heel_02_r_root",
+          "breast_r",
+          "breast_r_tip",
+          "breast_r_root",
+          "pelvis_r",
+          "pelvis_r_tip",
+          "pelvis_r_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
         ]
       },
       {
         "id": "s6",
-        "text": "Press Tab for Object Mode. In the green Data tab, open the panel Rigify and press Generate Rig. After a moment there is a second armature with the name rig. Click the meta-rig in the Outliner and press H to hide it. Keep it: if a joint is wrong, you change it there and generate again.",
+        "text": "The breast and pelvis bones have no use here. Click breast.L. Hold Shift and click breast.R, pelvis.L and pelvis.R.",
+        "key": "Shift + Left Click",
+        "model": "meta",
+        "mode": "edit",
+        "select": [
+          "breast_l",
+          "breast_l_tip",
+          "breast_l_root",
+          "breast_r",
+          "breast_r_tip",
+          "breast_r_root",
+          "pelvis_l",
+          "pelvis_l_tip",
+          "pelvis_l_root",
+          "pelvis_r",
+          "pelvis_r_tip",
+          "pelvis_r_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Press X and choose Bones.",
+        "key": "X",
+        "menu": "Armature > Delete > Bones",
+        "model": "clean",
+        "mode": "edit",
+        "select": [],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s8",
+        "text": "Turn on the X beside the butterfly at the top right of the viewport. Now the right side does what the left side does.",
+        "model": "clean",
+        "mode": "edit",
+        "select": [],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s9",
+        "text": "Now each ball goes into its joint, as in lesson 6-01. Click the middle of the lowest bone, spine. Press N and open the Item tab. Head is the lower ball of this bone, and Tail is the upper one. At Head, type 0, 0 and 0.95. At Tail, type 0, 0 and 1.08.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "low",
+        "mode": "edit",
+        "select": [
+          "spine",
+          "spine_tip",
+          "spine_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "The next bone starts where the last one ends, so it needs only its Tail. Click spine.001 and type 0, 0 and 1.24. Click spine.002 and type 0, 0 and 1.34. Click spine.003 and type 0, 0 and 1.44.",
+        "model": "back",
+        "mode": "edit",
+        "select": [
+          "spine_003",
+          "spine_003_tip",
+          "spine_002_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s11",
+        "text": "spine.004 is the neck. It does not hang on the bone below it, so it needs both ends. Click it. At Head, type 0, 0 and 1.44. At Tail, type 0, 0 and 1.49.",
+        "model": "neck",
+        "mode": "edit",
+        "select": [
+          "spine_004",
+          "spine_004_tip",
+          "spine_004_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s12",
+        "text": "Click spine.005. At Tail, type 0, 0 and 1.54. Click spine.006, the head. At Tail, type 0, 0 and 1.75.",
+        "model": "head",
+        "mode": "edit",
+        "select": [
+          "spine_006",
+          "spine_006_tip",
+          "spine_005_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s13",
+        "text": "Now the arm on the right side of the picture. It is the left arm of the fighter. Click shoulder.L. At Head, type 0.03, 0 and 1.44. At Tail, type 0.2, 0 and 1.43.",
+        "model": "shoulder",
+        "mode": "edit",
+        "select": [
+          "shoulder_l",
+          "shoulder_l_tip",
+          "shoulder_l_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s14",
+        "text": "Click upper_arm.L. At Head, type 0.22, 0 and 1.42. At Tail, type 0.44, 0.02 and 1.24. So the elbow is a little to the back. Rigify sees from this bend how a joint works.",
+        "model": "upper",
+        "mode": "edit",
+        "select": [
+          "upper_arm_l",
+          "upper_arm_l_tip",
+          "upper_arm_l_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s15",
+        "text": "Click forearm.L. At Tail, type 0.61, 0 and 1.1. Click hand.L. At Tail, type 0.75, 0 and 0.98.",
+        "model": "arm",
+        "mode": "edit",
+        "select": [
+          "hand_l",
+          "hand_l_tip",
+          "forearm_l_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin"
+        ]
+      },
+      {
+        "id": "s16",
+        "text": "Now the left leg. Click thigh.L. At Head, type 0.09, 0 and 0.9. At Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front.",
+        "model": "thigh",
+        "mode": "edit",
+        "select": [
+          "thigh_l",
+          "thigh_l_tip",
+          "thigh_l_root"
+        ],
+        "view": "front",
+        "closeup": [
+          "trousers",
+          "leather"
+        ]
+      },
+      {
+        "id": "s17",
+        "text": "Click shin.L. At Tail, type 0.09, 0 and 0.12. This is the ankle.",
+        "model": "shin",
+        "mode": "edit",
+        "select": [
+          "shin_l",
+          "shin_l_tip",
+          "thigh_l_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "trousers",
+          "leather"
+        ]
+      },
+      {
+        "id": "s18",
+        "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Click foot.L. At Tail, type 0.1, -0.12 and 0.03. Click toe.L. At Tail, type 0.11, -0.21 and 0.03.",
+        "model": "toe",
+        "mode": "edit",
+        "select": [
+          "toe_l",
+          "toe_l_tip",
+          "foot_l_tip"
+        ],
+        "closeup": [
+          "foot_l",
+          "heel_02_l",
+          "shin_l"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Click heel.02.L, the small bone on the floor under the heel. At Head, type 0.04, 0.07 and 0. At Tail, type 0.14, 0.07 and 0. Now every joint is in its place.",
+        "model": "fit",
+        "mode": "edit",
+        "select": [
+          "heel_02_l",
+          "heel_02_l_tip",
+          "heel_02_l_root"
+        ],
+        "closeup": [
+          "foot_l",
+          "heel_02_l",
+          "shin_l"
+        ]
+      },
+      {
+        "id": "s20",
+        "text": "Press Tab for Object Mode. In the green Data tab, find the panel Rigify. It has the button for the next step.",
+        "key": "Tab",
+        "model": "fit",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "closeup": [
+          "fire",
+          "leather"
+        ],
+        "panel": {
+          "tab": "Data",
+          "kind": "armature",
+          "point": true,
+          "rows": [
+            {
+              "more": true
+            },
+            {
+              "header": "Rigify"
+            },
+            {
+              "button": "Generate Rig",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s21",
+        "text": "Press Generate Rig. After a moment there is a second armature with the name rig. It has over 200 bones, but you see only its handles. In Blender there are more of them than in this picture. You turn those off in a moment.",
+        "model": "both",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "closeup": [
+          "fire",
+          "leather"
+        ]
+      },
+      {
+        "id": "s22",
+        "text": "In the Outliner, click metarig and press H to hide it. Keep it: if a joint is wrong, you change it there and generate again.",
+        "key": "H",
+        "model": "rig",
+        "mode": "object",
+        "select": [],
+        "closeup": [
+          "fire",
+          "leather"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Click one of the handles. Some of them are inside the body. In the green Data tab, tick In Front for this armature too.",
         "model": "rig",
         "mode": "object",
         "select": [
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "closeup": [
+          "fire",
+          "leather"
+        ],
+        "panel": {
+          "tab": "Data",
+          "kind": "armature",
+          "point": true,
+          "rows": [
+            {
+              "header": "Viewport Display"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Show",
+              "tick": false,
+              "name": "Names"
+            },
+            {
+              "tick": true,
+              "name": "Shapes"
+            },
+            {
+              "tick": true,
+              "name": "Bone Colors"
+            },
+            {
+              "tick": true,
+              "name": "In Front",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
-        "id": "s7",
-        "text": "The new rig has more than 200 bones, but you see only its handles. Click one and press Ctrl + Tab for Pose Mode. Press N. In the Item tab, under Rig Layers, turn off each (FK) and each (Tweak). Now it looks like the picture. A box or a ring is one control for a hand, a foot or the body.",
+        "id": "s24",
+        "text": "Press Ctrl + Tab for Pose Mode. In the Item tab beside the viewport, find Rig Layers. No Item tab? Press N. Turn off each (FK) and each (Tweak). Now it looks like the picture, with a few small handles more. A box or a ring is one control for a hand, a foot or the body.",
         "key": "Ctrl + Tab",
         "model": "rig",
         "mode": "pose",
-        "select": [
-          "ctrl_torso"
+        "select": [],
+        "closeup": [
+          "fire",
+          "leather"
         ]
       },
       {
-        "id": "s8",
-        "text": "Bind the body as in lesson 6-02. Press Ctrl + Tab for Object Mode. Click the body, hold Shift and click the rig. Press Ctrl + P and choose With Automatic Weights. Only the bones whose names start with DEF get weights. You don't have to know them.",
+        "id": "s25",
+        "text": "Now bind the body. Press Ctrl + Tab for Object Mode. Click the body, hold Shift and click a handle of the rig. The rig comes last, as in lesson 6-02.",
+        "key": "Ctrl + Tab, Shift + Left Click",
+        "model": "rig",
+        "mode": "object",
+        "select": [
+          "fighter",
+          "rig"
+        ],
+        "active": "rig",
+        "closeup": [
+          "fire",
+          "leather"
+        ]
+      },
+      {
+        "id": "s26",
+        "text": "Press Ctrl + P and choose With Automatic Weights. Only the bones whose names start with DEF get weights. They are hidden, and you don't have to know them.",
         "key": "Ctrl + P",
         "menu": "Object > Parent > With Automatic Weights",
         "model": "rig",
@@ -45771,39 +46819,84 @@
           "fighter",
           "rig"
         ],
-        "active": "rig"
+        "active": "rig",
+        "closeup": [
+          "fire",
+          "leather"
+        ]
       },
       {
-        "id": "s9",
-        "text": "Click the rig and press Ctrl + Tab. Click the frame around the left foot: foot_ik.L. Press G, then Z, 0.16 and Enter. Press G, then Y, -0.3 and Enter. The knee bends to the front by itself. This is the IK of lesson 6-05, and you did not have to build it.",
+        "id": "s27",
+        "text": "Click a handle and press Ctrl + Tab for Pose Mode. Click the frame around the left foot. At the top left of the viewport you read its name: foot_ik.L.",
+        "key": "Ctrl + Tab",
+        "model": "rig",
+        "mode": "pose",
+        "select": [
+          "ctrl_foot_ik_l"
+        ],
+        "closeup": [
+          "fire",
+          "leather"
+        ]
+      },
+      {
+        "id": "s28",
+        "text": "Press G, then Z, type 0.16 and press Enter. The foot goes up, and the knee bends to the front by itself. This is the IK of lesson 6-05, and you did not have to build it.",
         "key": "G, Z",
+        "menu": "Pose > Transform > Move",
+        "model": "lift",
+        "mode": "pose",
+        "select": [
+          "ctrl_foot_ik_l"
+        ],
+        "closeup": [
+          "fire",
+          "leather"
+        ]
+      },
+      {
+        "id": "s29",
+        "text": "Press G, then Y, type -0.3 and press Enter. Now the fighter makes a step to the front.",
+        "key": "G, Y",
         "menu": "Pose > Transform > Move",
         "model": "step",
         "mode": "pose",
         "select": [
           "ctrl_foot_ik_l"
+        ],
+        "closeup": [
+          "fire",
+          "leather"
         ]
       },
       {
-        "id": "s10",
-        "text": "Click the box around the belly: torso. Press G, then Z, -0.14 and Enter. The body goes down, and both feet stay where they are. torso moves everything but the hands and feet. root is the large ring on the floor: it moves the whole fighter.",
+        "id": "s30",
+        "text": "Click the box around the belly: torso. Press G, then Z, type -0.14 and press Enter. The body goes down, and both feet stay where they are. torso moves everything but the hands and feet. root is the large ring on the floor: it moves the whole fighter.",
         "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "crouch",
         "mode": "pose",
         "select": [
           "ctrl_torso"
+        ],
+        "closeup": [
+          "fire",
+          "leather"
         ]
       },
       {
-        "id": "s11",
-        "text": "Click hand_ik.L at the left glove. Press G and lift the hand over the head. The arm follows. Compare the work: you made one step, one crouch and one greeting with three controls.",
-        "key": "G",
+        "id": "s31",
+        "text": "Click hand_ik.L at the left glove. Press G, then Z, type 0.45 and press Enter. The arm follows. You made one step, one crouch and one greeting with three controls.",
+        "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "wave",
         "mode": "pose",
         "select": [
           "ctrl_hand_ik_l"
+        ],
+        "closeup": [
+          "fire",
+          "leather"
         ]
       }
     ],
@@ -45819,7 +46912,19 @@
         "models": [
           "body",
           "meta",
+          "clean",
+          "low",
+          "back",
+          "neck",
+          "head",
+          "shoulder",
+          "upper",
+          "arm",
+          "thigh",
+          "shin",
+          "toe",
           "fit",
+          "both",
           "rig"
         ],
         "faces": [
@@ -45871,7 +46976,7 @@
           }
         ],
         "how": "Rigify asks one thing of you: joints in the right place. What it builds after that is always correct. So take your time for the meta-rig and not for the rest.",
-        "step": "s6"
+        "step": "s21"
       },
       {
         "id": "knee",
@@ -45883,22 +46988,34 @@
         ],
         "models": [
           "body",
+          "meta",
+          "clean",
+          "low",
+          "back",
+          "neck",
+          "head",
+          "shoulder",
+          "upper",
+          "arm",
+          "thigh",
+          "shin",
+          "toe",
           "fit",
-          "rig",
-          "meta"
+          "both",
+          "rig"
         ],
         "faces": [
           "trousers"
         ],
         "how": "If the knee of the meta-rig is quite straight, Rigify can't know where the front is. Then the leg bends to the side. Pull the ball of the knee 2 cm to the front and generate again.",
-        "step": "s5"
+        "step": "s16"
       },
       {
         "id": "chest",
         "label": "Chest",
         "at": [
           0.0491,
-          -0.1652,
+          -0.1152,
           1.251
         ],
         "models": [
@@ -45910,24 +47027,25 @@
         ],
         "how": "There are two more controls in the body: chest and hips. Turn them with R. The spine between them bends, as with the Copy Rotation of lesson 6-04.",
         "key": "R",
-        "step": "s10"
+        "step": "s30"
       },
       {
         "id": "boot",
         "label": "Standing leg",
         "at": [
-          0.0445,
-          -0.3246,
-          0.4763
+          -0.0592,
+          -0.084,
+          0.5
         ],
         "models": [
+          "lift",
           "step"
         ],
         "faces": [
           "trousers"
         ],
         "how": "Is Rigify better than your own rig? For a film or a picture, yes. For a game, often not: some of its DEF bones hang on hidden helpers, and a game engine wants one clean tree. Your 20 bones from lesson 6-01 are such a tree. That is why the project uses them.",
-        "step": "s9"
+        "step": "s29"
       }
     ],
     "mistakes": [
@@ -45946,6 +47064,10 @@
       {
         "problem": "A leg or an arm turns away at once when you move its control.",
         "fix": "The joint has no bend or a bend in the wrong direction. Correct the ball in the meta-rig and press Re-Generate Rig."
+      },
+      {
+        "problem": "You opened your file again, and Rig Layers is gone.",
+        "fix": "Its buttons come from a small script in the file. Blender asks before it runs the script of a file. This one is from Rigify, in a file that you made yourself. So open the file again and choose Allow Execution."
       },
       {
         "problem": "The body follows the wrong armature.",
@@ -46184,10 +47306,166 @@
       },
       {
         "id": "s2",
-        "text": "Press Shift + A and choose Armature > Single Bone. Name it Rig and turn on In Front. In Edit Mode, make the middle from below: Hips from 0.95 to 1.08 m, then Spine to 1.24, Chest to 1.44, Neck to 1.54 and Head to 1.75. One more bone, Flame, goes into the flame. Stuck? Lesson 6-01.",
+        "text": "Press Shift + C, so that the 3D cursor is in the middle of the world. Press Shift + A and click Armature. If a small menu opens there, choose Single Bone. Press F2 and name it Rig. In the green Data tab, tick In Front and Names. Stuck? Lesson 6-01.",
+        "key": "Shift + A",
+        "menu": "Add > Armature",
+        "model": "one",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig",
+        "panel": {
+          "tab": "Data",
+          "kind": "armature",
+          "point": true,
+          "rows": [
+            {
+              "header": "Viewport Display"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Show",
+              "tick": true,
+              "name": "Names",
+              "point": true
+            },
+            {
+              "tick": true,
+              "name": "Shapes"
+            },
+            {
+              "tick": true,
+              "name": "Bone Colors"
+            },
+            {
+              "tick": true,
+              "name": "In Front",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "text": "Press Tab for Edit Mode and Numpad 1 for the front. The first bone goes from 0.95 to 1.08 m: click its lower ball and press G, then Z, 0.95 and Enter. Click its upper ball and press G, then Z, 0.08 and Enter. Press F2 and name it Hips.",
+        "key": "G, Z",
+        "menu": "Armature > Transform > Move",
+        "model": "hips",
+        "mode": "edit",
+        "select": [
+          "hips_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Make the middle from below. For each bone, press E, then Z, type the number and press Enter. Then press F2 and type the name. Spine: 0.16. Chest: 0.2. Neck: 0.1. Head: 0.21.",
         "key": "E, Z",
         "menu": "Armature > Extrude",
+        "model": "middle",
+        "mode": "edit",
+        "select": [
+          "head_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire"
+        ]
+      },
+      {
+        "id": "s5",
+        "text": "One more bone goes into the flame. Press E, move the mouse up and click. Name the bone Flame. Press N and open the Item tab. Under Tail, type 0, 0.09 and 1.93.",
+        "key": "E",
+        "menu": "Armature > Extrude",
         "model": "spine",
+        "mode": "edit",
+        "select": [
+          "flame_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire"
+        ]
+      },
+      {
+        "id": "s6",
+        "text": "Now the left side only. Click the upper ball of Chest. Press E, move the mouse and click. Name the bone Shoulder.L. Under Tail, type 0.22, 0 and 1.42. Make three more in the same way. Upper Arm.L: 0.44, 0.02 and 1.24. Lower Arm.L: 0.61, 0 and 1.1. Hand.L: 0.75, 0 and 0.98.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "arm",
+        "mode": "edit",
+        "select": [
+          "hand_l_tip"
+        ],
+        "view": "front",
+        "closeup": [
+          "shirt",
+          "skin",
+          "fire"
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "The leg starts at the lower ball of Hips. Click it. Press E, move the mouse down and click. Name the bone Upper Leg.L. Under Head, type 0.09, 0 and 0.9. Under Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front, as the elbow is a little to the back.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "thigh",
+        "mode": "edit",
+        "select": [
+          "upper_leg_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s8",
+        "text": "Click the lower ball of Upper Leg.L. Press E, move the mouse and click. Name the bone Lower Leg.L. Under Tail, type 0.09, 0 and 0.12. Press E again for Foot.L, with 0.11, -0.17 and 0.03 under Tail.",
+        "key": "E",
+        "menu": "Armature > Extrude",
+        "model": "left",
+        "mode": "edit",
+        "select": [
+          "foot_l_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s9",
+        "text": "Click Upper Leg.L. Hold Shift and click Hips. Press Ctrl + P and choose Keep Offset. Now the leg hangs on the hips.",
+        "key": "Ctrl + P",
+        "menu": "Armature > Parent > Make",
+        "model": "left",
+        "mode": "edit",
+        "select": [
+          "upper_leg_l",
+          "upper_leg_l_root",
+          "upper_leg_l_tip",
+          "hips",
+          "hips_root",
+          "hips_tip"
+        ],
+        "view": "front"
+      },
+      {
+        "id": "s10",
+        "text": "Each bone has a front and a back too. That is its roll. Bones that you made upward and bones that you made downward have a different one. Make them all alike: press A, then Shift + N, and choose Global +Y Axis. You see almost no change, but the rules of the next steps need it.",
+        "key": "A, Shift + N",
+        "menu": "Armature > Bone Roll > Recalculate Roll",
+        "model": "left",
         "mode": "edit",
         "select": [
           "hips",
@@ -46201,18 +47479,7 @@
           "head",
           "head_tip",
           "flame",
-          "flame_tip"
-        ],
-        "view": "right"
-      },
-      {
-        "id": "s3",
-        "text": "Now the left side only. The arm grows out of the tip of Chest: Shoulder.L, Upper Arm.L, Lower Arm.L and Hand.L. The leg: Upper Leg.L, Lower Leg.L and Foot.L. Hang Upper Leg.L on Hips with Ctrl + P and Keep Offset. Move the knee 2 cm to the front and the elbow 2 cm to the back.",
-        "key": "E, F2",
-        "menu": "Armature > Extrude",
-        "model": "left",
-        "mode": "edit",
-        "select": [
+          "flame_tip",
           "shoulder_l",
           "shoulder_l_tip",
           "upper_arm_l",
@@ -46226,29 +47493,156 @@
           "lower_leg_l",
           "lower_leg_l_tip",
           "foot_l",
-          "foot_l_tip"
+          "foot_l_tip",
+          "hips_root",
+          "upper_leg_l_root"
         ],
         "view": "front"
       },
       {
-        "id": "s4",
-        "text": "Three handles. Copy Foot.L with Shift + D and name it Foot IK.L, with a Length of 0.35. Extrude the knee to the front for Knee Pole.L and the tip of Head for Look. Then pull both away from the body: 0.5 m for the knee, 0.7 m for the head. Each of the three needs Alt + P, Clear Parent, and Deform off. Stuck? Lessons 6-04 and 6-05.",
-        "key": "Shift + D, E",
+        "id": "s11",
+        "text": "The first handle. Click Foot.L. Press Shift + D, then Enter. Name the copy Foot IK.L. Press Alt + P and choose Clear Parent. In the Bone tab, set Length to 0.35 and turn off Deform. Stuck? Lesson 6-05.",
+        "key": "Shift + D",
         "menu": "Armature > Duplicate",
-        "model": "handles",
+        "model": "foot_handle",
         "mode": "edit",
         "select": [
           "foot_ik_l",
           "foot_ik_l_tip",
-          "knee_pole_l",
-          "knee_pole_l_tip",
-          "look",
-          "look_tip"
-        ]
+          "foot_ik_l_root"
+        ],
+        "panel": {
+          "tab": "Bone",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Length",
+              "number": "0.35 m",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Bendy Bones",
+              "closed": true
+            },
+            {
+              "header": "Relations",
+              "closed": true
+            },
+            {
+              "header": "Deform",
+              "closed": true,
+              "tick": false,
+              "point": true
+            }
+          ]
+        }
       },
       {
-        "id": "s5",
-        "text": "Give the left leg its rules in Pose Mode, before the right leg exists. Lower Leg.L gets Inverse Kinematics to Foot IK.L: Chain Length 2, Pole Target Rig with the bone Knee Pole.L, Pole Angle -90. Foot.L gets Copy Rotation from Foot IK.L. Test it: move Foot IK.L with G, then press Alt + G.",
+        "id": "s12",
+        "text": "The second handle. Click the ball of the left knee. Press Numpad 3 for the side. Press E, then Y, type -0.1 and press Enter. Click the middle of the new bone and name it Knee Pole.L. Press Alt + P and choose Clear Parent. Press G, then Y, type -0.4 and press Enter. Turn off Deform.",
+        "key": "E, Y",
+        "menu": "Armature > Extrude",
+        "model": "pole",
+        "mode": "edit",
+        "select": [
+          "knee_pole_l",
+          "knee_pole_l_tip",
+          "knee_pole_l_root"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Length",
+              "number": "0.1 m"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Bendy Bones",
+              "closed": true
+            },
+            {
+              "header": "Relations",
+              "closed": true
+            },
+            {
+              "header": "Deform",
+              "closed": true,
+              "tick": false,
+              "point": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s13",
+        "text": "The third handle. Click the ball at the tip of Head, between Head and Flame. Press E, then Y, type -0.1 and press Enter. Click the middle of the new bone and name it Look. Press Alt + P and choose Clear Parent. Press G, then Y, -0.6 and Enter. Press G, then Z, -0.1 and Enter. Turn off Deform. Stuck? Lesson 6-04.",
+        "key": "E, Y",
+        "menu": "Armature > Extrude",
+        "model": "handles",
+        "mode": "edit",
+        "select": [
+          "look",
+          "look_tip",
+          "look_root"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone",
+          "point": true,
+          "rows": [
+            {
+              "header": "Transform"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Length",
+              "number": "0.1 m"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Bendy Bones",
+              "closed": true
+            },
+            {
+              "header": "Relations",
+              "closed": true
+            },
+            {
+              "header": "Deform",
+              "closed": true,
+              "tick": false,
+              "point": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s14",
+        "text": "Give the left leg its rules now, before the right leg exists. Press Ctrl + Tab and choose Pose Mode. Click Foot IK.L, hold Shift and click Lower Leg.L. Press Shift + Ctrl + C and choose Inverse Kinematics. Set Chain Length to 2, Pole Target to Rig, the Bone below it to Knee Pole.L, and Pole Angle to -90.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
         "model": "handles",
@@ -46257,13 +47651,71 @@
           "foot_ik_l",
           "foot_ik_l_tip",
           "lower_leg_l",
-          "lower_leg_l_tip"
+          "lower_leg_l_tip",
+          "foot_ik_l_root"
+        ],
+        "view": "right",
+        "panel": {
+          "tab": "Bone Constraints",
+          "rows": [
+            {
+              "header": "IK"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Foot IK.L"
+            },
+            {
+              "label": "Pole Target",
+              "object": "Rig",
+              "point": true
+            },
+            {
+              "label": "Bone",
+              "bone": "Knee Pole.L",
+              "point": true
+            },
+            {
+              "label": "Pole Angle",
+              "number": "-90°",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Chain Length",
+              "number": "2",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s15",
+        "text": "Click only Foot IK.L, then hold Shift and click Foot.L. Press Shift + Ctrl + C and choose Copy Rotation. Now test the leg: click only Foot IK.L, press G, move the mouse and click. The knee bends to the front, and the sole stays level. Press Alt + G to put the handle back.",
+        "key": "Shift + Ctrl + C",
+        "menu": "Pose > Constraints > Add (with Targets)...",
+        "model": "handles",
+        "mode": "pose",
+        "select": [
+          "foot_ik_l",
+          "foot_ik_l_tip",
+          "foot_ik_l_root"
         ],
         "view": "right"
       },
       {
-        "id": "s6",
-        "text": "Here is the prize for the good order. Press Tab for Edit Mode. Click Lower Leg.L, then press A. Choose Armature > Symmetrize. The right side gets its bones, its handles and its rules at once. Now there are 25 bones: 20 for the body and 5 handles.",
+        "id": "s16",
+        "text": "Here is the prize for the good order. Press Tab for Edit Mode, then A. Choose Armature > Symmetrize. The right side gets its bones, its handles and its rules at once. Now there are 25 bones: 20 for the body and 5 handles.",
+        "key": "Tab, A",
         "menu": "Armature > Symmetrize",
         "model": "both",
         "mode": "edit",
@@ -46288,13 +47740,14 @@
           "upper_arm_r_tip",
           "upper_leg_r",
           "upper_leg_r_root",
-          "upper_leg_r_tip"
+          "upper_leg_r_tip",
+          "chest_tip"
         ],
         "view": "front"
       },
       {
-        "id": "s7",
-        "text": "Bind the body. In Object Mode, click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. The handles get no weights, because their Deform is off. Stuck? Lesson 6-02.",
+        "id": "s17",
+        "text": "Bind the body. Press Ctrl + Tab and choose Object Mode. Click the body, hold Shift and click a bone. Press Ctrl + P and choose With Automatic Weights. The handles get no weights, because their Deform is off. Stuck? Lesson 6-02.",
         "key": "Ctrl + P",
         "menu": "Object > Parent > With Automatic Weights",
         "model": "both",
@@ -46306,9 +47759,24 @@
         "active": "rig"
       },
       {
-        "id": "s8",
-        "text": "Clean the weights in Weight Paint, with Auto Normalize and the X beside the butterfly on. Paint both boots red for Foot.L, and the whole face red for Head. At the end, choose Weights > Limit Total with 4, then Normalize All without Lock Active. Stuck? Lesson 6-03.",
+        "id": "s18",
+        "text": "Click a bone first. Then hold Shift and click the body. Press Ctrl + Tab and choose Weight Paint. Turn on Auto Normalize and the X beside the butterfly. Hold Alt and click Head, and paint the whole face red. Then hold Alt and click Foot.L, and paint the boot red up to the ankle. Stuck? Lesson 6-03.",
         "key": "Ctrl + Tab",
+        "model": "red",
+        "mode": "weight",
+        "select": [
+          "foot_l",
+          "foot_l_tip"
+        ],
+        "view": "right",
+        "closeup": [
+          "leather",
+          "trousers"
+        ]
+      },
+      {
+        "id": "s19",
+        "text": "Choose Weights > Limit Total with All Groups and 4. Then choose Weights > Normalize All with All Groups and without Lock Active.",
         "menu": "Weights > Limit Total",
         "model": "red",
         "mode": "weight",
@@ -46316,63 +47784,211 @@
           "foot_l",
           "foot_l_tip"
         ],
-        "view": "right"
+        "view": "right",
+        "closeup": [
+          "leather",
+          "trousers"
+        ]
       },
       {
-        "id": "s9",
-        "text": "Click Look in Pose Mode, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z. Move Look to the side: the face follows it. Later, in an animation, you move one bone and the fighter looks at its enemy.",
+        "id": "s20",
+        "text": "Press Ctrl + Tab and choose Object Mode. Click a bone and press Ctrl + Tab for Pose Mode. Click Look, hold Shift and click Head. Press Shift + Ctrl + C and choose Damped Track. Set Track Axis to -Z.",
         "key": "Shift + Ctrl + C",
         "menu": "Pose > Constraints > Add (with Targets)...",
+        "model": "tracked",
+        "mode": "pose",
+        "select": [
+          "look",
+          "look_tip",
+          "look_root",
+          "head",
+          "head_tip"
+        ],
+        "panel": {
+          "tab": "Bone Constraints",
+          "point": true,
+          "rows": [
+            {
+              "header": "Damped Track"
+            },
+            {
+              "label": "Target",
+              "object": "Rig"
+            },
+            {
+              "label": "Bone",
+              "bone": "Look"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Track Axis",
+              "buttons": [
+                "X",
+                "Y",
+                "Z",
+                "-X",
+                "-Y",
+                "-Z"
+              ],
+              "on": [
+                "-Z"
+              ],
+              "point": "-Z"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s21",
+        "text": "Click only Look. Press G, then X, type 0.4 and press Enter. The face follows it. Later, in an animation, you move one bone and the fighter looks at its enemy.",
+        "key": "G, X",
+        "menu": "Pose > Transform > Move",
         "model": "look",
         "mode": "pose",
         "select": [
           "look",
-          "look_tip"
+          "look_tip",
+          "look_root"
         ]
       },
       {
-        "id": "s10",
-        "text": "Press Alt + G to put Look back. The weapons must come last, in the rest pose. Lift the sword by 1 m, so that its grip is in the right glove. Turn the shield and put it at the outside of the left lower arm. Hang the sword on Hand.R and the shield on Lower Arm.L with Ctrl + P and Bone.",
+        "id": "s22",
+        "text": "Press Alt + G to put Look back. The weapons must come last, in the rest pose.",
+        "key": "Alt + G",
+        "menu": "Pose > Clear Transform > Location",
+        "model": "tracked",
+        "mode": "pose",
+        "select": [
+          "look",
+          "look_tip",
+          "look_root"
+        ]
+      },
+      {
+        "id": "s23",
+        "text": "Press Ctrl + Tab for Object Mode and click the sword. Press G, then Z, type 1 and press Enter. The right glove holds its grip now. Press R, then X, type -90 and press Enter. The blade points up.",
+        "key": "G, Z",
+        "menu": "Object > Transform > Move",
+        "model": "sword",
+        "mode": "object",
+        "select": [
+          "sword"
+        ],
+        "active": "sword"
+      },
+      {
+        "id": "s24",
+        "text": "Hold Shift and click a bone. Press Ctrl + Tab for Pose Mode. Click Hand.R, so that only this bone is blue. Press Ctrl + P and choose Bone. Stuck? Lesson 6-02.",
+        "key": "Ctrl + P",
+        "menu": "Pose > Parent > Bone",
+        "model": "sword",
+        "mode": "pose",
+        "select": [
+          "hand_r",
+          "hand_r_tip"
+        ]
+      },
+      {
+        "id": "s25",
+        "text": "Press Ctrl + Tab for Object Mode and click the shield. Press R, then Y, 50 and Enter. Press G, then X, -0.205 and Enter. Press G, then Y, -0.09 and Enter. Press G, then Z, 1.215 and Enter. Now it is at the outside of the left lower arm.",
+        "key": "R, Y",
+        "menu": "Object > Transform > Rotate",
+        "model": "armed",
+        "mode": "object",
+        "select": [
+          "shield"
+        ],
+        "active": "shield"
+      },
+      {
+        "id": "s26",
+        "text": "Hang it on the arm in the same way. Hold Shift and click a bone. Press Ctrl + Tab for Pose Mode. Click Lower Arm.L, press Ctrl + P and choose Bone.",
         "key": "Ctrl + P",
         "menu": "Pose > Parent > Bone",
         "model": "armed",
         "mode": "pose",
         "select": [
-          "hand_r",
-          "hand_r_tip",
           "lower_arm_l",
           "lower_arm_l_tip"
-        ],
-        "view": "front"
+        ]
       },
       {
-        "id": "s11",
-        "text": "Test everything before you go on. Move Hips down and one foot up. The knees bend to the front, the soles stay level, the weapons go with the hands, and no part of the body stays behind. If something is wrong, repair it now. In an animation, it costs ten times as much.",
-        "key": "G",
+        "id": "s27",
+        "text": "Test everything before you go on. Click Hips, press G, then Z, -0.15 and Enter. Click Foot IK.L, press G, then Z, 0.15 and Enter. The knees bend to the front, the soles stay level, and no part of the body stays behind. If something is wrong, repair it now. In an animation, it costs ten times as much.",
+        "key": "G, Z",
         "menu": "Pose > Transform > Move",
         "model": "crouch",
         "mode": "pose",
         "select": [
-          "hips",
-          "hips_tip",
           "foot_ik_l",
-          "foot_ik_l_tip"
+          "foot_ik_l_tip",
+          "foot_ik_l_root"
         ]
       },
       {
-        "id": "s12",
-        "text": "Press A, Alt + G and Alt + R. Then make a guard: lower Hips, put Foot IK.L to the front and Foot IK.R to the back, and pull both poles a little to the outside. Turn Spine and Chest, lift the sword over the shoulder and hold the shield before the body. Save the file.",
-        "key": "G, R",
+        "id": "s28",
+        "text": "Press A, Alt + G and Alt + R. Now a guard. Click Hips: G, Z, -0.15 and Enter. Foot IK.L: G, Y, -0.26. Foot IK.R: G, Y, 0.22. Then pull the knees to the outside. Knee Pole.L: G, X, 0.15. Knee Pole.R: G, X, -0.2.",
+        "key": "G, Y",
+        "menu": "Pose > Transform > Move",
+        "model": "low",
+        "mode": "pose",
+        "select": [
+          "knee_pole_r",
+          "knee_pole_r_tip",
+          "knee_pole_r_root"
+        ]
+      },
+      {
+        "id": "s29",
+        "text": "Turn the body to one side. Click Spine: R, Z, -12 and Enter. Click Chest: R, Z, -12 and Enter. The face still looks at Look.",
+        "key": "R, Z",
+        "menu": "Pose > Transform > Rotate",
+        "model": "turned",
+        "mode": "pose",
+        "select": [
+          "chest",
+          "chest_tip"
+        ]
+      },
+      {
+        "id": "s30",
+        "text": "Lift the sword. Upper Arm.R: R, Y, 45 and Enter, then R, Z, 25 and Enter. Lower Arm.R: R, Y, 55 and Enter. Hand.R: R, Z, 60 and Enter, then R, X, 45 and Enter.",
+        "key": "R, Y",
+        "menu": "Pose > Transform > Rotate",
+        "model": "raised",
+        "mode": "pose",
+        "select": [
+          "hand_r",
+          "hand_r_tip"
+        ]
+      },
+      {
+        "id": "s31",
+        "text": "Hold the shield before the body. Upper Arm.L: R, Z, -45 and Enter. Lower Arm.L: R, Z, -65 and Enter. Then change the stance until you like it.",
+        "key": "R, Z",
         "menu": "Pose > Transform > Rotate",
         "model": "stance",
         "mode": "pose",
         "select": [
-          "hips",
-          "hips_tip",
-          "foot_ik_l",
-          "foot_ik_l_tip",
-          "foot_ik_r",
-          "foot_ik_r_tip"
+          "lower_arm_l",
+          "lower_arm_l_tip"
+        ]
+      },
+      {
+        "id": "s32",
+        "text": "Press Ctrl + S, choose a folder and a name, and save the file.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "stance",
+        "mode": "pose",
+        "select": [
+          "lower_arm_l",
+          "lower_arm_l_tip"
         ]
       }
     ],
@@ -46387,12 +48003,21 @@
         ],
         "models": [
           "body",
+          "one",
+          "hips",
+          "middle",
           "spine",
+          "arm",
+          "thigh",
           "left",
+          "foot_handle",
+          "pole",
           "handles",
           "both",
           "red",
+          "tracked",
           "look",
+          "sword",
           "armed"
         ],
         "faces": [
@@ -46477,7 +48102,7 @@
           }
         ],
         "how": "Bones, handles, rules, mirror, weights, weapons, pose. If you keep this order, you do nothing twice.",
-        "step": "s6"
+        "step": "s16"
       },
       {
         "id": "boot",
@@ -46490,22 +48115,24 @@
         "models": [
           "both",
           "red",
+          "tracked",
           "look",
+          "sword",
           "armed"
         ],
         "faces": [
           "leather"
         ],
         "how": "The most common mistake in student rigs is at the feet: the sole bends when the ankle turns. Test each boot with R, X, 30 before you say that the weights are ready.",
-        "step": "s8"
+        "step": "s18"
       },
       {
         "id": "chest",
         "label": "Chest",
         "at": [
           0.0475,
-          -0.1361,
-          1.235
+          -0.115,
+          1.12
         ],
         "models": [
           "crouch"
@@ -46514,30 +48141,37 @@
           "shirt"
         ],
         "how": "Is there a dent at the armpit or the hip when you bend it far? In Weight Paint, hold Shift and paint over it to make the change softer. Small dents are normal for a mesh of this size.",
-        "step": "s8"
+        "step": "s18"
       },
       {
         "id": "guard",
         "label": "Turned body",
         "at": [
-          0.0357,
-          -0.0931,
-          0.9728
+          -0.02,
+          -0.1145,
+          1.21
         ],
         "models": [
+          "low",
+          "turned",
+          "raised",
           "stance"
         ],
         "faces": [
           "shirt"
         ],
         "how": "A stance lives from turns against each other. The hips look to one side, the chest to the other, and the face to the enemy. A body that looks straight ahead with all its parts looks like a doll.",
-        "step": "s12"
+        "step": "s29"
       }
     ],
     "mistakes": [
       {
         "problem": "After Symmetrize, the right leg has bones but no rules.",
-        "fix": "None of the left bones was the active one. Press Ctrl + Z, click Lower Leg.L first, then press A and choose Symmetrize again."
+        "fix": "The left leg had no rules yet. Press Ctrl + Z, give Lower Leg.L and Foot.L their rules in Pose Mode, then press A in Edit Mode and choose Symmetrize again."
+      },
+      {
+        "problem": "The back of the head looks at Look, and not the face.",
+        "fix": "The roll of Head is another one than in the steps. In Edit Mode, press A, then Shift + N, and choose Global +Y Axis."
       },
       {
         "problem": "The names of the right side end with .001 and not with .R.",
@@ -46605,7 +48239,7 @@
           "Lower Leg.R",
           "Foot.R"
         ],
-        "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 4 and 8. If the right side is missing, press A and choose Symmetrize in the Armature menu."
+        "hint": "In Edit Mode, click the bone, press F2 and type the name. The names are in steps 3 to 8. If the right side is missing, press A and choose Symmetrize in the Armature menu."
       },
       {
         "rule": "bone_parents",
@@ -46801,7 +48435,7 @@
           0
         ],
         "degrees": 5,
-        "hint": "Head needs a Damped Track with the bone Look as its target. If the top of the head points at it, change Track Axis to -Z in the Bone Constraints tab."
+        "hint": "Head needs a Damped Track with the bone Look as its target. If the top of the head points at it, change Track Axis to -Z in the Bone Constraints tab. If the back of the head points at it, press A and Shift + N in Edit Mode and choose Global +Y Axis."
       },
       {
         "rule": "bone_moved",
@@ -46850,7 +48484,7 @@
     "hints": [
       "Look at your fighter with X-ray first. Each ball goes into the middle ring of a joint. With Numpad 1 you see the height, with Numpad 3 whether it is in the middle of the leg.",
       "Do the work in the order of the steps: left side, handles, rules, and only then Symmetrize. Bind the body when all 25 bones are there. Then paint the boots, limit to 4 and normalize.",
-      "For the broad one in the picture: Hips from 0.81 to 0.94 m, Spine to 1.1, Chest to 1.3, knee at 0.48, ankle at 0.14. The lunge: Hips G, Z, -0.14. Foot IK.L G, Y, -0.3. Foot IK.R G, Y, 0.22. Spine and Chest R, Z, 14 each. Upper Arm.R R, Z, 70 and Hand.R R, X, 65."
+      "For the broad one in the picture: Hips from 0.81 to 0.94 m, Spine to 1.1, Chest to 1.3, knee at 0.48, ankle at 0.14. The lunge: Hips G, Z, -0.14. Foot IK.L G, Y, -0.3. Foot IK.R G, Y, 0.22. Spine and Chest R, Z, 14 each. Upper Arm.R R, Z, 70 and Hand.R R, X, 65. Upper Arm.L R, Z, -30 and Lower Arm.L R, Z, -75."
     ],
     "cards": [
       {

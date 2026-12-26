@@ -154,6 +154,8 @@ function animatorProblems({ animator: picture, mode, nodes, timeline }, where) {
 }
 
 const PANEL_TABS = ["Modifiers", "Bone Constraints", "Bone", "Data", "Output", "Inspector"];
+/** Blender gives the Data tab another picture for each kind of object. */
+const DATA_KINDS = ["camera", "light", "armature"];
 /** What a row of a panel can hold, and what may stand beside it. */
 const PANEL_ROWS = {
   header: ["inside", "closed", "tick", "list"],
@@ -178,7 +180,8 @@ function panelProblems(panel, where) {
   const problems = [];
   if (!PANEL_TABS.includes(panel.tab)) problems.push(`${where}panel.tab must be one of: ${PANEL_TABS.join(", ")}`);
   for (const key of ["point", "before"]) if (panel[key] !== undefined && panel[key] !== true) problems.push(`${where}panel.${key} must be true or left out`);
-  for (const key of Object.keys(panel)) if (!["tab", "of", "point", "before", "rows"].includes(key)) problems.push(`${where}panel has a ${key}, which no panel has`);
+  for (const key of Object.keys(panel)) if (!["tab", "kind", "of", "point", "before", "rows"].includes(key)) problems.push(`${where}panel has a ${key}, which no panel has`);
+  if (panel.tab === "Data" ? !DATA_KINDS.includes(panel.kind) : panel.kind !== undefined) problems.push(`${where}panel.kind must be one of: ${DATA_KINDS.join(", ")}, and only the Data tab has it`);
   const inspector = panel.tab === "Inspector";
   if (panel.of !== undefined && !(inspector && isText(panel.of))) problems.push(`${where}panel.of must be text, and only the Inspector has it`);
   panel.rows.forEach((row, index) => {
