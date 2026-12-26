@@ -20060,7 +20060,7 @@
       },
       {
         "id": "s9",
-        "text": "Cut the stem into three parts. Put the mouse over an upright edge of the stem and make a loop cut with 2 cuts. End it with a right click, so that the cuts stay even. Stuck? Lesson 2-05, loop cut.",
+        "text": "Cut the stem into three parts. Put the mouse over an upright edge of the stem and make a loop cut with 2 cuts. Click once, then right-click, so that the cuts stay even. Stuck? Lesson 2-05, loop cut.",
         "key": "Ctrl + R",
         "menu": "Edge > Loop Cut and Slide",
         "model": "cuts",
