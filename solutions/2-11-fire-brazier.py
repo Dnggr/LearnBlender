@@ -23,6 +23,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 
 LESSON_ID = "2-11-fire-brazier"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -266,19 +267,19 @@ def stage_knot():
 # Shape, the step that ends with it, and what is done to get there. `tube` and `pit` show only in a part.
 PLAN = (
     ("disc", "s1", lambda: None),
-    ("ring", "s2", stage_ring),
-    ("stem", "s3", lambda: extrude(STEM_UP)),
+    ("ring", "s3", stage_ring),
+    ("stem", "s4", lambda: extrude(STEM_UP)),
     ("tube", None, lambda: extrude(BOWL_UP)),
-    ("cone", "s4", lambda: scale(BOWL_SCALE)),
-    ("cup", "s5", lambda: extrude(WALL_UP)),
-    ("rim", "s6", lambda: inset(RIM_INSET)),
+    ("cone", "s5", lambda: scale(BOWL_SCALE)),
+    ("cup", "s6", lambda: extrude(WALL_UP)),
+    ("rim", "s7", lambda: inset(RIM_INSET)),
     ("pit", None, lambda: extrude(-HOLLOW)),
-    ("hollow", "s7", lambda: scale(FLOOR_SCALE)),
-    ("cuts", "s8", lambda: loop_cut(upright(FOOT_DEPTH, STEM_TOP), CUTS)),
-    ("knot", "s9", stage_knot),
-    ("bevelled", "s10", stage_bevel),
-    ("floor", "s11", stage_floor),
-    ("brazier", "s12", lambda: join(FOOT_RADIUS, 0)),
+    ("hollow", "s8", lambda: scale(FLOOR_SCALE)),
+    ("cuts", "s9", lambda: loop_cut(upright(FOOT_DEPTH, STEM_TOP), CUTS)),
+    ("knot", "s10", stage_knot),
+    ("bevelled", "s11", stage_bevel),
+    ("floor", "s12", stage_floor),
+    ("brazier", "s13", lambda: join(FOOT_RADIUS, 0)),
 )
 MODELS = tuple(name for name, _step, _do in PLAN)
 
@@ -437,7 +438,7 @@ def export_shapes(lesson, path):
         proofs.append(f"shape {name} equals Blender's: {count} faces")
     obj = follow()
     clean()
-    proofs.append(prove_selection(build, steps["s13"], obj))
+    proofs.append(prove_selection(build, steps["s14"], obj))
     # What the actions of a part select before they change it.
     for name, shape, how in (
         ("floor", "disc", lambda: (edit(), click_flat(FOOT_DEPTH))),
@@ -555,7 +556,7 @@ def prove_facts():
     follow()
     before = count()
     clean()
-    facts.append(expect("the merge of step 13 removes", before - count(), 0))
+    facts.append(expect("the merge of step 14 removes", before - count(), 0))
     facts.append(expect("the largest face has corners", max(len(f.verts) for f in mesh_of()[0].faces), 4))
     obj = finish()
     facts.append(expect("the finished brazier has faces", len(obj.data.polygons), 94))
@@ -1055,6 +1056,17 @@ def prove_stages(lesson):
     return lines
 
 
+def prove_close(lesson):
+    """Step 2 leaves room for the whole brazier, and one side of the stem is large enough for the mouse in steps 9 and 10."""
+    bpy.ops.wm.read_factory_settings()
+    bpy.ops.object.delete(use_global=False, confirm=False)
+    add_cylinder()
+    stem = FOOT_RADIUS - STEM_INSET
+    side = [corner(stem, number, z) for number in (0, 7) for z in CUT_HEIGHTS]
+    brazier = [corner(radius, number, z) for radius, z in ((FOOT_RADIUS, 0), (BOWL_RADIUS, TOP)) for number in range(SIDES)]
+    return facts.goes_close(lesson, lesson["steps"][1], side, brazier, 15, notches=-6)
+
+
 def time_checks(lesson):
     obj = follow(done=True)
     run(bpy.ops.object.modifier_add, type="SUBSURF")
@@ -1096,6 +1108,7 @@ def main():
         *prove_wrong(lesson),
         *prove_stages(lesson),
         time_checks(lesson),
+        prove_close(lesson),
     ]
     on_surface = check_hotspots(lesson)
     print(f"\nLesson {LESSON_ID}")
