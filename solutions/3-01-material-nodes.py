@@ -22,6 +22,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import panels  # noqa: E402
 
 LESSON_ID = "3-01-material-nodes"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -230,12 +231,16 @@ def wooden_crate(**settings):
 def make_iron(brazier, seen=lambda step, material: None):
     """The steps that change the material, in their order. The ids are those of the lesson's steps.
 
-    `seen` is called with a step and the material after each step that changes it.
+    `seen` is called with a step and the material after each step that changes it, and after those that show the Material tab.
     """
+    click(brazier)
+    seen("s6", None)
     material = press_new(brazier)  # s7
-    material.name = "Old iron"  # s8
+    material.name = "Old iron"
+    seen("s8", material)
+    seen("s9", material)
     shader = node_of(material, PRINCIPLED)
-    shader.inputs["Base Color"].default_value = linear("#7A7D82")  # s9, s10
+    shader.inputs["Base Color"].default_value = linear("#7A7D82")  # s10
     seen("s10", material)
     shader.inputs["Metallic"].default_value = 1  # s11
     seen("s11", material)
@@ -305,7 +310,10 @@ def prove_steps(lesson) -> list[str]:
     # A step shows what its own change leaves, and the steps after it, up to the next change, show the same.
     after = {"s12": "s18", "s19": "s20", "s20": "s21", "s21": "s22", "s22": "s24", "s24": "s26", "s26": "s28", "s28": "s31", "s31": "s32", "s32": None}
 
+    panel = panels.Follow(lesson)
+
     def seen(step, material):
+        panel.seen(step)
         if step in after:
             # The node hangs on the mouse in step 18 already.
             look("s18" if step == "s19" else step, material, after[step] and ids.index(after[step]))
@@ -342,7 +350,8 @@ def prove_steps(lesson) -> list[str]:
         if words not in steps.get(step, ""):
             common.fail(f"step {step} does not say {words!r}")
     return [f"the steps leave the brazier with {', '.join(wanted['nodes'])}, wired in a row, and the values of {len(typed)} steps",
-            f"{sum(1 for count in drawn.values() if count)} steps show the nodes, and their names, values and wires are Blender's"]
+            f"{sum(1 for count in drawn.values() if count)} steps show the nodes, and their names, values and wires are Blender's",
+            panel.done()]
 
 
 # The shapes for the picture.
