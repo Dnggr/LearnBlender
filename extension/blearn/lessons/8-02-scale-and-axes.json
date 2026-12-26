@@ -175,7 +175,7 @@
     },
     {
       "id": "s12",
-      "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction.",
+      "text": "Click the chest in the Hierarchy window. With the mouse over the Scene window, press F to see it, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction.",
       "key": "F, W",
       "model": "unity",
       "mode": "unity"

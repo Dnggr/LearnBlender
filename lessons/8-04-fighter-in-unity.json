@@ -296,7 +296,7 @@
     },
     {
       "id": "s14c",
-      "text": "Is your brazier still in the scene? It stands in the same place as the fighter. Click it in the Hierarchy window and set its Position X to 2.",
+      "text": "Is your brazier still in the scene? It stands in the same place as the fighter. Click it in the Hierarchy window and set its Position X to 2. Is your signpost there too? Set its Position X to 4.",
       "model": "guard",
       "mode": "unity",
       "panel": {
@@ -335,7 +335,7 @@
     },
     {
       "id": "s17",
-      "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+      "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide. Press Ctrl + S to save the scene.",
       "model": "guard",
       "mode": "unity",
       "panel": {

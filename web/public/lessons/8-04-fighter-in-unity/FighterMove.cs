@@ -7,6 +7,9 @@ using UnityEngine.InputSystem;
 // The Animator Controller needs
 //   the states     Idle, Walk, Attack, Hit
 //   the parameters Walking (Bool), Attack (Trigger), Hit (Trigger)
+//
+// With the component Character Controller it also stops at walls and walks up hills (end of lesson 9-08).
+// Then the ground needs a collider, or the fighter falls.
 [RequireComponent(typeof(Animator))]
 public class FighterMove : MonoBehaviour
 {
@@ -17,10 +20,12 @@ public class FighterMove : MonoBehaviour
     public float turnSpeed = 540f;
 
     Animator animator;
+    CharacterController body;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
+        body = GetComponent<CharacterController>();
         // The clips walk on the spot, and this script moves the fighter.
         animator.applyRootMotion = false;
     }
@@ -53,11 +58,13 @@ public class FighterMove : MonoBehaviour
 
         bool walking = way != Vector3.zero && !busy;
         animator.SetBool("Walking", walking);
-        if (!walking) return;
-
         // Without this, two keys together would be faster than one.
         way = way.normalized;
-        transform.position += way * speed * Time.deltaTime;
+        // SimpleMove counts the time itself and pulls the fighter down. So it runs while the fighter stands, too.
+        if (body != null) body.SimpleMove(walking ? way * speed : Vector3.zero);
+        if (!walking) return;
+
+        if (body == null) transform.position += way * speed * Time.deltaTime;
         transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(way), turnSpeed * Time.deltaTime);
     }
 

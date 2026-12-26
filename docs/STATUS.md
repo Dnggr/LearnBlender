@@ -94,7 +94,7 @@ Everything in Unity: level 8, steps 19 to 22 of lesson 9-07, the end of 9-08, st
 
 Lesson 10-05, painted materials:
 
-- [ ] Create > Material: Unity 6 may keep it under Rendering
+- [ ] Create > Material: Unity 6 may keep it under Rendering. If so, step 23 must say both, or the learner finds no material at all
 - [ ] The names Normal map, sRGB (Color Texture) and Source with Metallic Alpha
 - [ ] Emission stays black until you make its color white
 - [ ] With Smoothness at 1 the iron shines and the rust is dull, and the bumps stand out and do not go in
@@ -102,6 +102,7 @@ Lesson 10-05, painted materials:
 Lesson 10-07, the attack hits:
 
 - [ ] A new fighter.fbx over the old one keeps the clip settings, the Animator and the fighter in the scene
+- [ ] After a new fighter.fbx with a longer Attack, Rig|Attack still has the old End. The right number is the last frame in Blender minus 1 (the lesson says so in its mistakes, 8-03 too)
 - [ ] Hit Point is in the Hierarchy window, with its arrows on the blade, and the red ball of Fighter Hit is around the blade
 - [ ] The green lines of the Capsule Collider fit the body
 - [ ] The enemy is hit when the sword comes forward, once for each blow, also when a second blow follows at once
@@ -111,23 +112,23 @@ Lesson 10-07, the attack hits:
 
 Lesson 9-07, far models:
 
-- [ ] rock.fbx in the Hierarchy window gets the component LOD Group by itself, with three levels
+- [ ] rock.fbx in the Hierarchy window gets the component LOD Group by itself, with three levels, although Rock_Collider without a level is in the same file
 - [ ] The small camera on the bar of the LOD Group shows the lighter copies in the Scene window
 - [ ] Mesh Collider with Convex on Rock_Collider shows a thin green shape, and the hidden collider stays hidden
 
 Lesson 9-08, the arena:
 
+- [ ] With a Mesh Collider on all parts at once and a Character Controller (Center 0, 0.98, 0, Radius 0.3, Height 1.8), the fighter stops at the walls, does not fall through the ground, walks over the slabs and stones, and its feet are not more than 1 cm above the floor
 - [ ] arena.fbx stands in the scene with scale 1, its ruins and stones at their places, and one material Palette
-- [ ] A Mesh Collider on all parts at once stops the fighter at the walls
 
 Lesson 9-04, hills:
 
-- [ ] A Character Controller with its first settings walks up the slopes of the arena (the lesson says up to 45 degrees)
+- [ ] The fighter with the Character Controller of 9-08 walks up the slopes of the arena (the lesson says up to 45 degrees)
 
 Lesson 8-01, FBX export:
 
 - [ ] Unity Hub: sign in, the tab Installs with Install Editor, a Unity 6 with LTS behind its number, and the free plan Personal
-- [ ] Unity Hub: the tab Projects, New project, the template Universal 3D (some versions may call it 3D (URP)), a name, Create project
+- [ ] Unity Hub: the tab Projects, New project, the template Universal 3D (some versions may call it 3D (URP)), Download template if it is not there yet, a name, Create project
 - [ ] A new project opens with a scene that has only a camera, a light and settings: Hierarchy on the left, Scene in the middle, Inspector on the right, Project at the bottom
 - [ ] brazier.fbx, dragged from Assets into the Hierarchy window, has Position 0, 0, 0, and F over the Scene window shows it
 - [ ] The brazier stands on the grid in Unity
@@ -137,16 +138,21 @@ Lesson 8-02, Scale and axes:
 
 - [ ] In Unity the chest has Rotation 0, 0, 0 and Scale 1, 1, 1
 - [ ] The blue arrow comes out of the lock
+- [ ] F and W work with the mouse over the Scene window after a click in the Hierarchy window
 
 Lesson 8-03, Animation clips:
 
 - [ ] Unity shows the four clips with names such as Rig|Idle
+- [ ] No arm or leg is twisted in Unity
+- [ ] In the Hierarchy window, Rig and Fighter are two lines below fighter, and fighter itself has Rotation 0, 0, 0 and Scale 1, 1, 1. If not, FighterMove.cs lays the fighter on its face
 - [ ] The tabs Rig and Animation in the Inspector have the rows that steps 10 to 12 show, in that order
 - [ ] Loop Time makes Idle and Walk go on
-- [ ] No arm or leg is twisted in Unity
 
 Lesson 8-04, project: the fighter in Unity:
 
+- [ ] FighterMove.cs and FighterHit.cs have no error in Unity 6
+- [ ] A new project from the template Universal 3D has Input System installed (Window > Package Management > Package Manager), and Active Input Handling is Input System Package or Both
+- [ ] W, A, S, D, Space and H do what the lesson says
 - [ ] Create > Animator Controller is where step 2 says
 - [ ] The four clips become states, and their names can be changed
 - [ ] The Animator window looks as the page draws it: Entry, Any State and Exit in a new one, the first clip orange with an arrow from Entry, the tab Layers open at first, a box behind a Bool and a round button behind a Trigger, two arrows between Idle and Walk
@@ -154,7 +160,4 @@ Lesson 8-04, project: the fighter in Unity:
 - [ ] Has Exit Time is off for a new arrow from Any State, and on for one from a state
 - [ ] The component Animator and the script in the Inspector have the rows of steps 13 and 19
 - [ ] With Main Camera at 0, 2, -4 and Rotation 15, 0, 0 the Game window shows the whole fighter from behind, standing on the plane
-- [ ] Window > Package Management > Package Manager shows Input System as installed in a project from the template Universal 3D
-- [ ] FighterMove.cs has no error in Unity 6
-- [ ] W, A, S, D, Space and H do what the lesson says
 - [ ] The feet do not slide at Speed 1.2

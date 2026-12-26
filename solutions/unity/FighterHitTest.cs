@@ -37,6 +37,7 @@ namespace UnityEngine {
  public class Transform:Component{public Vector3 position;public Quaternion rotation=Quaternion.identity;}
  public class Behaviour:Component{public bool enabled=true;} public class MonoBehaviour:Behaviour{}
  public class Collider:Component{public bool enabled=true;}
+ public class CharacterController:Collider{public bool SimpleMove(Vector3 v)=>true;}
  // As the lesson sets it: 1.8 m high, round, and upright.
  public class CapsuleCollider:Collider{public float radius=0.3f,height=1.8f;public Vector3 center=new Vector3(0,0.9f,0);}
  public static class Physics{public static List<CapsuleCollider> all=new List<CapsuleCollider>();

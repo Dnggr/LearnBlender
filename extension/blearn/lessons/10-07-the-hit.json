@@ -262,7 +262,7 @@
     },
     {
       "id": "s19",
-      "text": "Press play, click into the picture of the game and press Space. You must see this:\n- The sword goes back, and the enemy still stands.\n- The sword comes forward, and in that moment the enemy flies back.\n- The Console window says: Enemy was hit. Health: 2.\nAfter the third blow the enemy falls on its back.",
+      "text": "Press play, click into the picture of the game and press Space. You see:\n- The sword goes back, and the enemy still stands.\n- The sword comes forward, and in that moment the enemy flies back.\n- The Console, a tab beside Project, says: Enemy was hit. Health: 2.\nAfter the third blow the enemy falls on its back.",
       "key": "Space",
       "model": "facing",
       "mode": "unity",
@@ -350,6 +350,14 @@
     {
       "problem": "Both fighters attack when you press Space.",
       "fix": "Click Enemy. Fighter Move is still in its Inspector. Click its three dots and choose Remove Component."
+    },
+    {
+      "problem": "The attack in Unity stops too early, or the fighter stands still after it.",
+      "fix": "Your new clip has another length, and Unity keeps the old one. Click fighter.fbx, open the tab Animation and choose Rig|Attack. End must be the last frame in Blender, minus 1. Then click Apply."
+    },
+    {
+      "problem": "In your arena, the fighters stand in the floor.",
+      "fix": "The slabs of lesson 9-08 are 20 cm high. Set Position Y to 0.2 for both fighters."
     },
     {
       "problem": "Rig|Heavy is not among the clips in Unity.",
