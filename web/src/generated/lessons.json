@@ -52846,7 +52846,7 @@
       },
       {
         "id": "s5",
-        "text": "You need a handle for the foot. Press Tab for Edit Mode. Click Foot.L, the bone in the boot. The left foot lies in front of the right one here.\nThe name of the active bone is at the top left of the viewport. Does it say Foot.R? Then click once more.",
+        "text": "You need a handle for the foot. Press Tab for Edit Mode. Click Foot.L, the bone in the boot. The left foot lies in front of the right one here.\nThe name beside the bone stays Foot.R, so read the name of the active bone at the top left of the viewport. Is that Foot.R? Then click once more.",
         "key": "Tab",
         "model": "rest",
         "mode": "edit",
@@ -53190,7 +53190,7 @@
       },
       {
         "id": "s20",
-        "text": "Press Numpad 1. Click Knee Pole.L, press G, move the mouse to the side and click. The knee follows. Then press Alt + G to put the pole back.",
+        "text": "Move the mouse back over the fighter and press Numpad 1. Click Knee Pole.L, press G, move the mouse to the side and click. The knee follows. Then press Alt + G to put the pole back.",
         "key": "Alt + G",
         "menu": "Pose > Clear Transform > Location",
         "model": "poled",
