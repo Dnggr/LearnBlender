@@ -18,6 +18,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import facts  # noqa: E402
 
 LESSON_ID = "2-05-loop-cut"
 ASSETS = common.repo_root() / "lessons" / "assets" / LESSON_ID
@@ -500,6 +501,14 @@ def prove_facts():
     return facts
 
 
+def prove_close(lesson):
+    """Frame Selected in step 3 and in the last hint makes the strips on top of the wall large enough to click."""
+    facts.load_starter(lesson)
+    strip = [(x, y, 0.9) for x in (0.5, 0.7) for y in (-0.1, 0.1)]
+    board = [(x, y, z) for x in (-0.7, 0.7) for y in (-0.1, 0.1) for z in (0, 0.9)]
+    return facts.goes_close(lesson, lesson["steps"][2], strip, board, 50)
+
+
 def check_hotspots(lesson):
     """Returns how many hotspots each shape in the steps and the goal has."""
     shown = common.lesson_models(lesson)
@@ -523,8 +532,8 @@ def main():
     common.save_starter(starter, [build_board()])
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
-    # In a window the cut goes back to vertex select, so only the 3 of step 8 changes the select mode. See prove_select_mode.
-    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_checks(lesson), *prove_facts()]
+    # In a window the cut goes back to vertex select, so only the 3 of step 9 changes the select mode. See prove_select_mode.
+    proofs = [*export_shapes(build_file), common.assert_select_modes(lesson), *prove_checks(lesson), *prove_facts(), facts.opens_with_starter(lesson), prove_close(lesson)]
     on_surface = check_hotspots(lesson)
 
     print(f"\nLesson {LESSON_ID}")
