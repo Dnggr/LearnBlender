@@ -140,7 +140,8 @@ def add_material(obj, name, kind):
     shader = tree.nodes["Principled BSDF"]
     shader.inputs["Roughness"].default_value = roughness
     ramp, pattern = tree.nodes.new("ShaderNodeValToRGB"), tree.nodes.new(texture)
-    ramp.location, pattern.location = (-280, 300), (-460, 300)
+    # In a row to the left of Principled BSDF, so that no node lies on another one.
+    ramp.location, pattern.location = (-520, 100), (-750, 100)
     pattern.inputs["Scale"].default_value = scale
     if "Distortion" in pattern.inputs and texture == "ShaderNodeTexWave":
         pattern.inputs["Distortion"].default_value = 3.0

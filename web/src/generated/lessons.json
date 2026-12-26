@@ -31988,7 +31988,7 @@
       },
       {
         "id": "s7",
-        "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press New Image. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
+        "text": "Press New on this node. A small window opens, and its Name is ready for typing. Type Stool baked and press Enter. Leave Width and Height at 1024 and press New Image. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
         "menu": "Image Texture > New",
         "model": "nodes",
         "mode": "object",
@@ -32476,7 +32476,7 @@
       },
       {
         "id": "s10",
-        "text": "Below it, open Sampling, then Render, if they are closed. Double-click the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
+        "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "nodes",
         "mode": "object",
@@ -33882,7 +33882,7 @@
       },
       {
         "id": "s19",
-        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
+        "text": "The picture is only in the memory of the computer. Choose Image > Save As at the top of the left half. Pick a folder in the window that opens. Click the name at the bottom, type stool.png and press Enter. Then press Save As Image. This file is what you give to a game, together with the model.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "gray",
@@ -33901,7 +33901,7 @@
       },
       {
         "id": "s21",
-        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. The baked wood is there.",
+        "text": "Move the mouse over the 3D viewport, press Z and click Material Preview. The baked wood is there. Press the period key on the numpad to see it from close by.",
         "key": "Z",
         "menu": "Z > Material Preview",
         "model": "baked",
@@ -33975,7 +33975,7 @@
             ]
           },
           {
-            "text": "Press New on the node, type a name and press New Image.",
+            "text": "Press New on the node, type a name, press Enter and press New Image.",
             "keys": [
               "Click"
             ]
@@ -34230,7 +34230,7 @@
     "hints": [
       "The order is the same as for the stool: an empty picture, bake, connect, save. Cycles and the settings under Bake are still right if you go on in the same file.",
       "Click the stone in Layout, then go to Shading. Add an Image Texture, press New, and leave it unconnected. Click its title. Check the Render tab: Render Engine Cycles, Bake Type Diffuse, and only Color ticked under Influence. Press Bake. Only after that, connect the picture to Base Color. Then save the picture.",
-      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, and under Influence tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
+      "Click Layout and click the stone. Click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone baked, press Enter and press New Image. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake, choose Diffuse, and under Influence tick only Color. Press Bake. Drag from Color on the Image Texture to Base Color. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone baked. Choose Image > Save As, pick a folder and press Save As Image."
     ],
     "cards": [
       {
@@ -34633,7 +34633,7 @@
       },
       {
         "id": "s11",
-        "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Door normal and press Enter. Leave Width and Height at 1024 and press New Image. The title of the node now says Door normal.",
+        "text": "Press New on this node. A small window opens, and its Name is ready for typing. Type Door normal and press Enter. Leave Width and Height at 1024 and press New Image. The title of the node now says Door normal.",
         "menu": "Image Texture > New",
         "model": "iron",
         "mode": "object",
@@ -35026,7 +35026,7 @@
       },
       {
         "id": "s15",
-        "text": "Below it, open Sampling, then Render, if they are closed. Double-click the number beside Max Samples, type 16 and press Enter. That is enough for a clean normal map.",
+        "text": "Below it, open Sampling, then Render, if they are closed. Click the middle of the number beside Max Samples, type 16 and press Enter. That is enough for a clean normal map.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "iron",
         "mode": "object",
@@ -35391,7 +35391,7 @@
       },
       {
         "id": "s18",
-        "text": "Click the name Selected to Active to open that part. Double-click the number beside Extrusion, type 0.05 and press Enter. Blender starts 5 centimeters outside the box and looks inward until it meets the detailed door. The rivets and the lock stand out by about 4 centimeters, so 5 is enough.",
+        "text": "Click the name Selected to Active to open that part. Click the middle of the number beside Extrusion, type 0.05 and press Enter. Blender starts 5 centimeters outside the box and looks inward until it meets the detailed door. The rivets and the lock stand out by about 4 centimeters, so 5 is enough.",
         "menu": "Render tab > Bake > Selected to Active > Extrusion",
         "model": "iron",
         "mode": "object",
@@ -36844,7 +36844,7 @@
       },
       {
         "id": "s31",
-        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
+        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. Pick a folder. Click the name at the bottom, type door_normal.png and press Enter. Then press Save As Image. In a game engine you use this file as the normal map of the door.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "plain_gray",
@@ -36869,7 +36869,7 @@
       },
       {
         "id": "s33",
-        "text": "Move the mouse over the viewport, press Z and click Material Preview. The rivets are back.",
+        "text": "Move the mouse over the viewport, press Z and click Material Preview. The rivets are back. Press the period key on the numpad to see them from close by.",
         "key": "Z",
         "model": "done",
         "mode": "object",
@@ -37397,7 +37397,7 @@
     "hints": [
       "The order is the same as for the door: an empty picture on the plain box, Non-Color, bake from the detailed model, connect, save. The settings under Bake are still right if you go on in the same file.",
       "Click Stone low in the Outliner and go to Shading. Add an Image Texture and press New. Set Color Space to Non-Color and click the title of the node. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Only after that, add a Normal Map node and connect it. Then save the picture.",
-      "Click Layout, click Stone low in the Outliner and click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone normal and press New Image. Set Color Space to Non-Color. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake and choose Normal. Tick Selected to Active, open it and set Extrusion to 0.05. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Click Stone high in the Outliner and press H over the large view. Click Stone low. In the Shader Editor, press Shift + A and choose Displacement > Normal Map. Drag from Color on the Image Texture to Color on the Normal Map, and from Normal there to Normal on Principled BSDF. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone normal. Choose Image > Save As, pick a folder and press Save As Image."
+      "Click Layout, click Stone low in the Outliner and click Shading. In the Shader Editor, press Shift + A, choose Texture > Image Texture and click empty space. Press New on it, type Stone normal, press Enter and press New Image. Set Color Space to Non-Color. Click the title of the node. In the Render tab, choose Cycles beside Render Engine and set Max Samples to 16 under Sampling > Render. Open Bake and choose Normal. Tick Selected to Active, open it and set Extrusion to 0.05. In the Outliner, click Stone high, then hold Ctrl and click Stone low. Press Bake. Click Stone high in the Outliner and press H over the large view. Click Stone low. In the Shader Editor, press Shift + A and choose Displacement > Normal Map. Drag from Color on the Image Texture to Color on the Normal Map, and from Normal there to Normal on Principled BSDF. Click UV Editing. If the left half shows another picture, click the picture icon and choose Stone normal. Choose Image > Save As, pick a folder and press Save As Image."
     ],
     "cards": [
       {
