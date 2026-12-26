@@ -144,20 +144,20 @@ def by_hand(lesson):
     facts.load_starter(lesson)
     body, rig, sword, shield = (bpy.data.objects[name] for name in ("Fighter", "Rig", "Sword", "Shield"))
     walk.step("20 bones", "shows its name")
-    facts.click(body)
-    bones.add_with_shift(rig)
+    bones.click(body)
+    bones.click(rig, shift=True)
     walk.step()
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     walk.step("With Automatic Weights")
-    facts.click(body)
+    bones.click(body)
     walk.step("named Armature")
     walk.step("Vertex Groups")
-    facts.click(rig)
+    bones.click(rig)
     bones.tab("POSE")
     walk.step()
 
     def turn(bone, axis, degrees):
-        bones.pick_pose(rig, bone)
+        bones.click_bone(rig, bone)
         bones.turn(axis, degrees)
 
     turn(*WAVE[0])
@@ -172,13 +172,13 @@ def by_hand(lesson):
     walk.step("Press A", "Alt + R")
     bones.tab("OBJECT")
     walk.step()
-    facts.click(sword)
+    bones.click(sword)
     bones.grab("Z", SWORD_UP)
     walk.step(f"type {SWORD_UP:g} ")
-    bones.add_with_shift(rig)
+    bones.click(rig, shift=True)
     bones.tab("POSE")
     walk.step("Hold Shift")
-    bones.pick_pose(rig, "Hand.R")
+    bones.click_bone(rig, "Hand.R")
     bpy.ops.object.parent_set(type="BONE")
     walk.step("Hand.R", "choose Bone")
     turn(*STRIKE[0])
@@ -186,7 +186,7 @@ def by_hand(lesson):
     turn(*STRIKE[1])
     walk.step("Lower Arm.R")
     bones.tab("OBJECT")
-    facts.click(rig)
+    bones.click(rig)
     walk.step()
     return [walk.end(), *by_hints(lesson, rig, shield)]
 
@@ -206,16 +206,16 @@ def by_hints(lesson, rig, shield):
         studio.said(place, f"{axis}, {value}.")
     bpy.context.view_layer.update()
     off = max(abs(one - other) for row, line in zip(shield.matrix_world, ON_ARM) for one, other in zip(row, line))
-    bones.add_with_shift(rig)
+    bones.click(rig, shift=True)
     bones.tab("POSE")
-    bones.pick_pose(rig, "Lower Arm.L")
+    bones.click_bone(rig, "Lower Arm.L")
     bpy.ops.object.parent_set(type="BONE")
     told = [(bone, axis, float(degrees)) for bone, turns in re.findall(r"([A-Z][A-Za-z .]*?) ((?:[XYZ] -?\d+(?:, then )?)+)", stance.split(": ", 1)[1]) for axis, degrees in re.findall(r"([XYZ]) (-?\d+)", turns)]
     wanted = [turn for turn in STANCE if turn[0] not in ("Flame", "Hand.R")]
     if sorted(told) != sorted(wanted):
         common.fail(f"the third hint turns {told}, the picture {wanted}")
     for bone, axis, degrees in told:
-        bones.pick_pose(rig, bone)
+        bones.click_bone(rig, bone)
         bones.turn(axis, degrees)
     bones.tab("OBJECT")
     return [facts.expect("the second hint puts the shield where the picture has it", off < 1e-4, True), facts.passes(lesson, "the steps and then the hints")]

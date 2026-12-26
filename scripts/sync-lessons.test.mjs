@@ -1220,11 +1220,13 @@ test("result-link vector: fragment decodes to payload", () => {
   assert.deepEqual(JSON.parse(json), payload);
 });
 
-/** The real build, where the feet are the bones of a rig. */
+/** The real build, where the feet are a bone of a rig, with a side of the slab as the ball at each end. */
 const rigBuild = () => {
   const build = realBuild();
+  const [root, tip] = Object.keys(build.groups).filter((name) => name !== "feet");
+  build.groups = { ...build.groups, feet_root: build.groups[root], feet_tip: build.groups[tip] };
   const count = Object.values(build.shapes)[0].length / 3;
-  return { ...build, rig: { object: "rig", body: "table", bones: ["feet"] }, weights: { [Object.keys(build.shapes)[0]]: Array(count).fill(0.5) } };
+  return { ...build, rig: { object: "rig", body: "table", bones: ["feet", "feet_root", "feet_tip"], roots: { feet: "feet_root" } }, weights: { [Object.keys(build.shapes)[0]]: Array(count).fill(0.5) } };
 };
 
 test("validateLessonBuild accepts bones in the modes of a rig, and its two objects in Object Mode", () => {
@@ -1234,6 +1236,7 @@ test("validateLessonBuild accepts bones in the modes of a rig, and its two objec
   Object.assign(lesson.steps[1], { mode: "pose", select: ["feet"] });
   Object.assign(lesson.steps[2], { mode: "weight", select: ["feet"], model: weighted });
   for (const step of lesson.steps.slice(3)) if (step.mode === "edit") step.select = ["feet"];
+  lesson.steps.findLast((step) => step.mode === "edit").select = ["rig"]; // all bones
   for (const hotspot of lesson.hotspots) for (const action of hotspot.make ?? []) if (action.select) action.select = ["feet"];
   assert.deepEqual(validateLessonBuild(lesson, rigBuild()), []);
 });
@@ -1246,6 +1249,9 @@ test("validateLessonBuild reports what is wrong with a rig", () => {
     ["the body in Pose Mode", (lesson) => { Object.assign(lesson.steps[0], { mode: "pose", select: [other] }); }, /which is not a bone of the rig/],
     ["a select mode in Pose Mode", (lesson) => { Object.assign(lesson.steps[0], { mode: "pose", select: [], selectMode: "face" }); }, /selectMode has no meaning in Pose Mode/],
     ["a rig with the name of a group", (_lesson, build) => { build.rig.object = "feet"; }, /two names that no group has/],
+    ["a rig that does not say where its bones begin", (_lesson, build) => { delete build.rig.roots; }, /rig\.roots must map each bone/],
+    ["a bone that begins at no ball", (_lesson, build) => { build.rig.roots.feet = "nowhere"; }, /rig\.roots must map each bone/],
+    ["another ball in a shape that is not there", (_lesson, build) => { build.rig.rootsIn = { nowhere: { feet: "feet_tip" } }; }, /rig\.rootsIn must map a shape/],
     ["a rig without bones", (_lesson, build) => { build.rig.bones = []; }, /rig\.bones must be/],
     ["too few weights", (_lesson, build) => { build.weights[Object.keys(build.weights)[0]] = [1]; }, /must be a number from 0 to 1 for each vertex/],
   ];

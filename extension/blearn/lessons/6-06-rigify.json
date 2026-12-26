@@ -70,7 +70,7 @@
       "key": "Tab, Numpad 1",
       "model": "meta",
       "mode": "edit",
-      "select": ["spine", "spine_tip", "spine_root", "spine_001", "spine_001_tip", "spine_002", "spine_002_tip", "spine_003", "spine_003_tip", "spine_004", "spine_004_tip", "spine_004_root", "spine_005", "spine_005_tip", "spine_006", "spine_006_tip", "shoulder_l", "shoulder_l_tip", "shoulder_l_root", "upper_arm_l", "upper_arm_l_tip", "upper_arm_l_root", "forearm_l", "forearm_l_tip", "hand_l", "hand_l_tip", "thigh_l", "thigh_l_tip", "thigh_l_root", "shin_l", "shin_l_tip", "foot_l", "foot_l_tip", "toe_l", "toe_l_tip", "heel_02_l", "heel_02_l_tip", "heel_02_l_root", "breast_l", "breast_l_tip", "breast_l_root", "pelvis_l", "pelvis_l_tip", "pelvis_l_root", "shoulder_r", "shoulder_r_tip", "shoulder_r_root", "upper_arm_r", "upper_arm_r_tip", "upper_arm_r_root", "forearm_r", "forearm_r_tip", "hand_r", "hand_r_tip", "thigh_r", "thigh_r_tip", "thigh_r_root", "shin_r", "shin_r_tip", "foot_r", "foot_r_tip", "toe_r", "toe_r_tip", "heel_02_r", "heel_02_r_tip", "heel_02_r_root", "breast_r", "breast_r_tip", "breast_r_root", "pelvis_r", "pelvis_r_tip", "pelvis_r_root"],
+      "select": ["rig"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -80,7 +80,7 @@
       "key": "Shift + Left Click",
       "model": "meta",
       "mode": "edit",
-      "select": ["breast_l", "breast_l_tip", "breast_l_root", "breast_r", "breast_r_tip", "breast_r_root", "pelvis_l", "pelvis_l_tip", "pelvis_l_root", "pelvis_r", "pelvis_r_tip", "pelvis_r_root"],
+      "select": ["breast_l", "breast_r", "pelvis_l", "pelvis_r"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -111,7 +111,7 @@
       "menu": "View > Sidebar",
       "model": "low",
       "mode": "edit",
-      "select": ["spine", "spine_tip", "spine_root"],
+      "select": ["spine"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -120,16 +120,16 @@
       "text": "The next bone starts where the last one ends, so it needs only its Tail. Click spine.001 and type 0, 0 and 1.24. Click spine.002 and type 0, 0 and 1.34. Click spine.003 and type 0, 0 and 1.44.",
       "model": "back",
       "mode": "edit",
-      "select": ["spine_003", "spine_003_tip", "spine_002_tip"],
+      "select": ["spine_003", "spine_002_tip"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
     {
       "id": "s11",
-      "text": "spine.004 is the neck. It does not hang on the bone below it, so it needs both ends. Click it. At Head, type 0, 0 and 1.44. At Tail, type 0, 0 and 1.49.",
+      "text": "Click spine.004, the neck. It does not hang on the bone below it, so it needs both ends. At Head, type 0, 0 and 1.44. At Tail, type 0, 0 and 1.49.",
       "model": "neck",
       "mode": "edit",
-      "select": ["spine_004", "spine_004_tip", "spine_004_root"],
+      "select": ["spine_004"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -138,7 +138,7 @@
       "text": "Click spine.005. At Tail, type 0, 0 and 1.54. Click spine.006, the head. At Tail, type 0, 0 and 1.75.",
       "model": "head",
       "mode": "edit",
-      "select": ["spine_006", "spine_006_tip", "spine_005_tip"],
+      "select": ["spine_006", "spine_005_tip"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -147,7 +147,7 @@
       "text": "Now the arm on the right side of the picture. It is the left arm of the fighter. Click shoulder.L. At Head, type 0.03, 0 and 1.44. At Tail, type 0.2, 0 and 1.43.",
       "model": "shoulder",
       "mode": "edit",
-      "select": ["shoulder_l", "shoulder_l_tip", "shoulder_l_root"],
+      "select": ["shoulder_l"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -156,7 +156,7 @@
       "text": "Click upper_arm.L. At Head, type 0.22, 0 and 1.42. At Tail, type 0.44, 0.02 and 1.24. So the elbow is a little to the back. Rigify sees from this bend how a joint works.",
       "model": "upper",
       "mode": "edit",
-      "select": ["upper_arm_l", "upper_arm_l_tip", "upper_arm_l_root"],
+      "select": ["upper_arm_l"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -165,7 +165,7 @@
       "text": "Click forearm.L. At Tail, type 0.61, 0 and 1.1. Click hand.L. At Tail, type 0.75, 0 and 0.98.",
       "model": "arm",
       "mode": "edit",
-      "select": ["hand_l", "hand_l_tip", "forearm_l_tip"],
+      "select": ["hand_l", "forearm_l_tip"],
       "view": "front",
       "closeup": ["shirt", "skin"]
     },
@@ -174,7 +174,7 @@
       "text": "Now the left leg. Click thigh.L. At Head, type 0.09, 0 and 0.9. At Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front.",
       "model": "thigh",
       "mode": "edit",
-      "select": ["thigh_l", "thigh_l_tip", "thigh_l_root"],
+      "select": ["thigh_l"],
       "view": "front",
       "closeup": ["trousers", "leather"]
     },
@@ -183,7 +183,7 @@
       "text": "Click shin.L. At Tail, type 0.09, 0 and 0.12. This is the ankle.",
       "model": "shin",
       "mode": "edit",
-      "select": ["shin_l", "shin_l_tip", "thigh_l_tip"],
+      "select": ["shin_l", "thigh_l_tip"],
       "view": "front",
       "closeup": ["trousers", "leather"]
     },
@@ -192,7 +192,7 @@
       "text": "From the front, the bones of the foot hide each other. Drag with the middle mouse button to see the foot from the side a little. Click foot.L. At Tail, type 0.1, -0.12 and 0.03. Click toe.L. At Tail, type 0.11, -0.21 and 0.03.",
       "model": "toe",
       "mode": "edit",
-      "select": ["toe_l", "toe_l_tip", "foot_l_tip"],
+      "select": ["toe_l", "foot_l_tip"],
       "closeup": ["foot_l", "heel_02_l", "shin_l"]
     },
     {
@@ -200,7 +200,7 @@
       "text": "Click heel.02.L, the small bone on the floor under the heel. At Head, type 0.04, 0.07 and 0. At Tail, type 0.14, 0.07 and 0. Now every joint is in its place.",
       "model": "fit",
       "mode": "edit",
-      "select": ["heel_02_l", "heel_02_l_tip", "heel_02_l_root"],
+      "select": ["heel_02_l"],
       "closeup": ["foot_l", "heel_02_l", "shin_l"]
     },
     {
@@ -366,7 +366,7 @@
           "keys": ["G"],
           "model": "fit",
           "mode": "edit",
-          "select": [],
+          "select": ["heel_02_l"],
           "main": true
         },
         {

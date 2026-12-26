@@ -203,6 +203,10 @@ export function parseBuild(value: unknown): Build {
     if (!isObject(rig) || rig.object === rig.body || [rig.object, rig.body].some((name) => typeof name !== "string" || Object.hasOwn(groups, name))) return fail("its rig and its body have no names of their own");
     if (!Array.isArray(rig.bones) || rig.bones.length === 0) return fail("its rig has no list of bones");
     for (const name of rig.bones) if (typeof name !== "string" || !Object.hasOwn(groups, name)) return fail(`the bone ${JSON.stringify(name)} is not a group of faces`);
+    const { bones, roots, rootsIn = {} } = rig;
+    const areBalls = (own: unknown) => isObject(own) && Object.entries(own).every((pair) => [...pair, `${pair[0]}_tip`].every((name) => bones.includes(name)));
+    if (!areBalls(roots)) return fail("its rig does not say which ball is at the root of each bone");
+    if (!isObject(rootsIn) || !Object.entries(rootsIn).every(([shape, own]) => Object.hasOwn(shapes, shape) && areBalls(own))) return fail("the balls of its rig are not those of its shapes");
   }
   if (weights !== undefined) {
     if (!isObject(weights)) return fail("its weights are not an object");

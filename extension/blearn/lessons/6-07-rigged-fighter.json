@@ -89,7 +89,7 @@
     },
     {
       "id": "s7",
-      "text": "The leg starts at the lower ball of Hips. Click it. Press E, move the mouse down and click. Name the bone Upper Leg.L. Under Head, type 0.09, 0 and 0.9. Under Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front, as the elbow is a little to the back.",
+      "text": "The leg starts at the hips. Click the lower ball of Hips. Press E, move the mouse down and click. Name the bone Upper Leg.L. Under Head, type 0.09, 0 and 0.9. Under Tail, type 0.09, -0.02 and 0.52. So the knee is a little to the front, as the elbow is a little to the back.",
       "key": "E",
       "menu": "Armature > Extrude",
       "model": "thigh",
@@ -114,7 +114,7 @@
       "menu": "Armature > Parent > Make",
       "model": "left",
       "mode": "edit",
-      "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "hips", "hips_root", "hips_tip"],
+      "select": ["upper_leg_l", "hips"],
       "view": "front"
     },
     {
@@ -124,7 +124,7 @@
       "menu": "Armature > Bone Roll > Recalculate Roll",
       "model": "left",
       "mode": "edit",
-      "select": ["hips", "hips_tip", "spine", "spine_tip", "chest", "chest_tip", "neck", "neck_tip", "head", "head_tip", "flame", "flame_tip", "shoulder_l", "shoulder_l_tip", "upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip", "hand_l", "hand_l_tip", "upper_leg_l", "upper_leg_l_tip", "lower_leg_l", "lower_leg_l_tip", "foot_l", "foot_l_tip", "hips_root", "upper_leg_l_root"],
+      "select": ["rig"],
       "view": "front"
     },
     {
@@ -134,7 +134,7 @@
       "menu": "Armature > Duplicate",
       "model": "foot_handle",
       "mode": "edit",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_l_root"],
+      "select": ["foot_ik_l"],
       "panel": {
         "tab": "Bone",
         "point": true,
@@ -156,7 +156,7 @@
       "menu": "Armature > Extrude",
       "model": "pole",
       "mode": "edit",
-      "select": ["knee_pole_l", "knee_pole_l_tip", "knee_pole_l_root"],
+      "select": ["knee_pole_l"],
       "view": "right",
       "panel": {
         "tab": "Bone",
@@ -179,7 +179,7 @@
       "menu": "Armature > Extrude",
       "model": "handles",
       "mode": "edit",
-      "select": ["look", "look_tip", "look_root"],
+      "select": ["look"],
       "view": "right",
       "panel": {
         "tab": "Bone",
@@ -202,7 +202,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "handles",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "lower_leg_l", "lower_leg_l_tip", "foot_ik_l_root"],
+      "select": ["foot_ik_l", "lower_leg_l"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -226,7 +226,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "handles",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_l_root"],
+      "select": ["foot_ik_l"],
       "view": "right"
     },
     {
@@ -236,7 +236,7 @@
       "menu": "Armature > Symmetrize",
       "model": "both",
       "mode": "edit",
-      "select": ["foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_r", "foot_r_tip", "hand_r", "hand_r_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_r", "lower_leg_r_tip", "shoulder_r", "shoulder_r_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip", "chest_tip"],
+      "select": ["foot_ik_r", "foot_r", "hand_r", "knee_pole_r", "lower_arm_r", "lower_leg_r", "shoulder_r", "upper_arm_r", "upper_leg_r", "chest_tip"],
       "view": "front"
     },
     {
@@ -255,7 +255,7 @@
       "key": "Ctrl + Tab",
       "model": "red",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["leather", "trousers"]
     },
@@ -265,7 +265,7 @@
       "menu": "Weights > Limit Total",
       "model": "red",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["leather", "trousers"]
     },
@@ -276,7 +276,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "tracked",
       "mode": "pose",
-      "select": ["look", "look_tip", "look_root", "head", "head_tip"],
+      "select": ["look", "head"],
       "panel": {
         "tab": "Bone Constraints",
         "point": true,
@@ -297,7 +297,7 @@
       "menu": "Pose > Transform > Move",
       "model": "look",
       "mode": "pose",
-      "select": ["look", "look_tip", "look_root"]
+      "select": ["look"]
     },
     {
       "id": "s22",
@@ -306,7 +306,7 @@
       "menu": "Pose > Clear Transform > Location",
       "model": "tracked",
       "mode": "pose",
-      "select": ["look", "look_tip", "look_root"]
+      "select": ["look"]
     },
     {
       "id": "s23",
@@ -325,7 +325,7 @@
       "menu": "Pose > Parent > Bone",
       "model": "sword",
       "mode": "pose",
-      "select": ["hand_r", "hand_r_tip"]
+      "select": ["hand_r"]
     },
     {
       "id": "s25",
@@ -344,7 +344,7 @@
       "menu": "Pose > Parent > Bone",
       "model": "armed",
       "mode": "pose",
-      "select": ["lower_arm_l", "lower_arm_l_tip"]
+      "select": ["lower_arm_l"]
     },
     {
       "id": "s27",
@@ -353,7 +353,7 @@
       "menu": "Pose > Transform > Move",
       "model": "crouch",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_ik_l_root"]
+      "select": ["foot_ik_l"]
     },
     {
       "id": "s28",
@@ -362,7 +362,7 @@
       "menu": "Pose > Transform > Move",
       "model": "low",
       "mode": "pose",
-      "select": ["knee_pole_r", "knee_pole_r_tip", "knee_pole_r_root"]
+      "select": ["knee_pole_r"]
     },
     {
       "id": "s29",
@@ -371,7 +371,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "turned",
       "mode": "pose",
-      "select": ["chest", "chest_tip"]
+      "select": ["chest"]
     },
     {
       "id": "s30",
@@ -380,7 +380,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "raised",
       "mode": "pose",
-      "select": ["hand_r", "hand_r_tip"]
+      "select": ["hand_r"]
     },
     {
       "id": "s31",
@@ -389,7 +389,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "stance",
       "mode": "pose",
-      "select": ["lower_arm_l", "lower_arm_l_tip"]
+      "select": ["lower_arm_l"]
     },
     {
       "id": "s32",
@@ -398,7 +398,7 @@
       "menu": "File > Save",
       "model": "stance",
       "mode": "pose",
-      "select": ["lower_arm_l", "lower_arm_l_tip"]
+      "select": ["lower_arm_l"]
     }
   ],
   "hotspots": [
@@ -414,35 +414,20 @@
           "keys": ["E"],
           "model": "left",
           "mode": "edit",
-          "select": [
-            "shoulder_l",
-            "shoulder_l_tip",
-            "upper_arm_l",
-            "upper_arm_l_tip",
-            "lower_arm_l",
-            "lower_arm_l_tip",
-            "hand_l",
-            "hand_l_tip",
-            "upper_leg_l",
-            "upper_leg_l_tip",
-            "lower_leg_l",
-            "lower_leg_l_tip",
-            "foot_l",
-            "foot_l_tip"
-          ]
+          "select": ["foot_l_tip"]
         },
         {
           "text": "Handles and rules for the left leg.",
           "keys": ["Shift", "Ctrl", "C"],
           "model": "handles",
           "mode": "edit",
-          "select": ["foot_ik_l", "foot_ik_l_tip", "knee_pole_l", "knee_pole_l_tip", "look", "look_tip"]
+          "select": ["look"]
         },
         {
           "text": "Symmetrize gives you the other side.",
           "model": "both",
           "mode": "edit",
-          "select": [],
+          "select": ["foot_ik_r", "foot_r", "hand_r", "knee_pole_r", "lower_arm_r", "lower_leg_r", "shoulder_r", "upper_arm_r", "upper_leg_r", "chest_tip"],
           "main": true
         },
         {
@@ -450,14 +435,14 @@
           "keys": ["Ctrl", "P"],
           "model": "armed",
           "mode": "pose",
-          "select": ["hand_r", "hand_r_tip", "lower_arm_l", "lower_arm_l_tip"]
+          "select": ["lower_arm_l"]
         },
         {
           "text": "Then the first pose.",
           "keys": ["G"],
           "model": "stance",
           "mode": "pose",
-          "select": ["hips", "hips_tip"]
+          "select": ["lower_arm_l"]
         }
       ],
       "how": "Bones, handles, rules, mirror, weights, weapons, pose. If you keep this order, you do nothing twice.",

@@ -458,6 +458,7 @@ Lesson 6-04, constraints:
 - [ ] R on the left knee stops at 0 with Affect Transform on, also when you type -100
 - [ ] Ctrl + Tab in Edit Mode of an armature opens a ring with Pose Mode in it (6-04 and 6-05)
 - [ ] After E, a click on the middle of the new bone selects all of it, and F2 names it (6-04 and 6-05)
+- [ ] In Edit Mode, a selected bone that is connected colors the ball it shares with its parent. In Pose Mode that ball stays grey (6-01 to 6-07)
 - [ ] A rig made by hand passes 7 of 7
 
 Lesson 6-05, Inverse Kinematics:

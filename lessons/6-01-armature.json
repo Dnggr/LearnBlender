@@ -218,7 +218,7 @@
       "menu": "Armature > Transform > Move",
       "model": "upper_leg",
       "mode": "edit",
-      "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip"],
+      "select": ["upper_leg_l"],
       "view": "front"
     },
     {
@@ -268,7 +268,7 @@
       "menu": "Armature > Parent > Make",
       "model": "bent",
       "mode": "edit",
-      "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "hips", "hips_root", "hips_tip"],
+      "select": ["upper_leg_l", "hips"],
       "view": "front"
     },
     {
@@ -277,7 +277,7 @@
       "menu": "Armature > Symmetrize",
       "model": "rest",
       "mode": "edit",
-      "select": ["shoulder_r", "shoulder_r_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip", "upper_leg_r", "upper_leg_r_tip", "lower_leg_r", "lower_leg_r_tip", "foot_r", "foot_r_tip", "upper_leg_r_root", "chest_tip"],
+      "select": ["shoulder_r", "upper_arm_r", "lower_arm_r", "hand_r", "upper_leg_r", "lower_leg_r", "foot_r", "chest_tip"],
       "view": "front"
     },
     {
@@ -296,7 +296,7 @@
       "key": "Ctrl + Tab",
       "model": "rest",
       "mode": "pose",
-      "select": ["shoulder_r", "shoulder_r_tip", "upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip", "upper_leg_r", "upper_leg_r_tip", "lower_leg_r", "lower_leg_r_tip", "foot_r", "foot_r_tip", "upper_leg_r_root"],
+      "select": ["shoulder_r", "upper_arm_r", "lower_arm_r", "hand_r", "upper_leg_r", "lower_leg_r", "foot_r"],
       "view": "front"
     },
     {
@@ -306,7 +306,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "posed",
       "mode": "pose",
-      "select": ["upper_arm_l", "upper_arm_l_tip"],
+      "select": ["upper_arm_l"],
       "view": "front"
     },
     {
@@ -316,7 +316,7 @@
       "menu": "Pose > Clear Transform > Rotation",
       "model": "rest",
       "mode": "pose",
-      "select": ["upper_arm_l", "upper_arm_l_tip"],
+      "select": ["upper_arm_l"],
       "view": "front"
     }
   ],
@@ -437,7 +437,7 @@
           "keys": ["G", "X"],
           "model": "upper_leg",
           "mode": "edit",
-          "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip"],
+          "select": ["upper_leg_l"],
           "view": "front",
           "main": true
         },
@@ -454,7 +454,7 @@
           "keys": ["Ctrl", "P"],
           "model": "bent",
           "mode": "edit",
-          "select": ["upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "hips", "hips_root", "hips_tip"],
+          "select": ["upper_leg_l", "hips"],
           "view": "front"
         }
       ],
@@ -473,23 +473,7 @@
           "text": "Select all and choose Symmetrize.",
           "model": "rest",
           "mode": "edit",
-          "select": [
-            "shoulder_r",
-            "shoulder_r_tip",
-            "upper_arm_r",
-            "upper_arm_r_tip",
-            "lower_arm_r",
-            "lower_arm_r_tip",
-            "hand_r",
-            "hand_r_tip",
-            "upper_leg_r",
-            "upper_leg_r_tip",
-            "lower_leg_r",
-            "lower_leg_r_tip",
-            "foot_r",
-            "foot_r_tip",
-            "upper_leg_r_root"
-          ],
+          "select": ["shoulder_r", "upper_arm_r", "lower_arm_r", "hand_r", "upper_leg_r", "lower_leg_r", "foot_r", "chest_tip"],
           "view": "front",
           "main": true
         }

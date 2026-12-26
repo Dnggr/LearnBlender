@@ -35,7 +35,7 @@
       "menu": "Pose > Transform > Move",
       "model": "sunk",
       "mode": "pose",
-      "select": ["hips", "hips_tip"],
+      "select": ["hips"],
       "view": "right"
     },
     {
@@ -45,7 +45,7 @@
       "menu": "Pose > Clear Transform > Location",
       "model": "rest",
       "mode": "pose",
-      "select": ["hips", "hips_tip"],
+      "select": ["hips"],
       "view": "right"
     },
     {
@@ -54,7 +54,7 @@
       "key": "Tab, Numpad 1",
       "model": "rest",
       "mode": "edit",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "front"
     },
     {
@@ -64,7 +64,7 @@
       "menu": "Armature > Duplicate",
       "model": "copied",
       "mode": "edit",
-      "select": ["foot_ik_l", "foot_ik_l_tip"],
+      "select": ["foot_ik_l"],
       "view": "front"
     },
     {
@@ -74,14 +74,14 @@
       "menu": "Armature > Parent > Clear",
       "model": "copied",
       "mode": "edit",
-      "select": ["foot_ik_l", "foot_ik_l_tip"]
+      "select": ["foot_ik_l"]
     },
     {
       "id": "s8",
       "text": "In the Properties editor, open the Bone tab. Under Transform, set Length to 0.35. Now the handle is longer than the boot and easy to click. Turn off Deform, as with Look in lesson 6-04.",
       "model": "control",
       "mode": "edit",
-      "select": ["foot_ik_l", "foot_ik_l_tip"],
+      "select": ["foot_ik_l"],
       "panel": {
         "tab": "Bone",
         "point": true,
@@ -123,7 +123,7 @@
       "menu": "Edit > Rename Active Item",
       "model": "grown",
       "mode": "edit",
-      "select": ["knee_pole_l", "knee_pole_l_tip"],
+      "select": ["knee_pole_l"],
       "view": "right"
     },
     {
@@ -133,7 +133,7 @@
       "menu": "Armature > Parent > Clear",
       "model": "pole",
       "mode": "edit",
-      "select": ["knee_pole_l", "knee_pole_l_tip"],
+      "select": ["knee_pole_l"],
       "view": "right"
     },
     {
@@ -141,7 +141,7 @@
       "text": "In the Bone tab, turn off Deform. Length still says 0.1 m, because you moved the whole bone and not only its tip.",
       "model": "pole",
       "mode": "edit",
-      "select": ["knee_pole_l", "knee_pole_l_tip"],
+      "select": ["knee_pole_l"],
       "view": "right",
       "panel": {
         "tab": "Bone",
@@ -163,7 +163,7 @@
       "key": "Ctrl + Tab",
       "model": "pole",
       "mode": "pose",
-      "select": ["knee_pole_l", "knee_pole_l_tip"]
+      "select": ["knee_pole_l"]
     },
     {
       "id": "s15",
@@ -172,7 +172,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "pole",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "lower_leg_l", "lower_leg_l_tip"]
+      "select": ["foot_ik_l", "lower_leg_l"]
     },
     {
       "id": "s16",
@@ -181,7 +181,7 @@
       "menu": "Pose > Transform > Move",
       "model": "bent",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip"],
+      "select": ["foot_ik_l"],
       "view": "right"
     },
     {
@@ -189,7 +189,7 @@
       "text": "Click Lower Leg.L and open the Bone Constraints tab. Chain Length is 0, and 0 means: every bone up to the hips takes part. Set it to 2, for the lower and the upper leg. The body stands again. But now the knee bends to the back. A leg has two ways to reach a point, and Blender took the wrong one.",
       "model": "lifted",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -209,7 +209,7 @@
       "text": "So you tell it where the knee is. In the same panel, set Pole Target to Rig, and Bone below it to Knee Pole.L. Press Numpad 1: the knee has jumped to the side. It points to the pole, but with the wrong side of the bone.",
       "model": "side",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "front",
       "panel": {
         "tab": "Bone Constraints",
@@ -231,7 +231,7 @@
       "text": "Press Numpad 3 and set Pole Angle to -90. Now the knee looks to the pole and bends to the front. For other rigs, try 0, 90, -90 and 180: one of them is right.",
       "model": "poled",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -255,7 +255,7 @@
       "menu": "Pose > Clear Transform > Location",
       "model": "poled",
       "mode": "pose",
-      "select": ["knee_pole_l", "knee_pole_l_tip"],
+      "select": ["knee_pole_l"],
       "view": "right"
     },
     {
@@ -265,7 +265,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "flat",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "foot_l", "foot_l_tip"],
+      "select": ["foot_ik_l", "foot_l"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -287,7 +287,7 @@
       "menu": "Pose > Clear Transform > Location",
       "model": "pole",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip"],
+      "select": ["foot_ik_l"],
       "view": "right"
     },
     {
@@ -297,7 +297,7 @@
       "menu": "Pose > Transform > Move",
       "model": "crouch",
       "mode": "pose",
-      "select": ["hips", "hips_tip"],
+      "select": ["hips"],
       "view": "right"
     }
   ],
@@ -314,21 +314,21 @@
           "keys": ["Shift", "D"],
           "model": "control",
           "mode": "edit",
-          "select": ["foot_ik_l", "foot_ik_l_tip"]
+          "select": ["foot_ik_l"]
         },
         {
           "text": "Give Lower Leg.L Inverse Kinematics, Chain Length 2.",
           "keys": ["Shift", "Ctrl", "C"],
           "model": "pole",
           "mode": "pose",
-          "select": ["foot_ik_l", "foot_ik_l_tip", "lower_leg_l", "lower_leg_l_tip"]
+          "select": ["foot_ik_l", "lower_leg_l"]
         },
         {
           "text": "Lift the handle. The leg follows.",
           "keys": ["G"],
           "model": "flat",
           "mode": "pose",
-          "select": ["foot_ik_l", "foot_ik_l_tip"],
+          "select": ["foot_ik_l"],
           "view": "right",
           "main": true
         },
@@ -337,7 +337,7 @@
           "keys": ["G", "Z"],
           "model": "crouch",
           "mode": "pose",
-          "select": ["hips", "hips_tip"]
+          "select": ["hips"]
         }
       ],
       "how": "For walking and standing, legs need IK, because the floor decides where a foot is. Arms that swing free are often better without it: you turn them from the shoulder, as in lesson 6-02.",

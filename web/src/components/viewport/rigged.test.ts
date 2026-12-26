@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { parseBuild } from "../../lib/build";
 import { canShow } from "../../lib/canShow";
-import { splitLook, splitRig } from "../../lib/rig";
+import { splitLook, splitRig, withBalls } from "../../lib/rig";
 import type { Mode } from "@/lib/frames";
 import type { Look } from "./model";
 import { createRigged } from "./rigged";
@@ -15,7 +15,7 @@ const raw = () => ({
   groups: { shirt: [0], hat: [1], hips: [2], hips_tip: [3] },
   clayGroups: ["hips_tip"],
   paints: { rest: { shirt: { color: "#FF0000", metallic: 0, roughness: 1 } } },
-  rig: { object: "rig", body: "fighter", bones: ["hips", "hips_tip"] },
+  rig: { object: "rig", body: "fighter", bones: ["hips", "hips_tip"], roots: {} },
   weights: { rest: Array(16).fill(0.5) },
   shapes: { rest: [...square(-1), ...square(-1, 1), ...square(0), ...square(0, 1)], posed: [...square(-1), ...square(-1, 1), ...square(-3), ...square(-3, 1)] },
 });
@@ -40,6 +40,9 @@ describe("a build with a rig", () => {
       [{ rig: { object: "one", body: "one", bones: ["hips"] } }, /names of their own/],
       [{ rig: { object: "rig", body: "fighter", bones: [] } }, /no list of bones/],
       [{ rig: { object: "rig", body: "fighter", bones: ["leg"] } }, /"leg" is not a group/],
+      [{ rig: { object: "rig", body: "fighter", bones: ["hips"] } }, /which ball is at the root/],
+      [{ rig: { object: "rig", body: "fighter", bones: ["hips"], roots: { hips: "leg" } } }, /which ball is at the root/],
+      [{ rig: { object: "rig", body: "fighter", bones: ["hips"], roots: {}, rootsIn: { other: {} } } }, /not those of its shapes/],
       [{ weights: { rest: [1] } }, /weights of "rest"/],
       [{ weights: { rest: Array(16).fill(2) } }, /weights of "rest"/],
       [{ weights: { other: [] } }, /shape "other"/],
@@ -69,6 +72,26 @@ describe("a build with a rig", () => {
     expect(pose.body).toMatchObject({ mode: "object", select: [], outline: false });
     expect(pose.bones).toMatchObject({ mode: "pose", select: ["hips"] });
     expect(splitLook(parts, look("weight", ["hips"])).body.mode).toBe("weight");
+  });
+
+  it("colors the balls at the ends of a selected bone, as Blender does", () => {
+    // Hips stands alone, the spine is connected to it, and Look is so only while it is being made.
+    const rig = { object: "rig", body: "fighter", bones: [], roots: { hips: "hips_root", spine: "hips_tip", look: "look_root" }, rootsIn: { made: { look: "spine_tip" } } };
+    const balls = (mode: Mode, select: string[], model = "rest") => withBalls(rig, { model, mode, select });
+    expect(balls("pose", ["hips"])).toEqual(["hips", "hips_tip", "hips_root"]);
+    // In Edit Mode two connected bones share a ball. In Pose Mode it belongs to the parent.
+    expect(balls("edit", ["spine"])).toEqual(["spine", "spine_tip", "hips_tip"]);
+    expect(balls("pose", ["spine"])).toEqual(["spine", "spine_tip"]);
+    expect([balls("edit", ["look"]), balls("edit", ["look"], "made")]).toEqual([["look", "look_tip", "look_root"], ["look", "look_tip", "spine_tip"]]);
+    // A ball that is clicked is selected alone.
+    expect(balls("edit", ["hips_tip"])).toEqual(["hips_tip"]);
+    expect(balls("pose", ["rig"])).toEqual(["hips", "hips_tip", "hips_root", "spine", "spine_tip", "look", "look_tip", "look_root"]);
+  });
+
+  it("takes the balls of a bone along when it draws a selection", () => {
+    const withRoots = parseBuild({ ...raw(), rig: { ...raw().rig, roots: { hips: "hips_tip" } } });
+    expect(splitLook(splitRig(withRoots)!, look("pose", ["rig"])).bones.select).toEqual(["hips", "hips_tip"]);
+    expect(canShow(withRoots, { frame: { ...look("pose", ["rig"]), view: "above" }, ghost: null, timeline: null })).toBe(true);
   });
 
   it("can show the names of its two objects, and no other", () => {

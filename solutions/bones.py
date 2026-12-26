@@ -6,6 +6,7 @@ the same mode, the same selection, the same panel, and the body, the bones and t
 """
 
 import math
+import re
 
 import bpy
 from mathutils import Vector
@@ -15,7 +16,6 @@ import facts
 import panels
 import rigging
 
-WHOLE = ("select", "select_head", "select_tail")
 AXES = {"X": (True, False, False), "Y": (False, True, False), "Z": (False, False, True)}
 MODES = {"OBJECT": "object", "EDIT": "edit", "POSE": "pose", "WEIGHT_PAINT": "weight"}
 
@@ -61,37 +61,19 @@ def tab(mode: str):
 # Edit Mode.
 
 
-def _click(rig, names: tuple, parts: tuple):
-    bones = rig.data.edit_bones
-    # Making a bone active selects it here, so that comes first.
-    bones.active = bones[names[-1]]
-    bpy.ops.armature.select_all(action="DESELECT")
-    for name in names:
-        for part in parts:
-            setattr(bones[name], part, True)
-    # Two bones that touch have one ball there. Blender keeps it on both.
-    for bone in bones:
-        if bone.use_connect:
-            if bone.name in names and "select_head" in parts:
-                bone.parent.select_tail = True
-            bone.select_head = bone.parent.select_tail
-    for bone in bones:
-        bone.select = bone.select_head and bone.select_tail
-
-
 def click_tip(rig, bone: str):
     """A click on the ball at the thin end. Only the ball is selected then, and not the bone."""
-    _click(rig, (bone,), ("select_tail",))
+    rigging.click_bone(rig, bone, part="tip")
 
 
 def click_root(rig, bone: str):
     """A click on the ball at the thick end."""
-    _click(rig, (bone,), ("select_head",))
+    rigging.click_bone(rig, bone, part="root")
 
 
 def click_bone(rig, *names: str):
-    """A click on the middle of a bone, and on more of them with Shift. Both its balls are selected too."""
-    _click(rig, names, WHOLE)
+    """A click on the middle of a bone, and on more of them with Shift. In Edit Mode the balls at its ends are selected too."""
+    rigging.pick(rig, *names)
 
 
 def grab(axis: str, value: float):
@@ -125,17 +107,16 @@ def type_ends(rig, head=None, tail=None):
 # Object Mode and Pose Mode.
 
 
-def add_with_shift(obj):
-    """A click with Shift in Object Mode: the object joins the selection and is the active one."""
-    obj.select_set(True)
-    bpy.context.view_layer.objects.active = obj
-
-
-def pick_pose(rig, *names: str):
-    """A click on a bone, and on more of them with Shift. The last one is active."""
-    for bone in rig.pose.bones:
-        bone.select = bone.name in names
-    rig.data.bones.active = rig.data.bones[names[-1]]
+def click(obj, shift=False):
+    """A click on an object in Object Mode. With Shift it joins the selection, and it is the active one after both."""
+    rigging.CLICKS.append({"name": obj.name, "part": "object", "shift": shift})
+    if not shift:
+        facts.click(obj)
+    elif obj.select_get() and bpy.context.view_layer.objects.active == obj:
+        obj.select_set(False)
+    else:
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
 
 
 def turn(axis: str, degrees: float):
@@ -165,41 +146,92 @@ def _picture(bodies: list, rig: str) -> dict:
     return found
 
 
-def selected_bones(rig, roots=()) -> list[str]:
-    """The groups of build.json that are selected in Edit, Pose or Weight Paint Mode. `roots` are the bones that have a ball at the root."""
-    if rig.mode == "EDIT":
-        parts = [(bone.name, bone.select, bone.select_tail, bone.select_head and not bone.use_connect) for bone in rig.data.edit_bones]
-    else:
-        parts = [(bone.name, bone.select, bone.select, bone.select) for bone in rig.pose.bones]
-    return sorted(
-        name
-        for bone, whole, tip, root in parts
-        for name, on in ((rigging.slug(bone), whole), (f"{rigging.slug(bone)}_tip", tip), (f"{rigging.slug(bone)}_root", root and bone in roots))
-        if on
-    )
+# What a step says about clicks.
+
+# Where a step names a joint, the ball that is there.
+JOINTS = {"knee": "Upper Leg.L", "elbow": "Upper Arm.L"}
+# What the texts call an object in Object Mode. "a bone" is a click on the rig there.
+OBJECTS = {"the body of the fighter": "Fighter", "the body": "Fighter", "the sword": "Sword", "the shield": "Shield", "a bone": None, "a handle of the rig": None, "a handle": None, "one of the handles": None}
+
+
+def said_clicks(text: str, names: list, places: dict) -> list[dict]:
+    """The clicks on bones and objects in the text of a step, as `rigging.CLICKS` has them. A name of None is "it": the active bone, or in Object Mode the rig.
+
+    `places` maps other words for a bone to its name, such as "the box around the belly".
+    """
+    one = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
+    end = r"(?!\w|\.\w)"
+    thing = "|".join((
+        rf"(?:the middle of the lowest bone, |only |the tip of |the middle of )?(?P<bone>{one}){end}",
+        rf"the (?P<side>upper|lower) ball of (?P<sided>{one}){end}", r"(?:its|the) (?P<own>upper|lower) ball(?! of)",
+        rf"the ball at the tip of (?P<tip>{one}){end}", rf"the ball (?:in|at|of) the (?:left )?(?P<joint>{'|'.join(JOINTS)})\b",
+        r"(?P<it>its middle|the middle of the (?:new )?bone)\b", rf"(?P<place>{'|'.join(map(re.escape, places)) or '(?!)'})",
+        rf"(?:only )?(?P<object>{'|'.join(OBJECTS)})\b",
+    ))
+    # "Click A. Hold Shift and click B, C and D": each of them with Shift.
+    phrase = re.compile(rf"(?P<shift>[Hh]old Shift,? and )?\b[Cc]lick (?:{thing})|(?P<short>{one}): (?=[GR], )")
+    more = re.compile(rf"(?:, | and )({one}){end}")
+    found = []
+    for match in phrase.finditer(text):
+        shift, said = match["shift"] is not None, match.groupdict()
+        name = next((said[key] for key in ("bone", "sided", "tip", "short") if said[key]), None)
+        if said["object"]:
+            found.append({"name": OBJECTS[said["object"]], "part": "object", "shift": shift})
+        elif said["side"] or said["own"]:
+            found.append({"name": name, "part": "ball", "side": said["side"] or said["own"], "shift": shift})
+        elif said["tip"] or said["joint"]:
+            found.append({"name": name or JOINTS[said["joint"]], "part": "tip", "shift": shift})
+        else:
+            found.append({"name": name or places.get(said["place"]), "part": "bone", "shift": shift})
+        at = match.end()
+        while said["bone"] and (follow := more.match(text, at)):
+            found.append({"name": follow[1], "part": "bone", "shift": shift})
+            at = follow.end()
+    known = len(re.findall(r"\bclick (?:it\b|[^.,]*\b(?:ball|middle|bone|handle|tip)\b)", text, re.IGNORECASE))
+    if known > len(found):
+        common.fail(f"the script can't read each click in: {text}")
+    return found
+
+
+def same_clicks(made: list, said: list, rig: str) -> bool:
+    """Whether the clicks that were made are those of a text."""
+    def fits(one, word):
+        if one["shift"] != word["shift"]:
+            return False
+        if word["part"] == "object":
+            return one["part"] == "object" and one["name"] == (word["name"] or rig)
+        if one["name"] != (word["name"] or one.get("was")):
+            return False
+        return one.get("side") == word["side"] if word["part"] == "ball" else one["part"] == word["part"]
+    return len(made) == len(said) and all(map(fits, made, said))
 
 
 class Walk:
-    """Follows the steps of a lesson on one scene.
+    """Follows the steps of a lesson on one scene, and proves that the text of each has the clicks that were made in it.
 
     `stages` makes the scene of each shape, as `export_rig` gets them. `objects` maps a group of the page to the name of
-    a mesh, the body first. `roots` are the bones that the page draws with a ball at the root too. `new` maps
+    a mesh, the body first. `loose` are the bones that the page draws with a ball at the root too. `new` maps
     the name that Blender gives a new bone to the one that the page draws it as from the start.
     `weights` maps a shape to the bone whose weights it shows. `controls` are the bones of a rig of Rigify that the page draws.
+    `places` maps words for a bone in the text to its name.
     """
 
-    def __init__(self, lesson: dict, stages: dict, objects: dict, rig="Rig", roots=(rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES), new=None, weights=None, controls=()):
-        self.lesson, self.objects, self.rig, self.roots, self.new, self.weights = lesson, objects, rig, roots, new or {}, weights or {}
-        self.controls = controls
-        self.pictures, self.colors = {}, {}
+    def __init__(self, lesson: dict, stages: dict, objects: dict, rig="Rig", loose=(rigging.HIPS, *rigging.LOOSE, *rigging.HANDLES), new=None, weights=None, controls=(), places=None):
+        self.lesson, self.objects, self.rig, self.new, self.weights = lesson, objects, rig, new or {}, weights or {}
+        self.controls, self.places = controls, places or {}
+        self.pictures, self.colors, self.balls = {}, {}, {}
         for shape in dict.fromkeys(step["model"] for step in lesson["steps"]):
             common.reset_scene()
             stages[shape]()
             self.pictures[shape] = _picture(list(objects.values()), rig)
+            armature = _armature(rig)
+            # A finished rig of Rigify has controls in the place of bones.
+            self.balls[shape] = {} if controls and armature and armature.name == rig else rigging.root_balls(armature, armature.data.bones.keys() if armature else [], loose)
             if shape in self.weights:
                 self.colors[shape] = rigging._weights(bpy.data.objects[next(iter(objects.values()))], self.weights[shape])
         self.at, self.wrong, self.off = 0, [], 0.0
         common.reset_scene()
+        rigging.CLICKS.clear()
 
     def step(self, *words: str, near=0.002):
         """The next step is done. Its text must hold each of `words`: the numbers and names that were used.
@@ -212,13 +244,19 @@ class Walk:
         mode = MODES[bpy.context.object.mode if bpy.context.object else "OBJECT"]
         self._compare(step, "mode", mode, step["mode"])
         armature = _armature(self.rig)
+        names = [bone.name for obj in bpy.context.scene.objects if obj.type == "ARMATURE" for bone in obj.data.bones]
+        names += [name for name in self.pictures[step["model"]] if name not in self.objects.values()]
+        made, said = list(rigging.CLICKS), said_clicks(step["text"], names, self.places)
+        rigging.CLICKS.clear()
+        if not same_clicks(made, said, armature.name if armature else self.rig):
+            self._compare(step, "clicks", made, said)
         if mode == "object":
             names = {name: group for group, name in {**self.objects, "rig": armature.name if armature else self.rig}.items()}
             self._compare(step, "select", sorted(names.get(obj.name, obj.name) for obj in bpy.context.selected_objects), sorted(step.get("select", [])))
             active = bpy.context.object
             self._compare(step, "active", names.get(active.name) if active and active.select_get() else None, step.get("active"))
         else:
-            self._compare(step, "select", self._bones(armature), sorted(step.get("select", [])))
+            self._compare(step, "select", self._bones(armature), rigging.shown_bones(step.get("select", []), self.balls[step["model"]], mode))
         if mode == "weight":
             # Weight Paint colors the body for the active group of points. build.json has two decimals of a weight.
             body, shown = bpy.context.object, self.colors[step["model"]]
@@ -245,7 +283,7 @@ class Walk:
         if armature.mode == "POSE" and self.controls:
             return sorted(f"ctrl_{rigging.slug(bone.name)}" for bone in armature.pose.bones if bone.select and bone.name in self.controls)
         names = {rigging.slug(old): rigging.slug(name) for old, name in self.new.items()}
-        found = selected_bones(armature, (*self.roots, *self.new))
+        found = rigging.selected_bones(armature)
         return sorted(next((name + group[len(old):] for old, name in names.items() if group in (old, f"{old}_tip", f"{old}_root")), group) for group in found)
 
     def _compare(self, step: dict, what: str, found, wanted):

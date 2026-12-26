@@ -34,7 +34,7 @@
       "key": "Left Click",
       "model": "rest",
       "mode": "pose",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "front"
     },
     {
@@ -44,7 +44,7 @@
       "menu": "View > Viewpoint > Right",
       "model": "rest",
       "mode": "pose",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -55,7 +55,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "toe",
       "mode": "pose",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -66,7 +66,7 @@
       "menu": "Pose > Clear Transform > Rotation",
       "model": "rest",
       "mode": "pose",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -87,7 +87,7 @@
       "key": "Ctrl + Tab",
       "model": "blue",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -97,7 +97,7 @@
       "key": "Alt + Left Click",
       "model": "map",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -108,7 +108,7 @@
       "menu": "View > Sidebar",
       "model": "map",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -117,7 +117,7 @@
       "text": "Turn on the X beside the butterfly at the top right of the viewport. Now the right boot gets the same paint for Foot.R.",
       "model": "map",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -127,7 +127,7 @@
       "key": "F",
       "model": "map",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -136,7 +136,7 @@
       "text": "Paint until the toe and all of the sole are red. The color change at the ankle may stay. The brush paints only what you see, so turn the view for the other side, the back and the sole.",
       "model": "red",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -146,7 +146,7 @@
       "key": "R, X",
       "model": "stiff",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -156,7 +156,7 @@
       "key": "Alt + R",
       "model": "red",
       "mode": "weight",
-      "select": ["foot_l", "foot_l_tip"],
+      "select": ["foot_l"],
       "view": "right",
       "closeup": ["foot_l", "lower_leg_l"]
     },
@@ -166,7 +166,7 @@
       "key": "Alt + Left Click",
       "model": "shin",
       "mode": "weight",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "front"
     },
     {
@@ -175,7 +175,7 @@
       "menu": "Weights > Limit Total",
       "model": "shin",
       "mode": "weight",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "front"
     },
     {
@@ -184,7 +184,7 @@
       "menu": "Weights > Normalize All",
       "model": "knee",
       "mode": "weight",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "front"
     },
     {
@@ -192,7 +192,7 @@
       "text": "Do these two at the end, each time you painted: first Limit Total, then Normalize All. Then the weights are clean, and a game can use them.",
       "model": "knee",
       "mode": "weight",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "front"
     }
   ],
@@ -209,14 +209,14 @@
           "keys": ["Alt", "Click"],
           "model": "map",
           "mode": "weight",
-          "select": ["foot_l", "foot_l_tip"],
+          "select": ["foot_l"],
           "view": "right"
         },
         {
           "text": "Paint the boot red.",
           "model": "red",
           "mode": "weight",
-          "select": ["foot_l", "foot_l_tip"],
+          "select": ["foot_l"],
           "view": "right",
           "main": true
         },
@@ -225,7 +225,7 @@
           "keys": ["R", "X"],
           "model": "stiff",
           "mode": "weight",
-          "select": ["foot_l", "foot_l_tip"],
+          "select": ["foot_l"],
           "view": "right"
         }
       ],

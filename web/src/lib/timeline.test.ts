@@ -5,6 +5,7 @@ import { modifierFaces, parseBuild, selectionAt, shapePositions, surface, type B
 import { buildUrl, frameForStep, type Frame } from "./frames";
 import { objectOutlines } from "./objects";
 import { facePaints } from "./paint";
+import { withBalls } from "./rig";
 import { jointsOf, selectedParts } from "./selection";
 import { getLesson, LESSONS } from "./allLessons";
 import type { Hotspot } from "./lessons";
@@ -309,8 +310,9 @@ function picture(build: Build, frame: Frame): string {
     const plain = modifierFaces(build, frame.model);
     const mesh = surface(build, positions, plain);
     drawn.push([...plain]);
+    const select = build.rig ? withBalls(build.rig, frame) : frame.select;
     if (frame.selectMode) drawn.push(selectedParts(build, mesh, jointsOf(build, positions, mesh), frame, frame, 0));
-    else drawn.push([...selectionAt(build, frame.select, frame.select, 0)].filter(([face, amount]) => amount > 0 && mesh.faces.includes(face)).sort());
+    else drawn.push([...selectionAt(build, select, select, 0)].filter(([face, amount]) => amount > 0 && mesh.faces.includes(face)).sort());
   }
   return JSON.stringify(drawn);
 }

@@ -485,13 +485,23 @@ class ObjectsTests(unittest.TestCase):
         return json.loads(self.path.read_bytes())
 
     def test_writes_a_rig_and_weights(self):
-        rig = {"object": "rig", "body": "fighter", "bones": ["right"]}
+        rig = {"object": "rig", "body": "fighter", "bones": ["right"], "roots": {}}
         build = self.export(None, rig=rig, weights={"row": [0.254] * 16})
         self.assertEqual((build["rig"], build["weights"]), (rig, {"row": [0.25] * 16}))
         for wrong in ({**rig, "object": "left"}, {**rig, "object": "fighter"}, {**rig, "bones": []}, {**rig, "bones": ["leg"]}):
             self.refuses("expected two names", self.export, None, rig=wrong)
         for weights in ({"row": [1]}, {"row": [2] * 16}, {"other": [1] * 16}):
             self.refuses("from 0 to 1", self.export, None, rig=rig, weights=weights)
+
+    def test_writes_the_ball_at_the_root_of_each_bone(self):
+        groups = {"left": [0, 1, 2, 3, 4, 5], "leg": [6, 7], "leg_root": [8, 9], "leg_tip": [10, 11]}
+        rig = {"object": "rig", "body": "fighter", "bones": ["leg", "leg_root", "leg_tip"], "roots": {"leg": "leg_root"}}
+        self.assertEqual(self.export(None, groups, rig=rig)["rig"], rig)
+        self.assertEqual(self.export(None, groups, rig={**rig, "rootsIn": {}})["rig"], rig)
+        other = {**rig, "rootsIn": {"row": {"leg": "leg_tip"}}}
+        self.assertEqual(self.export(None, groups, rig=other)["rig"], other)
+        for wrong in ({"roots": {"leg": "left"}}, {"roots": {"leg_root": "leg"}}, {"rootsIn": {"none": {"leg": "leg_tip"}}}):
+            self.refuses("roots of the rig", self.export, None, groups, rig={**rig, **wrong})
 
     def test_writes_the_objects_in_the_order_given(self):
         self.assertEqual(self.export(["right", "left"])["objects"], ["right", "left"])

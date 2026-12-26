@@ -694,7 +694,7 @@
     },
     {
       "problem": "The picture has all colors of the rainbow and hardly any light blue.",
-      "fix": "Open Bake, then Influence, and look at Space. It must be Tangent. Object is for another kind of normal map, which breaks as soon as a model bends."
+      "fix": "Open Bake and look at Space, under Influence. It must be Tangent. Object is for another kind of normal map, which breaks as soon as a model bends."
     },
     {
       "problem": "The door looks plain, although all wires are right.",

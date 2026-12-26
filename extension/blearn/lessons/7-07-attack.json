@@ -47,7 +47,7 @@
       "menu": "Pose > Animation > Insert Keyframe",
       "model": "guard",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "select": ["rig"],
       "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1], "selected": [1] },
       "panel": {
         "tab": "Object",
@@ -64,7 +64,7 @@
       "key": "Shift + D",
       "model": "guard",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_ik_l", "foot_ik_l_root", "foot_ik_l_tip", "foot_ik_r", "foot_ik_r_root", "foot_ik_r_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "knee_pole_l", "knee_pole_l_root", "knee_pole_l_tip", "knee_pole_r", "knee_pole_r_root", "knee_pole_r_tip", "look", "look_root", "look_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+      "select": ["rig"],
       "timeline": { "frame": 1, "start": 1, "end": 33, "keys": [1, 33], "selected": [33], "holds": [[1, 33]], "point": [1] }
     },
     {
@@ -74,7 +74,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "wind_body",
       "mode": "pose",
-      "select": ["hips", "hips_tip", "spine", "spine_tip", "chest", "chest_tip"],
+      "select": ["chest"],
       "timeline": { "frame": 9, "start": 1, "end": 33, "keys": [1, 33], "selected": [33], "holds": [[1, 33]], "point": ["playhead"] }
     },
     {
@@ -84,7 +84,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "wind",
       "mode": "pose",
-      "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip"],
+      "select": ["rig"],
       "timeline": { "frame": 9, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9] }
     },
     {
@@ -94,7 +94,7 @@
       "menu": "Pose > Transform > Move",
       "model": "strike_legs",
       "mode": "pose",
-      "select": ["foot_ik_l", "foot_ik_l_tip", "hips", "hips_tip", "foot_ik_r", "foot_ik_r_tip", "knee_pole_l", "knee_pole_l_tip", "look", "look_tip"],
+      "select": ["look"],
       "view": "right",
       "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9], "holds": [[1, 9], [9, 33]], "point": ["playhead"] }
     },
@@ -105,7 +105,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "strike_body",
       "mode": "pose",
-      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "select": ["chest"],
       "view": "right",
       "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9] }
     },
@@ -116,7 +116,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "strike_arm",
       "mode": "pose",
-      "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip"],
+      "select": ["hand_r"],
       "view": "right",
       "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 33], "selected": [9] }
     },
@@ -127,7 +127,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "strike",
       "mode": "pose",
-      "select": ["upper_arm_l", "upper_arm_l_tip", "lower_arm_l", "lower_arm_l_tip"],
+      "select": ["rig"],
       "view": "right",
       "timeline": { "frame": 12, "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12] }
     },
@@ -137,7 +137,7 @@
       "key": "Space",
       "model": "guard",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "clip": "stiff",
       "timeline": { "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12] }
     },
@@ -148,7 +148,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "follow_body",
       "mode": "pose",
-      "select": ["hips", "hips_tip", "spine", "spine_tip", "chest", "chest_tip"],
+      "select": ["chest"],
       "timeline": { "frame": 15, "start": 1, "end": 33, "keys": [1, 9, 12, 33], "selected": [12], "point": ["playhead"] }
     },
     {
@@ -158,7 +158,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "follow",
       "mode": "pose",
-      "select": ["upper_arm_r", "upper_arm_r_tip", "lower_arm_r", "lower_arm_r_tip", "hand_r", "hand_r_tip"],
+      "select": ["rig"],
       "timeline": { "frame": 15, "start": 1, "end": 33, "keys": [1, 9, 12, 15, 33], "selected": [15] }
     },
     {
@@ -167,7 +167,7 @@
       "key": "Shift + D",
       "model": "follow",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "timeline": { "frame": 15, "start": 1, "end": 33, "keys": [1, 9, 12, 15, 21, 33], "selected": [21], "holds": [[15, 21]], "point": [15] }
     },
     {
@@ -176,7 +176,7 @@
       "key": "Space",
       "model": "guard",
       "mode": "pose",
-      "select": [],
+      "select": ["rig"],
       "clip": "attack",
       "timeline": { "start": 1, "end": 33, "keys": [1, 9, 12, 15, 21, 33], "selected": [21], "holds": [[15, 21]] }
     }
@@ -196,49 +196,20 @@
           "keys": ["R", "Z", "-10", "Enter"],
           "model": "wind",
           "mode": "pose",
-          "select": [
-            "spine",
-            "spine_tip",
-            "chest",
-            "chest_tip",
-            "upper_arm_r",
-            "upper_arm_r_tip",
-            "hand_r",
-            "hand_r_tip"
-          ]
+          "select": ["rig"]
         },
         {
           "text": "Frame 12: the hit, only three frames later.",
           "model": "strike",
           "mode": "pose",
-          "select": [
-            "hips",
-            "hips_tip",
-            "spine",
-            "spine_tip",
-            "chest",
-            "chest_tip",
-            "upper_arm_r",
-            "upper_arm_r_tip",
-            "hand_r",
-            "hand_r_tip"
-          ],
+          "select": ["rig"],
           "main": true
         },
         {
           "text": "Frame 15: the sword goes on.",
           "model": "follow",
           "mode": "pose",
-          "select": [
-            "spine",
-            "spine_tip",
-            "chest",
-            "chest_tip",
-            "upper_arm_r",
-            "upper_arm_r_tip",
-            "hand_r",
-            "hand_r_tip"
-          ]
+          "select": ["rig"]
         }
       ]
     },

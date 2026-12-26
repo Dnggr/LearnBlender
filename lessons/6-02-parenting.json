@@ -88,7 +88,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "raised",
       "mode": "pose",
-      "select": ["upper_arm_l", "upper_arm_l_tip"],
+      "select": ["upper_arm_l"],
       "view": "front"
     },
     {
@@ -98,7 +98,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "wave",
       "mode": "pose",
-      "select": ["lower_arm_l", "lower_arm_l_tip"],
+      "select": ["lower_arm_l"],
       "view": "front"
     },
     {
@@ -108,7 +108,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "thigh",
       "mode": "pose",
-      "select": ["upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "select": ["upper_leg_r"]
     },
     {
       "id": "s10",
@@ -117,7 +117,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "knee",
       "mode": "pose",
-      "select": ["lower_leg_r", "lower_leg_r_tip"]
+      "select": ["lower_leg_r"]
     },
     {
       "id": "s11",
@@ -126,7 +126,7 @@
       "menu": "Pose > Clear Transform > Rotation",
       "model": "rest",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "select": ["rig"]
     },
     {
       "id": "s12",
@@ -153,7 +153,7 @@
       "key": "Ctrl + Tab",
       "model": "armed",
       "mode": "pose",
-      "select": ["chest", "chest_tip", "flame", "flame_tip", "foot_l", "foot_l_tip", "foot_r", "foot_r_tip", "hand_l", "hand_l_tip", "hand_r", "hand_r_tip", "head", "head_tip", "hips", "hips_root", "hips_tip", "lower_arm_l", "lower_arm_l_tip", "lower_arm_r", "lower_arm_r_tip", "lower_leg_l", "lower_leg_l_tip", "lower_leg_r", "lower_leg_r_tip", "neck", "neck_tip", "shoulder_l", "shoulder_l_tip", "shoulder_r", "shoulder_r_tip", "spine", "spine_tip", "upper_arm_l", "upper_arm_l_tip", "upper_arm_r", "upper_arm_r_tip", "upper_leg_l", "upper_leg_l_root", "upper_leg_l_tip", "upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"]
+      "select": ["rig"]
     },
     {
       "id": "s15",
@@ -162,7 +162,7 @@
       "menu": "Pose > Parent > Bone",
       "model": "armed",
       "mode": "pose",
-      "select": ["hand_r", "hand_r_tip"]
+      "select": ["hand_r"]
     },
     {
       "id": "s16",
@@ -171,7 +171,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "swing",
       "mode": "pose",
-      "select": ["upper_arm_r", "upper_arm_r_tip"],
+      "select": ["upper_arm_r"],
       "view": "front"
     },
     {
@@ -181,7 +181,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "strike",
       "mode": "pose",
-      "select": ["lower_arm_r", "lower_arm_r_tip"],
+      "select": ["lower_arm_r"],
       "view": "front"
     },
     {
@@ -225,7 +225,7 @@
           "keys": ["R"],
           "model": "wave",
           "mode": "pose",
-          "select": ["lower_arm_l", "lower_arm_l_tip"],
+          "select": ["lower_arm_l"],
           "view": "front",
           "main": true
         }
@@ -246,7 +246,7 @@
           "keys": ["R"],
           "model": "raised",
           "mode": "pose",
-          "select": ["upper_arm_l", "upper_arm_l_tip"],
+          "select": ["upper_arm_l"],
           "view": "front",
           "main": true
         },
@@ -255,7 +255,7 @@
           "keys": ["Alt", "R"],
           "model": "rest",
           "mode": "pose",
-          "select": ["upper_arm_l", "upper_arm_l_tip"],
+          "select": ["upper_arm_l"],
           "view": "front"
         }
       ],
@@ -275,7 +275,7 @@
           "keys": ["R", "X"],
           "model": "thigh",
           "mode": "pose",
-          "select": ["upper_leg_r", "upper_leg_r_root", "upper_leg_r_tip"],
+          "select": ["upper_leg_r"],
           "view": "above"
         },
         {
@@ -283,7 +283,7 @@
           "keys": ["R", "X"],
           "model": "knee",
           "mode": "pose",
-          "select": ["lower_leg_r", "lower_leg_r_tip"],
+          "select": ["lower_leg_r"],
           "view": "above",
           "main": true
         }
@@ -313,7 +313,7 @@
           "keys": ["Ctrl", "P"],
           "model": "armed",
           "mode": "pose",
-          "select": ["hand_r", "hand_r_tip"],
+          "select": ["hand_r"],
           "main": true
         },
         {
@@ -321,7 +321,7 @@
           "keys": ["R"],
           "model": "strike",
           "mode": "pose",
-          "select": ["lower_arm_r", "lower_arm_r_tip"],
+          "select": ["lower_arm_r"],
           "view": "front"
         }
       ],

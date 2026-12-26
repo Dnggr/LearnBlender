@@ -45,7 +45,7 @@
       "menu": "Edit > Rename Active Item",
       "model": "made",
       "mode": "edit",
-      "select": ["look", "look_tip"],
+      "select": ["look"],
       "view": "right"
     },
     {
@@ -53,9 +53,9 @@
       "text": "Look must not move with the head. Press Alt + P and choose Clear Parent. You see no change, but Look is free now.",
       "key": "Alt + P",
       "menu": "Armature > Parent > Clear",
-      "model": "made",
+      "model": "free",
       "mode": "edit",
-      "select": ["look", "look_tip"],
+      "select": ["look"],
       "view": "right"
     },
     {
@@ -65,7 +65,7 @@
       "menu": "Armature > Transform > Move",
       "model": "look",
       "mode": "edit",
-      "select": ["look", "look_tip"],
+      "select": ["look"],
       "view": "right"
     },
     {
@@ -73,7 +73,7 @@
       "text": "In the Properties editor, open the Bone tab. Hold the mouse still over a tab to read its name. Turn off Deform. This bone is only a handle for you, and it must not bend the body.",
       "model": "look",
       "mode": "edit",
-      "select": ["look", "look_tip"],
+      "select": ["look"],
       "view": "right",
       "panel": {
         "tab": "Bone",
@@ -93,7 +93,7 @@
       "key": "Ctrl + Tab",
       "model": "look",
       "mode": "pose",
-      "select": ["look", "look_tip"],
+      "select": ["look"],
       "view": "right"
     },
     {
@@ -103,7 +103,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "fallen",
       "mode": "pose",
-      "select": ["look", "look_tip", "head", "head_tip"],
+      "select": ["look", "head"],
       "view": "right"
     },
     {
@@ -111,7 +111,7 @@
       "text": "In the Properties editor, open the Bone Constraints tab. There is your Damped Track. Each bone has six sides, and at Track Axis you say which one looks at the target. The face of this fighter is on the side -Z. Click -Z.",
       "model": "tracked",
       "mode": "pose",
-      "select": ["head", "head_tip"],
+      "select": ["look", "head"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -133,7 +133,7 @@
       "menu": "Pose > Transform > Move",
       "model": "aside",
       "mode": "pose",
-      "select": ["look", "look_tip"]
+      "select": ["look"]
     },
     {
       "id": "s12",
@@ -142,7 +142,7 @@
       "menu": "View > Viewpoint > Front",
       "model": "aside",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "front"
     },
     {
@@ -152,7 +152,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "broken",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right"
     },
     {
@@ -162,7 +162,7 @@
       "menu": "Pose > Clear Transform > Rotation",
       "model": "aside",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right"
     },
     {
@@ -172,7 +172,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "aside",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -193,7 +193,7 @@
       "text": "Turn on Limit X, with Min 0 and Max 150. Turn on Affect Transform too: then the key R itself stops at the limit. You see no change yet, because the knee is straight.",
       "model": "aside",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -216,7 +216,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "knee",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right"
     },
     {
@@ -226,7 +226,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "aside",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right"
     },
     {
@@ -236,7 +236,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "knee",
       "mode": "pose",
-      "select": ["lower_leg_l", "lower_leg_l_tip"],
+      "select": ["lower_leg_l"],
       "view": "right"
     },
     {
@@ -246,7 +246,7 @@
       "menu": "Pose > Constraints > Add (with Targets)...",
       "model": "knee",
       "mode": "pose",
-      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "select": ["spine", "chest"],
       "view": "right"
     },
     {
@@ -254,7 +254,7 @@
       "text": "In the panel of Copy Rotation, set the lower Target and also Owner to Local Space. Now Chest makes each turn of Spine once more.",
       "model": "knee",
       "mode": "pose",
-      "select": ["spine", "spine_tip", "chest", "chest_tip"],
+      "select": ["spine", "chest"],
       "view": "right",
       "panel": {
         "tab": "Bone Constraints",
@@ -276,7 +276,7 @@
       "menu": "Pose > Transform > Rotate",
       "model": "bow",
       "mode": "pose",
-      "select": ["spine", "spine_tip"],
+      "select": ["spine"],
       "view": "right"
     }
   ],
@@ -293,7 +293,7 @@
           "keys": ["E", "Y"],
           "model": "look",
           "mode": "edit",
-          "select": ["look", "look_tip"],
+          "select": ["look"],
           "view": "right"
         },
         {
@@ -301,14 +301,14 @@
           "keys": ["Shift", "Ctrl", "C"],
           "model": "fallen",
           "mode": "pose",
-          "select": ["look", "look_tip", "head", "head_tip"],
+          "select": ["look", "head"],
           "view": "right"
         },
         {
           "text": "Set Track Axis to -Z.",
           "model": "tracked",
           "mode": "pose",
-          "select": ["head", "head_tip"],
+          "select": ["look", "head"],
           "view": "right",
           "main": true
         },
@@ -317,7 +317,7 @@
           "keys": ["G", "X"],
           "model": "aside",
           "mode": "pose",
-          "select": ["look", "look_tip"],
+          "select": ["look"],
           "view": "above"
         }
       ],
@@ -346,7 +346,7 @@
           "keys": ["R", "X"],
           "model": "broken",
           "mode": "pose",
-          "select": ["lower_leg_l", "lower_leg_l_tip"],
+          "select": ["lower_leg_l"],
           "view": "right"
         },
         {
@@ -354,7 +354,7 @@
           "keys": ["Shift", "Ctrl", "C"],
           "model": "aside",
           "mode": "pose",
-          "select": ["lower_leg_l", "lower_leg_l_tip"],
+          "select": ["lower_leg_l"],
           "view": "right",
           "main": true
         },
@@ -363,7 +363,7 @@
           "keys": ["R", "X"],
           "model": "knee",
           "mode": "pose",
-          "select": ["lower_leg_l", "lower_leg_l_tip"],
+          "select": ["lower_leg_l"],
           "view": "right"
         }
       ],
@@ -375,7 +375,7 @@
       "id": "right",
       "label": "Right leg",
       "at": [-0.09, -0.0387, 0.3587],
-      "models": ["rest", "made", "look", "fallen", "tracked", "aside", "broken", "knee", "bow"],
+      "models": ["rest", "made", "free", "look", "fallen", "tracked", "aside", "broken", "knee", "bow"],
       "faces": ["upper_leg_r", "lower_leg_r"],
       "how": "This leg has no rule yet, so its knee can still break. In the exercise it gets the same limit as the left one. Rules never go to the other side by themselves.",
       "step": "s13"
@@ -392,7 +392,7 @@
           "keys": ["Shift", "Ctrl", "C"],
           "model": "knee",
           "mode": "pose",
-          "select": ["spine", "spine_tip", "chest", "chest_tip"],
+          "select": ["spine", "chest"],
           "view": "right"
         },
         {
@@ -400,7 +400,7 @@
           "keys": ["R", "X"],
           "model": "bow",
           "mode": "pose",
-          "select": ["spine", "spine_tip"],
+          "select": ["spine"],
           "view": "right",
           "main": true
         }

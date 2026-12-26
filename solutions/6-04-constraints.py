@@ -11,9 +11,9 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bones  # noqa: E402
 import common  # noqa: E402
 import facts  # noqa: E402
-import panels  # noqa: E402
 import rigging  # noqa: E402
 import studio  # noqa: E402
 
@@ -45,9 +45,9 @@ def scene(look=True, track="TRACK_NEGATIVE_Z", knees=(), feet=(), back=False, ai
     return rig
 
 
-def early():
+def early(done):
     _body, rig = rigging.finished()
-    rigging.add_look(rig, done=False)
+    rigging.add_look(rig, done)
     return rig
 
 
@@ -57,7 +57,9 @@ ALL = {"knees": ("Lower Leg.L", "Lower Leg.R"), "feet": ("Foot.L", "Foot.R"), "b
 BOW = ("Spine", "X", 18)
 STAGES = {
     "rest": lambda: rigging.finished()[1],
-    "made": early,
+    # The same places, but Look is connected to Head in the first one, and they share a ball.
+    "made": lambda: early(False),
+    "free": lambda: early("free"),
     "look": lambda: scene(track=None),
     "fallen": lambda: scene(track="TRACK_Y"),
     "tracked": scene,
@@ -116,6 +118,71 @@ def prove_checks(lesson):
     return proofs
 
 
+def by_hand(lesson):
+    """The steps on the starter file, with Blender's own operators and the clicks of the text, each beside its picture."""
+    walk = bones.Walk(lesson, STAGES, {"fighter": "Fighter"}, new={"Head.001": rigging.LOOK})
+    facts.load_starter(lesson)
+    rig = bpy.data.objects["Rig"]
+
+    def rule(kind):
+        """Shift + Ctrl + C and a row of its menu, for the bones that are selected."""
+        bpy.ops.pose.constraint_add_with_targets(type=kind)
+        return rig.pose.bones[rig.data.bones.active.name].constraints[-1]
+
+    def turn(degrees):
+        bones.turn("X", degrees)
+        walk.step(f"then X, type {degrees} ")
+
+    walk.step("shows its name")
+    bones.click(rig)
+    bones.tab("EDIT")
+    walk.step()
+    bones.click_tip(rig, "Head")
+    bones.extrude(rig, (0, -0.1, 0))
+    walk.step("then Y, type -0.1 ")
+    bones.click_bone(rig, rig.data.edit_bones.active.name)
+    bones.rename(rig, rigging.LOOK)
+    walk.step("type the name Look")
+    bpy.ops.armature.parent_clear(type="CLEAR")
+    walk.step("Alt + P", "Clear Parent")
+    bones.grab("Y", -0.6)
+    bones.grab("Z", -0.1)
+    walk.step("then Y, type -0.6 ", "then Z, type -0.1 ")
+    rig.data.edit_bones.active.use_deform = False
+    walk.step("Turn off Deform")
+    bones.tab("POSE")
+    walk.step("Pose Mode")
+    bones.click_bone(rig, rigging.LOOK, "Head")
+    track = rule("DAMPED_TRACK")
+    walk.step("choose Damped Track")
+    track.track_axis = "TRACK_NEGATIVE_Z"
+    walk.step("Click -Z")
+    bones.click_bone(rig, rigging.LOOK)
+    bones.grab("X", ASIDE[0])
+    walk.step(f"then X, type {ASIDE[0]} ")
+    bones.click_bone(rig, "Lower Leg.L")
+    walk.step()
+    turn(-60)
+    bpy.ops.pose.rot_clear()
+    walk.step("Alt + R")
+    knee = rule("LIMIT_ROTATION")
+    knee.owner_space = "LOCAL"
+    walk.step("choose Limit Rotation", "Owner to Local Space")
+    knee.use_limit_x, knee.min_x, knee.max_x, knee.use_transform_limit = True, *map(math.radians, KNEE), True
+    walk.step(f"Min {KNEE[0]} and Max {KNEE[1]}", "Affect Transform")
+    turn(75)
+    turn(-100)
+    turn(75)
+    bones.click_bone(rig, "Spine", "Chest")
+    back = rule("COPY_ROTATION")
+    walk.step("choose Copy Rotation")
+    back.target_space = back.owner_space = "LOCAL"
+    walk.step("Local Space")
+    bones.click_bone(rig, "Spine")
+    turn(BOW[2])
+    return walk.end()
+
+
 def prove_facts(_lesson):
     keys = facts.Keys()
     common.reset_scene()
@@ -149,8 +216,6 @@ def prove_facts(_lesson):
             rig.pose.bones["Lower Leg.L"].constraints[0].owner_space = owner
         rigging.on_bone(rig, "Lower Leg.L")
         bone = rig.pose.bones["Lower Leg.L"]
-        for bone_ in rig.pose.bones:
-            bone_.select = bone_ == bone
         for degrees in turns:
             bpy.ops.transform.rotate(value=math.radians(degrees), orient_axis="X", orient_type="GLOBAL", constraint_axis=(True, False, False))
             bpy.context.view_layer.update()
@@ -173,30 +238,5 @@ def prove_facts(_lesson):
     return lines
 
 
-def prove_panels(lesson):
-    """The Properties editor in the steps is what Blender has after them. Returns a summary line."""
-
-    def at(bone, mode="POSE", **options):
-        def build():
-            common.reset_scene()
-            rigging.on_bone(scene(**options), bone, mode)
-
-        return build
-
-    def limit_added():
-        common.reset_scene()
-        rig = scene(aim=ASIDE)
-        rigging.constrain(rig, "LIMIT_ROTATION", "Lower Leg.L", owner_space="LOCAL")
-        rigging.on_bone(rig, "Lower Leg.L")
-
-    return panels.assert_panels(lesson, {
-        "s7": at(rigging.LOOK, "EDIT", track=None),
-        "s10": at("Head"),
-        "s15": limit_added,
-        "s16": at("Lower Leg.L", **LEFT_KNEE),
-        "s21": at("Chest", **LEFT_KNEE, back=True),
-    })
-
-
 if __name__ == "__main__":
-    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), *prove_facts(lesson), prove_panels(lesson)], {}, limits=(900_000, 0), near=0.02)
+    studio.write_lesson_files(LESSON_ID, starter, export, lambda lesson: [*prove_checks(lesson), by_hand(lesson), *prove_facts(lesson)], {}, limits=(900_000, 0), near=0.02)
