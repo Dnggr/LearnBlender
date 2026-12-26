@@ -89,7 +89,7 @@ Left there:
 - [ ] Windows and macOS: the window with folders in 1-01 and 1-05, and keys that macOS keeps for itself
 - [ ] Auto Save after a real crash (1-05)
 - [ ] A PC with a graphics card: choosing it in the Preferences, and GPU Compute (4-03)
-- [ ] The checks of 5-02 to 5-07 are kind: a cactus with clearly long spikes, a dwarf whose feet overlap and a small difference between left and right all pass. Look whether that is too kind
+- [ ] The checks of 5-02 to 5-07 are kind on purpose: a cactus with long spikes and a small difference between left and right pass. The exercises do not forbid them. Look whether that is too kind
 
 Everything in Unity. No Unity was available here, so these screens come from its manual:
 

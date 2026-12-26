@@ -614,6 +614,14 @@
     },
     {
       "rule": "parts_at",
+      "label": "Its feet stand apart",
+      "name": "Dwarf",
+      "up": 0.03,
+      "count": 2,
+      "hint": "The two feet touch or overlap. In Edit Mode, press Numpad 1. Put the mouse over a foot, press L, and move the foot to the outside with G and X. With a Mirror modifier, you do this on one side only."
+    },
+    {
+      "rule": "parts_at",
       "label": "An arm hangs on each side, away from the body",
       "name": "Dwarf",
       "up": 0.5,
