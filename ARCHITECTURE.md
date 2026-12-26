@@ -364,6 +364,14 @@ Blender coordinates, in meters:
 - `steps[].panel` with the tab `Inspector` is Unity's Inspector. `of` is its top line. It has some rows more: `typed` (a field with text), `item` (a line of a list, `chosen` or not), `plus` (under a list), `xyz` (the three numbers of a line under Transform, which `assert_transforms` compares with the text), a second menu `is`, and `list` on the title of a list. The clips in it are compared with the exported file, and the numbers of the script with the script.
 - Unity itself was never run for these lessons. The names in its windows come from Unity's manual, and so do the look of the Animator window, the order of the rows in the Inspector, and every `more`. That Has Exit Time is off for a new arrow from Any State is from Unity's C# source (`AddAnyStateTransition`).
 
+## One palette for a whole kit: 9-06
+
+- The rules are in `extension/blearn/palette_rules.py`: `one_palette` (all the objects have one and the same material, with the picture on Base Color), `palette_squares` (each face lies inside one square) and `palette_colors` (how many squares are used, by area, so a tiny face is no color). A face over several squares has no color, and says so in `palette_squares`.
+- `PALETTE` in `solutions/pictures.py` has the 16 colors. The picture has 512 pixels a side, because the UV Editor shows a small one tiny. It is packed in the starter and also a download.
+- `Sticky Selection Mode` must be Disabled (step 9). With Shared Location, which Blender starts with, moving some faces drags the corners of their neighbors. `prove_facts` counts the faces that move in both.
+- In a window the UV Editor's operators run on what is selected in the viewport. `over_uv_editor` in the solution script does the same without a window.
+- The well may have any colors. `corners_in_place` knows it by its foot and its roof, so the pillar of the steps does not pass with another name.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

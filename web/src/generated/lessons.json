@@ -65344,5 +65344,1102 @@
         "a": "Speed in the script, until it fits to the steps of the walk clip"
       }
     ]
+  },
+  {
+    "id": "9-06-color-palette",
+    "level": 9,
+    "order": 6,
+    "title": "One color picture for the whole kit",
+    "manual": "https://docs.blender.org/manual/en/5.2/editors/uv/introduction.html",
+    "why": "Many low-poly games color everything with one small picture of colored squares, a palette. All walls, crates and pillars then share one material, and the game draws them much faster. Change one square, and the whole world changes with it.",
+    "goal": {
+      "model": "done",
+      "caption": "Four colors on the pillar and three on the block, all from one picture and one material."
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "text": "In a new file, click the gray cube and press Delete. It would hide the new models. The picture here already shows two of them. You load them in step 2.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "solid",
+        "mode": "object"
+      },
+      {
+        "id": "s2",
+        "text": "Keep the mouse over the 3D viewport and press N. Click the Blearn tab, pick this lesson and press Load starter file. You get a broken pillar, a small block, a well and a bucket. This page shows only the pillar and the block. The well and the bucket are for Your turn.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "solid",
+        "mode": "object",
+        "select": [
+          "pillar",
+          "block"
+        ],
+        "active": "block"
+      },
+      {
+        "id": "s3",
+        "text": "Move the mouse back over the models.\n- Press the period key on the numpad to bring them close. No numpad? Choose View > Frame Selected.\n- Press Z and click Material Preview.\nThe block has colors. Everything else is white, because it has no material yet.",
+        "key": "Numpad ., Z",
+        "menu": "View > Frame Selected",
+        "model": "bare",
+        "mode": "object",
+        "select": [
+          "pillar",
+          "block"
+        ],
+        "active": "block"
+      },
+      {
+        "id": "s4",
+        "text": "Click the block. At the right edge of the window, click the Material icon, the small ball. The block has one material, called Palette. Its Base Color is palette.png, a picture of 16 colored squares. Every face of the block takes its color from one of them.",
+        "key": "Left Click",
+        "menu": "Properties editor > Material tab",
+        "model": "bare",
+        "mode": "object",
+        "select": [
+          "block"
+        ],
+        "active": "block",
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Palette"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Palette"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "node": "palette.png"
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.900"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "text": "The pillar gets the same material. Click the pillar. Then hold Shift and click the block. The order matters: Blender copies from the model that you click last. Its line is lighter.",
+        "key": "Shift + Left Click",
+        "model": "bare",
+        "mode": "object",
+        "select": [
+          "pillar",
+          "block"
+        ],
+        "active": "block"
+      },
+      {
+        "id": "s6",
+        "text": "Keep the mouse over the viewport. Press Ctrl + L and choose Link Materials. The pillar is colored now, but like a carnival. In the Material tab, a 2 stands beside the name Palette: two models share this one material. That is what you want.",
+        "key": "Ctrl + L",
+        "menu": "Object > Link/Transfer Data > Link Materials",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "pillar",
+          "block"
+        ],
+        "active": "block",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Palette"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Palette",
+              "users": 2,
+              "point": "users"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s7",
+        "text": "The colors are wrong because the pillar's UV map lies across many squares. You will move it. Click the pillar, so that only the pillar is selected.",
+        "key": "Left Click",
+        "model": "linked",
+        "mode": "object",
+        "select": [
+          "pillar"
+        ],
+        "active": "pillar"
+      },
+      {
+        "id": "s8",
+        "text": "Click UV Editing in the row at the top of the window. The left half shows the palette with the UV map of the pillar over it. In the right half the pillar is in Edit Mode. It is gray there, because that half starts in Solid view.",
+        "menu": "UV Editing, in the row at the top of the window",
+        "model": "solid",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "vertex",
+        "select": [],
+        "uv": {
+          "map": "map_1",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s9",
+        "text": "In the bar at the top of the left half is an icon of small dots, left of the word View. Hold the mouse over it: it says Sticky Selection Mode. Click it and choose Disabled. Without this, a face that you move later drags the corners of its neighbors along, and they turn into smears.",
+        "menu": "UV Editor > Sticky Selection Mode > Disabled",
+        "model": "solid",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "vertex",
+        "select": [],
+        "uv": {
+          "map": "map_1",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s10",
+        "text": "Move the mouse over the right half.\n- Press 3 on the number row for faces.\n- Press A to select everything.\n- Press the period key on the numpad (View > Frame Selected).",
+        "key": "3, A, Numpad .",
+        "menu": "Select > All",
+        "model": "solid",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "plinth",
+          "shaft",
+          "moss",
+          "band"
+        ],
+        "uv": {
+          "map": "map_1",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s11",
+        "text": "Press Z and click Material Preview, so that you see the colors in this half too. The orange of the selection lies over them.",
+        "key": "Z",
+        "model": "linked",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "plinth",
+          "shaft",
+          "moss",
+          "band"
+        ],
+        "uv": {
+          "map": "map_1",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s12",
+        "text": "Move the mouse over the left half. Press S, type 0 and press Enter. The whole map shrinks to one point, a tiny orange dot. A point has only one color, so now the whole pillar has one: that of the square under the dot.",
+        "key": "S, 0, Enter",
+        "menu": "UV > Transform > Scale",
+        "model": "one",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "plinth",
+          "shaft",
+          "moss",
+          "band"
+        ],
+        "uv": {
+          "map": "map_2",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s13",
+        "text": "Keep the mouse over the left half and press G. Don't hold a button. Move the mouse until the dot is in the middle of the gray stone, the second square of the top row. Click. The pillar is made of stone.",
+        "key": "G",
+        "menu": "UV > Transform > Move",
+        "model": "stone",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "plinth",
+          "shaft",
+          "moss",
+          "band"
+        ],
+        "uv": {
+          "map": "map_3",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s14",
+        "text": "Now one part at a time. Move the mouse over the right half and press Alt + A, so that nothing is selected. Put the mouse on the square foot of the pillar and press L. Don't click. The whole foot is selected, because it is a loose part.",
+        "key": "Alt + A, L",
+        "menu": "Select > Select Linked",
+        "model": "stone",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "plinth"
+        ],
+        "uv": {
+          "map": "map_3",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s15",
+        "text": "Move the mouse over the left half and press G. Move the dot to the dark stone, the third square of the top row, and click. You need no S this time, because the map of the foot is a point already. The dot of the other faces stays where it is.",
+        "key": "G",
+        "menu": "UV > Transform > Move",
+        "model": "dark",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "plinth"
+        ],
+        "uv": {
+          "map": "map_4",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s16",
+        "text": "Move the mouse over the right half and press Alt + A. Put the mouse on the ring round the middle of the pillar and press L.",
+        "key": "Alt + A, L",
+        "menu": "Select > Select Linked",
+        "model": "dark",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "band"
+        ],
+        "uv": {
+          "map": "map_4",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s17",
+        "text": "Move the mouse over the left half and press G. Move the dot to the iron, the first square of the bottom row, and click.",
+        "key": "G",
+        "menu": "UV > Transform > Move",
+        "model": "banded",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "band"
+        ],
+        "uv": {
+          "map": "map_5",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s18",
+        "text": "Moss grows on the broken end. It is only a few faces of the shaft, so L would take too much. In the right half, click one of the upper triangles at the top. Hold Shift and click two more beside it.",
+        "key": "Shift + Left Click",
+        "model": "banded",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "moss"
+        ],
+        "uv": {
+          "map": "map_5",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s19",
+        "text": "Move the mouse over the left half and press G. Move the dot to the moss, the second square of the second row, and click. Only the three triangles turn green. Their neighbors stay clean, thanks to step 9.",
+        "key": "G",
+        "menu": "UV > Transform > Move",
+        "model": "done",
+        "mode": "edit",
+        "active": "pillar",
+        "selectMode": "face",
+        "select": [
+          "moss"
+        ],
+        "uv": {
+          "map": "map_6",
+          "image": "palette"
+        }
+      },
+      {
+        "id": "s20",
+        "text": "Move the mouse over the right half and press Tab for Object Mode. Then click Layout in the row at the top of the window. Four colors, one material, and not one brush stroke.",
+        "key": "Tab",
+        "menu": "Layout, in the row at the top of the window",
+        "model": "done",
+        "mode": "object",
+        "select": [
+          "pillar"
+        ],
+        "active": "pillar"
+      },
+      {
+        "id": "s21",
+        "text": "Where two squares meet, Blender mixes their colors. The middle of a square is safe. You can also switch the mixing off: in the Material tab, click the small arrow left of Base Color. Click Linear and choose Closest.",
+        "menu": "Material tab > Surface > Base Color > Closest",
+        "model": "done",
+        "mode": "object",
+        "select": [
+          "pillar"
+        ],
+        "active": "pillar",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "node": "palette.png"
+            },
+            {
+              "more": true
+            },
+            {
+              "menu": "Closest",
+              "point": true
+            },
+            {
+              "menu": "Flat"
+            },
+            {
+              "menu": "Repeat"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.900"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "s22",
+        "text": "The palette is packed in this file already, so you can't lose it. Do you want it for your own models too? Save it with the button below. In a new file, make a material with it as in lesson 3-04. Save this file now, and go on to Your turn.",
+        "key": "Ctrl + S",
+        "menu": "File > Save",
+        "model": "done",
+        "download": "palette.png",
+        "mode": "object",
+        "select": [
+          "pillar"
+        ],
+        "active": "pillar"
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "sample",
+        "label": "Block",
+        "at": [
+          -0.75,
+          -0.75,
+          0.34
+        ],
+        "models": [
+          "bare",
+          "linked",
+          "one",
+          "stone",
+          "dark",
+          "banded",
+          "done"
+        ],
+        "faces": [
+          "block"
+        ],
+        "how": "Its sides lie on gray stone, its slanted edges on light stone and its top on moss. Three colors, and still one material. A game draws all things with the same material almost in one go. Such a go is called a draw call, and few draw calls make a game fast.",
+        "step": "s4"
+      },
+      {
+        "id": "plain",
+        "label": "Pillar",
+        "at": [
+          0,
+          -0.2998,
+          0.55
+        ],
+        "models": [
+          "solid",
+          "bare"
+        ],
+        "faces": [
+          "plinth",
+          "shaft",
+          "moss",
+          "band"
+        ],
+        "how": "The pillar is made of three loose parts: a square foot, a round shaft and a ring. In a game it has 122 triangles.",
+        "step": "s2"
+      },
+      {
+        "id": "carnival",
+        "label": "Many colors",
+        "at": [
+          0,
+          -0.2998,
+          0.55
+        ],
+        "also": [
+          [
+            0,
+            -0.45,
+            0.1
+          ],
+          [
+            0,
+            -0.3511,
+            0.79
+          ],
+          [
+            0,
+            -0.2809,
+            1.1
+          ]
+        ],
+        "models": [
+          "linked"
+        ],
+        "make": [
+          {
+            "text": "Click the pillar. Hold Shift and click the block.",
+            "keys": [
+              "Click",
+              "Shift",
+              "Click"
+            ],
+            "model": "bare",
+            "mode": "object",
+            "select": [
+              "pillar",
+              "block"
+            ],
+            "active": "block"
+          },
+          {
+            "text": "Press Ctrl + L and choose Link Materials.",
+            "keys": [
+              "Ctrl",
+              "L"
+            ],
+            "model": "linked",
+            "main": true
+          }
+        ],
+        "how": "The UV map says which place of the picture is on which face. This map was not made for a palette, so one face lies on many squares.",
+        "key": "Ctrl + L",
+        "menu": "Object > Link/Transfer Data > Link Materials",
+        "step": "s6"
+      },
+      {
+        "id": "one",
+        "label": "One color",
+        "at": [
+          0,
+          -0.2998,
+          0.55
+        ],
+        "also": [
+          [
+            0,
+            -0.45,
+            0.1
+          ],
+          [
+            0,
+            -0.3511,
+            0.79
+          ],
+          [
+            0,
+            -0.2809,
+            1.1
+          ]
+        ],
+        "models": [
+          "one"
+        ],
+        "make": [
+          {
+            "text": "Press A over the right half.",
+            "keys": [
+              "A"
+            ],
+            "model": "linked",
+            "mode": "edit",
+            "active": "pillar",
+            "selectMode": "face",
+            "select": [
+              "plinth",
+              "shaft",
+              "moss",
+              "band"
+            ],
+            "together": true,
+            "uv": {
+              "map": "map_1",
+              "image": "palette"
+            }
+          },
+          {
+            "text": "Press S, 0 and Enter over the left half.",
+            "keys": [
+              "S",
+              "0",
+              "Enter"
+            ],
+            "model": "one",
+            "uv": {
+              "map": "map_2",
+              "image": "palette"
+            },
+            "main": true
+          }
+        ],
+        "how": "S makes the map smaller, and with 0 nothing is left of its size. All corners of all faces lie in one place now, so all faces have the color of that place.",
+        "key": "S, 0, Enter",
+        "step": "s12"
+      },
+      {
+        "id": "stone",
+        "label": "Shaft",
+        "at": [
+          0,
+          -0.2809,
+          1.1
+        ],
+        "also": [
+          [
+            0,
+            -0.2998,
+            0.55
+          ]
+        ],
+        "models": [
+          "stone",
+          "dark",
+          "banded",
+          "done"
+        ],
+        "make": [
+          {
+            "text": "Press A over the right half.",
+            "keys": [
+              "A"
+            ],
+            "model": "linked",
+            "mode": "edit",
+            "active": "pillar",
+            "selectMode": "face",
+            "select": [
+              "plinth",
+              "shaft",
+              "moss",
+              "band"
+            ],
+            "together": true,
+            "uv": {
+              "map": "map_1",
+              "image": "palette"
+            }
+          },
+          {
+            "text": "Press S, 0 and Enter over the left half.",
+            "keys": [
+              "S",
+              "0",
+              "Enter"
+            ],
+            "model": "one",
+            "uv": {
+              "map": "map_2",
+              "image": "palette"
+            }
+          },
+          {
+            "text": "Press G, move the dot to the gray stone and click.",
+            "keys": [
+              "G",
+              "Click"
+            ],
+            "model": "stone",
+            "uv": {
+              "map": "map_3",
+              "image": "palette"
+            },
+            "main": true
+          }
+        ],
+        "how": "Start with the color that most of the model has. Then only the other parts are left to do.",
+        "key": "G",
+        "step": "s13"
+      },
+      {
+        "id": "foot",
+        "label": "Foot",
+        "at": [
+          0,
+          -0.45,
+          0.1
+        ],
+        "also": [
+          [
+            0.45,
+            0,
+            0.1
+          ]
+        ],
+        "models": [
+          "dark",
+          "banded",
+          "done"
+        ],
+        "make": [
+          {
+            "text": "Press Alt + A over the right half. Put the mouse on the foot and press L.",
+            "keys": [
+              "Alt",
+              "A",
+              "L"
+            ],
+            "model": "stone",
+            "mode": "edit",
+            "active": "pillar",
+            "selectMode": "face",
+            "select": [
+              "plinth"
+            ],
+            "uv": {
+              "map": "map_3",
+              "image": "palette"
+            }
+          },
+          {
+            "text": "Press G over the left half, move the dot to the dark stone and click.",
+            "keys": [
+              "G",
+              "Click"
+            ],
+            "model": "dark",
+            "select": [
+              "plinth"
+            ],
+            "uv": {
+              "map": "map_4",
+              "image": "palette"
+            },
+            "main": true
+          }
+        ],
+        "how": "Stone near the ground is dark and wet. A darker foot makes the pillar look heavy.",
+        "key": "G",
+        "step": "s15"
+      },
+      {
+        "id": "band",
+        "label": "Iron ring",
+        "at": [
+          0,
+          -0.3511,
+          0.79
+        ],
+        "models": [
+          "banded",
+          "done"
+        ],
+        "make": [
+          {
+            "text": "Press Alt + A over the right half. Put the mouse on the ring and press L.",
+            "keys": [
+              "Alt",
+              "A",
+              "L"
+            ],
+            "model": "dark",
+            "mode": "edit",
+            "active": "pillar",
+            "selectMode": "face",
+            "select": [
+              "band"
+            ],
+            "uv": {
+              "map": "map_4",
+              "image": "palette"
+            }
+          },
+          {
+            "text": "Press G over the left half, move the dot to the iron and click.",
+            "keys": [
+              "G",
+              "Click"
+            ],
+            "model": "banded",
+            "select": [
+              "band"
+            ],
+            "uv": {
+              "map": "map_5",
+              "image": "palette"
+            },
+            "main": true
+          }
+        ],
+        "how": "The ring gets the color of iron, but it does not shine. Metallic and Roughness belong to the material, and all colors of a palette share them. For low-poly games that is fine.",
+        "key": "G",
+        "step": "s17"
+      },
+      {
+        "id": "moss",
+        "label": "Moss",
+        "at": [
+          -0.1307,
+          0.1307,
+          1.5
+        ],
+        "models": [
+          "done"
+        ],
+        "make": [
+          {
+            "text": "Click a triangle at the top. Hold Shift and click two more.",
+            "keys": [
+              "Click",
+              "Shift",
+              "Click"
+            ],
+            "model": "banded",
+            "mode": "edit",
+            "active": "pillar",
+            "selectMode": "face",
+            "select": [
+              "moss"
+            ],
+            "uv": {
+              "map": "map_5",
+              "image": "palette"
+            }
+          },
+          {
+            "text": "Press G over the left half, move the dot to the moss and click.",
+            "keys": [
+              "G",
+              "Click"
+            ],
+            "model": "done",
+            "uv": {
+              "map": "map_6",
+              "image": "palette"
+            },
+            "main": true
+          }
+        ],
+        "how": "These three faces share corners with the shaft. With Sticky Selection Mode on Disabled, only the three move on the map.",
+        "key": "G",
+        "step": "s19"
+      }
+    ],
+    "mistakes": [
+      {
+        "problem": "You press S or G over the left half, and nothing on the map moves.",
+        "fix": "Either nothing is selected, or the mouse was over the other half. If the model itself changed its shape, press Ctrl + Z. Keep the mouse over the palette and try again."
+      },
+      {
+        "problem": "A face shows a smear from one color to another.",
+        "fix": "Some of its corners lie on another square. Set Sticky Selection Mode to Disabled. Then select the face in the right half, press S, 0 and Enter over the left half, and press G to move it."
+      },
+      {
+        "problem": "The model turned gray or white, and the colors are gone.",
+        "fix": "The view is Solid, or the model lost its material. Press Z over the viewport and click Material Preview. Still white? Do steps 5 and 6 again."
+      },
+      {
+        "problem": "The block became white after Link Materials.",
+        "fix": "You clicked the block first and the white model last, so Blender copied the wrong way. Press Ctrl + Z. Click the block last."
+      },
+      {
+        "problem": "L selected the whole model, or far too much.",
+        "fix": "L adds to what is already selected. Press Alt + A first. If the part is joined to the rest, click its faces one by one with Shift."
+      },
+      {
+        "problem": "The palette on the left is tiny, or you can't find it.",
+        "fix": "Move the mouse over the left half and press Home."
+      }
+    ],
+    "exercise": "Now color the well and its bucket, without step-by-step help. They came with the starter file and are still white.\n- Both use the material Palette, the same one as the block. Not a copy of it.\n- The well has at least 4 colors: one for the stone wall, one for the wood, one for the roof and one for the water.\n- The bucket has at least 2 colors, one for the wood and one for the hoop.\n- Each face lies inside one square of the palette, not on a border.\nWhich colors you take is up to you. A roof can be red clay, green moss or gold.",
+    "exerciseModel": "well",
+    "starter": "starter.blend",
+    "exerciseContinues": true,
+    "checks": [
+      {
+        "rule": "objects_named",
+        "label": "Objects named Well and Bucket exist",
+        "wanted": [
+          "Well",
+          "Bucket"
+        ],
+        "hint": "In Object Mode, click the model, press F2, type its name and press Enter. If one is gone, load the starter file again."
+      },
+      {
+        "rule": "corners_in_place",
+        "label": "It is still the well from the starter file",
+        "name": "Well",
+        "places": [
+          [
+            0.554,
+            0.23,
+            0
+          ],
+          [
+            0.23,
+            0.554,
+            0
+          ],
+          [
+            -0.23,
+            0.554,
+            0
+          ],
+          [
+            -0.554,
+            0.23,
+            0
+          ],
+          [
+            -0.554,
+            -0.23,
+            0
+          ],
+          [
+            -0.23,
+            -0.554,
+            0
+          ],
+          [
+            0.23,
+            -0.554,
+            0
+          ],
+          [
+            0.554,
+            -0.23,
+            0
+          ],
+          [
+            -0.691,
+            -0.45,
+            1.284
+          ],
+          [
+            -0.691,
+            0.45,
+            1.284
+          ],
+          [
+            -0.734,
+            -0.45,
+            1.339
+          ],
+          [
+            -0.009,
+            -0.45,
+            1.906
+          ],
+          [
+            -0.009,
+            0.45,
+            1.906
+          ],
+          [
+            -0.734,
+            0.45,
+            1.339
+          ],
+          [
+            0.691,
+            -0.45,
+            1.284
+          ],
+          [
+            0.691,
+            0.45,
+            1.284
+          ],
+          [
+            0.009,
+            -0.45,
+            1.906
+          ],
+          [
+            0.734,
+            -0.45,
+            1.339
+          ],
+          [
+            0.734,
+            0.45,
+            1.339
+          ],
+          [
+            0.009,
+            0.45,
+            1.906
+          ]
+        ],
+        "hint": "Coloring changes only the UV map, never the model. Press Ctrl + Z until the well has its shape again. If that does not help, name this object Old well and load the starter file again."
+      },
+      {
+        "rule": "one_palette",
+        "label": "The well and the bucket share the material Palette",
+        "names": [
+          "Well",
+          "Bucket"
+        ],
+        "picture": [
+          "#3C3F45",
+          "#838A91",
+          "#8E2A2A",
+          "#2F5673",
+          "#A8763F",
+          "#7A5230",
+          "#4B3220",
+          "#C9973A",
+          "#93A05C",
+          "#5E7345",
+          "#9A5238",
+          "#DDD3B8",
+          "#B7B3A7",
+          "#8C8A84",
+          "#5F5E5B",
+          "#B49A6C"
+        ],
+        "hint": "In Object Mode, click the well. Hold Shift, click the bucket and then the block. Press Ctrl + L over the viewport and choose Link Materials."
+      },
+      {
+        "rule": "palette_squares",
+        "label": "Each face of the well lies inside one square",
+        "name": "Well",
+        "hint": "Select the face in the right half of UV Editing. Move the mouse over the left half, press S, 0 and Enter. Then press G and move the dot to the middle of a square. Is Sticky Selection Mode on Disabled?"
+      },
+      {
+        "rule": "palette_squares",
+        "label": "Each face of the bucket lies inside one square",
+        "name": "Bucket",
+        "hint": "Select the face in the right half of UV Editing. Move the mouse over the left half, press S, 0 and Enter. Then press G and move the dot to the middle of a square. Is Sticky Selection Mode on Disabled?"
+      },
+      {
+        "rule": "palette_colors",
+        "label": "The well has 4 colors or more",
+        "name": "Well",
+        "at_least": 4,
+        "hint": "Give the wall, the wood, the roof and the water a color each. In Edit Mode, press Alt + A, put the mouse on a part and press L. Then press G over the palette."
+      },
+      {
+        "rule": "palette_colors",
+        "label": "The bucket has 2 colors or more",
+        "name": "Bucket",
+        "at_least": 2,
+        "hint": "The hoop is a loose part. In Edit Mode, press Alt + A, put the mouse on the hoop and press L. Then press G over the palette."
+      }
+    ],
+    "hints": [
+      "It is the same way as for the pillar: first the material, then everything to a point, then one part after the other. Give the whole model the color that most of it has.",
+      "Both white models can get the material in one go: click them with Shift and the block last, then Ctrl + L. Color the well first and the bucket after it. The well has more loose parts than you think. Each post, each half of the roof and the beam is one. Press L on one after the other: L adds to the selection. Drag with the middle mouse button to turn the view until you see the hidden ones.",
+      "Click the well, Shift + click the bucket, then Shift + click the block. Press Ctrl + L and choose Link Materials. Click the well alone and click UV Editing. Over the right half press 3, then A. Over the left half press S, 0, Enter, then G, and click on the stone. Then for wood, roof and water: Alt + A and L over the right half, G over the left half. Press Tab over the right half. Click Bucket in the Outliner, press Tab over the right half and do the same."
+    ],
+    "cards": [
+      {
+        "q": "What is a palette picture?",
+        "a": "One small picture of colored squares that gives many models their colors"
+      },
+      {
+        "q": "Why do many models share one material in a game?",
+        "a": "The game draws them almost in one go. Fewer draw calls make it faster"
+      },
+      {
+        "q": "How do you give a model the material of another one?",
+        "a": "Click it, Shift + click the other one last, then Ctrl + L > Link Materials"
+      },
+      {
+        "q": "How do you shrink a UV map to one point?",
+        "a": "S, 0, Enter with the mouse over the UV Editor"
+      },
+      {
+        "q": "A face you move in the UV Editor drags its neighbors along. What helps?",
+        "a": "Sticky Selection Mode on Disabled"
+      },
+      {
+        "q": "Which key selects a whole loose part under the mouse?",
+        "a": "L in Edit Mode"
+      },
+      {
+        "q": "Where in a square do you put the point, and why?",
+        "a": "In the middle. At a border Blender mixes two colors"
+      },
+      {
+        "q": "Which setting stops Blender from mixing the colors of a picture?",
+        "a": "Closest in place of Linear, on the Image Texture"
+      }
+    ]
   }
 ]

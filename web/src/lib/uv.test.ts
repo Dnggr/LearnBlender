@@ -102,6 +102,7 @@ describe("the UV Editor in the lessons", () => {
       "3-06-baking": [98, 98],
       "3-07-normal-maps": [6, 6],
       "3-08-textured-props": [...Array(14).fill(0), 70, 70, ...Array(5).fill(0), 54, 54, 54],
+      "9-06-color-palette": Array(12).fill(63),
     });
   });
 

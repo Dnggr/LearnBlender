@@ -249,6 +249,12 @@ class Layout:
             self._add(None, buttons=["New", "Open"], on=[])
             for name in ("interpolation", "projection", "extension"):
                 self.prop(node, name, text="")
+        elif node.bl_idname == "ShaderNodeTexImage":
+            # The same function, for a node with a picture: the row of the picture, its settings, and those of the file.
+            self._add(None, other="the row of the picture")
+            for name in ("interpolation", "projection", "extension"):
+                self.prop(node, name, text="")
+            self._add(None, other="where the picture comes from, Color Space and Alpha")
         elif node.bl_idname not in ("ShaderNodeBackground", "ShaderNodeBsdfPrincipled"):
             self._add(None, other="rows that are not known here")
             return
