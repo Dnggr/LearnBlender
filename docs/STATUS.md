@@ -94,7 +94,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 6-04, constraints: Damped Track, Limit Rotation and Copy Rotation, 22 steps, 7 checks
 - [x] Lesson 6-05, Inverse Kinematics: feet that stay on the floor, knees with poles, 23 steps, 6 checks
 - [x] Lesson 6-06, Rigify: a rig with over 200 bones from one button, 31 steps, 7 checks
-- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 32 steps, 23 checks, 5 questions to yourself
+- [x] Lesson 6-07, project: a rigged fire fighter with IK, clean weights and two weapons, 37 steps, 23 checks, 5 questions to yourself
 - [x] Lesson 7-01, keyframes: a crystal that floats in a loop, 12 steps, 4 checks
 - [x] Lesson 7-02, timing: hold, overshoot and speed in the Timeline, 10 steps, 6 checks
 - [x] Lesson 7-03, the Graph Editor: straight and soft curves, sharp corners, handles; the page draws the curve under the picture, 15 steps, 7 checks
