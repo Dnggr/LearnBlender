@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* A phone on its side: too low for text under the picture, so it goes beside it. */
-@custom-variant beside (@media (width >= 35rem) and (width < 64rem) and (height < 30rem));
+@custom-variant beside (@media (width >= 35rem) and (width < 48rem) and (height < 30rem));
 
 /*
  * Blender's greys. Orange (`select`) means selected and blue (`accent`) means the control you are on.

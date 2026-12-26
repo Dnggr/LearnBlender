@@ -54,6 +54,8 @@ interface ViewportProps {
   strip?: { picture?: TimelinePicture; layout: Layout; graph: boolean; hidden: boolean } | null;
   /** another editor stands under the model, so a clip has no bar there, only a button on the picture */
   noBar?: boolean;
+  /** something else lies over the model, so it has no use for a button that turns it back */
+  covered?: boolean;
   /** gives the build when there is a picture, and null while there is none; must be constant */
   onReady?(build: Build | null): void;
   /** describes the picture for screen readers */
@@ -107,6 +109,7 @@ export default function Viewport({
   playback = null,
   strip = null,
   noBar = false,
+  covered = false,
   onReady,
   label,
   numbers,
@@ -146,7 +149,7 @@ export default function Viewport({
 
   /** the clip of the frame, which waits while an animation is on the picture */
   const clip = (build && frame.clip && build.clips?.[frame.clip]) || null;
-  const clipPlayer = useClip(timeline ? null : clip, calm);
+  const clipPlayer = useClip(timeline ? null : clip, calm, place);
   const subscribeClip = clipPlayer?.subscribe;
 
   // A part shows where its main action goes while that repeats. A step shows what comes next all the time.
@@ -236,7 +239,10 @@ export default function Viewport({
   useEffect(() => {
     if (animatedOf) animatedStep.current = animatedOf === "step" ? place : null;
     // The learner turned the model while the step's change played: that angle stays when it ends.
-    else if (animatedStep.current !== place || !stage.current?.isTurned()) stage.current?.look({ model: frame.model, view: frame.view, turn: frame.turn, pan: frame.pan, closeup: frame.closeup });
+    else if (animatedStep.current !== place || !stage.current?.isTurned()) {
+      animatedStep.current = null; // Back to that step is a new visit
+      stage.current?.look({ model: frame.model, view: frame.view, turn: frame.turn, pan: frame.pan, closeup: frame.closeup });
+    }
   }, [animatedOf, frame.view, frame.turn, frame.pan, frame.model, frame.closeup, place, attempt]);
   useEffect(() => stage.current?.setSpin(spin), [spin, attempt]);
   useEffect(() => stage.current?.setBuild(build), [build, attempt]);
@@ -345,7 +351,7 @@ export default function Viewport({
             {clipPlayer.playing ? <Icon.Pause aria-hidden /> : <Icon.Play aria-hidden />}
           </button>
         )}
-        {ready && turned && (
+        {ready && turned && !covered && (
           <button type="button" onClick={resetView} aria-label="Reset the view" className="absolute right-1 bottom-0 z-20 grid size-11 place-items-center rounded-sm text-fg hover:bg-field focus-visible:-outline-offset-2">
             <Icon.Rotate aria-hidden />
           </button>

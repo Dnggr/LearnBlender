@@ -8,6 +8,7 @@ import { buildUrl, frameForStep } from "@/lib/frames";
 import { hotspotsForModel } from "@/lib/hotspots";
 import type { Hotspot, Lesson } from "@/lib/lessons";
 import { buildTimeline, restFrame, type Timeline } from "@/lib/timeline";
+import { Icon } from "./ui";
 import { Keys } from "./LessonParts";
 import { useCalm } from "./lesson/useCalm";
 import { isRunning } from "./viewport/ScrubBar";
@@ -47,6 +48,12 @@ export default function HomeModel({ lesson, number }: { lesson: Lesson; number: 
   /** the lesson's own picture comes back when the animation is over, so all numbers can be clicked again */
   const frame = playing ? restFrame(timeline, goal) : goal;
 
+  const control = !playing
+    ? { name: "Watch again", Sign: Icon.Rotate, press: player.replay }
+    : isRunning(player)
+      ? { name: "Pause", Sign: Icon.Pause, press: player.pause }
+      : { name: "Play", Sign: Icon.Play, press: player.play };
+
   return (
     <div className="hidden h-[34rem] flex-col overflow-clip rounded-md border-2 border-gap lg:flex">
       {wide ? (
@@ -79,7 +86,14 @@ export default function HomeModel({ lesson, number }: { lesson: Lesson; number: 
         <div className="flex-1 bg-viewport" />
       )}
       {/* As high for the longest text as for the first one, so the model keeps its size. */}
-      <div ref={text} role="status" tabIndex={-1} className="h-[9.5rem] outline-none shrink-0 overflow-y-auto bg-card px-4 py-3 text-sm leading-relaxed">
+      <div
+        ref={text}
+        tabIndex={-1}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(null);
+        }}
+        className="h-[9.5rem] outline-none shrink-0 overflow-y-auto bg-card px-4 py-3 text-sm leading-relaxed"
+      >
         {!open ? (
           <>
             <p className="text-base font-semibold">Try it: click a number.</p>
@@ -93,11 +107,22 @@ export default function HomeModel({ lesson, number }: { lesson: Lesson; number: 
           </>
         ) : (
           <>
-            <p className="font-semibold">
-              {open.part.label}
-              {action && <span className="ml-2 font-normal text-muted tabular-nums">{`${player.index + 1} of ${timeline!.actions.length}`}</span>}
-            </p>
-            <p className="mt-1">{action ? action.text : open.part.how}</p>
+            <div className="-mt-2 flex items-center gap-1">
+              <p className="min-w-0 flex-1 font-semibold">
+                {open.part.label}
+                {action && <span className="ml-2 font-normal text-muted tabular-nums">{`${player.index + 1} of ${timeline!.actions.length}`}</span>}
+              </p>
+              {/* One button for all three, so it keeps the focus. */}
+              {timeline && (
+                <button type="button" onClick={control.press} aria-label={control.name} title={control.name} className="grid size-11 place-items-center rounded-sm hover:bg-field focus-visible:-outline-offset-2">
+                  <control.Sign aria-hidden />
+                </button>
+              )}
+              <Link href={`/learn/${lesson.id}`} className="grid min-h-11 place-items-center px-2 text-accent-text underline underline-offset-4">
+                Lesson {number}
+              </Link>
+            </div>
+            <p role="status">{action ? action.text : open.part.how}</p>
             {action && <Keys keys={action.keys} />}
           </>
         )}

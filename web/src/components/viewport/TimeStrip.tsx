@@ -119,6 +119,7 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
   const field = useRef<HTMLSpanElement>(null);
   const slider = useRef<HTMLInputElement>(null);
   const subscribe = player?.subscribe;
+  const playing = player?.playing ?? false;
   const end = clip ? endFrame(clip) : last;
   const part = (frame: number) => (frame - first) / (last - first);
   const point = picture?.point ?? [];
@@ -137,11 +138,12 @@ export default function TimeStrip({ picture, clip, player, graph, layout, hidden
       for (const place of [number.current, field.current]) if (place) place.textContent = String(whole);
       if (!slider.current) return;
       slider.current.value = String(whole);
-      slider.current.setAttribute("aria-valuetext", `Frame ${whole} of ${end}`);
+      // A screen reader would read out every frame while it plays.
+      slider.current.setAttribute("aria-valuetext", playing ? "Playing" : `Frame ${whole} of ${end}`);
     };
     if (subscribe) return subscribe(show);
     show(at);
-  }, [subscribe, first, last, end, at]);
+  }, [subscribe, playing, first, last, end, at]);
 
   const box = "rounded-[3px] bg-field px-1.5 leading-5 tabular-nums";
   return (

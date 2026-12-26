@@ -180,11 +180,12 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   return (
     <main className="flex min-h-0 flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
       <TopLine label={label} progress={at / (screens.length - 1)} onOpenList={openList} />
-      <div className="flex min-h-0 flex-1 flex-col beside:flex-row lg:flex-row">
-        {/* On a phone this box is not there, so the picture stays as high when the line under it goes. */}
-        <div className="contents beside:flex beside:min-w-0 beside:flex-1 beside:flex-col lg:flex lg:min-w-0 lg:flex-1 lg:flex-col">
+      <div className="flex min-h-0 flex-1 flex-col beside:flex-row md:flex-row">
+        {/* Beside the text, also in half of a screen with Blender in the other half. In a smaller window this box is not there,
+            so the picture stays as high when the line under it goes. It gets lower only when the text would have no room. */}
+        <div className="contents beside:flex beside:min-w-0 beside:flex-1 beside:flex-col md:flex md:min-w-0 md:flex-1 md:flex-col">
           {/* The same share on every screen, so the model keeps its size and place. */}
-          <div className="flex min-h-0 min-w-0 shrink-0 basis-[42%] md:basis-[54%] beside:flex-1 lg:flex-1">
+          <div className={`flex min-h-0 min-w-0 shrink ${layout ? "basis-[62%]" : "basis-[42%]"} beside:flex-1 md:flex-1`}>
             {/* As the UV Editing workspace has them: the UV Editor at the left, the 3D viewport at the right. */}
             {stepFrame.uv && (build ? <UvEditor build={build} lesson={lesson} look={uvLook} timeline={timeline} player={player} calm={calm} hidden={frame.uv === undefined} /> : <div className="flex-1 border-r-2 border-gap" />)}
             <Viewport
@@ -197,7 +198,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
               selectedId={part?.id ?? null}
               place={place}
               showMode={stepId !== null && !renderShown}
-              spin={screen.kind === "start" && !calm}
+              spin={screen.kind === "start" && !calm && !renderShown}
+              covered={renderShown}
               calm={calm}
               onSelect={openPart}
               onTap={playing ? (isRunning(player) ? player.pause : player.play) : undefined}
@@ -226,11 +228,11 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
           {cue && spots.length > 0 && !renderShown && (
             <p className="shrink-0 bg-head px-4 py-2 text-sm">
-              <span className={numbersShown ? "" : "invisible"}>Tap a number to see how that part is made.</span>
+              <span className={numbersShown ? "" : "invisible"}>Click a number to see how that part is made.</span>
             </p>
           )}
         </div>
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-panel beside:flex-[0_0_50%] lg:flex-[0_0_26rem]">
+        <div className="flex min-h-56 min-w-0 flex-1 flex-col bg-panel beside:min-h-0 beside:flex-[0_0_50%] md:min-h-0 md:flex-[0_0_20rem] lg:flex-[0_0_26rem]">
           {/* Said once for each screen and each action. */}
           <p role="status" className="sr-only">
             {!part ? label : playing ? `${part.label}, ${player.index + 1} of ${timeline.actions.length}: ${timeline.actions[player.index].text}` : `${part.label}. ${part.how}`}

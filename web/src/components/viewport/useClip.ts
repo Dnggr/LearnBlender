@@ -65,8 +65,11 @@ export function createClipPlayer(clip: Clip, onPlaying: (playing: boolean) => vo
   };
 }
 
-/** Plays a clip, which must be memoised. It starts by itself when it is on the picture, unless the learner asked for less motion (`calm`). */
-export function useClip(clip: Clip | null, calm: boolean): ClipPlayer | null {
+/**
+ * Plays a clip, which must be memoised. It starts by itself when it is on the picture, unless the learner asked for less
+ * motion (`calm`). On another screen (`place`) with the same clip it goes on, also when it was paused.
+ */
+export function useClip(clip: Clip | null, calm: boolean, place: string): ClipPlayer | null {
   const [playing, setPlaying] = useState(false);
   const player = useMemo(() => clip && createClipPlayer(clip, setPlaying), [clip]);
   useEffect(() => {
@@ -77,6 +80,6 @@ export function useClip(clip: Clip | null, calm: boolean): ClipPlayer | null {
       player.stop();
       setPlaying(false);
     };
-  }, [player, calm]);
+  }, [player, calm, place]);
   return useMemo(() => player && { playing, play: player.play, pause: player.pause, seek: player.seek, subscribe: player.subscribe }, [player, playing]);
 }
