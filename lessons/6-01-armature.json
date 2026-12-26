@@ -473,7 +473,7 @@
           "text": "Select all and choose Symmetrize.",
           "model": "rest",
           "mode": "edit",
-          "select": ["shoulder_r", "upper_arm_r", "lower_arm_r", "hand_r", "upper_leg_r", "lower_leg_r", "foot_r"],
+          "select": ["shoulder_r", "upper_arm_r", "lower_arm_r", "hand_r", "upper_leg_r", "lower_leg_r", "foot_r", "chest_tip"],
           "view": "front",
           "main": true
         }

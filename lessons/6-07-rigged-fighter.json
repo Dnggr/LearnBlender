@@ -442,7 +442,7 @@
           "keys": ["G"],
           "model": "stance",
           "mode": "pose",
-          "select": ["hips"]
+          "select": ["lower_arm_l"]
         }
       ],
       "how": "Bones, handles, rules, mirror, weights, weapons, pose. If you keep this order, you do nothing twice.",

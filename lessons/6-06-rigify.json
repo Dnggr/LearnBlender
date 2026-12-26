@@ -366,7 +366,7 @@
           "keys": ["G"],
           "model": "fit",
           "mode": "edit",
-          "select": [],
+          "select": ["heel_02_l"],
           "main": true
         },
         {
