@@ -114,24 +114,46 @@
     },
     {
       "id": "s15",
-      "text": "Move the mouse down over the Shader Editor and press Home. The editor now shows everything in it: two boxes with a line between them. The boxes are called nodes, and the line is called a wire. No boxes? Click the brazier in the view above, and they appear.",
+      "text": "Move the mouse down over the Shader Editor and press Home. The editor now shows everything in it: two boxes with a line between them. The boxes are called nodes, and the line is called a wire. This page shows them under the brazier. Dots at the lower edge of a node mean that it has more rows in Blender. No boxes? Click the brazier in the view above, and they appear.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "iron",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7A7D82"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s16",
       "text": "Look at the left node. It is called Principled BSDF. Base Color, Metallic and Roughness are in it, with the values you typed. It is the same material as in the Material tab, drawn as a node. The wire runs from BSDF to Surface on the other node, Material Output. That wire puts the material on the model.",
       "model": "iron",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7A7D82"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Principled BSDF", "BSDF"], ["Material Output", "Surface"]]
+      }
     },
     {
       "id": "s17",
       "text": "You need room on the left for two more nodes. Keep the mouse over the Shader Editor and turn the mouse wheel towards you a few notches. Stop when the two nodes are about half as large.",
       "key": "Mouse Wheel",
       "model": "iron",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7A7D82"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s18",
@@ -139,21 +161,46 @@
       "key": "Shift + A",
       "menu": "Add > Texture > Noise Texture",
       "model": "iron",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "selected": true, "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7A7D82"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s19",
       "text": "Move the new node to the empty space left of Principled BSDF and click. The node stays there. The brazier does not change, because no wire leads out of the new node yet.",
       "key": "Left Click",
       "model": "iron",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "selected": true, "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7A7D82"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s20",
       "text": "Now draw a wire. The Noise Texture node has two dots on its right edge. Put the mouse on the yellow dot, beside Color. Hold the left mouse button and drag to the yellow dot beside Base Color on the Principled BSDF node. Let go. Soft clouds in many colors now cover the brazier.",
       "key": "Drag",
       "model": "clouds",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Noise Texture", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Noise Texture", "Color"], ["Principled BSDF", "Base Color"]]
+      }
     },
     {
       "id": "s21",
@@ -161,84 +208,202 @@
       "key": "Shift + A",
       "menu": "Add > Color > Color Ramp",
       "model": "clouds",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [205, 34], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#000000"], [1.0, "#FFFFFF"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value", "value": "0.500"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Noise Texture", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s22",
       "text": "Move the node onto the middle of the new wire. The wire lights up. Now click. The node sits in the wire: the clouds go in at Factor, and new colors come out at Color. The brazier turns a cloudy grey, because a new Color Ramp runs from black to white.",
       "key": "Left Click",
       "model": "ramp",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#000000"], [1.0, "#FFFFFF"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s23",
       "text": "The next steps are all on the Color Ramp node. Put the mouse on it and turn the mouse wheel away from you, until you can read the node well. Its strip runs from black to white, with a small handle at each end. A handle is called a stop.",
       "key": "Mouse Wheel",
       "model": "ramp",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#000000"], [1.0, "#FFFFFF"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp"]]
+      }
     },
     {
       "id": "s24",
       "text": "The left stop is already chosen, so the number under the strip is 0. Double-click Pos beside that number, type 0.45 and press Enter. The dark parts of the clouds turn black. Everything below 0.45 now gets the color of the left stop.",
       "key": "Double Click",
       "model": "dark",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#000000"], [1.0, "#FFFFFF"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Pos"]]
+      }
     },
     {
       "id": "s25",
       "text": "Click the handle at the right end of the strip. The number under the strip changes to 1. Now the right stop is chosen.",
       "key": "Left Click",
       "model": "dark",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#000000"], [1.0, "#FFFFFF"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Stop 1"]]
+      }
     },
     {
       "id": "s26",
       "text": "Double-click Pos, type 0.55 and press Enter. The clouds break up into black and white patches. The closer the two stops are, the harder the edge between the patches is.",
       "key": "Double Click",
       "model": "patches",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#000000"], [0.55, "#FFFFFF"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Pos"]]
+      }
     },
     {
       "id": "s27",
       "text": "The right stop is still chosen. Click the white field below Pos. The color picker opens.",
       "key": "Left Click",
       "model": "patches",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#000000"], [0.55, "#FFFFFF"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Stop color"]]
+      }
     },
     {
       "id": "s28",
       "text": "Find Hex in the color picker. Click the field beside it, type B5602D and press Enter. Then move the mouse away, and the picker closes. The white patches turn into rust.",
       "key": "Enter",
       "model": "rust",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#000000"], [0.55, "#B5602D"]], "chosen": 1}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Stop color"]]
+      }
     },
     {
       "id": "s29",
       "text": "Click the left handle on the strip. The number under the strip is 0 again. Now the left stop is chosen.",
       "key": "Left Click",
       "model": "rust",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#000000"], [0.55, "#B5602D"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Stop 0"]]
+      }
     },
     {
       "id": "s30",
       "text": "Click the black field below Pos. The color picker opens.",
       "key": "Left Click",
       "model": "rust",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#000000"], [0.55, "#B5602D"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Stop color"]]
+      }
     },
     {
       "id": "s31",
       "text": "Find Hex in the color picker. Click the field beside it, type 3C3F45 and press Enter. Then move the mouse away, and the picker closes. The black patches turn into dark iron. The texture says where each color goes. The Color Ramp says which colors there are.",
       "key": "Enter",
       "model": "fine",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "5.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Color Ramp", "Stop color"]]
+      }
     },
     {
       "id": "s32",
       "text": "Now go to the Noise Texture node. Double-click the number beside Scale, type 3 and press Enter. The patches get larger. A smaller number makes a larger pattern. A larger number makes a finer one.",
       "key": "Double Click",
       "model": "brazier",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Noise Texture", "at": [0, 8], "rows": [{"name": "Factor", "side": "out", "type": "value"}, {"name": "Color", "side": "out", "type": "color"}, {"name": "Scale", "side": "in", "type": "value", "value": "3.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.45, "#3C3F45"], [0.55, "#B5602D"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "1.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.200"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Noise Texture", "Color", "Color Ramp", "Factor"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Noise Texture", "Scale"]]
+      }
     },
     {
       "id": "s33",

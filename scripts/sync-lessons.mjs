@@ -70,6 +70,44 @@ function outlinerProblems(rows, where) {
   return problems;
 }
 
+/** The problems in a picture of nodes. That it is what Blender has is proven by the solution script. */
+function nodeProblems(picture, where) {
+  if (!Array.isArray(picture?.nodes) || picture.nodes.length === 0 || !Array.isArray(picture.wires)) return [`${where}nodes needs a list of nodes and a list of wires`];
+  const problems = [];
+  const { nodes, wires, point = [] } = picture;
+  const known = (name) => nodes.find((node) => node?.name === name);
+  nodes.forEach((node, index) => {
+    const at = `${where}nodes.nodes[${index}]`;
+    if (!isText(node?.name) || !Array.isArray(node.rows) || node.rows.length === 0) return problems.push(`${at} needs a name and rows`);
+    if (known(node.name) !== node) problems.push(`${at}.name is there twice`);
+    if (!(Array.isArray(node.at) && node.at.length === 2 && node.at.every(Number.isFinite))) problems.push(`${at}.at must be two numbers`);
+    node.rows.forEach((row, number) => {
+      const line = `${at}.rows[${number}]`;
+      if (!isText(row?.name)) problems.push(`${line}.name must be non-empty text`);
+      if (row?.side !== undefined && !["in", "out"].includes(row.side)) problems.push(`${line}.side must be one of: in, out`);
+      if ((row?.side !== undefined) !== ["color", "value", "vector", "shader"].includes(row?.type)) problems.push(`${line} needs a side and a type, or neither`);
+      if (row?.color !== undefined && !isHex(row.color)) problems.push(`${line}.color must be a Hex code such as #7A7D82`);
+      if (row?.stops === undefined) return;
+      const good = Array.isArray(row.stops) && row.stops.length > 0 && row.stops.every((stop) => Array.isArray(stop) && stop[0] >= 0 && stop[0] <= 1 && isHex(stop[1]));
+      if (!good) problems.push(`${line}.stops must be a list of places from 0 to 1, each with a Hex code`);
+      else if (!row.stops[row.chosen]) problems.push(`${line}.chosen must be the number of a stop`);
+    });
+  });
+  if (problems.length > 0) return problems;
+  const has = (name, row, side) => known(name)?.rows.some((one) => one.name === row && one.side === side);
+  wires.forEach((wire, index) => {
+    if (!(Array.isArray(wire) && wire.length === 4 && has(wire[0], wire[1], "out") && has(wire[2], wire[3], "in"))) problems.push(`${where}nodes.wires[${index}] must go from an output to an input that the picture shows`);
+  });
+  if (new Set(wires.map((wire) => `${wire[2]} ${wire[3]}`)).size !== wires.length) problems.push(`${where}nodes.wires: two wires end at one input`);
+  point.forEach((target, index) => {
+    const node = Array.isArray(target) ? known(target[0]) : undefined;
+    const stops = node?.rows.find((row) => row.stops)?.stops ?? [];
+    const spots = [undefined, ...(node?.rows.filter((row) => !row.stops).map((row) => row.name) ?? []), ...(stops.length ? ["Pos", "Stop color", ...stops.map((_, i) => `Stop ${i}`)] : [])];
+    if (!node || !spots.includes(target[1])) problems.push(`${where}nodes.point[${index}] is not in the picture`);
+  });
+  return problems;
+}
+
 /** The problems in the actions that make a part. `validateLessonBuild` checks the shapes and groups they name. */
 function makeProblems(make) {
   if (!Array.isArray(make) || make.length < 1 || make.length > MAX_ACTIONS) {
@@ -181,6 +219,7 @@ export function validateLesson(lesson) {
     if (step?.download !== undefined && ![".png", ".cs"].some((kind) => isFileName(step.download, kind))) problems.push(`${where}download must be a .png or .cs file name`);
     optionalRender(step?.render, `${where}render`);
     if (step?.outliner !== undefined) problems.push(...outlinerProblems(step.outliner, where));
+    if (step?.nodes !== undefined) problems.push(...nodeProblems(step.nodes, where));
     optionalClip(step, where);
     if (step?.selectMode !== undefined && !SELECT_MODES.includes(step.selectMode)) {
       problems.push(`${where}selectMode must be one of: ${SELECT_MODES.join(", ")}`);

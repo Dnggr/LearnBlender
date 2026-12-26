@@ -838,6 +838,80 @@ def assert_outliner(step: dict, what: str = "it") -> int:
     return len(found)
 
 
+SOCKET_TYPES = {"RGBA": "color", "VALUE": "value", "VECTOR": "vector", "SHADER": "shader"}
+
+
+def _node_row(node, row: dict) -> dict:
+    """A row of a node as it is in Blender now. `row` says which one: its name and side, or the stops of a ramp."""
+    if "stops" in row:
+        stops = [[round(stop.position, 4), hex_of(stop.color)] for stop in node.color_ramp.elements]
+        return {"name": row["name"], "stops": stops}
+    if "side" not in row:
+        if row["name"] != "Color Space":
+            fail(f"no way is known to read the setting {row['name']} of {node.bl_label}")
+        return {"name": row["name"], "value": node.image.colorspace_settings.name}
+    sockets = node.outputs if row["side"] == "out" else node.inputs
+    socket = next((one for one in sockets if one.enabled and one.name == row["name"]), None)
+    if socket is None:
+        fail(f"{node.bl_label} has no {row['name']} on the side {row['side']}")
+    found = {"name": socket.name, "side": row["side"], "type": SOCKET_TYPES[socket.type]}
+    if row["side"] == "in" and not socket.is_linked:
+        if socket.type == "VALUE":
+            found["value"] = f"{socket.default_value:.3f}"
+        elif socket.type == "RGBA":
+            found["color"] = hex_of(socket.default_value)
+    return found
+
+
+def nodes_of(material, shown: list[dict]) -> dict:
+    """The nodes of a material as a step's `nodes` has them.
+
+    `shown` has for each node its `name`, where it is drawn (`at`) and which rows the picture
+    shows. The names, the values, the wires and whether there is more come from Blender. An
+    Image Texture has the name of its picture as its title.
+    """
+    tree = material.node_tree
+    found = {node.bl_label: node for node in tree.nodes}
+    if len(found) != len(tree.nodes) or sorted(found) != sorted(node["name"] for node in shown):
+        fail(f"{material.name} has the nodes {sorted(node.bl_label for node in tree.nodes)}, and the picture {[node['name'] for node in shown]}")
+    nodes = []
+    for plan in shown:
+        node = found[plan["name"]]
+        made = {"name": plan["name"], "at": plan["at"], "rows": [_node_row(node, row) for row in plan["rows"]]}
+        if getattr(node, "image", None):
+            made["title"] = node.image.name
+        sockets = [("in", one.name) for one in node.inputs if one.enabled] + [("out", one.name) for one in node.outputs if one.enabled]
+        if len(sockets) > sum("side" in row for row in plan["rows"]):
+            made["more"] = True
+        nodes.append(made)
+    wires = [[one.from_node.bl_label, one.from_socket.name, one.to_node.bl_label, one.to_socket.name] for one in tree.links]
+    return {"nodes": nodes, "wires": sorted(wires)}
+
+
+def assert_nodes(step: dict, material, what: str = "it") -> int:
+    """A step with `nodes` must show the nodes that the material has now. Returns how many there are.
+
+    Which stop of a ramp is chosen can't be read from Blender, so that and the ring are not compared.
+    """
+    said = step.get("nodes")
+    if said is None:
+        return 0
+    found = nodes_of(material, said["nodes"])
+    active = material.node_tree.nodes.active
+    plain = []
+    for node in said["nodes"]:
+        if node.get("selected") and (active is None or active.bl_label != node["name"]):
+            fail(f"{what} shows {node['name']} as the active node, and in Blender that is {active and active.bl_label}")
+        rows = [{key: value for key, value in row.items() if key != "chosen"} for row in node["rows"]]
+        plain.append({**{key: value for key, value in node.items() if key != "selected"}, "rows": rows})
+    for mine, theirs in zip(plain, found["nodes"]):
+        if mine != theirs:
+            fail(f"{what} shows the node\n  {mine}\nand Blender has\n  {theirs}")
+    if sorted(said["wires"]) != found["wires"]:
+        fail(f"{what} shows the wires\n  {sorted(said['wires'])}\nand Blender has\n  {found['wires']}")
+    return len(plain)
+
+
 def _selected(mesh) -> list[int]:
     """How many vertices, edges and faces are selected."""
     return [

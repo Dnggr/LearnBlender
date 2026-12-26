@@ -46,7 +46,16 @@
       "key": "Home",
       "menu": "View > Frame All",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s6",
@@ -54,56 +63,137 @@
       "key": "Shift + A",
       "menu": "Add > Texture > Image Texture",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s7",
-      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press OK. The picture is black, because nothing is in it yet.",
+      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Stool baked and press Enter. Leave Width and Height at 1024 and press OK. The picture is black, because nothing is in it yet. The title of the node now says Stool baked.",
       "menu": "Image Texture > New",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s8",
       "text": "Click the title of the Image Texture node. It gets a white outline. This matters: Blender bakes into the picture of the node you clicked last.",
       "key": "Left Click",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]],
+        "point": [["Image Texture"]]
+      }
     },
     {
       "id": "s9",
       "text": "Look at the Properties editor at the right edge of the window. Click the Render icon near the top of its column. It looks like the back of a camera. Click the field beside Render Engine and choose Cycles. Blender has more than one way to make pictures, and only Cycles can bake.",
       "menu": "Properties editor > Render tab > Render Engine > Cycles",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s10",
       "text": "Below it, open Sampling, then Render, if they are closed. Double-click the number beside Max Samples, type 16 and press Enter. Blender would look at every pixel up to 4096 times. For plain colors, 16 is enough, and it is much faster.",
       "menu": "Render tab > Sampling > Render > Max Samples",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s11",
       "text": "Scroll down in the Render tab and click Bake to open that part. Click the field beside Bake Type and choose Diffuse. Diffuse is the color of a surface.",
       "menu": "Render tab > Bake > Bake Type > Diffuse",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s12",
       "text": "Open Influence, just below. Take the ticks away from Direct and Indirect, and leave the tick at Color. Direct and Indirect are light. With them, the light and the shadows of this scene would be baked into the wood, and in a game they would never move.",
       "menu": "Render tab > Bake > Influence",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s13",
       "text": "The stool is still selected, and the Image Texture node still has its white outline. Press the Bake button at the top of the Bake part. A bar at the bottom of the window shows the progress. It takes a few seconds.",
       "menu": "Render tab > Bake > Bake",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s14",
@@ -111,26 +201,67 @@
       "key": "Home",
       "menu": "View > Frame All",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s15",
       "text": "The stool does not use the picture yet. Look at the Shader Editor again. Its color still comes from the Color Ramp. Always bake first and connect afterwards. If the picture is connected while you bake, Blender would have to read the picture that it is just making. The result is black.",
       "model": "nodes",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Color Ramp", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s16",
       "text": "Now connect it. Put the mouse on the yellow dot beside Color on the Image Texture node. Hold the left mouse button, drag to the yellow dot beside Base Color on Principled BSDF and let go. The new wire takes the place of the old one. The stool looks just as before. That is what you want.",
       "key": "Drag",
       "model": "baked",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Image Texture", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]],
+        "point": [["Image Texture", "Color"], ["Principled BSDF", "Base Color"]]
+      }
     },
     {
       "id": "s17",
       "text": "The Wave Texture and the Color Ramp are still there, but nothing uses them now. Keep them. If you want lighter wood later, you change the Color Ramp, connect it to Base Color again and bake once more.",
       "model": "baked",
-      "mode": "object"
+      "mode": "object",
+      "nodes": {
+        "nodes": [
+          {"name": "Wave Texture", "at": [0, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Factor", "side": "out", "type": "value"}, {"name": "Scale", "side": "in", "type": "value", "value": "6.000"}], "more": true},
+          {"name": "Image Texture", "title": "Stool baked", "at": [0, 110], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Color Ramp", "at": [190, 0], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#5A3417"], [1.0, "#A86F3C"]], "chosen": 0}, {"name": "Factor", "side": "in", "type": "value"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color"}, {"name": "Metallic", "side": "in", "type": "value", "value": "0.000"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.800"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Image Texture", "Color", "Principled BSDF", "Base Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Wave Texture", "Color", "Color Ramp", "Factor"]]
+      }
     },
     {
       "id": "s18",

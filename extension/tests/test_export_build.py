@@ -397,6 +397,43 @@ class ObjectsTests(unittest.TestCase):
         self.assertEqual(self.export(["right"], halves)["objects"], ["right"])
         self.refuses(r"objects \['left'\] share vertices", self.export, ["left", "right"], halves)
 
+    def test_reads_and_proves_the_nodes(self):
+        material, shader = new_material()
+        nodes, links = material.node_tree.nodes, material.node_tree.links
+        ramp, picture = nodes.new("ShaderNodeValToRGB"), nodes.new("ShaderNodeTexImage")
+        picture.image = bpy.data.images.new("Relief", 4, 4)
+        picture.image.colorspace_settings.name = "Non-Color"
+        links.new(ramp.outputs["Color"], shader.inputs["Base Color"])
+        shader.inputs["Roughness"].default_value = 0.25
+        nodes.active = ramp
+
+        def said(**more):
+            """The picture as a lesson has it."""
+            return {
+                "nodes": [
+                    {"name": "Image Texture", "title": "Relief", "at": [0, 90], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": True},
+                    {"name": "Color Ramp", "at": [0, 0], "selected": True, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Colors", "stops": [[0.0, "#000000"], [1.0, "#FFFFFF"]], "chosen": 1}], "more": True},
+                    {"name": "Principled BSDF", "at": [200, 0], "rows": [{"name": "Base Color", "side": "in", "type": "color"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.250"}], "more": True},
+                    {"name": "Material Output", "at": [400, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": True},
+                ],
+                "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"], ["Color Ramp", "Color", "Principled BSDF", "Base Color"]],
+                "point": [["Color Ramp", "Pos"]],
+                **more,
+            }
+
+        self.assertEqual(common.assert_nodes({}, material), 0)
+        self.assertEqual(common.assert_nodes({"nodes": said()}, material), 4)
+        self.refuses("step s3 shows the wires", common.assert_nodes, {"nodes": said(wires=[])}, material, "step s3")
+        self.refuses("has the nodes", common.assert_nodes, {"nodes": said(nodes=said()["nodes"][1:])}, material)
+        shader.inputs["Roughness"].default_value = 0.5
+        self.refuses("shows the node", common.assert_nodes, {"nodes": said()}, material)
+        shader.inputs["Roughness"].default_value = 0.25
+        nodes.active = picture
+        self.refuses("as the active node, and in Blender that is Image Texture", common.assert_nodes, {"nodes": said()}, material)
+        nodes.active = ramp
+        ramp.color_ramp.elements[1].position = 0.5
+        self.refuses("shows the node", common.assert_nodes, {"nodes": said()}, material)
+
     def test_reads_and_proves_the_outliner(self):
         add_cubes()
         scene, layer = bpy.context.scene.collection, bpy.context.view_layer

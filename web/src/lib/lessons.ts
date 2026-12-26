@@ -26,6 +26,46 @@ export interface OutlinerRow {
   point?: "name" | "arrow" | "eye" | "tick";
 }
 
+/** One row of a node that a picture shows. */
+export interface NodeRow {
+  /** as Blender writes it on the node */
+  name: string;
+  /** the side its dot is on; left out for a setting, which has none */
+  side?: "in" | "out";
+  type?: "color" | "value" | "vector" | "shader";
+  /** what its field says; an input with a wire has no field */
+  value?: string;
+  /** the Hex code in its color field */
+  color?: string;
+  /** the row is the strip of a Color Ramp: the place and the Hex code of each stop */
+  stops?: [number, string][];
+  /** which stop of the strip is chosen */
+  chosen?: number;
+}
+
+export interface MaterialNode {
+  /** the name of its kind, such as "Noise Texture" */
+  name: string;
+  /** what its title says, when that is something else */
+  title?: string;
+  /** where its top left corner is drawn; it says nothing about Blender */
+  at: [number, number];
+  /** it has the white outline of the active node */
+  selected?: true;
+  rows: NodeRow[];
+  /** the node has more rows in Blender than the picture shows */
+  more?: true;
+}
+
+/** The nodes of a material. */
+export interface NodePicture {
+  nodes: MaterialNode[];
+  /** from a node and its output to a node and its input */
+  wires: [string, string, string, string][];
+  /** what the learner uses in the step: a node, and the name of a row, "Pos", "Stop color" or "Stop 0"; without a row its title */
+  point?: [string, string?][];
+}
+
 export interface Step {
   id: string;
   text: string;
@@ -57,6 +97,8 @@ export interface Step {
   graph?: true;
   /** the lines of the Outliner when the step is done, for a step that is about them */
   outliner?: OutlinerRow[];
+  /** the Shader Editor when the step is done, for a step in the Shading workspace */
+  nodes?: NodePicture;
 }
 
 /** One thing the learner does to make a part. What it leaves out stays as the action before left it. */

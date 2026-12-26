@@ -631,3 +631,8 @@ Tested:
 - Lesson 1-04 teaches the Outliner, but the page never showed it. Now 15 of its 23 steps show the list as it is in Blender after the step, with a blue ring round what to click.
 - Lessons 1-03 and 3-07 show it too, where a step sends you there.
 - The lines are read from Blender by the solution scripts, so they can't be wrong without a script failing.
+
+## 2026-12-26: The nodes on the page
+
+- Lessons 3-01, 3-06 and 3-07 told you to draw wires between nodes, and the page never showed a node. Now 52 steps show the Shader Editor under the 3D view, as in Blender, with a blue ring round what to use.
+- The names, values, colors and wires are compared with Blender's own node trees by the solution scripts.

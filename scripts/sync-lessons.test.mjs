@@ -899,6 +899,35 @@ test("syncLessons refuses an Outliner that Blender could not show", (t) => {
   }
 });
 
+test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const ramp = { name: "Color Ramp", at: [0, 0], rows: [{ name: "Color", side: "out", type: "color" }, { name: "Colors", stops: [[0, "#000000"], [1, "#FFFFFF"]], chosen: 1 }] };
+  const shader = { name: "Principled BSDF", at: [190, 0], rows: [{ name: "Base Color", side: "in", type: "color" }] };
+  const wire = ["Color Ramp", "Color", "Principled BSDF", "Base Color"];
+  const good = { nodes: [ramp, shader], wires: [wire], point: [["Color Ramp", "Stop 1"], ["Color Ramp", "Pos"], ["Principled BSDF"], ["Principled BSDF", "Base Color"]] };
+  const sync = (nodes) => {
+    writeLesson(root, { steps: [{ ...first, nodes }, ...rest] });
+    syncLessons({ root });
+  };
+  const withRow = (row) => ({ ...good, nodes: [{ ...ramp, rows: [ramp.rows[0], { ...ramp.rows[1], ...row }] }, shader] });
+  sync(good);
+  for (const [wrong, message] of [
+    [{ nodes: [ramp] }, /nodes needs a list of nodes and a list of wires/],
+    [{ ...good, nodes: [ramp, shader, ramp] }, /nodes\.nodes\[2\]\.name is there twice/],
+    [{ ...good, nodes: [{ ...ramp, at: [0] }, shader] }, /nodes\.nodes\[0\]\.at must be two numbers/],
+    [{ ...good, nodes: [ramp, { ...shader, rows: [{ name: "Base Color", side: "in" }] }] }, /needs a side and a type, or neither/],
+    [withRow({ stops: [[2, "#000000"]] }), /stops must be a list of places from 0 to 1/],
+    [withRow({ chosen: 2 }), /chosen must be the number of a stop/],
+    [{ ...good, wires: [["Color Ramp", "Alpha", "Principled BSDF", "Base Color"]] }, /nodes\.wires\[0\] must go from an output to an input/],
+    [{ ...good, wires: [wire, wire] }, /two wires end at one input/],
+    [{ ...good, point: [["Color Ramp", "Stop 2"]] }, /nodes\.point\[0\] is not in the picture/],
+    [{ ...good, point: [["Principled BSDF", "Pos"]] }, /nodes\.point\[0\] is not in the picture/],
+  ]) {
+    assert.throws(() => sync(wrong), message);
+  }
+});
+
 test("syncLessons copies the renders that a lesson shows, and says when one is not there", (t) => {
   const root = tempRoot(t);
   const { goal, steps } = realLesson();

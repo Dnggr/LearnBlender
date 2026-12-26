@@ -9,8 +9,10 @@ import { exerciseName, type Hotspot, type Lesson } from "@/lib/lessons";
 import { loadStep, saveStep } from "@/lib/lessonStep";
 import { hasTapped, saveTapped } from "@/lib/tapped";
 import { renderOf, renderUrl } from "@/lib/renders";
+import { boundsOf } from "@/lib/nodes";
 import { buildTimeline, restFrame, stepChange, type Timeline } from "@/lib/timeline";
 import BottomBar from "./lesson/BottomBar";
+import NodeStrip from "./lesson/NodeStrip";
 import PartScreen from "./lesson/PartScreen";
 import ScreenList from "./lesson/ScreenList";
 import ScreenText from "./lesson/ScreenText";
@@ -64,6 +66,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
   // Only a step has numbers. The other screens have nothing to do on the model. The numbers are those of the picture on show.
   const spots = useMemo(() => (stepId ? hotspotsForModel(lesson, frame.model) : NO_SPOTS), [lesson, stepId, frame]);
   const numbers = useMemo(() => Object.fromEntries(lesson.hotspots.map((h, i) => [h.id, i + 1])), [lesson]);
+  const nodeBounds = useMemo(() => boundsOf(lesson), [lesson]);
   const part = open?.part;
   // A part is on the model, so its animation is too.
   const render = part ? undefined : renderOf(lesson, screen);
@@ -201,6 +204,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
           >
             {render && <RenderView src={renderShown ? renderUrl(lesson, render) : null} label={render.label} onChange={(shown) => setModelChosen(!shown)} />}
           </Viewport>
+          {step?.nodes && <NodeStrip picture={step.nodes} bounds={nodeBounds!} hidden={part !== undefined} />}
           {/* The line has its room from the start, so the text under it stays where it is. Its words wait for the numbers. */}
           {cue && spots.length > 0 && !renderShown && (
             <p className="shrink-0 bg-head px-4 py-2 text-sm">

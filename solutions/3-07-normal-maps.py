@@ -79,15 +79,17 @@ def outliner(obj, ctrl=False):
         facts.click(obj)
 
 
-def add_picture(obj, name, size=SIZE, space="Non-Color"):
+def add_picture(obj, name, size=SIZE, space="Non-Color", seen=lambda step: None):
     """Shift + A > Texture > Image Texture, New on the node, Color Space, and a click on the title."""
     tree = obj.active_material.node_tree
     node = tree.nodes.new("ShaderNodeTexImage")
+    tree.nodes.active = node
+    seen("s10")
     before = set(bpy.data.images)
     bpy.ops.image.new(name=name, width=size, height=size)
     node.image = next(image for image in bpy.data.images if image not in before)
+    seen("s11")
     node.image.colorspace_settings.name = space
-    tree.nodes.active = node
     return node
 
 
@@ -104,11 +106,14 @@ def press_bake():
     return bpy.ops.object.bake(type=bpy.context.scene.cycles.bake_type)
 
 
-def add_normal_map(picture):
+def add_normal_map(picture, seen=lambda step: None):
     """Shift + A > Displacement > Normal Map, and its two wires."""
     tree = picture.id_data
     node = tree.nodes.new("ShaderNodeNormalMap")
+    tree.nodes.active = node
+    seen("s26")
     tree.links.new(picture.outputs["Color"], node.inputs["Color"])
+    seen("s27")
     tree.links.new(node.outputs["Normal"], tree.nodes["Principled BSDF"].inputs["Normal"])
     return node
 
@@ -156,6 +161,14 @@ def follow_steps(lesson):
             if high.hide_get() != (want in ("plain_grey", "plain", "done")) or (want == "done") > (shown == "done"):
                 common.fail(f"step {key} shows {want}, and that is not how Blender looks now")
 
+    compared = []
+
+    def nodes(*ids):
+        """The Shader Editor shows the material of the active object."""
+        for key in ids:
+            if common.assert_nodes(steps[key], bpy.context.view_layer.objects.active.active_material, f"step {key}"):
+                compared.append(key)
+
     def hide(show=False):
         with facts.in_viewport():
             bpy.ops.object.hide_view_clear() if show else bpy.ops.object.hide_view_set()
@@ -168,22 +181,31 @@ def follow_steps(lesson):
     hide(show=True)
     shows("s7")
     outliner(low)
-    picture = add_picture(low, "Door normal")
+    nodes("s9")
+    picture = add_picture(low, "Door normal", seen=nodes)
+    nodes(*(f"s{number}" for number in range(12, 19)))
     set_bake()
     shows(*(f"s{number}" for number in range(8, 19)))
     outliner(high)
     shows("s19")
+    nodes("s19")
     outliner(low, ctrl=True)
     press_bake()
     shows("s20", "s21", "s22")
+    nodes("s20", "s21", "s22")
     outliner(high)
     shows("s23")
     hide()
     shows("s24")
+    nodes("s23", "s24")
     outliner(low)
     shows("s25", "s26", "s27")
-    add_normal_map(picture)
+    nodes("s25")
+    add_normal_map(picture, seen=nodes)
     shows("s28", "s29")
+    nodes("s28", "s29")
+    if compared != [key for key, step in steps.items() if "nodes" in step]:
+        common.fail(f"the nodes were compared in the steps {compared}, and the lesson shows them in others")
     picture.image.pack()
     shows("s32")
     # In Edit Mode the page shows what is selected in the mesh: nothing, on the active object.
@@ -191,7 +213,7 @@ def follow_steps(lesson):
         if steps[key]["select"] or named(DOORS[steps[key]["active"]]) != obj or any(face.select for face in obj.data.polygons):
             common.fail(f"step {key} selects {steps[key]['select']} on {steps[key]['active']}")
     names = [obj.name for obj in loaded]
-    return f"{len(seen)} steps select what Blender has selected, and {sum(lines)} lines of the Outliner are Blender's. The starter gives {names}"
+    return f"{len(seen)} steps select what Blender has selected, and {sum(lines)} lines of the Outliner are Blender's. {len(compared)} steps show the nodes that Blender has. The starter gives {names}"
 
 
 # The shapes for the picture.

@@ -111,7 +111,14 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s10",
@@ -121,16 +128,32 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s11",
-      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Door normal and press Enter. Leave Width and Height at 1024 and press OK.",
+      "text": "Press New on this node. A small window opens. Double-click the field beside Name, type Door normal and press Enter. Leave Width and Height at 1024 and press OK. The title of the node now says Door normal.",
       "menu": "Image Texture > New",
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "sRGB"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s12",
@@ -139,7 +162,16 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Image Texture", "Color Space"]]
+      }
     },
     {
       "id": "s13",
@@ -148,7 +180,16 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Image Texture"]]
+      }
     },
     {
       "id": "s14",
@@ -157,7 +198,15 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s15",
@@ -166,7 +215,15 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s16",
@@ -175,7 +232,15 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s17",
@@ -184,7 +249,15 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s18",
@@ -193,7 +266,15 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s19",
@@ -212,7 +293,14 @@
         { "name": "Light", "kind": "light", "depth": 2 },
         { "name": "Stone high", "kind": "mesh", "depth": 2 },
         { "name": "Stone low", "kind": "mesh", "depth": 2 }
-      ]
+      ],
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s20",
@@ -231,7 +319,15 @@
         { "name": "Light", "kind": "light", "depth": 2 },
         { "name": "Stone high", "kind": "mesh", "depth": 2 },
         { "name": "Stone low", "kind": "mesh", "depth": 2 }
-      ]
+      ],
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s21",
@@ -240,7 +336,15 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_high", "door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s22",
@@ -250,7 +354,15 @@
       "model": "iron",
       "mode": "object",
       "select": ["door_high", "door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s23",
@@ -269,7 +381,14 @@
         { "name": "Light", "kind": "light", "depth": 2 },
         { "name": "Stone high", "kind": "mesh", "depth": 2 },
         { "name": "Stone low", "kind": "mesh", "depth": 2 }
-      ]
+      ],
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s24",
@@ -278,7 +397,14 @@
       "menu": "Object > Show/Hide > Hide Selected",
       "model": "plain",
       "mode": "object",
-      "select": []
+      "select": [],
+      "nodes": {
+        "nodes": [
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s25",
@@ -297,7 +423,15 @@
         { "name": "Light", "kind": "light", "depth": 2 },
         { "name": "Stone high", "kind": "mesh", "depth": 2 },
         { "name": "Stone low", "kind": "mesh", "depth": 2 }
-      ]
+      ],
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "selected": true, "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s26",
@@ -307,7 +441,16 @@
       "model": "plain",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Normal Map", "at": [190, 46], "selected": true, "rows": [{"name": "Normal", "side": "out", "type": "vector"}, {"name": "Strength", "side": "in", "type": "value", "value": "1.000"}, {"name": "Color", "side": "in", "type": "color", "color": "#BCBCFF"}]},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s27",
@@ -316,7 +459,17 @@
       "model": "plain",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Normal Map", "at": [190, 46], "selected": true, "rows": [{"name": "Normal", "side": "out", "type": "vector"}, {"name": "Strength", "side": "in", "type": "value", "value": "1.000"}, {"name": "Color", "side": "in", "type": "color"}]},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Image Texture", "Color", "Normal Map", "Color"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Image Texture", "Color"], ["Normal Map", "Color"]]
+      }
     },
     {
       "id": "s28",
@@ -325,7 +478,17 @@
       "model": "done",
       "mode": "object",
       "select": ["door_low"],
-      "active": "door_low"
+      "active": "door_low",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Normal Map", "at": [190, 46], "selected": true, "rows": [{"name": "Normal", "side": "out", "type": "vector"}, {"name": "Strength", "side": "in", "type": "value", "value": "1.000"}, {"name": "Color", "side": "in", "type": "color"}]},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Image Texture", "Color", "Normal Map", "Color"], ["Normal Map", "Normal", "Principled BSDF", "Normal"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]],
+        "point": [["Normal Map", "Normal"], ["Principled BSDF", "Normal"]]
+      }
     },
     {
       "id": "s29",
@@ -335,7 +498,16 @@
       "mode": "object",
       "select": ["door_low"],
       "active": "door_low",
-      "view": "right"
+      "view": "right",
+      "nodes": {
+        "nodes": [
+          {"name": "Image Texture", "title": "Door normal", "at": [0, 62], "rows": [{"name": "Color", "side": "out", "type": "color"}, {"name": "Color Space", "value": "Non-Color"}], "more": true},
+          {"name": "Normal Map", "at": [190, 46], "selected": true, "rows": [{"name": "Normal", "side": "out", "type": "vector"}, {"name": "Strength", "side": "in", "type": "value", "value": "1.000"}, {"name": "Color", "side": "in", "type": "color"}]},
+          {"name": "Principled BSDF", "at": [380, 0], "rows": [{"name": "BSDF", "side": "out", "type": "shader"}, {"name": "Base Color", "side": "in", "type": "color", "color": "#7C8C86"}, {"name": "Roughness", "side": "in", "type": "value", "value": "0.500"}, {"name": "Normal", "side": "in", "type": "vector"}], "more": true},
+          {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
+        ],
+        "wires": [["Image Texture", "Color", "Normal Map", "Color"], ["Normal Map", "Normal", "Principled BSDF", "Normal"], ["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      }
     },
     {
       "id": "s30",

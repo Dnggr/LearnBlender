@@ -163,7 +163,10 @@ def node_of(material, kind):
 
 
 def add_node(material, kind):
-    return material.node_tree.nodes.new(kind)
+    """Shift + A and the node's name. The new node is the active one."""
+    node = material.node_tree.nodes.new(kind)
+    material.node_tree.nodes.active = node
+    return node
 
 
 def wire(material, start, output, end, socket):
@@ -227,7 +230,7 @@ def wooden_crate(**settings):
 def make_iron(brazier, seen=lambda step, material: None):
     """The steps that change the material, in their order. The ids are those of the lesson's steps.
 
-    `seen` is called with a step and the material after each step that starts a stage.
+    `seen` is called with a step and the material after each step that changes it.
     """
     material = press_new(brazier)  # s7
     material.name = "Old iron"  # s8
@@ -239,9 +242,11 @@ def make_iron(brazier, seen=lambda step, material: None):
     shader.inputs["Roughness"].default_value = 0.2  # s12
     seen("s12", material)
     noise = add_node(material, NOISE)  # s18, s19
+    seen("s19", material)
     wire(material, noise, "Color", shader, "Base Color")  # s20
     seen("s20", material)
     ramp = add_node(material, RAMP)  # s21
+    seen("s21", material)
     drop_on_wire(material, ramp, shader, "Base Color")  # s22
     seen("s22", material)
     set_stop(ramp, 0, position=0.45)  # s24
@@ -289,7 +294,25 @@ def compare(what, wanted: dict, material):
 def prove_steps(lesson) -> list[str]:
     """The steps leave the material that the lesson describes, and each step that make_iron names is there."""
     brazier, _crate = build_starter()
-    material = make_iron(brazier)
+    ids, changed, drawn = [step["id"] for step in lesson["steps"]], [], {}
+
+    def look(step, material, last=None):
+        """The pictures of the nodes from this step to the one before the next change."""
+        changed.append(step)
+        for key in ids[ids.index(step) : last]:
+            drawn[key] = common.assert_nodes(lesson["steps"][ids.index(key)], material, f"step {key}")
+
+    # A step shows what its own change leaves, and the steps after it, up to the next change, show the same.
+    after = {"s12": "s18", "s19": "s20", "s20": "s21", "s21": "s22", "s22": "s24", "s24": "s26", "s26": "s28", "s28": "s31", "s31": "s32", "s32": None}
+
+    def seen(step, material):
+        if step in after:
+            # The node hangs on the mouse in step 18 already.
+            look("s18" if step == "s19" else step, material, after[step] and ids.index(after[step]))
+
+    material = make_iron(brazier, seen)
+    if changed != ["s12", "s18", *list(after)[2:]] or [key for key in ids if "nodes" in lesson["steps"][ids.index(key)]] != [key for key in ids if drawn.get(key)]:
+        common.fail(f"the nodes were compared after {changed}, and not in every step that shows them")
     wanted = {
         "nodes": ["Color Ramp", "Material Output", "Noise Texture", "Principled BSDF"],
         "wires": [
@@ -318,7 +341,8 @@ def prove_steps(lesson) -> list[str]:
     for step, words in typed.items():
         if words not in steps.get(step, ""):
             common.fail(f"step {step} does not say {words!r}")
-    return [f"the steps leave the brazier with {', '.join(wanted['nodes'])}, wired in a row, and the values of {len(typed)} steps"]
+    return [f"the steps leave the brazier with {', '.join(wanted['nodes'])}, wired in a row, and the values of {len(typed)} steps",
+            f"{sum(1 for count in drawn.values() if count)} steps show the nodes, and their names, values and wires are Blender's"]
 
 
 # The shapes for the picture.
@@ -362,7 +386,7 @@ def stage_paints() -> dict:
     paints = {}
     shape_of = dict(STAGES)
     brazier, _crate = build_starter()
-    make_iron(brazier, lambda step, material: paints.update({shape_of[step]: {"*": common.paint_of(material, brazier, local=True)}}))
+    make_iron(brazier, lambda step, material: step in shape_of and paints.update({shape_of[step]: {"*": common.paint_of(material, brazier, local=True)}}))
     if sorted(paints) != sorted(PAINTED):
         common.fail(f"the steps paint {sorted(paints)}, expected {sorted(PAINTED)}")
     crate, wood = wooden_crate()

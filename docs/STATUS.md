@@ -164,7 +164,7 @@ Other:
 
 Viewer:
 
-- [ ] A small node diagram per step (needed by the shader nodes lesson; the owner decides on a "Model | Nodes" switch first)
+- [x] A small node diagram per step (`nodes`): in 3-01, 3-06 and 3-07 it stands under the 3D view, where Blender's Shading workspace has the Shader Editor. So no "Model | Nodes" switch is needed
 
 Lessons:
 
@@ -321,6 +321,7 @@ Lesson 3-07, normal maps. The bakes, the messages and the selections are Blender
 
 - [ ] Click and Ctrl + Click in the Outliner make Door low the active one; the Shader Editor then shows its material
 - [ ] The Outliner on the page looks like the one in Blender, also after the tick of a collection is gone (1-04, step 20)
+- [ ] The nodes under the picture look like those in Blender, and the title of an Image Texture node is the name of its picture (3-06, 3-07)
 - [ ] Color Space is on the Image Texture node after New; Extrusion is inside Selected to Active
 - [ ] The rivets show in Material Preview after the last wire, and Solid view has none
 

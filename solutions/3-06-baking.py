@@ -229,6 +229,32 @@ def follow_steps(folder=None):
     return stool, bake(stool, "Stool baked", folder=folder)
 
 
+def prove_nodes(lesson):
+    """The pictures of the nodes, against the material of the stool after each step in the Shading workspace."""
+    stool, _stone = build_starter()
+    material, steps, drawn = stool.active_material, {step["id"]: step for step in lesson["steps"]}, 0
+
+    def shows(*numbers):
+        nonlocal drawn
+        for number in numbers:
+            if common.assert_nodes(steps[f"s{number}"], material, f"step s{number}") == 0:
+                common.fail(f"step s{number} shows no nodes")
+            drawn += 1
+
+    shows(5)
+    empty = material.node_tree.nodes.new("ShaderNodeTexImage")
+    material.node_tree.nodes.active = empty
+    shows(6)
+    material.node_tree.nodes.remove(empty)
+    node = add_image_node(stool, "Stool baked")
+    shows(*range(7, 16))
+    wire_to_color(node)
+    shows(16, 17)
+    if drawn != sum("nodes" in step for step in lesson["steps"]):
+        common.fail(f"{drawn} steps were compared, and the lesson has more with nodes")
+    return f"{drawn} steps show the nodes, and their names, values and wires are Blender's"
+
+
 def baked_stone(**settings):
     _stool, stone = build_starter()
     return stone, bake(stone, "Stone baked", **settings)
@@ -459,7 +485,7 @@ def main():
     kept_starter = common.keep_if_same(starter, old_starter)
     build_file = ASSETS / "build.json"
     build, proofs = export_shapes(build_file, lesson)
-    proofs += [*prove_correct(lesson), *prove_wrong(lesson), *prove_facts()]
+    proofs += [prove_nodes(lesson), *prove_correct(lesson), *prove_wrong(lesson), *prove_facts()]
     common.reset_scene()
     on_surface = facts.check_hotspots(lesson, build)
 
