@@ -20,12 +20,12 @@ DEGREES_OFF, METERS_OFF = 0.1, 1e-4
 
 
 class _Bone:
-    """A bone in its rest pose, with its two ends in the world, and `root` as the armature sees it."""
+    """A bone in its rest pose, with its two ends in the world, and `root` and `tip` as the armature sees them."""
 
     def __init__(self, obj, bone, head, tail):
         self.name = bone.name
         self.parent = bone.parent.name if bone.parent else None
-        self.root = head.copy()
+        self.root, self.tip = head.copy(), tail.copy()
         self.head, self.tail = obj.matrix_world @ head, obj.matrix_world @ tail
         # The same two ends when the armature stands in the middle and is not turned.
         size = obj.matrix_world.to_scale()
@@ -294,6 +294,30 @@ def below_follows(context, rig: str, name: str, bone: str, least: float = 0.9) -
     root = _bones(context, rig)[0][bone].root
     points = [place @ at for at, _groups in _points(obj)]
     return _all_follow(context, rig, obj, bone, [index for index, point in enumerate(points) if point.z < root.z and point.x * root.x > 0], least)
+
+
+def none_above_follow(context, rig: str, name: str, bones: list[str], above: str, most: float = 0.1) -> Result:
+    """No point above the middle of the bone `above` may follow these bones with more than `most` of its weights.
+
+    A brush that slips off a boot also paints what is behind it. The body looks right until the foot moves, and tears then.
+    """
+    problem = _bound(context, rig, name) or _no(bones_exist(context, rig, [*bones, above]))
+    if problem:
+        return problem
+    obj, armature = context.scene.objects[name], context.scene.objects[rig]
+    place = armature.matrix_world.inverted() @ obj.matrix_world
+    bone = _bones(context, rig)[0][above]
+    height = (bone.root.z + bone.tip.z) / 2
+    wrong = {}
+    for number, ((at, _groups), follows) in enumerate(zip(_points(obj), _weights(context, obj, rig))):
+        pulls = [pull for pull in bones if follows.get(pull, 0) > (most + 0.005) * sum(follows.values())]
+        if (place @ at).z > height and pulls:
+            wrong[number] = pulls
+    if not wrong:
+        return OK
+    found = [pull for pull in bones if any(pull in pulls for pulls in wrong.values())]
+    one = len(wrong) == 1
+    return Fault(f'{len(wrong)} point{"" if one else "s"} above the middle of "{above}" follow{"s" if one else ""} {_listed(found)}', points_at(obj, list(wrong)))
 
 
 def only_modifiers(context, name: str, types: list[str]) -> Result:
@@ -609,6 +633,7 @@ RIG_RULES = {
     "bones_posed": bones_posed,
     "region_follows": region_follows,
     "below_follows": below_follows,
+    "none_above_follow": none_above_follow,
     "only_modifiers": only_modifiers,
     "bones_per_point": bones_per_point,
     "weights_add_up": weights_add_up,

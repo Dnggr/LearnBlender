@@ -289,6 +289,22 @@ class RigRuleTests(unittest.TestCase):
             body.vertex_groups["Hips"].add([vert], 1, "REPLACE")
         self.check("below_follows", '2 of 2 points there follow "Leg.L" too little', **low)
 
+    def test_none_above_follow(self):
+        _obj, body = self.bound()
+        legs = {"rig": RIG, "name": "Body", "bones": ["Leg.L", "Leg.R"], "above": "Leg.L"}
+        top = max(body.data.vertices, key=lambda vert: vert.co.z).index
+        for vert in body.data.vertices:
+            for group in body.vertex_groups:
+                group.remove([vert.index])
+            body.vertex_groups["Hips"].add([vert.index], 1, "REPLACE")
+        self.check("none_above_follow", **legs)
+        # A little is what automatic weights give, too.
+        body.vertex_groups["Leg.R"].add([top], 0.1, "REPLACE")
+        self.check("none_above_follow", **legs)
+        body.vertex_groups["Leg.R"].add([top], 0.5, "REPLACE")
+        self.check("none_above_follow", '1 point above the middle of "Leg.L" follows "Leg.R"', **legs)
+        self.check("none_above_follow", 'There is no bone named "Toe"', **{**legs, "above": "Toe"})
+
     def test_below_follows_beside_the_middle(self):
         obj, body = self.bound()
         for vert in body.data.vertices:
@@ -537,7 +553,7 @@ class RigRuleTests(unittest.TestCase):
         obj, _body = self.bound()
         self.constrain(obj, "Leg.L", "DAMPED_TRACK", target=obj, subtarget="Leg.R", track_axis="TRACK_Y")
         both = {"rig": RIG, "name": "Body"}
-        asks = {"bone_looks_at": {"rig": RIG, "bone": "Leg.L", "target": "Leg.R", "front": [0, 0, -1]}, "below_follows": {**both, "bone": "Leg.L"}, "bones_inside": both}
+        asks = {"bone_looks_at": {"rig": RIG, "bone": "Leg.L", "target": "Leg.R", "front": [0, 0, -1]}, "below_follows": {**both, "bone": "Leg.L"}, "none_above_follow": {**both, "bones": ["Leg.L"], "above": "Hips"}, "bones_inside": both}
         asks["region_follows"] = {**both, "bone": "Hips", "low": [-9, -9, -9], "high": [9, 9, 9]}
         for scale in ((0, 0, 0), (1, 1, 0)):
             obj.scale = scale

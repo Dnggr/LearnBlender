@@ -93,6 +93,15 @@ def prove_checks(lesson):
     exercise(face=False)
     bad("the face was forgotten", "The face")
 
+    def slipped(body):
+        point = min((vert for vert in body.data.vertices if vert.co.z > 0.7), key=lambda vert: abs(vert.co.x) + vert.co.z).index
+        for group in body.vertex_groups:
+            group.remove([point])
+        body.vertex_groups["Foot.L"].add([point], 1, "REPLACE")
+
+    exercise(slipped)
+    bad("the brush slipped off the boot", "The feet move nothing")
+
     def six(body):
         point = max(body.data.vertices, key=lambda vert: vert.co.x).index
         for group in body.vertex_groups:

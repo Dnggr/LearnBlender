@@ -682,6 +682,15 @@
       "hint": "Turn on the X beside the butterfly at the top right before you paint. If it is too late for that, hold Alt and click Foot.R, and paint this boot red too."
     },
     {
+      "rule": "none_above_follow",
+      "label": "The feet move nothing above the lower legs",
+      "rig": "Rig",
+      "name": "Fighter",
+      "bones": ["Foot.L", "Foot.R"],
+      "above": "Lower Leg.L",
+      "hint": "The brush slipped off the boot and painted the body behind it. In Weight Paint, hold Alt and click Foot.L, then Foot.R. Do you see a color high up, such as between the legs? Hold Alt and click the bone that belongs there, such as Hips. With Weight 1 and Auto Normalize on, paint the place red. Painting with Weight 0 does not help."
+    },
+    {
       "rule": "bones_per_point",
       "label": "No point follows more than four bones",
       "rig": "Rig",
