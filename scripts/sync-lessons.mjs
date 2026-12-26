@@ -189,6 +189,11 @@ export function validateLesson(lesson) {
     if (hotspot?.step !== undefined && !steps.some((step) => step?.id === hotspot.step)) {
       problems.push(`hotspot "${hotspot.id}" points at step "${hotspot.step}", which does not exist`);
     }
+    if (hotspot?.from !== undefined) {
+      const begin = steps.find((step) => step?.id === hotspot.from);
+      if (begin?.mode !== "object") problems.push(`hotspot "${hotspot.id}" starts from "${hotspot.from}", which is not a step in Object Mode`);
+      if (hotspot.make === undefined) problems.push(`hotspot "${hotspot.id}" has from, but no make that it could be the start of`);
+    }
   });
   requireUniqueIds("hotspots", hotspots);
 
@@ -706,10 +711,11 @@ export function validateLessonBuild(lesson, build) {
     // As in `buildTimeline`: what an action leaves out carries over.
     let mode = "object";
     let selectMode;
-    let model = lesson.steps[0].model;
-    let select = [];
+    const begin = lesson.steps.find((step) => step.id === hotspot.from);
+    let model = (begin ?? lesson.steps[0]).model;
+    let select = begin?.select ?? [];
     let toldMissing = false;
-    let selected = false;
+    let selected = select.length > 0;
     (hotspot.make ?? []).forEach((action, index) => {
       // The names of objects would carry over as groups of faces, or the other way round.
       if (objects.length > 0 && selected && [action.mode ?? mode, mode].filter((one) => one === "object").length === 1 && action.select === undefined) {

@@ -12,12 +12,14 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two small models appear on the grid. The flat one is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn. The pictures on this page show only the section.",
+      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two small models appear on the grid. The flat one is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
-      "model": "section",
+      "model": "start",
       "mode": "object",
-      "closeup": ["body"]
+      "select": ["section", "drum"],
+      "active": "drum",
+      "closeup": ["body", "drum_body"]
     },
     {
       "id": "s2",
@@ -26,6 +28,7 @@
       "menu": "Object > Delete",
       "model": "section",
       "mode": "object",
+      "select": [],
       "closeup": ["body"]
     },
     {
@@ -34,6 +37,8 @@
       "key": "Left Click",
       "model": "section",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body"]
     },
     {
@@ -43,6 +48,8 @@
       "menu": "View > Frame Selected",
       "model": "section",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body"]
     },
     {
@@ -51,6 +58,8 @@
       "key": "Left Click",
       "model": "section",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body"]
     },
     {
@@ -59,6 +68,8 @@
       "menu": "Add Modifier > Generate > Array",
       "model": "three",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "copies"]
     },
     {
@@ -67,14 +78,18 @@
       "menu": "Array panel > Offset",
       "model": "apart",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "copies"]
     },
     {
       "id": "s8",
-      "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in metres. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
+      "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
       "menu": "Array panel > Offset",
       "model": "metres",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "copies"]
     },
     {
@@ -83,6 +98,8 @@
       "menu": "Array panel > Translation",
       "model": "three",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "copies"]
     },
     {
@@ -92,6 +109,8 @@
       "menu": "Array panel > Count",
       "model": "five",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
@@ -134,6 +153,8 @@
       "key": "Tab",
       "model": "posts",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
@@ -142,6 +163,8 @@
       "menu": "Array panel > Merge",
       "model": "posts",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
@@ -151,6 +174,8 @@
       "menu": "Array panel > Apply",
       "model": "posts",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "post_sides", "post_top", "copies"]
     },
     {
@@ -192,6 +217,8 @@
       "menu": "Edit > Rename Active Item",
       "model": "fence",
       "mode": "object",
+      "select": ["section"],
+      "active": "section",
       "closeup": ["body", "post_sides", "post_top", "copies"]
     }
   ],
@@ -232,6 +259,7 @@
         ]
       ],
       "models": [
+        "start",
         "section",
         "three",
         "apart",
@@ -287,6 +315,7 @@
       "faces": [
         "copies"
       ],
+      "from": "s3",
       "make": [
         {
           "text": "Click the wrench in the Properties editor to open the Modifiers tab.",
@@ -326,6 +355,7 @@
         "apart",
         "metres"
       ],
+      "from": "s3",
       "make": [
         {
           "text": "In the Modifiers tab, choose Add Modifier > Generate > Array.",
@@ -342,7 +372,7 @@
           "main": true
         }
       ],
-      "how": "The three numbers say how far each copy moves from the one before it. With Relative they count in lengths of your piece: 1 makes the copies touch, and more than 1 leaves gaps. If you make the piece longer later, the copies move along and still touch. With Offset the numbers are called Translation and count in metres. Use that for a fixed distance, such as a post every 2 m.",
+      "how": "The three numbers say how far each copy moves from the one before it. With Relative they count in lengths of your piece: 1 makes the copies touch, and more than 1 leaves gaps. If you make the piece longer later, the copies move along and still touch. With Offset the numbers are called Translation and count in meters. Use that for a fixed distance, such as a post every 2 m.",
       "menu": "Array panel > Offset",
       "step": "s7"
     },
@@ -439,6 +469,7 @@
         "post_top",
         "post_sides"
       ],
+      "from": "s3",
       "make": [
         {
           "text": "Add the Array modifier and set Count to 5.",
@@ -447,6 +478,7 @@
         },
         {
           "text": "With the mouse over the model, press Tab, then 3 for face select.",
+          "select": [],
           "keys": [
             "Tab",
             "3"
@@ -522,6 +554,7 @@
         "body",
         "copies"
       ],
+      "from": "s3",
       "make": [
         {
           "text": "Add the Array modifier, set Count to 5 and extrude the post.",
@@ -577,6 +610,7 @@
       "faces": [
         "ends"
       ],
+      "from": "s16",
       "make": [
         {
           "text": "Apply the Array modifier: Ctrl + A with the mouse over its panel.",
@@ -885,7 +919,7 @@
     },
     {
       "q": "Array: what does the button Offset change?",
-      "a": "The numbers are called Translation and count in metres, for a fixed distance between copies"
+      "a": "The numbers are called Translation and count in meters, for a fixed distance between copies"
     },
     {
       "q": "What does Merge do in the Array modifier?",

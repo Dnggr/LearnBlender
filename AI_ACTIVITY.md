@@ -596,4 +596,6 @@ Tested:
 - When two names are swapped, the check no longer says that one of the two objects "does not belong here".
 - The page about the extension now says exactly where the arrow for Install from Disk is.
 - Lesson 1-01 zooms in the picture too, where the step zooms.
+- Lessons 2-08 and 2-10 load two models, but their pictures showed only one. Now they show both.
+- Every step of levels 1 to 3 was compared with its picture in a browser.
 - The scripts of the fighter and the heads now give the same file each time they run. Before, points and faces had another order each time. Because of that, some poses in level 6 moved by up to 2 cm.

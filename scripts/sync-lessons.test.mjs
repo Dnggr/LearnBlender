@@ -144,6 +144,18 @@ test("validateLesson accepts a hotspot with 1 to 5 actions, or none", () => {
   }
 });
 
+test("validateLesson accepts a part that starts from a step in Object Mode, and only from such a step", () => {
+  const lesson = realLesson();
+  const inMode = (mode) => lesson.steps.find((step) => step.mode === mode).id;
+  const part = lesson.hotspots.find((hotspot) => hotspot.make);
+  part.from = inMode("object");
+  assert.deepEqual(validateLesson(lesson), []);
+  for (const from of [inMode("edit"), "s99"]) {
+    part.from = from;
+    assert.deepEqual(validateLesson(lesson), [`hotspot "${part.id}" starts from "${from}", which is not a step in Object Mode`]);
+  }
+});
+
 test("validateLesson reports one problem in make, naming the hotspot", () => {
   const cases = [
     ["not a list", (leg) => { leg.make = "Press E"; }, /make must be a list of 1 to 5 actions/],

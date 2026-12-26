@@ -367,6 +367,7 @@ MODELS = {
 }
 # How many sections a shape shows, how far each is from the one before, and what else it has.
 LOOKS = {
+    "start": (1, LENGTH, ("drum",)),
     "section": (1, LENGTH, ()),
     "three": (3, LENGTH, ()),
     "apart": (3, 1.5 * LENGTH, ()),
@@ -378,6 +379,7 @@ LOOKS = {
     "column": (0, LENGTH, ()),
 }
 FENCE_GROUPS = ("body", "post_top", "post_sides")
+OBJECTS = {"section": [*FENCE_GROUPS, "copies", "ends"], "drum": ["drum_body", "drum_copies"]}
 
 
 def place(shape, point):
@@ -390,9 +392,12 @@ def place(shape, point):
     kind, number, (x, y, z) = point
     count, step, has = LOOKS[shape]
     if kind == "drum":
-        if shape != "column":
-            return tuple(DRUM_AT)
-        return DRUM_AT.x + x, DRUM_AT.y + y, z + number * DRUM_HEIGHT
+        if shape == "column":
+            return DRUM_AT.x + x, DRUM_AT.y + y, z + number * DRUM_HEIGHT
+        if "drum" in has and number == 0:
+            return DRUM_AT.x + x, DRUM_AT.y + y, z
+        # The copies of the drum are folded onto the middle of its top.
+        return (DRUM_AT.x, DRUM_AT.y, DRUM_HEIGHT) if "drum" in has else tuple(DRUM_AT)
     if count == 0:
         return 0.0, 0.0, 0.0
     end = LENGTH + (count - 1) * step
@@ -436,7 +441,7 @@ def build_shapes():
             [([number[index] for index in face.vertices], face.normal.copy(), face.center.copy()) for face in faces],
         )
 
-    points, faces, groups = [], [], {name: [] for name in (*FENCE_GROUPS, "copies", "ends", "drum", "drum_copies")}
+    points, faces, groups = [], [], {name: [] for name in (*FENCE_GROUPS, "copies", "ends", *OBJECTS["drum"])}
 
     def add(kind, copies, mesh, group_of):
         places, mesh_faces = sorted_mesh(mesh)
@@ -462,13 +467,13 @@ def build_shapes():
         points.extend(("end", number, (0.0, y, z)) for y, z in corners)
         groups["ends"].append(len(faces))
         faces.append([first + corner for corner in order])
-    add("drum", DRUMS, build_drum().data, lambda number, _normal, _center: "drum" if number == 0 else "drum_copies")
+    add("drum", DRUMS, build_drum().data, lambda number, _normal, _center: "drum_body" if number == 0 else "drum_copies")
 
     mesh = bpy.data.meshes.new("Shapes")
     # Any place will do here: the shapes say where each point is.
     mesh.from_pydata([(index, 0, 0) for index in range(len(points))], [], faces)
     mesh.update()
-    shapes = {name: [place(name, point) for point in points] for name in MODELS}
+    shapes = {name: [place(name, point) for point in points] for name in LOOKS}
     return mesh, shapes, groups, None, None, by_modifier
 
 
@@ -501,6 +506,15 @@ def step_of(lesson, number):
 def prove_groups(build, lesson):
     """What the lesson shows as selected is what Blender selects. Returns summary lines."""
     proofs = []
+    names = {"section": "Section", "drum": "Drum"}
+    section, drum = build_start()
+    proofs.append(common.assert_objects_selected(step_of(lesson, "s1"), names, "step 1"))
+    delete_object(drum)
+    proofs.append(common.assert_objects_selected(step_of(lesson, "s2"), names, "step 2"))
+    select_only(section)
+    for step in lesson["steps"][2:]:
+        if step["mode"] == "object":
+            proofs.append(common.assert_objects_selected(step, names, f"step {step['id']}"))
     section = build_five()
     with in_viewport():
         select_faces(section, post_top)
@@ -534,11 +548,11 @@ def prove_groups(build, lesson):
 
 def export_shapes(path, lesson):
     """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
-    common.export_build(path, *build_shapes())
+    common.export_build(path, *build_shapes(), objects=OBJECTS)
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shapes())
+        common.export_build(again, *build_shapes(), objects=OBJECTS)
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:
@@ -550,6 +564,9 @@ def export_shapes(path, lesson):
         f"{common.assert_shape_matches(build, name, shown_mesh(build_model()))} faces"
         for name, build_model in MODELS.items()
     ]
+    both = build_start()
+    shown = [shown_mesh(obj) for obj in both]
+    proofs.append(f"shape start equals both models of the starter: {assert_both_shown(build, shown)} faces")
     made = []
     for name, build_model in MODELS.items():
         obj = build_model()
@@ -564,6 +581,19 @@ def export_shapes(path, lesson):
         f"faces in each group: {sizes}",
         f"two exports of {path.name} are the same {len(written)} bytes",
     ]
+
+
+def assert_both_shown(build, meshes):
+    """The first shape must be the section and the drum, as they are in the scene."""
+    joined = bpy.data.meshes.new("Both")
+    points, faces = [], []
+    for mesh in meshes:
+        first = len(points)
+        points.extend(tuple(vert.co) for vert in mesh.vertices)
+        faces.extend([first + index for index in face.vertices] for face in mesh.polygons)
+    joined.from_pydata(points, [], faces)
+    joined.update()
+    return common.assert_shape_matches(build, "start", joined)
 
 
 def shifted(flat, offset):
@@ -1120,11 +1150,13 @@ def field_of(group, label):
 def check_hotspots(lesson):
     """Returns how many hotspots each shape in the steps and the goal has."""
     shown = common.lesson_models(lesson)
-    unknown = {*shown, lesson["exerciseModel"]} - MODELS.keys()
+    # The drum of the first step has no number.
+    models = {**MODELS, "start": lambda: build_start()[0]}
+    unknown = {*shown, lesson["exerciseModel"]} - models.keys()
     if unknown:
         common.fail(f"the lesson names shapes that are not built: {', '.join(sorted(unknown))}")
     return {
-        model: common.assert_hotspots_on_surface(lesson, model, MODELS[model]())
+        model: common.assert_hotspots_on_surface(lesson, model, models[model]())
         for model in sorted(shown)
     }
 

@@ -195,7 +195,7 @@
         { "text": "Click the dot on the top corner at the far right.", "keys": ["Click"], "select": ["tip"] },
         { "text": "Press G, then Z, type 0.5 and press Enter.", "keys": ["G", "Z", "0.5", "Enter"], "model": "pointed", "main": true }
       ],
-      "how": "G moves what is selected, Z keeps the move straight up and down, and the number says how far in metres. Typing the number is more exact than moving the mouse.",
+      "how": "G moves what is selected, Z keeps the move straight up and down, and the number says how far in meters. Typing the number is more exact than moving the mouse.",
       "key": "G",
       "menu": "Mesh > Transform > Move",
       "step": "s4"

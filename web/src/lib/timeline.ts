@@ -35,7 +35,8 @@ export interface Timeline {
 /** Null for a part without `make`. Every call gives a new timeline, and a new one is what makes the player start. */
 export function buildTimeline(lesson: Lesson, hotspot: Hotspot): Timeline | null {
   if (!hotspot.make) return null;
-  let from: Frame = { ...frameForStep(lesson, lesson.steps[0].id), mode: "object", selectMode: undefined, select: [], view: "above", closeup: hotspot.make[0].closeup };
+  const begin = frameForStep(lesson, hotspot.from ?? lesson.steps[0].id);
+  let from: Frame = { ...begin, mode: "object", selectMode: undefined, select: hotspot.from ? begin.select : [], view: "above", closeup: hotspot.make[0].closeup };
   let start = 0;
   const actions = hotspot.make.map(({ text, keys = [], model, mode, selectMode, select, together, view, closeup, inwards, seconds, main = false, active }): Action => {
     // In a new mode the selection keeps only what that mode can hold, and does not get the rest back later.

@@ -135,7 +135,7 @@ def new_scene():
     bowl, stand = add_model(BOWL), add_model(STAND)
     for obj in (bowl, stand):
         obj.select_set(True)
-    bpy.context.view_layer.objects.active = stand
+    bpy.context.view_layer.objects.active = bowl  # the last one that Blender lists in the file
     bpy.context.view_layer.update()
     return stand, bowl
 
@@ -406,8 +406,12 @@ MODELS = {
     "broken": lambda: follow(1),
     "lid": lambda: leave(follow(7)),
     "stand": lambda: follow(25),
+    "repaired": lambda: follow(25),
     "bowl": mend_bowl,
 }
+# The shapes that show one model alone, without the other one of the starter: the goal and the exercise.
+ALONE = ("repaired", "bowl")
+OBJECTS = {"stand": ["inside_out", "sides", "top", "under"], "bowl": ["bowl_floor", "bowl_inside_out", "bowl_under", "bowl_walls"]}
 
 
 def build_shapes():
@@ -415,14 +419,20 @@ def build_shapes():
 
     A shape that shows one of them has the other folded to a point. The top of the stand is
     two faces. Before the cut the near one is the whole top, and the far one lies folded on
-    the edge at the back. The cut then moves in from that edge.
+    the edge at the back. The cut then moves in from that edge. The floor of the bowl is one
+    face in the steps and three in the exercise, and what a shape lacks is folded to a point.
     """
     places = []  # one dict for each vertex: its place in each shape
     faces, groups = [], {}
 
-    def add_vertex(broken, lid=None, stand=None, bowl=(0, 0, 0)):
+    def add_vertex(broken, lid=None, stand=None):
         lid, stand = lid or broken, stand or broken
-        places.append({"broken": broken, "lid": lid, "stand": stand, "bowl": bowl})
+        places.append({"broken": broken, "lid": lid, "stand": stand, "repaired": stand, "bowl": (0, 0, 0)})
+        return len(places) - 1
+
+    def add_bowl_vertex(steps, exercise):
+        steps = tuple(Vector(BOWL["place"]) + steps)
+        places.append({"broken": steps, "lid": steps, "stand": steps, "repaired": BOWL["place"], "bowl": tuple(exercise)})
         return len(places) - 1
 
     def add_face(group, vertices):
@@ -452,13 +462,17 @@ def build_shapes():
     add_face("top", [add_top(2, RIGHT), add_top(2, 2), add_top(3, 3), add_top(3, LEFT)])
     vertex_groups = {"left_corner": [near[0]], "right_corner": [near[3]]}
 
-    bowl_rings = [
-        [add_vertex((0, 0, 0), bowl=tuple(place)) for place in ring_of(BOWL, n)] for n in range(5)
-    ]
-    add_walls(bowl_rings, lambda ring, n: "bowl_walls")
+    bowl_rings = [[add_bowl_vertex(place, place) for place in ring_of(BOWL, n)] for n in range(5)]
+    add_walls(bowl_rings, lambda ring, n: "bowl_inside_out" if (ring, n) in BOWL["inward"] else "bowl_walls")
     for face in BOWL["under"]:
         add_face("bowl_under", [bowl_rings[0][n] for n in reversed(face)])
-        add_face("bowl_floor", [bowl_rings[-1][n] for n in face])
+    floor = ring_of(BOWL, -1)
+    middle = Vector((0, 0, floor[0].z))
+    whole = [add_bowl_vertex(place, middle) for place in floor]
+    cut_floor = [add_bowl_vertex(middle, place) for place in floor]
+    add_face("bowl_floor", whole)
+    for face in BOWL["under"]:
+        add_face("bowl_floor", [cut_floor[n] for n in face])
 
     mesh = bpy.data.meshes.new("Build")
     mesh.from_pydata([place["stand"] for place in places], [], faces)
@@ -471,11 +485,11 @@ def build_shapes():
 def export_shapes(path):
     """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
     common.reset_scene()
-    common.export_build(path, *build_shapes())
+    common.export_build(path, *build_shapes(), objects=OBJECTS, apart=ALONE)
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shapes())
+        common.export_build(again, *build_shapes(), objects=OBJECTS, apart=ALONE)
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:
@@ -484,14 +498,32 @@ def export_shapes(path):
     build = json.loads(written)
     proofs = [
         f"shape {name} equals Blender's: "
-        f"{common.assert_shape_matches(build, name, build_model().data)} faces"
+        f"{common.assert_shape_matches(build, name, shown_in(name, build_model()))} faces"
         for name, build_model in MODELS.items()
     ]
     steps = common.load_lesson(LESSON_ID)["steps"]
     for number, step in enumerate(steps, 1):
         if step["mode"] == "edit":
             proofs.append(prove_selection(build, number, step))
+        else:
+            stand = follow(number)
+            proofs.append(common.assert_objects_selected(step, {"stand": stand.name, "bowl": BOWL["name"]}, f"step {number}"))
     return [*proofs, f"two exports of {path.name} are the same {len(written)} bytes"]
+
+
+def shown_in(name, obj):
+    """What a shape shows: the model alone, or everything that is in the scene."""
+    if name in ALONE:
+        return obj.data
+    both = [each for each in bpy.context.scene.objects if each.type == "MESH"]
+    places, faces = [], []
+    for each in both:
+        first = len(places)
+        places.extend(tuple(each.location + vert.co) for vert in each.data.vertices)
+        faces.extend([first + index for index in face.vertices] for face in each.data.polygons)
+    mesh = bpy.data.meshes.new("Both")
+    mesh.from_pydata(places, [], faces)
+    return mesh
 
 
 def prove_selection(build, number, step):
@@ -667,6 +699,7 @@ def prove_checks(lesson, starter):
     loaded = load_starter(starter)
     expect("the starter holds", sorted(loaded), ["Broken bowl", "Broken stand"])
     expect("  both selected", len(bpy.context.selected_objects), 2)
+    proofs.append(common.assert_objects_selected(lesson["steps"][0], {"stand": "Broken stand", "bowl": "Broken bowl"}, "step 1, after the button"))
     click_object(loaded["Broken bowl"])
     tab()
     merge_and_turn()

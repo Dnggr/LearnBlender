@@ -46,6 +46,15 @@ describe("buildTimeline", () => {
     expect(buildTimeline(lesson, { ...part("leg"), make })!.actions.map((action) => action.to.active)).toEqual(["feet", "feet", "feet", undefined]);
   });
 
+  it("starts from the step that the part names, with its selection", () => {
+    const steps = lesson.steps.map((step, i) => (i === 1 ? { ...step, model: "table", select: ["feet"], active: "feet", mode: "object" as const } : step));
+    const make: Hotspot["make"] = [{ text: "x" }, { text: "x", model: "slab", main: true }];
+    const { actions } = buildTimeline({ ...lesson, steps }, { ...part("leg"), from: steps[1].id, make })!;
+    expect(actions[0].from).toMatchObject({ model: "table", mode: "object", select: ["feet"], active: "feet" });
+    expect(actions[0].to.model).toBe("table");
+    expect(actions[1].to).toMatchObject({ model: "slab", select: ["feet"], active: "feet" });
+  });
+
   it("carries the active object over until something else is selected", () => {
     const text = "x";
     const make: Hotspot["make"] = [

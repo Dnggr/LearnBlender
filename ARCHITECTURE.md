@@ -73,6 +73,7 @@ The script validates every lesson, its `build.json` and the names one uses from 
 - What `select` can name depends on the select mode: in face mode groups of faces, in edge mode also groups of edges, in vertex mode groups of any kind. As in Blender, a face also turns orange when all its edges (edge mode) or corners (vertex mode) are selected.
 - `hotspots[].faces` is an optional list of face groups: the faces that are this part. They turn orange while the part is open, if it has no `make`. In a build that names its objects they turn lighter instead, and the line stays round the selected objects: there orange would say that the part is selected (`marksParts` in `web/src/lib/objects.ts`). Leave it out for a part that is not made of faces, such as the place where two meet.
 - `hotspots[].step` is optional. When present, it must equal a `steps[].id`.
+- `hotspots[].from` is optional: the id of a step in Object Mode. The animation of `make` then starts with the shape and the selection of that step. Without it, it starts with those of the first step, with nothing selected. Used in 2-08, where the first step also shows the drum that the second one deletes.
 - `hotspots[].models` is an optional list of the shapes the hotspot is true for. Each one must be the goal model, a step's model, or the shape that a part's `make` ends with. That picture stays until the part is closed, so give it numbers too. Without it, the hotspot belongs to the goal model only.
 - A step shows every hotspot that is true for its model. The ones whose `step` is that step stand out. Give every step's model at least one hotspot.
 - `hotspots[].at` is a point in Blender world coordinates (Z up, metres). It must lie on every model in `models`. The solution script checks this.
@@ -206,20 +207,20 @@ Blender coordinates, in metres:
 
 - The starter holds two meshes, `Broken stand` at the origin and `Broken bowl` at (1.1, 1.2, 0). Each is rings of corners round the Z axis: the stand has 6 corners in a ring and the bowl 8.
 - Each has the same three faults: one part only lies against the rest (6 double points on the stand, 8 on the bowl), three wall faces look inwards, and one face has more than four corners (the top of the stand, the floor inside the bowl).
-- `build.json` holds the shapes `broken`, `lid` (the top lifted 0.2), `stand` and `bowl`. A shape that shows one model has the other folded to a point.
+- `build.json` holds the shapes `broken`, `lid` (the top lifted 0.2), `stand`, `repaired` and `bowl`. The first three show both models of the starter, and from step 3 on a `closeup` looks at the stand. `repaired` (the goal) and `bowl` (the exercise) show one model alone, with the other folded to a point. They are a second scene (`apart`).
 - The `corners_in_place` check of the lesson lists the 40 places of the bowl's corners. The solution script proves that they are the starter's.
-- Steps 13 and 14 show the group `inside_out` in red with `inwards`. The part "Faces that look inwards" shows it in orange when it is tapped.
+- Steps 13 and 14 show the groups `inside_out` and `bowl_inside_out` in red with `inwards`, and step 15 only that of the bowl. The part "Faces that look inwards" shows it in orange when it is tapped.
 
 ## Section, fence, drum and column for 2-08
 
 Blender coordinates, in metres:
 
 - The starter holds two meshes. `Section` is one section of a fence: a box from x 0 to 0.5, y -0.1 to 0.1 and z 0 to 0.2, cut across at x = 0.15 and 0.35, without faces on its two ends. `Drum` stands behind where the fence grows, at x = 1.25 and y = 0.8: rings of six corners, 0.5 high, open at the top and the bottom.
-- The steps delete the drum and build the fence from the section. The exercise deletes the section and stacks 4 drums into a column. The pictures of the steps never show the drum, and the first step says so.
+- The steps delete the drum and build the fence from the section. The exercise deletes the section and stacks 4 drums into a column. The first step shows both models, in the shape `start`. The parts begin their animation at a later step, with `from`.
 - Blender 5.2 has two Array modifiers. Add Modifier > Generate > Array adds the node group `Array` from `datafiles/assets/nodes/geometry_nodes_essentials.blend`, a Geometry Nodes modifier. Array (Legacy) is the older kind. The lesson teaches the first, and the rules accept both.
 - Without a window Blender does not load its asset library, so the menu's operator can't find the group by its path there. The solution script and the tests link the group from the same file and give it to the same operator, `object.modifier_add_node_group`.
 - A field of that modifier is read with `modifier.properties.inputs.<identifier>.value`. The identifier comes from the node group's interface, looked up by the name the panel shows (`_array_value` in `rules.py`).
-- `build.json` holds the shapes `section`, `three`, `apart`, `metres`, `five`, `posts`, `applied`, `fence` and `column`. Every copy has its own vertices. A copy that a shape lacks is folded onto the middle line of the end it grows out of, and the fence or the column that a shape does not show onto one point.
+- `build.json` holds the shapes `start`, `section`, `three`, `apart`, `metres`, `five`, `posts`, `applied`, `fence` and `column`. Every copy has its own vertices. A copy that a shape lacks is folded onto the middle line of the end it grows out of, and the fence or the column that a shape does not show onto one point.
 ## The brazier of the level 2 project, 2-11
 
 A project teaches nothing new. Its steps are a plan: each is one stage, with its size, its tool and the lesson to go back to. Your turn asks for the same model, so unlike in a lesson the finished follow-along model passes. The solution script proves that every stage before it fails, and that braziers of other shapes pass.

@@ -79,6 +79,8 @@ export interface Hotspot {
   faces?: string[];
   /** 1 to 5 short actions that make this part, listed before `how` and played in the viewer */
   make?: MakeAction[];
+  /** the step whose shape and selected objects the animation of `make` starts with; left out means the first step, with nothing selected */
+  from?: string;
   /** with `make`, the reason behind it; without, the whole explanation */
   how: string;
   key?: string;

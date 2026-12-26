@@ -315,7 +315,7 @@
         { "text": "Click the yellow crate.", "keys": ["Click"], "select": ["yellow"], "active": "yellow" },
         { "text": "Press G, then Z, type 1 and press Enter.", "keys": ["G", "Z", "1", "Enter"], "model": "lifted", "main": true }
       ],
-      "how": "G moves. Z allows only up and down. The number says how far, in metres.",
+      "how": "G moves. Z allows only up and down. The number says how far, in meters.",
       "key": "G",
       "menu": "Object > Transform > Move",
       "step": "s9"
@@ -438,7 +438,7 @@
     },
     {
       "problem": "The crate is much too large or too small.",
-      "fix": "S multiplies the size the crate has now. S with 0.5, done twice, gives a quarter of the size, not half. Press Ctrl + Z once if you just did it. Or click the crate and type the size you want in metres for X, Y and Z under Dimensions in the Item tab. Then move the mouse over the crates, press Ctrl + A and choose Scale."
+      "fix": "S multiplies the size the crate has now. S with 0.5, done twice, gives a quarter of the size, not half. Press Ctrl + Z once if you just did it. Or click the crate and type the size you want in meters for X, Y and Z under Dimensions in the Item tab. Then move the mouse over the crates, press Ctrl + A and choose Scale."
     },
     {
       "problem": "With the Move tool, the crate slid in some other direction and not along the arrow.",
@@ -562,7 +562,7 @@
     { "q": "What does S, 0.5 and Enter do?", "a": "It makes the selected object half as big as it is now. The number multiplies." },
     { "q": "You resized an object with S. What do you do next?", "a": "Apply the scale: Ctrl + A, then Scale. The size stays and Scale goes back to 1." },
     { "q": "Where do you read and type the exact place, turn and size of an object?", "a": "In the Item tab of the sidebar, which N opens and closes" },
-    { "q": "Scale and Dimensions in the Item tab: what is the difference?", "a": "Dimensions is the real size in metres. Scale is the number that the size is multiplied by, and 1 is normal." },
+    { "q": "Scale and Dimensions in the Item tab: what is the difference?", "a": "Dimensions is the real size in meters. Scale is the number that the size is multiplied by, and 1 is normal." },
     { "q": "A key does nothing in Blender. What do you check first?", "a": "Whether the mouse is over the 3D viewport" },
     { "q": "Take back the last thing you did", "a": "Ctrl + Z (Edit > Undo)" }
   ]

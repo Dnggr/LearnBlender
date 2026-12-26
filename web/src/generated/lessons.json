@@ -1529,7 +1529,7 @@
             "main": true
           }
         ],
-        "how": "G moves. Z allows only up and down. The number says how far, in metres.",
+        "how": "G moves. Z allows only up and down. The number says how far, in meters.",
         "key": "G",
         "menu": "Object > Transform > Move",
         "step": "s9"
@@ -1911,7 +1911,7 @@
       },
       {
         "problem": "The crate is much too large or too small.",
-        "fix": "S multiplies the size the crate has now. S with 0.5, done twice, gives a quarter of the size, not half. Press Ctrl + Z once if you just did it. Or click the crate and type the size you want in metres for X, Y and Z under Dimensions in the Item tab. Then move the mouse over the crates, press Ctrl + A and choose Scale."
+        "fix": "S multiplies the size the crate has now. S with 0.5, done twice, gives a quarter of the size, not half. Press Ctrl + Z once if you just did it. Or click the crate and type the size you want in meters for X, Y and Z under Dimensions in the Item tab. Then move the mouse over the crates, press Ctrl + A and choose Scale."
       },
       {
         "problem": "With the Move tool, the crate slid in some other direction and not along the arrow.",
@@ -2077,7 +2077,7 @@
       },
       {
         "q": "Scale and Dimensions in the Item tab: what is the difference?",
-        "a": "Dimensions is the real size in metres. Scale is the number that the size is multiplied by, and 1 is normal."
+        "a": "Dimensions is the real size in meters. Scale is the number that the size is multiplied by, and 1 is normal."
       },
       {
         "q": "A key does nothing in Blender. What do you check first?",
@@ -7910,7 +7910,7 @@
             "main": true
           }
         ],
-        "how": "G moves what is selected, Z keeps the move straight up and down, and the number says how far in metres. Typing the number is more exact than moving the mouse.",
+        "how": "G moves what is selected, Z keeps the move straight up and down, and the number says how far in meters. Typing the number is more exact than moving the mouse.",
         "key": "G",
         "menu": "Mesh > Transform > Move",
         "step": "s4"
@@ -14303,13 +14303,19 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two small models appear on the grid. The flat one is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn. The pictures on this page show only the section.",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two small models appear on the grid. The flat one is called Section. It is one section of a fence. The round one is called Drum, and it is for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
-        "model": "section",
+        "model": "start",
         "mode": "object",
+        "select": [
+          "section",
+          "drum"
+        ],
+        "active": "drum",
         "closeup": [
-          "body"
+          "body",
+          "drum_body"
         ]
       },
       {
@@ -14319,6 +14325,7 @@
         "menu": "Object > Delete",
         "model": "section",
         "mode": "object",
+        "select": [],
         "closeup": [
           "body"
         ]
@@ -14329,6 +14336,10 @@
         "key": "Left Click",
         "model": "section",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body"
         ]
@@ -14340,6 +14351,10 @@
         "menu": "View > Frame Selected",
         "model": "section",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body"
         ]
@@ -14350,6 +14365,10 @@
         "key": "Left Click",
         "model": "section",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body"
         ]
@@ -14360,6 +14379,10 @@
         "menu": "Add Modifier > Generate > Array",
         "model": "three",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "copies"
@@ -14371,6 +14394,10 @@
         "menu": "Array panel > Offset",
         "model": "apart",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "copies"
@@ -14378,10 +14405,14 @@
       },
       {
         "id": "s8",
-        "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in metres. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
+        "text": "Just above those numbers is a row of three buttons: Relative, Offset and Endpoint. Relative is highlighted. It counts in lengths of your section. Click the button Offset. The three numbers are now called Translation, and they count in meters. X says 1 m, so each copy starts 1 m after the one before it. Your section is 0.5 m long, so the gaps are now 0.5 m wide.",
         "menu": "Array panel > Offset",
         "model": "metres",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "copies"
@@ -14393,6 +14424,10 @@
         "menu": "Array panel > Translation",
         "model": "three",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "copies"
@@ -14405,6 +14440,10 @@
         "menu": "Array panel > Count",
         "model": "five",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "post_sides",
@@ -14467,6 +14506,10 @@
         "key": "Tab",
         "model": "posts",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "post_sides",
@@ -14480,6 +14523,10 @@
         "menu": "Array panel > Merge",
         "model": "posts",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "post_sides",
@@ -14494,6 +14541,10 @@
         "menu": "Array panel > Apply",
         "model": "posts",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "post_sides",
@@ -14550,6 +14601,10 @@
         "menu": "Edit > Rename Active Item",
         "model": "fence",
         "mode": "object",
+        "select": [
+          "section"
+        ],
+        "active": "section",
         "closeup": [
           "body",
           "post_sides",
@@ -14595,6 +14650,7 @@
           ]
         ],
         "models": [
+          "start",
           "section",
           "three",
           "apart",
@@ -14650,6 +14706,7 @@
         "faces": [
           "copies"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Click the wrench in the Properties editor to open the Modifiers tab.",
@@ -14692,6 +14749,7 @@
           "apart",
           "metres"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "In the Modifiers tab, choose Add Modifier > Generate > Array.",
@@ -14711,7 +14769,7 @@
             "main": true
           }
         ],
-        "how": "The three numbers say how far each copy moves from the one before it. With Relative they count in lengths of your piece: 1 makes the copies touch, and more than 1 leaves gaps. If you make the piece longer later, the copies move along and still touch. With Offset the numbers are called Translation and count in metres. Use that for a fixed distance, such as a post every 2 m.",
+        "how": "The three numbers say how far each copy moves from the one before it. With Relative they count in lengths of your piece: 1 makes the copies touch, and more than 1 leaves gaps. If you make the piece longer later, the copies move along and still touch. With Offset the numbers are called Translation and count in meters. Use that for a fixed distance, such as a post every 2 m.",
         "menu": "Array panel > Offset",
         "step": "s7"
       },
@@ -14808,6 +14866,7 @@
           "post_top",
           "post_sides"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Add the Array modifier and set Count to 5.",
@@ -14821,6 +14880,7 @@
           },
           {
             "text": "With the mouse over the model, press Tab, then 3 for face select.",
+            "select": [],
             "keys": [
               "Tab",
               "3"
@@ -14896,6 +14956,7 @@
           "body",
           "copies"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Add the Array modifier, set Count to 5 and extrude the post.",
@@ -14956,6 +15017,7 @@
         "faces": [
           "ends"
         ],
+        "from": "s16",
         "make": [
           {
             "text": "Apply the Array modifier: Ctrl + A with the mouse over its panel.",
@@ -15269,7 +15331,7 @@
       },
       {
         "q": "Array: what does the button Offset change?",
-        "a": "The numbers are called Translation and count in metres, for a fixed distance between copies"
+        "a": "The numbers are called Translation and count in meters, for a fixed distance between copies"
       },
       {
         "q": "What does Merge do in the Array modifier?",
@@ -15955,24 +16017,33 @@
     "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/merge.html",
     "why": "A model can look right and still be broken. Some parts only touch and are not joined. Some faces look the wrong way. Some faces have too many corners. In a game such a model shows gaps and holes that you can see through, and Blender's own tools stop halfway across it.",
     "goal": {
-      "model": "stand",
+      "model": "repaired",
       "caption": "The stone stand of a brazier, repaired. It is one piece, every face looks outwards, and every face has four corners."
     },
     "steps": [
       {
         "id": "s1",
-        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the models. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two things appear: a stone stand and, to the right of it, an iron bowl. Together they are a brazier, a fire bowl that lights an arena. Both look fine, and both are broken. The picture here shows only the stand.",
+        "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the models. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two things appear: a stone stand and, to the right of it, an iron bowl. Together they are a brazier, a fire bowl that lights an arena. Both look fine, and both are broken.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "broken",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "stand",
+          "bowl"
+        ],
+        "active": "bowl"
       },
       {
         "id": "s2",
         "text": "Both models are selected now, but you repair one at a time. Click the stand, the taller one on the left. Now only the stand has an outline. The bowl is for later.",
         "key": "Left Click",
         "model": "broken",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "stand"
+        ],
+        "active": "stand"
       },
       {
         "id": "s3",
@@ -15980,7 +16051,17 @@
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "broken",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "stand"
+        ],
+        "active": "stand",
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s4",
@@ -15988,8 +16069,15 @@
         "key": "Tab",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "vertex",
-        "select": []
+        "select": [],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s5",
@@ -15997,8 +16085,15 @@
         "key": "3",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
-        "select": []
+        "select": [],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s6",
@@ -16006,9 +16101,16 @@
         "key": "Left Click",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
           "top"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16018,9 +16120,16 @@
         "menu": "Mesh > Transform > Move",
         "model": "lid",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
           "top"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16030,9 +16139,16 @@
         "menu": "Edit > Undo",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
           "top"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16042,8 +16158,15 @@
         "menu": "Select > All",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ],
+        "closeup": [
           "top",
           "inside_out",
           "sides",
@@ -16057,8 +16180,15 @@
         "menu": "Mesh > Merge > By Distance",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ],
+        "closeup": [
           "top",
           "inside_out",
           "sides",
@@ -16072,8 +16202,15 @@
         "menu": "Select > None",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
-        "select": []
+        "select": [],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s12",
@@ -16081,20 +16218,35 @@
         "menu": "Viewport Overlays",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
-        "select": []
+        "select": [],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s13",
-        "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. Drag the picture on this page to see the one on the far side.",
+        "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The bowl has red faces too, but it waits for Your turn. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. Drag the picture on this page to see the one on the far side.",
         "menu": "Viewport Overlays > Face Orientation",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "inwards": [
-          "inside_out"
+          "inside_out",
+          "bowl_inside_out"
         ],
         "selectMode": "face",
-        "select": []
+        "select": [],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s14",
@@ -16103,11 +16255,19 @@
         "menu": "Select > All",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "inwards": [
-          "inside_out"
+          "inside_out",
+          "bowl_inside_out"
         ],
         "selectMode": "face",
         "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ],
+        "closeup": [
           "top",
           "inside_out",
           "sides",
@@ -16116,13 +16276,23 @@
       },
       {
         "id": "s15",
-        "text": "Press Shift + N. Blender works out which side is the outside. Then it turns every selected face that looks inwards. No face is red any more, also not on the far side.",
+        "text": "Press Shift + N. Blender works out which side is the outside. Then it turns every selected face that looks inwards. No face of the stand is red any more, also not on the far side. The bowl keeps its red faces, because you did not select it.",
         "key": "Shift + N",
         "menu": "Mesh > Normals > Recalculate Outside",
         "model": "broken",
         "mode": "edit",
+        "inwards": [
+          "bowl_inside_out"
+        ],
+        "active": "stand",
         "selectMode": "face",
         "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ],
+        "closeup": [
           "top",
           "inside_out",
           "sides",
@@ -16135,8 +16305,15 @@
         "menu": "Viewport Overlays > Face Orientation",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ],
+        "closeup": [
           "top",
           "inside_out",
           "sides",
@@ -16150,8 +16327,15 @@
         "menu": "Select > None",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
-        "select": []
+        "select": [],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s18",
@@ -16159,8 +16343,15 @@
         "menu": "Select > Select All by Trait > Faces by Sides",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
+          "inside_out",
+          "sides",
+          "under"
+        ],
+        "closeup": [
+          "top",
           "inside_out",
           "sides",
           "under"
@@ -16173,9 +16364,16 @@
         "menu": "Edit > Adjust Last Operation",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "face",
         "select": [
           "top"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16184,9 +16382,16 @@
         "key": "1",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "vertex",
         "select": [
           "top"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16195,9 +16400,16 @@
         "key": "Left Click",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "vertex",
         "select": [
           "left_corner"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16206,10 +16418,17 @@
         "key": "Shift + Left Click",
         "model": "broken",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "vertex",
         "select": [
           "left_corner",
           "right_corner"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16219,10 +16438,17 @@
         "menu": "Vertex > Connect Vertex Path",
         "model": "stand",
         "mode": "edit",
+        "active": "stand",
         "selectMode": "vertex",
         "select": [
           "left_corner",
           "right_corner"
+        ],
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
         ]
       },
       {
@@ -16230,7 +16456,17 @@
         "text": "Press Tab to go back to Object Mode. The stand looks just as it did when you loaded it. But now you can build on it, and it will not show gaps or holes in a game.",
         "key": "Tab",
         "model": "stand",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "stand"
+        ],
+        "active": "stand",
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       },
       {
         "id": "s25",
@@ -16238,7 +16474,17 @@
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "stand",
-        "mode": "object"
+        "mode": "object",
+        "select": [
+          "stand"
+        ],
+        "active": "stand",
+        "closeup": [
+          "top",
+          "inside_out",
+          "sides",
+          "under"
+        ]
       }
     ],
     "hotspots": [
@@ -16280,6 +16526,7 @@
         "models": [
           "broken"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
@@ -16287,7 +16534,15 @@
               "Tab"
             ],
             "mode": "edit",
-            "selectMode": "vertex"
+            "active": "stand",
+            "selectMode": "vertex",
+            "select": [],
+            "closeup": [
+              "top",
+              "inside_out",
+              "sides",
+              "under"
+            ]
           },
           {
             "text": "Press A to select everything.",
@@ -16311,7 +16566,7 @@
             "main": true
           }
         ],
-        "how": "Along this edge the top only lies on the rim. Each corner has two points in one place, one for the top and one for the sides. You can't see that by looking. By Distance makes one point out of points that lie closer together than its Merge Distance. That distance starts at a tenth of a millimetre.",
+        "how": "Along this edge the top only lies on the rim. Each corner has two points in one place, one for the top and one for the sides. You can't see that by looking. By Distance makes one point out of points that lie closer together than its Merge Distance. That distance starts at a tenth of a millimeter.",
         "key": "M",
         "menu": "Mesh > Merge > By Distance",
         "step": "s10"
@@ -16384,6 +16639,7 @@
         "models": [
           "broken"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
@@ -16391,9 +16647,18 @@
               "Tab"
             ],
             "mode": "edit",
+            "active": "stand",
             "selectMode": "vertex",
+            "select": [],
+            "closeup": [
+              "top",
+              "inside_out",
+              "sides",
+              "under"
+            ],
             "inwards": [
-              "inside_out"
+              "inside_out",
+              "bowl_inside_out"
             ]
           },
           {
@@ -16414,7 +16679,9 @@
             "keys": [
               "Shift + N"
             ],
-            "inwards": [],
+            "inwards": [
+              "bowl_inside_out"
+            ],
             "main": true
           }
         ],
@@ -16459,6 +16726,7 @@
         "faces": [
           "top"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
@@ -16466,7 +16734,15 @@
               "Tab"
             ],
             "mode": "edit",
-            "selectMode": "vertex"
+            "active": "stand",
+            "selectMode": "vertex",
+            "select": [],
+            "closeup": [
+              "top",
+              "inside_out",
+              "sides",
+              "under"
+            ]
           },
           {
             "text": "Press 3 on the number row for face select.",
@@ -16538,6 +16814,7 @@
         "faces": [
           "top"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.",
@@ -16545,7 +16822,15 @@
               "Tab"
             ],
             "mode": "edit",
-            "selectMode": "vertex"
+            "active": "stand",
+            "selectMode": "vertex",
+            "select": [],
+            "closeup": [
+              "top",
+              "inside_out",
+              "sides",
+              "under"
+            ]
           },
           {
             "text": "Press 3 on the number row for face select.",
@@ -16652,11 +16937,13 @@
           ]
         ],
         "models": [
-          "stand"
+          "stand",
+          "repaired"
         ],
         "faces": [
           "top"
         ],
+        "from": "s3",
         "make": [
           {
             "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode. If you see no dots, press 1 on the number row.",
@@ -16664,7 +16951,15 @@
               "Tab"
             ],
             "mode": "edit",
-            "selectMode": "vertex"
+            "active": "stand",
+            "selectMode": "vertex",
+            "select": [],
+            "closeup": [
+              "top",
+              "inside_out",
+              "sides",
+              "under"
+            ]
           },
           {
             "text": "Click one corner of the top.",
@@ -16760,7 +17055,8 @@
           ]
         ],
         "models": [
-          "stand"
+          "stand",
+          "repaired"
         ],
         "faces": [
           "inside_out",
@@ -16800,7 +17096,8 @@
           ]
         ],
         "models": [
-          "stand"
+          "stand",
+          "repaired"
         ],
         "faces": [
           "under"

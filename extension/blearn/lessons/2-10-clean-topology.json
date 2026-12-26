@@ -6,24 +6,28 @@
   "manual": "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/merge.html",
   "why": "A model can look right and still be broken. Some parts only touch and are not joined. Some faces look the wrong way. Some faces have too many corners. In a game such a model shows gaps and holes that you can see through, and Blender's own tools stop halfway across it.",
   "goal": {
-    "model": "stand",
+    "model": "repaired",
     "caption": "The stone stand of a brazier, repaired. It is one piece, every face looks outwards, and every face has four corners."
   },
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the models. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two things appear: a stone stand and, to the right of it, an iron bowl. Together they are a brazier, a fire bowl that lights an arena. Both look fine, and both are broken. The picture here shows only the stand.",
+      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the models. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. Two things appear: a stone stand and, to the right of it, an iron bowl. Together they are a brazier, a fire bowl that lights an arena. Both look fine, and both are broken.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "broken",
-      "mode": "object"
+      "mode": "object",
+      "select": ["stand", "bowl"],
+      "active": "bowl"
     },
     {
       "id": "s2",
       "text": "Both models are selected now, but you repair one at a time. Click the stand, the taller one on the left. Now only the stand has an outline. The bowl is for later.",
       "key": "Left Click",
       "model": "broken",
-      "mode": "object"
+      "mode": "object",
+      "select": ["stand"],
+      "active": "stand"
     },
     {
       "id": "s3",
@@ -31,7 +35,10 @@
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "broken",
-      "mode": "object"
+      "mode": "object",
+      "select": ["stand"],
+      "active": "stand",
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s4",
@@ -39,8 +46,10 @@
       "key": "Tab",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "vertex",
-      "select": []
+      "select": [],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s5",
@@ -48,8 +57,10 @@
       "key": "3",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": []
+      "select": [],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s6",
@@ -57,8 +68,10 @@
       "key": "Left Click",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s7",
@@ -67,8 +80,10 @@
       "menu": "Mesh > Transform > Move",
       "model": "lid",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s8",
@@ -77,8 +92,10 @@
       "menu": "Edit > Undo",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s9",
@@ -87,8 +104,10 @@
       "menu": "Select > All",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top", "inside_out", "sides", "under"]
+      "select": ["top", "inside_out", "sides", "under"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s10",
@@ -97,8 +116,10 @@
       "menu": "Mesh > Merge > By Distance",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top", "inside_out", "sides", "under"]
+      "select": ["top", "inside_out", "sides", "under"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s11",
@@ -107,8 +128,10 @@
       "menu": "Select > None",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": []
+      "select": [],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s12",
@@ -116,18 +139,22 @@
       "menu": "Viewport Overlays",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": []
+      "select": [],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s13",
-      "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. Drag the picture on this page to see the one on the far side.",
+      "text": "In that panel, tick Face Orientation. Two faces of the stand turn red, because you see their back. That is the second fault. A third red face is on the far side. The bowl has red faces too, but it waits for Your turn. The good faces keep their color. Older videos show them in blue, but Blender 5.2 does not. Now move the mouse back over the stand, so that the panel closes. Drag the picture on this page to see the one on the far side.",
       "menu": "Viewport Overlays > Face Orientation",
       "model": "broken",
       "mode": "edit",
-      "inwards": ["inside_out"],
+      "active": "stand",
+      "inwards": ["inside_out", "bowl_inside_out"],
       "selectMode": "face",
-      "select": []
+      "select": [],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s14",
@@ -136,19 +163,24 @@
       "menu": "Select > All",
       "model": "broken",
       "mode": "edit",
-      "inwards": ["inside_out"],
+      "active": "stand",
+      "inwards": ["inside_out", "bowl_inside_out"],
       "selectMode": "face",
-      "select": ["top", "inside_out", "sides", "under"]
+      "select": ["top", "inside_out", "sides", "under"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s15",
-      "text": "Press Shift + N. Blender works out which side is the outside. Then it turns every selected face that looks inwards. No face is red any more, also not on the far side.",
+      "text": "Press Shift + N. Blender works out which side is the outside. Then it turns every selected face that looks inwards. No face of the stand is red any more, also not on the far side. The bowl keeps its red faces, because you did not select it.",
       "key": "Shift + N",
       "menu": "Mesh > Normals > Recalculate Outside",
       "model": "broken",
       "mode": "edit",
+      "inwards": ["bowl_inside_out"],
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top", "inside_out", "sides", "under"]
+      "select": ["top", "inside_out", "sides", "under"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s16",
@@ -156,8 +188,10 @@
       "menu": "Viewport Overlays > Face Orientation",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top", "inside_out", "sides", "under"]
+      "select": ["top", "inside_out", "sides", "under"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s17",
@@ -166,8 +200,10 @@
       "menu": "Select > None",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": []
+      "select": [],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s18",
@@ -175,8 +211,10 @@
       "menu": "Select > Select All by Trait > Faces by Sides",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["inside_out", "sides", "under"]
+      "select": ["inside_out", "sides", "under"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s19",
@@ -185,8 +223,10 @@
       "menu": "Edit > Adjust Last Operation",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "face",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s20",
@@ -194,8 +234,10 @@
       "key": "1",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "vertex",
-      "select": ["top"]
+      "select": ["top"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s21",
@@ -203,8 +245,10 @@
       "key": "Left Click",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "vertex",
-      "select": ["left_corner"]
+      "select": ["left_corner"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s22",
@@ -212,8 +256,10 @@
       "key": "Shift + Left Click",
       "model": "broken",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "vertex",
-      "select": ["left_corner", "right_corner"]
+      "select": ["left_corner", "right_corner"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s23",
@@ -222,15 +268,20 @@
       "menu": "Vertex > Connect Vertex Path",
       "model": "stand",
       "mode": "edit",
+      "active": "stand",
       "selectMode": "vertex",
-      "select": ["left_corner", "right_corner"]
+      "select": ["left_corner", "right_corner"],
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s24",
       "text": "Press Tab to go back to Object Mode. The stand looks just as it did when you loaded it. But now you can build on it, and it will not show gaps or holes in a game.",
       "key": "Tab",
       "model": "stand",
-      "mode": "object"
+      "mode": "object",
+      "select": ["stand"],
+      "active": "stand",
+      "closeup": ["top", "inside_out", "sides", "under"]
     },
     {
       "id": "s25",
@@ -238,7 +289,10 @@
       "key": "F2",
       "menu": "Edit > Rename Active Item",
       "model": "stand",
-      "mode": "object"
+      "mode": "object",
+      "select": ["stand"],
+      "active": "stand",
+      "closeup": ["top", "inside_out", "sides", "under"]
     }
   ],
   "hotspots": [
@@ -250,12 +304,13 @@
         [0, -0.433, 0.75], [0.375, 0.217, 0.75], [0, 0.433, 0.75], [-0.375, 0.217, 0.75], [-0.375, -0.217, 0.75]
       ],
       "models": ["broken"],
+      "from": "s3",
       "make": [
-        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "active": "stand", "selectMode": "vertex", "select": [], "closeup": ["top", "inside_out", "sides", "under"] },
         { "text": "Press A to select everything.", "keys": ["A"], "select": ["top", "inside_out", "sides", "under"], "together": true },
         { "text": "Press M and choose By Distance. A message at the bottom of the Blender window says how many points went away.", "keys": ["M", "By Distance"], "main": true }
       ],
-      "how": "Along this edge the top only lies on the rim. Each corner has two points in one place, one for the top and one for the sides. You can't see that by looking. By Distance makes one point out of points that lie closer together than its Merge Distance. That distance starts at a tenth of a millimetre.",
+      "how": "Along this edge the top only lies on the rim. Each corner has two points in one place, one for the top and one for the sides. You can't see that by looking. By Distance makes one point out of points that lie closer together than its Merge Distance. That distance starts at a tenth of a millimeter.",
       "key": "M",
       "menu": "Mesh > Merge > By Distance",
       "step": "s10"
@@ -281,10 +336,11 @@
         [0, -0.355, 0.075], [0.1, -0.355, 0.075], [-0.1, -0.355, 0.075]
       ],
       "models": ["broken"],
+      "from": "s3",
       "make": [
-        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex", "inwards": ["inside_out"] },
+        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "active": "stand", "selectMode": "vertex", "select": [], "closeup": ["top", "inside_out", "sides", "under"], "inwards": ["inside_out", "bowl_inside_out"] },
         { "text": "Press A to select everything.", "keys": ["A"], "select": ["top", "inside_out", "sides", "under"], "together": true },
-        { "text": "Press Shift + N to turn the front of every face outwards. The red goes away.", "keys": ["Shift + N"], "inwards": [], "main": true }
+        { "text": "Press Shift + N to turn the front of every face outwards. The red goes away.", "keys": ["Shift + N"], "inwards": ["bowl_inside_out"], "main": true }
       ],
       "how": "Shift + N looks at each joined piece and works out which side is its outside. Then it turns the selected faces that disagree. That is why you merge the double points first: a part that only lies against the rest is judged alone and can come out wrong.",
       "key": "Shift + N",
@@ -300,8 +356,9 @@
       ],
       "models": ["broken"],
       "faces": ["top"],
+      "from": "s3",
       "make": [
-        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "active": "stand", "selectMode": "vertex", "select": [], "closeup": ["top", "inside_out", "sides", "under"] },
         { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Choose Select > Select All by Trait > Faces by Sides.", "keys": ["Faces by Sides"], "select": ["inside_out", "sides", "under"], "together": true },
         { "text": "In the panel at the bottom left of the viewport, change Type to Greater Than.", "keys": ["Greater Than"], "select": ["top"], "main": true }
@@ -319,8 +376,9 @@
       ],
       "models": ["lid"],
       "faces": ["top"],
+      "from": "s3",
       "make": [
-        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode.", "keys": ["Tab"], "mode": "edit", "active": "stand", "selectMode": "vertex", "select": [], "closeup": ["top", "inside_out", "sides", "under"] },
         { "text": "Press 3 on the number row for face select.", "keys": ["3"], "selectMode": "face" },
         { "text": "Click the top.", "keys": ["Click"], "select": ["top"] },
         { "text": "Press G, then Z, type 0.2 and press Enter.", "keys": ["G", "Z", "0.2", "Enter"], "model": "lid", "main": true }
@@ -349,10 +407,11 @@
       "also": [
         [0.125, 0.217, 0.75], [-0.125, -0.217, 0.75], [0.2, -0.15, 0.75], [-0.2, 0.15, 0.75]
       ],
-      "models": ["stand"],
+      "models": ["stand", "repaired"],
       "faces": ["top"],
+      "from": "s3",
       "make": [
-        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode. If you see no dots, press 1 on the number row.", "keys": ["Tab"], "mode": "edit", "selectMode": "vertex" },
+        { "text": "Put the mouse over the stand. If you are in Object Mode, press Tab to enter Edit Mode. If you see no dots, press 1 on the number row.", "keys": ["Tab"], "mode": "edit", "active": "stand", "selectMode": "vertex", "select": [], "closeup": ["top", "inside_out", "sides", "under"] },
         { "text": "Click one corner of the top.", "keys": ["Click"], "select": ["left_corner"] },
         { "text": "Hold Shift and click the corner opposite.", "keys": ["Shift + Click"], "select": ["left_corner", "right_corner"] },
         { "text": "Press J.", "keys": ["J"], "model": "stand", "main": true }
@@ -371,7 +430,7 @@
         [-0.24, 0.139, 0.325], [-0.24, -0.139, 0.325], [0.24, 0.139, 0.325],
         [0.375, -0.217, 0.68], [0, -0.433, 0.68], [0.307, -0.178, 0.075]
       ],
-      "models": ["stand"],
+      "models": ["stand", "repaired"],
       "faces": ["inside_out", "sides"],
       "how": "Every face now shares its corners with its neighbours and shows its front to the outside. That is what people mean by a clean mesh: one closed skin without gaps, without faces that look inwards and without hidden extras.",
       "step": "s24"
@@ -383,7 +442,7 @@
       "also": [
         [0.2, 0.1, 0], [-0.2, 0.1, 0], [0.2, -0.1, 0], [-0.2, -0.1, 0]
       ],
-      "models": ["stand"],
+      "models": ["stand", "repaired"],
       "faces": ["under"],
       "how": "The underside has six corners round it as well. But it was already cut into two faces with four corners each, so Faces by Sides did not find it. Drag the picture to look at the stand from below.",
       "step": "s19"
