@@ -197,6 +197,7 @@ Saving changes nothing in the model, so lesson 1-05 changes a small pile between
 ## Crate, box and hammer for 3-02
 
 - The starter has `Crate` at the origin, 0.8 m wide with two raised bands, `Box`, 0.45 m wide, at x 0.8, and `Hammer`, 0.96 m high, at x -1. The crate and the box share the material `Wood`. The box has a second slot, `Old paint`, that no face uses. The hammer has no material.
+- The shape `grey` is the start, before Material Preview: the same models without paints. 3-06 has one too.
 - The hammer is three parts that no edge joins: the head, the handle and a ring round the foot of the handle. So L selects one part.
 - `build.json` holds one mesh with all three. The shapes `wooden`, `banded`, `dark` and `finished` are the crate and the box, and only differ in their paints, which are given for each group of faces. `hammer` is the hammer alone. The coordinates are those of the world, except that the hammer stands at the origin.
 - `objects` names the crate and the box. The crate is four groups of faces, for its paints and its selections, so `objectGroups` lists them.
@@ -265,6 +266,7 @@ Blender coordinates, in metres:
 ## The brazier and the crate of the level 3 project, 3-07
 
 - Both are the models of lesson 3-01, read from its starter file. As in the other projects the finished plan passes, and the solution script proves that no stage before the last one does.
+- `build.json` has both models in every shape, as its `objects`. The shapes lie in the same place and differ in their seams and paints. A stage of the crate keeps the finished brazier beside it.
 - The brazier needs a ring of seams wherever its shape changes direction. Alt + Click does not go round its underside or the floor of its bowl, because three faces meet in the corners there. The plan uses Boundary of Selected for these two.
 - The limit of 20 pieces leaves room for the brazier of lesson 2-11, which has more bends: 13 pieces with a ring at each.
 
@@ -418,7 +420,7 @@ A lesson about several objects joins them into the one mesh of `build.json`, eac
 - The line of the active object is the orange of the site, `#ff9a2e`. The other selected objects have Blender's darker `object_selected`, `#ed5700`. Blender's own `object_active` is `#ffa028`. Both were read from the theme of 5.2.6.
 - `active` is optional and must be in `select`. Without it no object is active, as after a box select. After a click, name the clicked object in both.
 - In an action, `active` belongs to its `select`: an action that gives `select` without `active` leaves no object active, and one that gives neither keeps both. An action that changes the mode while objects or faces are selected must give `select`, because the names mean something else in the other mode.
-- In Edit Mode `select` names groups of faces, edges or vertices as in every build, and `active` is the object that is edited. The viewer then draws lines and points on that object only, as Blender does. An action keeps it until the mode changes. Without `active` all objects have them. A build with a rig can't have it there: its Edit Mode is that of the bones.
+- In Edit Mode `select` names groups of faces, edges or vertices as in every build, and `active` is the object that is edited. The viewer then draws lines, points and seams on that object only, as Blender does. An action keeps it until the mode changes. Without `active` all objects have them. A build with a rig can't have it there: its Edit Mode is that of the bones.
 - An object that a shape does not have yet, or no longer has, is folded like any other part. It then has no line.
 - An object moves, turns or changes size between two shapes as every part does. A turn keeps its size on the way, see `between` above. With a rig, each vertex goes straight to its new place.
 - `export_build` takes `objects` and refuses an object that shares a vertex with other faces. `assert_objects_selected` in `solutions/common.py` proves that a step or action selects exactly what is selected in Blender at that point, and that its `active` is Blender's active object.

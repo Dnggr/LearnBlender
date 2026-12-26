@@ -236,6 +236,7 @@ def baked_stone(**settings):
 
 # The shapes for the picture.
 
+PREVIEW = "s4"  # the step that goes to Shading, where Material Preview shows the wood
 WIRED = "s16"  # the step that puts the picture on the stool
 
 
@@ -262,7 +263,7 @@ def build_shapes():
     uvs = {"map": [*common.uvs_of(stool.data), *common.uvs_of(stone.data)]}
     nowhere = Vector((0, 0, 0))
     wooden = [*first, *[nowhere] * len(second)]
-    shapes = {"nodes": wooden, "baked": wooden, "milestone": [*[nowhere] * len(first), *second]}
+    shapes = {"grey": wooden, "nodes": wooden, "baked": wooden, "milestone": [*[nowhere] * len(first), *second]}
     return (mesh, shapes, groups), {"paints": paints, "images": images, "uvs": uvs}
 
 
@@ -281,7 +282,8 @@ def export_shapes(path, lesson):
     build = json.loads(written)
     ids = [step["id"] for step in lesson["steps"]]
     for step in lesson["steps"]:
-        wanted = "baked" if ids.index(step["id"]) >= ids.index(WIRED) else "nodes"
+        at = ids.index(step["id"])
+        wanted = "baked" if at >= ids.index(WIRED) else "nodes" if at >= ids.index(PREVIEW) else "grey"
         if step["model"] != wanted:
             common.fail(f"step {step['id']} shows {step['model']}, and the stool is at {wanted}")
     stool, stone = build_starter()

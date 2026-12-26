@@ -336,9 +336,14 @@ export function blendShapes(build: Build, from: string, to: string, mix: number)
   return at === index ? straight : withTurns(straight, turnsBetween(build, stops[index], stops[index + 1]), build.shapes[stops[index]], at - index);
 }
 
-/** The edges that are marked as a seam in a shape. */
-export const seamEdges = (build: Build, shape: string): Edge[] =>
-  build.seams && Object.hasOwn(build.seams, shape) ? build.seams[shape].flatMap((name) => build.edgeGroups![name]) : [];
+/** The edges that are marked as a seam in a shape. With `faces`, only those that lie on these faces. */
+export function seamEdges(build: Build, shape: string, faces?: number[]): Edge[] {
+  if (!build.seams || !Object.hasOwn(build.seams, shape)) return [];
+  const all = build.seams[shape].flatMap((name) => build.edgeGroups![name]);
+  if (!faces) return all;
+  const own = new Set(faces.flatMap((face) => build.faces[face]));
+  return all.filter((edge) => edge.every((vertex) => own.has(vertex)));
+}
 
 const difference = (positions: Positions, from: number, to: number) =>
   [0, 1, 2].map((axis) => positions[to * 3 + axis] - positions[from * 3 + axis]);

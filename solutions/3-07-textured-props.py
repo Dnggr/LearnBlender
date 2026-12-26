@@ -40,10 +40,13 @@ ENDS = (0, 5)
 ALT_RINGS = (1, 2, 3, 4)
 CRATE = 0.8
 
+# The parts of the picture that are objects in Blender.
+OBJECTS = {"brazier": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"], "crate": ["crate_faces"]}
+
 # The shape that the page shows after each step.
 STAGES = {
     "s1": "start", "s2": "cut", "s3": "marked", "s4": "marked", "s5": "iron", "s6": "painted",
-    "s7": "embers", "s8": "crate_marked", "s9": "wood", "s10": "baked", "s11": "finished",
+    "s7": "embers", "s8": "crate_marked", "s9": "wood", "s10": "baked", "s11": "baked",
 }  # fmt: skip
 
 
@@ -260,13 +263,12 @@ def build_shapes():
             if {key: value for key, value in real.items() if key in wanted} != wanted:
                 common.fail(f"the iron of the brazier is {real}, and the site shows {wanted}")
             colors["floor"] = colors["inside"] = common.paint_of(brazier.material_slots[1].material)
-            paints[shape] = dict(colors)
+            paints[shape] = paints[STAGES["s8"]] = dict(colors)
         elif step == "s9":
-            paints[shape] = {"crate": common.paint_of(crate.active_material, crate)}
+            paints[shape] = {**colors, "crate_faces": common.paint_of(crate.active_material, crate)}
         elif step == "s10":
             images["crate"] = common.picture_of(common.pixels_of(crate.active_material.node_tree.nodes["Image Texture"].image), SMALL)
-            paints[shape] = {"crate": common.paint_of(crate.active_material, crate, image="crate", uv="map")}
-            paints["finished"] = {**colors, **paints[shape]}
+            paints[shape] = {**colors, "crate_faces": common.paint_of(crate.active_material, crate, image="crate", uv="map")}
 
     brazier, crate = follow_steps(seen)
     uvs["map"] = [*common.uvs_of(brazier.data), *common.uvs_of(crate.data)]
@@ -275,7 +277,7 @@ def build_shapes():
     alone = [vertex.co.copy() for vertex in crate.data.vertices]
     beside = [at + crate.location for at in alone]
     faces = [list(face.vertices) for face in brazier.data.polygons]
-    groups["crate"] = list(range(len(faces), len(faces) + len(crate.data.polygons)))
+    groups["crate_faces"] = list(range(len(faces), len(faces) + len(crate.data.polygons)))
     faces += [[len(first) + vertex for vertex in face.vertices] for face in crate.data.polygons]
     mesh = bpy.data.meshes.new("Parts")
     mesh.from_pydata([tuple(at) for at in (*first, *beside)], [], faces)
@@ -290,25 +292,23 @@ def build_shapes():
                     seams[name].append(edge.index)
         elif crate_seam(*(alone[vertex - len(first)] for vertex in ends)):
             seams["crate_seams"].append(edge.index)
-    nowhere = Vector((0, 0, 0))
-    no_brazier, no_crate = [nowhere] * len(first), [nowhere] * len(alone)
-    shapes = {}
-    for shape in ("grey", *dict.fromkeys(STAGES.values())):
-        if shape in ("start", "finished"):
-            shapes[shape] = [*first, *beside]
-        elif shape in ("crate_marked", "wood", "baked"):
-            shapes[shape] = [*no_brazier, *beside]
-        else:
-            shapes[shape] = [*first, *no_crate]
-    more = {"paints": paints, "images": images, "uvs": uvs, "edge_groups": seams}
-    more["seams"] = {"cut": ["upright", "rings"], "marked": ["upright", "rings", "ends"], "crate_marked": ["crate_seams"]}
+    # Both models stand there all the time. The stages differ in their seams and in what the faces look like.
+    shapes = {shape: [*first, *beside] for shape in dict.fromkeys(STAGES.values())}
+    more = {"paints": paints, "images": images, "uvs": uvs, "edge_groups": seams, "objects": OBJECTS}
+    more["seams"] = {"cut": ["upright", "rings"], "marked": ["upright", "rings", "ends"], "crate_marked": list(seams)}
     return (mesh, shapes, groups), more
 
 
-def moved(obj):
-    """The mesh of an object with its corners where they are in the scene."""
-    mesh = obj.data.copy()
-    mesh.transform(obj.matrix_world)
+def in_scene(*objects):
+    """The meshes of some objects as one, with their corners where they are in the scene."""
+    bm = bmesh.new()
+    for obj in objects:
+        part = obj.data.copy()
+        part.transform(obj.matrix_world)
+        bm.from_mesh(part)
+    mesh = bpy.data.meshes.new("Scene")
+    bm.to_mesh(mesh)
+    bm.free()
     return mesh
 
 
@@ -328,13 +328,39 @@ def export_shapes(path, lesson):
     shown = {step["id"]: step["model"] for step in lesson["steps"]}
     if shown != STAGES:
         common.fail(f"the steps show {shown}, expected {STAGES}")
-    brazier, crate = follow_steps(until="s8")
-    count = common.assert_shape_matches(build, "marked", brazier.data) + common.assert_shape_matches(build, "crate_marked", moved(crate))
-    seams = common.assert_seams(build, "marked", brazier.data) + common.assert_seams(build, "crate_marked", moved(crate))
-    return build, [
-        f"shapes marked and crate_marked equal Blender's: {count} faces, {seams} seams",
+    count = seams = 0
+    for step in ("s2", "s4", "s8"):
+        both = in_scene(*follow_steps(until=step))
+        count += common.assert_shape_matches(build, STAGES[step], both)
+        seams += common.assert_seams(build, STAGES[step], both)
+    proofs = [
+        f"shapes {STAGES['s2']}, {STAGES['s4']} and {STAGES['s8']} equal Blender's: {count} faces, {seams} seams",
         f"two exports of {path.name} are the same {len(written)} bytes",
     ]
+    steps = {step["id"]: step for step in lesson["steps"]}
+    names = {"brazier": "Brazier", "crate": "Crate"}
+
+    def selected(step, *_models):
+        # In Edit Mode and in Texture Paint, the picture says something else.
+        if steps[step]["mode"] == "object" and step != "s1":
+            proofs.append(common.assert_objects_selected(steps[step], names, f"step {step}"))
+
+    follow_steps(selected)
+    load_starter()
+    proofs.append(common.assert_objects_selected(steps["s1"], names, "step s1, after the button"))
+    return build, proofs
+
+
+def load_starter():
+    """What Load starter file does in Blender's own new file, without its cube."""
+    bpy.ops.wm.read_factory_settings()
+    bpy.data.objects.remove(bpy.data.objects["Cube"])
+    with bpy.data.libraries.load(str(ASSETS / "starter.blend")) as (there, here):
+        here.objects = there.objects
+    for obj in here.objects:
+        bpy.context.collection.objects.link(obj)
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
 
 
 # The exercise.

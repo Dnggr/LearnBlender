@@ -6,7 +6,7 @@
   "manual": "https://docs.blender.org/manual/en/5.2/editors/uv/introduction.html",
   "why": "This project ends level 3. You use all of its lessons on two props, and you learn no new tools. A model with one clean UV map and one picture is what a game engine wants, so both can go into your game as they are.",
   "goal": {
-    "model": "finished",
+    "model": "baked",
     "caption": "The brazier is painted by hand and has embers in its bowl. The wood of the crate is baked."
   },
   "steps": [
@@ -16,7 +16,9 @@
       "key": "N",
       "menu": "View > Sidebar",
       "model": "start",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier", "crate"],
+      "active": "brazier"
     },
     {
       "id": "s2",
@@ -25,6 +27,7 @@
       "menu": "Edge > Mark Seam",
       "model": "cut",
       "mode": "edit",
+      "active": "brazier",
       "selectMode": "edge",
       "select": ["upright", "rings"]
     },
@@ -34,6 +37,7 @@
       "menu": "Select > Select Loops > Boundary of Selected",
       "model": "marked",
       "mode": "edit",
+      "active": "brazier",
       "selectMode": "edge",
       "select": ["ends"]
     },
@@ -44,8 +48,9 @@
       "menu": "UV > Unwrap Angle Based",
       "model": "marked",
       "mode": "edit",
+      "active": "brazier",
       "selectMode": "edge",
-      "select": ["upright", "rings", "ends"]
+      "select": ["foot", "stem", "bowl", "rim", "inside", "under", "floor"]
     },
     {
       "id": "s5",
@@ -67,7 +72,9 @@
       "text": "Put embers in the bowl. Go to Layout. Add a second material slot, press New, name it Embers and give it the color D9481C. In Edit Mode, select the three faces of the floor inside the bowl. Press Ctrl + Numpad + once, and the wall inside the bowl is selected too. Click the row Embers and press Assign. In level 4 you will make them glow. Stuck? Lesson 3-02, material slots.",
       "menu": "Material tab > Assign",
       "model": "embers",
-      "mode": "object"
+      "mode": "object",
+      "select": ["brazier"],
+      "active": "brazier"
     },
     {
       "id": "s8",
@@ -76,6 +83,7 @@
       "menu": "Edge > Mark Seam",
       "model": "crate_marked",
       "mode": "edit",
+      "active": "crate",
       "selectMode": "edge",
       "select": ["crate_seams"]
     },
@@ -85,22 +93,28 @@
       "key": "Shift + A",
       "menu": "Add > Texture > Wave Texture",
       "model": "wood",
-      "mode": "object"
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate"
     },
     {
       "id": "s10",
       "text": "Bake the wood into a picture. Add an Image Texture, press New and call the picture Crate baked. Leave it unconnected and click its title. In the Render tab, choose Cycles, set Max Samples to 16, choose Diffuse under Bake and tick only Color. Press Bake. After that, connect the picture to Base Color. Stuck? Lesson 3-06, baking.",
       "menu": "Render tab > Bake > Bake",
       "model": "baked",
-      "mode": "object"
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate"
     },
     {
       "id": "s11",
       "text": "Save both pictures. In UV Editing, choose Brazier paint in the left half, then Image > Save As. Do the same with Crate baked. Then save the Blender file. The first version is finished. Now go to Your turn, which says what must be true and what you may change. Stuck? Lesson 3-06, baking.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
-      "model": "finished",
-      "mode": "object"
+      "model": "baked",
+      "mode": "object",
+      "select": ["crate"],
+      "active": "crate"
     }
   ],
   "hotspots": [
@@ -122,8 +136,9 @@
         {
           "text": "Click the brazier and go to UV Editing. Press 2 for edge select.",
           "keys": ["Click", "2"],
-          "model": "grey",
+          "model": "start",
           "mode": "edit",
+          "active": "brazier",
           "selectMode": "edge",
           "select": []
         },
@@ -178,7 +193,7 @@
         [-0.0719, 0.0719, 0.4],
         [0.0, 0.1016, 0.4]
       ],
-      "models": ["iron", "painted", "embers", "finished"],
+      "models": ["iron", "painted", "embers", "crate_marked", "wood", "baked"],
       "make": [
         {
           "text": "Click the brazier and go to Texture Paint.",
@@ -217,7 +232,7 @@
         [-0.2221, 0.2221, 0.04],
         [0.0, 0.3141, 0.04]
       ],
-      "models": ["painted", "embers", "finished"],
+      "models": ["painted", "embers", "crate_marked", "wood", "baked"],
       "make": [
         {
           "text": "Start in Texture Paint. Press 1 for the paint mask, then Alt + A.",
@@ -253,13 +268,15 @@
         [0.0, 0.3049, 0.97],
         [0, 0, 0.84]
       ],
-      "models": ["embers", "finished"],
+      "models": ["embers", "crate_marked", "wood", "baked"],
       "make": [
         {
           "text": "In Layout, click the brazier. In the Material tab, press the plus button beside the list, then New.",
           "keys": ["Click"],
           "model": "painted",
-          "mode": "object"
+          "mode": "object",
+          "select": ["brazier"],
+          "active": "brazier"
         },
         {
           "text": "Name the new material Embers and give it the color D9481C.",
@@ -294,12 +311,15 @@
       "at": [0.9, 0.54, 0.4],
       "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
       "models": ["wood"],
+      "from": "s7",
       "make": [
         {
           "text": "Click the crate, go to Shading and press New.",
           "keys": ["Click"],
           "model": "crate_marked",
-          "mode": "object"
+          "mode": "object",
+          "select": ["crate"],
+          "active": "crate"
         },
         {
           "text": "Add a Wave Texture and connect its Color to Base Color.",
@@ -323,14 +343,20 @@
       "id": "baked",
       "label": "Baked wood",
       "at": [0.9, 0.54, 0.4],
-      "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
+      "also": [
+        [0.54, 0.9, 0.4],
+        [0.9, 1.26, 0.4]
+      ],
       "models": ["baked"],
+      "from": "s9",
       "make": [
         {
           "text": "In Shading, add an Image Texture and press New. Leave it unconnected and click its title.",
           "keys": ["Shift + A", "Click"],
           "model": "wood",
-          "mode": "object"
+          "mode": "object",
+          "select": ["crate"],
+          "active": "crate"
         },
         {
           "text": "In the Render tab, choose Cycles and set Max Samples to 16.",
@@ -353,9 +379,11 @@
     {
       "id": "ready",
       "label": "Finished crate",
-      "at": [0.9, 0.54, 0.4],
-      "also": [[1.26, 0.9, 0.4], [0.54, 0.9, 0.4], [0.9, 1.26, 0.4], [0.9, 0.9, 0.76]],
-      "models": ["finished"],
+      "at": [1.26, 0.9, 0.4],
+      "also": [
+        [0.9, 0.9, 0.76]
+      ],
+      "models": ["baked"],
       "how": "Two props with one picture each. For a game you export the model and give it the picture as its color. You do that in level 8.",
       "step": "s11"
     },
@@ -415,7 +443,7 @@
     }
   ],
   "exercise": "Now make these two props your own. You can keep what you made with the plan and change it. These things must be true. The brazier and the crate each have a UV map that is cut along seams, inside the square, without faces on top of each other. Nothing on the brazier is stretched. Each of the two gets its color from a picture of its own, and that picture shows at least two colors. The brazier has two materials, one for the metal and one for what burns in it. Both pictures are saved. The rest is up to you: the colors, rust, scratches, a sign on the crate, painted or baked. Do you want to use the brazier you built in lesson 2-11? Then open that file and load the starter file there. The new brazier is called Brazier.001. Delete it and work on your own. It has more bends than this one, so it needs more rings: one wherever its shape changes direction. When you are done, click Layout, move the mouse over the 3D viewport and press N if the sidebar is closed. Open the Blearn tab, pick this lesson and press Check my work. Press Send to site when every check passes.",
-  "exerciseModel": "finished",
+  "exerciseModel": "baked",
   "starter": "starter.blend",
   "exerciseContinues": true,
   "checks": [

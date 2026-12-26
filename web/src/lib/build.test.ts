@@ -205,6 +205,11 @@ describe("seamEdges", () => {
     expect(seamEdges(build, "folded")).toEqual([]);
     expect(seamEdges(small(), "open")).toEqual([]);
   });
+
+  it("gives only those of some faces, when it gets faces", () => {
+    const build = parseBuild({ ...smallGrouped(), seams: { open: ["seam", "rim"] } });
+    expect(seamEdges(build, "open", build.groups.left)).toEqual([[1, 2], [0, 1]]);
+  });
 });
 
 describe("shapePositions", () => {

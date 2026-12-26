@@ -14,7 +14,7 @@
       "id": "s1",
       "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
-      "model": "nodes",
+      "model": "grey",
       "mode": "object"
     },
     {
@@ -22,14 +22,14 @@
       "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A stool and a milestone appear. A milestone is a stone at the side of a road. This page shows only the stool. The stone is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
-      "model": "nodes",
+      "model": "grey",
       "mode": "object"
     },
     {
       "id": "s3",
       "text": "Both models are selected now. Move the mouse back over them and click the stool, so that only the stool is selected.",
       "key": "Left Click",
-      "model": "nodes",
+      "model": "grey",
       "mode": "object"
     },
     {
@@ -235,7 +235,7 @@
       "label": "Legs",
       "at": [-0.13, -0.155, 0.22],
       "also": [[0.13, -0.155, 0.22], [-0.155, 0.13, 0.22], [0.155, 0.13, 0.22]],
-      "models": ["nodes", "baked"],
+      "models": ["grey", "nodes", "baked"],
       "how": "Each leg has its own place on the UV map. Baking needs that. If two legs shared one place, both would get the same wood, and Blender would write one over the other. A model needs a UV map without overlaps before you bake it.",
       "step": "s18"
     }

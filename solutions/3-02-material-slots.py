@@ -57,7 +57,7 @@ HANDLE, RING = (0.03, 0.04, 0.96), (0.05, 0.0, 0.08)
 
 WOOD, IRON, DARK_WOOD, GREEN, OLD_PAINT = "#8A5A2B", "#7A7D82", "#5A3417", "#3F6B4F", "#A33B2E"
 # The moments of the lesson where the picture changes: the step that starts each one, and its shape.
-STAGES = (("s1", "wooden"), ("s19", "banded"), ("s25", "dark"), ("s29", "finished"))
+STAGES = (("s1", "grey"), ("s5", "wooden"), ("s19", "banded"), ("s25", "dark"), ("s29", "finished"))
 MODELS = tuple(name for _step, name in STAGES)
 CRATE_GROUPS = ("wood", "lower_band", "upper_band", "band_edges")
 BAND_GROUPS = CRATE_GROUPS[1:]
@@ -424,7 +424,7 @@ def stage_paints(starter, groups) -> dict:
     crate, box, _hammer = learner_scene(starter)
     look("wooden")
     follow_steps(crate, box, lambda step: look(shape_of[step]) if step in shape_of else None)
-    expect("the stages in their order", list(paints), list(MODELS))
+    expect("the stages in their order", list(paints), list(MODELS[1:]))
     hammer = good_hammer(starter)
     first = min(groups["hammer_iron"])
     paints["hammer"] = coats_of(hammer, own_groups(groups, "hammer_iron", "hammer_wood", start=first))

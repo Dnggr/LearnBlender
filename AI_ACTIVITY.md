@@ -597,5 +597,9 @@ Tested:
 - The page about the extension now says exactly where the arrow for Install from Disk is.
 - Lesson 1-01 zooms in the picture too, where the step zooms.
 - Lessons 2-08 and 2-10 load two models, but their pictures showed only one. Now they show both.
+- Lesson 3-03 now shows the test picture with the colored squares on the crate. Before, the page said that it could not.
+- Lessons 3-02 and 3-06 show the models in grey until the step that turns on Material Preview or Shading, as Blender does.
+- The project of level 3 (3-07) keeps both models in the picture. Before, the one you did not work on was only a dotted ghost. "Select everything" now shows everything selected.
+- Red seams show only on the object that is edited, as in Blender.
 - Every step of levels 1 to 3 was compared with its picture in a browser.
 - The scripts of the fighter and the heads now give the same file each time they run. Before, points and faces had another order each time. Because of that, some poses in level 6 moved by up to 2 cm.

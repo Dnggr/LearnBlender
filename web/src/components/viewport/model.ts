@@ -108,6 +108,10 @@ function paintAttributes(build: Build, faces: number[], vertices: number[], from
 }
 
 /** A direction of length 1. One without a length stays without. */
+/** The faces of the one object that is edited in Edit Mode, or undefined when that is the whole mesh. */
+const editedFaces = (build: Build, look: Look) =>
+  look.active && build.objects?.includes(look.active) ? objectFaces(build, look.active) : undefined;
+
 const unit = (direction: number[]) => {
   const length = Math.hypot(...direction) || 1;
   return direction.map((value) => value / length);
@@ -269,8 +273,9 @@ export function createModel(pixelRatio: number, bones = false) {
       if (style.mode === "edit" && !bones) {
         const made = new Set(modifierFaces(build!, style.model));
         // Blender draws lines and points only on the object that is edited.
-        if (style.active && build!.objects?.includes(style.active)) {
-          const own = new Set(objectFaces(build!, style.active));
+        const edited = editedFaces(build!, style);
+        if (edited) {
+          const own = new Set(edited);
           build!.faces.forEach((_, face) => own.has(face) || made.add(face));
         }
         return build!.clayGroups ? new Set([...made, ...groupFaces(build!, build!.clayGroups)]) : made;
@@ -358,7 +363,7 @@ export function createModel(pixelRatio: number, bones = false) {
 
     // An edge is a seam or it is not, so the red comes and goes at once, half way.
     const nearest = mix < 0.5 ? look : to;
-    setLines(seams, isEditing(nearest) ? endPoints(seamEdges(build, nearest.model), positions) : []);
+    setLines(seams, isEditing(nearest) ? endPoints(seamEdges(build, nearest.model, editedFaces(build, nearest)), positions) : []);
 
     const dots = bones ? 0 : parts ? parts.dots : editing;
     points.visible = dots > 0;

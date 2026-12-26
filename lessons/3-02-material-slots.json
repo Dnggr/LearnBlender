@@ -14,7 +14,7 @@
       "id": "s1",
       "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the new models.",
       "key": "Delete",
-      "model": "wooden",
+      "model": "grey",
       "mode": "object"
     },
     {
@@ -22,7 +22,7 @@
       "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A crate, a smaller box and a hammer appear. This page shows only the crate and the box. The hammer is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
-      "model": "wooden",
+      "model": "grey",
       "mode": "object",
       "select": [
         "crate",
@@ -33,7 +33,7 @@
       "id": "s3",
       "text": "All three models are selected now. Move the mouse back over the models and click the large crate, so that only the crate is selected. The orange line shows what is selected.",
       "key": "Left Click",
-      "model": "wooden",
+      "model": "grey",
       "mode": "object",
       "select": [
         "crate"
@@ -45,7 +45,7 @@
       "text": "Keep the mouse over the viewport and press the full stop key on the numpad. The crate fills the view. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
-      "model": "wooden",
+      "model": "grey",
       "mode": "object",
       "select": [
         "crate"
@@ -336,7 +336,7 @@
         [0.3, 0.4, 0.4], [-0.4, -0.3, 0.4], [-0.4, 0.3, 0.4], [0.8, -0.145, 0.225], [0.995, 0.05, 0.225], [0.8, 0.245, 0.225], [0.605, 0.05, 0.225],
         [0.8, 0.05, 0.42], [1.0, -0.175, 0.02], [0.6, -0.175, 0.43], [1.025, 0.25, 0.43]
       ],
-      "models": ["wooden"],
+      "models": ["grey", "wooden"],
       "how": "A face does not hold a material. It only remembers the number of a slot, and the slot holds the material. A new model has every face on the first slot, so with one slot the whole model has one material. More slots let one model be made of several things, such as wood and iron.",
       "step": "s6"
     },
