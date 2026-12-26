@@ -12,14 +12,22 @@
   "steps": [
     {
       "id": "s1",
-      "text": "In a new Blender file, first click the grey cube in the middle and press Delete, because it would hide the starter. Then move the mouse over the 3D viewport and press N to open the sidebar. Open the Blearn tab, pick this lesson and press Load starter file. A long block called Block appears, already selected and lying on the grid. It has six flat faces and eight corners.",
+      "text": "Start a new Blender file. Click the grey cube in the middle and press Delete. The cube would hide the block. The picture on this page already shows the block, with the outline it gets when you load it in step 2.",
+      "key": "Delete",
+      "menu": "Object > Delete",
+      "model": "block",
+      "mode": "object"
+    },
+    {
+      "id": "s2",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A long block called Block appears, already selected and lying on the grid. It has six flat faces and eight corners.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "block",
       "mode": "object"
     },
     {
-      "id": "s2",
+      "id": "s3",
       "text": "Your mouse is still over the sidebar, and most keys do nothing there. Move it back over the block, then press the full stop key on the numpad to fill the view with the block. No numpad? Choose View > Frame Selected at the top of the viewport.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
@@ -27,7 +35,7 @@
       "mode": "object"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "text": "Keep the mouse over the block. Hold Ctrl and press 1 on the number row, not on the numpad. The block loses its sharp corners. Blender has added a Subdivision Surface modifier. It cuts every face of the block into four smaller faces and pulls them inwards, into a rounder shape. Your block is still there and has not changed. You only see what the modifier makes of it.",
       "key": "Ctrl + 1",
       "menu": "Add Modifier > Generate > Subdivision Surface",
@@ -35,7 +43,7 @@
       "mode": "object"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "text": "Find the Properties editor, the tall area at the bottom right of the Blender window. A column of small icons runs down its left side. Click the wrench. When you hold the mouse over it, a note says Modifiers. The tab now shows a panel called Subdivision. In it, Levels Viewport is 1, because you pressed Ctrl + 1. Each level cuts every face in four once more. You only have to look here, not change anything.",
       "key": "Left Click",
       "model": "sub1",
@@ -53,7 +61,7 @@
       }
     },
     {
-      "id": "s5",
+      "id": "s6",
       "text": "Move the mouse back over the block. Hold Ctrl and press 2 on the number row. In the panel, Levels Viewport is now 2. The six faces of your block have become 96 small ones, and the shape is rounder again. You can still see each small face, because each one is flat.",
       "key": "Ctrl + 2",
       "model": "sub2",
@@ -70,7 +78,7 @@
       }
     },
     {
-      "id": "s6",
+      "id": "s7",
       "text": "Click the shape with the right mouse button and choose Shade Smooth in the menu. The small faces are still there, but Blender now blends the light from one face into the next, so you no longer see where they meet. The shape looks like a smooth pebble.",
       "key": "Right Click",
       "menu": "Object > Shade Smooth",
@@ -78,7 +86,7 @@
       "mode": "object"
     },
     {
-      "id": "s7",
+      "id": "s8",
       "text": "Keep the mouse over the shape and press Tab to enter Edit Mode. Black lines appear round the pebble, with a dot on each of the eight corners. This is your block. It is still the mesh, and it is all you can select and move. Under a Subdivision Surface modifier it is called the cage. The pebble inside it is what the modifier makes.",
       "key": "Tab",
       "model": "smooth",
@@ -86,7 +94,7 @@
       "selectMode": "vertex"
     },
     {
-      "id": "s8",
+      "id": "s9",
       "text": "A log is round along its length and has flat ends. The modifier rounds everything, so you have to hold the ends. Put the mouse over one of the four long edges of the cage and press Ctrl + R. A yellow line appears that runs round the middle of the block. It shows where a cut would go, and nothing is cut yet. If the yellow line runs along the block instead, move the mouse closer to a long edge.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
@@ -95,7 +103,7 @@
       "selectMode": "vertex"
     },
     {
-      "id": "s9",
+      "id": "s10",
       "text": "Click once with the left button. The cut is made in the middle of the block, and the pebble changes at once, because the modifier now works with more lines. The new line is highlighted and follows your mouse. Don't click again yet.",
       "key": "Left Click",
       "model": "mid",
@@ -104,7 +112,7 @@
       "select": ["loop_a"]
     },
     {
-      "id": "s10",
+      "id": "s11",
       "text": "Move the mouse slowly to the right and watch the shape. The line slides towards the right end of the block, the end that faces you. The closer it comes, the flatter that end gets and the tighter its edge. Stop when the line is close to the end, but not on it, and click with the left button to keep it there. A line like this, close to an edge to hold it, is called a support loop.",
       "key": "Left Click",
       "model": "one",
@@ -113,7 +121,7 @@
       "select": ["loop_a"]
     },
     {
-      "id": "s11",
+      "id": "s12",
       "text": "Now the other end. Put the mouse over a long edge again, to the left of the line you made, and press Ctrl + R. The yellow line shows in the middle of the long part.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
@@ -123,7 +131,7 @@
       "select": ["loop_a"]
     },
     {
-      "id": "s12",
+      "id": "s13",
       "text": "Click once with the left button to make the second cut. Again the new line is highlighted and follows your mouse.",
       "key": "Left Click",
       "model": "second",
@@ -132,7 +140,7 @@
       "select": ["loop_b"]
     },
     {
-      "id": "s13",
+      "id": "s14",
       "text": "Move the mouse to the left until the line is close to the left end, and click to keep it there. Both ends are flat now. To see the left end, hold the middle mouse button and drag to turn the view. The sides are still fully round, because no line runs along the block to hold the four long edges.",
       "key": "Left Click",
       "model": "log",
@@ -141,14 +149,14 @@
       "select": ["loop_b"]
     },
     {
-      "id": "s14",
+      "id": "s15",
       "text": "Press Tab to go back to Object Mode. The cage is hidden, and you see the log: round along its length, with two flat ends. Your mesh is still simple, with only sixteen corners.",
       "key": "Tab",
       "model": "log",
       "mode": "object"
     },
     {
-      "id": "s15",
+      "id": "s16",
       "text": "Look at the Subdivision panel once more. Under Levels Viewport there is a second number, Render. Levels Viewport is what you see while you work. Render is used when Blender makes a finished picture. Both are 2, and that is enough for most models. Keep the two the same, so the picture shows what you saw. You only have to look here.",
       "menu": "Subdivision panel > Render",
       "model": "log",
@@ -165,7 +173,7 @@
       }
     },
     {
-      "id": "s16",
+      "id": "s17",
       "text": "With the mouse over the viewport, press F2, type Log and press Enter. Your practice log is finished. Leave the modifier on. If you applied it, the 224 small faces would become your mesh, and every later change would mean moving hundreds of points. You apply it only at the very end, if another program needs the small faces. Now go to Your turn on this page.",
       "key": "F2",
       "menu": "Edit > Rename Active Item",
@@ -182,7 +190,7 @@
       "models": ["block"],
       "faces": ["cage_ends", "cage_sides"],
       "how": "This is the mesh you start from: six flat faces and eight corners. It stays this simple for the whole lesson. The modifier makes the smooth shape from it, again and again, each time you change something.",
-      "step": "s1"
+      "step": "s2"
     },
     {
       "id": "surface",
@@ -206,7 +214,7 @@
       "how": "The modifier cuts each face in four and moves the new points towards a smooth shape. Each level does this once more: level 1 makes 24 faces of your six, and level 2 makes 96. In Blender the surface appears at once. The animation lets it grow only to show that it lies inside your block.",
       "key": "Ctrl + 2",
       "menu": "Add Modifier > Generate > Subdivision Surface",
-      "step": "s3"
+      "step": "s4"
     },
     {
       "id": "shading",
@@ -230,7 +238,7 @@
       "how": "Shade Smooth does not move a single point. It only changes how the light falls: across the faces, not on each face alone. The modifier makes the shape round, and Shade Smooth hides the small faces. You need both.",
       "key": "Right Click",
       "menu": "Object > Shade Smooth",
-      "step": "s6"
+      "step": "s7"
     },
     {
       "id": "right_end",
@@ -266,7 +274,7 @@
       "how": "The modifier rounds a corner over the whole distance to the next line. With no line near it, that is half the block, so the end becomes a dome. With a line close to the end, only the narrow strip between them is left to round, so the edge stays tight and the end stays flat.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
-      "step": "s10"
+      "step": "s11"
     },
     {
       "id": "left_end",
@@ -304,7 +312,7 @@
       "how": "Each edge that should stay tight needs its own support loop. The line at the right end does nothing for this end, because it is too far away. A bevel on the edge would hold it too, since it also puts lines close to it.",
       "key": "Ctrl + R",
       "menu": "Edge > Loop Cut and Slide",
-      "step": "s13"
+      "step": "s14"
     },
     {
       "id": "round_side",
@@ -313,7 +321,7 @@
       "also": [[-0.25, -0.13, 0.33], [0.25, -0.13, 0.33], [0, 0.13, 0.33]],
       "models": ["one", "second", "log"],
       "how": "No line runs along the block, so nothing holds its four long edges. The modifier rounds them all the way, and that makes the log round. A support loop along the length would make that side flat and its edges tight. So you choose what stays round by where you leave the lines out.",
-      "step": "s13"
+      "step": "s14"
     }
   ],
   "mistakes": [
@@ -416,7 +424,7 @@
       "hint": "If the check for the modifier fails, fix that first, because a block without it has corners. If it passes, a line runs up one side, across the top and down the other side, and holds the upright edges. In Edit Mode, press 2 on the number row, hold Alt and click that line, then press X and choose Edge Loops. Do the same for every line that crosses the top. Only the level lines close to the top and the underside stay."
     }
   ],
-  "hints": ["The modifier rounds every edge that nothing holds. The stone needs tight edges round its top and round its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.", "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside.", "With the mouse over the block, press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."],
+  "hints": ["The modifier rounds every edge that nothing holds. The stone needs tight edges round its top and round its underside, and nothing else. So you need two support loops that lie level, and none that cross the top.", "Press Ctrl + 2 in Object Mode and choose Shade Smooth. Then go to Edit Mode. A loop cut runs across the edge under the mouse, so for a level line the mouse has to be over an upright edge, one of the four short ones at the corners. Slide one line close to the top and a second one close to the underside. The strip that is left there must be narrow: at most a sixth of the height of the block.", "Move the mouse over the block. Press the full stop key on the numpad (View > Frame Selected). Press Ctrl + 2. Right-click the block and choose Shade Smooth. Press Tab. Put the mouse over a short upright edge at a corner, press Ctrl + R and click once. Move the mouse up until the line is close to the top, and click. Press Ctrl + R over an upright edge again, click once, move the mouse down until the line is close to the underside, and click. Press Tab, then F2, type Stone and press Enter. Don't apply the modifier."],
   "cards": [
     {
       "q": "What does a Subdivision Surface modifier do?",
