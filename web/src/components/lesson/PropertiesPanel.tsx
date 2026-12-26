@@ -151,7 +151,7 @@ function Slots({ row }: { row: PanelRow }) {
       <div className="relative min-w-0 flex-1 rounded-[3px] bg-field p-0.5" style={{ height: room * 20 + 4 }}>
         {slots.length > room && <span aria-hidden className="absolute right-0.5 w-1 rounded-full bg-white/30" style={{ height: `${(room / slots.length) * 100 - 4}%`, top: `${(first / slots.length) * 100 + 2}%` }} />}
         {slots.map((slot, i) => (
-          <div key={i} className={`${i < first || i >= first + room ? "hidden" : "flex"} h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20" : ""}`}>
+          <div key={i} className={`${i < first || i >= first + room ? "hidden" : "flex"} h-5 items-center gap-1.5 rounded-[2px] px-1 ${i === row.chosen ? "bg-white/20 text-white" : ""}`}>
             <Ball color={slot.color} />
             {slot.name ? <span className={`truncate px-0.5 ${partRing(pointsAt(row, slot.name))}`}>{slot.name}</span> : <span className="sr-only">empty slot</span>}
             {i === row.chosen && <span className="sr-only">, selected</span>}
