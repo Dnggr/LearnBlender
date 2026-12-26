@@ -86,6 +86,9 @@ def scale_applied(context, name: str, tolerance: float = 0.001) -> Result:
             return failure
         if all(abs(axis - 1.0) <= tolerance for axis in obj.scale):
             return OK
+        if min(abs(axis) for axis in obj.scale) < 0.0005:
+            # Applying this would leave the mesh flat for good.
+            return False, f'"{name}" is scaled to nothing. In Object Mode, press Alt + S to get its size back'
         x, y, z = obj.scale
         return False, (
             f"Scale is ({x:.3f}, {y:.3f}, {z:.3f}). Apply it with Ctrl + A > Scale"
@@ -1070,6 +1073,17 @@ def stands_free(context, name: str) -> Result:
 _NOT_COUNTED = {"CAMERA", "LIGHT"}
 
 
+_ONLY_SHADING = {"WEIGHTED_NORMAL", "NORMAL_EDIT"}
+
+
+def _shown_with_more(context, obj) -> bool:
+    """Whether modifiers give the object another shape in the viewport, or only in the final picture."""
+    if any(modifier.show_render and not modifier.show_viewport for modifier in obj.modifiers):
+        return True
+    with _open_mesh(context, obj.name) as (_obj, bm, failure):
+        return not failure and _modifiers_change_shape(context, obj, bm)
+
+
 def nothing_else(context, names: list[str], copies: dict[str, int] | None = None, plain: bool = False) -> Result:
     """The scene may hold only the objects with these names, and no camera or light counts.
 
@@ -1079,7 +1093,8 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
     show it. With no copy of the crate, one of another named object counts: two names are
     swapped then, which other rules say. While one of the names is missing or not a mesh, this says only that:
     nobody can tell yet which objects are too many. With `plain`, none of the named objects
-    may have a modifier, because an Array shows more objects than the scene has.
+    may have a modifier that changes its shape, because an Array shows more objects than the
+    scene has. One for the shading, like Smooth by Angle, may stay, and so may one that is off.
     """
     for name in names:
         problem = not_a_mesh(context, name)
@@ -1098,10 +1113,12 @@ def nothing_else(context, names: list[str], copies: dict[str, int] | None = None
         for obj in context.scene.objects
         if obj.type not in _NOT_COUNTED and obj not in kept
     ]
-    changed = next((obj for obj in kept if plain and obj.modifiers), None)
+    changed = next((obj for obj in kept if plain and _shown_with_more(context, obj)), None)
     if not extra and changed:
+        shape = [modifier for modifier in changed.modifiers if modifier.type not in _ONLY_SHADING] or changed.modifiers
+        culprit = next((modifier for modifier in shape if not modifier.name.startswith("Smooth by Angle")), shape[0])
         return False, (
-            f'"{changed.name}" has a modifier, {changed.modifiers[0].name}, which can add more shapes. '
+            f'"{changed.name}" has a modifier, {culprit.name}, which can add more shapes. '
             "Click the object, open the Modifiers tab with the wrench icon and click the X on the modifier"
         )
     if not extra:
@@ -4309,6 +4326,8 @@ def one_piece(context, name: str) -> Result:
                 stack.extend(near)
         if pieces == 1:
             return OK
+        if not pieces:
+            return False, "It is so small or so flat that no face is left to look at"
         return False, f"It is made of {pieces} separate pieces that are not joined"
 
 

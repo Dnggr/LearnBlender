@@ -263,7 +263,7 @@
       "fix": "In Object Mode, click the old one and press Delete. Then click the new one, press F2 and name it Cupboard."
     }
   ],
-  "exercise": "Now build a tall cupboard door, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would cover part of the board. Load a fresh starter board from the Blearn tab, then move the mouse back over the model. This door has three panels, one in each face on the front. Give every panel its own border 0.1 m wide and push it in 0.06 m. The checker measures the depth, but it only looks whether each panel has a border, not how wide it is. Name the object Cupboard. Then press Check my work, and press Send to site when every check passes.",
+  "exercise": "Now build a tall cupboard door, without step-by-step help. Start a new Blender file, click the grey cube in the middle and press Delete, because it would cover part of the board. Load a fresh starter board from the Blearn tab, then move the mouse back over the model. This door has three panels, one in each face on the front. Give every panel its own border 0.1 m wide and push it in 0.06 m. The checker measures the depth, but it only looks whether each panel has a border, not how wide it is. If you resize the door in Object Mode, apply the scale. Name the object Cupboard. Then press Check my work, and press Send to site when every check passes.",
   "exerciseModel": "cupboard",
   "starter": "starter.blend",
   "checks": [

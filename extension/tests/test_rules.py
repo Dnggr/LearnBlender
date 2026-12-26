@@ -250,6 +250,13 @@ class RuleTests(unittest.TestCase):
             (False, "Scale is (2.000, 1.000, 1.000). Apply it with Ctrl + A > Scale"),
         )
 
+    def test_scale_zero_must_not_be_applied(self):
+        scenes.make_table(scale=(1, 0, 1))
+        self.assertEqual(
+            rules.scale_applied(bpy.context, NAME),
+            (False, f'"{NAME}" is scaled to nothing. In Object Mode, press Alt + S to get its size back'),
+        )
+
     def test_scale_message_shows_a_small_difference(self):
         scenes.make_table(scale=(1.002, 1, 1))
         self.assertEqual(
