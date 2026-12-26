@@ -21515,7 +21515,7 @@
       },
       {
         "id": "s10",
-        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then click anywhere outside the picker, and it closes. Don't press Esc, because that brings the old color back. The brazier is a darker gray now.",
+        "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. A click on the code here copies it, and Ctrl + V pastes it there.\nThen click anywhere outside the picker, and it closes. Don't press Esc, or the old color comes back. The brazier is darker now.",
         "key": "Enter",
         "model": "painted",
         "mode": "object",
