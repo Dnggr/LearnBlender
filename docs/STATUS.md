@@ -37,7 +37,6 @@ Lesson screen and viewer:
 Checkers, wrong results that still pass:
 
 - [ ] Look around: a lucky guess of the box (1 in 4)
-- [ ] Characters project of level 5: a Mirror without Merge passes, although the two halves are not joined. The lesson has no check for double points
 
 Checkers, right results that fail:
 
@@ -174,10 +173,6 @@ Lesson 1-06, the level 1 project:
 Lessons 2-01 to 2-11, going close:
 
 - [ ] Four notches of the wheel away from you in 2-01 leave the finished crystal in the view; six toward you in 2-11 leave the whole brazier in it. A script proves both for a viewport of 1574 x 954 pixels; a touchpad and a smaller window are not tried
-
-Lesson 2-05, loop cut:
-
-- [ ] Steps 7 to 9: while the eight cuts slide, only the lines are orange. After the right click the dots are back, and the faces between the lines are orange too. A script does this with the 1 key, because without a window Blender leaves out the way back to vertex select
 
 Lesson 2-08, array:
 

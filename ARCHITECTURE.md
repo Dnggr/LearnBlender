@@ -179,7 +179,7 @@ Blender coordinates, in meters:
 - The wall of the exercise has 6 cuts, one at every 0.2 of width. Strips 1, 3, 5 and 7 of the top are extruded 0.2 up.
 - `build.json` holds the shapes `board`, `strips`, `bookshelf` and `wall`. Its mesh has both sets of cuts. A cut that a shape does not have is folded onto the nearest end of the board, so the strip in the middle is the whole face and does not move. Use an even number of cuts for this.
 - Loop cut runs in background mode only with a 3D viewport in the context. See `in_viewport` in the solution script.
-- The group of edges `cut_lines` is the eight new lines. More than one cut turns edge select on while the lines slide, and the click that ends the slide goes back to vertex select, where the cut started. That is how Blender's source has it. Without a window the last part does not happen, so step 8 is not proven by a script alone.
+- The group of edges `cut_lines` is the eight new lines. More than one cut turns edge select on while the lines slide, and the click that ends the slide goes back to vertex select, where the cut started. A cut that starts in face select ends in edge select. Without a window the last part does not happen, so no script can prove step 8. It was seen in a window of Blender 4.0.2 with real mouse clicks: 3 cuts through a cube left 12 points, 20 edges and 8 faces selected in vertex select.
 - The lowest and the highest strip have groups of their own on each side (`outer_fronts`, `back_rims`, `end_rims`), because the cut does not leave them selected.
 
 ## Brazier and crate for 3-01
