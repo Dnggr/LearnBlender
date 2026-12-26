@@ -175,11 +175,12 @@ def top_coverage(
         if total == 0:
             return False, f'"{name}" has no faces that point up'
         if top / total <= at_most + 0.001:
+            peak = [vert for vert in bm.verts if vert.link_faces and highest - (matrix @ vert.co).z <= tolerance]
             rise = _top_rise(obj, bm, tolerance) if min_height else None
             if rise is not None and rise < min_height - tolerance:
-                return Fault(f"The highest part rises only {rise:.2f} m, needs at least {min_height:g} m", mesh_at(obj, bm, at_the_top))
-            if along_long_side and _along_short_side(obj, bm, at_the_top):
-                return Fault("The highest part runs along a short side, not along a long one", mesh_at(obj, bm, at_the_top))
+                return Fault(f"The highest part rises only {rise:.2f} m, needs at least {min_height:g} m", mesh_at(obj, bm, peak))
+            if along_long_side and _along_short_side(obj, bm, peak):
+                return Fault("The highest part runs along a short side, not along a long one", mesh_at(obj, bm, peak))
             return OK
         # Rounded up and down, so the first number is always the larger one. The
         # 0.01 keeps a rounding error from turning 25% into 26%, or 29% into 28%.
@@ -192,8 +193,8 @@ def top_coverage(
         )
 
 
-def _along_short_side(obj, bm, at_the_top: list) -> bool:
-    """Whether these faces run along the short sides of the object, by its own X and Y.
+def _along_short_side(obj, bm, top: list) -> bool:
+    """Whether these vertices run along the short sides of the object, by its own X and Y.
 
     An object that is about as wide as it is long has no long side, so the answer is no.
     """
@@ -203,7 +204,6 @@ def _along_short_side(obj, bm, at_the_top: list) -> bool:
         return max(places) - min(places)
 
     whole = {vert for vert in bm.verts if vert.link_faces}
-    top = {vert for face in at_the_top for vert in face.verts}
     short, long = sorted((0, 1), key=lambda axis: extent(whole, axis))
     return extent(whole, long) > 1.2 * extent(whole, short) and extent(top, short) > extent(top, long)
 
@@ -3436,6 +3436,8 @@ def only_selected(context, name: str) -> Result:
         return False, "Nothing is selected"
     if len(selected) > 1:
         return False, f"{len(selected)} objects are selected, needs only one"
+    if selected[0] != wanted and _bare_name(selected[0].name) == _bare_name(name):
+        return False, f'"{selected[0].name}" is a copy of the right object, probably because the starter file was loaded twice. Press Delete with the mouse over the 3D viewport, then click the same place again'
     if selected[0] != wanted:
         return False, f'"{selected[0].name}" is selected, and that is not the right object'
     return OK

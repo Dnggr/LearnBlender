@@ -291,10 +291,12 @@
     },
     {
       "rule": "top_coverage",
-      "label": "A backrest rises above the seat",
+      "label": "A backrest rises above the seat, along a long edge",
       "name": "Bench",
       "at_most": 0.2,
-      "hint": "A bench needs a backrest along one long edge only. If you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
+      "min_height": 0.3,
+      "along_long_side": true,
+      "hint": "A bench needs a backrest along one long edge only. If it is along a short edge or too low, or if you pulled up both long edges or the whole top, press Ctrl + Z until the top is flat again. Then, in Edit Mode with face select on, select only the three faces along one long edge of the top, press E, type 0.6 and press Enter."
     },
     {
       "rule": "no_doubled_vertices",

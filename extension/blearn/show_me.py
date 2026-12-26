@@ -92,6 +92,17 @@ def _look(context, check: dict) -> tuple[Place | None, str]:
     return place, ""
 
 
+def _lines_of(context, obj) -> list:
+    """The lines in the Outliner of the collections that hold an object."""
+    found, left = [], [context.view_layer.layer_collection]
+    while left:
+        line = left.pop()
+        left += line.children
+        if obj.name in line.collection.objects:
+            found.append(line)
+    return found
+
+
 def _in_the_way(context, obj, place: Place) -> str:
     """Why this object can't be selected or opened, or "". Nothing is unhidden here: that is for the learner to do."""
     space = _viewport(context)[0]
@@ -101,7 +112,7 @@ def _in_the_way(context, obj, place: Place) -> str:
         return rules._why_hidden(context, obj.name)
     if space and not obj.visible_in_viewport_get(space):
         return f'This 3D viewport does not show "{obj.name}"'
-    if obj.hide_select or any(line.collection.hide_select for line in rules._lines_of(context, obj)):
+    if obj.hide_select or any(line.collection.hide_select for line in _lines_of(context, obj)):
         return f'"{obj.name}" can\'t be selected: the arrow on its line in the Outliner is off'
     # A linked mesh can't be edited, and a linked object can't change its mode. See File > Link.
     linked = [obj] if place.kind == "BONE" else [obj, obj.data] if place.kind in _PARTS else []
