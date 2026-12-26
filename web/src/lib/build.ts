@@ -223,9 +223,12 @@ export function parseBuild(value: unknown): Build {
   const { images, uvs, paints } = value;
   if (images !== undefined) {
     if (!isObject(images)) return fail("its images are not an object");
+    const names = Object.keys(images);
     for (const [name, image] of Object.entries(images)) {
       const problem = imageProblem(image);
       if (problem) return fail(`the image "${name}" ${problem}`);
+      const { over } = image as Picture;
+      if (over !== undefined && !names.slice(0, names.indexOf(name)).includes(over)) return fail(`the image "${name}" lies over "${over}", which is no earlier image`);
     }
     if (new Set(Object.values(images).map((image) => (image as Picture).size)).size > 1) return fail("its images are not all of the same size");
   }
@@ -451,6 +454,13 @@ export function clayFaces(build: Build, shape: string): Set<number> {
     if (!build.clayGroups) return NO_FACES;
     return someFaces.get(build) ?? someFaces.set(build, groupFaces(build, build.clayGroups)).get(build)!;
   }
+  return everyFace.get(build) ?? everyFace.set(build, new Set(build.faces.keys())).get(build)!;
+}
+
+/** The faces that show no lines outside Edit Mode: clay, and a shape whose paints are all large pictures, because lines would hide the strokes. */
+export function linelessFaces(build: Build, shape: string): Set<number> {
+  const paints = Object.values(build.paints?.[shape] ?? {});
+  if (paints.length === 0 || !paints.every(({ image }) => image !== undefined && build.images?.[image].runs !== undefined)) return clayFaces(build, shape);
   return everyFace.get(build) ?? everyFace.set(build, new Set(build.faces.keys())).get(build)!;
 }
 

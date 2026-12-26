@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { Build } from "@/lib/build";
 import type { Lesson } from "@/lib/lessons";
-import { imageLayers, type Picture } from "@/lib/paint";
+import { imageLayers } from "@/lib/paint";
 import { sampleTimeline, type Timeline } from "@/lib/timeline";
 import { uvBounds, uvDrawing, uvInWords, type Place, type UvDrawing, type UvLook } from "@/lib/uv";
 import { COLOR } from "../viewport/drawing";
@@ -16,16 +16,22 @@ const [MARGIN, BELOW] = [20, 40];
 /** How many squares the grid has each way, and how many small ones in all. */
 const [GRID, FINE_GRID] = [8, 64];
 
-/** A picture of the build as an element that a canvas can draw. Its rows go from the bottom up. */
-function elementOf(picture: Picture): HTMLCanvasElement {
-  const { size, data } = imageLayers({ picture })!;
-  const element = document.createElement("canvas");
-  element.width = element.height = size;
-  const context = element.getContext("2d")!;
-  const pixels = context.createImageData(size, size);
-  for (let row = 0; row < size; row++) pixels.data.set(data.subarray(row * size * 4, (row + 1) * size * 4), (size - 1 - row) * size * 4);
-  context.putImageData(pixels, 0, 0);
-  return element;
+/** The pictures of the build as elements that a canvas can draw, by name. Their rows go from the bottom up. */
+function elementsOf(images: Build["images"]): Record<string, HTMLCanvasElement> {
+  const layers = imageLayers(images);
+  if (!layers) return {};
+  const { size, data } = layers;
+  const elements = Object.keys(images!).map((name, layer) => {
+    const element = document.createElement("canvas");
+    element.width = element.height = size;
+    const context = element.getContext("2d")!;
+    const pixels = context.createImageData(size, size);
+    const start = layer * size * size * 4;
+    for (let row = 0; row < size; row++) pixels.data.set(data.subarray(start + row * size * 4, start + (row + 1) * size * 4), (size - 1 - row) * size * 4);
+    context.putImageData(pixels, 0, 0);
+    return [name, element];
+  });
+  return Object.fromEntries(elements);
 }
 
 /** Draws the editor. `at` gives the place on the canvas of a U and V, in CSS pixels. */
@@ -142,7 +148,7 @@ export default function UvEditor({ build, lesson, look, timeline, player, calm, 
     const canvas = host.current!;
     const context = canvas.getContext("2d")!;
     if (pictures.current?.build !== build) {
-      pictures.current = { build, elements: Object.fromEntries(Object.entries(build.images ?? {}).map(([name, picture]) => [name, elementOf(picture)])) };
+      pictures.current = { build, elements: elementsOf(build.images) };
     }
     const { elements } = pictures.current;
     let drawing = uvDrawing(build, look);

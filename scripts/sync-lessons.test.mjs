@@ -387,6 +387,7 @@ test("validateBuild reports one problem in a picture or a UV map", () => {
     ["runs that are too long", (build) => { build.images.dot = { size: 1, colors: ["#000000"], runs: "AAE=" }; }, /^images\.dot needs runs/],
     ["runs of a color it does not have", (build) => { build.images.dot = { size: 1, colors: ["#000000"], runs: "AQA=" }; }, /^images\.dot needs runs/],
     ["half a run", (build) => { build.images.dot = { size: 1, colors: ["#000000"], runs: "AAAA" }; }, /^images\.dot needs runs/],
+    ["an image over one that comes later", (build) => { build.images.top = { size: 1, colors: ["#000000"], runs: "AQA=", over: "last" }; build.images.last = { ...PIXEL }; }, /^images\.top lies over "last"/],
     ["images of different sizes", (build) => { build.images.large = { ...PIXEL, size: 2, pixels: "AAAAAA==" }; }, /^images must all have the same size/],
     ["uvs that are a list", (build) => { build.uvs = []; delete build.paints; }, /^uvs must be an object/],
     ["a UV map without a face", (build) => { build.uvs.flat.pop(); }, /^uvs\.flat must have a U and a V/],

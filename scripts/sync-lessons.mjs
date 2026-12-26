@@ -549,16 +549,18 @@ const isHex = (value) => typeof value === "string" && /^#[0-9A-F]{6}$/.test(valu
 /** Why a value is no picture the viewer can draw, or null. `imageProblem` in web/src/lib/paint.ts has the same rules. */
 function imageProblem(image) {
   if (image === null || typeof image !== "object" || Array.isArray(image)) return "is not a picture";
-  const unknown = Object.keys(image).filter((key) => !["size", "colors", "pixels", "runs"].includes(key));
+  const unknown = Object.keys(image).filter((key) => !["size", "colors", "pixels", "runs", ...("runs" in image ? ["over"] : [])].includes(key));
   if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw`;
-  const { size, colors, pixels, runs } = image;
+  const { size, colors, pixels, runs, over } = image;
   if (!Number.isInteger(size) || size < 1) return "needs a size in pixels";
   if (!Array.isArray(colors) || colors.length < 1 || colors.length > 256 || !colors.every(isHex)) return "needs 1 to 256 colors such as #7A7D82";
   if ((pixels === undefined) === (runs === undefined)) return "needs either pixels or runs";
   if (runs !== undefined) {
+    if (over !== undefined && typeof over !== "string") return "needs over: the name of an earlier image";
+    const known = colors.length + (over === undefined ? 0 : 1);
     const pairs = typeof runs === "string" ? Buffer.from(runs, "base64") : Buffer.alloc(0);
     const total = pairs.reduce((sum, byte, i) => sum + (i % 2 ? byte + 1 : 0), 0);
-    if (pairs.toString("base64") !== runs || pairs.length % 2 !== 0 || total !== size ** 2 || pairs.some((byte, i) => i % 2 === 0 && byte >= colors.length)) {
+    if (pairs.toString("base64") !== runs || pairs.length % 2 !== 0 || total !== size ** 2 || pairs.some((byte, i) => i % 2 === 0 && byte >= known)) {
       return "needs runs: two bytes in base64 for each one, the number of its color and its length less 1";
     }
     return null;
@@ -842,6 +844,8 @@ export function validateBuild(build) {
   for (const [name, image] of namedGroups("images")) {
     const problem = imageProblem(image);
     if (problem) problems.push(`images.${name} ${problem}`);
+    const names = namedGroups("images").map(([other]) => other);
+    if (image?.over !== undefined && !names.slice(0, names.indexOf(name)).includes(image.over)) problems.push(`images.${name} lies over "${image.over}", which is no earlier image`);
   }
   if (new Set(namedGroups("images").map(([, image]) => image?.size)).size > 1) problems.push("images must all have the same size");
   if (build.uvs !== undefined && !isObject(build.uvs)) problems.push("uvs must be an object of UV maps, by name");

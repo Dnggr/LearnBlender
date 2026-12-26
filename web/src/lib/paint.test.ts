@@ -170,6 +170,16 @@ describe("imageLayers", () => {
     expect(imageLayers({ runs })).toEqual(imageLayers({ picture }));
   });
 
+  it("lays a picture over an earlier one, which shows through where nothing was painted", () => {
+    const over: Picture = { size: 2, colors: ["#0000FF"], runs: btoa("\0\0\x01\x02"), over: "picture" };
+    expect(imageProblem(over)).toBeNull();
+    const { data } = imageLayers({ picture, over })!;
+    expect([...data.slice(16, 20)]).toEqual([0, 0, 255, 255]);
+    expect([...data.slice(20)]).toEqual([...data.slice(4, 16)]);
+    expect(imageProblem({ ...over, over: undefined })).toMatch(/runs/);
+    expect(imageProblem({ ...picture, over: "red" })).toMatch(/over/);
+  });
+
   it("is nothing for a build without pictures", () => {
     expect(imageLayers(undefined)).toBeNull();
   });

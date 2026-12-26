@@ -47,6 +47,8 @@ export interface Picture {
   pixels?: string;
   /** in place of `pixels`: two bytes for each run of one color, its number and its length less 1. A drawing is short that way */
   runs?: string;
+  /** with `runs`: an earlier picture of the build. The number after the last color says that it shows through */
+  over?: string;
 }
 
 /** The name in a shape's paints for every face whose group has no paint of its own. */
@@ -87,14 +89,16 @@ function pixelsOf({ size, pixels, runs }: Pick<Picture, "size" | "pixels" | "run
 /** Why a value is no picture the viewer can draw, or null. `imageProblem` in scripts/sync-lessons.mjs has the same rules. */
 export function imageProblem(value: unknown): string | null {
   if (!isObject(value)) return "is not a picture";
-  const unknown = Object.keys(value).filter((key) => !["size", "colors", "pixels", "runs"].includes(key));
+  const unknown = Object.keys(value).filter((key) => !["size", "colors", "pixels", "runs", ...("runs" in value ? ["over"] : [])].includes(key));
   if (unknown.length > 0) return `has ${unknown.join(", ")}, which the viewer can't draw`;
-  const { size, colors } = value;
+  const { size, colors, over } = value;
   if (!Number.isInteger(size) || (size as number) < 1) return "needs a size in pixels";
   if (!Array.isArray(colors) || colors.length < 1 || colors.length > 256 || !colors.every(isHex)) return "needs 1 to 256 colors such as #7A7D82";
   if (("pixels" in value) === ("runs" in value)) return "needs either pixels or runs";
+  if (over !== undefined && typeof over !== "string") return "needs over: the name of an earlier image";
   const bytes = pixelsOf(value as unknown as Picture);
-  if (!bytes || bytes.length !== (size as number) ** 2 || bytes.some((color) => color >= colors.length)) {
+  const known = colors.length + (over === undefined ? 0 : 1);
+  if (!bytes || bytes.length !== (size as number) ** 2 || bytes.some((color) => color >= known)) {
     return "runs" in value ? "needs runs: two bytes in base64 for each one, the number of its color and its length less 1" : "needs pixels: a byte in base64 for each one, with the number of its color";
   }
   return null;
@@ -215,12 +219,15 @@ export function imageLayers(images: Build["images"]): { size: number; count: num
   const pictures = Object.values(images ?? {});
   if (pictures.length === 0) return null;
   const { size } = pictures[0];
-  const data = new Uint8Array(pictures.length * size * size * 4);
+  const layer = size * size * 4;
+  const data = new Uint8Array(pictures.length * layer);
+  const names = Object.keys(images!);
   let at = 0;
   for (const picture of pictures) {
+    if (picture.over !== undefined) data.copyWithin(at, names.indexOf(picture.over) * layer, (names.indexOf(picture.over) + 1) * layer);
     const channels = picture.colors.map((code) => [1, 3, 5].map((start) => parseInt(code.slice(start, start + 2), 16)));
     for (const color of pixelsOf(picture)!) {
-      data.set([...channels[color], 255], at);
+      if (color < channels.length) data.set([...channels[color], 255], at);
       at += 4;
     }
   }

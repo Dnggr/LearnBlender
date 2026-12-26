@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { blendShapes, cageFaces, clayFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, modifierFaces, movedEdges, passesThrough, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, wireFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
+import { blendShapes, cageFaces, drawnFaces, edgeLines, edgeSides, faceNormal, groupFaces, linelessFaces, modifierFaces, movedEdges, passesThrough, placeOf, seamEdges, selectionAt, shapePositions, silhouette, surface, surfaceFaces, wireFaces, triangles, type Build, type EdgeSides, type Positions, type Surface } from "../../lib/build";
 import { editedFaces, marksParts, objectFaces, objectOutlines, objectSides, picksObjects } from "../../lib/objects";
 import { alike, facePaints, mixNumbers, paintNumbers, placeIn, uvAt, type Paint } from "../../lib/paint";
 import type { Mode, SelectMode } from "@/lib/frames";
@@ -268,7 +268,7 @@ export function createModel(pixelRatio: number, bones = false) {
     // Neither is an object with Display As on Wire, which keeps its lines in every mode.
     const unfilled = [...cages, ...ends.map((style) => wireFaces(build!, style.model))];
     const hollow = unfilled.some((faces) => faces.size > 0) ? new Set(unfilled.flatMap((faces) => [...faces])) : NO_FACES;
-    // The other modes have no lines on a cage, nor on the surface a modifier makes of it, nor on clay.
+    // The other modes have no lines on a cage, nor on the surface a modifier makes of it, nor on clay or under a large picture.
     const [plainFrom, plainTo] = ends.map((style, end) => {
       if (style.mode === "edit" && !bones) {
         const made = new Set(modifierFaces(build!, style.model));
@@ -280,7 +280,7 @@ export function createModel(pixelRatio: number, bones = false) {
         }
         return build!.clayGroups ? new Set([...made, ...groupFaces(build!, build!.clayGroups)]) : made;
       }
-      return cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : clayFaces(build!, style.model);
+      return cages[end].size > 0 ? new Set([...cages[end], ...modifierFaces(build!, style.model)]) : linelessFaces(build!, style.model);
     });
     // Points and a selection are only in Edit Mode, so a look in Object Mode has no say in where they are.
     const [sayFrom, sayTo] = ends.map((style) => !bones && style.mode === "edit");
