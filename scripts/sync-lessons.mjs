@@ -215,6 +215,8 @@ export function validateLesson(lesson) {
     if (step?.view !== undefined && !STEP_VIEWS.includes(step.view)) {
       problems.push(`${where}view must be one of: ${STEP_VIEWS.join(", ")}`);
     }
+    if (step?.turn !== undefined && (!Number.isFinite(step.turn) || step.view !== undefined)) problems.push(`${where}turn must be a number of degrees, on a step without a view`);
+    if (step?.pan !== undefined && !(Array.isArray(step.pan) && step.pan.length === 2 && step.pan.every((share) => Math.abs(share) <= 0.5))) problems.push(`${where}pan must be two numbers from -0.5 to 0.5`);
     if (step?.active !== undefined && !isShapeName(step.active)) problems.push(`${where}active must be ${OBJECT_NAME}`);
     if (step?.download !== undefined && ![".png", ".cs"].some((kind) => isFileName(step.download, kind))) problems.push(`${where}download must be a .png or .cs file name`);
     optionalRender(step?.render, `${where}render`);

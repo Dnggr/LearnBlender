@@ -83,6 +83,10 @@ export interface Step {
   active?: string;
   /** where the camera starts; left out means from above */
   view?: Exclude<View, "above">;
+  /** how far the learner has turned the view from there, in degrees; only without a `view` */
+  turn?: number;
+  /** how far the learner has slid the picture to the right and up; 1 is the height of the picture */
+  pan?: [number, number];
   /** groups of faces the camera comes close to, as they are in `model`; left out means the whole lesson fits */
   closeup?: string[];
   /** groups of faces that look inwards, while Face Orientation shows them in red */

@@ -80,12 +80,13 @@
     },
     {
       "id": "s10",
-      "text": "Look at the top right corner of the 3D viewport. A small circle with colored balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are.",
+      "text": "Look at the top right corner of the 3D viewport. A small circle with colored balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are. The picture on this page does the same: now you see the house from behind.",
       "key": "Drag",
       "model": "yard",
       "mode": "object",
       "select": ["box_a", "box_b", "box_c", "box_d", "house"],
-      "active": "box_a"
+      "active": "box_a",
+      "turn": 150
     },
     {
       "id": "s11",
@@ -94,7 +95,8 @@
       "model": "yard",
       "mode": "object",
       "select": ["box_a", "box_b", "box_c", "box_d", "house"],
-      "active": "box_a"
+      "active": "box_a",
+      "turn": -60
     },
     {
       "id": "s12",
@@ -105,7 +107,8 @@
       "mode": "object",
       "select": ["box_a", "box_b", "box_c", "box_d", "house"],
       "active": "box_a",
-      "closeup": ["house"]
+      "closeup": ["house"],
+      "turn": -60
     },
     {
       "id": "s13",
@@ -114,7 +117,10 @@
       "model": "yard",
       "mode": "object",
       "select": ["box_a", "box_b", "box_c", "box_d", "house"],
-      "active": "box_a"
+      "active": "box_a",
+      "turn": -60,
+      "pan": [0.32, -0.12],
+      "closeup": ["house"]
     },
     {
       "id": "s14",

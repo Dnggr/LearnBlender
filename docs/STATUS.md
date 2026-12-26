@@ -110,6 +110,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 Viewer:
 
 - [x] A picture on a model, laid by its UV map (`images`, `uvs`; used from 3-04 on)
+- [x] The camera of a step can turn and slide (`turn`, `pan`): 1-01 shows orbiting and panning and does not only describe them
 - [x] A step can offer a picture to download (`download`)
 - [x] A step can show the Outliner under its text, with a ring round what to click (`outliner`): in 1-03, 1-04 and 3-07
 - [x] The mode "Texture Paint" (`mode: "paint"`)
@@ -131,7 +132,6 @@ Extension:
 Lesson screen and viewer:
 
 - [ ] Lesson 3-01 is very slow without a graphics card (about 20 s to arrive on step 12, over 40 s for the "Metallic" part in software rendering). Never measured on a PC with a graphics card; needs WebGL2
-- [ ] The viewer can go close for a step (`closeup`) but not pan, so 1-01 teaches panning in text only
 - [ ] 3-03: while the crate folds, a side facing away shows only its outline, and at step 25 the small island slides over the large one
 - [ ] Time limits in tests and solution scripts (5 s) fail when the PC is busy; they pass when run alone
 
@@ -186,7 +186,6 @@ For the owner to decide:
 - [ ] Should a level stay locked until the one before is passed? (all are open now)
 - [ ] Should a Diffuse BSDF pass the shader nodes and material slots exercises? (it does now)
 - [ ] Should parts be numbered from 1 on every step? (they keep one number through the lesson now)
-- [ ] A "Model | Nodes" switch on the picture for the shader nodes lesson?
 - [ ] Add Blender Stack Exchange to the resources after looking at it
 
 ## Check by hand in a Blender 5.2 window

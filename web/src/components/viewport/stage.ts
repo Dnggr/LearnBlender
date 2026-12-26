@@ -175,7 +175,16 @@ export function createStage(host: HTMLElement, events: StageEvents): Stage {
   const homePose = (from: Shot): Pose => {
     const at = new THREE.Spherical().setFromVector3(VIEW_DIRS[from.view]);
     at.radius = fitDistance(from);
-    return { at, target: boxOf(from).getCenter(new THREE.Vector3()), flat: FLAT[from.view] };
+    at.theta += THREE.MathUtils.degToRad(from.turn ?? 0);
+    const target = boxOf(from).getCenter(new THREE.Vector3());
+    if (from.pan) {
+      // The camera slides the other way than the picture, across its own right and up.
+      const dir = new THREE.Vector3().setFromSpherical(at).normalize();
+      const right = new THREE.Vector3().crossVectors(camera.up, dir).normalize();
+      const height = 2 * at.radius * Math.tan(THREE.MathUtils.degToRad(LENS) / 2);
+      target.addScaledVector(right, -from.pan[0] * height).addScaledVector(dir.cross(right), -from.pan[1] * height);
+    }
+    return { at, target, flat: FLAT[from.view] };
   };
 
   const currentPose = (): Pose => {

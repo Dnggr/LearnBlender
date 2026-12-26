@@ -295,7 +295,7 @@ describe("restFrame", () => {
  */
 function picture(build: Build, frame: Frame): string {
   const positions = shapePositions(build, frame.model);
-  const drawn: unknown[] = [Array.from(positions), build.paints ? facePaints(build, frame.model) : null, frame.mode, frame.view];
+  const drawn: unknown[] = [Array.from(positions), build.paints ? facePaints(build, frame.model) : null, frame.mode, frame.view, frame.turn ?? 0, frame.pan ?? null];
   // Smooth shading shows in every mode, and seams are red lines in Edit Mode.
   drawn.push(build.smooth?.includes(frame.model) ?? false, frame.mode === "edit" ? (build.seams?.[frame.model] ?? null) : null);
   // The red of Face Orientation.

@@ -636,3 +636,4 @@ Tested:
 
 - Lessons 3-01, 3-06 and 3-07 told you to draw wires between nodes, and the page never showed a node. Now 52 steps show the Shader Editor under the 3D view, as in Blender, with a blue ring round what to use.
 - The names, values, colors and wires are compared with Blender's own node trees by the solution scripts.
+- Lesson 1-01 now shows orbiting, zooming and panning: the camera of a step can turn and slide.

@@ -24,6 +24,10 @@ export interface Frame {
   /** in an animation: the parts that are new here are selected all at once, not one after another */
   together?: true;
   view: View;
+  /** degrees the camera went round the model from `view`, against the clock seen from above */
+  turn?: number;
+  /** how far the picture has slid to the right and up, in heights of the picture */
+  pan?: [number, number];
   /** groups of faces the camera is close to; without them the whole lesson fits in the picture */
   closeup?: string[];
   /** groups of faces that look inwards and are red, as with Face Orientation in Blender */
@@ -37,11 +41,14 @@ export interface Frame {
 }
 
 /** What of a frame says where the camera is. */
-export type Shot = Pick<Frame, "model" | "view" | "closeup">;
+export type Shot = Pick<Frame, "model" | "view" | "turn" | "pan" | "closeup">;
+
+/** Whether two frames look the same way: from the same side, turned and slid as far. */
+export const sameAim = (a: Shot, b: Shot): boolean => a.view === b.view && (a.turn ?? 0) === (b.turn ?? 0) && (a.pan ?? [0, 0]).join() === (b.pan ?? [0, 0]).join();
 
 /** Whether two frames have the camera in the same place. */
 export const sameShot = (a: Shot, b: Shot): boolean =>
-  a.view === b.view && (a.closeup ?? []).join() === (b.closeup ?? []).join() && (!a.closeup?.length || a.model === b.model);
+  sameAim(a, b) && (a.closeup ?? []).join() === (b.closeup ?? []).join() && (!a.closeup?.length || a.model === b.model);
 
 /** What the viewer shows for a step. A null step is the finished model. */
 export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
@@ -54,6 +61,8 @@ export function frameForStep(lesson: Lesson, stepId: string | null): Frame {
     select: step?.select ?? [],
     ...(step?.active && { active: step.active }),
     view: step?.view ?? "above",
+    ...(step?.turn && { turn: step.turn }),
+    ...(step?.pan && { pan: step.pan }),
     ...(step?.closeup && { closeup: step.closeup }),
     ...(step?.inwards && { inwards: step.inwards }),
     ...(clip && { clip }),

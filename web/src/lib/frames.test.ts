@@ -94,6 +94,15 @@ describe("frames", () => {
     expect(sameShot(close, { ...close, model: "table" })).toBe(false);
   });
 
+  it("frameForStep gives how far a step has turned and slid the view, and sameShot compares both", () => {
+    const steps = lesson.steps.map((step) => (step.id === "s2" ? { ...step, view: undefined, turn: 150, pan: [0.3, 0] as [number, number] } : step));
+    const turned = frameForStep({ ...lesson, steps }, "s2");
+    expect(turned).toMatchObject({ view: "above", turn: 150, pan: [0.3, 0] });
+    expect(sameShot(turned, { ...turned, pan: [0.3, 0] })).toBe(true);
+    expect(sameShot(turned, { ...turned, turn: 40 })).toBe(false);
+    expect(sameShot(turned, { ...turned, pan: undefined })).toBe(false);
+  });
+
   it("the closeup of a step has the numbers that belong to the step in it", () => {
     for (const each of LESSONS) {
       if (!each.steps.some(({ closeup }) => closeup)) continue;

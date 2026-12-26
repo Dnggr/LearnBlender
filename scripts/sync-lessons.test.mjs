@@ -899,6 +899,24 @@ test("syncLessons refuses an Outliner that Blender could not show", (t) => {
   }
 });
 
+test("syncLessons refuses a turn or a pan that the camera can't make", (t) => {
+  const root = tempRoot(t);
+  const [first, ...rest] = realLesson().steps;
+  const sync = (more) => {
+    writeLesson(root, { steps: [{ ...first, ...more }, ...rest] });
+    syncLessons({ root });
+  };
+  sync({ turn: -60, pan: [0.3, 0] });
+  for (const [more, message] of [
+    [{ turn: "left" }, /turn must be a number of degrees/],
+    [{ turn: 40, view: "front" }, /on a step without a view/],
+    [{ pan: [0.3] }, /pan must be two numbers/],
+    [{ pan: [0.9, 0] }, /pan must be two numbers from -0\.5 to 0\.5/],
+  ]) {
+    assert.throws(() => sync(more), message);
+  }
+});
+
 test("syncLessons refuses a picture of nodes that can't be drawn", (t) => {
   const root = tempRoot(t);
   const [first, ...rest] = realLesson().steps;

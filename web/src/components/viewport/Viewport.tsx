@@ -229,8 +229,8 @@ export default function Viewport({
   useEffect(() => {
     if (animatedOf) animatedStep.current = animatedOf === "step" ? place : null;
     // The learner turned the model while the step's change played: that angle stays when it ends.
-    else if (animatedStep.current !== place || !stage.current?.isTurned()) stage.current?.look({ model: frame.model, view: frame.view, closeup: frame.closeup });
-  }, [animatedOf, frame.view, frame.model, frame.closeup, place, attempt]);
+    else if (animatedStep.current !== place || !stage.current?.isTurned()) stage.current?.look({ model: frame.model, view: frame.view, turn: frame.turn, pan: frame.pan, closeup: frame.closeup });
+  }, [animatedOf, frame.view, frame.turn, frame.pan, frame.model, frame.closeup, place, attempt]);
   useEffect(() => stage.current?.setSpin(spin), [spin, attempt]);
   useEffect(() => stage.current?.setBuild(build), [build, attempt]);
   useEffect(() => {
