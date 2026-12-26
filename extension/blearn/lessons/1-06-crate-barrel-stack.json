@@ -230,7 +230,7 @@
           "active": "big"
         },
         {
-          "text": "Press Shift + A, go to Mesh and click Cube. In the Add Cube panel in the bottom left corner, set Size to 1 m, Location X to 1.25 m and Location Z to 0.5 m.",
+          "text": "Press Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner. In its panel, set Size to 1 m, Location X to 1.25 m and Location Z to 0.5 m.",
           "keys": [
             "Shift + A",
             "Mesh",
@@ -349,7 +349,7 @@
           "active": "small"
         },
         {
-          "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
+          "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
           "keys": [
             "Shift + A",
             "Mesh",
@@ -570,21 +570,21 @@
       "label": "The Big Crate is a cube of 1.5 m",
       "name": "Big Crate",
       "size": [1.5, 1.5, 1.5],
-      "hint": "Click the Big Crate and open the Item tab in the sidebar. Type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1.5 m in the panel in the bottom left corner, and name the cube Big Crate with F2. The lines below then tell you where it belongs."
+      "hint": "Click the Big Crate and open the Item tab in the sidebar. Type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 1.5 m, and name the cube Big Crate with F2. The lines below then tell you where it belongs."
     },
     {
       "rule": "box_shape",
       "label": "The Crate is a cube of 1 m",
       "name": "Crate",
       "size": [1, 1, 1],
-      "hint": "Click the Crate and open the Item tab in the sidebar. Type 1 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1 m in the panel in the bottom left corner, and name the cube Crate with F2. The lines below then tell you where it belongs."
+      "hint": "Click the Crate and open the Item tab in the sidebar. Type 1 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 1 m, and name the cube Crate with F2. The lines below then tell you where it belongs."
     },
     {
       "rule": "box_shape",
       "label": "The Small Crate is a cube of 0.5 m",
       "name": "Small Crate",
       "size": [0.5, 0.5, 0.5],
-      "hint": "Click the Small Crate and open the Item tab in the sidebar. Type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 0.5 m in the panel in the bottom left corner, and name the cube Small Crate with F2. The lines below then tell you where it belongs."
+      "hint": "Click the Small Crate and open the Item tab in the sidebar. Type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 0.5 m, and name the cube Small Crate with F2. The lines below then tell you where it belongs."
     },
     {
       "rule": "each",
@@ -598,7 +598,7 @@
       "sides": 12,
       "radius": 0.4,
       "depth": 1,
-      "hint": "The safe way is to make the barrel again. Click the barrel that the line above names and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, set Vertices to 12, Radius to 0.4 m and Depth to 1 m in the panel in the bottom left corner. Then press F2 over the 3D viewport and give it the same name. The lines below tell you where it belongs."
+      "hint": "The safe way is to make the barrel again. Click the barrel that the line above names and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, click the name Add Cylinder in the bottom left corner. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m in its panel. Then press F2 over the 3D viewport and give it the same name. The lines below tell you where it belongs."
     },
     {
       "rule": "each",

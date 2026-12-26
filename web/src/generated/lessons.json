@@ -6114,7 +6114,7 @@
       },
       {
         "id": "s10",
-        "text": "Go back to Blender and add a barrel. Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel in the bottom left corner, set Location X to 3 m. The star is back in the title bar.",
+        "text": "Go back to Blender and add a barrel. Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel. The star is back in the title bar.",
         "key": "Shift + A",
         "menu": "Add > Mesh > Cylinder",
         "model": "three",
@@ -6256,7 +6256,7 @@
       },
       {
         "id": "s23",
-        "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Blender keeps the scene of the moment it closes, also after Don't Save. But the next closing replaces it, so use this rescue before you do anything else.",
+        "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back, and the title bar says (Recovered). Blender keeps the scene of the moment it closes, also after Don't Save. But the next closing replaces it, so use this rescue before you do anything else.",
         "menu": "File > Recover > Last Session",
         "model": "tall",
         "mode": "object",
@@ -6267,7 +6267,7 @@
       },
       {
         "id": "s24",
-        "text": "Press Ctrl + S, so that the third crate is in a file of yours. The star in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
+        "text": "Press Ctrl + S, so that the third crate is in a file of yours. The word (Recovered) in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "tall",
@@ -6879,7 +6879,7 @@
             "active": "top"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. In the panel in the bottom left corner, set Location X to 3 m.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -7105,7 +7105,7 @@
             "active": "top"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. In the panel in the bottom left corner, set Location X to 3 m.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location X to 3 m in its panel.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -7144,11 +7144,11 @@
         "fix": "In Blender, click File, then Open Recent. The list shows the files you saved or opened last. Click your file. The title bar then shows the folder it is in. Next time, read the line at the top of the Blender File View window before you save."
       },
       {
-        "problem": "The file was saved as untitled.blend and not with your name.",
-        "fix": "The name you typed was not taken over. That happens when you press Esc in the name field, or when you don't press Enter. Press Shift + Ctrl + S. Click the name field, press Ctrl + A, type the name and press Enter. Check that the field shows your name. Then click Save As. You can delete untitled.blend later in the file manager of your computer."
+        "problem": "The file was saved as Untitled.blend and not with your name.",
+        "fix": "The name you typed was not taken over. That happens when you press Esc in the name field, or when you don't press Enter. Press Shift + Ctrl + S. Click the name field, press Ctrl + A, type the name and press Enter. Check that the field shows your name. Then click Save As. You can delete Untitled.blend later in the file manager of your computer."
       },
       {
-        "problem": "The name field in the Blender File View window turns red.",
+        "problem": "The name field in the Blender File View window turns red, and the button says Overwrite.",
         "fix": "The folder already has a file with that name. If you save now, the new file takes the place of the old one. If you want to keep the old file, type another name, for example with a number at the end."
       },
       {
@@ -7203,7 +7203,7 @@
           "Barrel",
           "Cylinder"
         ],
-        "hint": "Open the first version: click File, then Open Recent, then stack.blend. If a barrel is in it, also one that is still named Cylinder, click the barrel and press Delete. If the cube has another name than Crate, click the cube, press F2, type Crate and press Enter. Press Ctrl + S. Then click File, then Open Recent, and open your second version again. Press Check my work."
+        "hint": "Open the first version: click File, then Open Recent, then stack.blend. If a barrel is in it, also one that is still named Cylinder, click the barrel and press Delete. If the cube has another name than Crate, click the cube, press F2, type Crate and press Enter. Press Ctrl + S. Then click File, then Open Recent, and open your second version again. If the sidebar is closed, press N and click the Blearn tab. Press Check my work."
       },
       {
         "rule": "object_exists",
@@ -7217,7 +7217,7 @@
         "label": "An object named Barrel exists",
         "name": "Barrel",
         "mesh": true,
-        "hint": "If there is no cylinder yet, press Shift + A, go to Mesh and click Cylinder, and set Location Z to 2 m in the panel in the bottom left corner. Then press F2 with the mouse over the 3D viewport, type Barrel with a capital B and press Enter. Press Ctrl + S and Check my work again."
+        "hint": "If there is no cylinder yet, press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location Z to 2 m in its panel. Then press F2 with the mouse over the 3D viewport, type Barrel with a capital B and press Enter. Press Ctrl + S and Check my work again."
       },
       {
         "rule": "stands_free",
@@ -7234,7 +7234,7 @@
     "hints": [
       "You need two files in one folder. The first holds the scene before the barrel, the second holds the scene with it. So the order matters: save, then change the scene, then save under a new name. Think about which of the three ways of saving makes a new file and which one writes into the old file.",
       "Name the cube and save with Ctrl + S as stack.blend before you add anything. Then add the cylinder and name it. Don't press Ctrl + S now, because that would put the barrel into stack.blend. Use File > Save Incremental. It leaves stack.blend alone and makes stack1.blend. Check right after that.",
-      "File > New > General. Click the cube, press F2, type Crate, press Enter. Press Ctrl + S, click a folder, type stack.blend as the name, press Enter and click Save Blender File. Press Shift + A, choose Mesh, then Cylinder, and set Location Z to 2 m. Press F2, type Barrel, press Enter. Click File, then Save Incremental. Press N, click the Blearn tab and press Check my work."
+      "File > New > General. Click the cube, press F2, type Crate, press Enter. Press Ctrl + S, click a folder, type stack.blend as the name, press Enter and click Save Blender File. Press Shift + A, choose Mesh, then Cylinder. Click the name Add Cylinder in the bottom left corner, and set Location Z to 2 m in its panel. Press F2, type Barrel, press Enter. Click File, then Save Incremental. Press N, click the Blearn tab and press Check my work."
     ],
     "cards": [
       {
@@ -7849,7 +7849,7 @@
             "active": "big"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cube. In the Add Cube panel in the bottom left corner, set Size to 1 m, Location X to 1.25 m and Location Z to 0.5 m.",
+            "text": "Press Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner. In its panel, set Size to 1 m, Location X to 1.25 m and Location Z to 0.5 m.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -8168,7 +8168,7 @@
             "active": "small"
           },
           {
-            "text": "Press Shift + A, go to Mesh and click Cylinder. In the Add Cylinder panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
+            "text": "Press Shift + A, go to Mesh and click Cylinder. Click the name Add Cylinder in the bottom left corner. In its panel, set Vertices to 12, Radius to 0.4 m and Depth to 1 m. The barrel is inside the Big Crate, so you don't see it yet.",
             "keys": [
               "Shift + A",
               "Mesh",
@@ -8613,7 +8613,7 @@
           1.5,
           1.5
         ],
-        "hint": "Click the Big Crate and open the Item tab in the sidebar. Type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1.5 m in the panel in the bottom left corner, and name the cube Big Crate with F2. The lines below then tell you where it belongs."
+        "hint": "Click the Big Crate and open the Item tab in the sidebar. Type 1.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 1.5 m, and name the cube Big Crate with F2. The lines below then tell you where it belongs."
       },
       {
         "rule": "box_shape",
@@ -8624,7 +8624,7 @@
           1,
           1
         ],
-        "hint": "Click the Crate and open the Item tab in the sidebar. Type 1 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 1 m in the panel in the bottom left corner, and name the cube Crate with F2. The lines below then tell you where it belongs."
+        "hint": "Click the Crate and open the Item tab in the sidebar. Type 1 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 1 m, and name the cube Crate with F2. The lines below then tell you where it belongs."
       },
       {
         "rule": "box_shape",
@@ -8635,7 +8635,7 @@
           0.5,
           0.5
         ],
-        "hint": "Click the Small Crate and open the Item tab in the sidebar. Type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Set Size to 0.5 m in the panel in the bottom left corner, and name the cube Small Crate with F2. The lines below then tell you where it belongs."
+        "hint": "Click the Small Crate and open the Item tab in the sidebar. Type 0.5 for X, for Y and for Z under Dimensions. Move the mouse over the 3D viewport, press Ctrl + A and choose Scale. If the line above says that it is not a plain box, make it again. Press Delete, then Shift + A, go to Mesh and click Cube. Click the name Add Cube in the bottom left corner, set Size to 0.5 m, and name the cube Small Crate with F2. The lines below then tell you where it belongs."
       },
       {
         "rule": "each",
@@ -8649,7 +8649,7 @@
         "sides": 12,
         "radius": 0.4,
         "depth": 1,
-        "hint": "The safe way is to make the barrel again. Click the barrel that the line above names and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, set Vertices to 12, Radius to 0.4 m and Depth to 1 m in the panel in the bottom left corner. Then press F2 over the 3D viewport and give it the same name. The lines below tell you where it belongs."
+        "hint": "The safe way is to make the barrel again. Click the barrel that the line above names and press Delete. Press Shift + A, go to Mesh and click Cylinder. Before you do anything else, click the name Add Cylinder in the bottom left corner. Set Vertices to 12, Radius to 0.4 m and Depth to 1 m in its panel. Then press F2 over the 3D viewport and give it the same name. The lines below tell you where it belongs."
       },
       {
         "rule": "each",
