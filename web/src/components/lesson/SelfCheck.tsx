@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { SelfQuestion } from "@/lib/lessons";
 import { unbroken } from "@/lib/unbroken";
 import { Section } from "../LessonParts";
@@ -12,7 +12,9 @@ export type Answer = "yes" | "no";
 export const pictureIn = (files: Iterable<File>): File | undefined => [...files].find(({ type }) => type.startsWith("image/"));
 
 /** One question. The advice shows after a No. */
-export function Question({ number, question, answer, onAnswer }: { number: number; question: SelfQuestion; answer?: Answer; onAnswer(answer: Answer): void }) {
+export function Question({ question, answer, onAnswer }: { question: SelfQuestion; answer?: Answer; onAnswer(answer: Answer): void }) {
+  // Next keeps the lesson before this one in the document. With the same name, an answer here would clear one there.
+  const name = useId();
   return (
     <fieldset className="mt-3 rounded-md bg-card p-4">
       <legend className="sr-only">{question.ask}</legend>
@@ -25,7 +27,7 @@ export function Question({ number, question, answer, onAnswer }: { number: numbe
             key={value}
             className="btn btn-ghost min-h-11 min-w-20 cursor-pointer px-5 has-checked:outline-2 has-checked:outline-fg has-focus-visible:outline-2 has-focus-visible:outline-accent-text"
           >
-            <input type="radio" name={`self-check-${number}`} value={value} checked={answer === value} onChange={() => onAnswer(value)} className="sr-only" />
+            <input type="radio" name={name} value={value} checked={answer === value} onChange={() => onAnswer(value)} className="sr-only" />
             {value === "yes" ? "Yes" : "No"}
           </label>
         ))}
@@ -86,7 +88,7 @@ export default function SelfCheck({ questions }: { questions: SelfQuestion[] }) 
       />
       <p className="mt-6 leading-relaxed text-muted">Now look at both, and answer honestly.</p>
       {questions.map((question, i) => (
-        <Question key={question.ask} number={i + 1} question={question} answer={answers[i]} onAnswer={(answer) => setAnswers((known) => ({ ...known, [i]: answer }))} />
+        <Question key={question.ask} question={question} answer={answers[i]} onAnswer={(answer) => setAnswers((known) => ({ ...known, [i]: answer }))} />
       ))}
       <div aria-live="polite">
         {allYes && (

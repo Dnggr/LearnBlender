@@ -220,7 +220,7 @@ describe("a lesson without a part of the content", () => {
 });
 
 describe("a question of the self-check", () => {
-  const html = (answer?: "yes" | "no") => renderToStaticMarkup(<Question number={2} question={{ ask: "Is the nose long?", fix: "Pull it once more." }} answer={answer} onAnswer={() => {}} />);
+  const html = (answer?: "yes" | "no") => renderToStaticMarkup(<Question question={{ ask: "Is the nose long?", fix: "Pull it once more." }} answer={answer} onAnswer={() => {}} />);
 
   it("gives its advice only after a No", () => {
     expect(html()).not.toContain("Pull it once more.");

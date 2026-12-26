@@ -72,14 +72,15 @@ interface ViewportProps {
 const DOT_SIZE = 44;
 /** How far from a pick point a click on the model still counts, in metres. */
 const PICK_DISTANCE = 0.5;
-/** How often the viewer starts again after the browser takes its WebGL context away. */
+/** How often the viewer starts again by itself after the browser takes its WebGL context away. */
 const MAX_RESTARTS = 3;
 
-type Problem = "download" | "damaged" | "unsupported";
+type Problem = "download" | "damaged" | "unsupported" | "lost";
 const PROBLEM_TEXT: Record<Problem, string> = {
   download: "The 3D model could not be downloaded.",
   damaged: "The 3D model could not be shown.",
-  unsupported: "This device can't show the 3D model.",
+  unsupported: "Your browser can't show the 3D models. You can follow the steps without them. To see them, search the settings of your browser for \"acceleration\", switch it on, and start the browser again.",
+  lost: "The graphics card stopped drawing the 3D model.",
 };
 
 /** The button on a part. */
@@ -121,8 +122,10 @@ export default function Viewport({
   const dots = useRef(new Map<string, HTMLButtonElement>());
   const latest = useRef({ hotspots, onSelect, onTap, ready: false });
   const placed = useRef(atRest);
-  /** goes up when the browser takes the WebGL context away, to build a new scene */
+  /** goes up to build a new scene, when the browser took the WebGL context away */
   const [attempt, setAttempt] = useState(0);
+  /** how often that happened since the page came, or since the learner asked to try again */
+  const [losses, setLosses] = useState(0);
   const [noWebGL, setNoWebGL] = useState(false);
   /** goes up when the learner asks to load the model again */
   const [retry, setRetry] = useState(0);
@@ -134,7 +137,8 @@ export default function Viewport({
   const current = loaded?.url === buildUrl ? loaded : null;
   const asked = { frame, ghost, timeline: playback?.timeline, highlight };
   const build = current?.build && canShow(current.build, asked) ? current.build : null;
-  const problem = noWebGL || attempt > MAX_RESTARTS ? "unsupported" : (current?.problem ?? (current && !build ? "damaged" : undefined));
+  const gaveUp = losses > MAX_RESTARTS;
+  const problem = noWebGL ? "unsupported" : gaveUp ? "lost" : (current?.problem ?? (current && !build ? "damaged" : undefined));
   const status = problem ? "failed" : build ? "ready" : "loading";
 
   const player = playback?.player;
@@ -178,7 +182,7 @@ export default function Viewport({
   });
 
   useEffect(() => {
-    if (attempt > MAX_RESTARTS) return; // a device that keeps losing its context would loop for ever
+    if (gaveUp) return; // a device that keeps losing its context would loop for ever
     try {
       stage.current = createStage(hostRef.current!, {
         onPick: (point) => {
@@ -192,6 +196,7 @@ export default function Viewport({
         onTurned: setTurned,
         onContextLost: () => {
           setAttempt((n) => n + 1);
+          setLosses((n) => n + 1);
           setTurned(false); // the new scene starts from the view
         },
       });
@@ -204,7 +209,7 @@ export default function Viewport({
       stage.current?.dispose();
       stage.current = null;
     };
-  }, [attempt]);
+  }, [attempt, gaveUp]);
 
   useEffect(() => {
     const request = new AbortController();
@@ -364,11 +369,15 @@ export default function Viewport({
         )}
         {problem && (
           <div role="status" className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-sm text-fg">
-            <p>{PROBLEM_TEXT[problem]}</p>
-            {problem === "download" && (
+            <p className="max-w-[28rem] leading-relaxed">{PROBLEM_TEXT[problem]}</p>
+            {(problem === "download" || problem === "lost") && (
               <button
                 type="button"
                 onClick={() => {
+                  if (problem === "lost") {
+                    setLosses(0);
+                    return setAttempt(attempt + 1);
+                  }
                   setLoaded(null);
                   setRetry(retry + 1);
                 }}

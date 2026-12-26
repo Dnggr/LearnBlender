@@ -14,11 +14,15 @@ export default function HexColor({ code }: { code: string }) {
   const copy = () => navigator.clipboard?.writeText(code).then(() => setCopied(true), () => {});
   return (
     <span className="whitespace-nowrap">
-      <button type="button" onClick={copy} title="Copy this color code" aria-label={`Copy the color code ${code}`} className="cursor-pointer rounded-sm font-semibold underline decoration-dotted underline-offset-4 hover:decoration-solid">
+      <button type="button" onClick={copy} title="Copy this color code" aria-label={`Copy the color code ${code}`} className="group cursor-pointer rounded-sm font-semibold">
         <span aria-hidden className="mr-1.5 inline-block size-3.5 rounded-sm border border-field align-[-0.1em]" style={{ background: `#${code}` }} />
-        {code}
+        {/* The word takes the place of the code for a moment, so no line of the text moves. */}
+        <span className="inline-grid justify-items-center underline decoration-dotted underline-offset-4 group-hover:decoration-solid">
+          <span className={`[grid-area:1/1] ${copied ? "invisible" : ""}`}>{code}</span>
+          {copied && <span aria-hidden className="[grid-area:1/1]">Copied</span>}
+        </span>
       </button>
-      <span role="status" className="text-base text-muted">{copied ? " Copied" : ""}</span>
+      <span role="status" className="sr-only">{copied ? "Copied" : ""}</span>
     </span>
   );
 }
