@@ -132,7 +132,7 @@
     },
     {
       "id": "s10",
-      "text": "Keep the mouse over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the new node to empty space on the left and click. Do not connect it to anything yet.",
+      "text": "Keep the mouse over the Shader Editor. Press Shift + A and choose Texture > Image Texture. Move the new node to empty space on the left and click. Leave room for one more node between it and Principled BSDF. Do not connect it to anything yet.",
       "key": "Shift + A",
       "menu": "Add > Texture > Image Texture",
       "model": "iron",
@@ -518,7 +518,7 @@
     },
     {
       "id": "s26",
-      "text": "Move the mouse over the Shader Editor. Press Shift + A and choose Displacement > Normal Map. Click to put the new node between the picture and Principled BSDF. This node turns the colors of the picture into directions.",
+      "text": "Move the mouse over the Shader Editor. Press Shift + A and choose Displacement > Normal Map. Click to put the new node between the picture and Principled BSDF. No node may cover the dots of another one. This node turns the colors of the picture into directions.",
       "key": "Shift + A",
       "menu": "Add > Displacement > Normal Map",
       "model": "plain",
@@ -594,7 +594,7 @@
     },
     {
       "id": "s30",
-      "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
+      "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture and the UV map. Press Home there to see all of it. Another picture there? Click the picture icon above it and choose Door normal. The right half is in Solid view, so the door is plain.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "plain_gray",
       "mode": "edit",
