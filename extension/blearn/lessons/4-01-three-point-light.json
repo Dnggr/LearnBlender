@@ -344,7 +344,7 @@
     },
     {
       "id": "s20",
-      "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window.",
+      "text": "Make a real render of what the camera sees. It opens in a window of its own. You see only a part of the picture? Move the mouse over it and press Home. Press Esc to close that window.",
       "key": "F12",
       "menu": "Render > Render Image",
       "model": "lit",

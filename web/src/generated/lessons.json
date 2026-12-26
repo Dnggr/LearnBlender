@@ -40960,7 +40960,7 @@
       },
       {
         "id": "s20",
-        "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window.",
+        "text": "Make a real render of what the camera sees. It opens in a window of its own. You see only a part of the picture? Move the mouse over it and press Home. Press Esc to close that window.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "lit",
@@ -41815,7 +41815,7 @@
       },
       {
         "id": "s14",
-        "text": "Render the picture and look at it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
+        "text": "Render the picture. Move the mouse over it and press Home to see it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "portrait",
@@ -42429,7 +42429,7 @@
       },
       {
         "id": "s10",
-        "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nNow the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
+        "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nLook closely: the iron right behind the embers has a faint red glow now. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
         "menu": "Render tab > Raytracing",
         "model": "start",
         "mode": "object",
@@ -42959,7 +42959,7 @@
       },
       {
         "id": "s5b",
-        "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
+        "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. All the rest is still black. That is right. Stuck? Lesson 4-03.",
         "key": "Numpad 0, Z",
         "menu": "View > Cameras > Active Camera",
         "model": "camera",
@@ -43209,7 +43209,7 @@
       },
       {
         "id": "s10",
-        "text": "A new trick for the end. In the Render tab, open Color Management. Choose Medium High Contrast beside Look. Dark parts get darker, and the colors get stronger. It works on the finished picture, so you don't wait for it.",
+        "text": "A new trick for the end. In the Render tab, scroll to the bottom and open Color Management. Scroll again to see its rows. Choose Medium High Contrast beside Look. Dark parts get darker, and the colors get stronger. It works on the finished picture, so you don't wait for it.",
         "menu": "Render tab > Color Management > Look",
         "model": "lit",
         "mode": "object",
@@ -43324,7 +43324,7 @@
       },
       {
         "id": "s12b",
-        "text": "Press F12 and wait for the render. In its window, press Shift + Alt + S. Go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
+        "text": "Press F12 and wait for the render. Press Home to see all of it. In its window, press Shift + Alt + S. Go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
         "key": "F12, Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "lit",
@@ -43675,7 +43675,7 @@
         "on": "Brazier",
         "at_least": 0.03,
         "at_most": 0.6,
-        "hint": "Click Fill in the Outliner and set Power in the Data tab. If both lamps are as far away, a quarter of the Power of the key is good."
+        "hint": "First turn both lamps to the brazier. Then click Fill in the Outliner and set Power in the Data tab. If both lamps are as far away, a quarter of the Power of the key is good."
       },
       {
         "rule": "light_exists",

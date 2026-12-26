@@ -208,7 +208,7 @@
     },
     {
       "id": "s10",
-      "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nNow the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
+      "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nLook closely: the iron right behind the embers has a faint red glow now. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
       "menu": "Render tab > Raytracing",
       "model": "start",
       "mode": "object",

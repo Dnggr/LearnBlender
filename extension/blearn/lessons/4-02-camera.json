@@ -252,7 +252,7 @@
     },
     {
       "id": "s14",
-      "text": "Render the picture and look at it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
+      "text": "Render the picture. Move the mouse over it and press Home to see it as a whole. Is the model the first thing you see? Is there air on all sides? Press Esc to close the window.",
       "key": "F12",
       "menu": "Render > Render Image",
       "model": "portrait",
