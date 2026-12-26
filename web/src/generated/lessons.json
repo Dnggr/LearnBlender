@@ -5,7 +5,7 @@
     "order": 1,
     "title": "Look around: the 3D viewport",
     "manual": "https://docs.blender.org/manual/en/5.2/editors/3dview/navigate/index.html",
-    "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. A prop for a game is seen from every side, and you can only fix the side that you have looked at.",
+    "why": "A model has many sides, and your screen shows only one of them at a time. So in Blender you turn the view, slide it and go closer all the time, to see what you are doing. In a game, a prop such as a crate or a barrel is seen from every side, and you can only fix the side that you have looked at.",
     "goal": {
       "model": "yard",
       "caption": "A small house with four boxes round it. Its front, its right side and its top look different, so you can always tell from where you are looking."
@@ -8793,12 +8793,12 @@
     ],
     "cards": [
       {
-        "q": "Add a new object",
-        "a": "Shift + A, with the mouse over the 3D viewport"
+        "q": "Why does half of a new cube stand under the grid?",
+        "a": "A new object has its middle at the height 0. Lift it by half its height"
       },
       {
-        "q": "Move, rotate and scale: which keys?",
-        "a": "G, R and S"
+        "q": "What do you set on each object of a stack, and in which order?",
+        "a": "Its size, its place, its scale, then its name"
       },
       {
         "q": "Make an object three quarters of its size",
@@ -8821,12 +8821,12 @@
         "a": "F2, with the mouse over the 3D viewport"
       },
       {
-        "q": "Move the selected objects to a collection",
-        "a": "M, with the mouse over the 3D viewport"
+        "q": "Two barrels with a radius of 0.4 m touch. How far apart are their middles?",
+        "a": "0.8 m, twice the radius"
       },
       {
-        "q": "Save the file",
-        "a": "Ctrl + S"
+        "q": "You applied Location by mistake, and it says 0 three times. What makes it right again?",
+        "a": "Object > Set Origin > Origin to Geometry"
       },
       {
         "q": "A cube of 1.5 m stands on the grid. What is its Location at Z?",
@@ -8837,8 +8837,8 @@
         "a": "1.25 m: 0.75 m and 0.5 m, half of each"
       },
       {
-        "q": "Where do you read the exact place, turn, scale and size of an object?",
-        "a": "In the Item tab of the sidebar, which N opens"
+        "q": "A crate of 0.5 m stands on a crate of 1 m. What is its Location at Z?",
+        "a": "1.25 m: the height of the crate below, 1 m, and half its own height, 0.25 m"
       }
     ]
   },
