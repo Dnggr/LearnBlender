@@ -203,26 +203,29 @@ def prove_timeline(lesson):
     scene.frame_end = END
     step.at("s1")
     facts.click(lid)
+    step.at("s2")
     animating.pick(49)
     animating.slide(-36)
-    step.at("s2")
-    turn(13, -20)
     step.at("s3")
-    turn(19, 20)
+    turn(13, -20)
     step.at("s4")
-    animating.copy_diamond(19, 42)
+    turn(19, 20)
     step.at("s5")
-    animating.copy_diamond(1, 68)
+    animating.copy_diamond(19, 42)
     step.at("s6")
+    animating.copy_diamond(1, 68)
+    step.at("s7")
     scene.frame_set(1)
     with animating.over_timeline():
         bpy.ops.action.select_all(action="SELECT")
+    step.at("s8")
+    with animating.over_timeline():
         bpy.ops.transform.transform(mode="TIME_SCALE", value=(0.5, 0, 0, 0))
-    step.at("s7")
+    step.at("s9")
     # Without a window there is no Ctrl + Z, so the other way round.
     with animating.over_timeline():
         bpy.ops.transform.transform(mode="TIME_SCALE", value=(2, 0, 0, 0))
-    step.at("s8")
+    step.at("s10")
     return step.done()
 
 
