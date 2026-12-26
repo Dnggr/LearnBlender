@@ -6,7 +6,7 @@ const SPACE = "\u00a0";
  */
 export const unbroken = (text: string) =>
   text
-    .replace(/\b(\d)-(\d\d)\b/g, "$1\u2011$2")
+    .replace(/\b(\d\d?)-(\d\d)\b/g, "$1\u2011$2")
     .replace(/(?<=\S) \+ (?=\S)/g, `${SPACE}+${SPACE}`)
     .replace(/\b[A-Z], (?:[XYZ], )?-?\d[\d.]*/g, (keys) => keys.replaceAll(" ", SPACE))
     .replace(/(\d) (?=(?:m|cm|mm|W|K|px)\b)/g, `$1${SPACE}`);
