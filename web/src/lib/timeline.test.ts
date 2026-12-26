@@ -245,8 +245,8 @@ describe("stepChange", () => {
 
   it("is null for a step that only changes the view when the camera is in a third one, which it would leave with a cut", () => {
     const yard = getLesson("1-01-look-around")!;
-    // Back to a step from another view than the one before it. Step 18 is in the view of step 16, so 17 plays from there.
-    for (const [to, from] of [["s15", "s16"], ["s16", "s17"], ["s18", "s19"]]) {
+    // Back to a step from another view than the one before it. Step 20 is in the view of step 18, so 19 plays from there.
+    for (const [to, from] of [["s17", "s18"], ["s18", "s19"], ["s20", "s21"]]) {
       expect(stepChange(yard, to, frameForStep(yard, from)), `${from} to ${to}`).toBeNull();
       const before = yard.steps[yard.steps.findIndex(({ id }) => id === to) - 1].id;
       expect(stepChange(yard, to, frameForStep(yard, before)), `Next to ${to}`).not.toBeNull();
@@ -281,8 +281,8 @@ describe("restFrame", () => {
   it("is what the part's animation ends with, so the picture does not go back to the step under the part's text", () => {
     const crates = getLesson("1-02-move-rotate-scale")!;
     const small = buildTimeline(crates, crates.hotspots.find((h) => h.id === "small")!)!;
-    // Step 17 has the red crate selected, and the part is about the yellow one.
-    const step = frameForStep(crates, "s17");
+    // Step 19 has the red crate selected, and the part is about the yellow one.
+    const step = frameForStep(crates, "s19");
     expect(step).toMatchObject({ model: "dragged", select: ["red"], active: "red" });
     expect(restFrame(small, step)).toMatchObject({ model: "small", mode: "object", select: ["yellow"], active: "yellow" });
     expect(restFrame(leg, frameForStep(lesson, "s10"))).toBe(leg.actions[4].to);

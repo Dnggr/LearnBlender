@@ -1,4 +1,4 @@
-"""Builds the house and the boxes of lesson 1-01, proves what the lesson says about looking around and exports its shape.
+"""Builds the house and the boxes of lesson 1-01, proves what the lesson says about looking around and exports its shapes.
 
 This lesson changes the view and the selection, and nothing in the scene. Blender has a 3D viewport
 also without a window, and its view operators run there. So every view in this script is made by the
@@ -45,9 +45,10 @@ COLORS = {
     "Wood": (0.48, 0.30, 0.13, 1.0),
     "Cross": (0.95, 0.95, 0.95, 1.0),
 }
-LAST_STEP = 23
+LAST_STEP = 26
+LOAD_STEP = 11  # until then the scene has the grey cube of a new file, and from the step before nothing
 # The steps after which Blender looks straight at a side, and the view the picture has there.
-SIDE_STEPS = {15: "front", 16: "right", 17: "top", 18: "right"}
+SIDE_STEPS = {17: "front", 18: "right", 19: "top", 20: "right"}
 
 
 def expect(what, found, wanted):
@@ -237,32 +238,35 @@ def load_starter(path):
 def follow(last, starter):
     """The lesson's steps 1 to `last`, in the file that Blender starts with."""
     bpy.ops.wm.read_factory_settings()
-    if last >= 8:
+    if last >= LOAD_STEP - 1:
         expect("the cube is selected before Delete", [obj.name for obj in bpy.context.selected_objects], ["Cube"])
         bpy.ops.object.delete(use_global=False, confirm=False)
-    if last >= 9:
+        expect("mesh objects after Delete", [obj.name for obj in bpy.context.scene.objects if obj.type == "MESH"], [])
+    if last >= LOAD_STEP:
         load_starter(starter)
-    if last >= 10:
+    if last >= 12:
         frame_selected()
-    # Steps 11 to 14 orbit, zoom and pan by hand, which leaves the view at an angle.
-    if last >= 11:
+    # Steps 13 to 16 orbit, zoom and pan by hand, which leaves the view at an angle.
+    if last >= 13:
         orbit(35)
     for step, side in SIDE_STEPS.items():
-        # The click on the red ball of the gizmo in step 18 is the same operator as Numpad 3.
+        # The click on the red ball of the gizmo in step 20 is the same operator as Numpad 3.
         if last >= step:
             viewpoint(side)
-    if last >= 19:
+    if last >= 21:
         # A drag can only be made in a window. Numpad 4 turns the view the same way, but only the drag
         # goes back to perspective, which the setting Auto Perspective does.
         orbit()
         view().view_perspective = "PERSP"
-    if last >= 20:
-        click(BOX_A)
-    if last >= 21:
-        frame_selected()
     if last >= 22:
-        frame_all()
+        click(BOX_A)
     if last >= 23:
+        frame_selected()
+    if last >= 24:
+        orbit(60)
+    if last >= 25:
+        frame_all()
+    if last >= 26:
         click()
 
 
@@ -319,27 +323,53 @@ def merged(name="Yard"):
     return mesh, groups
 
 
+def add_cube():
+    """The grey cube of a new file, for the steps before the house is there."""
+    bpy.ops.mesh.primitive_cube_add(size=2)
+    return bpy.context.object
+
+
 def build_shape():
+    """The mesh of the site with its shapes: the `cube`, `empty` when it is deleted, and the `yard`. What is not there is folded to a point."""
     # The picture on the site has no cross: finding it in Blender is the exercise.
     build_yard(cross=False)
-    mesh, groups = merged()
-    return mesh, {"yard": [tuple(vert.co) for vert in mesh.vertices]}, groups
+    feet = {group: tuple(get(who).location) for group, who in GROUPS.items()}
+    yard, groups = merged()
+    points = [tuple(vert.co) for vert in yard.vertices]
+    faces = [tuple(face.vertices) for face in yard.polygons]
+    owner = {vertex: group for group, numbers in groups.items() for number in numbers for vertex in faces[number]}
+    cube = add_cube().data
+    corners = [tuple(vert.co) for vert in cube.vertices]
+    groups["cube"] = list(range(len(faces), len(faces) + len(cube.polygons)))
+    faces += [tuple(len(points) + vertex for vertex in face.vertices) for face in cube.polygons]
+    mesh = bpy.data.meshes.new("Parts")
+    mesh.from_pydata([*points, *corners], [], faces)
+    shapes = {
+        "yard": [*points, *[(0, 0, 0)] * len(corners)],
+        "cube": [*(feet[owner[vertex]] for vertex in range(len(points))), *corners],
+        "empty": [*(feet[owner[vertex]] for vertex in range(len(points))), *[(0, 0, 0)] * len(corners)],
+    }
+    return mesh, shapes, groups
 
 
 def export_shapes(path):
-    """Write build.json and prove that its shape is what Blender builds. Returns summary lines."""
-    common.export_build(path, *build_shape(), objects=list(GROUPS))
+    """Write build.json and prove that its shapes are what Blender builds. Returns summary lines."""
+    common.export_build(path, *build_shape(), objects=[*GROUPS, "cube"])
     written = path.read_bytes()
     with tempfile.TemporaryDirectory() as folder:
         again = Path(folder) / path.name
-        common.export_build(again, *build_shape(), objects=list(GROUPS))
+        common.export_build(again, *build_shape(), objects=[*GROUPS, "cube"])
         if again.read_bytes() != written:
             common.fail(f"{path.name} differs between two exports of the same model")
     if len(written) > MAX_BUILD_BYTES:
         common.fail(f"{path.name} is {len(written)} bytes, the limit is {MAX_BUILD_BYTES}")
     build = json.loads(written)
+    bpy.ops.wm.read_factory_settings()
+    proofs = [f"shape cube equals the cube of a new file: {common.assert_shape_matches(build, 'cube', get('Cube').data)} faces"]
+    # That Delete leaves no mesh object is proven in `follow`.
+    proofs.append(f"shape empty has nothing, as after Delete: {common.assert_shape_matches(build, 'empty', bpy.data.meshes.new('Nothing'))} faces")
     build_yard(cross=False)
-    proofs = [f"shape yard equals Blender's: {common.assert_shape_matches(build, 'yard', merged()[0])} faces"]
+    proofs.append(f"shape yard equals Blender's: {common.assert_shape_matches(build, 'yard', merged()[0])} faces")
     flat = build["shapes"]["yard"]
     for group, who in GROUPS.items():
         drawn = {tuple(flat[vertex * 3 : vertex * 3 + 3]) for face in build["groups"][group] for vertex in build["faces"][face]}
@@ -521,7 +551,7 @@ def facing(obj, paint):
 def prove_views(lesson, starter):
     """What each view of the steps shows of the house, with Blender's own view operators. Returns summary lines."""
     proofs = []
-    follow(9, starter)
+    follow(LOAD_STEP, starter)
     names = sorted(obj.name for obj in bpy.context.selected_objects)
     proofs.append(expect("selected after Load starter file", names, sorted(GROUPS.values())))
     proofs.append(expect("  and the active one, with the lighter line", bpy.context.view_layer.objects.active.name, BOX_A))
@@ -558,6 +588,9 @@ def prove_views(lesson, starter):
     frame_selected()
     box = get(BOX_A)
     proofs.append(expect("Frame Selected on the box in front of the door turns the view round its middle", rounded(view().view_location), rounded(box.matrix_world @ Vector((0, 0, BOX_SIZE / 2)))))
+    middle = rounded(view().view_location)
+    orbit(60)
+    proofs.append(expect("  and an orbit after that keeps this middle", rounded(view().view_location) == middle, True))
     near = view().view_distance
     frame_all()
     everything = rules._span([obj.matrix_world.translation for obj in bpy.context.scene.objects if obj.type in {"CAMERA", "LIGHT"}] + [corner for name in GROUPS.values() for corner in rules._world_corners(get(name))])
@@ -583,7 +616,7 @@ def prove_views(lesson, starter):
     # In each step that names a side, the picture looks from the side that Blender looks from.
     for number, step in enumerate(lesson["steps"], 1):
         follow(number, starter)
-        if number >= 9:
+        if number >= LOAD_STEP:
             shown = rules.side_seen(view().view_rotation)
             if shown != step.get("view"):
                 common.fail(f"step {number} has the view {step.get('view')}, and Blender looks from {shown}")
@@ -620,10 +653,10 @@ def seen_boxes():
 def prove_sight(lesson, starter):
     """Which boxes the learner sees where a text says so. Returns summary lines."""
     proofs = []
-    follow(9, starter)
+    follow(LOAD_STEP, starter)
     proofs.append(expect("boxes to see in the first view, one is behind the house", sorted(seen_boxes()), [BOX_A, BOX_B, BOX_D]))
-    follow(19, starter)
-    proofs.append(expect("the box on the left when step 20 says to click it", seen_boxes()[0], BOX_A))
+    follow(21, starter)
+    proofs.append(expect("the box on the left when step 22 says to click it", seen_boxes()[0], BOX_A))
     follow(LAST_STEP, starter)
     viewpoint("back")
     # In front of the house: nearer to the eye, and between its walls.
@@ -655,7 +688,7 @@ def prove_starter(lesson, starter):
     added = [get(name) for name in GROUPS.values()]
     proofs.append(expect("with the cube still there, Load starter file warns about", ui._overlapping_meshes(bpy.context, added), ["Cube"]))
 
-    follow(10, starter)
+    follow(12, starter)
     box = get(MARKED)
     slot = [made.name for made in box.data.materials].index("Cross")
     front = max((box.matrix_world @ box.data.vertices[vertex].co).y for face in box.data.polygons if face.material_index == slot for vertex in face.vertices)
@@ -688,8 +721,9 @@ def prove_selection(lesson, starter):
     """Every step and action outlines the objects that are selected in Blender then. Returns summary lines."""
     for number, step in enumerate(lesson["steps"], 1):
         follow(number, starter)
-        # Before step 9 the picture shows what is not in Blender yet, without a line.
-        common.assert_objects_selected(step, GROUPS, f"step {number}")
+        common.assert_objects_selected(step, {**GROUPS, "cube": "Cube"}, f"step {number}")
+        there = [obj.name for obj in bpy.context.scene.objects if obj.type == "MESH"]
+        expect(f"the shape of step {number}", step["model"], "cube" if there == ["Cube"] else "yard" if there else "empty")
     actions = 0
     for hotspot in lesson["hotspots"]:
         shown = {}
@@ -847,16 +881,17 @@ def time_checks(lesson, starter):
 
 
 def check_hotspots(lesson):
-    """Returns how many hotspots the shape of the steps has."""
+    """Returns how many hotspots each shape of the steps has."""
     named = common.lesson_models(lesson)
     named |= {action["model"] for part in lesson["hotspots"] for action in part.get("make", []) if "model" in action}
-    if named != {"yard"}:
-        common.fail(f"the lesson names the shapes {sorted(named)}, and only yard is built")
+    if named != {"cube", "empty", "yard"}:
+        common.fail(f"the lesson names the shapes {sorted(named)}, and cube, empty and yard are built")
     build_yard(cross=False)
     obj = bpy.data.objects.new("Yard", merged()[0])
     bpy.context.scene.collection.objects.link(obj)
-    bpy.context.view_layer.update()
-    return {"yard": common.assert_hotspots_on_surface(lesson, "yard", obj, max_distance=0.001)}
+    counts = {"yard": common.assert_hotspots_on_surface(lesson, "yard", obj, max_distance=0.001)}
+    counts["cube"] = common.assert_hotspots_on_surface(lesson, "cube", add_cube(), max_distance=0.001)
+    return counts
 
 
 def main():

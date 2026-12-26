@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The grey cube in the middle is your first crate. Right now this scene is only in the memory of the computer. If Blender closes, the scene is gone.",
+      "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The grey cube in the middle is your first crate. This scene is only in the memory of the computer. If Blender closes, the scene is gone.",
       "menu": "File > New > General",
       "model": "one",
       "mode": "object",
@@ -21,7 +21,7 @@
     },
     {
       "id": "s2",
-      "text": "Look at the title bar. That is the line at the very top of the Blender window. It starts with (Unsaved). This means that the scene is not in a file yet.",
+      "text": "Look at the title bar, the line at the very top of the Blender window. It starts with (Unsaved). This means that the scene is not in a file yet.",
       "model": "one",
       "mode": "object",
       "select": ["crate"],
@@ -29,7 +29,7 @@
     },
     {
       "id": "s3",
-      "text": "Move the mouse over the 3D viewport and press Ctrl + S. That is the key for saving. The first time, the scene has no file yet. So Blender opens a window named Blender File View. In it you choose a folder and a name.",
+      "text": "Move the mouse over the 3D viewport and press Ctrl + S, the key for saving. The scene has no file yet, so a window named Blender File View opens. In it you choose a folder and a name.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "one",
@@ -39,7 +39,7 @@
     },
     {
       "id": "s4",
-      "text": "On the left of this window is a list of places on your computer. Click a place that you will find again, for example Documents. The middle of the window shows what is in that folder. The line at the top shows where the folder is. Read that line once, so that you know where your file will be.",
+      "text": "On the left of this window is a list of places on your computer. Click a place that you will find again, for example Documents. The line at the top shows where this folder is. Read it once, so that you know where your file will be.",
       "model": "one",
       "mode": "object",
       "select": ["crate"],
@@ -47,7 +47,7 @@
     },
     {
       "id": "s5",
-      "text": "The field at the bottom is for the name of the file. It shows a name such as untitled.blend. Click the field and press Ctrl + A, so that the whole old name is selected. Type crates.blend and press Enter. The ending .blend says that this is a Blender file.",
+      "text": "The field at the bottom is for the name of the file. Click it and press Ctrl + A, so that the whole old name is selected. Type crates.blend and press Enter. The ending .blend says that this is a Blender file.",
       "model": "one",
       "mode": "object",
       "select": ["crate"],
@@ -55,7 +55,7 @@
     },
     {
       "id": "s6",
-      "text": "Click the blue button Save Blender File at the bottom right. The window closes. Your scene is now in the file crates.blend. Look at the title bar: it shows the name of the file where it said (Unsaved) before. A .blend file holds the whole scene: every object with its name and its place, the camera, the light, and also how the Blender window is arranged.",
+      "text": "Click the blue button Save Blender File at the bottom right. The window closes, and the title bar shows the name of your file. The file crates.blend now holds the whole scene: every object with its name and its place, the camera and the light.",
       "model": "one",
       "mode": "object",
       "select": ["crate"],
@@ -63,7 +63,7 @@
     },
     {
       "id": "s7",
-      "text": "Now change the scene. Move the mouse over the 3D viewport. Press Shift + D, then Z, type 2 and press Enter. A second crate stands on the first. Look at the title bar again: a small star, *, is now in front of the name. The star means that the scene has changes which are not in the file yet.",
+      "text": "Now change the scene. Move the mouse over the viewport. Press Shift + D, then Z, type 2 and press Enter. A second crate stands on the first. In the title bar, a small star is now in front of the name. It means that some changes are not in the file yet.",
       "key": "Shift + D",
       "model": "two",
       "mode": "object",
@@ -72,7 +72,7 @@
     },
     {
       "id": "s8",
-      "text": "Press Ctrl + S again. This time Blender asks nothing. The file has a name, so Blender writes the scene into crates.blend at once. The star is gone. At the bottom edge of the window a short message says: Saved \"crates.blend\". Make this a habit: press Ctrl + S after every piece of work that you want to keep.",
+      "text": "Press Ctrl + S again. This time Blender asks nothing and writes the scene into crates.blend. The star is gone, and a short message at the bottom says: Saved \"crates.blend\". Do this after every piece of work that you want to keep.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "two",
@@ -82,7 +82,7 @@
     },
     {
       "id": "s9",
-      "text": "Blender did one more thing. Before it wrote the new file, it kept the old file and named it crates.blend1. Open your folder in the file manager of your computer, outside Blender, and look: both files are there. Windows may show the first one as crates, without the ending. The file crates.blend1 is your file as it was before the last save. The picture here shows what is in it: one crate.",
+      "text": "Blender also kept the old file and named it crates.blend1. Open your folder outside Blender, in the file manager of your computer. Both files are there. Windows may hide the ending .blend. The picture here shows what is in crates.blend1, your scene before the last save: one crate.",
       "model": "one",
       "mode": "object",
       "select": ["crate"],
@@ -100,7 +100,7 @@
     },
     {
       "id": "s11",
-      "text": "This is a good moment to keep the old state and go on in a new file. Click File, then Save Incremental. Blender saves the scene under the same name with the next number: crates1.blend. The title bar shows the new name. From now on Ctrl + S saves into crates1.blend. The file crates.blend stays as it is, with two crates and no barrel.",
+      "text": "Keep the old state, and go on in a new file. Click File, then Save Incremental. Blender saves the scene as crates1.blend, the same name with the next number. From now on, Ctrl + S saves into that file. In crates.blend there are still two crates and no barrel.",
       "key": "Ctrl + Alt + S",
       "menu": "File > Save Incremental",
       "model": "three",
@@ -118,7 +118,7 @@
     },
     {
       "id": "s13",
-      "text": "Press Ctrl + S. Now the mistake is in crates1.blend. Today Ctrl + Z could still bring the crate back. But Blender forgets the steps for Ctrl + Z when it closes, because they are not saved in the file. Imagine that you find the mistake tomorrow. You have two ways back.",
+      "text": "Press Ctrl + S. Now the mistake is in crates1.blend. Today Ctrl + Z could still bring the crate back. But Blender forgets those steps when it closes. Imagine that you find the mistake tomorrow. You have two ways back.",
       "key": "Ctrl + S",
       "menu": "File > Save",
       "model": "broken",
@@ -126,7 +126,7 @@
     },
     {
       "id": "s14",
-      "text": "The first way is the older version. Click File, then Open Recent, then crates.blend. The upper crate is back, because this file was saved before the mistake. But the barrel is missing: this file was also saved before you added the barrel. An older version costs you everything that you did after it.",
+      "text": "The first way is the older version. Click File, then Open Recent, then crates.blend. The upper crate is back, because you saved this file before the mistake. But the barrel is missing: you added it later. An older version costs you everything that you did after it.",
       "key": "Shift + Ctrl + O",
       "menu": "File > Open Recent",
       "model": "two",
@@ -136,7 +136,7 @@
     },
     {
       "id": "s15",
-      "text": "The second way is the backup file. Click File, then Open. The Blender File View window shows your folder with crates.blend and crates1.blend. Backup files are hidden. At the top right of this window is a small funnel. Click the small arrow right beside the funnel. In the list that opens, tick Backup .blend Files. Now crates.blend1 and crates1.blend1 show too.",
+      "text": "The second way is the backup file. Click File, then Open. The Blender File View window shows your folder with crates.blend and crates1.blend. The backup files are there too, but Blender hides them.",
       "key": "Ctrl + O",
       "menu": "File > Open",
       "model": "two",
@@ -146,7 +146,16 @@
     },
     {
       "id": "s16",
-      "text": "Double-click crates1.blend1. Blender opens it. This is crates1.blend as it was before your last save: both crates and the barrel are there. A backup file takes you back by one save, and only by one.",
+      "text": "At the top right of this window is a small funnel. Click the small arrow right beside it. In the list that opens, tick Backup .blend Files. Now crates.blend1 and crates1.blend1 show too.",
+      "key": "Left Click",
+      "model": "two",
+      "mode": "object",
+      "select": ["top"],
+      "active": "top"
+    },
+    {
+      "id": "s17",
+      "text": "Double-click crates1.blend1. This is crates1.blend as it was before your last save: both crates and the barrel are there. A backup file takes you back by one save, and only by one.",
       "key": "Double Click",
       "model": "three",
       "mode": "object",
@@ -154,7 +163,7 @@
       "active": "barrel"
     },
     {
-      "id": "s17",
+      "id": "s18",
       "text": "The title bar now shows crates1.blend1. Don't press Ctrl + S here: it would save under that odd name. Press Shift + Ctrl + S. That is Save As, and it opens the Blender File View window again.",
       "key": "Shift + Ctrl + S",
       "menu": "File > Save As",
@@ -164,7 +173,7 @@
       "active": "barrel"
     },
     {
-      "id": "s18",
+      "id": "s19",
       "text": "Click the name field and press Ctrl + A. Type crates2.blend and press Enter. Then click the blue button Save As. You now work in crates2.blend.",
       "model": "three",
       "mode": "object",
@@ -172,8 +181,17 @@
       "active": "barrel"
     },
     {
-      "id": "s19",
-      "text": "One more rescue is for work that you did not save at all. Click the upper crate. With the mouse over the 3D viewport, press Shift + D, then Z, type 2 and press Enter. A third crate stands on top, and the star is in the title bar. Don't save now.",
+      "id": "s20",
+      "text": "There is also a rescue for work that you did not save at all. To try it, you make a change and don't save it. Click the upper crate. Only this crate is selected now.",
+      "key": "Left Click",
+      "model": "three",
+      "mode": "object",
+      "select": ["top"],
+      "active": "top"
+    },
+    {
+      "id": "s21",
+      "text": "Keep the mouse over the viewport. Press Shift + D, then Z, type 2 and press Enter. A third crate stands on top, and the star is in the title bar. Don't save now.",
       "key": "Shift + D",
       "model": "tall",
       "mode": "object",
@@ -181,8 +199,8 @@
       "active": "third"
     },
     {
-      "id": "s20",
-      "text": "Close Blender: click File, then Quit. Blender sees the changes and asks: Save changes before closing? Save would keep them. Cancel would take you back to your scene. This time click Don't Save, on purpose. Blender closes. The picture here shows what is in crates2.blend: there is no third crate in it.",
+      "id": "s22",
+      "text": "Click File, then Quit. Blender asks: Save changes before closing? This time click Don't Save, on purpose. Blender closes. The picture here shows what is in crates2.blend: the third crate is not in it.",
       "key": "Ctrl + Q",
       "menu": "File > Quit",
       "model": "three",
@@ -191,8 +209,8 @@
       "active": "barrel"
     },
     {
-      "id": "s21",
-      "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Every time Blender closes, it writes the scene of that moment into a file of its own, also when you click Don't Save. Last Session opens that file. There is only one such file, and Blender replaces it the next time it closes. So use this rescue before you do anything else.",
+      "id": "s23",
+      "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Blender keeps the scene of the moment it closes, also after Don't Save. But the next closing replaces it, so use this rescue before you do anything else.",
       "menu": "File > Recover > Last Session",
       "model": "tall",
       "mode": "object",
@@ -200,7 +218,7 @@
       "active": "third"
     },
     {
-      "id": "s22",
+      "id": "s24",
       "text": "Press Ctrl + S, so that the third crate is in a file of yours. The star in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
       "key": "Ctrl + S",
       "menu": "File > Save",
@@ -210,8 +228,8 @@
       "active": "third"
     },
     {
-      "id": "s23",
-      "text": "The last rescue is for a crash: Blender or the computer stops without a warning. Then there is no Last Session. But while you work, Blender saves a copy of your scene every 2 minutes, in a folder for temporary files. After a crash, click File, then Recover, then Auto Save. A list of these copies opens. Open the newest one. You can still lose up to 2 minutes of work, so Ctrl + S stays your real protection. Now go to Your turn.",
+      "id": "s25",
+      "text": "Blender can also crash: it stops without a warning. Then there is no Last Session. But Blender saves a copy of your scene every 2 minutes. After a crash, click File, then Recover, then Auto Save, and open the newest copy. You can still lose 2 minutes, so press Ctrl + S often. Now go to Your turn.",
       "menu": "File > Recover > Auto Save",
       "model": "tall",
       "mode": "object",
@@ -316,7 +334,7 @@
       ],
       "how": "You did not save this crate before Blender closed. No file of yours had it. Only File > Recover > Last Session could bring it back.",
       "menu": "File > Recover > Last Session",
-      "step": "s19"
+      "step": "s21"
     }
   ],
   "mistakes": [

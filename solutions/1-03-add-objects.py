@@ -14,6 +14,7 @@ Run it with `node scripts/run-blender.mjs solutions/1-03-add-objects.py`, then `
 
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import time
@@ -40,6 +41,7 @@ ADD = {
     "circle": bpy.ops.mesh.primitive_circle_add,
 }
 POST = {"location": (3, 0, 0), "vertices": 8, "radius": 0.5}
+COPY_BY = -6  # how far the copy of the post goes along X
 BARREL = {"vertices": 12, "radius": 0.4, "depth": 1}
 CRATE = {"size": 1, "location": (1.5, 0, 0)}
 
@@ -187,7 +189,7 @@ def follow(last):
         check(9, ["Cube", "Post", "Post.001"], "Post.001")
         place(9, "Post.001", (3, 0, 0))
     if last >= 10:
-        move(-6)
+        move(COPY_BY)
         check(10, ["Cube", "Post", "Post.001"], "Post.001")
         place(10, "Post.001", (-3, 0, 0))
         place(10, "Post", (3, 0, 0))
@@ -567,6 +569,16 @@ def prove_selection(lesson):
             common.assert_objects_selected(shown, names, f"action {number} of {hotspot['id']}")
             actions += 1
     return [f"{len(lesson['steps'])} steps and {actions} actions select what is selected in Blender. {lines} lines of the Outliner are Blender's"]
+
+
+def prove_texts(lesson):
+    """The numbers and names that the texts say to type are the ones that `follow` gives Blender. Returns a summary line."""
+    wanted = {5: POST["location"][0], 6: POST["vertices"], 7: POST["radius"], 8: "Post", 10: COPY_BY, 11: "Post 2"}
+    for number, step in enumerate(lesson["steps"], 1):
+        typed = re.search(r"\b[Tt]ype (.+?)(?:,| and press Enter)", step["text"])
+        found = typed and typed[1] if isinstance(wanted.get(number), str) else typed and float(typed[1])
+        expect(f"what step {number} says to type", found, wanted.get(number))
+    return f"what steps {list(wanted)} say to type is what was done in Blender"
 
 
 def failures(lesson, what, wanted):
@@ -953,6 +965,7 @@ def main():
         *export_shapes(build_file),
         *prove_keys(),
         *prove_selection(lesson),
+        prove_texts(lesson),
         *prove_facts(),
         *prove_checks(lesson),
         time_checks(lesson),

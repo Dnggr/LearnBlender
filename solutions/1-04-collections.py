@@ -59,7 +59,7 @@ FRAME, SUNK = 0.1, 0.04  # the frame round each side of a crate, and how deep th
 ROUND = ((-1, -1), (1, -1), (1, 1), (-1, 1))  # the corners of a crate, counterclockwise from above
 SIDES, RADIUS, HEIGHT = 12, 0.4, 1.0  # the barrel of lesson 1-03
 
-LAST_STEP = 24
+LAST_STEP = 25
 
 # What this script could not run, because the Outliner draws its lines only in a window.
 UNPROVEN = (
@@ -321,57 +321,57 @@ def follow(last):
         return
     load_starter(STARTER)
     expect("the Outliner after step 4", tree(), {"Scene Collection": [], "Collection": sorted([*GOODS, *rest])})
-    # Steps 5 and 6 read the Outliner and fold a collection.
-    if last >= 7:
-        click("Red Crate")
+    # Step 5 reads the Outliner. Steps 6 and 7 fold a collection and unfold it, which is kept in the window.
     if last >= 8:
+        click("Red Crate")
+    if last >= 9:
         shift_click("Blue Crate")
         shift_click("Yellow Crate")
-    # Step 9 opens the menu, and step 10 the box for the name.
-    if last >= 11:
+    # Step 10 opens the menu, step 11 the box for the name, and step 12 types it.
+    if last >= 13:
         move_to_new("Crates")
         sorted_crates = {"Scene Collection": [], "Collection": sorted([*BARRELS, *rest]), "Crates": sorted(CRATES)}
-        expect("the Outliner after step 11", tree(), sorted_crates)
-        expect("selected after step 11", picked(), (sorted(CRATES), "Yellow Crate"))
+        expect("the Outliner after step 13", tree(), sorted_crates)
+        expect("selected after step 13", picked(), (sorted(CRATES), "Yellow Crate"))
         places = {name: tuple(round(value, 4) + 0.0 for value in get(name).location) for name in GOODS}
-        expect("the places after step 11", places, {name: tuple(float(value) for value in START[name]) for name in GOODS})
-    if last >= 13:
-        expect("the name of the collection of step 13", outliner_new(), "Collection 3")
-        expect("the Scene Collection after step 13 holds", list(bpy.context.scene.collection.children.keys()), ["Collection", "Crates", "Collection 3"])
+        expect("the places after step 13", places, {name: tuple(float(value) for value in START[name]) for name in GOODS})
     if last >= 14:
-        collection("Collection 3").name = "Barrels"
+        expect("the name of the collection of step 14", outliner_new(), "Collection 3")
+        expect("the Scene Collection after step 14 holds", list(bpy.context.scene.collection.children.keys()), ["Collection", "Crates", "Collection 3"])
     if last >= 15:
-        click("Red Barrel")
+        collection("Collection 3").name = "Barrels"
     if last >= 16:
-        drag("Red Barrel", "Barrels")
+        click("Red Barrel")
     if last >= 17:
+        drag("Red Barrel", "Barrels")
+    if last >= 18:
         click("Blue Barrel")
         shift_click("Yellow Barrel")
-    if last >= 18:
+    if last >= 19:
         move_to("Barrels")
         expect(
-            "the Outliner after step 18",
+            "the Outliner after step 19",
             tree(),
             {"Scene Collection": [], "Collection": rest, "Crates": sorted(CRATES), "Barrels": sorted(BARRELS)},
         )
-    if last >= 19:
-        eye("Crates", False)
-        expect("in the 3D viewport after step 19", shown(), sorted(BARRELS))
     if last >= 20:
-        eye("Crates", True)
-        expect("in the 3D viewport after step 20", shown(), sorted(GOODS))
+        eye("Crates", False)
+        expect("in the 3D viewport after step 20", shown(), sorted(BARRELS))
     if last >= 21:
-        tick("Crates", False)
-        expect("in the 3D viewport after step 21", shown(), sorted(BARRELS))
+        eye("Crates", True)
+        expect("in the 3D viewport after step 21", shown(), sorted(GOODS))
     if last >= 22:
-        tick("Crates", True)
-        expect("in the 3D viewport after step 22", shown(), sorted(GOODS))
+        tick("Crates", False)
+        expect("in the 3D viewport after step 22", shown(), sorted(BARRELS))
     if last >= 23:
-        click_nothing()
-        expect("selected after step 23", picked()[0], [])
+        tick("Crates", True)
+        expect("in the 3D viewport after step 23", shown(), sorted(GOODS))
     if last >= 24:
+        click_nothing()
+        expect("selected after step 24", picked()[0], [])
+    if last >= 25:
         select_objects("Crates")
-        expect("selected after step 24", picked()[0], sorted(CRATES))
+        expect("selected after step 25", picked()[0], sorted(CRATES))
     update()
 
 
@@ -389,7 +389,7 @@ def by_colour(inside=None, leave=()):
 # The lesson's shapes. Each holds the objects that show in the 3D viewport then.
 MODELS = {
     "yard": lambda: follow(4),
-    "barrels_only": lambda: follow(19),
+    "barrels_only": lambda: follow(20),
 }
 
 
@@ -636,7 +636,7 @@ def prove_facts():
     facts.append(expect("a name that is taken becomes", bpy.context.scene.collection.children[1].name, "Collection.001"))
 
     # M moves, and takes the object out of every other collection.
-    follow(11)
+    follow(13)
     collection("Collection").objects.link(get("Red Crate"))
     expect("linked into a second collection", sorted(found.name for found in get("Red Crate").users_collection), ["Collection", "Crates"])
     click("Red Crate")
@@ -647,14 +647,14 @@ def prove_facts():
     facts.append(expect("M and New Collection with nothing selected makes a collection with", list(collection("Empty").objects), []))
 
     # Ctrl + G.
-    follow(8)
+    follow(9)
     bpy.ops.collection.create(name="Crates")
     in_scene = [found.name for found in bpy.context.scene.collection.children_recursive]
     facts.append(expect("after Ctrl + G the scene has the collections", in_scene, ["Collection"]))
     facts.append(expect("  and the red crate is in", sorted(found.name for found in get("Red Crate").users_collection), ["Collection", "Crates"]))
 
     # The eye, the tick box and a render.
-    follow(18)
+    follow(19)
     click("Red Crate")
     eye("Crates", False)
     facts.append(expect("with the eye closed, the crates that show", [name for name in CRATES if get(name).visible_get()], []))
@@ -668,7 +668,7 @@ def prove_facts():
     tick("Collection", False)
     facts.append(expect("the tick taken off the active collection: new objects go into", bpy.context.collection.name, "Scene Collection"))
 
-    follow(18)
+    follow(19)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples, scene.cycles.device = 1, "CPU"
@@ -687,7 +687,7 @@ def prove_facts():
     facts.append("a render shows a collection whose eye is closed, and not one without its tick")
 
     # Alt + H shows hidden objects, and does not open the eye of a collection.
-    follow(18)
+    follow(19)
     get("Red Barrel").hide_set(True)
     eye("Crates", False)
     with in_area("VIEW_3D"):
@@ -696,7 +696,7 @@ def prove_facts():
     facts.append(expect("  and the eye of a collection is closed", line("Crates").hide_viewport, True))
 
     # A child, and Alt + P.
-    follow(18)
+    follow(19)
     drag_onto_object("Red Barrel", "Red Crate")
     facts.append(expect("a child of the red crate", get("Red Barrel").parent.name, "Red Crate"))
     click("Red Crate")
@@ -710,7 +710,7 @@ def prove_facts():
     facts.append(expect("  and stays at", round(get("Red Barrel").matrix_world.translation.z, 4), 2.0))
 
     # A new object goes into the active collection.
-    follow(18)
+    follow(19)
     bpy.context.view_layer.active_layer_collection = line("Barrels")
     bpy.ops.mesh.primitive_cube_add()
     facts.append(expect("with the line Barrels lit, a new cube is in", [found.name for found in bpy.context.object.users_collection], ["Barrels"]))
@@ -746,7 +746,7 @@ MAKING = {
         ],
     ),
     "barrels": (
-        11,
+        13,
         [
             lambda: outliner_new(),
             lambda: setattr(collection("Collection 3"), "name", "Barrels"),
@@ -754,8 +754,8 @@ MAKING = {
             lambda: move_to("Barrels"),
         ],
     ),
-    "hidden": (18, [lambda: eye("Crates", False)]),
-    "whole": (22, [lambda: select_objects("Crates")]),
+    "hidden": (19, [lambda: eye("Crates", False)]),
+    "whole": (23, [lambda: select_objects("Crates")]),
 }
 
 
@@ -773,6 +773,9 @@ def prove_selection(lesson):
             expect(f"in the 3D viewport in step {number}", shown(), seen)
     if len(lesson["steps"]) != LAST_STEP:
         common.fail(f"the lesson has {len(lesson['steps'])} steps, and this script follows {LAST_STEP}")
+    for number, name in ((12, "Crates"), (15, "Barrels")):
+        if f"Type {name} and press Enter" not in lesson["steps"][number - 1]["text"]:
+            common.fail(f"step {number} does not type the name {name}, which this script gives the collection")
     actions = 0
     for hotspot in lesson["hotspots"]:
         made = hotspot.get("make", [])
@@ -906,7 +909,7 @@ def prove_checks(lesson):
     proofs.append("a new file: no check passes")
 
     # The steps again, with new names: sorted by kind.
-    follow(18)
+    follow(19)
     collection("Crates").name = "Red"
     collection("Barrels").name = "Blue"
     click_nothing()

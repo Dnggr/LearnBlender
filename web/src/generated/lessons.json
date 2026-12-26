@@ -13,63 +13,114 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. The picture on this page shows a small house with four boxes. You load it into Blender in step 9. Until then, Blender shows a grey cube.",
+        "text": "Open Blender. A welcome picture covers the middle of the window. Click beside it, and it goes away. Now you see a grey cube, as in the picture on this page. The dashed lines here are a house. You load it in step 11.",
         "key": "Left Click",
-        "model": "yard",
-        "mode": "object"
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s2",
-        "text": "The large area with the grid is the 3D viewport. It is your window into the 3D world. A new file has three things in it: a grey cube in the middle, and a camera and a light a little away from it. Each of them is called an object. Move the mouse over the 3D viewport. Blender sends every key to the area under the mouse. So keep the mouse there whenever a step names a key.",
-        "model": "yard",
-        "mode": "object"
+        "text": "The large area with the grid is the 3D viewport, your window into the 3D world. A new file has three things in it: a grey cube, and a camera and a light a little away from it. Each of them is called an object.",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s3",
-        "text": "Every lesson ends with an exercise, and Blender checks it for you. For that, Blender needs the Blearn extension. If it is in your Blender already, go on to step 7. If not, open this site on the PC that runs Blender. The first screen of this lesson has the link Install the extension. On that page, press Download for Blender. Don't unpack the file.",
-        "model": "yard",
-        "mode": "object"
+        "text": "Blender checks your exercises with the Blearn extension. Do you have it already? Then go on to step 8. If not, go back to the first screen of this lesson and click Install the extension. Press Download for Blender there. Don't unpack the file.",
+        "key": "Left Click",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s4",
         "text": "In Blender, click Edit at the top of the window, then Preferences. A new window opens. Click Get Extensions in the list on its left side.",
         "menu": "Edit > Preferences",
-        "model": "yard",
-        "mode": "object"
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s5",
-        "text": "At the top right of the Preferences window is the word Repositories. Right of it is a small arrow that points down. Click the arrow and choose Install from Disk. A window with your folders opens.",
+        "text": "At the top right of the Preferences window is the word Repositories. Click the small arrow right of it, and choose Install from Disk. A window with your folders opens.",
         "menu": "Install from Disk",
-        "model": "yard",
-        "mode": "object"
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s6",
-        "text": "In the list on the left of that window, click the folder with your downloads. Click the file you downloaded. Its name starts with blearn. Then click the button Install from Disk at the bottom right. Close the Preferences window.",
+        "text": "In the list on the left of that window, click the folder with your downloads. Then click the file you downloaded. Its name starts with blearn.",
         "key": "Left Click",
-        "model": "yard",
-        "mode": "object"
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s7",
-        "text": "Move the mouse over the 3D viewport and press N. A sidebar opens on the right side of the viewport. It has a few tabs on its edge, and one of them is Blearn. N also closes the sidebar, so press it only once.",
-        "key": "N",
-        "menu": "View > Sidebar",
-        "model": "yard",
-        "mode": "object"
+        "text": "Click the button Install from Disk at the bottom right of the same window. Blender now has the extension, and you do this only once. Close the Preferences window.",
+        "key": "Left Click",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s8",
-        "text": "The grey cube has an orange line round it. The line means that the cube is selected: what you do next happens to the cube. The cube would stand in the way of the house. Keep the mouse over the 3D viewport and press Delete. The cube is gone. If the cube has no orange line, click it first.",
-        "key": "Delete",
-        "menu": "Object > Delete",
-        "model": "yard",
-        "mode": "object"
+        "text": "Move the mouse over the 3D viewport and press N. A sidebar opens on its right side. N also closes it, so press it only once. Blender sends every key to the area under the mouse. So keep the mouse over the viewport whenever a step names a key.",
+        "key": "N",
+        "menu": "View > Sidebar",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
       },
       {
         "id": "s9",
-        "text": "Click the Blearn tab on the edge of the sidebar. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it. Then press Load starter file. A house and four boxes appear in the middle of the grid, small and far away. You see only three of the boxes now, because one is hidden behind the house. Each object has an orange line, because all of them are selected. One line is lighter than the others. That makes no difference here.",
+        "text": "The sidebar has a few tabs on its edge. Click the tab Blearn. The list at its top names a lesson. If it is not this one, 1-01, click the list and pick it.",
+        "key": "Left Click",
+        "model": "cube",
+        "mode": "object",
+        "select": [
+          "cube"
+        ],
+        "active": "cube"
+      },
+      {
+        "id": "s10",
+        "text": "The orange line round the cube means that it is selected: what you do next happens to it. Move the mouse over the viewport and press Delete. The cube is gone, and the grid is empty. Now the house has room. No orange line? Click the cube first.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "model": "empty",
+        "mode": "object"
+      },
+      {
+        "id": "s11",
+        "text": "Press Load starter file in the Blearn tab. A house and four boxes appear in the middle of the grid, small and far away. One box is hidden behind the house. All of them are selected, so each has an orange line.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -83,8 +134,8 @@
         "active": "box_a"
       },
       {
-        "id": "s10",
-        "text": "The row of words at the top left of the 3D viewport is its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. The numpad is the block of number keys on the right side of a large keyboard. If you have one, move the mouse over the house and press its full stop key. It does the same.",
+        "id": "s12",
+        "text": "At the top left of the viewport is a row of words, its menu. Click View there, then Frame Selected. The view goes closer, until the house and the boxes fill it. Your keyboard may have a numpad, the block of number keys on the right. Its full stop key does the same.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "yard",
@@ -99,8 +150,8 @@
         "active": "box_a"
       },
       {
-        "id": "s11",
-        "text": "Look at the top right corner of the 3D viewport. A small circle with colored balls sits there. It is called the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house. This is called orbiting. Only your eye moves. The house and the boxes stay where they are. The picture on this page does the same: now you see the house from behind.",
+        "id": "s13",
+        "text": "At the top right of the viewport is a circle with colored balls, the navigation gizmo. Put the mouse on it, hold the left mouse button and move the mouse. The view turns round the house, and the house stays where it is. This is called orbiting. Go on until you see the back.",
         "key": "Drag",
         "model": "yard",
         "mode": "object",
@@ -115,8 +166,8 @@
         "turn": 150
       },
       {
-        "id": "s12",
-        "text": "There is a faster way, if your mouse has a wheel. Put the mouse over the house. Press the wheel down like a button and hold it. This is the middle mouse button. Now move the mouse. The view orbits as before. Look at the house once from behind and once from the left. No wheel? Go on with the gizmo.",
+        "id": "s14",
+        "text": "The wheel of your mouse is also a button, the middle mouse button. Put the mouse over the house, press the wheel down and hold it. Now move the mouse. The view orbits as before. No wheel? Go on with the gizmo.",
         "key": "Middle Mouse",
         "model": "yard",
         "mode": "object",
@@ -131,8 +182,8 @@
         "turn": -60
       },
       {
-        "id": "s13",
-        "text": "Roll the mouse wheel one way, then the other way. The view goes closer to the house and back again. This is called zooming. No wheel? Under the gizmo are four small round buttons. Put the mouse on the first one, the magnifying glass. Hold the left mouse button and move the mouse up and down.",
+        "id": "s15",
+        "text": "Roll the mouse wheel one way, then the other way. The view goes closer and back again. This is called zooming. No wheel? Put the mouse on the magnifying glass under the gizmo, hold the left mouse button and move the mouse up and down.",
         "key": "Mouse Wheel",
         "menu": "View > Navigation > Zoom In",
         "model": "yard",
@@ -145,14 +196,14 @@
           "house"
         ],
         "active": "box_a",
+        "turn": -60,
         "closeup": [
           "house"
-        ],
-        "turn": -60
+        ]
       },
       {
-        "id": "s14",
-        "text": "Hold Shift, press the wheel down and move the mouse. The view slides to the side, or up and down, and does not turn. This is called panning. No wheel? Use the second button under the gizmo, the hand. Hold the left mouse button on it and move the mouse.",
+        "id": "s16",
+        "text": "Hold Shift, press the wheel down and move the mouse. The view slides and does not turn. This is called panning. No wheel? Put the mouse on the hand under the gizmo, hold the left mouse button and move the mouse.",
         "key": "Shift + Middle Mouse",
         "model": "yard",
         "mode": "object",
@@ -174,8 +225,8 @@
         ]
       },
       {
-        "id": "s15",
-        "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house with its door, flat like a drawing. A line of text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
+        "id": "s17",
+        "text": "Now look straight at one side. Click View, then Viewpoint, then Front. You see the front of the house with its door, flat like a drawing. The text at the top left of the viewport says Front Orthographic. With a numpad, 1 does the same.",
         "key": "Numpad 1",
         "menu": "View > Viewpoint > Front",
         "model": "yard",
@@ -191,7 +242,7 @@
         "view": "front"
       },
       {
-        "id": "s16",
+        "id": "s18",
         "text": "Click View, then Viewpoint, then Right. With a numpad, press 3. Now you see the right side of the house, the side with the window. From here the roof is a triangle.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
@@ -208,8 +259,8 @@
         "view": "right"
       },
       {
-        "id": "s17",
-        "text": "Click View, then Viewpoint, then Top. With a numpad, press 7. You look straight down on the roof and the chimney. The four boxes are squares now. This view shows where things stand on the ground, like a map.",
+        "id": "s19",
+        "text": "Click View, then Viewpoint, then Top. With a numpad, press 7. You look straight down on the roof and the chimney, as on a map. The four boxes are squares now.",
         "key": "Numpad 7",
         "menu": "View > Viewpoint > Top",
         "model": "yard",
@@ -225,8 +276,8 @@
         "view": "top"
       },
       {
-        "id": "s18",
-        "text": "The 3D world has three directions. They are called axes, and each has a letter and a color: X is red, Y is green and Z is blue. Z points up. The gizmo shows them as balls. Click the red ball with the letter X. The view jumps to the right side again, as with Numpad 3. Each ball takes you to one side.",
+        "id": "s20",
+        "text": "The 3D world has three directions, its axes: X is red, Y is green, and Z is blue and points up. The balls of the gizmo show them. Click the red ball with the letter X. The view jumps to the right side again. Each ball takes you to one side.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -241,8 +292,8 @@
         "view": "right"
       },
       {
-        "id": "s19",
-        "text": "These flat views are called orthographic. In them, things that are far away are not drawn smaller. Now orbit a little, with the gizmo or with the middle mouse button. The view leaves the side and goes back to perspective. There, far things are smaller, as your eye sees them.",
+        "id": "s21",
+        "text": "These flat views are called orthographic: far things are not drawn smaller. Now orbit a little, with the gizmo or the middle mouse button. The view goes back to perspective. There, far things are smaller, as your eye sees them.",
         "key": "Middle Mouse",
         "model": "yard",
         "mode": "object",
@@ -256,7 +307,7 @@
         "active": "box_a"
       },
       {
-        "id": "s20",
+        "id": "s22",
         "text": "Click the box that stands in front of the door. From here it is the one on the left. Now only this box has the orange line. A click selects one object and lets go of all the others.",
         "key": "Left Click",
         "model": "yard",
@@ -267,8 +318,8 @@
         "active": "box_a"
       },
       {
-        "id": "s21",
-        "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view. Orbit now, and the view turns round the box and no longer round the house. Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit. The picture on this page goes there too.",
+        "id": "s23",
+        "text": "Click View, then Frame Selected. With a numpad, press the full stop key. The box fills the view, because only the box is selected.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "yard",
@@ -282,7 +333,22 @@
         ]
       },
       {
-        "id": "s22",
+        "id": "s24",
+        "text": "Now orbit. The view turns round the box, and no longer round the house. So Frame Selected does two things: it goes close to what is selected, and it makes that the middle of your orbit.",
+        "key": "Middle Mouse",
+        "model": "yard",
+        "mode": "object",
+        "select": [
+          "box_a"
+        ],
+        "active": "box_a",
+        "turn": -60,
+        "closeup": [
+          "box_a"
+        ]
+      },
+      {
+        "id": "s25",
         "text": "Click View, then Frame All. The Home key does the same. Now you see everything in the scene: the house, the boxes, and also the camera and the light. This is your way back when you are lost.",
         "key": "Home",
         "menu": "View > Frame All",
@@ -291,17 +357,157 @@
         "select": [
           "box_a"
         ],
-        "active": "box_a"
+        "active": "box_a",
+        "turn": -60
       },
       {
-        "id": "s23",
-        "text": "Click an empty place in the viewport, where there is only the grid. The orange line is gone, and nothing is selected. You can now orbit, zoom and pan, look from each side, and select. Go on to Your turn and find something on your own.",
+        "id": "s26",
+        "text": "Click an empty place in the viewport, where there is only the grid. The orange line is gone, and nothing is selected. Now go on to Your turn and find something on your own.",
         "key": "Left Click",
         "model": "yard",
-        "mode": "object"
+        "mode": "object",
+        "turn": -60
       }
     ],
     "hotspots": [
+      {
+        "id": "cube",
+        "label": "Grey cube",
+        "at": [
+          -0.7,
+          -1,
+          0
+        ],
+        "also": [
+          [
+            -0.7,
+            -1,
+            -0.7
+          ],
+          [
+            -0.7,
+            -1,
+            0.7
+          ],
+          [
+            0,
+            -1,
+            -0.7
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            0.7
+          ],
+          [
+            0.7,
+            -1,
+            -0.7
+          ],
+          [
+            0.7,
+            -1,
+            0
+          ],
+          [
+            0.7,
+            -1,
+            0.7
+          ],
+          [
+            1,
+            -0.7,
+            -0.7
+          ],
+          [
+            1,
+            -0.7,
+            0
+          ],
+          [
+            1,
+            -0.7,
+            0.7
+          ],
+          [
+            1,
+            0,
+            -0.7
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.7
+          ],
+          [
+            1,
+            0.7,
+            -0.7
+          ],
+          [
+            1,
+            0.7,
+            0
+          ],
+          [
+            1,
+            0.7,
+            0.7
+          ],
+          [
+            -1,
+            0,
+            -0.5
+          ],
+          [
+            -1,
+            0,
+            0.5
+          ],
+          [
+            0,
+            1,
+            -0.5
+          ],
+          [
+            0,
+            1,
+            0.5
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0.7,
+            -0.7,
+            1
+          ],
+          [
+            -0.7,
+            0.7,
+            1
+          ]
+        ],
+        "models": [
+          "cube"
+        ],
+        "how": "Every new Blender file starts with this cube, a camera and a light. The cube is 2 m wide, and half of it is below the grid. When you don't need it, click it and press Delete.",
+        "key": "Delete",
+        "menu": "Object > Delete",
+        "step": "s1"
+      },
       {
         "id": "door",
         "label": "Front: the door",
@@ -370,7 +576,7 @@
         "how": "Blender has a fixed front. A model is built so that its own front looks that way, as this house does with its door. Then Front, Right and Top always show you the same sides of it.",
         "key": "Numpad 1",
         "menu": "View > Viewpoint > Front",
-        "step": "s15"
+        "step": "s17"
       },
       {
         "id": "window",
@@ -430,7 +636,7 @@
         "how": "The right side is the one on your right hand when you look from the front. The red ball with the X on the gizmo takes you there too.",
         "key": "Numpad 3",
         "menu": "View > Viewpoint > Right",
-        "step": "s16"
+        "step": "s18"
       },
       {
         "id": "roof",
@@ -485,7 +691,7 @@
         "how": "The top view looks straight down, along the blue Z axis. Heights disappear in it, so it is the view for placing things on the ground.",
         "key": "Numpad 7",
         "menu": "View > Viewpoint > Top",
-        "step": "s17"
+        "step": "s19"
       },
       {
         "id": "house",
@@ -565,7 +771,7 @@
         ],
         "how": "Orbiting moves your eye round one point and keeps looking at it. The house does not move. That point is the middle of what you framed last.",
         "key": "Middle Mouse",
-        "step": "s12"
+        "step": "s14"
       },
       {
         "id": "box_a",
@@ -608,11 +814,20 @@
             ],
             "active": "box_a",
             "main": true
+          },
+          {
+            "text": "Click View, then Frame Selected. The box fills the view.",
+            "keys": [
+              "Numpad ."
+            ],
+            "closeup": [
+              "box_a"
+            ]
           }
         ],
         "how": "The orange line marks what is selected. Almost every key in Blender works on the selected object. So look where the line is before you press one.",
         "key": "Left Click",
-        "step": "s20"
+        "step": "s22"
       },
       {
         "id": "boxes",
@@ -695,7 +910,7 @@
           ]
         ],
         "how": "Each box is an object of its own, and so is the house. An object is one thing that you can select alone. One box stands behind the house. From the front you don't see it at all, so you have to orbit to find it.",
-        "step": "s9"
+        "step": "s11"
       }
     ],
     "mistakes": [
@@ -745,7 +960,7 @@
       },
       {
         "problem": "There is no Blearn tab in the sidebar.",
-        "fix": "The Blearn extension is not in Blender yet. Do steps 3 to 6 of this lesson again."
+        "fix": "The Blearn extension is not in Blender yet. Do steps 3 to 7 of this lesson again."
       }
     ],
     "exercise": "Now find something on your own. Go on in the same Blender file.\nOne of the four boxes has a white cross on one of its sides. From where the view starts, you can't see it, and the picture on this page does not show it either.\n- Look around in Blender until you find the cross.\n- Click the box with the cross, so that only this box is selected.\n- Look straight at the cross, from the side that it faces.\n- Bring the box close with Frame Selected, so that it fills the view.\nDon't move anything.",
@@ -917,14 +1132,14 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open Blender. A welcome picture may cover the middle of the window. Click beside it, and it goes away. The large area with the grid is the 3D viewport. There you see and change your models. The picture on this page already shows the three crates of this lesson: a red, a blue and a yellow one. They have no orange line yet. You load them in step 4.",
+        "text": "Open Blender. Does a welcome picture cover the middle of the window? Click beside it, and it goes away. The picture on this page already shows the three crates of this lesson. They have no orange line yet, because you load them in step 4.",
         "key": "Left Click",
         "model": "start",
         "mode": "object"
       },
       {
         "id": "s2",
-        "text": "A new file has a grey cube in the middle of the grid. It would be in the way. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
+        "text": "A new file has a grey cube in the middle, just where a crate will stand. Click the cube. Keep the mouse over the 3D viewport and press Delete. The cube is gone.",
         "key": "Delete",
         "menu": "Object > Delete",
         "model": "start",
@@ -932,7 +1147,7 @@
       },
       {
         "id": "s3",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens on the right side of the viewport. It has a few tabs on its edge. N closes it too, so press N only once.",
+        "text": "Keep the mouse over the viewport and press N. A sidebar opens on its right side. N closes it too, so press N only once. Then click the Blearn tab on the edge of the sidebar.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -940,7 +1155,7 @@
       },
       {
         "id": "s4",
-        "text": "Click the Blearn tab on the edge of the sidebar. Pick this lesson from the list. Then press Load starter file. A red, a blue and a yellow crate appear in a row on the grid. Each has an orange line around it, because all three are selected. The line around the blue crate is lighter than the other two. That makes no difference here. The red crate is on the left, the blue one in the middle and the yellow one on the right, as in the picture on this page.",
+        "text": "Pick this lesson from the list, then press Load starter file. A red, a blue and a yellow crate stand in a row. All three are selected, so each has an orange line. The line of the blue crate is lighter. That makes no difference here.",
         "key": "Left Click",
         "model": "start",
         "mode": "object",
@@ -953,7 +1168,7 @@
       },
       {
         "id": "s5",
-        "text": "Blender sends each key to the part of the window that is under the mouse. Your mouse is over the sidebar now, and most keys do nothing there. Move it back over the crates. Then press the full stop key on the numpad. The crates fill the view. No numpad? Choose View > Frame Selected in the menus at the top of the viewport.",
+        "text": "Now look at the crates from close by. Move the mouse back over them and press the full stop key on the numpad. The crates fill the view. No numpad? Click View at the top of the viewport, then Frame Selected.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "start",
@@ -967,7 +1182,7 @@
       },
       {
         "id": "s6",
-        "text": "What you do next happens to everything that is selected. That is still all three crates. Click the yellow crate, the one on the right. Now only the yellow crate has the orange line.",
+        "text": "What you do next happens to everything that is selected, and that is still all three crates. Click the yellow crate, the one on the right. Now only the yellow crate has the orange line.",
         "key": "Left Click",
         "model": "start",
         "mode": "object",
@@ -978,7 +1193,7 @@
       },
       {
         "id": "s7",
-        "text": "Keep the mouse over the viewport. Press G once and let go of the key. Now move the mouse. Don't hold a mouse button. The yellow crate follows the mouse. The move is now running, and Blender waits until you end it.",
+        "text": "Press G once and let go of the key. Now move the mouse, without holding a mouse button. The yellow crate follows the mouse. The move is running, and Blender waits until you end it.",
         "key": "G",
         "menu": "Object > Transform > Move",
         "model": "loose",
@@ -990,7 +1205,7 @@
       },
       {
         "id": "s8",
-        "text": "You can end a move in two ways. Enter or a left click keeps the new place. Esc or a right click cancels the move. Press Esc now. The crate jumps back to where it was.",
+        "text": "Press Esc. The move is canceled, and the crate jumps back to where it was. A right click does the same. To keep the new place, you would press Enter or click the left mouse button.",
         "key": "Esc",
         "model": "start",
         "mode": "object",
@@ -1001,7 +1216,7 @@
       },
       {
         "id": "s9",
-        "text": "Now move the crate exactly. Blender has three directions. X runs along the red line on the grid. Y runs along the green line. Z goes straight up. Keep the mouse over the viewport. Press G, then Z. Type 1 and press Enter. The yellow crate rises 1 m and hangs in the air. 1 m is the height of one crate. Did something else happen? Press Ctrl + Z, which takes back the last thing you did. Press it again to go back one more step. That works for nearly everything in Blender.",
+        "text": "Now move the crate exactly, straight up. That direction is Z. Press G, then Z, type 1 and press Enter. The yellow crate rises 1 m and hangs in the air. 1 m is the height of one crate.",
         "key": "G",
         "menu": "Object > Transform > Move",
         "model": "lifted",
@@ -1013,7 +1228,31 @@
       },
       {
         "id": "s10",
-        "text": "The blue crate stands 2 m to the left, along the green line. Press G, then Y. Type -2 and press Enter. The minus sign sends the crate the other way along the line, here to the left. The yellow crate now stands on the blue one.",
+        "text": "Press Ctrl + Z. The crate is back on the grid. Ctrl + Z takes back the last thing you did, and each press goes one thing further back. It works for nearly everything in Blender. So you can try without fear.",
+        "key": "Ctrl + Z",
+        "menu": "Edit > Undo",
+        "model": "start",
+        "mode": "object",
+        "select": [
+          "yellow"
+        ],
+        "active": "yellow"
+      },
+      {
+        "id": "s11",
+        "text": "Lift the crate again. Press G, then Z, type 1 and press Enter. The yellow crate hangs 1 m above the grid, and now it stays there.",
+        "key": "G",
+        "menu": "Object > Transform > Move",
+        "model": "lifted",
+        "mode": "object",
+        "select": [
+          "yellow"
+        ],
+        "active": "yellow"
+      },
+      {
+        "id": "s12",
+        "text": "The blue crate stands 2 m to the left, along the green line. That direction is Y. Press G, then Y, type -2 and press Enter. The minus sign sends the crate to the left. Now it stands on the blue crate.",
         "key": "G",
         "menu": "Object > Transform > Move",
         "model": "over",
@@ -1024,8 +1263,8 @@
         "active": "yellow"
       },
       {
-        "id": "s11",
-        "text": "R rotates, which means it turns things. Press R, then Z. Type 30 and press Enter. The crate turns 30 degrees and stays flat on the blue one. Don't leave out the Z. Without it, the crate turns around the line from your eye to the crate, and ends up tilted.",
+        "id": "s13",
+        "text": "R rotates, which means it turns things. Press R, then Z, type 30 and press Enter. The crate turns 30 degrees and stays flat on the blue one. Don't leave out the Z, or the crate ends up tilted.",
         "key": "R",
         "menu": "Object > Transform > Rotate",
         "model": "turned",
@@ -1036,8 +1275,8 @@
         "active": "yellow"
       },
       {
-        "id": "s12",
-        "text": "S scales, which means it makes things larger or smaller. Press S. Type 0.5 and press Enter. The crate is now half as big. The number multiplies, so 2 would make it twice as big. You need no X, Y or Z this time, because the crate should shrink in every direction. It shrinks towards its origin, the small orange dot. On these crates the dot is in the middle of the underside. So the crate still stands on the blue one.",
+        "id": "s14",
+        "text": "S scales, which means it changes the size. Press S, type 0.5 and press Enter. The crate is half as big, because the number multiplies. It shrinks towards its origin, the small orange dot under it. So it still stands on the blue crate.",
         "key": "S",
         "menu": "Object > Transform > Scale",
         "model": "small",
@@ -1052,8 +1291,8 @@
         ]
       },
       {
-        "id": "s13",
-        "text": "Look at the sidebar and click the Item tab on its edge. If the sidebar is closed, move the mouse over the viewport and press N. The Item tab lists what you just did. Location says 1 m at Z. Rotation says 30° at Z. Scale says 0.500 three times. Dimensions is the real size of the crate: 0.5 m each way.",
+        "id": "s15",
+        "text": "Click the Item tab on the edge of the sidebar. It shows the numbers of the selected crate. Location is its place, and Rotation says 30° at Z. Scale says 0.500 three times. Dimensions is the real size, 0.5 m each way.",
         "key": "Left Click",
         "model": "small",
         "mode": "object",
@@ -1067,8 +1306,8 @@
         ]
       },
       {
-        "id": "s14",
-        "text": "Scale 0.500 means that Blender still sees a crate of 1 m and shows it at half size. That causes trouble later. If you round its edges by 2 cm, for example, you get only 1 cm. So make the small size the real size. Move the mouse back over the crates. Press Ctrl + A and choose Scale in the menu that opens. The crate looks the same. But in the Item tab, Scale is now 1.000 and Dimensions is still 0.5 m. This is called applying the scale. Do it each time you resize an object with S.",
+        "id": "s16",
+        "text": "Scale should be 1, or tools that round edges, for example, give wrong sizes later. Move the mouse over the crates, press Ctrl + A and choose Scale. The crate looks the same, but its Scale is now 1.000. This is called applying the scale. Do it each time you resize an object with S.",
         "key": "Ctrl + A",
         "menu": "Object > Apply > Scale",
         "model": "small",
@@ -1083,8 +1322,8 @@
         ]
       },
       {
-        "id": "s15",
-        "text": "Now the red crate, this time without keys. Click the red crate, the one on the left. The orange line moves to the red crate. The Item tab now shows the numbers of the red crate.",
+        "id": "s17",
+        "text": "Now move a crate without keys. Click the red crate, the one on the left. The orange line moves to it, and the Item tab shows the numbers of the red crate.",
         "key": "Left Click",
         "model": "small",
         "mode": "object",
@@ -1099,8 +1338,8 @@
         ]
       },
       {
-        "id": "s16",
-        "text": "The column of buttons on the left side of the viewport is the toolbar. If you see no toolbar, move the mouse over the viewport and press T. Rest the mouse on a button and its name appears. Click the third button from the top, called Move. Three arrows appear on the red crate: red for X, green for Y and blue for Z.",
+        "id": "s18",
+        "text": "The column of buttons on the left side of the viewport is the toolbar. Click its third button, Move. Three arrows appear on the red crate: red for X, green for Y and blue for Z. No toolbar? Move the mouse over the viewport and press T.",
         "key": "Left Click",
         "menu": "Toolbar > Move",
         "model": "small",
@@ -1116,8 +1355,8 @@
         ]
       },
       {
-        "id": "s17",
-        "text": "Put the mouse on the green arrow. Hold the left mouse button and pull the arrow a little towards the blue crate. Let go while there is still a gap between the two crates. The red crate slides along the green line and nowhere else. It doesn't have to be exact. The two buttons under Move are Rotate and Scale. They work the same way: you pull a colored ring to turn, and a colored handle to resize.",
+        "id": "s19",
+        "text": "Put the mouse on the green arrow, hold the left mouse button and pull a little towards the blue crate. Let go while there is still a gap between the two. The red crate slides along the green line and nowhere else.",
         "key": "Drag",
         "model": "dragged",
         "mode": "object",
@@ -1132,8 +1371,8 @@
         ]
       },
       {
-        "id": "s18",
-        "text": "Pulling is quick, but a number is exact. In the Item tab, find Location. Click the middle of the number at Y, and keep the mouse still while you click. Now you can type in it. Type -1.5 and press Enter. The red crate jumps to that place. The gap between it and the blue crate is now exactly 0.5 m.",
+        "id": "s20",
+        "text": "Pulling is quick, but a number is exact. In the Item tab, click the middle of the number at Location Y and keep the mouse still. Type -1.5 and press Enter. The gap between the red crate and the blue one is now exactly 0.5 m.",
         "key": "Left Click",
         "menu": "Sidebar > Item > Location",
         "model": "stack",
@@ -1149,8 +1388,8 @@
         ]
       },
       {
-        "id": "s19",
-        "text": "Click the top button of the toolbar, called Select Box. The arrows disappear, so you can't pull one by accident. Your practice pile is finished.",
+        "id": "s21",
+        "text": "Click the top button of the toolbar, Select Box. The arrows disappear, so you can't pull one by accident. The two buttons under Move are Rotate and Scale. They work the same way, with colored rings and handles.",
         "key": "Left Click",
         "menu": "Toolbar > Select Box",
         "model": "stack",
@@ -1166,8 +1405,8 @@
         ]
       },
       {
-        "id": "s20",
-        "text": "Look at your pile from another side. Put the mouse over the viewport, hold the middle mouse button and move the mouse. Then go on to Your turn and build a pile on your own.",
+        "id": "s22",
+        "text": "Hold the middle mouse button over the viewport and move the mouse. You see your pile from another side. Now go on to Your turn and build a pile on your own.",
         "key": "Middle Mouse",
         "model": "stack",
         "mode": "object",
@@ -1175,6 +1414,7 @@
           "red"
         ],
         "active": "red",
+        "turn": 60,
         "closeup": [
           "blue",
           "red",
@@ -1315,8 +1555,8 @@
         "faces": [
           "red"
         ],
-        "how": "The red crate stands 2 m from the middle, on the left in Blender. Its Location says -2 m at Y. The minus sign tells you on which side of the middle it stands. It waits here until step 15.",
-        "step": "s15"
+        "how": "The red crate stands 2 m from the middle, on the left in Blender. Its Location says -2 m at Y. The minus sign tells you on which side of the middle it stands. It waits here until step 17.",
+        "step": "s17"
       },
       {
         "id": "yellow",
@@ -1624,7 +1864,7 @@
         "how": "Two short moves, each along one line, bring the crate exactly to its place. A number with a minus sign goes the other way along the same line.",
         "key": "G",
         "menu": "Object > Transform > Move",
-        "step": "s10"
+        "step": "s12"
       },
       {
         "id": "turned",
@@ -1708,7 +1948,7 @@
         "how": "R rotates, and Z is the line it turns around: straight up through the crate. That is why the crate stays flat. The number is in degrees. 90 is a quarter turn and 360 is all the way round.",
         "key": "R",
         "menu": "Object > Transform > Rotate",
-        "step": "s11"
+        "step": "s13"
       },
       {
         "id": "small",
@@ -1808,7 +2048,7 @@
         "how": "S multiplies the size, so 0.5 makes the crate half as big. Applying the scale makes that its real size. Scale goes back to 1 in the Item tab, and the crate keeps the size you see.",
         "key": "S",
         "menu": "Object > Transform > Scale",
-        "step": "s12"
+        "step": "s14"
       },
       {
         "id": "beside",
@@ -1903,7 +2143,7 @@
         ],
         "how": "The arrow keeps the crate on one line while you judge the distance by eye. The number in the Item tab makes it exact. G, then Y does the same with keys. Use the way you like better.",
         "menu": "Toolbar > Move",
-        "step": "s17"
+        "step": "s19"
       }
     ],
     "mistakes": [
@@ -2121,7 +2361,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The large area with the grid is the 3D viewport. The grey cube in the middle has an orange outline. The outline means that the cube is selected.",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. A grey cube stands in the middle. Its orange outline means that it is selected.",
         "menu": "File > New > General",
         "model": "cube",
         "mode": "object",
@@ -2132,7 +2372,7 @@
       },
       {
         "id": "s2",
-        "text": "Move the mouse over the 3D viewport and press Shift + A. The Add menu opens at the mouse. A key works in the area that the mouse is over. So keep the mouse over the 3D viewport every time you press a key in this lesson.",
+        "text": "Move the mouse over the 3D viewport, the large area with the grid, and press Shift + A. The Add menu opens at the mouse. Keep the mouse over the viewport every time you press a key in this lesson.",
         "key": "Shift + A",
         "menu": "Add",
         "model": "cube",
@@ -2144,7 +2384,7 @@
       },
       {
         "id": "s3",
-        "text": "In the menu, go to Mesh and click Cylinder. A new object always appears at the 3D cursor. That is the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside the cube and you see little of it. Nothing is wrong. The cylinder is selected now, and the cube is not. The picture here shows the outline of the cylinder as a thin line through the cube.",
+        "text": "In the menu, go to Mesh and click Cylinder. A new object appears at the 3D cursor, the small red and white ring in the middle of the grid. The cube stands there too, so the cylinder is inside it, and you see little of it. Nothing is wrong.",
         "menu": "Add > Mesh > Cylinder",
         "model": "inside",
         "mode": "object",
@@ -2155,7 +2395,7 @@
       },
       {
         "id": "s4",
-        "text": "Look at the bottom left corner of the 3D viewport. A small panel named Add Cylinder is there. If you see only its name, click the name to open the panel. It shows the settings of the object you just added.",
+        "text": "Look at the bottom left corner of the viewport. A small panel named Add Cylinder shows the settings of the new object. If you see only its name, click the name. The panel is there only until you do something else, so set the numbers now.",
         "model": "inside",
         "mode": "object",
         "select": [
@@ -2175,7 +2415,7 @@
       },
       {
         "id": "s6",
-        "text": "In the same panel, Vertices is the number of sides. Double-click its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
+        "text": "Vertices in the same panel is the number of sides. Double-click its number, type 8 and press Enter. The round cylinder now has eight flat sides.",
         "model": "eight",
         "mode": "object",
         "select": [
@@ -2185,7 +2425,7 @@
       },
       {
         "id": "s7",
-        "text": "Double-click the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m. Set these numbers right after you add an object. The panel always shows the last thing you did. After your next action, the settings of the cylinder are gone from it.",
+        "text": "Double-click the number next to Radius, type 0.5 and press Enter. The radius goes from the middle to a corner, so the cylinder is now 1 m thick. Depth is its height. Leave it at 2 m.",
         "model": "post",
         "mode": "object",
         "select": [
@@ -2195,7 +2435,7 @@
       },
       {
         "id": "s8",
-        "text": "Move the mouse to the middle of the 3D viewport and press F2. A small box opens with the name Cylinder. Type Post and press Enter. The new name replaces the old one. The list at the top right of the window now says Post too. That list is the Outliner. It shows every object in your scene.",
+        "text": "Move the mouse to the middle of the viewport and press F2. A small box opens. Type Post and press Enter. The list at the top right of the window now says Post. That list is the Outliner, and it shows every object in your scene.",
         "key": "F2",
         "menu": "Edit > Rename Active Item",
         "model": "post",
@@ -2242,7 +2482,7 @@
       },
       {
         "id": "s9",
-        "text": "Keep the mouse over the 3D viewport and press Shift + D. Blender makes a copy of the post. The copy follows the mouse at once. Don't click, and go on with the next step. In the picture here, the copy is still exactly on the post, so you see only one.",
+        "text": "Keep the mouse over the viewport and press Shift + D. Blender makes a copy of the post, and the copy follows the mouse. Don't click, and go on with the next step. In the picture here, the copy is still exactly on the post.",
         "key": "Shift + D",
         "menu": "Object > Duplicate Objects",
         "model": "doubled",
@@ -2254,7 +2494,7 @@
       },
       {
         "id": "s10",
-        "text": "Press X. Now the copy can only move along the red line. Type -6, with the minus sign, and press Enter. The copy now stands on the other side of the cube. In Blender, a part of it may be hidden behind the cube. The copy is selected now, and the first post is not.",
+        "text": "Press X. Now the copy moves only along the red line. Type -6, with the minus sign, and press Enter. The copy stands on the other side of the cube, which may hide a part of it. The copy is selected now, and the first post is not.",
         "key": "X",
         "model": "pair",
         "mode": "object",
@@ -2265,7 +2505,7 @@
       },
       {
         "id": "s11",
-        "text": "Two objects can't have the same name, so Blender named the copy Post.001. Find that name in the Outliner at the top right and double-click it. Type Post 2 and press Enter. This does the same as F2.",
+        "text": "Two objects can't have the same name, so Blender named the copy Post.001. Double-click that name in the Outliner, type Post 2 and press Enter. This does the same as F2.",
         "key": "Double Click",
         "model": "pair",
         "mode": "object",
@@ -2316,7 +2556,7 @@
       },
       {
         "id": "s12",
-        "text": "You don't need the cube any more. Move the mouse back to the 3D viewport and click the cube. The orange outline is round the cube now, and no longer round the copy. Always look where the outline is before you delete. Deleting removes everything that is selected.",
+        "text": "You don't need the cube any more. Click it in the viewport. The orange outline is round the cube now, and no longer round the copy. Always look at the outline before you delete, because everything that is selected goes.",
         "key": "Left Click",
         "model": "pair",
         "mode": "object",
@@ -2327,7 +2567,7 @@
       },
       {
         "id": "s13",
-        "text": "Keep the mouse over the 3D viewport and press X. A small box asks: Delete selected objects? Click Delete. The cube is gone, and the two posts are left. Nothing is selected now, so nothing has an outline. The Delete key does the same without asking.",
+        "text": "Keep the mouse over the viewport and press X. A small box asks: Delete selected objects? Click Delete. The cube is gone, and the two posts are left. The Delete key does the same without asking.",
         "key": "X",
         "menu": "Object > Delete",
         "model": "gate",
@@ -2335,14 +2575,14 @@
       },
       {
         "id": "s14",
-        "text": "New objects appear at the 3D cursor, and you can move it by accident. Try it once. Hold Shift and click an empty place in the 3D viewport with the right mouse button. The red and white ring jumps there. An object that you add now would appear there.",
+        "text": "You can move the 3D cursor by accident. Try it once. Hold Shift and click an empty place in the viewport with the right mouse button. The red and white ring jumps there. An object that you add now would appear there.",
         "key": "Shift + Right Click",
         "model": "gate",
         "mode": "object"
       },
       {
         "id": "s15",
-        "text": "Press Shift + C. The 3D cursor goes back to the middle of the world, where the red line and the green line cross. The view changes too, so that you see everything in the scene. Your two posts are finished. Now go on to Your turn and add some objects on your own.",
+        "text": "Press Shift + C. The 3D cursor goes back to the middle of the grid, and the view shows everything in the scene. Now go on to Your turn and add some objects on your own.",
         "key": "Shift + C",
         "menu": "View > Align View > Center Cursor and Frame All",
         "model": "gate",
@@ -3522,7 +3762,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The picture on this page already shows the six objects of this lesson: three crates and three barrels, in red, blue and yellow. They have no orange line yet. You load them in step 4.",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The picture on this page already shows the six objects of this lesson. They have no orange line yet, because you load them in step 4.",
         "menu": "File > New > General",
         "model": "yard",
         "mode": "object"
@@ -3537,14 +3777,14 @@
       },
       {
         "id": "s3",
-        "text": "Keep the mouse over the 3D viewport and press N. The sidebar opens on the right side of the viewport. Click the Blearn tab on its edge.",
+        "text": "Keep the mouse over the viewport and press N. The sidebar opens on its right side. Click the Blearn tab on the edge of the sidebar.",
         "key": "N",
         "model": "yard",
         "mode": "object"
       },
       {
         "id": "s4",
-        "text": "Pick this lesson from the list in the Blearn tab. Then press Load starter file. Three crates and three barrels appear on the grid. Each has an orange line around it, because all six are selected.",
+        "text": "Pick this lesson from the list, then press Load starter file. Three crates and three barrels appear on the grid, in red, blue and yellow. Each has an orange line, because all six are selected.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -3560,7 +3800,7 @@
       },
       {
         "id": "s5",
-        "text": "Now look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. The first line says Scene Collection. Under it is a line named Collection. Under that are the names of the six new objects, of a camera and of a light. If you can't see all the names, move the mouse over the list and turn the mouse wheel. This page shows the list under the text. A blue frame in it marks the place to click.",
+        "text": "Look at the top right corner of the Blender window. The list there is the Outliner. It shows everything in your scene, each thing on its own line. Can't you see all the names? Move the mouse over the list and turn the mouse wheel.",
         "model": "yard",
         "mode": "object",
         "select": [
@@ -3634,7 +3874,37 @@
       },
       {
         "id": "s6",
-        "text": "A collection is a named group of objects, like a folder for files. A new file has one group, named Collection, and everything is in it. In front of the name Collection is a small arrow. Click it. The names under Collection fold away. Click the arrow again, and the names are back.",
+        "text": "A collection is a named group of objects, like a folder for files. A new file has one, named Collection, and everything is in it. Click the small arrow in front of that name. The names under it fold away. On this page, a blue frame marks the place to click.",
+        "key": "Left Click",
+        "model": "yard",
+        "mode": "object",
+        "select": [
+          "red_crate",
+          "red_barrel",
+          "blue_crate",
+          "blue_barrel",
+          "yellow_crate",
+          "yellow_barrel"
+        ],
+        "active": "blue_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1,
+            "folded": true,
+            "point": "arrow"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "text": "Click the arrow again. The names are back. Folding only makes the list shorter. In the 3D viewport nothing changed.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -3709,8 +3979,8 @@
         ]
       },
       {
-        "id": "s7",
-        "text": "Now sort the scene. First the crates get a collection of their own. Click the red crate in the 3D viewport. Only this crate has the orange line now. Its name lights up in the Outliner too.",
+        "id": "s8",
+        "text": "Now sort the scene. First the crates get a collection of their own. Click the red crate in the viewport. Only this crate has the orange line now, and its name lights up in the Outliner too.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -3774,7 +4044,7 @@
         ]
       },
       {
-        "id": "s8",
+        "id": "s9",
         "text": "Hold Shift and click the blue crate. Keep Shift down and click the yellow crate. All three crates have an orange line now, and the barrels have none.",
         "key": "Shift + Left Click",
         "model": "yard",
@@ -3787,8 +4057,8 @@
         "active": "yellow_crate"
       },
       {
-        "id": "s9",
-        "text": "Keep the mouse over the 3D viewport and press M. A menu named Move to Collection opens at the mouse. It has the names of the collections in your scene, and an entry named New Collection.",
+        "id": "s10",
+        "text": "Keep the mouse over the viewport and press M. A menu named Move to Collection opens at the mouse. It has the names of the collections in your scene, and an entry named New Collection.",
         "key": "M",
         "menu": "Object > Collection > Move to Collection",
         "model": "yard",
@@ -3801,7 +4071,7 @@
         "active": "yellow_crate"
       },
       {
-        "id": "s10",
+        "id": "s11",
         "text": "Click New Collection. A small box opens and asks for a name.",
         "key": "Left Click",
         "model": "yard",
@@ -3814,8 +4084,8 @@
         "active": "yellow_crate"
       },
       {
-        "id": "s11",
-        "text": "Click the Name field. Press Ctrl + A, so that the whole old name is marked. Type Crates and press Enter. Then click Create, the button under the field. Blender makes the collection and moves the three crates into it.",
+        "id": "s12",
+        "text": "Click the Name field. Press Ctrl + A, so that the whole old name is marked. Type Crates and press Enter. The field now says Crates, and the box is still open.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -3824,72 +4094,12 @@
           "blue_crate",
           "yellow_crate"
         ],
-        "active": "yellow_crate",
-        "outliner": [
-          {
-            "name": "Scene Collection",
-            "kind": "scene",
-            "depth": 0
-          },
-          {
-            "name": "Collection",
-            "kind": "collection",
-            "depth": 1
-          },
-          {
-            "name": "Blue Barrel",
-            "kind": "mesh",
-            "depth": 2
-          },
-          {
-            "name": "Camera",
-            "kind": "camera",
-            "depth": 2
-          },
-          {
-            "name": "Light",
-            "kind": "light",
-            "depth": 2
-          },
-          {
-            "name": "Red Barrel",
-            "kind": "mesh",
-            "depth": 2
-          },
-          {
-            "name": "Yellow Barrel",
-            "kind": "mesh",
-            "depth": 2
-          },
-          {
-            "name": "Crates",
-            "kind": "collection",
-            "depth": 1
-          },
-          {
-            "name": "Blue Crate",
-            "kind": "mesh",
-            "depth": 2,
-            "selected": true
-          },
-          {
-            "name": "Red Crate",
-            "kind": "mesh",
-            "depth": 2,
-            "selected": true
-          },
-          {
-            "name": "Yellow Crate",
-            "kind": "mesh",
-            "depth": 2,
-            "selected": true,
-            "active": true
-          }
-        ]
+        "active": "yellow_crate"
       },
       {
-        "id": "s12",
-        "text": "Look at the Outliner. It has a new line named Crates, and the names of the three crates are under it. If you see no names there, click the small arrow in front of Crates. In the 3D viewport nothing moved. A collection changes the list, and not the place of an object.",
+        "id": "s13",
+        "text": "Click Create, the button under the field. The Outliner has a new line named Crates, with the three crates under it. No names there? Click the small arrow in front of Crates. In the viewport nothing moved: a collection changes the list, and not the place of an object.",
+        "key": "Left Click",
         "model": "yard",
         "mode": "object",
         "select": [
@@ -3962,8 +4172,8 @@
         ]
       },
       {
-        "id": "s13",
-        "text": "The barrels get a collection too. This time, make it in the Outliner. Right-click the first line of the Outliner, the one that says Scene Collection. A menu opens. Click New Collection. A new line appears, named Collection 3. It is empty.",
+        "id": "s14",
+        "text": "The barrels get a collection too. This time, make it in the Outliner. Right-click the first line, Scene Collection, and click New Collection in the menu. A new line appears, named Collection 3. It is empty.",
         "key": "Right Click",
         "model": "yard",
         "mode": "object",
@@ -4042,7 +4252,7 @@
         ]
       },
       {
-        "id": "s14",
+        "id": "s15",
         "text": "Double-click the name Collection 3 in the Outliner. Type Barrels and press Enter. You rename a collection the same way as an object.",
         "key": "Double Click",
         "model": "yard",
@@ -4122,8 +4332,8 @@
         ]
       },
       {
-        "id": "s15",
-        "text": "Find the name Red Barrel in the Outliner and click it. The red barrel in the 3D viewport gets the orange line. A click on a name selects the object, like a click on the object itself.",
+        "id": "s16",
+        "text": "Click the name Red Barrel in the Outliner. The red barrel in the viewport gets the orange line. A click on a name does the same as a click on the object.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object",
@@ -4198,8 +4408,8 @@
         ]
       },
       {
-        "id": "s16",
-        "text": "Now drag that name. Press the left mouse button on the name Red Barrel and keep it down. Move the mouse onto the name Barrels and let go. Red Barrel is now under Barrels. Let go on the collection, and not on the name of another object.",
+        "id": "s17",
+        "text": "Now drag that name. Hold the left mouse button on Red Barrel, move the mouse onto the name Barrels and let go. Red Barrel is now under Barrels. Let go on the collection, and not on the name of another object.",
         "key": "Drag",
         "model": "yard",
         "mode": "object",
@@ -4274,8 +4484,8 @@
         ]
       },
       {
-        "id": "s17",
-        "text": "The other two barrels go together, with M. Click the blue barrel in the 3D viewport. Then hold Shift and click the yellow barrel.",
+        "id": "s18",
+        "text": "The other two barrels go together. Click the blue barrel in the viewport. Then hold Shift and click the yellow barrel. Both have an orange line now.",
         "key": "Shift + Left Click",
         "model": "yard",
         "mode": "object",
@@ -4286,8 +4496,8 @@
         "active": "yellow_barrel"
       },
       {
-        "id": "s18",
-        "text": "Keep the mouse over the 3D viewport and press M. This time, click Barrels in the menu. Both barrels move to that collection. Now the Outliner is easy to read: Crates holds the three crates, Barrels holds the three barrels, and Collection holds only the camera and the light.",
+        "id": "s19",
+        "text": "Keep the mouse over the viewport and press M. This time, click Barrels in the menu. Both barrels move to that collection. Now the list is easy to read. Only the camera and the light are left in Collection.",
         "key": "M",
         "menu": "Object > Collection > Move to Collection",
         "model": "yard",
@@ -4364,8 +4574,8 @@
         ]
       },
       {
-        "id": "s19",
-        "text": "A collection can hide all its objects at once. Find the line Crates in the Outliner. At its right end are a tick box, an eye and a camera. Click the eye. The three crates disappear from the 3D viewport, and only the barrels are left. The crates are not deleted. Their names are still in the Outliner.",
+        "id": "s20",
+        "text": "At the right end of the line Crates are a tick box, an eye and a camera. Click the eye. The crates disappear, but they are not deleted: their names are still in the list.",
         "key": "Left Click",
         "model": "barrels_only",
         "mode": "object",
@@ -4443,7 +4653,7 @@
         ]
       },
       {
-        "id": "s20",
+        "id": "s21",
         "text": "Click the same eye again. The crates are back. Use the eye when you want a short look at the rest of the scene.",
         "key": "Left Click",
         "model": "yard",
@@ -4521,8 +4731,8 @@
         ]
       },
       {
-        "id": "s21",
-        "text": "Now click the tick box on the line Crates, so that its tick is gone. The crates disappear again. This is stronger than the eye. Without the tick, Blender leaves the whole collection out. A picture that you render later does not show it. A collection that is hidden with the eye is still in that picture.",
+        "id": "s22",
+        "text": "Click the tick box on the line Crates, so that its tick is gone. The crates disappear again. This is stronger than the eye: a picture that you render later leaves the crates out too. With only the eye closed, they would be in that picture.",
         "key": "Left Click",
         "model": "barrels_only",
         "mode": "object",
@@ -4585,7 +4795,7 @@
         ]
       },
       {
-        "id": "s22",
+        "id": "s23",
         "text": "Click the box again, so that it has its tick. The crates are back.",
         "key": "Left Click",
         "model": "yard",
@@ -4663,15 +4873,15 @@
         ]
       },
       {
-        "id": "s23",
-        "text": "Click an empty place in the 3D viewport, away from the objects. Now nothing is selected, and no object has an orange line.",
+        "id": "s24",
+        "text": "Click an empty place in the viewport, away from the objects. Now nothing is selected, and no object has an orange line.",
         "key": "Left Click",
         "model": "yard",
         "mode": "object"
       },
       {
-        "id": "s24",
-        "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once, without a click on each one. What you do next happens to all of them. Your scene is sorted. Now go to Your turn and sort it another way.",
+        "id": "s25",
+        "text": "Right-click the name Crates in the Outliner and click Select Objects. All three crates are selected at once. Now go to Your turn and sort the scene another way.",
         "key": "Right Click",
         "model": "yard",
         "mode": "object",
@@ -4936,7 +5146,7 @@
         "how": "M moves everything that is selected, so you select first. The crates stay where they are in the 3D viewport. Only the list in the Outliner changes.",
         "key": "M",
         "menu": "Object > Collection > Move to Collection",
-        "step": "s11"
+        "step": "s13"
       },
       {
         "id": "barrels",
@@ -5247,7 +5457,7 @@
         "how": "A collection that you make in the Outliner is empty. You fill it with M, or you drag names onto it in the Outliner. Both ways do the same.",
         "key": "M",
         "menu": "Object > Collection > Move to Collection",
-        "step": "s18"
+        "step": "s19"
       },
       {
         "id": "whole",
@@ -5342,7 +5552,7 @@
         ],
         "how": "A collection knows its objects. So one click selects them all, even when they stand far apart or behind other objects.",
         "key": "Right Click",
-        "step": "s24"
+        "step": "s25"
       },
       {
         "id": "hidden",
@@ -5623,7 +5833,7 @@
           }
         ],
         "how": "The eye hides every object of the collection in the 3D viewport, and nothing else. The barrels are in another collection, so they stay. Click the eye again to get the crates back.",
-        "step": "s19"
+        "step": "s20"
       }
     ],
     "mistakes": [
@@ -5829,7 +6039,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The grey cube in the middle is your first crate. Right now this scene is only in the memory of the computer. If Blender closes, the scene is gone.",
+        "text": "Start a new file in Blender: click File, then New, then General. If Blender asks about saving, click Don't Save. The grey cube in the middle is your first crate. This scene is only in the memory of the computer. If Blender closes, the scene is gone.",
         "menu": "File > New > General",
         "model": "one",
         "mode": "object",
@@ -5840,7 +6050,7 @@
       },
       {
         "id": "s2",
-        "text": "Look at the title bar. That is the line at the very top of the Blender window. It starts with (Unsaved). This means that the scene is not in a file yet.",
+        "text": "Look at the title bar, the line at the very top of the Blender window. It starts with (Unsaved). This means that the scene is not in a file yet.",
         "model": "one",
         "mode": "object",
         "select": [
@@ -5850,7 +6060,7 @@
       },
       {
         "id": "s3",
-        "text": "Move the mouse over the 3D viewport and press Ctrl + S. That is the key for saving. The first time, the scene has no file yet. So Blender opens a window named Blender File View. In it you choose a folder and a name.",
+        "text": "Move the mouse over the 3D viewport and press Ctrl + S, the key for saving. The scene has no file yet, so a window named Blender File View opens. In it you choose a folder and a name.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "one",
@@ -5862,7 +6072,7 @@
       },
       {
         "id": "s4",
-        "text": "On the left of this window is a list of places on your computer. Click a place that you will find again, for example Documents. The middle of the window shows what is in that folder. The line at the top shows where the folder is. Read that line once, so that you know where your file will be.",
+        "text": "On the left of this window is a list of places on your computer. Click a place that you will find again, for example Documents. The line at the top shows where this folder is. Read it once, so that you know where your file will be.",
         "model": "one",
         "mode": "object",
         "select": [
@@ -5872,7 +6082,7 @@
       },
       {
         "id": "s5",
-        "text": "The field at the bottom is for the name of the file. It shows a name such as untitled.blend. Click the field and press Ctrl + A, so that the whole old name is selected. Type crates.blend and press Enter. The ending .blend says that this is a Blender file.",
+        "text": "The field at the bottom is for the name of the file. Click it and press Ctrl + A, so that the whole old name is selected. Type crates.blend and press Enter. The ending .blend says that this is a Blender file.",
         "model": "one",
         "mode": "object",
         "select": [
@@ -5882,7 +6092,7 @@
       },
       {
         "id": "s6",
-        "text": "Click the blue button Save Blender File at the bottom right. The window closes. Your scene is now in the file crates.blend. Look at the title bar: it shows the name of the file where it said (Unsaved) before. A .blend file holds the whole scene: every object with its name and its place, the camera, the light, and also how the Blender window is arranged.",
+        "text": "Click the blue button Save Blender File at the bottom right. The window closes, and the title bar shows the name of your file. The file crates.blend now holds the whole scene: every object with its name and its place, the camera and the light.",
         "model": "one",
         "mode": "object",
         "select": [
@@ -5892,7 +6102,7 @@
       },
       {
         "id": "s7",
-        "text": "Now change the scene. Move the mouse over the 3D viewport. Press Shift + D, then Z, type 2 and press Enter. A second crate stands on the first. Look at the title bar again: a small star, *, is now in front of the name. The star means that the scene has changes which are not in the file yet.",
+        "text": "Now change the scene. Move the mouse over the viewport. Press Shift + D, then Z, type 2 and press Enter. A second crate stands on the first. In the title bar, a small star is now in front of the name. It means that some changes are not in the file yet.",
         "key": "Shift + D",
         "model": "two",
         "mode": "object",
@@ -5903,7 +6113,7 @@
       },
       {
         "id": "s8",
-        "text": "Press Ctrl + S again. This time Blender asks nothing. The file has a name, so Blender writes the scene into crates.blend at once. The star is gone. At the bottom edge of the window a short message says: Saved \"crates.blend\". Make this a habit: press Ctrl + S after every piece of work that you want to keep.",
+        "text": "Press Ctrl + S again. This time Blender asks nothing and writes the scene into crates.blend. The star is gone, and a short message at the bottom says: Saved \"crates.blend\". Do this after every piece of work that you want to keep.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "two",
@@ -5915,7 +6125,7 @@
       },
       {
         "id": "s9",
-        "text": "Blender did one more thing. Before it wrote the new file, it kept the old file and named it crates.blend1. Open your folder in the file manager of your computer, outside Blender, and look: both files are there. Windows may show the first one as crates, without the ending. The file crates.blend1 is your file as it was before the last save. The picture here shows what is in it: one crate.",
+        "text": "Blender also kept the old file and named it crates.blend1. Open your folder outside Blender, in the file manager of your computer. Both files are there. Windows may hide the ending .blend. The picture here shows what is in crates.blend1, your scene before the last save: one crate.",
         "model": "one",
         "mode": "object",
         "select": [
@@ -5937,7 +6147,7 @@
       },
       {
         "id": "s11",
-        "text": "This is a good moment to keep the old state and go on in a new file. Click File, then Save Incremental. Blender saves the scene under the same name with the next number: crates1.blend. The title bar shows the new name. From now on Ctrl + S saves into crates1.blend. The file crates.blend stays as it is, with two crates and no barrel.",
+        "text": "Keep the old state, and go on in a new file. Click File, then Save Incremental. Blender saves the scene as crates1.blend, the same name with the next number. From now on, Ctrl + S saves into that file. In crates.blend there are still two crates and no barrel.",
         "key": "Ctrl + Alt + S",
         "menu": "File > Save Incremental",
         "model": "three",
@@ -5957,7 +6167,7 @@
       },
       {
         "id": "s13",
-        "text": "Press Ctrl + S. Now the mistake is in crates1.blend. Today Ctrl + Z could still bring the crate back. But Blender forgets the steps for Ctrl + Z when it closes, because they are not saved in the file. Imagine that you find the mistake tomorrow. You have two ways back.",
+        "text": "Press Ctrl + S. Now the mistake is in crates1.blend. Today Ctrl + Z could still bring the crate back. But Blender forgets those steps when it closes. Imagine that you find the mistake tomorrow. You have two ways back.",
         "key": "Ctrl + S",
         "menu": "File > Save",
         "model": "broken",
@@ -5965,7 +6175,7 @@
       },
       {
         "id": "s14",
-        "text": "The first way is the older version. Click File, then Open Recent, then crates.blend. The upper crate is back, because this file was saved before the mistake. But the barrel is missing: this file was also saved before you added the barrel. An older version costs you everything that you did after it.",
+        "text": "The first way is the older version. Click File, then Open Recent, then crates.blend. The upper crate is back, because you saved this file before the mistake. But the barrel is missing: you added it later. An older version costs you everything that you did after it.",
         "key": "Shift + Ctrl + O",
         "menu": "File > Open Recent",
         "model": "two",
@@ -5977,7 +6187,7 @@
       },
       {
         "id": "s15",
-        "text": "The second way is the backup file. Click File, then Open. The Blender File View window shows your folder with crates.blend and crates1.blend. Backup files are hidden. At the top right of this window is a small funnel. Click the small arrow right beside the funnel. In the list that opens, tick Backup .blend Files. Now crates.blend1 and crates1.blend1 show too.",
+        "text": "The second way is the backup file. Click File, then Open. The Blender File View window shows your folder with crates.blend and crates1.blend. The backup files are there too, but Blender hides them.",
         "key": "Ctrl + O",
         "menu": "File > Open",
         "model": "two",
@@ -5989,7 +6199,18 @@
       },
       {
         "id": "s16",
-        "text": "Double-click crates1.blend1. Blender opens it. This is crates1.blend as it was before your last save: both crates and the barrel are there. A backup file takes you back by one save, and only by one.",
+        "text": "At the top right of this window is a small funnel. Click the small arrow right beside it. In the list that opens, tick Backup .blend Files. Now crates.blend1 and crates1.blend1 show too.",
+        "key": "Left Click",
+        "model": "two",
+        "mode": "object",
+        "select": [
+          "top"
+        ],
+        "active": "top"
+      },
+      {
+        "id": "s17",
+        "text": "Double-click crates1.blend1. This is crates1.blend as it was before your last save: both crates and the barrel are there. A backup file takes you back by one save, and only by one.",
         "key": "Double Click",
         "model": "three",
         "mode": "object",
@@ -5999,7 +6220,7 @@
         "active": "barrel"
       },
       {
-        "id": "s17",
+        "id": "s18",
         "text": "The title bar now shows crates1.blend1. Don't press Ctrl + S here: it would save under that odd name. Press Shift + Ctrl + S. That is Save As, and it opens the Blender File View window again.",
         "key": "Shift + Ctrl + S",
         "menu": "File > Save As",
@@ -6011,7 +6232,7 @@
         "active": "barrel"
       },
       {
-        "id": "s18",
+        "id": "s19",
         "text": "Click the name field and press Ctrl + A. Type crates2.blend and press Enter. Then click the blue button Save As. You now work in crates2.blend.",
         "model": "three",
         "mode": "object",
@@ -6021,8 +6242,19 @@
         "active": "barrel"
       },
       {
-        "id": "s19",
-        "text": "One more rescue is for work that you did not save at all. Click the upper crate. With the mouse over the 3D viewport, press Shift + D, then Z, type 2 and press Enter. A third crate stands on top, and the star is in the title bar. Don't save now.",
+        "id": "s20",
+        "text": "There is also a rescue for work that you did not save at all. To try it, you make a change and don't save it. Click the upper crate. Only this crate is selected now.",
+        "key": "Left Click",
+        "model": "three",
+        "mode": "object",
+        "select": [
+          "top"
+        ],
+        "active": "top"
+      },
+      {
+        "id": "s21",
+        "text": "Keep the mouse over the viewport. Press Shift + D, then Z, type 2 and press Enter. A third crate stands on top, and the star is in the title bar. Don't save now.",
         "key": "Shift + D",
         "model": "tall",
         "mode": "object",
@@ -6032,8 +6264,8 @@
         "active": "third"
       },
       {
-        "id": "s20",
-        "text": "Close Blender: click File, then Quit. Blender sees the changes and asks: Save changes before closing? Save would keep them. Cancel would take you back to your scene. This time click Don't Save, on purpose. Blender closes. The picture here shows what is in crates2.blend: there is no third crate in it.",
+        "id": "s22",
+        "text": "Click File, then Quit. Blender asks: Save changes before closing? This time click Don't Save, on purpose. Blender closes. The picture here shows what is in crates2.blend: the third crate is not in it.",
         "key": "Ctrl + Q",
         "menu": "File > Quit",
         "model": "three",
@@ -6044,8 +6276,8 @@
         "active": "barrel"
       },
       {
-        "id": "s21",
-        "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Every time Blender closes, it writes the scene of that moment into a file of its own, also when you click Don't Save. Last Session opens that file. There is only one such file, and Blender replaces it the next time it closes. So use this rescue before you do anything else.",
+        "id": "s23",
+        "text": "Start Blender again. Click File, then Recover, then Last Session. The third crate is back. Blender keeps the scene of the moment it closes, also after Don't Save. But the next closing replaces it, so use this rescue before you do anything else.",
         "menu": "File > Recover > Last Session",
         "model": "tall",
         "mode": "object",
@@ -6055,7 +6287,7 @@
         "active": "third"
       },
       {
-        "id": "s22",
+        "id": "s24",
         "text": "Press Ctrl + S, so that the third crate is in a file of yours. The star in the title bar goes away. If the Blender File View window opens instead, type crates2.blend as the name and save there.",
         "key": "Ctrl + S",
         "menu": "File > Save",
@@ -6067,8 +6299,8 @@
         "active": "third"
       },
       {
-        "id": "s23",
-        "text": "The last rescue is for a crash: Blender or the computer stops without a warning. Then there is no Last Session. But while you work, Blender saves a copy of your scene every 2 minutes, in a folder for temporary files. After a crash, click File, then Recover, then Auto Save. A list of these copies opens. Open the newest one. You can still lose up to 2 minutes of work, so Ctrl + S stays your real protection. Now go to Your turn.",
+        "id": "s25",
+        "text": "Blender can also crash: it stops without a warning. Then there is no Last Session. But Blender saves a copy of your scene every 2 minutes. After a crash, click File, then Recover, then Auto Save, and open the newest copy. You can still lose 2 minutes, so press Ctrl + S often. Now go to Your turn.",
         "menu": "File > Recover > Auto Save",
         "model": "tall",
         "mode": "object",
@@ -6924,7 +7156,7 @@
         ],
         "how": "You did not save this crate before Blender closed. No file of yours had it. Only File > Recover > Last Session could bring it back.",
         "menu": "File > Recover > Last Session",
-        "step": "s19"
+        "step": "s21"
       }
     ],
     "mistakes": [
@@ -7098,7 +7330,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "These steps are a plan. They say what to build and how to measure it, and not every key. When you want to see how a part is made, tap its number on the picture. The dashed lines show the finished stack. Start with a new file: File, New, General. The grey cube in it is 2 m wide. Don't delete it this time, because it becomes your first crate. If the 3D viewport itself is still strange to you, go back to lesson 1-01.",
+        "text": "These steps are a plan: what to build and how to measure it, but not every key. To see how a part is made, tap its number on the picture. Start with a new file: File, New, General. Keep the grey cube. It is 2 m wide and becomes your first crate. Stuck? Lesson 1-01 shows the 3D viewport.",
         "menu": "File > New > General",
         "model": "cube",
         "mode": "object",
@@ -7109,7 +7341,7 @@
       },
       {
         "id": "s2",
-        "text": "Build from the bottom up. The Big Crate comes first, because everything else stands on it or against it. Make the grey cube 1.5 m wide, deep and high. Its middle is at the height 0, so half of it is under the grid. Lift it by half its height: 0.75 m. Apply the scale and name it Big Crate. Do this with every object: size, place, scale, name. Then you forget nothing. Stuck? Lesson 1-02 shows how to move and scale.",
+        "text": "Build from the bottom up: the Big Crate first. Make the grey cube 1.5 m wide, deep and high. Half of it is under the grid, so lift it by 0.75 m. Apply the scale and name it. Do this with every object: size, place, scale, name. Stuck? Lesson 1-02 shows how to move and scale.",
         "model": "big",
         "mode": "object",
         "select": [
@@ -7119,7 +7351,7 @@
       },
       {
         "id": "s3",
-        "text": "Next is the Crate, a new cube of 1 m. It stands on the grid, flat against one side of the Big Crate. To find its place, add the two halves: 0.75 m of the Big Crate and 0.5 m of the Crate. So the two middles are 1.25 m apart. The height of its middle is half its own height, 0.5 m. Stuck? Lesson 1-03 shows how to add an object and set its numbers.",
+        "text": "The Crate is a new cube of 1 m. It stands on the grid, flat against a side of the Big Crate. Add the two halves, 0.75 m and 0.5 m: the two middles are 1.25 m apart. Its own middle is at the height 0.5 m. Stuck? Lesson 1-03 shows how to add an object.",
         "model": "crate",
         "mode": "object",
         "select": [
@@ -7129,7 +7361,7 @@
       },
       {
         "id": "s4",
-        "text": "The Small Crate is a copy of the Crate, at half the size: 0.5 m. It stands on the middle of the Crate and is turned 30 degrees, so that the stack looks less stiff. The top of the Crate is at 1 m. Add half the height of the Small Crate, 0.25 m, and its middle belongs at 1.25 m. You resized it, so apply its scale. Stuck? Lesson 1-02 shows how to turn and apply, and lesson 1-03 how to copy.",
+        "text": "The Small Crate is a copy of the Crate at half the size, 0.5 m. It stands on the middle of the Crate, turned 30 degrees. The top of the Crate is at 1 m, so its middle belongs at 1.25 m. Stuck? Lesson 1-02 shows how to turn and scale, and lesson 1-03 how to copy.",
         "model": "small",
         "mode": "object",
         "select": [
@@ -7139,7 +7371,17 @@
       },
       {
         "id": "s5",
-        "text": "Now two barrels on the grid. A barrel is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. Make one, name it Barrel 1 and copy it for Barrel 2. Both touch a side of the Big Crate: 0.75 m and the radius 0.4 m make 1.15 m from middle to middle. Side by side, the two barrels are 0.8 m apart, twice the radius. Stuck? Lesson 1-03 shows the settings of a cylinder.",
+        "text": "Barrel 1 is a cylinder with 12 sides, a radius of 0.4 m and a depth of 1 m. It stands on the grid and touches a side of the Big Crate. 0.75 m and the radius make 1.15 m from middle to middle. Leave room beside it for Barrel 2. Stuck? Lesson 1-03 shows how to add a cylinder.",
+        "model": "one_barrel",
+        "mode": "object",
+        "select": [
+          "barrel_1"
+        ],
+        "active": "barrel_1"
+      },
+      {
+        "id": "s6",
+        "text": "Barrel 2 is a copy of Barrel 1. It touches the same side of the Big Crate, right beside Barrel 1. The two barrels touch too, so their middles are 0.8 m apart, twice the radius. Stuck? Lesson 1-03 shows how to copy and rename.",
         "model": "barrels",
         "mode": "object",
         "select": [
@@ -7148,8 +7390,8 @@
         "active": "barrel_2"
       },
       {
-        "id": "s6",
-        "text": "The third barrel, the Top Barrel, stands on the middle of the Big Crate. Copy one of the others, and you don't have to set its size again. The top of the Big Crate is at 1.5 m. Half a barrel is 0.5 m. So its middle belongs at 2 m. Name it Top Barrel. Now walk round the stack with your view and look for gaps. Stuck? Lesson 1-03 shows how to copy.",
+        "id": "s7",
+        "text": "The Top Barrel is a copy too. It stands on the middle of the Big Crate. The top of that crate is at 1.5 m, and half a barrel is 0.5 m, so its middle belongs at 2 m. Look at the stack from all sides. Is there a gap? Stuck? Lesson 1-03 shows how to copy.",
         "model": "pile",
         "mode": "object",
         "select": [
@@ -7158,8 +7400,8 @@
         "active": "top_barrel"
       },
       {
-        "id": "s7",
-        "text": "Go through the stack before you call it finished. Click one object after another and look at the Item tab of the sidebar. Scale must say 1.000 three times. If it does not, apply it. Look at the names in the Outliner too. A copy that you forgot still ends in .001. Look at the Small Crate with care, because you resized it. Stuck? Lesson 1-02 shows the Item tab, and lesson 1-03 how to rename.",
+        "id": "s8",
+        "text": "Now check every object. Click it and look at the Item tab: Scale must say 1.000 three times. The picture starts with the Small Crate, because you resized it. Then read the names in the Outliner. A copy that you forgot still ends in .001. Stuck? Lesson 1-02 shows the Item tab, and lesson 1-03 how to rename.",
         "model": "pile",
         "mode": "object",
         "select": [
@@ -7168,8 +7410,86 @@
         "active": "small"
       },
       {
-        "id": "s8",
-        "text": "Last, sort and save. Put the three crates in a collection named Crates, and the three barrels in one named Barrels. The picture shows the barrels selected, ready to move together. The camera and the light stay in Collection. Then save your file under a name you will know again, because this stack is the first piece of your game. Stuck? Lesson 1-04 shows collections, and lesson 1-05 saving. Now go to Your turn.",
+        "id": "s9",
+        "text": "Sort the stack. The three crates belong in a collection named Crates, and the three barrels in one named Barrels. The camera and the light stay in Collection. Stuck? Lesson 1-04 shows collections.",
+        "model": "pile",
+        "mode": "object",
+        "select": [
+          "barrel_1",
+          "barrel_2",
+          "top_barrel"
+        ],
+        "active": "top_barrel",
+        "outliner": [
+          {
+            "name": "Scene Collection",
+            "kind": "scene",
+            "depth": 0
+          },
+          {
+            "name": "Collection",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Camera",
+            "kind": "camera",
+            "depth": 2
+          },
+          {
+            "name": "Light",
+            "kind": "light",
+            "depth": 2
+          },
+          {
+            "name": "Crates",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Big Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Small Crate",
+            "kind": "mesh",
+            "depth": 2
+          },
+          {
+            "name": "Barrels",
+            "kind": "collection",
+            "depth": 1
+          },
+          {
+            "name": "Barrel 1",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Barrel 2",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true
+          },
+          {
+            "name": "Top Barrel",
+            "kind": "mesh",
+            "depth": 2,
+            "selected": true,
+            "active": true
+          }
+        ]
+      },
+      {
+        "id": "s10",
+        "text": "Save your file under a name that you will know again. This stack is the first piece of your game. Stuck? Lesson 1-05 shows how to save. Now go to Your turn, and let Blender check the stack.",
         "model": "pile",
         "mode": "object",
         "select": [
@@ -8067,7 +8387,7 @@
           }
         ],
         "how": "A copy has the same shape and size, so it needs only a new place and a new name. Two times the radius is 0.8 m. With that, the two barrels touch.",
-        "step": "s5"
+        "step": "s6"
       },
       {
         "id": "top_barrel",
@@ -8239,7 +8559,7 @@
           }
         ],
         "how": "The Big Crate stands at 0 for X and Y, so the same numbers put the barrel over its middle. For Z, add the height of the Big Crate and half a barrel: 1.5 m and 0.5 m.",
-        "step": "s6"
+        "step": "s7"
       }
     ],
     "mistakes": [
