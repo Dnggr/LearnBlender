@@ -27,7 +27,7 @@ MAX_BUILD_BYTES = 70_000
 
 WALL = (2.0, 0.2, 1.0)
 CRATE = (0.8, 0.8, 0.8)
-CRATE_AT = (1.8, 0.0, 0.0)
+CRATE_AT = (0.4, 1.6, 0.0)  # beside the wall, so that it hides no part of it
 # How long and how high one brick is, in metres. A real brick is close to this.
 BRICK = (0.25, 0.125)
 # The pixels of the small pictures on the site.
@@ -396,7 +396,8 @@ def prove_facts():
         expect("U in Edit Mode", keys.on("Mesh", "U"), ["VIEW3D_MT_uv_map"]),
         expect("Z in the viewport", keys.on("3D View", "Z"), ["VIEW3D_MT_shading_pie"]),
         expect("Alt + S in Object Mode", keys.on("Object Mode", "S", alt=True), ["object.scale_clear"]),
-        expect("Home in the UV Editor", keys.on("Image", "HOME"), ["image.view_all"]),
+        # Home shows only the picture there, and the map is wider.
+        expect("the wheel toward you in the UV Editor", keys.on("Image", "WHEELOUTMOUSE"), ["image.view_zoom_out"]),
         expect("the U menu has", [row for row in facts.menu_rows("VIEW3D_MT_uv_map") if row in ("Reset", "Cube Projection")], ["Cube Projection", "Reset"]),
         expect("File > External Data has", facts.menu_rows("TOPBAR_MT_file_external_data")[1], "Pack Resources"),
         expect("Cube Projection's panel has", bpy.ops.uv.cube_project.get_rna_type().properties["cube_size"].name, "Cube Size"),
