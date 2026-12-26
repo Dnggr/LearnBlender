@@ -159,6 +159,17 @@ def prove_checks(lesson):
         scene(turn=180)
         ship(FILE, ["Signpost"], **shipping.PROP)
         bad("the board looks to the back", "The board looks")
+        scene(turn=180)
+        ship(FILE, ["Signpost"], **shipping.PROP)
+        for vert in bpy.data.objects["Signpost"].data.vertices:
+            vert.co.x, vert.co.y = -vert.co.x, -vert.co.y
+        bad("turned to the front after the export", "The file is up to date")
+        scene()
+        camera = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
+        camera.rotation_euler = (1, 0, 1)
+        bpy.context.scene.collection.objects.link(camera)
+        ship(FILE, **shipping.PROP)
+        bad("without Selected Objects", "The file holds the signpost")
         scene(high=18)
         ship(FILE, ["Signpost"], **shipping.PROP)
         bad("ten times too tall", "It is as tall")

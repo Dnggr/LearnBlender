@@ -3,6 +3,7 @@
 import shutil
 import tempfile
 import unittest
+from math import radians
 from pathlib import Path
 
 import bpy
@@ -106,6 +107,12 @@ class FbxRuleTests(unittest.TestCase):
         self.export(**CLEAN)
         self.check("fbx_scale", file="prop.fbx")
         self.check("fbx_straight", file="prop.fbx")
+        camera = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
+        camera.rotation_euler = (1, 0, 1)
+        bpy.context.scene.collection.objects.link(camera)
+        self.export(**CLEAN)
+        self.check("fbx_scale", file="prop.fbx")
+        self.check("fbx_straight", file="prop.fbx")
         self.export(**CLEAN | {"global_scale": 0.01})
         self.check("fbx_scale", '"prop.fbx" makes everything 0.01 times as big as it is in Blender', file="prop.fbx")
 
@@ -123,6 +130,32 @@ class FbxRuleTests(unittest.TestCase):
         bpy.context.view_layer.update()
         self.check("fbx_same_size", '"Chest" is 0.9 m long in "prop.fbx", and 1.8 m now. Export it again', file="prop.fbx", name="Chest")
         self.check("fbx_same_size", 'No object named "Sword" in this scene', hint="", file="prop.fbx", name="Sword")
+
+    def test_a_turn_after_the_export_makes_the_file_old(self):
+        obj = chest()
+        self.save()
+        sign = {"file": "prop.fbx", "name": "Chest", "material": "Lock"}
+        # The turn stands in the file once in the mesh and once in the object, and never applied.
+        for options in (CLEAN, {}, {"apply_scale_options": "FBX_SCALE_ALL"}):
+            for turn, words in ((0, "to the front"), (90, "to the right"), (180, "to the back")):
+                obj.rotation_euler.z = radians(turn)
+                bpy.context.view_layer.update()
+                self.export(**options)
+                self.check("fbx_same_size", **sign)
+                obj.rotation_euler.z = radians(turn - 90)
+                bpy.context.view_layer.update()
+                now = {0: "to the left", 90: "to the front", 180: "to the right"}[turn]
+                self.check("fbx_same_size", f'The faces with "Lock" look {words} in "prop.fbx", and {now} now. Export it again', **sign)
+                obj.rotation_euler.z = radians(turn + 20)
+                bpy.context.view_layer.update()
+                self.check("fbx_same_size", '"Chest" was turned a little after the export. Export it again', **sign)
+        obj.rotation_euler.z = 0
+        bpy.context.view_layer.update()
+        self.export(**CLEAN)
+        obj.data.materials[1].name = "Gold"
+        self.check("fbx_same_size", 'No face in "prop.fbx" has the material "Gold". Export it again', **sign | {"material": "Gold"})
+        # Without such faces now, looks_front gives the advice.
+        self.check("fbx_same_size", **sign)
 
     def test_bones(self):
         fighter()

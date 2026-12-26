@@ -182,7 +182,7 @@
     },
     {
       "id": "s13",
-      "text": "Your brazier from the last lesson still has the old numbers. Make it clean too:\n- Open its file in Blender and export it again with Unity Prop, under the same name.\n- Copy the new file over the old one in the folder Assets.\n- In Unity, delete the brazier in the Hierarchy window and drag the new one in.",
+      "text": "Your brazier from the last lesson still has the old numbers. Make it clean too:\n- Open its file in Blender and export it again with Unity Prop, under the same name.\n- Copy the new file over the old one in Assets.\n- In Unity, delete the brazier in the Hierarchy window and drag the new one in.",
       "model": "unity",
       "mode": "unity"
     }
@@ -251,7 +251,7 @@
   ],
   "exerciseModel": "own",
   "exerciseFromNothing": true,
-  "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file.\n- It is one object with the name Signpost: a post with a board, standing on the floor.\n- It is 1.5 to 2.5 meters high and at most 1.5 meters wide.\n- Its scale is applied.\n- The side of the board with the writing has a material with the name Front, and it looks to the front.\n- It is exported as signpost.fbx beside your .blend, with FBX All and Apply Transform.\nPress Check my work, and then look at it in Unity.",
+  "exercise": "Build a signpost for your arena and bring it into Unity with clean numbers. Start in a new file.\n- It is one object with the name Signpost: a post with a board, standing on the floor.\n- It is 1.5 to 2.5 meters high and at most 1.5 meters wide.\n- Its scale is applied.\n- The side of the board with the writing has a material with the name Front, and it looks to the front.\n- Only it is exported, as signpost.fbx beside your .blend, with FBX All and Apply Transform.\nPress Check my work, and then look at it in Unity.",
   "mistakes": [
     {
       "problem": "Scale is still 100 in Unity.",
@@ -315,11 +315,19 @@
       "hint": "Save your .blend. Then choose File > Export > FBX (.fbx), go to the same folder, type signpost.fbx and click Export FBX."
     },
     {
+      "rule": "fbx_holds",
+      "label": "The file holds the signpost and nothing else",
+      "file": "signpost.fbx",
+      "objects": ["Signpost"],
+      "hint": "Click the signpost, so that only it is selected. Export again, and tick Selected Objects on the right side of the window."
+    },
+    {
       "rule": "fbx_same_size",
       "label": "The file is up to date",
       "file": "signpost.fbx",
       "name": "Signpost",
-      "hint": "The size in the file is another one. In the export window, Scale must be 1. If you changed the signpost after the export, export it again."
+      "material": "Front",
+      "hint": "The file has another size or another front than your signpost now. In the export window, Scale must be 1. If you changed or turned the signpost after the export, export it again."
     },
     {
       "rule": "fbx_scale",
