@@ -5480,15 +5480,30 @@ def no_light(context, light: str) -> str:
         return f'No light named "{light}" in this scene' + (f". {near}" if near else "")
     if obj.type != "LIGHT":
         return f'"{light}" is {_KINDS.get(obj.type, "a mesh" if obj.type == "MESH" else "another kind of object")}, not a light'
-    if not _shines(context, obj):
-        if obj.hide_render and obj.visible_get(view_layer=context.view_layer):
-            return f'"{light}" is off in the render. Click the small camera on its line in the Outliner'
+    if not obj.visible_get(view_layer=context.view_layer):
         return f'"{light}" is hidden, so it gives no light'
-    return ""
+    return _why_not_rendered(context, obj)
 
 
-def _shines(context, obj) -> bool:
-    return not obj.hide_render and obj.visible_get(view_layer=context.view_layer)
+def _why_not_rendered(context, obj) -> str:
+    """Say what keeps an object out of a render, or "" when it comes out.
+
+    An eye that is closed does not: what H hides still comes out. A collection without its tick does, and so
+    does one that is off in the render, with all that is inside it.
+    """
+    off = "is off in the render. Click the small camera on its line in the Outliner"
+    if obj.hide_render:
+        return f'"{obj.name}" {off}'
+    reasons, left = [], [(context.view_layer.layer_collection, "")]
+    while left:
+        line, above = left.pop()
+        name = line.collection.name
+        above = above or (f'The collection "{name}" {off}' if line.collection.hide_render else "")
+        if obj.name in line.collection.objects:
+            # A tick is the collection's own: one inside a collection without a tick can still have its tick.
+            reasons.append(above or (_hidden_line(line, with_tick=True) if line.exclude else ""))
+        left += [(child, above) for child in line.children]
+    return min(reasons, key=len, default="")
 
 
 def light_exists(context, light: str, kinds: list[str] | None = None) -> Result:
@@ -5708,16 +5723,34 @@ def light_tone(context, light: str, tone: str) -> Result:
     found = "warm" if red > 1.25 * blue else "cold" if blue > 1.15 * red else "white"
     if found == tone:
         return OK
-    return False, f'"{light}" is {"almost white" if found == "white" else found}, needs a {tone} color'
+    twin = next((obj.name for obj in context.scene.objects if obj.name != light and obj.data == data), None)
+    return False, (
+        f'"{light}" is {"almost white" if found == "white" else found}, needs a {tone} color'
+        + (f'. It is a linked copy of "{twin}", so the two always have the same color. Delete it and add a new light' if twin else "")
+    )
 
 
 def only_lights(context, lights: list[str], world: float = 0.02) -> Result:
-    """No other light may shine, and the world may be at most this bright."""
-    others = sorted(obj.name for obj in context.scene.objects if obj.type == "LIGHT" and obj.name not in lights and _shines(context, obj))
+    """No other light may shine, and the world may be at most this bright.
+
+    A lamp that is only hidden in the viewport counts, because it still shines in a render.
+    """
+    others = sorted(
+        (obj for obj in context.scene.objects if obj.type == "LIGHT" and obj.name not in lights and obj.data.energy > 0 and not _why_not_rendered(context, obj)),
+        key=lambda obj: obj.name,
+    )
     if others:
+        one = len(others) == 1
+        shown = any(obj.visible_get(view_layer=context.view_layer) for obj in others)
+        it = "it" if one else "them"
+        what = (
+            f". Delete {it}"
+            if shown
+            else f", because a hidden lamp still shines in a render. Click {it} in the Outliner and press Delete there"
+        )
         return Fault(
-            f"{_listed(others[:3])} {'shines' if len(others) == 1 else 'shine'} too. Delete {'it' if len(others) == 1 else 'them'}",
-            objects_at(*(context.scene.objects[name] for name in others)),
+            f"{_listed([obj.name for obj in others[:3]])} {'shines' if one else 'shine'} too{what}",
+            objects_at(*others),
         )
     found = _world_brightness(context.scene.world)
     if found is None:
@@ -5809,7 +5842,7 @@ def camera_frames(context, name: str, fills: list[float], off_center: float = 0.
     `off_center` is how far its middle may be from the middle of the picture, as a share of that.
     """
     camera, problem = _active_camera(context)
-    problem = problem or not_a_mesh(context, name)
+    problem = problem or not_a_mesh(context, name) or _why_not_rendered(context, context.scene.objects[name])
     if problem:
         return False, problem
     found = _on_picture(context, camera, context.scene.objects[name])
@@ -5997,7 +6030,8 @@ def camera_clear(context, name: str) -> Result:
     """Nothing may stand between the active camera and the object, as a crate or the floor would.
 
     A line goes from the camera to the middle of each face that is turned to it. Parts of the object that hide
-    others don't count, and a few faces may be covered.
+    others don't count, and a few faces may be covered. What counts is the render: a thing that is hidden in the
+    viewport still comes out in it, and one that is off in the render does not.
     """
     camera, problem = _active_camera(context)
     if problem:
@@ -6012,17 +6046,42 @@ def camera_clear(context, name: str) -> Result:
     if not places:
         return False, f'The camera does not see "{name}"'
     depsgraph = context.evaluated_depsgraph_get()
+    # What a line passes through: nothing of it comes out in the render.
+    unseen = {other.name for other in context.scene.objects if not other.visible_camera or _why_not_rendered(context, other)}
+    closed = []
+    for other in context.scene.objects:
+        if other.type == "MESH" and other.name != name and other.name not in unseen and not other.visible_get(view_layer=context.view_layer):
+            with _open_mesh(context, other.name) as (_other, mesh, failure):
+                if not failure:
+                    mesh.verts.index_update()
+                    closed.append((other.name, _world_tree(other, mesh)[0]))
+
+    def first_on(way: Vector, reach: float) -> str:
+        """The name of the first thing on a line from the camera that comes out in the render, or ""."""
+        start = 0.0
+        while start < reach:
+            hit, at, _normal, _index, other, _matrix = context.scene.ray_cast(depsgraph, eye + way * start, way, distance=reach - start)
+            if not hit:
+                break
+            if other.name not in unseen:
+                return other.name
+            start = max((at - eye).dot(way), start) + 1e-4
+        return ""
+
     hidden, covered = 0, {}
     for place in places:
-        way = place - eye
-        hit, _place, _normal, _index, other, _matrix = context.scene.ray_cast(depsgraph, eye, way.normalized(), distance=way.length - 1e-3)
-        if hit and other.name != name:
+        way, reach = (place - eye).normalized(), (place - eye).length - 1e-3
+        front = first_on(way, reach)
+        if front in ("", name):
+            front = next((other for other, tree in closed if tree.ray_cast(eye, way, reach)[0] is not None), front)
+        if front not in ("", name):
             hidden += 1
-            covered[other.name] = covered.get(other.name, 0) + 1
+            covered[front] = covered.get(front, 0) + 1
     if hidden <= 0.25 * len(places):
         return OK
     front = max(covered, key=covered.get)
-    return Fault(f'"{front}" is in front of "{name}" as the camera sees it', objects_at(context.scene.objects.get(front)))
+    but = ". It is hidden in the viewport, but it still comes out in the render" if front in dict(closed) else ""
+    return Fault(f'"{front}" is in front of "{name}" as the camera sees it{but}', objects_at(context.scene.objects.get(front)))
 
 
 def hidden_in_render(context, name: str, or_gone: bool = False) -> Result:
@@ -6037,20 +6096,9 @@ def hidden_in_render(context, name: str, or_gone: bool = False) -> Result:
     if problem:
         return False, problem
     obj = context.scene.objects[name]
-    if obj.hide_render or not obj.visible_camera or obj.is_holdout or any(line.collection.hide_render for line in _lines_of(context, obj)):
+    if not obj.visible_camera or obj.is_holdout or _why_not_rendered(context, obj):
         return OK
     return False, f'"{name}" comes out in the render'
-
-
-def _lines_of(context, obj) -> list:
-    """The lines in the Outliner of the collections that hold an object."""
-    found, left = [], [context.view_layer.layer_collection]
-    while left:
-        line = left.pop()
-        left += line.children
-        if obj.name in line.collection.objects:
-            found.append(line)
-    return found
 
 
 RULES |= {"camera_clear": camera_clear, "hidden_in_render": hidden_in_render}
