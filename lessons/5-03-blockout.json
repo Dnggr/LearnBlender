@@ -363,7 +363,7 @@
     },
     {
       "id": "s30",
-      "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
+      "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L. Take a part on the right side: the left leg and arm are only a mirror picture.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
       "key": "Alt + A, L",
       "model": "body",
       "mode": "edit",
@@ -670,7 +670,7 @@
   "hints": [
     "Start with the head again, and count in heads: a dwarf of 1.3 m has a head of about 0.33 m. The hips are lower than half of the height.",
     "Add a cube for each part in Edit Mode, as in the steps. Build the head, the chest and the hips in the middle, and the leg and the arm only on the right. Then add the Mirror modifier with X on in the row Bisect.",
-    "Half sizes to start with: the head S 0.16 at a height of 1.13, the chest S 0.25 with S, Y, 0.7 and S, Z, 0.8 at 0.77, the hips S 0.21 with S, Z, 0.45 at 0.49. The upper leg S 0.09 at 0.31 and 0.12 to the right, the lower leg below it at 0.15, and the foot S 0.08 with S, Y, 1.8 on the ground. The upper arm S 0.08 with S, Z, 1.6 at 0.82 and 0.36 to the right, turned by 35 degrees, then a copy below it. The hand S 0.08 with S, X, 0.6, at 0.46 and 0.6 to the right, turned like the arm. Mirror with Bisect on X, and name it Dwarf."
+    "Half sizes to start with: the head S 0.16 at a height of 1.13, the chest S 0.25 with S, Y, 0.7 and S, Z, 0.8 at 0.77, the hips S 0.21 with S, Z, 0.45 at 0.49. The upper leg S 0.09 at 0.31 and 0.12 to the right, the lower leg below it at 0.15, and the foot S 0.08 with S, Y, 1.8 at 0.08, so that it stands on the ground. The upper arm S 0.08 with S, Z, 1.6 at 0.82 and 0.36 to the right, turned by 35 degrees, then a copy below it. The hand S 0.08 with S, X, 0.6, at 0.46 and 0.6 to the right, turned like the arm. Mirror with Bisect on X, and name it Dwarf."
   ],
   "cards": [
     {

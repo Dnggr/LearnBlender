@@ -12,7 +12,7 @@
   "steps": [
     {
       "id": "s1",
-      "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get an arm and a leg.\nPress Numpad . or choose View > Frame Selected.",
+      "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get an arm and a leg. The arm is the thinner one.\nPress Numpad . or choose View > Frame Selected.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "clay",
@@ -54,7 +54,7 @@
     },
     {
       "id": "s5",
-      "text": "Click the field Target and choose ArmSculpt. The circle jumps onto the arm. From now on, each new point does the same by itself.",
+      "text": "Click the field Target and choose ArmSculpt. The circle jumps onto the arm. You hardly see it now, because it lies in the skin of the clay. The next step repairs that. From now on, each new point jumps onto the arm by itself.",
       "model": "pulled",
       "mode": "object",
       "active": "arm_mesh",
@@ -202,7 +202,7 @@
     },
     {
       "id": "s18",
-      "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it needs the sculpt no more.",
+      "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it doesn't need the sculpt anymore.",
       "key": "Tab",
       "menu": "Shrinkwrap panel > Apply",
       "model": "arm",
@@ -321,7 +321,7 @@
     },
     {
       "problem": "A ring jumps to a wrong place, or it is twisted.",
-      "fix": "Shrinkwrap takes the nearest surface. Bring the ring closer first: select it with Alt + Click, then use G, S and R until it is round the right place."
+      "fix": "Shrinkwrap takes the nearest surface. Bring the ring closer first: select it with Alt + Click, then use G, S and R until it is around the right place."
     },
     {
       "problem": "E pulls the ring in a strange direction.",
@@ -355,7 +355,7 @@
       "name": "Leg",
       "at_least": 40,
       "at_most": 120,
-      "hint": "Eight points round and eight rings give 56 faces. If you have many more, start again with a circle of 8 points. If you check the sculpt by mistake, give the name Leg to your own mesh."
+      "hint": "Eight points around the leg and eight rings give 56 faces. If you have many more, start again with a circle of 8 points. If you check the sculpt by mistake, give the name Leg to your own mesh."
     },
     {
       "rule": "only_quads",

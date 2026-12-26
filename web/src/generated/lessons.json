@@ -43833,7 +43833,7 @@
       },
       {
         "id": "s2",
-        "text": "Click the ball. Press Numpad . to bring it close. No numpad? Choose View > Frame Selected. Then zoom out a little, so there is room around it.\nPress Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle round the mouse shows how large the brush is.",
+        "text": "Click the ball. Press Numpad . to bring it close. No numpad? Choose View > Frame Selected. Then zoom out a little, so there is room around it.\nPress Ctrl + Tab and choose Sculpt Mode. A row of brushes opens at the bottom of the viewport. The circle around the mouse shows how large the brush is.",
         "key": "Ctrl + Tab",
         "menu": "Mode menu > Sculpt Mode",
         "model": "ball",
@@ -43856,7 +43856,7 @@
       },
       {
         "id": "s5",
-        "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush. To the right it gets stronger. The number in the circle shows how strong.",
+        "text": "Press Shift + F, move the mouse and click. That sets the strength of the brush. To the right it gets stronger. The number in the circle shows how strong. End with about 0.5: at 0 a brush does nothing, and near 1 it is hard to control.",
         "key": "Shift + F",
         "model": "ball",
         "mode": "sculpt",
@@ -43890,7 +43890,7 @@
       },
       {
         "id": "s9",
-        "text": "Begin with the big shape:\n- Drag one side of the ball in a little. The other side follows.\n- Drag the lower part down, to make a chin.",
+        "text": "Begin with the big shape:\n- Drag one side of the ball in a little. The other side follows.\n- Drag the lower part down, to make a chin.\nThe clay moves less than the mouse. That is normal: pull again until it is enough. Nothing moves? Then you began beside the clay.",
         "model": "front_shape",
         "mode": "sculpt",
         "view": "front"
@@ -43952,7 +43952,7 @@
       },
       {
         "id": "s17",
-        "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side, and go over it until it is deep. Do you see no line? Make the brush a little larger.",
+        "text": "Press Numpad 1. Press Shift + C for the Crease Polish brush. It cuts a thin line. Draw the mouth from the middle to one side, and go over it until it is deep. No line? This brush is weak at first. Press Shift + F, move the mouse to the right to about 0.6, and click.",
         "key": "Shift + C",
         "model": "mouth_line",
         "mode": "sculpt",
@@ -44000,7 +44000,7 @@
       },
       {
         "id": "s23",
-        "text": "Turn the head round and compare all sides. Big shapes first, then the small ones, then smooth: work in this order every time.",
+        "text": "Turn the head around and compare all sides. Big shapes first, then the small ones, then smooth: work in this order every time.",
         "model": "smooth",
         "mode": "sculpt"
       },
@@ -44263,7 +44263,7 @@
       },
       {
         "problem": "The head has two noses side by side.",
-        "fix": "In the side view you pulled the face beside the nose, and Symmetry did the same on the other side. Press Ctrl + Z. Put the mouse on the outer edge of the face, and pull again."
+        "fix": "In the side view you pulled the face beside the nose, and Symmetry did the same on the other side. Press Ctrl + Z. Press Numpad 1 and V, and draw the ridge of the nose down the middle. In the side view this ridge is the outer edge, so you can take hold of it. Press G and pull again."
       },
       {
         "problem": "The nose got flat after you made the surface smooth.",
@@ -44309,7 +44309,7 @@
         ],
         "by": 0.18,
         "reach": 0.12,
-        "hint": "Look from the side with Numpad 3. Press G and make the brush a bit larger than the nose. Put the mouse on the outer edge of the face and pull to the left. Then make the brush smaller and pull the tip again. If you see two noses from the front, you began too far inside: press Ctrl + Z. The face must look to the front, the side you see with Numpad 1."
+        "hint": "Do you see two noses from the front? Press Ctrl + Z until they are gone. First draw the ridge of the nose with V, down the middle, in the front view. Then press Numpad 3 and G. Put the mouse on the outer edge of that ridge and pull to the left, several times. The face must look to the front, the side you see with Numpad 1."
       },
       {
         "rule": "relief",
@@ -44375,7 +44375,7 @@
         ],
         "by": 0.18,
         "look": "right",
-        "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outwards. Then pull the tip again with a smaller brush."
+        "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outward. Then pull the tip again with a smaller brush."
       },
       {
         "rule": "relief",
@@ -44392,7 +44392,7 @@
         ],
         "by": 0.18,
         "look": "left",
-        "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outwards. If only the other ear is there, Symmetry was off."
+        "hint": "Press Numpad 1. Press G, make the brush as large as an ear, and pull the side of the head outward. If only the other ear is there, Symmetry was off."
       },
       {
         "rule": "proportion",
@@ -44601,7 +44601,7 @@
       },
       {
         "id": "s10",
-        "text": "Now it is one skin, and what was inside is gone. But the beak is a lump. Each face is 10 cm wide, so nothing smaller than that can stay.",
+        "text": "Now it is one skin, and what was inside is gone. But the beak lost its form, and the neck looks torn. Each face is 10 cm wide, so nothing smaller than that can stay.",
         "model": "coarse",
         "mode": "sculpt"
       },
@@ -44622,7 +44622,7 @@
       },
       {
         "id": "s13",
-        "text": "Click beside the panel to close it. Then hold the mouse over the duck and press Ctrl + R. Now the beak keeps its form. Half the size gives four times as many faces.",
+        "text": "Click beside the panel to close it. Then hold the mouse over the duck and press Ctrl + R. Now the beak keeps its form. The neck still looks rough; you smooth it soon. Half the size gives four times as many faces.",
         "key": "Ctrl + R",
         "menu": "Remesh > Remesh",
         "model": "skin",
@@ -44902,8 +44902,8 @@
       }
     ],
     "hints": [
-      "Do it in this order: all parts, then Ctrl + J, then the scale, then Remesh. After Remesh you can't move a single part any more, so look at the shape from all sides before.",
-      "For a part, press Shift + A, then Mesh, then UV Sphere. Press S, then Z, to make it long, and S, then Shift + Z, to make it thin. An arm is one ball that lies and one that stands, and their ends must run into each other. Shift + D makes a copy for the other side.",
+      "Do it in this order: all parts, then Ctrl + J, then the scale, then Remesh. After Remesh you can't move a single part anymore, so look at the shape from all sides before.",
+      "For a part, press Shift + A, then Mesh, then UV Sphere. Press S, then Z, to make it long, and S, then Shift + Z, to make it thin. An arm is one ball that lies and one that stands, and their ends must run into each other. For the other side, copy each ball alone with Shift + D and move it to the left. If you copy the whole arm at once, it still bends to the right.",
       "Make the trunk 1.6 m high. Add both arms, each from two balls. Press A, then hold Shift and click the trunk, and press Ctrl + J. Press Ctrl + A and choose Scale. Press F2 and type Cactus. Press Ctrl + Tab and choose Sculpt Mode. Click Remesh at the top right, set Voxel Size to 0.06 and press the Remesh button. Click beside the panel to close it. Hold Shift and smooth the places where the arms begin. Go back to Object Mode and check."
     ],
     "cards": [
@@ -45454,7 +45454,7 @@
       },
       {
         "id": "s30",
-        "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
+        "text": "Now change the parts until you like the person. For each part:\n- Press Alt + A to select nothing.\n- Hold the mouse over the part and press L. Take a part on the right side: the left leg and arm are only a mirror picture.\n- Use G, R or S.\nEach try takes two seconds. That is why nobody starts with the details.",
         "key": "Alt + A, L",
         "model": "body",
         "mode": "edit",
@@ -45933,7 +45933,7 @@
     "hints": [
       "Start with the head again, and count in heads: a dwarf of 1.3 m has a head of about 0.33 m. The hips are lower than half of the height.",
       "Add a cube for each part in Edit Mode, as in the steps. Build the head, the chest and the hips in the middle, and the leg and the arm only on the right. Then add the Mirror modifier with X on in the row Bisect.",
-      "Half sizes to start with: the head S 0.16 at a height of 1.13, the chest S 0.25 with S, Y, 0.7 and S, Z, 0.8 at 0.77, the hips S 0.21 with S, Z, 0.45 at 0.49. The upper leg S 0.09 at 0.31 and 0.12 to the right, the lower leg below it at 0.15, and the foot S 0.08 with S, Y, 1.8 on the ground. The upper arm S 0.08 with S, Z, 1.6 at 0.82 and 0.36 to the right, turned by 35 degrees, then a copy below it. The hand S 0.08 with S, X, 0.6, at 0.46 and 0.6 to the right, turned like the arm. Mirror with Bisect on X, and name it Dwarf."
+      "Half sizes to start with: the head S 0.16 at a height of 1.13, the chest S 0.25 with S, Y, 0.7 and S, Z, 0.8 at 0.77, the hips S 0.21 with S, Z, 0.45 at 0.49. The upper leg S 0.09 at 0.31 and 0.12 to the right, the lower leg below it at 0.15, and the foot S 0.08 with S, Y, 1.8 at 0.08, so that it stands on the ground. The upper arm S 0.08 with S, Z, 1.6 at 0.82 and 0.36 to the right, turned by 35 degrees, then a copy below it. The hand S 0.08 with S, X, 0.6, at 0.46 and 0.6 to the right, turned like the arm. Mirror with Bisect on X, and name it Dwarf."
     ],
     "cards": [
       {
@@ -45980,7 +45980,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get an arm and a leg.\nPress Numpad . or choose View > Frame Selected.",
+        "text": "A sculpt has too many faces for a game. So you lay a new, light mesh over it. That is called retopology.\nIn a new file, delete the gray cube. Click the Blearn tab, pick this lesson and press Load starter file. You get an arm and a leg. The arm is the thinner one.\nPress Numpad . or choose View > Frame Selected.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "clay",
@@ -46067,7 +46067,7 @@
       },
       {
         "id": "s5",
-        "text": "Click the field Target and choose ArmSculpt. The circle jumps onto the arm. From now on, each new point does the same by itself.",
+        "text": "Click the field Target and choose ArmSculpt. The circle jumps onto the arm. You hardly see it now, because it lies in the skin of the clay. The next step repairs that. From now on, each new point jumps onto the arm by itself.",
         "model": "pulled",
         "mode": "object",
         "active": "arm_mesh",
@@ -46348,7 +46348,7 @@
       },
       {
         "id": "s18",
-        "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it needs the sculpt no more.",
+        "text": "Press Tab for Object Mode. Open the menu behind the small arrow of the Shrinkwrap panel and choose Apply. Now the form is in the mesh, and it doesn't need the sculpt anymore.",
         "key": "Tab",
         "menu": "Shrinkwrap panel > Apply",
         "model": "arm",
@@ -46562,7 +46562,7 @@
       },
       {
         "problem": "A ring jumps to a wrong place, or it is twisted.",
-        "fix": "Shrinkwrap takes the nearest surface. Bring the ring closer first: select it with Alt + Click, then use G, S and R until it is round the right place."
+        "fix": "Shrinkwrap takes the nearest surface. Bring the ring closer first: select it with Alt + Click, then use G, S and R until it is around the right place."
       },
       {
         "problem": "E pulls the ring in a strange direction.",
@@ -46596,7 +46596,7 @@
         "name": "Leg",
         "at_least": 40,
         "at_most": 120,
-        "hint": "Eight points round and eight rings give 56 faces. If you have many more, start again with a circle of 8 points. If you check the sculpt by mistake, give the name Leg to your own mesh."
+        "hint": "Eight points around the leg and eight rings give 56 faces. If you have many more, start again with a circle of 8 points. If you check the sculpt by mistake, give the name Leg to your own mesh."
       },
       {
         "rule": "only_quads",
