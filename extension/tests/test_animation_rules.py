@@ -107,6 +107,35 @@ class AnimationRuleTests(unittest.TestCase):
         self.check("travels", object=NAME, frames=[1, 9], least=5)
         self.check("travels", '"Platform" is moved by 5.00 m from frame 1 to 9, needs 6 m or more', object=NAME, frames=[1, 9], least=6)
 
+    def test_travels_counts_centimeters(self):
+        obj = platform()
+        obj.location = (0.7, 0, 1.3)
+        obj.keyframe_insert("location", frame=1)
+        way = {"object": NAME, "frames": [1, 9], "least": 0.01}
+        for down, wanted in ((0.01, None), (0.006, '"Platform" is moved by 0.6 cm from frame 1 to 9, needs 1 cm or more')):
+            key(obj, 9, location=(0.7, 0, 1.3 - down))
+            self.check("travels", wanted, **way)
+
+    def test_bones_that_turn_with_euler_angles(self):
+        rig = scenes_rig()
+        arm = rig.pose.bones["Arm"]
+        blow = {"object": "Rig", "bone": "Arm", "frames": [1, 5], "least": 40}
+        for mode, channel, turn in (("XYZ", "rotation_euler", (1, 0, 0)), ("ZXY", "rotation_euler", (0.6, 0, 0.6)), ("AXIS_ANGLE", "rotation_axis_angle", (1, 1, 0, 0))):
+            if rig.animation_data:
+                rig.animation_data.action = None
+            arm.rotation_mode = mode
+            key(arm, 1, **{channel: [0] * len(turn) if len(turn) == 3 else (0, 1, 0, 0)})
+            self.check("turns", '"Arm" turns by 0° from frame 1 to 5, needs 40° or more', **blow)
+            key(arm, 5, **{channel: turn})
+            self.check("turns", **blow)
+            self.check("same_pose", '"Arm" is at frame 5 not as in frame 1 of "Swing"', object="Rig", action=self.named(rig), frame=5, like="Swing", like_frame=1)
+
+    def named(self, rig):
+        for old in [action for action in bpy.data.actions if action != rig.animation_data.action]:
+            bpy.data.actions.remove(old)
+        rig.animation_data.action.name = "Swing"
+        return "Swing"
+
     def test_spins_evenly(self):
         obj = platform()
         spin = {"object": NAME, "frames": [1, 49], "turns": 1}
@@ -150,6 +179,20 @@ class AnimationRuleTests(unittest.TestCase):
         self.check("squash", "Scale Z is 0.70 at frame 7, needs 1.1 or more", object=NAME, frame=7, at_least=1.1)
         key(obj, 7, scale=(1.2, 1.2, 1.2))
         self.check("squash", "At frame 7 it is larger than before, because Scale X and Y are 1.20 and 1.20", object=NAME, frame=7, at_least=1.1)
+
+    def test_squash_of_an_object_with_a_scale_of_its_own(self):
+        obj = platform()
+        for size in ((1, 1, 0.8), (2, 2, 2), (1, 1, 1.4)):
+            for frame, (across, high) in ((1, (1, 1)), (7, (1.2, 0.7)), (10, (0.9, 1.25))):
+                key(obj, frame, scale=(across * size[0], across * size[1], high * size[2]))
+            self.check("squash", object=NAME, frame=7, at_most=0.8)
+            self.check("squash", object=NAME, frame=10, at_least=1.1)
+        self.check("squash", "It is 1.25 times as high at frame 10 as at frame 1, needs 1.3 or more", object=NAME, frame=10, at_least=1.3)
+        # Only Scale Z has keyframes: X and Y are what the object has.
+        for curve in [curve for curve in curves(obj) if curve.array_index < 2]:
+            curves(obj).remove(curve)
+        obj.scale = (3, 3, 1)
+        self.check("squash", "At frame 7 it is smaller than at frame 1, because Scale X and Y are 3.00 and 3.00", object=NAME, frame=7, at_most=0.8)
 
     def test_jump(self):
         obj = platform()
