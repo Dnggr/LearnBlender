@@ -36919,7 +36919,7 @@
       },
       {
         "id": "s2",
-        "text": "Add a camera. It appears in the middle of the floor and looks straight down. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
+        "text": "Add a camera. It appears in the middle of the floor and looks in the same direction as you do now. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
         "key": "Shift + A",
         "menu": "Add > Camera",
         "model": "new",
@@ -36931,7 +36931,7 @@
       },
       {
         "id": "s3",
-        "text": "Look through it. This also makes it the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
+        "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
         "key": "Numpad 0",
         "menu": "View > Cameras > Active Camera",
         "model": "new",
@@ -36955,7 +36955,7 @@
       },
       {
         "id": "s5",
-        "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. A camera at 0, 0, 0 looks down. X tips it up, and Z turns it to the side.",
+        "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. With 0, 0, 0 it would look straight down. X tips it up, and Z turns it to the side.",
         "menu": "View > Sidebar > Item",
         "model": "aimed",
         "mode": "object",
@@ -37005,6 +37005,30 @@
         "render": {
           "file": "short_lens.webp",
           "label": "The brazier is small in a wide room, and the edge of the lit floor is visible"
+        },
+        "panel": {
+          "tab": "Data",
+          "rows": [
+            {
+              "header": "Lens"
+            },
+            {
+              "label": "Type",
+              "menu": "Perspective"
+            },
+            {
+              "label": "Focal Length",
+              "number": "20 mm",
+              "point": true
+            },
+            {
+              "label": "Lens Unit",
+              "menu": "Millimeters"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37020,6 +37044,30 @@
         "render": {
           "file": "long_lens.webp",
           "label": "The brazier is so large that the rim and the foot are cut off"
+        },
+        "panel": {
+          "tab": "Data",
+          "rows": [
+            {
+              "header": "Lens"
+            },
+            {
+              "label": "Type",
+              "menu": "Perspective"
+            },
+            {
+              "label": "Focal Length",
+              "number": "85 mm",
+              "point": true
+            },
+            {
+              "label": "Lens Unit",
+              "menu": "Millimeters"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37035,6 +37083,31 @@
         "render": {
           "file": "portrait.webp",
           "label": "A tall picture. The whole brazier fits, and a crate looks out from behind it"
+        },
+        "panel": {
+          "tab": "Output",
+          "rows": [
+            {
+              "header": "Format"
+            },
+            {
+              "label": "Resolution X",
+              "number": "1080 px",
+              "point": true
+            },
+            {
+              "label": "Y",
+              "number": "1350 px",
+              "point": true
+            },
+            {
+              "label": "%",
+              "number": "100%"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37050,6 +37123,29 @@
         "render": {
           "file": "portrait.webp",
           "label": "The same tall picture of the brazier"
+        },
+        "panel": {
+          "tab": "Data",
+          "rows": [
+            {
+              "header": "Viewport Display"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Composition Guides",
+              "inside": true
+            },
+            {
+              "tick": true,
+              "name": "Thirds",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37065,6 +37161,24 @@
         "render": {
           "file": "portrait.webp",
           "label": "The brazier and the crates are still almost equally sharp"
+        },
+        "panel": {
+          "tab": "Data",
+          "rows": [
+            {
+              "header": "Depth of Field",
+              "tick": true,
+              "point": true
+            },
+            {
+              "label": "Focus on Object",
+              "object": "Brazier",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37080,6 +37194,30 @@
         "render": {
           "file": "blur.webp",
           "label": "The brazier is sharp and the crates behind it are blurry"
+        },
+        "panel": {
+          "tab": "Data",
+          "rows": [
+            {
+              "header": "Depth of Field",
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Aperture",
+              "inside": true
+            },
+            {
+              "label": "F-Stop",
+              "number": "0.8",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -37115,7 +37253,7 @@
         ],
         "make": [
           {
-            "text": "Add a camera. It looks straight down.",
+            "text": "Add a camera. It looks in the same direction as you.",
             "keys": [
               "Shift",
               "A"
@@ -37798,10 +37936,10 @@
       },
       {
         "id": "s3",
-        "text": "Add a camera. Set Location X to 2.2, Y to -3.8 and Z to 2.2. Set Rotation X to 72, Y to 0 and Z to 30. In the Data tab, set Focal Length to 85 mm. In the Output tab, set Resolution X to 1080 and Y to 1350. The camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
+        "text": "Add a camera. In the Item tab, set Location X to 2.2, Y to -3.8 and Z to 2.2. Set Rotation X to 72, Y to 0 and Z to 30. The camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
         "key": "Shift + A",
         "menu": "Add > Camera",
-        "model": "camera",
+        "model": "aimed",
         "mode": "object",
         "select": [
           "camera"
@@ -37810,6 +37948,17 @@
       },
       {
         "id": "s4",
+        "text": "The camera is still selected. In the Data tab, set Focal Length to 85 mm. In the Output tab, set Resolution X to 1080 and Y to 1350. That is a long lens and a tall picture, as in lesson 4-02.",
+        "menu": "Data tab > Lens > Focal Length",
+        "model": "camera",
+        "mode": "object",
+        "select": [
+          "camera"
+        ],
+        "active": "camera"
+      },
+      {
+        "id": "s5",
         "text": "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Press Numpad 0, then Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
         "key": "Numpad 0, Z",
         "menu": "Render tab > Render Engine > Cycles",
@@ -37821,7 +37970,7 @@
         }
       },
       {
-        "id": "s5",
+        "id": "s6",
         "text": "Now the moon. Add an area light and name it Key. Set Location X to -2, Y to -2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to -45. In the Data tab, set Power to 50 W and Size to 1 m. Tick Temperature and set Temperature to 9000. It is weak on purpose: with 150 W the fire would not look bright any more. Stuck? Lesson 4-01.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
@@ -37837,7 +37986,7 @@
         }
       },
       {
-        "id": "s6",
+        "id": "s7",
         "text": "Add an area light and name it Fill. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50. Set Power to 8 W and Size to 2 m. Tick Temperature and set Temperature to 4000. This light is a little warm, as if it came from the fire.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
@@ -37853,7 +38002,7 @@
         }
       },
       {
-        "id": "s7",
+        "id": "s8",
         "text": "Add an area light and name it Rim. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145. Set Power to 200 W and Size to 0.5 m. Tick Temperature and set Temperature to 9000. At night the rim light may be strong. It draws the edge between a dark model and a dark wall.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
@@ -37869,7 +38018,7 @@
         }
       },
       {
-        "id": "s8",
+        "id": "s9",
         "text": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 2. The crate gets a little blurry. You still see what it is, and that is enough. Stuck? Lesson 4-02.",
         "menu": "Data tab > Depth of Field",
         "model": "lit",
@@ -37884,7 +38033,7 @@
         }
       },
       {
-        "id": "s9",
+        "id": "s10",
         "text": "A new trick for the end. In the Render tab, open Color Management. Choose Medium High Contrast beside Look. Dark parts get darker, and the colors get stronger. It works on the finished picture, so you don't wait for it.",
         "menu": "Render tab > Color Management > Look",
         "model": "lit",
@@ -37895,7 +38044,7 @@
         }
       },
       {
-        "id": "s10",
+        "id": "s11",
         "text": "Do a quick test before the real render. In the Output tab, set the percentage under Resolution to 50. The render is four times as fast. Press F12 and look at it from far away. Is the fire the first thing you see? Is there a bright spot that pulls your eye away? Change it now.",
         "key": "F12",
         "menu": "Output tab > Format > Resolution > %",
@@ -37907,7 +38056,7 @@
         }
       },
       {
-        "id": "s11",
+        "id": "s12",
         "text": "Set the percentage back to 100. Press Ctrl + S and save the Blender file. Press F12 and wait for the render. In its window, press Shift + Alt + S, go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
         "key": "Ctrl + S, F12",
         "menu": "Image > Save As",
@@ -37930,6 +38079,7 @@
         ],
         "models": [
           "start",
+          "aimed",
           "camera",
           "key",
           "fill",
@@ -37951,6 +38101,7 @@
           2.2927
         ],
         "models": [
+          "aimed",
           "camera",
           "key",
           "fill",
@@ -38015,7 +38166,7 @@
         "how": "Its cold blue is the opposite of the orange fire. Two colors that are opposites make both look stronger. Films use blue and orange all the time.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
-        "step": "s5"
+        "step": "s6"
       },
       {
         "id": "fill",
@@ -38051,7 +38202,7 @@
         "how": "It is very weak, because the night should stay dark. It only makes sure that the dark side is not one black shape.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
-        "step": "s6"
+        "step": "s7"
       },
       {
         "id": "rim",
@@ -38086,7 +38237,7 @@
         "how": "In a dark picture this is the most important lamp. Turn it off for a moment with the eye in the Outliner, and see how the brazier disappears in the wall.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
-        "step": "s7"
+        "step": "s8"
       },
       {
         "id": "crate",
@@ -38098,6 +38249,7 @@
         ],
         "models": [
           "start",
+          "aimed",
           "camera",
           "key",
           "fill",
@@ -50297,7 +50449,31 @@
       },
       {
         "id": "s3",
-        "text": "Unity puts an object where its origin is. This origin is in the middle, so half of the brazier would stand in the ground. It must be at the underside. Press Tab for Edit Mode and 3 for faces, and look from below with Ctrl + Numpad 7. Hold Shift and click all three faces of the underside. Press Shift + S and choose Cursor to Selected.",
+        "text": "Unity puts an object where its origin is. This origin is in the middle, so half of the brazier would stand in the ground. It must be at the underside. The next three steps bring it there.",
+        "model": "start",
+        "mode": "object",
+        "active": "brazier",
+        "select": [
+          "brazier"
+        ]
+      },
+      {
+        "id": "s4",
+        "text": "Press Tab for Edit Mode and 3 for faces. Press Ctrl + Numpad 7 to look from below. Click one face of the underside. Hold Shift and click the other two.",
+        "key": "Tab, 3, Ctrl + Numpad 7",
+        "menu": "View > Viewpoint > Bottom",
+        "model": "start",
+        "mode": "edit",
+        "active": "brazier",
+        "selectMode": "face",
+        "select": [
+          "under"
+        ],
+        "view": "below"
+      },
+      {
+        "id": "s5",
+        "text": "Hold the mouse over the viewport. Press Shift + S and choose Cursor to Selected. The 3D cursor, the small red and white ring, jumps to the middle of the underside.",
         "key": "Shift + S",
         "menu": "Mesh > Snap > Cursor to Selected",
         "model": "start",
@@ -50310,7 +50486,7 @@
         "view": "below"
       },
       {
-        "id": "s4",
+        "id": "s6",
         "text": "Press Tab for Object Mode. Choose Object > Set Origin > Origin to 3D Cursor. The orange point is at the foot now.",
         "menu": "Object > Set Origin > Origin to 3D Cursor",
         "model": "foot",
@@ -50321,7 +50497,7 @@
         "active": "brazier"
       },
       {
-        "id": "s5",
+        "id": "s7",
         "text": "Press Alt + G. The brazier goes to the center of the world, and it stands exactly on the floor. In Unity, every distance from the center would be in the file too.",
         "key": "Alt + G",
         "menu": "Object > Clear > Location",
@@ -50333,7 +50509,7 @@
         "active": "brazier"
       },
       {
-        "id": "s6",
+        "id": "s8",
         "text": "Save your file first, for example as brazier.blend in a folder of its own. The .blend is your original. The file for Unity is only a copy that you can make again at any time.",
         "key": "Ctrl + S",
         "menu": "File > Save",
@@ -50345,8 +50521,8 @@
         "active": "brazier"
       },
       {
-        "id": "s7",
-        "text": "Click the brazier, so that only it is selected. Choose File > Export > FBX (.fbx). A window opens. On its right side, in the panel Include, tick Selected Objects. Without that tick the crate goes to Unity too, and every camera and light. Go to the folder of your .blend, type brazier.fbx as the name and click Export FBX.",
+        "id": "s9",
+        "text": "Click the brazier, so that only it is selected. Choose File > Export > FBX (.fbx). A window opens. On its right side, in the panel Include, tick Selected Objects. Without that tick the crate goes to Unity too, and every camera and light.",
         "menu": "File > Export > FBX (.fbx)",
         "model": "ready",
         "mode": "object",
@@ -50356,14 +50532,68 @@
         "active": "brazier"
       },
       {
-        "id": "s8",
-        "text": "Open your project in Unity. In the Project window, open the folder Assets. Drag brazier.fbx from the Windows Explorer into it. Then drag it from the Project window into the scene. It stands on the ground, because its origin is at the foot.",
+        "id": "s10",
+        "text": "In the same window, go to the folder of your .blend. Type brazier.fbx as the name and click Export FBX.",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
+      },
+      {
+        "id": "s11",
+        "text": "Now you need Unity, the program that makes the game. It is free while you learn: the plan is called Personal. Download Unity Hub from unity.com, install it and sign in. The Hub is a small program that installs Unity and opens your projects.",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
+      },
+      {
+        "id": "s12",
+        "text": "In the Hub, open the tab Installs and click Install Editor. Take the newest Unity 6 with LTS behind its number. LTS means that this version gets repairs for a long time. The download is big, so it takes a while.",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
+      },
+      {
+        "id": "s13",
+        "text": "Open the tab Projects and click New project. Choose the template Universal 3D. Type a name, for example Arena, and click Create project. The first start takes some minutes. Keep this project for all of level 8.",
+        "model": "ready",
+        "mode": "object",
+        "select": [
+          "brazier"
+        ],
+        "active": "brazier"
+      },
+      {
+        "id": "s14",
+        "text": "Unity opens with a scene that has almost nothing in it. The Project window at the bottom shows the files of your game. Open the folder Assets there. Drag brazier.fbx from the folder on your computer into it. Then drag it from there into the Hierarchy window on the left. That is the list of all things in the scene, like the Outliner in Blender.",
         "model": "unity",
         "mode": "unity"
       },
       {
-        "id": "s9",
-        "text": "Click the brazier in the Hierarchy window and look at Transform in the Inspector. It looks right, but Rotation X is about -90 and Scale is 100. Blender and Unity do not agree on what is up and how long 1 is. The next lesson repairs that. If you change something in Blender, export again with the same name and copy the file over the old one. Unity then changes every brazier in your game.",
+        "id": "s15",
+        "text": "Click the brazier in the Hierarchy window. The Inspector on the right shows its settings, like the Properties editor in Blender. Under Transform, Position must be 0, 0, 0. Hold the mouse over the Scene window in the middle and press F, so that you see the brazier. It stands on the grid, because its origin is at the foot.",
+        "key": "F",
+        "menu": "Edit > Frame Selected",
+        "model": "unity",
+        "mode": "unity"
+      },
+      {
+        "id": "s16",
+        "text": "Look at the other numbers under Transform. The brazier looks right, but Rotation X is about -90 and Scale is 100. Blender and Unity do not agree on what is up and how long 1 is. The next lesson repairs that.",
+        "model": "unity",
+        "mode": "unity"
+      },
+      {
+        "id": "s17",
+        "text": "If you change something in Blender later, export again with the same name. Copy the file over the old one in the folder Assets, which is in the folder of your project. Unity then changes every brazier in your game.",
         "model": "unity",
         "mode": "unity"
       }
@@ -50385,7 +50615,7 @@
         ],
         "how": "The game puts this point on the ground, turns the object round it and makes it bigger from there. For things that stand, it belongs in the middle of the underside. For a door it belongs at the hinge, and for a sword in the grip.",
         "menu": "Object > Set Origin",
-        "step": "s4",
+        "step": "s6",
         "make": [
           {
             "text": "Select the underside, and put the cursor there.",
@@ -50444,7 +50674,7 @@
         ],
         "how": "The origin is at the foot now. The model did not move, only the point did.",
         "menu": "Object > Set Origin",
-        "step": "s4"
+        "step": "s6"
       },
       {
         "id": "zero",
@@ -50463,7 +50693,7 @@
         "how": "The brazier stands at 0, 0, 0. That is what you want for each prop, one file for one prop.",
         "key": "Alt + G",
         "menu": "Object > Clear > Location",
-        "step": "s5"
+        "step": "s7"
       },
       {
         "id": "crate",
@@ -50483,7 +50713,7 @@
         ],
         "how": "This crate is only there to compare sizes. It must not come into the game. That is why you tick Selected Objects.",
         "menu": "File > Export > FBX (.fbx)",
-        "step": "s7"
+        "step": "s9"
       },
       {
         "id": "iron",
@@ -50500,7 +50730,7 @@
           "iron"
         ],
         "how": "In Unity you see the same faces and the same colors. The color of a material comes with the file. Pictures and glow do not always come: you set them again in the material in Unity.",
-        "step": "s8"
+        "step": "s15"
       }
     ],
     "exerciseModel": "own",
@@ -50517,11 +50747,11 @@
       },
       {
         "problem": "The brazier hangs in the air or stands in the ground.",
-        "fix": "Its origin is not at the underside. Do steps 3 to 5 again, then export again."
+        "fix": "Its origin is not at the underside. Do steps 4 to 7 again, then export again."
       },
       {
         "problem": "You changed the brazier, and Unity shows the old one.",
-        "fix": "Unity does not read your .blend. Export again, and copy brazier.fbx over the old file in the folder Assets."
+        "fix": "Unity has only the file that you exported. Export again, and copy brazier.fbx over the old file in the folder Assets."
       },
       {
         "problem": "The brazier is white in Unity, although it has a picture.",
@@ -50679,8 +50909,8 @@
       },
       {
         "id": "s5",
-        "text": "Click the chest and choose File > Export > FBX (.fbx). Tick Selected Objects, as before. Then look at the panel Transform. Set Apply Scalings to FBX All. An FBX file counts in centimeters. By default, Blender makes up for that with a scale of 100 on each object, and you see it in Unity. With FBX All it writes the unit into the file only once.",
-        "menu": "Transform > Apply Scalings > FBX All",
+        "text": "Click the chest and choose File > Export > FBX (.fbx). Tick Selected Objects, as before.",
+        "menu": "File > Export > FBX (.fbx)",
         "model": "front",
         "mode": "object",
         "select": [
@@ -50690,8 +50920,8 @@
       },
       {
         "id": "s6",
-        "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender lays the model down and turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself. Leave Forward at -Z Forward and Up at Y Up. The warning sign beside it is about bones and animations. For a prop without bones it works well. For your fighter you will leave it off.",
-        "menu": "Transform > Apply Transform",
+        "text": "In the panel Transform, set Apply Scalings to FBX All. An FBX file counts in centimeters. By default, Blender makes up for that with a scale of 100 on each object, and you see it in Unity. With FBX All it writes the unit into the file only once.",
+        "menu": "Transform > Apply Scalings > FBX All",
         "model": "front",
         "mode": "object",
         "select": [
@@ -50701,8 +50931,8 @@
       },
       {
         "id": "s7",
-        "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Save your settings there: click the plus and use the name Unity Prop. From now on you only choose Unity Prop there. Type chest.fbx as the name and click Export FBX.",
-        "menu": "Operator Presets",
+        "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself.",
+        "menu": "Transform > Apply Transform",
         "model": "front",
         "mode": "object",
         "select": [
@@ -50712,13 +50942,46 @@
       },
       {
         "id": "s8",
-        "text": "Drag chest.fbx into the folder Assets of your Unity project, and from there into the scene. Look at Transform in the Inspector: Rotation is 0, 0, 0 and Scale is 1, 1, 1.",
+        "text": "Leave Forward at -Z Forward and Up at Y Up. The warning sign beside Apply Transform is about bones and animations. For a prop without bones it works well. For your fighter you will leave it off.",
+        "menu": "Transform > Forward",
+        "model": "front",
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
+      },
+      {
+        "id": "s9",
+        "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Click the plus there and use the name Unity Prop. From now on you only choose Unity Prop.",
+        "menu": "Operator Presets",
+        "model": "front",
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
+      },
+      {
+        "id": "s10",
+        "text": "Type chest.fbx as the name and click Export FBX. When you choose the preset for the next prop, check the folder and the name again. A preset keeps those of the old file too.",
+        "model": "front",
+        "mode": "object",
+        "select": [
+          "chest"
+        ],
+        "active": "chest"
+      },
+      {
+        "id": "s11",
+        "text": "Drag chest.fbx into the folder Assets of your Unity project, and from there into the Hierarchy window. It stands in the same place as the brazier, so set its Position X to -2 in the Inspector. Look at the other numbers under Transform: Rotation is 0, 0, 0 and Scale is 1, 1, 1.",
         "model": "unity",
         "mode": "unity"
       },
       {
-        "id": "s9",
-        "text": "Click the chest in the scene and press W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction. Now export your brazier again with Unity Prop, and it is clean too.",
+        "id": "s12",
+        "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction. Now export your brazier again with Unity Prop, and it is clean too.",
+        "key": "F, W",
         "model": "unity",
         "mode": "unity"
       }
@@ -50943,7 +51206,7 @@
     "hints": [
       "Start with a cube for the post. Scale it, and in Edit Mode add a second cube with Shift + A for the board. So both are one object from the start.",
       "Give the whole signpost a material first. Then select the front face of the board, add a second material, name it Front and click Assign.",
-      "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets. Then only the name and Selected Objects are left."
+      "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets first. Selected Objects is in it too. Then check the folder and type the name signpost.fbx, because a preset also keeps those of the old file."
     ],
     "cards": [
       {
@@ -50984,7 +51247,8 @@
     "steps": [
       {
         "id": "s1",
-        "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and look at the list in the panel Animation. Unity gets every clip in this list. So only what the game needs may be there.",
+        "text": "In a new file, delete the grey cube and load the starter file. It is the fighter with the clips Idle, Walk, Attack and Hit. Click the rig, open the Object tab in the Properties editor, and open the panel Animation with its small arrow. Click the icon on the left of the name to see the list. Unity gets every clip in this list. So only what the game needs may be there.",
+        "menu": "Object tab > Animation",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -50994,8 +51258,8 @@
       },
       {
         "id": "s2",
-        "text": "Save your file, and then choose File > Export > FBX (.fbx). In the panel Include, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are blue. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
-        "menu": "Include > Object Types",
+        "text": "Save your file. Then choose File > Export > FBX (.fbx). In the panel Include, Selected Objects must be off, because the whole fighter goes into the file.",
+        "menu": "Include > Selected Objects",
         "model": "guard",
         "mode": "object",
         "select": [
@@ -51005,6 +51269,17 @@
       },
       {
         "id": "s3",
+        "text": "In the same panel, find Object Types. Click Armature, hold Shift and click Mesh. Now only these two are blue. The rig, the body, the sword and the shield go into the file, but no camera and no light.",
+        "menu": "Include > Object Types",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s4",
         "text": "In the panel Transform, set Apply Scalings to FBX All, as for a prop. But this time leave Apply Transform off. Blender warns that it does not work well with bones and animations. The body can twist as soon as it moves.",
         "menu": "Transform > Apply Scalings > FBX All",
         "model": "guard",
@@ -51015,8 +51290,8 @@
         "active": "rig"
       },
       {
-        "id": "s4",
-        "text": "Open the panel Armature. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs. Then turn Add Leaf Bones off. It would add a useless bone behind the last bone of each arm and leg. The game gets 20 bones and not 35.",
+        "id": "s5",
+        "text": "Open the panel Armature with its small arrow. Tick Only Deform Bones. The handles for IK stay in Blender, because the export turns their work into normal movement of the arms and legs.",
         "menu": "Armature > Only Deform Bones",
         "model": "guard",
         "mode": "object",
@@ -51026,7 +51301,18 @@
         "active": "rig"
       },
       {
-        "id": "s5",
+        "id": "s6",
+        "text": "Turn Add Leaf Bones off. It would add a useless bone behind the last bone of each arm and leg. The game gets 20 bones now, and not 35.",
+        "menu": "Armature > Add Leaf Bones",
+        "model": "guard",
+        "mode": "object",
+        "select": [
+          "rig"
+        ],
+        "active": "rig"
+      },
+      {
+        "id": "s7",
         "text": "Open the panel Animation. All Actions is ticked, and it must stay so: it puts every clip into the same file. Save these settings in Operator Presets with the name Unity Fighter. Type fighter.fbx as the name and click Export FBX.",
         "menu": "Animation > All Actions",
         "model": "guard",
@@ -51037,29 +51323,43 @@
         "active": "rig"
       },
       {
-        "id": "s6",
-        "text": "Drag fighter.fbx into the folder Assets of your Unity project and click it there. The Inspector shows the tabs Model, Rig, Animation and Materials. Open Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Root node stays None, because your clips walk on the spot. Click Apply.",
+        "id": "s8",
+        "text": "Drag fighter.fbx into the folder Assets of your Unity project and click it there. The Inspector shows the tabs Model, Rig, Animation and Materials.",
         "model": "guard",
         "mode": "unity"
       },
       {
-        "id": "s7",
-        "text": "Open the tab Animation. Under Clips you see all four: Rig|Attack, Rig|Hit, Rig|Idle and Rig|Walk. Rig is the name of your armature. Click Rig|Idle and tick Loop Time. Click Rig|Walk and tick Loop Time there too. Without that tick, a walk stops after one second. Leave it off for Attack and Hit. Scroll down and click Apply.",
+        "id": "s9",
+        "text": "Open the tab Rig. Set Animation Type to Generic and Avatar Definition to Create From This Model. Leave Root node at None, because your clips walk on the spot. Click Apply.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s10",
+        "text": "Open the tab Animation. Under Clips you see all four: Rig|Attack, Rig|Hit, Rig|Idle and Rig|Walk. Rig is the name of your armature.",
         "model": "stride",
         "mode": "unity",
         "view": "right",
         "clip": "walk"
       },
       {
-        "id": "s8",
+        "id": "s11",
+        "text": "Click Rig|Idle and tick Loop Time. Click Rig|Walk and tick Loop Time there too. Without that tick, a walk stops after one second. Leave it off for Attack and Hit. Scroll down and click Apply.",
+        "model": "stride",
+        "mode": "unity",
+        "view": "right",
+        "clip": "walk"
+      },
+      {
+        "id": "s12",
         "text": "Choose a clip and look at the bottom of the Inspector. There is a small window with your fighter and a play button. Look at each clip once. The walk must go on without a jump, and the feet must stay on the floor.",
         "model": "guard",
         "mode": "unity",
         "clip": "fight"
       },
       {
-        "id": "s9",
-        "text": "Drag fighter.fbx from the Project window into the scene. It stands on the floor, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
+        "id": "s13",
+        "text": "Drag fighter.fbx from the Project window into the Hierarchy window. The fighter is in the scene now, but it does not move yet. Something must decide which clip plays when. That is the Animator, and it is the last lesson.",
         "model": "guard",
         "mode": "unity"
       }
@@ -51081,7 +51381,7 @@
         ],
         "how": "The body is a Mesh. It goes into the file once, in its rest pose. The bones carry it in every clip.",
         "menu": "Include > Object Types",
-        "step": "s2"
+        "step": "s3"
       },
       {
         "id": "arm",
@@ -51099,7 +51399,7 @@
         ],
         "how": "The bones of the arm move this part, so they go to Unity. The rules and handles that helped you in Blender do not.",
         "menu": "Armature > Only Deform Bones",
-        "step": "s4"
+        "step": "s5"
       },
       {
         "id": "boot",
@@ -51116,7 +51416,7 @@
           "leather"
         ],
         "how": "In Blender, a handle with IK holds this foot. The export looks at each frame and writes down how the leg really stood. So the foot is just as still in Unity.",
-        "step": "s4"
+        "step": "s5"
       },
       {
         "id": "step",
@@ -51133,7 +51433,7 @@
           "shirt"
         ],
         "how": "This clip begins and ends with the same pose. With Loop Time, Unity plays it again and again, and nobody sees where it begins.",
-        "step": "s7"
+        "step": "s11"
       }
     ],
     "exerciseModel": "own",
@@ -51246,7 +51546,7 @@
       }
     ],
     "hints": [
-      "If you have the preset Unity Fighter from this lesson, choose it first. Then only the name and the folder are left.",
+      "If you have the preset Unity Fighter from this lesson, choose it first. Then check the folder and type the name fighter.fbx.",
       "Check my work names the setting that is wrong. Change only that one, and export with the same name again.",
       "The armature must have the name Rig and the body the name Fighter. Click it in the Outliner with a double click to change its name."
     ],
@@ -51289,32 +51589,58 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips. In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
+        "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips.",
         "model": "guard",
         "mode": "unity"
       },
       {
         "id": "s2",
-        "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window, then Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state. Idle has another color, because the game begins with it. Click each box and give it a short name in the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
+        "text": "In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
         "model": "guard",
         "mode": "unity"
       },
       {
         "id": "s3",
-        "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Bool stays on until somebody turns it off. A Trigger goes off by itself as soon as it was used.",
+        "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window first. It gets another color, because the game begins with it. Then drag Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state.",
         "model": "guard",
         "mode": "unity"
       },
       {
         "id": "s4",
-        "text": "Right-click Idle, choose Make Transition and click Walk. Now an arrow goes from Idle to Walk. Click the arrow. In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+        "text": "Click each box and type a short name at the top of the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s5",
+        "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. A Bool stays on until somebody turns it off.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s6",
+        "text": "Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Trigger goes off by itself as soon as it was used.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s7",
+        "text": "Right-click Idle, choose Make Transition and click Walk. Now an arrow goes from Idle to Walk. Click the arrow.",
         "model": "stride",
         "mode": "unity",
         "view": "right",
         "clip": "walk"
       },
       {
-        "id": "s5",
+        "id": "s8",
+        "text": "In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+        "model": "stride",
+        "mode": "unity",
+        "view": "right",
+        "clip": "walk"
+      },
+      {
+        "id": "s9",
         "text": "Make the arrow back, from Walk to Idle: Has Exit Time off, Transition Duration 0.1, and the condition Walking is false. Without this arrow, your fighter would never stop.",
         "model": "stride",
         "mode": "unity",
@@ -51322,34 +51648,60 @@
         "clip": "walk"
       },
       {
-        "id": "s6",
-        "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Its condition is Attack. Make another arrow from Any State to Hit, with the condition Hit. Set Transition Duration to 0.1 for both.",
+        "id": "s10",
+        "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow. Under Conditions, click the plus and choose Attack. Open Settings and set Transition Duration to 0.1.",
         "model": "guard",
         "mode": "unity",
         "clip": "fight"
       },
       {
-        "id": "s7",
-        "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. That works without a jump, because your clips end in the first pose of the Idle.",
+        "id": "s11",
+        "text": "Do the same for Hit. Make an arrow from Any State to Hit, with the condition Hit and Transition Duration 0.1.",
         "model": "guard",
         "mode": "unity",
         "clip": "fight"
       },
       {
-        "id": "s8",
-        "text": "Drag fighter.fbx into the scene, if it is not there yet, and click it in the Hierarchy window. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
+        "id": "s12",
+        "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. Open Settings and set Transition Duration to 0.1 for both. There is no jump, because your clips end in the first pose of the Idle.",
+        "model": "guard",
+        "mode": "unity",
+        "clip": "fight"
+      },
+      {
+        "id": "s13",
+        "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
         "model": "guard",
         "mode": "unity"
       },
       {
-        "id": "s9",
-        "text": "Download the script with the button below and drag it into the folder Assets. Wait until Unity has read it. Then drag it from the Project window onto your fighter in the Hierarchy window. It appears in the Inspector with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+        "id": "s14",
+        "text": "Set Position of the fighter to 0, 0, 0. It needs a floor: choose GameObject > 3D Object > Plane, and set the Position of the plane to 0, 0, 0 too. Now the feet are on the floor. If your brazier stands in the same place, click it and set its Position X to 2.",
+        "menu": "GameObject > 3D Object > Plane",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s15",
+        "text": "Click Main Camera in the Hierarchy window. What this camera sees is what the player sees. Set its Position to 0, 2, -4 and its Rotation to 15, 0, 0. Now it looks at the back of your fighter from close by.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s16",
+        "text": "Download the script with the button below. Do not change its name. Drag it into the folder Assets and wait until Unity has read it. Then drag it from the Project window onto fighter in the Hierarchy window. Take the top object and not one below it, because the Animator is there.",
         "model": "guard",
         "mode": "unity",
         "download": "FighterMove.cs"
       },
       {
-        "id": "s10",
+        "id": "s17",
+        "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+        "model": "guard",
+        "mode": "unity"
+      },
+      {
+        "id": "s18",
         "text": "Press the play button at the top of Unity and click into the picture of the game. Walk with W, A, S and D. Attack with Space, and test the hit with H. What you change while the game runs is lost when you stop it. So stop first, then change.",
         "model": "stride",
         "mode": "unity",
@@ -51372,7 +51724,7 @@
           "shirt"
         ],
         "how": "This pose is the middle of everything. Attack and Hit begin and end in it, so every arrow in the Animator works without a jump.",
-        "step": "s7"
+        "step": "s12"
       },
       {
         "id": "sword",
@@ -51389,7 +51741,7 @@
           "leather"
         ],
         "how": "The sword hangs on the bone of this hand. In Unity you find it under that bone in the Hierarchy window. That is where you put a new weapon.",
-        "step": "s8"
+        "step": "s13"
       },
       {
         "id": "boot",
@@ -51406,16 +51758,16 @@
           "leather"
         ],
         "how": "Look at this foot when you test Speed. While it stands, it must stay on one spot of the floor. If it slides back, Speed is too low. If it slides to the front, Speed is too high.",
-        "step": "s9"
+        "step": "s17"
       }
     ],
     "exerciseModel": "own",
     "exerciseClip": "answer",
-    "exercise": "Build a small arena in Unity with your own work. Make a floor with GameObject > 3D Object > Plane. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
+    "exercise": "Build a small arena in Unity with your own work. Make the floor bigger: click Plane and set Scale to 3, 1, 3. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
     "mistakes": [
       {
         "problem": "Unity shows a red error about InputSystem.",
-        "fix": "The package Input System is missing in your project. Open the Package Manager in the menu Window, look for Input System in the Unity Registry and click Install. Say yes when Unity wants to restart."
+        "fix": "The package Input System is missing in your project. Choose Window > Package Management > Package Manager. In older versions it is Window > Package Manager. Choose Unity Registry, look for Input System and click Install. Say yes when Unity wants to restart."
       },
       {
         "problem": "The keys do nothing.",

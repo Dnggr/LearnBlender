@@ -5,6 +5,9 @@ const TABS: Record<PanelPicture["tab"], React.ReactNode> = {
   Modifiers: <path d="M13.6 4.6l-2.3 2.3-2.2-2.2 2.3-2.3a3.6 3.6 0 0 0-4.7 4.6L2.4 11.3a1.6 1.6 0 0 0 2.3 2.3L9 9.3a3.6 3.6 0 0 0 4.6-4.7z" />,
   Bone: <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2z" />,
   "Bone Constraints": <path d="M4.7 9.4l4.7-4.7a2 2 0 1 1 3.2-1.3 2 2 0 1 1-1.3 3.2l-4.7 4.7a2 2 0 1 1-3.2 1.3 2 2 0 1 1 1.3-3.2zM4.4 4.4l7.2 7.2M3.2 5.6l7.2 7.2M4.4 4.4L3.2 5.6M11.6 11.6l-1.2 1.2" />,
+  // Data has another picture for each kind of object. Only a camera is shown so far.
+  Data: <path d="M2.5 7h7.5v5.5H2.5zM10 9l3.5-2v5.5L10 10.8M4.3 7a1.7 1.7 0 1 1 .1 0M8 7a1.4 1.4 0 1 1 .1 0" />,
+  Output: <path d="M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7z" />,
 };
 const OBJECT = <path d="M3 3h10v10H3z" />;
 const DOWN = <path d="M4.5 6.5L8 10l3.5-3.5" />;
@@ -104,7 +107,7 @@ function Row({ row, tools }: { row: PanelRow; tools: boolean }) {
 
 /** One tab of the Properties editor, at the bottom right of the Blender window, as it is when the step is done. */
 export default function PropertiesPanel({ panel }: { panel: PanelPicture }) {
-  const tools = panel.tab !== "Bone";
+  const tools = panel.tab === "Modifiers" || panel.tab === "Bone Constraints";
   return (
     <figure className="mt-4 overflow-hidden rounded-sm bg-card text-sm">
       <figcaption className="flex items-center gap-2 bg-head px-3 py-1 text-muted">

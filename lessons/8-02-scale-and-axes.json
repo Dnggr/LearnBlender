@@ -53,8 +53,8 @@
     },
     {
       "id": "s5",
-      "text": "Click the chest and choose File > Export > FBX (.fbx). Tick Selected Objects, as before. Then look at the panel Transform. Set Apply Scalings to FBX All. An FBX file counts in centimeters. By default, Blender makes up for that with a scale of 100 on each object, and you see it in Unity. With FBX All it writes the unit into the file only once.",
-      "menu": "Transform > Apply Scalings > FBX All",
+      "text": "Click the chest and choose File > Export > FBX (.fbx). Tick Selected Objects, as before.",
+      "menu": "File > Export > FBX (.fbx)",
       "model": "front",
       "mode": "object",
       "select": ["chest"],
@@ -62,8 +62,8 @@
     },
     {
       "id": "s6",
-      "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender lays the model down and turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself. Leave Forward at -Z Forward and Up at Y Up. The warning sign beside it is about bones and animations. For a prop without bones it works well. For your fighter you will leave it off.",
-      "menu": "Transform > Apply Transform",
+      "text": "In the panel Transform, set Apply Scalings to FBX All. An FBX file counts in centimeters. By default, Blender makes up for that with a scale of 100 on each object, and you see it in Unity. With FBX All it writes the unit into the file only once.",
+      "menu": "Transform > Apply Scalings > FBX All",
       "model": "front",
       "mode": "object",
       "select": ["chest"],
@@ -71,8 +71,8 @@
     },
     {
       "id": "s7",
-      "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Save your settings there: click the plus and use the name Unity Prop. From now on you only choose Unity Prop there. Type chest.fbx as the name and click Export FBX.",
-      "menu": "Operator Presets",
+      "text": "In Blender, Z is up. In Unity, Y is up. By default, Blender turns the object by -90 degrees to make up for it. Tick Apply Transform, and Blender turns the model itself.",
+      "menu": "Transform > Apply Transform",
       "model": "front",
       "mode": "object",
       "select": ["chest"],
@@ -80,13 +80,40 @@
     },
     {
       "id": "s8",
-      "text": "Drag chest.fbx into the folder Assets of your Unity project, and from there into the scene. Look at Transform in the Inspector: Rotation is 0, 0, 0 and Scale is 1, 1, 1.",
+      "text": "Leave Forward at -Z Forward and Up at Y Up. The warning sign beside Apply Transform is about bones and animations. For a prop without bones it works well. For your fighter you will leave it off.",
+      "menu": "Transform > Forward",
+      "model": "front",
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
+    },
+    {
+      "id": "s9",
+      "text": "You need these settings for every prop. At the top of the settings are the Operator Presets, a menu or a small button with a list. Click the plus there and use the name Unity Prop. From now on you only choose Unity Prop.",
+      "menu": "Operator Presets",
+      "model": "front",
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
+    },
+    {
+      "id": "s10",
+      "text": "Type chest.fbx as the name and click Export FBX. When you choose the preset for the next prop, check the folder and the name again. A preset keeps those of the old file too.",
+      "model": "front",
+      "mode": "object",
+      "select": ["chest"],
+      "active": "chest"
+    },
+    {
+      "id": "s11",
+      "text": "Drag chest.fbx into the folder Assets of your Unity project, and from there into the Hierarchy window. It stands in the same place as the brazier, so set its Position X to -2 in the Inspector. Look at the other numbers under Transform: Rotation is 0, 0, 0 and Scale is 1, 1, 1.",
       "model": "unity",
       "mode": "unity"
     },
     {
-      "id": "s9",
-      "text": "Click the chest in the scene and press W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction. Now export your brazier again with Unity Prop, and it is clean too.",
+      "id": "s12",
+      "text": "Hold the mouse over the Scene window. Press F to see the chest, and W for the Move tool. The blue arrow is Z, and in Unity Z is forward. It comes out of the lock. When a script says forward, the chest now looks in the right direction. Now export your brazier again with Unity Prop, and it is clean too.",
+      "key": "F, W",
       "model": "unity",
       "mode": "unity"
     }
@@ -259,7 +286,7 @@
   "hints": [
     "Start with a cube for the post. Scale it, and in Edit Mode add a second cube with Shift + A for the board. So both are one object from the start.",
     "Give the whole signpost a material first. Then select the front face of the board, add a second material, name it Front and click Assign.",
-    "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets. Then only the name and Selected Objects are left."
+    "If you saved the preset Unity Prop in this lesson, choose it in Operator Presets first. Selected Objects is in it too. Then check the folder and type the name signpost.fbx, because a preset also keeps those of the old file."
   ],
   "cards": [
     {

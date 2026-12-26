@@ -5,6 +5,7 @@ Run it with `node scripts/run-blender.mjs solutions/8-04-fighter-in-unity.py`, t
 """
 
 import importlib.util
+import math
 import re
 import sys
 from pathlib import Path
@@ -23,6 +24,8 @@ import studio  # noqa: E402
 
 LESSON_ID = "8-04-fighter-in-unity"
 FILE = "fighter.fbx"
+# Where the steps put the camera of Unity: meters up and behind the fighter, and how far it looks down.
+CAMERA_HIGH, CAMERA_AWAY, CAMERA_DOWN = 2, 4, 15
 SCRIPT = Path(__file__).resolve().parents[1] / "lessons/assets" / LESSON_ID / "FighterMove.cs"
 _spec = importlib.util.spec_from_file_location("clips_lesson", Path(__file__).with_name("8-03-animation-clips.py"))
 clips_lesson = importlib.util.module_from_spec(_spec)
@@ -66,11 +69,24 @@ def ground_speed(plan) -> float:
     return way * scene.render.fps / (len(seen) - 1)
 
 
-def prove_facts(_lesson):
+def camera_view(lesson) -> str:
+    """The camera of the steps must have the whole fighter on its picture. In Unity it sees 60 degrees from top to bottom at first."""
+    text = " ".join(step["text"] for step in lesson["steps"])
+    studio.said(text, f"Position to 0, {CAMERA_HIGH}, {-CAMERA_AWAY} and its Rotation to {CAMERA_DOWN}, 0, 0")
+    common.reset_scene()
+    rigging.complete()
+    tall = bpy.data.objects["Fighter"].dimensions.z
+    angles = [math.degrees(math.atan2(place - CAMERA_HIGH, CAMERA_AWAY)) + CAMERA_DOWN for place in (0, tall)]
+    facts.expect("the fighter fits on the picture of the camera in Unity", all(-30 < angle < 30 for angle in angles), True)
+    return f"the fighter of {tall:.2f} m is from {angles[0]:.0f} to {angles[1]:.0f} degrees in a picture from -30 to 30"
+
+
+def prove_facts(lesson):
     text = SCRIPT.read_text()
     speed = float(re.search(r"float speed = ([\d.]+)f", text)[1])
     walks = [round(ground_speed(plan), 2) for plan in (fighter.FIGHTER, fighter.BRUTE)]
     return [
+        camera_view(lesson),
         facts.expect("the speed in the script fits the walk of both fighters", [abs(speed - walk) < 0.1 for walk in walks], [True, True]),
         f"the feet go {walks} m in one second, and the script {speed} m",
         facts.expect("the states and parameters in the script", sorted(set(re.findall(r'"(\w+)"', text.split("Hit (Trigger)")[1]))), ["Attack", "Hit", "Walking"]),

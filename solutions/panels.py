@@ -61,13 +61,14 @@ def _choices(owner, name: str) -> tuple:
 
 
 def number_text(prop, value: float) -> str:
-    """A number as its field shows it, by the rules of `but_build_drawstr_float` in interface.cc."""
+    """A number as its field shows it, by the rules of `but_build_drawstr_float` and `but_build_drawstr_int` in interface.cc."""
     if prop.type == "INT":
-        return str(value)
+        return str(value) + {"PIXEL": " px", "PERCENTAGE": "%"}.get(prop.subtype, "")
     sign, amount = {
         "NONE": ("", value),
         "LENGTH": (" m", value),
         "ROTATION": ("°", degrees(value)),
+        "CAMERA": (" mm", value),
     }[prop.unit]
     if sign:
         # A number with a unit has fewer places when it is large, and no zeros at its end.
@@ -278,6 +279,7 @@ def _scripted(tab, open_panels, rows):
         scene=scene,
         engine=scene.render.engine,
         object=obj,
+        camera=data if obj and obj.type == "CAMERA" else None,
         armature=data if obj and obj.type == "ARMATURE" else None,
         edit_bone=bones.active if bones else None,
         bone=data.bones.active if obj and obj.type == "ARMATURE" and not bones else None,

@@ -118,6 +118,7 @@ def prove_facts(_lesson):
     settings = bpy.ops.export_scene.fbx.get_rna_type().properties
     names = ("object_types", "use_armature_deform_only", "add_leaf_bones", "bake_anim_use_all_actions", "bake_space_transform")
     lines = [
+        facts.expect("the panel Animation in the Object tab is closed at first", (bpy.types.OBJECT_PT_animation.bl_label, "DEFAULT_CLOSED" in bpy.types.OBJECT_PT_animation.bl_options), ("Animation", True)),
         facts.expect("the settings", [settings[name].name for name in names], ["Object Types", "Only Deform Bones", "Add Leaf Bones", "All Actions", "Apply Transform"]),
         facts.expect("their first values", [settings[name].default for name in names[1:]], [False, True, True, False]),
     ]

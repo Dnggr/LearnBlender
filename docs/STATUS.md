@@ -79,7 +79,7 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 4-01, three-point lighting, 20 steps, 17 checks
 - [x] Lesson 4-02, the camera, 14 steps, 8 checks
 - [x] Lesson 4-03, EEVEE and Cycles, 14 steps, 10 checks
-- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 11 steps, 22 checks
+- [x] Lesson 4-04, the level 4 project: a portfolio render of the brazier, 12 steps, 22 checks
 - [x] Lesson 5-01, sculpt brushes: a head from clay, 13 steps, 9 checks
 - [x] Lesson 5-02, Remesh: a duck from six parts, 11 steps, 6 checks
 - [x] Lesson 5-03, blockout: a body of 1.8 m from boxes, 14 steps, 9 checks
@@ -102,10 +102,10 @@ Lessons (55 in all now; all 8 levels of PLAN.md are complete):
 - [x] Lesson 7-06, walk: contact, down, passing and up, and the same poses flipped, 9 steps, 10 checks
 - [x] Lesson 7-07, attack: warning, strike, follow-through and recovery, 7 steps, 10 checks
 - [x] Lesson 7-08, project: Idle, Walk, Attack and Hit of one fighter, and a file with nothing left over, 8 steps, 12 checks
-- [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, 9 steps, 6 checks, 4 ticks for Unity
-- [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 9 steps, 9 checks, 4 ticks for Unity
-- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 9 steps, 6 checks, 5 ticks for Unity
-- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 10 steps, 4 checks, 7 ticks for Unity
+- [x] Lesson 8-01, FBX export: a prop with its scale applied, its origin at the foot and nothing else in the file, and the first Unity project, 17 steps, 6 checks, 4 ticks for Unity
+- [x] Lesson 8-02, Scale and axes: a chest that is too big and looks to the side, and the export settings that give rotation 0 and scale 1 in Unity, 12 steps, 9 checks, 4 ticks for Unity
+- [x] Lesson 8-03, Animation clips: the fighter with 20 bones and four clips in one FBX file, and the tabs Rig and Animation in Unity, 13 steps, 6 checks, 5 ticks for Unity
+- [x] Lesson 8-04, project: the fighter walks in Unity with an Animator Controller and a script to download, 18 steps, 4 checks, 7 ticks for Unity
 
 Viewer:
 
@@ -180,7 +180,7 @@ Lessons:
 Checks nobody has done:
 
 - [ ] A person follows each lesson by hand in a real Blender window; see "Check by hand" below
-- [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 (Make Transition only with a search result, and Unity 6 may group some menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
+- [ ] Level 8 in Unity. No lesson was tried in Unity: the names of its windows and buttons were compared with Unity's manual for 2022.3 and 6.2 (Make Transition and Install Editor in the Hub only with search results, and some versions of Unity 6 may group menus differently), and FighterMove.cs was only run with stand-ins for Unity's classes
 - [ ] Safari, Firefox and a screen reader
 - [x] A second review: every step of all 54 lessons, its picture against its text, in a browser
 
@@ -346,6 +346,8 @@ Lesson 4-01, three-point lighting. The numbers and the light are proved by rende
 
 Lesson 4-02, the camera:
 
+- [ ] The Data tab and the Output tab look like the pictures in steps 8 to 13, with px behind the resolution
+- [ ] A new camera looks the way the viewport looks, and Numpad 0 goes into it without Ctrl + Numpad 0
 - [ ] Camera to View under Lock in the View tab; orbiting then moves the camera
 - [ ] Composition Guides are inside Viewport Display; Thirds shows its lines in the camera view
 - [ ] The Focus on Object field lets you pick Brazier; F-Stop is under Aperture
@@ -518,13 +520,18 @@ Lesson 7-08, project:
 Lesson 8-01, FBX export:
 
 - [ ] The export window shows Selected Objects on its right side
-- [ ] The brazier stands on the ground in Unity
+- [ ] Unity Hub: sign in, the tab Installs with Install Editor, a Unity 6 with LTS behind its number, and the free plan Personal
+- [ ] Unity Hub: the tab Projects, New project, the template Universal 3D (some versions may call it 3D (URP)), a name, Create project
+- [ ] A new project opens with a scene that has only a camera, a light and settings: Hierarchy on the left, Scene in the middle, Inspector on the right, Project at the bottom
+- [ ] brazier.fbx, dragged from Assets into the Hierarchy window, has Position 0, 0, 0, and F over the Scene window shows it
+- [ ] The brazier stands on the grid in Unity
 - [ ] Unity shows about -90 and 100 in Transform
 - [ ] Your own brazier passes 6 of 6
 
 Lesson 8-02, Scale and axes:
 
-- [ ] Operator Presets is at the top of the export settings and saves the name Unity Prop
+- [ ] Operator Presets is at the top of the export settings, the plus is there and saves the name Unity Prop
+- [ ] After a preset is chosen, the name and the folder are those of the old file
 - [ ] In Unity the chest has Rotation 0, 0, 0 and Scale 1, 1, 1
 - [ ] The blue arrow comes out of the lock
 - [ ] The signpost passes 9 of 9
@@ -539,8 +546,11 @@ Lesson 8-03, Animation clips:
 
 Lesson 8-04, project: the fighter in Unity:
 
-- [ ] Create > Animator Controller is where step 1 says
+- [ ] Create > Animator Controller is where step 2 says
 - [ ] The four clips become states, and their names can be changed
+- [ ] In the Inspector: Has Exit Time, Settings > Transition Duration and Conditions, also for an arrow from Any State
+- [ ] With Main Camera at 0, 2, -4 and Rotation 15, 0, 0 the Game window shows the whole fighter from behind, standing on the plane
+- [ ] Window > Package Management > Package Manager shows Input System as installed in a project from the template Universal 3D
 - [ ] FighterMove.cs has no error in Unity 6
 - [ ] W, A, S, D, Space and H do what the lesson says
 - [ ] The feet do not slide at Speed 1.2

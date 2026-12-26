@@ -24,7 +24,7 @@
     },
     {
       "id": "s2",
-      "text": "Add a camera. It appears in the middle of the floor and looks straight down. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
+      "text": "Add a camera. It appears in the middle of the floor and looks in the same direction as you do now. The pyramid shows what it sees: the wide end is the picture. Its size makes no difference.",
       "key": "Shift + A",
       "menu": "Add > Camera",
       "model": "new",
@@ -34,7 +34,7 @@
     },
     {
       "id": "s3",
-      "text": "Look through it. This also makes it the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
+      "text": "Look through it. It is the only camera here, so it is also the active camera: the one that renders. The picture shows nothing useful yet, because the camera stands inside the brazier. Press the same key again to leave it.",
       "key": "Numpad 0",
       "menu": "View > Cameras > Active Camera",
       "model": "new",
@@ -54,7 +54,7 @@
     },
     {
       "id": "s5",
-      "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. A camera at 0, 0, 0 looks down. X tips it up, and Z turns it to the side.",
+      "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. With 0, 0, 0 it would look straight down. X tips it up, and Z turns it to the side.",
       "menu": "View > Sidebar > Item",
       "model": "aimed",
       "mode": "object",
@@ -96,6 +96,16 @@
       "render": {
         "file": "short_lens.webp",
         "label": "The brazier is small in a wide room, and the edge of the lit floor is visible"
+      },
+      "panel": {
+        "tab": "Data",
+        "rows": [
+          { "header": "Lens" },
+          { "label": "Type", "menu": "Perspective" },
+          { "label": "Focal Length", "number": "20 mm", "point": true },
+          { "label": "Lens Unit", "menu": "Millimeters" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -109,6 +119,16 @@
       "render": {
         "file": "long_lens.webp",
         "label": "The brazier is so large that the rim and the foot are cut off"
+      },
+      "panel": {
+        "tab": "Data",
+        "rows": [
+          { "header": "Lens" },
+          { "label": "Type", "menu": "Perspective" },
+          { "label": "Focal Length", "number": "85 mm", "point": true },
+          { "label": "Lens Unit", "menu": "Millimeters" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -122,6 +142,16 @@
       "render": {
         "file": "portrait.webp",
         "label": "A tall picture. The whole brazier fits, and a crate looks out from behind it"
+      },
+      "panel": {
+        "tab": "Output",
+        "rows": [
+          { "header": "Format" },
+          { "label": "Resolution X", "number": "1080 px", "point": true },
+          { "label": "Y", "number": "1350 px", "point": true },
+          { "label": "%", "number": "100%" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -135,6 +165,16 @@
       "render": {
         "file": "portrait.webp",
         "label": "The same tall picture of the brazier"
+      },
+      "panel": {
+        "tab": "Data",
+        "rows": [
+          { "header": "Viewport Display" },
+          { "more": true },
+          { "header": "Composition Guides", "inside": true },
+          { "tick": true, "name": "Thirds", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -148,6 +188,14 @@
       "render": {
         "file": "portrait.webp",
         "label": "The brazier and the crates are still almost equally sharp"
+      },
+      "panel": {
+        "tab": "Data",
+        "rows": [
+          { "header": "Depth of Field", "tick": true, "point": true },
+          { "label": "Focus on Object", "object": "Brazier", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -161,6 +209,16 @@
       "render": {
         "file": "blur.webp",
         "label": "The brazier is sharp and the crates behind it are blurry"
+      },
+      "panel": {
+        "tab": "Data",
+        "rows": [
+          { "header": "Depth of Field", "tick": true },
+          { "more": true },
+          { "header": "Aperture", "inside": true },
+          { "label": "F-Stop", "number": "0.8", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -185,7 +243,7 @@
       "faces": ["camera"],
       "make": [
         {
-          "text": "Add a camera. It looks straight down.",
+          "text": "Add a camera. It looks in the same direction as you.",
           "keys": ["Shift", "A"],
           "model": "new",
           "mode": "object",

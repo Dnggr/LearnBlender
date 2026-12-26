@@ -14,32 +14,58 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips. In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
+      "text": "Open the Unity project from the last lesson, with fighter.fbx in the folder Assets. If you have none, load the starter file in Blender, export it as in lesson 8-03 and set up its clips.",
       "model": "guard",
       "mode": "unity"
     },
     {
       "id": "s2",
-      "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window, then Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state. Idle has another color, because the game begins with it. Click each box and give it a short name in the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
+      "text": "In the Project window, right-click an empty place and choose Create > Animator Controller. In some versions it is in the group Animation. Name it Fighter and double-click it. The Animator window opens.",
       "model": "guard",
       "mode": "unity"
     },
     {
       "id": "s3",
-      "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Bool stays on until somebody turns it off. A Trigger goes off by itself as soon as it was used.",
+      "text": "Click the small arrow beside fighter.fbx in the Project window. Its clips appear. Drag Rig|Idle into the Animator window first. It gets another color, because the game begins with it. Then drag Rig|Walk, Rig|Attack and Rig|Hit. Each one becomes a box, a state.",
       "model": "guard",
       "mode": "unity"
     },
     {
       "id": "s4",
-      "text": "Right-click Idle, choose Make Transition and click Walk. Now an arrow goes from Idle to Walk. Click the arrow. In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+      "text": "Click each box and type a short name at the top of the Inspector: Idle, Walk, Attack and Hit. The script looks for exactly these names.",
+      "model": "guard",
+      "mode": "unity"
+    },
+    {
+      "id": "s5",
+      "text": "On the left side of the Animator window, open the tab Parameters. Click the plus, choose Bool and name it Walking. A Bool stays on until somebody turns it off.",
+      "model": "guard",
+      "mode": "unity"
+    },
+    {
+      "id": "s6",
+      "text": "Click the plus, choose Trigger and name it Attack. Make one more Trigger with the name Hit. A Trigger goes off by itself as soon as it was used.",
+      "model": "guard",
+      "mode": "unity"
+    },
+    {
+      "id": "s7",
+      "text": "Right-click Idle, choose Make Transition and click Walk. Now an arrow goes from Idle to Walk. Click the arrow.",
       "model": "stride",
       "mode": "unity",
       "view": "right",
       "clip": "walk"
     },
     {
-      "id": "s5",
+      "id": "s8",
+      "text": "In the Inspector, turn Has Exit Time off, so that the fighter walks at once. Open Settings and set Transition Duration to 0.1. Under Conditions, click the plus and choose Walking and true.",
+      "model": "stride",
+      "mode": "unity",
+      "view": "right",
+      "clip": "walk"
+    },
+    {
+      "id": "s9",
       "text": "Make the arrow back, from Walk to Idle: Has Exit Time off, Transition Duration 0.1, and the condition Walking is false. Without this arrow, your fighter would never stop.",
       "model": "stride",
       "mode": "unity",
@@ -47,34 +73,60 @@
       "clip": "walk"
     },
     {
-      "id": "s6",
-      "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Its condition is Attack. Make another arrow from Any State to Hit, with the condition Hit. Set Transition Duration to 0.1 for both.",
+      "id": "s10",
+      "text": "Now the attack. It must be possible at any time. Right-click the box Any State, choose Make Transition and click Attack. Click the arrow. Under Conditions, click the plus and choose Attack. Open Settings and set Transition Duration to 0.1.",
       "model": "guard",
       "mode": "unity",
       "clip": "fight"
     },
     {
-      "id": "s7",
-      "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. That works without a jump, because your clips end in the first pose of the Idle.",
+      "id": "s11",
+      "text": "Do the same for Hit. Make an arrow from Any State to Hit, with the condition Hit and Transition Duration 0.1.",
       "model": "guard",
       "mode": "unity",
       "clip": "fight"
     },
     {
-      "id": "s8",
-      "text": "Drag fighter.fbx into the scene, if it is not there yet, and click it in the Hierarchy window. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
+      "id": "s12",
+      "text": "Make an arrow from Attack to Idle and one from Hit to Idle. These two get no condition, and here Has Exit Time stays on. So Unity waits until the clip is almost over and then goes back. Open Settings and set Transition Duration to 0.1 for both. There is no jump, because your clips end in the first pose of the Idle.",
+      "model": "guard",
+      "mode": "unity",
+      "clip": "fight"
+    },
+    {
+      "id": "s13",
+      "text": "Drag fighter.fbx into the Hierarchy window, if it is not there yet, and click it there. In the Inspector, find the component Animator. Drag your Animator Controller Fighter into the field Controller. Turn Apply Root Motion off, because your clips walk on the spot.",
       "model": "guard",
       "mode": "unity"
     },
     {
-      "id": "s9",
-      "text": "Download the script with the button below and drag it into the folder Assets. Wait until Unity has read it. Then drag it from the Project window onto your fighter in the Hierarchy window. It appears in the Inspector with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+      "id": "s14",
+      "text": "Set Position of the fighter to 0, 0, 0. It needs a floor: choose GameObject > 3D Object > Plane, and set the Position of the plane to 0, 0, 0 too. Now the feet are on the floor. If your brazier stands in the same place, click it and set its Position X to 2.",
+      "menu": "GameObject > 3D Object > Plane",
+      "model": "guard",
+      "mode": "unity"
+    },
+    {
+      "id": "s15",
+      "text": "Click Main Camera in the Hierarchy window. What this camera sees is what the player sees. Set its Position to 0, 2, -4 and its Rotation to 15, 0, 0. Now it looks at the back of your fighter from close by.",
+      "model": "guard",
+      "mode": "unity"
+    },
+    {
+      "id": "s16",
+      "text": "Download the script with the button below. Do not change its name. Drag it into the folder Assets and wait until Unity has read it. Then drag it from the Project window onto fighter in the Hierarchy window. Take the top object and not one below it, because the Animator is there.",
       "model": "guard",
       "mode": "unity",
       "download": "FighterMove.cs"
     },
     {
-      "id": "s10",
+      "id": "s17",
+      "text": "Click the fighter. The script is in the Inspector now, with the numbers Speed and Turn Speed. Speed is 1.2, because in the walk clip the feet go back about 1.2 meters in one second. If both are the same, the feet do not slide.",
+      "model": "guard",
+      "mode": "unity"
+    },
+    {
+      "id": "s18",
       "text": "Press the play button at the top of Unity and click into the picture of the game. Walk with W, A, S and D. Attack with Space, and test the hit with H. What you change while the game runs is lost when you stop it. So stop first, then change.",
       "model": "stride",
       "mode": "unity",
@@ -89,7 +141,7 @@
       "models": ["guard"],
       "faces": ["shirt"],
       "how": "This pose is the middle of everything. Attack and Hit begin and end in it, so every arrow in the Animator works without a jump.",
-      "step": "s7"
+      "step": "s12"
     },
     {
       "id": "sword",
@@ -98,7 +150,7 @@
       "models": ["guard"],
       "faces": ["leather"],
       "how": "The sword hangs on the bone of this hand. In Unity you find it under that bone in the Hierarchy window. That is where you put a new weapon.",
-      "step": "s8"
+      "step": "s13"
     },
     {
       "id": "boot",
@@ -107,16 +159,16 @@
       "models": ["stride"],
       "faces": ["leather"],
       "how": "Look at this foot when you test Speed. While it stands, it must stay on one spot of the floor. If it slides back, Speed is too low. If it slides to the front, Speed is too high.",
-      "step": "s9"
+      "step": "s17"
     }
   ],
   "exerciseModel": "own",
   "exerciseClip": "answer",
-  "exercise": "Build a small arena in Unity with your own work. Make a floor with GameObject > 3D Object > Plane. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
+  "exercise": "Build a small arena in Unity with your own work. Make the floor bigger: click Plane and set Scale to 3, 1, 3. Put your own fighter on it, with the Animator Controller and the script. Put your brazier, your signpost and other props around it. Then walk through your arena and attack. The extension checks fighter.fbx in Blender: open the .blend of your fighter, and the .fbx must be in the same folder. Everything in Unity you check yourself with the list below. When all is ticked, press Send to site in Blender. You are done with Blearn, and you have a character that is yours.",
   "mistakes": [
     {
       "problem": "Unity shows a red error about InputSystem.",
-      "fix": "The package Input System is missing in your project. Open the Package Manager in the menu Window, look for Input System in the Unity Registry and click Install. Say yes when Unity wants to restart."
+      "fix": "The package Input System is missing in your project. Choose Window > Package Management > Package Manager. In older versions it is Window > Package Manager. Choose Unity Registry, look for Input System and click Install. Say yes when Unity wants to restart."
     },
     {
       "problem": "The keys do nothing.",
