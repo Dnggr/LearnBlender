@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 from blearn import rules  # noqa: E402
 from painting import Canvas, new_slot, save_all_images  # noqa: E402
 
@@ -238,6 +239,7 @@ def cut_brazier(brazier, line):
         yield ring, "UV Editing"
         mark()
         yield marked, "UV Editing"
+    yield "s3g", "UV Editing"
     unwrap()
     yield "s4", "UV Editing"
     yield "s4b", "UV Editing"
@@ -535,7 +537,13 @@ def export_shapes(path, lesson):
         elif place == "Shading" and key != "s9":
             common.fail(f"{what} is about the nodes and has no picture of them")
 
-    follow_steps(matches)
+    panel = panels.Follow(lesson)
+
+    def seen(key, *now):
+        matches(key, *now)
+        panel.seen(key)
+
+    follow_steps(seen)
     if done != list(steps):
         common.fail(f"the plan does the steps {done}, and the lesson has {list(steps)}")
     count = common.assert_shape_matches(build, "baked", in_scene(bpy.data.objects["Brazier"], bpy.data.objects["Crate"]))
@@ -543,6 +551,7 @@ def export_shapes(path, lesson):
         f"every shape equals Blender's: {count} faces",
         f"all {len(done)} steps have the shape, the mode and the colors of Blender's view. {counts['edit']} have the seams and the selection of Edit Mode and "
         f"{counts['objects']} the selected object, {counts['uv']} have the UV Editor and {counts['nodes']} the nodes",
+        panel.done(),
     ]
     facts.load_starter(lesson)
     proofs.append(common.assert_objects_selected(steps["s1"], names, "step s1, after the button"))

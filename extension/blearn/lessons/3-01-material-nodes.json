@@ -19,7 +19,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are gray, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear. Both are gray, because they have no material yet. This page shows only the brazier. The crate is for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "bare",
@@ -50,56 +50,136 @@
     },
     {
       "id": "s6",
-      "text": "Look at the right side of the window. The Properties editor is there, with a column of small icons on its left edge. Rest the mouse on an icon to see its name. Click the icon called Material. It is a small ball near the bottom of the column. You now see an empty list and a button called New.",
+      "text": "The Properties editor is at the right side of the window, with a column of small icons on its left edge. Rest the mouse on an icon to see its name. Click the icon called Material, a small ball near the bottom. You see an empty list and a button called New.",
       "menu": "Properties editor > Material tab",
       "model": "bare",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "rows": [
+          { "slots": [] },
+          { "material": "" }
+        ]
+      }
     },
     {
       "id": "s7",
       "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light gray.",
       "menu": "Properties editor > Material tab > New",
       "model": "bare",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "before": true,
+        "rows": [
+          { "slots": [] },
+          { "material": "", "point": "New" }
+        ]
+      }
     },
     {
       "id": "s8",
       "text": "The list at the top now has one row, with the name of the material. Double-click that name, type Old iron and press Enter. A game soon has dozens of materials, and a good name tells you which is which.",
       "key": "Double Click",
       "model": "bare",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Old iron", "color": "#E7E7E7" }], "chosen": 0, "point": "Old iron" },
+          { "material": "Old iron" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s9",
       "text": "Look further down, under Surface, and find Base Color. Click the wide light gray field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
       "menu": "Material tab > Surface > Base Color",
       "model": "bare",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Old iron", "color": "#E7E7E7" }], "chosen": 0 },
+          { "material": "Old iron" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#E7E7E7", "point": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s10",
       "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker gray now.",
       "key": "Enter",
       "model": "painted",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Old iron", "color": "#7A7D82" }], "chosen": 0 },
+          { "material": "Old iron" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#7A7D82", "point": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s11",
-      "text": "Double-click the number beside Metallic, type 1 and press Enter. Most of the brazier gets darker, and it starts to mirror what is around it: light from above and dark from below. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
+      "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it, as metal does. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
       "menu": "Material tab > Surface > Metallic",
       "model": "metal",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Old iron", "color": "#7A7D82" }], "chosen": 0 },
+          { "material": "Old iron" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#7A7D82" },
+          { "label": "Metallic", "number": "1.000", "point": true },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s12",
       "text": "Double-click the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
       "menu": "Material tab > Surface > Roughness",
       "model": "iron",
-      "mode": "object"
+      "mode": "object",
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "slots": [{ "name": "Old iron", "color": "#7A7D82" }], "chosen": 0 },
+          { "material": "Old iron" },
+          { "header": "Preview", "closed": true },
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#7A7D82" },
+          { "label": "Metallic", "number": "1.000" },
+          { "label": "Roughness", "number": "0.200", "point": true },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s13",
-      "text": "Look at the very top of the window. A row of names starts with Layout. Click Shading. The window changes. The large view in the middle is a 3D viewport, already in Material Preview. The wide editor below it is the Shader Editor. The blurry landscape behind the brazier only lights this view. It is not in your scene.",
+      "text": "At the very top of the window is a row of names that starts with Layout. Click Shading. The large view in the middle is a 3D viewport, already in Material Preview. The wide editor below it is the Shader Editor. The blurry landscape behind the brazier only lights this view. It is not in your scene.",
       "menu": "Shading, in the row at the top of the window",
       "model": "iron",
       "mode": "object"
@@ -114,7 +194,7 @@
     },
     {
       "id": "s15",
-      "text": "Move the mouse down over the Shader Editor and press Home. The editor now shows everything in it: two boxes with a line between them. The boxes are called nodes, and the line is called a wire. This page shows them under the brazier. Dots at the lower edge of a node mean that it has more rows in Blender. No boxes? Click the brazier in the view above, and they appear.",
+      "text": "Move the mouse down over the Shader Editor and press Home. You see two boxes with a line between them. The boxes are called nodes, and the line is called a wire. This page shows them under the brazier. Dots at the bottom of a node stand for more rows. No boxes? Click the brazier in the view above.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "iron",
@@ -129,7 +209,7 @@
     },
     {
       "id": "s16",
-      "text": "Look at the left node. It is called Principled BSDF. Base Color, Metallic and Roughness are in it, with the values you typed. It is the same material as in the Material tab, drawn as a node. The wire runs from BSDF to Surface on the other node, Material Output. That wire puts the material on the model.",
+      "text": "Look at the left node, Principled BSDF. It holds the values you typed: Base Color, Metallic and Roughness. It is the same material as in the Material tab, drawn as a node. The wire runs from BSDF to Surface on the other node, Material Output. That wire puts the material on the model.",
       "model": "iron",
       "mode": "object",
       "nodes": {

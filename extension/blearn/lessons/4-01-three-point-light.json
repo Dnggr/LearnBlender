@@ -99,7 +99,7 @@
     },
     {
       "id": "s7",
-      "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. In the Item tab, set Location X to -2, Y to -2 and Z to 2.5. The lamp points straight down, and it is still very weak.",
+      "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. In the Item tab, set:\n- Location: X -2, Y -2, Z 2.5\nThe lamp points straight down, and it is still very weak.",
       "key": "N",
       "menu": "View > Sidebar > Item",
       "model": "key_placed",
@@ -134,7 +134,7 @@
     },
     {
       "id": "s9",
-      "text": "Turn the lamp to the brazier. In the Item tab, set Rotation X to 55, Y to 0 and Z to -45. Look at the brazier: one side is light and one side is black. That difference shows its shape. To see the lamp itself, press Numpad 0. The line that comes out of it shows where it points. Press Numpad 0 again to go back.",
+      "text": "Turn the lamp to the brazier. In the Item tab, set:\n- Rotation: X 55, Y 0, Z -45\nOne side of the brazier is light now and one is black. That difference shows its shape. Press Numpad 0 to see the lamp itself. The line on it shows where it points. Press Numpad 0 again to go back.",
       "menu": "View > Sidebar > Item",
       "model": "key",
       "mode": "object",
@@ -207,7 +207,7 @@
     },
     {
       "id": "s13",
-      "text": "The fill light stands on the other side of the camera. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50.",
+      "text": "The fill light stands on the other side of the camera. In the Item tab, set:\n- Location: X 2.5, Y -2, Z 1.5\n- Rotation: X 75, Y 0, Z 50",
       "menu": "View > Sidebar > Item",
       "model": "fill_aimed",
       "mode": "object",
@@ -216,7 +216,7 @@
     },
     {
       "id": "s14",
-      "text": "In the Data tab, set Power to 40 W and Size to 2 m. The fill is much weaker than the key. If both were as bright, the brazier would look flat again. It is large, so it adds no hard shadow of its own.",
+      "text": "The fill is much weaker than the key. In the Data tab, set:\n- Power: 40 W\n- Size: 2 m\nIf both were as bright, the brazier would look flat again. The fill is large, so it adds no hard shadow of its own.",
       "menu": "Data tab > Light",
       "model": "fill",
       "mode": "object",
@@ -251,7 +251,7 @@
     },
     {
       "id": "s16",
-      "text": "The rim light stands behind the model and shines toward the camera. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145.",
+      "text": "The rim light stands behind the model and shines toward the camera. In the Item tab, set:\n- Location: X 1.5, Y 2, Z 2.5\n- Rotation: X 55, Y 0, Z 145",
       "menu": "View > Sidebar > Item",
       "model": "rim_aimed",
       "mode": "object",
@@ -260,7 +260,7 @@
     },
     {
       "id": "s17",
-      "text": "In the Data tab, set Power to 100 W and Size to 0.5 m. Look at the rim of the bowl and at the foot: they have a bright edge now. This is three-point lighting: key, fill and rim.",
+      "text": "Look at the rim of the bowl and at the foot while you set the lamp in the Data tab:\n- Power: 100 W\n- Size: 0.5 m\nThey have a bright edge now. This is three-point lighting: key, fill and rim.",
       "menu": "Data tab > Light",
       "model": "lit",
       "mode": "object",
@@ -330,8 +330,21 @@
       }
     },
     {
+      "id": "s19b",
+      "text": "See what each lamp does. Click the eye beside a lamp in the Outliner, and the picture is without it. Click it again to bring it back.",
+      "menu": "Outliner > the eye beside the lamp",
+      "model": "lit",
+      "mode": "object",
+      "select": ["fill"],
+      "active": "fill",
+      "render": {
+        "file": "final.webp",
+        "label": "The left side of the brazier is warm and the right side is cold and blue"
+      }
+    },
+    {
       "id": "s20",
-      "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window. Try one more thing: click the eye beside a lamp in the Outliner to see what the picture is without it. Click it again to bring it back.",
+      "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window.",
       "key": "F12",
       "menu": "Render > Render Image",
       "model": "lit",

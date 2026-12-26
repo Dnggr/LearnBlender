@@ -21369,7 +21369,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear, each with an outline. Both are gray, because they have no material yet. The picture on this page shows only the brazier. You need the crate later, in Your turn.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A fire brazier and a crate appear. Both are gray, because they have no material yet. This page shows only the brazier. The crate is for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "bare",
@@ -21400,56 +21400,274 @@
       },
       {
         "id": "s6",
-        "text": "Look at the right side of the window. The Properties editor is there, with a column of small icons on its left edge. Rest the mouse on an icon to see its name. Click the icon called Material. It is a small ball near the bottom of the column. You now see an empty list and a button called New.",
+        "text": "The Properties editor is at the right side of the window, with a column of small icons on its left edge. Rest the mouse on an icon to see its name. Click the icon called Material, a small ball near the bottom. You see an empty list and a button called New.",
         "menu": "Properties editor > Material tab",
         "model": "bare",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "rows": [
+            {
+              "slots": []
+            },
+            {
+              "material": ""
+            }
+          ]
+        }
       },
       {
         "id": "s7",
         "text": "Press New. The brazier now has a material, with a name like Material.001. The brazier still looks the same, because a new material is a plain light gray.",
         "menu": "Properties editor > Material tab > New",
         "model": "bare",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "before": true,
+          "rows": [
+            {
+              "slots": []
+            },
+            {
+              "material": "",
+              "point": "New"
+            }
+          ]
+        }
       },
       {
         "id": "s8",
         "text": "The list at the top now has one row, with the name of the material. Double-click that name, type Old iron and press Enter. A game soon has dozens of materials, and a good name tells you which is which.",
         "key": "Double Click",
         "model": "bare",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Old iron",
+                  "color": "#E7E7E7"
+                }
+              ],
+              "chosen": 0,
+              "point": "Old iron"
+            },
+            {
+              "material": "Old iron"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s9",
         "text": "Look further down, under Surface, and find Base Color. Click the wide light gray field beside it. A color picker opens. Click the field itself, not the small dot beside it.",
         "menu": "Material tab > Surface > Base Color",
         "model": "bare",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Old iron",
+                  "color": "#E7E7E7"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Old iron"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#E7E7E7",
+              "point": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s10",
         "text": "Find Hex in the color picker. Click the field beside it, type 7A7D82 and press Enter. Then move the mouse away, and the picker closes. The brazier is a darker gray now.",
         "key": "Enter",
         "model": "painted",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Old iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Old iron"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#7A7D82",
+              "point": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s11",
-        "text": "Double-click the number beside Metallic, type 1 and press Enter. Most of the brazier gets darker, and it starts to mirror what is around it: light from above and dark from below. That is how metal looks. Use 1 for bare metal. Use 0 for everything else, such as wood, stone, cloth and skin.",
+        "text": "Double-click the number beside Metallic, type 1 and press Enter. The brazier gets darker, and it mirrors what is around it, as metal does. Use 1 for bare metal and 0 for everything else, such as wood, stone or skin.",
         "menu": "Material tab > Surface > Metallic",
         "model": "metal",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Old iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Old iron"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#7A7D82"
+            },
+            {
+              "label": "Metallic",
+              "number": "1.000",
+              "point": true
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s12",
         "text": "Double-click the number beside Roughness, type 0.2 and press Enter. The reflections get sharper, as if many hands had rubbed the iron smooth. At 0 a surface is a perfect mirror. At 1 it is as dull as chalk.",
         "menu": "Material tab > Surface > Roughness",
         "model": "iron",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "slots": [
+                {
+                  "name": "Old iron",
+                  "color": "#7A7D82"
+                }
+              ],
+              "chosen": 0
+            },
+            {
+              "material": "Old iron"
+            },
+            {
+              "header": "Preview",
+              "closed": true
+            },
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#7A7D82"
+            },
+            {
+              "label": "Metallic",
+              "number": "1.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.200",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s13",
-        "text": "Look at the very top of the window. A row of names starts with Layout. Click Shading. The window changes. The large view in the middle is a 3D viewport, already in Material Preview. The wide editor below it is the Shader Editor. The blurry landscape behind the brazier only lights this view. It is not in your scene.",
+        "text": "At the very top of the window is a row of names that starts with Layout. Click Shading. The large view in the middle is a 3D viewport, already in Material Preview. The wide editor below it is the Shader Editor. The blurry landscape behind the brazier only lights this view. It is not in your scene.",
         "menu": "Shading, in the row at the top of the window",
         "model": "iron",
         "mode": "object"
@@ -21464,7 +21682,7 @@
       },
       {
         "id": "s15",
-        "text": "Move the mouse down over the Shader Editor and press Home. The editor now shows everything in it: two boxes with a line between them. The boxes are called nodes, and the line is called a wire. This page shows them under the brazier. Dots at the lower edge of a node mean that it has more rows in Blender. No boxes? Click the brazier in the view above, and they appear.",
+        "text": "Move the mouse down over the Shader Editor and press Home. You see two boxes with a line between them. The boxes are called nodes, and the line is called a wire. This page shows them under the brazier. Dots at the bottom of a node stand for more rows. No boxes? Click the brazier in the view above.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "iron",
@@ -21532,7 +21750,7 @@
       },
       {
         "id": "s16",
-        "text": "Look at the left node. It is called Principled BSDF. Base Color, Metallic and Roughness are in it, with the values you typed. It is the same material as in the Material tab, drawn as a node. The wire runs from BSDF to Surface on the other node, Material Output. That wire puts the material on the model.",
+        "text": "Look at the left node, Principled BSDF. It holds the values you typed: Base Color, Metallic and Roughness. It is the same material as in the Material tab, drawn as a node. The wire runs from BSDF to Surface on the other node, Material Output. That wire puts the material on the model.",
         "model": "iron",
         "mode": "object",
         "nodes": {
@@ -28154,7 +28372,7 @@
       },
       {
         "id": "s4",
-        "text": "Look at the row of names at the very top of the window. Click UV Editing. The window now has two large halves. The right half is a 3D viewport. The left half is new: it is the UV Editor. Blender also goes into Edit Mode for you. No dots on the corners of the crate? Move the mouse over the right half and press Tab.",
+        "text": "Click UV Editing in the row of names at the very top of the window. The right half is a 3D viewport now. The left half is new: it is the UV Editor. Blender also goes into Edit Mode for you. No dots on the corners of the crate? Move the mouse over the right half and press Tab.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "crate",
         "mode": "edit",
@@ -28200,7 +28418,7 @@
       },
       {
         "id": "s7",
-        "text": "Press 2 on the number row for edge select. Now think of a cardboard box. To lay it flat, you cut some of its edges and fold it open. You do the same here. An edge that Blender may cut open is called a seam, like the seam in a shirt where two pieces of cloth meet.",
+        "text": "Press 2 on the number row for edge select. Now think of a cardboard box. To lay it flat, you cut some of its edges and fold it open. You do the same here. An edge that Blender may cut open is called a seam, as in a shirt.",
         "key": "2",
         "model": "crate",
         "mode": "edit",
@@ -28314,7 +28532,7 @@
       },
       {
         "id": "s15",
-        "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based. To unwrap is to cut the model open at its seams and lay it flat. The left half now shows the crate as a flat cross. To show where the cross comes from, this page folds the crate open for a moment. In Blender the crate in the right half stays closed. The two rows below it in the menu do the same job in another way.",
+        "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based. To unwrap is to cut the model open at its seams and lay it flat. The left half now shows a flat cross. This page folds the crate open for a moment, to show where the cross comes from. In Blender the crate stays closed.",
         "key": "U",
         "menu": "UV > Unwrap Angle Based",
         "model": "unwrapped",
@@ -28374,7 +28592,7 @@
       },
       {
         "id": "s18",
-        "text": "Click the top of the crate in the right half. In the left half one square lights up too, the one in the middle of the four arms. The two are the same face, once on the model and once on the map. Click the other sides as well, if you like. The numbers on this page help you find them.",
+        "text": "Click the top of the crate in the right half. In the left half one square lights up too, the one in the middle of the four arms. The two are the same face, once on the model and once on the map. Try the other sides too. The numbers on this page help you find them.",
         "key": "Left Click",
         "model": "unwrapped",
         "mode": "edit",
@@ -28471,7 +28689,7 @@
       },
       {
         "id": "s24",
-        "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it. Find UV Stretch in the list and tick its box. All faces turn blue. Blue means that a face has the same shape on the map as on the model. Green, yellow and red would mean that a picture gets stretched there.",
+        "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it and tick UV Stretch. All faces turn blue: they have the same shape on the map as on the model. Green, yellow or red would mean that a picture gets stretched there.",
         "menu": "UV Editor > Overlays > UV Stretch",
         "model": "apart",
         "mode": "edit",
@@ -28491,7 +28709,26 @@
       },
       {
         "id": "s25",
-        "text": "Click the box of UV Stretch again to switch the colors off. Now test the map with a picture. In the Properties editor at the right edge of the window, click the Material icon, the small ball. Then press New.",
+        "text": "Click the box of UV Stretch again to switch the colors off.",
+        "menu": "UV Editor > Overlays > UV Stretch",
+        "model": "apart",
+        "mode": "edit",
+        "selectMode": "edge",
+        "select": [
+          "top",
+          "front",
+          "right",
+          "back",
+          "left",
+          "bottom"
+        ],
+        "uv": {
+          "map": "islands"
+        }
+      },
+      {
+        "id": "s25b",
+        "text": "Now test the map with a picture. In the Properties editor at the right edge of the window, click the Material icon, the small ball. Then press New.",
         "menu": "Properties editor > Material tab > New",
         "model": "apart",
         "mode": "edit",
@@ -28506,6 +28743,20 @@
         ],
         "uv": {
           "map": "islands"
+        },
+        "panel": {
+          "tab": "Material",
+          "point": true,
+          "before": true,
+          "rows": [
+            {
+              "slots": []
+            },
+            {
+              "material": "",
+              "point": "New"
+            }
+          ]
         }
       },
       {
@@ -28525,6 +28776,34 @@
         ],
         "uv": {
           "map": "islands"
+        },
+        "panel": {
+          "tab": "Material",
+          "before": true,
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "color": "#E7E7E7",
+              "point": "dot"
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -28544,11 +28823,48 @@
         ],
         "uv": {
           "map": "islands"
+        },
+        "panel": {
+          "tab": "Material",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Base Color",
+              "node": "Image Texture"
+            },
+            {
+              "buttons": [
+                "New",
+                "Open"
+              ],
+              "on": [],
+              "point": "New"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Metallic",
+              "number": "0.000"
+            },
+            {
+              "label": "Roughness",
+              "number": "0.500"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
         "id": "s28",
-        "text": "In that small window, click the word Blank beside Generated Type and choose Color Grid. Then press the button New Image. Blender makes a test picture of colored squares, each with a letter and a number. The left half shows it behind the map, so you see which part of the picture goes on which side. No picture there? Click the picture icon at the top of the left half and choose Untitled.",
+        "text": "Click Blank beside Generated Type and choose Color Grid. Then press New Image. Blender makes a picture of colored squares with letters and numbers. The left half shows it behind the map, so you see which part goes on which side. No picture there? Click the picture icon at the top of the left half and choose Untitled.",
         "menu": "Generated Type > Color Grid",
         "model": "apart",
         "mode": "edit",
@@ -28588,7 +28904,7 @@
       },
       {
         "id": "s30",
-        "text": "Press Tab to leave Edit Mode, so that you see the picture without lines on it. Look at the crate from all sides. The squares must be square, and about the same size everywhere. Long or crooked squares would mean that the map is stretched there. Letters may be turned or cut off at a seam. A real picture would be cut there too. So put seams where nobody looks: underneath, at the back, or along a sharp edge.",
+        "text": "Press Tab to leave Edit Mode. Look at the crate from all sides. The squares must be square, and about the same size everywhere. If not, the map is stretched there. Letters may be cut off at a seam, and so would a real picture. So put seams where nobody looks: underneath, at the back, or along a sharp edge.",
         "key": "Tab",
         "model": "tested",
         "mode": "object",
@@ -29579,7 +29895,7 @@
       },
       {
         "id": "s15",
-        "text": "Look at the bottom left corner of the viewport. A small panel is called Cube Projection. Click the small arrow beside its name if it is closed. Double-click the number beside Cube Size, type 1 and press Enter. The number says how many meters of the wall one picture covers. Blender took 2, because the wall is 2 meters long. This picture shows 1 meter of a real wall, so 1 is right.",
+        "text": "At the bottom left of the viewport is a small panel called Cube Projection. Is it closed? Click the small arrow beside its name. Double-click the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
         "key": "Double Click",
         "menu": "Cube Projection > Cube Size",
         "model": "bricks",
@@ -33556,7 +33872,7 @@
       },
       {
         "id": "s18",
-        "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
+        "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "gray",
         "mode": "edit",
@@ -33567,7 +33883,7 @@
       },
       {
         "id": "s19",
-        "text": "Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
+        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "gray",
@@ -33982,7 +34298,7 @@
       },
       {
         "id": "s2",
-        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A door and a stone appear. Each of them is there twice, one inside the other: a model with many faces and a plain box. This page shows only the two doors. The stones are for Your turn.",
+        "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A door and a stone appear. Each is there twice, one inside the other: a model with many faces and a plain box. This page shows only the doors. The stones are for Your turn.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "gray",
@@ -34080,7 +34396,7 @@
       },
       {
         "id": "s7",
-        "text": "Press Alt + H. The detailed door is back. You are going to make a picture of it that says for every point which way the surface leans. The box gets this picture, and then the light falls on it as on the detailed door. Such a picture is called a normal map. A normal is the direction that a face looks in.",
+        "text": "Press Alt + H. The detailed door is back. You are going to make a picture of it that says for every point which way the surface leans. With this picture, the light falls on the box as on the detailed door. It is called a normal map. A normal is the direction that a face looks in.",
         "key": "Alt + H",
         "menu": "Object > Show/Hide > Show Hidden Objects",
         "model": "gray",
@@ -34148,7 +34464,7 @@
       },
       {
         "id": "s9",
-        "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the period key on the numpad to see the door up close. No numpad? Choose View > Frame Selected at the top of this view. The doors are painted green-gray. You still see the detailed door, because it covers the box.",
+        "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the period key on the numpad. The door fills the view. No numpad? Choose View > Frame Selected at the top of this view. You still see the detailed door, because it covers the box.",
         "key": "Numpad .",
         "menu": "View > Frame Selected",
         "model": "iron",
@@ -34689,6 +35005,24 @@
               "Surface"
             ]
           ]
+        },
+        "panel": {
+          "tab": "Render",
+          "point": true,
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles",
+              "point": true
+            },
+            {
+              "label": "Device",
+              "menu": "CPU"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -34779,6 +35113,45 @@
               "Material Output",
               "Surface"
             ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Sampling"
+            },
+            {
+              "header": "Viewport",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Render",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Max Samples",
+              "number": "16",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Denoise",
+              "inside": true,
+              "closed": true,
+              "tick": true
+            },
+            {
+              "more": true
+            }
           ]
         }
       },
@@ -34871,6 +35244,28 @@
               "Surface"
             ]
           ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Normal",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -34962,6 +35357,37 @@
               "Surface"
             ]
           ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Normal"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Selected to Active",
+              "inside": true,
+              "closed": true,
+              "tick": true,
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
@@ -35052,6 +35478,43 @@
               "Material Output",
               "Surface"
             ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Normal"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Selected to Active",
+              "inside": true,
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Extrusion",
+              "number": "0.05 m",
+              "point": true
+            },
+            {
+              "more": true
+            }
           ]
         }
       },
@@ -35398,11 +35861,48 @@
               "Surface"
             ]
           ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Normal"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Selected to Active",
+              "inside": true,
+              "tick": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Extrusion",
+              "number": "0.05 m"
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
         "id": "s22",
-        "text": "Look at the Image Editor at the bottom left. Move the mouse over it and press Home. You see the door in strange colors. Light blue means that the surface looks straight out. Pink leans to the right, and green leans up. Another picture there, or none? Click the picture icon at the top of the Image Editor and choose Door normal.",
+        "text": "Move the mouse over the Image Editor at the bottom left and press Home. You see the door in strange colors. Light blue means that the surface looks straight out. Pink leans to the right, and green leans up. Another picture there, or none? Click the picture icon at the top of the Image Editor and choose Door normal.",
         "key": "Home",
         "menu": "View > Frame All",
         "model": "iron",
@@ -36203,7 +36703,7 @@
       },
       {
         "id": "s29",
-        "text": "Move the mouse over the large view. Hold the middle mouse button and move the mouse, until you look along the front of the door. Here you see the trick: nothing stands out. A normal map changes only the light, never the shape. So use it for small things such as rivets, scratches and grooves, and model everything that you see from the side.",
+        "text": "Move the mouse over the large view. Hold the middle mouse button and move the mouse, until you look along the front of the door. Nothing stands out: a normal map changes only the light, never the shape. So use it for small things such as rivets, scratches and grooves, and model everything that you see from the side.",
         "key": "Middle Mouse",
         "model": "done",
         "mode": "object",
@@ -36332,7 +36832,7 @@
       },
       {
         "id": "s30",
-        "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map of the box over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
+        "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
         "menu": "UV Editing, in the row at the top of the window",
         "model": "plain_gray",
         "mode": "edit",
@@ -36345,7 +36845,7 @@
       },
       {
         "id": "s31",
-        "text": "Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
+        "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
         "key": "Shift + Alt + S",
         "menu": "Image > Save As",
         "model": "plain_gray",
@@ -36961,7 +37461,7 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen of this plan is one small part of the work, and it names the lesson to go back to if you are stuck. In a new file, delete the gray cube and load the starter file. You get a brazier and a crate. Both are gray: they have no material and no UV map. First you finish the brazier, then the crate. Stuck? Lesson 3-01 loads the same two models.",
+        "text": "Each screen of this plan is one part of the work, and it names the lesson to go back to.\nIn a new file, delete the gray cube and load the starter file. You get a brazier and a crate, both without a material and a UV map. The brazier comes first. Stuck? Lesson 3-01 loads the same two models.",
         "key": "N",
         "menu": "View > Sidebar",
         "model": "start",
@@ -37281,8 +37781,30 @@
         "uv": {}
       },
       {
+        "id": "s3g",
+        "text": "Now lay it flat. Hold the middle mouse button and move the mouse, until you see the brazier from the side again.",
+        "key": "Drag with the middle mouse button",
+        "model": "marked",
+        "mode": "edit",
+        "active": "brazier",
+        "selectMode": "edge",
+        "select": [
+          "under_ring"
+        ],
+        "closeup": [
+          "foot",
+          "stem",
+          "bowl",
+          "rim",
+          "inside",
+          "under",
+          "floor"
+        ],
+        "uv": {}
+      },
+      {
         "id": "s4",
-        "text": "Now lay it flat. Hold the middle mouse button and move the mouse to see the brazier from the side again. Press A, then U, and choose Unwrap Angle Based. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Do you get many more? Then the upright line was a wrong one. The screen Common mistakes says what to do.",
+        "text": "Press A, then U, and choose Unwrap Angle Based. You get seven pieces: the underside, the foot, the stem, the bowl, the rim, the wall inside the bowl and its floor. Do you get many more? Then the upright line was a wrong one. The screen Common mistakes says what to do.",
         "key": "A, U",
         "menu": "UV > Unwrap Angle Based",
         "model": "marked",
@@ -37350,14 +37872,14 @@
       },
       {
         "id": "s5b",
-        "text": "Type the name Brazier paint and the color 70757D, and press Add. Stuck? Lesson 3-05, texture painting.",
+        "text": "Set the new picture in that window:\n- Name: Brazier paint\n- Color: 70757D\nPress Add. Stuck? Lesson 3-05, texture painting.",
         "menu": "Texture Slots > + > Base Color",
         "model": "iron",
         "mode": "paint"
       },
       {
         "id": "s5c",
-        "text": "Open the Material tab. Name the material Iron and set Metallic to 1. The brazier looks the same, because this view shows only the picture.",
+        "text": "Open the Material tab and set the material:\n- Name: Iron\n- Metallic: 1\nThe brazier looks the same, because this view shows only the picture.",
         "menu": "Material tab > Surface > Metallic",
         "model": "iron",
         "mode": "paint"
@@ -37469,7 +37991,7 @@
       },
       {
         "id": "s7c",
-        "text": "In the Material tab, press the plus button beside the list, then New. Name the new material Embers and give it the color D9481C.",
+        "text": "In the Material tab, press the plus button beside the list, then New. Set the new material:\n- Name: Embers\n- Base Color: D9481C",
         "menu": "Material tab > the plus button beside the list",
         "model": "metal",
         "mode": "object",
@@ -37690,7 +38212,7 @@
       },
       {
         "id": "s9b",
-        "text": "Press New at the top of the Shader Editor and name the material Wood. Set Roughness to 0.8.",
+        "text": "Press New at the top of the Shader Editor. Set the new material:\n- Name: Wood\n- Roughness: 0.8",
         "menu": "Shader Editor > New",
         "model": "embers",
         "mode": "object",
@@ -37764,7 +38286,7 @@
       },
       {
         "id": "s9c",
-        "text": "Press Shift + A and add Texture > Wave Texture. Choose Z on it and set Distortion to 5. Drag from its Color to Base Color.",
+        "text": "Press Shift + A and add Texture > Wave Texture. On the node:\n- Change the menu that says X to Z.\n- Set Distortion to 5.\nThen drag from its Color to Base Color.",
         "key": "Shift + A",
         "menu": "Add > Texture > Wave Texture",
         "model": "waves",
@@ -37875,7 +38397,7 @@
       },
       {
         "id": "s9d",
-        "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give the left stop the color 5A3417 and the right one A86F3C. Stuck? Lesson 3-01, shader nodes.",
+        "text": "Press Shift + A, choose Color > Color Ramp and drop it on the wire. Give its two stops these colors:\n- Left: 5A3417\n- Right: A86F3C\nStuck? Lesson 3-01, shader nodes.",
         "key": "Shift + A",
         "menu": "Add > Color > Color Ramp",
         "model": "wood",
@@ -38184,7 +38706,7 @@
       },
       {
         "id": "s10b",
-        "text": "In the Render tab, choose Cycles and set Max Samples to 16.",
+        "text": "In the Render tab, set what you know from lesson 3-06:\n- Render Engine: Cycles\n- Max Samples, under Render: 16",
         "menu": "Render tab > Render Engine > Cycles",
         "model": "wood",
         "mode": "object",
@@ -38336,11 +38858,54 @@
               "Factor"
             ]
           ]
+        },
+        "panel": {
+          "tab": "Render",
+          "point": true,
+          "rows": [
+            {
+              "label": "Render Engine",
+              "menu": "Cycles",
+              "point": true
+            },
+            {
+              "label": "Device",
+              "menu": "CPU"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Sampling"
+            },
+            {
+              "header": "Viewport",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Render",
+              "inside": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Max Samples",
+              "number": "16",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
         }
       },
       {
         "id": "s10c",
-        "text": "Open Bake and choose Diffuse. Under Influence, take the ticks away from Direct and Indirect, and leave Color.",
+        "text": "Further down in the Render tab, open Bake.\n- Bake Type: Diffuse\n- Direct and Indirect: no tick\n- Color: leave the tick",
         "menu": "Render tab > Bake > Influence",
         "model": "wood",
         "mode": "object",
@@ -38491,6 +39056,50 @@
               "Color Ramp",
               "Factor"
             ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Diffuse",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Influence",
+              "inside": true
+            },
+            {
+              "label": "Contributions",
+              "tick": false,
+              "name": "Direct",
+              "point": true
+            },
+            {
+              "tick": false,
+              "name": "Indirect",
+              "point": true
+            },
+            {
+              "tick": true,
+              "name": "Color"
+            },
+            {
+              "more": true
+            }
           ]
         }
       },
@@ -38647,6 +39256,48 @@
               "Color Ramp",
               "Factor"
             ]
+          ]
+        },
+        "panel": {
+          "tab": "Render",
+          "rows": [
+            {
+              "header": "Bake"
+            },
+            {
+              "button": "Bake",
+              "point": true
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Bake Type",
+              "menu": "Diffuse"
+            },
+            {
+              "more": true
+            },
+            {
+              "header": "Influence",
+              "inside": true
+            },
+            {
+              "label": "Contributions",
+              "tick": false,
+              "name": "Direct"
+            },
+            {
+              "tick": false,
+              "name": "Indirect"
+            },
+            {
+              "tick": true,
+              "name": "Color"
+            },
+            {
+              "more": true
+            }
           ]
         }
       },
@@ -39940,7 +40591,7 @@
       },
       {
         "id": "s7",
-        "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. In the Item tab, set Location X to -2, Y to -2 and Z to 2.5. The lamp points straight down, and it is still very weak.",
+        "text": "The key light is the main light. It belongs in front of the model, to the left, and higher than the model. In the Item tab, set:\n- Location: X -2, Y -2, Z 2.5\nThe lamp points straight down, and it is still very weak.",
         "key": "N",
         "menu": "View > Sidebar > Item",
         "model": "key_placed",
@@ -39994,7 +40645,7 @@
       },
       {
         "id": "s9",
-        "text": "Turn the lamp to the brazier. In the Item tab, set Rotation X to 55, Y to 0 and Z to -45. Look at the brazier: one side is light and one side is black. That difference shows its shape. To see the lamp itself, press Numpad 0. The line that comes out of it shows where it points. Press Numpad 0 again to go back.",
+        "text": "Turn the lamp to the brazier. In the Item tab, set:\n- Rotation: X 55, Y 0, Z -45\nOne side of the brazier is light now and one is black. That difference shows its shape. Press Numpad 0 to see the lamp itself. The line on it shows where it points. Press Numpad 0 again to go back.",
         "menu": "View > Sidebar > Item",
         "model": "key",
         "mode": "object",
@@ -40105,7 +40756,7 @@
       },
       {
         "id": "s13",
-        "text": "The fill light stands on the other side of the camera. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50.",
+        "text": "The fill light stands on the other side of the camera. In the Item tab, set:\n- Location: X 2.5, Y -2, Z 1.5\n- Rotation: X 75, Y 0, Z 50",
         "menu": "View > Sidebar > Item",
         "model": "fill_aimed",
         "mode": "object",
@@ -40116,7 +40767,7 @@
       },
       {
         "id": "s14",
-        "text": "In the Data tab, set Power to 40 W and Size to 2 m. The fill is much weaker than the key. If both were as bright, the brazier would look flat again. It is large, so it adds no hard shadow of its own.",
+        "text": "The fill is much weaker than the key. In the Data tab, set:\n- Power: 40 W\n- Size: 2 m\nIf both were as bright, the brazier would look flat again. The fill is large, so it adds no hard shadow of its own.",
         "menu": "Data tab > Light",
         "model": "fill",
         "mode": "object",
@@ -40171,7 +40822,7 @@
       },
       {
         "id": "s16",
-        "text": "The rim light stands behind the model and shines toward the camera. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145.",
+        "text": "The rim light stands behind the model and shines toward the camera. In the Item tab, set:\n- Location: X 1.5, Y 2, Z 2.5\n- Rotation: X 55, Y 0, Z 145",
         "menu": "View > Sidebar > Item",
         "model": "rim_aimed",
         "mode": "object",
@@ -40182,7 +40833,7 @@
       },
       {
         "id": "s17",
-        "text": "In the Data tab, set Power to 100 W and Size to 0.5 m. Look at the rim of the bowl and at the foot: they have a bright edge now. This is three-point lighting: key, fill and rim.",
+        "text": "Look at the rim of the bowl and at the foot while you set the lamp in the Data tab:\n- Power: 100 W\n- Size: 0.5 m\nThey have a bright edge now. This is three-point lighting: key, fill and rim.",
         "menu": "Data tab > Light",
         "model": "lit",
         "mode": "object",
@@ -40296,8 +40947,23 @@
         }
       },
       {
+        "id": "s19b",
+        "text": "See what each lamp does. Click the eye beside a lamp in the Outliner, and the picture is without it. Click it again to bring it back.",
+        "menu": "Outliner > the eye beside the lamp",
+        "model": "lit",
+        "mode": "object",
+        "select": [
+          "fill"
+        ],
+        "active": "fill",
+        "render": {
+          "file": "final.webp",
+          "label": "The left side of the brazier is warm and the right side is cold and blue"
+        }
+      },
+      {
         "id": "s20",
-        "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window. Try one more thing: click the eye beside a lamp in the Outliner to see what the picture is without it. Click it again to bring it back.",
+        "text": "Make a real render of what the camera sees. It opens in a window of its own. Press Esc to close that window.",
         "key": "F12",
         "menu": "Render > Render Image",
         "model": "lit",
@@ -40802,11 +41468,34 @@
     "steps": [
       {
         "id": "s1",
-        "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier, two crates behind it and the three lamps.",
+        "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Load the starter file. You get the brazier, two crates behind it and the three lamps.",
         "key": "N",
-        "menu": "World tab > Surface > Strength",
+        "menu": "View > Sidebar",
         "model": "start",
         "mode": "object"
+      },
+      {
+        "id": "s1b",
+        "text": "In the World tab, the red globe, set Strength to 0. Now all light comes from the three lamps.",
+        "menu": "World tab > Surface > Strength",
+        "model": "start",
+        "mode": "object",
+        "panel": {
+          "tab": "World",
+          "rows": [
+            {
+              "header": "Surface"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Strength",
+              "number": "0.000",
+              "point": true
+            }
+          ]
+        }
       },
       {
         "id": "s2",
@@ -40834,7 +41523,7 @@
       },
       {
         "id": "s4",
-        "text": "The camera is still selected. In the Item tab, set Location X to 2, Y to -3.6 and Z to 1.8. Now it stands in front of the brazier, a bit to the right and higher.",
+        "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher.",
         "key": "N",
         "menu": "View > Sidebar > Item",
         "model": "placed",
@@ -40846,7 +41535,7 @@
       },
       {
         "id": "s5",
-        "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. With 0, 0, 0 it would look straight down. X tips it up, and Z turns it to the side.",
+        "text": "Turn the camera to the brazier. In the Item tab, set:\n- Rotation: X 74, Y 0, Z 29\nWith 0, 0, 0 it would look straight down. X tips it up, and Z turns it to the side.",
         "menu": "View > Sidebar > Item",
         "model": "aimed",
         "mode": "object",
@@ -40873,9 +41562,20 @@
       },
       {
         "id": "s7",
-        "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you. Then take the tick away, or you will move it by mistake. Type the numbers of steps 4 and 5 again, so your picture is the same as here.",
+        "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
         "key": "N",
         "menu": "View > Sidebar > View > Lock",
+        "model": "aimed",
+        "mode": "object",
+        "select": [
+          "camera"
+        ],
+        "active": "camera"
+      },
+      {
+        "id": "s7b",
+        "text": "Take the tick away from Camera to View, or you will move the camera by mistake. Then put it back in the Item tab, so that your picture is the same as here:\n- Location: X 2, Y -3.6, Z 1.8\n- Rotation: X 74, Y 0, Z 29",
+        "menu": "View > Sidebar > Item",
         "model": "aimed",
         "mode": "object",
         "select": [
@@ -40965,7 +41665,7 @@
       },
       {
         "id": "s10",
-        "text": "Don't change the lens. Change the picture: a tall model needs a tall picture. In the Properties editor, click the Output tab, the printer. Set Resolution X to 1080 and Y to 1350. Now it fits, with some air around it.",
+        "text": "Don't change the lens. Change the picture: a tall model needs a tall picture. In the Properties editor, click the Output tab, the printer, and set:\n- Resolution: X 1080, Y 1350\nNow it fits, with some air around it.",
         "menu": "Output tab > Format > Resolution",
         "model": "portrait",
         "mode": "object",
@@ -41044,7 +41744,7 @@
       },
       {
         "id": "s12",
-        "text": "Everything is sharp now, also the crates. A real camera is sharp at one distance only. In the Data tab, tick Depth of Field and open it. Click the field Focus on Object and choose Brazier. The brazier stays sharp, also when you move the camera.",
+        "text": "Everything is sharp now, also the crates. A real camera is sharp at one distance only. In the Data tab, set:\n- Depth of Field: tick it and open it\n- Focus on Object: Brazier\nThe brazier stays sharp, also when you move the camera.",
         "menu": "Data tab > Depth of Field",
         "model": "portrait",
         "mode": "object",
@@ -41518,7 +42218,7 @@
       },
       {
         "id": "s4",
-        "text": "Why? Open the Render tab in the Properties editor. Its icon looks like the back of a camera. The field Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: it is very fast, but it takes short cuts. One of them: a glowing surface gives no light to the things around it.",
+        "text": "Why? Open the Render tab in the Properties editor. Its icon is the back of a camera. Render Engine says EEVEE. An engine is the part of Blender that turns a scene into a picture. EEVEE works like a game engine: very fast, but with short cuts. In it, a glowing surface gives no light to the things around it.",
         "menu": "Render tab > Render Engine",
         "model": "start",
         "mode": "object",
@@ -41570,7 +42270,7 @@
       },
       {
         "id": "s6",
-        "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096 samples for a render, and that can take very long. In the Render tab, find the part Render under Sampling. Set Max Samples to 128. The view does not change: this number only counts when you render with F12.",
+        "text": "Each ray that goes through a point of the picture is one sample. More samples make less grain and take more time. A new file allows 4096, and that can take very long. In the Render tab, under Sampling > Render, set Max Samples to 128. The view does not change: this number only counts when you render with F12.",
         "menu": "Render tab > Sampling > Render > Max Samples",
         "model": "start",
         "mode": "object",
@@ -41732,7 +42432,7 @@
       },
       {
         "id": "s10",
-        "text": "EEVEE can do more, too. Set Render Engine back to EEVEE. In the Render tab, tick Raytracing. Now the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
+        "text": "EEVEE can do more, too. In the Render tab, set:\n- Render Engine: EEVEE\n- Raytracing: tick it\nNow the embers light the bowl a little. EEVEE only knows what is on the picture, so the light is weaker and less right than with Cycles. But it is there at once.",
         "menu": "Render tab > Raytracing",
         "model": "start",
         "mode": "object",
@@ -41789,7 +42489,32 @@
         "text": "A shop wants its props without a background. Click Backdrop in the Outliner. Click the Object tab, the orange square, and open Visibility. Beside Show In, take the tick away from Renders. The backdrop stays in the viewport, but a render leaves it out.",
         "menu": "Object tab > Visibility > Renders",
         "model": "start",
-        "mode": "object"
+        "mode": "object",
+        "panel": {
+          "tab": "Object",
+          "point": true,
+          "rows": [
+            {
+              "header": "Visibility"
+            },
+            {
+              "more": true
+            },
+            {
+              "label": "Show In",
+              "tick": true,
+              "name": "Viewports"
+            },
+            {
+              "tick": false,
+              "name": "Renders",
+              "point": true
+            },
+            {
+              "more": true
+            }
+          ]
+        }
       },
       {
         "id": "s13",
@@ -42062,8 +42787,15 @@
     "steps": [
       {
         "id": "s1",
-        "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp. The 3D model on this page leaves the backdrop out. Stuck? Lesson 4-01.",
+        "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
         "key": "N",
+        "menu": "View > Sidebar",
+        "model": "start",
+        "mode": "object"
+      },
+      {
+        "id": "s1b",
+        "text": "In the World tab, set Strength to 0. Now it is night. The 3D model on this page leaves the backdrop out. Stuck? Lesson 4-01.",
         "menu": "World tab > Surface > Strength",
         "model": "start",
         "mode": "object",
@@ -42092,7 +42824,7 @@
       },
       {
         "id": "s3",
-        "text": "Add a camera. In the Item tab, set Location X to 2.2, Y to -3.8 and Z to 2.2. Set Rotation X to 72, Y to 0 and Z to 30. The camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
+        "text": "Add a camera. In the Item tab, set:\n- Location: X 2.2, Y -3.8, Z 2.2\n- Rotation: X 72, Y 0, Z 30\nThe camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
         "key": "Shift + A",
         "menu": "Add > Camera",
         "model": "aimed",
@@ -42140,7 +42872,7 @@
       },
       {
         "id": "s4b",
-        "text": "In the Output tab, set Resolution X to 1080 and Y to 1350. That is a tall picture. The brazier fits in it, with some air around it.",
+        "text": "In the Output tab, set:\n- Resolution: X 1080, Y 1350\nThat is a tall picture. The brazier fits in it, with some air around it.",
         "menu": "Output tab > Format > Resolution",
         "model": "camera",
         "mode": "object",
@@ -42176,15 +42908,10 @@
       },
       {
         "id": "s5",
-        "text": "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Press Numpad 0, then Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
-        "key": "Numpad 0, Z",
+        "text": "In the Render tab, set:\n- Render Engine: Cycles\n- Sampling > Render > Max Samples: 128\nLeave Denoise on.",
         "menu": "Render tab > Render Engine > Cycles",
         "model": "camera",
         "mode": "object",
-        "render": {
-          "file": "fire.webp",
-          "label": "A black picture. Only the coals glow, and they light the bowl from inside"
-        },
         "panel": {
           "tab": "Render",
           "rows": [
@@ -42234,10 +42961,33 @@
         }
       },
       {
+        "id": "s5b",
+        "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
+        "key": "Numpad 0, Z",
+        "menu": "View > Cameras > Active Camera",
+        "model": "camera",
+        "mode": "object",
+        "render": {
+          "file": "fire.webp",
+          "label": "A black picture. Only the coals glow, and they light the bowl from inside"
+        }
+      },
+      {
         "id": "s6",
-        "text": "Now the moon. Add an area light and name it Key. Set Location X to -2, Y to -2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to -45. In the Data tab, set Power to 50 W and Size to 1 m. Tick Temperature and set Temperature to 9000. It is weak on purpose: with 150 W the fire would not look bright any more. Stuck? Lesson 4-01.",
+        "text": "Now the moon. Add an area light and name it Key. In the Item tab, set:\n- Location: X -2, Y -2, Z 2.5\n- Rotation: X 55, Y 0, Z -45\nStuck? Lesson 4-01.",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
+        "model": "key",
+        "mode": "object",
+        "select": [
+          "key"
+        ],
+        "active": "key"
+      },
+      {
+        "id": "s6b",
+        "text": "Key is still selected. In the Data tab, set:\n- Power: 50 W\n- Size: 1 m\n- Temperature: tick it, then 9000\nThe moon is weak on purpose: with 150 W the fire would not look bright any more.",
+        "menu": "Data tab > Light",
         "model": "key",
         "mode": "object",
         "select": [
@@ -42288,9 +43038,20 @@
       },
       {
         "id": "s7",
-        "text": "Add an area light and name it Fill. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50. Set Power to 8 W and Size to 2 m. Tick Temperature and set Temperature to 4000. This light is a little warm, as if it came from the fire.",
+        "text": "Add an area light and name it Fill. In the Item tab, set:\n- Location: X 2.5, Y -2, Z 1.5\n- Rotation: X 75, Y 0, Z 50",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
+        "model": "fill_aimed",
+        "mode": "object",
+        "select": [
+          "fill"
+        ],
+        "active": "fill"
+      },
+      {
+        "id": "s7b",
+        "text": "Fill is still selected. In the Data tab, set:\n- Power: 8 W\n- Size: 2 m\n- Temperature: tick it, then 4000\nThis light is a little warm, as if it came from the fire.",
+        "menu": "Data tab > Light",
         "model": "fill",
         "mode": "object",
         "select": [
@@ -42341,9 +43102,20 @@
       },
       {
         "id": "s8",
-        "text": "Add an area light and name it Rim. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145. Set Power to 200 W and Size to 0.5 m. Tick Temperature and set Temperature to 9000. At night the rim light may be strong. It draws the edge between a dark model and a dark wall.",
+        "text": "Add an area light and name it Rim. In the Item tab, set:\n- Location: X 1.5, Y 2, Z 2.5\n- Rotation: X 55, Y 0, Z 145",
         "key": "Shift + A",
         "menu": "Add > Light > Area",
+        "model": "rim_aimed",
+        "mode": "object",
+        "select": [
+          "rim"
+        ],
+        "active": "rim"
+      },
+      {
+        "id": "s8b",
+        "text": "Rim is still selected. In the Data tab, set:\n- Power: 200 W\n- Size: 0.5 m\n- Temperature: tick it, then 9000\nAt night the rim light may be strong. It draws the edge between a dark model and a dark wall.",
+        "menu": "Data tab > Light",
         "model": "lit",
         "mode": "object",
         "select": [
@@ -42394,7 +43166,7 @@
       },
       {
         "id": "s9",
-        "text": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 2. The crate gets a little blurry. You still see what it is, and that is enough. Stuck? Lesson 4-02.",
+        "text": "Click the camera. In the Data tab, set:\n- Depth of Field: tick it and open it\n- Focus on Object: Brazier\n- Aperture > F-Stop: 2\nThe crate gets a little blurry. You still see what it is, and that is enough. Stuck? Lesson 4-02.",
         "menu": "Data tab > Depth of Field",
         "model": "lit",
         "mode": "object",
@@ -42519,9 +43291,9 @@
       },
       {
         "id": "s12",
-        "text": "Set the percentage back to 100. Press Ctrl + S and save the Blender file. Press F12 and wait for the render. In its window, press Shift + Alt + S, go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
-        "key": "Ctrl + S, F12",
-        "menu": "Image > Save As",
+        "text": "Set the percentage back to 100. Then press Ctrl + S and save the Blender file.",
+        "key": "Ctrl + S",
+        "menu": "Output tab > Format > Resolution > %",
         "model": "lit",
         "mode": "object",
         "render": {
@@ -42552,6 +43324,18 @@
             }
           ]
         }
+      },
+      {
+        "id": "s12b",
+        "text": "Press F12 and wait for the render. In its window, press Shift + Alt + S. Go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
+        "key": "F12, Shift + Alt + S",
+        "menu": "Image > Save As",
+        "model": "lit",
+        "mode": "object",
+        "render": {
+          "file": "final.webp",
+          "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+        }
       }
     ],
     "hotspots": [
@@ -42569,7 +43353,9 @@
           "lens",
           "camera",
           "key",
+          "fill_aimed",
           "fill",
+          "rim_aimed",
           "lit"
         ],
         "faces": [
@@ -42592,7 +43378,9 @@
           "lens",
           "camera",
           "key",
+          "fill_aimed",
           "fill",
+          "rim_aimed",
           "lit"
         ],
         "faces": [
@@ -42629,7 +43417,9 @@
         ],
         "models": [
           "key",
+          "fill_aimed",
           "fill",
+          "rim_aimed",
           "lit"
         ],
         "faces": [
@@ -42665,7 +43455,9 @@
           1.5065
         ],
         "models": [
+          "fill_aimed",
           "fill",
+          "rim_aimed",
           "lit"
         ],
         "faces": [
@@ -42701,6 +43493,7 @@
           2.5143
         ],
         "models": [
+          "rim_aimed",
           "lit"
         ],
         "faces": [
@@ -42741,7 +43534,9 @@
           "lens",
           "camera",
           "key",
+          "fill_aimed",
           "fill",
+          "rim_aimed",
           "lit"
         ],
         "faces": [

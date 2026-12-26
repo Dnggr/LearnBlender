@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import facts  # noqa: E402
+import panels  # noqa: E402
 import relief  # noqa: E402
 from blearn import rules  # noqa: E402
 
@@ -93,13 +94,21 @@ def add_picture(obj, name, size=SIZE, space="Non-Color", seen=lambda step: None)
     return node
 
 
-def set_bake(kind="NORMAL", from_selected=True, extrusion=EXTRUSION, space="TANGENT"):
+def set_bake(kind="NORMAL", from_selected=True, extrusion=EXTRUSION, space="TANGENT", seen=lambda step: None):
+    """The Render tab, from the top down."""
     scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.samples = SAMPLES
-    scene.cycles.bake_type = kind
     bake = scene.render.bake
-    bake.use_selected_to_active, bake.cage_extrusion, bake.normal_space = from_selected, extrusion, space
+    bake.normal_space = space
+    scene.render.engine = "CYCLES"
+    seen("s14")
+    scene.cycles.samples = SAMPLES
+    seen("s15")
+    scene.cycles.bake_type = kind
+    seen("s16")
+    bake.use_selected_to_active = from_selected
+    seen("s17")
+    bake.cage_extrusion = extrusion
+    seen("s18")
 
 
 def press_bake():
@@ -184,12 +193,14 @@ def follow_steps(lesson, build):
     nodes("s9b")
     picture = add_picture(low, "Door normal", seen=nodes)
     nodes(*(f"s{number}" for number in range(12, 19)))
-    set_bake()
+    panel = panels.Follow(lesson)
+    set_bake(seen=panel.seen)
     shows("s9b", *(f"s{number}" for number in range(8, 19)))
     outliner(high)
     shows("s19")
     nodes("s19")
     outliner(low, ctrl=True)
+    panel.seen("s21")
     press_bake()
     shows("s20", "s21", "s22")
     nodes("s20", "s21", "s22")
@@ -217,7 +228,7 @@ def follow_steps(lesson, build):
     on_map = [common.assert_uv(build, steps[key], low, f"step {key}") for key in ("s30", "s31")]
     bpy.ops.object.mode_set(mode="OBJECT")
     names = [obj.name for obj in loaded]
-    return f"{len(seen)} steps select what Blender has selected, and {sum(lines)} lines of the Outliner are Blender's. {len(compared)} steps show the nodes that Blender has, and {len(on_map)} the UV Editor. The starter gives {names}"
+    return f"{len(seen)} steps select what Blender has selected, and {sum(lines)} lines of the Outliner are Blender's. {len(compared)} steps show the nodes that Blender has, and {len(on_map)} the UV Editor. The starter gives {names}. {panel.done()}"
 
 
 # The shapes for the picture.

@@ -662,6 +662,22 @@ class ObjectsTests(unittest.TestCase):
         # A lesson and its scenes must name the same steps.
         self.refuses("there is a scene for", panels.assert_panels, {"steps": [{"id": "s1", **shown(head, more)}]}, {})
 
+    def test_reads_the_boxes_of_visibility_in_cycles(self):
+        add_cubes()
+        render = bpy.context.scene.render
+        self.addCleanup(setattr, render, "engine", render.engine)
+        render.engine = "CYCLES"
+        obj = bpy.data.objects["Red"]
+        bpy.context.view_layer.objects.active = obj
+        obj.hide_render = True
+        # The box is the other way round than hide_render: no tick is not in the render.
+        shown = [{"label": "Show In", "tick": True, "name": "Viewports"}, {"tick": False, "name": "Renders"}]
+        found = panels.rows_of("Object", ["Visibility"])
+        at = found.index(shown[0])
+        self.assertEqual(found[at : at + 2], shown)
+        obj.hide_render = False
+        self.assertEqual(panels.rows_of("Object", ["Visibility"])[at + 1], {**shown[1], "tick": True})
+
     def test_reads_the_rows_of_a_constraint_from_its_script(self):
         bpy.ops.object.armature_add()
         rig = bpy.context.object

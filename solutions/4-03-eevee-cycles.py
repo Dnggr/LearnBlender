@@ -171,6 +171,12 @@ def prove_panels(lesson) -> str:
         scene("CYCLES", SAMPLES)
         bpy.context.scene.cycles.device = "GPU"
 
+    def backdrop_hidden():
+        scene("CYCLES", SAMPLES)
+        backdrop = bpy.data.objects["Backdrop"]
+        facts.click(backdrop)
+        backdrop.hide_render = True
+
     return panels.assert_panels(
         lesson,
         {
@@ -183,6 +189,7 @@ def prove_panels(lesson) -> str:
             "s9c": on_card,
             "s10": lambda: scene(raytracing=True),
             "s11": lambda: scene("CYCLES", SAMPLES),
+            "s12": backdrop_hidden,
             "s13": no_background,
         },
     )

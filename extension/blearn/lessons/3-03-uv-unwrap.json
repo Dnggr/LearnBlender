@@ -35,7 +35,7 @@
     },
     {
       "id": "s4",
-      "text": "Look at the row of names at the very top of the window. Click UV Editing. The window now has two large halves. The right half is a 3D viewport. The left half is new: it is the UV Editor. Blender also goes into Edit Mode for you. No dots on the corners of the crate? Move the mouse over the right half and press Tab.",
+      "text": "Click UV Editing in the row of names at the very top of the window. The right half is a 3D viewport now. The left half is new: it is the UV Editor. Blender also goes into Edit Mode for you. No dots on the corners of the crate? Move the mouse over the right half and press Tab.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "crate",
       "mode": "edit",
@@ -67,7 +67,7 @@
     },
     {
       "id": "s7",
-      "text": "Press 2 on the number row for edge select. Now think of a cardboard box. To lay it flat, you cut some of its edges and fold it open. You do the same here. An edge that Blender may cut open is called a seam, like the seam in a shirt where two pieces of cloth meet.",
+      "text": "Press 2 on the number row for edge select. Now think of a cardboard box. To lay it flat, you cut some of its edges and fold it open. You do the same here. An edge that Blender may cut open is called a seam, as in a shirt.",
       "key": "2",
       "model": "crate",
       "mode": "edit",
@@ -155,7 +155,7 @@
     },
     {
       "id": "s15",
-      "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based. To unwrap is to cut the model open at its seams and lay it flat. The left half now shows the crate as a flat cross. To show where the cross comes from, this page folds the crate open for a moment. In Blender the crate in the right half stays closed. The two rows below it in the menu do the same job in another way.",
+      "text": "Keep the mouse over the right half, press U and choose Unwrap Angle Based. To unwrap is to cut the model open at its seams and lay it flat. The left half now shows a flat cross. This page folds the crate open for a moment, to show where the cross comes from. In Blender the crate stays closed.",
       "key": "U",
       "menu": "UV > Unwrap Angle Based",
       "model": "unwrapped",
@@ -188,7 +188,7 @@
     },
     {
       "id": "s18",
-      "text": "Click the top of the crate in the right half. In the left half one square lights up too, the one in the middle of the four arms. The two are the same face, once on the model and once on the map. Click the other sides as well, if you like. The numbers on this page help you find them.",
+      "text": "Click the top of the crate in the right half. In the left half one square lights up too, the one in the middle of the four arms. The two are the same face, once on the model and once on the map. Try the other sides too. The numbers on this page help you find them.",
       "key": "Left Click",
       "model": "unwrapped",
       "mode": "edit",
@@ -251,7 +251,7 @@
     },
     {
       "id": "s24",
-      "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it. Find UV Stretch in the list and tick its box. All faces turn blue. Blue means that a face has the same shape on the map as on the model. Green, yellow and red would mean that a picture gets stretched there.",
+      "text": "Is the map any good? At the right end of the header of the left half is an icon with two circles. Click the small arrow beside it and tick UV Stretch. All faces turn blue: they have the same shape on the map as on the model. Green, yellow or red would mean that a picture gets stretched there.",
       "menu": "UV Editor > Overlays > UV Stretch",
       "model": "apart",
       "mode": "edit",
@@ -261,13 +261,32 @@
     },
     {
       "id": "s25",
-      "text": "Click the box of UV Stretch again to switch the colors off. Now test the map with a picture. In the Properties editor at the right edge of the window, click the Material icon, the small ball. Then press New.",
-      "menu": "Properties editor > Material tab > New",
+      "text": "Click the box of UV Stretch again to switch the colors off.",
+      "menu": "UV Editor > Overlays > UV Stretch",
       "model": "apart",
       "mode": "edit",
       "selectMode": "edge",
       "select": ["top", "front", "right", "back", "left", "bottom"],
       "uv": { "map": "islands" }
+    },
+    {
+      "id": "s25b",
+      "text": "Now test the map with a picture. In the Properties editor at the right edge of the window, click the Material icon, the small ball. Then press New.",
+      "menu": "Properties editor > Material tab > New",
+      "model": "apart",
+      "mode": "edit",
+      "selectMode": "edge",
+      "select": ["top", "front", "right", "back", "left", "bottom"],
+      "uv": { "map": "islands" },
+      "panel": {
+        "tab": "Material",
+        "point": true,
+        "before": true,
+        "rows": [
+          { "slots": [] },
+          { "material": "", "point": "New" }
+        ]
+      }
     },
     {
       "id": "s26",
@@ -277,7 +296,19 @@
       "mode": "edit",
       "selectMode": "edge",
       "select": ["top", "front", "right", "back", "left", "bottom"],
-      "uv": { "map": "islands" }
+      "uv": { "map": "islands" },
+      "panel": {
+        "tab": "Material",
+        "before": true,
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "color": "#E7E7E7", "point": "dot" },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s27",
@@ -287,11 +318,24 @@
       "mode": "edit",
       "selectMode": "edge",
       "select": ["top", "front", "right", "back", "left", "bottom"],
-      "uv": { "map": "islands" }
+      "uv": { "map": "islands" },
+      "panel": {
+        "tab": "Material",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Base Color", "node": "Image Texture" },
+          { "buttons": ["New", "Open"], "on": [], "point": "New" },
+          { "more": true },
+          { "label": "Metallic", "number": "0.000" },
+          { "label": "Roughness", "number": "0.500" },
+          { "more": true }
+        ]
+      }
     },
     {
       "id": "s28",
-      "text": "In that small window, click the word Blank beside Generated Type and choose Color Grid. Then press the button New Image. Blender makes a test picture of colored squares, each with a letter and a number. The left half shows it behind the map, so you see which part of the picture goes on which side. No picture there? Click the picture icon at the top of the left half and choose Untitled.",
+      "text": "Click Blank beside Generated Type and choose Color Grid. Then press New Image. Blender makes a picture of colored squares with letters and numbers. The left half shows it behind the map, so you see which part goes on which side. No picture there? Click the picture icon at the top of the left half and choose Untitled.",
       "menu": "Generated Type > Color Grid",
       "model": "apart",
       "mode": "edit",
@@ -311,7 +355,7 @@
     },
     {
       "id": "s30",
-      "text": "Press Tab to leave Edit Mode, so that you see the picture without lines on it. Look at the crate from all sides. The squares must be square, and about the same size everywhere. Long or crooked squares would mean that the map is stretched there. Letters may be turned or cut off at a seam. A real picture would be cut there too. So put seams where nobody looks: underneath, at the back, or along a sharp edge.",
+      "text": "Press Tab to leave Edit Mode. Look at the crate from all sides. The squares must be square, and about the same size everywhere. If not, the map is stretched there. Letters may be cut off at a seam, and so would a real picture. So put seams where nobody looks: underneath, at the back, or along a sharp edge.",
       "key": "Tab",
       "model": "tested",
       "mode": "object",

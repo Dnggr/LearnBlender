@@ -16,11 +16,26 @@
   "steps": [
     {
       "id": "s1",
-      "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Load the starter file. In the World tab, the red globe, set Strength to 0. You get the brazier, two crates behind it and the three lamps.",
+      "text": "The studio of the last lesson is ready, but there is no camera in it. Make a new file, press A and then Delete. Load the starter file. You get the brazier, two crates behind it and the three lamps.",
       "key": "N",
-      "menu": "World tab > Surface > Strength",
+      "menu": "View > Sidebar",
       "model": "start",
       "mode": "object"
+    },
+    {
+      "id": "s1b",
+      "text": "In the World tab, the red globe, set Strength to 0. Now all light comes from the three lamps.",
+      "menu": "World tab > Surface > Strength",
+      "model": "start",
+      "mode": "object",
+      "panel": {
+        "tab": "World",
+        "rows": [
+          { "header": "Surface" },
+          { "more": true },
+          { "label": "Strength", "number": "0.000", "point": true }
+        ]
+      }
     },
     {
       "id": "s2",
@@ -44,7 +59,7 @@
     },
     {
       "id": "s4",
-      "text": "The camera is still selected. In the Item tab, set Location X to 2, Y to -3.6 and Z to 1.8. Now it stands in front of the brazier, a bit to the right and higher.",
+      "text": "The camera is still selected. In the Item tab, set:\n- Location: X 2, Y -3.6, Z 1.8\nNow it stands in front of the brazier, a bit to the right and higher.",
       "key": "N",
       "menu": "View > Sidebar > Item",
       "model": "placed",
@@ -54,7 +69,7 @@
     },
     {
       "id": "s5",
-      "text": "Turn it to the brazier: set Rotation X to 74, Y to 0 and Z to 29. With 0, 0, 0 it would look straight down. X tips it up, and Z turns it to the side.",
+      "text": "Turn the camera to the brazier. In the Item tab, set:\n- Rotation: X 74, Y 0, Z 29\nWith 0, 0, 0 it would look straight down. X tips it up, and Z turns it to the side.",
       "menu": "View > Sidebar > Item",
       "model": "aimed",
       "mode": "object",
@@ -77,9 +92,18 @@
     },
     {
       "id": "s7",
-      "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you. Then take the tick away, or you will move it by mistake. Type the numbers of steps 4 and 5 again, so your picture is the same as here.",
+      "text": "You can also fly the camera by hand. In the sidebar, click the View tab. Under Lock, tick Camera to View. Now orbit, move and zoom: the camera comes with you.",
       "key": "N",
       "menu": "View > Sidebar > View > Lock",
+      "model": "aimed",
+      "mode": "object",
+      "select": ["camera"],
+      "active": "camera"
+    },
+    {
+      "id": "s7b",
+      "text": "Take the tick away from Camera to View, or you will move the camera by mistake. Then put it back in the Item tab, so that your picture is the same as here:\n- Location: X 2, Y -3.6, Z 1.8\n- Rotation: X 74, Y 0, Z 29",
+      "menu": "View > Sidebar > Item",
       "model": "aimed",
       "mode": "object",
       "select": ["camera"],
@@ -135,7 +159,7 @@
     },
     {
       "id": "s10",
-      "text": "Don't change the lens. Change the picture: a tall model needs a tall picture. In the Properties editor, click the Output tab, the printer. Set Resolution X to 1080 and Y to 1350. Now it fits, with some air around it.",
+      "text": "Don't change the lens. Change the picture: a tall model needs a tall picture. In the Properties editor, click the Output tab, the printer, and set:\n- Resolution: X 1080, Y 1350\nNow it fits, with some air around it.",
       "menu": "Output tab > Format > Resolution",
       "model": "portrait",
       "mode": "object",
@@ -182,7 +206,7 @@
     },
     {
       "id": "s12",
-      "text": "Everything is sharp now, also the crates. A real camera is sharp at one distance only. In the Data tab, tick Depth of Field and open it. Click the field Focus on Object and choose Brazier. The brazier stays sharp, also when you move the camera.",
+      "text": "Everything is sharp now, also the crates. A real camera is sharp at one distance only. In the Data tab, set:\n- Depth of Field: tick it and open it\n- Focus on Object: Brazier\nThe brazier stays sharp, also when you move the camera.",
       "menu": "Data tab > Depth of Field",
       "model": "portrait",
       "mode": "object",

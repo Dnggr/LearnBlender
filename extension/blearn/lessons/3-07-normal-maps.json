@@ -20,7 +20,7 @@
     },
     {
       "id": "s2",
-      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A door and a stone appear. Each of them is there twice, one inside the other: a model with many faces and a plain box. This page shows only the two doors. The stones are for Your turn.",
+      "text": "Keep the mouse over the 3D viewport and press N. A sidebar opens. Click the Blearn tab, pick this lesson and press Load starter file. A door and a stone appear. Each is there twice, one inside the other: a model with many faces and a plain box. This page shows only the doors. The stones are for Your turn.",
       "key": "N",
       "menu": "View > Sidebar",
       "model": "gray",
@@ -76,7 +76,7 @@
     },
     {
       "id": "s7",
-      "text": "Press Alt + H. The detailed door is back. You are going to make a picture of it that says for every point which way the surface leans. The box gets this picture, and then the light falls on it as on the detailed door. Such a picture is called a normal map. A normal is the direction that a face looks in.",
+      "text": "Press Alt + H. The detailed door is back. You are going to make a picture of it that says for every point which way the surface leans. With this picture, the light falls on the box as on the detailed door. It is called a normal map. A normal is the direction that a face looks in.",
       "key": "Alt + H",
       "menu": "Object > Show/Hide > Show Hidden Objects",
       "model": "gray",
@@ -105,7 +105,7 @@
     },
     {
       "id": "s9",
-      "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the period key on the numpad to see the door up close. No numpad? Choose View > Frame Selected at the top of this view. The doors are painted green-gray. You still see the detailed door, because it covers the box.",
+      "text": "Click Shading in the row at the top of the window. Move the mouse over the large view in the middle and press the period key on the numpad. The door fills the view. No numpad? Choose View > Frame Selected at the top of this view. You still see the detailed door, because it covers the box.",
       "key": "Numpad .",
       "menu": "View > Frame Selected",
       "model": "iron",
@@ -216,6 +216,15 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "point": true,
+        "rows": [
+          { "label": "Render Engine", "menu": "Cycles", "point": true },
+          { "label": "Device", "menu": "CPU" },
+          { "more": true }
+        ]
       }
     },
     {
@@ -233,6 +242,20 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Sampling" },
+          { "header": "Viewport", "inside": true },
+          { "more": true },
+          { "header": "Render", "inside": true },
+          { "more": true },
+          { "label": "Max Samples", "number": "16", "point": true },
+          { "more": true },
+          { "header": "Denoise", "inside": true, "closed": true, "tick": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -250,6 +273,16 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake" },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Normal", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -267,6 +300,18 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake" },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Normal" },
+          { "more": true },
+          { "header": "Selected to Active", "inside": true, "closed": true, "tick": true, "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -284,6 +329,20 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake" },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Normal" },
+          { "more": true },
+          { "header": "Selected to Active", "inside": true, "tick": true },
+          { "more": true },
+          { "label": "Extrusion", "number": "0.05 m", "point": true },
+          { "more": true }
+        ]
       }
     },
     {
@@ -354,11 +413,25 @@
           {"name": "Material Output", "at": [570, 0], "rows": [{"name": "Surface", "side": "in", "type": "shader"}], "more": true}
         ],
         "wires": [["Principled BSDF", "BSDF", "Material Output", "Surface"]]
+      },
+      "panel": {
+        "tab": "Render",
+        "rows": [
+          { "header": "Bake" },
+          { "button": "Bake", "point": true },
+          { "more": true },
+          { "label": "Bake Type", "menu": "Normal" },
+          { "more": true },
+          { "header": "Selected to Active", "inside": true, "tick": true },
+          { "more": true },
+          { "label": "Extrusion", "number": "0.05 m" },
+          { "more": true }
+        ]
       }
     },
     {
       "id": "s22",
-      "text": "Look at the Image Editor at the bottom left. Move the mouse over it and press Home. You see the door in strange colors. Light blue means that the surface looks straight out. Pink leans to the right, and green leans up. Another picture there, or none? Click the picture icon at the top of the Image Editor and choose Door normal.",
+      "text": "Move the mouse over the Image Editor at the bottom left and press Home. You see the door in strange colors. Light blue means that the surface looks straight out. Pink leans to the right, and green leans up. Another picture there, or none? Click the picture icon at the top of the Image Editor and choose Door normal.",
       "key": "Home",
       "menu": "View > Frame All",
       "model": "iron",
@@ -502,7 +575,7 @@
     },
     {
       "id": "s29",
-      "text": "Move the mouse over the large view. Hold the middle mouse button and move the mouse, until you look along the front of the door. Here you see the trick: nothing stands out. A normal map changes only the light, never the shape. So use it for small things such as rivets, scratches and grooves, and model everything that you see from the side.",
+      "text": "Move the mouse over the large view. Hold the middle mouse button and move the mouse, until you look along the front of the door. Nothing stands out: a normal map changes only the light, never the shape. So use it for small things such as rivets, scratches and grooves, and model everything that you see from the side.",
       "key": "Middle Mouse",
       "model": "done",
       "mode": "object",
@@ -521,7 +594,7 @@
     },
     {
       "id": "s30",
-      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map of the box over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
+      "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. Another picture there? Click the picture icon at the top of the left half and choose Door normal. The right half is in Solid view, so the door is plain.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "plain_gray",
       "mode": "edit",
@@ -531,7 +604,7 @@
     },
     {
       "id": "s31",
-      "text": "Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
+      "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. Pick a folder, type door_normal.png as the name at the bottom and press Save As Image. In a game engine you use this file as the normal map of the door.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
       "model": "plain_gray",

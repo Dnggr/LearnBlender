@@ -20,6 +20,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import panels  # noqa: E402
 from facts import gray_in_solid_view  # noqa: E402
 
 LESSON_ID = "3-03-uv-unwrap"
@@ -251,14 +252,17 @@ def follow_steps(seen=lambda step, crate: None):
 
 def lay_test_picture(obj, seen=lambda step: None):
     """New in the Material tab, Image Texture below Base Color, and New with Color Grid."""
+    seen("s25")
     material = bpy.data.materials.new("Material")
     obj.data.materials.append(material)
-    seen("s25")
+    seen("s25b")
     tree = material.node_tree
     node = tree.nodes.new("ShaderNodeTexImage")
     tree.links.new(node.outputs["Color"], tree.nodes["Principled BSDF"].inputs["Base Color"])
     tree.nodes.active = node  # as the list of Base Color does
+    tree.nodes["Principled BSDF"].inputs["Base Color"].show_expanded = True  # and it opens the rows of the new node
     seen("s26")
+    seen("s27")
     bpy.ops.image.new(name="Untitled", generated_type="COLOR_GRID")
     node.image = bpy.data.images["Untitled"]
     seen("s28")
@@ -432,12 +436,14 @@ def export_shapes(path, lesson):
     steps = {step["id"]: step for step in lesson["steps"]}
     order = [step["id"] for step in lesson["steps"]]
     proofs, checked, on_map = [], [], []
+    panel = panels.Follow(lesson)
 
     def shape_at(step):
         return next(SHAPE_AFTER[one] for one in reversed(order[: order.index(step) + 1]) if one in SHAPE_AFTER)
 
     def seen(step, crate):
         """What the site shows for the step is what Blender has now."""
+        panel.seen(step)
         shape = shape_at(step)
         if steps[step]["model"] != shape:
             common.fail(f"step {step} shows {steps[step]['model']}, and the crate is at {shape}")
@@ -473,6 +479,7 @@ def export_shapes(path, lesson):
     proofs.append(f"shape, seams, select mode and selection are Blender's after steps {', '.join(checked)}")
     proofs.append("flat is the UV map that Unwrap made")
     proofs.append(f"the UV Editor has the map, the selection and the picture of Blender's after steps {', '.join(on_map)}, s30")
+    proofs.append(panel.done())
     proofs.append(f"two exports of {path.name} are the same {len(written)} bytes")
     return build, proofs
 

@@ -328,7 +328,7 @@
     },
     {
       "id": "s18",
-      "text": "The picture is only in the memory of the computer so far. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
+      "text": "Now save the picture. Click UV Editing in the row at the top of the window. The left half shows the picture, with the UV map over it. No picture there? Click the picture icon at the top of the left half and choose Stool baked. The right half is in Solid view, so the stool is gray there.",
       "menu": "UV Editing, in the row at the top of the window",
       "model": "gray",
       "mode": "edit",
@@ -336,7 +336,7 @@
     },
     {
       "id": "s19",
-      "text": "Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
+      "text": "The picture is only in the memory of the computer so far. Choose Image > Save As at the top of the left half. A window with your folders appears. Pick a folder, type stool.png as the name at the bottom and press Save As Image. This file is what you give to a game, together with the model.",
       "key": "Shift + Alt + S",
       "menu": "Image > Save As",
       "model": "gray",

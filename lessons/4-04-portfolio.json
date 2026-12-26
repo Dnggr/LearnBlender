@@ -16,8 +16,15 @@
   "steps": [
     {
       "id": "s1",
-      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. In the World tab, set Strength to 0. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp. The 3D model on this page leaves the backdrop out. Stuck? Lesson 4-01.",
+      "text": "Each screen here is one stage of the plan, with the lesson to go back to if you are stuck. In a new file, press A and then Delete. Load the starter file. You get the brazier and the crate from level 3, with glowing coals, and a dark backdrop. There is no camera and no lamp.",
       "key": "N",
+      "menu": "View > Sidebar",
+      "model": "start",
+      "mode": "object"
+    },
+    {
+      "id": "s1b",
+      "text": "In the World tab, set Strength to 0. Now it is night. The 3D model on this page leaves the backdrop out. Stuck? Lesson 4-01.",
       "menu": "World tab > Surface > Strength",
       "model": "start",
       "mode": "object",
@@ -38,7 +45,7 @@
     },
     {
       "id": "s3",
-      "text": "Add a camera. In the Item tab, set Location X to 2.2, Y to -3.8 and Z to 2.2. Set Rotation X to 72, Y to 0 and Z to 30. The camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
+      "text": "Add a camera. In the Item tab, set:\n- Location: X 2.2, Y -3.8, Z 2.2\n- Rotation: X 72, Y 0, Z 30\nThe camera is high enough to see the coals in the bowl. Stuck? Lesson 4-02.",
       "key": "Shift + A",
       "menu": "Add > Camera",
       "model": "aimed",
@@ -68,7 +75,7 @@
     },
     {
       "id": "s4b",
-      "text": "In the Output tab, set Resolution X to 1080 and Y to 1350. That is a tall picture. The brazier fits in it, with some air around it.",
+      "text": "In the Output tab, set:\n- Resolution: X 1080, Y 1350\nThat is a tall picture. The brazier fits in it, with some air around it.",
       "menu": "Output tab > Format > Resolution",
       "model": "camera",
       "mode": "object",
@@ -87,15 +94,10 @@
     },
     {
       "id": "s5",
-      "text": "In the Render tab, set Render Engine to Cycles. Under Sampling > Render, set Max Samples to 128 and leave Denoise on. Press Numpad 0, then Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
-      "key": "Numpad 0, Z",
+      "text": "In the Render tab, set:\n- Render Engine: Cycles\n- Sampling > Render > Max Samples: 128\nLeave Denoise on.",
       "menu": "Render tab > Render Engine > Cycles",
       "model": "camera",
       "mode": "object",
-      "render": {
-        "file": "fire.webp",
-        "label": "A black picture. Only the coals glow, and they light the bowl from inside"
-      },
       "panel": {
         "tab": "Render",
         "rows": [
@@ -114,10 +116,31 @@
       }
     },
     {
+      "id": "s5b",
+      "text": "Look through the camera with Numpad 0. Then press Z and choose Rendered. The coals already light the inside of the bowl, without any lamp. Stuck? Lesson 4-03.",
+      "key": "Numpad 0, Z",
+      "menu": "View > Cameras > Active Camera",
+      "model": "camera",
+      "mode": "object",
+      "render": {
+        "file": "fire.webp",
+        "label": "A black picture. Only the coals glow, and they light the bowl from inside"
+      }
+    },
+    {
       "id": "s6",
-      "text": "Now the moon. Add an area light and name it Key. Set Location X to -2, Y to -2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to -45. In the Data tab, set Power to 50 W and Size to 1 m. Tick Temperature and set Temperature to 9000. It is weak on purpose: with 150 W the fire would not look bright any more. Stuck? Lesson 4-01.",
+      "text": "Now the moon. Add an area light and name it Key. In the Item tab, set:\n- Location: X -2, Y -2, Z 2.5\n- Rotation: X 55, Y 0, Z -45\nStuck? Lesson 4-01.",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
+      "model": "key",
+      "mode": "object",
+      "select": ["key"],
+      "active": "key"
+    },
+    {
+      "id": "s6b",
+      "text": "Key is still selected. In the Data tab, set:\n- Power: 50 W\n- Size: 1 m\n- Temperature: tick it, then 9000\nThe moon is weak on purpose: with 150 W the fire would not look bright any more.",
+      "menu": "Data tab > Light",
       "model": "key",
       "mode": "object",
       "select": ["key"],
@@ -143,9 +166,18 @@
     },
     {
       "id": "s7",
-      "text": "Add an area light and name it Fill. Set Location X to 2.5, Y to -2 and Z to 1.5. Set Rotation X to 75, Y to 0 and Z to 50. Set Power to 8 W and Size to 2 m. Tick Temperature and set Temperature to 4000. This light is a little warm, as if it came from the fire.",
+      "text": "Add an area light and name it Fill. In the Item tab, set:\n- Location: X 2.5, Y -2, Z 1.5\n- Rotation: X 75, Y 0, Z 50",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
+      "model": "fill_aimed",
+      "mode": "object",
+      "select": ["fill"],
+      "active": "fill"
+    },
+    {
+      "id": "s7b",
+      "text": "Fill is still selected. In the Data tab, set:\n- Power: 8 W\n- Size: 2 m\n- Temperature: tick it, then 4000\nThis light is a little warm, as if it came from the fire.",
+      "menu": "Data tab > Light",
       "model": "fill",
       "mode": "object",
       "select": ["fill"],
@@ -171,9 +203,18 @@
     },
     {
       "id": "s8",
-      "text": "Add an area light and name it Rim. Set Location X to 1.5, Y to 2 and Z to 2.5. Set Rotation X to 55, Y to 0 and Z to 145. Set Power to 200 W and Size to 0.5 m. Tick Temperature and set Temperature to 9000. At night the rim light may be strong. It draws the edge between a dark model and a dark wall.",
+      "text": "Add an area light and name it Rim. In the Item tab, set:\n- Location: X 1.5, Y 2, Z 2.5\n- Rotation: X 55, Y 0, Z 145",
       "key": "Shift + A",
       "menu": "Add > Light > Area",
+      "model": "rim_aimed",
+      "mode": "object",
+      "select": ["rim"],
+      "active": "rim"
+    },
+    {
+      "id": "s8b",
+      "text": "Rim is still selected. In the Data tab, set:\n- Power: 200 W\n- Size: 0.5 m\n- Temperature: tick it, then 9000\nAt night the rim light may be strong. It draws the edge between a dark model and a dark wall.",
+      "menu": "Data tab > Light",
       "model": "lit",
       "mode": "object",
       "select": ["rim"],
@@ -199,7 +240,7 @@
     },
     {
       "id": "s9",
-      "text": "Click the camera. In the Data tab, tick Depth of Field and choose Brazier under Focus on Object. Under Aperture, set F-Stop to 2. The crate gets a little blurry. You still see what it is, and that is enough. Stuck? Lesson 4-02.",
+      "text": "Click the camera. In the Data tab, set:\n- Depth of Field: tick it and open it\n- Focus on Object: Brazier\n- Aperture > F-Stop: 2\nThe crate gets a little blurry. You still see what it is, and that is enough. Stuck? Lesson 4-02.",
       "menu": "Data tab > Depth of Field",
       "model": "lit",
       "mode": "object",
@@ -269,9 +310,9 @@
     },
     {
       "id": "s12",
-      "text": "Set the percentage back to 100. Press Ctrl + S and save the Blender file. Press F12 and wait for the render. In its window, press Shift + Alt + S, go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
-      "key": "Ctrl + S, F12",
-      "menu": "Image > Save As",
+      "text": "Set the percentage back to 100. Then press Ctrl + S and save the Blender file.",
+      "key": "Ctrl + S",
+      "menu": "Output tab > Format > Resolution > %",
       "model": "lit",
       "mode": "object",
       "render": {
@@ -288,6 +329,18 @@
           { "more": true }
         ]
       }
+    },
+    {
+      "id": "s12b",
+      "text": "Press F12 and wait for the render. In its window, press Shift + Alt + S. Go to the folder of the Blender file and save the picture as a .png. This is the first picture of your portfolio. Stuck? Lesson 4-03.",
+      "key": "F12, Shift + Alt + S",
+      "menu": "Image > Save As",
+      "model": "lit",
+      "mode": "object",
+      "render": {
+        "file": "final.webp",
+        "label": "A brazier full of glowing coals at night. Blue moonlight touches its edges, and a crate stands blurry behind it"
+      }
     }
   ],
   "hotspots": [
@@ -295,7 +348,7 @@
       "id": "coals",
       "label": "Coals",
       "at": [-0.1199, 0.0256, 1.1409],
-      "models": ["start", "aimed", "lens", "camera", "key", "fill", "lit"],
+      "models": ["start", "aimed", "lens", "camera", "key", "fill_aimed", "fill", "rim_aimed", "lit"],
       "faces": ["embers"],
       "how": "The coals are the reason for the whole picture. Their material glows in some places and is black in others, so they look hot and not like a lamp. In Cycles they light the bowl. Keep them the brightest thing in the picture.",
       "menu": "Material tab > Emission",
@@ -305,7 +358,7 @@
       "id": "camera",
       "label": "Camera",
       "at": [2.3427, -4.0471, 2.2927],
-      "models": ["aimed", "lens", "camera", "key", "fill", "lit"],
+      "models": ["aimed", "lens", "camera", "key", "fill_aimed", "fill", "rim_aimed", "lit"],
       "faces": ["camera"],
       "make": [
         {
@@ -327,7 +380,7 @@
       "id": "key",
       "label": "Key light",
       "at": [-2.0145, -2.0145, 2.5143],
-      "models": ["key", "fill", "lit"],
+      "models": ["key", "fill_aimed", "fill", "rim_aimed", "lit"],
       "faces": ["key"],
       "make": [
         {
@@ -349,7 +402,7 @@
       "id": "fill",
       "label": "Fill light",
       "at": [2.5185, -2.0155, 1.5065],
-      "models": ["fill", "lit"],
+      "models": ["fill_aimed", "fill", "rim_aimed", "lit"],
       "faces": ["fill"],
       "make": [
         {
@@ -371,7 +424,7 @@
       "id": "rim",
       "label": "Rim light",
       "at": [1.5117, 2.0168, 2.5143],
-      "models": ["lit"],
+      "models": ["rim_aimed", "lit"],
       "faces": ["rim"],
       "make": [
         {
@@ -393,7 +446,7 @@
       "id": "crate",
       "label": "Crate",
       "at": [-0.931, 0.8375, 0.75],
-      "models": ["start", "aimed", "lens", "camera", "key", "fill", "lit"],
+      "models": ["start", "aimed", "lens", "camera", "key", "fill_aimed", "fill", "rim_aimed", "lit"],
       "faces": ["crate"],
       "how": "One simple thing behind the subject tells a small story: somebody uses this place. It stays dark and blurry, so it does not become the subject."
     }

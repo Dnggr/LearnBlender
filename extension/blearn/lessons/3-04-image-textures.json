@@ -157,7 +157,7 @@
     },
     {
       "id": "s15",
-      "text": "Look at the bottom left corner of the viewport. A small panel is called Cube Projection. Click the small arrow beside its name if it is closed. Double-click the number beside Cube Size, type 1 and press Enter. The number says how many meters of the wall one picture covers. Blender took 2, because the wall is 2 meters long. This picture shows 1 meter of a real wall, so 1 is right.",
+      "text": "At the bottom left of the viewport is a small panel called Cube Projection. Is it closed? Click the small arrow beside its name. Double-click the number beside Cube Size, type 1 and press Enter. One picture now covers 1 meter of the wall, which is what it shows. Blender took 2, because the wall is 2 meters long.",
       "key": "Double Click",
       "menu": "Cube Projection > Cube Size",
       "model": "bricks",
