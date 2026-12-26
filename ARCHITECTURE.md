@@ -445,6 +445,17 @@ The site draws meshes only. `solutions/9-03-curves.py` shows a curve with what i
 - The models of the page are lighter than the scene, to keep `build.json` below 120 kB: fewer stones, a simple front of the tower and fewer cuts in the rope. The renders and the starter show the real pieces.
 - The stones come from a vertex group that starts 5.8 m from the center. So they stay out of the free 4 m with every seed.
 
+## The attack hits: 10-07
+
+- The lesson goes on where 8-04 ends. The starter is the fighter of 8-03 with its four clips. Steps s1 to s11 are in Blender, s12 to s20 in Unity.
+- The hit point is an empty named Hit Point. It is parented to the sword with Object (Without Inverse), so it starts at the grip, and G, Z, Z, 0.5 moves it along the blade. Only Deform Bones leaves out bones, not empties, so the preset of 8-03 needs one change: Empty in Object Types. A bone with the same name counts too.
+- The hit frame is a marker of the Timeline with the name of the clip. Markers do not go into the .fbx. The learner writes the frame into the script, which counts `1 + normalizedTime * length * 24`. There is no animation event, because an event belongs to the import settings of each clip and is easy to lose.
+- `FighterHit.cs` is on the fighter and on the enemy. From the hit frame on it looks for 3 more frames for a collider within Reach of the hit point, and one blow counts once for each enemy. The enemy falls by script: its root turns by 90 degrees. So nobody has to make a fifth clip.
+- `extension/blearn/hit_rules.py`: `hit_point_held`, `hit_point_in_blade` and `hit_marked` read the scene. `fbx_hit_point` and `hit_lands` read the .fbx: `_Moves` puts the parts and their curves together, so they see where the point is in each frame of each clip in the file, whatever frame the scene is on. `hit_lands` wants the point 0.4 m in front of the hips and still fast. With `unlike` the blow must meet another place than that clip, or come from another side.
+- `timeline.markers` in a step draws the markers under the frames, and `"point": ["marker"]` rings the menu Marker. When one step has markers, every Timeline of the lesson has the line for them.
+- The page draws no empties, so the ball is three thin rings in `build.json`. As long as it is not there it is scaled to a true point (1e-6). At 0.001 some of its faces still count as drawn, and the page then loses others.
+- `solutions/unity/FighterHitTest.cs` runs both scripts with Mono against small stand-ins for Unity, along the way that Hit Point has in the exported file (`--path`). It proves the logic at 20, 30, 60 and 144 pictures in a second. Nothing here has run in Unity.
+
 ## Renders
 
 `steps[].render`, `goal.render` and `exerciseRender` are optional: `{ "file": "key.webp", "label": "what is on it, for a screen reader" }`. The file is in `lessons/assets/<id>/`, and the sync copies it to the site.

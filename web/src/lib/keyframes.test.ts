@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Clip } from "./clip";
-import { GRAPH_LINE, layoutOf, LINE, NUMBERS, pictureOf, spanOf, timelineInWords } from "./keyframes";
+import { GRAPH_LINE, layoutOf, LINE, MARKERS, NUMBERS, pictureOf, spanOf, timelineInWords } from "./keyframes";
 import { LESSONS } from "./allLessons";
 import type { Lesson, Step } from "./lessons";
 
@@ -15,6 +15,8 @@ describe("the picture of the Timeline", () => {
     // The scene of a new file is far longer than what the lesson makes.
     expect(spanOf(layout, { start: 1, end: 250, keys: [] }, null)).toEqual([1, 250]);
     expect(layoutOf(lesson({}))).toBeNull();
+    // The line of the markers has its room from the first step on.
+    expect(layoutOf(lesson({ timeline: { keys: [1, 9] } }, { timeline: { keys: [1, 9], markers: [{ frame: 5, name: "Attack" }] } }))!.height).toBe(LINE + 8 + MARKERS);
   });
 
   it("takes the frames of a clip that no step stands for", () => {
@@ -41,6 +43,7 @@ describe("the picture of the Timeline", () => {
     expect(timelineInWords({ frame: 19, start: 1, end: 96, keys: [1, 19, 61], selected: [61], holds: [[19, 61]] }, false)).toBe(
       "Timeline from 1 to 96. The playhead is at 19. Keyframes at the frames 1, 19, 61. Selected: frame 61. Nothing moves from 19 to 61.",
     );
+    expect(timelineInWords({ keys: [], markers: [{ frame: 12, name: "Attack" }] }, false)).toContain("Marker Attack at 12.");
     expect(timelineInWords({ keys: [], rows: [{ name: "Coin", depth: 0, open: true }, { name: "X Location", depth: 1, axis: "x", hidden: true }] }, true)).toBe("Graph Editor. No keyframes. Coin: open. X Location: hidden.");
   });
 });

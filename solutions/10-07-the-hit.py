@@ -110,7 +110,7 @@ def add_ball(size: float, at=None):
             for side in range(3):
                 bm.faces.new((one[side], other[side], other[(side + 1) % 3], one[(side + 1) % 3]))
     ball = animating.made("Ball", bm, {"color": "#F0A030"})
-    ball.scale = [max(size, 1e-3)] * 3
+    ball.scale = [max(size, 1e-6)] * 3
     if at is not None:
         ball.location = at
     return ball
@@ -229,7 +229,7 @@ def export(path):
     handles = rigging.HANDLES
     rigging.export_rig(
         path, STAGES, [*rigging.PARENTS, *handles], loose=(rigging.HIPS, *rigging.LOOSE, *handles),
-        props={"sword": "Sword", "shield": "Shield", "ball": "Ball", "enemy": "Enemy"}, clips=CLIPS, apart=["own"], true_to=0.1,
+        props={"sword": "Sword", "shield": "Shield", "ball": "Ball", "enemy": "Enemy"}, clips=CLIPS, apart=["facing", "own"], true_to=0.1,
     )
 
 
@@ -467,7 +467,7 @@ def prove_unity(lesson) -> list:
     for step in lesson["steps"]:
         rows = step.get("panel", {}).get("rows", []) if step["mode"] == "unity" else []
         for row in rows:
-            if row.get("point"):
+            if row.get("point") and "header" not in row:
                 value = ", ".join(row["xyz"]) if "xyz" in row else row["number"]
                 if not re.search(rf"{row['label']}\b[^.]*? (?:is|to) (?:\d+ and [^.]*? to )?{re.escape(value)}\b", step["text"]):
                     common.fail(f"{step['id']}: the text does not say {row['label']} {value}")

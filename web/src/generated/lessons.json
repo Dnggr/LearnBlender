@@ -77527,10 +77527,11 @@
       },
       {
         "id": "s3",
-        "text": "Which frame hits? Go to frame 9: the sword is far behind the body. Now hold the mouse over the viewport and press the Right Arrow three times. At frame 12 the sword points at the enemy. This is the hit frame.",
+        "text": "Which frame hits? Hold the mouse over the viewport and press 3 on the numpad, or choose View > Viewpoint > Right. Go to frame 9: the sword is far behind the body. With the mouse over the viewport, press the Right Arrow three times. At frame 12 the sword points at the enemy. This is the hit frame.",
         "key": "Right Arrow",
         "model": "strike",
         "mode": "object",
+        "view": "right",
         "select": [
           "rig"
         ],
@@ -77572,6 +77573,7 @@
         "menu": "Marker > Add Marker",
         "model": "strike",
         "mode": "object",
+        "view": "right",
         "select": [
           "rig"
         ],
@@ -77620,6 +77622,7 @@
         "menu": "Add > Empty > Sphere",
         "model": "ball",
         "mode": "object",
+        "view": "right",
         "select": [
           "ball"
         ],
@@ -77643,6 +77646,7 @@
         "key": "F2",
         "model": "small",
         "mode": "object",
+        "view": "right",
         "select": [
           "ball"
         ],
@@ -77686,6 +77690,7 @@
         "menu": "Set Parent To > Object (Without Inverse)",
         "model": "grip",
         "mode": "object",
+        "view": "right",
         "select": [
           "ball",
           "sword"
@@ -77710,6 +77715,7 @@
         "key": "G, Z, Z",
         "model": "blade",
         "mode": "object",
+        "view": "right",
         "select": [
           "ball"
         ],
@@ -77733,6 +77739,7 @@
         "key": "Space",
         "model": "ready",
         "mode": "object",
+        "view": "right",
         "select": [
           "ball"
         ],
@@ -77756,6 +77763,7 @@
         "menu": "File > Export > FBX (.fbx)",
         "model": "ready",
         "mode": "object",
+        "view": "right",
         "select": [
           "ball"
         ],
@@ -77780,6 +77788,7 @@
         "menu": "Include > Object Types",
         "model": "ready",
         "mode": "object",
+        "view": "right",
         "select": [
           "ball"
         ],
@@ -77825,19 +77834,22 @@
         "id": "s12",
         "text": "Open your Unity project from lesson 8-04. In the Project window, right-click fighter.fbx and choose Show in Explorer. On a Mac it is Reveal in Finder. Copy the new fighter.fbx into this folder and replace the old one. Go back to Unity and wait. All your settings stay, because the name is the same.",
         "model": "ready",
-        "mode": "unity"
+        "mode": "unity",
+        "view": "right"
       },
       {
         "id": "s13",
         "text": "Did the point arrive? Type Hit Point into the search field at the top of the Hierarchy window. You must see one line. Click it and look at the Scene window: the colored arrows stand on the blade. No line? Then Empty was off in the export. Click the X in the search field at the end.",
         "model": "ready",
-        "mode": "unity"
+        "mode": "unity",
+        "view": "right"
       },
       {
         "id": "s14",
         "text": "Download the second script with the button below. Do not change its name. Drag it into the folder Assets and wait. Then drag it onto fighter in the Hierarchy window, the top object, where Fighter Move is too. It needs Fighter Move from lesson 8-04.",
         "model": "ready",
         "mode": "unity",
+        "view": "right",
         "download": "FighterHit.cs"
       },
       {
@@ -77845,6 +77857,7 @@
         "text": "Click the fighter and find Fighter Hit in the Inspector. Hit Frame is 12, the frame of your marker. Reach is 0.3, the Size of your ball. In the Scene window you see a red ball round the blade. If not, turn on Gizmos at the top right of that window.",
         "model": "ready",
         "mode": "unity",
+        "view": "right",
         "panel": {
           "tab": "Inspector",
           "of": "fighter",
@@ -77893,6 +77906,7 @@
         "key": "Ctrl + D",
         "model": "ready",
         "mode": "unity",
+        "view": "right",
         "panel": {
           "tab": "Inspector",
           "of": "Enemy",
@@ -78078,6 +78092,9 @@
           1.1597
         ],
         "models": [
+          "strike",
+          "ball",
+          "small",
           "grip"
         ],
         "faces": [
@@ -78085,6 +78102,25 @@
         ],
         "how": "The sword is an object of its own and hangs on the bone Hand.R since lesson 6-02. What hangs on the sword goes with it. If you give the fighter another weapon, give that one a Hit Point too.",
         "step": "s7"
+      },
+      {
+        "id": "guard",
+        "label": "First pose",
+        "at": [
+          -0.3506,
+          -0.0037,
+          1.2957
+        ],
+        "models": [
+          "guard",
+          "ready",
+          "facing"
+        ],
+        "faces": [
+          "shirt"
+        ],
+        "how": "Attack begins in this pose, with the sword behind the head. From here it takes 11 frames until the blade is at the enemy. That is almost half a second, and in this time a player can step away.",
+        "step": "s3"
       },
       {
         "id": "enemy",
